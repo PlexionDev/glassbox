@@ -1,0 +1,7184 @@
+{
+ "description": "E-123 state rental vacancy gap as published on each information date: x = mean of the report's last two annual rates minus the mean of its last 15 (percentage points; Census HVS Annual Statistics Table 3)",
+ "start_years": {
+  "2005": {
+   "information_date": "2006-06-01",
+   "report": 2005,
+   "report_public_from": "2006-06-01",
+   "last_year": 2005,
+   "states": {
+    "01": {
+     "x": 3.38,
+     "rate_last": 13.2,
+     "rate_two_year": 14.0,
+     "own_mean_15y": 10.62
+    },
+    "02": {
+     "x": 1.1833,
+     "rate_last": 7.9,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 6.267
+    },
+    "04": {
+     "x": 1.49,
+     "rate_last": 11.6,
+     "rate_two_year": 11.45,
+     "own_mean_15y": 9.96
+    },
+    "05": {
+     "x": 3.46,
+     "rate_last": 13.7,
+     "rate_two_year": 13.6,
+     "own_mean_15y": 10.14
+    },
+    "06": {
+     "x": -0.5333,
+     "rate_last": 6.0,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 6.233
+    },
+    "08": {
+     "x": 5.6733,
+     "rate_last": 13.5,
+     "rate_two_year": 13.1,
+     "own_mean_15y": 7.427
+    },
+    "09": {
+     "x": -0.69,
+     "rate_last": 8.3,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 9.04
+    },
+    "10": {
+     "x": 1.53,
+     "rate_last": 11.3,
+     "rate_two_year": 11.15,
+     "own_mean_15y": 9.62
+    },
+    "11": {
+     "x": -1.52,
+     "rate_last": 7.7,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 11.02
+    },
+    "12": {
+     "x": 1.2133,
+     "rate_last": 10.1,
+     "rate_two_year": 10.9,
+     "own_mean_15y": 9.687
+    },
+    "13": {
+     "x": 3.9033,
+     "rate_last": 14.6,
+     "rate_two_year": 15.45,
+     "own_mean_15y": 11.547
+    },
+    "15": {
+     "x": -0.4133,
+     "rate_last": 5.1,
+     "rate_two_year": 6.4,
+     "own_mean_15y": 6.813
+    },
+    "16": {
+     "x": 2.52,
+     "rate_last": 7.0,
+     "rate_two_year": 8.4,
+     "own_mean_15y": 5.88
+    },
+    "17": {
+     "x": 5.26,
+     "rate_last": 13.4,
+     "rate_two_year": 14.1,
+     "own_mean_15y": 8.84
+    },
+    "18": {
+     "x": 4.4033,
+     "rate_last": 14.2,
+     "rate_two_year": 13.55,
+     "own_mean_15y": 9.147
+    },
+    "19": {
+     "x": 4.2433,
+     "rate_last": 13.1,
+     "rate_two_year": 11.25,
+     "own_mean_15y": 7.007
+    },
+    "20": {
+     "x": 4.04,
+     "rate_last": 12.8,
+     "rate_two_year": 13.2,
+     "own_mean_15y": 9.16
+    },
+    "21": {
+     "x": 2.4033,
+     "rate_last": 11.2,
+     "rate_two_year": 11.25,
+     "own_mean_15y": 8.847
+    },
+    "22": {
+     "x": -0.9767,
+     "rate_last": 8.8,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 9.027
+    },
+    "23": {
+     "x": -0.84,
+     "rate_last": 6.8,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 7.64
+    },
+    "24": {
+     "x": 1.2733,
+     "rate_last": 8.8,
+     "rate_two_year": 8.5,
+     "own_mean_15y": 7.227
+    },
+    "25": {
+     "x": 0.1867,
+     "rate_last": 5.7,
+     "rate_two_year": 6.1,
+     "own_mean_15y": 5.913
+    },
+    "26": {
+     "x": 3.3367,
+     "rate_last": 13.1,
+     "rate_two_year": 13.05,
+     "own_mean_15y": 9.713
+    },
+    "27": {
+     "x": 3.4533,
+     "rate_last": 10.5,
+     "rate_two_year": 9.8,
+     "own_mean_15y": 6.347
+    },
+    "28": {
+     "x": 1.3767,
+     "rate_last": 13.2,
+     "rate_two_year": 12.85,
+     "own_mean_15y": 11.473
+    },
+    "29": {
+     "x": 1.23,
+     "rate_last": 13.8,
+     "rate_two_year": 12.05,
+     "own_mean_15y": 10.82
+    },
+    "30": {
+     "x": 3.8533,
+     "rate_last": 10.3,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 6.147
+    },
+    "31": {
+     "x": 1.9467,
+     "rate_last": 10.3,
+     "rate_two_year": 9.9,
+     "own_mean_15y": 7.953
+    },
+    "32": {
+     "x": 0.1067,
+     "rate_last": 8.4,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 9.393
+    },
+    "33": {
+     "x": -0.7967,
+     "rate_last": 5.1,
+     "rate_two_year": 4.95,
+     "own_mean_15y": 5.747
+    },
+    "34": {
+     "x": 0.1867,
+     "rate_last": 6.2,
+     "rate_two_year": 6.2,
+     "own_mean_15y": 6.013
+    },
+    "35": {
+     "x": -1.2667,
+     "rate_last": 7.7,
+     "rate_two_year": 7.9,
+     "own_mean_15y": 9.167
+    },
+    "36": {
+     "x": -0.28,
+     "rate_last": 5.1,
+     "rate_two_year": 5.6,
+     "own_mean_15y": 5.88
+    },
+    "37": {
+     "x": 3.29,
+     "rate_last": 13.8,
+     "rate_two_year": 13.55,
+     "own_mean_15y": 10.26
+    },
+    "38": {
+     "x": 1.0033,
+     "rate_last": 8.5,
+     "rate_two_year": 9.45,
+     "own_mean_15y": 8.447
+    },
+    "39": {
+     "x": 4.12,
+     "rate_last": 13.4,
+     "rate_two_year": 13.2,
+     "own_mean_15y": 9.08
+    },
+    "40": {
+     "x": 1.27,
+     "rate_last": 12.6,
+     "rate_two_year": 13.25,
+     "own_mean_15y": 11.98
+    },
+    "41": {
+     "x": 3.2433,
+     "rate_last": 8.3,
+     "rate_two_year": 10.05,
+     "own_mean_15y": 6.807
+    },
+    "42": {
+     "x": 2.1167,
+     "rate_last": 10.0,
+     "rate_two_year": 10.85,
+     "own_mean_15y": 8.733
+    },
+    "44": {
+     "x": 0.38,
+     "rate_last": 7.7,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 6.52
+    },
+    "45": {
+     "x": -1.3167,
+     "rate_last": 10.0,
+     "rate_two_year": 12.35,
+     "own_mean_15y": 13.667
+    },
+    "46": {
+     "x": 1.7867,
+     "rate_last": 8.8,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 8.213
+    },
+    "47": {
+     "x": 2.6233,
+     "rate_last": 10.3,
+     "rate_two_year": 10.15,
+     "own_mean_15y": 7.527
+    },
+    "48": {
+     "x": 3.5433,
+     "rate_last": 13.6,
+     "rate_two_year": 13.75,
+     "own_mean_15y": 10.207
+    },
+    "49": {
+     "x": -2.8833,
+     "rate_last": 7.0,
+     "rate_two_year": 7.95,
+     "own_mean_15y": 10.833
+    },
+    "50": {
+     "x": -0.5567,
+     "rate_last": 4.4,
+     "rate_two_year": 4.55,
+     "own_mean_15y": 5.107
+    },
+    "51": {
+     "x": 1.2267,
+     "rate_last": 7.8,
+     "rate_two_year": 9.6,
+     "own_mean_15y": 8.373
+    },
+    "53": {
+     "x": 1.9867,
+     "rate_last": 6.8,
+     "rate_two_year": 8.2,
+     "own_mean_15y": 6.213
+    },
+    "54": {
+     "x": 2.1033,
+     "rate_last": 11.9,
+     "rate_two_year": 10.95,
+     "own_mean_15y": 8.847
+    },
+    "55": {
+     "x": 3.0767,
+     "rate_last": 9.0,
+     "rate_two_year": 9.05,
+     "own_mean_15y": 5.973
+    },
+    "56": {
+     "x": -1.58,
+     "rate_last": 6.0,
+     "rate_two_year": 5.8,
+     "own_mean_15y": 7.38
+    }
+   }
+  },
+  "2006": {
+   "information_date": "2007-06-01",
+   "report": 2006,
+   "report_public_from": "2007-06-01",
+   "last_year": 2006,
+   "states": {
+    "01": {
+     "x": 2.2667,
+     "rate_last": 13.4,
+     "rate_two_year": 13.3,
+     "own_mean_15y": 11.033
+    },
+    "02": {
+     "x": 1.7467,
+     "rate_last": 8.5,
+     "rate_two_year": 8.2,
+     "own_mean_15y": 6.453
+    },
+    "04": {
+     "x": 0.51,
+     "rate_last": 9.3,
+     "rate_two_year": 10.45,
+     "own_mean_15y": 9.94
+    },
+    "05": {
+     "x": 3.1333,
+     "rate_last": 13.5,
+     "rate_two_year": 13.6,
+     "own_mean_15y": 10.467
+    },
+    "06": {
+     "x": -0.3067,
+     "rate_last": 5.8,
+     "rate_two_year": 5.9,
+     "own_mean_15y": 6.207
+    },
+    "08": {
+     "x": 4.26,
+     "rate_last": 10.5,
+     "rate_two_year": 12.0,
+     "own_mean_15y": 7.74
+    },
+    "09": {
+     "x": -0.9533,
+     "rate_last": 7.9,
+     "rate_two_year": 8.1,
+     "own_mean_15y": 9.053
+    },
+    "10": {
+     "x": 1.85,
+     "rate_last": 12.2,
+     "rate_two_year": 11.75,
+     "own_mean_15y": 9.9
+    },
+    "11": {
+     "x": -3.2033,
+     "rate_last": 7.8,
+     "rate_two_year": 7.75,
+     "own_mean_15y": 10.953
+    },
+    "12": {
+     "x": 0.6067,
+     "rate_last": 10.7,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 9.793
+    },
+    "13": {
+     "x": 2.0333,
+     "rate_last": 13.0,
+     "rate_two_year": 13.8,
+     "own_mean_15y": 11.767
+    },
+    "15": {
+     "x": -1.4933,
+     "rate_last": 5.5,
+     "rate_two_year": 5.3,
+     "own_mean_15y": 6.793
+    },
+    "16": {
+     "x": 1.0867,
+     "rate_last": 7.4,
+     "rate_two_year": 7.2,
+     "own_mean_15y": 6.113
+    },
+    "17": {
+     "x": 3.7533,
+     "rate_last": 12.6,
+     "rate_two_year": 13.0,
+     "own_mean_15y": 9.247
+    },
+    "18": {
+     "x": 4.4333,
+     "rate_last": 14.0,
+     "rate_two_year": 14.1,
+     "own_mean_15y": 9.667
+    },
+    "19": {
+     "x": 5.86,
+     "rate_last": 13.5,
+     "rate_two_year": 13.3,
+     "own_mean_15y": 7.44
+    },
+    "20": {
+     "x": 2.5967,
+     "rate_last": 11.3,
+     "rate_two_year": 12.05,
+     "own_mean_15y": 9.453
+    },
+    "21": {
+     "x": 1.5067,
+     "rate_last": 9.8,
+     "rate_two_year": 10.5,
+     "own_mean_15y": 8.993
+    },
+    "22": {
+     "x": -0.57,
+     "rate_last": 7.9,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 8.92
+    },
+    "23": {
+     "x": -0.5733,
+     "rate_last": 6.8,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 7.373
+    },
+    "24": {
+     "x": 2.04,
+     "rate_last": 10.2,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 7.46
+    },
+    "25": {
+     "x": 0.1767,
+     "rate_last": 6.2,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 5.773
+    },
+    "26": {
+     "x": 5.16,
+     "rate_last": 18.1,
+     "rate_two_year": 15.6,
+     "own_mean_15y": 10.44
+    },
+    "27": {
+     "x": 3.2,
+     "rate_last": 8.9,
+     "rate_two_year": 9.7,
+     "own_mean_15y": 6.5
+    },
+    "28": {
+     "x": 1.2367,
+     "rate_last": 12.9,
+     "rate_two_year": 13.05,
+     "own_mean_15y": 11.813
+    },
+    "29": {
+     "x": 1.7167,
+     "rate_last": 11.3,
+     "rate_two_year": 12.55,
+     "own_mean_15y": 10.833
+    },
+    "30": {
+     "x": 2.8667,
+     "rate_last": 7.9,
+     "rate_two_year": 9.1,
+     "own_mean_15y": 6.233
+    },
+    "31": {
+     "x": 2.1567,
+     "rate_last": 10.2,
+     "rate_two_year": 10.25,
+     "own_mean_15y": 8.093
+    },
+    "32": {
+     "x": -0.6833,
+     "rate_last": 9.1,
+     "rate_two_year": 8.75,
+     "own_mean_15y": 9.433
+    },
+    "33": {
+     "x": 0.1367,
+     "rate_last": 6.0,
+     "rate_two_year": 5.55,
+     "own_mean_15y": 5.413
+    },
+    "34": {
+     "x": 0.7633,
+     "rate_last": 7.3,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 5.987
+    },
+    "35": {
+     "x": -0.9267,
+     "rate_last": 8.1,
+     "rate_two_year": 7.9,
+     "own_mean_15y": 8.827
+    },
+    "36": {
+     "x": -0.45,
+     "rate_last": 5.8,
+     "rate_two_year": 5.45,
+     "own_mean_15y": 5.9
+    },
+    "37": {
+     "x": 2.2233,
+     "rate_last": 11.7,
+     "rate_two_year": 12.75,
+     "own_mean_15y": 10.527
+    },
+    "38": {
+     "x": 0.0733,
+     "rate_last": 8.9,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 8.627
+    },
+    "39": {
+     "x": 3.31,
+     "rate_last": 12.3,
+     "rate_two_year": 12.85,
+     "own_mean_15y": 9.54
+    },
+    "40": {
+     "x": -0.1933,
+     "rate_last": 11.2,
+     "rate_two_year": 11.9,
+     "own_mean_15y": 12.093
+    },
+    "41": {
+     "x": 0.9333,
+     "rate_last": 7.5,
+     "rate_two_year": 7.9,
+     "own_mean_15y": 6.967
+    },
+    "42": {
+     "x": 1.3333,
+     "rate_last": 10.6,
+     "rate_two_year": 10.3,
+     "own_mean_15y": 8.967
+    },
+    "44": {
+     "x": 1.22,
+     "rate_last": 7.5,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 6.38
+    },
+    "45": {
+     "x": -3.3333,
+     "rate_last": 10.6,
+     "rate_two_year": 10.3,
+     "own_mean_15y": 13.633
+    },
+    "46": {
+     "x": 0.0833,
+     "rate_last": 8.3,
+     "rate_two_year": 8.55,
+     "own_mean_15y": 8.467
+    },
+    "47": {
+     "x": 2.74,
+     "rate_last": 10.5,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 7.66
+    },
+    "48": {
+     "x": 3.0833,
+     "rate_last": 13.5,
+     "rate_two_year": 13.55,
+     "own_mean_15y": 10.467
+    },
+    "49": {
+     "x": -3.87,
+     "rate_last": 5.7,
+     "rate_two_year": 6.35,
+     "own_mean_15y": 10.22
+    },
+    "50": {
+     "x": -0.9133,
+     "rate_last": 3.6,
+     "rate_two_year": 4.0,
+     "own_mean_15y": 4.913
+    },
+    "51": {
+     "x": -0.19,
+     "rate_last": 8.3,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 8.24
+    },
+    "53": {
+     "x": 0.19,
+     "rate_last": 6.3,
+     "rate_two_year": 6.55,
+     "own_mean_15y": 6.36
+    },
+    "54": {
+     "x": 2.2033,
+     "rate_last": 10.8,
+     "rate_two_year": 11.35,
+     "own_mean_15y": 9.147
+    },
+    "55": {
+     "x": 2.3867,
+     "rate_last": 8.2,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 6.213
+    },
+    "56": {
+     "x": -1.8733,
+     "rate_last": 4.6,
+     "rate_two_year": 5.3,
+     "own_mean_15y": 7.173
+    }
+   }
+  },
+  "2007": {
+   "information_date": "2008-06-01",
+   "report": 2007,
+   "report_public_from": "2008-06-01",
+   "last_year": 2007,
+   "states": {
+    "01": {
+     "x": 2.7233,
+     "rate_last": 15.3,
+     "rate_two_year": 14.35,
+     "own_mean_15y": 11.627
+    },
+    "02": {
+     "x": 1.52,
+     "rate_last": 7.7,
+     "rate_two_year": 8.1,
+     "own_mean_15y": 6.58
+    },
+    "04": {
+     "x": -0.4967,
+     "rate_last": 9.6,
+     "rate_two_year": 9.45,
+     "own_mean_15y": 9.947
+    },
+    "05": {
+     "x": 1.8567,
+     "rate_last": 11.8,
+     "rate_two_year": 12.65,
+     "own_mean_15y": 10.793
+    },
+    "06": {
+     "x": -0.1633,
+     "rate_last": 6.1,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 6.113
+    },
+    "08": {
+     "x": 2.2733,
+     "rate_last": 10.1,
+     "rate_two_year": 10.3,
+     "own_mean_15y": 8.027
+    },
+    "09": {
+     "x": -1.0833,
+     "rate_last": 8.0,
+     "rate_two_year": 7.95,
+     "own_mean_15y": 9.033
+    },
+    "10": {
+     "x": 3.3067,
+     "rate_last": 15.0,
+     "rate_two_year": 13.6,
+     "own_mean_15y": 10.293
+    },
+    "11": {
+     "x": -2.2467,
+     "rate_last": 9.6,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 10.947
+    },
+    "12": {
+     "x": 2.0733,
+     "rate_last": 13.7,
+     "rate_two_year": 12.2,
+     "own_mean_15y": 10.127
+    },
+    "13": {
+     "x": 1.0033,
+     "rate_last": 13.1,
+     "rate_two_year": 13.05,
+     "own_mean_15y": 12.047
+    },
+    "15": {
+     "x": -0.9267,
+     "rate_last": 6.3,
+     "rate_two_year": 5.9,
+     "own_mean_15y": 6.827
+    },
+    "16": {
+     "x": 1.2767,
+     "rate_last": 8.1,
+     "rate_two_year": 7.75,
+     "own_mean_15y": 6.473
+    },
+    "17": {
+     "x": 2.0267,
+     "rate_last": 10.4,
+     "rate_two_year": 11.5,
+     "own_mean_15y": 9.473
+    },
+    "18": {
+     "x": 3.5633,
+     "rate_last": 13.3,
+     "rate_two_year": 13.65,
+     "own_mean_15y": 10.087
+    },
+    "19": {
+     "x": 4.2933,
+     "rate_last": 10.9,
+     "rate_two_year": 12.2,
+     "own_mean_15y": 7.907
+    },
+    "20": {
+     "x": 1.4,
+     "rate_last": 11.1,
+     "rate_two_year": 11.2,
+     "own_mean_15y": 9.8
+    },
+    "21": {
+     "x": 0.9933,
+     "rate_last": 10.4,
+     "rate_two_year": 10.1,
+     "own_mean_15y": 9.107
+    },
+    "22": {
+     "x": -0.6367,
+     "rate_last": 8.8,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 8.987
+    },
+    "23": {
+     "x": -0.4867,
+     "rate_last": 6.4,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 7.087
+    },
+    "24": {
+     "x": 3.06,
+     "rate_last": 11.4,
+     "rate_two_year": 10.8,
+     "own_mean_15y": 7.74
+    },
+    "25": {
+     "x": 0.3833,
+     "rate_last": 5.7,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 5.567
+    },
+    "26": {
+     "x": 6.49,
+     "rate_last": 17.0,
+     "rate_two_year": 17.55,
+     "own_mean_15y": 11.06
+    },
+    "27": {
+     "x": 1.6033,
+     "rate_last": 7.6,
+     "rate_two_year": 8.25,
+     "own_mean_15y": 6.647
+    },
+    "28": {
+     "x": -0.7967,
+     "rate_last": 9.4,
+     "rate_two_year": 11.15,
+     "own_mean_15y": 11.947
+    },
+    "29": {
+     "x": 0.5467,
+     "rate_last": 11.7,
+     "rate_two_year": 11.5,
+     "own_mean_15y": 10.953
+    },
+    "30": {
+     "x": 0.5967,
+     "rate_last": 6.0,
+     "rate_two_year": 6.95,
+     "own_mean_15y": 6.353
+    },
+    "31": {
+     "x": 1.9267,
+     "rate_last": 10.2,
+     "rate_two_year": 10.2,
+     "own_mean_15y": 8.273
+    },
+    "32": {
+     "x": -0.0367,
+     "rate_last": 9.8,
+     "rate_two_year": 9.45,
+     "own_mean_15y": 9.487
+    },
+    "33": {
+     "x": 0.69,
+     "rate_last": 5.7,
+     "rate_two_year": 5.85,
+     "own_mean_15y": 5.16
+    },
+    "34": {
+     "x": 1.07,
+     "rate_last": 6.8,
+     "rate_two_year": 7.05,
+     "own_mean_15y": 5.98
+    },
+    "35": {
+     "x": -0.2267,
+     "rate_last": 9.3,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 8.927
+    },
+    "36": {
+     "x": 0.03,
+     "rate_last": 6.1,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 5.92
+    },
+    "37": {
+     "x": 1.1633,
+     "rate_last": 12.4,
+     "rate_two_year": 12.05,
+     "own_mean_15y": 10.887
+    },
+    "38": {
+     "x": -0.5433,
+     "rate_last": 7.6,
+     "rate_two_year": 8.25,
+     "own_mean_15y": 8.793
+    },
+    "39": {
+     "x": 2.18,
+     "rate_last": 11.9,
+     "rate_two_year": 12.1,
+     "own_mean_15y": 9.92
+    },
+    "40": {
+     "x": -1.6,
+     "rate_last": 9.8,
+     "rate_two_year": 10.5,
+     "own_mean_15y": 12.1
+    },
+    "41": {
+     "x": -0.3333,
+     "rate_last": 5.9,
+     "rate_two_year": 6.7,
+     "own_mean_15y": 7.033
+    },
+    "42": {
+     "x": 1.1333,
+     "rate_last": 10.0,
+     "rate_two_year": 10.3,
+     "own_mean_15y": 9.167
+    },
+    "44": {
+     "x": 2.0667,
+     "rate_last": 9.5,
+     "rate_two_year": 8.5,
+     "own_mean_15y": 6.433
+    },
+    "45": {
+     "x": -3.0733,
+     "rate_last": 10.6,
+     "rate_two_year": 10.6,
+     "own_mean_15y": 13.673
+    },
+    "46": {
+     "x": -0.2533,
+     "rate_last": 8.9,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 8.853
+    },
+    "47": {
+     "x": 1.9767,
+     "rate_last": 9.2,
+     "rate_two_year": 9.85,
+     "own_mean_15y": 7.873
+    },
+    "48": {
+     "x": 2.8567,
+     "rate_last": 13.8,
+     "rate_two_year": 13.65,
+     "own_mean_15y": 10.793
+    },
+    "49": {
+     "x": -4.0133,
+     "rate_last": 5.5,
+     "rate_two_year": 5.6,
+     "own_mean_15y": 9.613
+    },
+    "50": {
+     "x": -0.6367,
+     "rate_last": 4.9,
+     "rate_two_year": 4.25,
+     "own_mean_15y": 4.887
+    },
+    "51": {
+     "x": 0.66,
+     "rate_last": 9.7,
+     "rate_two_year": 9.0,
+     "own_mean_15y": 8.34
+    },
+    "53": {
+     "x": -0.9867,
+     "rate_last": 4.5,
+     "rate_two_year": 5.4,
+     "own_mean_15y": 6.387
+    },
+    "54": {
+     "x": 0.7733,
+     "rate_last": 9.6,
+     "rate_two_year": 10.2,
+     "own_mean_15y": 9.427
+    },
+    "55": {
+     "x": 1.6367,
+     "rate_last": 7.9,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 6.413
+    },
+    "56": {
+     "x": -2.0867,
+     "rate_last": 5.4,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 7.087
+    }
+   }
+  },
+  "2008": {
+   "information_date": "2009-06-01",
+   "report": 2008,
+   "report_public_from": "2009-06-01",
+   "last_year": 2008,
+   "states": {
+    "01": {
+     "x": 3.1067,
+     "rate_last": 15.3,
+     "rate_two_year": 15.3,
+     "own_mean_15y": 12.193
+    },
+    "02": {
+     "x": 1.3667,
+     "rate_last": 8.7,
+     "rate_two_year": 8.2,
+     "own_mean_15y": 6.833
+    },
+    "04": {
+     "x": 1.4567,
+     "rate_last": 14.1,
+     "rate_two_year": 11.85,
+     "own_mean_15y": 10.393
+    },
+    "05": {
+     "x": 1.3933,
+     "rate_last": 13.4,
+     "rate_two_year": 12.6,
+     "own_mean_15y": 11.207
+    },
+    "06": {
+     "x": 0.2567,
+     "rate_last": 6.4,
+     "rate_two_year": 6.25,
+     "own_mean_15y": 5.993
+    },
+    "08": {
+     "x": 0.9467,
+     "rate_last": 8.3,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 8.253
+    },
+    "09": {
+     "x": -0.5667,
+     "rate_last": 8.6,
+     "rate_two_year": 8.3,
+     "own_mean_15y": 8.867
+    },
+    "10": {
+     "x": 3.5733,
+     "rate_last": 13.4,
+     "rate_two_year": 14.2,
+     "own_mean_15y": 10.627
+    },
+    "11": {
+     "x": -1.9067,
+     "rate_last": 8.6,
+     "rate_two_year": 9.1,
+     "own_mean_15y": 11.007
+    },
+    "12": {
+     "x": 4.6,
+     "rate_last": 16.9,
+     "rate_two_year": 15.3,
+     "own_mean_15y": 10.7
+    },
+    "13": {
+     "x": 1.2733,
+     "rate_last": 14.5,
+     "rate_two_year": 13.8,
+     "own_mean_15y": 12.527
+    },
+    "15": {
+     "x": -0.1033,
+     "rate_last": 7.2,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 6.853
+    },
+    "16": {
+     "x": 2.2867,
+     "rate_last": 10.3,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 6.913
+    },
+    "17": {
+     "x": 0.48,
+     "rate_last": 10.0,
+     "rate_two_year": 10.2,
+     "own_mean_15y": 9.72
+    },
+    "18": {
+     "x": 3.4567,
+     "rate_last": 14.8,
+     "rate_two_year": 14.05,
+     "own_mean_15y": 10.593
+    },
+    "19": {
+     "x": 1.6867,
+     "rate_last": 8.9,
+     "rate_two_year": 9.9,
+     "own_mean_15y": 8.213
+    },
+    "20": {
+     "x": 0.6267,
+     "rate_last": 10.3,
+     "rate_two_year": 10.7,
+     "own_mean_15y": 10.073
+    },
+    "21": {
+     "x": 0.95,
+     "rate_last": 9.9,
+     "rate_two_year": 10.15,
+     "own_mean_15y": 9.2
+    },
+    "22": {
+     "x": 0.3567,
+     "rate_last": 10.3,
+     "rate_two_year": 9.55,
+     "own_mean_15y": 9.193
+    },
+    "23": {
+     "x": 0.1,
+     "rate_last": 7.6,
+     "rate_two_year": 7.0,
+     "own_mean_15y": 6.9
+    },
+    "24": {
+     "x": 3.4367,
+     "rate_last": 11.3,
+     "rate_two_year": 11.35,
+     "own_mean_15y": 7.913
+    },
+    "25": {
+     "x": 0.62,
+     "rate_last": 6.5,
+     "rate_two_year": 6.1,
+     "own_mean_15y": 5.48
+    },
+    "26": {
+     "x": 4.2933,
+     "rate_last": 14.6,
+     "rate_two_year": 15.8,
+     "own_mean_15y": 11.507
+    },
+    "27": {
+     "x": 0.4267,
+     "rate_last": 6.8,
+     "rate_two_year": 7.2,
+     "own_mean_15y": 6.773
+    },
+    "28": {
+     "x": -1.7733,
+     "rate_last": 11.4,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 12.173
+    },
+    "29": {
+     "x": 0.42,
+     "rate_last": 11.3,
+     "rate_two_year": 11.5,
+     "own_mean_15y": 11.08
+    },
+    "30": {
+     "x": -0.7,
+     "rate_last": 5.6,
+     "rate_two_year": 5.8,
+     "own_mean_15y": 6.5
+    },
+    "31": {
+     "x": 1.12,
+     "rate_last": 9.0,
+     "rate_two_year": 9.6,
+     "own_mean_15y": 8.48
+    },
+    "32": {
+     "x": 2.0867,
+     "rate_last": 14.0,
+     "rate_two_year": 11.9,
+     "own_mean_15y": 9.813
+    },
+    "33": {
+     "x": 1.3867,
+     "rate_last": 7.5,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 5.213
+    },
+    "34": {
+     "x": 0.74,
+     "rate_last": 6.4,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 5.86
+    },
+    "35": {
+     "x": -0.75,
+     "rate_last": 7.6,
+     "rate_two_year": 8.45,
+     "own_mean_15y": 9.2
+    },
+    "36": {
+     "x": -0.0333,
+     "rate_last": 5.7,
+     "rate_two_year": 5.9,
+     "own_mean_15y": 5.933
+    },
+    "37": {
+     "x": 1.2333,
+     "rate_last": 12.8,
+     "rate_two_year": 12.6,
+     "own_mean_15y": 11.367
+    },
+    "38": {
+     "x": -1.12,
+     "rate_last": 8.2,
+     "rate_two_year": 7.9,
+     "own_mean_15y": 9.02
+    },
+    "39": {
+     "x": 1.0533,
+     "rate_last": 10.5,
+     "rate_two_year": 11.2,
+     "own_mean_15y": 10.147
+    },
+    "40": {
+     "x": -2.5333,
+     "rate_last": 9.0,
+     "rate_two_year": 9.4,
+     "own_mean_15y": 11.933
+    },
+    "41": {
+     "x": -1.37,
+     "rate_last": 5.4,
+     "rate_two_year": 5.65,
+     "own_mean_15y": 7.02
+    },
+    "42": {
+     "x": 0.45,
+     "rate_last": 9.5,
+     "rate_two_year": 9.75,
+     "own_mean_15y": 9.3
+    },
+    "44": {
+     "x": 2.66,
+     "rate_last": 8.7,
+     "rate_two_year": 9.1,
+     "own_mean_15y": 6.44
+    },
+    "45": {
+     "x": -1.86,
+     "rate_last": 13.4,
+     "rate_two_year": 12.0,
+     "own_mean_15y": 13.86
+    },
+    "46": {
+     "x": -0.4333,
+     "rate_last": 8.5,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 9.133
+    },
+    "47": {
+     "x": 2.2767,
+     "rate_last": 12.1,
+     "rate_two_year": 10.65,
+     "own_mean_15y": 8.373
+    },
+    "48": {
+     "x": 2.03,
+     "rate_last": 12.3,
+     "rate_two_year": 13.05,
+     "own_mean_15y": 11.02
+    },
+    "49": {
+     "x": -2.61,
+     "rate_last": 7.4,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 9.06
+    },
+    "50": {
+     "x": -0.5733,
+     "rate_last": 3.5,
+     "rate_two_year": 4.2,
+     "own_mean_15y": 4.773
+    },
+    "51": {
+     "x": 1.3567,
+     "rate_last": 10.0,
+     "rate_two_year": 9.85,
+     "own_mean_15y": 8.493
+    },
+    "53": {
+     "x": -1.5067,
+     "rate_last": 5.3,
+     "rate_two_year": 4.9,
+     "own_mean_15y": 6.407
+    },
+    "54": {
+     "x": 0.7133,
+     "rate_last": 11.4,
+     "rate_two_year": 10.5,
+     "own_mean_15y": 9.787
+    },
+    "55": {
+     "x": 1.6167,
+     "rate_last": 8.8,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 6.733
+    },
+    "56": {
+     "x": -1.9833,
+     "rate_last": 4.7,
+     "rate_two_year": 5.05,
+     "own_mean_15y": 7.033
+    }
+   }
+  },
+  "2009": {
+   "information_date": "2010-06-01",
+   "report": 2009,
+   "report_public_from": "2010-06-01",
+   "last_year": 2009,
+   "states": {
+    "01": {
+     "x": 2.1767,
+     "rate_last": 14.4,
+     "rate_two_year": 14.85,
+     "own_mean_15y": 12.673
+    },
+    "02": {
+     "x": 1.24,
+     "rate_last": 7.9,
+     "rate_two_year": 8.3,
+     "own_mean_15y": 7.06
+    },
+    "04": {
+     "x": 4.9133,
+     "rate_last": 17.7,
+     "rate_two_year": 15.9,
+     "own_mean_15y": 10.987
+    },
+    "05": {
+     "x": 1.58,
+     "rate_last": 13.0,
+     "rate_two_year": 13.2,
+     "own_mean_15y": 11.62
+    },
+    "06": {
+     "x": 1.0267,
+     "rate_last": 7.6,
+     "rate_two_year": 7.0,
+     "own_mean_15y": 5.973
+    },
+    "08": {
+     "x": 0.9733,
+     "rate_last": 10.9,
+     "rate_two_year": 9.6,
+     "own_mean_15y": 8.627
+    },
+    "09": {
+     "x": -0.21,
+     "rate_last": 8.3,
+     "rate_two_year": 8.45,
+     "own_mean_15y": 8.66
+    },
+    "10": {
+     "x": 2.0,
+     "rate_last": 12.4,
+     "rate_two_year": 12.9,
+     "own_mean_15y": 10.9
+    },
+    "11": {
+     "x": -1.73,
+     "rate_last": 9.9,
+     "rate_two_year": 9.25,
+     "own_mean_15y": 10.98
+    },
+    "12": {
+     "x": 5.9967,
+     "rate_last": 17.8,
+     "rate_two_year": 17.35,
+     "own_mean_15y": 11.353
+    },
+    "13": {
+     "x": 1.5267,
+     "rate_last": 14.3,
+     "rate_two_year": 14.4,
+     "own_mean_15y": 12.873
+    },
+    "15": {
+     "x": 1.2267,
+     "rate_last": 9.2,
+     "rate_two_year": 8.2,
+     "own_mean_15y": 6.973
+    },
+    "16": {
+     "x": 3.2433,
+     "rate_last": 11.0,
+     "rate_two_year": 10.65,
+     "own_mean_15y": 7.407
+    },
+    "17": {
+     "x": 0.4133,
+     "rate_last": 10.8,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 9.987
+    },
+    "18": {
+     "x": 2.2967,
+     "rate_last": 11.9,
+     "rate_two_year": 13.35,
+     "own_mean_15y": 11.053
+    },
+    "19": {
+     "x": 0.2467,
+     "rate_last": 8.5,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 8.453
+    },
+    "20": {
+     "x": 0.2267,
+     "rate_last": 10.5,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 10.173
+    },
+    "21": {
+     "x": 1.5,
+     "rate_last": 12.1,
+     "rate_two_year": 11.0,
+     "own_mean_15y": 9.5
+    },
+    "22": {
+     "x": 1.5233,
+     "rate_last": 11.4,
+     "rate_two_year": 10.85,
+     "own_mean_15y": 9.327
+    },
+    "23": {
+     "x": 0.97,
+     "rate_last": 7.7,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 6.68
+    },
+    "24": {
+     "x": 3.0867,
+     "rate_last": 11.1,
+     "rate_two_year": 11.2,
+     "own_mean_15y": 8.113
+    },
+    "25": {
+     "x": 0.8433,
+     "rate_last": 6.0,
+     "rate_two_year": 6.25,
+     "own_mean_15y": 5.407
+    },
+    "26": {
+     "x": 2.15,
+     "rate_last": 13.3,
+     "rate_two_year": 13.95,
+     "own_mean_15y": 11.8
+    },
+    "27": {
+     "x": 0.6133,
+     "rate_last": 8.4,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 6.987
+    },
+    "28": {
+     "x": 0.9867,
+     "rate_last": 16.0,
+     "rate_two_year": 13.7,
+     "own_mean_15y": 12.713
+    },
+    "29": {
+     "x": 0.0533,
+     "rate_last": 11.1,
+     "rate_two_year": 11.2,
+     "own_mean_15y": 11.147
+    },
+    "30": {
+     "x": -0.6067,
+     "rate_last": 6.6,
+     "rate_two_year": 6.1,
+     "own_mean_15y": 6.707
+    },
+    "31": {
+     "x": 0.2433,
+     "rate_last": 8.9,
+     "rate_two_year": 8.95,
+     "own_mean_15y": 8.707
+    },
+    "32": {
+     "x": 3.7467,
+     "rate_last": 14.2,
+     "rate_two_year": 14.1,
+     "own_mean_15y": 10.353
+    },
+    "33": {
+     "x": 2.2567,
+     "rate_last": 7.4,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 5.193
+    },
+    "34": {
+     "x": 2.0167,
+     "rate_last": 9.7,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 6.033
+    },
+    "35": {
+     "x": -0.9433,
+     "rate_last": 9.5,
+     "rate_two_year": 8.55,
+     "own_mean_15y": 9.493
+    },
+    "36": {
+     "x": -0.22,
+     "rate_last": 5.7,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 5.92
+    },
+    "37": {
+     "x": 0.9867,
+     "rate_last": 12.8,
+     "rate_two_year": 12.8,
+     "own_mean_15y": 11.813
+    },
+    "38": {
+     "x": -1.5467,
+     "rate_last": 7.0,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 9.147
+    },
+    "39": {
+     "x": 0.1933,
+     "rate_last": 10.7,
+     "rate_two_year": 10.6,
+     "own_mean_15y": 10.407
+    },
+    "40": {
+     "x": -2.16,
+     "rate_last": 10.8,
+     "rate_two_year": 9.9,
+     "own_mean_15y": 12.06
+    },
+    "41": {
+     "x": -1.3733,
+     "rate_last": 6.2,
+     "rate_two_year": 5.8,
+     "own_mean_15y": 7.173
+    },
+    "42": {
+     "x": -0.1167,
+     "rate_last": 9.0,
+     "rate_two_year": 9.25,
+     "own_mean_15y": 9.367
+    },
+    "44": {
+     "x": 2.0833,
+     "rate_last": 8.4,
+     "rate_two_year": 8.55,
+     "own_mean_15y": 6.467
+    },
+    "45": {
+     "x": 0.68,
+     "rate_last": 16.2,
+     "rate_two_year": 14.8,
+     "own_mean_15y": 14.12
+    },
+    "46": {
+     "x": -0.9333,
+     "rate_last": 8.3,
+     "rate_two_year": 8.4,
+     "own_mean_15y": 9.333
+    },
+    "47": {
+     "x": 3.53,
+     "rate_last": 12.8,
+     "rate_two_year": 12.45,
+     "own_mean_15y": 8.92
+    },
+    "48": {
+     "x": 1.29,
+     "rate_last": 13.0,
+     "rate_two_year": 12.65,
+     "own_mean_15y": 11.36
+    },
+    "49": {
+     "x": -1.29,
+     "rate_last": 8.3,
+     "rate_two_year": 7.85,
+     "own_mean_15y": 9.14
+    },
+    "50": {
+     "x": 0.0033,
+     "rate_last": 5.4,
+     "rate_two_year": 4.45,
+     "own_mean_15y": 4.447
+    },
+    "51": {
+     "x": 1.5633,
+     "rate_last": 10.3,
+     "rate_two_year": 10.15,
+     "own_mean_15y": 8.587
+    },
+    "53": {
+     "x": -0.1567,
+     "rate_last": 7.4,
+     "rate_two_year": 6.35,
+     "own_mean_15y": 6.507
+    },
+    "54": {
+     "x": 0.5967,
+     "rate_last": 9.5,
+     "rate_two_year": 10.45,
+     "own_mean_15y": 9.853
+    },
+    "55": {
+     "x": 1.9167,
+     "rate_last": 9.1,
+     "rate_two_year": 8.95,
+     "own_mean_15y": 7.033
+    },
+    "56": {
+     "x": -1.5067,
+     "rate_last": 6.3,
+     "rate_two_year": 5.5,
+     "own_mean_15y": 7.007
+    }
+   }
+  },
+  "2010": {
+   "information_date": "2011-06-01",
+   "report": 2010,
+   "report_public_from": "2011-06-01",
+   "last_year": 2010,
+   "states": {
+    "01": {
+     "x": 0.3367,
+     "rate_last": 12.1,
+     "rate_two_year": 13.25,
+     "own_mean_15y": 12.913
+    },
+    "02": {
+     "x": -0.2833,
+     "rate_last": 5.6,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 7.033
+    },
+    "04": {
+     "x": 4.8,
+     "rate_last": 14.9,
+     "rate_two_year": 16.3,
+     "own_mean_15y": 11.5
+    },
+    "05": {
+     "x": 0.3133,
+     "rate_last": 11.4,
+     "rate_two_year": 12.2,
+     "own_mean_15y": 11.887
+    },
+    "06": {
+     "x": 1.6433,
+     "rate_last": 7.5,
+     "rate_two_year": 7.55,
+     "own_mean_15y": 5.907
+    },
+    "08": {
+     "x": 0.5333,
+     "rate_last": 7.9,
+     "rate_two_year": 9.4,
+     "own_mean_15y": 8.867
+    },
+    "09": {
+     "x": 1.14,
+     "rate_last": 10.7,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 8.36
+    },
+    "10": {
+     "x": 0.2967,
+     "rate_last": 9.9,
+     "rate_two_year": 11.15,
+     "own_mean_15y": 10.853
+    },
+    "11": {
+     "x": -1.27,
+     "rate_last": 9.0,
+     "rate_two_year": 9.45,
+     "own_mean_15y": 10.72
+    },
+    "12": {
+     "x": 4.61,
+     "rate_last": 15.1,
+     "rate_two_year": 16.45,
+     "own_mean_15y": 11.84
+    },
+    "13": {
+     "x": 0.36,
+     "rate_last": 12.3,
+     "rate_two_year": 13.3,
+     "own_mean_15y": 12.94
+    },
+    "15": {
+     "x": 1.5567,
+     "rate_last": 8.1,
+     "rate_two_year": 8.65,
+     "own_mean_15y": 7.093
+    },
+    "16": {
+     "x": 2.2067,
+     "rate_last": 8.8,
+     "rate_two_year": 9.9,
+     "own_mean_15y": 7.693
+    },
+    "17": {
+     "x": 0.6733,
+     "rate_last": 11.0,
+     "rate_two_year": 10.9,
+     "own_mean_15y": 10.227
+    },
+    "18": {
+     "x": 0.3567,
+     "rate_last": 11.8,
+     "rate_two_year": 11.85,
+     "own_mean_15y": 11.493
+    },
+    "19": {
+     "x": -0.34,
+     "rate_last": 8.1,
+     "rate_two_year": 8.3,
+     "own_mean_15y": 8.64
+    },
+    "20": {
+     "x": 0.3867,
+     "rate_last": 11.3,
+     "rate_two_year": 10.9,
+     "own_mean_15y": 10.513
+    },
+    "21": {
+     "x": 1.3967,
+     "rate_last": 10.4,
+     "rate_two_year": 11.25,
+     "own_mean_15y": 9.853
+    },
+    "22": {
+     "x": 2.43,
+     "rate_last": 12.5,
+     "rate_two_year": 11.95,
+     "own_mean_15y": 9.52
+    },
+    "23": {
+     "x": 0.43,
+     "rate_last": 6.2,
+     "rate_two_year": 6.95,
+     "own_mean_15y": 6.52
+    },
+    "24": {
+     "x": 2.3667,
+     "rate_last": 10.5,
+     "rate_two_year": 10.8,
+     "own_mean_15y": 8.433
+    },
+    "25": {
+     "x": 0.8667,
+     "rate_last": 6.6,
+     "rate_two_year": 6.3,
+     "own_mean_15y": 5.433
+    },
+    "26": {
+     "x": 1.1133,
+     "rate_last": 13.1,
+     "rate_two_year": 13.2,
+     "own_mean_15y": 12.087
+    },
+    "27": {
+     "x": 1.2567,
+     "rate_last": 8.3,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 7.093
+    },
+    "28": {
+     "x": 2.9267,
+     "rate_last": 15.6,
+     "rate_two_year": 15.8,
+     "own_mean_15y": 12.873
+    },
+    "29": {
+     "x": 0.0967,
+     "rate_last": 11.6,
+     "rate_two_year": 11.35,
+     "own_mean_15y": 11.253
+    },
+    "30": {
+     "x": -0.6967,
+     "rate_last": 5.7,
+     "rate_two_year": 6.15,
+     "own_mean_15y": 6.847
+    },
+    "31": {
+     "x": -0.77,
+     "rate_last": 7.2,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 8.82
+    },
+    "32": {
+     "x": 3.0067,
+     "rate_last": 13.4,
+     "rate_two_year": 13.8,
+     "own_mean_15y": 10.793
+    },
+    "33": {
+     "x": 1.9867,
+     "rate_last": 7.2,
+     "rate_two_year": 7.3,
+     "own_mean_15y": 5.313
+    },
+    "34": {
+     "x": 3.2,
+     "rate_last": 9.1,
+     "rate_two_year": 9.4,
+     "own_mean_15y": 6.2
+    },
+    "35": {
+     "x": -1.6933,
+     "rate_last": 6.3,
+     "rate_two_year": 7.9,
+     "own_mean_15y": 9.593
+    },
+    "36": {
+     "x": 0.2967,
+     "rate_last": 6.8,
+     "rate_two_year": 6.25,
+     "own_mean_15y": 5.953
+    },
+    "37": {
+     "x": 0.3333,
+     "rate_last": 12.0,
+     "rate_two_year": 12.4,
+     "own_mean_15y": 12.067
+    },
+    "38": {
+     "x": -1.9933,
+     "rate_last": 7.4,
+     "rate_two_year": 7.2,
+     "own_mean_15y": 9.193
+    },
+    "39": {
+     "x": 0.42,
+     "rate_last": 11.5,
+     "rate_two_year": 11.1,
+     "own_mean_15y": 10.68
+    },
+    "40": {
+     "x": -1.25,
+     "rate_last": 10.9,
+     "rate_two_year": 10.85,
+     "own_mean_15y": 12.1
+    },
+    "41": {
+     "x": -1.4233,
+     "rate_last": 5.5,
+     "rate_two_year": 5.85,
+     "own_mean_15y": 7.273
+    },
+    "42": {
+     "x": -0.52,
+     "rate_last": 8.8,
+     "rate_two_year": 8.9,
+     "own_mean_15y": 9.42
+    },
+    "44": {
+     "x": 1.2833,
+     "rate_last": 7.1,
+     "rate_two_year": 7.75,
+     "own_mean_15y": 6.467
+    },
+    "45": {
+     "x": 0.6233,
+     "rate_last": 13.9,
+     "rate_two_year": 15.05,
+     "own_mean_15y": 14.427
+    },
+    "46": {
+     "x": -0.6733,
+     "rate_last": 9.5,
+     "rate_two_year": 8.9,
+     "own_mean_15y": 9.573
+    },
+    "47": {
+     "x": 3.2567,
+     "rate_last": 12.5,
+     "rate_two_year": 12.65,
+     "own_mean_15y": 9.393
+    },
+    "48": {
+     "x": 1.45,
+     "rate_last": 13.3,
+     "rate_two_year": 13.15,
+     "own_mean_15y": 11.7
+    },
+    "49": {
+     "x": -1.05,
+     "rate_last": 7.2,
+     "rate_two_year": 7.75,
+     "own_mean_15y": 8.8
+    },
+    "50": {
+     "x": 1.25,
+     "rate_last": 6.1,
+     "rate_two_year": 5.75,
+     "own_mean_15y": 4.5
+    },
+    "51": {
+     "x": 1.62,
+     "rate_last": 10.5,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 8.78
+    },
+    "53": {
+     "x": 0.6267,
+     "rate_last": 7.0,
+     "rate_two_year": 7.2,
+     "own_mean_15y": 6.573
+    },
+    "54": {
+     "x": -1.0433,
+     "rate_last": 8.2,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 9.893
+    },
+    "55": {
+     "x": 1.6233,
+     "rate_last": 8.6,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 7.227
+    },
+    "56": {
+     "x": 0.0733,
+     "rate_last": 8.3,
+     "rate_two_year": 7.3,
+     "own_mean_15y": 7.227
+    }
+   }
+  },
+  "2011": {
+   "information_date": "2012-06-01",
+   "report": 2011,
+   "report_public_from": "2012-06-01",
+   "last_year": 2011,
+   "states": {
+    "01": {
+     "x": -0.13,
+     "rate_last": 14.2,
+     "rate_two_year": 13.15,
+     "own_mean_15y": 13.28
+    },
+    "02": {
+     "x": -1.3267,
+     "rate_last": 5.8,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 7.027
+    },
+    "04": {
+     "x": 2.0033,
+     "rate_last": 12.4,
+     "rate_two_year": 13.65,
+     "own_mean_15y": 11.647
+    },
+    "05": {
+     "x": -0.2467,
+     "rate_last": 12.6,
+     "rate_two_year": 12.0,
+     "own_mean_15y": 12.247
+    },
+    "06": {
+     "x": 0.9667,
+     "rate_last": 6.1,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 5.833
+    },
+    "08": {
+     "x": -1.3033,
+     "rate_last": 7.4,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 8.953
+    },
+    "09": {
+     "x": 1.82,
+     "rate_last": 9.5,
+     "rate_two_year": 10.1,
+     "own_mean_15y": 8.28
+    },
+    "10": {
+     "x": -0.5367,
+     "rate_last": 11.2,
+     "rate_two_year": 10.55,
+     "own_mean_15y": 11.087
+    },
+    "11": {
+     "x": -1.6867,
+     "rate_last": 8.4,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 10.387
+    },
+    "12": {
+     "x": 2.7667,
+     "rate_last": 14.9,
+     "rate_two_year": 15.0,
+     "own_mean_15y": 12.233
+    },
+    "13": {
+     "x": -1.6833,
+     "rate_last": 10.0,
+     "rate_two_year": 11.15,
+     "own_mean_15y": 12.833
+    },
+    "15": {
+     "x": 1.43,
+     "rate_last": 9.4,
+     "rate_two_year": 8.75,
+     "own_mean_15y": 7.32
+    },
+    "16": {
+     "x": 0.95,
+     "rate_last": 8.9,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 7.9
+    },
+    "17": {
+     "x": 0.22,
+     "rate_last": 10.2,
+     "rate_two_year": 10.6,
+     "own_mean_15y": 10.38
+    },
+    "18": {
+     "x": 0.5,
+     "rate_last": 13.0,
+     "rate_two_year": 12.4,
+     "own_mean_15y": 11.9
+    },
+    "19": {
+     "x": -1.1033,
+     "rate_last": 7.2,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 8.753
+    },
+    "20": {
+     "x": -0.4333,
+     "rate_last": 8.7,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 10.433
+    },
+    "21": {
+     "x": 0.2833,
+     "rate_last": 10.5,
+     "rate_two_year": 10.45,
+     "own_mean_15y": 10.167
+    },
+    "22": {
+     "x": 2.32,
+     "rate_last": 11.7,
+     "rate_two_year": 12.1,
+     "own_mean_15y": 9.78
+    },
+    "23": {
+     "x": -0.2967,
+     "rate_last": 6.1,
+     "rate_two_year": 6.15,
+     "own_mean_15y": 6.447
+    },
+    "24": {
+     "x": 1.64,
+     "rate_last": 10.1,
+     "rate_two_year": 10.3,
+     "own_mean_15y": 8.66
+    },
+    "25": {
+     "x": 0.7667,
+     "rate_last": 5.8,
+     "rate_two_year": 6.2,
+     "own_mean_15y": 5.433
+    },
+    "26": {
+     "x": 0.8633,
+     "rate_last": 13.2,
+     "rate_two_year": 13.15,
+     "own_mean_15y": 12.287
+    },
+    "27": {
+     "x": 0.5867,
+     "rate_last": 7.3,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 7.213
+    },
+    "28": {
+     "x": 2.09,
+     "rate_last": 14.5,
+     "rate_two_year": 15.05,
+     "own_mean_15y": 12.96
+    },
+    "29": {
+     "x": -0.2,
+     "rate_last": 10.8,
+     "rate_two_year": 11.2,
+     "own_mean_15y": 11.4
+    },
+    "30": {
+     "x": -1.5333,
+     "rate_last": 4.9,
+     "rate_two_year": 5.3,
+     "own_mean_15y": 6.833
+    },
+    "31": {
+     "x": -1.27,
+     "rate_last": 8.1,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 8.92
+    },
+    "32": {
+     "x": 1.1467,
+     "rate_last": 11.0,
+     "rate_two_year": 12.2,
+     "own_mean_15y": 11.053
+    },
+    "33": {
+     "x": 1.91,
+     "rate_last": 7.5,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 5.44
+    },
+    "34": {
+     "x": 2.6767,
+     "rate_last": 8.8,
+     "rate_two_year": 8.95,
+     "own_mean_15y": 6.273
+    },
+    "35": {
+     "x": -2.7633,
+     "rate_last": 7.4,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 9.613
+    },
+    "36": {
+     "x": 0.7233,
+     "rate_last": 6.5,
+     "rate_two_year": 6.65,
+     "own_mean_15y": 5.927
+    },
+    "37": {
+     "x": -0.6367,
+     "rate_last": 11.3,
+     "rate_two_year": 11.65,
+     "own_mean_15y": 12.287
+    },
+    "38": {
+     "x": -0.68,
+     "rate_last": 9.8,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 9.28
+    },
+    "39": {
+     "x": 0.16,
+     "rate_last": 10.5,
+     "rate_two_year": 11.0,
+     "own_mean_15y": 10.84
+    },
+    "40": {
+     "x": -1.54,
+     "rate_last": 10.1,
+     "rate_two_year": 10.5,
+     "own_mean_15y": 12.04
+    },
+    "41": {
+     "x": -2.3967,
+     "rate_last": 4.0,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 7.147
+    },
+    "42": {
+     "x": -0.7133,
+     "rate_last": 8.6,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 9.413
+    },
+    "44": {
+     "x": 0.9867,
+     "rate_last": 7.9,
+     "rate_two_year": 7.5,
+     "own_mean_15y": 6.513
+    },
+    "45": {
+     "x": -1.51,
+     "rate_last": 11.6,
+     "rate_two_year": 12.75,
+     "own_mean_15y": 14.26
+    },
+    "46": {
+     "x": -0.1767,
+     "rate_last": 9.2,
+     "rate_two_year": 9.35,
+     "own_mean_15y": 9.527
+    },
+    "47": {
+     "x": 2.4167,
+     "rate_last": 12.0,
+     "rate_two_year": 12.25,
+     "own_mean_15y": 9.833
+    },
+    "48": {
+     "x": 0.8133,
+     "rate_last": 12.3,
+     "rate_two_year": 12.8,
+     "own_mean_15y": 11.987
+    },
+    "49": {
+     "x": -1.5333,
+     "rate_last": 6.4,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 8.333
+    },
+    "50": {
+     "x": 0.65,
+     "rate_last": 4.2,
+     "rate_two_year": 5.15,
+     "own_mean_15y": 4.5
+    },
+    "51": {
+     "x": 1.2533,
+     "rate_last": 9.9,
+     "rate_two_year": 10.2,
+     "own_mean_15y": 8.947
+    },
+    "53": {
+     "x": -0.1,
+     "rate_last": 6.0,
+     "rate_two_year": 6.5,
+     "own_mean_15y": 6.6
+    },
+    "54": {
+     "x": -1.9833,
+     "rate_last": 7.9,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 10.033
+    },
+    "55": {
+     "x": 0.3,
+     "rate_last": 6.6,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 7.3
+    },
+    "56": {
+     "x": 0.1667,
+     "rate_last": 6.5,
+     "rate_two_year": 7.4,
+     "own_mean_15y": 7.233
+    }
+   }
+  },
+  "2012": {
+   "information_date": "2013-06-01",
+   "report": 2012,
+   "report_public_from": "2013-06-01",
+   "last_year": 2012,
+   "states": {
+    "01": {
+     "x": -0.8833,
+     "rate_last": 11.1,
+     "rate_two_year": 12.65,
+     "own_mean_15y": 13.533
+    },
+    "02": {
+     "x": -1.5967,
+     "rate_last": 4.7,
+     "rate_two_year": 5.25,
+     "own_mean_15y": 6.847
+    },
+    "04": {
+     "x": 0.1,
+     "rate_last": 11.4,
+     "rate_two_year": 11.9,
+     "own_mean_15y": 11.8
+    },
+    "05": {
+     "x": -0.8133,
+     "rate_last": 10.6,
+     "rate_two_year": 11.6,
+     "own_mean_15y": 12.413
+    },
+    "06": {
+     "x": -0.0967,
+     "rate_last": 5.2,
+     "rate_two_year": 5.65,
+     "own_mean_15y": 5.747
+    },
+    "08": {
+     "x": -2.4933,
+     "rate_last": 5.8,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 9.093
+    },
+    "09": {
+     "x": 0.19,
+     "rate_last": 7.4,
+     "rate_two_year": 8.45,
+     "own_mean_15y": 8.26
+    },
+    "10": {
+     "x": -0.89,
+     "rate_last": 9.3,
+     "rate_two_year": 10.25,
+     "own_mean_15y": 11.14
+    },
+    "11": {
+     "x": -1.9267,
+     "rate_last": 7.8,
+     "rate_two_year": 8.1,
+     "own_mean_15y": 10.027
+    },
+    "12": {
+     "x": 1.5267,
+     "rate_last": 13.1,
+     "rate_two_year": 14.0,
+     "own_mean_15y": 12.473
+    },
+    "13": {
+     "x": -2.7967,
+     "rate_last": 9.9,
+     "rate_two_year": 9.95,
+     "own_mean_15y": 12.747
+    },
+    "15": {
+     "x": 2.2733,
+     "rate_last": 10.2,
+     "rate_two_year": 9.8,
+     "own_mean_15y": 7.527
+    },
+    "16": {
+     "x": 0.08,
+     "rate_last": 7.1,
+     "rate_two_year": 8.0,
+     "own_mean_15y": 7.92
+    },
+    "17": {
+     "x": -0.5967,
+     "rate_last": 9.5,
+     "rate_two_year": 9.85,
+     "own_mean_15y": 10.447
+    },
+    "18": {
+     "x": 0.4967,
+     "rate_last": 12.5,
+     "rate_two_year": 12.75,
+     "own_mean_15y": 12.253
+    },
+    "19": {
+     "x": -1.9967,
+     "rate_last": 6.3,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 8.747
+    },
+    "20": {
+     "x": -1.99,
+     "rate_last": 8.0,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 10.34
+    },
+    "21": {
+     "x": -1.17,
+     "rate_last": 7.2,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 10.02
+    },
+    "22": {
+     "x": 2.09,
+     "rate_last": 12.6,
+     "rate_two_year": 12.15,
+     "own_mean_15y": 10.06
+    },
+    "23": {
+     "x": -0.6933,
+     "rate_last": 5.3,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 6.393
+    },
+    "24": {
+     "x": 0.9533,
+     "rate_last": 9.3,
+     "rate_two_year": 9.7,
+     "own_mean_15y": 8.747
+    },
+    "25": {
+     "x": 0.63,
+     "rate_last": 6.5,
+     "rate_two_year": 6.15,
+     "own_mean_15y": 5.52
+    },
+    "26": {
+     "x": 0.0633,
+     "rate_last": 11.9,
+     "rate_two_year": 12.55,
+     "own_mean_15y": 12.487
+    },
+    "27": {
+     "x": -0.6933,
+     "rate_last": 5.9,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 7.293
+    },
+    "28": {
+     "x": -0.1767,
+     "rate_last": 11.0,
+     "rate_two_year": 12.75,
+     "own_mean_15y": 12.927
+    },
+    "29": {
+     "x": -0.9,
+     "rate_last": 10.4,
+     "rate_two_year": 10.6,
+     "own_mean_15y": 11.5
+    },
+    "30": {
+     "x": -1.4933,
+     "rate_last": 5.9,
+     "rate_two_year": 5.4,
+     "own_mean_15y": 6.893
+    },
+    "31": {
+     "x": -1.2,
+     "rate_last": 7.5,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 9.0
+    },
+    "32": {
+     "x": 0.1033,
+     "rate_last": 11.9,
+     "rate_two_year": 11.45,
+     "own_mean_15y": 11.347
+    },
+    "33": {
+     "x": 1.8433,
+     "rate_last": 7.2,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 5.507
+    },
+    "34": {
+     "x": 3.3467,
+     "rate_last": 11.2,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 6.653
+    },
+    "35": {
+     "x": -2.2467,
+     "rate_last": 7.0,
+     "rate_two_year": 7.2,
+     "own_mean_15y": 9.447
+    },
+    "36": {
+     "x": 0.12,
+     "rate_last": 5.5,
+     "rate_two_year": 6.0,
+     "own_mean_15y": 5.88
+    },
+    "37": {
+     "x": -1.1367,
+     "rate_last": 11.2,
+     "rate_two_year": 11.25,
+     "own_mean_15y": 12.387
+    },
+    "38": {
+     "x": -0.8367,
+     "rate_last": 6.9,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 9.187
+    },
+    "39": {
+     "x": -0.9667,
+     "rate_last": 9.3,
+     "rate_two_year": 9.9,
+     "own_mean_15y": 10.867
+    },
+    "40": {
+     "x": -2.1133,
+     "rate_last": 9.5,
+     "rate_two_year": 9.8,
+     "own_mean_15y": 11.913
+    },
+    "41": {
+     "x": -2.6633,
+     "rate_last": 4.9,
+     "rate_two_year": 4.45,
+     "own_mean_15y": 7.113
+    },
+    "42": {
+     "x": -0.4967,
+     "rate_last": 9.1,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 9.347
+    },
+    "44": {
+     "x": 0.7833,
+     "rate_last": 6.8,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 6.567
+    },
+    "45": {
+     "x": -3.25,
+     "rate_last": 9.7,
+     "rate_two_year": 10.65,
+     "own_mean_15y": 13.9
+    },
+    "46": {
+     "x": -0.23,
+     "rate_last": 8.9,
+     "rate_two_year": 9.05,
+     "own_mean_15y": 9.28
+    },
+    "47": {
+     "x": 1.6733,
+     "rate_last": 11.6,
+     "rate_two_year": 11.8,
+     "own_mean_15y": 10.127
+    },
+    "48": {
+     "x": -0.77,
+     "rate_last": 10.4,
+     "rate_two_year": 11.35,
+     "own_mean_15y": 12.12
+    },
+    "49": {
+     "x": -0.8367,
+     "rate_last": 7.7,
+     "rate_two_year": 7.05,
+     "own_mean_15y": 7.887
+    },
+    "50": {
+     "x": -0.3333,
+     "rate_last": 4.2,
+     "rate_two_year": 4.2,
+     "own_mean_15y": 4.533
+    },
+    "51": {
+     "x": 0.54,
+     "rate_last": 9.5,
+     "rate_two_year": 9.7,
+     "own_mean_15y": 9.16
+    },
+    "53": {
+     "x": -0.75,
+     "rate_last": 5.9,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 6.7
+    },
+    "54": {
+     "x": -2.0733,
+     "rate_last": 8.1,
+     "rate_two_year": 8.0,
+     "own_mean_15y": 10.073
+    },
+    "55": {
+     "x": -0.9433,
+     "rate_last": 6.3,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 7.393
+    },
+    "56": {
+     "x": -1.0967,
+     "rate_last": 5.4,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 7.047
+    }
+   }
+  },
+  "2013": {
+   "information_date": "2014-06-01",
+   "report": 2013,
+   "report_public_from": "2014-06-01",
+   "last_year": 2013,
+   "states": {
+    "01": {
+     "x": -2.2233,
+     "rate_last": 11.8,
+     "rate_two_year": 11.45,
+     "own_mean_15y": 13.673
+    },
+    "02": {
+     "x": -1.8133,
+     "rate_last": 5.3,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 6.813
+    },
+    "04": {
+     "x": -0.8,
+     "rate_last": 10.8,
+     "rate_two_year": 11.1,
+     "own_mean_15y": 11.9
+    },
+    "05": {
+     "x": -0.52,
+     "rate_last": 13.2,
+     "rate_two_year": 11.9,
+     "own_mean_15y": 12.42
+    },
+    "06": {
+     "x": -0.5367,
+     "rate_last": 5.1,
+     "rate_two_year": 5.15,
+     "own_mean_15y": 5.687
+    },
+    "08": {
+     "x": -2.8933,
+     "rate_last": 6.8,
+     "rate_two_year": 6.3,
+     "own_mean_15y": 9.193
+    },
+    "09": {
+     "x": -0.61,
+     "rate_last": 7.7,
+     "rate_two_year": 7.55,
+     "own_mean_15y": 8.16
+    },
+    "10": {
+     "x": -2.0167,
+     "rate_last": 8.6,
+     "rate_two_year": 8.95,
+     "own_mean_15y": 10.967
+    },
+    "11": {
+     "x": -1.95,
+     "rate_last": 7.7,
+     "rate_two_year": 7.75,
+     "own_mean_15y": 9.7
+    },
+    "12": {
+     "x": -0.8733,
+     "rate_last": 10.3,
+     "rate_two_year": 11.7,
+     "own_mean_15y": 12.573
+    },
+    "13": {
+     "x": -2.4033,
+     "rate_last": 10.6,
+     "rate_two_year": 10.25,
+     "own_mean_15y": 12.653
+    },
+    "15": {
+     "x": 2.41,
+     "rate_last": 10.1,
+     "rate_two_year": 10.15,
+     "own_mean_15y": 7.74
+    },
+    "16": {
+     "x": -1.23,
+     "rate_last": 6.4,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 7.98
+    },
+    "17": {
+     "x": -1.0433,
+     "rate_last": 9.6,
+     "rate_two_year": 9.55,
+     "own_mean_15y": 10.593
+    },
+    "18": {
+     "x": 0.2133,
+     "rate_last": 13.1,
+     "rate_two_year": 12.8,
+     "own_mean_15y": 12.587
+    },
+    "19": {
+     "x": -2.4233,
+     "rate_last": 6.4,
+     "rate_two_year": 6.35,
+     "own_mean_15y": 8.773
+    },
+    "20": {
+     "x": -1.4467,
+     "rate_last": 10.0,
+     "rate_two_year": 9.0,
+     "own_mean_15y": 10.447
+    },
+    "21": {
+     "x": -2.0533,
+     "rate_last": 8.8,
+     "rate_two_year": 8.0,
+     "own_mean_15y": 10.053
+    },
+    "22": {
+     "x": 0.7,
+     "rate_last": 8.8,
+     "rate_two_year": 10.7,
+     "own_mean_15y": 10.0
+    },
+    "23": {
+     "x": -0.9467,
+     "rate_last": 5.5,
+     "rate_two_year": 5.4,
+     "own_mean_15y": 6.347
+    },
+    "24": {
+     "x": 0.01,
+     "rate_last": 8.6,
+     "rate_two_year": 8.95,
+     "own_mean_15y": 8.94
+    },
+    "25": {
+     "x": 1.2733,
+     "rate_last": 7.3,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 5.627
+    },
+    "26": {
+     "x": -1.7367,
+     "rate_last": 9.8,
+     "rate_two_year": 10.85,
+     "own_mean_15y": 12.587
+    },
+    "27": {
+     "x": -1.07,
+     "rate_last": 6.6,
+     "rate_two_year": 6.25,
+     "own_mean_15y": 7.32
+    },
+    "28": {
+     "x": -0.8733,
+     "rate_last": 13.6,
+     "rate_two_year": 12.3,
+     "own_mean_15y": 13.173
+    },
+    "29": {
+     "x": -0.92,
+     "rate_last": 11.0,
+     "rate_two_year": 10.7,
+     "own_mean_15y": 11.62
+    },
+    "30": {
+     "x": -1.3033,
+     "rate_last": 5.2,
+     "rate_two_year": 5.55,
+     "own_mean_15y": 6.853
+    },
+    "31": {
+     "x": -1.9467,
+     "rate_last": 6.5,
+     "rate_two_year": 7.0,
+     "own_mean_15y": 8.947
+    },
+    "32": {
+     "x": 0.9,
+     "rate_last": 13.1,
+     "rate_two_year": 12.5,
+     "own_mean_15y": 11.6
+    },
+    "33": {
+     "x": 1.1267,
+     "rate_last": 6.4,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 5.673
+    },
+    "34": {
+     "x": 2.6267,
+     "rate_last": 7.8,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 6.873
+    },
+    "35": {
+     "x": -1.1067,
+     "rate_last": 9.6,
+     "rate_two_year": 8.3,
+     "own_mean_15y": 9.407
+    },
+    "36": {
+     "x": -0.22,
+     "rate_last": 5.7,
+     "rate_two_year": 5.6,
+     "own_mean_15y": 5.82
+    },
+    "37": {
+     "x": -1.86,
+     "rate_last": 9.6,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 12.26
+    },
+    "38": {
+     "x": -1.5233,
+     "rate_last": 8.2,
+     "rate_two_year": 7.55,
+     "own_mean_15y": 9.073
+    },
+    "39": {
+     "x": -2.0833,
+     "rate_last": 8.2,
+     "rate_two_year": 8.75,
+     "own_mean_15y": 10.833
+    },
+    "40": {
+     "x": -1.7967,
+     "rate_last": 10.4,
+     "rate_two_year": 9.95,
+     "own_mean_15y": 11.747
+    },
+    "41": {
+     "x": -2.46,
+     "rate_last": 3.9,
+     "rate_two_year": 4.4,
+     "own_mean_15y": 6.86
+    },
+    "42": {
+     "x": 0.1433,
+     "rate_last": 10.0,
+     "rate_two_year": 9.55,
+     "own_mean_15y": 9.407
+    },
+    "44": {
+     "x": -0.17,
+     "rate_last": 6.1,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 6.62
+    },
+    "45": {
+     "x": -3.0833,
+     "rate_last": 11.2,
+     "rate_two_year": 10.45,
+     "own_mean_15y": 13.533
+    },
+    "46": {
+     "x": -0.9967,
+     "rate_last": 7.4,
+     "rate_two_year": 8.15,
+     "own_mean_15y": 9.147
+    },
+    "47": {
+     "x": 0.0233,
+     "rate_last": 8.9,
+     "rate_two_year": 10.25,
+     "own_mean_15y": 10.227
+    },
+    "48": {
+     "x": -1.97,
+     "rate_last": 10.1,
+     "rate_two_year": 10.25,
+     "own_mean_15y": 12.22
+    },
+    "49": {
+     "x": -0.16,
+     "rate_last": 6.7,
+     "rate_two_year": 7.2,
+     "own_mean_15y": 7.36
+    },
+    "50": {
+     "x": 0.4167,
+     "rate_last": 5.7,
+     "rate_two_year": 4.95,
+     "own_mean_15y": 4.533
+    },
+    "51": {
+     "x": -0.6867,
+     "rate_last": 7.3,
+     "rate_two_year": 8.4,
+     "own_mean_15y": 9.087
+    },
+    "53": {
+     "x": -1.3867,
+     "rate_last": 4.5,
+     "rate_two_year": 5.2,
+     "own_mean_15y": 6.587
+    },
+    "54": {
+     "x": -0.7967,
+     "rate_last": 10.6,
+     "rate_two_year": 9.35,
+     "own_mean_15y": 10.147
+    },
+    "55": {
+     "x": -1.0867,
+     "rate_last": 6.3,
+     "rate_two_year": 6.3,
+     "own_mean_15y": 7.387
+    },
+    "56": {
+     "x": -0.4,
+     "rate_last": 7.6,
+     "rate_two_year": 6.5,
+     "own_mean_15y": 6.9
+    }
+   }
+  },
+  "2014": {
+   "information_date": "2015-06-01",
+   "report": 2014,
+   "report_public_from": "2015-06-01",
+   "last_year": 2014,
+   "states": {
+    "01": {
+     "x": -0.8067,
+     "rate_last": 14.0,
+     "rate_two_year": 12.9,
+     "own_mean_15y": 13.707
+    },
+    "02": {
+     "x": -0.7833,
+     "rate_last": 6.8,
+     "rate_two_year": 6.05,
+     "own_mean_15y": 6.833
+    },
+    "04": {
+     "x": -1.6767,
+     "rate_last": 9.5,
+     "rate_two_year": 10.15,
+     "own_mean_15y": 11.827
+    },
+    "05": {
+     "x": 1.31,
+     "rate_last": 14.7,
+     "rate_two_year": 13.95,
+     "own_mean_15y": 12.64
+    },
+    "06": {
+     "x": -0.8533,
+     "rate_last": 4.5,
+     "rate_two_year": 4.8,
+     "own_mean_15y": 5.653
+    },
+    "08": {
+     "x": -3.2167,
+     "rate_last": 4.9,
+     "rate_two_year": 5.85,
+     "own_mean_15y": 9.067
+    },
+    "09": {
+     "x": -1.31,
+     "rate_last": 5.8,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 8.06
+    },
+    "10": {
+     "x": -2.8,
+     "rate_last": 7.4,
+     "rate_two_year": 8.0,
+     "own_mean_15y": 10.8
+    },
+    "11": {
+     "x": -2.2333,
+     "rate_last": 6.5,
+     "rate_two_year": 7.1,
+     "own_mean_15y": 9.333
+    },
+    "12": {
+     "x": -2.36,
+     "rate_last": 10.1,
+     "rate_two_year": 10.2,
+     "own_mean_15y": 12.56
+    },
+    "13": {
+     "x": -2.4633,
+     "rate_last": 9.7,
+     "rate_two_year": 10.15,
+     "own_mean_15y": 12.613
+    },
+    "15": {
+     "x": 1.4133,
+     "rate_last": 8.3,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 7.787
+    },
+    "16": {
+     "x": -1.73,
+     "rate_last": 6.1,
+     "rate_two_year": 6.25,
+     "own_mean_15y": 7.98
+    },
+    "17": {
+     "x": -1.3467,
+     "rate_last": 9.2,
+     "rate_two_year": 9.4,
+     "own_mean_15y": 10.747
+    },
+    "18": {
+     "x": -0.59,
+     "rate_last": 10.8,
+     "rate_two_year": 11.95,
+     "own_mean_15y": 12.54
+    },
+    "19": {
+     "x": -2.6167,
+     "rate_last": 5.7,
+     "rate_two_year": 6.05,
+     "own_mean_15y": 8.667
+    },
+    "20": {
+     "x": -1.12,
+     "rate_last": 8.8,
+     "rate_two_year": 9.4,
+     "own_mean_15y": 10.52
+    },
+    "21": {
+     "x": -2.1633,
+     "rate_last": 6.5,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 9.813
+    },
+    "22": {
+     "x": -1.1067,
+     "rate_last": 8.4,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 9.707
+    },
+    "23": {
+     "x": -0.8933,
+     "rate_last": 5.1,
+     "rate_two_year": 5.3,
+     "own_mean_15y": 6.193
+    },
+    "24": {
+     "x": -1.0233,
+     "rate_last": 7.5,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 9.073
+    },
+    "25": {
+     "x": 0.7633,
+     "rate_last": 5.6,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 5.687
+    },
+    "26": {
+     "x": -3.4533,
+     "rate_last": 8.2,
+     "rate_two_year": 9.0,
+     "own_mean_15y": 12.453
+    },
+    "27": {
+     "x": -1.2467,
+     "rate_last": 5.6,
+     "rate_two_year": 6.1,
+     "own_mean_15y": 7.347
+    },
+    "28": {
+     "x": -0.8167,
+     "rate_last": 11.1,
+     "rate_two_year": 12.35,
+     "own_mean_15y": 13.167
+    },
+    "29": {
+     "x": -1.17,
+     "rate_last": 9.9,
+     "rate_two_year": 10.45,
+     "own_mean_15y": 11.62
+    },
+    "30": {
+     "x": -2.16,
+     "rate_last": 4.0,
+     "rate_two_year": 4.6,
+     "own_mean_15y": 6.76
+    },
+    "31": {
+     "x": -2.6533,
+     "rate_last": 5.5,
+     "rate_two_year": 6.0,
+     "own_mean_15y": 8.653
+    },
+    "32": {
+     "x": -0.2,
+     "rate_last": 9.7,
+     "rate_two_year": 11.4,
+     "own_mean_15y": 11.6
+    },
+    "33": {
+     "x": 0.2467,
+     "rate_last": 5.6,
+     "rate_two_year": 6.0,
+     "own_mean_15y": 5.753
+    },
+    "34": {
+     "x": -0.0267,
+     "rate_last": 6.2,
+     "rate_two_year": 7.0,
+     "own_mean_15y": 7.027
+    },
+    "35": {
+     "x": 0.9067,
+     "rate_last": 10.8,
+     "rate_two_year": 10.2,
+     "own_mean_15y": 9.293
+    },
+    "36": {
+     "x": -0.44,
+     "rate_last": 4.9,
+     "rate_two_year": 5.3,
+     "own_mean_15y": 5.74
+    },
+    "37": {
+     "x": -3.23,
+     "rate_last": 8.1,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 12.08
+    },
+    "38": {
+     "x": -0.54,
+     "rate_last": 8.6,
+     "rate_two_year": 8.4,
+     "own_mean_15y": 8.94
+    },
+    "39": {
+     "x": -2.8733,
+     "rate_last": 7.4,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 10.673
+    },
+    "40": {
+     "x": -0.6733,
+     "rate_last": 11.4,
+     "rate_two_year": 10.9,
+     "own_mean_15y": 11.573
+    },
+    "41": {
+     "x": -2.6267,
+     "rate_last": 4.1,
+     "rate_two_year": 4.0,
+     "own_mean_15y": 6.627
+    },
+    "42": {
+     "x": 0.05,
+     "rate_last": 8.7,
+     "rate_two_year": 9.35,
+     "own_mean_15y": 9.3
+    },
+    "44": {
+     "x": -0.3267,
+     "rate_last": 6.7,
+     "rate_two_year": 6.4,
+     "own_mean_15y": 6.727
+    },
+    "45": {
+     "x": -1.64,
+     "rate_last": 12.0,
+     "rate_two_year": 11.6,
+     "own_mean_15y": 13.24
+    },
+    "46": {
+     "x": -1.1833,
+     "rate_last": 8.3,
+     "rate_two_year": 7.85,
+     "own_mean_15y": 9.033
+    },
+    "47": {
+     "x": -1.5467,
+     "rate_last": 8.5,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 10.247
+    },
+    "48": {
+     "x": -2.4333,
+     "rate_last": 9.5,
+     "rate_two_year": 9.8,
+     "own_mean_15y": 12.233
+    },
+    "49": {
+     "x": 0.39,
+     "rate_last": 8.6,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 7.26
+    },
+    "50": {
+     "x": 0.7233,
+     "rate_last": 5.0,
+     "rate_two_year": 5.35,
+     "own_mean_15y": 4.627
+    },
+    "51": {
+     "x": -1.63,
+     "rate_last": 7.4,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 8.98
+    },
+    "53": {
+     "x": -1.8733,
+     "rate_last": 4.9,
+     "rate_two_year": 4.7,
+     "own_mean_15y": 6.573
+    },
+    "54": {
+     "x": -0.2767,
+     "rate_last": 9.1,
+     "rate_two_year": 9.85,
+     "own_mean_15y": 10.127
+    },
+    "55": {
+     "x": -1.8433,
+     "rate_last": 4.6,
+     "rate_two_year": 5.45,
+     "own_mean_15y": 7.293
+    },
+    "56": {
+     "x": 1.0533,
+     "rate_last": 8.0,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 6.747
+    }
+   }
+  },
+  "2015": {
+   "information_date": "2016-06-01",
+   "report": 2015,
+   "report_public_from": "2016-06-01",
+   "last_year": 2015,
+   "states": {
+    "01": {
+     "x": 0.71,
+     "rate_last": 14.9,
+     "rate_two_year": 14.45,
+     "own_mean_15y": 13.74
+    },
+    "02": {
+     "x": -0.0267,
+     "rate_last": 6.8,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 6.827
+    },
+    "04": {
+     "x": -3.0267,
+     "rate_last": 7.7,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 11.627
+    },
+    "05": {
+     "x": 0.3667,
+     "rate_last": 11.3,
+     "rate_two_year": 13.0,
+     "own_mean_15y": 12.633
+    },
+    "06": {
+     "x": -1.3267,
+     "rate_last": 4.1,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 5.627
+    },
+    "08": {
+     "x": -3.96,
+     "rate_last": 5.3,
+     "rate_two_year": 5.1,
+     "own_mean_15y": 9.06
+    },
+    "09": {
+     "x": -1.8567,
+     "rate_last": 6.3,
+     "rate_two_year": 6.05,
+     "own_mean_15y": 7.907
+    },
+    "10": {
+     "x": -3.62,
+     "rate_last": 6.4,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 10.52
+    },
+    "11": {
+     "x": -2.9633,
+     "rate_last": 5.4,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 8.913
+    },
+    "12": {
+     "x": -3.3233,
+     "rate_last": 8.0,
+     "rate_two_year": 9.05,
+     "own_mean_15y": 12.373
+    },
+    "13": {
+     "x": -3.65,
+     "rate_last": 8.0,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 12.5
+    },
+    "15": {
+     "x": 0.4867,
+     "rate_last": 8.7,
+     "rate_two_year": 8.5,
+     "own_mean_15y": 8.013
+    },
+    "16": {
+     "x": -1.97,
+     "rate_last": 5.8,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 7.92
+    },
+    "17": {
+     "x": -2.3767,
+     "rate_last": 7.5,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 10.727
+    },
+    "18": {
+     "x": -2.4467,
+     "rate_last": 9.2,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 12.447
+    },
+    "19": {
+     "x": -2.8867,
+     "rate_last": 5.7,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 8.587
+    },
+    "20": {
+     "x": -0.3067,
+     "rate_last": 12.0,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 10.707
+    },
+    "21": {
+     "x": -2.5933,
+     "rate_last": 7.7,
+     "rate_two_year": 7.1,
+     "own_mean_15y": 9.693
+    },
+    "22": {
+     "x": -0.4267,
+     "rate_last": 10.0,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 9.627
+    },
+    "23": {
+     "x": -1.3367,
+     "rate_last": 4.4,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 6.087
+    },
+    "24": {
+     "x": -1.5067,
+     "rate_last": 8.1,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 9.307
+    },
+    "25": {
+     "x": -0.8333,
+     "rate_last": 4.2,
+     "rate_two_year": 4.9,
+     "own_mean_15y": 5.733
+    },
+    "26": {
+     "x": -4.5067,
+     "rate_last": 7.4,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 12.307
+    },
+    "27": {
+     "x": -2.0767,
+     "rate_last": 4.9,
+     "rate_two_year": 5.25,
+     "own_mean_15y": 7.327
+    },
+    "28": {
+     "x": -2.3367,
+     "rate_last": 10.4,
+     "rate_two_year": 10.75,
+     "own_mean_15y": 13.087
+    },
+    "29": {
+     "x": -1.7267,
+     "rate_last": 9.1,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 11.227
+    },
+    "30": {
+     "x": -2.57,
+     "rate_last": 3.9,
+     "rate_two_year": 3.95,
+     "own_mean_15y": 6.52
+    },
+    "31": {
+     "x": -2.8533,
+     "rate_last": 5.9,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 8.553
+    },
+    "32": {
+     "x": -2.51,
+     "rate_last": 8.0,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 11.36
+    },
+    "33": {
+     "x": -0.27,
+     "rate_last": 5.7,
+     "rate_two_year": 5.65,
+     "own_mean_15y": 5.92
+    },
+    "34": {
+     "x": -1.2567,
+     "rate_last": 5.5,
+     "rate_two_year": 5.85,
+     "own_mean_15y": 7.107
+    },
+    "35": {
+     "x": 1.45,
+     "rate_last": 10.3,
+     "rate_two_year": 10.55,
+     "own_mean_15y": 9.1
+    },
+    "36": {
+     "x": -0.7133,
+     "rate_last": 5.1,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 5.713
+    },
+    "37": {
+     "x": -3.0367,
+     "rate_last": 9.8,
+     "rate_two_year": 8.95,
+     "own_mean_15y": 11.987
+    },
+    "38": {
+     "x": 0.3,
+     "rate_last": 9.6,
+     "rate_two_year": 9.1,
+     "own_mean_15y": 8.8
+    },
+    "39": {
+     "x": -2.9933,
+     "rate_last": 7.8,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 10.593
+    },
+    "40": {
+     "x": -1.2633,
+     "rate_last": 8.3,
+     "rate_two_year": 9.85,
+     "own_mean_15y": 11.113
+    },
+    "41": {
+     "x": -2.13,
+     "rate_last": 4.6,
+     "rate_two_year": 4.35,
+     "own_mean_15y": 6.48
+    },
+    "42": {
+     "x": -1.2767,
+     "rate_last": 7.2,
+     "rate_two_year": 7.95,
+     "own_mean_15y": 9.227
+    },
+    "44": {
+     "x": -1.1167,
+     "rate_last": 4.4,
+     "rate_two_year": 5.55,
+     "own_mean_15y": 6.667
+    },
+    "45": {
+     "x": -2.35,
+     "rate_last": 8.9,
+     "rate_two_year": 10.45,
+     "own_mean_15y": 12.8
+    },
+    "46": {
+     "x": -1.5967,
+     "rate_last": 6.4,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 8.947
+    },
+    "47": {
+     "x": -2.2733,
+     "rate_last": 7.5,
+     "rate_two_year": 8.0,
+     "own_mean_15y": 10.273
+    },
+    "48": {
+     "x": -2.6033,
+     "rate_last": 9.6,
+     "rate_two_year": 9.55,
+     "own_mean_15y": 12.153
+    },
+    "49": {
+     "x": -0.2433,
+     "rate_last": 5.1,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 7.093
+    },
+    "50": {
+     "x": 0.0767,
+     "rate_last": 4.5,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 4.673
+    },
+    "51": {
+     "x": -1.9067,
+     "rate_last": 6.6,
+     "rate_two_year": 7.0,
+     "own_mean_15y": 8.907
+    },
+    "53": {
+     "x": -1.8033,
+     "rate_last": 4.6,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 6.553
+    },
+    "54": {
+     "x": -1.3133,
+     "rate_last": 8.3,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 10.013
+    },
+    "55": {
+     "x": -2.3833,
+     "rate_last": 5.3,
+     "rate_two_year": 4.95,
+     "own_mean_15y": 7.333
+    },
+    "56": {
+     "x": 2.04,
+     "rate_last": 9.8,
+     "rate_two_year": 8.9,
+     "own_mean_15y": 6.86
+    }
+   }
+  },
+  "2016": {
+   "information_date": "2017-06-01",
+   "report": 2016,
+   "report_public_from": "2017-06-01",
+   "last_year": 2016,
+   "states": {
+    "01": {
+     "x": 0.9833,
+     "rate_last": 14.6,
+     "rate_two_year": 14.75,
+     "own_mean_15y": 13.767
+    },
+    "02": {
+     "x": 0.43,
+     "rate_last": 8.1,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 7.02
+    },
+    "04": {
+     "x": -4.1033,
+     "rate_last": 6.8,
+     "rate_two_year": 7.25,
+     "own_mean_15y": 11.353
+    },
+    "05": {
+     "x": -1.28,
+     "rate_last": 11.1,
+     "rate_two_year": 11.2,
+     "own_mean_15y": 12.48
+    },
+    "06": {
+     "x": -1.7367,
+     "rate_last": 3.6,
+     "rate_two_year": 3.85,
+     "own_mean_15y": 5.587
+    },
+    "08": {
+     "x": -3.7667,
+     "rate_last": 4.7,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 8.767
+    },
+    "09": {
+     "x": -1.19,
+     "rate_last": 7.0,
+     "rate_two_year": 6.65,
+     "own_mean_15y": 7.84
+    },
+    "10": {
+     "x": -3.11,
+     "rate_last": 8.1,
+     "rate_two_year": 7.25,
+     "own_mean_15y": 10.36
+    },
+    "11": {
+     "x": -2.8667,
+     "rate_last": 5.8,
+     "rate_two_year": 5.6,
+     "own_mean_15y": 8.467
+    },
+    "12": {
+     "x": -4.0967,
+     "rate_last": 8.1,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 12.147
+    },
+    "13": {
+     "x": -4.56,
+     "rate_last": 7.2,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 12.16
+    },
+    "15": {
+     "x": 1.4767,
+     "rate_last": 10.6,
+     "rate_two_year": 9.65,
+     "own_mean_15y": 8.173
+    },
+    "16": {
+     "x": -2.02,
+     "rate_last": 6.0,
+     "rate_two_year": 5.9,
+     "own_mean_15y": 7.92
+    },
+    "17": {
+     "x": -3.0833,
+     "rate_last": 7.6,
+     "rate_two_year": 7.55,
+     "own_mean_15y": 10.633
+    },
+    "18": {
+     "x": -2.9133,
+     "rate_last": 9.8,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 12.413
+    },
+    "19": {
+     "x": -2.85,
+     "rate_last": 5.4,
+     "rate_two_year": 5.55,
+     "own_mean_15y": 8.4
+    },
+    "20": {
+     "x": 0.7767,
+     "rate_last": 11.1,
+     "rate_two_year": 11.55,
+     "own_mean_15y": 10.773
+    },
+    "21": {
+     "x": -2.0067,
+     "rate_last": 7.3,
+     "rate_two_year": 7.5,
+     "own_mean_15y": 9.507
+    },
+    "22": {
+     "x": 0.9,
+     "rate_last": 11.4,
+     "rate_two_year": 10.7,
+     "own_mean_15y": 9.8
+    },
+    "23": {
+     "x": -1.8267,
+     "rate_last": 4.0,
+     "rate_two_year": 4.2,
+     "own_mean_15y": 6.027
+    },
+    "24": {
+     "x": -1.5,
+     "rate_last": 7.5,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 9.3
+    },
+    "25": {
+     "x": -1.6367,
+     "rate_last": 4.1,
+     "rate_two_year": 4.15,
+     "own_mean_15y": 5.787
+    },
+    "26": {
+     "x": -4.63,
+     "rate_last": 7.5,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 12.08
+    },
+    "27": {
+     "x": -2.69,
+     "rate_last": 4.2,
+     "rate_two_year": 4.55,
+     "own_mean_15y": 7.24
+    },
+    "28": {
+     "x": -2.8267,
+     "rate_last": 9.6,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 12.827
+    },
+    "29": {
+     "x": -1.5733,
+     "rate_last": 9.1,
+     "rate_two_year": 9.1,
+     "own_mean_15y": 10.673
+    },
+    "30": {
+     "x": -1.53,
+     "rate_last": 6.0,
+     "rate_two_year": 4.95,
+     "own_mean_15y": 6.48
+    },
+    "31": {
+     "x": -2.1667,
+     "rate_last": 6.5,
+     "rate_two_year": 6.2,
+     "own_mean_15y": 8.367
+    },
+    "32": {
+     "x": -3.6567,
+     "rate_last": 6.7,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 11.007
+    },
+    "33": {
+     "x": -0.8567,
+     "rate_last": 4.6,
+     "rate_two_year": 5.15,
+     "own_mean_15y": 6.007
+    },
+    "34": {
+     "x": -1.6867,
+     "rate_last": 5.5,
+     "rate_two_year": 5.5,
+     "own_mean_15y": 7.187
+    },
+    "35": {
+     "x": 1.0133,
+     "rate_last": 9.5,
+     "rate_two_year": 9.9,
+     "own_mean_15y": 8.887
+    },
+    "36": {
+     "x": -0.5567,
+     "rate_last": 5.2,
+     "rate_two_year": 5.15,
+     "own_mean_15y": 5.707
+    },
+    "37": {
+     "x": -2.6633,
+     "rate_last": 8.3,
+     "rate_two_year": 9.05,
+     "own_mean_15y": 11.713
+    },
+    "38": {
+     "x": 3.3333,
+     "rate_last": 15.4,
+     "rate_two_year": 12.5,
+     "own_mean_15y": 9.167
+    },
+    "39": {
+     "x": -3.0633,
+     "rate_last": 6.9,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 10.413
+    },
+    "40": {
+     "x": -1.31,
+     "rate_last": 11.2,
+     "rate_two_year": 9.75,
+     "own_mean_15y": 11.06
+    },
+    "41": {
+     "x": -1.82,
+     "rate_last": 4.4,
+     "rate_two_year": 4.5,
+     "own_mean_15y": 6.32
+    },
+    "42": {
+     "x": -2.41,
+     "rate_last": 6.3,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 9.16
+    },
+    "44": {
+     "x": -2.6033,
+     "rate_last": 3.7,
+     "rate_two_year": 4.05,
+     "own_mean_15y": 6.653
+    },
+    "45": {
+     "x": -3.3833,
+     "rate_last": 8.8,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 12.233
+    },
+    "46": {
+     "x": -2.0367,
+     "rate_last": 7.3,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 8.887
+    },
+    "47": {
+     "x": -2.6833,
+     "rate_last": 7.4,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 10.133
+    },
+    "48": {
+     "x": -2.5933,
+     "rate_last": 9.4,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 12.093
+    },
+    "49": {
+     "x": -1.5933,
+     "rate_last": 5.7,
+     "rate_two_year": 5.4,
+     "own_mean_15y": 6.993
+    },
+    "50": {
+     "x": -0.0667,
+     "rate_last": 4.5,
+     "rate_two_year": 4.5,
+     "own_mean_15y": 4.567
+    },
+    "51": {
+     "x": -2.0467,
+     "rate_last": 7.0,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 8.847
+    },
+    "53": {
+     "x": -2.0867,
+     "rate_last": 3.8,
+     "rate_two_year": 4.2,
+     "own_mean_15y": 6.287
+    },
+    "54": {
+     "x": -1.36,
+     "rate_last": 8.7,
+     "rate_two_year": 8.5,
+     "own_mean_15y": 9.86
+    },
+    "55": {
+     "x": -2.0667,
+     "rate_last": 5.3,
+     "rate_two_year": 5.3,
+     "own_mean_15y": 7.367
+    },
+    "56": {
+     "x": 3.8467,
+     "rate_last": 12.2,
+     "rate_two_year": 11.0,
+     "own_mean_15y": 7.153
+    }
+   }
+  },
+  "2017": {
+   "information_date": "2018-06-01",
+   "report": 2017,
+   "report_public_from": "2018-06-01",
+   "last_year": 2017,
+   "states": {
+    "01": {
+     "x": 0.4933,
+     "rate_last": 14.0,
+     "rate_two_year": 14.3,
+     "own_mean_15y": 13.807
+    },
+    "02": {
+     "x": 0.63,
+     "rate_last": 7.4,
+     "rate_two_year": 7.75,
+     "own_mean_15y": 7.12
+    },
+    "04": {
+     "x": -3.9567,
+     "rate_last": 7.5,
+     "rate_two_year": 7.15,
+     "own_mean_15y": 11.107
+    },
+    "05": {
+     "x": -1.19,
+     "rate_last": 11.6,
+     "rate_two_year": 11.35,
+     "own_mean_15y": 12.54
+    },
+    "06": {
+     "x": -1.59,
+     "rate_last": 4.3,
+     "rate_two_year": 3.95,
+     "own_mean_15y": 5.54
+    },
+    "08": {
+     "x": -3.3333,
+     "rate_last": 5.5,
+     "rate_two_year": 5.1,
+     "own_mean_15y": 8.433
+    },
+    "09": {
+     "x": -1.0867,
+     "rate_last": 6.8,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 7.987
+    },
+    "10": {
+     "x": -2.9567,
+     "rate_last": 6.4,
+     "rate_two_year": 7.25,
+     "own_mean_15y": 10.207
+    },
+    "11": {
+     "x": -1.77,
+     "rate_last": 7.1,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 8.22
+    },
+    "12": {
+     "x": -3.7333,
+     "rate_last": 8.5,
+     "rate_two_year": 8.3,
+     "own_mean_15y": 12.033
+    },
+    "13": {
+     "x": -4.32,
+     "rate_last": 7.6,
+     "rate_two_year": 7.4,
+     "own_mean_15y": 11.72
+    },
+    "15": {
+     "x": 1.3833,
+     "rate_last": 8.7,
+     "rate_two_year": 9.65,
+     "own_mean_15y": 8.267
+    },
+    "16": {
+     "x": -1.1567,
+     "rate_last": 7.7,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 8.007
+    },
+    "17": {
+     "x": -2.64,
+     "rate_last": 8.0,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 10.44
+    },
+    "18": {
+     "x": -2.2,
+     "rate_last": 10.4,
+     "rate_two_year": 10.1,
+     "own_mean_15y": 12.3
+    },
+    "19": {
+     "x": -2.0933,
+     "rate_last": 7.0,
+     "rate_two_year": 6.2,
+     "own_mean_15y": 8.293
+    },
+    "20": {
+     "x": 0.5333,
+     "rate_last": 11.5,
+     "rate_two_year": 11.3,
+     "own_mean_15y": 10.767
+    },
+    "21": {
+     "x": -2.01,
+     "rate_last": 7.4,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 9.36
+    },
+    "22": {
+     "x": 1.09,
+     "rate_last": 10.7,
+     "rate_two_year": 11.05,
+     "own_mean_15y": 9.96
+    },
+    "23": {
+     "x": -1.92,
+     "rate_last": 4.0,
+     "rate_two_year": 4.0,
+     "own_mean_15y": 5.92
+    },
+    "24": {
+     "x": -1.67,
+     "rate_last": 7.8,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 9.32
+    },
+    "25": {
+     "x": -1.2867,
+     "rate_last": 4.9,
+     "rate_two_year": 4.5,
+     "own_mean_15y": 5.787
+    },
+    "26": {
+     "x": -4.3367,
+     "rate_last": 7.6,
+     "rate_two_year": 7.55,
+     "own_mean_15y": 11.887
+    },
+    "27": {
+     "x": -2.1867,
+     "rate_last": 5.8,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 7.187
+    },
+    "28": {
+     "x": -1.8867,
+     "rate_last": 11.8,
+     "rate_two_year": 10.7,
+     "own_mean_15y": 12.587
+    },
+    "29": {
+     "x": -1.22,
+     "rate_last": 9.9,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 10.72
+    },
+    "30": {
+     "x": -0.0233,
+     "rate_last": 6.9,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 6.473
+    },
+    "31": {
+     "x": -1.4033,
+     "rate_last": 7.0,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 8.153
+    },
+    "32": {
+     "x": -3.8467,
+     "rate_last": 6.7,
+     "rate_two_year": 6.7,
+     "own_mean_15y": 10.547
+    },
+    "33": {
+     "x": -1.8767,
+     "rate_last": 3.7,
+     "rate_two_year": 4.15,
+     "own_mean_15y": 6.027
+    },
+    "34": {
+     "x": -1.9933,
+     "rate_last": 4.9,
+     "rate_two_year": 5.2,
+     "own_mean_15y": 7.193
+    },
+    "35": {
+     "x": 1.1267,
+     "rate_last": 10.5,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 8.873
+    },
+    "36": {
+     "x": -0.4667,
+     "rate_last": 5.2,
+     "rate_two_year": 5.2,
+     "own_mean_15y": 5.667
+    },
+    "37": {
+     "x": -3.2767,
+     "rate_last": 7.8,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 11.327
+    },
+    "38": {
+     "x": 6.5167,
+     "rate_last": 16.7,
+     "rate_two_year": 16.05,
+     "own_mean_15y": 9.533
+    },
+    "39": {
+     "x": -3.37,
+     "rate_last": 6.6,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 10.12
+    },
+    "40": {
+     "x": -0.5833,
+     "rate_last": 9.1,
+     "rate_two_year": 10.15,
+     "own_mean_15y": 10.733
+    },
+    "41": {
+     "x": -1.1333,
+     "rate_last": 5.6,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 6.133
+    },
+    "42": {
+     "x": -2.3633,
+     "rate_last": 7.2,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 9.113
+    },
+    "44": {
+     "x": -3.02,
+     "rate_last": 3.5,
+     "rate_two_year": 3.6,
+     "own_mean_15y": 6.62
+    },
+    "45": {
+     "x": -2.28,
+     "rate_last": 10.4,
+     "rate_two_year": 9.6,
+     "own_mean_15y": 11.88
+    },
+    "46": {
+     "x": -1.4833,
+     "rate_last": 7.2,
+     "rate_two_year": 7.25,
+     "own_mean_15y": 8.733
+    },
+    "47": {
+     "x": -2.36,
+     "rate_last": 7.8,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 9.96
+    },
+    "48": {
+     "x": -2.3067,
+     "rate_last": 9.8,
+     "rate_two_year": 9.6,
+     "own_mean_15y": 11.907
+    },
+    "49": {
+     "x": -1.0233,
+     "rate_last": 6.2,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 6.973
+    },
+    "50": {
+     "x": -0.5033,
+     "rate_last": 3.6,
+     "rate_two_year": 4.05,
+     "own_mean_15y": 4.553
+    },
+    "51": {
+     "x": -1.91,
+     "rate_last": 6.7,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 8.76
+    },
+    "53": {
+     "x": -2.3633,
+     "rate_last": 3.5,
+     "rate_two_year": 3.65,
+     "own_mean_15y": 6.013
+    },
+    "54": {
+     "x": -0.9467,
+     "rate_last": 8.7,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 9.647
+    },
+    "55": {
+     "x": -2.2033,
+     "rate_last": 4.8,
+     "rate_two_year": 5.05,
+     "own_mean_15y": 7.253
+    },
+    "56": {
+     "x": 5.8167,
+     "rate_last": 14.7,
+     "rate_two_year": 13.45,
+     "own_mean_15y": 7.633
+    }
+   }
+  },
+  "2018": {
+   "information_date": "2019-06-01",
+   "report": 2018,
+   "report_public_from": "2019-06-01",
+   "last_year": 2018,
+   "states": {
+    "01": {
+     "x": -0.1533,
+     "rate_last": 13.2,
+     "rate_two_year": 13.6,
+     "own_mean_15y": 13.753
+    },
+    "02": {
+     "x": 1.9633,
+     "rate_last": 11.1,
+     "rate_two_year": 9.25,
+     "own_mean_15y": 7.287
+    },
+    "04": {
+     "x": -3.9567,
+     "rate_last": 6.0,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 10.707
+    },
+    "05": {
+     "x": -1.6033,
+     "rate_last": 9.9,
+     "rate_two_year": 10.75,
+     "own_mean_15y": 12.353
+    },
+    "06": {
+     "x": -1.1233,
+     "rate_last": 4.4,
+     "rate_two_year": 4.35,
+     "own_mean_15y": 5.473
+    },
+    "08": {
+     "x": -3.3967,
+     "rate_last": 3.4,
+     "rate_two_year": 4.45,
+     "own_mean_15y": 7.847
+    },
+    "09": {
+     "x": -1.3367,
+     "rate_last": 6.1,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 7.787
+    },
+    "10": {
+     "x": -3.23,
+     "rate_last": 7.1,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 9.98
+    },
+    "11": {
+     "x": -0.5333,
+     "rate_last": 7.9,
+     "rate_two_year": 7.5,
+     "own_mean_15y": 8.033
+    },
+    "12": {
+     "x": -3.4633,
+     "rate_last": 8.2,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 11.813
+    },
+    "13": {
+     "x": -3.8633,
+     "rate_last": 7.1,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 11.213
+    },
+    "15": {
+     "x": 0.36,
+     "rate_last": 8.5,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 8.24
+    },
+    "16": {
+     "x": -1.1267,
+     "rate_last": 5.5,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 7.727
+    },
+    "17": {
+     "x": -2.4333,
+     "rate_last": 7.4,
+     "rate_two_year": 7.7,
+     "own_mean_15y": 10.133
+    },
+    "18": {
+     "x": -2.3467,
+     "rate_last": 9.0,
+     "rate_two_year": 9.7,
+     "own_mean_15y": 12.047
+    },
+    "19": {
+     "x": -1.0333,
+     "rate_last": 7.4,
+     "rate_two_year": 7.2,
+     "own_mean_15y": 8.233
+    },
+    "20": {
+     "x": 0.2333,
+     "rate_last": 10.5,
+     "rate_two_year": 11.0,
+     "own_mean_15y": 10.767
+    },
+    "21": {
+     "x": -2.3133,
+     "rate_last": 6.2,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 9.113
+    },
+    "22": {
+     "x": 0.3533,
+     "rate_last": 10.1,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 10.047
+    },
+    "23": {
+     "x": -1.6067,
+     "rate_last": 4.4,
+     "rate_two_year": 4.2,
+     "own_mean_15y": 5.807
+    },
+    "24": {
+     "x": -0.8933,
+     "rate_last": 9.0,
+     "rate_two_year": 8.4,
+     "own_mean_15y": 9.293
+    },
+    "25": {
+     "x": -1.17,
+     "rate_last": 4.2,
+     "rate_two_year": 4.55,
+     "own_mean_15y": 5.72
+    },
+    "26": {
+     "x": -4.18,
+     "rate_last": 7.4,
+     "rate_two_year": 7.5,
+     "own_mean_15y": 11.68
+    },
+    "27": {
+     "x": -1.5933,
+     "rate_last": 5.0,
+     "rate_two_year": 5.4,
+     "own_mean_15y": 6.993
+    },
+    "28": {
+     "x": -1.43,
+     "rate_last": 9.7,
+     "rate_two_year": 10.75,
+     "own_mean_15y": 12.18
+    },
+    "29": {
+     "x": -0.8033,
+     "rate_last": 10.0,
+     "rate_two_year": 9.95,
+     "own_mean_15y": 10.753
+    },
+    "30": {
+     "x": 0.1,
+     "rate_last": 5.9,
+     "rate_two_year": 6.4,
+     "own_mean_15y": 6.3
+    },
+    "31": {
+     "x": -0.8233,
+     "rate_last": 7.3,
+     "rate_two_year": 7.15,
+     "own_mean_15y": 7.973
+    },
+    "32": {
+     "x": -3.7367,
+     "rate_last": 6.2,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 10.187
+    },
+    "33": {
+     "x": -2.1733,
+     "rate_last": 3.7,
+     "rate_two_year": 3.7,
+     "own_mean_15y": 5.873
+    },
+    "34": {
+     "x": -2.1567,
+     "rate_last": 5.0,
+     "rate_two_year": 4.95,
+     "own_mean_15y": 7.107
+    },
+    "35": {
+     "x": 1.08,
+     "rate_last": 9.1,
+     "rate_two_year": 9.8,
+     "own_mean_15y": 8.72
+    },
+    "36": {
+     "x": -0.44,
+     "rate_last": 5.2,
+     "rate_two_year": 5.2,
+     "own_mean_15y": 5.64
+    },
+    "37": {
+     "x": -3.35,
+     "rate_last": 7.1,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 10.8
+    },
+    "38": {
+     "x": 5.6667,
+     "rate_last": 14.3,
+     "rate_two_year": 15.5,
+     "own_mean_15y": 9.833
+    },
+    "39": {
+     "x": -2.9567,
+     "rate_last": 7.1,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 9.807
+    },
+    "40": {
+     "x": -0.3033,
+     "rate_last": 11.6,
+     "rate_two_year": 10.35,
+     "own_mean_15y": 10.653
+    },
+    "41": {
+     "x": -0.68,
+     "rate_last": 4.6,
+     "rate_two_year": 5.1,
+     "own_mean_15y": 5.78
+    },
+    "42": {
+     "x": -1.9433,
+     "rate_last": 6.7,
+     "rate_two_year": 6.95,
+     "own_mean_15y": 8.893
+    },
+    "44": {
+     "x": -3.1367,
+     "rate_last": 3.2,
+     "rate_two_year": 3.35,
+     "own_mean_15y": 6.487
+    },
+    "45": {
+     "x": -0.8333,
+     "rate_last": 11.0,
+     "rate_two_year": 10.7,
+     "own_mean_15y": 11.533
+    },
+    "46": {
+     "x": -1.1167,
+     "rate_last": 7.3,
+     "rate_two_year": 7.25,
+     "own_mean_15y": 8.367
+    },
+    "47": {
+     "x": -1.78,
+     "rate_last": 8.6,
+     "rate_two_year": 8.2,
+     "own_mean_15y": 9.98
+    },
+    "48": {
+     "x": -2.21,
+     "rate_last": 8.9,
+     "rate_two_year": 9.35,
+     "own_mean_15y": 11.56
+    },
+    "49": {
+     "x": -0.9867,
+     "rate_last": 5.4,
+     "rate_two_year": 5.8,
+     "own_mean_15y": 6.787
+    },
+    "50": {
+     "x": -0.6667,
+     "rate_last": 4.2,
+     "rate_two_year": 3.9,
+     "own_mean_15y": 4.567
+    },
+    "51": {
+     "x": -1.9933,
+     "rate_last": 6.5,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 8.593
+    },
+    "53": {
+     "x": -1.38,
+     "rate_last": 5.1,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 5.68
+    },
+    "54": {
+     "x": -1.2967,
+     "rate_last": 7.4,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 9.347
+    },
+    "55": {
+     "x": -2.2667,
+     "rate_last": 4.6,
+     "rate_two_year": 4.7,
+     "own_mean_15y": 6.967
+    },
+    "56": {
+     "x": 5.9767,
+     "rate_last": 13.0,
+     "rate_two_year": 13.85,
+     "own_mean_15y": 7.873
+    }
+   }
+  },
+  "2019": {
+   "information_date": "2020-06-01",
+   "report": 2019,
+   "report_public_from": "2020-06-01",
+   "last_year": 2019,
+   "states": {
+    "01": {
+     "x": -0.7067,
+     "rate_last": 12.6,
+     "rate_two_year": 12.9,
+     "own_mean_15y": 13.607
+    },
+    "02": {
+     "x": 1.98,
+     "rate_last": 7.5,
+     "rate_two_year": 9.3,
+     "own_mean_15y": 7.32
+    },
+    "04": {
+     "x": -4.44,
+     "rate_last": 5.8,
+     "rate_two_year": 5.9,
+     "own_mean_15y": 10.34
+    },
+    "05": {
+     "x": -2.3433,
+     "rate_last": 9.6,
+     "rate_two_year": 9.75,
+     "own_mean_15y": 12.093
+    },
+    "06": {
+     "x": -1.0933,
+     "rate_last": 4.2,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 5.393
+    },
+    "08": {
+     "x": -3.5233,
+     "rate_last": 4.1,
+     "rate_two_year": 3.75,
+     "own_mean_15y": 7.273
+    },
+    "09": {
+     "x": -1.75,
+     "rate_last": 5.6,
+     "rate_two_year": 5.85,
+     "own_mean_15y": 7.6
+    },
+    "10": {
+     "x": -2.9667,
+     "rate_last": 6.3,
+     "rate_two_year": 6.7,
+     "own_mean_15y": 9.667
+    },
+    "11": {
+     "x": -0.73,
+     "rate_last": 6.0,
+     "rate_two_year": 6.95,
+     "own_mean_15y": 7.68
+    },
+    "12": {
+     "x": -3.2933,
+     "rate_last": 8.4,
+     "rate_two_year": 8.3,
+     "own_mean_15y": 11.593
+    },
+    "13": {
+     "x": -3.2833,
+     "rate_last": 7.6,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 10.633
+    },
+    "15": {
+     "x": -0.27,
+     "rate_last": 7.4,
+     "rate_two_year": 7.95,
+     "own_mean_15y": 8.22
+    },
+    "16": {
+     "x": -2.3733,
+     "rate_last": 4.5,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 7.373
+    },
+    "17": {
+     "x": -2.1967,
+     "rate_last": 7.5,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 9.647
+    },
+    "18": {
+     "x": -3.7833,
+     "rate_last": 6.7,
+     "rate_two_year": 7.85,
+     "own_mean_15y": 11.633
+    },
+    "19": {
+     "x": -1.0033,
+     "rate_last": 6.7,
+     "rate_two_year": 7.05,
+     "own_mean_15y": 8.053
+    },
+    "20": {
+     "x": 0.5033,
+     "rate_last": 11.8,
+     "rate_two_year": 11.15,
+     "own_mean_15y": 10.647
+    },
+    "21": {
+     "x": -1.5767,
+     "rate_last": 8.5,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 8.927
+    },
+    "22": {
+     "x": 0.1267,
+     "rate_last": 10.7,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 10.273
+    },
+    "23": {
+     "x": -1.3767,
+     "rate_last": 4.1,
+     "rate_two_year": 4.25,
+     "own_mean_15y": 5.627
+    },
+    "24": {
+     "x": -0.7367,
+     "rate_last": 8.1,
+     "rate_two_year": 8.55,
+     "own_mean_15y": 9.287
+    },
+    "25": {
+     "x": -1.6267,
+     "rate_last": 3.6,
+     "rate_two_year": 3.9,
+     "own_mean_15y": 5.527
+    },
+    "26": {
+     "x": -4.1667,
+     "rate_last": 6.8,
+     "rate_two_year": 7.1,
+     "own_mean_15y": 11.267
+    },
+    "27": {
+     "x": -1.72,
+     "rate_last": 5.0,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 6.72
+    },
+    "28": {
+     "x": -2.7267,
+     "rate_last": 8.7,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 11.927
+    },
+    "29": {
+     "x": -1.0367,
+     "rate_last": 9.3,
+     "rate_two_year": 9.65,
+     "own_mean_15y": 10.687
+    },
+    "30": {
+     "x": -0.5367,
+     "rate_last": 5.0,
+     "rate_two_year": 5.45,
+     "own_mean_15y": 5.987
+    },
+    "31": {
+     "x": -0.8733,
+     "rate_last": 6.5,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 7.773
+    },
+    "32": {
+     "x": -3.8667,
+     "rate_last": 5.8,
+     "rate_two_year": 6.0,
+     "own_mean_15y": 9.867
+    },
+    "33": {
+     "x": -1.97,
+     "rate_last": 4.0,
+     "rate_two_year": 3.85,
+     "own_mean_15y": 5.82
+    },
+    "34": {
+     "x": -2.3733,
+     "rate_last": 4.2,
+     "rate_two_year": 4.6,
+     "own_mean_15y": 6.973
+    },
+    "35": {
+     "x": -0.5533,
+     "rate_last": 7.1,
+     "rate_two_year": 8.1,
+     "own_mean_15y": 8.653
+    },
+    "36": {
+     "x": -0.38,
+     "rate_last": 5.2,
+     "rate_two_year": 5.2,
+     "own_mean_15y": 5.58
+    },
+    "37": {
+     "x": -3.46,
+     "rate_last": 6.7,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 10.36
+    },
+    "38": {
+     "x": 3.0367,
+     "rate_last": 11.6,
+     "rate_two_year": 12.95,
+     "own_mean_15y": 9.913
+    },
+    "39": {
+     "x": -2.6167,
+     "rate_last": 6.4,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 9.367
+    },
+    "40": {
+     "x": 0.4067,
+     "rate_last": 10.0,
+     "rate_two_year": 10.8,
+     "own_mean_15y": 10.393
+    },
+    "41": {
+     "x": -0.4833,
+     "rate_last": 5.1,
+     "rate_two_year": 4.85,
+     "own_mean_15y": 5.333
+    },
+    "42": {
+     "x": -1.6433,
+     "rate_last": 7.2,
+     "rate_two_year": 6.95,
+     "own_mean_15y": 8.593
+    },
+    "44": {
+     "x": -2.79,
+     "rate_last": 3.9,
+     "rate_two_year": 3.55,
+     "own_mean_15y": 6.34
+    },
+    "45": {
+     "x": -0.3733,
+     "rate_last": 10.8,
+     "rate_two_year": 10.9,
+     "own_mean_15y": 11.273
+    },
+    "46": {
+     "x": 0.1467,
+     "rate_last": 9.5,
+     "rate_two_year": 8.4,
+     "own_mean_15y": 8.253
+    },
+    "47": {
+     "x": -0.6367,
+     "rate_last": 10.1,
+     "rate_two_year": 9.35,
+     "own_mean_15y": 9.987
+    },
+    "48": {
+     "x": -2.0667,
+     "rate_last": 9.5,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 11.267
+    },
+    "49": {
+     "x": -1.8467,
+     "rate_last": 3.8,
+     "rate_two_year": 4.6,
+     "own_mean_15y": 6.447
+    },
+    "50": {
+     "x": -0.2467,
+     "rate_last": 4.4,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 4.547
+    },
+    "51": {
+     "x": -1.55,
+     "rate_last": 7.0,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 8.3
+    },
+    "53": {
+     "x": -0.7133,
+     "rate_last": 4.1,
+     "rate_two_year": 4.6,
+     "own_mean_15y": 5.313
+    },
+    "54": {
+     "x": -2.4667,
+     "rate_last": 5.8,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 9.067
+    },
+    "55": {
+     "x": -1.98,
+     "rate_last": 4.8,
+     "rate_two_year": 4.7,
+     "own_mean_15y": 6.68
+    },
+    "56": {
+     "x": 2.51,
+     "rate_last": 8.1,
+     "rate_two_year": 10.55,
+     "own_mean_15y": 8.04
+    }
+   }
+  }
+ },
+ "retrocasts": {
+  "ca_adu_2017": {
+   "information_date": "2016-12-31",
+   "report": 2015,
+   "report_public_from": "2016-06-01",
+   "last_year": 2015,
+   "states": {
+    "01": {
+     "x": 0.71,
+     "rate_last": 14.9,
+     "rate_two_year": 14.45,
+     "own_mean_15y": 13.74
+    },
+    "02": {
+     "x": -0.0267,
+     "rate_last": 6.8,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 6.827
+    },
+    "04": {
+     "x": -3.0267,
+     "rate_last": 7.7,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 11.627
+    },
+    "05": {
+     "x": 0.3667,
+     "rate_last": 11.3,
+     "rate_two_year": 13.0,
+     "own_mean_15y": 12.633
+    },
+    "06": {
+     "x": -1.3267,
+     "rate_last": 4.1,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 5.627
+    },
+    "08": {
+     "x": -3.96,
+     "rate_last": 5.3,
+     "rate_two_year": 5.1,
+     "own_mean_15y": 9.06
+    },
+    "09": {
+     "x": -1.8567,
+     "rate_last": 6.3,
+     "rate_two_year": 6.05,
+     "own_mean_15y": 7.907
+    },
+    "10": {
+     "x": -3.62,
+     "rate_last": 6.4,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 10.52
+    },
+    "11": {
+     "x": -2.9633,
+     "rate_last": 5.4,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 8.913
+    },
+    "12": {
+     "x": -3.3233,
+     "rate_last": 8.0,
+     "rate_two_year": 9.05,
+     "own_mean_15y": 12.373
+    },
+    "13": {
+     "x": -3.65,
+     "rate_last": 8.0,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 12.5
+    },
+    "15": {
+     "x": 0.4867,
+     "rate_last": 8.7,
+     "rate_two_year": 8.5,
+     "own_mean_15y": 8.013
+    },
+    "16": {
+     "x": -1.97,
+     "rate_last": 5.8,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 7.92
+    },
+    "17": {
+     "x": -2.3767,
+     "rate_last": 7.5,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 10.727
+    },
+    "18": {
+     "x": -2.4467,
+     "rate_last": 9.2,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 12.447
+    },
+    "19": {
+     "x": -2.8867,
+     "rate_last": 5.7,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 8.587
+    },
+    "20": {
+     "x": -0.3067,
+     "rate_last": 12.0,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 10.707
+    },
+    "21": {
+     "x": -2.5933,
+     "rate_last": 7.7,
+     "rate_two_year": 7.1,
+     "own_mean_15y": 9.693
+    },
+    "22": {
+     "x": -0.4267,
+     "rate_last": 10.0,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 9.627
+    },
+    "23": {
+     "x": -1.3367,
+     "rate_last": 4.4,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 6.087
+    },
+    "24": {
+     "x": -1.5067,
+     "rate_last": 8.1,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 9.307
+    },
+    "25": {
+     "x": -0.8333,
+     "rate_last": 4.2,
+     "rate_two_year": 4.9,
+     "own_mean_15y": 5.733
+    },
+    "26": {
+     "x": -4.5067,
+     "rate_last": 7.4,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 12.307
+    },
+    "27": {
+     "x": -2.0767,
+     "rate_last": 4.9,
+     "rate_two_year": 5.25,
+     "own_mean_15y": 7.327
+    },
+    "28": {
+     "x": -2.3367,
+     "rate_last": 10.4,
+     "rate_two_year": 10.75,
+     "own_mean_15y": 13.087
+    },
+    "29": {
+     "x": -1.7267,
+     "rate_last": 9.1,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 11.227
+    },
+    "30": {
+     "x": -2.57,
+     "rate_last": 3.9,
+     "rate_two_year": 3.95,
+     "own_mean_15y": 6.52
+    },
+    "31": {
+     "x": -2.8533,
+     "rate_last": 5.9,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 8.553
+    },
+    "32": {
+     "x": -2.51,
+     "rate_last": 8.0,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 11.36
+    },
+    "33": {
+     "x": -0.27,
+     "rate_last": 5.7,
+     "rate_two_year": 5.65,
+     "own_mean_15y": 5.92
+    },
+    "34": {
+     "x": -1.2567,
+     "rate_last": 5.5,
+     "rate_two_year": 5.85,
+     "own_mean_15y": 7.107
+    },
+    "35": {
+     "x": 1.45,
+     "rate_last": 10.3,
+     "rate_two_year": 10.55,
+     "own_mean_15y": 9.1
+    },
+    "36": {
+     "x": -0.7133,
+     "rate_last": 5.1,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 5.713
+    },
+    "37": {
+     "x": -3.0367,
+     "rate_last": 9.8,
+     "rate_two_year": 8.95,
+     "own_mean_15y": 11.987
+    },
+    "38": {
+     "x": 0.3,
+     "rate_last": 9.6,
+     "rate_two_year": 9.1,
+     "own_mean_15y": 8.8
+    },
+    "39": {
+     "x": -2.9933,
+     "rate_last": 7.8,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 10.593
+    },
+    "40": {
+     "x": -1.2633,
+     "rate_last": 8.3,
+     "rate_two_year": 9.85,
+     "own_mean_15y": 11.113
+    },
+    "41": {
+     "x": -2.13,
+     "rate_last": 4.6,
+     "rate_two_year": 4.35,
+     "own_mean_15y": 6.48
+    },
+    "42": {
+     "x": -1.2767,
+     "rate_last": 7.2,
+     "rate_two_year": 7.95,
+     "own_mean_15y": 9.227
+    },
+    "44": {
+     "x": -1.1167,
+     "rate_last": 4.4,
+     "rate_two_year": 5.55,
+     "own_mean_15y": 6.667
+    },
+    "45": {
+     "x": -2.35,
+     "rate_last": 8.9,
+     "rate_two_year": 10.45,
+     "own_mean_15y": 12.8
+    },
+    "46": {
+     "x": -1.5967,
+     "rate_last": 6.4,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 8.947
+    },
+    "47": {
+     "x": -2.2733,
+     "rate_last": 7.5,
+     "rate_two_year": 8.0,
+     "own_mean_15y": 10.273
+    },
+    "48": {
+     "x": -2.6033,
+     "rate_last": 9.6,
+     "rate_two_year": 9.55,
+     "own_mean_15y": 12.153
+    },
+    "49": {
+     "x": -0.2433,
+     "rate_last": 5.1,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 7.093
+    },
+    "50": {
+     "x": 0.0767,
+     "rate_last": 4.5,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 4.673
+    },
+    "51": {
+     "x": -1.9067,
+     "rate_last": 6.6,
+     "rate_two_year": 7.0,
+     "own_mean_15y": 8.907
+    },
+    "53": {
+     "x": -1.8033,
+     "rate_last": 4.6,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 6.553
+    },
+    "54": {
+     "x": -1.3133,
+     "rate_last": 8.3,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 10.013
+    },
+    "55": {
+     "x": -2.3833,
+     "rate_last": 5.3,
+     "rate_two_year": 4.95,
+     "own_mean_15y": 7.333
+    },
+    "56": {
+     "x": 2.04,
+     "rate_last": 9.8,
+     "rate_two_year": 8.9,
+     "own_mean_15y": 6.86
+    }
+   }
+  },
+  "mpls_2040_2019": {
+   "information_date": "2019-11-07",
+   "report": 2018,
+   "report_public_from": "2019-06-01",
+   "last_year": 2018,
+   "states": {
+    "01": {
+     "x": -0.1533,
+     "rate_last": 13.2,
+     "rate_two_year": 13.6,
+     "own_mean_15y": 13.753
+    },
+    "02": {
+     "x": 1.9633,
+     "rate_last": 11.1,
+     "rate_two_year": 9.25,
+     "own_mean_15y": 7.287
+    },
+    "04": {
+     "x": -3.9567,
+     "rate_last": 6.0,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 10.707
+    },
+    "05": {
+     "x": -1.6033,
+     "rate_last": 9.9,
+     "rate_two_year": 10.75,
+     "own_mean_15y": 12.353
+    },
+    "06": {
+     "x": -1.1233,
+     "rate_last": 4.4,
+     "rate_two_year": 4.35,
+     "own_mean_15y": 5.473
+    },
+    "08": {
+     "x": -3.3967,
+     "rate_last": 3.4,
+     "rate_two_year": 4.45,
+     "own_mean_15y": 7.847
+    },
+    "09": {
+     "x": -1.3367,
+     "rate_last": 6.1,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 7.787
+    },
+    "10": {
+     "x": -3.23,
+     "rate_last": 7.1,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 9.98
+    },
+    "11": {
+     "x": -0.5333,
+     "rate_last": 7.9,
+     "rate_two_year": 7.5,
+     "own_mean_15y": 8.033
+    },
+    "12": {
+     "x": -3.4633,
+     "rate_last": 8.2,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 11.813
+    },
+    "13": {
+     "x": -3.8633,
+     "rate_last": 7.1,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 11.213
+    },
+    "15": {
+     "x": 0.36,
+     "rate_last": 8.5,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 8.24
+    },
+    "16": {
+     "x": -1.1267,
+     "rate_last": 5.5,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 7.727
+    },
+    "17": {
+     "x": -2.4333,
+     "rate_last": 7.4,
+     "rate_two_year": 7.7,
+     "own_mean_15y": 10.133
+    },
+    "18": {
+     "x": -2.3467,
+     "rate_last": 9.0,
+     "rate_two_year": 9.7,
+     "own_mean_15y": 12.047
+    },
+    "19": {
+     "x": -1.0333,
+     "rate_last": 7.4,
+     "rate_two_year": 7.2,
+     "own_mean_15y": 8.233
+    },
+    "20": {
+     "x": 0.2333,
+     "rate_last": 10.5,
+     "rate_two_year": 11.0,
+     "own_mean_15y": 10.767
+    },
+    "21": {
+     "x": -2.3133,
+     "rate_last": 6.2,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 9.113
+    },
+    "22": {
+     "x": 0.3533,
+     "rate_last": 10.1,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 10.047
+    },
+    "23": {
+     "x": -1.6067,
+     "rate_last": 4.4,
+     "rate_two_year": 4.2,
+     "own_mean_15y": 5.807
+    },
+    "24": {
+     "x": -0.8933,
+     "rate_last": 9.0,
+     "rate_two_year": 8.4,
+     "own_mean_15y": 9.293
+    },
+    "25": {
+     "x": -1.17,
+     "rate_last": 4.2,
+     "rate_two_year": 4.55,
+     "own_mean_15y": 5.72
+    },
+    "26": {
+     "x": -4.18,
+     "rate_last": 7.4,
+     "rate_two_year": 7.5,
+     "own_mean_15y": 11.68
+    },
+    "27": {
+     "x": -1.5933,
+     "rate_last": 5.0,
+     "rate_two_year": 5.4,
+     "own_mean_15y": 6.993
+    },
+    "28": {
+     "x": -1.43,
+     "rate_last": 9.7,
+     "rate_two_year": 10.75,
+     "own_mean_15y": 12.18
+    },
+    "29": {
+     "x": -0.8033,
+     "rate_last": 10.0,
+     "rate_two_year": 9.95,
+     "own_mean_15y": 10.753
+    },
+    "30": {
+     "x": 0.1,
+     "rate_last": 5.9,
+     "rate_two_year": 6.4,
+     "own_mean_15y": 6.3
+    },
+    "31": {
+     "x": -0.8233,
+     "rate_last": 7.3,
+     "rate_two_year": 7.15,
+     "own_mean_15y": 7.973
+    },
+    "32": {
+     "x": -3.7367,
+     "rate_last": 6.2,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 10.187
+    },
+    "33": {
+     "x": -2.1733,
+     "rate_last": 3.7,
+     "rate_two_year": 3.7,
+     "own_mean_15y": 5.873
+    },
+    "34": {
+     "x": -2.1567,
+     "rate_last": 5.0,
+     "rate_two_year": 4.95,
+     "own_mean_15y": 7.107
+    },
+    "35": {
+     "x": 1.08,
+     "rate_last": 9.1,
+     "rate_two_year": 9.8,
+     "own_mean_15y": 8.72
+    },
+    "36": {
+     "x": -0.44,
+     "rate_last": 5.2,
+     "rate_two_year": 5.2,
+     "own_mean_15y": 5.64
+    },
+    "37": {
+     "x": -3.35,
+     "rate_last": 7.1,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 10.8
+    },
+    "38": {
+     "x": 5.6667,
+     "rate_last": 14.3,
+     "rate_two_year": 15.5,
+     "own_mean_15y": 9.833
+    },
+    "39": {
+     "x": -2.9567,
+     "rate_last": 7.1,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 9.807
+    },
+    "40": {
+     "x": -0.3033,
+     "rate_last": 11.6,
+     "rate_two_year": 10.35,
+     "own_mean_15y": 10.653
+    },
+    "41": {
+     "x": -0.68,
+     "rate_last": 4.6,
+     "rate_two_year": 5.1,
+     "own_mean_15y": 5.78
+    },
+    "42": {
+     "x": -1.9433,
+     "rate_last": 6.7,
+     "rate_two_year": 6.95,
+     "own_mean_15y": 8.893
+    },
+    "44": {
+     "x": -3.1367,
+     "rate_last": 3.2,
+     "rate_two_year": 3.35,
+     "own_mean_15y": 6.487
+    },
+    "45": {
+     "x": -0.8333,
+     "rate_last": 11.0,
+     "rate_two_year": 10.7,
+     "own_mean_15y": 11.533
+    },
+    "46": {
+     "x": -1.1167,
+     "rate_last": 7.3,
+     "rate_two_year": 7.25,
+     "own_mean_15y": 8.367
+    },
+    "47": {
+     "x": -1.78,
+     "rate_last": 8.6,
+     "rate_two_year": 8.2,
+     "own_mean_15y": 9.98
+    },
+    "48": {
+     "x": -2.21,
+     "rate_last": 8.9,
+     "rate_two_year": 9.35,
+     "own_mean_15y": 11.56
+    },
+    "49": {
+     "x": -0.9867,
+     "rate_last": 5.4,
+     "rate_two_year": 5.8,
+     "own_mean_15y": 6.787
+    },
+    "50": {
+     "x": -0.6667,
+     "rate_last": 4.2,
+     "rate_two_year": 3.9,
+     "own_mean_15y": 4.567
+    },
+    "51": {
+     "x": -1.9933,
+     "rate_last": 6.5,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 8.593
+    },
+    "53": {
+     "x": -1.38,
+     "rate_last": 5.1,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 5.68
+    },
+    "54": {
+     "x": -1.2967,
+     "rate_last": 7.4,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 9.347
+    },
+    "55": {
+     "x": -2.2667,
+     "rate_last": 4.6,
+     "rate_two_year": 4.7,
+     "own_mean_15y": 6.967
+    },
+    "56": {
+     "x": 5.9767,
+     "rate_last": 13.0,
+     "rate_two_year": 13.85,
+     "own_mean_15y": 7.873
+    }
+   }
+  },
+  "nh_adu_2017": {
+   "information_date": "2016-12-31",
+   "report": 2015,
+   "report_public_from": "2016-06-01",
+   "last_year": 2015,
+   "states": {
+    "01": {
+     "x": 0.71,
+     "rate_last": 14.9,
+     "rate_two_year": 14.45,
+     "own_mean_15y": 13.74
+    },
+    "02": {
+     "x": -0.0267,
+     "rate_last": 6.8,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 6.827
+    },
+    "04": {
+     "x": -3.0267,
+     "rate_last": 7.7,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 11.627
+    },
+    "05": {
+     "x": 0.3667,
+     "rate_last": 11.3,
+     "rate_two_year": 13.0,
+     "own_mean_15y": 12.633
+    },
+    "06": {
+     "x": -1.3267,
+     "rate_last": 4.1,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 5.627
+    },
+    "08": {
+     "x": -3.96,
+     "rate_last": 5.3,
+     "rate_two_year": 5.1,
+     "own_mean_15y": 9.06
+    },
+    "09": {
+     "x": -1.8567,
+     "rate_last": 6.3,
+     "rate_two_year": 6.05,
+     "own_mean_15y": 7.907
+    },
+    "10": {
+     "x": -3.62,
+     "rate_last": 6.4,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 10.52
+    },
+    "11": {
+     "x": -2.9633,
+     "rate_last": 5.4,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 8.913
+    },
+    "12": {
+     "x": -3.3233,
+     "rate_last": 8.0,
+     "rate_two_year": 9.05,
+     "own_mean_15y": 12.373
+    },
+    "13": {
+     "x": -3.65,
+     "rate_last": 8.0,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 12.5
+    },
+    "15": {
+     "x": 0.4867,
+     "rate_last": 8.7,
+     "rate_two_year": 8.5,
+     "own_mean_15y": 8.013
+    },
+    "16": {
+     "x": -1.97,
+     "rate_last": 5.8,
+     "rate_two_year": 5.95,
+     "own_mean_15y": 7.92
+    },
+    "17": {
+     "x": -2.3767,
+     "rate_last": 7.5,
+     "rate_two_year": 8.35,
+     "own_mean_15y": 10.727
+    },
+    "18": {
+     "x": -2.4467,
+     "rate_last": 9.2,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 12.447
+    },
+    "19": {
+     "x": -2.8867,
+     "rate_last": 5.7,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 8.587
+    },
+    "20": {
+     "x": -0.3067,
+     "rate_last": 12.0,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 10.707
+    },
+    "21": {
+     "x": -2.5933,
+     "rate_last": 7.7,
+     "rate_two_year": 7.1,
+     "own_mean_15y": 9.693
+    },
+    "22": {
+     "x": -0.4267,
+     "rate_last": 10.0,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 9.627
+    },
+    "23": {
+     "x": -1.3367,
+     "rate_last": 4.4,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 6.087
+    },
+    "24": {
+     "x": -1.5067,
+     "rate_last": 8.1,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 9.307
+    },
+    "25": {
+     "x": -0.8333,
+     "rate_last": 4.2,
+     "rate_two_year": 4.9,
+     "own_mean_15y": 5.733
+    },
+    "26": {
+     "x": -4.5067,
+     "rate_last": 7.4,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 12.307
+    },
+    "27": {
+     "x": -2.0767,
+     "rate_last": 4.9,
+     "rate_two_year": 5.25,
+     "own_mean_15y": 7.327
+    },
+    "28": {
+     "x": -2.3367,
+     "rate_last": 10.4,
+     "rate_two_year": 10.75,
+     "own_mean_15y": 13.087
+    },
+    "29": {
+     "x": -1.7267,
+     "rate_last": 9.1,
+     "rate_two_year": 9.5,
+     "own_mean_15y": 11.227
+    },
+    "30": {
+     "x": -2.57,
+     "rate_last": 3.9,
+     "rate_two_year": 3.95,
+     "own_mean_15y": 6.52
+    },
+    "31": {
+     "x": -2.8533,
+     "rate_last": 5.9,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 8.553
+    },
+    "32": {
+     "x": -2.51,
+     "rate_last": 8.0,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 11.36
+    },
+    "33": {
+     "x": -0.27,
+     "rate_last": 5.7,
+     "rate_two_year": 5.65,
+     "own_mean_15y": 5.92
+    },
+    "34": {
+     "x": -1.2567,
+     "rate_last": 5.5,
+     "rate_two_year": 5.85,
+     "own_mean_15y": 7.107
+    },
+    "35": {
+     "x": 1.45,
+     "rate_last": 10.3,
+     "rate_two_year": 10.55,
+     "own_mean_15y": 9.1
+    },
+    "36": {
+     "x": -0.7133,
+     "rate_last": 5.1,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 5.713
+    },
+    "37": {
+     "x": -3.0367,
+     "rate_last": 9.8,
+     "rate_two_year": 8.95,
+     "own_mean_15y": 11.987
+    },
+    "38": {
+     "x": 0.3,
+     "rate_last": 9.6,
+     "rate_two_year": 9.1,
+     "own_mean_15y": 8.8
+    },
+    "39": {
+     "x": -2.9933,
+     "rate_last": 7.8,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 10.593
+    },
+    "40": {
+     "x": -1.2633,
+     "rate_last": 8.3,
+     "rate_two_year": 9.85,
+     "own_mean_15y": 11.113
+    },
+    "41": {
+     "x": -2.13,
+     "rate_last": 4.6,
+     "rate_two_year": 4.35,
+     "own_mean_15y": 6.48
+    },
+    "42": {
+     "x": -1.2767,
+     "rate_last": 7.2,
+     "rate_two_year": 7.95,
+     "own_mean_15y": 9.227
+    },
+    "44": {
+     "x": -1.1167,
+     "rate_last": 4.4,
+     "rate_two_year": 5.55,
+     "own_mean_15y": 6.667
+    },
+    "45": {
+     "x": -2.35,
+     "rate_last": 8.9,
+     "rate_two_year": 10.45,
+     "own_mean_15y": 12.8
+    },
+    "46": {
+     "x": -1.5967,
+     "rate_last": 6.4,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 8.947
+    },
+    "47": {
+     "x": -2.2733,
+     "rate_last": 7.5,
+     "rate_two_year": 8.0,
+     "own_mean_15y": 10.273
+    },
+    "48": {
+     "x": -2.6033,
+     "rate_last": 9.6,
+     "rate_two_year": 9.55,
+     "own_mean_15y": 12.153
+    },
+    "49": {
+     "x": -0.2433,
+     "rate_last": 5.1,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 7.093
+    },
+    "50": {
+     "x": 0.0767,
+     "rate_last": 4.5,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 4.673
+    },
+    "51": {
+     "x": -1.9067,
+     "rate_last": 6.6,
+     "rate_two_year": 7.0,
+     "own_mean_15y": 8.907
+    },
+    "53": {
+     "x": -1.8033,
+     "rate_last": 4.6,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 6.553
+    },
+    "54": {
+     "x": -1.3133,
+     "rate_last": 8.3,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 10.013
+    },
+    "55": {
+     "x": -2.3833,
+     "rate_last": 5.3,
+     "rate_two_year": 4.95,
+     "own_mean_15y": 7.333
+    },
+    "56": {
+     "x": 2.04,
+     "rate_last": 9.8,
+     "rate_two_year": 8.9,
+     "own_mean_15y": 6.86
+    }
+   }
+  },
+  "houston_lot_size_2013": {
+   "information_date": "2013-04-23",
+   "report": 2011,
+   "report_public_from": "2012-06-01",
+   "last_year": 2011,
+   "states": {
+    "01": {
+     "x": -0.13,
+     "rate_last": 14.2,
+     "rate_two_year": 13.15,
+     "own_mean_15y": 13.28
+    },
+    "02": {
+     "x": -1.3267,
+     "rate_last": 5.8,
+     "rate_two_year": 5.7,
+     "own_mean_15y": 7.027
+    },
+    "04": {
+     "x": 2.0033,
+     "rate_last": 12.4,
+     "rate_two_year": 13.65,
+     "own_mean_15y": 11.647
+    },
+    "05": {
+     "x": -0.2467,
+     "rate_last": 12.6,
+     "rate_two_year": 12.0,
+     "own_mean_15y": 12.247
+    },
+    "06": {
+     "x": 0.9667,
+     "rate_last": 6.1,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 5.833
+    },
+    "08": {
+     "x": -1.3033,
+     "rate_last": 7.4,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 8.953
+    },
+    "09": {
+     "x": 1.82,
+     "rate_last": 9.5,
+     "rate_two_year": 10.1,
+     "own_mean_15y": 8.28
+    },
+    "10": {
+     "x": -0.5367,
+     "rate_last": 11.2,
+     "rate_two_year": 10.55,
+     "own_mean_15y": 11.087
+    },
+    "11": {
+     "x": -1.6867,
+     "rate_last": 8.4,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 10.387
+    },
+    "12": {
+     "x": 2.7667,
+     "rate_last": 14.9,
+     "rate_two_year": 15.0,
+     "own_mean_15y": 12.233
+    },
+    "13": {
+     "x": -1.6833,
+     "rate_last": 10.0,
+     "rate_two_year": 11.15,
+     "own_mean_15y": 12.833
+    },
+    "15": {
+     "x": 1.43,
+     "rate_last": 9.4,
+     "rate_two_year": 8.75,
+     "own_mean_15y": 7.32
+    },
+    "16": {
+     "x": 0.95,
+     "rate_last": 8.9,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 7.9
+    },
+    "17": {
+     "x": 0.22,
+     "rate_last": 10.2,
+     "rate_two_year": 10.6,
+     "own_mean_15y": 10.38
+    },
+    "18": {
+     "x": 0.5,
+     "rate_last": 13.0,
+     "rate_two_year": 12.4,
+     "own_mean_15y": 11.9
+    },
+    "19": {
+     "x": -1.1033,
+     "rate_last": 7.2,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 8.753
+    },
+    "20": {
+     "x": -0.4333,
+     "rate_last": 8.7,
+     "rate_two_year": 10.0,
+     "own_mean_15y": 10.433
+    },
+    "21": {
+     "x": 0.2833,
+     "rate_last": 10.5,
+     "rate_two_year": 10.45,
+     "own_mean_15y": 10.167
+    },
+    "22": {
+     "x": 2.32,
+     "rate_last": 11.7,
+     "rate_two_year": 12.1,
+     "own_mean_15y": 9.78
+    },
+    "23": {
+     "x": -0.2967,
+     "rate_last": 6.1,
+     "rate_two_year": 6.15,
+     "own_mean_15y": 6.447
+    },
+    "24": {
+     "x": 1.64,
+     "rate_last": 10.1,
+     "rate_two_year": 10.3,
+     "own_mean_15y": 8.66
+    },
+    "25": {
+     "x": 0.7667,
+     "rate_last": 5.8,
+     "rate_two_year": 6.2,
+     "own_mean_15y": 5.433
+    },
+    "26": {
+     "x": 0.8633,
+     "rate_last": 13.2,
+     "rate_two_year": 13.15,
+     "own_mean_15y": 12.287
+    },
+    "27": {
+     "x": 0.5867,
+     "rate_last": 7.3,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 7.213
+    },
+    "28": {
+     "x": 2.09,
+     "rate_last": 14.5,
+     "rate_two_year": 15.05,
+     "own_mean_15y": 12.96
+    },
+    "29": {
+     "x": -0.2,
+     "rate_last": 10.8,
+     "rate_two_year": 11.2,
+     "own_mean_15y": 11.4
+    },
+    "30": {
+     "x": -1.5333,
+     "rate_last": 4.9,
+     "rate_two_year": 5.3,
+     "own_mean_15y": 6.833
+    },
+    "31": {
+     "x": -1.27,
+     "rate_last": 8.1,
+     "rate_two_year": 7.65,
+     "own_mean_15y": 8.92
+    },
+    "32": {
+     "x": 1.1467,
+     "rate_last": 11.0,
+     "rate_two_year": 12.2,
+     "own_mean_15y": 11.053
+    },
+    "33": {
+     "x": 1.91,
+     "rate_last": 7.5,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 5.44
+    },
+    "34": {
+     "x": 2.6767,
+     "rate_last": 8.8,
+     "rate_two_year": 8.95,
+     "own_mean_15y": 6.273
+    },
+    "35": {
+     "x": -2.7633,
+     "rate_last": 7.4,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 9.613
+    },
+    "36": {
+     "x": 0.7233,
+     "rate_last": 6.5,
+     "rate_two_year": 6.65,
+     "own_mean_15y": 5.927
+    },
+    "37": {
+     "x": -0.6367,
+     "rate_last": 11.3,
+     "rate_two_year": 11.65,
+     "own_mean_15y": 12.287
+    },
+    "38": {
+     "x": -0.68,
+     "rate_last": 9.8,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 9.28
+    },
+    "39": {
+     "x": 0.16,
+     "rate_last": 10.5,
+     "rate_two_year": 11.0,
+     "own_mean_15y": 10.84
+    },
+    "40": {
+     "x": -1.54,
+     "rate_last": 10.1,
+     "rate_two_year": 10.5,
+     "own_mean_15y": 12.04
+    },
+    "41": {
+     "x": -2.3967,
+     "rate_last": 4.0,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 7.147
+    },
+    "42": {
+     "x": -0.7133,
+     "rate_last": 8.6,
+     "rate_two_year": 8.7,
+     "own_mean_15y": 9.413
+    },
+    "44": {
+     "x": 0.9867,
+     "rate_last": 7.9,
+     "rate_two_year": 7.5,
+     "own_mean_15y": 6.513
+    },
+    "45": {
+     "x": -1.51,
+     "rate_last": 11.6,
+     "rate_two_year": 12.75,
+     "own_mean_15y": 14.26
+    },
+    "46": {
+     "x": -0.1767,
+     "rate_last": 9.2,
+     "rate_two_year": 9.35,
+     "own_mean_15y": 9.527
+    },
+    "47": {
+     "x": 2.4167,
+     "rate_last": 12.0,
+     "rate_two_year": 12.25,
+     "own_mean_15y": 9.833
+    },
+    "48": {
+     "x": 0.8133,
+     "rate_last": 12.3,
+     "rate_two_year": 12.8,
+     "own_mean_15y": 11.987
+    },
+    "49": {
+     "x": -1.5333,
+     "rate_last": 6.4,
+     "rate_two_year": 6.8,
+     "own_mean_15y": 8.333
+    },
+    "50": {
+     "x": 0.65,
+     "rate_last": 4.2,
+     "rate_two_year": 5.15,
+     "own_mean_15y": 4.5
+    },
+    "51": {
+     "x": 1.2533,
+     "rate_last": 9.9,
+     "rate_two_year": 10.2,
+     "own_mean_15y": 8.947
+    },
+    "53": {
+     "x": -0.1,
+     "rate_last": 6.0,
+     "rate_two_year": 6.5,
+     "own_mean_15y": 6.6
+    },
+    "54": {
+     "x": -1.9833,
+     "rate_last": 7.9,
+     "rate_two_year": 8.05,
+     "own_mean_15y": 10.033
+    },
+    "55": {
+     "x": 0.3,
+     "rate_last": 6.6,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 7.3
+    },
+    "56": {
+     "x": 0.1667,
+     "rate_last": 6.5,
+     "rate_two_year": 7.4,
+     "own_mean_15y": 7.233
+    }
+   }
+  },
+  "portland_rip_2020": {
+   "information_date": "2020-08-11",
+   "report": 2019,
+   "report_public_from": "2020-06-01",
+   "last_year": 2019,
+   "states": {
+    "01": {
+     "x": -0.7067,
+     "rate_last": 12.6,
+     "rate_two_year": 12.9,
+     "own_mean_15y": 13.607
+    },
+    "02": {
+     "x": 1.98,
+     "rate_last": 7.5,
+     "rate_two_year": 9.3,
+     "own_mean_15y": 7.32
+    },
+    "04": {
+     "x": -4.44,
+     "rate_last": 5.8,
+     "rate_two_year": 5.9,
+     "own_mean_15y": 10.34
+    },
+    "05": {
+     "x": -2.3433,
+     "rate_last": 9.6,
+     "rate_two_year": 9.75,
+     "own_mean_15y": 12.093
+    },
+    "06": {
+     "x": -1.0933,
+     "rate_last": 4.2,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 5.393
+    },
+    "08": {
+     "x": -3.5233,
+     "rate_last": 4.1,
+     "rate_two_year": 3.75,
+     "own_mean_15y": 7.273
+    },
+    "09": {
+     "x": -1.75,
+     "rate_last": 5.6,
+     "rate_two_year": 5.85,
+     "own_mean_15y": 7.6
+    },
+    "10": {
+     "x": -2.9667,
+     "rate_last": 6.3,
+     "rate_two_year": 6.7,
+     "own_mean_15y": 9.667
+    },
+    "11": {
+     "x": -0.73,
+     "rate_last": 6.0,
+     "rate_two_year": 6.95,
+     "own_mean_15y": 7.68
+    },
+    "12": {
+     "x": -3.2933,
+     "rate_last": 8.4,
+     "rate_two_year": 8.3,
+     "own_mean_15y": 11.593
+    },
+    "13": {
+     "x": -3.2833,
+     "rate_last": 7.6,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 10.633
+    },
+    "15": {
+     "x": -0.27,
+     "rate_last": 7.4,
+     "rate_two_year": 7.95,
+     "own_mean_15y": 8.22
+    },
+    "16": {
+     "x": -2.3733,
+     "rate_last": 4.5,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 7.373
+    },
+    "17": {
+     "x": -2.1967,
+     "rate_last": 7.5,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 9.647
+    },
+    "18": {
+     "x": -3.7833,
+     "rate_last": 6.7,
+     "rate_two_year": 7.85,
+     "own_mean_15y": 11.633
+    },
+    "19": {
+     "x": -1.0033,
+     "rate_last": 6.7,
+     "rate_two_year": 7.05,
+     "own_mean_15y": 8.053
+    },
+    "20": {
+     "x": 0.5033,
+     "rate_last": 11.8,
+     "rate_two_year": 11.15,
+     "own_mean_15y": 10.647
+    },
+    "21": {
+     "x": -1.5767,
+     "rate_last": 8.5,
+     "rate_two_year": 7.35,
+     "own_mean_15y": 8.927
+    },
+    "22": {
+     "x": 0.1267,
+     "rate_last": 10.7,
+     "rate_two_year": 10.4,
+     "own_mean_15y": 10.273
+    },
+    "23": {
+     "x": -1.3767,
+     "rate_last": 4.1,
+     "rate_two_year": 4.25,
+     "own_mean_15y": 5.627
+    },
+    "24": {
+     "x": -0.7367,
+     "rate_last": 8.1,
+     "rate_two_year": 8.55,
+     "own_mean_15y": 9.287
+    },
+    "25": {
+     "x": -1.6267,
+     "rate_last": 3.6,
+     "rate_two_year": 3.9,
+     "own_mean_15y": 5.527
+    },
+    "26": {
+     "x": -4.1667,
+     "rate_last": 6.8,
+     "rate_two_year": 7.1,
+     "own_mean_15y": 11.267
+    },
+    "27": {
+     "x": -1.72,
+     "rate_last": 5.0,
+     "rate_two_year": 5.0,
+     "own_mean_15y": 6.72
+    },
+    "28": {
+     "x": -2.7267,
+     "rate_last": 8.7,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 11.927
+    },
+    "29": {
+     "x": -1.0367,
+     "rate_last": 9.3,
+     "rate_two_year": 9.65,
+     "own_mean_15y": 10.687
+    },
+    "30": {
+     "x": -0.5367,
+     "rate_last": 5.0,
+     "rate_two_year": 5.45,
+     "own_mean_15y": 5.987
+    },
+    "31": {
+     "x": -0.8733,
+     "rate_last": 6.5,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 7.773
+    },
+    "32": {
+     "x": -3.8667,
+     "rate_last": 5.8,
+     "rate_two_year": 6.0,
+     "own_mean_15y": 9.867
+    },
+    "33": {
+     "x": -1.97,
+     "rate_last": 4.0,
+     "rate_two_year": 3.85,
+     "own_mean_15y": 5.82
+    },
+    "34": {
+     "x": -2.3733,
+     "rate_last": 4.2,
+     "rate_two_year": 4.6,
+     "own_mean_15y": 6.973
+    },
+    "35": {
+     "x": -0.5533,
+     "rate_last": 7.1,
+     "rate_two_year": 8.1,
+     "own_mean_15y": 8.653
+    },
+    "36": {
+     "x": -0.38,
+     "rate_last": 5.2,
+     "rate_two_year": 5.2,
+     "own_mean_15y": 5.58
+    },
+    "37": {
+     "x": -3.46,
+     "rate_last": 6.7,
+     "rate_two_year": 6.9,
+     "own_mean_15y": 10.36
+    },
+    "38": {
+     "x": 3.0367,
+     "rate_last": 11.6,
+     "rate_two_year": 12.95,
+     "own_mean_15y": 9.913
+    },
+    "39": {
+     "x": -2.6167,
+     "rate_last": 6.4,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 9.367
+    },
+    "40": {
+     "x": 0.4067,
+     "rate_last": 10.0,
+     "rate_two_year": 10.8,
+     "own_mean_15y": 10.393
+    },
+    "41": {
+     "x": -0.4833,
+     "rate_last": 5.1,
+     "rate_two_year": 4.85,
+     "own_mean_15y": 5.333
+    },
+    "42": {
+     "x": -1.6433,
+     "rate_last": 7.2,
+     "rate_two_year": 6.95,
+     "own_mean_15y": 8.593
+    },
+    "44": {
+     "x": -2.79,
+     "rate_last": 3.9,
+     "rate_two_year": 3.55,
+     "own_mean_15y": 6.34
+    },
+    "45": {
+     "x": -0.3733,
+     "rate_last": 10.8,
+     "rate_two_year": 10.9,
+     "own_mean_15y": 11.273
+    },
+    "46": {
+     "x": 0.1467,
+     "rate_last": 9.5,
+     "rate_two_year": 8.4,
+     "own_mean_15y": 8.253
+    },
+    "47": {
+     "x": -0.6367,
+     "rate_last": 10.1,
+     "rate_two_year": 9.35,
+     "own_mean_15y": 9.987
+    },
+    "48": {
+     "x": -2.0667,
+     "rate_last": 9.5,
+     "rate_two_year": 9.2,
+     "own_mean_15y": 11.267
+    },
+    "49": {
+     "x": -1.8467,
+     "rate_last": 3.8,
+     "rate_two_year": 4.6,
+     "own_mean_15y": 6.447
+    },
+    "50": {
+     "x": -0.2467,
+     "rate_last": 4.4,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 4.547
+    },
+    "51": {
+     "x": -1.55,
+     "rate_last": 7.0,
+     "rate_two_year": 6.75,
+     "own_mean_15y": 8.3
+    },
+    "53": {
+     "x": -0.7133,
+     "rate_last": 4.1,
+     "rate_two_year": 4.6,
+     "own_mean_15y": 5.313
+    },
+    "54": {
+     "x": -2.4667,
+     "rate_last": 5.8,
+     "rate_two_year": 6.6,
+     "own_mean_15y": 9.067
+    },
+    "55": {
+     "x": -1.98,
+     "rate_last": 4.8,
+     "rate_two_year": 4.7,
+     "own_mean_15y": 6.68
+    },
+    "56": {
+     "x": 2.51,
+     "rate_last": 8.1,
+     "rate_two_year": 10.55,
+     "own_mean_15y": 8.04
+    }
+   }
+  },
+  "austin_home_2023": {
+   "information_date": "2023-12-06",
+   "report": 2022,
+   "report_public_from": "2023-06-01",
+   "last_year": 2022,
+   "states": {
+    "01": {
+     "x": -3.14,
+     "rate_last": 8.1,
+     "rate_two_year": 9.9,
+     "own_mean_15y": 13.04
+    },
+    "02": {
+     "x": -2.0633,
+     "rate_last": 5.3,
+     "rate_two_year": 4.75,
+     "own_mean_15y": 6.813
+    },
+    "04": {
+     "x": -3.9067,
+     "rate_last": 6.2,
+     "rate_two_year": 5.5,
+     "own_mean_15y": 9.407
+    },
+    "05": {
+     "x": -2.2533,
+     "rate_last": 10.5,
+     "rate_two_year": 9.0,
+     "own_mean_15y": 11.253
+    },
+    "06": {
+     "x": -0.9133,
+     "rate_last": 3.9,
+     "rate_two_year": 4.1,
+     "own_mean_15y": 5.013
+    },
+    "08": {
+     "x": -1.54,
+     "rate_last": 4.1,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 5.84
+    },
+    "09": {
+     "x": -2.72,
+     "rate_last": 3.3,
+     "rate_two_year": 4.2,
+     "own_mean_15y": 6.92
+    },
+    "10": {
+     "x": -4.3433,
+     "rate_last": 3.5,
+     "rate_two_year": 3.65,
+     "own_mean_15y": 7.993
+    },
+    "11": {
+     "x": 1.1167,
+     "rate_last": 7.9,
+     "rate_two_year": 8.85,
+     "own_mean_15y": 7.733
+    },
+    "12": {
+     "x": -3.8433,
+     "rate_last": 7.2,
+     "rate_two_year": 6.85,
+     "own_mean_15y": 10.693
+    },
+    "13": {
+     "x": -2.76,
+     "rate_last": 7.0,
+     "rate_two_year": 6.5,
+     "own_mean_15y": 9.26
+    },
+    "15": {
+     "x": -1.44,
+     "rate_last": 6.9,
+     "rate_two_year": 7.1,
+     "own_mean_15y": 8.54
+    },
+    "16": {
+     "x": -2.5267,
+     "rate_last": 4.0,
+     "rate_two_year": 4.2,
+     "own_mean_15y": 6.727
+    },
+    "17": {
+     "x": -0.9867,
+     "rate_last": 7.4,
+     "rate_two_year": 7.8,
+     "own_mean_15y": 8.787
+    },
+    "18": {
+     "x": -2.0333,
+     "rate_last": 8.8,
+     "rate_two_year": 8.6,
+     "own_mean_15y": 10.633
+    },
+    "19": {
+     "x": 0.31,
+     "rate_last": 7.6,
+     "rate_two_year": 7.45,
+     "own_mean_15y": 7.14
+    },
+    "20": {
+     "x": -1.61,
+     "rate_last": 8.5,
+     "rate_two_year": 8.65,
+     "own_mean_15y": 10.26
+    },
+    "21": {
+     "x": -2.6033,
+     "rate_last": 4.5,
+     "rate_two_year": 5.35,
+     "own_mean_15y": 7.953
+    },
+    "22": {
+     "x": -2.78,
+     "rate_last": 6.9,
+     "rate_two_year": 7.3,
+     "own_mean_15y": 10.08
+    },
+    "23": {
+     "x": -1.0167,
+     "rate_last": 4.0,
+     "rate_two_year": 4.05,
+     "own_mean_15y": 5.067
+    },
+    "24": {
+     "x": -3.17,
+     "rate_last": 5.3,
+     "rate_two_year": 5.15,
+     "own_mean_15y": 8.32
+    },
+    "25": {
+     "x": -1.6267,
+     "rate_last": 2.8,
+     "rate_two_year": 3.5,
+     "own_mean_15y": 5.127
+    },
+    "26": {
+     "x": -3.6267,
+     "rate_last": 5.5,
+     "rate_two_year": 5.6,
+     "own_mean_15y": 9.227
+    },
+    "27": {
+     "x": 0.7967,
+     "rate_last": 7.3,
+     "rate_two_year": 6.95,
+     "own_mean_15y": 6.153
+    },
+    "28": {
+     "x": -2.5067,
+     "rate_last": 8.4,
+     "rate_two_year": 8.8,
+     "own_mean_15y": 11.307
+    },
+    "29": {
+     "x": -1.8767,
+     "rate_last": 7.1,
+     "rate_two_year": 7.85,
+     "own_mean_15y": 9.727
+    },
+    "30": {
+     "x": -1.5033,
+     "rate_last": 3.2,
+     "rate_two_year": 3.65,
+     "own_mean_15y": 5.153
+    },
+    "31": {
+     "x": -1.4367,
+     "rate_last": 5.2,
+     "rate_two_year": 5.45,
+     "own_mean_15y": 6.887
+    },
+    "32": {
+     "x": -3.8,
+     "rate_last": 6.0,
+     "rate_two_year": 5.3,
+     "own_mean_15y": 9.1
+    },
+    "33": {
+     "x": -1.48,
+     "rate_last": 4.3,
+     "rate_two_year": 3.9,
+     "own_mean_15y": 5.38
+    },
+    "34": {
+     "x": -2.65,
+     "rate_last": 3.7,
+     "rate_two_year": 3.65,
+     "own_mean_15y": 6.3
+    },
+    "35": {
+     "x": -1.8233,
+     "rate_last": 6.0,
+     "rate_two_year": 6.45,
+     "own_mean_15y": 8.273
+    },
+    "36": {
+     "x": -0.3933,
+     "rate_last": 4.3,
+     "rate_two_year": 5.1,
+     "own_mean_15y": 5.493
+    },
+    "37": {
+     "x": -3.1933,
+     "rate_last": 6.3,
+     "rate_two_year": 5.8,
+     "own_mean_15y": 8.993
+    },
+    "38": {
+     "x": 1.8967,
+     "rate_last": 12.2,
+     "rate_two_year": 12.75,
+     "own_mean_15y": 10.853
+    },
+    "39": {
+     "x": -2.4567,
+     "rate_last": 5.3,
+     "rate_two_year": 5.55,
+     "own_mean_15y": 8.007
+    },
+    "40": {
+     "x": -1.65,
+     "rate_last": 8.6,
+     "rate_two_year": 8.15,
+     "own_mean_15y": 9.8
+    },
+    "41": {
+     "x": -0.4733,
+     "rate_last": 4.1,
+     "rate_two_year": 4.3,
+     "own_mean_15y": 4.773
+    },
+    "42": {
+     "x": -2.0267,
+     "rate_last": 5.3,
+     "rate_two_year": 5.8,
+     "own_mean_15y": 7.827
+    },
+    "44": {
+     "x": -1.66,
+     "rate_last": 4.6,
+     "rate_two_year": 3.7,
+     "own_mean_15y": 5.36
+    },
+    "45": {
+     "x": -2.9933,
+     "rate_last": 7.8,
+     "rate_two_year": 7.9,
+     "own_mean_15y": 10.893
+    },
+    "46": {
+     "x": -0.7933,
+     "rate_last": 5.9,
+     "rate_two_year": 7.3,
+     "own_mean_15y": 8.093
+    },
+    "47": {
+     "x": -2.1933,
+     "rate_last": 7.3,
+     "rate_two_year": 7.3,
+     "own_mean_15y": 9.493
+    },
+    "48": {
+     "x": -2.05,
+     "rate_last": 7.9,
+     "rate_two_year": 8.15,
+     "own_mean_15y": 10.2
+    },
+    "49": {
+     "x": -1.73,
+     "rate_last": 4.5,
+     "rate_two_year": 4.45,
+     "own_mean_15y": 6.18
+    },
+    "50": {
+     "x": -1.3067,
+     "rate_last": 3.5,
+     "rate_two_year": 3.0,
+     "own_mean_15y": 4.307
+    },
+    "51": {
+     "x": -2.55,
+     "rate_last": 4.9,
+     "rate_two_year": 5.15,
+     "own_mean_15y": 7.7
+    },
+    "53": {
+     "x": -0.4067,
+     "rate_last": 4.7,
+     "rate_two_year": 4.6,
+     "own_mean_15y": 5.007
+    },
+    "54": {
+     "x": -1.02,
+     "rate_last": 8.1,
+     "rate_two_year": 7.3,
+     "own_mean_15y": 8.32
+    },
+    "55": {
+     "x": -1.2633,
+     "rate_last": 4.6,
+     "rate_two_year": 4.65,
+     "own_mean_15y": 5.913
+    },
+    "56": {
+     "x": -1.0133,
+     "rate_last": 7.2,
+     "rate_two_year": 7.6,
+     "own_mean_15y": 8.613
+    }
+   }
+  }
+ },
+ "as_of_2026_10_17": {
+  "information_date": "2026-10-17",
+  "report": 2025,
+  "report_public_from": "2026-06-01",
+  "last_year": 2025,
+  "states": {
+   "01": {
+    "x": -2.38,
+    "rate_last": 9.5,
+    "rate_two_year": 9.8,
+    "own_mean_15y": 12.18
+   },
+   "02": {
+    "x": -1.24,
+    "rate_last": 5.3,
+    "rate_two_year": 5.1,
+    "own_mean_15y": 6.34
+   },
+   "04": {
+    "x": 0.6467,
+    "rate_last": 8.4,
+    "rate_two_year": 8.6,
+    "own_mean_15y": 7.953
+   },
+   "05": {
+    "x": -0.85,
+    "rate_last": 10.1,
+    "rate_two_year": 9.95,
+    "own_mean_15y": 10.8
+   },
+   "06": {
+    "x": 0.2867,
+    "rate_last": 4.8,
+    "rate_two_year": 4.8,
+    "own_mean_15y": 4.513
+   },
+   "08": {
+    "x": 0.09,
+    "rate_last": 5.8,
+    "rate_two_year": 5.15,
+    "own_mean_15y": 5.06
+   },
+   "09": {
+    "x": -2.04,
+    "rate_last": 4.7,
+    "rate_two_year": 3.8,
+    "own_mean_15y": 5.84
+   },
+   "10": {
+    "x": -1.78,
+    "rate_last": 5.6,
+    "rate_two_year": 4.7,
+    "own_mean_15y": 6.48
+   },
+   "11": {
+    "x": -0.0233,
+    "rate_last": 7.9,
+    "rate_two_year": 7.35,
+    "own_mean_15y": 7.373
+   },
+   "12": {
+    "x": 0.8133,
+    "rate_last": 10.2,
+    "rate_two_year": 10.1,
+    "own_mean_15y": 9.287
+   },
+   "13": {
+    "x": -0.6167,
+    "rate_last": 6.6,
+    "rate_two_year": 7.45,
+    "own_mean_15y": 8.067
+   },
+   "15": {
+    "x": -0.5233,
+    "rate_last": 8.7,
+    "rate_two_year": 8.05,
+    "own_mean_15y": 8.573
+   },
+   "16": {
+    "x": -0.17,
+    "rate_last": 6.2,
+    "rate_two_year": 5.65,
+    "own_mean_15y": 5.82
+   },
+   "17": {
+    "x": -1.88,
+    "rate_last": 5.7,
+    "rate_two_year": 6.1,
+    "own_mean_15y": 7.98
+   },
+   "18": {
+    "x": -0.62,
+    "rate_last": 8.9,
+    "rate_two_year": 9.4,
+    "own_mean_15y": 10.02
+   },
+   "19": {
+    "x": 0.9033,
+    "rate_last": 7.9,
+    "rate_two_year": 7.95,
+    "own_mean_15y": 7.047
+   },
+   "20": {
+    "x": -3.56,
+    "rate_last": 6.4,
+    "rate_two_year": 5.9,
+    "own_mean_15y": 9.46
+   },
+   "21": {
+    "x": -0.1767,
+    "rate_last": 6.6,
+    "rate_two_year": 6.75,
+    "own_mean_15y": 6.927
+   },
+   "22": {
+    "x": 0.5233,
+    "rate_last": 11.1,
+    "rate_two_year": 10.25,
+    "own_mean_15y": 9.727
+   },
+   "23": {
+    "x": -1.6167,
+    "rate_last": 2.2,
+    "rate_two_year": 2.55,
+    "own_mean_15y": 4.167
+   },
+   "24": {
+    "x": -1.6733,
+    "rate_last": 5.7,
+    "rate_two_year": 5.7,
+    "own_mean_15y": 7.373
+   },
+   "25": {
+    "x": -1.16,
+    "rate_last": 3.4,
+    "rate_two_year": 3.3,
+    "own_mean_15y": 4.46
+   },
+   "26": {
+    "x": -0.5667,
+    "rate_last": 8.0,
+    "rate_two_year": 7.4,
+    "own_mean_15y": 7.967
+   },
+   "27": {
+    "x": -0.4967,
+    "rate_last": 5.1,
+    "rate_two_year": 5.25,
+    "own_mean_15y": 5.747
+   },
+   "28": {
+    "x": -2.4267,
+    "rate_last": 7.6,
+    "rate_two_year": 7.6,
+    "own_mean_15y": 10.027
+   },
+   "29": {
+    "x": -0.11,
+    "rate_last": 9.4,
+    "rate_two_year": 9.05,
+    "own_mean_15y": 9.16
+   },
+   "30": {
+    "x": 0.1167,
+    "rate_last": 5.9,
+    "rate_two_year": 5.05,
+    "own_mean_15y": 4.933
+   },
+   "31": {
+    "x": -0.6433,
+    "rate_last": 5.9,
+    "rate_two_year": 5.65,
+    "own_mean_15y": 6.293
+   },
+   "32": {
+    "x": -0.4667,
+    "rate_last": 6.5,
+    "rate_two_year": 7.3,
+    "own_mean_15y": 7.767
+   },
+   "33": {
+    "x": -0.7967,
+    "rate_last": 3.9,
+    "rate_two_year": 3.95,
+    "own_mean_15y": 4.747
+   },
+   "34": {
+    "x": -1.1433,
+    "rate_last": 4.9,
+    "rate_two_year": 4.25,
+    "own_mean_15y": 5.393
+   },
+   "35": {
+    "x": -1.38,
+    "rate_last": 6.6,
+    "rate_two_year": 6.6,
+    "own_mean_15y": 7.98
+   },
+   "36": {
+    "x": 0.0867,
+    "rate_last": 5.3,
+    "rate_two_year": 5.4,
+    "own_mean_15y": 5.313
+   },
+   "37": {
+    "x": -1.4467,
+    "rate_last": 6.4,
+    "rate_two_year": 6.4,
+    "own_mean_15y": 7.847
+   },
+   "38": {
+    "x": -3.37,
+    "rate_last": 7.3,
+    "rate_two_year": 7.55,
+    "own_mean_15y": 10.92
+   },
+   "39": {
+    "x": -1.1233,
+    "rate_last": 5.9,
+    "rate_two_year": 5.85,
+    "own_mean_15y": 6.973
+   },
+   "40": {
+    "x": -1.56,
+    "rate_last": 7.7,
+    "rate_two_year": 7.8,
+    "own_mean_15y": 9.36
+   },
+   "41": {
+    "x": 2.1633,
+    "rate_last": 7.6,
+    "rate_two_year": 7.15,
+    "own_mean_15y": 4.987
+   },
+   "42": {
+    "x": -0.5633,
+    "rate_last": 6.6,
+    "rate_two_year": 6.75,
+    "own_mean_15y": 7.313
+   },
+   "44": {
+    "x": -1.1333,
+    "rate_last": 4.0,
+    "rate_two_year": 3.3,
+    "own_mean_15y": 4.433
+   },
+   "45": {
+    "x": 0.16,
+    "rate_last": 9.8,
+    "rate_two_year": 10.2,
+    "own_mean_15y": 10.04
+   },
+   "46": {
+    "x": -0.5767,
+    "rate_last": 6.7,
+    "rate_two_year": 7.15,
+    "own_mean_15y": 7.727
+   },
+   "47": {
+    "x": -0.1967,
+    "rate_last": 8.7,
+    "rate_two_year": 8.45,
+    "own_mean_15y": 8.647
+   },
+   "48": {
+    "x": 0.5133,
+    "rate_last": 11.0,
+    "rate_two_year": 10.1,
+    "own_mean_15y": 9.587
+   },
+   "49": {
+    "x": 0.3667,
+    "rate_last": 7.6,
+    "rate_two_year": 6.2,
+    "own_mean_15y": 5.833
+   },
+   "50": {
+    "x": -0.6367,
+    "rate_last": 3.0,
+    "rate_two_year": 3.35,
+    "own_mean_15y": 3.987
+   },
+   "51": {
+    "x": -0.9467,
+    "rate_last": 6.0,
+    "rate_two_year": 5.8,
+    "own_mean_15y": 6.747
+   },
+   "53": {
+    "x": 1.4867,
+    "rate_last": 6.6,
+    "rate_two_year": 6.3,
+    "own_mean_15y": 4.813
+   },
+   "54": {
+    "x": 1.25,
+    "rate_last": 8.9,
+    "rate_two_year": 9.35,
+    "own_mean_15y": 8.1
+   },
+   "55": {
+    "x": 0.3667,
+    "rate_last": 7.1,
+    "rate_two_year": 5.6,
+    "own_mean_15y": 5.233
+   },
+   "56": {
+    "x": -2.16,
+    "rate_last": 7.1,
+    "rate_two_year": 6.3,
+    "own_mean_15y": 8.46
+   }
+  }
+ },
+ "revisions_report_vs_next": [
+  {
+   "report": 2005,
+   "next": 2006,
+   "values": 1020,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2006,
+   "next": 2007,
+   "values": 1071,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2007,
+   "next": 2008,
+   "values": 1122,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2008,
+   "next": 2009,
+   "values": 1173,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2009,
+   "next": 2010,
+   "values": 1224,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2010,
+   "next": 2011,
+   "values": 1275,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2011,
+   "next": 2012,
+   "values": 1326,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2012,
+   "next": 2013,
+   "values": 1377,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2013,
+   "next": 2014,
+   "values": 1428,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2014,
+   "next": 2015,
+   "values": 1479,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2015,
+   "next": 2016,
+   "values": 1530,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2016,
+   "next": 2017,
+   "values": 1581,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2017,
+   "next": 2018,
+   "values": 1632,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2018,
+   "next": 2019,
+   "values": 1683,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2019,
+   "next": 2020,
+   "values": 1734,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2020,
+   "next": 2021,
+   "values": 1785,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2021,
+   "next": 2022,
+   "values": 1836,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2022,
+   "next": 2023,
+   "values": 1887,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2023,
+   "next": 2024,
+   "values": 1938,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  },
+  {
+   "report": 2024,
+   "next": 2025,
+   "values": 1989,
+   "changed": 0,
+   "max_abs_change": 0.0,
+   "last_year_changed": 0
+  }
+ ],
+ "revised_columns_by_report": {
+  "2005": [
+   1989,
+   1993,
+   2002
+  ],
+  "2006": [
+   1989,
+   1993,
+   2002
+  ],
+  "2007": [
+   1989,
+   1993,
+   2002
+  ],
+  "2008": [
+   1989,
+   1993,
+   2002
+  ],
+  "2009": [
+   1989,
+   1993,
+   2002
+  ],
+  "2010": [
+   1989,
+   1993,
+   2002
+  ],
+  "2011": [
+   1989,
+   1993,
+   2002
+  ],
+  "2012": [
+   1989,
+   1993,
+   2002
+  ],
+  "2013": [
+   1989,
+   1993,
+   2002
+  ],
+  "2014": [
+   1989,
+   1993,
+   2002
+  ],
+  "2015": [
+   1989,
+   1993,
+   2002
+  ],
+  "2016": [
+   1989,
+   1993,
+   2002
+  ],
+  "2017": [
+   1989,
+   1993,
+   2002
+  ],
+  "2018": [
+   1989,
+   1993,
+   2002
+  ],
+  "2019": [
+   1989,
+   1993,
+   2002
+  ],
+  "2020": [
+   1989,
+   1993,
+   2002
+  ],
+  "2021": [
+   1989,
+   1993,
+   2002
+  ],
+  "2022": [
+   1989,
+   1993,
+   2002
+  ],
+  "2023": [
+   1989,
+   1993,
+   2002
+  ],
+  "2024": [
+   1989,
+   1993,
+   2002
+  ],
+  "2025": [
+   1989,
+   1993,
+   2002
+  ]
+ }
+}

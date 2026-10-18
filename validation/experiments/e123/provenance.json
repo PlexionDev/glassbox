@@ -1,0 +1,240 @@
+{
+ "description": "E-123 raw files (data/raw_asof/e123/, git-ignored; re-fetch with `uv run python -m pipeline.e123_rental_vacancy fetch`)",
+ "terms": {
+  "census_hvs_annual": "U.S. Census Bureau, CPS/Housing Vacancy Survey Annual Statistics: public domain (17 U.S.C. 105), keyless; https://www.census.gov/about/policies/open-gov/open-data.html"
+ },
+ "public_rule": "a report counts as public from the later of 1 June of the year after its last year and the 1st of the month after the file's own saved date (xls Last Saved, xlsx dcterms:modified; text files carry none)",
+ "files": [
+  {
+   "report": 2005,
+   "file": "ann05t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual05/ann05t3.txt",
+   "bytes": 16459,
+   "sha256": "be449d9650f8adcbbe36bbe32a7a020206cedf7c3e06f7e771ffbf97bd46a5ed",
+   "accessed": "2026-10-17",
+   "file_saved": null,
+   "public_from": "2006-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2006,
+   "file": "ann06t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual06/ann06t3.txt",
+   "bytes": 16475,
+   "sha256": "4c1fe1cc97227f7f2ba8d7035113fcbe02b42b306cf598aa0a24d6642423e468",
+   "accessed": "2026-10-17",
+   "file_saved": null,
+   "public_from": "2007-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2007,
+   "file": "ann07t3.txt",
+   "url": "https://www.census.gov/housing/hvs/files/annual07/ann07t3.txt",
+   "bytes": 17419,
+   "sha256": "1da1c971597f0beec27eca82e661e9db0cc9eaac683c81a04b9746d7a547277c",
+   "accessed": "2026-10-17",
+   "file_saved": null,
+   "public_from": "2008-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2008,
+   "file": "ann08t3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual08/ann08t3.xls",
+   "bytes": 193536,
+   "sha256": "81d0afc90e5c40428d9118131abdfd91e77982c1a0a44bb47c1333754b96f00d",
+   "accessed": "2026-10-17",
+   "file_saved": "2009-02-10",
+   "public_from": "2009-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2009,
+   "file": "ann09t3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual09/ann09t3.xls",
+   "bytes": 199168,
+   "sha256": "0353c6ff5573951fcdaaa30026d108b828759ccb91e16256965e28ef5ea82a34",
+   "accessed": "2026-10-17",
+   "file_saved": "2010-02-04",
+   "public_from": "2010-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2010,
+   "file": "ann10t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual10/ann10t_3.xls",
+   "bytes": 196096,
+   "sha256": "2f96d88fcc4717a0fb2535c3b09aeff42b0553c66db7d5ecec2b98f880ca8037",
+   "accessed": "2026-10-17",
+   "file_saved": "2011-01-18",
+   "public_from": "2011-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2011,
+   "file": "ann11t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual11/ann11t_3.xls",
+   "bytes": 208384,
+   "sha256": "18467aea800f19bfc90a8fa7ad600ecd3689d2a4926d2d9f450937795b4e74dc",
+   "accessed": "2026-10-17",
+   "file_saved": "2012-02-23",
+   "public_from": "2012-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2012,
+   "file": "ann12t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual12/ann12t_3.xls",
+   "bytes": 208896,
+   "sha256": "d73cb9f850eeeb3be56b625357c84019b4ec43bc73803d7c9b67ea17e96a5d9a",
+   "accessed": "2026-10-17",
+   "file_saved": "2013-02-07",
+   "public_from": "2013-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2013,
+   "file": "ann13t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual13/ann13t_3.xls",
+   "bytes": 209408,
+   "sha256": "0158dacbbecf1025f4ff433f44f63f14054082f81da43031ebcbb18c59249396",
+   "accessed": "2026-10-17",
+   "file_saved": "2014-02-11",
+   "public_from": "2014-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2014,
+   "file": "ann14t_3.xls",
+   "url": "https://www.census.gov/housing/hvs/files/annual14/ann14t_3.xls",
+   "bytes": 209408,
+   "sha256": "fe05b5493bcfcfa855c4ef4a22b7be7be7c5aaad8bc666aa0888b152efdc6acb",
+   "accessed": "2026-10-17",
+   "file_saved": "2015-02-10",
+   "public_from": "2015-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2015,
+   "file": "ann15t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual15/ann15t_3.xlsx",
+   "bytes": 119111,
+   "sha256": "08fa0bb7f82d01269b45ff5a801e4128a980ab60b14c2277c5a551ddcb81c518",
+   "accessed": "2026-10-17",
+   "file_saved": "2016-02-12",
+   "public_from": "2016-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2016,
+   "file": "ann16t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual16/ann16t_3.xlsx",
+   "bytes": 124572,
+   "sha256": "8c6d266c3186f4d5597734e2e2fb46535a21129f8cc2c571de57bb25d7ce0493",
+   "accessed": "2026-10-17",
+   "file_saved": "2017-02-15",
+   "public_from": "2017-06-01",
+   "source_date": null
+  },
+  {
+   "report": 2017,
+   "file": "ann17t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual17/ann17t_3.xlsx",
+   "bytes": 124834,
+   "sha256": "20373d1f99c3671108f0adf901f7c39ecf01f63600c2bb67f713aeb6bda06d09",
+   "accessed": "2026-10-17",
+   "file_saved": "2018-02-08",
+   "public_from": "2018-06-01",
+   "source_date": "2018-02-27"
+  },
+  {
+   "report": 2018,
+   "file": "ann18t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual18/ann18t_3.xlsx",
+   "bytes": 124375,
+   "sha256": "943146eaf9f401aae2e2fb3ea893a36a3c377e2515e9cf2ac642ca98166cee34",
+   "accessed": "2026-10-17",
+   "file_saved": "2019-02-19",
+   "public_from": "2019-06-01",
+   "source_date": "2019-04-04"
+  },
+  {
+   "report": 2019,
+   "file": "ann19t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual19/ann19t_3.xlsx",
+   "bytes": 124122,
+   "sha256": "260d3f4222ef15bb4aa8a4177d77b220718a3eae60bbf86486a3b4c2877fdd0d",
+   "accessed": "2026-10-17",
+   "file_saved": "2020-01-21",
+   "public_from": "2020-06-01",
+   "source_date": "2020-03-10"
+  },
+  {
+   "report": 2020,
+   "file": "ann20t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual20/ann20t_3.xlsx",
+   "bytes": 125683,
+   "sha256": "1c2026537ae2cf529024e576579bd15f3f609f33a785e4c4deaeb902e467e839",
+   "accessed": "2026-10-17",
+   "file_saved": "2021-02-09",
+   "public_from": "2021-06-01",
+   "source_date": "2021-03-09"
+  },
+  {
+   "report": 2021,
+   "file": "ann21t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual21/ann21t_3.xlsx",
+   "bytes": 126166,
+   "sha256": "f75690b0c510258e2384e4c17d7cf13315d7c1b70dd3740607baf0dc31e3ed31",
+   "accessed": "2026-10-17",
+   "file_saved": "2022-02-22",
+   "public_from": "2022-06-01",
+   "source_date": "2022-03-15"
+  },
+  {
+   "report": 2022,
+   "file": "ann22t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual22/ann22t_3.xlsx",
+   "bytes": 126431,
+   "sha256": "27ede339e06d139da3628244a5ff4cff1879090d140a7f0ccb4c963c618ace2e",
+   "accessed": "2026-10-17",
+   "file_saved": "2023-02-08",
+   "public_from": "2023-06-01",
+   "source_date": "2023-03-15"
+  },
+  {
+   "report": 2023,
+   "file": "ann23t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual23/ann23t_3.xlsx",
+   "bytes": 129870,
+   "sha256": "77ae5896d2779c66a366efb4e07de2b0aadf5331fcb5fa0ca833bac59957edaa",
+   "accessed": "2026-10-17",
+   "file_saved": "2024-02-06",
+   "public_from": "2024-06-01",
+   "source_date": "2024-03-12"
+  },
+  {
+   "report": 2024,
+   "file": "ann24t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual24/ann24t_3.xlsx",
+   "bytes": 130216,
+   "sha256": "8a4dcfd67078c609650027042d9bc78ce8089163b1d19f2a0f102bba0b0942d9",
+   "accessed": "2026-10-17",
+   "file_saved": "2025-03-12",
+   "public_from": "2025-06-01",
+   "source_date": "2025-03-18"
+  },
+  {
+   "report": 2025,
+   "file": "ann25t_3.xlsx",
+   "url": "https://www.census.gov/housing/hvs/files/annual25/ann25t_3.xlsx",
+   "bytes": 129855,
+   "sha256": "9e9e2faa07b0636fb0fee4c0325c3d594f6023825761b2c87dced70d7f1ff5e9",
+   "accessed": "2026-10-17",
+   "file_saved": "2026-03-03",
+   "public_from": "2026-06-01",
+   "source_date": "2026-03-24"
+  }
+ ]
+}
