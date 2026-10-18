@@ -4,13 +4,16 @@
  "description": "E-108c (amends D-143 and D-147): criterion 7 placebo centring, minimum detectable effects and separation where powered.",
  "rule": {
   "a": "median placebo effect's 90% bootstrap interval contains 0, or |median| <= 0.05 of the pre-period level (share units), both variants, every in-rule pool and case",
-  "b": "MDE (E-107 diagnosis, log points) and expected / MDE for every pool and case; placebo-distribution MDE reported",
-  "c": "rows with expected / MDE >= 1 must separate (E-107 rule)"
+  "b": "expected / MDE for every pool and case on two measures: the placebo-distribution MDE (2.485 x SD of the eligible placebo effects, share; governing) and the diagnostic MDE (E-107 diagnosis, log points; shown beside it)",
+  "c": "rows with expected / placebo-distribution MDE >= 1 must separate (E-107 rule); the diagnostic-basis result is reported as c_met_diagnostic (Paul, 2026-10-18)"
  },
+ "governing_mde": "placebo-distribution (Paul, 2026-10-18); diagnostic shown beside it",
  "reproduces_e107": true,
  "a_met": false,
- "c_met": false,
- "powered_rows": [
+ "c_met": true,
+ "c_met_diagnostic": false,
+ "powered_rows": [],
+ "powered_rows_diagnostic": [
   "portland_rip_2020",
   "pool: missing_middle"
  ],
@@ -53,6 +56,7 @@
     }
    },
    "powered": false,
+   "powered_diagnostic": false,
    "centred": true,
    "in_rule": true
   },
@@ -94,6 +98,7 @@
     }
    },
    "powered": false,
+   "powered_diagnostic": false,
    "centred": true,
    "in_rule": true
   },
@@ -135,6 +140,7 @@
     }
    },
    "powered": false,
+   "powered_diagnostic": false,
    "centred": false,
    "in_rule": true
   },
@@ -175,7 +181,8 @@
      "passes": false
     }
    },
-   "powered": true,
+   "powered": false,
+   "powered_diagnostic": true,
    "centred": false,
    "in_rule": true
   },
@@ -217,6 +224,7 @@
     }
    },
    "powered": false,
+   "powered_diagnostic": false,
    "centred": false,
    "in_rule": true
   },
@@ -258,6 +266,7 @@
     }
    },
    "powered": false,
+   "powered_diagnostic": false,
    "centred": true,
    "in_rule": true
   },
@@ -300,6 +309,7 @@
     }
    },
    "powered": false,
+   "powered_diagnostic": false,
    "centred": true
   },
   {
@@ -341,7 +351,8 @@
      "passes": false
     }
    },
-   "powered": true,
+   "powered": false,
+   "powered_diagnostic": true,
    "centred": false
   },
   {
@@ -382,6 +393,7 @@
     }
    },
    "powered": false,
+   "powered_diagnostic": false,
    "centred": true
   },
   {
@@ -426,7 +438,8 @@
      "passes": true
     }
    },
-   "powered": true,
+   "powered": false,
+   "powered_diagnostic": true,
    "centred": true
   }
  ]
