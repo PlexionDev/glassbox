@@ -24,7 +24,7 @@ export function estimatesExtract(ests: Estimate[], runs: { hb2186: any; sb1346: 
   const run = (r: any, bill: string) => ({ bill, run_id: r.run_id, command: r.reproduce.command, model_code_sha256: r.reproduce.model_code_sha256,
     all_types: { ...pick(get(r, ALL_TYPES)) }, ...(get(r, CLOCK) ? { clock: pick(get(r, CLOCK)) } : {}) });
   return { as_of: asOf, runs: { hb2186: run(runs.hb2186, "HB 2186"), sb1346: run(runs.sb1346, "SB 1346") },
-    estimates: ests.map((e) => ({ bill: e.bill, label: e.category, runs: e.run_ids.map((id) => ({ run_id: id })), p10: e.p10, p50: e.p50, p90: e.p90 })) };
+    estimates: ests.map((e) => ({ bill: e.bill, label: e.category, status: e.status, runs: e.run_ids.map((id) => ({ run_id: id })), p10: e.p10, p50: e.p50, p90: e.p90 })) };
 }
 const pick = (r: any) => ({ p10: r.p10, p50: r.p50, p90: r.p90 });
 
@@ -52,11 +52,11 @@ export function estimatesHtml(ext: any, lib: LibraryEntry[], extRel: string): { 
   const label = (id: string) => lib.find((e) => e.id === id)!.label;
   const rows = ext.estimates.map((e: any, i: number) => `<tr><td>${s("est", `/estimates/${i}/bill`, e.bill)}</td><td>${h(label(e.label))}</td>`
     + `<td>${n("est", `/estimates/${i}/p50`, e.p50)} (${e.runs.length === 1 ? `<span class="k" data-lit="interval">80%</span> range` : "approximate range, difference of the tenth and ninetieth percentiles,"} ${n("est", `/estimates/${i}/p10`, e.p10)} to ${n("est", `/estimates/${i}/p90`, e.p90)})</td>`
-    + `<td>${e.runs.map((r: any, j: number) => s("est", `/estimates/${i}/runs/${j}/run_id`, r.run_id)).join(" and ")}</td></tr>`).join("");
+    + `<td>${s("est", `/estimates/${i}/status`, e.status)}</td><td>${e.runs.map((r: any, j: number) => s("est", `/estimates/${i}/runs/${j}/run_id`, r.run_id)).join(" and ")}</td></tr>`).join("");
   const runLine = (k: string, name: string) => `<li>${s("est", `/runs/${k}/bill`, ext.runs[k].bill)} ${h(name)}: run ${s("est", `/runs/${k}/run_id`, ext.runs[k].run_id)}, all ADU types ${n("est", `/runs/${k}/all_types/p50`, ext.runs[k].all_types.p50)} more homes than current law (<span class="k" data-lit="interval">80%</span> range ${n("est", `/runs/${k}/all_types/p10`, ext.runs[k].all_types.p10)} to ${n("est", `/runs/${k}/all_types/p90`, ext.runs[k].all_types.p90)}); reproduce: ${s("est", `/runs/${k}/command`, ext.runs[k].command)}</li>`;
   const body = `<h1>${h(title)}</h1>
 <p>${h(DISCLAIMER)} Law snapshot ${s("est", "/as_of", ext.as_of)}.</p>
-<table><thead><tr><th>Bill</th><th>Loophole</th><th>Homes at stake over five years</th><th>Runs</th></tr></thead><tbody>${rows}</tbody></table>
+<table><thead><tr><th>Bill</th><th>Loophole</th><th>Homes at stake over five years</th><th>Status</th><th>Runs</th></tr></thead><tbody>${rows}</tbody></table>
 <p>Slow review: ${s("est", "/runs/hb2186/bill", ext.runs.hb2186.bill)} has no deemed-approval clause, so its estimate borrows the homes that ${s("est", "/runs/sb1346/bill", ext.runs.sb1346.bill)}'s deemed-approval clause adds in its own run. That run follows the Municipalities Planning Code's reach, which leaves out Philadelphia and Pittsburgh, and the clause applies to detached ADUs only; that is why the estimate is biased low. Coverage gap: the all-types increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded; the middle value is the difference of the two medians and the range the difference of the matching percentiles of two runs that share their draws (an approximation: the run files hold percentiles, not draws). The model counts single-family detached lots only, so rowhouse and twin lots, most of Philadelphia's, are not counted: the coverage figure understates.</p>
 <ul>${runLine("hb2186", "as written: every municipality reached")}${runLine("sb1346", "as written: Philadelphia and Pittsburgh excluded, deemed-approval clause reported separately")}</ul>`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ est: extRel })}'><title>${h(title)}</title></head><body>
@@ -89,4 +89,30 @@ ${per("HB 2186")}
 ${per("SB 1346")}
 </body></html>
 `;
+}
+
+/** Durability comparison for the bill briefs (a law-to-briefs document: schemas/durability-comparison.schema.json,
+ *  written to docs/generated/runs/pa_durability.json, which pipeline/briefs.py reads; no code is shared). */
+export function durabilityDocument(lib: LibraryEntry[], findings: Record<BillNo, Finding[]>, ests: Estimate[], asOf: string, version: string): any {
+  const V = { "HB 2186": "PN 3373", "SB 1346": "PN 1747" } as Record<BillNo, string>;
+  const cell = (f: Finding) => ({ status: f.status, ...(f.section ? { section: f.section } : {}) });
+  const rows = lib.map((e) => ({ id: e.id, label: e.label, hb2186: cell(findings["HB 2186"].find((f) => f.category === e.id)!), sb1346: cell(findings["SB 1346"].find((f) => f.category === e.id)!) }));
+  // Rows where the two bills differ, with the narrower bill's section; the caveat travels with the coverage row.
+  const rank = { "open": 2, "partly open": 1, "closed": 0 } as Record<string, number>;
+  const diffs: any[] = [];
+  for (const r of rows) {
+    const a = (r as any).hb2186, b = (r as any).sb1346;
+    if (a.status === b.status) continue;
+    const [wide, narrow, kw, kn] = rank[a.status]! > rank[b.status]! ? ["HB 2186", "SB 1346", a, b] : ["SB 1346", "HB 2186", b, a];
+    diffs.push({ label: r.label, wider: { bill: wide, status: kw.status }, narrower_status: kn.status,
+      closing: { bill: narrow, version: V[narrow as BillNo], ...(kn.section ? { section: kn.section } : {}) },
+      ...(r.id === "coverage" ? { caveat: "home-rule question for counsel" } : {}) });
+  }
+  return { schema_version: 1, kind: "glassbox.durability_comparison", law_package_version: version, as_of: asOf,
+    note: "Written by the law package (loophole finder, D-194, D-196). Statuses come from the scan of each bill's own text; closing clauses are the other bill's sections. Homes at stake are model estimates from the bills' own runs, marked while they wait on pending inputs.",
+    bills: [{ bill: "HB 2186", version: V["HB 2186"] }, { bill: "SB 1346", version: V["SB 1346"] }], rows, differences: diffs,
+    estimates: ests.map((e) => ({ bill: e.bill, label: lib.find((x) => x.id === e.category)!.label, status: e.status,
+      interval: e.kind === "clock_increment" ? "eighty_percent" : "approximate", reason: e.kind === "clock_increment"
+        ? "the deemed-approval clock is modeled only under the MPC's reach and for detached ADUs" : "rowhouse and attached lots are not eligible ADU lots in the model",
+      p10: e.p10, p50: e.p50, p90: e.p90, runs: e.run_ids.map((id) => ({ run_id: id })) })) };
 }

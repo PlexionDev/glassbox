@@ -6,15 +6,15 @@
 
 import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { loadSnapshots } from "../src/cli.ts";
 import { checkLeverSettings, toModelCommand } from "../src/contract.ts";
-import { estimates, library, loopholeRecords, runSettings, scan, type BillNo, type Finding } from "../src/loopholes.ts";
-import { DISCLAIMER, estimatesExtract, estimatesHtml, reportHtml, verifyExtract } from "../src/loophole_report.ts";
+import { estimates, library, loopholeRecords, PENDING, runSettings, scan, type BillNo, type Finding } from "../src/loopholes.ts";
+import { DISCLAIMER, durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, verifyExtract } from "../src/loophole_report.ts";
 import { validate } from "../src/jsonschema.ts";
 import { SNAPSHOT_SCHEMA } from "../src/corpus.ts";
 import { textFailures } from "../tools/rules.ts";
@@ -51,8 +51,8 @@ test("a case whose quote is not in the cited clause is refused", () => {
 });
 
 test("scan: HB 2186 and SB 1346 provisions against the eight categories", () => {
-  assert.deepEqual(status("HB 2186"), { fees: "open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "open", utility: "open", str_deed: "open", coverage: "closed" });
-  assert.deepEqual(status("SB 1346"), { fees: "partly open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "closed", utility: "closed", str_deed: "open", coverage: "open" });
+  assert.deepEqual(status("HB 2186"), { fees: "open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "open", utility: "open", str_deed: "open", coverage: "partly open" });
+  assert.deepEqual(status("SB 1346"), { fees: "partly open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "closed", utility: "partly open", str_deed: "open", coverage: "open" });
   assert.match(FIND["SB 1346"].find((f) => f.category === "slow_review")!.detail, /603\.2\(b\)/);
   assert.match(FIND["HB 2186"].find((f) => f.category === "str_deed")!.detail, /private deed restrictions/);
   assert.equal(LIB.find((e) => e.id === "coverage")!.grade, "limited");
@@ -114,4 +114,29 @@ test("masked states (D-157) and runs from another command are refused", () => {
     assert.match(run({ ...RUNS.hb2186, reproduce: { ...RUNS.hb2186.reproduce, command: "node cli/run.ts --state 42 --adu-headline all_types --set x=1" } }, RUNS.sb1346), /not made by/);
     assert.equal(run(RUNS.hb2186, RUNS.sb1346), "");
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("both estimates stay 'biased low, pending rerun' until their inputs land (data/pending_inputs.json)", () => {
+  const ests = estimates(FIND, RUNS, LIB);
+  assert.ok(ests.length === 2 && ests.every((e) => e.status === "biased low, pending rerun" && e.pending.length > 0));
+  assert.ok(!PENDING.inputs.rowhouse_attached_lots.landed && !PENDING.inputs.clock_all_adu_types.landed, "flip these only when the inputs are merged");
+  const landed = structuredClone(PENDING); for (const v of Object.values(landed.inputs) as any[]) v.landed = true;
+  // A flag alone never relabels a number: the runs must show the inputs.
+  const today = structuredClone(RUNS) as any;
+  today.sb1346.approval_clock_scenario.target = "ADU benchmark (detached ADUs)"; today.hb2186.adu_all_types_scenario.limits = "rowhouse lots are not eligible";
+  assert.ok(estimates(FIND, today, LIB, landed).every((e) => e.status === "biased low, pending rerun"));
+  const rerun = structuredClone(RUNS) as any;
+  rerun.hb2186.approval_clock_scenario = { target: "every ADU type", increment_vs_baseline: { five_year_total: { p10: 30, p50: 120, p90: 300 } } };
+  assert.ok(estimates(FIND, rerun, LIB, landed).every((e) => e.status === "current"));
+});
+
+test("durability document for the briefs: schema-valid; the committed copy matches the schema", () => {
+  const schema = JSON.parse(readFileSync(join(PKG, "schemas/durability-comparison.schema.json"), "utf8"));
+  const doc = durabilityDocument(LIB, FIND, estimates(FIND, RUNS, LIB), "2026-10-18", "0.0.0");
+  assert.deepEqual(validate(schema, doc), []);
+  assert.deepEqual(doc.differences.map((d: any) => [d.label.split(" ")[0], d.wider.bill, d.wider.status, d.narrower_status]),
+    [["Fees", "HB 2186", "open", "partly open"], ["Discretionary", "HB 2186", "open", "closed"], ["Utility", "HB 2186", "open", "partly open"], ["Partial-coverage", "SB 1346", "open", "partly open"]]);
+  assert.equal(doc.differences.find((d: any) => d.label.startsWith("Partial")).caveat, "home-rule question for counsel");
+  const committed = join(PKG, "../../docs/generated/runs/pa_durability.json");
+  if (existsSync(committed)) assert.deepEqual(validate(schema, JSON.parse(readFileSync(committed, "utf8"))), []);
 });

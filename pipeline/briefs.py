@@ -54,6 +54,9 @@ GEN = "docs/generated"
 RUNS = f"{GEN}/runs"
 FULL_RUNS = "outputs/briefs/runs"
 PINS = "lever_pins_42"
+# Durability comparison of the two ADU bills, written by the law package's loophole finder (D-194, D-196) as a
+# document (schema in the law package); read here as data, like a run extract.
+DUR = f"{RUNS}/pa_durability.json"
 E117 = "validation/experiments/e117/result.json"
 E117_BIAS = "/candidate/e058/bias_pooled"  # adopted by D-150: pooled median signed log error of the five-year total
 PDF_SOURCES = f"{GEN}/pdf_sources.json"
@@ -926,6 +929,10 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     else:
         lever_pin_table(c, spec, full)
         lever_variants(c, spec, full)
+    if spec.bill in ("hb2186", "sb1346"):
+        full.add("h2", ["Durability: loopholes side by side"])
+        for b in durability_blocks(c, spec):
+            full.add(*b)
     full.add("h2", ["District results"])
     for b in districts_blocks(c, r, spec.scenario if spec.kind != "lever" else spec.block):
         full.add(*b)
@@ -996,6 +1003,8 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
             doc.add("p", ["The Senate version, ", c.text("bill2", "/bill"), ", amends the Municipalities Planning Code, which leaves out "
                           "Philadelphia and Pittsburgh; its own bill run, on the same all-types measure: ", *c.rng("compare", other),
                           " (central ", c.n("compare", other + "/p50"), "), plus its deemed-approval clause on a separate line."])
+    if spec.bill in ("hb2186", "sb1346"):
+        doc.add("p", durability_line(c, spec))
     if spec.bill == "hb2185":
         mm = ptr("scenarios", scen_index(c, "compare", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
         doc.add("p", ["The run allows up to ", c.n("bill", "/overlay/set/middle_max_units", "exact"), " homes per building and "
@@ -1005,6 +1014,66 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
         g = "/office_conversion_scenario/programme_grant_per_added_home"
         doc.add("p", ["Public grant per added home, in draws where the grant adds homes: $", *c.rng("run", g), " (central $",
                       c.n("run", g + "/p50"), ")."])
+
+
+def dur_bill(spec: Spec) -> tuple[str, str]:
+    """This bill's number and the other's, as the durability document writes them."""
+    return ("HB 2186", "SB 1346") if spec.bill == "hb2186" else ("SB 1346", "HB 2186")
+
+
+def durability_check(c: Ctx) -> None:
+    """The durability document must cite the same runs as this brief (its own run and the other ADU bill's)."""
+    ids = {c.s["run"].v("/run_id"), c.s["compare"].v("/run_id")}
+    for e in c.s["dur"].v("/estimates"):
+        if not {r["run_id"] for r in e["runs"]} <= ids:
+            raise BriefError("docs/generated/runs/pa_durability.json cites other runs than the bill briefs: rerun make law-loopholes")
+
+
+def durability_line(c: Ctx, spec: Spec) -> list[Seg]:
+    """One brief line (D-196): where the two bills differ on a loophole, the bill that leaves more open and the
+    narrower bill's section; from the law package's loophole scan (docs/generated/runs/pa_durability.json)."""
+    durability_check(c)
+    items: list[Seg] = []
+    for j, d in enumerate(c.s["dur"].v("/differences")):
+        b = f"/differences/{j}"
+        seg: list[Seg] = [c.text("dur", b + "/label"), ": ", c.text("dur", b + "/wider/status"), " in ", c.text("dur", b + "/wider/bill"), ", ",
+                          c.text("dur", b + "/narrower_status"), " in ", c.text("dur", b + "/closing/bill"), " ", c.text("dur", b + "/closing/version")]
+        if "section" in d["closing"]:
+            seg += [" (", c.text("dur", b + "/closing/section"), ")"]
+        if "caveat" in d:
+            seg += ["; ", c.text("dur", b + "/caveat")]
+        items += (["; "] if items else []) + seg
+    return ["Durability, where the two ADU bills differ (loophole scan of both bills' text; not legal advice): ", *(items or ["no difference"]),
+            ". Side-by-side table and homes at stake in the full brief."]
+
+
+def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
+    """Full-brief section (D-196): every loophole type side by side, the sections that address them, and homes at
+    stake (model estimates from the bills' own runs, marked while they wait on pending inputs)."""
+    durability_check(c)
+    rows = []
+    for j, r in enumerate(c.s["dur"].v("/rows")):
+        cells = []
+        for k in ("hb2186", "sb1346"):
+            cell: list[Seg] = [c.text("dur", f"/rows/{j}/{k}/status")]
+            if "section" in r[k]:
+                cell += [" (", c.text("dur", f"/rows/{j}/{k}/section"), ")"]
+            cells.append(cell)
+        rows.append([[c.text("dur", f"/rows/{j}/label")], *cells])
+    heads = [["Loophole"], [c.text("dur", "/bills/0/bill"), " ", c.text("dur", "/bills/0/version")], [c.text("dur", "/bills/1/bill"), " ", c.text("dur", "/bills/1/version")]]
+    est = []
+    for j, e in enumerate(c.s["dur"].v("/estimates")):
+        b = f"/estimates/{j}"
+        label = [Lit("interval", "80%"), " range "] if e["interval"] == "eighty_percent" else ["approximate range (difference of the two runs' percentiles) "]
+        est.append([c.text("dur", b + "/bill"), ", ", c.text("dur", b + "/label"), ": ", c.n("dur", b + "/p50"), " homes at stake over five years (",
+                    *label, c.n("dur", b + "/p10"), "–", c.n("dur", b + "/p90"), "); ", c.text("dur", b + "/status"), " (", c.text("dur", b + "/reason"), ")",
+                    "; run ", *join([c.text("dur", f"{b}/runs/{k}/run_id") for k in range(len(e["runs"]))], " and "), "."])
+    return [("p", ["Each bill's text was scanned for the loophole types in the law package's library: ways local rules have limited state "
+                   "ADU laws elsewhere (snapshot ", c.text("dur", "/as_of"), "). A loophole is closed or partly open where the bill's own text "
+                   "addresses it; the section is shown. This describes effects and tradeoffs; it is not legal advice."]),
+            ("table", heads, rows, set()),
+            ("p", ["Homes at stake where a loophole stays open (model estimates from the bills' own runs):"]),
+            ("ul", est)]
 
 
 def what_is_modelled(c: Ctx, spec: Spec, doc: Doc, i: int | None) -> None:
@@ -1177,6 +1246,10 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
         full.add(*blk)
     full.add("h2", ["Uncertainty: what decides the range"])
     full.add(*panel)
+    if spec.bill in ("hb2186", "sb1346"):
+        full.add("h2", ["Durability: loopholes side by side"])
+        for b in durability_blocks(c, spec):
+            full.add(*b)
     full.add("h2", ["District results"])
     for blk in districts_blocks(c, r, None):
         full.add(*blk)
@@ -1214,6 +1287,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["bill2"] = "bills/definitions/hb2186.json"
     if spec.bill == "hb2186":
         rels["bill2"] = "bills/definitions/sb1346.json"
+    if spec.bill in ("hb2186", "sb1346"):
+        rels["dur"] = DUR
     if spec.kind == "lever":
         rels["pins"] = f"{RUNS}/{PINS}.json"
     if spec.kind == "state" or spec.scenario in ("parking_benchmark", "fee_benchmark"):
@@ -1347,7 +1422,7 @@ def main() -> int:
     if args.extract:
         def load_full(name, rel):
             stem = Path(rel).stem
-            if rel.startswith(("bills/", "validation/")):
+            if rel.startswith(("bills/", "validation/")) or rel == DUR:
                 return load_json(ROOT / rel)
             if stem == PINS:
                 return load_json(ROOT / FULL_RUNS / f"{PINS}.json")
@@ -1356,7 +1431,7 @@ def main() -> int:
         (ROOT / RUNS).mkdir(parents=True, exist_ok=True)
         extracts: dict[str, str] = {}
         for rel, src in used.items():
-            if rel.startswith(("bills/", "validation/")):
+            if rel.startswith(("bills/", "validation/")) or rel == DUR:
                 continue
             stem = Path(rel).stem
             if stem == PINS:

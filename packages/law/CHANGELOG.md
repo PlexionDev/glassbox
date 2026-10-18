@@ -2,6 +2,22 @@
 
 The law package has its own version, independent of the forecasting model (LAW-MOTOR-BUILD.md §1.4).
 
+## Pending
+
+- Rerun the two biased-low loophole estimates (HB 2186 slow review; SB 1346 coverage gap) once the all-ADU-types
+  approval clock and the rowhouse/attached-lot eligibility inputs land (docs/TUNING-PROGRAM.md queue;
+  `data/pending_inputs.json`). Until then both are marked "biased low, pending rerun", and a test keeps them so.
+
+## 0.6.1 — 2026-10-18
+
+- D-196: estimates carry `status` and `pending` from `data/pending_inputs.json`. The slow-review estimate cannot use
+  the all-types runs yet: the model applies the deemed-approval clock to detached ADUs only, and only with the MPC
+  exclusions.
+- Durability comparison for the bill briefs: `loopholes --export-durability` writes
+  `docs/generated/runs/pa_durability.json` (schema `schemas/durability-comparison.schema.json`), which the HB 2186
+  and SB 1346 briefs read: a one-line summary in the brief, the side-by-side table, closing sections (bill, PN,
+  section) and homes at stake in the full brief, every number checked by R14.
+
 ## 0.6.0 — 2026-10-18
 
 - L6 reach and conflict check (D-195): `src/reach.ts` and `data/pa_conflicts.json`. Reach for HB 2186 (Title 53

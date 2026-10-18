@@ -85,7 +85,7 @@ law-loopholes:
 	node packages/law/src/cli.ts loopholes
 	node packages/law/src/cli.ts run-model outputs/law/loopholes/hb2186
 	node packages/law/src/cli.ts run-model outputs/law/loopholes/sb1346
-	node packages/law/src/cli.ts loopholes --run-hb outputs/law/loopholes/hb2186/run/run_42.json --run-sb outputs/law/loopholes/sb1346/run/run_42.json
+	node packages/law/src/cli.ts loopholes --run-hb outputs/law/loopholes/hb2186/run/run_42.json --run-sb outputs/law/loopholes/sb1346/run/run_42.json --export-durability
 	uv run --frozen python tools/brief_check.py --root outputs/law/loopholes/r14
 
 # Pennsylvania reach and conflict check (packages/law, L6; D-195): HB 2186, SB 1346 and the two starter bills, from the
