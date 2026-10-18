@@ -229,8 +229,8 @@ def _sym(theta: list[float], ref: float) -> dict:
 
 
 # Shape used when production's pooled mechanism is on (any county scale > 0): E-128's free three-parameter shape was
-# rejected (D-158); E-132 (D-166) tests the two-parameter symmetric shape with a recentred county term.
-PRODUCTION_SHAPE = "sym2"
+# rejected (D-158) and E-132's two-parameter shape too (D-166).
+PRODUCTION_SHAPE: str | None = None  # neither shape adopted (E-128, E-132 rejected): a pooled production must name its shape
 
 
 def fit_pooled(cohorts: dict[str, list[dict]], states: list[str], shape: str = "free3") -> dict:
@@ -264,8 +264,9 @@ def fit_pooled(cohorts: dict[str, list[dict]], states: list[str], shape: str = "
         if shape == "sym2":  # convergence check: a second start must land on the same fit
             theta2 = _nelder_mead(loss, [-0.2, -1.0])
             fit_info |= {"second_start_loss": loss(theta2), "converged": abs(loss(theta2) - fit_info["loss"]) < 1e-6 + 0.01 * fit_info["loss"]}
+            fit_info["second_start_theta"] = theta2  # losses are compared, not parameters: a flat loss can hide distinct fits
             if loss(theta2) < fit_info["loss"]:
-                theta, fit_info["loss"] = theta2, loss(theta2)
+                theta, fit_info["loss"], fit_info["theta"] = theta2, loss(theta2), theta2
         dists.update(build(theta))
         resid = comp["resid"]
         width = wquantile([x for x, _ in resid], [v for _, v in resid], 0.9) - wquantile([x for x, _ in resid], [v for _, v in resid], 0.1)
@@ -281,6 +282,7 @@ def fit_pooled(cohorts: dict[str, list[dict]], states: list[str], shape: str = "
                 trial = {**dists, **{b: {x: v * k for x, v in base[b].items()} for b in base}}
                 return quantile(model_errors(cohort, trial, sd, w_med, kx=30, kz=15), 0.5)
             lo, hi = 0.5, 2.0  # a larger rate multiplier lowers retention, so med() falls in k
+            fit_info["recentre_bracketed"] = med(hi) <= comp["mu"] <= med(lo)
             for _ in range(40):
                 mid = (lo + hi) / 2
                 lo, hi = (mid, hi) if med(mid) > comp["mu"] else (lo, mid)
@@ -318,13 +320,15 @@ def production_ranges(path: Path = ROOT / "assumptions/demographics.yaml") -> tu
     return dists, sd
 
 
-def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict, shape: str = PRODUCTION_SHAPE) -> dict:
+def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict, shape: str | None = PRODUCTION_SHAPE) -> dict:
     """Ranges for the four fresh states: leave-one-state-out refits of the pooled mechanism, or production as it is."""
     out: dict = {"mechanism": ("pooled (E-128): rates and county terms refitted without the scored state (the other five of PA, NH, FL, OH, MN, AZ)"
                                if pooled else "production's rates as they are (none set from these states); no county term"),
                  "error": "log(observed share still owning) - log(share at the demographics-v1 modes)", "fits": {}, "cohorts": {}}
     for cohort in POOLED_COHORTS:
         out["cohorts"][cohort] = []
+    if pooled and shape is None:
+        raise SystemExit("pooled release ranges in production but no adopted shape (release_backtest.PRODUCTION_SHAPE)")
     for h in VALIDATION_STATES:
         if pooled:
             f = fit_pooled(cohorts, [s for s in ALL_STATES if s != h], shape)

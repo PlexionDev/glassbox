@@ -120,7 +120,7 @@ def cmd_gates(before_ref: str) -> None:
     f2, f3, f4 = [], [], []
     for ab in E.HEADLINE_STATES.values():
         fb, fa = dict(E._flags(hb[ab]["long_range_counts"])), dict(E._flags(ha[ab]["long_range_counts"]))
-        f2 += [f"{ab} {k}: {fb[k]} -> {fa.get(k)}" for k in fb if fa.get(k) is None or not E._within(fb[k], fa[k], E.FLAG_REL, E.FLAG_ABS)]
+        f2 += [f"{ab} {k}: {fb.get(k)} -> {fa.get(k)}" for k in sorted(set(fb) | set(fa)) if fa.get(k) is None or fb.get(k) is None or not E._within(fb[k], fa[k], E.FLAG_REL, E.FLAG_ABS)]
         if not E._within(hb[ab]["net_homes_five_year_total"]["p50"], ha[ab]["net_homes_five_year_total"]["p50"], E.TOL_REL, E.TOL_ABS):
             f3.append(f"{ab} net homes")
         for w in ("balance_2027_2031", "balance_2027_2036", "balance_2027_2040"):
@@ -161,7 +161,7 @@ def cmd_fielddiff(before: str, after: str) -> None:
             jb, ja = json.loads(fb.read_text()), json.loads((Path(after) / mode / fb.name).read_text())
             b, a = dict(E._leaves(jb)), dict(E._leaves(ja))
             moved = [k for k in set(a) | set(b) if a.get(k) != b.get(k) and not allow.search(k)]
-            other = [k for k in moved if not re.match(r"^sensitivity\.scenarios\.[^.]+\.variance\.(shares|other)", k)]
+            other = [k for k in moved if not re.match(r"^sensitivity\.scenarios\.[^.]+\.variance\.(shares\[|other$)", k)]
             top_ok, release_in_top = True, False
             detail = {}
             for name, sb in jb.get("sensitivity", {}).get("scenarios", {}).items():
@@ -257,11 +257,13 @@ def cmd_migration() -> None:
                               "gap_FL_AZ_minus_OH_MN": {"error": E.r4(gap("e")), "lnM": E.r4(gap("lnM"))},
                               "corr_error_2020_2025_rate": E.r4(st.correlation([r["m25"] for r in m], [r["e"] for r in m])),
                               "corr_lnM_2020_2025_rate": E.r4(st.correlation([r["m25"] for r in m], [r["lnM"] for r in m]))},
-           "reading": ("Older-age migration explains most of the county-to-county spread within states (slope about 0.9), which the county term "
-                       "already carries, but not the offset: net of migration the fresh-state mean error stays about +0.07, and FL/AZ exceed "
-                       "OH/MN by about 0.07 in error with almost no gap in realized cohort migration. So the 65-74 offset is not "
-                       "in-migration offsetting releases; no migration term is added and the two-parameter shape goes ahead as planned. "
-                       "A real-time migration input for the 2010-2020 back-test (2000-2010 residuals) is not in the repository.")}
+           "reading": ("Older-age migration does not explain the FL/AZ excess: FL/AZ exceed OH/MN by about 0.07 in error with almost no gap in "
+                       "realized cohort migration (0.002). The share of the common offset that migration explains is not identified (the "
+                       "measure's level depends on household vs person survival; 'share_of_offset_explained' uses PA, NH, OH and MN as the "
+                       "anchor, and OH has the highest measured value, so that figure is not a measured share). The within-state slope "
+                       "is largely mechanical (error and measure share the household-count ratio) and restates E-128's diagnosis (E). "
+                       "No migration term is added; the two-parameter shape goes ahead as planned. A real-time migration input for the "
+                       "2010-2020 back-test (2000-2010 residuals) is not in the repository.")}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "migration_diagnosis.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("by_state", "fresh_counties")}, indent=1))

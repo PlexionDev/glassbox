@@ -382,7 +382,7 @@ def release_rows(rel: dict) -> list[dict]:
             ci = cluster_ci(list(cl.values()), [1, 2], f"releases|{name}")
             n = len(rows)
             w = {"50 (log width)": r3(median(r["hi50"] - r["lo50"] for r in rows)), "80 (log width)": r3(median(r["hi80"] - r["lo80"] for r in rows))}
-            by += f" [as published, full-support range: {co['share_of_counties_within_model_range']} at 80%]"
+            by += f" [80% as published (full-support range): {co['share_of_counties_within_model_range']}]"
             out.append(_row("held-out state", "2010 to 2020", by, src + " holdout", n, len(cl), sum(v[1] for v in cl.values()) / n,
                             sum(v[2] for v in cl.values()) / n, ci[0], ci[1], None, w, gating=True,
                             note=f"range = the one production draws, per county (D-158 amendment: measurement corrected, production unchanged): "
