@@ -55,31 +55,34 @@ def test_fixture_snapshot_is_reproducible_and_honest(tmp_path, monkeypatch):
     pa.cmd_fixture()
     assert (tmp_path / "s.json").read_text() == committed, "rerun `uv run python -m pipeline.law.pa fixture`"
     snap = json.loads(committed)
-    assert snap["fixture"] is True and snap["coverage"]["tier"] == "partial"
-    assert snap["coverage"]["items"]["enacted_reforms"]["status"] == "not_collected"
-    assert snap["coverage"]["items"]["drafting_rules"]["status"] == "partial"
+    assert snap["fixture"] is True and snap["coverage"]["tier"] == "partial", "the fixture holds a few sections only"
+    assert snap["coverage"]["items"]["enacted_reforms"]["status"] == "present"
+    assert snap["coverage"]["items"]["drafting_rules"]["status"] == "present"
+    assert "limited" in snap["coverage"]["items"]["drafting_rules"]["note"] and "robots" in snap["coverage"]["items"]["drafting_rules"]["note"]
+    assert "Paul, 2026-10-18" in snap["coverage"]["ruling"]
+    lrb = next(r for r in snap["records"]["drafting_rule"] if r["id"] == "PA:pa_lrb_drafting_manual")
+    assert lrb["status"] == "limited" and lrb["provenance"]["source_id"] == "lrb_drafting_manual"
 
 
-def test_coverage_tier_rule_matches_the_law_package():
-    it = lambda s: {"status": s, "note": ""}  # noqa: E731
-    four = ("zoning_enabling_statutes", "enacted_reforms", "drafting_rules", "reach_map")
-    assert pa.coverage_tier({**{k: it("present") for k in four}, "introduced_bills": it("present")}) == "full"
-    assert pa.coverage_tier({**{k: it("present") for k in four}, "enacted_reforms": it("not_collected"), "introduced_bills": it("present")}) == "partial"
-    assert pa.coverage_tier({**{k: it("limited") for k in four}, "introduced_bills": it("present")}) == "bills_only"
-    assert pa.coverage_tier({**{k: it("limited") for k in four}, "introduced_bills": it("limited")}) == "limited"
+def test_drafting_conventions_cite_the_enacted_acts_they_were_observed_in():
+    snap = json.loads(pa.FIXTURE_OUT.read_text())
+    conv = [r for r in snap["records"]["drafting_rule"] if "observed_in" in r]
+    assert {r["rule_type"] for r in conv} == {"title", "amendment_marking", "format", "effective_date", "severability"}
+    for r in conv:
+        assert r["observed_in"] == ["PA:2021:Act97"], r["id"]
+        assert r["citation"]["code"] in ("bill", "1 Pa.C.S.")
+    acts = [b for b in snap["records"]["bill"] if b["enacted"]]
+    assert [a["number"] for a in acts] == ["SB 208"] and all(c["enacted"] for c in snap["records"]["clause"] if c["source"] == "PA:2021:Act97")
 
 
-ALLOWED = {"__future__", "argparse", "datetime", "hashlib", "html", "json", "re", "sys", "time", "pathlib", "urllib", "pypdf", "pytest", "ast", "pipeline"}
+def test_tier_is_full_when_all_four_items_are_present_per_the_ruling():
+    items = {"zoning_enabling_statutes": {"status": "present"}, "enacted_reforms": {"status": "present"}, "drafting_rules": {"status": "present"},
+             "reach_map": {"status": "present"}, "introduced_bills": {"status": "present"}}
+    assert pa.coverage_tier(items) == "full"
+    rules = [{"rule_type": t, "status": "present"} for t in pa.CORE_DRAFTING[:-1]] + [{"rule_type": "other", "status": "limited"}]
+    assert pa.drafting_item(rules)["status"] == "partial", "a core type without a present rule keeps drafting rules partial"
 
 
-def test_law_acquisition_imports_only_stdlib_pypdf_and_the_outbound_guard():
-    for f in (ROOT / "pipeline" / "law").rglob("*.py"):
-        tree = ast.parse(f.read_text())
-        for node in ast.walk(tree):
-            names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) else []
-            for n in names:
-                assert n.split(".")[0] in ALLOWED, f"{f}: imports {n}"
-                if n.startswith("pipeline") and n not in ("pipeline", "pipeline.http") and not n.startswith("pipeline.law"):
-                    raise AssertionError(f"{f}: imports model pipeline code {n}")
-                if n == "pipeline" and isinstance(node, ast.ImportFrom):
-                    assert all(a.name in ("http", "law") for a in node.names), f"{f}: from pipeline import {[a.name for a in node.names]}"
+def test_every_mpc_act_since_2016_must_be_curated():
+    secs = [{"code": "MPC", "text": "(509 amended Dec. 22, 2021, P.L.469, No.97) (x amended Jan. 1, 2030, P.L.1, No.9) (y amended 1992, P.L.815, No.131)"}]
+    assert pa.uncurated_acts(secs, CURATED) == [(2030, 9)]

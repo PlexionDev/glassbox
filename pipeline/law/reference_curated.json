@@ -1,0 +1,195 @@
+{
+ "note": "Enacted housing reforms (about 2016 onward) collected for the clause library (L3, D-186), official legislature sources only. Seeded from the statute register (validation/statute_register.json) where it names an official text, plus well-known reforms whose official text was found on the state's legislature site on 2026-10-18. Session laws and chaptered laws are the enacted text; for Montana and New Hampshire the current code sections are used (their history or source notes give the enacting year). Texas and California are limited (pipeline/law/sources.json). Running page headers listed under 'strip' are removed line by line before splitting.",
+ "states": [
+  {
+   "abbr": "WA",
+   "state_fips": "53",
+   "name": "Washington",
+   "source": "wa_leg",
+   "docs": [
+    {
+     "id": "HB1110",
+     "kind": "session_law",
+     "style": "wa",
+     "trailing_line_numbers": true,
+     "number": "HB 1110",
+     "year": 2023,
+     "law": "Laws of 2023, ch. 332",
+     "title": "Growth Management Act: minimum development densities in residential zones (middle housing)",
+     "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1110-S2.SL.pdf",
+     "strip": [
+      "p\\. \\d+ \\S+ \\d+\\.SL"
+     ]
+    },
+    {
+     "id": "HB1337",
+     "kind": "session_law",
+     "style": "wa",
+     "trailing_line_numbers": true,
+     "number": "HB 1337",
+     "year": 2023,
+     "law": "Laws of 2023 (session law)",
+     "title": "Accessory dwelling units in urban growth areas",
+     "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1337.SL.pdf",
+     "strip": [
+      "p\\. \\d+ \\S+ \\d+\\.SL"
+     ]
+    }
+   ]
+  },
+  {
+   "abbr": "OR",
+   "state_fips": "41",
+   "name": "Oregon",
+   "source": "or_leg",
+   "docs": [
+    {
+     "id": "HB2001",
+     "kind": "session_law",
+     "style": "or",
+     "number": "HB 2001",
+     "year": 2019,
+     "law": "2019 Regular Session, enrolled",
+     "title": "Middle housing in cities of 10,000 or more and the Portland metro area",
+     "url": "https://olis.oregonlegislature.gov/liz/2019R1/Downloads/MeasureDocument/HB2001/Enrolled",
+     "strip": [
+      "Enrolled (House|Senate) Bill \\d+ \\([HS]B \\d+-[A-Z]+\\) Page \\d+"
+     ]
+    },
+    {
+     "id": "SB1051",
+     "kind": "session_law",
+     "style": "or",
+     "number": "SB 1051",
+     "year": 2017,
+     "law": "2017 Regular Session, enrolled",
+     "title": "Housing: accessory dwelling units, clear and objective standards, permit timelines",
+     "url": "https://olis.oregonlegislature.gov/liz/2017R1/Downloads/MeasureDocument/SB1051/Enrolled",
+     "strip": [
+      "Enrolled (House|Senate) Bill \\d+ \\([HS]B \\d+-[A-Z]+\\) Page \\d+"
+     ]
+    }
+   ]
+  },
+  {
+   "abbr": "MT",
+   "state_fips": "30",
+   "name": "Montana",
+   "source": "mt_leg",
+   "docs": [
+    {
+     "id": "MCA-76-2-304",
+     "kind": "code_section",
+     "code": "MCA",
+     "section": "76-2-304",
+     "url": "https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0040/0760-0020-0030-0040.html"
+    },
+    {
+     "id": "MCA-76-2-309",
+     "kind": "code_section",
+     "code": "MCA",
+     "section": "76-2-309",
+     "url": "https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0090/0760-0020-0030-0090.html"
+    },
+    {
+     "id": "MCA-76-2-345",
+     "kind": "code_section",
+     "code": "MCA",
+     "section": "76-2-345",
+     "url": "https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/section_0450/0760-0020-0030-0450.html"
+    }
+   ]
+  },
+  {
+   "abbr": "ME",
+   "state_fips": "23",
+   "name": "Maine",
+   "source": "me_leg",
+   "docs": [
+    {
+     "id": "LD997",
+     "kind": "session_law",
+     "style": "me",
+     "number": "LD 997",
+     "year": 2025,
+     "law": "P.L. 2025, ch. 364",
+     "title": "An Act to Allow Residential Use Development in Commercial Districts",
+     "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0644&item=3&snum=132",
+     "strip": [
+      "Page \\d+ - \\d+LR\\d+\\(\\d+\\)"
+     ]
+    },
+    {
+     "id": "LD1829",
+     "kind": "session_law",
+     "style": "me",
+     "number": "LD 1829",
+     "year": 2025,
+     "law": "P.L. 2025, ch. 385",
+     "title": "Housing density, lot sizes and accessory dwelling units",
+     "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1224&item=3&snum=132",
+     "strip": [
+      "Page \\d+ - \\d+LR\\d+\\(\\d+\\)"
+     ]
+    }
+   ]
+  },
+  {
+   "abbr": "NH",
+   "state_fips": "33",
+   "name": "New Hampshire",
+   "source": "nh_gc",
+   "docs": [
+    {
+     "id": "RSA-674-71",
+     "kind": "code_section",
+     "code": "RSA",
+     "section": "674:71",
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-71.htm"
+    },
+    {
+     "id": "RSA-674-72",
+     "kind": "code_section",
+     "code": "RSA",
+     "section": "674:72",
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-72.htm"
+    },
+    {
+     "id": "RSA-674-73",
+     "kind": "code_section",
+     "code": "RSA",
+     "section": "674:73",
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-73.htm"
+    },
+    {
+     "id": "RSA-674-77",
+     "kind": "code_section",
+     "code": "RSA",
+     "section": "674:77",
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-77.htm"
+    },
+    {
+     "id": "RSA-674-78",
+     "kind": "code_section",
+     "code": "RSA",
+     "section": "674:78",
+     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-78.htm"
+    }
+   ]
+  },
+  {
+   "abbr": "TX",
+   "state_fips": "48",
+   "name": "Texas",
+   "source": "tx_tlo",
+   "docs": []
+  },
+  {
+   "abbr": "CA",
+   "state_fips": "06",
+   "name": "California",
+   "source": "ca_leginfo",
+   "docs": []
+  }
+ ]
+}

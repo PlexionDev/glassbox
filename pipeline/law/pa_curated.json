@@ -150,16 +150,10 @@
    }
   },
   {
-   "id": "pa_amendment_marking",
-   "rule_type": "amendment_marking",
+   "id": "pa_lrb_drafting_manual",
+   "rule_type": "other",
    "status": "limited",
-   "value": "Not acquired: the Legislative Reference Bureau's drafting manual (101 Pa. Code) sets how amended text is marked, and its host does not permit automated access (pipeline/law/sources.json#lrb_drafting_manual)."
-  },
-  {
-   "id": "pa_format_and_citation",
-   "rule_type": "format",
-   "status": "limited",
-   "value": "Not acquired: bill format, section numbering and citation form are set by the same manual (limited for the same reason)."
+   "value": "Not acquired: 101 Pa. Code Subparts B (Legislative Procedure Manual), C (Legislative Drafting Manual) and D (Consolidated Statutes Style Manual) are published on pacodeandbulletin.gov, whose robots.txt reads 'User-agent: *' / 'Disallow: /' (re-checked 2026-10-18 against the Title 101 paths). Drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (Paul, 2026-10-18); see pipeline/law/sources.json#lrb_drafting_manual."
   }
  ],
  "reach": [
@@ -409,5 +403,77 @@
     "quote": "A city, borough, incorporated town, township, home rule municipality"
    }
   }
- ]
+ ],
+ "enacted_acts": {
+  "note": "Acts amending the Municipalities Planning Code from 2016 on, as listed in the official MPC text's history notes (the snapshot builder fails if a newer one appears there and is missing here). Each act's own text is acquired from palegis.us.",
+  "acts": [
+   {
+    "year": 2021,
+    "act": 97,
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0"
+   },
+   {
+    "year": 2024,
+    "act": 44,
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0044.&SessInd=0"
+   },
+   {
+    "year": 2026,
+    "act": 58,
+    "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0058.&SessInd=0"
+   }
+  ]
+ },
+ "drafting_conventions": [
+  {
+   "id": "pa_title_form",
+   "rule_type": "title",
+   "pattern": "AN ACT Amending the act of",
+   "quote": "Amending the act of July 31, 1968 (P.L.805, No.247), entitled",
+   "value": "An amending act's title reads \"An Act amending the act of <date> (<P.L. citation>), entitled ...\" (the amended act's full title), then names the article (\"in subdivision and land development\") and says \"further providing for\" each amended subject or \"providing for\" a new one."
+  },
+  {
+   "id": "pa_amendment_marking",
+   "rule_type": "amendment_marking",
+   "pattern": "\\[[^\\]]{1,80}\\]",
+   "quote": "posting of financial security [or] to an amount",
+   "value": "Deleted words are printed in [brackets], and unchanged text left out of an amended section is shown as * * *. (Added words are underlined in printed bills; underlining does not survive text extraction, so it is not observed here.)"
+  },
+  {
+   "id": "pa_section_structure",
+   "rule_type": "format",
+   "pattern": "Section 1\\. Section \\d+[^:]{0,200}(is|are) amended",
+   "quote": "are amended to read:",
+   "value": "Numbered act sections (\"Section 1.\", \"Section 2.\"); an amending section names the section of the act it amends and says it is (or they are) \"amended to read:\", followed by that section's text; the last section is the effective date."
+  },
+  {
+   "id": "pa_effective_date_phrase",
+   "rule_type": "effective_date",
+   "pattern": "This act shall take effect",
+   "quote": "This act shall take effect in 60 days.",
+   "value": "The last section reads \"This act shall take effect in 60 days.\" (all acts collected); 60 days is also the default when no date is given (1 Pa.C.S. § 1701)."
+  },
+  {
+   "id": "pa_severability_practice",
+   "rule_type": "severability",
+   "pattern": "(?i)severab",
+   "expect": "absent",
+   "citation": {
+    "code": "1 Pa.C.S.",
+    "section": "1925",
+    "quote": "The provisions of every statute shall be severable."
+   },
+   "value": "None of the enacted acts collected states a severability clause; they rely on the statutory default that every statute is severable (1 Pa.C.S. § 1925)."
+  }
+ ],
+ "drafting_rules_entered_by_paul": {
+  "note": "Hook (coordinator, 2026-10-18): rules Paul writes in his own words from his personal reading of 101 Pa. Code, each citing its section. They are tagged 'entered by Paul from personal reading'; no text of the manual is stored, and the citation validator accepts these 101 Pa. Code citations without a snapshot check. Empty until Paul adds rules.",
+  "format": {
+   "id": "pa_lrb_<short_name>",
+   "rule_type": "effective_date | severability | definitions | amendment_marking | format | title | citation_form | other",
+   "section": "e.g. § 13.x (101 Pa. Code section number)",
+   "value": "the rule in Paul's own words"
+  },
+  "rules": []
+ }
 }

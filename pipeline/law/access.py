@@ -76,7 +76,9 @@ class Gate:
 
     def _wait(self, url: str) -> None:
         host = urlparse(url).netloc
-        gap = MIN_INTERVAL_S - (time.monotonic() - self._last.get(host, -1e9))
+        rp = self.robots.get(host)
+        delay = max(MIN_INTERVAL_S, float((rp.crawl_delay(http.USER_AGENT) if rp else None) or 0))
+        gap = delay - (time.monotonic() - self._last.get(host, -1e9))
         if gap > 0:
             time.sleep(gap)
         self._last[host] = time.monotonic()
@@ -93,30 +95,35 @@ class Gate:
         RuntimeError when robots.txt cannot be read (anything but a file or a 404)."""
         if src["access"] != "automated":
             raise ValueError(f"{src['id']}: access is {src['access']}, nothing may be downloaded")
-        for u in (src["robots_url"], src["terms_url"]):
+        for u in [src["robots_url"]] + ([src["terms_url"]] if src["terms_url"] != "none" else []):
             if urlparse(u).scheme != "https" or urlparse(u).netloc not in src["hosts"]:
                 raise PermissionError(f"{src['id']}: {u} is not on the source's hosts {src['hosts']}")
-        try:
-            robots_txt = self._get(src["robots_url"], fetch).decode("utf-8", "replace")
-        except urllib.error.HTTPError as exc:
-            if exc.code != 404:
-                raise RuntimeError(f"{src['robots_url']}: HTTP {exc.code}; robots rules unreadable, nothing downloaded") from exc
-            robots_txt = ""
-        if "<html" in robots_txt[:2000].lower():
-            raise RuntimeError(f"{src['robots_url']}: an HTML page, not robots rules; unreadable, nothing downloaded")
-        rp = parse_robots(robots_txt)
-        page = self._get(src["terms_url"], fetch).decode("utf-8", "replace")
-        excerpt = terms_excerpt(page, src["terms_anchor"], src["terms_end"])
-        got = sha256_text(excerpt)
-        if got != src["terms_page_sha256"]:
-            raise TermsChanged(f"{src['id']}: terms at {src['terms_url']} changed since review on {src['terms_checked']} "
-                               f"(excerpt SHA-256 {got[:12]} vs {src['terms_page_sha256'][:12]}); re-read them and update pipeline/law/sources.json")
-        for h in src["hosts"]:
-            if h == urlparse(src["robots_url"]).netloc:
-                self.robots[h] = rp
+        robots_sha = {}
+        for host in src["hosts"]:  # every host the source is reached on has its own robots rules
+            url = f"https://{host}/robots.txt"
+            try:
+                robots_txt = self._get(url, fetch).decode("utf-8", "replace")
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404:
+                    raise RuntimeError(f"{url}: HTTP {exc.code}; robots rules unreadable, nothing downloaded") from exc
+                robots_txt = ""
+            if "<html" in robots_txt[:2000].lower():
+                raise RuntimeError(f"{url}: an HTML page, not robots rules; unreadable, nothing downloaded")
+            self.robots[host] = parse_robots(robots_txt)
+            robots_sha[host] = sha256_text(robots_txt)
+        if src["terms_url"] == "none":  # no terms page exists; the review is recorded in sources.json
+            got = None
+        else:
+            page = self._get(src["terms_url"], fetch).decode("utf-8", "replace")
+            excerpt = terms_excerpt(page, src["terms_anchor"], src["terms_end"])
+            got = sha256_text(excerpt)
+            if got != src["terms_page_sha256"]:
+                raise TermsChanged(f"{src['id']}: terms at {src['terms_url']} changed since review on {src['terms_checked']} "
+                                   f"(excerpt SHA-256 {got[:12]} vs {src['terms_page_sha256'][:12]}); re-read them and update pipeline/law/sources.json")
         entry = {"id": src["id"], "access": "automated", "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                 "robots_url": src["robots_url"], "robots_sha256": sha256_text(robots_txt), "robots_result": src["robots_result"],
-                 "terms_url": src["terms_url"], "terms_checked": src["terms_checked"], "terms_page_sha256": got, "terms_unchanged": True}
+                 "robots_url": src["robots_url"], "robots_sha256": robots_sha[urlparse(src["robots_url"]).netloc], "robots_sha256_by_host": robots_sha,
+                 "robots_result": src["robots_result"], "terms_url": src["terms_url"], "terms_checked": src["terms_checked"],
+                 "terms_page_sha256": got, "terms_unchanged": "no_terms_page" if got is None else got == src.get("terms_page_sha256")}
         self.cleared[src["id"]] = {"src": src, "entry": entry}
         return entry
 

@@ -11,7 +11,8 @@
  *                        a document checksum and retrieval time (statutes, bills); nothing comes from a source marked
  *                        not_used, and a limited source backs only records marked limited;
  *           coverage     the stored tier equals coverageTier(items) (§3d), and no item claims "present" without the
- *                        records to back it (statute sections, enacted clauses or bills, every drafting rule present,
+ *                        records to back it (statute sections, enacted clauses or bills, present drafting rules covering
+ *                        every core type (CORE_DRAFTING),
  *                        reach rows for the classes the state's own law excludes);
  *           integrity    each section's and bill version's text matches its text_sha256; every record's snapshot date is
  *                        the snapshot's.
@@ -66,7 +67,15 @@ export function citationErrors(doc: Snapshot): string[] {
     if (c.quote.trim().split(/\s+/).length >= 15) errs.push(`${where}: quote has 15 words or more`);
     if (!body.includes(norm(c.quote))) errs.push(`${where}: quote not found in ${c.code} ${c.section}: "${c.quote}"`);
   };
-  for (const r of doc.records.drafting_rule) check(r.citation, r.id);
+  for (const r of doc.records.drafting_rule) {
+    // 101 Pa. Code: no text is stored (its host bars automated and agent access), so a rule citing it must be one Paul
+    // entered from personal reading, and its citation is accepted without a snapshot check.
+    if (r.citation?.code === "101 Pa. Code") {
+      if ((r as { entered_by?: string }).entered_by !== "Paul from personal reading") errs.push(`${r.id}: cites 101 Pa. Code, which only rules entered by Paul from personal reading may do`);
+      continue;
+    }
+    check(r.citation, r.id);
+  }
   for (const r of doc.records.reach) { check(r.citation, r.id); check(r.caveat_citation, `${r.id} (caveat)`); }
   for (const b of doc.records.bill) for (const v of b.versions) for (const a of v.amends ?? []) {
     const i = a.lastIndexOf(" ");
@@ -86,11 +95,14 @@ export function provenanceErrors(doc: Snapshot): string[] {
     if (!a) { errs.push(`${r.id}: source ${p.source_id} is not listed in the snapshot's sources`); continue; }
     if (p.terms_ref !== `pipeline/law/sources.json#${p.source_id}`) errs.push(`${r.id}: terms_ref does not point at its source`);
     if (a === "not_used") errs.push(`${r.id}: comes from ${p.source_id}, which is not used`);
-    if (a === "limited" && r.status !== "limited") errs.push(`${r.id}: a limited source backs a record not marked limited`);
+    if (a === "limited" && r.status !== "limited" && !(r as { entered_by?: string }).entered_by) errs.push(`${r.id}: a limited source backs a record not marked limited`);
     if (a === "automated" && (kind === "statute_section" || kind === "bill") && (!p.document_sha256 || !p.retrieved_at)) errs.push(`${r.id}: no document checksum or retrieval time`);
   }
   return errs;
 }
+
+/** Rule types a jurisdiction's drafting rules must cover to count as present (§3a); limited records may stay listed. */
+export const CORE_DRAFTING = ["effective_date", "severability", "definitions", "amendment_marking", "title", "format"];
 
 const sha = (t: string) => createHash("sha256").update(t, "utf8").digest("hex");
 
@@ -108,8 +120,39 @@ export function integrityErrors(doc: Snapshot & { snapshot_date: string }): stri
   claim("zoning_enabling_statutes", r.statute_section.length > 0, "no statute sections");
   claim("enacted_reforms", (r.clause as unknown as { enacted: boolean }[]).some((c) => c.enacted) || (r.bill as unknown as { enacted?: boolean }[]).some((b) => b.enacted === true), "no enacted clause or bill");
   claim("introduced_bills", r.bill.some((b) => b.versions.length > 0), "no bill versions");
-  claim("drafting_rules", r.drafting_rule.length > 0 && r.drafting_rule.every((d) => d.status === "present"), "a drafting rule is limited or none exist");
+  const covered = new Set(r.drafting_rule.filter((d) => d.status === "present").map((d) => (d as unknown as { rule_type: string }).rule_type));
+  claim("drafting_rules", CORE_DRAFTING.every((t) => covered.has(t)), `present rules do not cover ${CORE_DRAFTING.filter((t) => !covered.has(t)).join(", ")}`);
   claim("reach_map", r.reach.length > 0 && r.reach.some((x) => (x as unknown as { covered: string }).covered === "n"), "no reach rows, or none records an excluded class");
+  return errs;
+}
+
+type Clause = { id: string; text: string; source: string; source_version?: string; year: number; enacted: boolean; jurisdiction: string; lever: string | null; provenance: Prov };
+
+/** Clause provenance (§10 "every clause has a source"): the source record exists in the snapshot, the clause text
+ *  occurs in it verbatim (whitespace-normalised), the clause carries that record's document checksum, its enacted
+ *  flag matches the source (bills) and its state is the snapshot's; masked states (D-157) carry no lever mapping. */
+export function clauseErrors(doc: Snapshot & { jurisdiction: { abbr: string }; snapshot_date: string }, masked: string[] = ["WA", "MT", "NC", "MI"]): string[] {
+  const errs: string[] = [];
+  const secs = new Map(doc.records.statute_section.map((s) => [s.id, s]));
+  const bills = new Map(doc.records.bill.map((b) => [b.id, b as typeof b & { enacted?: boolean }]));
+  for (const c of doc.records.clause as unknown as Clause[]) {
+    const sec = secs.get(c.source);
+    const bill = bills.get(c.source);
+    if (!sec && !bill) { errs.push(`${c.id}: source ${c.source} is not a record in the snapshot`); continue; }
+    let body: string | undefined; let sha: string | undefined;
+    if (sec) { body = sec.text; sha = sec.provenance.document_sha256; }
+    else {
+      const v = c.source_version ? bill!.versions.find((x) => x.version === c.source_version) : bill!.versions.length === 1 ? bill!.versions[0] : undefined;
+      if (!v) { errs.push(`${c.id}: names no version of ${c.source}`); continue; }
+      body = v.text; sha = (v as unknown as { document_sha256: string }).document_sha256;
+      if (bill!.enacted !== undefined && bill!.enacted !== c.enacted) errs.push(`${c.id}: enacted ${c.enacted}, but its source says ${bill!.enacted}`);
+    }
+    if (!body || !norm(body).includes(norm(c.text))) errs.push(`${c.id}: text not found verbatim in ${c.source}`);
+    if (c.provenance.document_sha256 !== sha) errs.push(`${c.id}: document checksum differs from its source's`);
+    if (!(c.year >= 1900 && c.year <= Number(doc.snapshot_date.slice(0, 4)))) errs.push(`${c.id}: year ${c.year} outside 1900..snapshot year`);
+    if (c.jurisdiction !== doc.jurisdiction.abbr) errs.push(`${c.id}: jurisdiction ${c.jurisdiction} in a ${doc.jurisdiction.abbr} snapshot`);
+    if (masked.includes(c.jurisdiction) && c.lever !== null) errs.push(`${c.id}: lever mapping on a D-157 state`);
+  }
   return errs;
 }
 
@@ -118,5 +161,5 @@ export function checkSnapshot(doc: unknown): string[] {
   if (errs.length) return errs;
   const d = doc as Snapshot;
   const tier = coverageTier(d.coverage.items);
-  return [...citationErrors(d), ...provenanceErrors(d), ...integrityErrors(d as Snapshot & { snapshot_date: string }), ...(tier === d.coverage.tier ? [] : [`coverage tier ${d.coverage.tier}, but the items give ${tier}`])];
+  return [...citationErrors(d), ...provenanceErrors(d), ...integrityErrors(d as Snapshot & { snapshot_date: string }), ...clauseErrors(d as Snapshot & { jurisdiction: { abbr: string }; snapshot_date: string }), ...(tier === d.coverage.tier ? [] : [`coverage tier ${d.coverage.tier}, but the items give ${tier}`])];
 }

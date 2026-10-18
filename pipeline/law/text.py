@@ -124,3 +124,30 @@ def bill_cites(running_text: str, code: str) -> list[str]:
         if m.group(1) not in seen:
             seen.append(m.group(1))
     return seen
+
+
+def running_text(pdf: Path, trailing_line_numbers: bool = False, strip: list[str] | None = None) -> str:
+    """A PDF's text as one whitespace-normalised string. With trailing_line_numbers (Washington session laws), the
+    printed line numbers at the end of each line (1, 2, 3 ... per page) are removed; `strip` lists regular
+    expressions for running page headers or footers (e.g. 'p. 3 E2SHB 1110.SL'), removed line by line."""
+    import pypdf
+
+    pages = []
+    for p in pypdf.PdfReader(str(pdf)).pages:
+        lines = [l for l in (p.extract_text() or "").splitlines() if not any(re.fullmatch(rx, l.strip()) for rx in strip or [])]
+        pages.append(strip_line_numbers(lines) if trailing_line_numbers else " ".join(lines))
+    return re.sub(r"\s+", " ", " ".join(pages)).strip()
+
+
+def strip_line_numbers(lines: list[str]) -> str:
+    """One page's lines without the printed line numbers that end them (1, 2, 3 ... in order; a line whose last
+    number is not the next one keeps it)."""
+    out, k = [], 1
+    for line in lines:
+        for want in (k, k + 1):  # one missed number (a line extracted without it) does not stop the stripping
+            m = re.search(rf"(?<!\d)\s?{want}\s*$", line)
+            if m:
+                line, k = line[:m.start()], want + 1
+                break
+        out.append(line)
+    return " ".join(out)
