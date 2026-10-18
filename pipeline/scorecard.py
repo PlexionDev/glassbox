@@ -27,10 +27,14 @@ import math
 from pathlib import Path
 from statistics import median
 
+from pipeline.no_inspection import is_masked, mask_problems
+
 ROOT = Path(__file__).resolve().parent.parent
 V = ROOT / "validation"
 OUT = ROOT / "outputs"
 STATES = ("42", "33")  # demo states with full runs; more as the all-states check lands
+if any(is_masked(s) for s in STATES):
+    raise SystemExit("no-inspection state in the scorecard's run list (D-157)")
 
 
 def _load(path: Path) -> dict | None:
@@ -277,7 +281,7 @@ def build() -> dict:
     if ah:
         add("All-states health", "Every scenario × every state runs with no impossible values (live draws)", "51/51", f"{ah['passed']}/{ah['total']}",
             "meets" if ah["passed"] == ah["total"] else "misses", "validation/all_states_health.json (`make all-states`)",
-            {st: r["problems"] for st, r in ah["states"].items() if not r["ok"]})
+            {st: mask_problems(st, r["problems"]) for st, r in ah["states"].items() if not r["ok"]})  # D-157: pass/fail only
     else:
         add("All-states health", "Every scenario × every state runs with no impossible values", "51/51", None, "not yet measured", "make all-states")
 

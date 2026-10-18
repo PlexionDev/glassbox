@@ -28,11 +28,10 @@ import io
 import json
 import time
 import urllib.parse
-import urllib.request
 import zipfile
 from pathlib import Path
 
-from pipeline.http import user_agent
+from pipeline.http import fetch_bytes
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "validation/w6/hud_fmr_county.json"
@@ -63,9 +62,7 @@ def fiscal_year(edited_ms: int | None) -> str:
 
 
 def get_json(url: str) -> tuple[dict, bytes]:
-    req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        body = resp.read()
+    body = fetch_bytes(url, timeout=60)
     time.sleep(1.0)  # polite: at least 1 s between requests to the same host
     return json.loads(body), body
 

@@ -20,10 +20,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import urllib.request
 from pathlib import Path
 
 from pipeline.houston_loop610_share import LOOP_610, inside
+from pipeline.http import download
 
 BASE = "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/"
 FILES = {
@@ -42,7 +42,7 @@ def fetch(raw: Path) -> dict[str, dict]:
     for k, url in FILES.items():
         p = raw / url.rsplit("/", 1)[1]
         if not p.exists():
-            urllib.request.urlretrieve(url, p)
+            download(url, p)
         meta[k] = {"url": url, "file": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
     return meta
 
