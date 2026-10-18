@@ -1,13 +1,13 @@
 # Model scorecard
 
-Generated 2026-10-18T12:54:37 by `make scorecard`. State runs: 42 19a32886c102, 33 97f48db70537. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-18T13:26:51 by `make scorecard`. State runs: 42 19a32886c102, 33 97f48db70537. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
 | Range honesty | Eligible lots: held-out counties inside their 80% range (production's state-pooled ranges, E-119) | 70–90% | 0.793 | meets | validation/eligible_lots_validation.json |
 | Range honesty | Lot room: held-out counties inside their 80% range | 70–90% | 0.774 | meets | validation/eligible_lots_validation.json |
-| Range honesty | Releases, owners 65–74 → 75–84: held-out counties inside the 80% range production draws (FL, OH, MN, AZ, leave-one-state-out; in the production fit since E-145; fresh-state test VT, NE, OK, NM in validation/experiments/e145) | 70–90% | 0.786 | meets | validation/release_validation_states.json |
-| Range honesty | Releases, owners 75+ → 85+: held-out counties inside the 80% range production draws (FL, OH, MN, AZ, leave-one-state-out; in the production fit since E-145; fresh-state test VT, NE, OK, NM in validation/experiments/e145) | 70–90% | 0.883 | meets | validation/release_validation_states.json |
+| Range honesty | Releases, owners 65–74 → 75–84: held-out counties inside the 80% range production draws (eight held-out states pooled (D-188): FL, OH, MN, AZ leave-one-state-out and VT, NE, OK, NM never in the fit) | 70–90% | 0.774 | meets | validation/release_validation_states.json |
+| Range honesty | Releases, owners 75+ → 85+: held-out counties inside the 80% range production draws (eight held-out states pooled (D-188): FL, OH, MN, AZ leave-one-state-out and VT, NE, OK, NM never in the fit) | 70–90% | 0.838 | meets | validation/release_validation_states.json |
 | Range honesty | Baseline: actual five-year county permits inside the 80% range (production ranges fitted without the scored origin or any overlapping one; origins 2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019) | 70–90% | 0.727 | meets | validation/baseline_benchmarks.json |
 | Range honesty | ADU uptake: held-out counties inside the 80% range | 70–90% | — | not yet measured | Stage A item 1 (uptake ranges per county) |
 | Bias | Eligible lots: median signed log error by county type | within ±10% every type | 0.057 | meets | validation/eligible_lots_validation.json |
