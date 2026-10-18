@@ -9,6 +9,10 @@
  *                                                  starter bill (§4): bill.json with §4e checks, lever_settings.json,
  *                                                  model_command.txt, Word file; with --run, the impact appendix
  *                                                  (R14-checkable tree under <out>/<kind>/r14) and bill.html for the PDF
+ *         loopholes [--fixture] [--run-hb run.json --run-sb run.json] [--out dir]
+ *                                                  durability report for HB 2186 and SB 1346 (§5): library, scan,
+ *                                                  lever settings of the two estimate runs; with both runs, homes at
+ *                                                  stake (R14-checkable tree under <out>/r14) and report.html
  *         run-model <out>/<kind>                   one model run from the bill's lever-settings document (subprocess)
  *         pdf <out>/<kind>                         print bill.html and the appendix with a local permissive Chromium
  *         snapshot [<snapshot.json>]               check a law snapshot (schema, citations, provenance, coverage tier) and
@@ -27,6 +31,9 @@ import { checkSnapshot } from "./corpus.ts";
 import { docx } from "./docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "./render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, type Kind } from "./starter.ts";
+import { estimates, library, loopholeRecords, runSettings, scan, type BillNo, type Finding } from "./loopholes.ts";
+import { estimatesExtract, estimatesHtml, reportHtml, verifyExtract } from "./loophole_report.ts";
+import { textFailures } from "../tools/rules.ts";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -46,10 +53,11 @@ export function modelCodeHash(root: string): string | null {
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
   const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { levers: { type: "string" }, out: { type: "string" }, root: { type: "string" },
-    settings: { type: "string" }, edits: { type: "string" }, fixture: { type: "boolean", default: false }, run: { type: "string" } } });
+    settings: { type: "string" }, edits: { type: "string" }, fixture: { type: "boolean", default: false }, run: { type: "string" },
+    "run-hb": { type: "string" }, "run-sb": { type: "string" } } });
   const USAGE = "usage: node packages/law/src/cli.ts levers <doc.json> | bundle <run.json> [--levers <doc.json>] [--out <file>] | impact [<bundle.json>] | status [--root <repo>] | snapshot [<snapshot.json>] | starter <adu|missing_middle> [...] | pdf <dir>";
   if ((cmd === "levers" || cmd === "bundle") && !positionals[0]) { console.error(USAGE); return 2; }
-  for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
+  for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run, values["run-hb"], values["run-sb"]]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
   if (cmd === "levers") {
     const doc = readJson(positionals[0]!);
     const errs = checkLeverSettings(doc);
@@ -86,6 +94,9 @@ export function main(argv: string[]): number {
   }
   if (cmd === "pdf") return printPdfs(positionals[0] ?? "") as number;
   if (cmd === "run-model") return runModel(positionals[0] ?? "");
+  if (cmd === "loopholes") {
+    try { return loopholes(values); } catch (e) { console.error(`loopholes: ${(e as Error).message}`); return 1; }
+  }
   if (cmd === "status") {
     const root = resolve(values.root ?? fileURLToPath(new URL("../../../", import.meta.url)));
     const found = modelCodeHash(root);
@@ -158,6 +169,49 @@ function starter(kind: Kind, v: Record<string, any>): number {
   if (fails.length) { console.error(fails.map((c) => `FAIL ${c.check}: ${c.detail}`).join("\n")); return 1; }
   return 0;
 }
+
+function loopholes(v: Record<string, any>): number {
+  const snaps = loadSnapshots(!!v.fixture);
+  const pa = snaps[0];
+  const lib = library(snaps);
+  const findings = { "HB 2186": scan("HB 2186", snaps, lib), "SB 1346": scan("SB 1346", snaps, lib) } as Record<BillNo, Finding[]>;
+  const out = v.out ?? join(REPO, "outputs/law/loopholes");
+  const docs = runSettings(pa);
+  for (const [k, doc] of Object.entries(docs)) { mkdirSync(join(out, k), { recursive: true }); writeFileSync(join(out, k, "lever_settings.json"), JSON.stringify(doc, null, 1) + "\n"); }
+  let ests: ReturnType<typeof estimates> = [];
+  let body: string | null = null;
+  if (v["run-hb"] || v["run-sb"]) {
+    if (!(v["run-hb"] && v["run-sb"])) throw new Error("both --run-hb and --run-sb are needed");
+    const runs = { hb2186: readJson(v["run-hb"]) as any, sb1346: readJson(v["run-sb"]) as any };
+    for (const k of ["hb2186", "sb1346"] as const) {
+      const want = toModelCommand(docs[k]);
+      if (`node cli/run.ts ${String(runs[k].reproduce?.command ?? "").split("node cli/run.ts ").pop()}` !== want) throw new Error(`${k}: run file was not made by ${want}`);
+      if (MASKED.includes(String(runs[k].state_fips))) throw new Error("masked state (D-157)");
+    }
+    ests = estimates(findings, runs, lib);
+    const ext = estimatesExtract(ests, runs, pa.snapshot_date);
+    const bad = verifyExtract(ext, runs);
+    if (bad.length) throw new Error(bad.join("; "));
+    const r14 = join(out, "r14/docs/generated");
+    mkdirSync(join(r14, "runs"), { recursive: true }); mkdirSync(join(r14, "pa-loopholes"), { recursive: true });
+    writeFileSync(join(r14, "runs/pa_loopholes.json"), JSON.stringify(ext, null, 1) + "\n");
+    const page = estimatesHtml(ext, lib, "docs/generated/runs/pa_loopholes.json");
+    writeFileSync(join(r14, "pa-loopholes/estimates.html"), page.html);
+    body = page.body;
+  }
+  const html = reportHtml(lib, findings, body, ests, pa.snapshot_date);
+  const generated = html.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " ");  // quoted official text aside
+  const words = textFailures(generated, "durability report", true);
+  if (words.length) throw new Error(words.join("; "));
+  writeFileSync(join(out, "report.html"), html);
+  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: pa.snapshot_date, library: lib,
+    records: loopholeRecords(lib, pa.snapshot_date), findings, estimates: ests }, null, 1) + "\n");
+  for (const b of Object.keys(findings) as BillNo[]) console.log(`${b}: ${findings[b].map((f) => `${f.category} ${f.status}`).join("; ")}`);
+  console.log(ests.length ? ests.map((e) => `${e.bill} ${e.category}: ${e.p50} (${e.p10} to ${e.p90}) homes at stake`).join("\n") : "homes at stake: no runs loaded (impact not computed)");
+  return 0;
+}
+
+const MASKED = ["53", "37", "26", "30"];
 
 /** One model run through the documented interface: the bill's lever-settings document becomes the arguments of the
  *  model's own command line (no import of model code), run in the repository with the run file written beside the bill. */

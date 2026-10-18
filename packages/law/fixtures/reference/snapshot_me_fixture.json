@@ -7,7 +7,7 @@
   "name": "Maine"
  },
  "snapshot_date": "2026-10-18",
- "law_package_version": "0.4.0",
+ "law_package_version": "0.5.0",
  "fixture": true,
  "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus.",
  "sources": [
@@ -64,6 +64,48 @@
      "document_sha256": "bc36dea5afa17d577d5a85e2ed497c8959081f844c344104436f1f9fb30b11d8",
      "confidence_note": "enacted text as published by the legislature"
     }
+   },
+   {
+    "id": "ME:2025:LD1829",
+    "jurisdiction": "ME",
+    "session": "2025 session",
+    "number": "LD 1829",
+    "title": "Housing density, lot sizes and accessory dwelling units",
+    "status_history": [
+     {
+      "version": "enacted",
+      "action": "Enacted: P.L. 2025, ch. 385"
+     }
+    ],
+    "sponsors": {
+     "prime": null
+    },
+    "versions": [
+     {
+      "version": "enacted",
+      "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1224&item=3&snum=132",
+      "document_sha256": "e0d6975b2ec1f0199a54d614a36262c0c35486508f0e10a89dffc6566890dbc5",
+      "text_sha256": "de20290a1212e125ad28e5730840fe3195d3754c5162e5110ccc876add78fd1c",
+      "lines": 3,
+      "text": "Sec. 17. 30-A MRSA §4364-B, sub-§4, ¶E is enacted to read: E. A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot.",
+      "amends": [],
+      "adds": []
+     }
+    ],
+    "tags": [
+     "adu"
+    ],
+    "enacted": true,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "me_leg",
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1224&item=3&snum=132",
+     "terms_ref": "pipeline/law/sources.json#me_leg",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T17:13:04+00:00",
+     "document_sha256": "e0d6975b2ec1f0199a54d614a36262c0c35486508f0e10a89dffc6566890dbc5",
+     "confidence_note": "enacted text as published by the legislature"
+    }
    }
   ],
   "clause": [
@@ -89,6 +131,29 @@
      "document_sha256": "bc36dea5afa17d577d5a85e2ed497c8959081f844c344104436f1f9fb30b11d8",
      "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
     }
+   },
+   {
+    "id": "ME:2025:LD1829:Sec. 17",
+    "text": "Sec. 17. 30-A MRSA §4364-B, sub-§4, ¶E is enacted to read: E. A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot.",
+    "source": "ME:2025:LD1829",
+    "section": "Sec. 17",
+    "jurisdiction": "ME",
+    "year": 2025,
+    "enacted": true,
+    "reform_type": "adu",
+    "function": "grant",
+    "parameters": {},
+    "lever": "adu_by_right",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "me_leg",
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1224&item=3&snum=132",
+     "terms_ref": "pipeline/law/sources.json#me_leg",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T17:13:04+00:00",
+     "document_sha256": "e0d6975b2ec1f0199a54d614a36262c0c35486508f0e10a89dffc6566890dbc5",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    }
    }
   ],
   "drafting_rule": [],
@@ -104,7 +169,7 @@
    },
    "enacted_reforms": {
     "status": "present",
-    "note": "1 clauses from 1 of 1 documents fetched"
+    "note": "2 clauses from 2 of 2 documents fetched"
    },
    "introduced_bills": {
     "status": "not_collected",

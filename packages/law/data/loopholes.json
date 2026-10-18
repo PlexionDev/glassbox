@@ -1,0 +1,285 @@
+{
+ "note": "Loophole library (LAW-MOTOR-BUILD.md §5a; D-194). Eight categories. Each documented case cites an official record held in the law snapshots (an enacted prohibition in another state, or a Pennsylvania statute), located by a short quote (under 15 words) that the library check finds in the cited clause or section. Closing clauses are official enacted text from the clause library. Nothing is copied from annotations, headnotes, research summaries or advocacy text. A category without a documented case says so. Evidence grades: strong = the official text itself establishes the gap; limited = an enacted prohibition shows a legislature acted against the practice, but not how often towns used it.",
+ "categories": [
+  {
+   "id": "fees",
+   "label": "Fees set high enough to stop projects",
+   "tactic": "A town charges impact, permit or connection fees on an accessory dwelling unit high enough that the unit no longer pays for itself.",
+   "mechanism": "Raises the cost of each unit (mechanism M2, cost).",
+   "levers": [
+    "impact_fees"
+   ],
+   "scan": {
+    "closed_if": "(may not|shall not)[^.]{0,80}(assess|impose|charge|levy)[^.]{0,40}impact fees?",
+    "partly_if": "connection fees?|capacity charges?|fee to reimburse",
+    "partly_note": "connection fees or review-fee limits addressed; impact fees not capped"
+   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "The model's ADU cost is an all-in survey cost that includes typical fees; fees set above typical levels are not priced, so the bill's estimate overstates where towns raise them.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "assess impact fees on the construction of an accessory dwelling unit",
+     "note": "a ban on impact fees for ADUs"
+    },
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (4)",
+     "quote": "The one-time application fee may be up to $250",
+     "note": "a cap of $250 on the one-time review fee; usual building fees still allowed"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "clause": "WA:2023:HB1337:Sec. 4(1)",
+     "quote": "greater than 50 percent of the impact fees that would be imposed",
+     "note": "a cap: impact fees on an ADU at most half of those on the principal unit"
+    }
+   ],
+   "grade": "limited"
+  },
+  {
+   "id": "design_size",
+   "label": "Design, size, setback or lot-coverage rules that negate the permission",
+   "tactic": "A town allows the unit but sets design, size, height, setback or lot-coverage rules that few lots can meet.",
+   "mechanism": "Removes eligible lots (mechanism M1, where homes are allowed).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "scan": {
+    "closed_if": "(may not|shall not)[^.]{0,120}(architectural design|aesthetic|design review)",
+    "partly_if": "net floor area|height limitation|setback",
+    "partly_overrides": true,
+    "partly_note": "size, height and setback caps are allowed within the bill's limits",
+    "closed_note": "design rules limited"
+   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Local design and size rules are not model inputs; lots they rule out are still counted, so the estimate overstates where towns use them.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "match the exterior design, roof pitch, or finishing materials",
+     "note": "a ban on requiring the ADU to match the house's design, roof pitch or materials"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "clause": "WA:2023:HB1337:Sec. 4(1)",
+     "quote": "that are more restrictive than those for principal units",
+     "note": "a parity rule: setbacks, yard coverage, aesthetic and design-review rules no stricter than for the principal unit"
+    },
+    {
+     "state": "NH",
+     "year": 2026,
+     "clause": "NH:RSA:674:72:RSA 674:72 VII",
+     "quote": "may apply aesthetic standards to accessory dwelling units only if",
+     "note": "a parity rule for aesthetic standards; year is the section's latest amendment"
+    }
+   ],
+   "grade": "limited"
+  },
+  {
+   "id": "owner_occupancy",
+   "label": "Owner-occupancy requirements",
+   "tactic": "A town requires the owner to live in the house or the unit, which rules out rentals and most investor-built units.",
+   "mechanism": "Lowers uptake (mechanism M5).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "scan": {
+    "closed_if": "(may not|shall not)[^.]{0,80}(owner-occupancy|occupied by the owner|reside in or occupy)"
+   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Owner-occupancy rules are not a model input; where towns keep them, uptake is lower than the estimate.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "accessory dwelling unit be occupied by the owner",
+     "note": "a ban"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "clause": "WA:2023:HB1337:Sec. 4(1)",
+     "quote": "to reside in or occupy the accessory dwelling unit",
+     "note": "a ban"
+    },
+    {
+     "state": "ME",
+     "year": 2025,
+     "clause": "ME:2025:LD1829:Sec. 17",
+     "quote": "does not reside in a dwelling unit on that lot",
+     "note": "a ban"
+    }
+   ],
+   "grade": "limited"
+  },
+  {
+   "id": "parking",
+   "label": "Parking requirements left in place",
+   "tactic": "A town requires an added off-street space for the unit, or replacement of a garage space it converts.",
+   "mechanism": "Raises cost and uses lot area (mechanisms M1 and M2).",
+   "levers": [
+    "parking_minimums"
+   ],
+   "scan": {
+    "closed_if": "(shall not|may not|no additional|not be required)[^.]{0,80}off-street parking|off-street parking[^.]{0,40}(shall not|may not) be required"
+   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "The ADU benchmark prices no added parking; where towns require it, the estimate overstates.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "have additional parking to accommodate an accessory dwelling unit",
+     "note": "a ban on requiring added parking"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "clause": "WA:2023:HB1337:Sec. 4(2)",
+     "quote": "accessory dwelling units within one-half mile walking distance of a major transit stop",
+     "note": "may not require off-street parking within half a mile of a major transit stop; at most one or two spaces elsewhere"
+    }
+   ],
+   "grade": "limited"
+  },
+  {
+   "id": "slow_review",
+   "label": "Discretionary or slow review (no deadline)",
+   "tactic": "A town keeps a hearing or leaves no time limit on its decision, so applications wait.",
+   "mechanism": "Adds approval time and risk (mechanism M4).",
+   "levers": [
+    "permit_shot_clocks"
+   ],
+   "scan": {
+    "closed_if": "deemed (approved|granted)|approved by operation of law"
+   },
+   "model": {
+    "kind": "approval_clock",
+    "variant": "pa_sb1346",
+    "value_source": "the 14-day deemed approval in SB 1346 PN 1747 (Pennsylvania, introduced; the model's ADU approval-clock variant); enacted deadlines elsewhere are listed as closing clauses"
+   },
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
+     "quote": "means the ability to be approved without requiring",
+     "note": "by right: no public hearing or discretionary zoning action for ADUs"
+    },
+    {
+     "state": "OR",
+     "year": 2017,
+     "clause": "OR:2017:SB1051:Section 11(1)",
+     "quote": "shall take final action on an application for a permit",
+     "note": "a general 120-day final-action rule for city permits (ORS 227.178, as amended in 2017); not ADU-specific"
+    }
+   ],
+   "grade": "limited",
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
+     "quote": "means the ability to be approved without requiring"
+    },
+    {
+     "state": "OR",
+     "year": 2017,
+     "clause": "OR:2017:SB1051:Section 11(1)",
+     "quote": "shall take final action on an application for a permit"
+    }
+   ]
+  },
+  {
+   "id": "utility",
+   "label": "Utility hookup charges or infrastructure moratoria",
+   "tactic": "A utility or town treats the unit as a new connection with full hookup charges, or stops new connections.",
+   "mechanism": "Raises cost or blocks permits (mechanisms M2 and M1).",
+   "levers": [
+    "infrastructure_funds"
+   ],
+   "scan": {
+    "closed_if": "(may not|shall not|nor)[^.]{0,200}(connection fees?|capacity charges?)"
+   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Hookup charges and moratoria are not model inputs (the ADU cost is all-in); where they apply, the estimate overstates.",
+   "cases": [],
+   "no_case": "No documented case found in the collected official texts: none of the enacted reforms collected (WA, OR, MT, ME, NH) limits hookup charges for these units, and California's statute is not acquired (California is limited)."
+  },
+  {
+   "id": "str_deed",
+   "label": "Short-term-rental or deed-restriction workarounds",
+   "tactic": "A town conditions the permit on recording a deed restriction or covenant (for example on occupancy or rental), which lenders and buyers then price in.",
+   "mechanism": "Lowers value and uptake (mechanisms M3 and M5).",
+   "levers": [
+    "adu_by_right",
+    "short_term_rental_limits"
+   ],
+   "scan": {
+    "closed_if": "restrictive covenant[^.]{0,80}(may not|shall not)|(may not|shall not)[^.]{0,80}restrictive covenant",
+    "note_if": "may not supersede any deed restriction",
+    "note_if_text": "The bill keeps private deed restrictions and covenants in force (the permission may not supersede them)."
+   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Recorded restrictions are not model inputs; where towns require them, the estimate overstates.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "require a restrictive covenant concerning an accessory dwelling unit",
+     "note": "a ban on municipalities requiring a restrictive covenant; private covenants untouched"
+    }
+   ],
+   "grade": "limited"
+  },
+  {
+   "id": "coverage",
+   "label": "Partial-coverage gaps (classes of municipalities not reached)",
+   "tactic": "The amended statute does not govern some classes of municipality, so the permission never reaches them.",
+   "mechanism": "Removes the places not reached (mechanism M1).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "scan": {
+    "reach": true
+   },
+   "model": {
+    "kind": "exclusion",
+    "value_source": "the MPC's definition of municipality (section 107) as read in D-093: Philadelphia and Pittsburgh excluded"
+   },
+   "cases": [
+    {
+     "state": "PA",
+     "year": 1968,
+     "statute": {
+      "code": "MPC",
+      "section": "107"
+     },
+     "quote": "any city of the second class A or third",
+     "note": "Pennsylvania's own statute; the reading is D-093's"
+    }
+   ],
+   "closing": [],
+   "grade": "limited",
+   "grade_reason": "The MPC's definition names no city of the first or second class, but it also lists 'home rule municipality' and both cities have home rule charters; the exclusion is the reading recorded in D-093, with the home-rule question for counsel.",
+   "no_closing": "No enacted closing clause in the collected texts. HB 2186 (introduced, not enacted) reaches every city through a Title 53 definition (D-175)."
+  }
+ ]
+}

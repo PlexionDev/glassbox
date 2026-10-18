@@ -1,5 +1,5 @@
 {
- "note": "Tiny extracts cut from the 2026-10-18 acquisition (data/law/<st>/2026-10-18/) for offline tests: Maine LD 997 section 2 up to its subsection 2 (running text), and the visible text of the RSA 674:73 page from its section heading on. document_sha256 is the full document's checksum on that date.",
+ "note": "Tiny extracts cut from the 2026-10-18 acquisition (data/law/<st>/2026-10-18/) for offline tests: Maine LD 997 section 2 up to its subsection 2 (running text), and the visible text of the RSA 674:73 page from its section heading on. document_sha256 is the full document's checksum on that date. For the loophole library (L5) it also holds Washington HB 1337 section 4, Oregon SB 1051 section 11, Maine LD 1829 section 17 (running text) and the visible text of MCA 76-2-345 and RSA 674:72 from their headings on.",
  "snapshot_date": "2026-10-18",
  "states": {
   "ME": {
@@ -7,6 +7,11 @@
     "file": "me_ld997_extract.txt",
     "document_sha256": "bc36dea5afa17d577d5a85e2ed497c8959081f844c344104436f1f9fb30b11d8",
     "retrieved": "2026-10-18T16:54:54+00:00"
+   },
+   "LD1829": {
+    "file": "me_ld1829_sec17_extract.txt",
+    "document_sha256": "e0d6975b2ec1f0199a54d614a36262c0c35486508f0e10a89dffc6566890dbc5",
+    "retrieved": "2026-10-18T17:13:04+00:00"
    }
   },
   "NH": {
@@ -14,8 +19,34 @@
     "file": "nh_rsa_674_73.html",
     "document_sha256": "94ce328cd16306c42492f3ee804856a643f1799f3a28f6bfc70cd0977eb86974",
     "retrieved": "2026-10-18T16:56:45+00:00"
+   },
+   "RSA-674-72": {
+    "file": "nh_rsa-674-72.html",
+    "document_sha256": "9c5f40ecaca4bb70384dd69b06ff17ad960a0f52f2330f0b6939e3f946837bdc",
+    "retrieved": "2026-10-18T17:13:26+00:00"
    }
   },
-  "TX": {}
+  "TX": {},
+  "WA": {
+   "HB1337": {
+    "file": "wa_hb1337_sec4_extract.txt",
+    "document_sha256": "6ad5154be1b95945bae16dd9771ce2aff96cfcaf370379dd25da834c64f313ba",
+    "retrieved": "2026-10-18T17:12:53+00:00"
+   }
+  },
+  "OR": {
+   "SB1051": {
+    "file": "or_sb1051_sec11_extract.txt",
+    "document_sha256": "4326ab59de6049660a6c412dcee9273ef32f301c19aea26d4618418f453f2f05",
+    "retrieved": "2026-10-18T17:12:57+00:00"
+   }
+  },
+  "MT": {
+   "MCA-76-2-345": {
+    "file": "mt_mca-76-2-345.html",
+    "document_sha256": "8d7f83814104b2085904406e2383ce7913c1292da011da99651d29a0b930aec9",
+    "retrieved": "2026-10-18T17:13:01+00:00"
+   }
+  }
  }
 }

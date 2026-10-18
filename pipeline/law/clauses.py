@@ -107,8 +107,8 @@ def subsections(text: str) -> list[tuple[str, str]]:
     # A marker counts only at the start of the text or right after a sentence or list break ('. ', ': ', '; '), so a
     # reference such as "subsection (3) of this section" never splits a clause (an en dash, as after an RSA heading,
     # also counts).
-    # Renumbered markers in amended text ('(((2))) (3)', '[(2)] (3)') also count.
-    for kind, mk in (("num", lambda k: rf"(?:^|(?<=[.:;–)\]-]\s)|(?<=[.:;-]))\({k}\)\s"), ("roman", lambda k: rf"(?:^|(?<=[.:;–]\s)){ROMAN[k]}\.\s")):
+    # Renumbered markers in amended text ('(((2))) (3)', '[(2)] (3)') also count, and '(2)(a)' opens subsection (2).
+    for kind, mk in (("num", lambda k: rf"(?:^|(?<=[.:;–)\]-]\s)|(?<=[.:;-]))\({k}\)(?=\s|\()"), ("roman", lambda k: rf"(?:^|(?<=[.:;–]\s)){ROMAN[k]}\.\s")):
         starts, k, pos = [], 1, 0
         while k < len(ROMAN) - 1:
             # the next number, or the one after it (amended text renumbers: '(((2))) (3)' strikes 2 and inserts 3)
