@@ -14,7 +14,6 @@
    "status": "not met",
    "summary": "state all: 50 0.382 (gap -0.018); held-out state eligible lots, hide-one-state: 80 0.611 (gap -0.089); held-out state eligible lots, hide-one-state: 50 0.337 (gap -0.063); held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)",
    "not_yet_measurable": [
-    "city 2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges) 50%",
     "held-out state releases, owners 65-74 -> 75-84 50%",
     "held-out state releases, owners 75-plus -> 85-plus 50%",
     "locked test set locked test set: not yet scored (D-057, D-082) 50%",
@@ -24,11 +23,11 @@
    ],
    "definitions": {
     "central_range": "L% range = draws' quantiles (1 - L)/2 and (1 + L)/2; 80% = p10-p90 as published, 50% = p25-p75 from the same draws",
-    "pit": "(draws below the actual + half the draws equal to it) / draws; retrocasts: the published interpolated PIT from p10/p50/p90",
+    "pit": "(draws below the actual + half the draws equal to it) / draws; retrocasts: the published interpolated PIT from p10/p50/p90; city back-test: share of the pooled errors below the actual",
     "ci": "state-cluster bootstrap, 2000 replicates, seed 143, 2.5th-97.5th percentiles",
     "independent_cases": "distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows)",
     "width": "median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50)",
-    "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands",
+    "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
     "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases are fresh states; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored"
    },
    "rows": [
@@ -59,6 +58,7 @@
       "80": 1.787
      },
      "gating": true,
+     "gating_50": true,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -92,6 +92,7 @@
       "80": 1.775
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -125,6 +126,7 @@
       "80": 1.772
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -158,6 +160,7 @@
       "80": 1.759
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.04,
@@ -191,6 +194,7 @@
       "80": 1.758
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.032,
@@ -224,6 +228,7 @@
       "80": 1.756
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.012,
@@ -257,6 +262,7 @@
       "80": 1.823
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -290,6 +296,7 @@
       "80": 1.852
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -323,6 +330,7 @@
       "80": 1.858
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -356,6 +364,7 @@
       "80": 1.822
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -389,6 +398,7 @@
       "80": 0.926
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.054,
@@ -422,6 +432,7 @@
       "80": 1.275
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.1,
@@ -455,6 +466,7 @@
       "80": 2.092
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -488,6 +500,7 @@
       "80": 2.012
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -521,6 +534,7 @@
       "80": 1.995
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -554,6 +568,7 @@
       "80": 2.016
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -587,6 +602,7 @@
       "80": 2.114
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.001,
@@ -620,6 +636,7 @@
       "80": 0.53
      },
      "gating": true,
+     "gating_50": true,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -653,6 +670,7 @@
       "80": 0.492
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.047,
@@ -686,6 +704,7 @@
       "80": 0.495
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.251,
@@ -719,6 +738,7 @@
       "80": 0.528
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.231,
@@ -752,6 +772,7 @@
       "80": 0.535
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.19,
@@ -785,6 +806,7 @@
       "80": 0.513
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -818,6 +840,7 @@
       "80": 0.601
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": 0.02,
@@ -851,6 +874,7 @@
       "80": 0.579
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": 0.04,
@@ -884,6 +908,7 @@
       "80": 0.557
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": 0.059,
@@ -917,6 +942,7 @@
       "80": 0.761
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": 0.016,
@@ -950,6 +976,7 @@
       "80": 0.703
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -983,6 +1010,7 @@
       "80": 0.681
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "met",
      "gap_80": 0.0,
@@ -1016,6 +1044,7 @@
       "80": 0.7
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.024,
@@ -1049,6 +1078,7 @@
       "80": 0.777
      },
      "gating": false,
+     "gating_50": false,
      "note": null,
      "status_80": "not met",
      "gap_80": -0.032,
@@ -1059,24 +1089,35 @@
      "level": "city",
      "horizon": "five-year total",
      "breakdown": "2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges)",
-     "source": "validation/e056_city_range_bins.json",
+     "source": "validation/e056_city_range_bins.json; validation/e056_city_quantiles.json",
      "n_obs": 128,
      "n_independent_cases": 32,
      "n_folds": null,
      "coverage_80": 0.789,
-     "ci95_80": null,
-     "coverage_50": null,
-     "ci95_50": null,
-     "median_width_abs": null,
+     "ci95_80": [
+      0.729,
+      0.87
+     ],
+     "coverage_50": 0.578,
+     "ci95_50": [
+      0.529,
+      0.635
+     ],
+     "median_width_abs": {
+      "50": 38.796,
+      "80": 154.401
+     },
      "median_width_rel": {
+      "50 (log width)": 1.966,
       "80 (log width)": 3.789
      },
      "gating": true,
-     "note": "cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); no rows or draws saved, so no 50% coverage and no state-cluster interval: needs the city back-test re-run with draws saved",
+     "gating_50": false,
+     "note": "cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); 50% from the rows' saved quantiles (E-108, D-146: same pooled errors and median as the 80% range), reported, not gating; cluster interval by state (5 states)",
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "county",
@@ -1102,6 +1143,7 @@
       "80": 0.271
      },
      "gating": true,
+     "gating_50": true,
      "note": "range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
      "status_80": "met",
      "gap_80": 0.0,
@@ -1132,6 +1174,7 @@
       "80": 0.084
      },
      "gating": true,
+     "gating_50": true,
      "note": "range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; width in share points",
      "status_80": "met",
      "gap_80": 0.0,
@@ -1162,6 +1205,7 @@
       "80": 0.237
      },
      "gating": true,
+     "gating_50": true,
      "note": "range = 10th-90th (25th-75th) percentile of the other states' hide-one-state errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
      "status_80": "not met",
      "gap_80": -0.089,
@@ -1183,6 +1227,7 @@
      "median_width_abs": null,
      "median_width_rel": null,
      "gating": true,
+     "gating_50": true,
      "note": "one published model range (its level is not stated as 80%; compared with the 80% band as the scorecard does); no 50% range and no draws saved, so 50% is not yet measurable; no per-county rows, so no cluster interval",
      "status_80": "not met",
      "gap_80": -0.186,
@@ -1204,6 +1249,7 @@
      "median_width_abs": null,
      "median_width_rel": null,
      "gating": true,
+     "gating_50": true,
      "note": "one published model range (its level is not stated as 80%; compared with the 80% band as the scorecard does); no 50% range and no draws saved, so 50% is not yet measurable; no per-county rows, so no cluster interval",
      "status_80": "not met",
      "gap_80": 0.096,
@@ -1214,7 +1260,7 @@
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "all",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 6,
      "n_independent_cases": 6,
      "n_folds": null,
@@ -1223,26 +1269,32 @@
       0.4,
       1.0
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.167,
+     "ci95_50": [
+      0.0,
+      0.6
+     ],
      "median_width_abs": {
-      "80": 8679.0
+      "80": 8679.0,
+      "50": 2002.5
      },
      "median_width_rel": {
-      "80": 2.819
+      "80": 2.819,
+      "50": 1.098
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.167; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.167; cluster interval by state over cases",
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.233
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "scenario: ADU",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 2,
      "n_independent_cases": 2,
      "n_folds": null,
@@ -1251,26 +1303,32 @@
       1.0,
       1.0
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.0,
+     "ci95_50": [
+      0.0,
+      0.0
+     ],
      "median_width_abs": {
-      "80": 7814.5
+      "80": 7814.5,
+      "50": 3965.5
      },
      "median_width_rel": {
-      "80": 1.868
+      "80": 1.868,
+      "50": 0.885
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": 0.1,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.4
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "scenario: minimum lot size",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 1,
      "n_independent_cases": 1,
      "n_folds": null,
@@ -1279,26 +1337,32 @@
       null,
       null
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.0,
+     "ci95_50": [
+      null,
+      null
+     ],
      "median_width_abs": {
-      "80": 26017
+      "80": 26017,
+      "50": 11511
      },
      "median_width_rel": {
-      "80": 1.662
+      "80": 1.662,
+      "50": 0.735
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": 0.1,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.4
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "scenario: missing middle",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 3,
      "n_independent_cases": 3,
      "n_folds": null,
@@ -1307,26 +1371,32 @@
       0.0,
       1.0
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.333,
+     "ci95_50": [
+      0.0,
+      1.0
+     ],
      "median_width_abs": {
-      "80": 4817
+      "80": 4817,
+      "50": 1367
      },
      "median_width_rel": {
-      "80": 4.103
+      "80": 4.103,
+      "50": 1.164
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.333; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.333; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": -0.033,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.067
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "level: city",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 4,
      "n_independent_cases": 4,
      "n_folds": null,
@@ -1335,26 +1405,32 @@
       0.0,
       1.0
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.25,
+     "ci95_50": [
+      0.0,
+      1.0
+     ],
      "median_width_abs": {
-      "80": 8679.0
+      "80": 8679.0,
+      "50": 2002.5
      },
      "median_width_rel": {
-      "80": 3.62
+      "80": 3.62,
+      "50": 1.108
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.25; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.25; cluster interval by state over cases",
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.15
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "level: city (two towns)",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 1,
      "n_independent_cases": 1,
      "n_folds": null,
@@ -1363,26 +1439,32 @@
       null,
       null
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.0,
+     "ci95_50": [
+      null,
+      null
+     ],
      "median_width_abs": {
-      "80": 35
+      "80": 35,
+      "50": 16
      },
      "median_width_rel": {
-      "80": 2.5
+      "80": 2.5,
+      "50": 1.143
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": 0.1,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.4
     },
     {
      "level": "retrocast (tuning)",
      "horizon": "case window",
      "breakdown": "level: state",
-     "source": "validation/calibration_card.json",
+     "source": "validation/calibration_card.json; validation/retrocasts/<case>/quantiles.json",
      "n_obs": 1,
      "n_independent_cases": 1,
      "n_folds": null,
@@ -1391,20 +1473,26 @@
       null,
       null
      ],
-     "coverage_50": null,
-     "ci95_50": null,
+     "coverage_50": 0.0,
+     "ci95_50": [
+      null,
+      null
+     ],
      "median_width_abs": {
-      "80": 15594
+      "80": 15594,
+      "50": 7915
      },
      "median_width_rel": {
-      "80": 1.236
+      "80": 1.236,
+      "50": 0.627
      },
      "gating": false,
-     "note": "tuning cases (in-sample: designers saw outcomes); only p10/p50/p90 saved, no draws, so 50% coverage is not yet measurable; indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
+     "gating_50": false,
+     "note": "tuning cases (in-sample: designers saw outcomes); 50% = p25-p75 from the full quantiles regenerated from each pre-registration's pinned code and seed (E-108, D-146; p10/p50/p90 reproduce the registered range exactly); the earlier indicative 50% from the interpolated PIT: 0.0; cluster interval by state over cases",
      "status_80": "not met",
      "gap_80": 0.1,
-     "status_50": "not yet measurable",
-     "gap_50": null
+     "status_50": "not met",
+     "gap_50": -0.4
     },
     {
      "level": "retrocast (fresh)",
@@ -1421,6 +1509,7 @@
      "median_width_abs": null,
      "median_width_rel": null,
      "gating": true,
+     "gating_50": true,
      "note": "not yet scored: pre-registered from the freeze candidate in Stage E (D-078); outcomes sealed",
      "status_80": "not yet measurable",
      "gap_80": null,
@@ -1442,7 +1531,8 @@
      "median_width_abs": null,
      "median_width_rel": null,
      "gating": true,
-     "note": "619 locked units listed; outcomes never read; scored once by make final-accuracy",
+     "gating_50": true,
+     "note": "622 locked units listed; outcomes never read; scored once by make final-accuracy",
      "status_80": "not yet measurable",
      "gap_80": null,
      "status_50": "not yet measurable",
@@ -1459,6 +1549,31 @@
      "pit": 0.885,
      "inside_80": true,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 5600,
+      "p10": 6848,
+      "p15": 7798,
+      "p20": 8631,
+      "p25": 9311,
+      "p30": 9906,
+      "p35": 10561,
+      "p40": 11258,
+      "p45": 11903,
+      "p50": 12618,
+      "p55": 13336,
+      "p60": 14145,
+      "p65": 14978,
+      "p70": 16033,
+      "p75": 17226,
+      "p80": 18590,
+      "p85": 20409,
+      "p90": 22442,
+      "p95": 25780
+     },
+     "quantiles_source": "validation/retrocasts/ca_adu_2017/quantiles.json",
+     "width_abs_50": 7915,
+     "width_rel_50": 0.627,
      "width_abs_80": 15594,
      "width_rel_80": 1.236
     },
@@ -1471,6 +1586,31 @@
      "pit": 0.349,
      "inside_80": true,
      "inside_50_from_pit": true,
+     "inside_50": true,
+     "quantiles": {
+      "p05": 85,
+      "p10": 118,
+      "p15": 148,
+      "p20": 173,
+      "p25": 199,
+      "p30": 228,
+      "p35": 257,
+      "p40": 292,
+      "p45": 333,
+      "p50": 378,
+      "p55": 425,
+      "p60": 479,
+      "p65": 550,
+      "p70": 627,
+      "p75": 721,
+      "p80": 844,
+      "p85": 1008,
+      "p90": 1304,
+      "p95": 2582
+     },
+     "quantiles_source": "validation/retrocasts/mpls_2040_2019/quantiles.json",
+     "width_abs_50": 522,
+     "width_rel_50": 1.381,
      "width_abs_80": 1186,
      "width_rel_80": 3.138
     },
@@ -1483,6 +1623,31 @@
      "pit": 0.839,
      "inside_80": true,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 3,
+      "p10": 4,
+      "p15": 5,
+      "p20": 6,
+      "p25": 8,
+      "p30": 9,
+      "p35": 10,
+      "p40": 11,
+      "p45": 13,
+      "p50": 14,
+      "p55": 15,
+      "p60": 17,
+      "p65": 19,
+      "p70": 22,
+      "p75": 24,
+      "p80": 28,
+      "p85": 32,
+      "p90": 39,
+      "p95": 50
+     },
+     "quantiles_source": "validation/retrocasts/nh_adu_2017/quantiles.json",
+     "width_abs_50": 16,
+     "width_rel_50": 1.143,
      "width_abs_80": 35,
      "width_rel_80": 2.5
     },
@@ -1495,6 +1660,31 @@
      "pit": 0.002,
      "inside_80": false,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 767,
+      "p10": 992,
+      "p15": 1178,
+      "p20": 1379,
+      "p25": 1539,
+      "p30": 1719,
+      "p35": 1913,
+      "p40": 2102,
+      "p45": 2308,
+      "p50": 2508,
+      "p55": 2756,
+      "p60": 3046,
+      "p65": 3377,
+      "p70": 3728,
+      "p75": 4177,
+      "p80": 4880,
+      "p85": 6510,
+      "p90": 13533,
+      "p95": 29403
+     },
+     "quantiles_source": "validation/retrocasts/portland_rip_2020/quantiles.json",
+     "width_abs_50": 2638,
+     "width_rel_50": 1.052,
      "width_abs_80": 12541,
      "width_rel_80": 5.0
     },
@@ -1507,6 +1697,31 @@
      "pit": 0.789,
      "inside_80": true,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 6102,
+      "p10": 7891,
+      "p15": 9383,
+      "p20": 10498,
+      "p25": 11424,
+      "p30": 12265,
+      "p35": 13091,
+      "p40": 13968,
+      "p45": 14790,
+      "p50": 15653,
+      "p55": 16615,
+      "p60": 17901,
+      "p65": 19371,
+      "p70": 20961,
+      "p75": 22935,
+      "p80": 25370,
+      "p85": 28797,
+      "p90": 33908,
+      "p95": 45006
+     },
+     "quantiles_source": "validation/retrocasts/houston_lot_size_2013/quantiles.json",
+     "width_abs_50": 11511,
+     "width_rel_50": 0.735,
      "width_abs_80": 26017,
      "width_rel_80": 1.662
     },
@@ -1519,6 +1734,31 @@
      "pit": 0.103,
      "inside_80": true,
      "inside_50_from_pit": false,
+     "inside_50": false,
+     "quantiles": {
+      "p05": 413,
+      "p10": 502,
+      "p15": 584,
+      "p20": 653,
+      "p25": 727,
+      "p30": 805,
+      "p35": 884,
+      "p40": 969,
+      "p45": 1073,
+      "p50": 1174,
+      "p55": 1299,
+      "p60": 1442,
+      "p65": 1609,
+      "p70": 1811,
+      "p75": 2094,
+      "p80": 2544,
+      "p85": 3523,
+      "p90": 5319,
+      "p95": 10970
+     },
+     "quantiles_source": "validation/retrocasts/austin_home_2023/quantiles.json",
+     "width_abs_50": 1367,
+     "width_rel_50": 1.164,
      "width_abs_80": 4817,
      "width_rel_80": 4.103
     }
@@ -2037,34 +2277,64 @@
   {
    "id": 3,
    "name": "Skill",
-   "target": "beat the best simple benchmark (the 3-year average) by more than one SE at state level; at least tie it at county level",
+   "target": "beat the best simple benchmark at state level (last1, the best there by data) by more than one SE; at least tie the 3-year average (last3) at county level (D-146)",
    "status": "not met",
-   "best_benchmark": "last3",
+   "best_benchmark": {
+    "state": "last1",
+    "county": "last3"
+   },
    "parts": [
     {
-     "part": "state level, model minus last3 (mean absolute log error, state five-year totals)",
+     "part": "state level, model minus last1 (mean absolute log error, state five-year totals)",
      "status": "met",
+     "benchmark_name": "last1",
+     "benchmark_rule": "the simple benchmark with the lowest error at state level (D-146)",
+     "ruling_benchmark": "last1",
+     "best_by_data_differs_from_ruling": false,
      "model": 0.2312,
-     "benchmark": 0.2914,
-     "model_minus_benchmark": -0.0602,
-     "se_state_bootstrap": 0.0058,
+     "benchmark": 0.2471,
+     "model_minus_benchmark": -0.0159,
+     "se_state_bootstrap": 0.0072,
      "ci95": [
-      -0.0715,
-      -0.0483
+      -0.0303,
+      -0.0016
      ],
      "n_state_origins": 395,
      "states": 50,
      "best_benchmark_by_data": "last1",
-     "vs_best_by_data": {
-      "benchmark": "last1",
-      "model_minus_benchmark": -0.0159,
-      "se": 0.0072
+     "every_benchmark": {
+      "avg5": {
+       "mean_abs_log_error": 0.298,
+       "model_minus_benchmark": -0.0668,
+       "se": 0.007
+      },
+      "last3": {
+       "mean_abs_log_error": 0.2914,
+       "model_minus_benchmark": -0.0602,
+       "se": 0.0058
+      },
+      "last1": {
+       "mean_abs_log_error": 0.2471,
+       "model_minus_benchmark": -0.0159,
+       "se": 0.0072
+      },
+      "drift": {
+       "mean_abs_log_error": 0.4515,
+       "model_minus_benchmark": -0.2204,
+       "se": 0.0229
+      },
+      "trend10": {
+       "mean_abs_log_error": 0.9568,
+       "model_minus_benchmark": -0.7256,
+       "se": 0.0619
+      }
      },
      "gap": null
     },
     {
      "part": "county level, model minus last3 (mean absolute log error)",
      "status": "not met",
+     "benchmark_name": "last3",
      "model": 0.551,
      "benchmark": 0.534,
      "model_minus_benchmark": 0.0169,
@@ -2078,7 +2348,7 @@
      "gap": "model worse by 4.3 SE; needs at most a tie (|difference| within 1.96 SE)"
     }
    ],
-   "summary": "state: model - last3 = -0.0602 (SE 0.0058); county: +0.0169 (SE 0.0039, loses)"
+   "summary": "state: model - last1 = -0.0159 (SE 0.0072); county: model - last3 = +0.0169 (SE 0.0039, loses)"
   },
   {
    "id": 4,
@@ -2624,15 +2894,22 @@
   "validation/release_validation_states.json": "3e496ea28bad907f9e005d507b192c0a16b6cc921752d7d0878a95e09e875603",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "7b9d6d5c1d94552923acee33d5a8e074baf1e55dd28b9da2d6a72422cb39dad8",
+  "validation/calibration_card.json": "895323bc2d3fa1a6237b4cdb3e1c4243bcb321336fa37953624ea2feaba22710",
   "validation/retrocasts/fresh_cases.json": "f9901dca3b019bed64e3625a33d55fdad3397c31da9705031885b2cd68a5219f",
   "validation/sensitivity_sobol.json": "13490f23cf9a2e50a63ca5c9c358f0a7a6960b651c2547d1989c3109216eaad7",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
-  "validation/locked_test_set.json": "7b8bc8d2accd288273771615da7757400d1df31ea83be0eff4d074ac55a1da12",
+  "validation/locked_test_set.json": "9bf9adc3abf94eccc5b0b34d9e24b3c903db0add6c207671abda994cdba01433",
+  "validation/e056_city_quantiles.json": "8c939fee1b2fff81486f1d7c0eea0513e6a5ed4d1a2c90c8ef809d93643b5b8c",
+  "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
+  "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
+  "validation/retrocasts/nh_adu_2017/quantiles.json": "4ef15099914aeb84ab8f8a7ecda2a49fe7bc193b95ea30f5ee08e30ba54e7926",
+  "validation/retrocasts/portland_rip_2020/quantiles.json": "114899090c22324003986688e73a8d920c6ca6cfda7e3afdf9818a40fc30542a",
+  "validation/retrocasts/houston_lot_size_2013/quantiles.json": "dc59928f6a7116da191b7454715e9028a720c55451e47e312ab8e7cb3a194905",
+  "validation/retrocasts/austin_home_2023/quantiles.json": "a131feba8a4d28e72a211e85ca217f28b208a0819528fac0d70b2cb7ca500a40",
   "levers/adaptive_reuse.yaml": "91695623c74b7ff77d8e6efb541f4ee61b2fcd80b44543521cf117d09ad4f1d1",
   "levers/commercial_land_by_right.yaml": "5a007968268b7862a45013c091e7a70ebe53ae1e68a35b65764ba94e510281a9",
   "levers/manufactured_housing.yaml": "f749e71c12bdb9873d172e71a2b44ea633f8133dea6fa0394d4cc92219f856cc",
-  "levers/min_lot_size_caps.yaml": "490fce60d5270ffd1839332f153610026b55c8c0d256379694a22db477b1f30e",
+  "levers/min_lot_size_caps.yaml": "99cb69e84f5d39d50882f2dd0b0067b5d95e01ce392d2077371b815210e1b5b9",
   "levers/permit_shot_clocks.yaml": "7d6e5c35373e28b4f80b5c4a27b80618f5c9a8e0a82133910d168e872967fe27",
   "levers/single_stair.yaml": "45e9dcedeab4f665112fa5f597fbdbc39e1abc915c3b636156701523929e86ae",
   "levers/third_party_review.yaml": "9f5c5f4d8edff67db8728ecddf908d8e5f0bbc2be2a34896b546b2c718dbed18"

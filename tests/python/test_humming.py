@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STATUSES = {"met", "not met", "not yet measurable"}
 CRITERION_KEYS = {"id", "name", "target", "status", "summary"}
 C1_ROW_KEYS = {"level", "horizon", "breakdown", "source", "n_obs", "n_independent_cases", "n_folds", "coverage_80", "ci95_80", "coverage_50", "ci95_50",
-               "median_width_abs", "median_width_rel", "gating", "note", "status_80", "gap_80", "status_50", "gap_50"}
+               "median_width_abs", "median_width_rel", "gating", "gating_50", "note", "status_80", "gap_80", "status_50", "gap_50"}
 
 
 @pytest.fixture(scope="module")
@@ -81,3 +81,40 @@ def test_levers_rule_reads_every_named_file():
     for r in c8["levers"]:
         ok = r["out_of_sample"] == "passed" or (r["evidence_grade"] == "limited" and r["bias_direction"] in ("over", "under"))
         assert (r["status"] == "met") == ok
+
+
+def test_city_and_tuning_retrocast_50_are_measured_and_not_gating(made):
+    """E-108 (D-146): 50% coverage for the city back-test and the tuning retrocasts comes from saved quantiles and does
+    not gate; fresh cases and the locked set stay not yet scored."""
+    rows = json.loads((made / "humming.json").read_text())["criteria"][0]["rows"]
+    city = next(r for r in rows if r["level"] == "city")
+    assert city["coverage_50"] is not None and city["gating"] and not city["gating_50"]
+    tuning = [r for r in rows if r["level"] == "retrocast (tuning)"]
+    assert tuning and all(r["coverage_50"] is not None and not r["gating"] for r in tuning)
+    for lvl in ("retrocast (fresh)", "locked test set"):
+        r = next(x for x in rows if x["level"] == lvl)
+        assert r["status_80"] == r["status_50"] == "not yet measurable"
+
+
+def test_skill_benchmark_per_level(made):
+    """D-146: state level against its best simple benchmark by data, county level against the 3-year average."""
+    c3 = json.loads((made / "humming.json").read_text())["criteria"][2]
+    state, county = c3["parts"]
+    assert county["benchmark_name"] == "last3"
+    every = state["every_benchmark"]
+    assert state["benchmark_name"] == min(every, key=lambda b: every[b]["mean_abs_log_error"])
+    assert c3["best_benchmark"] == {"state": state["benchmark_name"], "county": "last3"}
+
+
+def test_retrocast_quantile_files_reproduce_the_registration():
+    """E-108: every tuning quantiles.json reproduces its frozen prereg.json p10/p50/p90; none exists for fresh cases."""
+    base = ROOT / "validation/retrocasts"
+    for case in humming.RETRO:
+        q = json.loads((base / case / "quantiles.json").read_text())
+        pre = json.loads((base / case / "prereg.json").read_text())
+        assert q["all_match"] and q["code_commit"] == pre["code_commit"]
+        assert {k: q["forecast"]["quantiles"][k] for k in ("p10", "p50", "p90")} == {k: pre["forecast_80pct"][k] for k in ("p10", "p50", "p90")}
+        qs = list(q["forecast"]["quantiles"].values())
+        assert len(qs) == 19 and qs == sorted(qs)
+    for sealed in ("grand_rapids_housing_now_2018", "raleigh_missing_middle_2021"):
+        assert not (base / sealed / "quantiles.json").exists()

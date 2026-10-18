@@ -1,0 +1,37 @@
+{
+ "experiment": "E-108",
+ "rule": "existing fields identical (run_id, reproduce excepted); additions only inside quantiles objects whose p10/p50/p90 equal the range",
+ "pass": true,
+ "runs": {
+  "run_33": {
+   "existing_fields": 87881,
+   "changed": [],
+   "removed": [],
+   "added_fields": 114,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 6,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  },
+  "run_42": {
+   "existing_fields": 171102,
+   "changed": [],
+   "removed": [],
+   "added_fields": 133,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 7,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  },
+  "run_44": {
+   "existing_fields": 4345,
+   "changed": [],
+   "removed": [],
+   "added_fields": 114,
+   "added_outside_quantiles": [],
+   "quantile_objects_added": 6,
+   "quantiles_disagreeing_with_range": [],
+   "pass": true
+  }
+ }
+}

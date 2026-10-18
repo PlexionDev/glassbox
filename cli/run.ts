@@ -46,6 +46,7 @@ import {
   pencilAfterCostRatio,
   reformReach,
   range,
+  quantiles,
   runAduBenchmark,
   runBaseline,
   runFeeBenchmark,
@@ -459,11 +460,24 @@ function shareMulti(rows: PermitRow[], lastYear: number): number {
 const fmt = (x: number) => Math.round(x).toLocaleString("en-US");
 const fmtRange = (r: Range) => `${fmt(r.p50)} (80% range ${fmt(r.p10)}–${fmt(r.p90)})`;
 const roundRange = (r: Range) => ({ p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90) });
+/** E-108 (D-146): a rounded range plus the draws' quantiles p05-p95 in 5-point steps (same rounding), nested under
+ *  `quantiles` so the existing p10/p50/p90 fields are untouched. City (--place), scoring-year and state five-year
+ *  outputs (the quantities retrocasts are registered on). */
+const withQuantiles = <T extends object>(r: T, draws: ArrayLike<number>) => ({ ...r, quantiles: Object.fromEntries(Object.entries(quantiles(draws)).map(([k, v]) => [k, Math.round(v)])) });
+const roundQ = (draws: ArrayLike<number>) => withQuantiles(roundRange(range(draws)), draws);
+/** State five-year totals: quantiles only when the draws reproduce the published range (they do for every result whose
+ *  total is range(stateTotalDraws)); otherwise the range alone, as before. */
+const totalQ = (r: Range, draws: ArrayLike<number> | undefined) => {
+  const out = roundRange(r);
+  if (!draws || draws.length === 0) return out;
+  const q = withQuantiles(out, draws).quantiles;
+  return q.p10 === out.p10 && q.p50 === out.p50 && q.p90 === out.p90 ? { ...out, quantiles: q } : out;
+};
 const roundTo3 = (r: Range) => ({ p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) });
 const roundTo2 = (r: Range) => ({ p10: Number(r.p10.toFixed(2)), p50: Number(r.p50.toFixed(2)), p90: Number(r.p90.toFixed(2)) });
 const scenarioJson = (s: ScenarioResult & { currentLawAlone?: Range }) => ({
   scenario: s.scenario,
-  increment_vs_baseline: { by_year: s.state.byYear.map(roundRange), five_year_total: roundRange(s.state.total) },
+  increment_vs_baseline: { by_year: s.state.byYear.map(roundRange), five_year_total: totalQ(s.state.total, s.stateTotalDraws) },
   ...(s.currentLawAlone ? { current_law_alone_five_year: roundRange(s.currentLawAlone) } : {}),
   counties: s.counties.map((c) => ({ geoid: c.geoid, name: c.name, five_year_total: roundRange(c.total) })),
   notes: s.notes,
@@ -1499,19 +1513,19 @@ async function main(): Promise<void> {
     if (!(s0! <= s1!) || idx.length !== s1! - s0! + 1) throw new Error(`--score-years ${values["score-years"]}: must lie within the forecast years ${years[0]}–${years.at(-1)}`);
     const sum = (perYear: Float64Array[]) => { const t = new Float64Array(draws); for (const h of idx) for (let d = 0; d < draws; d++) t[d]! += perYear[h]![d]!; return t; };
     const baseYear = years.map((_, h) => { const t = new Float64Array(draws); for (const c of baseline.countyYearDraws!) for (let d = 0; d < draws; d++) t[d]! += c[h]![d]!; return t; });
-    const inc = (r: ScenarioResult) => roundRange(range(sum(r.stateYearDraws!)));
+    const inc = (r: ScenarioResult) => roundQ(sum(r.stateYearDraws!));
     scoreYearsOut = {
       years: [s0, s1],
       note: `State totals over the scoring years, summed draw by draw. Scenario figures are increments over the baseline, net of substitution. adu_permits_gross: every ADU the benchmark adds, before substitution and after demand absorption${aduLawInForce(stateFips) ? " (excluding ADUs the state's current law produces alone, so not comparable with total ADU permit counts)" : ", comparable with ADU permit counts"}; adu_permits_gross_before_absorption: the same before demand absorption (report only). The baseline's range is calibrated to five-year errors, not to totals over these years.`,
-      baseline: roundRange(range(sum(baseYear))),
+      baseline: roundQ(sum(baseYear)),
       scenarios: {
-        adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundRange(range(sum(adu.grossStateYearDraws))), adu_permits_gross_before_absorption: roundRange(range(sum(adu.grossBeforeAbsorptionStateYearDraws))),
+        adu_benchmark: { increment_net: inc(adu), adu_permits_gross: roundQ(sum(adu.grossStateYearDraws)), adu_permits_gross_before_absorption: roundQ(sum(adu.grossBeforeAbsorptionStateYearDraws)),
           // D-101: towns as weighted shares of their counties' gross, summed draw by draw (only with --score-weights).
-          ...(adu.grossWeightedYearDraws ? { adu_permits_gross_weighted: { ...roundRange(range(sum(adu.grossWeightedYearDraws))), weights: Object.fromEntries(SCORE_WEIGHTS!) } } : {}) },
+          ...(adu.grossWeightedYearDraws ? { adu_permits_gross_weighted: { ...roundQ(sum(adu.grossWeightedYearDraws)), weights: Object.fromEntries(SCORE_WEIGHTS!) } } : {}) },
         // All-type comparator (D-076, E-054): the detached benchmark plus the other-types variant, gross, summed draw by
         // draw; only when the variant runs (as of a past date, only if the case's overlay sets the type shares).
-        ...(aduTypes.length ? { adu_all_types: { increment_net: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.stateYearDraws![h]![d]! + aduTypes.reduce((t, r) => t + r.stateYearDraws![h]![d]!, 0)))))),
-          adu_permits_gross: roundRange(range(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.grossStateYearDraws[h]![d]! + aduTypes.reduce((t, r) => t + r.grossStateYearDraws[h]![d]!, 0)))))) } } : {}),
+        ...(aduTypes.length ? { adu_all_types: { increment_net: roundQ(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.stateYearDraws![h]![d]! + aduTypes.reduce((t, r) => t + r.stateYearDraws![h]![d]!, 0))))),
+          adu_permits_gross: roundQ(sum(years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => adu.grossStateYearDraws[h]![d]! + aduTypes.reduce((t, r) => t + r.grossStateYearDraws[h]![d]!, 0))))) } } : {}),
         missing_middle_benchmark: { increment_net: inc(middle) }, parking_benchmark: { increment_net: inc(parking) },
         tod_benchmark: { increment_net: inc(tod) }, fee_benchmark: { increment_net: inc(fees) },
       },
@@ -1534,7 +1548,7 @@ async function main(): Promise<void> {
     const lotBased = (r: ScenarioResult) => {
       const inc = Float64Array.from(r.countyTotalDraws![ci]!, (x) => x * share);
       const withReform = Float64Array.from(inc, (x, d) => x + pb.stateTotalDraws[d]!);
-      return { increment_vs_baseline_five_year: roundRange(range(inc)), with_reform_five_year_total: roundRange(range(withReform)) };
+      return { increment_vs_baseline_five_year: roundQ(inc), with_reform_five_year_total: roundQ(withReform) };
     };
     // 2–4 unit buildings (--place-structure 2-4): the place's own 2–4 unit series as baseline; missing middle's gross
     // new-building units × the share; parking's uplift ratio in the county applied to the place's 2–4 unit baseline.
@@ -1555,11 +1569,11 @@ async function main(): Promise<void> {
         structure: "units in 1-unit buildings (BPS units_1: detached homes and attached homes on their own lots)",
         baseline_range_basis: p1 ? "back-test errors of other cities' 1-unit series (refit)" : "county-type errors (no city back-test in this run)",
         note: "BPS counts new buildings only; a small-lot home (detached, or a townhouse separated by a ground-to-roof wall) is a 1-unit building. The house each split lot replaces is a demolition, not netted from permits.",
-        baseline_five_year_total: roundRange(sb.state.total),
-        min_lot_size_gross_homes_added: { ...roundRange(range(lsGross)), note: "homes in the new small-lot buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
-        min_lot_size_gross_homes_all: roundRange(range(lsGrossAll)),
+        baseline_five_year_total: withQuantiles(roundRange(sb.state.total), sb.stateTotalDraws),
+        min_lot_size_gross_homes_added: { ...roundQ(lsGross), note: "homes in the new small-lot buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
+        min_lot_size_gross_homes_all: roundQ(lsGrossAll),
         components_in_with_reform: ["lot_size"],
-        with_reform_five_year_total: roundRange(range(withReform)),
+        with_reform_five_year_total: roundQ(withReform),
       };
     } else if (values["place-structure"]) {
       const sin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: (num(r.units_2) ?? 0) + (num(r.units_34) ?? 0) })), fit0);
@@ -1603,8 +1617,8 @@ async function main(): Promise<void> {
         placeScoreYears = {
           years: [s0, s1], label: "directional",
           note: `City totals over ${s0}–${s1}, summed draw by draw: a sub-window of the five-year forecast. The ranges are calibrated to five-year totals (back-test errors), not to totals over these years, so a score on them shows direction and rough size only (D-102).`,
-          baseline: roundRange(range(sbS)), missing_middle_gross_units_added: roundRange(range(mmS)), parking_uplift_units: roundRange(range(pkPlace)),
-          with_reform_total: roundRange(range(wrS)),
+          baseline: roundQ(sbS), missing_middle_gross_units_added: roundQ(mmS), parking_uplift_units: roundQ(pkPlace),
+          with_reform_total: roundQ(wrS),
         };
       }
       structureOut = {
@@ -1612,13 +1626,13 @@ async function main(): Promise<void> {
         structure: "units in 2–4 unit buildings (BPS units_2 + units_34)",
         baseline_range_basis: p24 ? "back-test errors of other cities' 2–4 unit series (refit)" : "county-type errors (no city back-test in this run)",
         note: "BPS counts units in new buildings only: units created inside or added onto existing structures are excluded (Census BPS definitions), and the missing-middle benchmark models new buildings too.",
-        baseline_five_year_total: roundRange(sb.state.total),
-        missing_middle_gross_units_added: { ...roundRange(range(mmGross)), note: "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
-        missing_middle_gross_units_all: roundRange(range(mmGrossAll)),
+        baseline_five_year_total: withQuantiles(roundRange(sb.state.total), sb.stateTotalDraws),
+        missing_middle_gross_units_added: { ...roundQ(mmGross), note: "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total" },
+        missing_middle_gross_units_all: roundQ(mmGrossAll),
         known_limits: "missing middle prices its projects with today's required parking (understates the bundle with the 2021 parking change); fees use the benchmark's Pennsylvania-based figures",
-        parking_uplift_units: roundRange(range(parkingPlace)),
+        parking_uplift_units: roundQ(parkingPlace),
         components_in_with_reform: [...comps],
-        with_reform_five_year_total: roundRange(range(withReform)),
+        with_reform_five_year_total: roundQ(withReform),
       };
     }
     placeOut = {
@@ -1629,7 +1643,7 @@ async function main(): Promise<void> {
       method: (PLACE_OTHER_COUNTIES.length ? `Assumes the place's homes follow its primary county ${cg} (${(PLACE_PRIMARY_SHARE! * 100).toFixed(1)}% of the city's homes; other counties ${PLACE_OTHER_COUNTIES.join(", ")}, case file: place.primary_county).` : "Assumes the place lies in one county (case file: place.single_county).") + " City baseline from the place's own BPS permit history (same fit window, start level, damping and shock cap as counties; the state's persistence; range width of its county's type). Lot-based scenarios (ADU, missing middle) = the county's increment × the place's share of the county's single-family detached homes (ACS). Transit, parking and fee scenarios are not split to places.",
       share_of_county_sf_detached: Number(share.toFixed(4)),
       history_years: [pin.input.years[0], lastYear],
-      baseline: { recent_annual_mean: Math.round(pb.state.recentAnnualMean), by_year: pb.state.byYear.map(roundRange), five_year_total: roundRange(pb.state.total) },
+      baseline: { recent_annual_mean: Math.round(pb.state.recentAnnualMean), by_year: pb.state.byYear.map(roundRange), five_year_total: withQuantiles(roundRange(pb.state.total), pb.stateTotalDraws) },
       scenarios: { adu_benchmark: lotBased(adu), missing_middle_benchmark: lotBased(middle), ...(lotSize ? { min_lot_size: lotBased(lotSize) } : {}) },
     };
   }
@@ -2418,7 +2432,7 @@ async function main(): Promise<void> {
     baseline: {
       recent_annual_mean: Math.round(baseline.state.recentAnnualMean),
       by_year: baseline.state.byYear.map(roundRange),
-      five_year_total: roundRange(baseline.state.total),
+      five_year_total: totalQ(baseline.state.total, baseline.stateTotalDraws),
       counties: baseline.counties.map((c) => ({ geoid: c.geoid, name: c.name, recent_annual_mean: Math.round(c.recentAnnualMean), five_year_total: roundRange(c.total), by_year: c.byYear.map(roundRange) })),
     },
     scenarios: [
