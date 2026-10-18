@@ -633,7 +633,7 @@ async function main(): Promise<void> {
   // E-045: costs vs values at mid-forecast, for the scenarios priced against a reference place (1 at the default drift).
   const costFactorMid = (1 + drift0 / 100) ** (conditionsFor(shift0, drift0).yearsToFirstReport + (v(base, "horizon_years") - 1) / 2);
 
-  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number; rangeErrors: (g: string) => Float64Array | undefined }>;
+  type Over = Partial<{ fit: number; cap: number; damping: number; shift: number; drift: number; rangeErrors: (g: string) => Float64Array | undefined; place: boolean }>;
   // Baseline range width from back-test errors by county type (E-036; validation/baseline_range_errors.json).
   const landForRange = new Map((await read<LandRow>("county_land_area", ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   const rangeFile = existsSync(RANGE_ERRORS_PATH)
@@ -659,6 +659,17 @@ async function main(): Promise<void> {
   })();
   const anchorSetting = anchorParams ? { weight: anchorParams.weight, poolingK: anchorParams.pooling_k,
     drift: anchorParams.drift ? (g0: string) => anchorParams.drift![countyType(g0 === values.place ? values["place-county"]! : g0)] ?? 0 : undefined } : undefined;
+  // E-117 (D-150): city series (a --place run's own permit history) may carry their own anchor weight, set by the city
+  // series' out-of-sample evidence: "place" in the --baseline-anchor file, else anchor_weight_place in
+  // assumptions/baseline.yaml; absent = the county setting (as in E-105). Same mechanism; only the weight differs by family.
+  // A --baseline-anchor file without a "place" entry falls back to the yaml entry. Without any place weight, city series
+  // take the county weight with no share pull (pooling_k 0), as the back-test's --geography place does.
+  const anchorPlaceP = ((): { weight: number; pooling_k?: number } | undefined => {
+    const fromFile = values["baseline-anchor"] ? (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { place?: { weight: number; pooling_k?: number } }).place : undefined;
+    if (fromFile) return fromFile;
+    return base.parameters.some((q) => q.id === "anchor_weight_place") ? { weight: v(base, "anchor_weight_place") } : undefined;
+  })();
+  const anchorPlace = anchorSetting ? { ...anchorSetting, weight: anchorPlaceP?.weight ?? anchorSetting.weight, poolingK: anchorPlaceP?.pooling_k ?? 0 } : undefined;
   const centreSetting = ((): "mean" | "median" => {
     const c = values["baseline-centre"];
     if (c !== undefined) { if (c !== "mean" && c !== "median") throw new Error("--baseline-centre must be mean or median"); return c; }
@@ -678,7 +689,7 @@ async function main(): Promise<void> {
       persistence: rhoDist(fit === fit0 ? persistence.rho : estimatePersistence(inp, fit).rho),
       draws: D,
       seed,
-      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: anchorSetting, centre: centreSetting,
+      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: over.place ? anchorPlace : anchorSetting, centre: centreSetting,
     }, { keepCountyYearDraws: true });
     const mult = conditionMultipliers(conditionsFor(over.shift ?? shift0, over.drift ?? drift0), {
       shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
@@ -1576,7 +1587,7 @@ async function main(): Promise<void> {
     const pin = alignCounties(prows.map((r) => ({ geoid: pg, name: r.place_name, year: Number(r.year), units: num(r.units_total) })), fit0);
     if (pin.input.counties.length === 0) throw new Error(`--place ${pg}: permit history has missing years ${pin.excluded[0]?.missingYears.join(", ")}`);
     if (pin.input.years[pin.input.years.length - 1] !== lastYear) throw new Error(`--place ${pg}: place history ends ${pin.input.years.at(-1)}, county data ${lastYear}`);
-    const pb = runBase(pin.input, draws, params);
+    const pb = runBase(pin.input, draws, params, { place: true });
     const pa = acs.get(pg), ca = acs.get(cg);
     if (!pa?.units_1_detached || !ca?.units_1_detached) throw new Error(`--place ${pg}: ACS single-family detached homes missing for the place or county`);
     const share = Math.min(1, pa.units_1_detached / ca.units_1_detached);
@@ -1596,7 +1607,7 @@ async function main(): Promise<void> {
       const p1Path = REFIT ? `${REFIT}/place_1_range_errors.json` : undefined;
       const p1 = p1Path && existsSync(p1Path) ? Float64Array.from((JSON.parse(readFileSync(p1Path, "utf8")) as { by_type: { place_1: { errors: number[] } } }).by_type.place_1.errors) : undefined;
       if (asOf && !p1) throw new Error(`--place-structure 1 as of a past date needs ${p1Path} (python -m pipeline.retrocast refit <case>)`);
-      const sb = runBase(sin.input, draws, params, p1 ? { rangeErrors: () => p1 } : {});
+      const sb = runBase(sin.input, draws, params, p1 ? { rangeErrors: () => p1, place: true } : { place: true });
       const lsGross = Float64Array.from(lotSize!.grossNetOfSubstitutionCountyTotalDraws[ci]!, (x) => x * share);
       const lsGrossAll = Float64Array.from(lotSize!.grossCountyTotalDraws[ci]!, (x) => x * share);
       const withReform = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + lsGross[d]!);
@@ -1616,7 +1627,7 @@ async function main(): Promise<void> {
       const p24Path = REFIT ? `${REFIT}/place_2_4_range_errors.json` : undefined;
       const p24 = p24Path && existsSync(p24Path) ? Float64Array.from((JSON.parse(readFileSync(p24Path, "utf8")) as { by_type: { place_2_4: { errors: number[] } } }).by_type.place_2_4.errors) : undefined;
       if (asOf && !p24) throw new Error(`--place-structure as of a past date needs ${p24Path} (python -m pipeline.retrocast refit <case>)`);
-      const sb = runBase(sin.input, draws, params, p24 ? { rangeErrors: () => p24 } : {});
+      const sb = runBase(sin.input, draws, params, p24 ? { rangeErrors: () => p24, place: true } : { place: true });
       const countyBase = Float64Array.from({ length: draws }, (_, d) => baseline.countyYearDraws![ci]!.reduce((t, y) => t + y[d]!, 0));
       const share2 = contexts[ci]!.shareMultiUnit;
       // Units in the new buildings, less the projects that would have happened anyway (already in the fitted baseline).

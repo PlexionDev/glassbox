@@ -3836,6 +3836,56 @@
     "part2": "guard test passes with the opt-in line on the audit copy of its inputs; goldens unchanged with the line off (3/3, 7/7; field diff 0 changed, 0 new); not re-accepted"
    },
    "note": "NOT ADOPTED, overriding the registered adoption rule (Part 1 not evaluable would allow adoption if Part 2 passes; the registration sends a not-evaluable check to Paul as a judgment call): Paul to confirm (D-149). Part 2 (3) passes mechanically, but the line's own inputs show the conversion is invalid because of missing and inconsistent HUD codes, so adopting it would publish a number known to be wrong. Disclosed instead (limit 34, calibration card, lever file), as Paul's fallback provides. The code is kept off by default (--lihtc-line; input file not committed; inputs and check in validation/experiments/e116/). Deviations: the HUD source (eGIS layer instead of huduser.gov) and the windows (amendment fff8717, before any comparison). One early IRS request carried a contact email in its User-Agent; every later request used the project agent (pipeline/http.py). Further deviations from the registration text: register id US-RP-LIHTC-2012-2019 became US-RP-LIHTC-2011-2019 (2011 amounts added); the line is opt-in (--lihtc-line, --lihtc-line-file) instead of on by default with --without-lihtc-line; z1 and z2 (level and growth) are drawn independently although they correlate about 0.8 in the fit, so the range is somewhat narrow; allocation years after placed-in-service years count as lag 0."
+  },
+  {
+   "id": "E-117",
+   "date": "2026-10-17",
+   "stage": "D fix (baseline centring, revised; Paul ruling on E-115)",
+   "role": "tuning",
+   "title": "Centring correction by series family: county totals median-matched (w = 1), city series at the weight their own out-of-sample evidence supports; new gate style",
+   "hypothesis": "E-117 diagnosis (validation/experiments/e117/diagnosis.json, committed ff7c8ae before this registration): E-115 failed its retrocast tolerance because centring multiplies a city series by exp(gap), and Portland's very noisy city 2-4 unit series got a factor of about 1.25; on the city 2-4 unit back-test pools of the three city refits (480 city-origins, three BPS regions) median centring gives no out-of-sample accuracy gain (MAE 1.351 -> 1.352), while on county totals it removes the whole loss to the last-3-year average. Setting each family's weight by its own out-of-sample evidence (same rule everywhere, D-136) should keep the county gains of E-115 and leave the city retrocasts close to today's.",
+   "change": "model/src/baseline.ts anchor with pooling_k 0 (no share pull, no drift): draws x ((no-shock path + 1)/(simulated median + 1))^w. County totals w = 1 (fixed). City series (--place runs; cli/run.ts passes place: true to their baseline runs) w_place fitted on the diagnosis pools, grid 0-1 step 0.05, minimum pooled city MAE, ties to 0; production w_place on all three pools, gate N6 leave-one-region-out. cli/run.ts: 'place' entry in --baseline-anchor and anchor_weight_place in assumptions/baseline.yaml. cli/baseline-backtest.ts reads the production anchor (anchor_weight, anchor_pooling_k, anchor_weight_place for --geography place) from assumptions/baseline.yaml when present (none today). Same data and folds as E-105/E-115 for counties (eight E-058 origins; downturn 2005-2009; widths leave-one-origin-out from validation/baseline_backtest.json; sealed county-years dropped at load); the six tuning cases re-run as of their dates without (C0) and with the candidate. Script pipeline/e117_family.py.",
+   "commands": [
+    "uv run python -m pipeline.e117_family fit",
+    "uv run python -m pipeline.e117_family score",
+    "uv run python -m pipeline.e117_family retro",
+    "uv run python -m pipeline.e117_family headlines",
+    "uv run python -m pipeline.e117_family gates",
+    "IF ADOPTED: anchor_weight 1, anchor_pooling_k 0, anchor_weight_place = fit in assumptions/baseline.yaml; regenerate validation/baseline_backtest.json, validation/baseline_benchmarks.json with --humming-rows, validation/baseline_range_errors.json and validation/baseline_backtest_calibrated.json (cli/baseline-backtest.ts header commands); make humming; make golden ACCEPT=E-117 and make golden-ci ACCEPT=E-117 after a field diff; external benchmark panel runs and rebuild; make scorecard; bills runs re-checked"
+   ],
+   "expected": "w_place near 0. County results close to E-115 (county MAE about 0.53, bias about +0.18), so T1 and T2 pass; N1-N3 and N5 pass; N4 near 1.00x; N6 passes. Likely ADOPT.",
+   "rule": "New gate style (Paul, 2026-10-17; docs/TUNING-PROGRAM.md): ADOPT only if it improves the target and is no worse elsewhere, all tolerances fixed here. TARGET (both): T1 county skill: production minus candidate county mean absolute log error on the eight E-058 origins > 1 x its SE clustered by state (paired by county and origin; equivalently, skill vs the last-3-year average improves by more than 1 SE); T2 pooled bias: |pooled median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 105). NO WORSE ELSEWHERE (all): N1 for rural, suburban and urban, |median signed error| no more than production's + 0.02; N2 |80% coverage - 0.80| no more than production's + 0.02, for counties and for statewide totals; N3 statewide mean absolute log error no more than production's + 0.01; N4 six tuning cases: mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 origins 2005-2009: candidate minus production county mean absolute log error <= 0.05; N6 city pools: pooled city MAE with leave-one-region-out weights <= mean centring's + 0.01. Otherwise REJECT. Humming criteria stay the final targets and are reported, not gated.",
+   "disclosures": "Not blind: the county half is E-115's mechanism (with +1 offsets) on the same folds, so its county results are largely known; the city-pool result for w = 0 and 1 is in the diagnosis. N4 becomes weakly informative about the county change because every baseline-sensitive tuning case is a city series; this is the price of a family weight and is stated here. The city pools come from three as-of refits (outputs of pipeline.retrocast refit, copied; SHA-256 in the diagnosis); w_place for production uses all three, including later years than some cases' as-of dates (as E-105's G4). Sealed places and Montana from 2024 are out of the pools; sealed county-years dropped at load everywhere.",
+   "registered": "2026-10-17",
+   "decisions": "D-150",
+   "decision": "keep",
+   "before": {
+    "county_mae": "0.551 (loses to last-3 by 0.017 +/- 0.004)",
+    "bias": "+0.231; rural +0.207, suburban +0.299, urban +0.384",
+    "coverage_80": "county 0.721, statewide 0.709",
+    "statewide_mae": "0.231",
+    "retrocasts_C0": "mean IS/actual 13.07",
+    "city_pools_mae": "1.351 (mean centring)",
+    "PA": "136,542 (119,061-167,130)",
+    "NH": "26,790 (21,279-37,520)"
+   },
+   "after": {
+    "fits": "county w = 1 (fixed); city w_place = 0 on all three pools and in every leave-one-region-out fold",
+    "T1": "county MAE 0.551 -> 0.533, gain 0.018 +/- 0.0035 (pass); vs last-3 now +0.0013 +/- 0.0008 (ties)",
+    "T2": "pooled bias +0.231 -> +0.185, reduction 0.047, bootstrap SE 0.004 (pass)",
+    "N1": "rural +0.207 -> +0.155, suburban +0.299 -> +0.255, urban +0.384 -> +0.309 (pass)",
+    "N2": "coverage county 0.721 -> 0.734, statewide 0.709 -> 0.744 (pass)",
+    "N3": "statewide MAE 0.231 -> 0.209 (pass)",
+    "N4": "retrocasts 1.000 x C0, none leaves its range (pass)",
+    "N5": "downturn MAE +0.018 +/- 0.001 (pass)",
+    "N6": "city pools MAE 1.351 -> 1.351 (pass)",
+    "scored_headlines_old_widths": "PA 139,253; NH 26,918 (candidate scored with the pre-adoption range widths)",
+    "production_after_adoption": "PA 138,620 (120,694-169,533), +1.5%; net homes 164,702 -> 166,725. NH 26,678 (21,278-37,232), -0.4%; net homes 26,062 -> 25,942. County medians rise about 5%; the regenerated range widths (validation/baseline_range_errors.json, E-063 command under the adopted setting) narrow the upper tail, so statewide medians, sums of right-skewed county draws, rise less and in New Hampshire, Ohio, Florida, Texas and Washington slightly fall (live goldens, 300 draws)",
+    "regenerated_benchmarks": "validation/baseline_benchmarks.json: county MAE 0.533 (beats last-5 by 0.019 +/- 0.005; ties last-3 +0.0014 +/- 0.0008; interval score beats last-3), bias +0.184 (rural +0.154, suburban +0.256, urban +0.315), coverage county 0.727, statewide 0.749; humming criterion 3 (skill) now met",
+    "golden": "accepted under E-117 in both modes after a field diff (validation/experiments/e117/golden_field_diff_{live,fixtures}.json): only the baseline and the blocks computed from it move (baseline, parking, fee and documented-fee companion increments, value gap net homes, napkin check, demographics, long-range context, rent-price report, sensitivity); ADU, missing-middle and TOD increments unchanged. Live five-year baseline p50 (300 draws): PA 136,080 -> 137,478, NH 27,048 -> 26,898, OH 172,721 -> 172,573, TX 1,211,310 -> 1,208,890, WA 206,277 -> 205,690, CA 595,640 -> 596,138, FL 989,908 -> 989,016"
+   },
+   "note": "Adopted: every target and no-worse gate passes. assumptions/baseline.yaml anchor_weight 1, anchor_pooling_k 0, anchor_weight_place 0; calibration input, benchmark table with humming rows, calibrated back-test and range widths regenerated; goldens accepted in both modes; external benchmark panel, scorecard and all-states health rebuilt; bills runs (SB 1346, HB 2185) re-run for the panel. Gate N4 is weak evidence about the county change (every baseline-sensitive tuning case is a city series, which keeps weight 0), as registered. Remaining bias (+0.18, the expansion) stays disclosed in limit 23. D-150. Review notes: the tuning cases' committed refit widths (validation/retrocasts/<case>/baseline_range_errors.json) are unanchored (mean-centred) while production county medians are now median-matched, as in N4's scoring; regenerate them if a case is rescored. After adoption, the scripts' production and C0 arms pass an explicit zero anchor (pre-E-117 production); an exact rerun of E-105, E-115 or E-117 as scored also needs the pre-adoption calibration input (validation/baseline_backtest.json at a67dd3c), since the adopted one sets slightly different range widths (medians within 3%). Merge with bd8097a (E-108 quantiles, criterion 8, LIHTC): goldens re-accepted under E-117 after a field diff against bd8097a (validation/experiments/e117/golden_field_diff_merge_bd8097a_{live,fixtures}.json): the same baseline-derived blocks move, plus the new p05-p95 quantile fields of the baseline and of the parking, fee and fee-companion increments; all 63 changed quantile sets are monotone and equal their range's p10/p50/p90; ADU, missing-middle and TOD unchanged. E-108b cycle bias regenerated under E-117: full cycle +0.040 -> 0.000, bust -0.559 -> -0.581, expansion +0.235 -> +0.188 (pipeline/cycle_bias.py's E-058 window now uses the back-test's upper-middle median so it equals the published figure, which the urban subset's 630 rows needed; tests/python/test_external_benchmarks.py compares p10/p50/p90 only, since runs now carry quantiles).",
+   "closed": "2026-10-17"
   }
  ]
 }
