@@ -47,10 +47,31 @@ not committed). `node packages/law/src/cli.ts snapshot` checks it and prints its
 | ---- | ------------------------ |
 | Zoning-enabling statutes | Municipalities Planning Code (all sections); 53 Pa.C.S. Chapters 3 and 5, §§ 2961-2962; First Class City Home Rule Act §§ 17-18 |
 | Bills (2025-2026 Regular Session) | HB 2186 (PN 2842, 3173, 3373), SB 1346 (PN 1747), HB 2185 (PN 2841), HB 2155 (PN 2789), HB 2109 (PN 2728, 3172, 3488): text of every version, title, prime sponsor, status history |
-| Drafting rules | Partial: effective date, severability and definitions from 1 Pa.C.S. §§ 1701, 1925, 1991. The Legislative Reference Bureau's drafting manual is limited (its host's robots.txt disallows all agents) |
+| Drafting rules | Effective date, severability and definitions from 1 Pa.C.S. §§ 1701, 1925, 1991, plus conventions observed in official enacted acts (title form, amendment marking, section structure, effective-date phrase, severability practice). 101 Pa. Code Subparts B, C and D (LRB manuals) are limited: pacodeandbulletin.gov's robots.txt disallows all agents, AI browsing agents included. Rules Paul writes from his own reading of 101 Pa. Code can be added in `pa_curated.json` (`drafting_rules_entered_by_paul`), tagged as such; no manual text is stored |
 | Reach map | By local government class for the MPC, SB 1346 and HB 2186: first- and second-class cities (Philadelphia, Pittsburgh) not reached by the MPC or SB 1346, with the home-rule question for counsel (D-093); reached by HB 2186 (Title 53 reading, D-175) |
-| Enacted reforms | Not collected yet (clause library, step L3) |
-| Coverage tier (§3d) | Partial |
+| Enacted reforms | The three acts amending the MPC since 2016 (Acts 2021-97, 2024-44, 2026-58), from their official text; none is an ADU, middle-housing, parking or lot-size reform |
+| Coverage tier (§3d) | Full, under Paul's ruling of 2026-10-18 (drafting rules from 1 Pa.C.S. plus observed conventions; LRB manuals disclosed as limited) |
+
+## Clause library (L3)
+
+`pipeline/law/clauses.py` splits official texts into clauses (section, then top-level subsection) and tags each with a
+reform type, a function (define, grant, limit, preempt, deadline, fee cap, enforcement), the numbers it carries
+(square feet, units, days, percent, population, stories, feet, dollars) and a lever of `levers/`, by keyword and
+number rules listed in that file (no AI). Clause text is always a verbatim substring of its source record (running page headers removed); the
+snapshot check confirms it, with the source's checksum, state, year and enacted flag. A clause whose subsections
+the rules cannot separate carries a `split_note` and should be split by hand before reuse. Washington and Montana are D-157
+states for model outputs: their law text is collected, but their clauses carry no lever mapping.
+
+| State | Source | Documents |
+| ----- | ------ | --------- |
+| PA | palegis.us | bill versions (not enacted) and the enacted MPC-amending acts |
+| WA | lawfilesext.leg.wa.gov | session laws: HB 1110 (2023, middle housing), HB 1337 (2023, ADUs) |
+| OR | olis.oregonlegislature.gov | enrolled: HB 2001 (2019), SB 1051 (2017) |
+| MT | mca.legmt.gov | MCA 76-2-304, 76-2-309, 76-2-345 (amended or enacted 2023-2025) |
+| ME | legislature.maine.gov | chaptered: LD 997, LD 1829 (2025) |
+| NH | gc.nh.gov | RSA 674:71-73 (2016 on), 674:77-78 (2025); robots Crawl-delay 11 s honoured |
+| TX | limited | capitol.texas.gov robots.txt disallows /TLODOCS/; statutes site's robots.txt is an HTML page |
+| CA | limited | leginfo.legislature.ca.gov answers HTTP 403; the bulk host's certificate fails verification |
 
 Hand-written inputs (scope, reach map, drafting rules, each with a quote under 15 words that the citation validator
 finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk files were checked and are not used

@@ -1,0 +1,21 @@
+{
+ "note": "Tiny extracts cut from the 2026-10-18 acquisition (data/law/<st>/2026-10-18/) for offline tests: Maine LD 997 section 2 up to its subsection 2 (running text), and the visible text of the RSA 674:73 page from its section heading on. document_sha256 is the full document's checksum on that date.",
+ "snapshot_date": "2026-10-18",
+ "states": {
+  "ME": {
+   "LD997": {
+    "file": "me_ld997_extract.txt",
+    "document_sha256": "bc36dea5afa17d577d5a85e2ed497c8959081f844c344104436f1f9fb30b11d8",
+    "retrieved": "2026-10-18T16:54:54+00:00"
+   }
+  },
+  "NH": {
+   "RSA-674-73": {
+    "file": "nh_rsa_674_73.html",
+    "document_sha256": "94ce328cd16306c42492f3ee804856a643f1799f3a28f6bfc70cd0977eb86974",
+    "retrieved": "2026-10-18T16:56:45+00:00"
+   }
+  },
+  "TX": {}
+ }
+}

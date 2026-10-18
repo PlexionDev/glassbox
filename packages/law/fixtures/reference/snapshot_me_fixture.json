@@ -1,0 +1,123 @@
+{
+ "schema_version": 1,
+ "kind": "glassbox.law_snapshot",
+ "jurisdiction": {
+  "state_fips": "23",
+  "abbr": "ME",
+  "name": "Maine"
+ },
+ "snapshot_date": "2026-10-18",
+ "law_package_version": "0.3.0",
+ "fixture": true,
+ "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus.",
+ "sources": [
+  {
+   "id": "me_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "'*' disallows bill search and default pages and /LawMakerWeb only; /legis/bills/getPDF.asp is allowed."
+  }
+ ],
+ "records": {
+  "statute_section": [],
+  "bill": [
+   {
+    "id": "ME:2025:LD997",
+    "jurisdiction": "ME",
+    "session": "2025 session",
+    "number": "LD 997",
+    "title": "An Act to Allow Residential Use Development in Commercial Districts",
+    "status_history": [
+     {
+      "version": "enacted",
+      "action": "Enacted: P.L. 2025, ch. 364"
+     }
+    ],
+    "sponsors": {
+     "prime": null
+    },
+    "versions": [
+     {
+      "version": "enacted",
+      "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0644&item=3&snum=132",
+      "document_sha256": "bc36dea5afa17d577d5a85e2ed497c8959081f844c344104436f1f9fb30b11d8",
+      "text_sha256": "40720a43990b11ac87c75bdf8136abf74cfab506db1689cebe2fbb47c6928185",
+      "lines": 8,
+      "text": "Sec. 2. 30-A MRSA §4364-D is enacted to read: §4364-D. Residential units in areas zoned for commercial use A municipality shall allow residential units within buildings located in an area zoned for commercial use, including, but not limited to, buildings that are vacant or partially vacant retail property, except when a municipality determines that flooding or other natural hazards in the zone makes a building located in an area zoned for commercial use unfit for residential use. For purposes of this section, \"commercial use\" means the use of lands, buildings or structures the intent or result of which is the production of income from the buying or selling of goods or services. \"Commercial use\" does not include a home-based business, the rental of a single dwelling unit on a single lot or incidental sales of goods or services as may be allowed by permit or standard. 1. Allowable limitation on residential units in areas zoned for commercial use. An ordinance adopted by a municipality that regulates the establishment of residential units in an area zoned for commercial use may establish standards that limit the number of residential units in a commercial development.",
+      "amends": [],
+      "adds": []
+     }
+    ],
+    "tags": [
+     "commercial_to_residential"
+    ],
+    "enacted": true,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "me_leg",
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0644&item=3&snum=132",
+     "terms_ref": "pipeline/law/sources.json#me_leg",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:54:54+00:00",
+     "document_sha256": "bc36dea5afa17d577d5a85e2ed497c8959081f844c344104436f1f9fb30b11d8",
+     "confidence_note": "enacted text as published by the legislature"
+    }
+   }
+  ],
+  "clause": [
+   {
+    "id": "ME:2025:LD997:Sec. 2",
+    "text": "Sec. 2. 30-A MRSA §4364-D is enacted to read: §4364-D. Residential units in areas zoned for commercial use A municipality shall allow residential units within buildings located in an area zoned for commercial use, including, but not limited to, buildings that are vacant or partially vacant retail property, except when a municipality determines that flooding or other natural hazards in the zone makes a building located in an area zoned for commercial use unfit for residential use. For purposes of this section, \"commercial use\" means the use of lands, buildings or structures the intent or result of which is the production of income from the buying or selling of goods or services. \"Commercial use\" does not include a home-based business, the rental of a single dwelling unit on a single lot or incidental sales of goods or services as may be allowed by permit or standard. 1. Allowable limitation on residential units in areas zoned for commercial use. An ordinance adopted by a municipality that regulates the establishment of residential units in an area zoned for commercial use may establish standards that limit the number of residential units in a commercial development.",
+    "source": "ME:2025:LD997",
+    "section": "Sec. 2",
+    "jurisdiction": "ME",
+    "year": 2025,
+    "enacted": true,
+    "reform_type": "commercial_to_residential",
+    "function": "grant",
+    "parameters": {},
+    "lever": "commercial_land_by_right",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "me_leg",
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0644&item=3&snum=132",
+     "terms_ref": "pipeline/law/sources.json#me_leg",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T16:54:54+00:00",
+     "document_sha256": "bc36dea5afa17d577d5a85e2ed497c8959081f844c344104436f1f9fb30b11d8",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    }
+   }
+  ],
+  "drafting_rule": [],
+  "reach": [],
+  "loophole": []
+ },
+ "coverage": {
+  "tier": "partial",
+  "items": {
+   "zoning_enabling_statutes": {
+    "status": "not_collected",
+    "note": "not collected for reference states"
+   },
+   "enacted_reforms": {
+    "status": "present",
+    "note": "1 clauses from 1 of 1 documents fetched"
+   },
+   "introduced_bills": {
+    "status": "not_collected",
+    "note": "reference states: enacted reforms only"
+   },
+   "drafting_rules": {
+    "status": "not_collected",
+    "note": "reference states: not collected in L3"
+   },
+   "reach_map": {
+    "status": "not_collected",
+    "note": "reference states: not collected in L3"
+   }
+  }
+ }
+}

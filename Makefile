@@ -54,9 +54,10 @@ test:
 	$(MAKE) test-law
 
 # Pennsylvania law corpus (packages/law, L2; D-186): terms and robots checked first, then official texts from palegis.us
-# -> data/law/pa/<date>/ (about 5 MB, not committed). No API keys.
+# -> data/law/pa/<date>/; L3 enacted reforms of WA, OR, MT, ME, NH (TX, CA limited) -> data/law/<st>/<date>/ (about 7 MB, not committed). No API keys.
 law-data:
 	uv run --frozen python -m pipeline.law.pa acquire
+	uv run --frozen python -m pipeline.law.states acquire
 	node packages/law/src/cli.ts snapshot
 
 # The law package (packages/law, LAW-MOTOR-BUILD.md; D-186): its own typecheck, tests and rules. Needs no model run.

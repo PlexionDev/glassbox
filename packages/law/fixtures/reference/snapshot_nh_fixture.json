@@ -1,0 +1,103 @@
+{
+ "schema_version": 1,
+ "kind": "glassbox.law_snapshot",
+ "jurisdiction": {
+  "state_fips": "33",
+  "abbr": "NH",
+  "name": "New Hampshire"
+ },
+ "snapshot_date": "2026-10-18",
+ "law_package_version": "0.3.0",
+ "fixture": true,
+ "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus.",
+ "sources": [
+  {
+   "id": "nh_gc",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "'*' group: Crawl-delay 11, no Disallow: allowed, one request per 11 s."
+  }
+ ],
+ "records": {
+  "statute_section": [
+   {
+    "id": "NH:RSA:674:73",
+    "jurisdiction": "NH",
+    "code": "RSA",
+    "title": null,
+    "chapter": null,
+    "section": "674:73",
+    "heading": "Detached Accessory Dwelling Units",
+    "text": "674:73 Detached Accessory Dwelling Units. – A municipality shall permit one detached accessory dwelling unit. Detached accessory dwelling units shall comply with the requirements of, and any municipal ordinances or regulations adopted pursuant to, RSA 674:72, IV through IX.",
+    "text_sha256": "d5215f084fc0932d1f25788c85fb37798c9c22bf0b5d7ee96b10a30286cbc428",
+    "effective": "2016, 6:2, eff. June 1, 2017. 2025, 197:3, eff. July 1, 2025.",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "nh_gc",
+     "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-73.htm",
+     "terms_ref": "pipeline/law/sources.json#nh_gc",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:56:45+00:00",
+     "document_sha256": "94ce328cd16306c42492f3ee804856a643f1799f3a28f6bfc70cd0977eb86974",
+     "confidence_note": "current code section; body and history note split from the official page"
+    }
+   }
+  ],
+  "bill": [],
+  "clause": [
+   {
+    "id": "NH:RSA:674:73:RSA 674:73",
+    "text": "674:73 Detached Accessory Dwelling Units. – A municipality shall permit one detached accessory dwelling unit. Detached accessory dwelling units shall comply with the requirements of, and any municipal ordinances or regulations adopted pursuant to, RSA 674:72, IV through IX.",
+    "source": "NH:RSA:674:73",
+    "section": "RSA 674:73",
+    "jurisdiction": "NH",
+    "year": 2025,
+    "enacted": true,
+    "reform_type": "adu",
+    "function": "grant",
+    "parameters": {},
+    "lever": "adu_by_right",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "nh_gc",
+     "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-73.htm",
+     "terms_ref": "pipeline/law/sources.json#nh_gc",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T16:56:45+00:00",
+     "document_sha256": "94ce328cd16306c42492f3ee804856a643f1799f3a28f6bfc70cd0977eb86974",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py; current text of a section enacted or amended in 2016, 2025 (history note); not the amending act's own text"
+    }
+   }
+  ],
+  "drafting_rule": [],
+  "reach": [],
+  "loophole": []
+ },
+ "coverage": {
+  "tier": "partial",
+  "items": {
+   "zoning_enabling_statutes": {
+    "status": "partial",
+    "note": "only the code sections that hold collected reforms"
+   },
+   "enacted_reforms": {
+    "status": "present",
+    "note": "1 clauses from 1 of 1 documents fetched"
+   },
+   "introduced_bills": {
+    "status": "not_collected",
+    "note": "reference states: enacted reforms only"
+   },
+   "drafting_rules": {
+    "status": "not_collected",
+    "note": "reference states: not collected in L3"
+   },
+   "reach_map": {
+    "status": "not_collected",
+    "note": "reference states: not collected in L3"
+   }
+  }
+ }
+}

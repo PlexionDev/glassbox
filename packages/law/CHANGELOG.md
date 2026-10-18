@@ -2,6 +2,21 @@
 
 The law package has its own version, independent of the forecasting model (LAW-MOTOR-BUILD.md §1.4).
 
+## 0.3.0 — 2026-10-18
+
+- L3 clause library (D-186): clauses split from official texts and tagged by documented rules (pipeline/law/clauses.py:
+  reform type, function, parameters, lever): Pennsylvania bill versions and enacted MPC-amending acts (2021-97,
+  2024-44, 2026-58); enacted reforms of WA, OR, MT, ME, NH (pipeline/law/states.py); TX and CA limited.
+- Pennsylvania drafting conventions observed in the enacted acts (title form, amendment marking, section structure,
+  effective-date phrase, severability practice), each listing the acts it was found in; with 1 Pa.C.S. this makes
+  drafting rules present and the Pennsylvania tier Full (Paul's ruling, 2026-10-18). 101 Pa. Code Subparts B, C, D
+  stay limited (robots bars all agents, AI browsing agents included); a hook takes rules Paul enters from his own
+  reading of 101 Pa. Code (no manual text stored).
+- Long clauses whose subsections cannot be separated carry a `split_note`; running page headers are stripped.
+- `corpus.ts`: clause provenance check (source record exists, text verbatim, checksum, enacted flag; no lever on
+  D-157 states); drafting rules count as present only when they cover every core type.
+- Fixtures: reference-state snapshots (ME, NH, TX) and an Act 2021-97 extract.
+
 ## 0.2.0 — 2026-10-18
 
 - L2 Pennsylvania corpus (D-186): `schemas/law-snapshot.schema.json`, one schema for every jurisdiction (statute

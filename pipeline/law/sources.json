@@ -5,7 +5,9 @@
       "id": "palegis",
       "publisher": "Pennsylvania General Assembly (Legislative Data Processing Center), palegis.us",
       "what": "Official text of bills (every printer's number, PDF), bill pages (title, sponsors, status history), the Consolidated Statutes (Titles 1 and 53, PDF) and the Municipalities Planning Code (Act 247 of 1968, PDF)",
-      "hosts": ["www.palegis.us"],
+      "hosts": [
+        "www.palegis.us"
+      ],
       "access": "automated",
       "terms_url": "https://www.palegis.us/legal",
       "terms_anchor": "Disclaimer",
@@ -17,28 +19,40 @@
       "robots_checked": "2026-10-18",
       "robots_result": "One group only, for a UserWay accessibility-scanner agent (Disallow /cfdocs/, /legislation/bills/*). No group for other agents and no '*' group, so every path used here is allowed for the project User-Agent.",
       "rate": "pipeline.http: at least 1 s between requests to the host, project User-Agent only",
-      "downloads": ["bill pages", "bill text PDFs (all printer's numbers)", "53 Pa.C.S. (whole title PDF)", "1 Pa.C.S. (whole title PDF)", "Municipalities Planning Code PDF"]
+      "downloads": [
+        "bill pages",
+        "bill text PDFs (all printer's numbers)",
+        "53 Pa.C.S. (whole title PDF)",
+        "1 Pa.C.S. (whole title PDF)",
+        "Municipalities Planning Code PDF"
+      ]
     },
     {
       "id": "lrb_drafting_manual",
-      "publisher": "Legislative Reference Bureau, Legislative Drafting Manual (101 Pa. Code), hosted on pacodeandbulletin.gov",
-      "what": "Pennsylvania's bill-drafting manual: format, amendment marking, citation form. palrb.gov links to it there; no copy on palrb.gov or palegis.us",
-      "hosts": ["www.pacodeandbulletin.gov"],
+      "publisher": "Legislative Reference Bureau: 101 Pa. Code (Title 101, General Assembly) Subpart B (Legislative Procedure Manual), Subpart C (Legislative Drafting Manual), Subpart D (Pennsylvania Consolidated Statutes Style Manual), on the official Pennsylvania Code and Bulletin site, pacodeandbulletin.gov",
+      "what": "Pennsylvania's drafting manuals (Paul, 2026-10-18: use Subparts C and D as drafting rules, B as reference, if robots and terms allow). Not taken from palrb.gov or any mirror.",
+      "hosts": [
+        "www.pacodeandbulletin.gov"
+      ],
       "access": "limited",
-      "limited_reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /'), and the site's terms say no part may be reproduced for profit. Automated access is not permitted, so the manual is not acquired; rules that the statutes themselves state (1 Pa.C.S.) are used instead.",
+      "limited_reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /') and bars AI agents browsing for a user from /Display/ ('User-agent: ChatGPT-User' / 'Disallow: /Display/'), so 101 Pa. Code Subparts B, C and D were not read by any automated or agent means; the terms bar reproduction for profit. Pennsylvania's drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (Paul, 2026-10-18). Note: the robots file and the terms page (/Home/Disclaimer, itself under 'Disallow: /') were fetched to review them, in L2 and again in L3 as instructed; no Title 101 page was requested.",
       "terms_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
       "terms_checked": "2026-10-18",
-      "terms_summary": "Disclaimer and Terms of Use: \"No part of the information on this site may be reproduced for profit\" (continues: \"or sold for profit\").",
+      "terms_summary": "Disclaimer and Terms of Use: \"No part of the information on this site may be reproduced for profit or sold for profit.\" It also says the official version of the Pennsylvania Code is the printed edition published by Fry Communications. No clause grants automated access.",
       "robots_url": "https://www.pacodeandbulletin.gov/robots.txt",
-      "robots_checked": "2026-10-18",
-      "robots_result": "'User-agent: *' with 'Disallow: /' (after named groups for Googlebot and others): disallowed for the project User-Agent.",
-      "downloads": []
+      "robots_checked": "2026-10-18 (re-checked for L3 against the Title 101 paths)",
+      "robots_result": "Re-checked 2026-10-18 against the Title 101 paths: the last group is 'User-agent: *' / 'Disallow: /' (no Allow, no Crawl-delay), and the file also has 'User-agent: HeadlessChrome' / 'Disallow: /' and 'User-agent: ChatGPT-User' / 'Disallow: /Display/' (an AI agent browsing on a user's behalf is barred from the code pages). urllib.robotparser for the project User-Agent: /Display/pacode?file=/secure/pacode/data/101/101toc.html, /Display/pacode?file=/secure/pacode/data/101/chapter13/chap13toc.html and /secure/pacode/data/101/101toc.html are all disallowed.",
+      "downloads": [],
+      "robots_quote": "'User-agent: *' / 'Disallow: /'; 'User-agent: HeadlessChrome' / 'Disallow: /'; 'User-agent: ChatGPT-User' / 'Disallow: /Display/'"
     },
     {
       "id": "openstates_bulk",
       "publisher": "Open States (Plural Policy), open.pluralpolicy.com/data and data.openstates.org",
       "what": "Bulk bill and vote data per session (CSV, JSON) and a monthly PostgreSQL dump; considered only to locate bills and versions across jurisdictions (Paul, 2026-10-18)",
-      "hosts": ["open.pluralpolicy.com", "data.openstates.org"],
+      "hosts": [
+        "open.pluralpolicy.com",
+        "data.openstates.org"
+      ],
       "access": "not_used",
       "limited_reason": "Not used. Checked 2026-10-18: every per-session CSV and JSON archive link goes to an account login (/accounts/login/?next=/data/session-csv/), so the session files need an account. Only the monthly PostgreSQL dump downloads without one (about 10.8 GB, needs a PostgreSQL restore), and data.openstates.org answers robots.txt with HTTP 403, so its robots rules cannot be read. The data licence is a public-domain dedication (\"Unless otherwise noted data is provided under a public domain dedication\"), but the Terms of Service say the services are \"offered subject to your acceptance of the terms\" and do not address automated download. Account-gated files and unreadable robots rules fail the keyless, terms-clear test; the official legislature sites stay the only source.",
       "terms_url": "https://open.pluralpolicy.com/tos/",
@@ -47,6 +61,153 @@
       "robots_url": "https://open.pluralpolicy.com/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "open.pluralpolicy.com: '*' disallows /admin/, /api/v1/, /graphql, /get_district/ only (/data/ allowed); data.openstates.org/robots.txt: HTTP 403, rules unreadable.",
+      "downloads": []
+    },
+    {
+      "id": "wa_leg",
+      "publisher": "Washington State Legislature (leg.wa.gov; session laws on lawfilesext.leg.wa.gov)",
+      "what": "Session laws (enacted bill text as filed, PDF)",
+      "hosts": [
+        "lawfilesext.leg.wa.gov",
+        "leg.wa.gov"
+      ],
+      "access": "automated",
+      "terms_url": "https://leg.wa.gov/disclaimer/",
+      "terms_anchor": "Neither the State of Washington",
+      "terms_end": "An unhandled error",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": "50e7341b7313428a285f350cd3aa1a477fe4fce535551b7fb6b8296b41f09a12",
+      "terms_summary": "Disclaimer of accuracy only; the Statute Law Committee claims copyright in the RCW and WAC for anyone \"intending to obtain\" them \"for the purpose of selling\". Session laws (bill text) are used, not the codes; no clause restricts automated access.",
+      "robots_url": "https://lawfilesext.leg.wa.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "lawfilesext.leg.wa.gov and leg.wa.gov: HTTP 404 (no robots rules): allowed.",
+      "downloads": [
+        "session law PDFs"
+      ],
+      "masked_state_note": "Washington is a D-157 state for model outputs only; its law text is not a model output. Clauses carry no lever mapping until the rule is lifted.",
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "or_leg",
+      "publisher": "Oregon State Legislature (oregonlegislature.gov; OLIS)",
+      "what": "Enrolled bills (PDF) from OLIS",
+      "hosts": [
+        "olis.oregonlegislature.gov",
+        "www.oregonlegislature.gov"
+      ],
+      "access": "automated",
+      "terms_url": "https://www.oregonlegislature.gov/Pages/disclaimer.aspx",
+      "terms_anchor": "Website Disclaimers",
+      "terms_end": "Oregon State Legislature Building",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": "81c34ac2d67a284e0f7a3e7dc2646a7a0c7d5c6c8067a1cc47efe491bcf77cec",
+      "terms_summary": "Information \"made available as a public service\"; not an official record; no warranty. No clause restricts automated access or reuse.",
+      "robots_url": "https://olis.oregonlegislature.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "olis.oregonlegislature.gov: HTTP 404 (no rules); www.oregonlegislature.gov: one group for 'MS Search 6.0 Robot' only: allowed.",
+      "downloads": [
+        "enrolled bill PDFs"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "mt_leg",
+      "publisher": "Montana Legislature (Montana Code Annotated on mca.legmt.gov); terms on the state portal mt.gov",
+      "what": "Current MCA sections (HTML) with their history notes",
+      "hosts": [
+        "mca.legmt.gov",
+        "mt.gov"
+      ],
+      "access": "automated",
+      "terms_url": "https://mt.gov/discover/disclaimer",
+      "terms_anchor": "Disclaimer No endorsement",
+      "terms_end": "Web And W3C Standards",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": "96473f83ecce5dc3b2dcb162421867646f3e5bbb3e55e4c3644f226afa146fd4",
+      "terms_summary": "Disclaimer of endorsement and correctness (\"All critical information should be independently verified\"). No clause restricts automated access or reuse. Session-law chapter files on archive.legmt.gov were not found for 2023 (HTTP 404), so the codified sections are used.",
+      "robots_url": "https://mca.legmt.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "mca.legmt.gov: HTTP 404 (no rules): allowed.",
+      "downloads": [
+        "MCA section pages"
+      ],
+      "masked_state_note": "Montana is a D-157 state for model outputs only; its law text is not a model output. Clauses carry no lever mapping until the rule is lifted.",
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "me_leg",
+      "publisher": "Maine State Legislature (legislature.maine.gov)",
+      "what": "Chaptered laws (PDF)",
+      "hosts": [
+        "legislature.maine.gov"
+      ],
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": null,
+      "terms_summary": "No terms-of-use or disclaimer page is linked from legislature.maine.gov (home page links checked 2026-10-18). Chaptered laws are official legislative text, a public record; quoted with citation.",
+      "robots_url": "https://legislature.maine.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "'*' disallows bill search and default pages and /LawMakerWeb only; /legis/bills/getPDF.asp is allowed.",
+      "downloads": [
+        "chaptered law PDFs"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "nh_gc",
+      "publisher": "New Hampshire General Court (gc.nh.gov)",
+      "what": "Current RSA sections (HTML) with their source notes",
+      "hosts": [
+        "gc.nh.gov"
+      ],
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": null,
+      "terms_summary": "No terms-of-use page found on gc.nh.gov; the state privacy policy linked from it (www.nh.gov/policy) answers HTTP 403 to the project. Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://gc.nh.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "'*' group: Crawl-delay 11, no Disallow: allowed, one request per 11 s.",
+      "downloads": [
+        "RSA section pages"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "tx_tlo",
+      "publisher": "Texas Legislature Online (capitol.texas.gov) and Texas Constitution and Statutes (statutes.capitol.texas.gov)",
+      "what": "Enrolled bill text and codified statutes",
+      "hosts": [
+        "capitol.texas.gov",
+        "statutes.capitol.texas.gov"
+      ],
+      "access": "limited",
+      "limited_reason": "capitol.texas.gov's robots.txt disallows /TLODOCS/ (where bill texts are served, /tlodocs/ on a case-insensitive server) and /BillLookup/; statutes.capitol.texas.gov answers robots.txt with an HTML page, so its rules cannot be read. Texas enacted reforms are not acquired.",
+      "terms_url": "https://capitol.texas.gov/",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Not reviewed further: robots rules block or cannot be read.",
+      "robots_url": "https://capitol.texas.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "'*' Disallow /TLODOCS/, /BillLookup/ and others: disallowed for bill text.",
+      "downloads": []
+    },
+    {
+      "id": "ca_leginfo",
+      "publisher": "California Legislative Information (leginfo.legislature.ca.gov; bulk files on downloads.leginfo.legislature.ca.gov)",
+      "what": "Chaptered bills",
+      "hosts": [
+        "leginfo.legislature.ca.gov",
+        "downloads.leginfo.legislature.ca.gov"
+      ],
+      "access": "limited",
+      "limited_reason": "leginfo.legislature.ca.gov answers HTTP 403 to automated requests (robots.txt included), and the bulk host's certificate chain fails verification (self-signed certificate in chain); its session archives are whole-session database files. California enacted reforms are not acquired.",
+      "terms_url": "https://leginfo.legislature.ca.gov/",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Not readable: HTTP 403.",
+      "robots_url": "https://leginfo.legislature.ca.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "HTTP 403: unreadable.",
       "downloads": []
     }
   ]
