@@ -1,0 +1,812 @@
+{
+ "experiment": "E-100",
+ "before_commit": "fb33acb",
+ "after": "outputs/golden/fixtures",
+ "states": {
+  "run_33": {
+   "changed": 852,
+   "by_class": {
+    "adu_path": 819,
+    "bookkeeping": 33,
+    "other": 0
+   },
+   "changed_paths_by_group": {
+    "adu_types_variant.all_types_five_year_total.p10": 1,
+    "adu_types_variant.all_types_five_year_total.p50": 1,
+    "adu_types_variant.all_types_five_year_total.p90": 1,
+    "adu_types_variant.components.attached_addition.five_year_total": 2,
+    "adu_types_variant.components.garage_conversion.five_year_total": 3,
+    "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total": 2,
+    "adu_types_variant.other_types_five_year_total.p10": 1,
+    "adu_types_variant.other_types_five_year_total.p50": 1,
+    "adu_types_variant.other_types_five_year_total.p90": 1,
+    "long_range_context.counties[i].adu_benchmark.balance_2027_2031": 10,
+    "long_range_context.counties[i].adu_benchmark.balance_2027_2036": 21,
+    "long_range_context.counties[i].adu_benchmark.balance_2027_2040": 20,
+    "long_range_context.counties[i].release_speed.faster": 2,
+    "long_range_context.districts.lower[i].release_speed": 76,
+    "long_range_context.districts.lower[i].variants": 163,
+    "long_range_context.districts.upper[i].release_speed": 8,
+    "long_range_context.districts.upper[i].variants": 102,
+    "long_range_context.state.adu_benchmark.balance_2027_2031": 3,
+    "long_range_context.state.adu_benchmark.balance_2027_2036": 3,
+    "long_range_context.state.adu_benchmark.balance_2027_2040": 3,
+    "long_range_context.state.adu_benchmark.p_surplus_by_year": 1,
+    "reproduce.data_versions[i].fetched_at": 31,
+    "reproduce.model_code_sha256": 1,
+    "run_id": 1,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p10": 3,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p50": 4,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p90": 6,
+    "scenarios[adu_benchmark].current_law_alone_five_year.p10": 1,
+    "scenarios[adu_benchmark].current_law_alone_five_year.p50": 1,
+    "scenarios[adu_benchmark].current_law_alone_five_year.p90": 1,
+    "scenarios[adu_benchmark].decisive_assumption.assumption": 1,
+    "scenarios[adu_benchmark].decisive_assumption.evidence_cells_used[i]": 4,
+    "scenarios[adu_benchmark].decisive_assumption.five_year_total_p50_at.factor_0": 2,
+    "scenarios[adu_benchmark].decisive_assumption.five_year_total_p50_at.factor_1": 1,
+    "scenarios[adu_benchmark].decisive_assumption.pins_note": 1,
+    "scenarios[adu_benchmark].decisive_assumption.prior_geometric_centre": 1,
+    "scenarios[adu_benchmark].decisive_assumption.transfer_by_type.not urban": 5,
+    "scenarios[adu_benchmark].decisive_assumption.transfer_by_type.urban": 5,
+    "scenarios[adu_benchmark].decisive_assumption.why_decisive": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p10": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p50": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p90": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p10": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p50": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p90": 1,
+    "scenarios[adu_benchmark].notes[i]": 1,
+    "scenarios[adu_benchmark].side_by_side.all_adu_types_five_year_total.p10": 1,
+    "scenarios[adu_benchmark].side_by_side.all_adu_types_five_year_total.p50": 1,
+    "scenarios[adu_benchmark].side_by_side.all_adu_types_five_year_total.p90": 1,
+    "scenarios[adu_benchmark].side_by_side.detached_benchmark_five_year_total.p10": 1,
+    "scenarios[adu_benchmark].side_by_side.detached_benchmark_five_year_total.p50": 1,
+    "scenarios[adu_benchmark].side_by_side.detached_benchmark_five_year_total.p90": 1,
+    "sensitivity.scenarios.adu.tornado[adu_all_in_cost_per_sqft_ca]": 1,
+    "sensitivity.scenarios.adu.tornado[adu_construction_months]": 2,
+    "sensitivity.scenarios.adu.tornado[adu_detached_share_ca]": 2,
+    "sensitivity.scenarios.adu.tornado[adu_owner_rule_blocks_share]": 2,
+    "sensitivity.scenarios.adu.tornado[adu_ramp_years]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_rent_to_median_ratio]": 1,
+    "sensitivity.scenarios.adu.tornado[adu_substitution_share]": 2,
+    "sensitivity.scenarios.adu.tornado[adu_surface_parking_cost]": 2,
+    "sensitivity.scenarios.adu.tornado[adu_transfer_factor_outside_ca]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_types_share_attached]": 2,
+    "sensitivity.scenarios.adu.tornado[adu_types_share_interior]": 1,
+    "sensitivity.scenarios.adu.tornado[adu_uptake_home_value_elasticity]": 2,
+    "sensitivity.scenarios.adu.tornado[construction_rate_spread]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_cold_cz5_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_cold_cz6_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_cost_in_valuation_share]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_flood_a_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_flood_new_building_share]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_flood_v_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_seismic_d_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_seismic_e_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_snow_heavy_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_snow_moderate_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_wildfire_high_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_wildfire_moderate_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[ins_adu_incremental_share]": 2,
+    "sensitivity.scenarios.adu.tornado[ins_flood_adu_incremental_share]": 2,
+    "sensitivity.scenarios.adu.tornado[ins_per_unit_1unit]": 1,
+    "sensitivity.scenarios.adu.tornado[ins_premium_growth_since_2022]": 2,
+    "sensitivity.scenarios.adu.tornado[nh_adu_owner_occupancy_share]": 2,
+    "sensitivity.scenarios.adu.tornado[nh_adu_parking_required_share]": 3,
+    "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 2,
+    "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
+    "sensitivity.scenarios.adu.tornado[yield_dispersion]": 1,
+    "sensitivity.scenarios.adu.variance": 277
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.data_versions[0].fetched_at",
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[10].fetched_at",
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[11].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[12].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[13].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[14].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[15].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[16].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[17].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[18].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[19].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[1].fetched_at",
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[20].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[21].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[22].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[23].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[24].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[25].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[26].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[27].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 26,
+     "after": 30
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 49,
+     "after": 52
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 103,
+     "after": 96
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 3,
+     "after": 4
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 6,
+     "after": 7
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 7,
+     "after": 8
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 14,
+     "after": 15
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 31,
+     "after": 28
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 5,
+     "after": 6
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 12,
+     "after": 11
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 14,
+     "after": 15
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 26,
+     "after": 27
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 54,
+     "after": 51
+    },
+    {
+     "path": "long_range_context.counties[0].adu_benchmark.balance_2027_2031.p50",
+     "before": 1071,
+     "after": 1072
+    },
+    {
+     "path": "long_range_context.counties[0].adu_benchmark.balance_2027_2036.p10",
+     "before": 579,
+     "after": 580
+    }
+   ]
+  },
+  "run_42": {
+   "changed": 3448,
+   "by_class": {
+    "adu_path": 3415,
+    "bookkeeping": 33,
+    "other": 0
+   },
+   "changed_paths_by_group": {
+    "adu_types_variant.all_types_five_year_total.p10": 1,
+    "adu_types_variant.all_types_five_year_total.p50": 1,
+    "adu_types_variant.all_types_five_year_total.p90": 1,
+    "adu_types_variant.components.attached_addition.five_year_total": 3,
+    "adu_types_variant.components.garage_conversion.five_year_total": 3,
+    "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total": 3,
+    "adu_types_variant.other_types_five_year_total.p10": 1,
+    "adu_types_variant.other_types_five_year_total.p50": 1,
+    "adu_types_variant.other_types_five_year_total.p90": 1,
+    "long_range_context.counties[i].adu_benchmark.balance_2027_2031": 180,
+    "long_range_context.counties[i].adu_benchmark.balance_2027_2036": 196,
+    "long_range_context.counties[i].adu_benchmark.balance_2027_2040": 195,
+    "long_range_context.counties[i].release_speed.faster": 1,
+    "long_range_context.counts.adu_benchmark.central": 2,
+    "long_range_context.counts.adu_benchmark.faster": 1,
+    "long_range_context.districts.lower[i].release_speed": 4,
+    "long_range_context.districts.lower[i].variants": 1757,
+    "long_range_context.districts.upper[i].variants": 452,
+    "long_range_context.state.adu_benchmark.balance_2027_2031": 3,
+    "long_range_context.state.adu_benchmark.balance_2027_2036": 3,
+    "long_range_context.state.adu_benchmark.balance_2027_2040": 3,
+    "reproduce.data_versions[i].fetched_at": 31,
+    "reproduce.model_code_sha256": 1,
+    "run_id": 1,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p10": 46,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p50": 63,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p90": 66,
+    "scenarios[adu_benchmark].current_law_alone_five_year.p10": 1,
+    "scenarios[adu_benchmark].current_law_alone_five_year.p50": 1,
+    "scenarios[adu_benchmark].current_law_alone_five_year.p90": 1,
+    "scenarios[adu_benchmark].decisive_assumption.assumption": 1,
+    "scenarios[adu_benchmark].decisive_assumption.evidence_cells_used[i]": 4,
+    "scenarios[adu_benchmark].decisive_assumption.five_year_total_p50_at.factor_0": 2,
+    "scenarios[adu_benchmark].decisive_assumption.five_year_total_p50_at.factor_1": 1,
+    "scenarios[adu_benchmark].decisive_assumption.pins_note": 1,
+    "scenarios[adu_benchmark].decisive_assumption.prior_geometric_centre": 1,
+    "scenarios[adu_benchmark].decisive_assumption.transfer_by_type.not urban": 5,
+    "scenarios[adu_benchmark].decisive_assumption.transfer_by_type.urban": 5,
+    "scenarios[adu_benchmark].decisive_assumption.why_decisive": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p10": 5,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p50": 5,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p90": 5,
+    "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p10": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p50": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p90": 1,
+    "scenarios[adu_benchmark].notes[i]": 1,
+    "scenarios[adu_benchmark].side_by_side.all_adu_types_five_year_total.p10": 1,
+    "scenarios[adu_benchmark].side_by_side.all_adu_types_five_year_total.p50": 1,
+    "scenarios[adu_benchmark].side_by_side.all_adu_types_five_year_total.p90": 1,
+    "scenarios[adu_benchmark].side_by_side.detached_benchmark_five_year_total.p10": 1,
+    "scenarios[adu_benchmark].side_by_side.detached_benchmark_five_year_total.p50": 1,
+    "scenarios[adu_benchmark].side_by_side.detached_benchmark_five_year_total.p90": 1,
+    "sensitivity.scenarios.adu.tornado[adu_all_in_cost_per_sqft_ca]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_construction_months]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_detached_share_ca]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_owner_rule_blocks_share]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_ramp_years]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_rent_to_median_ratio]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_substitution_share]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_surface_parking_cost]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_transfer_factor_outside_ca]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_types_share_attached]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_types_share_garage]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_types_share_interior]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_uptake_home_value_elasticity]": 3,
+    "sensitivity.scenarios.adu.tornado[construction_rate_spread]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_cold_cz5_adu]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_cold_cz6_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_cost_in_valuation_share]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_flood_a_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_flood_new_building_share]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_flood_v_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_seismic_d_adu]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_seismic_e_adu]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_snow_moderate_adu]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_wildfire_high_adu]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_wildfire_moderate_adu]": 3,
+    "sensitivity.scenarios.adu.tornado[ins_adu_incremental_share]": 3,
+    "sensitivity.scenarios.adu.tornado[ins_flood_adu_incremental_share]": 3,
+    "sensitivity.scenarios.adu.tornado[ins_per_unit_1unit]": 3,
+    "sensitivity.scenarios.adu.tornado[ins_premium_growth_since_2022]": 3,
+    "sensitivity.scenarios.adu.tornado[local_adu_partial_credit]": 3,
+    "sensitivity.scenarios.adu.tornado[local_adu_unknown_in_force]": 3,
+    "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
+    "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
+    "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
+    "sensitivity.scenarios.adu.variance": 280
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.data_versions[0].fetched_at",
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[10].fetched_at",
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[11].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[12].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[13].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[14].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[15].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[16].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[17].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[18].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[19].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[1].fetched_at",
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[20].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[21].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[22].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[23].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[24].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[25].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[26].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[27].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 5419,
+     "after": 4846
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 8930,
+     "after": 7700
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 15619,
+     "after": 12804
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 592,
+     "after": 545
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 1130,
+     "after": 964
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 2020,
+     "after": 1707
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 1479,
+     "after": 1305
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 2499,
+     "after": 2131
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 4357,
+     "after": 3505
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 551,
+     "after": 484
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 1038,
+     "after": 883
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 1898,
+     "after": 1528
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 2915,
+     "after": 2510
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 4673,
+     "after": 4017
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 8020,
+     "after": 6574
+    }
+   ]
+  },
+  "run_44": {
+   "changed": 445,
+   "by_class": {
+    "adu_path": 412,
+    "bookkeeping": 33,
+    "other": 0
+   },
+   "changed_paths_by_group": {
+    "adu_types_variant.all_types_five_year_total.p10": 1,
+    "adu_types_variant.all_types_five_year_total.p50": 1,
+    "adu_types_variant.all_types_five_year_total.p90": 1,
+    "adu_types_variant.components.attached_addition.five_year_total": 3,
+    "adu_types_variant.components.garage_conversion.five_year_total": 3,
+    "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total": 3,
+    "adu_types_variant.other_types_five_year_total.p10": 1,
+    "adu_types_variant.other_types_five_year_total.p50": 1,
+    "adu_types_variant.other_types_five_year_total.p90": 1,
+    "reproduce.data_versions[i].fetched_at": 31,
+    "reproduce.model_code_sha256": 1,
+    "run_id": 1,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p10": 5,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p50": 5,
+    "scenarios[adu_benchmark].counties[i].five_year_total.p90": 5,
+    "scenarios[adu_benchmark].decisive_assumption.assumption": 1,
+    "scenarios[adu_benchmark].decisive_assumption.evidence_cells_used[i]": 4,
+    "scenarios[adu_benchmark].decisive_assumption.five_year_total_p50_at.factor_0": 2,
+    "scenarios[adu_benchmark].decisive_assumption.five_year_total_p50_at.factor_1": 1,
+    "scenarios[adu_benchmark].decisive_assumption.pins_note": 1,
+    "scenarios[adu_benchmark].decisive_assumption.prior_geometric_centre": 1,
+    "scenarios[adu_benchmark].decisive_assumption.transfer_by_type.not urban": 5,
+    "scenarios[adu_benchmark].decisive_assumption.transfer_by_type.urban": 5,
+    "scenarios[adu_benchmark].decisive_assumption.why_decisive": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p10": 5,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p50": 5,
+    "scenarios[adu_benchmark].increment_vs_baseline.by_year[i].p90": 5,
+    "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p10": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p50": 1,
+    "scenarios[adu_benchmark].increment_vs_baseline.five_year_total.p90": 1,
+    "scenarios[adu_benchmark].side_by_side.all_adu_types_five_year_total.p10": 1,
+    "scenarios[adu_benchmark].side_by_side.all_adu_types_five_year_total.p50": 1,
+    "scenarios[adu_benchmark].side_by_side.all_adu_types_five_year_total.p90": 1,
+    "scenarios[adu_benchmark].side_by_side.detached_benchmark_five_year_total.p10": 1,
+    "scenarios[adu_benchmark].side_by_side.detached_benchmark_five_year_total.p50": 1,
+    "scenarios[adu_benchmark].side_by_side.detached_benchmark_five_year_total.p90": 1,
+    "sensitivity.scenarios.adu.tornado[adu_all_in_cost_per_sqft_ca]": 2,
+    "sensitivity.scenarios.adu.tornado[adu_construction_months]": 2,
+    "sensitivity.scenarios.adu.tornado[adu_detached_share_ca]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_ramp_years]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_rent_to_median_ratio]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_substitution_share]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_transfer_factor_outside_ca]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_types_share_attached]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_types_share_garage]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_types_share_interior]": 3,
+    "sensitivity.scenarios.adu.tornado[adu_uptake_home_value_elasticity]": 3,
+    "sensitivity.scenarios.adu.tornado[construction_rate_spread]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_cold_cz5_adu]": 3,
+    "sensitivity.scenarios.adu.tornado[hz_cold_cz6_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_cost_in_valuation_share]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_seismic_d_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_seismic_e_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_snow_moderate_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_wildfire_high_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[hz_wildfire_moderate_adu]": 2,
+    "sensitivity.scenarios.adu.tornado[opex_vacancy_share]": 3,
+    "sensitivity.scenarios.adu.tornado[risk_premium_small_builder]": 3,
+    "sensitivity.scenarios.adu.tornado[yield_dispersion]": 3,
+    "sensitivity.scenarios.adu.variance": 277
+   },
+   "other": [],
+   "bookkeeping": [
+    {
+     "path": "reproduce.data_versions[0].fetched_at",
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[10].fetched_at",
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[11].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[12].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[13].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[14].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:26+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[15].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[16].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[17].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[18].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[19].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[1].fetched_at",
+     "before": "2026-10-17T23:43:12+00:00",
+     "after": "2026-10-17T23:52:25+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[20].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[21].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[22].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[23].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[24].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[25].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[26].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    },
+    {
+     "path": "reproduce.data_versions[27].fetched_at",
+     "before": "2026-10-17T23:43:13+00:00",
+     "after": "2026-10-17T23:52:27+00:00"
+    }
+   ],
+   "adu_path_examples": [
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p10",
+     "before": 553,
+     "after": 420
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p50",
+     "before": 1092,
+     "after": 785
+    },
+    {
+     "path": "adu_types_variant.all_types_five_year_total.p90",
+     "before": 2031,
+     "after": 1425
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p10",
+     "before": 55,
+     "after": 44
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p50",
+     "before": 128,
+     "after": 94
+    },
+    {
+     "path": "adu_types_variant.components.attached_addition.five_year_total.p90",
+     "before": 266,
+     "after": 186
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p10",
+     "before": 148,
+     "after": 113
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p50",
+     "before": 312,
+     "after": 228
+    },
+    {
+     "path": "adu_types_variant.components.garage_conversion.five_year_total.p90",
+     "before": 619,
+     "after": 425
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": 57,
+     "after": 44
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": 127,
+     "after": 92
+    },
+    {
+     "path": "adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": 260,
+     "after": 183
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p10",
+     "before": 283,
+     "after": 215
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p50",
+     "before": 579,
+     "after": 425
+    },
+    {
+     "path": "adu_types_variant.other_types_five_year_total.p90",
+     "before": 1118,
+     "after": 767
+    }
+   ]
+  }
+ },
+ "other_total": 0
+}

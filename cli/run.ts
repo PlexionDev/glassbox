@@ -116,6 +116,11 @@ import {
   type HazardProfile,
   type HazardPrototype,
   type AduCalibration,
+  type AduTransferCell,
+  admissibleCells,
+  logMoments,
+  pooledAduTransfer,
+  transferDraws,
   densityClass,
   aduSharesApply,
   normalizedAduShares,
@@ -260,6 +265,7 @@ const { values } = parseArgs({ options: {
 } });
 const stateFips = values.state!.padStart(2, "0");
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
+const ADU_TRANSFER_CELLS = "validation/adu_transfer.json"; // E-100: out-of-state ADU evidence cells (aggregates)
 const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
 const CBR_PARAMS = "assumptions/levers/commercial_by_right.yaml"; // P1 lever 1 (E-078): read only with --commercial-by-right
 const FLORIDA_FIPS = "12"; // Live Local: the commercial-land lever's anchor (E-078)
@@ -875,7 +881,7 @@ async function main(): Promise<void> {
     if (!k || !a?.units_1_detached || !a.median_gross_rent_usd) return [];
     const pr = profile(k.geoid, land.get(k.geoid) ?? 0);
     const dc = densityClass(pr.density, eligSettings);
-    return [{ densityClass: dc, uptakeType: uptakeClassOf(k.geoid, dc), permits, sfDetached: a.units_1_detached, medianGrossRent: a.median_gross_rent_usd, medianValue: a.median_value_usd ?? 0, costScaler: k.scaler, treasury10y: rateFor(year) }];
+    return [{ densityClass: dc, uptakeType: uptakeClassOf(k.geoid, dc), permits, sfDetached: a.units_1_detached, medianGrossRent: a.median_gross_rent_usd, medianValue: a.median_value_usd ?? 0, costScaler: k.scaler, treasury10y: rateFor(year), geoid: k.geoid }];
   }
   // Retrocast refit before any post-reform permits (D-072): prior mature rates per uptake type from the overlay
   // (adu_prior_mature_rate_urban / _not_urban); the reference counties then supply stock, rents, values and costs only.
@@ -912,6 +918,25 @@ async function main(): Promise<void> {
   const aduLaw = (p: Draws): AduCurrentLaw | undefined => {
     const law = aduLawInForce(stateFips) ? ADU_CURRENT_LAW[stateFips] : undefined;
     return law && { label: law.label, ownerOccupancyShare: get(p, law.ownerOccupancyShare), ownerRuleBlocks: get(p, "adu_owner_rule_blocks_share"), parkingShare: get(p, law.parkingShare), parkingSpaceCost: get(p, "adu_surface_parking_cost") };
+  };
+  // E-100 (D-137): the ADU transfer factor per uptake type by partial pooling (model/src/aduPool.ts), replacing one flat
+  // factor for every non-California state. Evidence cells: validation/adu_transfer.json `cells` (Oregon and New Hampshire
+  // aggregates; cli/adu-transfer.ts). As of a past date no cell is used (aduPool.ts admissibleCells: the cells' estimates
+  // rest on today's calibration and ACS), so retrocasts keep their overlay's flat factor exactly. California is the
+  // reference (factor 1); its tuning counties shrink toward their own rows instead (benchmarks.ts).
+  const transferEntry = files.flatMap((f) => f.parameters).find((q) => q.id === "adu_transfer_factor_outside_ca");
+  if (!transferEntry) throw new Error("assumption adu_transfer_factor_outside_ca not found");
+  const transferPrior = logMoments(transferEntry.distribution, transferEntry.value);
+  const transferCells: AduTransferCell[] = admissibleCells(((JSON.parse(readFileSync(ADU_TRANSFER_CELLS, "utf8")) as { cells?: { state_fips: string; type: string; places: number; observed: number; estimated: number; last_year: number; used: boolean }[] }).cells ?? [])
+    .filter((c) => c.used), !!asOf)
+    .map((c) => ({ state: c.state_fips, type: c.type, places: c.places, observed: c.observed, estimated: c.estimated, lastYear: c.last_year }));
+  // The pooling settings are fixed values; a drawn one would make the posterior depend on an arbitrary draw.
+  const fixedSetting = (p: Draws, id: string) => { const a = get(p, id); if (a.some((x) => x !== a[0])) throw new Error(`${id}: E-100 pooling needs a fixed value`); return a[0]!; };
+  const transferPosterior = (p: Draws) => stateFips === REFERENCE_FIPS ? undefined
+    : Object.fromEntries(["not urban", "urban"].map((t) => [t, pooledAduTransfer(stateFips, t, transferCells, transferPrior, fixedSetting(p, "adu_transfer_type_share"), fixedSetting(p, "adu_place_noise_sd"))]));
+  const transferByTypeFor = (p: Draws) => {
+    const post = transferPosterior(p);
+    return post && Object.fromEntries(Object.entries(post).map(([t, q]) => [t, transferDraws(q, get(p, "adu_transfer_factor_outside_ca"), transferPrior)]));
   };
   // Local ADU rules town by town (W4, D-109): each tracked town's share of its county's single-family detached homes
   // (ACS B25024_002), status and modifiers; towns a run excludes (--exclude-places) leave the county's mix, and the
@@ -1004,7 +1029,7 @@ async function main(): Promise<void> {
   const countyFees = (p: Draws): Float64Array[] => contexts.map((c) => countyFeeDraws(feePool, c.geoid, stateFips, feeClassOf(c), get(p, `fees_pool_z_${feeClassOf(c)}`)));
   const documentedFees = hasDocumentedFees(feePool, stateFips);
   const scenarios = (p: Draws, D: number, baseCY: Float64Array[][]) => ({
-    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })),
+    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => (ensureHazards(p, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(p), localLaw: localAduLaw(p), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(p), calibrationCredit: calibrationCreditFor(D), priorRate: usePrior ? { urban: get(p, priorIds.urban), "not urban": get(p, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(p), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })),
     middle: () => (ensureHazards(p, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: treasuryForProjects, years, draws: D, params: p, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(p), rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feesPerHome: countyFees(p) })),
     tod: (homes = todHomes, market = true) => (ensureHazards(p, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: p, anchor: market ? todAnchor : undefined, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift })),
@@ -1374,7 +1399,7 @@ async function main(): Promise<void> {
   const TYPE_NAMES = { garage: "garage_conversion", interior: "interior_conversion_or_junior_adu", attached: "attached_addition" } as const;
   const aduTypes = !typesAllowed ? [] : timed("adu other types", () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
     counties: contexts, reference: aduRef, treasury10y: treasuryForProjects, years, draws, params, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(params), localLaw: localAduLaw(params),
-    calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, calibrationCredit: calibrationCreditFor(draws), seed,
+    calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(params), calibrationCredit: calibrationCreditFor(draws), seed,
     priorRate: usePrior ? { urban: get(params, priorIds.urban), "not urban": get(params, priorIds["not urban"]) } : undefined,
     variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
       lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: normalizedAduShares(params)[`adu_types_share_${k}`], needsYardRoom: k === "attached" },
@@ -1620,9 +1645,18 @@ async function main(): Promise<void> {
   const feeSigma = sigmaSensitivity("fees");
   // Outside California the ADU result hinges on the transfer factor (D-051): rerun with it pinned.
   const transferPins = [0.3, 0.65, 1.0];
+  // E-100: pinning the flat factor (the pooled prior) at v sets each type's factor to exp(mean + (sd ÷ σ0)(ln v − μ0)).
+  const transferPost = transferPosterior(params);
   const aduTransfer = stateFips === REFERENCE_FIPS ? undefined : {
-    assumption: "adu_transfer_factor_outside_ca: ADU uptake here relative to California's per-type levels",
-    why_decisive: "California's uptake reflects its strong ADU laws and market; tested elsewhere it ran 0.26–0.81 of California's (Oregon, New Hampshire)",
+    assumption: "adu_transfer_factor_outside_ca: the prior of ADU uptake here relative to California's per-type levels; since E-100 each state's factor by county type is partially pooled from it and the out-of-state evidence",
+    why_decisive: "California's uptake reflects its strong ADU laws and market; tested elsewhere it ran 0.28–1.14 of California's by county type (Oregon, New Hampshire)",
+    pins_note: "factor_v pins the prior's draw at v; each type's pooled factor then moves by (its sd ÷ the prior's sd) on the log scale (E-100)",
+    transfer_by_type: Object.fromEntries(Object.entries(transferPost ?? {}).map(([t, q]) => [t, {
+      factor_geometric_centre: Number(Math.exp(q.mean).toFixed(3)),
+      factor_80pct_normal_approx: [Number(Math.exp(q.mean - 1.2816 * q.sd).toFixed(3)), Number(Math.exp(q.mean + 1.2816 * q.sd).toFixed(3))],
+      weight_on_own_evidence: Number(q.weight.toFixed(3)), source: q.source }])),
+    prior_geometric_centre: Number(Math.exp(transferPrior.mean).toFixed(3)),
+    evidence_cells_used: transferCells.map((c) => `${c.state} ${c.type}: ${c.places} places, ${c.observed} observed / ${c.estimated} estimated`),
     five_year_total_p50_at: Object.fromEntries(transferPins.map((v) => [`factor_${v}`, Math.round(scenarios(pinned("adu_transfer_factor_outside_ca", v), draws, baseline.countyYearDraws!).adu().state.total.p50)])),
   };
   const parkingSigma = sigmaSensitivity("parking");

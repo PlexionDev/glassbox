@@ -43,9 +43,28 @@ parameters:
       lower — the factor reflects both market differences and how strong each state's law is. Centered at
       0.65 between Oregon's suburban/urban result (~0.3) and full transfer (1.0); the decisive assumption for
       ADU results outside California. To revisit with Washington and Montana data.
+      E-100 (D-137): this distribution is now the PRIOR of a partially pooled factor by state and county type
+      (model/src/aduPool.ts): states with evidence (Oregon, New Hampshire) shift toward their own cells by a
+      documented weight, and states without evidence borrow their county type's pooled factor. Its draw still
+      carries the shared uncertainty, scaled to each state and type.
     evidence: derived
     evidence_table: validation/evidence/k04_adu_transfer.json
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-17
+
+  - id: adu_transfer_type_share
+    label: Share of the transfer factor's prior spread that a county type shares across states (partial pooling, E-100)
+    value: 0.5
+    distribution: { type: fixed }
+    units: share of the prior variance of ln(transfer factor)
+    source: Glassbox setting, fixed in the E-100 pre-registration (D-137) before any result
+    citation: —
+    rationale: >-
+      E-100 pools the transfer factor by state and county type (model/src/aduPool.ts). The flat factor's spread on the
+      log scale is split into a part every state of one county type shares (this share) and a part each state has on
+      its own (the rest), so a state with no evidence keeps exactly today's spread. With two evidence states the split
+      cannot be estimated; an even split is the neutral choice, and the pre-registration reports 0.25 and 0.75.
+    evidence: setting
+    last_reviewed: 2026-10-17
 
   - id: adu_place_noise_sd
     label: County-to-county variation in ADU uptake beyond the model's inputs (log scale, standard deviation)

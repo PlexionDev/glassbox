@@ -1,6 +1,6 @@
 # Model scorecard
 
-Generated 2026-10-17T19:30:09 by `make scorecard`. State runs: 42 8b3293353bb1, 33 50f5310d0c89. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-17T19:57:49 by `make scorecard`. State runs: 42 0570b9131cf9, 33 8697191fe2af. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -22,14 +22,14 @@ Generated 2026-10-17T19:30:09 by `make scorecard`. State runs: 42 8b3293353bb1, 
 | ADU uptake | Typical miss factor, hide-one-county (California tuning counties) | ≤ 1.8× (from ~2.4×) | 1.67 | meets | validation/sigma_calibration.json |
 | Retrocasts | Actual inside the 80% range (cases) | most cases; direction right in all | 5/6 | reported | validation/calibration_card.json |
 | Placebos | Effect at fake dates / untreated places | near zero, inside noise | — | not yet measured | Stage C |
-| Transfer | ADU out-of-state ratio (observed ÷ modeled, with the 0.65 transfer factor) within 0.5–2.0 | most cases, exceptions stated | 3/4 | meets | validation/adu_transfer.json |
+| Transfer | ADU out-of-state ratio (observed ÷ modeled, with each state's leave-one-state-out pooled factor (E-100)) within 0.5–2.0 | most cases, exceptions stated | 3/4 | meets | validation/adu_transfer.json; validation/experiments/e100/cv.json |
 | Napkin checks | Headlines within arithmetic bounds and past reform ranges | 100% pass | 2/2 states | meets | outputs/run_<fips>.json |
 | Internal consistency | Golden runs reproduce exactly (same seed = same result) | 100% pass | 10/10 | meets | validation/golden/status_<mode>.json |
 | Internal consistency | Invariants and Σ counties = state (draw level) | 100% pass | see `make test` | reported | tests/model (economic invariants, aggregation tests) |
 | Internal consistency | Σ districts = state | 100% pass | — | not yet measured | Phase 4 (district crosswalks) |
-| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 25.1 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
-| Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 7.8 | misses | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
-| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 70 | meets | outputs/live/profile_<fips>.json |
+| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 26.1 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
+| Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 9.3 | misses | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
+| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 74 | meets | outputs/live/profile_<fips>.json |
 | Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 

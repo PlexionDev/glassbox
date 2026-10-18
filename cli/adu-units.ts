@@ -63,6 +63,8 @@ export async function loadAduUnits(D: number, where: string): Promise<{ units: U
   // minimum moves every quantile of the triangular distribution down, most in the lower tail).
   const transferFor = (min: number): Float64Array => {
     const f = structuredClone(scen);
+    // Still the FLAT factor (E-100 note): this check describes the pre-E-100 transfer; the production run now pools it by
+    // state and county type (model/src/aduPool.ts), so coverage figures from here are for the flat form.
     const p = f.parameters.find((x) => x.id === "adu_transfer_factor_outside_ca")!;
     (p.distribution as { min: number }).min = min;
     return drawParameters([f], ["adu_transfer_factor_outside_ca"], D, seed).get("adu_transfer_factor_outside_ca")!;
