@@ -7,6 +7,8 @@ What:   Measure. For state s and year y, lock-in L_s(y) = share of outstanding f
                    (contract rate on new purchase loans; federal, same database);
           share    L = sum of buckets wholly below m + the bucket containing m times (m - lower edge) / width (rates
                    spread evenly inside a bucket; the < 3% bucket spans 2-3%, the >= 6% bucket 6-8%: judgment, fixed).
+                   L is sensitive to these two spans exactly when m falls inside them (2020-2021 below 3%, 2022-2025
+                   at or above 6%); none of the 2013-2019 years the feasibility step looks at is affected.
         National L(y) uses the national outstanding file the same way (cross-check).
 Vintages: NMDB outstanding statistics begin 2013Q1 (national and state; checked in the files) and the latest two
         quarters are preliminary. Only the current file is published (no archived vintage), so the measure for a
@@ -58,7 +60,7 @@ MIN_BUST_ORIGINS = 1        # (a) the gate scores the bust (2005-2009) separatel
 MIN_STATE_WINDOWS = 10      # (b) validation state-windows with the window fully covered
 BUCKETS = [("PCT_INTRATE_LT_3", 2.0, 3.0), ("PCT_INTRATE_3_4", 3.0, 4.0), ("PCT_INTRATE_4_5", 4.0, 5.0),
            ("PCT_INTRATE_5_6", 5.0, 6.0), ("PCT_INTRATE_GE_6", 6.0, 8.0)]
-FHFA_TERMS = ("No dataset-specific terms on the NMDB page; FHFA is a federal agency and its files are U.S. Government "
+FHFA_TERMS = ("Checked 2026-10-17. No dataset-specific terms on the NMDB page; FHFA is a federal agency and its files are U.S. Government "
               "works (17 U.S.C. 105), public domain, as for FHFA HPI already in data/processed/provenance.json")
 NMDB_PAGE = "https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics"
 SOURCES = [
@@ -147,19 +149,22 @@ def market_rate(rows: list[dict]) -> dict[int, float]:
     return m
 
 
-def bucket_table(rows: list[dict], level: str) -> dict[tuple[str, int], dict[str, float]]:
+def bucket_table(rows: list[dict], level: str, dropped: list | None = None) -> dict[tuple[str, int], dict[str, float]]:
     ids = {b for b, _, _ in BUCKETS}
     t: dict[tuple[str, int], dict[str, float]] = defaultdict(dict)
     for r in rows:
         if r["GEOLEVEL"] == level and r["MARKET"] == "All Mortgages" and r["SERIESID"] in ids and r["QUARTER"] == "4" and r["SUPPRESSED"] == "0" and r["VALUE1"]:
             t[(r["GEOID"], int(r["YEAR"]))][r["SERIESID"]] = float(r["VALUE1"])
+    if dropped is not None:
+        dropped.extend(sorted(k for k, v in t.items() if len(v) != len(ids)))
     return {k: v for k, v in t.items() if len(v) == len(ids)}
 
 
 def cmd_signal() -> None:
     check_raw()
     m = market_rate(read_zip_csv(RAW / "nmdb_new_national_q.zip", lambda r: r["GEOLEVEL"] == "National" and r["SERIESID"] == "AVE_INTRATE"))
-    sb = bucket_table(read_zip_csv(RAW / "nmdb_outstanding_states_q.zip", lambda r: r["SERIESID"].startswith("PCT_INTRATE") and r["MARKET"] == "All Mortgages"), "State")
+    dropped: list = []
+    sb = bucket_table(read_zip_csv(RAW / "nmdb_outstanding_states_q.zip", lambda r: r["SERIESID"].startswith("PCT_INTRATE") and r["MARKET"] == "All Mortgages"), "State", dropped)
     nb = bucket_table(read_zip_csv(RAW / "nmdb_outstanding_national_q.zip", lambda r: r["SERIESID"].startswith("PCT_INTRATE") and r["GEOLEVEL"] == "National"), "National")
     years = sorted({y for _, y in sb} & set(m))
     states = sorted({s for s, _ in sb})
@@ -168,6 +173,8 @@ def cmd_signal() -> None:
     doc = {"description": "E-129 lock-in L_s(y): share of outstanding mortgages (NMDB, end of Q4) with contract rate below the national "
                           "new purchase-loan contract rate (NMDB AVE_INTRATE, Q4). Inputs only (no outcome); method in pipeline/e129_lockin.py.",
            "first_year_outstanding": min(y for _, y in sb), "last_year_outstanding": max(y for _, y in sb),
+           "first_year_by_state": {s: min(int(y) for y in by_state[s]) for s in states},
+           "state_years_dropped_incomplete_buckets": [list(k) for k in dropped],
            "market_rate_years": [min(m), max(m)], "market_rate_q4": {str(y): m[y] for y in sorted(m)},
            "national": national, "by_state": by_state,
            "state_median_by_year": {str(y): round(st.median(by_state[s][str(y)] for s in states if str(y) in by_state[s]), 4) for y in years},
@@ -217,8 +224,14 @@ def channel_b(first_year: int) -> dict:
 
 
 def cmd_feasibility() -> None:
+    check_raw()
     sig = json.loads((VAL / "signal.json").read_text())
-    first = int(sig["first_year_outstanding"])
+    first = max(int(sig["first_year_outstanding"]), *sig["first_year_by_state"].values())  # latest state start (all 2013 today)
+    fips = {"04": "AZ", "12": "FL", "27": "MN", "39": "OH"}
+    rv = json.loads((ROOT / "validation/release_validation_states.json").read_text())
+    states = sorted({fips.get(st_, st_) for c in rv["cohorts"].values() for st_ in c["by_state"]})
+    if states != RELEASE_STATES["validation"]:
+        raise SystemExit(f"release validation states {states} differ from RELEASE_STATES {RELEASE_STATES['validation']}")
     doc = {"description": "E-129 registered feasibility step: data coverage only; no fit, back-test or outcome was run or read.",
            "first_year_outstanding": first, "lag_years": LAG,
            "channel_a_new_construction": channel_a(first), "channel_b_releases": channel_b(first)}

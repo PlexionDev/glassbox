@@ -4149,7 +4149,24 @@
    "disclosures": "Not blind: the NMDB files' coverage (2013Q1-2026Q2 outstanding; new mortgages 1998Q1-2025Q4) and the national Q4 contract rates were seen while checking the source; the committed production release validation summary (validation/release_validation_states.json, FL/OH/MN/AZ, unchanged since D-062) was read during the coverage check; no lock-in value had been computed and no back-test or fit run. Freddie Mac PMMS not used: Freddie Mac is a GSE and its terms (updated 2026-09-11) bar automated access and redistribution or commercial use of its Data without a written license; its page, terms and weekly workbook were fetched once by pipeline.http while checking those terms (workbook deleted unopened). No ICE/Black Knight or CoreLogic data. Constructing earlier years from national origination rates and survival assumptions would be modelled data, not a published measure, so it is not done here (Paul's instruction: no invented earlier data). No-inspection rule: no WA, NC, MI or MT production output is read; the lock-in input table covers all states (inputs, not outputs). Parallel: E-128 (release ranges) runs on another branch; its files are not touched.",
    "registered": "2026-10-17",
    "decisions": "D-162",
-   "decision": "pending"
+   "decision": "reject",
+   "closed": "2026-10-17",
+   "amendments": "2026-10-17, after the feasibility run, from the independent review; no threshold, lag or verdict changed: F-b2 cannot be met with the single D-062 release window (four validation states give at most 4 state-windows against the registered 10), so channel (b) was infeasible by construction whatever the data; channel (a)'s centring (minus the state's mean over informed start years) would have looked ahead and must be a trailing mean in any future registration; the PMMS pages were fetched by an automated client while their terms (which bar automated access) were being checked, disclosed above; FHFA terms-checked date added to provenance; dropped state-years recorded (0).",
+   "before": {
+    "production": "b0c4854, unchanged",
+    "humming": "2 met (3 skill, 8 levers), 4 not met (1, 2, 4, 7), 2 not yet measurable",
+    "goldens": "both modes match"
+   },
+   "after": {
+    "feasibility": "validation/experiments/e129/feasibility.json",
+    "data": "NMDB outstanding by state 2013Q1-2026Q2, all 51, 0 state-years suppressed or incomplete; market rate NMDB national new purchase loans 1998Q1-2025Q4",
+    "lock_in_state_median_q4": "2013 0.39, 2014 0.33, 2015 0.34, 2016 0.34, 2017 0.45, 2018 0.74, 2019 0.38, 2020 0.13, 2021 0.31, 2022 0.92, 2023 0.94, 2024 0.84, 2025 0.79",
+    "channel_a": "STOP: informs start years 2014-2019 only (6 of 15; lenient lag 2013-2019, 7); F-a1 bust 0 (need 1) FAIL; F-a2 6 (need 10) FAIL; F-a3 only 2014 and 2019 have a non-overlapping training year FAIL",
+    "channel_b": "STOP: F-b1 the 2010-2020 window needs L(2009), not published FAIL; F-b2 0 validation state-windows (need 10; at most 4 possible) FAIL",
+    "humming_after": "unchanged (no candidate run)",
+    "goldens": "byte-identical, both modes match"
+   },
+   "note": "NOT TESTED; not adopted. Both channels stop at the registered feasibility step: FHFA's NMDB publishes state rate distributions only from 2013Q1, so channel (a) can inform start years 2014-2019 (none in the 2005-2009 bust the gate scores, and only two with a non-overlapping out-of-sample training year), and channel (b)'s only release validation window (2010-2020) starts before the series. No fit, back-test or outcome was run or read. Freddie Mac PMMS not used (terms bar automated access and unlicensed redistribution); no ICE/Black Knight or CoreLogic. Earlier years were not constructed from national origination data (would be modelled, not published). Production, assumptions and goldens unchanged. D-162. Review (independent code-reviewer: approve with fixes; applied): dropped state-years recorded, validation states checked against the committed file, raw hashes re-checked before feasibility, per-state coverage used, filter and boundary tests added; verdict unchanged."
   }
  ]
 }

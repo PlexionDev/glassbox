@@ -47,3 +47,38 @@ def test_channel_b_needs_the_whole_release_window():
     full = e.channel_b(2000)
     assert full["checks"]["F_b1_release_window_fully_covered"]["pass"]
     assert not full["checks"]["F_b2_validation_state_windows"]["pass"]
+
+
+def _row(**kw):
+    r = {"GEOLEVEL": "State", "GEOID": "PA", "MARKET": "All Mortgages", "SERIESID": "PCT_INTRATE_LT_3", "QUARTER": "4", "YEAR": "2015", "SUPPRESSED": "0", "VALUE1": "10"}
+    r.update(kw)
+    return r
+
+
+def test_bucket_table_keeps_complete_q4_unsuppressed_rows_only():
+    ids = [b for b, _, _ in e.BUCKETS]
+    rows = [_row(SERIESID=i) for i in ids]
+    rows += [_row(SERIESID=i, GEOID="NH") for i in ids[:-1]]           # missing a bucket
+    rows += [_row(SERIESID=i, GEOID="VT", QUARTER="3") for i in ids]    # wrong quarter
+    rows += [_row(SERIESID=i, GEOID="ME", MARKET="Enterprise Acquisitions") for i in ids]
+    rows += [_row(SERIESID=ids[0], GEOID="RI", SUPPRESSED="1")] + [_row(SERIESID=i, GEOID="RI") for i in ids[1:]]
+    rows += [_row(SERIESID=ids[0], GEOID="CT", VALUE1="")] + [_row(SERIESID=i, GEOID="CT") for i in ids[1:]]
+    dropped: list = []
+    t = e.bucket_table(rows, "State", dropped)
+    assert list(t) == [("PA", 2015)]
+    assert sorted(g for g, _ in dropped) == ["CT", "NH", "RI"]
+
+
+def test_market_rate_uses_national_home_purchase_q4():
+    rows = [_row(GEOLEVEL="National", MARKET="All Mortgages (Home Purchase)", SERIESID="AVE_INTRATE", VALUE1="4.2"),
+            _row(GEOLEVEL="National", MARKET="All Mortgages", SERIESID="AVE_INTRATE", YEAR="2016", VALUE1="9"),
+            _row(GEOLEVEL="National", MARKET="All Mortgages (Home Purchase)", SERIESID="AVE_INTRATE", YEAR="2017", QUARTER="2", VALUE1="9")]
+    assert e.market_rate(rows) == {2015: 4.2}
+
+
+def test_bucket_edges_and_fold_boundary():
+    b = _b(10, 30, 40, 15, 5)
+    assert e.share_below(b, 3.0) == pytest.approx(0.10)
+    assert e.share_below(b, 6.0) == pytest.approx(0.95)
+    f = e.oos_folds([2010, 2014, 2015])
+    assert f[2010] == [2015]  # |difference| 4 excluded, 5 included
