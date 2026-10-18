@@ -64,7 +64,7 @@ test("PA ADU bills (D-175; Paul, 2026-10-18): headline on all ADU types, detache
   const hb = a.choices.find((c) => c.id === "hb2186")!;
   assert.equal(hb.stand_in, null);
   assert.doesNotMatch(a.runs[hb.run]!.command, /--exclude-places/); // no municipality excluded
-  assert.match(hb.description, /covers Philadelphia and Pittsburgh \(Title 53 reading; Paul, 2026-10-18\)/);
+  assert.match(hb.description, /covers Philadelphia and Pittsburgh \(Title 53 reading\)/);
   for (const c of [hb, a.choices.find((x) => x.id === "sb1346")!]) {
     assert.equal(c.scenario, "adu_all_types");
     assert.match(a.runs[c.run]!.command, /--adu-headline all_types/);

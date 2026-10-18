@@ -22,7 +22,7 @@ overlay_note: >-
   The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); it
   covers every ADU permit on the reached lots, current-law ADUs included (E-083), and its ADUs are reported as a
   separate increment (approval_clock_scenario), not inside adu_benchmark. Headline: all ADU types the bill
-  allows on the lots it reaches (--adu-headline all_types, adu_all_types_scenario; Paul, 2026-10-18, D-175),
+  allows on the lots it reaches (--adu-headline all_types, adu_all_types_scenario; D-175),
   with detached ADUs as their own line.
 
 result:
@@ -178,7 +178,7 @@ clauses:
       flag: adu-headline
       value: all_types
       note: >-
-        Headline on all ADU types (Paul, 2026-10-18; D-175): --adu-headline all_types adds the ADU-types
+        Headline on all ADU types (D-175): --adu-headline all_types adds the ADU-types
         variant's garage conversions, interior conversions and attached additions to the detached benchmark on
         the reached lots (adu_all_types_scenario); detached ADUs are shown as their own line.
 

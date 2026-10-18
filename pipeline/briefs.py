@@ -722,8 +722,7 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
             out.append(["The decisive-assumption panel and the district results are the detached ADUs' (no panel or district split "
                         "is computed for the all-types total)."])
     if spec.bill == "hb2186":
-        out.append([c.text("bill", "/bill"), " covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"), " reading; Paul, ",
-                    Lit("date", "2026-10-18"), "): its definition of a municipality names every city and every home rule municipality."])
+        out.append([c.text("bill", "/bill"), " covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"), " reading): its definition of a municipality names every city and every home rule municipality."])
     if spec.bill == "sb1346":
         out.append([c.text("bill", "/bill"), " amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh, so the "
                     "estimate excludes both cities (the standard reading of the Planning Code, confirmed against the official text)."])
@@ -991,7 +990,7 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
             doc.add("p", ["The bill's ", c.n("bill", f"/clauses/{k}/values/deadline_days", "exact"), "-day deemed-approval clause adds a "
                           "separate ", *c.rng("run", ac), " ADUs (central ", c.n("run", ac + "/p50"), "), not included above. "
                           "The House version, ", c.text("bill2", "/bill"), ", covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"),
-                          " reading; Paul, ", Lit("date", "2026-10-18"), "); its own bill run, on the same all-types measure: ", *c.rng("compare", other), " (central ",
+                          " reading); its own bill run, on the same all-types measure: ", *c.rng("compare", other), " (central ",
                           c.n("compare", other + "/p50"), ")."])
         else:
             doc.add("p", ["The Senate version, ", c.text("bill2", "/bill"), ", amends the Municipalities Planning Code, which leaves out "

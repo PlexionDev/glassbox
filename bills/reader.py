@@ -507,7 +507,9 @@ def compare(a: dict, b: dict, results: dict | None = None) -> dict:
             for d in (a, b)
         },
         "topics": rows,
-        **({"coverage": {d["bill"]: d["coverage"] for d in (a, b) if "coverage" in d}} if "coverage" in a or "coverage" in b else {}),
+        # The coverage reading and its noted alternative; who decided it stays in the bill file (coverage.status).
+        **({"coverage": {d["bill"]: {k: v for k, v in d["coverage"].items() if k != "status"} for d in (a, b) if "coverage" in d}}
+           if "coverage" in a or "coverage" in b else {}),
         **({"results": results} if results else {}),
         "note": (
             "Topic values are what each bill's clauses say (read from the quoted text). Model mapping per topic: "
@@ -519,9 +521,9 @@ def compare(a: dict, b: dict, results: dict | None = None) -> dict:
             "the second class A and third class, so it excludes Philadelphia (first class) and Pittsburgh (second "
             "class). The SB 1346 run applies the exclusion: Philadelphia County drops out and Allegheny County's "
             "increment is scaled by the share of its homes outside Pittsburgh. HB 2186 covers Philadelphia and Pittsburgh "
-            "(Title 53 reading; Paul, 2026-10-18; coverage.status, D-175). Results (when bills/results/pa_adu_runs.json is "
+            "(Title 53 reading; coverage.status, D-175). Results (when bills/results/pa_adu_runs.json is "
             "present): each bill's own run, headlined on all ADU types (both bills allow detached, attached and interior "
-            "ADUs; Paul, 2026-10-18), with detached ADUs and each other type as their own parts; SB 1346's 14-day clause "
+            "ADUs; D-175), with detached ADUs and each other type as their own parts; SB 1346's 14-day clause "
             "stays a separate line, never in the total."
         ),
     }

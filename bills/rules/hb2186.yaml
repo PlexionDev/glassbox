@@ -19,9 +19,9 @@ status:
 scenario: adu_benchmark
 overlay_note: >-
   HB 2186's own bill run (D-175): the Pennsylvania ADU run with no municipality excluded (the bill covers
-  Philadelphia and Pittsburgh: Title 53 reading; Paul, 2026-10-18; see coverage). The bill allows
+  Philadelphia and Pittsburgh: Title 53 reading; see coverage). The bill allows
   detached ADUs, attached ADUs and conversions (sections 6301 and 6304), so its headline is all ADU types
-  (Paul, 2026-10-18), summed draw by draw per county and year (--adu-headline all_types,
+  (D-175), summed draw by draw per county and year (--adu-headline all_types,
   adu_all_types_scenario): detached ADUs (the ADU benchmark's 600 sq ft unit) plus garage conversions,
   interior conversions and attached additions (the ADU-types variant, D-076 and E-053); detached ADUs are
   shown as their own line. Every priced unit size lies within the bill's fixed size limits (200 sq
@@ -163,7 +163,7 @@ clauses:
       flag: adu-headline
       value: all_types
       note: >-
-        Headline on all ADU types (Paul, 2026-10-18): --adu-headline all_types adds the ADU-types variant's
+        Headline on all ADU types (D-175): --adu-headline all_types adds the ADU-types variant's
         garage conversions, interior conversions and attached additions to the detached benchmark, county by
         county and draw by draw (adu_all_types_scenario; D-076, E-053), each type with its own size, cost, rent
         and eligible-lot share.
