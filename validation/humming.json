@@ -2532,7 +2532,8 @@
      "retrocast_field": null,
      "status": "met",
      "gap": null,
-     "rule_if_scored": null
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "lot-size caps",
@@ -2548,7 +2549,8 @@
      "retrocast_field": "houston_lot_size_2013",
      "status": "met",
      "gap": null,
-     "rule_if_scored": null
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "shot clocks with third-party review",
@@ -2564,7 +2566,8 @@
      "retrocast_field": null,
      "status": "met",
      "gap": null,
-     "rule_if_scored": null
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "shot clocks with third-party review",
@@ -2580,7 +2583,8 @@
      "retrocast_field": null,
      "status": "met",
      "gap": null,
-     "rule_if_scored": null
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "single-stair",
@@ -2596,7 +2600,8 @@
      "retrocast_field": null,
      "status": "met",
      "gap": null,
-     "rule_if_scored": null
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "manufactured / modular",
@@ -2612,7 +2617,8 @@
      "retrocast_field": null,
      "status": "met",
      "gap": null,
-     "rule_if_scored": null
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "office conversion (adaptive reuse)",
@@ -2639,7 +2645,8 @@
      "retrocast_field": null,
      "status": "met",
      "gap": null,
-     "rule_if_scored": null
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "construction labour",
@@ -2655,7 +2662,8 @@
      "retrocast_field": null,
      "status": "met",
      "gap": null,
-     "rule_if_scored": null
+     "rule_if_scored": null,
+     "gap_if_scored": null
     },
     {
      "lever": "infrastructure funds",
@@ -2671,7 +2679,8 @@
      "retrocast_field": null,
      "status": "exempt (not modeled)",
      "gap": null,
-     "rule_if_scored": "met"
+     "rule_if_scored": "met",
+     "gap_if_scored": null
     },
     {
      "lever": "LIHTC expansion",
@@ -2687,7 +2696,8 @@
      "retrocast_field": null,
      "status": "exempt (not modeled)",
      "gap": null,
-     "rule_if_scored": "not met"
+     "rule_if_scored": "not met",
+     "gap_if_scored": "no passed out-of-sample check and not graded limited"
     },
     {
      "lever": "occupancy limits and co-living",
@@ -2703,7 +2713,8 @@
      "retrocast_field": null,
      "status": "exempt (not modeled)",
      "gap": null,
-     "rule_if_scored": "met"
+     "rule_if_scored": "met",
+     "gap_if_scored": null
     },
     {
      "lever": "tariffs on materials",
@@ -2719,7 +2730,8 @@
      "retrocast_field": null,
      "status": "met",
      "gap": null,
-     "rule_if_scored": null
+     "rule_if_scored": null,
+     "gap_if_scored": null
     }
    ],
    "exempt_not_modeled": [
@@ -2742,7 +2754,7 @@
   "validation/release_validation_states.json": "3e496ea28bad907f9e005d507b192c0a16b6cc921752d7d0878a95e09e875603",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "9bd8d3c26c1ef5d06078b3bf9ba5f81f31687b7f7cbab6d6c4dd8110d105564a",
+  "validation/calibration_card.json": "4a7d0027366adfbab6b466087b405ccc87d41b58aaec6d1999d085491787d846",
   "validation/retrocasts/fresh_cases.json": "de9fb0db2ffae3d3af9f01ad17187ca0d130ad104db69a4e6b765567411fa781",
   "validation/sensitivity_sobol.json": "13490f23cf9a2e50a63ca5c9c358f0a7a6960b651c2547d1989c3109216eaad7",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
@@ -2751,7 +2763,7 @@
   "levers/commercial_land_by_right.yaml": "5a007968268b7862a45013c091e7a70ebe53ae1e68a35b65764ba94e510281a9",
   "levers/construction_labor.yaml": "2dc3063d84caca2aa492afd39ab4f3c1465fdaac3fb6ef9936aff45c5c46e14c",
   "levers/infrastructure_funds.yaml": "2b6e1ae8d0333e7b72daaae8e7b66d86e2b847e3cd940f7bcdda924f77bfcaf4",
-  "levers/lihtc_expansion.yaml": "deffc680899eb9a1ac4644d9cbaf967b0580f5233dcc5845942d70cea90c30f7",
+  "levers/lihtc_expansion.yaml": "b37bd311da56f55bfb160a260df818674708b59be6887722bdc9461d32fc675d",
   "levers/manufactured_housing.yaml": "f749e71c12bdb9873d172e71a2b44ea633f8133dea6fa0394d4cc92219f856cc",
   "levers/min_lot_size_caps.yaml": "7166559b3054557dbe483753f14ef8480d51af93f576d609bcb97ba7f9aa63aa",
   "levers/occupancy_coliving.yaml": "99df4d14d499f31244b1ad94eccbf5238ee2874cbb02a4498f034a5a2a13fdd9",

@@ -159,7 +159,8 @@ def lever_row(lever: str, f: str, d: dict) -> dict:
             "out_of_sample": oos, "out_of_sample_source": why, "retrocast_field": rc,
             "status": EXEMPT if exempt else (MET if ok else NOT_MET),
             "gap": None if exempt else ("; ".join(gaps) or None),
-            "rule_if_scored": (MET if ok else NOT_MET) if exempt else None}
+            "rule_if_scored": (MET if ok else NOT_MET) if exempt else None,
+            "gap_if_scored": ("; ".join(gaps) or None) if exempt else None}
 
 
 def _load(rel: str) -> dict:

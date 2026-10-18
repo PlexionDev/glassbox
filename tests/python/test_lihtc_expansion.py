@@ -113,15 +113,15 @@ def test_build_line_inputs():
 
 
 def test_committed_files_shape():
-    p, c = ROOT / "validation/lihtc_expansion.json", ROOT / "validation/lihtc_expansion_check.json"
-    if not p.exists():
-        pytest.skip("validation/lihtc_expansion.json not built yet (E-116 pre-registration)")
+    # E-116 not adopted (D-149): the built inputs and the check are kept for audit in validation/experiments/e116/.
+    p, c = ROOT / "validation/experiments/e116/line_inputs_not_adopted.json", ROOT / "validation/experiments/e116/check.json"
     d, k = json.loads(p.read_text()), json.loads(c.read_text())
     assert d["label"] == "federal LIHTC expansion (current law from 2026)" and set(m.STATES) <= set(d["states"])
     for row in d["states"].values():
         assert row["added_credits_per_year"] > 0 and row["ln_credits_per_home_sd"] > 0 and row["bond_homes_per_year"] >= 0
         assert abs(sum(row["lag9"]) - 1) < 1e-6 and abs(sum(row["lag4"]) - 1) < 1e-6
-    assert k["experiment"] == "E-116" and k["result"] in ("PASS", "FAIL", "not evaluable")
+    assert k["experiment"] == "E-116" and k["result"] == "not evaluable" and k["complete_placed_in_service_through"] == 2019
+    assert k["data_quality"]["by_state"]["PA"]["share_allocation_after_placed_in_service"] > 0.5  # why the line was not adopted
     assert d["sources"]["hud_lihtc"]["sha256"] == k["sources"]["hud_lihtc"]["sha256"]
 
 
@@ -143,12 +143,12 @@ def _strip(run: dict) -> dict:
 
 
 def test_every_other_field_byte_identical_with_and_without_lihtc_line(tmp_path):
-    if not (ROOT / "validation/lihtc_expansion.json").exists():
-        pytest.skip("validation/lihtc_expansion.json not built yet (E-116 pre-registration)")
+    # E-116 not adopted (D-149): the line is opt-in (--lihtc-line); the guard runs on the committed audit copy of its inputs.
+    src = "validation/experiments/e116/line_inputs_not_adopted.json"
     data = tmp_path / "fx"
     subprocess.run([sys.executable, "-m", "pipeline.run", "--fixtures", "--data-dir", str(data)], cwd=ROOT, check=True, capture_output=True)
     outs, texts = {}, {}
-    for tag, extra in (("with", []), ("without", ["--without-lihtc-line"])):
+    for tag, extra in (("with", ["--lihtc-line", "--lihtc-line-file", src]), ("without", [])):
         od = tmp_path / tag
         r = subprocess.run(["node", "cli/run.ts", "--state", "33", "--draws", "60", "--sensitivity", "skip", "--out-dir", str(od),
                             "--data-dir", str(data / "processed"), *extra], cwd=ROOT, check=True, capture_output=True, text=True)

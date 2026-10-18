@@ -216,7 +216,7 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | validation/release_validation_states.json | `3e496ea28bad907f...` |
 | validation/e056_city_range_bins.json | `71369f916a66585c...` |
 | validation/sigma_calibration.json | `147d221cb07f9b65...` |
-| validation/calibration_card.json | `9bd8d3c26c1ef5d0...` |
+| validation/calibration_card.json | `4a7d0027366adfba...` |
 | validation/retrocasts/fresh_cases.json | `de9fb0db2ffae3d3...` |
 | validation/sensitivity_sobol.json | `13490f23cf9a2e50...` |
 | validation/stress_tests.json | `255fe352a024949d...` |
@@ -225,7 +225,7 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | levers/commercial_land_by_right.yaml | `5a007968268b7862...` |
 | levers/construction_labor.yaml | `2dc3063d84caca2a...` |
 | levers/infrastructure_funds.yaml | `2b6e1ae8d0333e7b...` |
-| levers/lihtc_expansion.yaml | `deffc680899eb9a1...` |
+| levers/lihtc_expansion.yaml | `b37bd311da56f55b...` |
 | levers/manufactured_housing.yaml | `f749e71c12bdb987...` |
 | levers/min_lot_size_caps.yaml | `7166559b3054557d...` |
 | levers/occupancy_coliving.yaml | `99df4d14d499f312...` |

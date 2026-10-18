@@ -94,7 +94,7 @@ BOND_PIS = list(range(2015, 2020))
 COUNTY_PIS = list(range(2007, 2020))
 DIAG_FIT, DIAG_YEAR, DIAG_LAG = list(range(2011, 2018)), 2018, 1  # reported, not gating: lag 0-1, complete for 2018
 POOL_K = 20  # partial-pooling constant (projects), D-136
-SD_COST = 0.10  # judgment: labour and land costs outside the materials PPI, 2019-2025
+SD_COST = 0.10  # judgment: labour and land costs outside the materials PPI, last fit year to 2025
 BOND_UPTAKE = {"min": 0.0, "mode": 0.15, "max": 0.5, "basis": "judgment"}
 MIN_PROJECTS = 100
 DRAWS, SEED = 20_000, 116
@@ -225,7 +225,7 @@ def lags(recs: list[dict], kind: str) -> list[float]:
         if not (r[kind] and r["new"] and r["alloc"] in LAG_YEARS and r["pis"] is not None):
             continue
         k = r["pis"] - r["alloc"]
-        w[min(max(k, 0), 6)] += r["homes"]
+        w[min(max(k, 0), 6)] += r["homes"]  # an allocation year after the placed-in-service year counts as lag 0 (inflates lag 0; D-149)
     t = sum(w)
     if t <= 0:
         raise ValueError(f"no {kind} new-construction homes to estimate lags")
@@ -296,7 +296,7 @@ def build_line(recs: list[dict], pops: dict[str, dict[int, int]], pop2025: dict[
     nat = series(recs, pops, FIT_LINE)
     fit = ols([y - 2015 for y in FIT_LINE], [math.log(nat[y]["ceiling"] / nat[y]["homes3"]) for y in FIT_LINE])
     t_last = FIT_LINE[-1] - 2015
-    ln_c2019, se2019 = fit["a"] + fit["g"] * t_last, pred_sd(fit, t_last)  # at the last fit year (2016 after the amendment)
+    ln_c_last, se_last = fit["a"] + fit["g"] * t_last, pred_sd(fit, t_last)  # at the last fit year (2016 after the amendment)
     lag9, lag4 = lags(recs, "nine"), lags(recs, "bond")
     f3 = sum(lag9[: MAX_LAG3 + 1])
     nat_c = sum(nat[y]["ceiling"] for y in FIT_LINE) / sum(nat[y]["homes3"] for y in FIT_LINE)
@@ -311,8 +311,8 @@ def build_line(recs: list[dict], pops: dict[str, dict[int, int]], pop2025: dict[
             sd_s = w * (statistics.stdev(yr) if len(yr) > 1 else 0.0) / math.sqrt(len(yr))
         else:
             ln_r, sd_s, w = 0.0, 0.0, 0.0
-        ln_c = ln_c2019 + math.log(f3) + math.log(ppi_ratio) + ln_r
-        sd = math.sqrt(se2019 ** 2 + fit["s"] ** 2 + SD_COST ** 2 + sd_s ** 2)
+        ln_c = ln_c_last + math.log(f3) + math.log(ppi_ratio) + ln_r
+        sd = math.sqrt(se_last ** 2 + fit["s"] ** 2 + SD_COST ** 2 + sd_s ** 2)
         added = ADDED_SHARE * max(AMOUNT_2026[0] * pop2025[st], AMOUNT_2026[1])
         bond = [r for r in recs if r["bond"] and r["new"] and r["state"] == st and r["pis"] in BOND_PIS]
         cnt: dict[str, float] = {}
@@ -325,7 +325,7 @@ def build_line(recs: list[dict], pops: dict[str, dict[int, int]], pop2025: dict[
                       "ln_credits_per_home_sd": round(sd, 6), "growth": round(fit["g"], 6), "growth_sd": round(math.sqrt(fit["var_g"]), 6),
                       "lag9": [round(x, 6) for x in lag9], "lag4": [round(x, 6) for x in lag4],
                       "bond_homes_per_year": round(sum(r["homes"] for r in bond) / len(BOND_PIS), 2), "bond_uptake": BOND_UPTAKE,
-                      "pooling": {"projects_2012_2019": n, "weight": round(w, 4), "ln_relative_level": round(ln_r, 6), "sd_relative_level": round(sd_s, 6)},
+                      "pooling": {"projects_fit_years": n, "weight": round(w, 4), "ln_relative_level": round(ln_r, 6), "sd_relative_level": round(sd_s, 6)},
                       "allocated_homes_per_year_central_2026": round(added / math.exp(ln_c + fit["g"] * 1), 1),
                       "county_share": {k: round(v / tot, 6) for k, v in sorted(cnt.items())} if tot > 0 else {}}
     # Normalise lags to sum exactly 1 after rounding (the model checks it).
@@ -333,7 +333,7 @@ def build_line(recs: list[dict], pops: dict[str, dict[int, int]], pop2025: dict[
         for k in ("lag9", "lag4"):
             s[k][0] = round(1 - sum(s[k][1:]), 6)
     return {"fit": {k: (round(v, 6) if isinstance(v, float) else v) for k, v in fit.items()}, "years_fit": FIT_LINE,
-            "last_fit_year": FIT_LINE[-1], "ln_c_last_fit_year": round(ln_c2019, 6), "se_ln_c_last_fit_year": round(se2019, 6), "f3": round(f3, 6),
+            "last_fit_year": FIT_LINE[-1], "ln_c_last_fit_year": round(ln_c_last, 6), "se_ln_c_last_fit_year": round(se_last, 6), "f3": round(f3, 6),
             f"ppi_multifamily_2025_over_{FIT_LINE[-1]}": round(ppi_ratio, 6), "complete_placed_in_service_through": COMPLETE_PIS,
             "national_ceiling_per_home3_pooled": round(nat_c, 1), "states": states}
 
@@ -374,6 +374,27 @@ def fetch_hud(cache: Path) -> tuple[Path, dict]:
                  "records": n}
 
 
+def data_quality(raw: list[dict], recs: list[dict]) -> dict:
+    """Coverage and coding of the extract (reported with the check, D-149): projects by placed-in-service year, the share
+    of projects placed in service 2011-2019 with no credit-type, bond or construction-type code, and allocation years
+    later than placed-in-service years, nationally and for PA, NH, TX and CA."""
+    pis = {}
+    for r in recs:
+        if r["pis"] is not None and r["pis"] >= 2010:
+            pis[r["pis"]] = pis.get(r["pis"], 0) + 1
+    out = {"projects_by_placed_in_service_year": {str(k): v for k, v in sorted(pis.items())}, "by_state": {}}
+    blank = lambda v: v is None or str(v).strip() == ""  # noqa: E731
+    for st in (None, "PA", "NH", "TX", "CA"):
+        sel = [x for x in raw if (st is None or x.get("PROJ_ST") == st) and (_int(x.get("YR_PIS")) or 0) in range(2011, 2020)]
+        n = len(sel)
+        if not n:
+            continue
+        neg = sum(1 for x in sel if (a := _int(x.get("YR_ALLOC"))) and a < 3000 and a > _int(x.get("YR_PIS")))
+        out["by_state"][st or "US"] = {"projects_placed_2011_2019": n, **{f"share_no_{f.lower()}_code": round(sum(blank(x.get(f)) for x in sel) / n, 3) for f in ("CREDIT", "BOND", "TYPE")},
+                                       "share_allocation_after_placed_in_service": round(neg / n, 3)}
+    return out
+
+
 def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -387,6 +408,11 @@ def main(argv: list[str] | None = None) -> int:
     meta = {}
     if a.hud:
         hud = Path(a.hud)
+        lj = hud.parent / "layer.json"  # the layer description saved by an earlier download, if any
+        if lj.exists():
+            m = json.loads(lj.read_text())
+            meta = {"layer": LAYER, "name": m.get("name"), "service_item_id": m.get("serviceItemId"), "copyright": m.get("copyrightText"),
+                    "data_last_edit": date.fromtimestamp(m["editingInfo"]["dataLastEditDate"] / 1000).isoformat() if m.get("editingInfo") else None}
     else:
         hud, meta = fetch_hud(CACHE)
     from pipeline import http
@@ -398,15 +424,18 @@ def main(argv: list[str] | None = None) -> int:
         else:
             paths[k] = CACHE / url.rsplit("/", 1)[1]
             http.download(url, paths[k])
-    recs = [r for r in (clean(x) for x in json.loads(hud.read_text())) if r]
+    raw = json.loads(hud.read_text())
+    recs = [r for r in (clean(x) for x in raw) if r]
     pops = parse_nst(paths["nst2019"].read_bytes(), list(range(2010, 2019)))
     pop2025 = {s: v[2025] for s, v in parse_nst(paths["nst2025"].read_bytes(), [2025]).items()}
     sources = {"hud_lihtc": {"url": LAYER, "sha256": sha(hud), "fields": FIELDS, **meta},
+               "hud_lihtc_records_read": len(raw),
                "census_nst_2019": {"url": NST2019, "sha256": sha(paths["nst2019"])},
                "census_nst_2025": {"url": NST2025, "sha256": sha(paths["nst2025"])},
                "irs_amounts": {"register": ["US-IRC42-H3-2024", "US-RP-LIHTC-2011-2019", "US-RP2025-32", "US-PL119-21-2025"],
                                "per_year": {str(y): list(v) for y, v in AMOUNTS.items()}, "2026": list(AMOUNT_2026)}}
     chk = run_check(recs, pops)
+    chk["data_quality"] = data_quality(raw, recs)
     CHECK.write_text(json.dumps({"experiment": "E-116", "retrieved": date.today().isoformat(), "sources": sources,
                                  "definitions": __doc__.split("Method:")[1].split("Sources")[0].strip(), **chk}, indent=1) + "\n")
     print(f"check: {chk.get('result')} (observed {chk['observed_homes3_2018_2019']}, estimated {chk.get('estimated_with_increase')}, without {chk.get('estimated_without_increase')})")

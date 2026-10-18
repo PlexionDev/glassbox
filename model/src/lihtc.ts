@@ -18,6 +18,8 @@
  *           financed. Homes placed in service in t = the state's recent bond-financed new-construction LIHTC homes a
  *           year × u_d × Σ_{k=0}^{t−2026} p4[k], u_d ~ triangular(min, mode, max), judgment (no usable published estimate).
  *         Own random stream (run seed × a fixed label), so no other draw changes; independent of the permit draws.
+ *         z1 and z2 are drawn independently, although the fitted level and growth correlate (about 0.8): the range
+ *         is somewhat too narrow (the line is not adopted, D-149).
  *         Gross: homes the credits finance, not net of homes that would have been built anyway (crowd-out not modeled).
  */
 
