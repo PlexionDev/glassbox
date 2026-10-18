@@ -4128,6 +4128,98 @@
     "humming": "1 met, 5 not met, 2 not yet measurable (criterion 3 state level met -> not met: E-058 state MAE 0.212 -> 0.267 vs last1 0.247; criterion 2 county interval score vs avg5 not met -> met; criterion 4 E-058 bias +0.184 -> +0.203)"
    },
    "note": "REJECTED under the registered rule: fails T2, T3, T4, N1 and N2; passes T1, T5, N3, N4, N5. As the diagnosis said, the metro level holds little of the error (the bias sits at state x start-year), so forecasting aggregates first does not move the cycle bias; the share pull did not lower county error under leave-state-out folds, and statewide ranges narrowed (aggregate widths with independent aggregates miss the shared state x start-year error). Production, assumptions and goldens unchanged (both modes match with no accept). Independent code review: approve with fixes; applied before the final run (results identical): humming required before gates, gates on unrounded values, --write-metro-pools inside the include-sealed guard with sealed_excluded recorded and checked by run.ts, kill-safe humming swap with backup and a git check, band fallbacks counted (0), aggregate anchor drift disabled (none in production), share errors returned in row order (test added), vintage lookup past 2025. D-154."
+  },
+  {
+   "id": "E-130",
+   "date": "2026-10-18",
+   "stage": "D fix (cycle-signal series; Paul approval 2026-10-18)",
+   "role": "tuning",
+   "title": "FOLLOWS A FAILED VERSION (E-121, D-155, rejected): damped price-to-cost retest - E-121's signal and gates, the coefficient shrunk toward 0 by a factor fitted out of sample (nested leave-state-out), widened beta grid",
+   "hypothesis": "THIS TEST FOLLOWS A FAILED VERSION: E-121 (D-155) failed T1 (pooled bias -0.017 -> -0.162), N1 (statewide 80% coverage 0.545 -> 0.480) and N3 (rural, suburban bias) while passing the phase-bias and skill targets; its response over-corrected. Paul (2026-10-18) approved one damped retest. Shrinking beta toward 0 by c in [0, 1], chosen out of sample, may keep part of the skill gain while limiting the over-correction. Disclosure: E-121's results (including that beta reached -0.50 and that the over-correction drove its failures) are known before this registration; only the shrinkage and the wider grid are new.",
+   "change": "pipeline/e130_cycle_retest.py (new; method in its header). Signal: E-121's, unchanged (validation/experiments/e121/signal.json, SHA-256 2b3d3f7c27511753c30864bedd058bf5aa9d114dbd7e6548cd52b4caee6afc29; FHFA all-transactions index over BPS 1-unit valuation per unit at year o - 1 against its 15-year mean, metro pooled toward state; vintages and sources as E-121). Response as E-121: annual log drift g on each county's draws (anchor drift path, on the E-117 production anchor) via the existing --cycle-drift / --baseline-cycle-drift (inert when absent; no model or CLI change). Folds as E-121: held-out state, start years with non-overlapping outcome windows. Beta grid WIDENED, stated before any run because E-121's fitted beta reached its -0.50 edge: -1.50..+1.50 step 0.01, ties to smaller |beta|. Fit on production rows (approximate, as E-121); scoring runs the candidate in the back-test; retrocasts and PA/NH headlines use the production (all-state, all-start-year) setting. E-130: g = c x beta x; beta fitted on the fold; c in {0, 0.1, ..., 1.0} fitted by NESTED leave-state-out inside the fold (each training state s' scored with c x beta refitted without the held-out state and s', snapped to the 0.01 grid; c minimises the pooled held-out absolute log error; ties to the smaller c). Production: beta on all states and start years, c by leave-one-state-out on the same rows.",
+   "commands": [
+    "uv run python -m pipeline.e130_cycle_retest rows",
+    "uv run python -m pipeline.e130_cycle_retest fit e130",
+    "uv run python -m pipeline.e130_cycle_retest score e130",
+    "uv run python -m pipeline.e130_cycle_retest retro e130",
+    "uv run python -m pipeline.e130_cycle_retest headlines e130",
+    "uv run python -m pipeline.e130_cycle_retest gates e130",
+    "uv run python -m pipeline.e130_cycle_retest humming e130",
+    "IF ADOPTED: production signal pipeline and settings in assumptions/baseline.yaml; regenerate baseline validation files; goldens ACCEPT=E-130 after a field diff; panel, scorecard, bills runs"
+   ],
+   "expected": "c below 1 in most folds (about 0.3-0.7); pooled bias moves less than E-121's but probably still negative beyond 0.05, so T1 at risk; coverage closer to production. Most likely REJECT, possibly a pass if c is small enough to meet T1 and N1 while keeping T3 and T4.",
+   "rule": "E-121's registered gate, unchanged (tolerances included), applied to this candidate ALONE against production (E-117 baseline, start years 2005-2019): TARGET: T1 pooled bias: |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 121), or the candidate's |bias| <= 0.05 and no more than production's + 0.01; T2 phase bias: |median signed log error| falls by more than one bootstrap SE in the bust (start years 2005-2009) AND in the expansion (2010-2019); T3 county skill vs last3: production minus candidate county mean absolute log error (paired by county and start year) > 1 x its SE clustered by state; T4 state skill vs last1: production minus candidate statewide mean absolute log error (paired by state and start year) > 1 x its SE clustered by state. NO WORSE: N1 |80% coverage - 0.80| no more than production's + 0.02, for counties and for statewide totals; N2 |50% coverage - 0.50| no more than production's + 0.02, both levels; N3 for rural, suburban, urban |median signed error| no more than production's + 0.02; N4 six tuning cases re-run as of their dates (production beta, signal at each case's last data year): mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009, candidate minus production county mean absolute log error <= 0.05. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: one comparison table (targets, no-worse checks, humming scorecard before and after), betas by fold, PA and NH headlines. Small-count floor (Paul, 2026-10-18): no tolerance here is a home count (all are log errors, coverage rates or a ratio of interval scores), so it changes nothing.",
+   "disclosures": "Follows a failed version (E-121): the shrinkage was chosen as the response to E-121's over-correction, after seeing its results; the gate and tolerances are not changed. The widened grid is stated before any run. All E-121 disclosures apply (current FHFA vintage with one extra year of lag; 2023 delineation; no-signal counties; leave-state-out learns the common national cycle only from non-overlapping windows; retrocasts use all-origin settings). No-inspection rule: no WA, NC, MI or MT production output is read or shown (headlines are PA and NH only); the back-test drops sealed county-years.",
+   "registered": "2026-10-18",
+   "decisions": "D-163",
+   "decision": "reject",
+   "before": {
+    "basis": "production (E-117), start years 2005-2019, 44,548 county forecasts; humming: committed validation/humming.json (criterion 4 +0.184, criterion 3 county ties last3)",
+    "PA": "138,620 (120,694-169,533)",
+    "NH": "26,678 (21,278-37,232)"
+   },
+   "after": {
+    "settings": "production c = 1.0, beta -0.38 (identical to E-121's); fold c 0.6-1.0 (median 0.8-1.0), fold beta -0.30 to -0.68 (inside the widened grid)",
+    "T1": "pooled bias -0.017 -> -0.166 (reduction -0.150, SE 0.016): FAIL",
+    "T2": "bust -0.581 -> -0.561 (reduction +0.020, SE 0.012); expansion +0.188 -> +0.000 (reduction +0.188, SE 0.025): pass",
+    "T3": "county MAE gain 0.0181 +/- 0.0065; skill vs last3 +0.0015 -> +0.0196: pass",
+    "T4": "statewide MAE gain 0.0202 +/- 0.0123; skill vs last1 -0.0658 -> -0.0456: pass",
+    "N1": "80% coverage county 0.674 -> 0.691, statewide 0.545 -> 0.466: FAIL",
+    "N2": "50% coverage county 0.355 -> 0.374, statewide 0.305 -> 0.286: pass",
+    "N3": "bias by type rural -0.042 -> -0.181, suburban +0.051 -> -0.128, urban +0.055 -> -0.063: FAIL",
+    "N4": "retrocast mean IS/actual ratio 0.823, none leaves its range: pass",
+    "N5": "bust county MAE change -0.0152 +/- 0.0099: pass",
+    "PA_NH": "before_42: 138,620; before_33: 26,678; e130_42: 123,681; e130_33: 21,474",
+    "humming": "humming E-058 basis after: criterion 4 +0.184 -> +0.000 (urban +0.147, not met); criterion 3 county beats last3 (-0.0205 +/- 0.0066)"
+   },
+   "note": "FOLLOWS A FAILED VERSION (E-121). REJECTED under the registered rule (E-121's gate unchanged): fails T1, N1, N3; passes the others. The out-of-sample shrinkage barely damps (c 0.9-1.0 in most folds, 1.0 in production), so the result repeats E-121's: the expansion bias goes, county and state skill rise, but pooled bias, statewide 80% coverage and rural/suburban bias worsen. Damping does not rescue the price-to-cost response. Production, assumptions and goldens unchanged. D-163. Review (independent code-reviewer: approve; after the result): fold-range wording corrected; one reporting-only edit after registration disclosed (the retrocast summary key renamed from E121 to the experiment id; no fit or gate affected); fits.json regime labels of the four masked states replaced by hashes (no-inspection rule, strict reading).",
+   "closed": "2026-10-18"
+  },
+  {
+   "id": "E-131",
+   "date": "2026-10-18",
+   "stage": "D fix (cycle-signal series; Paul approval 2026-10-18)",
+   "role": "tuning",
+   "title": "Asymmetric price-to-cost response (sticky-downward prices): separate coefficients for expanding and contracting markets, regime from lagged as-published permit growth, partially pooled; tested alone against production",
+   "hypothesis": "Paul's framing (2026-10-18): U.S. home prices are sticky downward (30-year fixed mortgages, agency backing, owners reluctant to sell below their purchase price), so prices fall slowly and a high price-to-cost ratio may not signal falling construction in a bust the way it does in an expansion. A single coefficient (E-121) fitted mostly on expansion start years barely moved the bust bias (-0.58 -> -0.56). Separate coefficients by regime let the response differ. Disclosure: E-121's results are known; the regime rule is stated here before any E-131 fit or score.",
+   "change": "pipeline/e130_cycle_retest.py (new; method in its header). Signal: E-121's, unchanged (validation/experiments/e121/signal.json, SHA-256 2b3d3f7c27511753c30864bedd058bf5aa9d114dbd7e6548cd52b4caee6afc29; FHFA all-transactions index over BPS 1-unit valuation per unit at year o - 1 against its 15-year mean, metro pooled toward state; vintages and sources as E-121). Response as E-121: annual log drift g on each county's draws (anchor drift path, on the E-117 production anchor) via the existing --cycle-drift / --baseline-cycle-drift (inert when absent; no model or CLI change). Folds as E-121: held-out state, start years with non-overlapping outcome windows. Beta grid WIDENED, stated before any run because E-121's fitted beta reached its -0.50 edge: -1.50..+1.50 step 0.01, ties to smaller |beta|. Fit on production rows (approximate, as E-121); scoring runs the candidate in the back-test; retrocasts and PA/NH headlines use the production (all-state, all-start-year) setting. E-131: g = beta_r x with r = contracting if the county's state BPS total units fell over the two years to the last data year, log((P_o + 1)/(P_{o-2} + 1)) < 0 (counties with records in both years; sealed county-years dropped and guarded, D-151), else expanding: published at the forecast date, no look-ahead. beta_r fitted on the fold's rows of regime r; partial pooling (D-136) toward the fold's single beta: beta_r* = (n_r beta_r + 2000 beta_pool)/(n_r + 2000), n_r the fold's county-rows in regime r (2000 as E-105 C2's drift pooling). One mechanism everywhere; states differ only by regime and signal.",
+   "commands": [
+    "uv run python -m pipeline.e130_cycle_retest rows",
+    "uv run python -m pipeline.e130_cycle_retest fit e131",
+    "uv run python -m pipeline.e130_cycle_retest score e131",
+    "uv run python -m pipeline.e130_cycle_retest retro e131",
+    "uv run python -m pipeline.e130_cycle_retest headlines e131",
+    "uv run python -m pipeline.e130_cycle_retest gates e131",
+    "uv run python -m pipeline.e130_cycle_retest humming e131",
+    "IF ADOPTED: as E-130's; a combination with E-130 needs its own pre-registration"
+   ],
+   "expected": "Contracting regimes are rare in the expansion start years that fit the bust folds, so beta_contracting stays close to the pooled beta at bust start years; little bust gain; pooled bias and coverage close to E-121's. Most likely REJECT (T1, N1 or N3).",
+   "rule": "E-121's registered gate, unchanged (tolerances included), applied to this candidate ALONE (not combined with E-130) against production (E-117 baseline, start years 2005-2019): TARGET: T1 pooled bias: |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 121), or the candidate's |bias| <= 0.05 and no more than production's + 0.01; T2 phase bias: |median signed log error| falls by more than one bootstrap SE in the bust (start years 2005-2009) AND in the expansion (2010-2019); T3 county skill vs last3: production minus candidate county mean absolute log error (paired by county and start year) > 1 x its SE clustered by state; T4 state skill vs last1: production minus candidate statewide mean absolute log error (paired by state and start year) > 1 x its SE clustered by state. NO WORSE: N1 |80% coverage - 0.80| no more than production's + 0.02, for counties and for statewide totals; N2 |50% coverage - 0.50| no more than production's + 0.02, both levels; N3 for rural, suburban, urban |median signed error| no more than production's + 0.02; N4 six tuning cases re-run as of their dates (production beta, signal at each case's last data year): mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009, candidate minus production county mean absolute log error <= 0.05. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: one comparison table (targets, no-worse checks, humming scorecard before and after), betas by fold, PA and NH headlines. Small-count floor (Paul, 2026-10-18): no tolerance here is a home count (all are log errors, coverage rates or a ratio of interval scores), so it changes nothing.",
+   "disclosures": "Not blind to E-121 (same signal and gates; its results known). The regime rule (two-year state permit growth) was chosen before any E-131 fit or score; it is a state-level as-published quantity. Bust start years are fitted only on expansion start years (non-overlapping windows), where contracting states are few, so the contracting coefficient there leans on pooling. E-121 disclosures apply. No-inspection rule: no WA, NC, MI or MT production output is read or shown.",
+   "registered": "2026-10-18",
+   "decisions": "D-164",
+   "decision": "reject",
+   "before": {
+    "basis": "production (E-117), start years 2005-2019, 44,548 county forecasts; humming: committed validation/humming.json (criterion 4 +0.184, criterion 3 county ties last3)",
+    "PA": "138,620 (120,694-169,533)",
+    "NH": "26,678 (21,278-37,232)"
+   },
+   "after": {
+    "settings": "production beta expanding -0.371, contracting -0.398 (own -0.37 / -0.40, n 24,249 / 20,299); fold contracting own beta -0.20 to -0.90",
+    "T1": "pooled bias -0.017 -> -0.149 (reduction -0.132, SE 0.014): FAIL",
+    "T2": "bust -0.581 -> -0.566 (reduction +0.016, SE 0.010); expansion +0.188 -> +0.019 (reduction +0.168, SE 0.015): pass",
+    "T3": "county MAE gain 0.0189 +/- 0.0059; skill vs last3 +0.0015 -> +0.0204: pass",
+    "T4": "statewide MAE gain 0.0201 +/- 0.0116; skill vs last1 -0.0658 -> -0.0457: pass",
+    "N1": "80% coverage county 0.674 -> 0.692, statewide 0.545 -> 0.488: FAIL",
+    "N2": "50% coverage county 0.355 -> 0.375, statewide 0.305 -> 0.292: pass",
+    "N3": "bias by type rural -0.042 -> -0.164, suburban +0.051 -> -0.104, urban +0.055 -> -0.048: FAIL",
+    "N4": "retrocast mean IS/actual ratio 0.832, none leaves its range: pass",
+    "N5": "bust county MAE change -0.0135 +/- 0.0084: pass",
+    "PA_NH": "before_42: 138,620; before_33: 26,678; e131_42: 124,251; e131_33: 21,583",
+    "humming": "humming E-058 basis after: criterion 4 +0.184 -> +0.035 (urban +0.198, not met); criterion 3 county beats last3 (-0.0247 +/- 0.006)"
+   },
+   "note": "REJECTED under the registered rule (E-121's gate unchanged): fails T1, N1, N3; passes the others. The contracting-regime coefficient is not weaker than the expanding one (production -0.40 vs -0.37), so the sticky-downward asymmetry is not found in the form tested; the bust bias barely moves (-0.581 -> -0.566) and the over-correction elsewhere remains. A combination with E-130 is not possible (neither passes). Production, assumptions and goldens unchanged. D-164. Review (independent code-reviewer: approve; after the result): fold-range wording corrected; one reporting-only edit after registration disclosed (the retrocast summary key renamed from E121 to the experiment id; no fit or gate affected); fits.json regime labels of the four masked states replaced by hashes (no-inspection rule, strict reading).",
+   "closed": "2026-10-18"
   }
  ]
 }

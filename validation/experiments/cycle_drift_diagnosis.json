@@ -1,0 +1,340 @@
+{
+ "description": "Cycle-drift diagnosis (Paul's clue, 2026-10-18): why E-121, E-123, E-130 and E-131 all move pooled bias to about -0.15.",
+ "error": "log((actual + 1)/(median + 1)), five-year county totals, + = model too low; median over county-rows, start years 2005-2019 (44,548 rows)",
+ "production": {
+  "pooled": -0.0165,
+  "bust": -0.5814,
+  "expansion": 0.1878,
+  "mae": 0.6013
+ },
+ "decomposition": {
+  "E-121": {
+   "level_drift_per_year": 0.03712,
+   "level_five_year_log_effect": 0.1127,
+   "mean_drift_by_start_year": {
+    "2005": -0.0088,
+    "2006": -0.0143,
+    "2007": -0.0135,
+    "2008": -0.0052,
+    "2009": 0.0081,
+    "2010": 0.0118,
+    "2011": 0.0427,
+    "2012": 0.0866,
+    "2013": 0.0952,
+    "2014": 0.0984,
+    "2015": 0.0924,
+    "2016": 0.0754,
+    "2017": 0.0503,
+    "2018": 0.0273,
+    "2019": 0.0107
+   },
+   "mean_drift_bust": -0.00672,
+   "mean_drift_expansion": 0.0591,
+   "post_hoc_full": {
+    "pooled": -0.1625,
+    "bust": -0.5601,
+    "expansion": 0.0,
+    "mae": 0.5817
+   },
+   "post_hoc_level_only": {
+    "pooled": -0.1255,
+    "bust": -0.6926,
+    "expansion": 0.0775,
+    "mae": 0.6124
+   },
+   "post_hoc_slope_only": {
+    "pooled": -0.0528,
+    "bust": -0.4518,
+    "expansion": 0.1109,
+    "mae": 0.5646
+   },
+   "scored_candidate": {
+    "pooled": -0.1618,
+    "bust": -0.5605,
+    "expansion": 0.0,
+    "mae": 0.5818
+   }
+  },
+  "E-123": {
+   "level_drift_per_year": 0.02894,
+   "level_five_year_log_effect": 0.0877,
+   "mean_drift_by_start_year": {
+    "2005": -0.0688,
+    "2006": -0.0521,
+    "2007": -0.0356,
+    "2008": -0.0283,
+    "2009": -0.0324,
+    "2010": -0.0276,
+    "2011": -0.0042,
+    "2012": 0.0323,
+    "2013": 0.0642,
+    "2014": 0.0896,
+    "2015": 0.1249,
+    "2016": 0.118,
+    "2017": 0.093,
+    "2018": 0.0805,
+    "2019": 0.0812
+   },
+   "mean_drift_bust": -0.0434,
+   "mean_drift_expansion": 0.06522,
+   "post_hoc_full": {
+    "pooled": -0.1584,
+    "bust": -0.4536,
+    "expansion": -0.0213,
+    "mae": 0.5786
+   },
+   "post_hoc_level_only": {
+    "pooled": -0.1011,
+    "bust": -0.6679,
+    "expansion": 0.1021,
+    "mae": 0.6087
+   },
+   "post_hoc_slope_only": {
+    "pooled": -0.0726,
+    "bust": -0.373,
+    "expansion": 0.0592,
+    "mae": 0.5638
+   },
+   "scored_candidate": {
+    "pooled": -0.1581,
+    "bust": -0.4544,
+    "expansion": -0.021,
+    "mae": 0.5786
+   }
+  },
+  "E-130": {
+   "level_drift_per_year": 0.03804,
+   "level_five_year_log_effect": 0.1156,
+   "mean_drift_by_start_year": {
+    "2005": -0.0086,
+    "2006": -0.0134,
+    "2007": -0.0131,
+    "2008": -0.0053,
+    "2009": 0.0081,
+    "2010": 0.0112,
+    "2011": 0.0423,
+    "2012": 0.09,
+    "2013": 0.1189,
+    "2014": 0.0993,
+    "2015": 0.0868,
+    "2016": 0.0701,
+    "2017": 0.0489,
+    "2018": 0.0252,
+    "2019": 0.0107
+   },
+   "mean_drift_bust": -0.00645,
+   "mean_drift_expansion": 0.06035,
+   "post_hoc_full": {
+    "pooled": -0.166,
+    "bust": -0.561,
+    "expansion": 0.0,
+    "mae": 0.5832
+   },
+   "post_hoc_level_only": {
+    "pooled": -0.1283,
+    "bust": -0.6954,
+    "expansion": 0.0749,
+    "mae": 0.6129
+   },
+   "post_hoc_slope_only": {
+    "pooled": -0.0542,
+    "bust": -0.4503,
+    "expansion": 0.1111,
+    "mae": 0.5654
+   },
+   "scored_candidate": {
+    "pooled": -0.1662,
+    "bust": -0.5611,
+    "expansion": 0.0,
+    "mae": 0.5832
+   }
+  },
+  "E-131": {
+   "level_drift_per_year": 0.03359,
+   "level_five_year_log_effect": 0.1019,
+   "mean_drift_by_start_year": {
+    "2005": -0.0082,
+    "2006": -0.0118,
+    "2007": -0.0103,
+    "2008": -0.004,
+    "2009": 0.0064,
+    "2010": 0.0105,
+    "2011": 0.0442,
+    "2012": 0.0661,
+    "2013": 0.0698,
+    "2014": 0.0754,
+    "2015": 0.1046,
+    "2016": 0.072,
+    "2017": 0.0478,
+    "2018": 0.0291,
+    "2019": 0.0126
+   },
+   "mean_drift_bust": -0.00558,
+   "mean_drift_expansion": 0.05322,
+   "post_hoc_full": {
+    "pooled": -0.1489,
+    "bust": -0.5657,
+    "expansion": 0.0194,
+    "mae": 0.5824
+   },
+   "post_hoc_level_only": {
+    "pooled": -0.1148,
+    "bust": -0.6819,
+    "expansion": 0.0881,
+    "mae": 0.6107
+   },
+   "post_hoc_slope_only": {
+    "pooled": -0.0495,
+    "bust": -0.4673,
+    "expansion": 0.1198,
+    "mae": 0.5683
+   },
+   "scored_candidate": {
+    "pooled": -0.1487,
+    "bust": -0.5655,
+    "expansion": 0.0193,
+    "mae": 0.5824
+   }
+  }
+ },
+ "placebo_runs": {
+  "zero": {
+   "pooled": -0.0165,
+   "bust": -0.5814,
+   "expansion": 0.1878,
+   "mae": 0.6013
+  },
+  "level": {
+   "pooled": -0.1282,
+   "bust": -0.6954,
+   "expansion": 0.0753,
+   "mae": 0.6129
+  },
+  "slope": {
+   "pooled": -0.0538,
+   "bust": -0.4501,
+   "expansion": 0.1112,
+   "mae": 0.5654
+  },
+  "perm": {
+   "pooled": -0.0212,
+   "bust": -0.5757,
+   "expansion": 0.1892,
+   "mae": 0.611
+  },
+  "zero_rows_identical_to_production": true
+ },
+ "shrinkage_c": {
+  "full": {
+   "0.0": {
+    "pooled": -0.0165,
+    "mae": 0.6013
+   },
+   "0.1": {
+    "pooled": -0.0305,
+    "mae": 0.5964
+   },
+   "0.2": {
+    "pooled": -0.0441,
+    "mae": 0.5921
+   },
+   "0.3": {
+    "pooled": -0.0583,
+    "mae": 0.5884
+   },
+   "0.4": {
+    "pooled": -0.0735,
+    "mae": 0.5853
+   },
+   "0.5": {
+    "pooled": -0.088,
+    "mae": 0.583
+   },
+   "0.6": {
+    "pooled": -0.1028,
+    "mae": 0.5813
+   },
+   "0.7": {
+    "pooled": -0.1179,
+    "mae": 0.5806
+   },
+   "0.8": {
+    "pooled": -0.1346,
+    "mae": 0.5806
+   },
+   "0.9": {
+    "pooled": -0.1513,
+    "mae": 0.5815
+   },
+   "1.0": {
+    "pooled": -0.166,
+    "mae": 0.5832
+   }
+  },
+  "slope_only": {
+   "0.0": {
+    "pooled": -0.0165,
+    "mae": 0.6013
+   },
+   "0.1": {
+    "pooled": -0.0194,
+    "mae": 0.5959
+   },
+   "0.2": {
+    "pooled": -0.022,
+    "mae": 0.5909
+   },
+   "0.3": {
+    "pooled": -0.025,
+    "mae": 0.5861
+   },
+   "0.4": {
+    "pooled": -0.029,
+    "mae": 0.5818
+   },
+   "0.5": {
+    "pooled": -0.0327,
+    "mae": 0.5779
+   },
+   "0.6": {
+    "pooled": -0.0357,
+    "mae": 0.5744
+   },
+   "0.7": {
+    "pooled": -0.0393,
+    "mae": 0.5714
+   },
+   "0.8": {
+    "pooled": -0.044,
+    "mae": 0.5689
+   },
+   "0.9": {
+    "pooled": -0.0495,
+    "mae": 0.5669
+   },
+   "1.0": {
+    "pooled": -0.0542,
+    "mae": 0.5654
+   }
+  }
+ },
+ "inputs_sha256": {
+  "anchor_E123.json": "8b0e17fa2db826e5412d8e2c358e7531375e7a0d7ef5cdffb19dca2be5e9185d",
+  "bt_E121.json": "3b2764781837b073c8095b9dd78b237e5150a6be9b2df8cd2a37741bf8c74faf",
+  "bt_E123.json": "bb04f1471237f6c310e21b4d147b2e90fd13e9f3663e69018471bed7871d238c",
+  "bt_prod_e121.json": "1f56b9f9fddb74d7494cea8a3ca49223c8d254d9d3e0fad57813f676ee21c908",
+  "bt_prod_e123.json": "8bcd815da29ba523eff7b8c4ce7f9ff47918d3981c9664d6b4e057e127e6f62e",
+  "drift_E121.json": "66b94ee6d948e7ba80adf682bb70ded004dc10df1fa0e51a71620da316f8c273"
+ },
+ "answers": {
+  "shared_offset": "A level offset from centring, not the path. The path adds none: a constant-0 drift reproduces production rows exactly, and a mean-zero permutation of E-130's drift moves pooled bias only -0.017 -> -0.021. Every candidate's drift has a positive row-weighted mean over start years 2005-2019 (+0.029 to +0.038 a year, +0.09 to +0.12 in five-year log terms): each signal is centred on its own past-only 15-year mean, but its average over the back-test is not zero (negative through the 2010s), and beta < 0 turns that into an upward level shift. Level alone moves pooled bias to -0.10 to -0.13; the slope alone (drift minus its mean) to -0.05 to -0.07, with lower MAE than the full drift (E-130: 0.565 vs 0.583) and a better bust (-0.58 -> -0.45). Slope and level parts are not additive (medians).",
+  "why_c_near_1": "c scales slope and level together and is chosen on MAE, not bias. The slope's MAE gain keeps growing to c = 1 (0.601 -> 0.565) while the level costs bias but little MAE; pooled post hoc, the full drift's MAE is flat between c 0.7 and 0.8 (0.581) and rises only to 0.583 at 1.0, so each fold's nested choice lands at 0.9-1.0 while bias moves linearly from -0.017 to -0.166."
+ },
+ "draft_preregistration": {
+  "status": "DRAFT for Paul; not registered, not run; experiment and decision numbers to be assigned",
+  "title": "Cycle signals centred on their fit sample: one centring mechanism for any cycle signal, re-tested on price-to-cost (E-121 signal) and rental vacancy (E-123 signal), each alone",
+  "mechanism": "For any cycle signal x and coefficient beta, the drift is g = beta (x - xbar), where xbar is the row-weighted mean of x over the rows the coefficient is fitted on: in the back-test, the fold's training rows (other states, start years whose outcome windows do not overlap the scored one, as E-121); in production, all historical start years 2005-2019 (past-only by construction). beta is fitted on the centred signal with the same folds, grids and pooling as each signal's original test (E-121: one beta, grid +/-1.50; E-123: regional pooling). The drift then has mean zero on the fit sample, so the path's level shift is removed and only the signal's variation moves the baseline (D-136: one mechanism for every signal, no signal-specific constant). Alternative considered: a past-only rolling mean of x over earlier start years; not feasible for 2005-2009 starts (the price-to-cost signal starts at 2005).",
+  "gates": "E-121's gate unchanged for each signal alone, better and no worse, tolerances fixed: T1 pooled |bias| falls by > 1 state-block bootstrap SE (2,000, seed fixed) or candidate |bias| <= 0.05 and <= production's + 0.01; T2 |bias| falls by > 1 SE in the bust (2005-2009) and the expansion (2010-2019); T3 county MAE gain > 1 SE clustered by state; T4 statewide MAE gain > 1 SE; N1 |80% coverage - 0.80| <= production's + 0.02 (county, statewide); N2 the same at 50%; N3 per county type |bias| <= production's + 0.02; N4 six tuning retrocasts mean interval score / actual <= 1.05 x C0's, none leaves its 80% range; N5 bust county MAE change <= 0.05. Small-count floor: no tolerance is a home count. ADOPT only if all pass; a signal that passes alone may enter a later, separately registered combination.",
+  "disclosures": "Not blind: designed after this diagnosis, which showed post hoc (in-sample mean) that the slope part alone beats the full drift on MAE and bust bias; the registered version centres on the fit sample, not on the scored rows, so its result is not known. Follows three failed price-to-cost versions (E-121, E-130, E-131) and one rental vacancy version (E-123)."
+ }
+}

@@ -1,6 +1,6 @@
 {
  "decision": "D-157",
- "note": "Known non-production uses of a masked state next to a number (court citations, bill numbers, back-test, cross-validation, fit, input and data values, state FIPS codes), as digit-masked signatures from tools/no_inspection_scan.py --list. Add a line only after checking, without reading any value, that the number is not a production output.",
+ "note": "Known non-production uses of a masked state next to a number (court citations, bill numbers, back-test, cross-validation, fit, input and data values, state FIPS codes), as digit-masked signatures from tools/no_inspection_scan.py --list. Add a line only after checking, without reading any value, that the number is not a production output. E-130/E-131 (D-163, D-164): back-test fold coefficients keyed by the held-out state (beta, shrinkage c, regime betas), fitted on other states' sealed-dropped back-test rows; not production outputs.",
  "allowed": [
   "CLAUDE.md |  totals) for Washington (##), North Carolina (##",
   "CLAUDE.md | on (##), North Carolina (##), Michigan (##",
@@ -267,6 +267,14 @@
   "validation/experiments/e122/signal.json | value at start_years/####/states/##/m_domestic",
   "validation/experiments/e122/signal.json | value at start_years/####/states/##/m_international",
   "validation/experiments/e122/signal.json | value at start_years/####/states/##/population_last",
-  "validation/experiments/e122/signal.json | value at start_years/####/states/##/years/[]"
+  "validation/experiments/e122/signal.json | value at start_years/####/states/##/years/[]",
+  "validation/experiments/e130/fits.json | value at folds/####/by_held_out_state/##/beta",
+  "validation/experiments/e130/fits.json | value at folds/####/by_held_out_state/##/beta_used",
+  "validation/experiments/e130/fits.json | value at folds/####/by_held_out_state/##/c",
+  "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/beta_pool",
+  "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/expanding/own",
+  "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/expanding/pooled",
+  "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/contracting/own",
+  "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/contracting/pooled"
  ]
 }

@@ -1,0 +1,572 @@
+{
+ "id": "E-131",
+ "decision_record": "D-164",
+ "follows_failed_version": null,
+ "production_settings": {
+  "beta_pool": -0.38,
+  "expanding": {
+   "own": -0.37,
+   "n": 24249,
+   "pooled": -0.3708
+  },
+  "contracting": {
+   "own": -0.4,
+   "n": 20299,
+   "pooled": -0.3982
+  }
+ },
+ "bias_pooled": {
+  "production": -0.0165,
+  "candidate": -0.1487,
+  "reduction": -0.1322,
+  "bootstrap_se": 0.0136,
+  "n": 44548
+ },
+ "bias_bust": {
+  "production": -0.5814,
+  "candidate": -0.5655,
+  "reduction": 0.0159,
+  "bootstrap_se": 0.0103,
+  "n": 14877
+ },
+ "bias_expansion": {
+  "production": 0.1878,
+  "candidate": 0.0193,
+  "reduction": 0.1684,
+  "bootstrap_se": 0.0151,
+  "n": 29671
+ },
+ "county": {
+  "gain": 0.0189,
+  "se": 0.0059,
+  "mae_production": 0.6013,
+  "mae_candidate": 0.5824,
+  "mae_last3": 0.6028,
+  "skill_vs_last3_production": 0.0015,
+  "skill_vs_last3_candidate": 0.0204,
+  "n": 44548
+ },
+ "state": {
+  "gain": 0.0201,
+  "se": 0.0116,
+  "mae_production": 0.3839,
+  "mae_candidate": 0.3638,
+  "mae_last1": 0.3181,
+  "skill_vs_last1_production": -0.0658,
+  "skill_vs_last1_candidate": -0.0457,
+  "n": 740
+ },
+ "coverage": {
+  "county_80": {
+   "production": 0.6744,
+   "candidate": 0.6918
+  },
+  "county_50": {
+   "production": 0.3552,
+   "candidate": 0.3751
+  },
+  "state_80": {
+   "production": 0.5446,
+   "candidate": 0.4878
+  },
+  "state_50": {
+   "production": 0.3054,
+   "candidate": 0.2919
+  }
+ },
+ "bias_by_type": {
+  "production": {
+   "rural": -0.0416,
+   "suburban": 0.0511,
+   "urban": 0.0546
+  },
+  "candidate": {
+   "rural": -0.1641,
+   "suburban": -0.1045,
+   "urban": -0.0484
+  }
+ },
+ "downturn_mae_change": {
+  "mean": -0.0135,
+  "se": 0.0084
+ },
+ "retrocasts": {
+  "C0": [
+   {
+    "case": "ca_adu_2017",
+    "candidate": "C0",
+    "q": {
+     "p10": 6352,
+     "p50": 12407,
+     "p90": 23257,
+     "quantiles": {
+      "p05": 5206,
+      "p10": 6352,
+      "p15": 7303,
+      "p20": 8116,
+      "p25": 8849,
+      "p30": 9475,
+      "p35": 10174,
+      "p40": 10881,
+      "p45": 11655,
+      "p50": 12407,
+      "p55": 13099,
+      "p60": 13999,
+      "p65": 14956,
+      "p70": 16131,
+      "p75": 17257,
+      "p80": 18864,
+      "p85": 20883,
+      "p90": 23257,
+      "p95": 26961
+     }
+    },
+    "actual": 21618.0,
+    "interval_score": 16905.0,
+    "is_over_actual": 0.782,
+    "inside_80": true,
+    "run_id": "22cfe38feaf5"
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "C0",
+    "q": {
+     "p10": 121,
+     "p50": 386,
+     "p90": 1321,
+     "quantiles": {
+      "p05": 87,
+      "p10": 121,
+      "p15": 150,
+      "p20": 176,
+      "p25": 204,
+      "p30": 232,
+      "p35": 262,
+      "p40": 299,
+      "p45": 339,
+      "p50": 386,
+      "p55": 434,
+      "p60": 492,
+      "p65": 558,
+      "p70": 642,
+      "p75": 740,
+      "p80": 861,
+      "p85": 1041,
+      "p90": 1321,
+      "p95": 2596
+     }
+    },
+    "actual": 266.0,
+    "interval_score": 1200.0,
+    "is_over_actual": 4.5113,
+    "inside_80": true,
+    "run_id": "5a884a0dab60"
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "C0",
+    "q": {
+     "p10": 4,
+     "p50": 14,
+     "p90": 38,
+     "quantiles": {
+      "p05": 3,
+      "p10": 4,
+      "p15": 5,
+      "p20": 6,
+      "p25": 8,
+      "p30": 9,
+      "p35": 10,
+      "p40": 11,
+      "p45": 12,
+      "p50": 14,
+      "p55": 15,
+      "p60": 17,
+      "p65": 19,
+      "p70": 21,
+      "p75": 24,
+      "p80": 27,
+      "p85": 32,
+      "p90": 38,
+      "p95": 51
+     }
+    },
+    "actual": 31.0,
+    "interval_score": 34.0,
+    "is_over_actual": 1.0968,
+    "inside_80": true,
+    "run_id": "f26d8a6aa749"
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "C0",
+    "q": {
+     "p10": 7952,
+     "p50": 15706,
+     "p90": 33913,
+     "quantiles": {
+      "p05": 6107,
+      "p10": 7952,
+      "p15": 9404,
+      "p20": 10531,
+      "p25": 11438,
+      "p30": 12280,
+      "p35": 13162,
+      "p40": 14008,
+      "p45": 14791,
+      "p50": 15706,
+      "p55": 16693,
+      "p60": 17933,
+      "p65": 19419,
+      "p70": 20994,
+      "p75": 22959,
+      "p80": 25376,
+      "p85": 28906,
+      "p90": 33913,
+      "p95": 45097
+     }
+    },
+    "actual": 25422.0,
+    "interval_score": 25961.0,
+    "is_over_actual": 1.0212,
+    "inside_80": true,
+    "run_id": "50eba50d6243"
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "C0",
+    "q": {
+     "p10": 1011,
+     "p50": 2574,
+     "p90": 13610,
+     "quantiles": {
+      "p05": 782,
+      "p10": 1011,
+      "p15": 1203,
+      "p20": 1414,
+      "p25": 1586,
+      "p30": 1776,
+      "p35": 1958,
+      "p40": 2153,
+      "p45": 2349,
+      "p50": 2574,
+      "p55": 2821,
+      "p60": 3127,
+      "p65": 3449,
+      "p70": 3813,
+      "p75": 4285,
+      "p80": 5005,
+      "p85": 6772,
+      "p90": 13610,
+      "p95": 29449
+     }
+    },
+    "actual": 315.0,
+    "interval_score": 19559.0,
+    "is_over_actual": 62.0921,
+    "inside_80": false,
+    "run_id": "25a4b2b18ae2"
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "C0",
+    "q": {
+     "p10": 460,
+     "p50": 1098,
+     "p90": 5239,
+     "quantiles": {
+      "p05": 364,
+      "p10": 460,
+      "p15": 531,
+      "p20": 602,
+      "p25": 671,
+      "p30": 744,
+      "p35": 825,
+      "p40": 911,
+      "p45": 1000,
+      "p50": 1098,
+      "p55": 1218,
+      "p60": 1356,
+      "p65": 1516,
+      "p70": 1736,
+      "p75": 1990,
+      "p80": 2448,
+      "p85": 3434,
+      "p90": 5239,
+      "p95": 10906
+     }
+    },
+    "actual": 507.0,
+    "interval_score": 4779.0,
+    "is_over_actual": 9.426,
+    "inside_80": true,
+    "run_id": "87a8d4a853a5"
+   }
+  ],
+  "mean_is_over_actual": {
+   "C0": 13.1549,
+   "ratio": 0.8321,
+   "left_80_range": [],
+   "e131": 10.9464
+  },
+  "e131": [
+   {
+    "case": "ca_adu_2017",
+    "candidate": "E121",
+    "q": {
+     "p10": 6352,
+     "p50": 12407,
+     "p90": 23257,
+     "quantiles": {
+      "p05": 5206,
+      "p10": 6352,
+      "p15": 7303,
+      "p20": 8116,
+      "p25": 8849,
+      "p30": 9475,
+      "p35": 10174,
+      "p40": 10881,
+      "p45": 11655,
+      "p50": 12407,
+      "p55": 13099,
+      "p60": 13999,
+      "p65": 14956,
+      "p70": 16131,
+      "p75": 17257,
+      "p80": 18864,
+      "p85": 20883,
+      "p90": 23257,
+      "p95": 26961
+     }
+    },
+    "actual": 21618.0,
+    "interval_score": 16905.0,
+    "is_over_actual": 0.782,
+    "inside_80": true,
+    "run_id": "d9817569bcf2"
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "E121",
+    "q": {
+     "p10": 125,
+     "p50": 389,
+     "p90": 1346,
+     "quantiles": {
+      "p05": 87,
+      "p10": 125,
+      "p15": 154,
+      "p20": 180,
+      "p25": 208,
+      "p30": 237,
+      "p35": 272,
+      "p40": 307,
+      "p45": 344,
+      "p50": 389,
+      "p55": 438,
+      "p60": 500,
+      "p65": 571,
+      "p70": 667,
+      "p75": 764,
+      "p80": 890,
+      "p85": 1070,
+      "p90": 1346,
+      "p95": 2751
+     }
+    },
+    "actual": 266.0,
+    "interval_score": 1221.0,
+    "is_over_actual": 4.5902,
+    "inside_80": true,
+    "run_id": "5657901ee525"
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "E121",
+    "q": {
+     "p10": 4,
+     "p50": 14,
+     "p90": 38,
+     "quantiles": {
+      "p05": 3,
+      "p10": 4,
+      "p15": 5,
+      "p20": 6,
+      "p25": 8,
+      "p30": 9,
+      "p35": 10,
+      "p40": 11,
+      "p45": 12,
+      "p50": 14,
+      "p55": 15,
+      "p60": 17,
+      "p65": 19,
+      "p70": 21,
+      "p75": 24,
+      "p80": 27,
+      "p85": 32,
+      "p90": 38,
+      "p95": 51
+     }
+    },
+    "actual": 31.0,
+    "interval_score": 34.0,
+    "is_over_actual": 1.0968,
+    "inside_80": true,
+    "run_id": "81cd97718b16"
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "E121",
+    "q": {
+     "p10": 8044,
+     "p50": 15746,
+     "p90": 34030,
+     "quantiles": {
+      "p05": 6041,
+      "p10": 8044,
+      "p15": 9498,
+      "p20": 10561,
+      "p25": 11487,
+      "p30": 12308,
+      "p35": 13164,
+      "p40": 13972,
+      "p45": 14823,
+      "p50": 15746,
+      "p55": 16874,
+      "p60": 17989,
+      "p65": 19477,
+      "p70": 21117,
+      "p75": 23100,
+      "p80": 25316,
+      "p85": 28957,
+      "p90": 34030,
+      "p95": 45569
+     }
+    },
+    "actual": 25422.0,
+    "interval_score": 25986.0,
+    "is_over_actual": 1.0222,
+    "inside_80": true,
+    "run_id": "a530e3b96312"
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "E121",
+    "q": {
+     "p10": 946,
+     "p50": 2378,
+     "p90": 10886,
+     "quantiles": {
+      "p05": 718,
+      "p10": 946,
+      "p15": 1138,
+      "p20": 1297,
+      "p25": 1470,
+      "p30": 1641,
+      "p35": 1823,
+      "p40": 2020,
+      "p45": 2205,
+      "p50": 2378,
+      "p55": 2597,
+      "p60": 2826,
+      "p65": 3094,
+      "p70": 3428,
+      "p75": 3852,
+      "p80": 4412,
+      "p85": 5888,
+      "p90": 10886,
+      "p95": 23353
+     }
+    },
+    "actual": 315.0,
+    "interval_score": 16250.0,
+    "is_over_actual": 51.5873,
+    "inside_80": false,
+    "run_id": "a251524e25d5"
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "E121",
+    "q": {
+     "p10": 418,
+     "p50": 965,
+     "p90": 3764,
+     "quantiles": {
+      "p05": 340,
+      "p10": 418,
+      "p15": 488,
+      "p20": 548,
+      "p25": 603,
+      "p30": 666,
+      "p35": 734,
+      "p40": 813,
+      "p45": 887,
+      "p50": 965,
+      "p55": 1051,
+      "p60": 1154,
+      "p65": 1287,
+      "p70": 1430,
+      "p75": 1628,
+      "p80": 1939,
+      "p85": 2477,
+      "p90": 3764,
+      "p95": 7796
+     }
+    },
+    "actual": 507.0,
+    "interval_score": 3346.0,
+    "is_over_actual": 6.5996,
+    "inside_80": true,
+    "run_id": "1031980ae43a"
+   }
+  ]
+ },
+ "gates": {
+  "T1_pooled_bias": false,
+  "T2_bias_bust_and_expansion_each_reduced_by_1se": true,
+  "T3_county_skill_vs_last3_up_by_1se": true,
+  "T4_state_skill_vs_last1_up_by_1se": true,
+  "N1_coverage_80_county_and_state": false,
+  "N2_coverage_50_county_and_state": true,
+  "N3_bias_by_county_type": false,
+  "N4_retrocasts_1_05": true,
+  "N5_downturn_guard": true
+ },
+ "passes_all": false,
+ "headlines_pa_nh_five_year": {
+  "before_42": {
+   "run_id": "91a66d6b6528",
+   "baseline": {
+    "p10": 120694,
+    "p50": 138620,
+    "p90": 169533
+   }
+  },
+  "before_33": {
+   "run_id": "a258103d079a",
+   "baseline": {
+    "p10": 21278,
+    "p50": 26678,
+    "p90": 37232
+   }
+  },
+  "e131_42": {
+   "run_id": "b847827571a5",
+   "baseline": {
+    "p10": 107844,
+    "p50": 124251,
+    "p90": 150887
+   }
+  },
+  "e131_33": {
+   "run_id": "e96ebd84812e",
+   "baseline": {
+    "p10": 17319,
+    "p50": 21583,
+    "p90": 29902
+   }
+  }
+ },
+ "decision": "REJECT: production unchanged"
+}
