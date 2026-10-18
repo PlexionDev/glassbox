@@ -3497,6 +3497,26 @@
    },
    "note": "ADOPTED under the registered rule. Land price adds little: PA and NH counties still borrow from 13-14 effective places at the median (far from all 15 evidence places, the Cauchy weights stay nearly even), so priors and lever 2 move by 1-5%. Its largest effect is in the denser Philadelphia suburbs (Montgomery, Bucks up) and Allegheny (down). W9 stays partly fixed. Review disclosure (E-104): FHFA tracts are 2010 tracts and the model's tract table is on 2020 tracts; matching by ID alone keeps only unchanged tracts (378 of 1,115 in Harris, 36% of homes; inner Loop 54 of 159, 36%). The inner-Loop land value is $177,200 as built; mapping 2020 tracts to their 2010 parents would give about $336,100 (+0.64 log, about 0.6 SD); beyond the Loop is unaffected. Effect on results is small (PA county median 0.327 -> about 0.324, largest share about 40.6%; all gates would still pass). A Census 2010-2020 tract relationship file would fix it in a pre-registered follow-up. The 781 counties without an FHFA value include 78 Puerto Rico municipios and Connecticut's 9 planning regions (FHFA covers Connecticut under its 8 old counties, which do not join); PA and NH are unaffected.",
    "closed": "2026-10-17"
+  },
+  {
+   "id": "E-108",
+   "date": "2026-10-17",
+   "stage": "D reporting (humming, deciles)",
+   "role": "validation",
+   "title": "Deciles everywhere (output-only): city and retrocast outputs save p05-p95 in 5-point steps; city and tuning-retrocast 50% coverage in make humming; criterion 3 benchmark per level",
+   "hypothesis": "Paul (2026-10-17): 'save full quantiles (at least deciles) for city and retrocast outputs so 50% coverage is measurable everywhere' and 'use the best simple benchmark per level (last year at state level, the 3-year average at county level)'. Saving more quantiles of the same draws is an output-only change: no draw, seed, setting or existing quantile moves.",
+   "change": "model/src/stats.ts quantiles() (p05-p95 in 5-point steps, same type-7 rule as range()); cli/run.ts: every --place output range and every --score-years range gains a nested 'quantiles' object (same rounding as its range); pipeline/retrocast.py: future pre-registrations write forecast_quantiles beside forecast_80pct (forecast_80pct unchanged in form); pipeline/retrocast_quantiles.py (new): for each scored tuning retrocast, the registered run re-run from the pinned code_commit (git archive into scratch) with a two-line output-only patch (range() attaches its quantiles; roundRange carries them), written to validation/retrocasts/<case>/quantiles.json beside the frozen files; pipeline/e056_city_range_bins.py: --quantiles-out writes each hide-one-city row's pooled range at the same 19 levels (validation/e056_city_quantiles.json); pipeline/humming.py: city and tuning-retrocast 50% coverage from those files (non-gating), criterion 3 named benchmark per level (state: best simple benchmark by data, today last1; county: last3).",
+   "commands": [
+    "uv run --frozen python -m pipeline.retrocast_quantiles (all six scored tuning cases: ca_adu_2017, mpls_2040_2019, nh_adu_2017, portland_rip_2020, houston_lot_size_2013, austin_home_2023)",
+    "node cli/baseline-backtest.ts --data-dir outputs/retrocasts/mpls_2040_2019/place_2_4_backtest_data --origins <case refit origins> --geography place --out ... --write-range-errors <scratch> (city back-test re-run; backtest rows and range errors compared with the committed place_2_4_range_errors.json)",
+    "uv run --frozen python -m pipeline.e056_city_range_bins --quantiles-out validation/e056_city_quantiles.json",
+    "make golden; make golden-ci; make test; make humming; make rules-check"
+   ],
+   "expected": "Every regenerated quantiles.json has p10, p50 and p90 (and the run ID) exactly equal to the committed prereg.json forecast_80pct; the city back-test re-run reproduces the committed range errors and validation/e056_city_range_bins.json byte for byte; golden runs (state runs, no --place or --score-years) are byte-identical, or differ only by added quantile fields. Criterion 3: state level against last1 met (about -0.016, SE about 0.007); county against last3 unchanged (not met). New 50% coverage rows for cities and tuning retrocasts are reported and do not gate.",
+   "rule": "ADOPT only if all hold: (1) for every regenerated retrocast quantiles file, p10/p50/p90 equal the committed prereg.json values exactly (any mismatch: report it, do not commit that file); (2) no committed prereg.json, score.json or tagged file changes, and nothing is regenerated for Raleigh, Grand Rapids, Spokane or Montana; (3) the city back-test re-run leaves validation/e056_city_range_bins.json and the case's place_2_4_range_errors.json byte-identical; (4) goldens either match with no --accept or a field diff shows every existing field byte-identical and only new quantile fields added (then accept under E-108); (5) make test, make humming and make rules-check pass. A failure on (1) or (3) is reported, not adopted.",
+   "registered": "2026-10-17",
+   "decisions": "D-146",
+   "decision": "pending"
   }
  ]
 }
