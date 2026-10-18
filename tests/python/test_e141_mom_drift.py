@@ -37,3 +37,13 @@ def test_fit_matches_direct_grid_search(monkeypatch):
             best = (v, b, a)
     assert got["beta"] == best[1] and abs(got["a"] - best[2]) < 1e-6 and got["n"] == len(tr)
     assert 0.1 < got["beta"] < 0.4  # a slope near 0.6 on the five-year total is about 0.2 a year
+
+
+def test_F_series_form_near_zero():
+    for g in (1e-9, -3e-7, 5e-7):
+        assert abs(m.F(g) - (3 * g + g * g)) < 1e-12
+
+
+def test_no_training_rows_gives_zero_beta(monkeypatch):
+    monkeypatch.setattr(m, "x_of", lambda o, s: None)
+    assert m.fit([{"o": 1990, "s": "01", "L": 1.0, "A": 5.0}], 1995, None) == {"beta": 0.0, "a": 0.0, "xbar": 0.0, "n": 0}

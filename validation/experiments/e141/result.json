@@ -1,0 +1,307 @@
+{
+ "id": "E-141",
+ "decision_record": "D-181",
+ "follows": "E-137 (D-177)",
+ "production_setting": {
+  "beta": 0.185,
+  "a": 0.096092,
+  "xbar": 0.013818,
+  "n": 1574,
+  "at_grid_edge": false
+ },
+ "bias_pooled": {
+  "production": -0.0165,
+  "candidate": -0.0363,
+  "reduction": -0.0198,
+  "bootstrap_se": 0.0062,
+  "n": 44548
+ },
+ "bias_bust": {
+  "production": -0.5814,
+  "candidate": -0.4843,
+  "reduction": 0.0971,
+  "bootstrap_se": 0.0054,
+  "n": 14877
+ },
+ "bias_expansion": {
+  "production": 0.1878,
+  "candidate": 0.1418,
+  "reduction": 0.0459,
+  "bootstrap_se": 0.0037,
+  "n": 29671
+ },
+ "county": {
+  "gain": 0.0323,
+  "se": 0.0039,
+  "mae_production": 0.6013,
+  "mae_candidate": 0.5691,
+  "mae_last3": 0.6028,
+  "skill_vs_last3_production": 0.0015,
+  "skill_vs_last3_candidate": 0.0338,
+  "n": 44548
+ },
+ "state": {
+  "gain": 0.0447,
+  "se": 0.0053,
+  "mae_production": 0.3839,
+  "mae_candidate": 0.3392,
+  "mae_last1": 0.3181,
+  "skill_vs_last1_production": -0.0658,
+  "skill_vs_last1_candidate": -0.0212,
+  "n": 740
+ },
+ "coverage": {
+  "county_80": {
+   "production": 0.6744,
+   "candidate": 0.7013
+  },
+  "county_50": {
+   "production": 0.3552,
+   "candidate": 0.3764
+  },
+  "state_80": {
+   "production": 0.5446,
+   "candidate": 0.5541
+  },
+  "state_50": {
+   "production": 0.3054,
+   "candidate": 0.3122
+  }
+ },
+ "bias_by_type": {
+  "production": {
+   "rural": -0.0416,
+   "suburban": 0.0511,
+   "urban": 0.0546
+  },
+  "candidate": {
+   "rural": -0.0556,
+   "suburban": 0.0231,
+   "urban": 0.0332
+  }
+ },
+ "downturn_mae_change": {
+  "mean": -0.076,
+  "se": 0.007
+ },
+ "bias_by_start_year": {
+  "production": {
+   "2005": -0.4768,
+   "2006": -0.6867,
+   "2007": -0.7782,
+   "2008": -0.6353,
+   "2009": -0.3441,
+   "2010": -0.0552,
+   "2011": 0.1755,
+   "2012": 0.2405,
+   "2013": 0.2438,
+   "2014": 0.2137,
+   "2015": 0.2014,
+   "2016": 0.2197,
+   "2017": 0.2032,
+   "2018": 0.2046,
+   "2019": 0.205
+  },
+  "candidate": {
+   "2005": -0.4549,
+   "2006": -0.5683,
+   "2007": -0.6002,
+   "2008": -0.3671,
+   "2009": -0.4234,
+   "2010": 0.0302,
+   "2011": 0.0684,
+   "2012": 0.0791,
+   "2013": 0.1943,
+   "2014": 0.1609,
+   "2015": 0.1065,
+   "2016": 0.1706,
+   "2017": 0.1703,
+   "2018": 0.2402,
+   "2019": 0.1799
+  }
+ },
+ "retrocasts": {
+  "mean_is_over_actual": {
+   "C0": 13.1549,
+   "E141": 12.6615,
+   "ratio": 0.9625
+  },
+  "left_80_range": [],
+  "cases": [
+   {
+    "case": "ca_adu_2017",
+    "candidate": "C0",
+    "is_over_actual": 0.782,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "C0",
+    "is_over_actual": 4.5113,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "C0",
+    "is_over_actual": 1.0968,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "C0",
+    "is_over_actual": 1.0212,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "C0",
+    "is_over_actual": 62.0921,
+    "inside_80": false,
+    "drift_meta": null
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "C0",
+    "is_over_actual": 9.426,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "ca_adu_2017",
+    "candidate": "E141",
+    "is_over_actual": 0.782,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "ca_adu_2017",
+     "last_permit_year": 2015,
+     "beta": 0.22,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "E141",
+    "is_over_actual": 4.8835,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "mpls_2040_2019",
+     "last_permit_year": 2018,
+     "beta": 0.225,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "E141",
+    "is_over_actual": 1.0968,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "nh_adu_2017",
+     "last_permit_year": 2015,
+     "beta": 0.22,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "E141",
+    "is_over_actual": 1.3841,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "houston_lot_size_2013",
+     "last_permit_year": 2011,
+     "beta": 0.165,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "E141",
+    "is_over_actual": 59.6921,
+    "inside_80": false,
+    "drift_meta": {
+     "case": "portland_rip_2020",
+     "last_permit_year": 2019,
+     "beta": 0.22,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "E141",
+    "is_over_actual": 8.1302,
+    "inside_80": true,
+    "drift_meta": {
+     "case": "austin_home_2023",
+     "last_permit_year": 2022,
+     "beta": 0.21,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   }
+  ]
+ },
+ "headlines_pa_nh_five_year": {
+  "before_42": {
+   "p10": 120694,
+   "p50": 138620,
+   "p90": 169533
+  },
+  "before_33": {
+   "p10": 21278,
+   "p50": 26678,
+   "p90": 37232
+  },
+  "E141_42": {
+   "p10": 113311,
+   "p50": 129357,
+   "p90": 159778
+  },
+  "E141_33": {
+   "p10": 25145,
+   "p50": 31428,
+   "p90": 43632
+  }
+ },
+ "gates": {
+  "T1_pooled_bias": false,
+  "T2_bias_bust_and_expansion_each_reduced_by_1se": true,
+  "T3_county_skill_vs_last3_up_by_1se": true,
+  "T4_state_skill_vs_last1_up_by_1se": true,
+  "N1_coverage_80_county_and_state": true,
+  "N2_coverage_50_county_and_state": true,
+  "N3_bias_by_county_type": true,
+  "N4_retrocasts_1_05": true,
+  "N5_downturn_guard": true
+ },
+ "passes_all": false,
+ "inputs": {
+  "bt_prod.json": "8bcd815da29ba523eff7b8c4ce7f9ff47918d3981c9664d6b4e057e127e6f62e",
+  "hr_prod.json": "7278b10601cbc37edc09137dd1166078a11e09e270e31784c3dcfa40854513db",
+  "bt_E141.json": "be6514cfad830a1569ddbaa63a6e171c08defdb322de67a84f8ae05cab93860c",
+  "hr_E141.json": "be8ceca79338281d9e08564227bf7adcb4ba44913a3d76b04f67804d8d60786a",
+  "drift_E141.json": "4665133e2d1815be1ab77d9ac9fbda3c19dcfd38762e11959c47a5e564723031",
+  "retro.json": "13784686b870df0d58d5241a6c1bfdd8aa97d1c81646157b100c83264b581218",
+  "drift_case_ca_adu_2017.json": "0f15296e0ec8e403f8caa58b99a7dfc4c75e773f96e27168616f004add5efd6e",
+  "drift_case_mpls_2040_2019.json": "ecd40bb711ff2bfb8c1e89ee8f098d314d3f14d7b67c4d064757e50793e8beab",
+  "drift_case_nh_adu_2017.json": "dc4ad8ad3a866a427c58621516221e0e23f356e9f2a4a6bad6679c6542de2714",
+  "drift_case_houston_lot_size_2013.json": "6730e0d455ca100231e709bcea41e621e61deb851872163a940a07221a58dde9",
+  "drift_case_portland_rip_2020.json": "e48e47bb46e4c6bfeb5148c4c12590fde027773b09c02564844b21e956f170f0",
+  "drift_case_austin_home_2023.json": "4c77123ac6c224d9d3c56e64d1584aa57cf1b15699ad5866a97704815196a1a2",
+  "drift_headline_42.json": "92f82378509aeb948f9763154e2533a577519aa58d26ee7530f9c041ef1d31f8",
+  "drift_headline_33.json": "a2867494ef595b2b5ac85d675019dbec40fe43bc64243fb4882ad92d85d71b35",
+  "validation/experiments/e141/fits.json": "6261786249d26ba5c4f64ce44d4892db9d440119769e7c16d431f03d6b486357",
+  "validation/experiments/e137/signals.json": "d5e2c05124a09e7e675496685d502944ea5e65f56cbee7bdd91e83662f980f00",
+  "validation/experiments/e137/state_series.json": "ba96ddcecd4703515dda15b75a6b8b1da84520e3af5e9774bfcc34f392371eda"
+ },
+ "decision": "REJECT: production unchanged"
+}

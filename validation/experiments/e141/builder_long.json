@@ -1,0 +1,40 @@
+{
+ "description": "E-138 builder rule (frozen definition, validation/builder_rule.json) scored on the E-137 long state rows (statewide five-year totals, start years 1990-2019; mean absolute log error log((A+1)/(forecast+1))); comparator only, reported, not gated. e141_state_fit_with_intercept = the E-141 state-level fit used as a forecast (5L exp(a + F(g)), rolling origin, leave-state-out; start years before 1995 train on few rows). The production model has no state rows before start year 2005 (its 15-year county fit window needs county files from 1990), so it is not in this table.",
+ "start_years_triggering_the_cut": [],
+ "rate_change_1994": 0.38,
+ "threshold_points": 0.75,
+ "by_period": {
+  "1990_2004": {
+   "n": 765,
+   "builder": 0.2114,
+   "last1": 0.2114,
+   "last3": 0.2293,
+   "e141_state_fit_with_intercept": 0.245,
+   "builder_bias": 0.0952
+  },
+  "bust_2005_2009": {
+   "n": 255,
+   "builder": 0.5004,
+   "last1": 0.5004,
+   "last3": 0.611,
+   "e141_state_fit_with_intercept": 0.6327,
+   "builder_bias": -0.4649
+  },
+  "expansion_2010_2019": {
+   "n": 509,
+   "builder": 0.232,
+   "last1": 0.232,
+   "last3": 0.2768,
+   "e141_state_fit_with_intercept": 0.2175,
+   "builder_bias": 0.1909
+  },
+  "all_1990_2019": {
+   "n": 1529,
+   "builder": 0.2665,
+   "last1": 0.2665,
+   "last3": 0.3087,
+   "e141_state_fit_with_intercept": 0.3005,
+   "builder_bias": 0.1029
+  }
+ }
+}

@@ -18,7 +18,8 @@ What:   Signal x(s, o): E-137's mom, log((Y(o+1) + 1) / (Y(o) + 1)), Y(t) = unit
             sum |y - a - F(beta (x - xbar))|,  y = log((A + 1) / (5 L + 1)) (E-137 state rows),
             F(g) = log(mean over h = 1..5 of exp(g h))  (the five-year factor of the drift on a flat path),
         over OTHER states' rows with start years 1990 .. o-5 and x present; beta on a grid -0.50 .. +1.00 step 0.005,
-        a = the median of y - F for each beta (exact for a given beta); ties to the smaller |beta|.
+        a = the median of y - F for each beta (exact for a given beta); ties to the smaller |beta|, then the negative
+        beta; a later grid point replaces the best only if better by a relative 1e-9.
         Production setting (retrocasts and headlines): retrocast case with last permit year o_c: rows 1990 .. o_c - 5,
         the case's state left out, x(o_c) only if its April file was public by the case's as-of date (1 June o_c + 1,
         the documented rule; else g = 0); headlines: all states, start years 1990-2020, x(2025).
@@ -93,7 +94,8 @@ def fit(rows: list[dict], last_o: int, skip_state: str | None) -> dict:
     # every grid beta at once: residual e = y - F(beta (x - xbar)), a = median(e), objective = sum |e - a|
     d = pl.DataFrame({"y": [y for y, _ in tr], "u": [x - xbar for _, x in tr]}).join(pl.DataFrame({"b": GRID}), how="cross")
     g = pl.col("b") * pl.col("u")
-    Fg = (pl.when(g.abs() < 1e-12).then(pl.lit(0.0))
+    # series form 3g + g^2 (H = 5) near 0, where exp(g) - 1 cancels
+    Fg = (pl.when(g.abs() < 1e-6).then(3 * g + g * g)
           .otherwise((g.exp() * ((g * H).exp() - 1) / (H * (g.exp() - 1))).log()))  # log of mean_h exp(g h), h = 1..H
     d = d.with_columns(e=pl.col("y") - Fg).with_columns(a=pl.col("e").median().over("b"))
     v = d.group_by("b").agg(obj=(pl.col("e") - pl.col("a")).abs().sum(), a=pl.col("a").first())
@@ -263,9 +265,10 @@ def cmd_gates() -> None:
     for n in ["before", NAME]:
         for s in HEAD_STATES:
             f = OUT / f"headline_{n}/run_{s}.json"
-            if f.exists():
-                b = json.loads(f.read_text())["baseline"]["five_year_total"]
-                heads[f"{n}_{s}"] = {k: round(b[k]) for k in ("p10", "p50", "p90")}
+            if not f.exists():
+                raise SystemExit(f"{f.relative_to(ROOT)} missing: run `headlines` first")
+            b = json.loads(f.read_text())["baseline"]["five_year_total"]
+            heads[f"{n}_{s}"] = {k: round(b[k]) for k in ("p10", "p50", "p90")}
     bias_o = lambda rs: {o: round(st.median(le(r["a"], r["m"]) for r in rs if r["o"] == o), 4) for o in ORIGINS}
     fits = json.loads((VAL / "fits.json").read_text())
     doc = {"id": "E-141", "decision_record": "D-181", "follows": "E-137 (D-177)", "production_setting": fits["production"],
@@ -275,7 +278,9 @@ def cmd_gates() -> None:
            "retrocasts": {"mean_is_over_actual": {"C0": round(is0, 4), NAME: round(is1, 4), "ratio": round(is1 / is0, 4)}, "left_80_range": left,
                           "cases": [{k: r[k] for k in ("case", "candidate", "is_over_actual", "inside_80", "drift_meta")} for r in retro]},
            "headlines_pa_nh_five_year": heads, "gates": gates, "passes_all": all(gates.values()),
-           "inputs": {f: sha256_of(OUT / f) for f in ["bt_prod.json", "hr_prod.json", f"bt_{NAME}.json", f"hr_{NAME}.json", "drift_E141.json", "retro.json"]}}
+           "inputs": {**{f: sha256_of(OUT / f) for f in ["bt_prod.json", "hr_prod.json", f"bt_{NAME}.json", f"hr_{NAME}.json", "drift_E141.json", "retro.json",
+                                                          *[f"drift_case_{c}.json" for c in E.CASES], *[f"drift_headline_{s}.json" for s in HEAD_STATES]]},
+                      **{str(f.relative_to(ROOT)): sha256_of(f) for f in [VAL / "fits.json", E137 / "signals.json", E137 / "state_series.json"]}}}
     doc["decision"] = "ADOPT" if doc["passes_all"] else "REJECT: production unchanged"
     (VAL / "result.json").write_text(json.dumps(doc, indent=1, default=str) + "\n")
     print(json.dumps({k: doc[k] for k in ["gates", "bias_pooled", "bias_bust", "bias_expansion", "county", "state", "coverage", "bias_by_type", "downturn_mae_change", "retrocasts", "headlines_pa_nh_five_year"]}, indent=1, default=str))
@@ -304,7 +309,8 @@ def cmd_humming() -> None:
         c = c if isinstance(c, list) else list(c.values())
         return {str(x.get("id", x.get("number"))): {"status": x.get("status"), "summary": x.get("summary", x.get("line"))} for x in c}
     doc = {"description": "E-141 humming: before = committed validation/humming.json; after = the same report in a shadow tree whose E-058 benchmark table "
-                          "and humming rows come from the candidate (the E-058 command, no builder column, so criterion 2-3 use the E-058 comparators). Reported only.",
+                          "and humming rows come from the candidate (the E-058 command, no builder column, so criterion 2-3 use the E-058 comparators). Reported only. "
+                          "Criterion 4's 'over the cycle' figures come from the production cycle-bias file (E-108b), not re-run: they are production's.",
            "before": lines(json.loads((ROOT / "validation/humming.json").read_text())), "after": lines(json.loads((after / "humming.json").read_text()))}
     (VAL / "humming_compare.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     for k in doc["after"]:
