@@ -14,16 +14,18 @@
  *         V = variance of f over the 2N rows of A and B. Base rows are pseudo-random (seeded), not a
  *         quasi-random sequence; confidence intervals come from resampling base rows (percentile bootstrap).
  *         Uniforms map to each input through its inverse CDF (the same transform as rng.ts `sample`), and to a
- *         discrete input by equal-width bins.
+ *         discrete input by equal-width bins; a normal input through the standard-normal quantile.
  * Sources: Saltelli A. et al. (2010), Computer Physics Communications 181(2):259–270; Jansen M.J.W. (1999),
  *         Computer Physics Communications 117(1–2):35–43.
  */
 
 import { makeRng, type Distribution } from "./rng.ts";
+import { normalInv } from "./normal.ts";
 import { quantile } from "./stats.ts";
 
 /** Inverse CDF of an assumption distribution at u ∈ [0, 1) (rng.ts `sample` with u supplied). */
 export function inverseCdf(dist: Distribution, value: number, u: number): number {
+  if (!(u >= 0 && u < 1)) throw new Error(`inverseCdf: u must be in [0, 1) (got ${u})`);
   switch (dist.type) {
     case "fixed":
       return value;
@@ -34,8 +36,13 @@ export function inverseCdf(dist: Distribution, value: number, u: number): number
       const c = (mode - min) / (max - min);
       return u < c ? min + Math.sqrt(u * (max - min) * (mode - min)) : max - Math.sqrt((1 - u) * (max - min) * (max - mode));
     }
-    case "normal":
-      throw new Error("inverseCdf: normal inputs are not used by the Sobol panel");
+    case "normal": {
+      // Standard-normal quantile (normal.ts) scaled to the input: the pooled fee draws (fees_pool_z_*, E-101) and the
+      // insurance-trend draw (ins_trend_z, E-136) are normal. u = 0 (probability 2⁻³² per uniform with rng.ts's 32-bit
+      // generator) maps to half a generator step, so the quantile stays finite and inside the sampler's own tail.
+      if (!(dist.sd > 0) || !Number.isFinite(dist.mean)) throw new Error("inverseCdf: a normal input needs a finite mean and sd > 0");
+      return dist.mean + dist.sd * normalInv(u > 0 ? u : 2 ** -33);
+    }
   }
 }
 
