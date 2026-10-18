@@ -4153,7 +4153,84 @@
    "rule": "New gate style (Paul, 2026-10-17; cycle_rules), tolerances fixed here; start years 2005-2019 unless named. ADOPT only if ALL hold. TARGET: T1 pooled bias (full cycle): |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 123); T2a bust (2005-2009) and T2b expansion (2010-2019): the same, each; T3 county skill vs last3: production minus candidate county mean absolute log error > 1 x SE clustered by state (paired by county and start year); T4 state skill vs last1: production minus candidate statewide mean absolute log error (state five-year totals, paired by state and start year) > 1 x SE clustered by state. NO WORSE: N1 county 50% and 80% coverage: |coverage - nominal| no more than production's + 0.02; N2 the same for statewide totals; N3 bias by county type (rural, suburban, urban): |median signed error| no more than production's + 0.02; N4 six tuning retrocasts: mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009 candidate minus production county mean absolute log error <= 0.05. Small-count floor (Paul, 2026-10-18): no tolerance here is a count of homes, so it does not bite. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: every metric before and after, bias by start year, the E-058 subset, betas by fold, PA and NH headlines, humming before and after.",
    "disclosures": "Comparator: production at integration commit b0c4854 (E-117 adopted, D-150; E-120, E-121, E-122 rejected and inert). Not blind to the cycle: E-108b, E-105, E-121 and E-122 showed the bias by phase. Not built on E-120/E-121/E-122 (other cycle drivers; same gate and back-test path as E-122). HVS is not revised in these reports, so the as-published choice and today's series coincide for 2005-2025; the 1 June date is a documented conservative lag. Breaks inside the 15-year window (2002 revision to 2000-census weights) are taken as published. The 2025 report omits October 2025 (lapse in federal funding; headlines only). Fold betas use outcomes later than the forecast start (out of sample by state and window, not real time); retrocasts use a beta fitted on outcomes to 2024 (a no-harm check, as E-121 N4). No-inspection rule (Paul, 2026-10-18): no production output for Washington, North Carolina, Michigan or Montana is read, printed or summarised; the gates and tables are pooled or PA/NH only; sealed county-years are dropped at load by the back-test (D-087, D-151); HVS state vacancy rates are inputs, not sealed outcomes.",
    "registered": "2026-10-17",
-   "decisions": "D-160"
+   "decisions": "D-160",
+   "decision": "reject",
+   "before": {
+    "start_years_2005_2019": {
+     "county_mae": 0.6013,
+     "statewide_mae": 0.3839,
+     "bias_full_cycle": -0.0165,
+     "bias_bust": -0.5814,
+     "bias_expansion": 0.1878,
+     "bias_by_type": {
+      "rural": -0.0416,
+      "suburban": 0.0511,
+      "urban": 0.0546
+     },
+     "coverage_county": {
+      "50": 0.355,
+      "80": 0.674,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.305,
+      "80": 0.545,
+      "n": 740
+     },
+     "downturn_county_mae": 0.7403,
+     "bias_e058": 0.1836
+    },
+    "retro_mean_is_over_actual": 13.1549,
+    "humming_e058": "criterion 3 met (state model - last1 -0.0356 +/- 0.0073; county ties last3); criterion 4 not met (+0.184; urban +0.315)",
+    "PA": "138,620 (120,694-169,533)",
+    "NH": "26,678 (21,278-37,232)"
+   },
+   "after": {
+    "start_years_2005_2019": {
+     "county_mae": 0.5786,
+     "statewide_mae": 0.4194,
+     "bias_full_cycle": -0.1581,
+     "bias_bust": -0.4544,
+     "bias_expansion": -0.021,
+     "bias_by_type": {
+      "rural": -0.1638,
+      "suburban": -0.1401,
+      "urban": -0.1435
+     },
+     "coverage_county": {
+      "50": 0.376,
+      "80": 0.693,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.193,
+      "80": 0.377,
+      "n": 740
+     },
+     "downturn_county_mae": 0.6675,
+     "bias_e058": 0.0052
+    },
+    "retro_mean_is_over_actual": 14.0754,
+    "beta": "all start years -0.04 per point (northeast pooled -0.028); fold national betas -0.0275 to -0.0675, inside the grid",
+    "gates": {
+     "T1_pooled_bias_reduced_by_more_than_1se": false,
+     "T2a_bust_bias_reduced_by_more_than_1se": true,
+     "T2b_expansion_bias_reduced_by_more_than_1se": true,
+     "T3_county_mae_gain_more_than_1se": true,
+     "T4_statewide_mae_gain_more_than_1se": false,
+     "N1_coverage_50_80_county_within_0_02": true,
+     "N2_coverage_50_80_statewide_within_0_02": false,
+     "N3_bias_by_type_no_worse_than_0_02": false,
+     "N4_retrocasts_1_05x_and_none_leaves_range": false,
+     "N5_downturn_mae_not_worse_than_0_05": true
+    },
+    "humming_e058_after": "criterion 3 lost (state model - last1 +0.0408 +/- 0.0161; county ties last3, -0.0022 +/- 0.0098); criterion 4 +0.005 (rural -0.008, suburban +0.070, urban +0.171): still not met; cycle rows not re-run",
+    "PA": "146,960 (128,859-180,438), +6.0%",
+    "NH": "29,295 (23,360-40,590), +9.8%",
+    "goldens": "match in both modes (no --accept)"
+   },
+   "closed": "2026-10-17",
+   "note": "REJECTED under the registered rule: passes T2a (bust bias -0.581 -> -0.454), T2b (expansion +0.188 -> -0.021), T3 (county MAE 0.601 -> 0.579, gain 0.023 +/- 0.009), N1 (county coverage 50/80 0.355/0.674 -> 0.376/0.693) and N5 (bust county MAE -0.073); fails T1 (pooled bias -0.017 -> -0.158: the two phases' errors no longer offset), T4 (statewide MAE 0.384 -> 0.419), N2 (statewide coverage 50/80 0.305/0.545 -> 0.193/0.377), N3 (rural -0.042 -> -0.164, suburban +0.051 -> -0.140, urban +0.055 -> -0.144) and N4 (retrocast IS/actual 13.15 -> 14.08, 1.07x; none leaves its range). One state-wide factor moves all of a state's counties together, so county errors fall while state totals miss more and their ranges, fitted without the drift, are too narrow. Production, assumptions and goldens unchanged. Result validation/experiments/e123/result.json; humming validation/experiments/e123/humming_compare.json."
   }
  ]
 }
