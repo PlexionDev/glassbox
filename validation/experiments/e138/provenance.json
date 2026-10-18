@@ -1,0 +1,45 @@
+{
+ "description": "E-138 raw files (outputs/e138/raw/, git-ignored; re-fetch with `uv run python -m pipeline.e138_builder_rule fetch`)",
+ "not_used": "Freddie Mac PMMS: its terms bar automated access and redistribution without a written license (checked for E-129, 2026-10-17)",
+ "files": [
+  {
+   "id": "fhfa_mirs_table9",
+   "name": "MIRS Table 9: terms on conventional single-family mortgages, annual national averages, all homes (1963-2018)",
+   "publisher": "Federal Housing Finance Agency",
+   "url": "https://www.fhfa.gov/sites/default/files/Table9-2018-by-Year.xls",
+   "file": "mirs_table9.xls",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.fhfa.gov/data/mirs",
+   "terms_note": "Checked 2026-10-18. FHFA (a federal agency) and the Census Bureau publish these files as U.S. Government works (17 U.S.C. 105), public domain, keyless; no dataset-specific terms on the MIRS page; Census open-data policy https://www.census.gov/about/policies/open-gov/open-data.html",
+   "bytes": 62464,
+   "sha256": "de8e24303a351adc54de8d92d3eb1f1bc89ddf02b40777ac8c665998ef85aa04",
+   "accessed": "2026-10-18"
+  },
+  {
+   "id": "fhfa_mirs_table17",
+   "name": "MIRS Table 17: terms on conventional single-family mortgages, monthly national averages, all homes (1973-2019)",
+   "publisher": "Federal Housing Finance Agency",
+   "url": "https://www.fhfa.gov/sites/default/files/Table17-2019-by-Month.xls",
+   "file": "mirs_table17.xls",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.fhfa.gov/data/mirs",
+   "terms_note": "Checked 2026-10-18. FHFA (a federal agency) and the Census Bureau publish these files as U.S. Government works (17 U.S.C. 105), public domain, keyless; no dataset-specific terms on the MIRS page; Census open-data policy https://www.census.gov/about/policies/open-gov/open-data.html",
+   "bytes": 107008,
+   "sha256": "396eb78735366ff537f8da305ebbde7db29bb3b2684e18214e22005164767fa0",
+   "accessed": "2026-10-18"
+  },
+  {
+   "id": "census_bps_national_annual",
+   "name": "New privately owned housing units authorized by building permits, annual, United States (1959-)",
+   "publisher": "U.S. Census Bureau",
+   "url": "https://www.census.gov/construction/nrc/xls/permits_cust.xls",
+   "file": "permits_cust.xls",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.census.gov/construction/bps/",
+   "terms_note": "Checked 2026-10-18. FHFA (a federal agency) and the Census Bureau publish these files as U.S. Government works (17 U.S.C. 105), public domain, keyless; no dataset-specific terms on the MIRS page; Census open-data policy https://www.census.gov/about/policies/open-gov/open-data.html",
+   "bytes": 358912,
+   "sha256": "038549d7eb9eaee31415d00c50fce61bfcef8e5c7c0f85d7464f4aa8b27dcac0",
+   "accessed": "2026-10-18"
+  }
+ ]
+}
