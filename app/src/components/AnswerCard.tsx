@@ -1,6 +1,6 @@
 /** The guided answer: one sentence with range, odds and confidence, a "why" line, separate lines, limits and reproduce. */
 import type { AnswersFile, Choice, Economy, MathStep, Part, Quant } from "../../lib/answers.ts";
-import { answerParts, confidenceSentence, oddsSentence, reproduceLine, whyLine } from "../../lib/answers.ts";
+import { ECONOMY_LABEL, answerParts, confidenceSentence, oddsSentences, reproduceLine, whyLine } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
 
 export type OpenMath = (choice: Choice, label: string, value: string, extra?: { title: string; steps: MathStep[] }) => void;
@@ -26,6 +26,12 @@ export function RangeText({ q, choice, what, onShowMath, steps }: { q: Quant; ch
   );
 }
 
+/** The "About these labels" panel is a closed <details>: open it when its link is followed. */
+export function openAboutLabels(): void {
+  const d = document.getElementById("about-labels");
+  if (d instanceof HTMLDetailsElement) d.open = true;
+}
+
 export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: AnswersFile; choice: Choice; economy: Economy; onShowMath: OpenMath }) {
   const parts = answerParts(answers, choice, economy);
   const run = answers.runs[choice.run]!;
@@ -33,23 +39,32 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
   const r = choice.conditions[economy]!;
   const mh = answers.context.manufactured_placed_five_year;
   const why = whyLine(choice);
+  const o = oddsSentences(answers, choice, economy);
+  const typicalOnly = economy !== "typical";
   return (
     <section className="answer" aria-labelledby="answer-title">
-      <h2 id="answer-title">{answers.state}: {choice.label}</h2>
-      <p className="answer-sentence" aria-live="polite"><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
-      <p className="answer-line">{oddsSentence(choice, economy)}</p>
-      <p className="answer-line">{confidenceSentence(choice, economy)} <span className="text-small">(Display rule: up to 1.5 times is higher, up to 3 times medium, above 3 low.)</span></p>
+      <h2 id="answer-title">{answers.state}: {choice.label}{choice.stand_in && <> <span className="badge badge-stand-in">{choice.stand_in}</span></>}</h2>
+      <div aria-live="polite">
+        <p className="answer-sentence"><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
+        {o && <p className="answer-line">{o.any}</p>}
+        {o && <p className="answer-line">{o.meaningful}</p>}
+        <p className="answer-line">{confidenceSentence(answers, choice, economy)} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
+      </div>
+      {r.stress_label && <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions: {r.stress_label} (E-135).</p>}
+      {typicalOnly && (r.same_as_typical
+        ? <p className="text-note">This reform's added homes do not depend on current-law homes, so its range is the same under every economy; only the current-law comparison and the meaningful threshold (and so its chance) move. The year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy.</p>
+        : <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions the five-year statewide range, the current-law comparison, the odds and the confidence label change; the year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy. Statewide ranges under expansion and downturn were not checked against the back-test and are likely too narrow (E-134).</p>)}
       {why && <p className="answer-why">{why}</p>}
       {choice.cost_only && <p className="text-note">Cost-only headline: counts homes that pencil because of the cost saving; the site-feasibility effect is reported on its own line below and not added.</p>}
 
       {choice.separate_lines.map((l) => (
         <p key={l.id} className="separate-line">
-          <strong>Separate line, not added above: {l.label}.</strong> <RangeText q={l.five_year} choice={choice} what={l.label} onShowMath={onShowMath} steps={l.steps} />. <span className="text-small">{l.note}</span>
+          <strong>Separate line, not added above: {l.label}{typicalOnly ? " (typical economy)" : ""}.</strong> <RangeText q={l.five_year} choice={choice} what={l.label} onShowMath={onShowMath} steps={l.steps} />. <span className="text-small">{l.note}</span>
         </p>
       ))}
       {mh && (
         <p className="separate-line">
-          <strong>Separate line, not added above: manufactured homes placed {answers.forecast_years[0]}–{answers.forecast_years[answers.forecast_years.length - 1]} under current law.</strong>{" "}
+          <strong>Separate line, not added above: manufactured homes placed {answers.forecast_years[0]}–{answers.forecast_years[answers.forecast_years.length - 1]} under current law{typicalOnly ? " (typical economy)" : ""}.</strong>{" "}
           <RangeText q={mh} choice={choice} what="manufactured homes placed, current law" onShowMath={onShowMath} steps={answers.context.manufactured_steps} />. <span className="text-small">{answers.context.manufactured_note}</span>
         </p>
       )}

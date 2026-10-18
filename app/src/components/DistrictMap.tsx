@@ -84,7 +84,8 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
         fitBoundsOptions: { padding: 20 },
         attributionControl: false,
       });
-      m.on("load", () => setReady(true));
+      // Fit again once loaded: the container can still be settling its size when the map is created.
+      m.on("load", () => { m.resize(); m.fitBounds(boundsOf(bundle.geometry), { padding: 20, animate: false }); setReady(true); });
       m.on("click", "fill", (e: MapMouseEvent & { features?: { properties?: Record<string, unknown> }[] }) => {
         const d = e.features?.[0]?.properties?.district;
         if (typeof d === "string") setSelected(d);
@@ -126,7 +127,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
         </fieldset>
         <label>Bill{" "}
           <select value={scenario} onChange={(e) => setScenario(e.target.value)}>
-            {scenarios.map((s) => <option key={s.id} value={s.id}>{s.bill}</option>)}
+            {scenarios.map((s) => <option key={s.id} value={s.id}>{s.bill}{s.stand_in ? ` (${s.stand_in})` : ""}</option>)}
           </select>
         </label>
         <label>Shade by{" "}
@@ -155,7 +156,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
             <>
               <h2>{districtName(bundle, chamber, selected)}</h2>
               {detail.map(({ s, st }) => (
-                <p key={s.id}><strong>{s.bill}</strong>: likely to be permitted, 80% range {formatCount(st.p10)} to {formatCount(st.p90)} added {s.unit}, median {formatCount(st.p50)}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
+                <p key={s.id}><strong>{s.bill}</strong>{s.stand_in && <> <span className="badge badge-stand-in">{s.stand_in}</span></>}: likely to be permitted, 80% range {formatCount(st.p10)} to {formatCount(st.p90)} added {s.unit}, median {formatCount(st.p50)}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
               ))}
               {lr?.note && (
                 <div className="long-range" role="note" aria-label="Long-range context">
@@ -190,7 +191,8 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
           </tbody>
         </table>
       </div>
-      {bundle.manifest.fixture && <p className="text-note">Shapes are invented rectangles in a fixture bundle. Real boundaries (Census state legislative districts, public domain) arrive with the districts branch.</p>}
+      {bundle.manifest.fixture && <p className="text-note">Shapes are invented rectangles in a fixture bundle. Real boundaries (Census state legislative districts, public domain) come from the districts build.</p>}
+      {sc?.stand_in && <p className="text-note">{sc.bill}: {sc.stand_in}.</p>}
       {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
     </>
   );
