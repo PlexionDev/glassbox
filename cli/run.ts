@@ -2027,7 +2027,7 @@ async function main(): Promise<void> {
   // Demographics (D-062): households formed, homes released by older owners, county balance 2027–2031.
   // Not run as of a past date (D-072): the projection inputs (Vintage 2025 estimates, ACS 2020–24) postdate any cutoff,
   // and retrocasts score permits, not households.
-  const demo: Awaited<ReturnType<typeof countyDemographics>> = asOf ? { counties: [], missing: [] } : await countyDemographics(DATA, stateFips, contexts.map((c) => c.geoid), params);
+  const demo: Awaited<ReturnType<typeof countyDemographics>> = asOf ? { counties: [], missing: [] } : await countyDemographics(DATA, stateFips, contexts.map((c) => c.geoid), params, seed);
   mark("demographics: county projections");
   const yIdx = years.map((y) => y - DEMO_BASE_YEAR);
   const releaseStateDraws = new Float64Array(draws);

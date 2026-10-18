@@ -361,14 +361,35 @@ def loo_rows(lots: dict) -> list[dict]:
 
 
 def release_rows(rel: dict) -> list[dict]:
+    """Older-owner releases on the four fresh states. With the per-county ranges production draws (E-128, D-158:
+    release_validation_states.json `holdout`), 80% and 50% coverage with state-cluster intervals; otherwise the
+    published full-support range as before."""
     out = []
+    ho = rel.get("holdout")
     for name, co in rel["cohorts"].items():
         if name == "55_64_to_65_74":
             continue  # placeholder pre-65 rate, not used by the model (as the scorecard)
-        bys = co["by_state"]
-        out.append(_row("held-out state", "2010 to 2020", f"releases, owners {name.replace('_to_', ' -> ').replace('_', '-')}",
-                        "validation/release_validation_states.json (FL, OH, MN, AZ: not used to set any rate)",
-                        co["counties"], len(bys), co["share_of_counties_within_model_range"], None, gating=True,
+        by = f"releases, owners {name.replace('_to_', ' -> ').replace('_', '-')}"
+        src = "validation/release_validation_states.json (FL, OH, MN, AZ: not used to set any rate)"
+        if ho:
+            rows = ho["cohorts"][name]
+            cl: dict[str, list[float]] = {}
+            for r in rows:
+                v = cl.setdefault(r["state"], [0, 0, 0])
+                v[0] += 1
+                v[1] += r["lo80"] <= r["e"] <= r["hi80"]
+                v[2] += r["lo50"] <= r["e"] <= r["hi50"]
+            ci = cluster_ci(list(cl.values()), [1, 2], f"releases|{name}")
+            n = len(rows)
+            w = {"50 (log width)": r3(median(r["hi50"] - r["lo50"] for r in rows)), "80 (log width)": r3(median(r["hi80"] - r["lo80"] for r in rows))}
+            out.append(_row("held-out state", "2010 to 2020", by, src + " holdout", n, len(cl), sum(v[1] for v in cl.values()) / n,
+                            sum(v[2] for v in cl.values()) / n, ci[0], ci[1], None, w, gating=True,
+                            note=f"range = the one production draws (E-128): each band's rate from its own triangular, times a county term; "
+                                 f"{ho['mechanism']}; the published full-support range (all bands at one end, not an 80% range) covered "
+                                 f"{co['share_of_counties_within_model_range']}; width in log units of the share still owning; independent cases = states"))
+            continue
+        out.append(_row("held-out state", "2010 to 2020", by, src,
+                        co["counties"], len(co["by_state"]), co["share_of_counties_within_model_range"], None, gating=True,
                         status50=NYM, note="one published model range (its level is not stated as 80%; compared with the 80% band as the "
                                            "scorecard does); no 50% range and no draws saved, so 50% is not yet measurable; no per-county "
                                            "rows, so no cluster interval"))

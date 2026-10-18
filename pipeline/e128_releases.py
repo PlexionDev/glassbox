@@ -16,8 +16,14 @@ Data:   2010 SF1 H17 and 2020 DHC H13 owner and renter households by householder
         report scores). No permit table is read, so no sealed county-year (D-087, D-151) can enter; the locked test set
         has no release family (validation/locked_test_set.json), so nothing locked is read. No production run output is
         read by this module.
-Output: validation/experiments/e128/diagnosis.json
-Usage:  uv run python -m pipeline.e128_releases diagnose
+          score     — (after pre-registration) before (production's draws as they are) and the candidate (pooled
+                      ranges with a county term, pipeline/release_backtest.py fit_pooled, refitted leave-one-state-out)
+                      on the four fresh states: 80% / 50% coverage, state-cluster intervals, interval scores;
+          headlines — PA and NH production runs (net homes, long-range flags and balances, county balances, releases);
+          apply     — writes the six-state fit (validation/release_fit.json) into assumptions/demographics.yaml;
+          gates     — the pre-registered E-128 rule applied to score + headlines + the humming report.
+Output: validation/experiments/e128/{diagnosis,score,headlines_before,headlines_after,result}.json
+Usage:  uv run python -m pipeline.e128_releases diagnose|score|headlines --label before|after|apply|gates
 """
 
 from __future__ import annotations
@@ -29,8 +35,12 @@ import random
 import statistics as st
 from pathlib import Path
 
+import subprocess
+
 import polars as pl
 import yaml
+
+from pipeline import release_backtest as R
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "validation/experiments/e128"
@@ -291,11 +301,223 @@ def cmd_diagnose() -> None:
     print(json.dumps(out, indent=1))
 
 
+# --------------------------------------------------------------------------- score (after pre-registration)
+
+
+def _metrics(rows: list[dict], key: str) -> dict:
+    out = score_ranges(rows, key)
+    out.pop("by_state")
+    out["by_state"] = {ABBR[s]: {"n": len(rs), **{f"coverage_{lv}": r4(sum(r[f"lo{lv}"] <= r["e"] <= r[f"hi{lv}"] for r in rs) / len(rs)) for lv in LEVELS},
+                                 **{f"interval_score_{lv}": r4(st.fmean(interval_score(r[f"lo{lv}"], r[f"hi{lv}"], r["e"], 1 - a) for r in rs)) for lv, a in LEVELS.items()}}
+                       for s in sorted({r["state"] for r in rows}) for rs in [[r for r in rows if r["state"] == s]]}
+    return out
+
+
+def _is_diff(before: list[dict], after: list[dict], key: str) -> dict:
+    """Mean interval score after minus before (paired by county), with a state-cluster bootstrap 95% interval."""
+    b = {r["geoid"]: r for r in before}
+    pairs = [(b[r["geoid"]], r) for r in after]
+    out = {}
+    for lv, a in LEVELS.items():
+        d = [{"state": x["state"], "d": interval_score(y[f"lo{lv}"], y[f"hi{lv}"], y["e"], 1 - a) - interval_score(x[f"lo{lv}"], x[f"hi{lv}"], x["e"], 1 - a)} for x, y in pairs]
+        out[lv] = {"mean": r4(st.fmean(r["d"] for r in d)), "ci95": cluster_ci(d, f"{key}|isd{lv}", lambda rs: st.fmean(r["d"] for r in rs))}
+    return out
+
+
+# demographics-v1 (production before E-128): pinned so the score can be re-run after an adoption.
+V1 = {"65_74": {"min": 0.02, "mode": 0.025, "max": 0.035}, "75_84": {"min": 0.04, "mode": 0.05, "max": 0.065},
+      "85_plus": {"min": 0.12, "mode": 0.155, "max": 0.20}}
+
+
+def cmd_score() -> None:
+    cohorts = R.load_cohorts(R.ALL_STATES)
+    v1 = V1
+    before = R.holdout(cohorts, False, v1, {b: 0.0 for b in BANDS})
+    cand = R.holdout(cohorts, True, v1, {})
+    prod = R.fit_pooled(cohorts, R.ALL_STATES)
+    out = {"id": "E-128", "decision": "D-158", "scored_states": [ABBR[s] for s in VALIDATION_STATES],
+           "before_mechanism": before["mechanism"], "candidate_mechanism": cand["mechanism"], "cohorts": {},
+           "candidate_fits_leave_one_state_out": {ABBR[h]: f for h, f in cand["fits"].items()},
+           "production_fit_all_six_states": {"rates": prod["rates"], "county_sd": prod["county_sd"], "components": prod["components"]}}
+    for cohort in COHORTS:
+        b, c = before["cohorts"][cohort], cand["cohorts"][cohort]
+        errs = errors([r for r in cohorts[cohort] if r["state"] in VALIDATION_STATES], cohort, V1)
+        legacy = r4(sum(lo <= r["e"] <= hi for r in errs for lo, hi in [support(cohort, V1, r["w"])]) / len(errs))
+        out["cohorts"][cohort] = {"legacy_published_range_80": legacy, "before": _metrics(b, f"{cohort}|b"), "candidate": _metrics(c, f"{cohort}|c"),
+                                  "interval_score_change": _is_diff(b, c, cohort)}
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "score.json").write_text(json.dumps(out, indent=1, default=lambda x: round(x, 6)) + "\n")
+    print(json.dumps({k: {kk: (vv if kk == "interval_score_change" else {x: vv.get(x) for x in ("coverage_80", "ci95_80", "coverage_50", "ci95_50", "interval_score_80", "interval_score_50", "median_width_80_log")} if isinstance(vv, dict) else vv)
+                          for kk, vv in v.items()} for k, v in out["cohorts"].items()}, indent=1))
+
+
+# --------------------------------------------------------------------------- headlines (PA and NH only)
+
+
+HEADLINE_STATES = {"42": "PA", "33": "NH"}
+
+
+def _p(x: dict) -> dict:
+    return {k: x[k] for k in ("p10", "p50", "p90") if k in x}
+
+
+def cmd_headlines(label: str) -> None:
+    out = {"label": label, "states": {}}
+    for fips, ab in HEADLINE_STATES.items():
+        od = ROOT / f"outputs/e128/{label}"
+        subprocess.run(["node", "cli/run.ts", "--state", fips, "--out-dir", str(od)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        run = json.loads((od / f"run_{fips}.json").read_text())
+        lr, vg, dm = run["long_range_context"], run["value_gap"], run["demographics"]
+        out["states"][ab] = {
+            "assumptions_versions": run["assumptions_versions"],
+            "net_homes_five_year_total": _p(vg["net_homes_five_year"]["total"]),
+            "homes_reaching_market_five_year": vg.get("homes_reaching_market_five_year"),
+            "long_range_counts": lr["counts"],
+            "long_range_release_speed_multipliers": lr["release_speed"]["multipliers"],
+            "long_range_state_balance": {k: {w: _p(v[w]) for w in ("balance_2027_2031", "balance_2027_2036", "balance_2027_2040")} for k, v in lr["state"].items()
+                                         if isinstance(v, dict) and "balance_2027_2031" in v},
+            "county_balance_2027_2031": {c["geoid"]: _p(c["balance_2027_2031"]) for c in dm["counties"]},
+            "county_releases_2027_2031": {c["geoid"]: _p(c["homes_released_by_older_owners_2027_2031"]) for c in dm["counties"]},
+            "state_releases_2027_2031_sum_of_county_p50": sum(c["homes_released_by_older_owners_2027_2031"]["p50"] for c in dm["counties"]),
+        }
+    (OUT_DIR / f"headlines_{label}.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps({ab: {k: v for k, v in x.items() if k in ("net_homes_five_year_total", "long_range_release_speed_multipliers", "state_releases_2027_2031_sum_of_county_p50")}
+                      for ab, x in out["states"].items()}, indent=1))
+
+
+# --------------------------------------------------------------------------- apply (only if the gates pass)
+
+
+def cmd_apply() -> None:
+    """Write the six-state fit into assumptions/demographics.yaml (rates to 4 decimals, county scales to 3)."""
+    f = json.loads((ROOT / "validation/release_fit.json").read_text())
+    path = ROOT / "assumptions/demographics.yaml"
+    lines = path.read_text().split("\n")
+    cur = None
+    for i, ln in enumerate(lines):
+        if ln.startswith("version: "):
+            lines[i] = "version: demographics-v2"
+        if ln.strip().startswith("- id: "):
+            cur = ln.strip()[6:]
+        for b in BANDS:
+            if cur == f"dg_release_rate_{b}":
+                d = {k: round(v, 4) for k, v in f["rates"][b].items()}
+                if ln.strip().startswith("value: "):
+                    lines[i] = f"    value: {d['mode']}"
+                if ln.strip().startswith("distribution: "):
+                    lines[i] = f"    distribution: {{ type: triangular, min: {d['min']}, mode: {d['mode']}, max: {d['max']} }}"
+    text = "\n".join(lines)
+    if "dg_release_county_sd_" not in text:
+        anchor = "  - id: dg_share_released_to_market"
+        block = "".join(
+            f"  - id: dg_release_county_sd_{b}\n"
+            f"    label: \"County release term, owners {b.replace('_plus', '+').replace('_', '–')}: scale s of the county factor exp(s z) on the drawn rate (E-128)\"\n"
+            f"    value: {round(f['county_sd'][b], 3)}\n"
+            "    distribution: { type: fixed }\n"
+            "    units: log scale (z ~ N(0, 1), one per county and draw, shared by the three bands)\n"
+            "    source: \"Fitted to the 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ (E-128, D-158; validation/release_fit.json)\"\n"
+            "    citation: >-\n"
+            "      Within-state spread of county log errors in the share still owning (10th–90th percentile, states weighted equally), "
+            "after each state's own mean; pipeline/release_backtest.py fit_pooled.\n"
+            "    rationale: >-\n"
+            "      Counties within a state differ in how many older owners stay owners (mostly through the cohort's household count: deaths, "
+            "moves out and moves in), far more than the national rate is uncertain; the county term carries that spread, so state totals "
+            "are not given it in full.\n"
+            "    evidence: derived\n"
+            "    last_reviewed: 2026-10-17\n\n" for b in BANDS)
+        text = text.replace(anchor, block + anchor, 1)
+    path.write_text(text)
+    print(f"wrote {path.relative_to(ROOT)}")
+
+
+# --------------------------------------------------------------------------- gates
+
+
+TOL_REL, TOL_ABS = 0.02, 2  # small-count floor: within 2% or 2 homes, whichever is larger
+FLAG_REL, FLAG_ABS = 0.10, 2  # flag counts: within 10% or 2 areas, whichever is larger
+
+
+def _within(b: float, a: float, rel: float, ab: float) -> bool:
+    return abs(a - b) <= max(rel * abs(b), ab)
+
+
+def _flags(counts: dict, prefix: str = ""):
+    for k, v in counts.items():
+        if isinstance(v, dict):
+            yield from _flags(v, f"{prefix}{k}.")
+        elif k != "areas":
+            yield f"{prefix}{k}", v
+
+
+def cmd_gates(before_ref: str) -> None:
+    sc = json.loads((OUT_DIR / "score.json").read_text())
+    hb, ha = (json.loads((OUT_DIR / f"headlines_{x}.json").read_text())["states"] for x in ("before", "after"))
+    hum_b = json.loads(subprocess.run(["git", "show", f"{before_ref}:validation/humming.json"], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+    hum_a = json.loads((ROOT / "validation/humming.json").read_text())
+    g: dict = {}
+    for cohort in COHORTS:
+        c, b = sc["cohorts"][cohort]["candidate"], sc["cohorts"][cohort]["before"]
+        g[f"T1_{cohort}_80_in_70_90"] = 0.70 <= c["coverage_80"] <= 0.90
+        g[f"T2_{cohort}_50_in_40_60"] = 0.40 <= c["coverage_50"] <= 0.60
+        g[f"T3_{cohort}_interval_score_lower_80_and_50"] = c["interval_score_80"] < b["interval_score_80"] and c["interval_score_50"] < b["interval_score_50"]
+    rb, ra = _crit1_rows(hum_b), _crit1_rows(hum_a)
+    moved = [k for k in rb if not k[2].startswith("releases,") and (k not in ra or any(
+        (rb[k][f] is None) != (ra[k][f] is None) or (rb[k][f] is not None and abs(rb[k][f] - ra[k][f]) > 0.005) for f in ("coverage_80", "coverage_50"))
+        or rb[k]["status_80"] != ra[k]["status_80"] or rb[k]["status_50"] != ra[k]["status_50"])]
+    g["N1_other_criterion_1_rows_unchanged_within_0_005"] = not moved
+    fails_n2, fails_n3, fails_n4 = [], [], []
+    for ab in HEADLINE_STATES.values():
+        fb, fa = dict(_flags(hb[ab]["long_range_counts"])), dict(_flags(ha[ab]["long_range_counts"]))
+        fails_n2 += [f"{ab} {k}: {fb[k]} -> {fa.get(k)}" for k in fb if fa.get(k) is None or not _within(fb[k], fa[k], FLAG_REL, FLAG_ABS)]
+        nb, na = hb[ab]["net_homes_five_year_total"]["p50"], ha[ab]["net_homes_five_year_total"]["p50"]
+        if not _within(nb, na, TOL_REL, TOL_ABS):
+            fails_n3.append(f"{ab} net homes {nb} -> {na}")
+        for w in ("balance_2027_2031", "balance_2027_2036", "balance_2027_2040"):
+            x, y = hb[ab]["long_range_state_balance"]["baseline"][w]["p50"], ha[ab]["long_range_state_balance"]["baseline"][w]["p50"]
+            if not _within(x, y, TOL_REL, TOL_ABS):
+                fails_n3.append(f"{ab} long-range {w} {x} -> {y}")
+        for geo, x in hb[ab]["county_balance_2027_2031"].items():
+            y = ha[ab]["county_balance_2027_2031"][geo]
+            if not _within(x["p50"], y["p50"], TOL_REL, TOL_ABS):
+                fails_n4.append(f"{ab} {geo} {x['p50']} -> {y['p50']}")
+    g["N2_long_range_flag_counts_within_10pct_or_2"] = not fails_n2
+    g["N3_net_homes_and_long_range_medians_within_2pct_or_2"] = not fails_n3
+    g["N4_D062_county_balances_within_2pct_or_2"] = not fails_n4
+    res = {"id": "E-128", "decision": "D-158", "gates": g, "adopt": all(g.values()),
+           "failures": {"N1": moved and [" | ".join(k) for k in moved], "N2": fails_n2, "N3": fails_n3, "N4": fails_n4},
+           "before_ref_for_humming": before_ref,
+           "release_rows": {cohort: {"legacy_published_range_80": sc["cohorts"][cohort]["legacy_published_range_80"],
+                                     **{k: {x: sc["cohorts"][cohort][k][x] for x in ("coverage_80", "ci95_80", "coverage_50", "ci95_50", "interval_score_80", "interval_score_50",
+                                                                                   "median_width_80_log", "median_width_50_log", "by_state")} for k in ("before", "candidate")},
+                                     "interval_score_change": sc["cohorts"][cohort]["interval_score_change"]} for cohort in COHORTS},
+           "headlines": {ab: {"net_homes_p50": [hb[ab]["net_homes_five_year_total"]["p50"], ha[ab]["net_homes_five_year_total"]["p50"]],
+                              "state_releases_sum_county_p50": [hb[ab]["state_releases_2027_2031_sum_of_county_p50"], ha[ab]["state_releases_2027_2031_sum_of_county_p50"]],
+                              "speed_multipliers": [hb[ab]["long_range_release_speed_multipliers"], ha[ab]["long_range_release_speed_multipliers"]]}
+                         for ab in HEADLINE_STATES.values()}}
+    (OUT_DIR / "result.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({k: res[k] for k in ("gates", "adopt", "failures", "headlines")}, indent=1))
+
+
+def _crit1_rows(h: dict) -> dict:
+    """Criterion 1 rows of a humming.json, keyed by (level, horizon, breakdown)."""
+    c1 = next(c for c in h["criteria"] if str(c.get("id", c.get("number"))) == "1") if isinstance(h.get("criteria"), list) else h["criteria"]["1"]
+    return {(r["level"], r["horizon"], r["breakdown"]): r for r in c1["rows"]}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["diagnose"])
+    ap.add_argument("cmd", choices=["diagnose", "score", "headlines", "apply", "gates"])
+    ap.add_argument("--label", choices=["before", "after"])
+    ap.add_argument("--before-ref", default="HEAD", help="git revision whose validation/humming.json is the 'before' report")
     a = ap.parse_args()
-    {"diagnose": cmd_diagnose}[a.cmd]()
+    if a.cmd == "headlines":
+        if not a.label:
+            ap.error("headlines needs --label")
+        cmd_headlines(a.label)
+    elif a.cmd == "gates":
+        cmd_gates(a.before_ref)
+    else:
+        {"diagnose": cmd_diagnose, "score": cmd_score, "apply": cmd_apply}[a.cmd]()
     return 0
 
 

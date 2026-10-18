@@ -111,8 +111,16 @@ def build() -> dict:
         for name, co in rel_val["cohorts"].items():
             if name == "55_64_to_65_74":
                 continue  # placeholder pre-65 rate, not used by the model
-            v = co["share_of_counties_within_model_range"]
             label = {"65_74_to_75_84": "owners 65–74 → 75–84", "75_plus_to_85_plus": "owners 75+ → 85+"}[name]
+            ho = (rel_val.get("holdout") or {}).get("cohorts", {}).get(name)
+            if ho:  # E-128 (D-158): the 80% range production draws, per county
+                v = round(sum(r["lo80"] <= r["e"] <= r["hi80"] for r in ho) / len(ho), 3)
+                detail = {s: round(sum(r["lo80"] <= r["e"] <= r["hi80"] for r in rs) / len(rs), 3)
+                          for s in sorted({r["state"] for r in ho}) for rs in [[r for r in ho if r["state"] == s]]}
+                add("Range honesty", f"Releases, {label}: fresh-state counties inside the 80% range production draws (FL, OH, MN, AZ; E-128)",
+                    "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", detail)
+                continue
+            v = co["share_of_counties_within_model_range"]
             add("Range honesty", f"Releases, {label}: fresh-state counties inside the model range (FL, OH, MN, AZ)",
                 "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", co["by_state"])
     # Baseline: one benchmark table for the production model (E-058), so every baseline row reads the same file.
