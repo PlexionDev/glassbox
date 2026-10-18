@@ -13,7 +13,8 @@
  *           coverage     the stored tier equals coverageTier(items) (§3d), and no item claims "present" without the
  *                        records to back it (statute sections, enacted clauses or bills, present drafting rules covering
  *                        every core type (CORE_DRAFTING),
- *                        reach rows for the classes the state's own law excludes);
+ *                        reach rows for the classes the state's own law excludes, or a cited row saying it
+ *                        excludes none);
  *           integrity    each section's and bill version's text matches its text_sha256; every record's snapshot date is
  *                        the snapshot's.
  * Why:    The corpus is acquired at run time; these checks make every snapshot verifiable offline.
@@ -122,7 +123,9 @@ export function integrityErrors(doc: Snapshot & { snapshot_date: string }): stri
   claim("introduced_bills", r.bill.some((b) => b.versions.length > 0), "no bill versions");
   const covered = new Set(r.drafting_rule.filter((d) => d.status === "present").map((d) => (d as unknown as { rule_type: string }).rule_type));
   claim("drafting_rules", CORE_DRAFTING.every((t) => covered.has(t)), `present rules do not cover ${CORE_DRAFTING.filter((t) => !covered.has(t)).join(", ")}`);
-  claim("reach_map", r.reach.length > 0 && r.reach.some((x) => (x as unknown as { covered: string }).covered === "n"), "no reach rows, or none records an excluded class");
+  // Present: the classes the state's own law excludes are recorded, or (a state that excludes none) a cited row says so.
+  claim("reach_map", r.reach.length > 0 && r.reach.some((x) => (x as unknown as { covered: string }).covered === "n" || !!(x as unknown as { no_excluded_class?: string }).no_excluded_class),
+    "no reach rows, or none records an excluded class (or that the state excludes none)");
   return errs;
 }
 

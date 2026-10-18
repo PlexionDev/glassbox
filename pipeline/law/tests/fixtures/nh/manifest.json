@@ -1,0 +1,100 @@
+{
+ "note": "Tiny extracts of the official gc.nh.gov pages, cut from the 2026-10-18 acquisition (data/law/nh/2026-10-18/) for offline tests. RSA chapter pages keep their header and only the listed sections' blocks (each block verbatim, except that RSA 674:43 keeps only its paragraph I and RSA 676:4 only its line I(c)(1), each line verbatim); the HB 1079 and HB 1006 status and docket pages keep the sponsor list and the docket table; the bill texts are the full pages. document_sha256 is the full document's checksum on that date.",
+ "snapshot_date": "2026-10-18",
+ "statutes": {
+  "672": {
+   "file": "rsa_672_extract.htm",
+   "url": "https://gc.nh.gov/rsa/html/LXIV/672/672-mrg.htm",
+   "document_sha256": "ee7c97737da1d77d8d2950c9dece0aaab2eb5e65efc5e86178be66056dafd25c",
+   "retrieved": "2026-10-18T19:07:05+00:00"
+  },
+  "674": {
+   "file": "rsa_674_extract.htm",
+   "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "document_sha256": "284b69da9a3eeda16735f0bd2c55dab4179fc532e06a14432ebf4f48184e735b",
+   "retrieved": "2026-10-18T19:07:27+00:00"
+  },
+  "676": {
+   "file": "rsa_676_extract.htm",
+   "url": "https://gc.nh.gov/rsa/html/LXIV/676/676-mrg.htm",
+   "document_sha256": "70e2a58ee05a18e2b23fc4fa63fab6721cd5649269a8d95a196e5d0242b05a1c",
+   "retrieved": "2026-10-18T19:07:49+00:00"
+  },
+  "49-B": {
+   "file": "rsa_49-B_extract.htm",
+   "url": "https://gc.nh.gov/rsa/html/III/49-B/49-B-mrg.htm",
+   "document_sha256": "a03588ac5a26c5c0a8cae9900e038e5247064910d67b2b3c319230a1f1f265f5",
+   "retrieved": "2026-10-18T19:08:11+00:00"
+  },
+  "14": {
+   "file": "rsa_14_extract.htm",
+   "url": "https://gc.nh.gov/rsa/html/I/14/14-mrg.htm",
+   "document_sha256": "7c836135d1f510df25f3b49102cc24237c3f99bd2a5fa4b9f817336b92b13f85",
+   "retrieved": "2026-10-18T19:08:23+00:00"
+  }
+ },
+ "bills": [
+  {
+   "number": "HB 1079",
+   "row": {
+    "session_year": 2026,
+    "lsr": 2594,
+    "lsr_number": "26-2594",
+    "title": "allowing accessory dwelling units to be built within or attached to certain non-conforming structures.",
+    "chapter": 210
+   },
+   "status": {
+    "file": "hb1079_status_extract.htm",
+    "url": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2594&sy=2026&txtFormat=html",
+    "document_sha256": "6e65fd0bda704f788ecef149ec3646fbc1395a7326f98972c392b22a2526cdb9",
+    "retrieved": "2026-10-18T19:11:08+00:00"
+   },
+   "docket": {
+    "file": "hb1079_docket_extract.htm",
+    "url": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_docket.aspx?lsr=2594&sy=2026",
+    "document_sha256": "1504d748ce24bd10916a946192c160a68f93359f3b89601e57b1b771d533a2ad",
+    "retrieved": "2026-10-18T19:11:19+00:00"
+   },
+   "versions": [
+    {
+     "version": "CHAPTERED FINAL VERSION",
+     "file": "hb1079_text_current.htm",
+     "url": "https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?id=1800&sy=2026&txtFormat=html",
+     "document_sha256": "9f34c1170f188d3dfd03f201c353aea3060e33b5bcb5c5e82e33d514ea895ee8",
+     "retrieved": "2026-10-18T19:23:04+00:00"
+    }
+   ]
+  },
+  {
+   "number": "HB 1006",
+   "row": {
+    "session_year": 2026,
+    "lsr": 2293,
+    "lsr_number": "26-2293",
+    "title": "relative to on-site parking requirements for accessory dwelling units.",
+    "chapter": null
+   },
+   "status": {
+    "file": "hb1006_status_extract.htm",
+    "url": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2293&sy=2026&txtFormat=html",
+    "document_sha256": "8949e1e673c7ff85f0be833ef5c2c35ad03f8ca2e6381c7d5ffb44510e433a59",
+    "retrieved": "2026-10-18T19:09:29+00:00"
+   },
+   "docket": {
+    "file": "hb1006_docket_extract.htm",
+    "url": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_docket.aspx?lsr=2293&sy=2026",
+    "document_sha256": "1c0a62c18d50075b74e969ee739ce95d2ef2d2d3c29aee47aaa31290e3f451c4",
+    "retrieved": "2026-10-18T19:09:39+00:00"
+   },
+   "versions": [
+    {
+     "version": "Introduced (HI)",
+     "file": "hb1006_text_HI.htm",
+     "url": "https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?sy=2026&v=HI&id=1493&txtFormat=html",
+     "document_sha256": "2be8fdb2a55be55978b53e0ad08eb152e0238d02724adfee4bf2189728e3a3e2",
+     "retrieved": "2026-10-18T19:09:50+00:00"
+    }
+   ]
+  }
+ ]
+}

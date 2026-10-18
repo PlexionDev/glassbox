@@ -1,0 +1,71 @@
+{
+ "note": "Conflict rules for the New Hampshire reach and conflict check (LAW-MOTOR-BUILD.md §6; L7, D-197), in the form of data/pa_conflicts.json: each rule names an RSA section in the law snapshot that keeps a rule in force which a bill's provision may contradict, located by a quote under 15 words that the check finds in the snapshot. A rule applies when the bill's text matches applies_if and is marked addressed when it matches addressed_if. Confidence: medium = the statute's text on its face reaches the bill's subject; low = a general power or a procedure that a later, specific statute would ordinarily control or that applies only in some cases. Questions for counsel, not conclusions.",
+ "rules": [
+  {
+   "id": "nh_site_plan_multifamily",
+   "topic": "Site plan review",
+   "applies_if": "triplex|quadplex",
+   "addressed_if": "site plan",
+   "statute": {"code": "RSA", "section": "674:43"},
+   "quote": "which are defined as any structures containing more than 2 dwelling units",
+   "explanation": "Where a municipality has given its planning board site plan review, a building with three or more homes is a multi-family development whose site plan the board may review and approve or disapprove; the bill's by-right rule does not mention site plan review.",
+   "confidence": "medium"
+  },
+  {
+   "id": "nh_subdivision_condominium",
+   "topic": "Subdivision review",
+   "applies_if": "duplex|triplex|quadplex",
+   "addressed_if": "not (be )?(considered|deemed) (a |to be a )?subdivision",
+   "statute": {"code": "RSA", "section": "672:14"},
+   "quote": "for the purpose, whether immediate or future, of sale, rent, lease, condominium conveyance",
+   "explanation": "Dividing a lot so that the homes in a new duplex, triplex or quadplex can be conveyed as condominium units is a subdivision needing planning board approval; the bill does not mention subdivision.",
+   "confidence": "low"
+  },
+  {
+   "id": "nh_planning_board_deadline",
+   "topic": "Decision deadlines",
+   "applies_if": "deemed approved|within \\d+ days",
+   "addressed_if": "notwithstanding RSA 676:4",
+   "statute": {"code": "RSA", "section": "676:4"},
+   "quote": "or disapprove within 65 days, subject to extension or waiver",
+   "explanation": "Where a building also needs site plan or subdivision approval (see the flags above), the planning board's 65-day period, which can be extended, runs alongside the bill's own deadline.",
+   "confidence": "low"
+  },
+  {
+   "id": "nh_density_power",
+   "topic": "Density",
+   "applies_if": "duplex|triplex|quadplex",
+   "addressed_if": "\\bdensity\\b",
+   "statute": {"code": "RSA", "section": "674:16"},
+   "quote": "The density of population in the municipality",
+   "explanation": "The zoning grant lets an ordinance regulate the density of population. This is a general power; a later, specific rule allowing two to four homes where one is allowed would ordinarily control, but counsel may confirm how per-acre density limits apply.",
+   "confidence": "low",
+   "status_kind": "context"
+  },
+  {
+   "id": "nh_onsite_parking",
+   "topic": "Parking",
+   "applies_if": "parking",
+   "addressed_if": "notwithstanding RSA 674:16-a",
+   "statute": {"code": "RSA", "section": "674:16-a"},
+   "quote": "Alternative parking solutions shall include, but not be limited to",
+   "explanation": "RSA 674:16-a governs how municipalities apply on-site parking requirements to residential uses (alternative parking solutions). It assumes such requirements exist; a later, specific limit on parking for these homes would ordinarily control, but counsel may confirm.",
+   "confidence": "low",
+   "status_kind": "context"
+  }
+ ],
+ "scan_codes": ["RSA"],
+ "scan_chapters": ["672", "673", "674", "675", "676", "677"],
+ "scan_label": "RSA 672-677",
+ "topics_without_rule": [
+  {"topic": "Owner occupancy", "applies_if": "owner", "statute_scan": "owner occupancy|occupied by the owner|owner-occup"},
+  {"topic": "Familial relationship of occupants", "applies_if": "familial relationship", "statute_scan": "familial"},
+  {"topic": "Fees", "applies_if": "impact fee|connection fee", "statute_scan": "impact fees?"}
+ ],
+ "preemption": {
+  "rsa_convention": {
+   "pattern": "\\bpreempts?\\b|\\bpreempt and supersede\\b|\\bsupersede any (local )?(ordinance|enactment)\\b",
+   "note": "Municipal zoning power is conferred by the planning and zoning title itself (RSA 674:16), and its housing sections limit that power directly ('A municipality shall not ...', RSA 674:72); the enacted New Hampshire bills collected contain no express preemption language (checked), so none is expected."
+  }
+ }
+}

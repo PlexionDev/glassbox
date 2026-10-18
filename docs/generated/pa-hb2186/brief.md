@@ -23,7 +23,7 @@ Durability, where the two ADU bills differ (loophole scan of both bills' text; n
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
 - County and place ADU ranges are still too narrow on the low side; the county-to-county variation term (<span class="k" data-lit="ref">E-065</span>) was adopted after seeing results, so its scores are exploratory, not confirmatory.
-- Not counted: rowhouse, twin and other attached single-family lots, which the bill also covers (the model counts detached lots only; most in Philadelphia and Pittsburgh), so the estimate is likely low there. House floor areas are not in the model, so a size cap tied to the house is not applied, which overstates on small houses.
+- Not counted: rowhouse, twin and other attached single-family lots, which the bill also covers (the model counts detached lots only), so the estimate is likely low, most of all in Philadelphia and Pittsburgh, where such lots are most common. House floor areas are not in the model, so a size cap tied to the house is not applied, which overstates on small houses.
 - <span class="n" data-src="bill" data-path="/bill" data-rule="str">HB 2186</span> covers Philadelphia and Pittsburgh (<span class="k" data-lit="ref">Title 53</span> reading): its definition of a municipality names every city and every home rule municipality.
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them.
 

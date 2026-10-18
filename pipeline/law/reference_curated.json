@@ -1,5 +1,5 @@
 {
- "note": "Enacted housing reforms (about 2016 onward) collected for the clause library (L3, D-186), official legislature sources only. Seeded from the statute register (validation/statute_register.json) where it names an official text, plus well-known reforms whose official text was found on the state's legislature site on 2026-10-18. Session laws and chaptered laws are the enacted text; for Montana and New Hampshire the current code sections are used (their history or source notes give the enacting year). Texas and California are limited (pipeline/law/sources.json). Running page headers listed under 'strip' are removed line by line before splitting.",
+ "note": "Enacted housing reforms (about 2016 onward) collected for the clause library (L3, D-186), official legislature sources only. Seeded from the statute register (validation/statute_register.json) where it names an official text, plus well-known reforms whose official text was found on the state's legislature site on 2026-10-18. Session laws and chaptered laws are the enacted text; for Montana the current code sections are used (their history or source notes give the enacting year). Texas and California are limited (pipeline/law/sources.json). Running page headers listed under 'strip' are removed line by line before splitting. New Hampshire has its own adapter since L7 (pipeline/law/nh.py, D-197), which collects the same RSA sections with the whole planning and zoning title.",
  "states": [
   {
    "abbr": "WA",
@@ -131,49 +131,6 @@
      "strip": [
       "Page \\d+ - \\d+LR\\d+\\(\\d+\\)"
      ]
-    }
-   ]
-  },
-  {
-   "abbr": "NH",
-   "state_fips": "33",
-   "name": "New Hampshire",
-   "source": "nh_gc",
-   "docs": [
-    {
-     "id": "RSA-674-71",
-     "kind": "code_section",
-     "code": "RSA",
-     "section": "674:71",
-     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-71.htm"
-    },
-    {
-     "id": "RSA-674-72",
-     "kind": "code_section",
-     "code": "RSA",
-     "section": "674:72",
-     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-72.htm"
-    },
-    {
-     "id": "RSA-674-73",
-     "kind": "code_section",
-     "code": "RSA",
-     "section": "674:73",
-     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-73.htm"
-    },
-    {
-     "id": "RSA-674-77",
-     "kind": "code_section",
-     "code": "RSA",
-     "section": "674:77",
-     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-77.htm"
-    },
-    {
-     "id": "RSA-674-78",
-     "kind": "code_section",
-     "code": "RSA",
-     "section": "674:78",
-     "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-78.htm"
     }
    ]
   },

@@ -69,7 +69,7 @@ states for model outputs: their law text is collected, but their clauses carry n
 | OR | olis.oregonlegislature.gov | enrolled: HB 2001 (2019), SB 1051 (2017) |
 | MT | mca.legmt.gov | MCA 76-2-304, 76-2-309, 76-2-345 (amended or enacted 2023-2025) |
 | ME | legislature.maine.gov | chaptered: LD 997, LD 1829 (2025) |
-| NH | gc.nh.gov | RSA 674:71-73 (2016 on), 674:77-78 (2025); robots Crawl-delay 11 s honoured |
+| NH | gc.nh.gov | its own adapter since L7 (below): RSA ch. 672-677 sections amended 2016 on, and enacted bills' final text |
 | TX | limited | capitol.texas.gov robots.txt disallows /TLODOCS/; statutes site's robots.txt is an HTML page |
 | CA | limited | leginfo.legislature.ca.gov answers HTTP 403; the bulk host's certificate fails verification |
 
@@ -146,6 +146,52 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   are not expected to carry it by observed practice.
 - Every output says it is not legal advice; golden outputs for both bills are in `fixtures/reach/`.
 
+## New Hampshire (L7)
+
+The same contracts as L2-L6, for New Hampshire (D-197).
+
+- **Corpus:** `make law-data` runs `pipeline/law/nh.py acquire`. It checks gc.nh.gov's robots file first; the site
+  asks for a Crawl-delay of 11 s and has no terms page (`pipeline/law/sources.json`). It then downloads:
+  - RSA ch. 672-677 (the whole planning and zoning title), 49-B (home rule charters), 14:9-a (effective dates) and
+    21 (statutory construction), as whole-chapter pages with their source notes;
+  - the General Court's bill table (`dynamicdatadump/LSRs.txt`);
+  - for 23 housing and zoning bills of the 2025-2026 session: the status page, the docket and every text version the
+    docket links, plus the final (chaptered) text of the four enacted bills.
+
+  The result goes to `data/law/nh/<date>/`, not committed. `--resume` reuses files already downloaded on that date,
+  after checking their checksums.
+- **Drafting rules:** no drafting manual is published on gc.nh.gov, so the rules come from statute (RSA 14:9-a, the
+  RSA 674:71 definitions form) and from conventions observed in the enacted bills' final texts: the title, the
+  enacting clause, amending lines, the bold-italic and bracket marking, the effective-date section, and no
+  severability clause.
+- **Reach map:** cities, towns, village districts and counties with unincorporated places (RSA 672:10, 674:16,
+  674:18-a). Home rule charters (RSA 49-B) cover the form of government only (RSA 49-B:1): no class is excluded, and
+  New Hampshire is not a home-rule state for land use.
+- **Coverage:** Full.
+- **Clauses:** RSA sections amended since 2016 (enacted), every version of the introduced bills, and the enacted
+  bills' final text.
+- **Starter bills:** `make law-starter-nh` writes `outputs/law/starter/nh/<kind>/` in New Hampshire's form. Added
+  words are in bold italics, removed words are bracketed and struck, all-new matter is regular type.
+  - The ADU bill amends RSA 674:72, IV (parking sentences removed; current law kept verbatim) and VI (owner
+    occupancy: Maine LD 1829's enacted clause). It inserts XIII, built from items of Montana's enacted ADU section: parking,
+    impact fees and covenants.
+  - The missing-middle bill adds RSA 674:85-86, taking Pennsylvania HB 2185's text. It is the lowest tier, because
+    no New Hampshire text exists and the enacted texts elsewhere are tied to their own states' city sizes.
+  - Both pass every §4e check. Each has one model run (`--state 33`) for the impact appendix. The ADU run reports
+    only what removing New Hampshire's current-law owner-occupancy and parking options adds.
+- **Durability:** `make law-loopholes-nh` scans both starter bills. The scan also cites the paragraphs of amended
+  sections that stay in force, marked as current law. bills/definitions has no New Hampshire ADU bill. One estimate
+  run gives homes at stake for the ADU bill's open slow-review loophole: the model's only ADU clock, Pennsylvania SB
+  1346's, applied statewide as a what-if. That estimate is "biased low, pending rerun".
+- **Reach and conflicts:** `make law-reach` also writes `outputs/law/reach/nh/`. The conflict rules are in
+  `data/nh_conflicts.json`: site plan review for three or more units (RSA 674:43), condominium subdivision (672:14),
+  the planning board's 65 days (676:4), density and on-site parking (context). No preemption clause is expected:
+  New Hampshire's housing sections limit municipalities directly.
+- **Reach wording guard** (`src/reach_wording.ts`, Paul 2026-10-18): one test checks every generated reach text
+  against each statute's reach records, in Pennsylvania and New Hampshire alike. It covers the reach check, the bill
+  briefs, the starter-bill flags and appendix, and the durability report. Wording that says an MPC amendment
+  "extends" to or "covers" first- or second-class cities fails.
+
 ## Commands
 
 ```sh
@@ -158,6 +204,8 @@ make law-data                                             # acquire the Pennsylv
 node packages/law/src/cli.ts snapshot [snapshot.json]     # check a law snapshot; print its coverage
 node packages/law/src/cli.ts starter adu [--settings s.json] [--edits e.json] [--run run.json]   # starter bill
 make law-starter                                          # both PA starter bills: Word + PDF with impact appendix
+make law-starter-nh law-loopholes-nh                      # New Hampshire starter bills; their durability report (L7)
+node packages/law/src/cli.ts starter adu --state nh       # --state nh: New Hampshire for starter, loopholes, reach, snapshot
 make law-loopholes                                        # durability report for HB 2186 and SB 1346
 make law-reach                                            # reach, conflict and preemption check
 ```

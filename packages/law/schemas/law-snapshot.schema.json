@@ -741,6 +741,10 @@
         "home_rule_caveat": {
           "type": "string"
         },
+        "no_excluded_class": {
+          "type": "string",
+          "description": "On a state whose zoning law leaves out no class of local government: the statement, backed by the row's citation, that none is excluded."
+        },
         "caveat_citation": {
           "$ref": "#/$defs/citation"
         },

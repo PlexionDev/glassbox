@@ -18,6 +18,7 @@
 
 import { readFileSync } from "node:fs";
 import { MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
+import type { StarterBill } from "./starter.ts";
 
 const LIB = JSON.parse(readFileSync(new URL("../data/loopholes.json", import.meta.url), "utf8"));
 export const PENDING = JSON.parse(readFileSync(new URL("../data/pending_inputs.json", import.meta.url), "utf8"));
@@ -72,38 +73,83 @@ export const BILLS = { "HB 2186": { version: "PN 3373", statute: "53 Pa.C.S. Cha
 export type BillNo = keyof typeof BILLS;
 export interface Finding { category: string; status: "open" | "partly open" | "closed"; detail: string; bill_clause: string | null; section?: string }
 
+/** What a scan reads: the target's own clauses (verbatim text, with where each sits) and the reach rows of the statute
+ *  it amends. */
+export interface ScanTarget { name: string; clauses: { id: string; text: string; section: string }[]; reach: any[] }
+
 export function scan(bill: BillNo, snaps: Snap[], lib: LibraryEntry[]): Finding[] {
   const pa = snaps[0]!;
-  if (pa.jurisdiction.abbr !== "PA") throw new Error("the loophole scan covers Pennsylvania bills only");
+  if (pa.jurisdiction.abbr !== "PA") throw new Error("the loophole scan of HB 2186 and SB 1346 needs the Pennsylvania snapshot first");
   const ver = BILLS[bill].version;
   const clauses = (pa.records["clause"] ?? []).filter((c) => c.source.endsWith(`:${bill.replace(" ", "")}`) && c.source_version === ver);
   if (!clauses.length) throw new Error(`${bill} ${ver}: no clauses in the snapshot`);
+  return scanTarget({ name: `${bill} ${ver}`, clauses, reach: (pa.records["reach"] ?? []).filter((r) => r.statute === BILLS[bill].statute) }, lib);
+}
+
+/** A starter bill's scan (§5b for a generated bill): its paragraphs are its clauses, together with the paragraphs of
+ *  the sections it amends that stay in force unchanged (current law, marked so); its reach is the statute it amends. */
+export function scanStarter(bill: StarterBill, snaps: Snap[], lib: LibraryEntry[], reachStatute: string): Finding[] {
+  const home = snaps[0]!;
+  const label = (t: string) => /^([IVXL]+(?:-[a-z])?)\. /.exec(t)?.[1];
+  // Each paragraph sits in its part's section, or (a new subdivision) in the new section whose heading precedes it.
+  const clauses = bill.parts.flatMap((p) => { let sec = p.target; return p.paras.flatMap((x, i) => {
+    const head = /^(\d+(?:-[A-Z]+)?:\d+(?:-[a-z])?) /.exec(x.text);
+    if (!x.clause) { if (head) sec = `RSA ${head[1]}`; return []; }
+    return [{ id: `${bill.jurisdiction.abbr}:starter:${bill.bill}:${p.label}:${i + 1}`, text: x.text, section: `${sec}${label(x.text) ? `, ${label(x.text)}` : ""}` }]; }); });
+  for (const p of bill.parts.filter((x) => x.kind === "amend")) {
+    const sec = (home.records["statute_section"] ?? []).find((x) => `${x.code} ${x.section}` === p.target);
+    if (!sec) continue;
+    const replaced = new Set(bill.parts.filter((q) => q.target === p.target).flatMap((q) => q.paras.map((x) => label(x.text)).filter(Boolean)));
+    let cur: { label: string; lines: string[] } | null = null; const paras: { label: string; lines: string[] }[] = [];
+    for (const line of String(sec.text).split("\n")) { const l = label(line); if (l) { cur = { label: l, lines: [line] }; paras.push(cur); } else cur?.lines.push(line); }
+    for (const q of paras) if (!replaced.has(q.label) && !clauses.some((c) => c.section === `${p.target}, ${q.label} (current law)`))
+      clauses.push({ id: `${sec.id}:${q.label}`, text: q.lines.join(" "), section: `${p.target}, ${q.label} (current law)` });
+  }
+  const reach = (home.records["reach"] ?? []).filter((r) => r.statute === reachStatute);
+  return scanTarget({ name: `Starter bill: ${bill.name} (${bill.jurisdiction.name})`, clauses, reach }, lib);
+}
+
+/** List items under a prohibition ('A municipality may not: (a) ...; (b) ...'): each item is a prohibited practice. */
+function prohibitedItems(text: string): string[] {
+  const m = /\b(?:may not|shall not)\b[^:.]{0,160}:\s/.exec(text);
+  if (!m) return [];
+  return text.slice(m.index + m[0].length).split(/;\s(?:or\s|and\s)?(?=\([a-z0-9]+\)\s)/).map((x) => x.trim());
+}
+
+export function scanTarget(t: ScanTarget, lib: LibraryEntry[]): Finding[] {
+  const clauses = t.clauses;
   return lib.map((e) => {
     const spec = LIB.categories.find((c: any) => c.id === e.id).scan;
     if (spec.reach) {
-      const all = (pa.records["reach"] ?? []).filter((r) => r.statute === BILLS[bill].statute);
+      const all = t.reach;
       const rows = all.filter((r) => /city/.test(r.local_government_class));
-      if (!rows.length) throw new Error(`${bill}: no reach rows for its statute`);
+      if (!rows.length) throw new Error(`${t.name}: no reach rows for its statute`);
       const out = rows.filter((r) => r.covered !== "y");
       const other = all.filter((r) => !/city/.test(r.local_government_class) && r.covered !== "y");
       const def = clauses.find((c) => /"Municipality\.?"/.test(norm(c.text)));
+      const counsel = all.some((r) => r.home_rule_caveat) ? "; home-rule question for counsel." : ".";
       if (out.length) return { category: e.id, status: "open", bill_clause: null,
-        detail: `Not reached: ${out.map((r) => `${r.local_government_class} (${(r.examples ?? []).join(", ")})`).join("; ")}; home-rule question for counsel.` };
+        detail: `Not reached: ${out.map((r) => `${r.local_government_class} (${(r.examples ?? []).join(", ")})`).join("; ")}${counsel}` };
+      const none = all.find((r) => r.no_excluded_class);
       return { category: e.id, status: other.length ? "partly open" : "closed", bill_clause: def?.id ?? null,
         ...(def ? { section: `${def.section.replace(/^PN \d+ /, "")} (definition of municipality)` } : {}),
-        detail: `Reaches every city class (${rows.map((r) => r.decision).filter(Boolean)[0] ?? "reach map"}); home-rule question for counsel.`
+        detail: (none && !other.length ? `Reaches every class of local government (reach map): ${none.no_excluded_class}`
+          : `Reaches every city class (${rows.map((r) => r.decision).filter(Boolean)[0] ?? "reach map"})${counsel}`)
           + (other.length ? ` Not reached: ${other.map((r) => r.local_government_class).join("; ")}.` : "") };
     }
-    const where = (c: any, rx: string) => { const t = norm(c.text); const i = t.search(new RegExp(rx, "i")); const sub = [...t.slice(0, i).matchAll(/(?:^|[.:;-]\s|--)\(([a-z0-9]+)\)\s/g)].pop(); return `${c.section}${sub && !c.section.endsWith(`(${sub[1]})`) ? `(${sub[1]})` : ""}`; };
-    const hit = clauses.find((c) => new RegExp(spec.closed_if, "i").test(norm(c.text)));
+    const where = (c: any, rx: string) => { const t = norm(c.text); const i = t.search(new RegExp(rx, "i")); const sub = [...t.slice(0, i).matchAll(/(?:^|[.:;-]\s|;\s(?:or|and)\s|--)\(([a-z0-9]+)\)\s/g)].pop(); return `${c.section}${sub && !c.section.endsWith(`(${sub[1]})`) ? `(${sub[1]})` : ""}`; };
+    // A prohibited practice named as an item of a 'may not:' list closes the category like a sentence would.
+    const itemHit = spec.closed_item_if ? clauses.find((c) => prohibitedItems(norm(c.text)).some((x) => new RegExp(spec.closed_item_if, "i").test(x))) : undefined;
+    const hit = clauses.find((c) => new RegExp(spec.closed_if, "i").test(norm(c.text))) ?? itemHit;
+    const hitRx = hit && hit === itemHit && !new RegExp(spec.closed_if, "i").test(norm(hit.text)) ? spec.closed_item_if : spec.closed_if;
     const part = spec.partly_if ? clauses.find((c) => new RegExp(spec.partly_if, "i").test(norm(c.text))) : undefined;
     const extra = spec.note_if && clauses.some((c) => new RegExp(spec.note_if, "i").test(norm(c.text))) ? ` ${spec.note_if_text}` : "";
     // Where the bill both limits a practice and still allows caps of the same kind (design rules limited, size caps
     // allowed), the category is partly open, as for a bill that only allows the caps.
     const sec = (c: any, rx: string) => ({ section: where(c, rx).replace(/^PN \d+ /, "") });
-    if (hit && part && spec.partly_overrides) return { category: e.id, status: "partly open", bill_clause: hit.id, ...sec(hit, spec.closed_if),
-      detail: `Partly addressed: ${spec.closed_note} by ${where(hit, spec.closed_if)}; ${spec.partly_note} (${where(part, spec.partly_if)}).${extra}` };
-    if (hit) return { category: e.id, status: "closed", bill_clause: hit.id, ...sec(hit, spec.closed_if), detail: `Addressed by ${where(hit, spec.closed_if)}.${extra}` };
+    if (hit && part && spec.partly_overrides) return { category: e.id, status: "partly open", bill_clause: hit.id, ...sec(hit, hitRx),
+      detail: `Partly addressed: ${spec.closed_note} by ${where(hit, hitRx)}; ${spec.partly_note} (${where(part, spec.partly_if)}).${extra}` };
+    if (hit) return { category: e.id, status: "closed", bill_clause: hit.id, ...sec(hit, hitRx), detail: `Addressed by ${where(hit, hitRx)}.${extra}` };
     if (part) return { category: e.id, status: "partly open", bill_clause: part.id, ...sec(part, spec.partly_if), detail: `Partly addressed by ${where(part, spec.partly_if)}: ${spec.partly_note}.${extra}` };
     return { category: e.id, status: "open", bill_clause: null, detail: `Not addressed in the bill's text.${extra}` };
   });
@@ -135,7 +181,7 @@ export const ALL_TYPES = "/adu_all_types_scenario/increment_vs_baseline/five_yea
 export const CLOCK = "/approval_clock_scenario/increment_vs_baseline/five_year_total";
 const get = (o: any, ptr: string) => ptr.split("/").slice(1).reduce((a, k) => (a == null ? undefined : a[k]), o);
 
-export interface Estimate { bill: BillNo; category: string; kind: "clock_increment" | "difference_of_runs"; run_ids: string[]; p10: number; p50: number; p90: number; note: string;
+export interface Estimate { bill: string; category: string; kind: "clock_increment" | "difference_of_runs"; run_ids: string[]; p10: number; p50: number; p90: number; note: string;
   status: "biased low, pending rerun" | "current"; pending: string[] }
 
 /** Inputs an estimate still waits on (data/pending_inputs.json): while any has not landed, the estimate is marked
@@ -187,6 +233,51 @@ export function estimates(findings: Record<BillNo, Finding[]>, runs: { hb2186: a
           note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded. The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, so the figure understates, most in Philadelphia.",
           ...tag(f.category, pending, runs) });
       }
+    }
+  }
+  return out;
+}
+
+// --------------------------------------------------------------------------- starter bills (New Hampshire, L7)
+
+/** The run behind the starter-bill estimates: the ADU starter bill's own lever settings plus the model's only ADU
+ *  approval clock (the 14-day clause of Pennsylvania SB 1346, variant pa_sb1346), which the model applies statewide as a
+ *  what-if outside Pennsylvania and reports as its own increment: the homes a deemed approval adds, i.e. the homes at
+ *  stake while review time stays open. */
+export function starterRunSettings(adu: StarterBill): LeverSettings {
+  const ls = structuredClone(adu.lever_settings);
+  ls.provisions.push({ id: "deadline_closed_what_if", lever: "permit_shot_clocks", mapping: "option",
+    description: "What-if: the model's ADU deemed-approval clock (pa_sb1346) applied statewide and reported as its own increment; the bill itself has no deadline." });
+  ls.model_inputs.options["approval-clock"] = "pa_sb1346";
+  return ls;
+}
+
+/** Inputs a starter-bill estimate still waits on: the flags (data/pending_inputs.json), and what its run shows (the
+ *  clock applied to detached ADUs only; rowhouse and attached lots not counted). */
+export function starterPending(category: string, run: any, pending = PENDING): string[] {
+  const flagged = pendingFor(category, pending);
+  if (flagged.length) return flagged;
+  const out: string[] = [];
+  if (category === "slow_review" && /detached/i.test(String(run?.approval_clock_scenario?.target ?? ""))) out.push("clock_all_adu_types (the run applies the deemed-approval clock to detached ADUs only)");
+  if (/rowhouse/i.test(String(run?.adu_all_types_scenario?.limits ?? ""))) out.push("rowhouse_attached_lots (the run lists rowhouse and attached lots as not counted)");
+  return out;
+}
+
+/** Homes at stake for the open loopholes of ADU starter bills that the model can estimate (slow review: the clock's
+ *  own increment). Middle-housing targets have no modeled loophole (the clock covers ADU pro formas only). */
+export function starterEstimates(targets: { name: string; kind: "adu" | "missing_middle"; findings: Finding[] }[], run: any, lib: LibraryEntry[], pending = PENDING): Estimate[] {
+  const out: Estimate[] = [];
+  for (const t of targets) {
+    if (t.kind !== "adu") continue;
+    for (const f of t.findings) {
+      const m = lib.find((e) => e.id === f.category)!.model;
+      if (f.status !== "open" || m?.kind !== "approval_clock") continue;
+      const r = get(run, CLOCK);
+      if (!r) throw new Error("run file has no approval_clock_scenario");
+      const p = starterPending(f.category, run, pending);
+      out.push({ bill: t.name, category: f.category, kind: "clock_increment", run_ids: [run.run_id], p10: r.p10, p50: r.p50, p90: r.p90,
+        note: "Homes a deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. The model's only ADU clock is Pennsylvania SB 1346's clause, applied statewide as a what-if, to detached ADUs only: biased low.",
+        status: p.length ? "biased low, pending rerun" : "current", pending: p });
     }
   }
   return out;

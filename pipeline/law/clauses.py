@@ -77,13 +77,17 @@ def _num(s: str) -> float | str:
         return s
 
 
-LABEL = {"pa_title": "§ ", "pa_mpc": "Section ", "or": "Section ", "wa": "Sec. ", "me": "Sec. "}
+LABEL = {"pa_title": "§ ", "pa_mpc": "Section ", "or": "Section ", "wa": "Sec. ", "me": "Sec. ", "nh": "Sec. "}
 SECTION_MARKERS = {
     "wa": r"(?:NEW SECTION\.\s+)?Sec\. (\d+)\.\s",
     "or": r"SECTION (\d+[a-z]?)\.\s",
     "me": r"Sec\. ([A-Z]?-?\d+)\.\s",
     "pa_title": r"§ ?(\d+(?:\.\d+)?) ?\.\s",
     "pa_mpc": r"Section (\d+(?:\.\d+)?(?:-[A-Z])?)\.\s",
+    # New Hampshire bills: '1 Accessory Dwelling Units. Amend RSA 674:72 ...' (number, short heading, full stop), at
+    # the start of the body or after a sentence or list break. A chaptered final version numbers its sections
+    # '<chapter>:<n>' (pipeline/law/nh.py adds that marker per chapter, so an RSA section number is never one).
+    "nh": r"(?:^|(?<=[.:]\s))(\d{1,3}) (?=[A-Z][^.]{1,300}?\.\s)",
     "single": None,
 }
 

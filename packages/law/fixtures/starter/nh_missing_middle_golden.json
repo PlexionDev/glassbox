@@ -1,0 +1,343 @@
+{
+ "bill": {
+  "schema_version": 1,
+  "kind": "glassbox.starter_bill",
+  "law_package_version": "0.7.0",
+  "bill": "missing_middle",
+  "name": "Duplex, triplex and quadplex housing",
+  "jurisdiction": {
+   "state_fips": "33",
+   "abbr": "NH",
+   "name": "New Hampshire"
+  },
+  "snapshot_date": "2026-10-18",
+  "settings": {
+   "max_units": 4,
+   "include_population_thresholds": false,
+   "min_unit_floor_area_sqft": 500,
+   "include_owner_residency_ban": true,
+   "include_no_parking_minimums": true,
+   "decision_days": 60,
+   "effective_days": 60
+  },
+  "title": "relative to duplex, triplex and quadplex housing.",
+  "parts": [
+   {
+    "id": "subdivision",
+    "label": "1",
+    "lead": "New Subdivision; Duplex, Triplex and Quadplex Housing. Amend RSA 674 by inserting after section 84 the following new subdivision:",
+    "paras": [
+     {
+      "text": "Duplex, Triplex and Quadplex Housing",
+      "clause": null,
+      "new": true
+     },
+     {
+      "text": "674:85 Definitions. As used in this subdivision:",
+      "clause": null,
+      "new": true
+     },
+     {
+      "text": "I. \"Duplex housing\" means a residential building with two dwelling units separated by a horizontal or vertical wall.",
+      "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "new": true
+     },
+     {
+      "text": "II. \"Triplex housing\" means a residential building with three dwelling units separated by a horizontal or vertical wall.",
+      "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "new": true
+     },
+     {
+      "text": "III. \"Quadplex housing\" means a residential building with four dwelling units separated by a horizontal or vertical wall.",
+      "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "new": true
+     },
+     {
+      "text": "IV. \"Single-family residence\" means a structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit.",
+      "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "new": true
+     },
+     {
+      "text": "674:86 Duplex, Triplex and Quadplex Housing.",
+      "clause": null,
+      "new": true
+     },
+     {
+      "text": "I. A zoning ordinance of a municipality shall allow duplex housing, triplex housing or quadplex housing as a permitted use by right on any lot on which a single-family residence is permitted by right in the municipality. Zoning, subdivision and design regulations of a municipality that apply to duplex housing, triplex housing or quadplex housing shall be objective and may not be more restrictive than zoning, subdivision and design regulations applicable to single-family residences.",
+      "clause": "PA:2025-2026:HB2185:PN 2841 § 602",
+      "new": true
+     },
+     {
+      "text": "II. A municipality may not adopt or enforce a zoning, subdivision or design regulation that: (a) is more restrictive for duplex housing, triplex housing or quadplex housing than for a single-family residence; (b) is more restrictive for a structure with two to four dwelling units than for a similarly sized structure with one dwelling unit; (c) has the effect of physically precluding construction of duplex housing, triplex housing or quadplex housing; (d) has the effect of precluding the use of a new or existing structure for two to four dwelling units if the structure could otherwise be used for one dwelling unit; (e) has the effect of precluding any individual dwelling unit from containing not less than 500 square feet of floor area; (f) requires the property owner to reside at the property; or (g) requires a minimum number of parking spaces to be provided.",
+      "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+      "new": true
+     },
+     {
+      "text": "III. A municipality shall approve or deny an application under this section within 60 days after receipt of a completed application. If a municipality denies an application, the municipality shall provide the applicant with a written list of defective or deficient items and a description of how the applicant may remedy the items. If a municipality does not approve or deny a completed application within 60 days, the application shall be deemed approved.",
+      "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+      "new": true
+     }
+    ],
+    "target": "RSA 674:85, 674:86",
+    "kind": "add"
+   },
+   {
+    "id": "effective",
+    "label": "2",
+    "kind": "effective",
+    "target": "",
+    "lead": "Effective Date. This act shall take effect 60 days after its passage.",
+    "paras": []
+   }
+  ],
+  "provenance": [
+   {
+    "provision": "definitions",
+    "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+    "source": "PA:2025-2026:HB2185",
+    "source_version": "PN 2841",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "other state, introduced bill",
+    "adaptations": [
+     {
+      "rule": "nh_definition_form",
+      "before": "\"Duplex housing.\" A residential building with two dwelling units separated by a horizontal or vertical wall.",
+      "after": "\"Duplex housing\" means a residential building with two dwelling units separated by a horizontal or vertical wall."
+     },
+     {
+      "rule": "nh_definition_form",
+      "before": "\"Triplex housing.\" A residential building with three dwelling units separated by a horizontal or vertical wall.",
+      "after": "\"Triplex housing\" means a residential building with three dwelling units separated by a horizontal or vertical wall."
+     },
+     {
+      "rule": "nh_definition_form",
+      "before": "\"Quadplex housing.\" A residential building with four dwelling units separated by a horizontal or vertical wall.",
+      "after": "\"Quadplex housing\" means a residential building with four dwelling units separated by a horizontal or vertical wall."
+     },
+     {
+      "rule": "nh_definition_form",
+      "before": "\"Single-family residence.\" A structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit.",
+      "after": "\"Single-family residence\" means a structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit."
+     }
+    ],
+    "fills": []
+   },
+   {
+    "provision": "by_right_use",
+    "clause": "PA:2025-2026:HB2185:PN 2841 § 602",
+    "source": "PA:2025-2026:HB2185",
+    "source_version": "PN 2841",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "other state, introduced bill",
+    "part": "a",
+    "adaptations": [
+     {
+      "rule": "nh_paragraph_form",
+      "before": "(a) Permitted use by right.--",
+      "after": "I. "
+     }
+    ],
+    "fills": []
+   },
+   {
+    "provision": "prohibited_regulations",
+    "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+    "source": "PA:2025-2026:HB2185",
+    "source_version": "PN 2841",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "other state, introduced bill",
+    "part": "a",
+    "adaptations": [
+     {
+      "rule": "nh_paragraph_form",
+      "before": "(a) Prohibited regulations.--",
+      "after": "II. "
+     },
+     {
+      "rule": "nh_subparagraph_letters",
+      "before": "(1) ",
+      "after": "(a) "
+     },
+     {
+      "rule": "nh_subparagraph_letters",
+      "before": "(2) ",
+      "after": "(b) "
+     },
+     {
+      "rule": "nh_subparagraph_letters",
+      "before": "(3) ",
+      "after": "(c) "
+     },
+     {
+      "rule": "nh_subparagraph_letters",
+      "before": "(4) ",
+      "after": "(d) "
+     },
+     {
+      "rule": "nh_subparagraph_letters",
+      "before": "(5) ",
+      "after": "(e) "
+     },
+     {
+      "rule": "nh_subparagraph_letters",
+      "before": "(6) ",
+      "after": "(f) "
+     },
+     {
+      "rule": "nh_subparagraph_letters",
+      "before": "(7) ",
+      "after": "(g) "
+     }
+    ],
+    "fills": [
+     {
+      "key": "min_unit_floor_area_sqft",
+      "value": 500,
+      "before": "500 square feet",
+      "after": "500 square feet"
+     }
+    ]
+   },
+   {
+    "provision": "decision_deadline",
+    "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+    "source": "PA:2025-2026:HB2185",
+    "source_version": "PN 2841",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "other state, introduced bill",
+    "part": "e",
+    "adaptations": [
+     {
+      "rule": "reference_to_new_section",
+      "before": "this chapter",
+      "after": "this section"
+     },
+     {
+      "rule": "nh_paragraph_form",
+      "before": "(e) Time for decision.--",
+      "after": "III. "
+     }
+    ],
+    "fills": [
+     {
+      "key": "decision_days",
+      "value": 60,
+      "before": "within 60 days",
+      "after": "within 60 days"
+     }
+    ]
+   }
+  ],
+  "lever_settings": {
+   "schema_version": 1,
+   "kind": "glassbox.lever_settings",
+   "law_package_version": "0.7.0",
+   "jurisdiction": {
+    "state_fips": "33",
+    "name": "New Hampshire"
+   },
+   "source": {
+    "kind": "manual",
+    "snapshot_date": "2026-10-18"
+   },
+   "provisions": [
+    {
+     "id": "definitions",
+     "lever": "missing_middle",
+     "mapping": "structural",
+     "description": "Building types counted by the missing-middle run."
+    },
+    {
+     "id": "by_right_use",
+     "lever": "missing_middle",
+     "mapping": "set",
+     "description": "Up to 4 homes per building where single-family homes are allowed: --set middle_max_units=4."
+    },
+    {
+     "id": "prohibited_regulations",
+     "lever": "parking_minimums",
+     "mapping": "option",
+     "description": "No parking minimums for these buildings: --middle-parking market; the other limits are not model inputs."
+    },
+    {
+     "id": "decision_deadline",
+     "lever": "permit_shot_clocks",
+     "mapping": "not_modeled",
+     "bias": "unknown",
+     "reason": "No approval-clock variant covers middle housing."
+    },
+    {
+     "id": "nh_reach",
+     "lever": "missing_middle",
+     "mapping": "structural",
+     "description": "The planning and zoning title reaches every municipality: no place is excluded from the run."
+    }
+   ],
+   "model_inputs": {
+    "set": [
+     {
+      "id": "middle_max_units",
+      "value": 4
+     }
+    ],
+    "options": {
+     "middle-parking": "market"
+    }
+   },
+   "model_pin": {
+    "model_code_sha256": "99eac08e40e383d7",
+    "integration_commit": "85ee157"
+   }
+  },
+  "ai_use": "Template fill only: no AI adapted any wording. Every operative provision is official text of a library clause; the only changes are the listed rule-based adaptations and the filled settings.",
+  "edited": false,
+  "header_footer": "Starter draft generated by Glassbox. Not legal advice. Requires review by legislative counsel / the state's bill-drafting office before introduction."
+ },
+ "checks": [
+  {
+   "check": "cited sections exist in the snapshot",
+   "status": "pass",
+   "detail": "amends none (in the 2026-10-18 snapshot); adds RSA 674:85, 674:86 (not in it)"
+  },
+  {
+   "check": "defined terms defined once and used",
+   "status": "pass",
+   "detail": "4 terms"
+  },
+  {
+   "check": "effective date present; severability per convention",
+   "status": "pass",
+   "detail": "Effective Date. This act shall take effect 60 days after its passage. Severability: no clause, by convention NH:nh_no_severability (observed in 1 enacted bills)."
+  },
+  {
+   "check": "each provision maps to a lever or is not modeled with a bias",
+   "status": "pass",
+   "detail": "5 provisions; not modeled: decision_deadline (bias unknown)"
+  },
+  {
+   "check": "reach check run",
+   "status": "pass",
+   "detail": "An amendment of the planning and zoning title reaches city; town; village district; county with unincorporated towns or unorganized places; city or town with a home rule charter (RSA 49-B). No class of local government is outside the zoning title: RSA 672:10 lists cities, towns, village districts and counties with unincorporated places, and RSA 49-B:1 gives charter municipalities no power beyond their form of government. New Hampshire is not a home-rule state for land use."
+  },
+  {
+   "check": "banned words and neutrality (generated wording)",
+   "status": "pass",
+   "detail": "none found"
+  },
+  {
+   "check": "number validator (appendix numbers match the run bundle)",
+   "status": "pending",
+   "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
+  }
+ ],
+ "docx_sha256": "4824cde4fe77c5a18d36ba5f0b79277039dd849bee8ad840a15471576448d682",
+ "html_sha256": "c6d7a424b3a8b7d257a5e5437d614cc7253fbe8886f438de902118a1f2e39eb8"
+}

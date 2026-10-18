@@ -1,5 +1,5 @@
 /**
- * Reach and conflict check (LAW-MOTOR-BUILD.md §6; L6; D-195). Pennsylvania.
+ * Reach and conflict check (LAW-MOTOR-BUILD.md §6; L6, D-195; New Hampshire L7, D-197).
  *
  * What:   checkTarget(target, snaps) for a bill version (HB 2186 PN 3373, SB 1346 PN 1747) or a starter bill (L4):
  *           reach        which local government classes the amended statute covers (the snapshot's reach map:
@@ -10,13 +10,17 @@
  *                        bill addresses them, each with a confidence label;
  *           preemption   whether express preemption language is present, and whether observed Pennsylvania practice
  *                        for that statute (Title 53's preemption chapter; enacted MPC amendments) uses it.
+ *         New Hampshire starter bills: the planning and zoning title's reach map (RSA 672:10, 674:16; home rule
+ *         procedural only, RSA 49-B:1), conflict rules in data/nh_conflicts.json, and New Hampshire's practice of
+ *         stating limits on municipalities directly ('A municipality shall not ...') with no preemption clause.
  * Why:    Flags for counsel, from the snapshot only. Nothing here is legal advice; the wording is neutral.
  */
 
 import { readFileSync } from "node:fs";
 import type { StarterBill } from "./starter.ts";
 
-const RULES = JSON.parse(readFileSync(new URL("../data/pa_conflicts.json", import.meta.url), "utf8"));
+const RULES_BY_STATE: Record<string, any> = Object.fromEntries(["pa", "nh"].map((st) => [st.toUpperCase(), JSON.parse(readFileSync(new URL(`../data/${st}_conflicts.json`, import.meta.url), "utf8"))]));
+const NH_STARTER = JSON.parse(readFileSync(new URL("../data/nh_starter.json", import.meta.url), "utf8"));
 type Snap = { jurisdiction: { abbr: string }; snapshot_date: string; records: Record<string, any[]> };
 const norm = (s: string) => s.replace(/^p\d+ l\d+: /gm, "").replace(/([A-Za-z0-9])- (?=[a-z])/g, "$1-").replace(/\s+/g, " ").trim();
 
@@ -33,12 +37,14 @@ export interface CheckResult { target: string; statute: string; reading: string;
   conflicts: Flag[]; not_triggered: string[]; topics_without_rule: { topic: string; finding: string }[]; preemption: { present: boolean; expected: boolean; status: "present" | "absent" | "absent, not expected"; detail: string; confidence: string };
   notice: string }
 
-function targetText(t: Target, pa: Snap): { name: string; text: string; statute: string; kind: "title53" | "mpc"; reading: string } {
+function targetText(t: Target, pa: Snap): { name: string; text: string; statute: string; kind: "title53" | "mpc" | "rsa"; reading: string } {
   if (t.kind === "starter") {
     const b = t.bill;
-    return { name: `Starter bill: ${b.name}`, statute: "MPC (Act 247 of 1968)", kind: "mpc", reading: "MPC reach (D-093)",
-      text: norm([b.title, ...b.parts.flatMap((p) => [p.lead, ...p.paras.map((x) => x.text)])].join(" ")) };
+    const text = norm([b.title, ...b.parts.flatMap((p) => [p.lead, ...p.paras.map((x) => x.text)])].join(" "));
+    if (pa.jurisdiction.abbr === "NH") return { name: `Starter bill: ${b.name}`, statute: NH_STARTER.act.reach_statute, kind: "rsa", reading: "planning and zoning title reach (RSA 672:10, 674:16; D-197)", text };
+    return { name: `Starter bill: ${b.name}`, statute: "MPC (Act 247 of 1968)", kind: "mpc", reading: "MPC reach (D-093)", text };
   }
+  if (pa.jurisdiction.abbr !== "PA") throw new Error("bill versions are checked for Pennsylvania only");
   const spec = BILL_STATUTE[t.number]!;
   const bill = (pa.records["bill"] ?? []).find((b) => b.number === t.number);
   const ver = bill?.versions.find((v: any) => v.version === spec.version);
@@ -54,7 +60,8 @@ function sectionText(pa: Snap, code: string, section: string): string {
 
 export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
   const pa = snaps[0]!;
-  if (pa.jurisdiction.abbr !== "PA") throw new Error("the reach and conflict check covers Pennsylvania only");
+  const RULES = RULES_BY_STATE[pa.jurisdiction.abbr];
+  if (!RULES) throw new Error(`the reach and conflict check covers ${Object.keys(RULES_BY_STATE).join(" and ")} only`);
   const tt = targetText(t, pa);
   // Reach (§6): the snapshot's reach rows for the amended statute.
   // An MPC amendment reaches what the MPC reaches: the base MPC rows, with the bill's own rows replacing them by class.
@@ -66,6 +73,7 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
     basis: r.basis, ...(r.home_rule_caveat ? { caveat: r.home_rule_caveat.replace(/\s*Run with --[^.]*\([^)]*\)\./g, "").replace(/\s*Run with --[^.]*\./g, "") } : {}), ...(r.decision ? { decision: r.decision } : {}), confidence: r.provenance.confidence }));
   const excluded = reachRows.filter((r) => r.covered !== "y").map((r) => `${r.local_government_class}${r.examples ? ` (${r.examples.join(", ")})` : ""}`);
   const counsel = [...new Set(reachRows.filter((r) => r.caveat).map((r) => r.caveat!))];
+  const reachOut = () => ({ rows: reachRows, excluded, counsel, status: (excluded.length || counsel.length ? "flag" : "pass") as "flag" | "pass" });
   // Conflicts (§6): rules whose subject the bill touches, checked against the snapshot.
   const conflicts: Flag[] = []; const notTriggered: string[] = [];
   for (const r of RULES.rules) {
@@ -81,11 +89,22 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
   }
   // Topics the bill addresses for which no rule exists: the snapshot is searched, so absence is reported, not implied.
   const topics = (RULES.topics_without_rule as any[]).filter((t) => new RegExp(t.applies_if, "i").test(tt.text)).map((t) => {
-    const hits = (pa.records["statute_section"] ?? []).filter((x) => ["MPC", "53 Pa.C.S."].includes(x.code) && new RegExp(t.statute_scan, "i").test(norm(x.text))).map((x) => `${x.code} ${x.section}`);
-    return { topic: t.topic, finding: hits.length ? `Mentioned in ${hits.join(", ")} (not reviewed; low confidence).` : "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched)." };
+    const scanCodes: string[] = RULES.scan_codes ?? ["MPC", "53 Pa.C.S."];
+    const inScope = (x: any) => scanCodes.includes(x.code) && (!RULES.scan_chapters || RULES.scan_chapters.includes(x.chapter));
+    const hits = (pa.records["statute_section"] ?? []).filter((x) => inScope(x) && new RegExp(t.statute_scan, "i").test(norm(x.text))).map((x) => `${x.code} ${x.section}`);
+    return { topic: t.topic, finding: hits.length ? `Mentioned in ${hits.join(", ")} (not reviewed; low confidence).` : `No section of ${RULES.scan_label ?? "the MPC or of 53 Pa.C.S."} in the snapshot keeps a contrary rule (searched).` };
   });
   // Preemption language (§6): present or absent, against observed practice for the statute amended.
   const pc = RULES.preemption;
+  if (tt.kind === "rsa") {
+    const rx = new RegExp(pc.rsa_convention.pattern, "i");
+    const present = rx.test(tt.text);
+    const withIt = (pa.records["bill"] ?? []).filter((b) => b.enacted && rx.test(norm(b.versions.at(-1).text))).map((b) => b.id);
+    if (withIt.length) throw new Error(`enacted New Hampshire bills with preemption language (${withIt.join(", ")}): revise the RSA convention`);
+    return { target: tt.name, statute: tt.statute, reading: tt.reading, reach: reachOut(), conflicts, not_triggered: notTriggered, topics_without_rule: topics,
+      preemption: { present, expected: false, status: present ? "present" : "absent, not expected", confidence: "low",
+        detail: `${present ? "Express preemption language is present." : "No express preemption language."} ${pc.rsa_convention.note}` }, notice: NOTICE };
+  }
   for (const [sec, q] of Object.entries(pc.title53_convention.quote_by_section)) {
     if (!sectionText(pa, "53 Pa.C.S.", sec).includes(norm(q as string))) throw new Error(`53 Pa.C.S. ${sec}: preemption quote not found`);
   }
@@ -100,12 +119,12 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
     : { present, expected, status: present ? "present" as const : "absent, not expected" as const, confidence: "low",
         detail: `${present ? "Express preemption language is present." : "No express preemption language."} ${pc.mpc_convention.note}` };
   return { target: tt.name, statute: tt.statute, reading: tt.reading,
-    reach: { rows: reachRows, excluded, counsel, status: excluded.length || counsel.length ? "flag" : "pass" }, conflicts, not_triggered: notTriggered, topics_without_rule: topics, preemption, notice: NOTICE };
+    reach: reachOut(), conflicts, not_triggered: notTriggered, topics_without_rule: topics, preemption, notice: NOTICE };
 }
 
 const h = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function reachHtml(results: CheckResult[], snapshotDate: string): string {
+export function reachHtml(results: CheckResult[], snapshotDate: string, state = "Pennsylvania"): string {
   const one = (r: CheckResult) => `<h2>${h(r.target)}</h2>
 <p>Statute amended: ${h(r.statute)}; ${h(r.reading)}.</p>
 <h3>Reach: ${r.reach.status === "flag" ? "flagged" : "no flag"}</h3>
@@ -117,9 +136,9 @@ ${r.reach.counsel.map((c) => `<p>Question for counsel: ${h(c)}</p>`).join("")}
 ${r.conflicts.length ? `<ul>${r.conflicts.map((c) => `<li>${h(c.topic)} (${h(c.statute)}, "${h(c.quote)}"${c.qualifier ? `; see also ${h(c.qualifier)}` : ""}): ${h(c.status)}; confidence ${h(c.confidence)}. ${h(c.explanation)}</li>`).join("")}</ul>` : "<p>No conflict rule applies.</p>"}
 ${r.topics_without_rule.length ? `<p>Other topics the bill addresses:</p><ul>${r.topics_without_rule.map((t) => `<li>${h(t.topic)}: ${h(t.finding)}</li>`).join("")}</ul>` : ""}
 <h3>Preemption language: ${h(r.preemption.status)}</h3><p>${h(r.preemption.detail)} Confidence ${h(r.preemption.confidence)}.</p>`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Reach and conflict check: Pennsylvania</title>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Reach and conflict check: ${h(state)}</title>
 <style>body{font:11pt/1.45 Georgia,serif;max-width:48em;margin:2em auto;color:#111;background:#fff}table{border-collapse:collapse;font-size:9pt}td,th{border:1px solid #999;padding:2pt 4pt;vertical-align:top}</style></head><body>
-<h1>Reach and conflict check: Pennsylvania</h1>
+<h1>Reach and conflict check: ${h(state)}</h1>
 <p>${h(NOTICE)} Law snapshot ${h(snapshotDate)}.</p>
 ${results.map(one).join("\n")}
 </body></html>

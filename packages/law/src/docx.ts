@@ -9,13 +9,13 @@
 
 import { crc32 } from "node:zlib";
 
-export interface Run { text: string; underline?: boolean; highlight?: boolean; bold?: boolean; italic?: boolean }
+export interface Run { text: string; underline?: boolean; highlight?: boolean; bold?: boolean; italic?: boolean; strike?: boolean }
 export type Block = { kind: "p"; runs: Run[]; style?: "title" | "heading" | "small" | "center" } | { kind: "table"; head: string[]; rows: string[][] };
 
 const x = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function run(r: Run, size?: number): string {
-  const pr = [r.bold ? "<w:b/>" : "", r.italic ? "<w:i/>" : "", r.underline ? '<w:u w:val="single"/>' : "", r.highlight ? '<w:highlight w:val="yellow"/>' : "",
+  const pr = [r.bold ? "<w:b/>" : "", r.italic ? "<w:i/>" : "", r.strike ? "<w:strike/>" : "", r.underline ? '<w:u w:val="single"/>' : "", r.highlight ? '<w:highlight w:val="yellow"/>' : "",
     size ? `<w:sz w:val="${size}"/>` : ""].join("");
   return `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ""}<w:t xml:space="preserve">${x(r.text)}</w:t></w:r>`;
 }

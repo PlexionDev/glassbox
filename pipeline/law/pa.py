@@ -303,11 +303,16 @@ def coverage_items(sections, bills, rules, reach, curated, cls=()) -> dict:
     }
 
 
+def drafting_core_missing(rules: list[dict]) -> list[str]:
+    """Core rule types (CORE_DRAFTING) that no present rule covers."""
+    covered = {r["rule_type"] for r in rules if r["status"] == "present"}
+    return [t for t in CORE_DRAFTING if t not in covered]
+
+
 def drafting_item(rules: list[dict], lrb_robots: str = "") -> dict:
     """Present when present rules cover every core type (CORE_DRAFTING); the limited LRB manual stays listed."""
     present = [r for r in rules if r["status"] == "present"]
-    covered = {r["rule_type"] for r in present}
-    missing = [t for t in CORE_DRAFTING if t not in covered]
+    missing = drafting_core_missing(rules)
     status = "present" if not missing else ("partial" if present else "limited")
     stat = sum(1 for r in present if r.get("citation", {}).get("code") == "1 Pa.C.S." and not r.get("observed_in"))
     obs = sum(1 for r in present if r.get("observed_in") and not r.get("observed_absent"))

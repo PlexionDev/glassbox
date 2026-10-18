@@ -157,7 +157,7 @@
     {
       "id": "nh_gc",
       "publisher": "New Hampshire General Court (gc.nh.gov)",
-      "what": "Current RSA sections (HTML) with their source notes",
+      "what": "Official RSA chapters (whole-chapter HTML pages with source notes), the General Court's bill table (dynamicdatadump/LSRs.txt), and bill status pages, dockets and bill texts (HTML) from the legacy bill status system",
       "hosts": [
         "gc.nh.gov"
       ],
@@ -165,12 +165,15 @@
       "terms_url": "none",
       "terms_checked": "2026-10-18",
       "terms_page_sha256": null,
-      "terms_summary": "No terms-of-use page found on gc.nh.gov; the state privacy policy linked from it (www.nh.gov/policy) answers HTTP 403 to the project. Official statute text, a public record; quoted with citation.",
+      "terms_summary": "Re-checked 2026-10-18 for L7. No terms-of-use page on gc.nh.gov (home, downloads and dynamic data pages checked 2026-10-18; the footer links only privacy and accessibility policies on www.nh.gov, which answer HTTP 403 to the project, robots.txt included, re-checked 2026-10-18). The downloads page offers the bill tables as public data files. Official statute and bill text, public records; quoted with citation.",
       "robots_url": "https://gc.nh.gov/robots.txt",
       "robots_checked": "2026-10-18",
-      "robots_result": "'*' group: Crawl-delay 11, no Disallow: allowed, one request per 11 s.",
+      "robots_result": "Re-checked 2026-10-18 for L7: 'User-agent: AhrefsBot' / 'Disallow: /' and 'User-agent: *' / 'Crawl-delay: 11', no Disallow for other agents: every path used here is allowed for the project User-Agent, one request per 11 s.",
       "downloads": [
-        "RSA section pages"
+        "RSA whole-chapter pages (ch. 672-677, 49-B, 14, 21)",
+        "bill table LSRs.txt (dynamicdatadump)",
+        "bill status pages, dockets and bill-text versions (bill_status/legacy/bs2016)",
+        "RSA section pages (L3 reference clauses)"
       ],
       "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
     },
