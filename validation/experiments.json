@@ -3911,7 +3911,77 @@
    "rule": "New gate style (Paul, 2026-10-17; cycle_rules), tolerances fixed here; start years 2005-2019 unless named. ADOPT only if ALL hold. TARGET: T1 pooled bias (full cycle): |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 122); T2a bust (2005-2009) and T2b expansion (2010-2019): the same, each; T3 county skill vs last3: production minus candidate county mean absolute log error > 1 x SE clustered by state (paired by county and start year; the benchmark is unchanged, so this equals the gain in skill vs last3); T4 state skill vs last1: production minus candidate statewide mean absolute log error (state five-year totals, paired by state and start year) > 1 x SE clustered by state. NO WORSE: N1 county 50% and 80% coverage: |coverage - nominal| no more than production's + 0.02; N2 the same for statewide totals; N3 bias by county type (rural, suburban, urban): |median signed error| no more than production's + 0.02; N4 six tuning retrocasts: mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009 candidate minus production county mean absolute log error <= 0.05. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: every metric before and after, bias by start year, the E-058 subset, PA and NH headlines, humming before and after.",
    "disclosures": "Comparator: production at integration commit a80b531 (E-117 adopted, D-150), per the coordinator; registered after that merge. Not blind to the cycle: E-108b and E-105 showed the bias by phase. Parallel experiments E-120 and E-121 (other cycle drivers) and E-117 overlap in purpose; nothing here builds on E-120/E-121. IRS pairs before 2011-2012 not read (.xls only; no permissive reader in the locked dependencies). The IRS county-to-county series enters through its state aggregate (state-to-state files of the same release): summing county files would count moves between counties of one state. Rules added after drafting and before any run (coordinator, 2026-10-18): no production output for Washington, North Carolina, Michigan or Montana is read, printed or summarised (only hashes or pass/fail; the back-test's sealed county-years are already out; the gates and tables here are pooled or PA/NH only); the small-count floor ('within X% or N homes, whichever is larger') does not bite: no tolerance here is a count (all are log errors, coverage rates or a ratio of interval scores).",
    "registered": "2026-10-17",
-   "decisions": "D-156"
+   "decisions": "D-156",
+   "decision": "reject",
+   "before": {
+    "start_years_2005_2019": {
+     "county_mae": 0.6013,
+     "statewide_mae": 0.3839,
+     "bias_full_cycle": -0.0165,
+     "bias_bust": -0.5814,
+     "bias_expansion": 0.1878,
+     "bias_by_type": {
+      "rural": -0.0416,
+      "suburban": 0.0511,
+      "urban": 0.0546
+     },
+     "coverage_county": {
+      "50": 0.355,
+      "80": 0.674,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.305,
+      "80": 0.545,
+      "n": 740
+     },
+     "downturn_county_mae": 0.7403,
+     "bias_e058": 0.1836
+    },
+    "retro_mean_is_over_actual": 13.072
+   },
+   "after": {
+    "start_years_2005_2019": {
+     "county_mae": 0.6348,
+     "statewide_mae": 0.4251,
+     "bias_full_cycle": -0.0766,
+     "bias_bust": -0.7023,
+     "bias_expansion": 0.1331,
+     "bias_by_type": {
+      "rural": -0.0985,
+      "suburban": -0.0066,
+      "urban": 0.0197
+     },
+     "coverage_county": {
+      "50": 0.352,
+      "80": 0.653,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.323,
+      "80": 0.547,
+      "n": 740
+     },
+     "downturn_county_mae": 0.86,
+     "bias_e058": 0.1197
+    },
+    "retro_mean_is_over_actual": 16.8772,
+    "gates": {
+     "T1_pooled_bias_reduced_by_more_than_1se": false,
+     "T2a_bust_bias_reduced_by_more_than_1se": false,
+     "T2b_expansion_bias_reduced_by_more_than_1se": true,
+     "T3_county_mae_gain_more_than_1se": false,
+     "T4_statewide_mae_gain_more_than_1se": false,
+     "N1_coverage_50_80_county_within_0_02": false,
+     "N2_coverage_50_80_statewide_within_0_02": true,
+     "N3_bias_by_type_no_worse_than_0_02": false,
+     "N4_retrocasts_1_05x_and_none_leaves_range": false,
+     "N5_downturn_mae_not_worse_than_0_05": false
+    },
+    "goldens": "match in both modes (no --accept)"
+   },
+   "closed": "2026-10-17",
+   "note": "REJECTED under the registered rule: passes only T2b (expansion bias) and N2; fails T1, T2a, T3, T4, N1, N3, N4, N5. Production unchanged. Result validation/experiments/e122/result.json."
   }
  ]
 }
