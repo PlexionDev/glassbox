@@ -1,0 +1,75 @@
+{
+  "about": "Display rules for the odds and confidence labels the app shows next to every result (D-174, Paul's ruling 2026-10-18). They are presentation rules, not model outputs: they read the run's own quantiles, the State Data Availability Ledger and the committed validation results, and change no number. app/scripts/build-bundles.ts copies this file into every state bundle, and the app's 'About these labels' panel prints it. Unit tests: tests/app/display-rules.test.ts. Methods: docs/MODEL_AND_ASSUMPTIONS.md, Intended Users and Appropriate Use Cases, 'How to read the odds and confidence labels'.",
+  "decision": "D-174",
+  "odds": {
+    "any": {
+      "label": "Chance it adds any homes",
+      "plain": "the chance that the bill or reform adds more than zero homes over the five years, relative to current law"
+    },
+    "meaningful": {
+      "label": "Chance it clears the meaningful threshold",
+      "share_of_current_law": 0.01,
+      "plain": "at least 1% more homes over the five years than are likely to be permitted under current law (the current-law median under the same economy), which equals about 5% of one average year's permits",
+      "why": "A share of current-law homes means the same thing in a large state and a small one, and keeps the comparison relative to current law. 1% of the five-year total is 5% of one average year's permits: a change of that size, if it lasted, would show in annual permit counts. It is a low bar by design: the question is whether the effect is more than a rounding error, not whether it is large. A count per 1,000 existing homes was not used because the link between the housing stock and new permits differs by state growth."
+    },
+    "reading": "Both chances are read from the run's percentile grid of the result (5th to 95th percentile in steps of 5 where the run wrote it; 10th, 50th and 90th only for results that move with the expansion or downturn economy; results that do not move keep the typical grid), with straight-line steps between grid points, and are shown to the nearest 5 points. Beyond the grid only a bound is given (for example 'over 95%')."
+  },
+  "confidence": {
+    "levels": ["high", "medium", "low"],
+    "combine": "lowest",
+    "combine_plain": "The label is the lowest of three grades: how wide the range is, how good the state's data are, and whether this kind of reform has passed checks against past reforms. One weak input is enough to lower it; a narrow range alone never makes a result high.",
+    "range": {
+      "label": "Range width",
+      "plain": "the high end of the 80% range divided by its low end",
+      "high_max_ratio": 1.5,
+      "medium_max_ratio": 3,
+      "low_if_low_end_at_or_below_zero": true
+    },
+    "data": {
+      "label": "Data tier",
+      "plain": "the tier the State Data Availability Ledger gives the state's parcel, zoning and land-use data (data-catalog/coverage-matrix.json, 'tool runs at'), and, for reforms that count eligible lots, how many of the state's counties have eligible-lot counts at high or medium confidence",
+      "ledger_file": "data-catalog/coverage-matrix.json",
+      "ledger_grade": { "T1": "high", "T2": "high", "T3": "medium", "T4": "low", "R": "low" },
+      "eligible_lot_mechanisms": ["adu", "missing_middle", "tod"],
+      "place": {
+        "plain": "eligible-lot counts by county (run JSON eligible_lots.counties[].confidence)",
+        "high_min_share_high": 0.5,
+        "medium_min_share_high_or_medium": 0.5
+      }
+    },
+    "validation": {
+      "label": "Checks against past reforms",
+      "plain": "whether this kind of reform has been checked against reforms that already happened (retrocasts in validation/humming.json, criterion 5) or, for a policy lever, has passed its out-of-sample check (criterion 8)",
+      "file": "validation/humming.json",
+      "rules": {
+        "high": "at least one retrocast passes the effect gate (D-084) with the model's direction, and no retrocast goes against the model's direction",
+        "medium": "at least one retrocast, every one agreeing with the model's direction (not yet conclusive), or a lever whose out-of-sample check is confirmed",
+        "low": "no retrocast for this kind of reform, a retrocast whose observed direction differed from the model's (conclusive or not), or a lever whose out-of-sample check is not confirmed"
+      },
+      "retrocast_labels": {
+        "ca_adu_2017": "California ADU laws, 2017",
+        "nh_adu_2017": "New Hampshire ADU law, 2017",
+        "mpls_2040_2019": "Minneapolis 2040 plan, 2019",
+        "portland_rip_2020": "Portland Residential Infill Project, 2020",
+        "austin_home_2023": "Austin HOME, 2023"
+      },
+      "mechanisms": {
+        "adu": { "label": "accessory dwelling units", "retrocasts": ["ca_adu_2017", "nh_adu_2017"] },
+        "missing_middle": { "label": "missing middle (2 to 6 homes on a lot)", "retrocasts": ["mpls_2040_2019", "portland_rip_2020", "austin_home_2023"] },
+        "parking": { "label": "parking minimums", "retrocasts": [], "note": "No past reform isolates parking minimums; Minneapolis 2040 changed parking together with lot rules and is scored as missing middle. Parking and fee results run about 17% low against the baseline (D-150)." },
+        "tod": { "label": "transit-oriented density", "retrocasts": [], "note": "No back-test (structural limit 14); the Chicago TOD study's interval contains zero, so it is not conclusive." },
+        "fees": { "label": "development fees", "retrocasts": [] },
+        "single_stair": { "label": "single-stair buildings", "retrocasts": [], "lever_file": "levers/single_stair.yaml" }
+      },
+      "scenario_mechanism": {
+        "adu_benchmark": "adu",
+        "missing_middle_benchmark": "missing_middle",
+        "parking_benchmark": "parking",
+        "tod_benchmark": "tod",
+        "fee_benchmark": "fees",
+        "fee_companion_documented_fees": "fees",
+        "single_stair_scenario": "single_stair"
+      }
+    }
+  }
+}

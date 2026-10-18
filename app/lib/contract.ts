@@ -28,6 +28,8 @@ export interface ScenarioDef {
   /** Chamber the bill was introduced in. */
   chamber_of_origin: Chamber;
   label: string;
+  /** When the figures are another scenario's, the label saying so (e.g. HB 2186 shown with the ADU benchmark). */
+  stand_in?: string;
   /** What is counted, e.g. "Homes likely to be permitted in five years". */
   measure: string;
   unit: string;

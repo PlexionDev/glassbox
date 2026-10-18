@@ -1,8 +1,9 @@
 /** Scenario comparison: two to four bills or reforms side by side, each a range relative to current law. */
 import { useEffect, useMemo, useState } from "react";
-import { ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, confidence, formatChance, chanceAbove, oddsThreshold, periodLabel, reproduceLine, whyLine, type Choice, type Economy } from "../../lib/answers.ts";
+import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, confidenceLabel, formatChance, odds, periodLabel, reproduceLine, whyLine, type Choice, type Economy } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
-import { RangeText } from "./AnswerCard.tsx";
+import { AboutLabels } from "./AboutLabels.tsx";
+import { RangeText, openAboutLabels } from "./AnswerCard.tsx";
 import { RangeBar } from "./RangeBar.tsx";
 import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { readParam, writeParams } from "./url.ts";
@@ -52,7 +53,7 @@ export function Compare() {
           </select>
         </label>
       </div>
-      <p className="text-note">{ECONOMY_FRAMING}{answers && answers.economies_available.length < ECONOMIES.length ? ` ${answers.economy_note}` : ""}</p>
+      <p className="text-note">{ECONOMY_FRAMING} {CYCLE_BIAS}{answers ? ` ${answers.economy_note}` : ""}{econ !== "typical" ? " Under expansion and downturn the current-law comparison moves for every card; ranges that do not depend on it (ADU, missing middle and transit-oriented today) stay as under typical, and the others move with it (statewide ranges under these economies were not checked against the back-test and are likely too narrow). Separate lines and the sensitivity panel are from the typical economy." : ""}</p>
       {error && <p role="alert" className="panel panel-error">{error}</p>}
       {unknownState && <p role="alert" className="panel panel-error">No results for state "{stateAbbr}" in this build. Pick a state above.</p>}
       {answers && (
@@ -73,15 +74,18 @@ export function Compare() {
             {chosen.map((c) => {
               const r = c.conditions[econ];
               if (!r) return <div key={c.id} className="compare-card"><h2>{c.label}</h2><p>No result under this economy.</p></div>;
-              const k = confidence(r.five_year);
-              const t = oddsThreshold(r.baseline_five_year);
+              const k = confidenceLabel(answers, c, econ)!;
+              const o = odds(answers, c, econ)!;
+              const pct = Math.round(answers.display_rules.odds.meaningful.share_of_current_law * 1000) / 10;
               return (
                 <article key={c.id} className="compare-card" aria-labelledby={`cmp-${c.id}`}>
                   <h2 id={`cmp-${c.id}`}>{c.label}</h2>
+                  {c.stand_in && <p><span className="badge badge-stand-in">{c.stand_in}</span></p>}
                   <p className="text-small">{c.description}</p>
                   <RangeBar lo={r.five_year.p10} mid={r.five_year.p50} hi={r.five_year.p90} max={max} wide />
                   <p><RangeText q={r.five_year} choice={c} what={`${c.label}, added homes ${periodLabel(answers.forecast_years)}`} onShowMath={openMath} /> added homes{c.cost_only ? " (cost saving only)" : ""}, relative to current law.</p>
-                  <p className="text-small">Chance of more than {formatCount(t)} (1% of current law): {formatChance(chanceAbove(r.five_year, t))}. Confidence: {k.level} ({k.reason}).</p>
+                  <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>
+                  <p className="text-small">Confidence: {k.level} (lowest of range width {k.inputs[0]!.grade}, data tier {k.inputs[1]!.grade}, checks against past reforms {k.inputs[2]!.grade}). <a href="#about-labels" onClick={openAboutLabels}>About these labels</a></p>
                   {c.separate_lines.map((l) => <p key={l.id} className="text-small separate-line">Separate line, not added: {l.label}: <RangeText q={l.five_year} choice={c} what={l.label} onShowMath={openMath} steps={l.steps} /> added homes, relative to current law.</p>)}
                   <p className="text-small">{whyLine(c) ?? "No precomputed sensitivity panel for this reform."}</p>
                   <button type="button" className="button" onClick={() => openMath(c, "median (P50)", formatCount(r.five_year.p50))}>Show the math</button>
@@ -102,6 +106,7 @@ export function Compare() {
               <p className="text-note">Bills run with their own overlays (for example SB 1346's excluded cities) are separate runs; their ranges are not paired draw by draw with the other runs, so differences between runs are not themselves ranges.</p>
             </section>
           )}
+          <AboutLabels answers={answers} />
           <details className="panel">
             <summary>Limits</summary>
             <ul className="limits-list">{answers.limits.map((l) => <li key={l}>{l}</li>)}</ul>
