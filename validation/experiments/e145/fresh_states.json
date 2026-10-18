@@ -1,0 +1,251 @@
+{
+ "rule": "fresh held-out states by ROW COUNTS ONLY (counties per state in data/processed/county_land_area.parquet;\n           no outcome read): one per Census region, the eligible state at index (n - 1) // 2 when the region's eligible\n           states are sorted by (county count, state FIPS). Excluded: WA, NC, MI, MT (no-inspection rule), FL, OH, MN,\n           AZ (scored three times already), PA, NH (training), states with fewer than 5 county rows (DE, DC), Connecticut\n           (its 2024 county rows are planning regions, not the census counties) and Alaska (borough changes between the\n           two censuses), and Puerto Rico. -> validation/experiments/e145/fresh_states.json",
+ "source_of_counts": "data/processed/county_land_area.parquet (row counts only)",
+ "regions": {
+  "Northeast": {
+   "eligible_sorted_count_fips": [
+    [
+     5,
+     "44",
+     "RI"
+    ],
+    [
+     14,
+     "25",
+     "MA"
+    ],
+    [
+     14,
+     "50",
+     "VT"
+    ],
+    [
+     16,
+     "23",
+     "ME"
+    ],
+    [
+     21,
+     "34",
+     "NJ"
+    ],
+    [
+     62,
+     "36",
+     "NY"
+    ]
+   ],
+   "index": 2,
+   "chosen": {
+    "fips": "50",
+    "usps": "VT",
+    "counties": 14
+   }
+  },
+  "Midwest": {
+   "eligible_sorted_count_fips": [
+    [
+     53,
+     "38",
+     "ND"
+    ],
+    [
+     66,
+     "46",
+     "SD"
+    ],
+    [
+     72,
+     "55",
+     "WI"
+    ],
+    [
+     92,
+     "18",
+     "IN"
+    ],
+    [
+     93,
+     "31",
+     "NE"
+    ],
+    [
+     99,
+     "19",
+     "IA"
+    ],
+    [
+     102,
+     "17",
+     "IL"
+    ],
+    [
+     105,
+     "20",
+     "KS"
+    ],
+    [
+     115,
+     "29",
+     "MO"
+    ]
+   ],
+   "index": 4,
+   "chosen": {
+    "fips": "31",
+    "usps": "NE",
+    "counties": 93
+   }
+  },
+  "South": {
+   "eligible_sorted_count_fips": [
+    [
+     24,
+     "24",
+     "MD"
+    ],
+    [
+     46,
+     "45",
+     "SC"
+    ],
+    [
+     55,
+     "54",
+     "WV"
+    ],
+    [
+     64,
+     "22",
+     "LA"
+    ],
+    [
+     67,
+     "01",
+     "AL"
+    ],
+    [
+     75,
+     "05",
+     "AR"
+    ],
+    [
+     77,
+     "40",
+     "OK"
+    ],
+    [
+     82,
+     "28",
+     "MS"
+    ],
+    [
+     95,
+     "47",
+     "TN"
+    ],
+    [
+     120,
+     "21",
+     "KY"
+    ],
+    [
+     133,
+     "51",
+     "VA"
+    ],
+    [
+     159,
+     "13",
+     "GA"
+    ],
+    [
+     254,
+     "48",
+     "TX"
+    ]
+   ],
+   "index": 6,
+   "chosen": {
+    "fips": "40",
+    "usps": "OK",
+    "counties": 77
+   }
+  },
+  "West": {
+   "eligible_sorted_count_fips": [
+    [
+     5,
+     "15",
+     "HI"
+    ],
+    [
+     17,
+     "32",
+     "NV"
+    ],
+    [
+     23,
+     "56",
+     "WY"
+    ],
+    [
+     29,
+     "49",
+     "UT"
+    ],
+    [
+     33,
+     "35",
+     "NM"
+    ],
+    [
+     36,
+     "41",
+     "OR"
+    ],
+    [
+     44,
+     "16",
+     "ID"
+    ],
+    [
+     58,
+     "06",
+     "CA"
+    ],
+    [
+     64,
+     "08",
+     "CO"
+    ]
+   ],
+   "index": 4,
+   "chosen": {
+    "fips": "35",
+    "usps": "NM",
+    "counties": 33
+   }
+  }
+ },
+ "excluded": {
+  "53": "WA (no-inspection rule)",
+  "37": "NC (no-inspection rule)",
+  "26": "MI (no-inspection rule)",
+  "30": "MT (no-inspection rule)",
+  "12": "FL (scored three times)",
+  "39": "OH (scored three times)",
+  "27": "MN (scored three times)",
+  "04": "AZ (scored three times)",
+  "42": "PA (training)",
+  "33": "NH (training)",
+  "09": "CT (2024 rows are planning regions, not census counties)",
+  "02": "AK (borough changes between the censuses)"
+ },
+ "fresh_states": {
+  "50": "VT",
+  "31": "NE",
+  "40": "OK",
+  "35": "NM"
+ }
+}

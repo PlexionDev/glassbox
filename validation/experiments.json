@@ -5061,6 +5061,82 @@
    },
    "note": "REJECTED on NW3 only: the 75+ row's interval score rises 4.3-4.7% (beyond its interval and the 3% tolerance) while every other gate passes and the 65-74 row reaches 0.813. Why: the county term fitted on the 65-74 cohort (s 0.24) applies to the 75-84 band, which the 75+ cohort also uses, so the already-wide 75+ ranges widen further; the 85+ term stays at 0 because the estimator never narrows. A fix would need the 75+ cohort to set or offset its own county spread on the shared 75-84 band, a design change after this result. assumptions/demographics.yaml and release_backtest.PRODUCTION_SHAPE reverted; humming and goldens unchanged. Review (code-reviewer, comment): multiplier wording corrected (rounding only); the held-out score used unrounded refits while humming and goldens ran on the 4-decimal yaml (tiny difference); reported fields restored in result.json; an unbracketed scale now stops the fit. FL, OH, MN and AZ were already scored under E-128 and E-132: this is a third look at the same held-out states.",
    "closed": "2026-10-18"
+  },
+  {
+   "id": "E-145",
+   "date": "2026-10-18",
+   "stage": "D fix (calibration; Paul 2026-10-18: 'Retest: give each age group its own county spread')",
+   "role": "tuning",
+   "title": "FOLLOWS E-128, E-132 AND E-144: older-owner release ranges scaled per cohort (E-144) with each age group's own county spread; fresh held-out states (VT, NE, OK, NM) as the primary test; every no-worse tolerance from measured placebo noise",
+   "hypothesis": "E-144 (D-185) reached 0.813 on the 65-74 row but failed because the 65-74 cohort's county term also widened the 75-84 band the 75+ row uses (75+ interval score +4.7% / +4.3%). Giving each age group its own spread (65-74 from the 65-74 cohort; 75-84 and 85+ from the 75+ cohort) should keep the 65-74 gain without widening the 75+ ranges.",
+   "change": "pipeline/release_backtest.py fit_scale_own (shape 'scale1own') and pipeline/e145_releases.py: E-144's scale k per cohort on the bands no earlier cohort fixed; county spread s per cohort on the bands the cohort starts in (input COHORT_START_BANDS), same estimator (width to the out-of-sample target, never narrowing; median to the pooled mean, partial pooling by state), cohorts refitted in turn for three passes (the 75+ cohort's 75-84 spread enters the 65-74 cohort's years 6-10). No other change. Production values = the fit on PA, NH, FL, OH, MN, AZ. Fresh-state data: 2010 SF1 H17 and 2020 DHC H13 for VT, NE, OK, NM fetched into data/raw_asof/e145 and outputs/e145 (not data/processed).",
+   "fresh_states": {
+    "rule": "fresh held-out states by ROW COUNTS ONLY (counties per state in data/processed/county_land_area.parquet;\n           no outcome read): one per Census region, the eligible state at index (n - 1) // 2 when the region's eligible\n           states are sorted by (county count, state FIPS). Excluded: WA, NC, MI, MT (no-inspection rule), FL, OH, MN,\n           AZ (scored three times already), PA, NH (training), states with fewer than 5 county rows (DE, DC), Connecticut\n           (its 2024 county rows are planning regions, not the census counties) and Alaska (borough changes between the\n           two censuses), and Puerto Rico. -> validation/experiments/e145/fresh_states.json",
+    "chosen": {
+     "50": "VT",
+     "31": "NE",
+     "40": "OK",
+     "35": "NM"
+    },
+    "regions": {
+     "Northeast": {
+      "fips": "50",
+      "usps": "VT",
+      "counties": 14
+     },
+     "Midwest": {
+      "fips": "31",
+      "usps": "NE",
+      "counties": 93
+     },
+     "South": {
+      "fips": "40",
+      "usps": "OK",
+      "counties": 77
+     },
+     "West": {
+      "fips": "35",
+      "usps": "NM",
+      "counties": 33
+     }
+    },
+    "counts_file": "validation/experiments/e145/fresh_states.json",
+    "excluded": {
+     "53": "WA (no-inspection rule)",
+     "37": "NC (no-inspection rule)",
+     "26": "MI (no-inspection rule)",
+     "30": "MT (no-inspection rule)",
+     "12": "FL (scored three times)",
+     "39": "OH (scored three times)",
+     "27": "MN (scored three times)",
+     "04": "AZ (scored three times)",
+     "42": "PA (training)",
+     "33": "NH (training)",
+     "09": "CT (2024 rows are planning regions, not census counties)",
+     "02": "AK (borough changes between the censuses)"
+    }
+   },
+   "commands": [
+    "uv run python -m pipeline.e145_releases select",
+    "uv run python -m pipeline.e145_releases placebo",
+    "uv run python -m pipeline.e145_releases fetch",
+    "uv run python -m pipeline.e145_releases fit",
+    "uv run python -m pipeline.e145_releases score",
+    "make golden; make golden-ci; copy outputs/golden to outputs/e145/golden_before",
+    "uv run python -m pipeline.e145_releases headlines --label before",
+    "uv run python -m pipeline.e145_releases apply",
+    "uv run python -m pipeline.release_backtest --validation; make humming",
+    "uv run python -m pipeline.e145_releases headlines --label after",
+    "make golden; make golden-ci (candidate runs)",
+    "uv run python -m pipeline.e145_releases gates --before-ref <registration commit>",
+    "uv run python -m pipeline.e145_releases fielddiff",
+    "IF ADOPTED: goldens ACCEPT=E-145 after the field diff; panel, scorecard, briefs, humming; ELSE revert assumptions/demographics.yaml and release_backtest.PRODUCTION_SHAPE"
+   ],
+   "expected": "Fresh states: 65-74 80% coverage near 0.75-0.85 (if the fresh states resemble the six); 75+ close to production (its spread stays at 0 because the estimator never narrows; only the 75-84 scale and 85+ recentring move it). The 65-74 county spread is larger than E-144's (it acts on years 1-5 only). Likeliest failure: 75+ interval score from the 75-84 scale, or fresh states behaving unlike the six.",
+   "rule": "Fixed before any candidate run. PRIMARY TEST on the fresh states (VT, NE, OK, NM; never in any fit). TARGET: T 65-74 -> 75-84 80% coverage in 0.70-0.90, or up by more than one state-cluster bootstrap SE of the paired change (2,000 resamples, seed 145). NO WORSE, every tolerance one placebo SE from validation/noise_tolerances.json release_rows (production vs a null re-scaling; six clusters, weak): NW1 75+ |80% coverage - 0.80| no worse by more than 0.0119; NW2 |50% coverage - 0.50| no worse by more than 0.1325 (65-74) and 0.0197 (75+); NW3 mean interval score (unrounded) no higher by more than 65-74: 0.1427 (80%), 0.1049 (50%); 75+: 0.0102 (80%), 0.0076 (50%); NW4 every other criterion-1 calibration row unchanged within 0.005 and the same status (these rows do not read the release ranges, so any move is a code effect, not noise); NW5 PA and NH net homes and long-range state balances, NW6 PA and NH county balances: within 2% or 2 homes (the TUNING-PROGRAM count floor; model outputs, not outcome metrics); NW7 goldens, E-132's definition (only release fields and variance shares move, top-5 drivers unchanged, no release rate in a top 5), masked states pass/fail only. ADOPT only if all hold; then goldens ACCEPT=E-145 after the field diff, panel, scorecard, briefs and humming rebuilt; otherwise production unchanged. Reported, not gating: FL, OH, MN, AZ as a disclosed fourth look (leave-one-state-out), long-range flag counts, release-speed multipliers, PA and NH releases.",
+   "disclosures": "FOLLOWS E-128 (D-158), E-132 (D-166) and E-144 (D-185); the design answers E-144's failure. FL, OH, MN and AZ have been scored three times: here they are a disclosed fourth look, not gating. The fresh states were chosen by county row counts only, before any of their outcomes was read; their files are fetched after this registration's design was fixed and before the run. The placebo noise was measured on the six already-used states (six clusters, weak); its perturbation is E-144's size, so the 65-74 tolerances are wide. A training-states-only smoke fit of the mechanism (rates and spreads, no coverage) was run while writing the code. D number: D-187 (D-186 is left for the law work).",
+   "registered": "2026-10-18",
+   "decisions": "D-187"
   }
  ]
 }

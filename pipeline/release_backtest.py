@@ -64,9 +64,11 @@ KX, KZ = 60, 25  # stratified points per band and for the county term (determini
 RATE_CAP = 0.95  # an annual release rate never exceeds this after the county term (also in cli/demographics-county.ts)
 
 
-def load_cohorts(states: list[str], data_dir: Path = ROOT / "data/processed") -> dict[str, list[dict]]:
-    """County cohort rows: owners (o) and all households (t) at the start (2010) and end (2020); w = 75–84 share of 75+ owners."""
+def load_cohorts(states: list[str], data_dir: Path = ROOT / "data/processed", extra: list[Path] | None = None) -> dict[str, list[dict]]:
+    """County cohort rows: owners (o) and all households (t) at the start (2010) and end (2020); w = 75–84 share of 75+ owners.
+    `extra`: further tables of the same layout (E-145's fresh states, built outside data/processed)."""
     frames = [pl.read_parquet(data_dir / f"{t}.parquet") for t in ("decennial_tenure_by_age", "decennial_tenure_by_age_validation")]
+    frames += [pl.read_parquet(p).select(frames[0].columns).cast(frames[0].schema) for p in (extra or [])]
     d = pl.concat(frames).filter(pl.col("geoid").str.slice(0, 2).is_in(states))
     cell: dict[tuple, int] = {}
     for g, y, ten, band, h in d.select("geoid", "year", "tenure", "age_band", "households").iter_rows():
@@ -368,6 +370,76 @@ def fit_scale(cohorts: dict[str, list[dict]], states: list[str], base: dict) -> 
     return out
 
 
+# E-145: the age group each cohort starts in (an input): its county spread is fitted on that cohort.
+COHORT_START_BANDS = {"65_74_to_75_84": ["65_74"], "75_plus_to_85_plus": ["75_84", "85_plus"]}
+
+
+def fit_scale_own(cohorts: dict[str, list[dict]], states: list[str], base: dict, passes: int = 3) -> dict:
+    """E-145 shape "scale1own": E-144's scale1 with each age group's own county spread. Scale k per cohort on the bands
+    no earlier cohort fixed (as E-144); county spread s per cohort on the bands the cohort STARTS in
+    (COHORT_START_BANDS: 65-74 from the 65-74 cohort; 75-84 and 85+ from the 75+ cohort), so the 65-74 cohort's
+    spread no longer widens the 75-84 band. Same estimator for every cohort (width to `_target_width`, never
+    narrowing; median to the pooled mean mu); because the 75+ cohort's spread on 75-84 also enters the 65-74 cohort's
+    years 6-10, the cohorts are refitted in turn for `passes` rounds, each holding the others' current values."""
+    out: dict = {"states": sorted(states), "shape": "scale1own", "components": {}}
+    dists = {b: dict(base[b]) for b in BANDS}
+    sd: dict = {b: 0.0 for b in BANDS}
+    comps = {}
+    for cohort in POOLED_COHORTS:
+        errs = errors([r for r in cohorts[cohort] if r["state"] in states], cohort)
+        comps[cohort] = (components(errs), None if cohort == "65_74_to_75_84" else st.median(r["w"] for r in errs))
+    free_of: dict[str, list[str]] = {}
+    fixed: set[str] = set()
+    for cohort in POOLED_COHORTS:
+        free_of[cohort] = [b for b in _pair(cohort) if b not in fixed]
+        fixed |= set(free_of[cohort])
+    k_of = {c: 1.0 for c in POOLED_COHORTS}
+    s_of = {c: 0.0 for c in POOLED_COHORTS}
+    for _ in range(passes):
+        for cohort in POOLED_COHORTS:
+            comp, w_med = comps[cohort]
+            free, own = free_of[cohort], COHORT_START_BANDS[cohort]
+            target = _target_width(comp)
+
+            def trial(k, s, free=free, own=own):
+                return {**dists, **{b: {x: v * k for x, v in base[b].items()} for b in free}}, {**sd, **{b: s for b in own}}
+
+            def width(k, s, cohort=cohort, w_med=w_med):
+                d, ss = trial(k, s)
+                m = model_errors(cohort, d, ss, w_med, kx=30, kz=15)
+                return quantile(m, 0.9) - quantile(m, 0.1)
+
+            def med(k, s, cohort=cohort, w_med=w_med):
+                d, ss = trial(k, s)
+                return quantile(model_errors(cohort, d, ss, w_med, kx=30, kz=15), 0.5)
+            k = k_of[cohort]
+            for _ in range(2):
+                s = _bisect(lambda x: width(k, x), target)
+                lo, hi = 0.3, 3.0
+                if not med(hi, s) <= comp["mu"] <= med(lo, s):
+                    raise SystemExit(f"fit_scale_own {cohort}: the scale k is not bracketed in [0.3, 3.0]")
+                for _ in range(50):
+                    mid = (lo + hi) / 2
+                    lo, hi = (mid, hi) if med(mid, s) > comp["mu"] else (lo, mid)
+                k = (lo + hi) / 2
+            k_of[cohort], s_of[cohort] = k, s
+            d, ss = trial(k, s)
+            dists.update({b: d[b] for b in free})
+            sd.update({b: ss[b] for b in own})
+            out["components"][cohort] = {"free_bands": free, "own_spread_bands": own, "k": k, "s": s, "target_width_80": target,
+                                         "width_80_after": width(k, s), "median_after": med(k, s), "mu": comp["mu"], "tau2_between": comp["tau2"],
+                                         "sigma2_within": comp["within"], "var_mu": comp["var_mu"], "state_means": comp["means"], "counties": comp["n"], "w_median": w_med}
+    # after the last pass, each cohort's own check against the final values of the others
+    for cohort in POOLED_COHORTS:
+        comp, w_med = comps[cohort]
+        m = model_errors(cohort, dists, sd, w_med, kx=30, kz=15)
+        out["components"][cohort]["final_width_80"] = quantile(m, 0.9) - quantile(m, 0.1)
+        out["components"][cohort]["final_median"] = quantile(m, 0.5)
+    out["rates"] = dists
+    out["county_sd"] = sd
+    return out
+
+
 def county_ranges(cohort: str, rows: list[dict], dists: dict, sd: dict) -> list[dict]:
     """Per-county 80% (p10-p90) and 50% (p25-p75) ranges of log error against REFERENCE, with the observed error."""
     cache: dict = {}
@@ -402,7 +474,8 @@ def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict,
     for h in VALIDATION_STATES:
         if pooled:
             others = [s for s in ALL_STATES if s != h]
-            f = fit_scale(cohorts, others, SCALE_BASE) if shape == "scale1" else fit_pooled(cohorts, others, shape)
+            f = (fit_scale(cohorts, others, SCALE_BASE) if shape == "scale1" else fit_scale_own(cohorts, others, SCALE_BASE) if shape == "scale1own"
+                 else fit_pooled(cohorts, others, shape))
             dd, ss = f["rates"], f["county_sd"]
             out["fits"][h] = {"rates": {b: {k: round(v, 5) for k, v in d.items()} for b, d in dd.items()}, "county_sd": {b: round(v, 4) for b, v in ss.items()}}
         else:
