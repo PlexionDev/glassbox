@@ -1,0 +1,71 @@
+{
+ "description": "E-133 (rvr) humming: before = committed validation/humming.json; after = the same report in a shadow tree whose E-058 benchmark table and humming rows come from the candidate; cycle-bias rows (E-108b) not re-run. Reported only.",
+ "before": {
+  "1": {
+   "status": "not met",
+   "summary": "held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)"
+  },
+  "2": {
+   "status": "not met",
+   "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10; retrocasts beat their simple benchmark in 3 of 6"
+  },
+  "3": {
+   "status": "met",
+   "summary": "state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties)"
+  },
+  "4": {
+   "status": "not met",
+   "summary": "baseline overall +0.184, rural +0.154, suburban +0.256, urban +0.315 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188"
+  },
+  "5": {
+   "status": "not yet measurable",
+   "summary": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020; 0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate, single-case or E-107 pooled; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)"
+  },
+  "6": {
+   "status": "not yet measurable",
+   "summary": "Raleigh and Grand Rapids not pre-registered or scored"
+  },
+  "7": {
+   "status": "not met",
+   "summary": "(a) centred 5 of 9; (c) powered on the placebo-distribution MDE none, separating 0 (diagnostic MDE: portland_rip_2020, pool: missing_middle); original rule not met, underpowered; seeds 12 of 12 state x scenario x configuration panels"
+  },
+  "8": {
+   "status": "met",
+   "summary": "9 of 9 modeled pass; not met: none; listed, exempt (not modeled): infrastructure_funds (under, limited); lihtc_expansion (under, moderate); occupancy_coliving (over, limited)"
+  }
+ },
+ "after": {
+  "1": {
+   "status": "not met",
+   "summary": "state all: 80 0.542 (gap -0.158); state all: 50 0.266 (gap -0.134); held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)"
+  },
+  "2": {
+   "status": "not met",
+   "summary": "county 80% interval score ties avg5, ties last3, beats last1, beats drift, beats trend10; retrocasts beat their simple benchmark in 3 of 6"
+  },
+  "3": {
+   "status": "not met",
+   "summary": "state: model - last1 = +0.0524 (SE 0.0163); county: model - last3 = +0.0098 (SE 0.0105, ties)"
+  },
+  "4": {
+   "status": "not met",
+   "summary": "baseline overall +0.038, rural +0.008, suburban +0.119, urban +0.222 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188"
+  },
+  "5": {
+   "status": "not yet measurable",
+   "summary": "actual vs the no-reform reference agrees with the model's direction in 5 of 6 (unattributed); against: portland_rip_2020; 0 of 0 conclusive estimates (retrocasts: 0 pass the D-084 gate, single-case or E-107 pooled; literature intervals that contain zero are not conclusive: t2_freemark_chicago_tod)"
+  },
+  "6": {
+   "status": "not yet measurable",
+   "summary": "Raleigh and Grand Rapids not pre-registered or scored"
+  },
+  "7": {
+   "status": "not met",
+   "summary": "(a) centred 5 of 9; (c) powered on the placebo-distribution MDE none, separating 0 (diagnostic MDE: portland_rip_2020, pool: missing_middle); original rule not met, underpowered; seeds 12 of 12 state x scenario x configuration panels"
+  },
+  "8": {
+   "status": "met",
+   "summary": "9 of 9 modeled pass; not met: none; listed, exempt (not modeled): infrastructure_funds (under, limited); lihtc_expansion (under, moderate); occupancy_coliving (over, limited)"
+  }
+ }
+}
