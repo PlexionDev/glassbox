@@ -3911,7 +3911,36 @@
    "rule": "Production = the integration baseline including E-117 (D-150; county anchor weight 1), merged before any gate run. Scored on start years 2005-2019 (county five-year totals, sealed county-years dropped, range widths leave-one-origin-out from validation/baseline_backtest.json, each county with the beta fitted without its state and without overlapping outcome windows). ADOPT only if ALL hold. TARGET: T1 pooled bias: |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 121), or the candidate's |bias| <= 0.05 and no more than production's + 0.01; T2 phase bias: |median signed log error| falls by more than one bootstrap SE in the bust (start years 2005-2009) AND in the expansion (2010-2019); T3 county skill vs last3: production minus candidate county mean absolute log error (paired by county and start year) > 1 x its SE clustered by state; T4 state skill vs last1: production minus candidate statewide mean absolute log error (paired by state and start year) > 1 x its SE clustered by state. NO WORSE: N1 |80% coverage - 0.80| no more than production's + 0.02, for counties and for statewide totals; N2 |50% coverage - 0.50| no more than production's + 0.02, both levels; N3 for rural, suburban, urban |median signed error| no more than production's + 0.02; N4 six tuning cases re-run as of their dates (production beta, signal at each case's last data year): mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009, candidate minus production county mean absolute log error <= 0.05. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: one comparison table (targets, no-worse checks, humming scorecard before and after), betas by fold, PA and NH headlines.",
    "disclosures": "Signal built and summarised (state medians by start year) before this registration; no outcome, fit or score computed. FHFA indexes are the current vintage (revised quarterly; no archived vintage used): the extra year of lag is the documented conservative substitute; the 2023 delineation is used for every year. BPS valuation is what the permit applicant declares (composition: larger homes raise it). Leave-state-out still learns the common national cycle from other states, but only from non-overlapping outcome windows; at bust start years the fit uses expansion start years only. N4 uses the all-origin beta (fitted on outcomes to 2024) for cases as of 2013-2023: a no-harm check, not an as-of forecast (as E-105 G4). Overlap: E-120 (metro-first) also uses a CBSA delineation; E-122 (migration) is another cycle signal; neither is built on. Sealed: Raleigh, Grand Rapids, Spokane and Montana permits never enter a sum (dropped at load, guarded); FHFA prices are not sealed outcomes.",
    "registered": "2026-10-17",
-   "decisions": "D-155"
+   "decisions": "D-155",
+   "decision": "reject",
+   "before": {
+    "basis": "production (E-117 county centring), start years 2005-2019, 44,548 county forecasts, widths leave-one-origin-out",
+    "bias": "pooled -0.017; bust -0.581, expansion +0.188; rural -0.042, suburban +0.051, urban +0.055",
+    "county_mae": "0.601 (last3 0.603; skill +0.002)",
+    "statewide_mae": "0.384 (last1 0.318; skill -0.066)",
+    "coverage": "county 80% 0.674, 50% 0.355; statewide 80% 0.545, 50% 0.305",
+    "retrocasts_C0": "mean IS/actual 13.07",
+    "humming_e058": "criterion 3 met (county ties last3, -0.0014 +/- 0.0008); criterion 4 not met (+0.184; urban +0.315)",
+    "PA": "138,620 (120,694-169,533)",
+    "NH": "26,678 (21,278-37,232)"
+   },
+   "after": {
+    "beta": "all-origin -0.38; folds -0.30 to -0.50 (at the grid's lower edge for start years 2012-2016 in most folds)",
+    "T1": "pooled bias -0.017 -> -0.162 (|bias| up 0.145, SE 0.015): FAIL",
+    "T2": "bust -0.581 -> -0.561 (reduction 0.021, SE 0.013); expansion +0.188 -> 0.000 (0.188, SE 0.023): pass",
+    "T3": "county MAE 0.601 -> 0.582, gain 0.020 +/- 0.007; skill vs last3 +0.002 -> +0.021: pass",
+    "T4": "statewide MAE 0.384 -> 0.362, gain 0.022 +/- 0.012; skill vs last1 -0.066 -> -0.044: pass",
+    "N1": "80% coverage county 0.674 -> 0.692, statewide 0.545 -> 0.480 (|gap| +0.065 > 0.02): FAIL",
+    "N2": "50% coverage county 0.355 -> 0.376, statewide 0.305 -> 0.291: pass",
+    "N3": "bias by type rural -0.042 -> -0.176, suburban +0.051 -> -0.124, urban +0.055 -> -0.069: FAIL (rural, suburban)",
+    "N4": "retrocast mean IS/actual 13.07 -> 10.80 (0.83x), none leaves its range: pass",
+    "N5": "bust county MAE -0.016 +/- 0.010: pass",
+    "humming_e058_after": "criterion 3 county beats last3 (-0.0231 +/- 0.0067), state -0.0666; criterion 4 +0.005 (rural -0.016, suburban +0.076, urban +0.152): still not met (urban); cycle rows not re-run (start year 2020 not fitted)",
+    "PA": "123,681 (107,625-151,094), -10.8%",
+    "NH": "21,474 (17,243-30,021), -19.5%"
+   },
+   "note": "REJECTED under the registered rule: passes T2-T4, N2, N4, N5; fails T1 (pooled bias over 2005-2019 moves from -0.02 to -0.16), N1 (statewide 80% coverage 0.545 -> 0.480) and N3 (rural and suburban bias). The signal removes the expansion bias and improves county and state skill out of sample, but barely touches the bust (-0.58 -> -0.56): the fitted response is learned from expansion start years and over-corrects the late-2010s and pooled level. Production, assumptions and goldens unchanged (both golden modes match with no --accept). Beta sits at the grid edge (-0.50) in many folds; the grid was fixed in the registration and is not widened after seeing it. Production signal at 2025 is high (+0.17 median state), so the all-origin beta would lower PA and NH by 11% and 20%: not adopted. D-155. Gate tolerances are rates and coverage, not home counts, so the 2026-10-18 small-count floor does not change any verdict.",
+   "closed": "2026-10-17"
   }
  ]
 }
