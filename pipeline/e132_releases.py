@@ -185,9 +185,88 @@ def cmd_fielddiff(before: str, after: str) -> None:
     print(json.dumps({"N5": ok, "adopt": res["adopt"]}))
 
 
+# --------------------------------------------------------------------------- migration diagnosis (Paul, 2026-10-18; before the revised registration)
+
+
+def _ols(x: list[float], y: list[float]) -> float:
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    return sum((a - mx) * (b - my) for a, b in zip(x, y)) / sum((a - mx) ** 2 for a in x)
+
+
+def cmd_migration() -> None:
+    """Does older-age in-migration explain the 65-74 -> 75-84 offset (+0.07 log) and its FL/AZ concentration?
+    (1) Realized cohort migration 2010 -> 2020 (diagnostic only, not real-time): log of the cohort's household count
+        ratio (owners + renters, decennial) minus log person survival from the NCHS state life tables (ages 65-74 over
+        ten years, sexes averaged). Household and person survival differ (a household outlives one death of a couple),
+        so the level is not identified: it is read relative to the low-migration states (PA, NH, OH, MN).
+    (2) The D-062 component as published (Vintage 2025): each county's 2020 -> 2025 residual net migration of ages
+        65-74 (annual log rate). Postdates the 2010-2020 window, so it fails the real-time rule as an input to that
+        back-test; shown only as a check that the realized measure ranks counties as the model's own component does.
+    Terms: decennial census and Census population estimates are public domain; NCHS life tables public domain."""
+    import math
+    import statistics as st
+    import polars as pl
+    S = R.ALL_STATES
+    errs = R.errors(R.load_cohorts(S)["65_74_to_75_84"], "65_74_to_75_84")
+    lt = pl.read_parquet(R.ROOT / "data/processed/life_tables_state.parquet").filter(pl.col("state_fips").is_in(S + ["00"]))
+    q = {(s, x, a): v for s, x, a, v in lt.select("state_fips", "sex", "age", "qx").iter_rows()}
+    qx = lambda s, sex, a: q.get((s, sex, a), q.get(("00", sex, a), 0.2))
+    def surv(s: str, yrs: int, ages=range(65, 75)) -> float:
+        out = []
+        for sex in "MF":
+            for a0 in ages:
+                p = 1.0
+                for k in range(yrs):
+                    p *= 1 - qx(s, sex, a0 + k)
+                out.append(p)
+        return st.fmean(out)
+    sv = {s: surv(s, 10) for s in S}
+    pop = pl.read_parquet(R.ROOT / "data/processed/population_county_age_sex.parquet").filter(pl.col("geoid").str.slice(0, 2).is_in(S), pl.col("year").is_in([2020, 2025]))
+    P = {(g, y, a, sx): v for g, y, a, sx, v in pop.select("geoid", "year", "age", "sex", "population").iter_rows()}
+    for r in errs:
+        r["lnM"] = math.log(r["t20"] / r["t10"]) - math.log(sv[r["state"]])
+        num = den = 0.0
+        for sx in "MF":
+            for a in range(65, 75):
+                p5 = 1.0
+                for k in range(5):
+                    p5 *= 1 - qx(r["state"], sx, a + k)
+                num += P.get((r["geoid"], 2025, a + 5, sx), 0)
+                den += P.get((r["geoid"], 2020, a, sx), 0) * p5
+        r["m25"] = math.log(num / den) / 5 if num > 0 and den > 0 else None
+    V = [r for r in errs if r["state"] in E.VALIDATION_STATES]
+    low = ["42", "33", "39", "27"]
+    base = st.fmean(r["lnM"] for r in errs if r["state"] in low)
+    by = {E.ABBR[s]: {"counties": len(rs), "mean_error": E.r4(st.fmean(r["e"] for r in rs)), "mean_lnM": E.r4(st.fmean(r["lnM"] for r in rs)),
+                      "mean_error_net_of_migration": E.r4(st.fmean(r["e"] - (r["lnM"] - base) for r in rs)),
+                      "mean_2020_2025_rate_65_74": E.r4(st.fmean(r["m25"] for r in rs if r["m25"] is not None))}
+          for s in S for rs in [[r for r in errs if r["state"] == s]]}
+    dm = lambda rs, k: [r[k] - st.fmean(x[k] for x in rs if x["state"] == r["state"]) for r in rs]
+    gap = lambda k: st.fmean(r[k] for r in V if r["state"] in ("12", "04")) - st.fmean(r[k] for r in V if r["state"] in ("39", "27"))
+    m = [r for r in V if r["m25"] is not None]
+    out = {"id": "E-132", "decision": "D-166", "what": cmd_migration.__doc__, "by_state": by,
+           "fresh_counties": {"n": len(V), "corr_error_lnM": E.r4(st.correlation([r["lnM"] for r in V], [r["e"] for r in V])),
+                              "slope_error_on_lnM": E.r4(_ols([r["lnM"] for r in V], [r["e"] for r in V])),
+                              "within_state_slope": E.r4(_ols(dm(V, "lnM"), dm(V, "e"))),
+                              "mean_error": E.r4(st.fmean(r["e"] for r in V)),
+                              "mean_error_net_of_migration": E.r4(st.fmean(r["e"] - (r["lnM"] - base) for r in V)),
+                              "share_of_offset_explained": E.r4(1 - st.fmean(r["e"] - (r["lnM"] - base) for r in V) / st.fmean(r["e"] for r in V)),
+                              "gap_FL_AZ_minus_OH_MN": {"error": E.r4(gap("e")), "lnM": E.r4(gap("lnM"))},
+                              "corr_error_2020_2025_rate": E.r4(st.correlation([r["m25"] for r in m], [r["e"] for r in m])),
+                              "corr_lnM_2020_2025_rate": E.r4(st.correlation([r["m25"] for r in m], [r["lnM"] for r in m]))},
+           "reading": ("Older-age migration explains most of the county-to-county spread within states (slope about 0.9), which the county term "
+                       "already carries, but not the offset: net of migration the fresh-state mean error stays about +0.07, and FL/AZ exceed "
+                       "OH/MN by about 0.07 in error with almost no gap in realized cohort migration. So the 65-74 offset is not "
+                       "in-migration offsetting releases; no migration term is added and the two-parameter shape goes ahead as planned. "
+                       "A real-time migration input for the 2010-2020 back-test (2000-2010 residuals) is not in the repository.")}
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "migration_diagnosis.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps({k: out[k] for k in ("by_state", "fresh_counties")}, indent=1))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["score", "fit", "headlines", "apply", "gates", "fielddiff"])
+    ap.add_argument("cmd", choices=["migration", "score", "fit", "headlines", "apply", "gates", "fielddiff"])
     ap.add_argument("--label", choices=["before", "after"])
     ap.add_argument("--before-ref")
     ap.add_argument("--before-dir", default="outputs/e132/golden_before")
@@ -204,7 +283,7 @@ def main() -> int:
     elif a.cmd == "fielddiff":
         cmd_fielddiff(a.before_dir, a.after_dir)
     else:
-        {"score": cmd_score, "fit": cmd_fit, "apply": cmd_apply}[a.cmd]()
+        {"migration": cmd_migration, "score": cmd_score, "fit": cmd_fit, "apply": cmd_apply}[a.cmd]()
     return 0
 
 
