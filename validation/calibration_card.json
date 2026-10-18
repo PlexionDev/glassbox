@@ -40,6 +40,30 @@
    "source": "validation/experiments/e129/signal.json (FHFA NMDB: share of outstanding mortgages below the market rate, national Q4 0.79 in 2025 after 0.94 in 2023, against 0.13-0.45 in 2013-2021 except 0.74 in 2018); E-129 could not test lock-in out of sample (state data begin 2013); sensitivity: validation/stress_lockin.json (D-165, stress scenario, not a forecast)"
   }
  ],
+ "economy_conditions": {
+  "text": "Glassbox compares policies under a chosen economy (typical, expansion or downturn, built from historical periods); it does not forecast the housing cycle.",
+  "cycle_bias_disclosure": "The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.",
+  "conditions": {
+   "typical": "today's production baseline, unchanged",
+   "expansion": "the baseline carried through its held-out errors from the 2010–2019 start years (median shift by county type rural +0.164, suburban +0.248, urban +0.260)",
+   "downturn": "the same from the 2005–2009 bust start years (rural −0.558, suburban −0.669, urban −0.525)"
+  },
+  "check": {
+   "what": "county 80% ranges under each condition, leave-one-state-out on the back-test rows of that phase (tuning data; a check of the pooling, not an independent test)",
+   "expansion": {
+    "coverage_80": 0.771,
+    "median_signed_log_error": 0.003,
+    "n_rows": 29671
+   },
+   "downturn": {
+    "coverage_80": 0.777,
+    "median_signed_log_error": -0.014,
+    "n_rows": 14877
+   },
+   "statewide": "not checked; statewide ranges under expansion and downturn are likely too narrow (a phase's miss is shared by a state's counties)"
+  },
+  "source": "validation/economy_conditions.json, validation/experiments/e134/check.json (E-134, D-169); rows: validation/baseline_cycle_bias.json (E-108b)"
+ },
  "retrocasts": [
   {
    "case": "ca_adu_2017",

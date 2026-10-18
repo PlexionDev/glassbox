@@ -110,7 +110,7 @@ test("cli/run.ts: the suppression runs after the JSON is written and before the 
   const src = readFileSync("cli/run.ts", "utf8");
   const write = src.indexOf("writeFileSync(path, JSON.stringify(out");
   const guard = src.indexOf("if (suppressTerminal(stateFips))");
-  const firstNumbers = src.indexOf("Under current law, about");
+  const firstNumbers = src.indexOf("Under current law, ${UNDER}, about"); // E-134: every result labelled with its economy
   const firstLog = src.indexOf("console.log(`\\nGlassbox run ${id} — state FIPS ${stateFips}, ${y0}");
   assert.ok(write > 0 && guard > write, "guard after the JSON write");
   assert.ok(firstLog > guard && firstNumbers > guard, "guard before the numeric summary");

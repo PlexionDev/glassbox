@@ -107,6 +107,12 @@ export interface BaselineSettings {
    * through their own permit history (and, for drift, their county type).
    */
   anchor?: { weight: number; poolingK: number; drift?: (geoid: string) => number };
+  /**
+   * E-134 (D-169) economic condition, a scenario layer the user chooses (absent = production, "typical"): a log level
+   * shift per county (the phase's median back-test error for its county type), applied to every draw and year after
+   * the anchor and before range calibration; the condition's own width errors come in through `rangeErrors`.
+   */
+  levelShift?: (geoid: string) => number;
   draws: number;
   seed: number;
 }
@@ -423,6 +429,12 @@ export function runBaseline(
           for (let dd = 0; dd < D; dd++) { yd[dd]! *= f; total[dd]! += yd[dd]!; }
         }
       }
+    }
+    if (s.levelShift) {
+      const f = Math.exp(s.levelShift(c.geoid));
+      if (!Number.isFinite(f)) throw new Error(`levelShift: not finite for ${c.geoid}`);
+      for (let d = 0; d < D; d++) total[d]! *= f;
+      for (const yd of yearDraws) for (let d = 0; d < D; d++) yd[d]! *= f;
     }
     const errs = s.rangeErrors?.(c.geoid);
     if (errs && errs.length > 1) calibrateDraws(total, yearDraws, errs, s.rangeIndependence ?? 0, (s.seed ^ hashGeoid(c.geoid)) >>> 0);

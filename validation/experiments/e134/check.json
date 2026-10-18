@@ -1,0 +1,114 @@
+{
+ "experiment": "E-134",
+ "G2_construction": {
+  "pass": true,
+  "rows_file_sha256": "cc2d9885bb91930d8fd43cc23e4333df93562f4694ae1e0aaed91f355fcfebea",
+  "phases": {
+   "downturn": {
+    "reproduced": {
+     "overall": -0.581,
+     "rural": -0.558,
+     "suburban": -0.669,
+     "urban": -0.525
+    },
+    "n_rows": 14877,
+    "n_states": 49
+   },
+   "expansion": {
+    "reproduced": {
+     "overall": 0.188,
+     "rural": 0.164,
+     "suburban": 0.248,
+     "urban": 0.26
+    },
+    "n_rows": 29671,
+    "n_states": 50
+   }
+  }
+ },
+ "G3_leave_one_state_out": {
+  "pass": true,
+  "gates": {
+   "downturn": {
+    "coverage_80_overall": true,
+    "coverage_80_by_type": true,
+    "median_error_overall": true,
+    "median_error_by_type": true
+   },
+   "expansion": {
+    "coverage_80_overall": true,
+    "coverage_80_by_type": true,
+    "median_error_overall": true,
+    "median_error_by_type": true
+   }
+  },
+  "results": {
+   "downturn": {
+    "overall": {
+     "n_rows": 14877,
+     "coverage_80": 0.777,
+     "coverage_50": 0.489,
+     "median_signed_log_error": -0.014
+    },
+    "rural": {
+     "n_rows": 11797,
+     "coverage_80": 0.774,
+     "coverage_50": 0.488,
+     "median_signed_log_error": -0.019
+    },
+    "suburban": {
+     "n_rows": 2690,
+     "coverage_80": 0.795,
+     "coverage_50": 0.495,
+     "median_signed_log_error": 0.0
+    },
+    "urban": {
+     "n_rows": 390,
+     "coverage_80": 0.767,
+     "coverage_50": 0.485,
+     "median_signed_log_error": 0.021
+    },
+    "statewide_level_reported": {
+     "n_state_start_years": 245,
+     "median_signed_log_error": -0.003,
+     "note": "sum of held-out county actuals vs sum of conditioned county medians (a level check; statewide range coverage needs the draws and is not checked)"
+    }
+   },
+   "expansion": {
+    "overall": {
+     "n_rows": 29671,
+     "coverage_80": 0.771,
+     "coverage_50": 0.486,
+     "median_signed_log_error": 0.003
+    },
+    "rural": {
+     "n_rows": 23476,
+     "coverage_80": 0.765,
+     "coverage_50": 0.484,
+     "median_signed_log_error": 0.004
+    },
+    "suburban": {
+     "n_rows": 5406,
+     "coverage_80": 0.797,
+     "coverage_50": 0.496,
+     "median_signed_log_error": 0.002
+    },
+    "urban": {
+     "n_rows": 789,
+     "coverage_80": 0.772,
+     "coverage_50": 0.48,
+     "median_signed_log_error": -0.003
+    },
+    "statewide_level_reported": {
+     "n_state_start_years": 495,
+     "median_signed_log_error": 0.01,
+     "note": "sum of held-out county actuals vs sum of conditioned county medians (a level check; statewide range coverage needs the draws and is not checked)"
+    }
+   }
+  },
+  "production_in_phase": {
+   "downturn": -0.581,
+   "expansion": 0.188
+  }
+ }
+}
