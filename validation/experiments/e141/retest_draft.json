@@ -1,7 +1,7 @@
 {
  "status": "DRAFT for Paul (2026-10-18); not registered, not run",
  "why": "Paul's rule: E-141's pooled-bias change (-0.0198) is 5.2 state-clustered SEs (SE 0.0038; validation/experiments/e141/noise_check.json), so E-141 stays rejected and a retest with noise-based tolerances is drafted.",
- "tolerance_rule": "DESIGNED AFTER E-141 (chosen after its T1 failure). Every no-worse check passes if the candidate is worse than production by no more than one state-block bootstrap SE of the PAIRED SIGNED CHANGE (2,000 resamples, seed fixed in the registration), computed inside the retest from its own rows, or by the old fixed tolerance, whichever is larger. T1 changes from a target ('falls by more than 1 SE') to a no-worse check: the candidate's pooled |median signed error| may exceed production's by at most max(1 SE of the change, 0.01), with no other escape clause. T2-T4 stay targets ('improves by more than 1 SE'). Applied the same way to N1/N2 coverage, N3 bias by county type, N4 retrocasts (1.05 or 1 SE of the mean ratio, larger) and N5 downturn guard (0.05 or 1 SE); the coverage, N4 and N5 SEs have not been measured yet. Not the +/-0.10 humming target.",
+ "tolerance_rule": "DESIGNED AFTER E-141 (chosen after its T1 failure). Every no-worse check passes if the candidate is worse than production by no more than one state-clustered SE of the paired change in the standing no-signal placebo pair (validation/noise_tolerances.json; superseding the own-pair SE first drafted here), or by the old fixed tolerance, whichever is larger. T1 changes from a target ('falls by more than 1 SE') to a no-worse check: the candidate's pooled |median signed error| may exceed production's by at most max(1 SE of the change, 0.01), with no other escape clause. T2-T4 stay targets ('improves by more than 1 SE'). Applied the same way to N1/N2 coverage, N3 bias by county type, N4 retrocasts (1.05 or 1 SE of the mean ratio, larger) and N5 downturn guard (0.05 or 1 SE); all SEs are in validation/noise_tolerances.json (retrocasts weak). Not the +/-0.10 humming target.",
  "measured_noise_on_E141_for_reference": {
   "pooled_bias_change_se": 0.0038,
   "bust_se": 0.0054,
@@ -11,7 +11,7 @@
   "urban_se": 0.0136
  },
  "arms": {
-  "A_E141_unchanged": "the E-141 candidate as registered, under the noise-based rule. From the figures already known it would still fail T1: worse by 0.0198 against max(SE about 0.004, 0.01). Listed so Paul sees the rule alone does not rescue it.",
+  "A_E141_unchanged": "the E-141 candidate as registered, under the noise-based rule. From the figures already known it would still fail T1: worse by 0.0198 against max(placebo SE 0.0070, 0.01). Listed so Paul sees the rule alone does not rescue it.",
   "B_level_shift": "DESIGNED AFTER E-141 and its New Hampshire check: the same signal and fit sample, but a level factor exp(c (x - xbar)) on every forecast year instead of the compounding drift exp(g h). In NH's headline 76% of the shift falls in 2029-2031 (a flat level shift would put 60% there), where a four-month signal is carried four to six years; headlines also apply the drift at s = 2..6 while the back-test validated s = 1..5, a mismatch a level factor removes. Fit as E-141 with F(c) = c; same gate under the noise-based rule; alone against production; out of sample only."
  },
  "disclosures": "The tolerance rule and arm B were both designed after E-141's result (T1 failure, NH check). Both arms follow E-137 and E-141. Masked states pooled only.",
