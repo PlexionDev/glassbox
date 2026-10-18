@@ -63,7 +63,7 @@ import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
   naiveScale, param, pinballLog, quantile, quantiles, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
-  allocateToCounties, buildGroups, fitPoolingK, shareErrors, type BaselineInput, type BaselineSettings, type ShareRow,
+  allocateToCounties, buildGroups, fitPoolingK, scaleGroupDraws, shareErrors, type BaselineInput, type BaselineSettings, type ShareRow,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -127,7 +127,8 @@ const { values } = parseArgs({ options: {
   // D-143 (`make humming`): calibration cells from the same draws, written to this file (see the header). Reporting only.
   "humming-rows": { type: "string" },
   // E-120 (D-154): metro-first candidate, a JSON config { delineations, pool_origins, k_grid, fixed_k?, share_bands,
-  // group_bands } (model/src/metroFirst.ts; see the header). Absent = production.
+  // group_bands } (model/src/metroFirst.ts; see the header). Absent = production. E-137 (D-177): groups "state" and
+  // state_cycle (the state-first cycle candidate; see the MF type below).
   "metro-first": { type: "string" },
   // E-120: write the all-origin, all-state pools (k, share errors, aggregate widths) for cli/run.ts --baseline-metro.
   "write-metro-pools": { type: "string" },
@@ -357,7 +358,12 @@ async function main(): Promise<void> {
   // remainder) forecast by the baseline's method, then allocated to counties by pooled shares with share-allocation
   // noise. k, the share errors and the aggregate range widths are estimated out of sample for every scored state and
   // origin: rows of the pool origins whose five-year windows do not overlap the origin, from OTHER states only.
-  type MF = { delineations: string; pool_origins: number[]; k_grid: number[]; fixed_k?: number; share_bands: number[]; group_bands: number[] };
+  // E-137 (D-177): groups "state" = one aggregate per state (no delineation); state_cycle = a JSON file
+  // { by_origin: { "<origin>": { "<state FIPS>": { f, errors } } } }: the state cycle forecast as a log factor f on the state's
+  // recent level (five-year median = 5 x the aggregate's mean annual units over the start-level years x exp(f)) and its
+  // centred, sorted out-of-sample log errors (range widths); the state aggregate's draws are calibrated to those widths and
+  // scaled so their median equals that median, then allocated to counties by the E-120 shares.
+  type MF = { delineations?: string; groups?: "state"; state_cycle?: string; pool_origins: number[]; k_grid: number[]; fixed_k?: number; share_bands: number[]; group_bands: number[] };
   const MFC = values["metro-first"] ? JSON.parse(readFileSync(values["metro-first"], "utf8")) as MF : undefined;
   const SL = values["start-level"] ? Number(values["start-level"]) : v("start_level_years");
   const band = (x: number, cuts: number[]) => { let b = 0; while (b < cuts.length && x >= cuts[b]!) b++; return b; };
@@ -365,11 +371,16 @@ async function main(): Promise<void> {
     groupOf: (origin: number, st: string) => (g: string) => string;
     fold: (origin: number, st: string | null) => { k: number; fitMeanAbs: number; share: Map<number, Float64Array>; group: Map<number, Float64Array>; nShare: number; nGroup: number };
     folds: Map<string, { k: number }>; meta: Record<string, unknown>; fallbacks: { group: number; share: number };
+    stateCycle?: (origin: number, st: string) => { f: number; errors: Float64Array };
   };
   if (MFC) {
     if (values.geography !== "county") throw new Error("--metro-first: county geography only");
-    const del = JSON.parse(readFileSync(MFC.delineations, "utf8")) as { origin_vintage: Record<string, string>; vintages: Record<string, Record<string, string>> };
+    if (MFC.groups !== undefined && MFC.groups !== "state") throw new Error('--metro-first: groups must be "state" when given');
+    if (MFC.state_cycle && MFC.groups !== "state") throw new Error("--metro-first: state_cycle needs groups \"state\"");
+    if (!MFC.groups && !MFC.delineations) throw new Error("--metro-first: delineations needed unless groups is \"state\"");
+    const del = MFC.groups === "state" ? undefined : JSON.parse(readFileSync(MFC.delineations!, "utf8")) as { origin_vintage: Record<string, string>; vintages: Record<string, Record<string, string>> };
     const groupOf = (origin: number, st: string) => {
+      if (!del) return (_g: string) => `S|${st}`;
       const vin = del.origin_vintage[String(origin)] ?? (origin > 2025 ? del.origin_vintage["2025"] : undefined);
       const cb = vin ? del.vintages[vin] : undefined;
       if (!cb) throw new Error(`--metro-first: no delineation vintage for origin ${origin}`);
@@ -413,14 +424,25 @@ async function main(): Promise<void> {
       if (st !== null) folds.set(key, { k: fit.k });
       return out;
     };
-    mf = { groupOf, fold, folds, fallbacks: { group: 0, share: 0 }, meta: { config: values["metro-first"], sha256: sha256(values["metro-first"]!), settings: MFC, delineations_sha256: sha256(MFC.delineations), pool_group_rows: gRows.length, pool_share_rows: sRows.length } };
+    const sc = MFC.state_cycle ? JSON.parse(readFileSync(MFC.state_cycle, "utf8")) as { by_origin: Record<string, Record<string, { f: number; errors: number[] }>> } : undefined;
+    if (sc) for (const [o, m] of Object.entries(sc.by_origin)) for (const [st, x] of Object.entries(m)) {
+      if (!Number.isFinite(x.f) || !Array.isArray(x.errors) || x.errors.length < 2 || x.errors.some((e, i) => !Number.isFinite(e) || (i > 0 && e < x.errors[i - 1]!))) {
+        throw new Error(`--metro-first state_cycle: origin ${o}, state ${st}: f must be finite, errors sorted finite numbers (>= 2)`);
+      }
+    }
+    const stateCycle = sc ? (origin: number, st: string) => {
+      const x = sc.by_origin[String(origin)]?.[st];
+      if (!x) throw new Error(`--metro-first state_cycle: no entry for origin ${origin}, state ${st}`);
+      return { f: x.f, errors: Float64Array.from(x.errors) };
+    } : undefined;
+    mf = { groupOf, fold, folds, stateCycle, fallbacks: { group: 0, share: 0 }, meta: { config: values["metro-first"], sha256: sha256(values["metro-first"]!), settings: MFC, ...(MFC.delineations ? { delineations_sha256: sha256(MFC.delineations) } : {}), ...(MFC.state_cycle ? { state_cycle_sha256: sha256(MFC.state_cycle) } : {}), pool_group_rows: gRows.length, pool_share_rows: sRows.length } };
     if (values["write-metro-pools"]) {
       const all = fold(-1, null);
       const ser = (m: Map<number, Float64Array>) => Object.fromEntries([...m].sort((a, b) => a[0] - b[0]).map(([b, e]) => [b, Array.from(e, (x) => +x.toFixed(4))]));
       writeFileSync(values["write-metro-pools"], JSON.stringify({
         description: "E-120 metro-first pools on all pool origins and all states (production values if adopted): pooling k, share-allocation errors by county recent-permit band, aggregate range widths by aggregate recent-permit band (centred, sorted log errors).",
         pool_origins: MFC.pool_origins, k: all.k, k_fit_mean_abs_share_error: +all.fitMeanAbs.toFixed(5), share_bands: MFC.share_bands, group_bands: MFC.group_bands,
-        n_share_rows: all.nShare, n_group_rows: all.nGroup, sealed_excluded: { county_years_dropped: sealedDropped, file: SEALED_FILE }, delineations: MFC.delineations, delineations_sha256: sha256(MFC.delineations),
+        n_share_rows: all.nShare, n_group_rows: all.nGroup, sealed_excluded: { county_years_dropped: sealedDropped, file: SEALED_FILE }, delineations: MFC.delineations ?? null, delineations_sha256: MFC.delineations ? sha256(MFC.delineations) : null, ...(MFC.groups ? { groups: MFC.groups } : {}),
         share_errors: ser(all.share), group_errors: ser(all.group),
       }) + "\n");
     }
@@ -441,11 +463,15 @@ async function main(): Promise<void> {
         const gr = buildGroups(input, mf.groupOf(origin, st));
         const n3 = new Map(gr.input.counties.map((c) => [c.geoid, SL * meanOfArr(c.units.slice(-SL))]));
         const m = mf;
-        const gw = (gid: string) => { const e = f.group.get(band(n3.get(gid)!, MFC!.group_bands)); if (!e) m.fallbacks.group++; return e; };
+        const cyc = m.stateCycle?.(origin, st);
+        const gw = cyc ? (_gid: string) => cyc.errors
+          : (gid: string) => { const e = f.group.get(band(n3.get(gid)!, MFC!.group_bands)); if (!e) m.fallbacks.group++; return e; };
         const gs0 = settingsFor(origin, estimatePersistence(gr.input, W).rho, gw);
         // Aggregates are not counties: an anchor drift by county type would not apply to them (none in production).
         const gs: BaselineSettings = { ...gs0, ...(gs0.anchor ? { anchor: { ...gs0.anchor, drift: undefined } } : {}) };
         const run = runBaseline(gr.input, gs, { keepCountyYearDraws: true });
+        // E-137: one aggregate (the state); its median set to the state cycle forecast H x recent level x exp(f)
+        if (cyc) scaleGroupDraws(run, 0, H * meanOfArr(gr.input.counties[0]!.units.slice(-SL)) * Math.exp(cyc.f));
         res = allocateToCounties(input, gr, run, gs, { poolingK: f.k, shareErrors: (_g, n) => { const e = f.share.get(band(n, MFC!.share_bands)); if (!e) m.fallbacks.share++; return e; } });
       } else {
         const rho = estimatePersistence(input, W).rho;

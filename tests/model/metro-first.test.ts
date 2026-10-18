@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  allocateToCounties, allocationShares, buildGroups, fitPoolingK, runBaseline, runMetroFirst, shareErrors,
+  allocateToCounties, allocationShares, buildGroups, fitPoolingK, runBaseline, runMetroFirst, scaleGroupDraws, shareErrors,
   type BaselineInput, type BaselineSettings, type ShareRow,
 } from "../../model/index.ts";
 
@@ -105,4 +105,21 @@ test("share errors come back in the order of the rows, even with groups interlea
   const e = shareErrors(rows, 3, 0);
   assert.ok(Math.abs(e[0]!) < 1e-12 && Math.abs(e[2]!) < 1e-12, "group a: shares exact");
   assert.ok(Math.abs(e[1]! - Math.log(10 / 6)) < 1e-12 && Math.abs(e[3]! - Math.log(2 / 6)) < 1e-12, "group b rows keep their own errors");
+});
+
+test("E-137 scaleGroupDraws: one state aggregate's median set to the target, relative spread kept, counties still add up", () => {
+  const g = buildGroups(input, () => "S|99");
+  const run = runBaseline(g.input, s, { keepCountyYearDraws: true });
+  const before = run.counties[0]!.total;
+  const target = 2 * before.p50;
+  scaleGroupDraws(run, 0, target);
+  const after = run.counties[0]!.total;
+  assert.ok(Math.abs(after.p50 / target - 1) < 1e-9);
+  assert.ok(Math.abs(after.p90 / after.p10 - before.p90 / before.p10) < 1e-9);
+  assert.equal(run.state.total.p50, after.p50);
+  const res = allocateToCounties(input, g, run, s, { poolingK: 0 });
+  for (let d = 0; d < 50; d++) {
+    const sum = res.countyTotalDraws!.reduce((a, c) => a + c[d]!, 0);
+    assert.ok(Math.abs(sum - run.stateTotalDraws[d]!) < 1e-6 * Math.max(1, sum));
+  }
 });
