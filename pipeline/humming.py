@@ -65,6 +65,7 @@ INPUTS = [
     "validation/calibration_card.json", "validation/retrocasts/fresh_cases.json", "validation/sensitivity_sobol.json",
     "validation/stress_tests.json", "validation/locked_test_set.json", "validation/experiments/e107/results.json",
     "validation/e056_city_quantiles.json", "validation/baseline_cycle_bias.json",
+    "validation/experiments/e108c/power.json", "validation/experiments/e107/diagnosis.json",
 ]
 COUNTY_BENCHMARK = "last3"  # D-146: the 3-year average at county level (Paul, 2026-10-17)
 STATE_RULING = "last1"  # D-146: "last year at state level" (Paul's ruling names it; the best by data is checked against it)
@@ -645,7 +646,7 @@ def criterion_6(fresh) -> dict:
             "summary": "Raleigh and Grand Rapids not pre-registered or scored"}
 
 
-def criterion_7(sobol, stress, e107) -> dict:
+def criterion_7(sobol, stress, e107, power) -> dict:
     plac = []  # single-case D-084 placebos (reported, superseded as the criterion input by E-107)
     for case in RETRO:
         f = V / f"retrocasts/{case}/effect_estimation.json"
@@ -670,12 +671,39 @@ def criterion_7(sobol, stress, e107) -> dict:
             for k, a in c["configurations"].items():
                 seeds.append({"state": s, "scenario": sc, "configuration": k, "top3_stable": a["top3_stable_across_seeds"], "same_order": a["top3_same_order"]})
     stable = sum(x["top3_stable"] for x in seeds)
+    prow = power["rows"]
+    rule = [r for r in prow if r["in_rule"]]
+    powered = [r for r in rule if r["powered"]]
+    uncentred = [r["row"] for r in rule if not r["centred"]]
+    under = [r for r in prow if r["kind"] == "case" and r["expected_over_mde"] < 1]
+    lo_u, hi_u = (min(r["expected_over_mde"] for r in under), max(r["expected_over_mde"] for r in under)) if under else (None, None)
+    ncase = sum(1 for r in prow if r["kind"] == "case")
     parts = [
-        {"part": "placebos (fake dates, untreated places): E-107 pooled placebo separation (D-147)",
-         "status": MET if n_sep_pools == len(pools) and n_sep_cases == len(cases) else NOT_MET,
-         "value": f"E-107: placebos separate from the real effect in {n_sep_pools} of {len(pools)} reform-type pools and {n_sep_cases} of {len(cases)} cases "
-                  f"(two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants)",
-         "e107": rows, "gap": f"{len(pools) - n_sep_pools} pools and {len(cases) - n_sep_cases} cases do not separate" if n_sep_pools < len(pools) or n_sep_cases < len(cases) else None},
+        {"part": "(a) no spurious effects: placebo effects centred near zero (E-108c)", "status": MET if power["a_met"] else NOT_MET,
+         "value": f"{len(rule) - len(uncentred)} of {len(rule)} in-rule pools and cases centred (median placebo effect's 90% interval contains 0, "
+                  f"or |median| <= 0.05 of the pre-period level, both variants)",
+         "gap": None if power["a_met"] else "not centred: " + ", ".join(
+             f"{r['row']} (placebo median {r['centring']['main']['median']:+.3f})" for r in rule if not r["centred"])
+             + (" (placebo medians below zero: the placebo design itself leans negative there)"
+                if all(r["centring"]["main"]["median"] < 0 for r in rule if not r["centred"]) else "")},
+        {"part": "(b) minimum detectable effect reported for every pool and case (E-108c)", "status": REPORTED,
+         "value": f"expected / MDE: " + ", ".join(f"{r['row']} {r['expected_over_mde']}" for r in prow),
+         "power": prow},
+        {"part": "(c) separation where powered (expected effect >= MDE)", "status": MET if power["c_met"] else NOT_MET,
+         "value": (f"powered: {', '.join(r['row'] for r in powered)}; separates: {', '.join(r['row'] for r in powered if r['separates']) or 'none'}"
+                   if powered else "no row is powered (met vacuously)"),
+         "gap": None if power["c_met"] else "powered rows that do not separate: " + ", ".join(r["row"] for r in powered if not r["separates"])
+                + ("; Portland's measured change is negative, contrary to the model's expected positive effect (limit 33, E-074 hold)"
+                   if any(r["row"] == "portland_rip_2020" and not r["separates"] and r["effect_share"] < 0 for r in powered) else "")},
+        {"part": "original rule (D-143, D-147): placebos separate in every pool and case (reported, superseded by E-108c)", "status": REPORTED,
+         "value": (f"original rule: {'met' if n_sep_pools == len(pools) and n_sep_cases == len(cases) else 'not met'}"
+                   + (f", underpowered (expected effects {round(100 * lo_u)}–{round(100 * hi_u)}% of MDE in {len(under)} of {ncase} cases). " if under else ". "))
+                  + 
+                  f"E-107: placebos separate from the real effect in {n_sep_pools} of {len(pools)} reform-type pools and {n_sep_cases} of {len(cases)} cases "
+                  "(two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants). Explanation: where the "
+                  "model's own expected effect is below the minimum detectable effect, even a correct model could not separate from the placebos, "
+                  "so the original rule could not be met by those cases whatever the model's quality (E-107 diagnosis)",
+         "e107": rows},
         {"part": "single-case placebos, D-084 (c) (reported; superseded by E-107)", "status": REPORTED,
          "value": f"placebo effects as large as the real one in {len(run) - ok} of {len(run)} cases (D-084 (c) needs rank p <= 0.10); "
                   f"fake-date placebo exceeds the treated in {sum(bool(p['fake_date'] and p['fake_date']['exceeds_treated']) for p in run)}",
@@ -687,8 +715,12 @@ def criterion_7(sobol, stress, e107) -> dict:
                    "tornado (or Sobol) panel at a second seed for each scenario"},
         {"part": "stress tests (reported)", "status": REPORTED, "value": f"{stress['passed']} of {stress['total']}"},
     ]
-    return {"id": 7, "name": "Robustness", "target": "placebos near zero, and the top drivers stable across seeds",
-            "status": roll_up([p["status"] for p in parts]), "parts": parts, "summary": parts[0]["value"] + "; seeds " + parts[2]["value"]}
+    return {"id": 7, "name": "Robustness",
+            "target": "(a) placebo effects centred near zero; (b) every case and pool reports its minimum detectable effect; (c) separation from "
+                      "the placebos where the expected effect is at least the MDE; and the top drivers stable across seeds (E-108c, amending D-143 and D-147)",
+            "status": roll_up([p["status"] for p in parts]), "parts": parts,
+            "summary": f"(a) centred {len(rule) - len(uncentred)} of {len(rule)}; (c) powered {', '.join(r['row'] for r in powered) or 'none'}, "
+                       f"separating {sum(r['separates'] for r in powered)}; original rule not met, underpowered; seeds " + parts[5]["value"]}
 
 
 def e107_rows(e107) -> list[dict]:
@@ -829,7 +861,7 @@ def markdown(doc: dict) -> str:
     for x in c[1:]:
         o += [f"## {x['id']}. {x['name']}", "", f"Target: {x['target']}. Status: **{x['status']}**.", ""]
         for p in x.get("parts", []):
-            extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "e107") and v is not None}
+            extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "e107", "power") and v is not None}
             o.append(f"- {p['part']}: **{p['status']}**. " + "; ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in extra.items()))
         if x["id"] == 4:
             cy = x["cycle"]
@@ -847,14 +879,27 @@ def markdown(doc: dict) -> str:
             o += [f"- {k['case']}: prereg {k['prereg_exists']}, score {k['score_exists']} ({k['status_text']})" for k in x["cases"]]
             o.append(f"- Reason: {x['reason']}.")
         if x["id"] == 7:
+            pw = next(p for p in x["parts"] if "power" in p)["power"]
+            o += ["", "E-108c (amends D-143, D-147): per case and pool. Effect = E-107's synthetic-control effect (share of the pre-period level, main variant); "
+                  "placebo p = E-107's two-sided permutation p (main / anticipation-free); MDE = E-107 diagnosis minimum detectable effect, "
+                  "(1.645 + 0.84) x DiD pre-trend SD / sqrt(post years), log points (pools: sqrt(sum MDE^2) / n); expected = the model's own expected "
+                  "effect, log points; powered = expected / MDE >= 1; placebo median = median of the eligible placebo effects (main variant) with its "
+                  "90% bootstrap interval; placebo-distribution MDE = 2.485 x their SD (share; reported, not governing).", "",
+                  "| Case or pool | Effect | Placebo p | MDE (log) | Expected / MDE | Powered? | Separates? | Placebo median (90% CI) | Centred? | Expected / placebo MDE |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
+            for r in pw:
+                cm = r["centring"]["main"]
+                o.append(f"| {r['row']}{'' if r['in_rule'] else ' (reported)'} | {r['effect_share']:+.3f} | {r['placebo_p']:.3f} / {r['placebo_p_anticipation_free']:.3f} | "
+                         f"{r['mde_log']:.3f} | {r['expected_over_mde']:.2f} | {'yes' if r['powered'] else 'no'} | {'yes' if r['separates'] else 'no'} | "
+                         f"{cm['median']:+.3f} ({cm['ci_90'][0]:+.3f} to {cm['ci_90'][1]:+.3f}) | {'yes' if r['centred'] else 'no'} | {r['expected_over_mde_placebo']:.2f} |")
             o += ["", "E-107 (D-147): pooled placebo separation on national county donors (effect = mean post-reform gap as a share of the pre-period level, main variant; separation and label over both variants).", "",
                   "| Pool or case | Effect (90% interval) | Placebo p (main / anticipation-free) | Separates | D-084 label |", "|---|---|---|---|---|"]
-            for r in x["parts"][0]["e107"]:
+            for r in next(p for p in x["parts"] if "e107" in p)["e107"]:
                 name = f"pool: {r['row']}" + ("" if r["in_rule"] else " (reported)")
                 o.append(f"| {name if r['kind'] == 'pool' else r['row']} | {r['effect_share']:+.3f} ({r['ci_90_share'][0]:+.3f} to {r['ci_90_share'][1]:+.3f}) | "
                          f"{r['p_main']:.3f} / {r['p_anticipation_free']:.3f} | {'yes' if r['separates'] else 'no'} | {r['label']} |")
             o += ["", "Single-case D-084 placebos (reported):", "", "| Case | Placebo rank p (synthetic / DiD, each variant) | Passes D-084 (c) | Fake-date placebo exceeds treated |", "|---|---|---|---|"]
-            for p in x["parts"][1]["cases"]:
+            for p in next(q for q in x["parts"] if "cases" in q)["cases"]:
                 if "placebo_rank_p" in p:
                     ps = "; ".join(f"{v['synthetic_p']} / {v['did_p']}" for v in p["placebo_rank_p"].values())
                     o.append(f"| {p['case']} | {ps} | {p['passes_D084_c']} | {p['fake_date']['exceeds_treated'] if p['fake_date'] else '-'} |")
@@ -883,7 +928,8 @@ def build() -> dict:
         criterion_1(hr, lots, _load("validation/release_validation_states.json"), _load("validation/e056_city_range_bins.json"), card, fresh,
                     _load("validation/locked_test_set.json"), _load("validation/e056_city_quantiles.json")),
         criterion_2(bb, hr, card), criterion_3(bb, hr), criterion_4(bb, lots, _load("validation/sigma_calibration.json"), _load("validation/baseline_cycle_bias.json")),
-        criterion_5(card, _load("validation/experiments/e107/results.json")), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json"), _load("validation/experiments/e107/results.json")),
+        criterion_5(card, _load("validation/experiments/e107/results.json")), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json"), _load("validation/experiments/e107/results.json"),
+                    _load("validation/experiments/e108c/power.json")),
         criterion_8(),
     ]
     retro_q = [f"validation/retrocasts/{r['case']}/quantiles.json" for r in card["retrocasts"] if (V / f"retrocasts/{r['case']}/quantiles.json").exists()]

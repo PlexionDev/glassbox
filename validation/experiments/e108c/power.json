@@ -1,0 +1,433 @@
+{
+ "experiment": "E-108c",
+ "decision": "D-143, D-147 (amended)",
+ "description": "E-108c (amends D-143 and D-147): criterion 7 placebo centring, minimum detectable effects and separation where powered.",
+ "rule": {
+  "a": "median placebo effect's 90% bootstrap interval contains 0, or |median| <= 0.05 of the pre-period level (share units), both variants, every in-rule pool and case",
+  "b": "MDE (E-107 diagnosis, log points) and expected / MDE for every pool and case; placebo-distribution MDE reported",
+  "c": "rows with expected / MDE >= 1 must separate (E-107 rule)"
+ },
+ "reproduces_e107": true,
+ "a_met": false,
+ "c_met": false,
+ "powered_rows": [
+  "portland_rip_2020",
+  "pool: missing_middle"
+ ],
+ "rows": [
+  {
+   "kind": "case",
+   "row": "ca_adu_2017",
+   "cases": [
+    "ca_adu_2017"
+   ],
+   "effect_share": -0.019,
+   "placebo_p": 0.8261,
+   "placebo_p_anticipation_free": 0.1739,
+   "expected_log": 0.098,
+   "expected_source": "model adu_increment_net_2018_2019 p50 11682 / synthetic 1-unit counterfactual (upper bound: BPS counts ADUs partly) 113808",
+   "mde_log": 0.214,
+   "expected_over_mde": 0.46,
+   "mde_placebo_share": 0.3625,
+   "expected_share": 0.103,
+   "expected_over_mde_placebo": 0.28,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.0041,
+     "ci_90": [
+      -0.0254,
+      0.0375
+     ],
+     "n": 68,
+     "passes": true
+    },
+    "anticipation_free": {
+     "median": -0.015,
+     "ci_90": [
+      -0.052,
+      0.039
+     ],
+     "n": 45,
+     "passes": true
+    }
+   },
+   "powered": false,
+   "centred": true,
+   "in_rule": true
+  },
+  {
+   "kind": "case",
+   "row": "nh_adu_2017",
+   "cases": [
+    "nh_adu_2017"
+   ],
+   "effect_share": -0.1169,
+   "placebo_p": 0.2987,
+   "placebo_p_anticipation_free": 0.6346,
+   "expected_log": 0.081,
+   "expected_source": "D-101 statewide ADU median 471 over 2018–19 (reported, not scored) against New Hampshire's 2005–16 mean 1-unit permits x 2",
+   "mde_log": 0.184,
+   "expected_over_mde": 0.44,
+   "mde_placebo_share": 0.3549,
+   "expected_share": 0.0844,
+   "expected_over_mde_placebo": 0.24,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.0164,
+     "ci_90": [
+      -0.0448,
+      0.0017
+     ],
+     "n": 76,
+     "passes": true
+    },
+    "anticipation_free": {
+     "median": -0.0472,
+     "ci_90": [
+      -0.0808,
+      0.0071
+     ],
+     "n": 51,
+     "passes": true
+    }
+   },
+   "powered": false,
+   "centred": true,
+   "in_rule": true
+  },
+  {
+   "kind": "case",
+   "row": "mpls_2040_2019",
+   "cases": [
+    "mpls_2040_2019"
+   ],
+   "effect_share": 1.5255,
+   "placebo_p": 0.1337,
+   "placebo_p_anticipation_free": 0.1765,
+   "expected_log": 0.953,
+   "expected_source": "model missing_middle_added p50 177 / baseline_2020_2024 p50 111",
+   "mde_log": 1.056,
+   "expected_over_mde": 0.9,
+   "mde_placebo_share": 3.8905,
+   "expected_share": 1.5935,
+   "expected_over_mde_placebo": 0.41,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.16,
+     "ci_90": [
+      -0.192,
+      -0.1281
+     ],
+     "n": 1502,
+     "passes": false
+    },
+    "anticipation_free": {
+     "median": -0.1593,
+     "ci_90": [
+      -0.192,
+      -0.1226
+     ],
+     "n": 1359,
+     "passes": false
+    }
+   },
+   "powered": false,
+   "centred": false,
+   "in_rule": true
+  },
+  {
+   "kind": "case",
+   "row": "portland_rip_2020",
+   "cases": [
+    "portland_rip_2020"
+   ],
+   "effect_share": -0.616,
+   "placebo_p": 0.3524,
+   "placebo_p_anticipation_free": 0.3889,
+   "expected_log": 1.023,
+   "expected_source": "model missing_middle_added p50 1259 / baseline_2021_2025 p50 707",
+   "mde_log": 0.347,
+   "expected_over_mde": 2.95,
+   "mde_placebo_share": 3.2952,
+   "expected_share": 1.7815,
+   "expected_over_mde_placebo": 0.54,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.0753,
+     "ci_90": [
+      -0.1107,
+      -0.0401
+     ],
+     "n": 819,
+     "passes": false
+    },
+    "anticipation_free": {
+     "median": -0.0564,
+     "ci_90": [
+      -0.1148,
+      -0.0221
+     ],
+     "n": 575,
+     "passes": false
+    }
+   },
+   "powered": true,
+   "centred": false,
+   "in_rule": true
+  },
+  {
+   "kind": "case",
+   "row": "austin_home_2023",
+   "cases": [
+    "austin_home_2023"
+   ],
+   "effect_share": -1.1157,
+   "placebo_p": 0.1584,
+   "placebo_p_anticipation_free": 0.5931,
+   "expected_log": 0.896,
+   "expected_source": "model missing_middle_added p50 583 / baseline_2024_2025 p50 402",
+   "mde_log": 1.792,
+   "expected_over_mde": 0.5,
+   "mde_placebo_share": 2.7673,
+   "expected_share": 1.4498,
+   "expected_over_mde_placebo": 0.52,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.0714,
+     "ci_90": [
+      -0.1258,
+      -0.0354
+     ],
+     "n": 965,
+     "passes": false
+    },
+    "anticipation_free": {
+     "median": -0.1072,
+     "ci_90": [
+      -0.1511,
+      -0.0612
+     ],
+     "n": 869,
+     "passes": false
+    }
+   },
+   "powered": false,
+   "centred": false,
+   "in_rule": true
+  },
+  {
+   "kind": "case",
+   "row": "houston_lot_size_2013",
+   "cases": [
+    "houston_lot_size_2013"
+   ],
+   "effect_share": -0.2168,
+   "placebo_p": 0.2185,
+   "placebo_p_anticipation_free": 0.7174,
+   "expected_log": 0.085,
+   "expected_source": "model min_lot_size_added p50 1247 / baseline_2014_2018 p50 14111",
+   "mde_log": 0.411,
+   "expected_over_mde": 0.21,
+   "mde_placebo_share": 0.6717,
+   "expected_share": 0.0887,
+   "expected_over_mde_placebo": 0.13,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.0311,
+     "ci_90": [
+      -0.0529,
+      0.0027
+     ],
+     "n": 118,
+     "passes": true
+    },
+    "anticipation_free": {
+     "median": 0.0765,
+     "ci_90": [
+      -0.0302,
+      0.1254
+     ],
+     "n": 45,
+     "passes": true
+    }
+   },
+   "powered": false,
+   "centred": true,
+   "in_rule": true
+  },
+  {
+   "kind": "pool",
+   "row": "pool: adu",
+   "cases": [
+    "ca_adu_2017",
+    "nh_adu_2017"
+   ],
+   "in_rule": true,
+   "effect_share": -0.068,
+   "placebo_p": 0.4469,
+   "placebo_p_anticipation_free": 0.2478,
+   "expected_log": 0.0895,
+   "mde_log": 0.1411,
+   "expected_over_mde": 0.63,
+   "mde_placebo_share": 0.2493,
+   "expected_share": 0.0937,
+   "expected_over_mde_placebo": 0.38,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.0074,
+     "ci_90": [
+      -0.0273,
+      0.0064
+     ],
+     "n_draws": 5000,
+     "passes": true
+    },
+    "anticipation_free": {
+     "median": -0.0236,
+     "ci_90": [
+      -0.0493,
+      0.0002
+     ],
+     "n_draws": 5000,
+     "passes": true
+    }
+   },
+   "powered": false,
+   "centred": true
+  },
+  {
+   "kind": "pool",
+   "row": "pool: missing_middle",
+   "cases": [
+    "mpls_2040_2019",
+    "portland_rip_2020",
+    "austin_home_2023"
+   ],
+   "in_rule": true,
+   "effect_share": -0.0687,
+   "placebo_p": 0.8902,
+   "placebo_p_anticipation_free": 0.794,
+   "expected_log": 0.9573,
+   "mde_log": 0.7029,
+   "expected_over_mde": 1.36,
+   "mde_placebo_share": 1.9011,
+   "expected_share": 1.6083,
+   "expected_over_mde_placebo": 0.85,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.0672,
+     "ci_90": [
+      -0.0949,
+      -0.0439
+     ],
+     "n_draws": 5000,
+     "passes": false
+    },
+    "anticipation_free": {
+     "median": -0.0764,
+     "ci_90": [
+      -0.1241,
+      -0.0612
+     ],
+     "n_draws": 5000,
+     "passes": false
+    }
+   },
+   "powered": true,
+   "centred": false
+  },
+  {
+   "kind": "pool",
+   "row": "pool: lot_size",
+   "cases": [
+    "houston_lot_size_2013"
+   ],
+   "in_rule": true,
+   "effect_share": -0.2168,
+   "placebo_p": 0.214,
+   "placebo_p_anticipation_free": 0.7115,
+   "expected_log": 0.085,
+   "mde_log": 0.411,
+   "expected_over_mde": 0.21,
+   "mde_placebo_share": 0.6561,
+   "expected_share": 0.0887,
+   "expected_over_mde_placebo": 0.14,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.0347,
+     "ci_90": [
+      -0.0529,
+      0.0027
+     ],
+     "n_draws": 5000,
+     "passes": true
+    },
+    "anticipation_free": {
+     "median": 0.0765,
+     "ci_90": [
+      -0.0302,
+      0.1254
+     ],
+     "n_draws": 5000,
+     "passes": true
+    }
+   },
+   "powered": false,
+   "centred": true
+  },
+  {
+   "kind": "pool",
+   "row": "pool: all_six",
+   "cases": [
+    "ca_adu_2017",
+    "nh_adu_2017",
+    "mpls_2040_2019",
+    "portland_rip_2020",
+    "austin_home_2023",
+    "houston_lot_size_2013"
+   ],
+   "in_rule": false,
+   "effect_share": -0.0932,
+   "placebo_p": 0.7227,
+   "placebo_p_anticipation_free": 0.9836,
+   "expected_log": 0.5227,
+   "mde_log": 0.3611,
+   "expected_over_mde": 1.45,
+   "mde_placebo_share": 0.9639,
+   "expected_share": 0.8501,
+   "expected_over_mde_placebo": 0.88,
+   "separates": false,
+   "centring": {
+    "main": {
+     "median": -0.0427,
+     "ci_90": [
+      -0.0507,
+      -0.0202
+     ],
+     "n_draws": 5000,
+     "passes": true
+    },
+    "anticipation_free": {
+     "median": -0.0374,
+     "ci_90": [
+      -0.0593,
+      -0.0148
+     ],
+     "n_draws": 5000,
+     "passes": true
+    }
+   },
+   "powered": true,
+   "centred": true
+  }
+ ]
+}

@@ -3001,13 +3001,446 @@
   {
    "id": 7,
    "name": "Robustness",
-   "target": "placebos near zero, and the top drivers stable across seeds",
+   "target": "(a) placebo effects centred near zero; (b) every case and pool reports its minimum detectable effect; (c) separation from the placebos where the expected effect is at least the MDE; and the top drivers stable across seeds (E-108c, amending D-143 and D-147)",
    "status": "not met",
    "parts": [
     {
-     "part": "placebos (fake dates, untreated places): E-107 pooled placebo separation (D-147)",
+     "part": "(a) no spurious effects: placebo effects centred near zero (E-108c)",
      "status": "not met",
-     "value": "E-107: placebos separate from the real effect in 0 of 3 reform-type pools and 0 of 6 cases (two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants)",
+     "value": "5 of 9 in-rule pools and cases centred (median placebo effect's 90% interval contains 0, or |median| <= 0.05 of the pre-period level, both variants)",
+     "gap": "not centred: mpls_2040_2019 (placebo median -0.160), portland_rip_2020 (placebo median -0.075), austin_home_2023 (placebo median -0.071), pool: missing_middle (placebo median -0.067) (placebo medians below zero: the placebo design itself leans negative there)"
+    },
+    {
+     "part": "(b) minimum detectable effect reported for every pool and case (E-108c)",
+     "status": "reported",
+     "value": "expected / MDE: ca_adu_2017 0.46, nh_adu_2017 0.44, mpls_2040_2019 0.9, portland_rip_2020 2.95, austin_home_2023 0.5, houston_lot_size_2013 0.21, pool: adu 0.63, pool: missing_middle 1.36, pool: lot_size 0.21, pool: all_six 1.45",
+     "power": [
+      {
+       "kind": "case",
+       "row": "ca_adu_2017",
+       "cases": [
+        "ca_adu_2017"
+       ],
+       "effect_share": -0.019,
+       "placebo_p": 0.8261,
+       "placebo_p_anticipation_free": 0.1739,
+       "expected_log": 0.098,
+       "expected_source": "model adu_increment_net_2018_2019 p50 11682 / synthetic 1-unit counterfactual (upper bound: BPS counts ADUs partly) 113808",
+       "mde_log": 0.214,
+       "expected_over_mde": 0.46,
+       "mde_placebo_share": 0.3625,
+       "expected_share": 0.103,
+       "expected_over_mde_placebo": 0.28,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0041,
+         "ci_90": [
+          -0.0254,
+          0.0375
+         ],
+         "n": 68,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": -0.015,
+         "ci_90": [
+          -0.052,
+          0.039
+         ],
+         "n": 45,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "nh_adu_2017",
+       "cases": [
+        "nh_adu_2017"
+       ],
+       "effect_share": -0.1169,
+       "placebo_p": 0.2987,
+       "placebo_p_anticipation_free": 0.6346,
+       "expected_log": 0.081,
+       "expected_source": "D-101 statewide ADU median 471 over 2018–19 (reported, not scored) against New Hampshire's 2005–16 mean 1-unit permits x 2",
+       "mde_log": 0.184,
+       "expected_over_mde": 0.44,
+       "mde_placebo_share": 0.3549,
+       "expected_share": 0.0844,
+       "expected_over_mde_placebo": 0.24,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0164,
+         "ci_90": [
+          -0.0448,
+          0.0017
+         ],
+         "n": 76,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": -0.0472,
+         "ci_90": [
+          -0.0808,
+          0.0071
+         ],
+         "n": 51,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "mpls_2040_2019",
+       "cases": [
+        "mpls_2040_2019"
+       ],
+       "effect_share": 1.5255,
+       "placebo_p": 0.1337,
+       "placebo_p_anticipation_free": 0.1765,
+       "expected_log": 0.953,
+       "expected_source": "model missing_middle_added p50 177 / baseline_2020_2024 p50 111",
+       "mde_log": 1.056,
+       "expected_over_mde": 0.9,
+       "mde_placebo_share": 3.8905,
+       "expected_share": 1.5935,
+       "expected_over_mde_placebo": 0.41,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.16,
+         "ci_90": [
+          -0.192,
+          -0.1281
+         ],
+         "n": 1502,
+         "passes": false
+        },
+        "anticipation_free": {
+         "median": -0.1593,
+         "ci_90": [
+          -0.192,
+          -0.1226
+         ],
+         "n": 1359,
+         "passes": false
+        }
+       },
+       "powered": false,
+       "centred": false,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "portland_rip_2020",
+       "cases": [
+        "portland_rip_2020"
+       ],
+       "effect_share": -0.616,
+       "placebo_p": 0.3524,
+       "placebo_p_anticipation_free": 0.3889,
+       "expected_log": 1.023,
+       "expected_source": "model missing_middle_added p50 1259 / baseline_2021_2025 p50 707",
+       "mde_log": 0.347,
+       "expected_over_mde": 2.95,
+       "mde_placebo_share": 3.2952,
+       "expected_share": 1.7815,
+       "expected_over_mde_placebo": 0.54,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0753,
+         "ci_90": [
+          -0.1107,
+          -0.0401
+         ],
+         "n": 819,
+         "passes": false
+        },
+        "anticipation_free": {
+         "median": -0.0564,
+         "ci_90": [
+          -0.1148,
+          -0.0221
+         ],
+         "n": 575,
+         "passes": false
+        }
+       },
+       "powered": true,
+       "centred": false,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "austin_home_2023",
+       "cases": [
+        "austin_home_2023"
+       ],
+       "effect_share": -1.1157,
+       "placebo_p": 0.1584,
+       "placebo_p_anticipation_free": 0.5931,
+       "expected_log": 0.896,
+       "expected_source": "model missing_middle_added p50 583 / baseline_2024_2025 p50 402",
+       "mde_log": 1.792,
+       "expected_over_mde": 0.5,
+       "mde_placebo_share": 2.7673,
+       "expected_share": 1.4498,
+       "expected_over_mde_placebo": 0.52,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0714,
+         "ci_90": [
+          -0.1258,
+          -0.0354
+         ],
+         "n": 965,
+         "passes": false
+        },
+        "anticipation_free": {
+         "median": -0.1072,
+         "ci_90": [
+          -0.1511,
+          -0.0612
+         ],
+         "n": 869,
+         "passes": false
+        }
+       },
+       "powered": false,
+       "centred": false,
+       "in_rule": true
+      },
+      {
+       "kind": "case",
+       "row": "houston_lot_size_2013",
+       "cases": [
+        "houston_lot_size_2013"
+       ],
+       "effect_share": -0.2168,
+       "placebo_p": 0.2185,
+       "placebo_p_anticipation_free": 0.7174,
+       "expected_log": 0.085,
+       "expected_source": "model min_lot_size_added p50 1247 / baseline_2014_2018 p50 14111",
+       "mde_log": 0.411,
+       "expected_over_mde": 0.21,
+       "mde_placebo_share": 0.6717,
+       "expected_share": 0.0887,
+       "expected_over_mde_placebo": 0.13,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0311,
+         "ci_90": [
+          -0.0529,
+          0.0027
+         ],
+         "n": 118,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": 0.0765,
+         "ci_90": [
+          -0.0302,
+          0.1254
+         ],
+         "n": 45,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true,
+       "in_rule": true
+      },
+      {
+       "kind": "pool",
+       "row": "pool: adu",
+       "cases": [
+        "ca_adu_2017",
+        "nh_adu_2017"
+       ],
+       "in_rule": true,
+       "effect_share": -0.068,
+       "placebo_p": 0.4469,
+       "placebo_p_anticipation_free": 0.2478,
+       "expected_log": 0.0895,
+       "mde_log": 0.1411,
+       "expected_over_mde": 0.63,
+       "mde_placebo_share": 0.2493,
+       "expected_share": 0.0937,
+       "expected_over_mde_placebo": 0.38,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0074,
+         "ci_90": [
+          -0.0273,
+          0.0064
+         ],
+         "n_draws": 5000,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": -0.0236,
+         "ci_90": [
+          -0.0493,
+          0.0002
+         ],
+         "n_draws": 5000,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true
+      },
+      {
+       "kind": "pool",
+       "row": "pool: missing_middle",
+       "cases": [
+        "mpls_2040_2019",
+        "portland_rip_2020",
+        "austin_home_2023"
+       ],
+       "in_rule": true,
+       "effect_share": -0.0687,
+       "placebo_p": 0.8902,
+       "placebo_p_anticipation_free": 0.794,
+       "expected_log": 0.9573,
+       "mde_log": 0.7029,
+       "expected_over_mde": 1.36,
+       "mde_placebo_share": 1.9011,
+       "expected_share": 1.6083,
+       "expected_over_mde_placebo": 0.85,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0672,
+         "ci_90": [
+          -0.0949,
+          -0.0439
+         ],
+         "n_draws": 5000,
+         "passes": false
+        },
+        "anticipation_free": {
+         "median": -0.0764,
+         "ci_90": [
+          -0.1241,
+          -0.0612
+         ],
+         "n_draws": 5000,
+         "passes": false
+        }
+       },
+       "powered": true,
+       "centred": false
+      },
+      {
+       "kind": "pool",
+       "row": "pool: lot_size",
+       "cases": [
+        "houston_lot_size_2013"
+       ],
+       "in_rule": true,
+       "effect_share": -0.2168,
+       "placebo_p": 0.214,
+       "placebo_p_anticipation_free": 0.7115,
+       "expected_log": 0.085,
+       "mde_log": 0.411,
+       "expected_over_mde": 0.21,
+       "mde_placebo_share": 0.6561,
+       "expected_share": 0.0887,
+       "expected_over_mde_placebo": 0.14,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0347,
+         "ci_90": [
+          -0.0529,
+          0.0027
+         ],
+         "n_draws": 5000,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": 0.0765,
+         "ci_90": [
+          -0.0302,
+          0.1254
+         ],
+         "n_draws": 5000,
+         "passes": true
+        }
+       },
+       "powered": false,
+       "centred": true
+      },
+      {
+       "kind": "pool",
+       "row": "pool: all_six",
+       "cases": [
+        "ca_adu_2017",
+        "nh_adu_2017",
+        "mpls_2040_2019",
+        "portland_rip_2020",
+        "austin_home_2023",
+        "houston_lot_size_2013"
+       ],
+       "in_rule": false,
+       "effect_share": -0.0932,
+       "placebo_p": 0.7227,
+       "placebo_p_anticipation_free": 0.9836,
+       "expected_log": 0.5227,
+       "mde_log": 0.3611,
+       "expected_over_mde": 1.45,
+       "mde_placebo_share": 0.9639,
+       "expected_share": 0.8501,
+       "expected_over_mde_placebo": 0.88,
+       "separates": false,
+       "centring": {
+        "main": {
+         "median": -0.0427,
+         "ci_90": [
+          -0.0507,
+          -0.0202
+         ],
+         "n_draws": 5000,
+         "passes": true
+        },
+        "anticipation_free": {
+         "median": -0.0374,
+         "ci_90": [
+          -0.0593,
+          -0.0148
+         ],
+         "n_draws": 5000,
+         "passes": true
+        }
+       },
+       "powered": true,
+       "centred": true
+      }
+     ]
+    },
+    {
+     "part": "(c) separation where powered (expected effect >= MDE)",
+     "status": "not met",
+     "value": "powered: portland_rip_2020, pool: missing_middle; separates: none",
+     "gap": "powered rows that do not separate: portland_rip_2020, pool: missing_middle; Portland's measured change is negative, contrary to the model's expected positive effect (limit 33, E-074 hold)"
+    },
+    {
+     "part": "original rule (D-143, D-147): placebos separate in every pool and case (reported, superseded by E-108c)",
+     "status": "reported",
+     "value": "original rule: not met, underpowered (expected effects 21–90% of MDE in 5 of 6 cases). E-107: placebos separate from the real effect in 0 of 3 reform-type pools and 0 of 6 cases (two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants). Explanation: where the model's own expected effect is below the minimum detectable effect, even a correct model could not separate from the placebos, so the original rule could not be met by those cases whatever the model's quality (E-107 diagnosis)",
      "e107": [
       {
        "kind": "pool",
@@ -3169,8 +3602,7 @@
        "separates": false,
        "label": "inconclusive — no attribution"
       }
-     ],
-     "gap": "3 pools and 6 cases do not separate"
+     ]
     },
     {
      "part": "single-case placebos, D-084 (c) (reported; superseded by E-107)",
@@ -3373,7 +3805,7 @@
      "value": "14 of 14"
     }
    ],
-   "summary": "E-107: placebos separate from the real effect in 0 of 3 reform-type pools and 0 of 6 cases (two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants); seeds 12 of 12 state x scenario x configuration panels"
+   "summary": "(a) centred 5 of 9; (c) powered portland_rip_2020, pool: missing_middle, separating 0; original rule not met, underpowered; seeds 12 of 12 state x scenario x configuration panels"
   },
   {
    "id": 8,
@@ -3585,6 +4017,8 @@
   "validation/experiments/e107/results.json": "810ef76a950d7f3d803f200796a1f6e5a73a59700a087e0fd3176bda464a5656",
   "validation/e056_city_quantiles.json": "8c939fee1b2fff81486f1d7c0eea0513e6a5ed4d1a2c90c8ef809d93643b5b8c",
   "validation/baseline_cycle_bias.json": "fac417529bea7187bb57a3ce04791b139c2e2f3e243f0db45cf49638801e9932",
+  "validation/experiments/e108c/power.json": "dc64480cd8805d61c25cfa01f1835fbc7423ea06dd635ba3a26074a3bfce03db",
+  "validation/experiments/e107/diagnosis.json": "0bc42f7f13252a3f64536ad3576089ff4c2385b75a9abb59deee2497fd1ee020",
   "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
   "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
   "validation/retrocasts/nh_adu_2017/quantiles.json": "4ef15099914aeb84ab8f8a7ecda2a49fe7bc193b95ea30f5ee08e30ba54e7926",

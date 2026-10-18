@@ -209,3 +209,44 @@ def test_cycle_bias_sign_and_refusal(tmp_path):
             cycle_bias.main()
     finally:
         sys.argv = old
+
+
+def test_criterion_7_revised_rule(made):
+    """E-108c (amends D-143, D-147): centring, MDE for every pool and case, separation only where powered; the original
+    rule stays visible as 'not met, underpowered'; drivers unchanged."""
+    c7 = json.loads((made / "humming.json").read_text())["criteria"][6]
+    a = next(p for p in c7["parts"] if p["part"].startswith("(a)"))
+    b = next(p for p in c7["parts"] if p["part"].startswith("(b)"))
+    c = next(p for p in c7["parts"] if p["part"].startswith("(c)"))
+    orig = next(p for p in c7["parts"] if p["part"].startswith("original rule"))
+    assert orig["status"] == "reported" and orig["value"].startswith("original rule: not met, underpowered")
+    assert b["status"] == "reported"
+    power = b["power"]
+    cases = {r["row"] for r in power if r["kind"] == "case"}
+    assert cases == set(humming.RETRO)
+    for r in power:
+        assert r["mde_log"] > 0 and r["powered"] == (r["expected_over_mde"] >= 1) and "placebo_p" in r
+    powered = [r for r in power if r["in_rule"] and r["powered"]]
+    assert (c["status"] == "met") == all(r["separates"] for r in powered)
+    assert (a["status"] == "met") == all(r["centred"] for r in power if r["in_rule"])
+    assert any("drivers stable" in p["part"] for p in c7["parts"])
+    md = (made / "HUMMING.md").read_text()
+    assert "| Case or pool | Effect | Placebo p | MDE (log) | Expected / MDE | Powered? | Separates?" in md
+
+
+def test_portland_limit_and_candidate_are_recorded():
+    m = (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
+    assert "Portland's missing-middle result runs against the model" in m and "E-074" in m
+    assert "revisit missing middle (E-074 hold), including the Portland E-107 result" in (ROOT / "docs/TUNING-PROGRAM.md").read_text()
+
+
+def test_e108c_formulas_and_original_rule_text(made):
+    from pipeline import e108c_placebo_power as pp
+    assert abs(pp.pool_mde([0.3, 0.4]) - 0.25) < 1e-12  # sqrt(0.09 + 0.16) / 2
+    med, ci = pp.median_ci([[0.0, 0.1, -0.1, 0.05, -0.05] * 4], "t", pool=False)
+    assert med == 0.0 and ci[0] <= 0 <= ci[1]
+    power = json.loads((ROOT / "validation/experiments/e108c/power.json").read_text())
+    assert power["reproduces_e107"] and {r["row"] for r in power["rows"] if r["kind"] == "pool"} >= {"pool: adu", "pool: missing_middle", "pool: lot_size"}
+    c7 = json.loads((made / "humming.json").read_text())["criteria"][6]
+    orig = next(p for p in c7["parts"] if p["part"].startswith("original rule"))
+    assert orig["value"].startswith("original rule: not met, underpowered (expected effects 21–90% of MDE in 5 of 6 cases)")

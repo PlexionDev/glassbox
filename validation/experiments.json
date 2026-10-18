@@ -3765,7 +3765,45 @@
    "expected": "(a) met or close: placebo medians near zero in every pool and case. (b) cases' expected/MDE as in the E-107 diagnosis (Houston 0.21, New Hampshire 0.44, California 0.46, Austin 0.50, Minneapolis 0.90, Portland 2.95); pools below 1 except possibly missing middle. (c) not met: Portland is powered and does not separate (its measured change is negative). Criterion 7 stays not met; the original rule is shown as 'not met, underpowered'. Goldens byte-identical.",
    "registered": "2026-10-17",
    "decisions": "D-143, D-147 (amended)",
-   "decision": "pending"
+   "decision": "keep",
+   "before": {
+    "criterion_7_placebo_part": "E-107: separate in 0 of 3 pools and 0 of 6 cases: not met"
+   },
+   "after": {
+    "reproduction": "E-107 re-run reproduces results.json exactly (cases and pools, both variants); pool draws rebuilt match its p and 90% bands",
+    "a_centring": "5 of 9 in-rule pools and cases centred; not centred: mpls_2040_2019 (median -0.160), portland_rip_2020 (-0.075), austin_home_2023 (-0.071), pool missing_middle (-0.067): not met",
+    "b_mde": {
+     "ca_adu_2017": 0.46,
+     "nh_adu_2017": 0.44,
+     "mpls_2040_2019": 0.9,
+     "portland_rip_2020": 2.95,
+     "austin_home_2023": 0.5,
+     "houston_lot_size_2013": 0.21,
+     "pool: adu": 0.63,
+     "pool: missing_middle": 1.36,
+     "pool: lot_size": 0.21,
+     "pool: all_six": 1.45
+    },
+    "b_placebo_mde_ratio_reported": {
+     "ca_adu_2017": 0.28,
+     "nh_adu_2017": 0.24,
+     "mpls_2040_2019": 0.41,
+     "portland_rip_2020": 0.54,
+     "austin_home_2023": 0.52,
+     "houston_lot_size_2013": 0.13,
+     "pool: adu": 0.38,
+     "pool: missing_middle": 0.85,
+     "pool: lot_size": 0.14,
+     "pool: all_six": 0.88
+    },
+    "c_powered": "portland_rip_2020 (2.95) and pool missing_middle (1.36) are powered; neither separates: not met",
+    "original_rule": "not met, underpowered (expected effects 21–90% of MDE in 5 of 6 cases)",
+    "criterion_7_status": "not met",
+    "goldens": "match with no --accept",
+    "tests": "make test, make humming, make rules-check pass"
+   },
+   "closed": "2026-10-17",
+   "note": "ADOPTED as the criterion 7 rule (Paul's ruling); criterion 7 stays not met under it. Independent code-reviewer: approve once the pool bootstrap followed the registration; fixed before adoption: each pool replicate now rebuilds 5,000 draws as registered (verdicts unchanged), gap texts derived from the rows, original-rule text computed and guarded, share-unit note in power.json, the governing-vs-placebo MDE caveat in limit 33 and the D-147 amendment (on the placebo MDE no row reaches 1: Portland 0.54), limit 32 pointer, formula and median-interval tests."
   }
  ]
 }
