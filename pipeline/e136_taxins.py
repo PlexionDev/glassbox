@@ -6,7 +6,7 @@ What:   headlines  PA and NH production runs before and after (five-year P10/P50
                    value gap's share of the value ceiling against single-family permits per 1,000 households, label
                    medians, and every county whose binding-constraint label changed (PA and NH only) -> labels.json
         retro      the six tuning retrocasts (pipeline/e105_anchor.CASES; never a sealed case) re-run as of their dates
-                   with this code, against the before reruns (base db14329) -> retro.json
+                   with this code, against the before reruns (production at acfb919 since the D-176 amendment) -> retro.json
         goldendiff every golden field that moved, classed as expected (pencil-reading blocks), bookkeeping or other;
                    no-inspection states (D-157) as hashes only -> golden_diff_<mode>.json
         gates      the pre-registered rule applied to the files above and validation/value_gap_calibration.json -> result.json
@@ -174,8 +174,13 @@ def classify(p: str) -> str:
 
 
 def cmd_goldendiff(a: argparse.Namespace) -> None:
-    rep = {"mode": a.mode, "before": str(a.before), "after": str(a.after), "states": {}}
-    for fa in sorted(Path(a.after).glob("run_*.json")):
+    rep = {"mode": a.mode, "before": f"production at acfb919, outputs/golden/{a.mode} of an export (node cli/golden.ts --mode {a.mode})",
+           "after": f"stageD/taxins, outputs/golden/{a.mode}", "states": {}}
+    names = sorted({f.name for f in Path(a.before).glob("run_*.json")} | {f.name for f in Path(a.after).glob("run_*.json")})
+    missing = [n for n in names if not (Path(a.before) / n).exists() or not (Path(a.after) / n).exists()]
+    if missing:
+        raise SystemExit(f"golden state files missing on one side: {missing}")
+    for fa in (Path(a.after) / n for n in names):
         st = fa.stem.removeprefix("run_")
         b, f = flatten(load(Path(a.before) / fa.name)), flatten(load(fa))
         changed = [p for p in sorted(set(b) | set(f)) if not same(b.get(p), f.get(p))]
@@ -203,8 +208,6 @@ def within(b: float, a: float, rel: float, abs_: float) -> bool:
 
 def cmd_gates(_: argparse.Namespace) -> None:
     import subprocess as sp
-    # T1 like for like: both fits on today's data (the committed validation/value_gap_calibration.json predates the current
-    # permit table and seal filter: 1,365 candidates, 0.675). Before = base db14329 re-run; after = this code.
     # T1 (D-176 amendment): before = the calibration regenerated from production at acfb919 (committed with its SHA-256).
     cal_after = load(AFTER / "value_gap_calibration_after.json")
     cal_before = load(OUT / "t1_baseline_acfb919.json")
@@ -256,8 +259,7 @@ def cmd_gates(_: argparse.Namespace) -> None:
     g["N4_humming"] = {"before": {c["id"]: c["status"] for c in hb["criteria"]}, "after": {c["id"]: c["status"] for c in ha["criteria"]}, "worse": worse, "pass": not worse}
     gd = {m: load(OUT / f"golden_diff_{m}.json") for m in ("live", "fixtures")}
     n5 = {m: {k: (v["pass"] if v.get("masked") else v["other_count"] == 0) for k, v in d["states"].items()} for m, d in gd.items()}
-    # Reported beside the registered rule (not gating): are the unexpected paths only the report-only rent and price block,
-    # which reads the ADU, missing-middle and TOD increments (left off the registered list)?
+    # First-scoring diagnostic (not gating; rent_price_effects is on the expected list since D-176a).
     rpe = {m: {k: v.get("other_only_rent_price_effects") for k, v in d["states"].items()} for m, d in gd.items()}
     g["N5_golden_field_diff"] = {"by_mode": n5, "pass": all(all(x.values()) for x in n5.values()),
                                  "unexpected_paths_only_rent_price_effects": rpe}

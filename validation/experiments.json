@@ -4919,7 +4919,7 @@
    "disclosures": "Registered with the code before any after run, before the insurance trend was built from the PUMS files and before any golden was re-run; the code was tested on synthetic rows only. The before runs (PA, NH, six retrocasts, goldens) were made on the base commit db14329 before any change. Inputs computed before registration (not results): ptax_reference_rate 0.0105 (cli/e136-taxins.ts reference) and validation/experiments/e136/tax_pool.json (pooled rates for PA and NH, aggregates elsewhere; tau^2 0.041). Judgments fixed here: K0 = 2, tau^2 floor 0.0025, density class as the similarity rule, ratio of medians as the rate (B25103 and B25077 are medians of different distributions; the ratio is not the median rate), owner rates applied to rentals (states with classified rates tax rentals differently; not modelled), tax charged on value capitalised at the pencil's required return, the RHFS 2023 median taken to 2024 by half the national log growth, premiums held at 2024 relative to 2024-dollar rents (growth after 2024 not modelled), one z shared by all states. Not refitted (disclosed): the ADU transfer evidence cells (validation/adu_transfer.json; the Oregon and New Hampshire place files are not in this environment), so their observed/estimated ratios still rest on pencils without the tax term and New Hampshire's tax burden is partly counted in its pooled factor already; the yield dispersion and the value-gap calibration multiplier are not refitted. Office conversion's pro forma is unchanged (its LERTA tax abatement is modelled separately). Masked states (WA, NC, MI, MT): pass/fail only. Restricted commercial insurance data (NAIC, S&P, private filings) not used.",
    "registered": "2026-10-18",
    "decisions": "D-176",
-   "decision": "pending",
+   "decision": "keep",
    "amendment": "AMENDMENT (D-176 amendment; Paul 2026-10-18, verbatim: 'Rerun E-136's gates first with a fresh T1 baseline and the corrected N5 list; adopt only if it passes cleanly'). Recorded AFTER the first scoring (which failed T1 against a stale 0.675 and N5 on the rent-price block) and before re-scoring. Changes, and only these: (1) T1 'before' = the value-gap calibration regenerated from production at acfb919 (cli/calibrate-cost.ts on an export of acfb919 with today's data): tuning hide-one MAE 0.681, 1,364 candidates; file validation/experiments/e136/t1_baseline_acfb919.json, SHA-256 b13ab7cfd9a9f96cfba7c358e8c5c400fe08050473b44fad55655cf6e33d0dc2. (2) N5 expected-changes list adds the report-only rent-price block (rent_price_effects). No other gate, tolerance or mechanism changes. Re-scoring basis: the branch is merged with acfb919, so every 'before' (PA and NH runs, the six tuning retrocasts, goldens) is regenerated from acfb919 production and every 'after' from the merged branch; each gate scored once. 'Passes cleanly' = every gate passes with no further exception or amendment; otherwise E-136 stays rejected.",
    "amended": "2026-10-18",
    "first_scoring": {
@@ -4927,7 +4927,7 @@
      "basis": "base db14329 (exported snapshot, same data)",
      "T1_calibration_mae": "0.675 registered (committed file, 1,365 candidates); base rerun on today's data 0.681 (1,364)",
      "T2_PA_spearman": "-0.3057",
-     "retrocast_IS_over_actual": "ca_adu_2017 0.768, mpls 4.48, nh_adu_2017 1.13, houston 1.02, portland 62.1, austin 9.43",
+     "retrocast_IS_over_actual": "CA 0.782, Minneapolis 4.511, NH 1.097, Houston 1.021, Portland 62.092, Austin 9.426",
      "PA": "ADU 3,655 (2,077-6,192); missing middle 6,536 (3,636-10,673); TOD 12,118; parking 2,272; fee 7,392; companion 1,583; baseline 138,620; net homes 166,725",
      "NH": "ADU 25 (14-47); missing middle 914 (450-1,606); TOD 70; parking 301; fee 1,167; baseline 26,678; net homes 25,942",
      "insurance": "Treasury 2022 x 1.35 (judgment); missing counties at the $1,917 national mean"
@@ -4947,7 +4947,28 @@
     },
     "decision": "reject",
     "note": "NOT ADOPTED under the registered rule: T1 is worse against the registered 0.675 only because the committed calibration file predates today's permit table and seal filter (like-for-like 0.681 = 0.681), and N5 fails only on the report-only rent_price_effects block, which reads the scenario increments and was left off the expected list; T3 improves and N1-N4 pass. The candidate is kept on stageD/taxins (goldens accepted under E-136 there, panel, scorecard and briefs rebuilt) for Paul's ruling on a logged deviation (as D-153); do not merge without it. Not refitted: ADU transfer evidence cells (place files unavailable; NH's tax burden is partly in its pooled factor already), sigma, the calibration multiplier; validation/sensitivity_sobol.json still lists the removed ins_premium_growth_since_2022 (precomputed; rebuild with make sensitivity-sobol if adopted); as-of runs use the 2024-based reference rate (disclosed); counties absent from every hazard table carry no state premium or trend."
-   }
+   },
+   "before": {
+    "basis": "production at acfb919 (exported snapshot, today's data)",
+    "T1": "0.681 (t1_baseline_acfb919.json, 1,364 candidates)",
+    "T2_PA_spearman": "-0.3057",
+    "retrocasts_IS_over_actual": "CA 0.782, Minneapolis 4.511, NH 1.097, Houston 1.021, Portland 62.092, Austin 9.426",
+    "PA": "ADU 3,655 (2,077-6,192); missing middle 6,536; TOD 12,118; parking 2,272; fee 7,392; companion 1,583; baseline 138,620; net homes 166,725",
+    "NH": "ADU 25 (14-47); missing middle 914; TOD 70; parking 301; fee 1,167; baseline 26,678; net homes 25,942"
+   },
+   "after": {
+    "T1": "0.681 (not worse)",
+    "T2": "PA -0.3057 (not worse; NH 0.091 unchanged, reported)",
+    "T3": "mean ln(IS ratio) -0.024 (improves): 0.995, 0.993, 0.882, 1.000, 1.000, 0.991",
+    "N1": "pass (max 1.000; inside/outside unchanged)",
+    "N2": "pass (no label count moved)",
+    "N3": "pass: PA ADU 3,311 (x0.91), missing middle 5,747 (x0.88), TOD 11,427 (x0.94); NH ADU 22 (x0.88), missing middle 721 (x0.79), TOD 58 (x0.83); parking, fees, companion, baseline and net homes unchanged",
+    "N4": "pass (humming unchanged)",
+    "N5": "pass: every moved path expected or bookkeeping in all golden states, both modes (WA pass only)",
+    "goldens": "accepted under E-136 after the field diff (golden_diff_*.json)"
+   },
+   "closed": "2026-10-18",
+   "note": "ADOPTED on the re-scoring under the D-176 amendment (Paul: fresh T1 baseline, corrected N5 list; adopt only if it passes cleanly): every gate passes with no exception. The first scoring (rejected) is kept in first_scoring. Rebuilt: panel, scorecard, briefs and their runs, app bundles, PA ADU bill results. Not rebuilt: the Sobol panel (validation/sensitivity_sobol.json; make sensitivity-sobol already fails at acfb919 because the E-101 fee draws are normal inputs the panel refuses; it still lists the removed ins_premium_growth_since_2022); ADU transfer cells (place files not local). Not refitted (disclosed): the ADU transfer evidence cells (the Oregon and New Hampshire place files are not in this environment; NH's tax burden is partly already in its pooled factor), sigma and the calibration multiplier; as-of runs use the 2024-based reference rate; counties absent from every hazard table carry no state premium or trend; office conversion unchanged."
   }
  ]
 }

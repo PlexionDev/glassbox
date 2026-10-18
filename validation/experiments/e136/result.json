@@ -1,12 +1,10 @@
 {
  "T1_calibration": {
-  "before": 0.675,
+  "before": 0.681,
   "after": 0.681,
-  "not_worse": false,
+  "not_worse": true,
   "improves": false,
-  "reported_base_rerun_same_data": 0.681,
-  "candidates_registered_before_rerun_after": [
-   1365,
+  "candidates_before_after": [
    1364,
    1364
   ]
@@ -412,23 +410,6 @@
  "N5_golden_field_diff": {
   "by_mode": {
    "live": {
-    "run_06": false,
-    "run_12": false,
-    "run_33": false,
-    "run_39": false,
-    "run_42": false,
-    "run_48": false,
-    "run_53": false
-   },
-   "fixtures": {
-    "run_33": false,
-    "run_42": false,
-    "run_44": false
-   }
-  },
-  "pass": false,
-  "unexpected_paths_only_rent_price_effects": {
-   "live": {
     "run_06": true,
     "run_12": true,
     "run_33": true,
@@ -442,10 +423,27 @@
     "run_42": true,
     "run_44": true
    }
+  },
+  "pass": true,
+  "unexpected_paths_only_rent_price_effects": {
+   "live": {
+    "run_06": false,
+    "run_12": false,
+    "run_33": false,
+    "run_39": false,
+    "run_42": false,
+    "run_48": false,
+    "run_53": false
+   },
+   "fixtures": {
+    "run_33": false,
+    "run_42": false,
+    "run_44": false
+   }
   }
  },
  "manual_checks": "make test, make golden, make golden-ci, make humming, make rules-check: run by hand, recorded in the close",
- "decision": "REJECT",
- "targets_pass": false,
- "no_worse_pass": false
+ "decision": "ADOPT",
+ "targets_pass": true,
+ "no_worse_pass": true
 }

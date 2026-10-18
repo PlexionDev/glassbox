@@ -158,7 +158,7 @@
      },
      "lower_districts": {
       "areas": 203,
-      "short_term_shortage": 38
+      "short_term_shortage": 39
      },
      "upper_districts": {
       "areas": 50,
@@ -178,7 +178,7 @@
  },
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 42",
-  "model_code_sha256": "b552ae4f8ec27382",
+  "model_code_sha256": "2043660522184ebc",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -367,7 +367,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "d4c1c7a8a57c",
+ "run_id": "85c657ee06a7",
  "scenarios": [
   {
    "counties": [
@@ -375,18 +375,18 @@
      "geoid": "42001",
      "name": "Adams County",
      "five_year_total": {
-      "p10": 8,
-      "p50": 21,
-      "p90": 56
+      "p10": 7,
+      "p50": 19,
+      "p90": 51
      }
     },
     {
      "geoid": "42003",
      "name": "Allegheny County",
      "five_year_total": {
-      "p10": 55,
-      "p50": 173,
-      "p90": 488
+      "p10": 44,
+      "p50": 151,
+      "p90": 440
      }
     },
     {
@@ -394,17 +394,17 @@
      "name": "Armstrong County",
      "five_year_total": {
       "p10": 1,
-      "p50": 5,
-      "p90": 14
+      "p50": 4,
+      "p90": 13
      }
     },
     {
      "geoid": "42007",
      "name": "Beaver County",
      "five_year_total": {
-      "p10": 5,
-      "p50": 15,
-      "p90": 40
+      "p10": 4,
+      "p50": 13,
+      "p90": 36
      }
     },
     {
@@ -420,9 +420,9 @@
      "geoid": "42011",
      "name": "Berks County",
      "five_year_total": {
-      "p10": 35,
-      "p50": 93,
-      "p90": 235
+      "p10": 28,
+      "p50": 79,
+      "p90": 207
      }
     },
     {
@@ -431,7 +431,7 @@
      "five_year_total": {
       "p10": 2,
       "p50": 10,
-      "p90": 34
+      "p90": 32
      }
     },
     {
@@ -440,25 +440,25 @@
      "five_year_total": {
       "p10": 2,
       "p50": 7,
-      "p90": 20
+      "p90": 19
      }
     },
     {
      "geoid": "42017",
      "name": "Bucks County",
      "five_year_total": {
-      "p10": 177,
-      "p50": 453,
-      "p90": 1135
+      "p10": 162,
+      "p50": 417,
+      "p90": 1052
      }
     },
     {
      "geoid": "42019",
      "name": "Butler County",
      "five_year_total": {
-      "p10": 14,
-      "p50": 44,
-      "p90": 118
+      "p10": 13,
+      "p50": 42,
+      "p90": 113
      }
     },
     {
@@ -466,8 +466,8 @@
      "name": "Cambria County",
      "five_year_total": {
       "p10": 1,
-      "p50": 5,
-      "p90": 15
+      "p50": 4,
+      "p90": 13
      }
     },
     {
@@ -483,27 +483,27 @@
      "geoid": "42025",
      "name": "Carbon County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 11,
-      "p90": 29
+      "p10": 3,
+      "p50": 10,
+      "p90": 26
      }
     },
     {
      "geoid": "42027",
      "name": "Centre County",
      "five_year_total": {
-      "p10": 16,
-      "p50": 42,
-      "p90": 108
+      "p10": 15,
+      "p50": 40,
+      "p90": 102
      }
     },
     {
      "geoid": "42029",
      "name": "Chester County",
      "five_year_total": {
-      "p10": 167,
-      "p50": 437,
-      "p90": 1173
+      "p10": 152,
+      "p50": 401,
+      "p90": 1061
      }
     },
     {
@@ -519,18 +519,18 @@
      "geoid": "42033",
      "name": "Clearfield County",
      "five_year_total": {
-      "p10": 2,
+      "p10": 1,
       "p50": 5,
-      "p90": 15
+      "p90": 14
      }
     },
     {
      "geoid": "42035",
      "name": "Clinton County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 5,
-      "p90": 12
+      "p10": 1,
+      "p50": 4,
+      "p90": 11
      }
     },
     {
@@ -538,44 +538,44 @@
      "name": "Columbia County",
      "five_year_total": {
       "p10": 3,
-      "p50": 10,
-      "p90": 25
+      "p50": 9,
+      "p90": 23
      }
     },
     {
      "geoid": "42039",
      "name": "Crawford County",
      "five_year_total": {
-      "p10": 3,
-      "p50": 8,
-      "p90": 22
+      "p10": 2,
+      "p50": 7,
+      "p90": 20
      }
     },
     {
      "geoid": "42041",
      "name": "Cumberland County",
      "five_year_total": {
-      "p10": 33,
-      "p50": 87,
-      "p90": 220
+      "p10": 30,
+      "p50": 81,
+      "p90": 207
      }
     },
     {
      "geoid": "42043",
      "name": "Dauphin County",
      "five_year_total": {
-      "p10": 26,
-      "p50": 65,
-      "p90": 163
+      "p10": 23,
+      "p50": 59,
+      "p90": 149
      }
     },
     {
      "geoid": "42045",
      "name": "Delaware County",
      "five_year_total": {
-      "p10": 27,
-      "p50": 96,
-      "p90": 275
+      "p10": 21,
+      "p50": 80,
+      "p90": 240
      }
     },
     {
@@ -591,18 +591,18 @@
      "geoid": "42049",
      "name": "Erie County",
      "five_year_total": {
-      "p10": 3,
-      "p50": 12,
-      "p90": 38
+      "p10": 2,
+      "p50": 10,
+      "p90": 34
      }
     },
     {
      "geoid": "42051",
      "name": "Fayette County",
      "five_year_total": {
-      "p10": 3,
-      "p50": 9,
-      "p90": 25
+      "p10": 2,
+      "p50": 8,
+      "p90": 23
      }
     },
     {
@@ -611,16 +611,16 @@
      "five_year_total": {
       "p10": 1,
       "p50": 2,
-      "p90": 5
+      "p90": 4
      }
     },
     {
      "geoid": "42055",
      "name": "Franklin County",
      "five_year_total": {
-      "p10": 12,
-      "p50": 33,
-      "p90": 86
+      "p10": 11,
+      "p50": 30,
+      "p90": 80
      }
     },
     {
@@ -638,7 +638,7 @@
      "five_year_total": {
       "p10": 1,
       "p50": 2,
-      "p90": 7
+      "p90": 6
      }
     },
     {
@@ -647,7 +647,7 @@
      "five_year_total": {
       "p10": 1,
       "p50": 5,
-      "p90": 14
+      "p90": 13
      }
     },
     {
@@ -656,7 +656,7 @@
      "five_year_total": {
       "p10": 1,
       "p50": 4,
-      "p90": 13
+      "p90": 11
      }
     },
     {
@@ -664,8 +664,8 @@
      "name": "Jefferson County",
      "five_year_total": {
       "p10": 2,
-      "p50": 5,
-      "p90": 12
+      "p50": 4,
+      "p90": 11
      }
     },
     {
@@ -681,18 +681,18 @@
      "geoid": "42069",
      "name": "Lackawanna County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 14,
-      "p90": 41
+      "p10": 3,
+      "p50": 12,
+      "p90": 37
      }
     },
     {
      "geoid": "42071",
      "name": "Lancaster County",
      "five_year_total": {
-      "p10": 57,
-      "p50": 143,
-      "p90": 362
+      "p10": 51,
+      "p50": 128,
+      "p90": 329
      }
     },
     {
@@ -700,35 +700,35 @@
      "name": "Lawrence County",
      "five_year_total": {
       "p10": 1,
-      "p50": 5,
-      "p90": 14
+      "p50": 4,
+      "p90": 13
      }
     },
     {
      "geoid": "42075",
      "name": "Lebanon County",
      "five_year_total": {
-      "p10": 14,
-      "p50": 35,
-      "p90": 87
+      "p10": 12,
+      "p50": 31,
+      "p90": 77
      }
     },
     {
      "geoid": "42077",
      "name": "Lehigh County",
      "five_year_total": {
-      "p10": 35,
-      "p50": 90,
-      "p90": 218
+      "p10": 30,
+      "p50": 79,
+      "p90": 196
      }
     },
     {
      "geoid": "42079",
      "name": "Luzerne County",
      "five_year_total": {
-      "p10": 13,
-      "p50": 36,
-      "p90": 93
+      "p10": 11,
+      "p50": 31,
+      "p90": 83
      }
     },
     {
@@ -736,8 +736,8 @@
      "name": "Lycoming County",
      "five_year_total": {
       "p10": 3,
-      "p50": 12,
-      "p90": 34
+      "p50": 10,
+      "p90": 31
      }
     },
     {
@@ -746,43 +746,43 @@
      "five_year_total": {
       "p10": 1,
       "p50": 2,
-      "p90": 7
+      "p90": 6
      }
     },
     {
      "geoid": "42085",
      "name": "Mercer County",
      "five_year_total": {
-      "p10": 3,
-      "p50": 9,
-      "p90": 24
+      "p10": 2,
+      "p50": 8,
+      "p90": 22
      }
     },
     {
      "geoid": "42087",
      "name": "Mifflin County",
      "five_year_total": {
-      "p10": 2,
+      "p10": 1,
       "p50": 4,
-      "p90": 12
+      "p90": 10
      }
     },
     {
      "geoid": "42089",
      "name": "Monroe County",
      "five_year_total": {
-      "p10": 25,
-      "p50": 63,
-      "p90": 156
+      "p10": 20,
+      "p50": 53,
+      "p90": 135
      }
     },
     {
      "geoid": "42091",
      "name": "Montgomery County",
      "five_year_total": {
-      "p10": 199,
-      "p50": 497,
-      "p90": 1253
+      "p10": 180,
+      "p50": 454,
+      "p90": 1166
      }
     },
     {
@@ -791,34 +791,34 @@
      "five_year_total": {
       "p10": 1,
       "p50": 3,
-      "p90": 9
+      "p90": 8
      }
     },
     {
      "geoid": "42095",
      "name": "Northampton County",
      "five_year_total": {
-      "p10": 45,
-      "p50": 114,
-      "p90": 291
+      "p10": 39,
+      "p50": 101,
+      "p90": 263
      }
     },
     {
      "geoid": "42097",
      "name": "Northumberland County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 6,
-      "p90": 16
+      "p10": 1,
+      "p50": 5,
+      "p90": 15
      }
     },
     {
      "geoid": "42099",
      "name": "Perry County",
      "five_year_total": {
-      "p10": 3,
+      "p10": 2,
       "p50": 8,
-      "p90": 23
+      "p90": 21
      }
     },
     {
@@ -827,16 +827,16 @@
      "five_year_total": {
       "p10": 7,
       "p50": 20,
-      "p90": 51
+      "p90": 50
      }
     },
     {
      "geoid": "42103",
      "name": "Pike County",
      "five_year_total": {
-      "p10": 13,
-      "p50": 33,
-      "p90": 82
+      "p10": 11,
+      "p50": 29,
+      "p90": 76
      }
     },
     {
@@ -852,9 +852,9 @@
      "geoid": "42107",
      "name": "Schuylkill County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 10,
-      "p90": 28
+      "p10": 3,
+      "p50": 9,
+      "p90": 25
      }
     },
     {
@@ -863,7 +863,7 @@
      "five_year_total": {
       "p10": 2,
       "p50": 5,
-      "p90": 14
+      "p90": 13
      }
     },
     {
@@ -871,7 +871,7 @@
      "name": "Somerset County",
      "five_year_total": {
       "p10": 1,
-      "p50": 5,
+      "p50": 4,
       "p90": 14
      }
     },
@@ -890,7 +890,7 @@
      "five_year_total": {
       "p10": 2,
       "p50": 7,
-      "p90": 20
+      "p90": 19
      }
     },
     {
@@ -899,7 +899,7 @@
      "five_year_total": {
       "p10": 2,
       "p50": 5,
-      "p90": 14
+      "p90": 13
      }
     },
     {
@@ -917,7 +917,7 @@
      "five_year_total": {
       "p10": 1,
       "p50": 2,
-      "p90": 7
+      "p90": 6
      }
     },
     {
@@ -926,65 +926,65 @@
      "five_year_total": {
       "p10": 1,
       "p50": 3,
-      "p90": 8
+      "p90": 7
      }
     },
     {
      "geoid": "42125",
      "name": "Washington County",
      "five_year_total": {
-      "p10": 9,
-      "p50": 30,
-      "p90": 82
+      "p10": 8,
+      "p50": 28,
+      "p90": 77
      }
     },
     {
      "geoid": "42127",
      "name": "Wayne County",
      "five_year_total": {
-      "p10": 5,
-      "p50": 15,
-      "p90": 40
+      "p10": 4,
+      "p50": 14,
+      "p90": 37
      }
     },
     {
      "geoid": "42129",
      "name": "Westmoreland County",
      "five_year_total": {
-      "p10": 8,
-      "p50": 33,
-      "p90": 100
+      "p10": 6,
+      "p50": 29,
+      "p90": 92
      }
     },
     {
      "geoid": "42131",
      "name": "Wyoming County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 5,
-      "p90": 12
+      "p10": 1,
+      "p50": 4,
+      "p90": 11
      }
     },
     {
      "geoid": "42133",
      "name": "York County",
      "five_year_total": {
-      "p10": 45,
-      "p50": 112,
-      "p90": 268
+      "p10": 37,
+      "p50": 94,
+      "p90": 232
      }
     }
    ],
    "current_law_alone_five_year": {
-    "p10": 185,
-    "p50": 493,
-    "p90": 1106
+    "p10": 162,
+    "p50": 445,
+    "p90": 1014
    },
    "decisive_assumption": {
     "five_year_total_p50_at": {
-     "factor_0.3": 1818,
-     "factor_0.65": 3554,
-     "factor_1": 5163
+     "factor_0.3": 1648,
+     "factor_0.65": 3222,
+     "factor_1": 4680
     },
     "transfer_by_type": {
      "not urban": {
@@ -1011,47 +1011,47 @@
    "increment_vs_baseline": {
     "by_year": [
      {
-      "p10": 148,
-      "p50": 275,
-      "p90": 524
+      "p10": 128,
+      "p50": 248,
+      "p90": 481
      },
      {
-      "p10": 295,
-      "p50": 549,
-      "p90": 1048
+      "p10": 256,
+      "p50": 496,
+      "p90": 961
      },
      {
-      "p10": 438,
-      "p50": 797,
-      "p90": 1425
+      "p10": 382,
+      "p50": 722,
+      "p90": 1318
      },
      {
-      "p10": 549,
-      "p50": 966,
-      "p90": 1596
+      "p10": 479,
+      "p50": 873,
+      "p90": 1477
      },
      {
-      "p10": 612,
-      "p50": 1054,
-      "p90": 1680
+      "p10": 534,
+      "p50": 957,
+      "p90": 1552
      }
     ],
     "five_year_total": {
-     "p10": 2077,
-     "p50": 3655,
-     "p90": 6192,
+     "p10": 1819,
+     "p50": 3311,
+     "p90": 5730,
      "quantiles": {
-      "p05": 1754,
-      "p95": 6985
+      "p05": 1509,
+      "p95": 6467
      }
     }
    },
    "scenario": "adu_benchmark",
    "side_by_side": {
     "all_adu_types_five_year_total": {
-     "p10": 4546,
-     "p50": 7722,
-     "p90": 12484
+     "p10": 4134,
+     "p50": 7100,
+     "p90": 11689
     }
    }
   },
@@ -1061,36 +1061,36 @@
      "geoid": "42001",
      "name": "Adams County",
      "five_year_total": {
-      "p10": 22,
-      "p50": 52,
-      "p90": 94
+      "p10": 17,
+      "p50": 45,
+      "p90": 86
      }
     },
     {
      "geoid": "42003",
      "name": "Allegheny County",
      "five_year_total": {
-      "p10": 58,
-      "p50": 481,
-      "p90": 1136
+      "p10": 45,
+      "p50": 384,
+      "p90": 989
      }
     },
     {
      "geoid": "42005",
      "name": "Armstrong County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 16,
-      "p90": 55
+      "p10": 1,
+      "p50": 13,
+      "p90": 49
      }
     },
     {
      "geoid": "42007",
      "name": "Beaver County",
      "five_year_total": {
-      "p10": 5,
-      "p50": 41,
-      "p90": 121
+      "p10": 4,
+      "p50": 33,
+      "p90": 107
      }
     },
     {
@@ -1099,25 +1099,25 @@
      "five_year_total": {
       "p10": 1,
       "p50": 13,
-      "p90": 43
+      "p90": 45
      }
     },
     {
      "geoid": "42011",
      "name": "Berks County",
      "five_year_total": {
-      "p10": 26,
-      "p50": 220,
-      "p90": 476
+      "p10": 20,
+      "p50": 169,
+      "p90": 396
      }
     },
     {
      "geoid": "42013",
      "name": "Blair County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 35,
-      "p90": 106
+      "p10": 3,
+      "p50": 33,
+      "p90": 102
      }
     },
     {
@@ -1125,17 +1125,17 @@
      "name": "Bradford County",
      "five_year_total": {
       "p10": 2,
-      "p50": 21,
-      "p90": 62
+      "p50": 19,
+      "p90": 60
      }
     },
     {
      "geoid": "42017",
      "name": "Bucks County",
      "five_year_total": {
-      "p10": 409,
-      "p50": 676,
-      "p90": 1063
+      "p10": 361,
+      "p50": 609,
+      "p90": 969
      }
     },
     {
@@ -1143,8 +1143,8 @@
      "name": "Butler County",
      "five_year_total": {
       "p10": 7,
-      "p50": 62,
-      "p90": 185
+      "p50": 60,
+      "p90": 182
      }
     },
     {
@@ -1152,8 +1152,8 @@
      "name": "Cambria County",
      "five_year_total": {
       "p10": 2,
-      "p50": 22,
-      "p90": 82
+      "p50": 19,
+      "p90": 76
      }
     },
     {
@@ -1162,34 +1162,34 @@
      "five_year_total": {
       "p10": 0,
       "p50": 1,
-      "p90": 4
+      "p90": 3
      }
     },
     {
      "geoid": "42025",
      "name": "Carbon County",
      "five_year_total": {
-      "p10": 18,
-      "p50": 46,
-      "p90": 84
+      "p10": 13,
+      "p50": 39,
+      "p90": 75
      }
     },
     {
      "geoid": "42027",
      "name": "Centre County",
      "five_year_total": {
-      "p10": 37,
-      "p50": 82,
-      "p90": 145
+      "p10": 35,
+      "p50": 79,
+      "p90": 141
      }
     },
     {
      "geoid": "42029",
      "name": "Chester County",
      "five_year_total": {
-      "p10": 59,
-      "p50": 514,
-      "p90": 1051
+      "p10": 53,
+      "p50": 466,
+      "p90": 958
      }
     },
     {
@@ -1197,7 +1197,7 @@
      "name": "Clarion County",
      "five_year_total": {
       "p10": 1,
-      "p50": 10,
+      "p50": 9,
       "p90": 31
      }
     },
@@ -1206,8 +1206,8 @@
      "name": "Clearfield County",
      "five_year_total": {
       "p10": 3,
-      "p50": 25,
-      "p90": 73
+      "p50": 24,
+      "p90": 70
      }
     },
     {
@@ -1215,8 +1215,8 @@
      "name": "Clinton County",
      "five_year_total": {
       "p10": 2,
-      "p50": 14,
-      "p90": 40
+      "p50": 13,
+      "p90": 37
      }
     },
     {
@@ -1224,44 +1224,44 @@
      "name": "Columbia County",
      "five_year_total": {
       "p10": 3,
-      "p50": 26,
-      "p90": 68
+      "p50": 24,
+      "p90": 65
      }
     },
     {
      "geoid": "42039",
      "name": "Crawford County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 34,
-      "p90": 91
+      "p10": 3,
+      "p50": 28,
+      "p90": 82
      }
     },
     {
      "geoid": "42041",
      "name": "Cumberland County",
      "five_year_total": {
-      "p10": 25,
-      "p50": 211,
-      "p90": 442
+      "p10": 24,
+      "p50": 194,
+      "p90": 413
      }
     },
     {
      "geoid": "42043",
      "name": "Dauphin County",
      "five_year_total": {
-      "p10": 26,
-      "p50": 221,
-      "p90": 460
+      "p10": 23,
+      "p50": 194,
+      "p90": 406
      }
     },
     {
      "geoid": "42045",
      "name": "Delaware County",
      "five_year_total": {
-      "p10": 64,
-      "p50": 173,
-      "p90": 341
+      "p10": 45,
+      "p50": 127,
+      "p90": 273
      }
     },
     {
@@ -1269,17 +1269,17 @@
      "name": "Elk County",
      "five_year_total": {
       "p10": 1,
-      "p50": 9,
-      "p90": 28
+      "p50": 8,
+      "p90": 25
      }
     },
     {
      "geoid": "42049",
      "name": "Erie County",
      "five_year_total": {
-      "p10": 6,
-      "p50": 50,
-      "p90": 162
+      "p10": 4,
+      "p50": 38,
+      "p90": 139
      }
     },
     {
@@ -1287,8 +1287,8 @@
      "name": "Fayette County",
      "five_year_total": {
       "p10": 4,
-      "p50": 37,
-      "p90": 111
+      "p50": 34,
+      "p90": 106
      }
     },
     {
@@ -1296,17 +1296,17 @@
      "name": "Forest County",
      "five_year_total": {
       "p10": 2,
-      "p50": 16,
-      "p90": 34
+      "p50": 15,
+      "p90": 33
      }
     },
     {
      "geoid": "42055",
      "name": "Franklin County",
      "five_year_total": {
-      "p10": 9,
-      "p50": 73,
-      "p90": 181
+      "p10": 8,
+      "p50": 68,
+      "p90": 173
      }
     },
     {
@@ -1323,8 +1323,8 @@
      "name": "Greene County",
      "five_year_total": {
       "p10": 1,
-      "p50": 9,
-      "p90": 27
+      "p50": 8,
+      "p90": 25
      }
     },
     {
@@ -1333,7 +1333,7 @@
      "five_year_total": {
       "p10": 1,
       "p50": 13,
-      "p90": 41
+      "p90": 40
      }
     },
     {
@@ -1341,8 +1341,8 @@
      "name": "Indiana County",
      "five_year_total": {
       "p10": 1,
-      "p50": 14,
-      "p90": 50
+      "p50": 11,
+      "p90": 43
      }
     },
     {
@@ -1350,80 +1350,80 @@
      "name": "Jefferson County",
      "five_year_total": {
       "p10": 3,
-      "p50": 25,
-      "p90": 58
+      "p50": 24,
+      "p90": 56
      }
     },
     {
      "geoid": "42067",
      "name": "Juniata County",
      "five_year_total": {
-      "p10": 1,
+      "p10": 0,
       "p50": 5,
-      "p90": 18
+      "p90": 17
      }
     },
     {
      "geoid": "42069",
      "name": "Lackawanna County",
      "five_year_total": {
-      "p10": 5,
-      "p50": 49,
-      "p90": 156
+      "p10": 4,
+      "p50": 39,
+      "p90": 136
      }
     },
     {
      "geoid": "42071",
      "name": "Lancaster County",
      "five_year_total": {
-      "p10": 39,
-      "p50": 331,
-      "p90": 681
+      "p10": 34,
+      "p50": 290,
+      "p90": 612
      }
     },
     {
      "geoid": "42073",
      "name": "Lawrence County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 17,
-      "p90": 61
+      "p10": 1,
+      "p50": 14,
+      "p90": 55
      }
     },
     {
      "geoid": "42075",
      "name": "Lebanon County",
      "five_year_total": {
-      "p10": 12,
-      "p50": 101,
-      "p90": 210
+      "p10": 10,
+      "p50": 86,
+      "p90": 186
      }
     },
     {
      "geoid": "42077",
      "name": "Lehigh County",
      "five_year_total": {
-      "p10": 25,
-      "p50": 226,
-      "p90": 464
+      "p10": 21,
+      "p50": 184,
+      "p90": 393
      }
     },
     {
      "geoid": "42079",
      "name": "Luzerne County",
      "five_year_total": {
-      "p10": 17,
-      "p50": 144,
-      "p90": 365
+      "p10": 14,
+      "p50": 117,
+      "p90": 322
      }
     },
     {
      "geoid": "42081",
      "name": "Lycoming County",
      "five_year_total": {
-      "p10": 3,
-      "p50": 28,
-      "p90": 88
+      "p10": 2,
+      "p50": 23,
+      "p90": 80
      }
     },
     {
@@ -1431,8 +1431,8 @@
      "name": "McKean County",
      "five_year_total": {
       "p10": 2,
-      "p50": 20,
-      "p90": 51
+      "p50": 15,
+      "p90": 43
      }
     },
     {
@@ -1440,8 +1440,8 @@
      "name": "Mercer County",
      "five_year_total": {
       "p10": 3,
-      "p50": 29,
-      "p90": 90
+      "p50": 26,
+      "p90": 84
      }
     },
     {
@@ -1449,26 +1449,26 @@
      "name": "Mifflin County",
      "five_year_total": {
       "p10": 2,
-      "p50": 18,
-      "p90": 50
+      "p50": 14,
+      "p90": 44
      }
     },
     {
      "geoid": "42089",
      "name": "Monroe County",
      "five_year_total": {
-      "p10": 19,
-      "p50": 159,
-      "p90": 349
+      "p10": 15,
+      "p50": 123,
+      "p90": 290
      }
     },
     {
      "geoid": "42091",
      "name": "Montgomery County",
      "five_year_total": {
-      "p10": 451,
-      "p50": 727,
-      "p90": 1125
+      "p10": 389,
+      "p50": 648,
+      "p90": 1021
      }
     },
     {
@@ -1484,9 +1484,9 @@
      "geoid": "42095",
      "name": "Northampton County",
      "five_year_total": {
-      "p10": 29,
-      "p50": 248,
-      "p90": 510
+      "p10": 24,
+      "p50": 208,
+      "p90": 431
      }
     },
     {
@@ -1494,53 +1494,53 @@
      "name": "Northumberland County",
      "five_year_total": {
       "p10": 2,
-      "p50": 18,
-      "p90": 59
+      "p50": 16,
+      "p90": 57
      }
     },
     {
      "geoid": "42099",
      "name": "Perry County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 14,
-      "p90": 46
+      "p10": 1,
+      "p50": 13,
+      "p90": 43
      }
     },
     {
      "geoid": "42101",
      "name": "Philadelphia County",
      "five_year_total": {
-      "p10": 58,
-      "p50": 94,
-      "p90": 144
+      "p10": 62,
+      "p50": 100,
+      "p90": 152
      }
     },
     {
      "geoid": "42103",
      "name": "Pike County",
      "five_year_total": {
-      "p10": 10,
-      "p50": 77,
-      "p90": 174
+      "p10": 9,
+      "p50": 67,
+      "p90": 159
      }
     },
     {
      "geoid": "42105",
      "name": "Potter County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 13,
-      "p90": 31
+      "p10": 1,
+      "p50": 12,
+      "p90": 29
      }
     },
     {
      "geoid": "42107",
      "name": "Schuylkill County",
      "five_year_total": {
-      "p10": 5,
-      "p50": 45,
-      "p90": 123
+      "p10": 4,
+      "p50": 37,
+      "p90": 110
      }
     },
     {
@@ -1549,7 +1549,7 @@
      "five_year_total": {
       "p10": 4,
       "p50": 12,
-      "p90": 24
+      "p90": 23
      }
     },
     {
@@ -1557,8 +1557,8 @@
      "name": "Somerset County",
      "five_year_total": {
       "p10": 1,
-      "p50": 16,
-      "p90": 56
+      "p50": 15,
+      "p90": 55
      }
     },
     {
@@ -1575,8 +1575,8 @@
      "name": "Susquehanna County",
      "five_year_total": {
       "p10": 2,
-      "p50": 17,
-      "p90": 49
+      "p50": 16,
+      "p90": 47
      }
     },
     {
@@ -1584,8 +1584,8 @@
      "name": "Tioga County",
      "five_year_total": {
       "p10": 2,
-      "p50": 16,
-      "p90": 46
+      "p50": 15,
+      "p90": 44
      }
     },
     {
@@ -1593,17 +1593,17 @@
      "name": "Union County",
      "five_year_total": {
       "p10": 2,
-      "p50": 10,
-      "p90": 24
+      "p50": 9,
+      "p90": 23
      }
     },
     {
      "geoid": "42121",
      "name": "Venango County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 14,
-      "p90": 42
+      "p10": 1,
+      "p50": 12,
+      "p90": 39
      }
     },
     {
@@ -1611,8 +1611,8 @@
      "name": "Warren County",
      "five_year_total": {
       "p10": 2,
-      "p50": 17,
-      "p90": 44
+      "p50": 14,
+      "p90": 39
      }
     },
     {
@@ -1620,26 +1620,26 @@
      "name": "Washington County",
      "five_year_total": {
       "p10": 6,
-      "p50": 57,
-      "p90": 186
+      "p50": 54,
+      "p90": 179
      }
     },
     {
      "geoid": "42127",
      "name": "Wayne County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 31,
-      "p90": 87
+      "p10": 3,
+      "p50": 27,
+      "p90": 81
      }
     },
     {
      "geoid": "42129",
      "name": "Westmoreland County",
      "five_year_total": {
-      "p10": 8,
-      "p50": 79,
-      "p90": 272
+      "p10": 7,
+      "p50": 70,
+      "p90": 253
      }
     },
     {
@@ -1647,55 +1647,55 @@
      "name": "Wyoming County",
      "five_year_total": {
       "p10": 1,
-      "p50": 11,
-      "p90": 31
+      "p50": 9,
+      "p90": 29
      }
     },
     {
      "geoid": "42133",
      "name": "York County",
      "five_year_total": {
-      "p10": 37,
-      "p50": 323,
-      "p90": 681
+      "p10": 29,
+      "p50": 255,
+      "p90": 563
      }
     }
    ],
    "increment_vs_baseline": {
     "by_year": [
      {
-      "p10": 269,
-      "p50": 515,
-      "p90": 936
+      "p10": 222,
+      "p50": 452,
+      "p90": 844
      },
      {
-      "p10": 538,
-      "p50": 1030,
-      "p90": 1871
+      "p10": 444,
+      "p50": 904,
+      "p90": 1688
      },
      {
-      "p10": 794,
-      "p50": 1469,
-      "p90": 2462
+      "p10": 652,
+      "p50": 1289,
+      "p90": 2220
      },
      {
-      "p10": 951,
-      "p50": 1703,
-      "p90": 2756
+      "p10": 783,
+      "p50": 1492,
+      "p90": 2484
      },
      {
-      "p10": 992,
-      "p50": 1771,
-      "p90": 2849
+      "p10": 817,
+      "p50": 1543,
+      "p90": 2586
      }
     ],
     "five_year_total": {
-     "p10": 3636,
-     "p50": 6536,
-     "p90": 10673,
+     "p10": 2957,
+     "p50": 5747,
+     "p90": 9705,
      "quantiles": {
-      "p05": 3007,
-      "p95": 12190
+      "p05": 2407,
+      "p95": 11072
      }
     }
    },
@@ -2376,9 +2376,9 @@
      "geoid": "42003",
      "name": "Allegheny County",
      "five_year_total": {
-      "p10": 168,
-      "p50": 698,
-      "p90": 1490
+      "p10": 121,
+      "p50": 610,
+      "p90": 1373
      }
     },
     {
@@ -2439,9 +2439,9 @@
      "geoid": "42017",
      "name": "Bucks County",
      "five_year_total": {
-      "p10": 322,
-      "p50": 777,
-      "p90": 1249
+      "p10": 284,
+      "p50": 718,
+      "p90": 1193
      }
     },
     {
@@ -2493,9 +2493,9 @@
      "geoid": "42029",
      "name": "Chester County",
      "five_year_total": {
-      "p10": 247,
-      "p50": 563,
-      "p90": 853
+      "p10": 223,
+      "p50": 520,
+      "p90": 813
      }
     },
     {
@@ -2556,18 +2556,18 @@
      "geoid": "42043",
      "name": "Dauphin County",
      "five_year_total": {
-      "p10": 82,
-      "p50": 201,
-      "p90": 329
+      "p10": 70,
+      "p50": 183,
+      "p90": 313
      }
     },
     {
      "geoid": "42045",
      "name": "Delaware County",
      "five_year_total": {
-      "p10": 558,
-      "p50": 1678,
-      "p90": 3128
+      "p10": 380,
+      "p50": 1393,
+      "p90": 2801
      }
     },
     {
@@ -2682,9 +2682,9 @@
      "geoid": "42071",
      "name": "Lancaster County",
      "five_year_total": {
-      "p10": 55,
-      "p50": 156,
-      "p90": 282
+      "p10": 46,
+      "p50": 142,
+      "p90": 267
      }
     },
     {
@@ -2772,9 +2772,9 @@
      "geoid": "42091",
      "name": "Montgomery County",
      "five_year_total": {
-      "p10": 838,
-      "p50": 2089,
-      "p90": 3456
+      "p10": 719,
+      "p50": 1899,
+      "p90": 3281
      }
     },
     {
@@ -2817,18 +2817,18 @@
      "geoid": "42101",
      "name": "Philadelphia County",
      "five_year_total": {
-      "p10": 2169,
-      "p50": 5939,
-      "p90": 10445
+      "p10": 2215,
+      "p50": 6001,
+      "p90": 10511
      }
     },
     {
      "geoid": "42103",
      "name": "Pike County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 14,
-      "p90": 27
+      "p10": 3,
+      "p50": 13,
+      "p90": 26
      }
     },
     {
@@ -2925,8 +2925,8 @@
      "geoid": "42125",
      "name": "Washington County",
      "five_year_total": {
-      "p10": 1,
-      "p50": 4,
+      "p10": 0,
+      "p50": 3,
       "p90": 9
      }
     },
@@ -2976,33 +2976,33 @@
       "p90": 0
      },
      {
-      "p10": 387,
-      "p50": 1042,
-      "p90": 1823
+      "p10": 355,
+      "p50": 982,
+      "p90": 1765
      },
      {
-      "p10": 1043,
-      "p50": 2806,
-      "p90": 4910
+      "p10": 955,
+      "p50": 2646,
+      "p90": 4755
      },
      {
-      "p10": 1375,
-      "p50": 3699,
-      "p90": 6472
+      "p10": 1259,
+      "p50": 3488,
+      "p90": 6268
      },
      {
-      "p10": 1699,
-      "p50": 4571,
-      "p90": 7998
+      "p10": 1556,
+      "p50": 4310,
+      "p90": 7744
      }
     ],
     "five_year_total": {
-     "p10": 4504,
-     "p50": 12118,
-     "p90": 21203,
+     "p10": 4126,
+     "p50": 11427,
+     "p90": 20532,
      "quantiles": {
-      "p05": 3205,
-      "p95": 23442
+      "p05": 2893,
+      "p95": 22695
      }
     }
    },
@@ -3011,27 +3011,27 @@
    "sensitivity": [
     {
      "variant": "radius 0.25 mi",
-     "five_year_total_p50": 6193
+     "five_year_total_p50": 5858
     },
     {
      "variant": "radius 0.75 mi",
-     "five_year_total_p50": 15454
+     "five_year_total_p50": 14592
     },
     {
      "variant": "street-running trolley stops counted as major stops (v1 definition)",
-     "five_year_total_p50": 12776
+     "five_year_total_p50": 12085
     },
     {
      "variant": "exclude tracts ≥ 12,000 homes/sq mi",
-     "five_year_total_p50": 10796
+     "five_year_total_p50": 10099
     },
     {
      "variant": "exclude tracts ≥ 20,000 homes/sq mi",
-     "five_year_total_p50": 12817
+     "five_year_total_p50": 12139
     },
     {
      "variant": "no dense-tract exclusion",
-     "five_year_total_p50": 13633
+     "five_year_total_p50": 12967
     },
     {
      "variant": "no market-strength factor",
@@ -3768,19 +3768,9 @@
       "evidence": "derived",
       "low_value": 0.45225658642468236,
       "high_value": 0.957448820246833,
-      "result_at_low": 2627,
-      "result_at_high": 5031,
-      "swing": 2404
-     },
-     {
-      "id": "adu_ramp_years",
-      "label": "Years for ADU building to reach its mature pace",
-      "evidence": "derived",
-      "low_value": 2.418629761878401,
-      "high_value": 5.590620043501258,
-      "result_at_low": 4608,
-      "result_at_high": 2917,
-      "swing": 1691
+      "result_at_low": 2355,
+      "result_at_high": 4512,
+      "swing": 2157
      },
      {
       "id": "yield_dispersion",
@@ -3788,9 +3778,19 @@
       "evidence": "derived",
       "low_value": 0.5046280612662988,
       "high_value": 1.4966991727168157,
-      "result_at_low": 2895,
-      "result_at_high": 4401,
-      "swing": 1506
+      "result_at_low": 2403,
+      "result_at_high": 4175,
+      "swing": 1773
+     },
+     {
+      "id": "adu_ramp_years",
+      "label": "Years for ADU building to reach its mature pace",
+      "evidence": "derived",
+      "low_value": 2.418629761878401,
+      "high_value": 5.590620043501258,
+      "result_at_low": 4204,
+      "result_at_high": 2662,
+      "swing": 1542
      },
      {
       "id": "local_adu_unknown_in_force",
@@ -3798,9 +3798,9 @@
       "evidence": "judgment",
       "low_value": 0.016909494896903843,
       "high_value": 0.2033860380239134,
-      "result_at_low": 4057,
-      "result_at_high": 3358,
-      "swing": 698
+      "result_at_low": 3635,
+      "result_at_high": 3021,
+      "swing": 613
      },
      {
       "id": "adu_uptake_home_value_elasticity",
@@ -3808,9 +3808,9 @@
       "evidence": "derived",
       "low_value": 1.0738779137720769,
       "high_value": 2.0209281505042824,
-      "result_at_low": 3429,
-      "result_at_high": 4035,
-      "swing": 606
+      "result_at_low": 3094,
+      "result_at_high": 3669,
+      "swing": 575
      },
      {
       "id": "adu_types_share_garage",
@@ -3818,9 +3818,9 @@
       "evidence": "derived",
       "low_value": 0.17427009502043067,
       "high_value": 0.32602468300277726,
-      "result_at_low": 3975,
-      "result_at_high": 3414,
-      "swing": 562
+      "result_at_low": 3592,
+      "result_at_high": 3091,
+      "swing": 501
      },
      {
       "id": "adu_detached_share_ca",
@@ -3828,19 +3828,9 @@
       "evidence": "derived",
       "low_value": 0.4621763808913514,
       "high_value": 0.5991802498078499,
-      "result_at_low": 3453,
-      "result_at_high": 3908,
-      "swing": 454
-     },
-     {
-      "id": "adu_types_share_attached",
-      "label": "Share of California ADU permits that are attached additions (calibrates the attached addition level)",
-      "evidence": "derived",
-      "low_value": 0.09888297345643947,
-      "high_value": 0.17147162540574382,
-      "result_at_low": 3795,
-      "result_at_high": 3523,
-      "swing": 272
+      "result_at_low": 3122,
+      "result_at_high": 3526,
+      "swing": 404
      },
      {
       "id": "adu_rent_to_median_ratio",
@@ -3848,9 +3838,19 @@
       "evidence": "judgment",
       "low_value": 0.7750206462224014,
       "high_value": 0.976267813029699,
-      "result_at_low": 3558,
-      "result_at_high": 3812,
-      "swing": 254
+      "result_at_low": 3176,
+      "result_at_high": 3473,
+      "swing": 297
+     },
+     {
+      "id": "adu_types_share_attached",
+      "label": "Share of California ADU permits that are attached additions (calibrates the attached addition level)",
+      "evidence": "derived",
+      "low_value": 0.09888297345643947,
+      "high_value": 0.17147162540574382,
+      "result_at_low": 3435,
+      "result_at_high": 3199,
+      "swing": 236
      },
      {
       "id": "adu_all_in_cost_per_sqft_ca",
@@ -3858,9 +3858,9 @@
       "evidence": "sourced",
       "low_value": 270.3411368192629,
       "high_value": 316.66427081638255,
-      "result_at_low": 3801,
-      "result_at_high": 3590,
-      "swing": 211
+      "result_at_low": 3453,
+      "result_at_high": 3235,
+      "swing": 218
      },
      {
       "id": "opex_vacancy_share",
@@ -3868,9 +3868,9 @@
       "evidence": "judgment",
       "low_value": 0.2656680017488543,
       "high_value": 0.38668706885306164,
-      "result_at_low": 3770,
-      "result_at_high": 3560,
-      "swing": 210
+      "result_at_low": 3409,
+      "result_at_high": 3221,
+      "swing": 188
      },
      {
       "id": "adu_types_share_interior",
@@ -3878,9 +3878,9 @@
       "evidence": "derived",
       "low_value": 0.0704744000983028,
       "high_value": 0.12448051118854135,
-      "result_at_low": 3769,
-      "result_at_high": 3569,
-      "swing": 200
+      "result_at_low": 3419,
+      "result_at_high": 3240,
+      "swing": 178
      },
      {
       "id": "local_adu_partial_credit",
@@ -3888,9 +3888,9 @@
       "evidence": "judgment",
       "low_value": 0.14440491964342073,
       "high_value": 0.5495104748522862,
-      "result_at_low": 3765,
-      "result_at_high": 3616,
-      "swing": 150
+      "result_at_low": 3401,
+      "result_at_high": 3254,
+      "swing": 147
      },
      {
       "id": "ins_per_unit_1unit",
@@ -3898,9 +3898,9 @@
       "evidence": "sourced",
       "low_value": 1032.9875716945767,
       "high_value": 1856.82053107397,
-      "result_at_low": 3639,
-      "result_at_high": 3732,
-      "swing": 93
+      "result_at_low": 3285,
+      "result_at_high": 3362,
+      "swing": 78
      },
      {
       "id": "risk_premium_small_builder",
@@ -3908,9 +3908,9 @@
       "evidence": "judgment",
       "low_value": 0.03091361971083097,
       "high_value": 0.038813888689037415,
-      "result_at_low": 3706,
-      "result_at_high": 3614,
-      "swing": 92
+      "result_at_low": 3342,
+      "result_at_high": 3292,
+      "swing": 50
      },
      {
       "id": "ins_adu_incremental_share",
@@ -3918,19 +3918,9 @@
       "evidence": "judgment",
       "low_value": 0.4028832360799351,
       "high_value": 0.5358511519421384,
-      "result_at_low": 3658,
-      "result_at_high": 3705,
-      "swing": 47
-     },
-     {
-      "id": "adu_substitution_share",
-      "label": "Share of these ADUs that would have been built under current law anyway",
-      "evidence": "derived",
-      "low_value": 0.04109923300566152,
-      "high_value": 0.048844834867166356,
-      "result_at_low": 3689,
-      "result_at_high": 3659,
-      "swing": 30
+      "result_at_low": 3304,
+      "result_at_high": 3346,
+      "swing": 42
      },
      {
       "id": "adu_construction_months",
@@ -3938,9 +3928,19 @@
       "evidence": "judgment",
       "low_value": 6.591539938934147,
       "high_value": 11.389344507968053,
-      "result_at_low": 3690,
-      "result_at_high": 3661,
+      "result_at_low": 3329,
+      "result_at_high": 3300,
       "swing": 29
+     },
+     {
+      "id": "adu_substitution_share",
+      "label": "Share of these ADUs that would have been built under current law anyway",
+      "evidence": "derived",
+      "low_value": 0.04109923300566152,
+      "high_value": 0.048844834867166356,
+      "result_at_low": 3334,
+      "result_at_high": 3307,
+      "swing": 27
      },
      {
       "id": "hz_cost_in_valuation_share",
@@ -3948,39 +3948,9 @@
       "evidence": "judgment",
       "low_value": 0.2981965804938227,
       "high_value": 0.7006560558453202,
-      "result_at_low": 3691,
-      "result_at_high": 3665,
-      "swing": 27
-     },
-     {
-      "id": "ins_premium_growth_since_2022",
-      "label": "Growth in property insurance premiums from 2022 to the forecast years",
-      "evidence": "judgment",
-      "low_value": 1.2436837211662752,
-      "high_value": 1.4989193137087835,
-      "result_at_low": 3660,
-      "result_at_high": 3682,
-      "swing": 22
-     },
-     {
-      "id": "hz_flood_new_building_share",
-      "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
-      "evidence": "judgment",
-      "low_value": 0.3659942632913589,
-      "high_value": 0.9228922014869748,
-      "result_at_low": 3686,
-      "result_at_high": 3667,
-      "swing": 19
-     },
-     {
-      "id": "hz_seismic_e_adu",
-      "label": "Seismic: Seismic Design Category E — ADU",
-      "evidence": "judgment",
-      "low_value": 0.02010000234267592,
-      "high_value": 0.03362859588731666,
-      "result_at_low": 3667,
-      "result_at_high": 3680,
-      "swing": 12
+      "result_at_low": 3336,
+      "result_at_high": 3311,
+      "swing": 24
      },
      {
       "id": "construction_rate_spread",
@@ -3988,9 +3958,9 @@
       "evidence": "judgment",
       "low_value": 0.021692230564076456,
       "high_value": 0.03809074067883193,
-      "result_at_low": 3681,
-      "result_at_high": 3670,
-      "swing": 10
+      "result_at_low": 3327,
+      "result_at_high": 3313,
+      "swing": 14
      },
      {
       "id": "hz_seismic_d_adu",
@@ -3998,29 +3968,29 @@
       "evidence": "sourced",
       "low_value": 0.007715566567358712,
       "high_value": 0.01573500622181345,
-      "result_at_low": 3670,
-      "result_at_high": 3678,
-      "swing": 9
+      "result_at_low": 3315,
+      "result_at_high": 3328,
+      "swing": 13
      },
      {
-      "id": "ins_flood_adu_incremental_share",
-      "label": "Added flood insurance for an ADU as a share of a single-family policy",
+      "id": "hz_flood_new_building_share",
+      "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
       "evidence": "judgment",
-      "low_value": 0.6885751087969242,
-      "high_value": 0.9192712829712072,
-      "result_at_low": 3679,
-      "result_at_high": 3674,
-      "swing": 5
+      "low_value": 0.3659942632913589,
+      "high_value": 0.9228922014869748,
+      "result_at_low": 3326,
+      "result_at_high": 3315,
+      "swing": 12
      },
      {
-      "id": "hz_wildfire_high_adu",
-      "label": "Wildfire: high exposure (moderate-tier items plus under-deck enclosure, noncombustible 0–5 ft zone; IWUIC IR1) — ADU",
-      "evidence": "derived",
-      "low_value": 0.012858258916684236,
-      "high_value": 0.038736133742047235,
-      "result_at_low": 3672,
-      "result_at_high": 3677,
-      "swing": 5
+      "id": "hz_seismic_e_adu",
+      "label": "Seismic: Seismic Design Category E — ADU",
+      "evidence": "judgment",
+      "low_value": 0.02010000234267592,
+      "high_value": 0.03362859588731666,
+      "result_at_low": 3316,
+      "result_at_high": 3324,
+      "swing": 8
      },
      {
       "id": "adu_surface_parking_cost",
@@ -4028,18 +3998,28 @@
       "evidence": "derived",
       "low_value": 3827.6788544394612,
       "high_value": 8041.046241208226,
-      "result_at_low": 3673,
-      "result_at_high": 3676,
+      "result_at_low": 3316,
+      "result_at_high": 3323,
+      "swing": 7
+     },
+     {
+      "id": "ins_flood_adu_incremental_share",
+      "label": "Added flood insurance for an ADU as a share of a single-family policy",
+      "evidence": "judgment",
+      "low_value": 0.6885751087969242,
+      "high_value": 0.9192712829712072,
+      "result_at_low": 3323,
+      "result_at_high": 3319,
       "swing": 4
      },
      {
-      "id": "hz_cold_cz5_adu",
-      "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — ADU",
+      "id": "hz_wildfire_high_adu",
+      "label": "Wildfire: high exposure (moderate-tier items plus under-deck enclosure, noncombustible 0–5 ft zone; IWUIC IR1) — ADU",
       "evidence": "derived",
-      "low_value": 0.004475908334275987,
-      "high_value": 0.008283014109871636,
-      "result_at_low": 3677,
-      "result_at_high": 3674,
+      "low_value": 0.012858258916684236,
+      "high_value": 0.038736133742047235,
+      "result_at_low": 3320,
+      "result_at_high": 3323,
       "swing": 3
      },
      {
@@ -4048,9 +4028,29 @@
       "evidence": "judgment",
       "low_value": 0.5530087775783613,
       "high_value": 0.9503494529286399,
-      "result_at_low": 3674,
-      "result_at_high": 3676,
+      "result_at_low": 3319,
+      "result_at_high": 3321,
       "swing": 3
+     },
+     {
+      "id": "hz_cold_cz5_adu",
+      "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — ADU",
+      "evidence": "derived",
+      "low_value": 0.004475908334275987,
+      "high_value": 0.008283014109871636,
+      "result_at_low": 3322,
+      "result_at_high": 3319,
+      "swing": 3
+     },
+     {
+      "id": "ins_trend_z",
+      "label": "Standard normal draw of the sourced 2022→2024 homeowners-premium trend (shared by every state in a draw; E-136)",
+      "evidence": "derived",
+      "low_value": -1.2651101313653497,
+      "high_value": 1.312716628662791,
+      "result_at_low": 3322,
+      "result_at_high": 3320,
+      "swing": 2
      },
      {
       "id": "hz_flood_a_adu",
@@ -4058,19 +4058,9 @@
       "evidence": "derived",
       "low_value": 0.0341771974047769,
       "high_value": 0.05977912684982121,
-      "result_at_low": 3676,
-      "result_at_high": 3676,
+      "result_at_low": 3320,
+      "result_at_high": 3321,
       "swing": 1
-     },
-     {
-      "id": "hz_wildfire_moderate_adu",
-      "label": "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — ADU",
-      "evidence": "derived",
-      "low_value": 0.004662072842112604,
-      "high_value": 0.01866644305418798,
-      "result_at_low": 3676,
-      "result_at_high": 3676,
-      "swing": 0
      },
      {
       "id": "hz_flood_v_adu",
@@ -4078,8 +4068,18 @@
       "evidence": "judgment",
       "low_value": 0.08985293463441069,
       "high_value": 0.1661553769461694,
-      "result_at_low": 3676,
-      "result_at_high": 3676,
+      "result_at_low": 3320,
+      "result_at_high": 3321,
+      "swing": 0
+     },
+     {
+      "id": "hz_wildfire_moderate_adu",
+      "label": "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — ADU",
+      "evidence": "derived",
+      "low_value": 0.004662072842112604,
+      "high_value": 0.01866644305418798,
+      "result_at_low": 3321,
+      "result_at_high": 3321,
       "swing": 0
      },
      {
@@ -4088,8 +4088,8 @@
       "evidence": "derived",
       "low_value": 0.014289871152667095,
       "high_value": 0.03632212637740592,
-      "result_at_low": 3676,
-      "result_at_high": 3676,
+      "result_at_low": 3321,
+      "result_at_high": 3321,
       "swing": 0
      }
     ]
@@ -4216,9 +4216,9 @@
       "evidence": "sourced",
       "low_value": 1.5482514617360645,
       "high_value": 3.2280576956740594,
-      "result_at_low": 4571,
-      "result_at_high": 9526,
-      "swing": 4955
+      "result_at_low": 4041,
+      "result_at_high": 8422,
+      "swing": 4381
      },
      {
       "id": "yield_dispersion",
@@ -4226,9 +4226,9 @@
       "evidence": "derived",
       "low_value": 0.5046280612662988,
       "high_value": 1.4966991727168157,
-      "result_at_low": 4854,
-      "result_at_high": 8317,
-      "swing": 3463
+      "result_at_low": 3839,
+      "result_at_high": 7715,
+      "swing": 3876
      },
      {
       "id": "parking_cost_per_space",
@@ -4236,9 +4236,9 @@
       "evidence": "derived",
       "low_value": 9883.940221986677,
       "high_value": 37458.26223800013,
-      "result_at_low": 7748,
-      "result_at_high": 5462,
-      "swing": 2286
+      "result_at_low": 6714,
+      "result_at_high": 4723,
+      "swing": 1990
      },
      {
       "id": "mm_ramp_years",
@@ -4246,9 +4246,9 @@
       "evidence": "judgment",
       "low_value": 2.316579610807821,
       "high_value": 4.7006630533142015,
-      "result_at_low": 7589,
-      "result_at_high": 5527,
-      "swing": 2062
+      "result_at_low": 6631,
+      "result_at_high": 4829,
+      "swing": 1802
      },
      {
       "id": "parking_spaces_required_per_unit",
@@ -4256,19 +4256,9 @@
       "evidence": "judgment",
       "low_value": 1.1062709849560632,
       "high_value": 1.8978394045028835,
-      "result_at_low": 7238,
-      "result_at_high": 6159,
-      "swing": 1079
-     },
-     {
-      "id": "mm_land_to_median_value",
-      "label": "Price of a teardown lot relative to the county median home value",
-      "evidence": "judgment",
-      "low_value": 0.6394507651776076,
-      "high_value": 0.9631206831056625,
-      "result_at_low": 6268,
-      "result_at_high": 7014,
-      "swing": 746
+      "result_at_low": 6274,
+      "result_at_high": 5256,
+      "swing": 1017
      },
      {
       "id": "mm_share_penciling_portland",
@@ -4276,9 +4266,19 @@
       "evidence": "judgment",
       "low_value": 0.02722815595753491,
       "high_value": 0.09250734623707832,
-      "result_at_low": 6296,
-      "result_at_high": 6946,
-      "swing": 651
+      "result_at_low": 5402,
+      "result_at_high": 6171,
+      "swing": 769
+     },
+     {
+      "id": "mm_land_to_median_value",
+      "label": "Price of a teardown lot relative to the county median home value",
+      "evidence": "judgment",
+      "low_value": 0.6394507651776076,
+      "high_value": 0.9631206831056625,
+      "result_at_low": 5534,
+      "result_at_high": 6150,
+      "swing": 616
      },
      {
       "id": "fees_per_unit_portland",
@@ -4286,19 +4286,9 @@
       "evidence": "sourced",
       "low_value": 17049.81143041514,
       "high_value": 31360.705937398598,
-      "result_at_low": 6320,
-      "result_at_high": 6945,
-      "swing": 625
-     },
-     {
-      "id": "mm_substitution_share",
-      "label": "Share of these homes that would have been built under current law anyway",
-      "evidence": "judgment",
-      "low_value": 0.011061114964541048,
-      "high_value": 0.08920474737184124,
-      "result_at_low": 6905,
-      "result_at_high": 6359,
-      "swing": 546
+      "result_at_low": 5554,
+      "result_at_high": 6102,
+      "swing": 547
      },
      {
       "id": "fees_pool_z_suburban",
@@ -4306,9 +4296,19 @@
       "evidence": "derived",
       "low_value": -1.4046262702851442,
       "high_value": 1.1619257410464006,
-      "result_at_low": 6839,
-      "result_at_high": 6316,
-      "swing": 523
+      "result_at_low": 6026,
+      "result_at_high": 5545,
+      "swing": 480
+     },
+     {
+      "id": "mm_substitution_share",
+      "label": "Share of these homes that would have been built under current law anyway",
+      "evidence": "judgment",
+      "low_value": 0.011061114964541048,
+      "high_value": 0.08920474737184124,
+      "result_at_low": 6033,
+      "result_at_high": 5556,
+      "swing": 477
      },
      {
       "id": "mm_units_per_project",
@@ -4316,9 +4316,9 @@
       "evidence": "judgment",
       "low_value": 2.9547814348611627,
       "high_value": 5.064261301633466,
-      "result_at_low": 6486,
-      "result_at_high": 6745,
-      "swing": 258
+      "result_at_low": 5710,
+      "result_at_high": 5909,
+      "swing": 200
      },
      {
       "id": "mm_hard_cost_per_unit_portland",
@@ -4326,9 +4326,9 @@
       "evidence": "sourced",
       "low_value": 193996.5703542286,
       "high_value": 268462.5917088997,
-      "result_at_low": 6755,
-      "result_at_high": 6534,
-      "swing": 221
+      "result_at_low": 5864,
+      "result_at_high": 5732,
+      "swing": 132
      },
      {
       "id": "fees_pool_z_rural",
@@ -4336,9 +4336,9 @@
       "evidence": "derived",
       "low_value": -1.2556185171495606,
       "high_value": 1.2162790085278439,
-      "result_at_low": 6667,
-      "result_at_high": 6553,
-      "swing": 114
+      "result_at_low": 5873,
+      "result_at_high": 5749,
+      "swing": 124
      },
      {
       "id": "ins_per_unit_2_4",
@@ -4346,9 +4346,19 @@
       "evidence": "sourced",
       "low_value": 609.6196819019069,
       "high_value": 1037.448828611842,
-      "result_at_low": 6566,
-      "result_at_high": 6653,
-      "swing": 87
+      "result_at_low": 5794,
+      "result_at_high": 5862,
+      "swing": 68
+     },
+     {
+      "id": "risk_premium_small_builder",
+      "label": "Return a small builder or homeowner needs above the 10-year Treasury",
+      "evidence": "judgment",
+      "low_value": 0.03091361971083097,
+      "high_value": 0.038813888689037415,
+      "result_at_low": 5784,
+      "result_at_high": 5851,
+      "swing": 67
      },
      {
       "id": "hz_seismic_d_middle",
@@ -4356,19 +4366,9 @@
       "evidence": "sourced",
       "low_value": 0.008624220929776648,
       "high_value": 0.01987555120692173,
-      "result_at_low": 6589,
-      "result_at_high": 6654,
-      "swing": 65
-     },
-     {
-      "id": "soft_cost_share",
-      "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
-      "evidence": "derived",
-      "low_value": 0.20315645234938712,
-      "high_value": 0.22698188207135536,
-      "result_at_low": 6656,
-      "result_at_high": 6603,
-      "swing": 53
+      "result_at_low": 5783,
+      "result_at_high": 5842,
+      "swing": 59
      },
      {
       "id": "hz_cost_in_valuation_share",
@@ -4376,18 +4376,18 @@
       "evidence": "judgment",
       "low_value": 0.2981965804938227,
       "high_value": 0.7006560558453202,
-      "result_at_low": 6640,
-      "result_at_high": 6598,
-      "swing": 43
+      "result_at_low": 5849,
+      "result_at_high": 5800,
+      "swing": 49
      },
      {
-      "id": "fees_pool_z_urban",
-      "label": "Standard normal draw of the pooled fee prior, urban counties (shared by every urban county in a draw; E-101)",
+      "id": "soft_cost_share",
+      "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
       "evidence": "derived",
-      "low_value": -1.2255658006793497,
-      "high_value": 1.3471083260175503,
-      "result_at_low": 6629,
-      "result_at_high": 6587,
+      "low_value": 0.20315645234938712,
+      "high_value": 0.22698188207135536,
+      "result_at_low": 5837,
+      "result_at_high": 5795,
       "swing": 42
      },
      {
@@ -4396,9 +4396,19 @@
       "evidence": "judgment",
       "low_value": 1.0238045043614692,
       "high_value": 1.2707284848811107,
-      "result_at_low": 6636,
-      "result_at_high": 6601,
-      "swing": 35
+      "result_at_low": 5829,
+      "result_at_high": 5802,
+      "swing": 27
+     },
+     {
+      "id": "fees_pool_z_urban",
+      "label": "Standard normal draw of the pooled fee prior, urban counties (shared by every urban county in a draw; E-101)",
+      "evidence": "derived",
+      "low_value": -1.2255658006793497,
+      "high_value": 1.3471083260175503,
+      "result_at_low": 5831,
+      "result_at_high": 5810,
+      "swing": 21
      },
      {
       "id": "opex_vacancy_share",
@@ -4406,19 +4416,9 @@
       "evidence": "judgment",
       "low_value": 0.2656680017488543,
       "high_value": 0.38668706885306164,
-      "result_at_low": 6597,
-      "result_at_high": 6631,
-      "swing": 34
-     },
-     {
-      "id": "ins_premium_growth_since_2022",
-      "label": "Growth in property insurance premiums from 2022 to the forecast years",
-      "evidence": "judgment",
-      "low_value": 1.2436837211662752,
-      "high_value": 1.4989193137087835,
-      "result_at_low": 6601,
-      "result_at_high": 6631,
-      "swing": 30
+      "result_at_low": 5812,
+      "result_at_high": 5833,
+      "swing": 21
      },
      {
       "id": "mm_construction_months",
@@ -4426,9 +4426,9 @@
       "evidence": "judgment",
       "low_value": 12.56741942530498,
       "high_value": 17.333984380122274,
-      "result_at_low": 6628,
-      "result_at_high": 6605,
-      "swing": 23
+      "result_at_low": 5833,
+      "result_at_high": 5816,
+      "swing": 18
      },
      {
       "id": "construction_rate_spread",
@@ -4436,9 +4436,9 @@
       "evidence": "judgment",
       "low_value": 0.021692230564076456,
       "high_value": 0.03809074067883193,
-      "result_at_low": 6628,
-      "result_at_high": 6611,
-      "swing": 16
+      "result_at_low": 5828,
+      "result_at_high": 5814,
+      "swing": 13
      },
      {
       "id": "hz_flood_new_building_share",
@@ -4446,9 +4446,9 @@
       "evidence": "judgment",
       "low_value": 0.3659942632913589,
       "high_value": 0.9228922014869748,
-      "result_at_low": 6618,
-      "result_at_high": 6607,
-      "swing": 11
+      "result_at_low": 5823,
+      "result_at_high": 5815,
+      "swing": 8
      },
      {
       "id": "hz_cold_cz5_middle",
@@ -4456,9 +4456,19 @@
       "evidence": "derived",
       "low_value": 0.0031472257126856753,
       "high_value": 0.00639924528628698,
-      "result_at_low": 6620,
-      "result_at_high": 6611,
-      "swing": 9
+      "result_at_low": 5818,
+      "result_at_high": 5811,
+      "swing": 6
+     },
+     {
+      "id": "ins_trend_z",
+      "label": "Standard normal draw of the sourced 2022→2024 homeowners-premium trend (shared by every state in a draw; E-136)",
+      "evidence": "derived",
+      "low_value": -1.2651101313653497,
+      "high_value": 1.312716628662791,
+      "result_at_low": 5814,
+      "result_at_high": 5818,
+      "swing": 4
      },
      {
       "id": "hz_wildfire_moderate_middle",
@@ -4466,8 +4476,8 @@
       "evidence": "derived",
       "low_value": 0.0035707727845946994,
       "high_value": 0.014657782601613814,
-      "result_at_low": 6614,
-      "result_at_high": 6613,
+      "result_at_low": 5818,
+      "result_at_high": 5816,
       "swing": 1
      },
      {
@@ -4476,8 +4486,8 @@
       "evidence": "derived",
       "low_value": 0.0276471851208067,
       "high_value": 0.04669526070805944,
-      "result_at_low": 6613,
-      "result_at_high": 6613,
+      "result_at_low": 5817,
+      "result_at_high": 5817,
       "swing": 0
      },
      {
@@ -4486,8 +4496,8 @@
       "evidence": "judgment",
       "low_value": 0.07369110460207752,
       "high_value": 0.1376798273787096,
-      "result_at_low": 6613,
-      "result_at_high": 6613,
+      "result_at_low": 5817,
+      "result_at_high": 5817,
       "swing": 0
      },
      {
@@ -4496,8 +4506,8 @@
       "evidence": "derived",
       "low_value": 1.2433226888909612,
       "high_value": 1.3572960299603607,
-      "result_at_low": 6613,
-      "result_at_high": 6613,
+      "result_at_low": 5817,
+      "result_at_high": 5817,
       "swing": 0
      }
     ]
@@ -4684,9 +4694,9 @@
       "evidence": "derived",
       "low_value": 0.013438424798588434,
       "high_value": 0.041229084088523466,
-      "result_at_low": 6259,
-      "result_at_high": 19202,
-      "swing": 12943
+      "result_at_low": 5947,
+      "result_at_high": 18244,
+      "swing": 12298
      },
      {
       "id": "yield_dispersion",
@@ -4694,9 +4704,9 @@
       "evidence": "derived",
       "low_value": 0.5046280612662988,
       "high_value": 1.4966991727168157,
-      "result_at_low": 7145,
-      "result_at_high": 17477,
-      "swing": 10332
+      "result_at_low": 6433,
+      "result_at_high": 17000,
+      "swing": 10567
      },
      {
       "id": "tod_anchor_pencil_share",
@@ -4704,9 +4714,19 @@
       "evidence": "judgment",
       "low_value": 0.37828237765701483,
       "high_value": 0.6241316333529539,
-      "result_at_low": 10444,
-      "result_at_high": 13693,
-      "swing": 3249
+      "result_at_low": 9780,
+      "result_at_high": 13053,
+      "swing": 3273
+     },
+     {
+      "id": "risk_premium_small_builder",
+      "label": "Return a small builder or homeowner needs above the 10-year Treasury",
+      "evidence": "judgment",
+      "low_value": 0.03091361971083097,
+      "high_value": 0.038813888689037415,
+      "result_at_low": 11285,
+      "result_at_high": 11366,
+      "swing": 81
      },
      {
       "id": "ins_midrise_gradient_share",
@@ -4714,9 +4734,9 @@
       "evidence": "judgment",
       "low_value": 0.3402096226997673,
       "high_value": 0.6603638444561512,
-      "result_at_low": 12064,
-      "result_at_high": 12091,
-      "swing": 27
+      "result_at_low": 11329,
+      "result_at_high": 11371,
+      "swing": 41
      },
      {
       "id": "ins_per_unit_50plus",
@@ -4724,9 +4744,9 @@
       "evidence": "sourced",
       "low_value": 424.28057101237766,
       "high_value": 670.8209151546065,
-      "result_at_low": 12070,
-      "result_at_high": 12091,
-      "swing": 21
+      "result_at_low": 11329,
+      "result_at_high": 11354,
+      "swing": 25
      },
      {
       "id": "opex_vacancy_share",
@@ -4734,29 +4754,9 @@
       "evidence": "judgment",
       "low_value": 0.2656680017488543,
       "high_value": 0.38668706885306164,
-      "result_at_low": 12076,
-      "result_at_high": 12086,
-      "swing": 10
-     },
-     {
-      "id": "ins_premium_growth_since_2022",
-      "label": "Growth in property insurance premiums from 2022 to the forecast years",
-      "evidence": "judgment",
-      "low_value": 1.2436837211662752,
-      "high_value": 1.4989193137087835,
-      "result_at_low": 12074,
-      "result_at_high": 12083,
+      "result_at_low": 11335,
+      "result_at_high": 11344,
       "swing": 9
-     },
-     {
-      "id": "hz_cost_in_valuation_share",
-      "label": "Share of local hazard construction costs already reflected in county permit valuations",
-      "evidence": "judgment",
-      "low_value": 0.2981965804938227,
-      "high_value": 0.7006560558453202,
-      "result_at_low": 12075,
-      "result_at_high": 12079,
-      "swing": 4
      },
      {
       "id": "hz_flood_new_building_share",
@@ -4764,29 +4764,19 @@
       "evidence": "judgment",
       "low_value": 0.3659942632913589,
       "high_value": 0.9228922014869748,
-      "result_at_low": 12082,
-      "result_at_high": 12078,
+      "result_at_low": 11339,
+      "result_at_high": 11336,
       "swing": 4
      },
      {
-      "id": "midrise_units_per_building",
-      "label": "Homes per mid-rise building (for per-home flood insurance)",
+      "id": "hz_cost_in_valuation_share",
+      "label": "Share of local hazard construction costs already reflected in county permit valuations",
       "evidence": "judgment",
-      "low_value": 61.64647217792624,
-      "high_value": 123.18652156115394,
-      "result_at_low": 12076,
-      "result_at_high": 12079,
-      "swing": 3
-     },
-     {
-      "id": "hz_flood_a_midrise",
-      "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — mid-rise",
-      "evidence": "derived",
-      "low_value": 0.008937673106029663,
-      "high_value": 0.01971975321958621,
-      "result_at_low": 12080,
-      "result_at_high": 12078,
-      "swing": 1
+      "low_value": 0.2981965804938227,
+      "high_value": 0.7006560558453202,
+      "result_at_low": 11339,
+      "result_at_high": 11340,
+      "swing": 2
      },
      {
       "id": "hz_cold_cz5_midrise",
@@ -4794,9 +4784,39 @@
       "evidence": "derived",
       "low_value": 0.0015637323235795733,
       "high_value": 0.0032610475906789237,
-      "result_at_low": 12079,
-      "result_at_high": 12078,
+      "result_at_low": 11339,
+      "result_at_high": 11337,
       "swing": 1
+     },
+     {
+      "id": "midrise_units_per_building",
+      "label": "Homes per mid-rise building (for per-home flood insurance)",
+      "evidence": "judgment",
+      "low_value": 61.64647217792624,
+      "high_value": 123.18652156115394,
+      "result_at_low": 11338,
+      "result_at_high": 11339,
+      "swing": 1
+     },
+     {
+      "id": "hz_flood_a_midrise",
+      "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — mid-rise",
+      "evidence": "derived",
+      "low_value": 0.008937673106029663,
+      "high_value": 0.01971975321958621,
+      "result_at_low": 11340,
+      "result_at_high": 11338,
+      "swing": 1
+     },
+     {
+      "id": "ins_trend_z",
+      "label": "Standard normal draw of the sourced 2022→2024 homeowners-premium trend (shared by every state in a draw; E-136)",
+      "evidence": "derived",
+      "low_value": -1.2651101313653497,
+      "high_value": 1.312716628662791,
+      "result_at_low": 11339,
+      "result_at_high": 11339,
+      "swing": 0
      },
      {
       "id": "hz_wildfire_moderate_midrise",
@@ -4804,8 +4824,8 @@
       "evidence": "derived",
       "low_value": 0.001749473246889181,
       "high_value": 0.007444870898542099,
-      "result_at_low": 12079,
-      "result_at_high": 12079,
+      "result_at_low": 11339,
+      "result_at_high": 11339,
       "swing": 0
      }
     ]
@@ -4843,8 +4863,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 8398454,
-  "full_run_sha256": "de193a0e46bcba49cd74c6f18eec5730a11d07206cbe2697b881868f75b33f52",
+  "full_run_bytes": 8419587,
+  "full_run_sha256": "db533bc083ab10628ef04b2a14acf56d04204372a50b33cbcea01e103249e7d0",
   "remake": "make briefs-runs"
  }
 }

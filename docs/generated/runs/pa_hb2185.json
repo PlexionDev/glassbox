@@ -71,7 +71,7 @@
  "outcome": "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market",
-  "model_code_sha256": "b552ae4f8ec27382",
+  "model_code_sha256": "2043660522184ebc",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -260,7 +260,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "9f1cf65d6df8",
+ "run_id": "e2b8df180006",
  "scenarios": [
   {
    "scenario": "adu_benchmark"
@@ -271,36 +271,36 @@
      "geoid": "42001",
      "name": "Adams County",
      "five_year_total": {
-      "p10": 26,
-      "p50": 56,
-      "p90": 99
+      "p10": 21,
+      "p50": 49,
+      "p90": 90
      }
     },
     {
      "geoid": "42003",
      "name": "Allegheny County",
      "five_year_total": {
-      "p10": 65,
-      "p50": 534,
-      "p90": 1196
+      "p10": 52,
+      "p50": 427,
+      "p90": 1045
      }
     },
     {
      "geoid": "42005",
      "name": "Armstrong County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 18,
-      "p90": 58
+      "p10": 1,
+      "p50": 15,
+      "p90": 52
      }
     },
     {
      "geoid": "42007",
      "name": "Beaver County",
      "five_year_total": {
-      "p10": 6,
-      "p50": 47,
-      "p90": 129
+      "p10": 5,
+      "p50": 38,
+      "p90": 114
      }
     },
     {
@@ -309,16 +309,16 @@
      "five_year_total": {
       "p10": 2,
       "p50": 15,
-      "p90": 46
+      "p90": 47
      }
     },
     {
      "geoid": "42011",
      "name": "Berks County",
      "five_year_total": {
-      "p10": 29,
-      "p50": 244,
-      "p90": 508
+      "p10": 22,
+      "p50": 190,
+      "p90": 419
      }
     },
     {
@@ -326,8 +326,8 @@
      "name": "Blair County",
      "five_year_total": {
       "p10": 4,
-      "p50": 39,
-      "p90": 114
+      "p50": 37,
+      "p90": 109
      }
     },
     {
@@ -335,17 +335,17 @@
      "name": "Bradford County",
      "five_year_total": {
       "p10": 3,
-      "p50": 24,
-      "p90": 66
+      "p50": 22,
+      "p90": 63
      }
     },
     {
      "geoid": "42017",
      "name": "Bucks County",
      "five_year_total": {
-      "p10": 446,
-      "p50": 716,
-      "p90": 1108
+      "p10": 400,
+      "p50": 649,
+      "p90": 1008
      }
     },
     {
@@ -353,17 +353,17 @@
      "name": "Butler County",
      "five_year_total": {
       "p10": 8,
-      "p50": 68,
-      "p90": 193
+      "p50": 66,
+      "p90": 190
      }
     },
     {
      "geoid": "42021",
      "name": "Cambria County",
      "five_year_total": {
-      "p10": 3,
-      "p50": 26,
-      "p90": 87
+      "p10": 2,
+      "p50": 22,
+      "p90": 80
      }
     },
     {
@@ -372,34 +372,34 @@
      "five_year_total": {
       "p10": 0,
       "p50": 1,
-      "p90": 4
+      "p90": 3
      }
     },
     {
      "geoid": "42025",
      "name": "Carbon County",
      "five_year_total": {
-      "p10": 23,
-      "p50": 50,
-      "p90": 88
+      "p10": 17,
+      "p50": 43,
+      "p90": 79
      }
     },
     {
      "geoid": "42027",
      "name": "Centre County",
      "five_year_total": {
-      "p10": 44,
-      "p50": 88,
-      "p90": 151
+      "p10": 41,
+      "p50": 85,
+      "p90": 147
      }
     },
     {
      "geoid": "42029",
      "name": "Chester County",
      "five_year_total": {
-      "p10": 62,
-      "p50": 550,
-      "p90": 1098
+      "p10": 56,
+      "p50": 500,
+      "p90": 1001
      }
     },
     {
@@ -415,9 +415,9 @@
      "geoid": "42033",
      "name": "Clearfield County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 29,
-      "p90": 79
+      "p10": 3,
+      "p50": 27,
+      "p90": 75
      }
     },
     {
@@ -425,53 +425,53 @@
      "name": "Clinton County",
      "five_year_total": {
       "p10": 2,
-      "p50": 17,
-      "p90": 43
+      "p50": 15,
+      "p90": 40
      }
     },
     {
      "geoid": "42037",
      "name": "Columbia County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 30,
-      "p90": 72
+      "p10": 3,
+      "p50": 27,
+      "p90": 69
      }
     },
     {
      "geoid": "42039",
      "name": "Crawford County",
      "five_year_total": {
-      "p10": 5,
-      "p50": 39,
-      "p90": 98
+      "p10": 4,
+      "p50": 33,
+      "p90": 88
      }
     },
     {
      "geoid": "42041",
      "name": "Cumberland County",
      "five_year_total": {
-      "p10": 28,
-      "p50": 234,
-      "p90": 473
+      "p10": 26,
+      "p50": 216,
+      "p90": 440
      }
     },
     {
      "geoid": "42043",
      "name": "Dauphin County",
      "five_year_total": {
-      "p10": 29,
-      "p50": 246,
-      "p90": 499
+      "p10": 26,
+      "p50": 216,
+      "p90": 439
      }
     },
     {
      "geoid": "42045",
      "name": "Delaware County",
      "five_year_total": {
-      "p10": 71,
-      "p50": 188,
-      "p90": 359
+      "p10": 51,
+      "p50": 138,
+      "p90": 288
      }
     },
     {
@@ -479,26 +479,26 @@
      "name": "Elk County",
      "five_year_total": {
       "p10": 1,
-      "p50": 11,
-      "p90": 30
+      "p50": 9,
+      "p90": 27
      }
     },
     {
      "geoid": "42049",
      "name": "Erie County",
      "five_year_total": {
-      "p10": 7,
-      "p50": 57,
-      "p90": 172
+      "p10": 5,
+      "p50": 42,
+      "p90": 147
      }
     },
     {
      "geoid": "42051",
      "name": "Fayette County",
      "five_year_total": {
-      "p10": 5,
-      "p50": 43,
-      "p90": 118
+      "p10": 4,
+      "p50": 39,
+      "p90": 112
      }
     },
     {
@@ -507,16 +507,16 @@
      "five_year_total": {
       "p10": 2,
       "p50": 18,
-      "p90": 38
+      "p90": 37
      }
     },
     {
      "geoid": "42055",
      "name": "Franklin County",
      "five_year_total": {
-      "p10": 10,
-      "p50": 82,
-      "p90": 193
+      "p10": 9,
+      "p50": 77,
+      "p90": 185
      }
     },
     {
@@ -525,7 +525,7 @@
      "five_year_total": {
       "p10": 1,
       "p50": 5,
-      "p90": 14
+      "p90": 13
      }
     },
     {
@@ -533,8 +533,8 @@
      "name": "Greene County",
      "five_year_total": {
       "p10": 1,
-      "p50": 11,
-      "p90": 29
+      "p50": 10,
+      "p90": 27
      }
     },
     {
@@ -542,7 +542,7 @@
      "name": "Huntingdon County",
      "five_year_total": {
       "p10": 2,
-      "p50": 15,
+      "p50": 14,
       "p90": 43
      }
     },
@@ -550,18 +550,18 @@
      "geoid": "42063",
      "name": "Indiana County",
      "five_year_total": {
-      "p10": 2,
-      "p50": 16,
-      "p90": 53
+      "p10": 1,
+      "p50": 13,
+      "p90": 46
      }
     },
     {
      "geoid": "42065",
      "name": "Jefferson County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 29,
-      "p90": 64
+      "p10": 3,
+      "p50": 28,
+      "p90": 62
      }
     },
     {
@@ -569,26 +569,26 @@
      "name": "Juniata County",
      "five_year_total": {
       "p10": 1,
-      "p50": 6,
-      "p90": 19
+      "p50": 5,
+      "p90": 18
      }
     },
     {
      "geoid": "42069",
      "name": "Lackawanna County",
      "five_year_total": {
-      "p10": 6,
-      "p50": 55,
-      "p90": 165
+      "p10": 5,
+      "p50": 44,
+      "p90": 145
      }
     },
     {
      "geoid": "42071",
      "name": "Lancaster County",
      "five_year_total": {
-      "p10": 42,
-      "p50": 363,
-      "p90": 722
+      "p10": 38,
+      "p50": 318,
+      "p90": 647
      }
     },
     {
@@ -596,53 +596,53 @@
      "name": "Lawrence County",
      "five_year_total": {
       "p10": 2,
-      "p50": 20,
-      "p90": 64
+      "p50": 16,
+      "p90": 58
      }
     },
     {
      "geoid": "42075",
      "name": "Lebanon County",
      "five_year_total": {
-      "p10": 13,
-      "p50": 111,
-      "p90": 225
+      "p10": 11,
+      "p50": 96,
+      "p90": 199
      }
     },
     {
      "geoid": "42077",
      "name": "Lehigh County",
      "five_year_total": {
-      "p10": 27,
-      "p50": 248,
-      "p90": 491
+      "p10": 22,
+      "p50": 203,
+      "p90": 417
      }
     },
     {
      "geoid": "42079",
      "name": "Luzerne County",
      "five_year_total": {
-      "p10": 19,
-      "p50": 163,
-      "p90": 387
+      "p10": 16,
+      "p50": 134,
+      "p90": 342
      }
     },
     {
      "geoid": "42081",
      "name": "Lycoming County",
      "five_year_total": {
-      "p10": 4,
-      "p50": 31,
-      "p90": 93
+      "p10": 3,
+      "p50": 26,
+      "p90": 85
      }
     },
     {
      "geoid": "42083",
      "name": "McKean County",
      "five_year_total": {
-      "p10": 3,
-      "p50": 23,
-      "p90": 56
+      "p10": 2,
+      "p50": 18,
+      "p90": 47
      }
     },
     {
@@ -650,8 +650,8 @@
      "name": "Mercer County",
      "five_year_total": {
       "p10": 4,
-      "p50": 34,
-      "p90": 95
+      "p50": 31,
+      "p90": 90
      }
     },
     {
@@ -659,26 +659,26 @@
      "name": "Mifflin County",
      "five_year_total": {
       "p10": 2,
-      "p50": 20,
-      "p90": 54
+      "p50": 16,
+      "p90": 47
      }
     },
     {
      "geoid": "42089",
      "name": "Monroe County",
      "five_year_total": {
-      "p10": 21,
-      "p50": 175,
-      "p90": 368
+      "p10": 16,
+      "p50": 137,
+      "p90": 306
      }
     },
     {
      "geoid": "42091",
      "name": "Montgomery County",
      "five_year_total": {
-      "p10": 491,
-      "p50": 773,
-      "p90": 1175
+      "p10": 431,
+      "p50": 690,
+      "p90": 1060
      }
     },
     {
@@ -694,9 +694,9 @@
      "geoid": "42095",
      "name": "Northampton County",
      "five_year_total": {
-      "p10": 32,
-      "p50": 272,
-      "p90": 549
+      "p10": 26,
+      "p50": 227,
+      "p90": 459
      }
     },
     {
@@ -704,8 +704,8 @@
      "name": "Northumberland County",
      "five_year_total": {
       "p10": 2,
-      "p50": 20,
-      "p90": 63
+      "p50": 19,
+      "p90": 60
      }
     },
     {
@@ -713,26 +713,26 @@
      "name": "Perry County",
      "five_year_total": {
       "p10": 2,
-      "p50": 16,
-      "p90": 49
+      "p50": 14,
+      "p90": 46
      }
     },
     {
      "geoid": "42101",
      "name": "Philadelphia County",
      "five_year_total": {
-      "p10": 65,
-      "p50": 102,
-      "p90": 154
+      "p10": 69,
+      "p50": 108,
+      "p90": 162
      }
     },
     {
      "geoid": "42103",
      "name": "Pike County",
      "five_year_total": {
-      "p10": 10,
-      "p50": 84,
-      "p90": 183
+      "p10": 9,
+      "p50": 74,
+      "p90": 167
      }
     },
     {
@@ -740,17 +740,17 @@
      "name": "Potter County",
      "five_year_total": {
       "p10": 2,
-      "p50": 15,
-      "p90": 34
+      "p50": 13,
+      "p90": 31
      }
     },
     {
      "geoid": "42107",
      "name": "Schuylkill County",
      "five_year_total": {
-      "p10": 6,
-      "p50": 52,
-      "p90": 131
+      "p10": 5,
+      "p50": 43,
+      "p90": 117
      }
     },
     {
@@ -758,8 +758,8 @@
      "name": "Snyder County",
      "five_year_total": {
       "p10": 5,
-      "p50": 14,
-      "p90": 26
+      "p50": 13,
+      "p90": 25
      }
     },
     {
@@ -767,8 +767,8 @@
      "name": "Somerset County",
      "five_year_total": {
       "p10": 2,
-      "p50": 18,
-      "p90": 59
+      "p50": 17,
+      "p90": 58
      }
     },
     {
@@ -785,8 +785,8 @@
      "name": "Susquehanna County",
      "five_year_total": {
       "p10": 2,
-      "p50": 19,
-      "p90": 51
+      "p50": 18,
+      "p90": 50
      }
     },
     {
@@ -794,8 +794,8 @@
      "name": "Tioga County",
      "five_year_total": {
       "p10": 2,
-      "p50": 19,
-      "p90": 49
+      "p50": 17,
+      "p90": 46
      }
     },
     {
@@ -803,8 +803,8 @@
      "name": "Union County",
      "five_year_total": {
       "p10": 2,
-      "p50": 11,
-      "p90": 25
+      "p50": 10,
+      "p90": 24
      }
     },
     {
@@ -812,8 +812,8 @@
      "name": "Venango County",
      "five_year_total": {
       "p10": 2,
-      "p50": 16,
-      "p90": 45
+      "p50": 14,
+      "p90": 41
      }
     },
     {
@@ -821,8 +821,8 @@
      "name": "Warren County",
      "five_year_total": {
       "p10": 2,
-      "p50": 19,
-      "p90": 48
+      "p50": 17,
+      "p90": 42
      }
     },
     {
@@ -830,8 +830,8 @@
      "name": "Washington County",
      "five_year_total": {
       "p10": 7,
-      "p50": 64,
-      "p90": 195
+      "p50": 60,
+      "p90": 188
      }
     },
     {
@@ -839,17 +839,17 @@
      "name": "Wayne County",
      "five_year_total": {
       "p10": 4,
-      "p50": 35,
-      "p90": 92
+      "p50": 30,
+      "p90": 85
      }
     },
     {
      "geoid": "42129",
      "name": "Westmoreland County",
      "five_year_total": {
-      "p10": 10,
-      "p50": 89,
-      "p90": 286
+      "p10": 9,
+      "p50": 78,
+      "p90": 266
      }
     },
     {
@@ -857,55 +857,55 @@
      "name": "Wyoming County",
      "five_year_total": {
       "p10": 1,
-      "p50": 12,
-      "p90": 33
+      "p50": 10,
+      "p90": 30
      }
     },
     {
      "geoid": "42133",
      "name": "York County",
      "five_year_total": {
-      "p10": 40,
-      "p50": 359,
-      "p90": 727
+      "p10": 32,
+      "p50": 284,
+      "p90": 599
      }
     }
    ],
    "increment_vs_baseline": {
     "by_year": [
      {
-      "p10": 309,
-      "p50": 556,
-      "p90": 992
+      "p10": 257,
+      "p50": 487,
+      "p90": 889
      },
      {
-      "p10": 618,
-      "p50": 1111,
-      "p90": 1985
+      "p10": 513,
+      "p50": 975,
+      "p90": 1777
      },
      {
-      "p10": 912,
-      "p50": 1594,
-      "p90": 2592
+      "p10": 757,
+      "p50": 1396,
+      "p90": 2335
      },
      {
-      "p10": 1093,
-      "p50": 1845,
-      "p90": 2909
+      "p10": 915,
+      "p50": 1615,
+      "p90": 2615
      },
      {
-      "p10": 1140,
-      "p50": 1910,
-      "p90": 2983
+      "p10": 947,
+      "p50": 1673,
+      "p90": 2691
      }
     ],
     "five_year_total": {
-     "p10": 4158,
-     "p50": 7080,
-     "p90": 11196,
+     "p10": 3494,
+     "p50": 6182,
+     "p90": 10131,
      "quantiles": {
-      "p05": 3554,
-      "p95": 12607
+      "p05": 2900,
+      "p95": 11526
      }
     }
    },
@@ -922,9 +922,9 @@
       "evidence": "sourced",
       "low_value": 1.5482514617360645,
       "high_value": 3.2280576956740594,
-      "result_at_low": 4926,
-      "result_at_high": 10266,
-      "swing": 5340
+      "result_at_low": 4335,
+      "result_at_high": 9034,
+      "swing": 4699
      },
      {
       "id": "yield_dispersion",
@@ -932,9 +932,9 @@
       "evidence": "derived",
       "low_value": 0.5046280612662988,
       "high_value": 1.4966991727168157,
-      "result_at_low": 5617,
-      "result_at_high": 8612,
-      "swing": 2995
+      "result_at_low": 4512,
+      "result_at_high": 8014,
+      "swing": 3503
      },
      {
       "id": "mm_ramp_years",
@@ -942,9 +942,9 @@
       "evidence": "judgment",
       "low_value": 2.316579610807821,
       "high_value": 4.7006630533142015,
-      "result_at_low": 8298,
-      "result_at_high": 6043,
-      "swing": 2255
+      "result_at_low": 7199,
+      "result_at_high": 5243,
+      "swing": 1956
      },
      {
       "id": "parking_cost_per_space",
@@ -952,9 +952,9 @@
       "evidence": "derived",
       "low_value": 9883.940221986677,
       "high_value": 37458.26223800013,
-      "result_at_low": 8009,
-      "result_at_high": 6290,
-      "swing": 1719
+      "result_at_low": 6977,
+      "result_at_high": 5464,
+      "swing": 1512
      },
      {
       "id": "mm_land_to_median_value",
@@ -962,29 +962,9 @@
       "evidence": "judgment",
       "low_value": 0.6394507651776076,
       "high_value": 0.9631206831056625,
-      "result_at_low": 6747,
-      "result_at_high": 7612,
-      "swing": 864
-     },
-     {
-      "id": "parking_spaces_required_per_unit",
-      "label": "Parking spaces Pennsylvania zoning typically requires per home",
-      "evidence": "judgment",
-      "low_value": 1.1062709849560632,
-      "high_value": 1.8978394045028835,
-      "result_at_low": 7598,
-      "result_at_high": 6821,
-      "swing": 777
-     },
-     {
-      "id": "fees_per_unit_portland",
-      "label": "System development charges per home in Portland (reference)",
-      "evidence": "sourced",
-      "low_value": 17049.81143041514,
-      "high_value": 31360.705937398598,
-      "result_at_low": 6899,
-      "result_at_high": 7541,
-      "swing": 642
+      "result_at_low": 5863,
+      "result_at_high": 6616,
+      "swing": 752
      },
      {
       "id": "mm_share_penciling_portland",
@@ -992,19 +972,29 @@
       "evidence": "judgment",
       "low_value": 0.02722815595753491,
       "high_value": 0.09250734623707832,
-      "result_at_low": 6862,
-      "result_at_high": 7463,
-      "swing": 602
+      "result_at_low": 5876,
+      "result_at_high": 6578,
+      "swing": 702
      },
      {
-      "id": "mm_substitution_share",
-      "label": "Share of these homes that would have been built under current law anyway",
+      "id": "parking_spaces_required_per_unit",
+      "label": "Parking spaces Pennsylvania zoning typically requires per home",
       "evidence": "judgment",
-      "low_value": 0.011061114964541048,
-      "high_value": 0.08920474737184124,
-      "result_at_low": 7382,
-      "result_at_high": 6799,
-      "swing": 583
+      "low_value": 1.1062709849560632,
+      "high_value": 1.8978394045028835,
+      "result_at_low": 6632,
+      "result_at_high": 5964,
+      "swing": 668
+     },
+     {
+      "id": "fees_per_unit_portland",
+      "label": "System development charges per home in Portland (reference)",
+      "evidence": "sourced",
+      "low_value": 17049.81143041514,
+      "high_value": 31360.705937398598,
+      "result_at_low": 5987,
+      "result_at_high": 6592,
+      "swing": 605
      },
      {
       "id": "fees_pool_z_suburban",
@@ -1012,9 +1002,19 @@
       "evidence": "derived",
       "low_value": -1.4046262702851442,
       "high_value": 1.1619257410464006,
-      "result_at_low": 7411,
-      "result_at_high": 6829,
-      "swing": 581
+      "result_at_low": 6498,
+      "result_at_high": 5935,
+      "swing": 563
+     },
+     {
+      "id": "mm_substitution_share",
+      "label": "Share of these homes that would have been built under current law anyway",
+      "evidence": "judgment",
+      "low_value": 0.011061114964541048,
+      "high_value": 0.08920474737184124,
+      "result_at_low": 6471,
+      "result_at_high": 5960,
+      "swing": 511
      },
      {
       "id": "mm_hard_cost_per_unit_portland",
@@ -1022,9 +1022,9 @@
       "evidence": "sourced",
       "low_value": 193996.5703542286,
       "high_value": 268462.5917088997,
-      "result_at_low": 7383,
-      "result_at_high": 7015,
-      "swing": 368
+      "result_at_low": 6472,
+      "result_at_high": 6072,
+      "swing": 400
      },
      {
       "id": "parking_share_dropped",
@@ -1032,9 +1032,9 @@
       "evidence": "sourced",
       "low_value": 0.22921883422601969,
       "high_value": 0.3818687918342184,
-      "result_at_low": 7052,
-      "result_at_high": 7340,
-      "swing": 288
+      "result_at_low": 6143,
+      "result_at_high": 6380,
+      "swing": 237
      },
      {
       "id": "mm_units_per_project",
@@ -1042,9 +1042,9 @@
       "evidence": "judgment",
       "low_value": 2.9547814348611627,
       "high_value": 5.064261301633466,
-      "result_at_low": 6963,
-      "result_at_high": 7217,
-      "swing": 254
+      "result_at_low": 6101,
+      "result_at_high": 6305,
+      "swing": 204
      },
      {
       "id": "fees_pool_z_rural",
@@ -1052,9 +1052,9 @@
       "evidence": "derived",
       "low_value": -1.2556185171495606,
       "high_value": 1.2162790085278439,
-      "result_at_low": 7235,
-      "result_at_high": 7120,
-      "swing": 115
+      "result_at_low": 6296,
+      "result_at_high": 6174,
+      "swing": 121
      },
      {
       "id": "ins_per_unit_2_4",
@@ -1062,9 +1062,19 @@
       "evidence": "sourced",
       "low_value": 609.6196819019069,
       "high_value": 1037.448828611842,
-      "result_at_low": 7156,
-      "result_at_high": 7255,
-      "swing": 99
+      "result_at_low": 6193,
+      "result_at_high": 6296,
+      "swing": 103
+     },
+     {
+      "id": "risk_premium_small_builder",
+      "label": "Return a small builder or homeowner needs above the 10-year Treasury",
+      "evidence": "judgment",
+      "low_value": 0.03091361971083097,
+      "high_value": 0.038813888689037415,
+      "result_at_low": 6196,
+      "result_at_high": 6292,
+      "swing": 97
      },
      {
       "id": "hz_seismic_d_middle",
@@ -1072,9 +1082,9 @@
       "evidence": "sourced",
       "low_value": 0.008624220929776648,
       "high_value": 0.01987555120692173,
-      "result_at_low": 7154,
-      "result_at_high": 7230,
-      "swing": 76
+      "result_at_low": 6230,
+      "result_at_high": 6302,
+      "swing": 72
      },
      {
       "id": "soft_cost_share",
@@ -1082,9 +1092,9 @@
       "evidence": "derived",
       "low_value": 0.20315645234938712,
       "high_value": 0.22698188207135536,
-      "result_at_low": 7224,
-      "result_at_high": 7164,
-      "swing": 60
+      "result_at_low": 6267,
+      "result_at_high": 6222,
+      "swing": 45
      },
      {
       "id": "hz_cost_in_valuation_share",
@@ -1092,9 +1102,9 @@
       "evidence": "judgment",
       "low_value": 0.2981965804938227,
       "high_value": 0.7006560558453202,
-      "result_at_low": 7213,
-      "result_at_high": 7158,
-      "swing": 55
+      "result_at_low": 6278,
+      "result_at_high": 6236,
+      "swing": 43
      },
      {
       "id": "fees_pool_z_urban",
@@ -1102,19 +1112,9 @@
       "evidence": "derived",
       "low_value": -1.2255658006793497,
       "high_value": 1.3471083260175503,
-      "result_at_low": 7210,
-      "result_at_high": 7164,
-      "swing": 45
-     },
-     {
-      "id": "ins_premium_growth_since_2022",
-      "label": "Growth in property insurance premiums from 2022 to the forecast years",
-      "evidence": "judgment",
-      "low_value": 1.2436837211662752,
-      "high_value": 1.4989193137087835,
-      "result_at_low": 7174,
-      "result_at_high": 7208,
-      "swing": 34
+      "result_at_low": 6256,
+      "result_at_high": 6216,
+      "swing": 39
      },
      {
       "id": "mm_rent_to_median_ratio",
@@ -1122,8 +1122,18 @@
       "evidence": "judgment",
       "low_value": 1.0238045043614692,
       "high_value": 1.2707284848811107,
-      "result_at_low": 7217,
-      "result_at_high": 7185,
+      "result_at_low": 6247,
+      "result_at_high": 6214,
+      "swing": 33
+     },
+     {
+      "id": "opex_vacancy_share",
+      "label": "Vacancy and operating costs as a share of rent",
+      "evidence": "judgment",
+      "low_value": 0.2656680017488543,
+      "high_value": 0.38668706885306164,
+      "result_at_low": 6221,
+      "result_at_high": 6253,
       "swing": 32
      },
      {
@@ -1132,19 +1142,9 @@
       "evidence": "judgment",
       "low_value": 12.56741942530498,
       "high_value": 17.333984380122274,
-      "result_at_low": 7207,
-      "result_at_high": 7180,
-      "swing": 27
-     },
-     {
-      "id": "opex_vacancy_share",
-      "label": "Vacancy and operating costs as a share of rent",
-      "evidence": "judgment",
-      "low_value": 0.2656680017488543,
-      "high_value": 0.38668706885306164,
-      "result_at_low": 7190,
-      "result_at_high": 7214,
-      "swing": 23
+      "result_at_low": 6254,
+      "result_at_high": 6230,
+      "swing": 24
      },
      {
       "id": "construction_rate_spread",
@@ -1152,19 +1152,9 @@
       "evidence": "judgment",
       "low_value": 0.021692230564076456,
       "high_value": 0.03809074067883193,
-      "result_at_low": 7207,
-      "result_at_high": 7185,
-      "swing": 22
-     },
-     {
-      "id": "hz_cold_cz5_middle",
-      "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
-      "evidence": "derived",
-      "low_value": 0.0031472257126856753,
-      "high_value": 0.00639924528628698,
-      "result_at_low": 7204,
-      "result_at_high": 7191,
-      "swing": 14
+      "result_at_low": 6254,
+      "result_at_high": 6237,
+      "swing": 16
      },
      {
       "id": "hz_flood_new_building_share",
@@ -1172,9 +1162,29 @@
       "evidence": "judgment",
       "low_value": 0.3659942632913589,
       "high_value": 0.9228922014869748,
-      "result_at_low": 7199,
-      "result_at_high": 7186,
-      "swing": 13
+      "result_at_low": 6248,
+      "result_at_high": 6236,
+      "swing": 12
+     },
+     {
+      "id": "ins_trend_z",
+      "label": "Standard normal draw of the sourced 2022→2024 homeowners-premium trend (shared by every state in a draw; E-136)",
+      "evidence": "derived",
+      "low_value": -1.2651101313653497,
+      "high_value": 1.312716628662791,
+      "result_at_low": 6242,
+      "result_at_high": 6248,
+      "swing": 7
+     },
+     {
+      "id": "hz_cold_cz5_middle",
+      "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — missing middle",
+      "evidence": "derived",
+      "low_value": 0.0031472257126856753,
+      "high_value": 0.00639924528628698,
+      "result_at_low": 6246,
+      "result_at_high": 6240,
+      "swing": 6
      },
      {
       "id": "hz_wildfire_moderate_middle",
@@ -1182,9 +1192,9 @@
       "evidence": "derived",
       "low_value": 0.0035707727845946994,
       "high_value": 0.014657782601613814,
-      "result_at_low": 7200,
-      "result_at_high": 7196,
-      "swing": 3
+      "result_at_low": 6242,
+      "result_at_high": 6242,
+      "swing": 1
      },
      {
       "id": "hz_flood_a_middle",
@@ -1192,9 +1202,9 @@
       "evidence": "derived",
       "low_value": 0.0276471851208067,
       "high_value": 0.04669526070805944,
-      "result_at_low": 7197,
-      "result_at_high": 7198,
-      "swing": 1
+      "result_at_low": 6242,
+      "result_at_high": 6242,
+      "swing": 0
      },
      {
       "id": "hz_flood_v_middle",
@@ -1202,8 +1212,8 @@
       "evidence": "judgment",
       "low_value": 0.07369110460207752,
       "high_value": 0.1376798273787096,
-      "result_at_low": 7198,
-      "result_at_high": 7198,
+      "result_at_low": 6242,
+      "result_at_high": 6242,
       "swing": 0
      },
      {
@@ -1212,8 +1222,8 @@
       "evidence": "derived",
       "low_value": 1.2433226888909612,
       "high_value": 1.3572960299603607,
-      "result_at_low": 7198,
-      "result_at_high": 7198,
+      "result_at_low": 6242,
+      "result_at_high": 6242,
       "swing": 0
      }
     ]
@@ -1227,8 +1237,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 8399099,
-  "full_run_sha256": "cb0aa8876923fe511eabcc595f97ec2fce779af329a86c4316a4037cf98d8bcd",
+  "full_run_bytes": 8420262,
+  "full_run_sha256": "16f27b4506a4c6db6dce19624493460b1591f3b5819e5a8b8cb0c172d49a6ebf",
   "remake": "make briefs-runs"
  }
 }
