@@ -243,18 +243,29 @@ def test_criterion_7_revised_rule(made):
     cases = {r["row"] for r in power if r["kind"] == "case"}
     assert cases == set(humming.RETRO)
     for r in power:
-        assert r["mde_log"] > 0 and r["powered"] == (r["expected_over_mde"] >= 1) and "placebo_p" in r
+        # the placebo-distribution MDE governs; the diagnostic MDE is shown beside it (Paul, 2026-10-18)
+        assert r["mde_log"] > 0 and r["mde_placebo_share"] > 0 and "placebo_p" in r
+        assert r["powered"] == (r["expected_over_mde_placebo"] >= 1) and r["powered_diagnostic"] == (r["expected_over_mde"] >= 1)
     powered = [r for r in power if r["in_rule"] and r["powered"]]
     assert (c["status"] == "met") == all(r["separates"] for r in powered)
     assert (a["status"] == "met") == all(r["centred"] for r in power if r["in_rule"])
     assert any("drivers stable" in p["part"] for p in c7["parts"])
     md = (made / "HUMMING.md").read_text()
-    assert "| Case or pool | Effect | Placebo p | MDE (log) | Expected / MDE | Powered? | Separates?" in md
+    assert ("| Case or pool | Effect | Placebo p | Placebo MDE (share) | Expected / placebo MDE (governing) | Diagnostic MDE (log) | "
+            "Expected / diagnostic MDE | Powered? | Separates?") in md
+    port = next(r for r in power if r["row"] == "portland_rip_2020")
+    assert not port["powered"] and port["powered_diagnostic"] and port["effect_share"] < 0  # 0.54 placebo-distribution, 2.95 diagnostic
+    assert any(f.startswith("Portland (Multnomah): negative measured change, inconclusive under the placebo-based test") and "0.54" in f
+               and "2.95" in f and "E-074" in f for f in c["flags"])
 
 
 def test_portland_limit_and_candidate_are_recorded():
     m = (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
-    assert "Portland's missing-middle result runs against the model" in m and "E-074" in m
+    assert "Portland (Multnomah): negative measured change, inconclusive under the placebo-based test" in m and "E-074" in m
+    lim = next(line for line in m.splitlines() if line.startswith("33. "))
+    assert "0.54" in lim and "2.95" in lim and "post-freeze" in lim
+    card = next(r for r in json.loads((ROOT / "validation/calibration_card.json").read_text())["retrocasts"] if r["case"] == "portland_rip_2020")
+    assert card["criterion_7"]["expected_over_mde_placebo_governing"] == 0.54 and card["criterion_7"]["expected_over_mde_diagnostic"] == 2.95
     assert "revisit missing middle (E-074 hold), including the Portland E-107 result" in (ROOT / "docs/TUNING-PROGRAM.md").read_text()
 
 
@@ -267,4 +278,5 @@ def test_e108c_formulas_and_original_rule_text(made):
     assert power["reproduces_e107"] and {r["row"] for r in power["rows"] if r["kind"] == "pool"} >= {"pool: adu", "pool: missing_middle", "pool: lot_size"}
     c7 = json.loads((made / "humming.json").read_text())["criteria"][6]
     orig = next(p for p in c7["parts"] if p["part"].startswith("original rule"))
-    assert orig["value"].startswith("original rule: not met, underpowered (expected effects 21–90% of MDE in 5 of 6 cases)")
+    assert orig["value"].startswith("original rule: not met, underpowered (expected effects 13–54% of the placebo-distribution MDE in 6 of 6 "
+                                    "cases; 21–90% of the diagnostic MDE in 5 of 6 cases)")
