@@ -96,7 +96,8 @@ jobs:
           cd "$RUNNER_TEMP"
           v=8.30.1
           f=gitleaks_${v}_darwin_arm64.tar.gz
-          curl -sSfL -o "$f" "https://github.com/gitleaks/gitleaks/releases/download/v${v}/${f}"
+          # Project User-Agent only, as pipeline.http.user_agent() (tests/python/test_pipeline.py checks it).
+          curl -sSfL -A "Glassbox-pipeline/0.1 (open-source housing policy model; +https://glassbox.org)" -o "$f" "https://github.com/gitleaks/gitleaks/releases/download/v${v}/${f}"
           echo "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5  $f" | shasum -a 256 -c -
           # No sudo on the runner: install into the job's temp folder and put it on PATH for this job.
           mkdir -p "$RUNNER_TEMP/bin" && tar -xzf "$f" -C "$RUNNER_TEMP/bin" gitleaks && rm "$f"

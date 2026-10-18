@@ -30,12 +30,12 @@ import hashlib
 import json
 import math
 import random
-import urllib.request
 from pathlib import Path
 from urllib.parse import urlencode
 
 import polars as pl
 
+from pipeline.http import download
 from pipeline.sealed import read_county_permits
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -105,7 +105,7 @@ def main() -> None:
     url = f"https://data.ca.gov/api/3/action/datastore_search_sql?{urlencode({'sql': SQL})}"
     f = raw / "hcd_apr_sb9_county.json"
     if not f.exists():
-        urllib.request.urlretrieve(url, f)
+        download(url, f)
     payload = json.loads(f.read_text())
     if not payload.get("success"):
         raise SystemExit(f"data.ca.gov query failed: {payload.get('error')}")

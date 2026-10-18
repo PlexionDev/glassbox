@@ -32,15 +32,10 @@ def _resolve(url: str) -> str:
     """The portal answers with a redirect to a pre-signed storage URL written with an explicit ':443'; the signature
     covers the bare host name, so the port is dropped before downloading (otherwise HTTP 403)."""
     import urllib.error
-    import urllib.request
 
-    from pipeline.http import user_agent
-
-    class NoRedirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, *a, **k):
-            return None
+    from pipeline.http import open_url
     try:
-        with urllib.request.build_opener(NoRedirect).open(urllib.request.Request(url, headers={"User-Agent": user_agent()}), timeout=60):
+        with open_url(url, timeout=60, follow_redirects=False):
             return url
     except urllib.error.HTTPError as e:
         loc = e.headers.get("Location") or ""

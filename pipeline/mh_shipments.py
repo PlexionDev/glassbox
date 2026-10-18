@@ -17,12 +17,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import urllib.request
 from datetime import date
 from io import BytesIO
 from pathlib import Path
 
 import openpyxl
+
+from pipeline.http import fetch_bytes
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "validation/manufactured_shipments.json"
@@ -80,8 +81,7 @@ def main() -> None:
     if a.xlsx:
         raw = Path(a.xlsx).read_bytes()
     else:
-        with urllib.request.urlopen(URL, timeout=60) as r:  # noqa: S310 (fixed https URL)
-            raw = r.read()
+        raw = fetch_bytes(URL, timeout=60)
     states = parse(raw)
     doc = {
         "what": "New manufactured-home shipments to each state, 2021-2025, and their mean (P1 lever 5, E-087)",
