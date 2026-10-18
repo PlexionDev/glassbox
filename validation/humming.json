@@ -2066,7 +2066,8 @@
      "model_minus_benchmark": -0.7125,
      "se_clustered_by_state": 0.0939,
      "verdict_E058": "beats",
-     "gap": null
+     "gap": null,
+     "note": "equals last1: the builder rule is not triggered on any scored start year (E-138)"
     },
     {
      "part": "state interval score vs benchmarks",

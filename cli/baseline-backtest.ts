@@ -52,6 +52,8 @@
  *                            the start year; pipeline/e138_builder_rule.py) to every table, the paired comparisons and the
  *                            humming state rows (last column). The benchmark-table command carries it (D-178); without the
  *                            flag every output is as before. Its 80% range comes from the pool rows' last1 × the factor.
+ *                            The rule file has factors for start years 1964-2019 only (MIRS ends in 2019): a later
+ *                            origin, or a pool row from one, stops the run with an error rather than guessing a factor.
  *         E-108 (D-146): --row-quantiles adds each written row's five-year-total draw quantiles p05-p95 (q); reporting only.
  *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
  *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.

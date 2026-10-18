@@ -111,7 +111,7 @@ Target: proper interval scores beat the simple benchmarks; widths reported by le
 - county interval score (80%, log units) vs last1: **met**. model 2.903; benchmark 3.615; model minus benchmark -0.713; se clustered by state 0.094; verdict E058 beats
 - county interval score (80%, log units) vs drift: **met**. model 2.903; benchmark 5.877; model minus benchmark -2.974; se clustered by state 0.200; verdict E058 beats
 - county interval score (80%, log units) vs trend10: **met**. model 2.903; benchmark 13.693; model minus benchmark -10.790; se clustered by state 1.048; verdict E058 beats
-- county interval score (80%, log units) vs builder: **met**. model 2.903; benchmark 3.615; model minus benchmark -0.713; se clustered by state 0.094; verdict E058 beats
+- county interval score (80%, log units) vs builder: **met**. model 2.903; benchmark 3.615; model minus benchmark -0.713; se clustered by state 0.094; verdict E058 beats; note equals last1: the builder rule is not triggered on any scored start year (E-138)
 - state interval score vs benchmarks: **not yet measurable**. model 0.957; reason the benchmarks have county ranges only; a state range for them needs a dependence assumption between counties that is not defined
 - retrocast interval score vs the case's simple benchmark (tuning cases): **not met**. value 3 of 6; gap 3 cases lose
 - range widths by level: **reported**. retrocast width ratio p90 p10 ca_adu_2017: 3.277 / mpls_2040_2019: 11.051 / nh_adu_2017: 9.750 / portland_rip_2020: 13.642 / houston_lot_size_2013: 4.297 / austin_home_2023: 10.596

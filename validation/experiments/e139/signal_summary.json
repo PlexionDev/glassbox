@@ -444,14 +444,6 @@
     2553.0
    ],
    [
-    "METRO DETROIT|MI",
-    1744.0
-   ],
-   [
-    "RESEARCH TRIANGLE PARK|NC",
-    1480.0
-   ],
-   [
     "SAN JOSE MILPITAS SANTA CLARA|CA",
     1356.0
    ],
@@ -474,6 +466,14 @@
    [
     "FDGDFG|AR",
     546.0
+   ],
+   [
+    "WOODLAND HILLS|CA",
+    534.0
+   ],
+   [
+    "REDWOOD SHORES|CA",
+    517.0
    ]
   ],
   "H-1B_Case_Data_FY2009.xlsx": [
@@ -506,23 +506,19 @@
     1007.0
    ],
    [
-    "RESEARCH TRIANGLE PARK|NC",
-    988.0
-   ],
-   [
     "CALABASSAS|CA",
     938.0
    ],
    [
     "SALT LAKER|AS",
     928.0
+   ],
+   [
+    "GRONTON|CT",
+    912.0
    ]
   ],
   "Icert_LCA_FY2009.xlsx": [
-   [
-    "RESEARCH TRIANGLE PARK|NC",
-    218.0
-   ],
    [
     "LA JOLLA|CA",
     135.0
@@ -558,13 +554,13 @@
    [
     "CITY OF INDUSTRY|CA",
     46.0
+   ],
+   [
+    "FOREST HILLS|NY",
+    37.0
    ]
   ],
   "H-1B_FY2010.xlsx": [
-   [
-    "RESEARCH TRIANGLE PARK|NC",
-    969.0
-   ],
    [
     "WOODLAND HILLS|CA",
     963.0
@@ -600,16 +596,16 @@
    [
     "CITY OF INDUSTRY|CA",
     242.0
+   ],
+   [
+    "WHITEHOUSE STATION|NJ",
+    240.0
    ]
   ],
   "H-1B_iCert_LCA_FY2011_Q4.xlsx": [
    [
     "LONG ISLAND CITY|NY",
     1456.0
-   ],
-   [
-    "RESEARCH TRIANGLE PARK|NC",
-    1299.0
    ],
    [
     "WOODLAND HILLS|CA",
@@ -642,6 +638,10 @@
    [
     "NEWBURY PARK|CA",
     356.0
+   ],
+   [
+    "WHITEHOUSE STATION|NJ",
+    356.0
    ]
   ],
   "LCA_FY2012_Q4.xlsx": [
@@ -662,10 +662,6 @@
     1312.0
    ],
    [
-    "RESEARCH TRIANGLE PARK|NC",
-    1220.0
-   ],
-   [
     "HUNT VALLEY|MD",
     1113.0
    ],
@@ -684,16 +680,16 @@
    [
     "JACKSON VILLE|FL",
     800.0
+   ],
+   [
+    "SANJOSE|CA",
+    691.0
    ]
   ],
   "LCA_FY2013.xlsx": [
    [
     "LONG ISLAND CITY|NY",
     2155.0
-   ],
-   [
-    "RESEARCH TRIANGLE PARK|NC",
-    1482.0
    ],
    [
     "WOODLAND HILLS|CA",
@@ -726,13 +722,13 @@
    [
     "WHITEHOUSE STATION|NJ",
     714.0
+   ],
+   [
+    "SYLMAR|CA",
+    626.0
    ]
   ],
   "H-1B_FY14_Q4.xlsx": [
-   [
-    "RESEARCH TRIANGLE PARK|NC",
-    2108.0
-   ],
    [
     "WOODLAND HILLS|CA",
     1780.0
@@ -768,6 +764,10 @@
    [
     "MURRAY HILL|NJ",
     369.0
+   ],
+   [
+    "FOREST HILLS|NY",
+    369.0
    ]
   ],
   "H-1B_Disclosure_Data_FY15_Q4.xlsx": [
@@ -792,14 +792,6 @@
     79.0
    ],
    [
-    "WAUWATOSA|WA",
-    51.0
-   ],
-   [
-    "RESEARCH TRIANGLE PARK|NC",
-    46.0
-   ],
-   [
     "PHILDELAPHIA|PA",
     45.0
    ],
@@ -810,6 +802,14 @@
    [
     "SAN JOSE|NJ",
     40.0
+   ],
+   [
+    "SAINT THOMAS|VI",
+    38.0
+   ],
+   [
+    "WOODBRIDGE|NY",
+    35.0
    ]
   ],
   "H-1B_Disclosure_Data_FY16.xlsx": [
@@ -1106,5 +1106,6 @@
     9.0
    ]
   ]
- }
+ },
+ "unmapped_masked_states_omitted": "WA, NC, MI, MT (D-157)"
 }

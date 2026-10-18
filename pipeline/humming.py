@@ -539,7 +539,9 @@ def criterion_2(bb, hr, card) -> dict:
         parts.append({"part": f"county interval score (80%, log units) vs {b}", "status": st, "model": m,
                       "benchmark": bb["all"]["forecasters"][b]["interval_score_80"], "model_minus_benchmark": round(-isc["benchmark_minus_model"], 4),
                       "se_clustered_by_state": isc["se_clustered_by_state"], "verdict_E058": isc["verdict"],
-                      "gap": None if st == MET else f"needs a difference beyond 1.96 SE ({isc['se_clustered_by_state']}) in the model's favour"})
+                      "gap": None if st == MET else f"needs a difference beyond 1.96 SE ({isc['se_clustered_by_state']}) in the model's favour",
+                      **({"note": "equals last1: the builder rule is not triggered on any scored start year (E-138)"}
+                         if b == BUILDER and bb["all"]["forecasters"][b] == bb["all"]["forecasters"].get("last1") else {})})
     S = [dict(zip(hr["state_columns"], r)) for r in hr["state_rows"]]
 
     def isl(a, lo, hi, alpha=0.2):
@@ -580,7 +582,9 @@ def criterion_3(bb, hr) -> dict:
     county_best = min(bench, key=bench.get)
     named = COUNTY_BENCHMARK
     # D-178: at county level the builder rule replaces last3 as the comparator if it scores better there by data.
-    if BUILDER in bench and bench[BUILDER] < bench[COUNTY_BENCHMARK]:
+    # Compared on the unrounded-to-4-decimals paired differences (the forecaster MAEs are rounded to 3 decimals).
+    vsm = bb["all"]["vs_model"]
+    if BUILDER in bench and vsm[BUILDER]["mean_abs_log_error"]["benchmark_minus_model"] < vsm[COUNTY_BENCHMARK]["mean_abs_log_error"]["benchmark_minus_model"]:
         named = BUILDER
     x = bb["all"]["vs_model"][named]["mean_abs_log_error"]
     diff = -x["benchmark_minus_model"]

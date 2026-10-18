@@ -4660,7 +4660,7 @@
     "humming": "criterion 3 met -> not met (shadow); others unchanged",
     "result": "validation/experiments/e139/result.json"
    },
-   "note": "REJECTED: fails T2a, T3, T4, N2, N4. Production unchanged; goldens byte-identical. The signal helps urban bias but its out-of-sample coefficient is unstable (sign differs between training on 2014-2019 and on 2009-2014). Masked states: pooled figures only."
+   "note": "REJECTED: fails T2a, T3, T4, N2, N4. Production unchanged; goldens byte-identical. The signal helps urban bias but its out-of-sample coefficient is unstable (sign differs between training on 2014-2019 and on 2009-2014). Masked states: pooled figures only. Review (2026-10-18, after the result; code that produced the result left unchanged so the record reproduces; fix before any reuse of the mapper): (1) a bare county name shared by a county and an independent city (Baltimore, St. Louis, Richmond VA and others) maps to the county in files with a county column (FY2015 on); (2) apostrophes split names (Prince George's) and the code lists are read as latin-1, so accented names (Dona Ana) miss and fall back to the city lookup; (3) case numbers are deduplicated within a file, not across a fiscal year's files (FY2009 two, FY2021 four; FY2021 feeds one retrocast only); (4) further mild look-ahead: multi-county places are assigned by 2010 QCEW jobs while the first fiscal year used is FY2008, and fold betas train on later non-overlapping start years (registered, not real-time). None is expected to change the verdict: the fails (T3, T4, N2, N4) are large relative to these coverage effects."
   },
   {
    "id": "E-140",

@@ -344,7 +344,10 @@ def cmd_signal() -> None:
     summ = {k: v for k, v in sig.items() if k not in ("by_origin", "retrocasts")}
     summ["by_origin"] = {o: {k: v[k] for k in ("fiscal_year", "centre", "counties")} for o, v in sig["by_origin"].items()}
     summ["retrocasts"] = {c: {k: v.get(k) for k in ("state", "start_year", "fiscal_year", "centre")} for c, v in sig["retrocasts"].items()}
-    summ["unmapped_top_by_file"] = {n: c["top_unmapped"][:10] for n, c in res.items()}
+    # D-157: masked states' names and counts left out of the committed summary (full list in outputs/e139/counts/)
+    abbr = {"WA", "NC", "MI", "MT"}
+    summ["unmapped_top_by_file"] = {n: [u for u in c["top_unmapped"] if u[0].rsplit("|", 1)[-1] not in abbr][:10] for n, c in res.items()}
+    summ["unmapped_masked_states_omitted"] = "WA, NC, MI, MT (D-157)"
     (VAL / "signal_summary.json").write_text(json.dumps(summ, indent=1) + "\n")
     for fy, c in fy_cov.items():
         print(fy, c["positions"], c["mapped_share"])
@@ -567,6 +570,10 @@ def cmd_gates() -> None:
     from pipeline.e121_price_cost import bias_reduction, bias_types, clustered, coverage, le, paired, state_paired
     informed = _feasible()
     load = lambda f: json.loads((OUT / f).read_text())
+    want = ["o", "s", "a", "p10", "p50", "p90", "avg5", "last3", "last1", "drift", "trend10"]  # e121.state_paired reads these by position
+    for f in ("hr_prod.json", f"hr_{NAME}.json"):
+        if load(f)["state_columns"] != want:
+            raise SystemExit(f"{f}: state columns are not the 11 e121.state_paired expects")
     prod, cand, hp, hc, retro = load("bt_prod.json"), load(f"bt_{NAME}.json"), load("hr_prod.json"), load(f"hr_{NAME}.json"), load("retro.json")
     P, C = prod["rows"], cand["rows"]
     bust = [o for o in informed if o in BUST]
