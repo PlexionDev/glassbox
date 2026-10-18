@@ -60,6 +60,10 @@ This product uses the Federal Emergency Management Agency's OpenFEMA API, but is
 - **County aggregates only:** NFIP results are published by county × occupancy × flood-zone group, with cells under 10 policies suppressed. Only published NRI county values are used; nothing is backed out.
 - **One-command purge:** `make purge-fema` deletes every cached FEMA file and every table built from one, so a deletion request can be honored at once.
 
+# Freddie Mac PMMS: One Terms-Check Fetch, Not Used (E-129, D-162)
+
+While checking the terms of Freddie Mac's Primary Mortgage Market Survey as a possible market-rate source for E-129 (2026-10-17), the pipeline's downloader (`pipeline.http`, project User-Agent) fetched the PMMS web page, the Freddie Mac terms page and the PMMS historical weekly workbook once each. Freddie Mac's Terms and Conditions (updated 2026-09-11) bar automated access to its site content without express permission and bar redistributing, publishing or commercially exploiting its Data without a written license. The workbook was deleted unopened, no PMMS value entered any file, fit or result, and PMMS is not a source of this project. E-129 uses FHFA's National Mortgage Database aggregate statistics (federal, public domain) instead.
+
 # Dependency Licenses
 
 All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push.

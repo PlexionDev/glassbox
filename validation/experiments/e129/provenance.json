@@ -1,0 +1,73 @@
+{
+ "description": "E-129 sources (downloaded by `uv run python -m pipeline.e129_lockin fetch`; files kept under outputs/e129/raw, git-ignored). Vintage: the current files only (FHFA posts no archived NMDB vintage).",
+ "sources": [
+  {
+   "id": "fhfa_nmdb_outstanding_states_q",
+   "name": "NMDB outstanding residential mortgage statistics, states, quarterly",
+   "publisher": "Federal Housing Finance Agency",
+   "url": "https://www.fhfa.gov/document/d/nmdb/nmdb-outstanding-mortgage-statistics-states-quarterly.zip",
+   "file": "nmdb_outstanding_states_q.zip",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics",
+   "terms_note": "Checked 2026-10-17. No dataset-specific terms on the NMDB page; FHFA is a federal agency and its files are U.S. Government works (17 U.S.C. 105), public domain, as for FHFA HPI already in data/processed/provenance.json",
+   "fetched_at": "2026-10-18T02:24:13+00:00",
+   "bytes": 2795225,
+   "sha256": "3873f3df47c5a67a0c2b5cfe8fffda31ac321418e425736bfaba8b519cd08830"
+  },
+  {
+   "id": "fhfa_nmdb_outstanding_national_q",
+   "name": "NMDB outstanding residential mortgage statistics, national and census areas, quarterly",
+   "publisher": "Federal Housing Finance Agency",
+   "url": "https://www.fhfa.gov/document/d/nmdb/nmdb-outstanding-mortgage-statistics-national-census-areas-quarterly.zip",
+   "file": "nmdb_outstanding_national_q.zip",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics",
+   "terms_note": "Checked 2026-10-17. No dataset-specific terms on the NMDB page; FHFA is a federal agency and its files are U.S. Government works (17 U.S.C. 105), public domain, as for FHFA HPI already in data/processed/provenance.json",
+   "fetched_at": "2026-10-18T02:24:13+00:00",
+   "bytes": 921591,
+   "sha256": "7f945ee4ad00ebfd3b8459b84319a86b7918eaa3ecf7954dc287bd5c3ab75bce"
+  },
+  {
+   "id": "fhfa_nmdb_new_national_q",
+   "name": "NMDB new residential mortgage statistics, national and census areas, quarterly",
+   "publisher": "Federal Housing Finance Agency",
+   "url": "https://www.fhfa.gov/document/d/nmdb/nmdb-new-mortgage-statistics-national-census-areas-quarterly.zip",
+   "file": "nmdb_new_national_q.zip",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics",
+   "terms_note": "Checked 2026-10-17. No dataset-specific terms on the NMDB page; FHFA is a federal agency and its files are U.S. Government works (17 U.S.C. 105), public domain, as for FHFA HPI already in data/processed/provenance.json",
+   "fetched_at": "2026-10-18T02:24:17+00:00",
+   "bytes": 21127364,
+   "sha256": "6f1a55e488fea88d3388c5272be78b2cfe1a0b347077d62d44912733af8f52bc"
+  },
+  {
+   "id": "fhfa_nmdb_technical_notes_2026q1",
+   "name": "NMDB aggregate statistics data dictionary and technical notes (2026Q1)",
+   "publisher": "Federal Housing Finance Agency",
+   "url": "https://www.fhfa.gov/document/d/nmdb/nmdb-aggregate-statistics-data-dictionary-technical-notes-2026q1.pdf",
+   "file": "nmdb_technical_notes_2026q1.pdf",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics",
+   "terms_note": "Checked 2026-10-17. No dataset-specific terms on the NMDB page; FHFA is a federal agency and its files are U.S. Government works (17 U.S.C. 105), public domain, as for FHFA HPI already in data/processed/provenance.json",
+   "fetched_at": "2026-10-18T02:24:17+00:00",
+   "bytes": 1068850,
+   "sha256": "a31bcf0e528965f6b3123841c6666c20639efcfd0b45a5b96d2c50fbe171f745"
+  }
+ ],
+ "not_used": [
+  {
+   "id": "freddie_mac_pmms",
+   "name": "Freddie Mac Primary Mortgage Market Survey",
+   "url": "https://www.freddiemac.com/pmms",
+   "terms_url": "https://www.freddiemac.com/terms",
+   "terms_checked": "2026-10-17 (terms last updated 2026-09-11)",
+   "finding": "Freddie Mac is a government-sponsored enterprise, not a federal agency: its content is its property, not public domain. Its Terms and Conditions bar automated access to site content without express permission and bar redistributing, publishing or commercially exploiting Data or derived products without a separate written license; the PMMS page allows use 'with proper attribution' of its document but prohibits alteration. Not compatible with R7 automated acquisition and closed-source downstream use, so not used; the market rate comes from FHFA's NMDB instead.",
+   "disclosure": "The PMMS page, its terms page and the historical weekly workbook were fetched once by pipeline.http while the terms were being checked; the workbook was deleted unopened and no PMMS value enters this experiment."
+  },
+  {
+   "id": "ice_black_knight_corelogic",
+   "name": "ICE / Black Knight McDash, CoreLogic",
+   "finding": "Restricted commercial data; never used (stageD rules)."
+  }
+ ]
+}

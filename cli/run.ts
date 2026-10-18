@@ -195,6 +195,8 @@ const { values } = parseArgs({ options: {
   "demand-shock": { type: "string" },
   // Lending-tightening shock (E-046): net % of banks tightening per simulated year from the first year after the data, e.g. "60,60".
   "credit-shock": { type: "string" },
+  // D-165 "high lock-in" stress scenario (not a forecast, not fitted): mild | central | strong; off by default.
+  "stress-lockin": { type: "string" },
   // Retrocasts (D-072). As-of date: the data folder must be an as-of build for the same date (asof_manifest.json).
   "as-of": { type: "string" },
   // Per-case refit folder: overlay.yaml (assumption entries replacing or adding to assumptions/*.yaml) and
@@ -313,6 +315,7 @@ const SPLIT_EVIDENCE = "validation/split_rate_evidence.json"; // E-102: places w
 const FEE_POOL = "assumptions/fees_pooled.json"; // E-101 (D-138): pooled fee prior by density class + local fee evidence
 const RP_PARAMS = "assumptions/reporting/rent_price.yaml"; // W6 rent-and-price block (E-081): reporting only, own draws
 const LR_PARAMS = "assumptions/reporting/long_range.yaml"; // long-range context block (E-094): reporting only, own draws
+const SLK_PARAMS = "assumptions/reporting/stress_lockin.yaml"; // D-165 high lock-in stress scenario: read only with --stress-lockin
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
 const ACL_PARAMS = "assumptions/levers/approval_clocks.yaml"; // P1 lever 3 (E-080): read only with --approval-clock
 const SST_PARAMS = "assumptions/levers/single_stair.yaml"; // P1 lever 4 (E-086): read only with --single-stair
@@ -330,6 +333,26 @@ const OUT_DIR = values["out-dir"]!;
 const creditShock = (values["credit-shock"] ?? "").split(",").filter(Boolean).map(Number);
 if (creditShock.some((x) => !Number.isFinite(x))) throw new Error("--credit-shock: comma-separated numbers (net % tightening per year)");
 const demandShock = Object.fromEntries([["jobs", 0], ["lf", 0], ...(values["demand-shock"] ?? "").split(",").filter(Boolean).map((kv) => { const [k, x] = kv.split("="); if ((k !== "jobs" && k !== "lf") || !Number.isFinite(Number(x))) throw new Error(`--demand-shock ${kv}: use jobs=<rate>,lf=<rate>`); return [k, Number(x)]; })]) as { jobs: number; lf: number };
+// D-165: the high lock-in stress scenario at one fixed setting: mild = the end of each range nearest no effect, strong =
+// the far end, central = the mode. Releases x release multiplier x share-to-market multiplier; baseline x (1 + uplift).
+const SLK = ((): { level: string; release: number; market: number; uplift: number } | undefined => {
+  const level = values["stress-lockin"];
+  if (level === undefined) return undefined;
+  if (values["as-of"]) throw new Error("--stress-lockin: a stress scenario for current runs only; not combined with --as-of");
+  if (!["mild", "central", "strong"].includes(level)) throw new Error(`--stress-lockin ${level}: use mild, central or strong`);
+  const f = parseYaml(readFileSync(SLK_PARAMS, "utf8")) as AssumptionFile;
+  const errs = validateAssumptions(f, SLK_PARAMS);
+  if (errs.length) throw new Error(errs.join("\n"));
+  const at = (id: string, nearNoEffect: "min" | "max") => {
+    const d = param(f, id).distribution as { type: string; min: number; mode: number; max: number };
+    if (d.type !== "triangular") throw new Error(`${id}: the stress needs a triangular range`);
+    const far = nearNoEffect === "min" ? "max" : "min";
+    return level === "central" ? d.mode : level === "mild" ? d[nearNoEffect] : d[far];
+  };
+  const out = { level, release: at("sl_release_rate_multiplier", "max"), market: at("sl_share_to_market_multiplier", "max"), uplift: at("sl_new_construction_uplift", "min") };
+  if (!(out.release > 0 && out.release <= 1 && out.market > 0 && out.market <= 1 && out.uplift >= 0 && out.uplift < 0.5)) throw new Error(`--stress-lockin: settings out of bounds ${JSON.stringify(out)}`);
+  return out;
+})();
 const LIVE_DRAWS = 1000; // live recompute; published ranges use the production count (baseline.yaml draws)
 const SENS_MODE = values.live && values.sensitivity === "auto" ? "cache-only" : values.sensitivity!;
 if (!["auto", "compute", "cache-only", "skip"].includes(SENS_MODE)) throw new Error(`--sensitivity ${SENS_MODE}: use auto, compute, cache-only or skip`);
@@ -755,7 +778,9 @@ async function main(): Promise<void> {
     // Credit and demand channel (E-046): 1 unless a stress or what-if enters a job or lending shock.
     const ch = channelMultipliers(raw.years.length, raw.bridgeYears.length, demandShock.jobs, creditShock,
       get(p, "baseline_job_growth_elasticity"), get(p, "baseline_lending_tightening_elasticity"));
-    return applyConditions(raw, mult.map((m, h) => m.map((x, d) => x * ch[h]![d]!)));
+    // D-165 stress: a level uplift on every baseline draw (the partial shift of demand to new construction).
+    const up = SLK ? 1 + SLK.uplift : undefined;
+    return applyConditions(raw, mult.map((m, h) => m.map((x, d) => (up === undefined ? x * ch[h]![d]! : x * ch[h]![d]! * up))));
   };
   const baseline = runBase(input, draws, params);
   const napkin = napkinCheck(baseline);
@@ -2070,6 +2095,7 @@ async function main(): Promise<void> {
     for (let d = 0; d < draws; d++) {
       const k = d % DEMO_DRAWS;
       for (const y of yIdx) rel[d]! += dc.releases[y]![k]!;
+      if (SLK) rel[d]! *= SLK.release * SLK.market; // D-165 stress: releases are linear in every band's rate and the share to market
       formed[d] = dc.households[yIdx[yIdx.length - 1]!]![k]! - dc.households[yIdx[0]! - 1]![k]!;
       for (let h = 0; h < years.length; h++) built[d]! += baseline.countyYearDraws![i]![h]![d]!;
       // Net accounting: releases are turnover — most come from households that end (death, move to care), which net
@@ -2115,6 +2141,7 @@ async function main(): Promise<void> {
     const tri = (id: string) => { const d = param(dg, id).distribution as { type: string; min: number; mode: number; max: number }; if (d.type !== "triangular") throw new Error(`${id}: the release-speed test needs a triangular range`); return d; };
     const mult = speedMultipliersFrom({ "65_74": tri("dg_release_rate_65_74"), "75_84": tri("dg_release_rate_75_84"), "85_plus": tri("dg_release_rate_85_plus") });
     const settings: LongRangeSettings = { baseYear: DEMO_BASE_YEAR, runYears: years, draws, demoDraws: DEMO_DRAWS, threshold, speedMultipliers: mult,
+      ...(SLK ? { stress: { release: SLK.release, market: SLK.market } } : {}),
       constructionExtension: get(lrDraws, lrIds[0]!), reformExtension: get(lrDraws, lrIds[1]!), dissolutionShare: get(lrDraws, lrIds[2]!) };
     if (years[0] !== LR_FIRST_YEAR || years[years.length - 1] !== SHORT_TERM_LAST_YEAR) throw new Error(`long-range block: run years ${years[0]}–${years[years.length - 1]}, expected ${LR_FIRST_YEAR}–${SHORT_TERM_LAST_YEAR}`);
     const vacantByCounty = new Map(valueGaps.map(({ c, r }) => [c.geoid, r.netVacantReturnsPerYear]));
@@ -2340,7 +2367,7 @@ async function main(): Promise<void> {
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
-  const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
+  const drawFlags = (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "");
@@ -2356,6 +2383,7 @@ async function main(): Promise<void> {
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
   if (values["baseline-cycle-drift"]) runId.update(readFileSync(values["baseline-cycle-drift"])); // E-121 candidate cycle drift
+  if (SLK) runId.update(readFileSync(SLK_PARAMS)); // D-165 stress scenario parameters, only when its flag is on
   if (values["baseline-centre"]) runId.update(`centre:${values["baseline-centre"]}`); // E-115 centre what-if
   if (values["baseline-metro"]) runId.update(readFileSync(values["baseline-metro"])).update(`metro-vintage:${metro?.vintage}`); // E-120 metro-first what-if
   if (values["lot-state-pooling"]) runId.update(`lot-state-pooling:${values["lot-state-pooling"]}`); // E-119 what-if
@@ -2630,6 +2658,12 @@ async function main(): Promise<void> {
     ],
     rent_price_effects: rentPriceOut,
     long_range_context: longRangeOut,
+    ...(SLK ? { stress_scenario: {
+      id: "high_lockin", label: "stress scenario, not a forecast", fitted: false, setting: SLK.level, decision: "D-165",
+      parameters: SLK_PARAMS, release_rate_multiplier: SLK.release, share_to_market_multiplier: SLK.market, new_construction_uplift: SLK.uplift,
+      applies_to: "baseline draws x (1 + uplift), every year (net homes); homes released by older owners x release x share-to-market multipliers; long-range block: older-owner exits slowed by the release multiplier (households via the dissolution share, as the release-speed stress test), releases as above. Every baseline run in the process takes the uplift, so scenario increments built on the baseline (parking, fees and lever runs that scale baseline draws), sensitivity panels and place runs scale with it; ADU, missing middle and TOD increments do not. The five-year county balance gets the uplift only (no kept-household channel; the long-range view has it). The long-range release-speed alternatives (slower, faster) stay relative to the unstressed rates and share to market.",
+      why: "The baseline omits mortgage-rate lock-in (E-129, D-162: no out-of-sample test possible; FHFA NMDB state rate data begin in 2013); this shows the sensitivity.",
+    } } : {}),
     value_gap: {
       method: "Per county, new single-family home: cost floor = county 1-unit permit valuation per home × hazard multiplier ÷ the valuation's share of a builder's price excluding the lot (which already covers soft costs, construction financing, overhead and profit), + fees, + the lot from its share of the full price (× the land multiplier, fixed at 1), + interest on the lot and predevelopment during approval. Value ceiling = the ACS median value of homes built 2020 or later where the county has them; otherwise the county median value × the national new-home premium, capped by the price a typical new-home buyer (between the 60th and 80th household-income percentiles) can afford at the 10-year Treasury + mortgage spread, with local property tax and homeowners insurance. The prices affordable at that buyer's income and at the median income are reported as lenses, not used in the gap. Binding constraint: seasonal / second-home market where ≥ 15% of homes are held for seasonal use, else value gap if the median gap is positive, else demand if absorption is weak, else zoning if most single-family lots allow one home, else none dominant; infrastructure not yet assessed. Rehab lens: recoverable long-term vacant homes returned to use per year where buying and rehabbing costs less than a rehabbed home is worth (D-061).",
       constraint_counts: Object.fromEntries(["seasonal / second-home market", "value gap", "demand", "zoning", "none dominant"].map((k) => [k, valueGaps.filter((x) => x.constraint === k).length])),
@@ -2814,6 +2848,7 @@ async function main(): Promise<void> {
   }
   if (lihtc) console.log(`  Federal LIHTC expansion (current law from 2026; added credit-financed homes placed in service ${y0}–${y1}, not in the permit baseline) ${fmtRange(range(lihtc.total))}; net homes with it = ${fmtRange(range(addDraws(netHomesDraws, lihtc.total)))}.`);
   if (oc && ocHomes) console.log(`  Homes from office conversion ${y0}–${y1} (not new-construction permits; ${oc.variant}) ${fmtRange(range(ocHomes))}; net homes with them = ${fmtRange(range(addDraws(netHomesDraws, ocHomes)))}.`);
+  if (SLK) console.log(`  STRESS SCENARIO, NOT A FORECAST: high mortgage-rate lock-in (${SLK.level}; D-165).`);
   console.log(`  Homes reaching the market for new households (adds ${fmtRange(range(releaseStateDraws))} released by older owners — turnover, not net additions) = ${fmtRange(range(toMarketDraws))}.`);
   const short = demoCounties.filter((c) => c.balance_2027_2031.reading.startsWith("shortage")).length;
   console.log(asOf ? "Demographics: not run as of a past date (projection inputs postdate the cutoff)." : `Demographics (D-062): ${short} of ${demoCounties.length} counties short of homes 2027–2031 (net household growth > new homes + net vacant returns).`);

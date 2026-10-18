@@ -1,0 +1,94 @@
+{
+ "description": "E-129 registered feasibility step: data coverage only; no fit, back-test or outcome was run or read.",
+ "first_year_outstanding": 2013,
+ "lag_years": 1,
+ "channel_a_new_construction": {
+  "informed_start_years_registered_lag": [
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019
+  ],
+  "informed_start_years_lenient_lag0": [
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019
+  ],
+  "non_overlapping_training_years": {
+   "2014": [
+    2019
+   ],
+   "2015": [],
+   "2016": [],
+   "2017": [],
+   "2018": [],
+   "2019": [
+    2014
+   ]
+  },
+  "checks": {
+   "F_a1_bust_start_years_informed": {
+    "value": 0,
+    "need": ">= 1",
+    "pass": false
+   },
+   "F_a2_start_years_informed": {
+    "value": 6,
+    "need": ">= 10 of 15",
+    "pass": false
+   },
+   "F_a3_every_informed_start_year_has_a_non_overlapping_training_year": {
+    "value": 2,
+    "need": "= 6 (and > 0)",
+    "pass": false
+   }
+  },
+  "feasible": false
+ },
+ "channel_b_releases": {
+  "windows": [
+   {
+    "window": "2010-2020",
+    "years_needed": [
+     2009
+    ],
+    "years_missing": [
+     2009
+    ]
+   }
+  ],
+  "validation_states": [
+   "AZ",
+   "FL",
+   "MN",
+   "OH"
+  ],
+  "tuning_states": [
+   "NH",
+   "PA"
+  ],
+  "checks": {
+   "F_b1_release_window_fully_covered": {
+    "value": 0,
+    "need": ">= 1",
+    "pass": false
+   },
+   "F_b2_validation_state_windows": {
+    "value": 0,
+    "need": ">= 10",
+    "pass": false
+   }
+  },
+  "feasible": false
+ },
+ "verdict": {
+  "a": "STOP after feasibility (registered rule): no fit, back-test or outcome",
+  "b": "STOP after feasibility (registered rule): no fit, back-test or outcome"
+ }
+}

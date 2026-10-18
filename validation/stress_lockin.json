@@ -1,0 +1,288 @@
+{
+ "description": "High mortgage-rate lock-in stress scenario (D-165): a STRESS SCENARIO, NOT A FORECAST, and NOT FITTED.",
+ "label": "stress scenario, not a forecast",
+ "fitted": false,
+ "decision": "D-165",
+ "parameters": "assumptions/reporting/stress_lockin.yaml",
+ "settings": {
+  "mild": {
+   "release_rate_multiplier": 0.98,
+   "share_to_market_multiplier": 0.98,
+   "new_construction_uplift": 0.01
+  },
+  "central": {
+   "release_rate_multiplier": 0.95,
+   "share_to_market_multiplier": 0.95,
+   "new_construction_uplift": 0.03
+  },
+  "strong": {
+   "release_rate_multiplier": 0.92,
+   "share_to_market_multiplier": 0.9,
+   "new_construction_uplift": 0.05
+  }
+ },
+ "draws": "live (1,000)",
+ "states": {
+  "42": {
+   "name": "Pennsylvania",
+   "unstressed": {
+    "net_homes_2027_2031": {
+     "p10": 148664,
+     "p50": 166258,
+     "p90": 196983
+    },
+    "released_by_older_owners_2027_2031": {
+     "p10": 196059,
+     "p50": 227397,
+     "p90": 263113
+    },
+    "long_range_balance_2027_2040": {
+     "p10": 285195,
+     "p50": 365838,
+     "p90": 483497
+    },
+    "long_range_status": "likely surplus before 2030",
+    "long_range_first_likely_surplus_year": 2027
+   },
+   "stressed": {
+    "mild": {
+     "net_homes_2027_2031": {
+      "p10": 149875,
+      "p50": 167626,
+      "p90": 198671
+     },
+     "released_by_older_owners_2027_2031": {
+      "p10": 188295,
+      "p50": 218392,
+      "p90": 252694
+     },
+     "long_range_balance_2027_2040": {
+      "p10": 281078,
+      "p50": 362597,
+      "p90": 479618
+     },
+     "long_range_status": "likely surplus before 2030",
+     "long_range_first_likely_surplus_year": 2027
+    },
+    "central": {
+     "net_homes_2027_2031": {
+      "p10": 152304,
+      "p50": 170356,
+      "p90": 202047
+     },
+     "released_by_older_owners_2027_2031": {
+      "p10": 176943,
+      "p50": 205226,
+      "p90": 237459
+     },
+     "long_range_balance_2027_2040": {
+      "p10": 277056,
+      "p50": 358782,
+      "p90": 476533
+     },
+     "long_range_status": "likely surplus before 2030",
+     "long_range_first_likely_surplus_year": 2027
+    },
+    "strong": {
+     "net_homes_2027_2031": {
+      "p10": 154727,
+      "p50": 173121,
+      "p90": 205424
+     },
+     "released_by_older_owners_2027_2031": {
+      "p10": 162336,
+      "p50": 188284,
+      "p90": 217857
+     },
+     "long_range_balance_2027_2040": {
+      "p10": 272840,
+      "p50": 354716,
+      "p90": 473573
+     },
+     "long_range_status": "likely surplus before 2030",
+     "long_range_first_likely_surplus_year": 2027
+    }
+   },
+   "change_p50": {
+    "mild": {
+     "net_homes_2027_2031": 1368,
+     "released_by_older_owners_2027_2031": -9005,
+     "long_range_balance_2027_2040": -3241,
+     "net_homes_2027_2031_pct": 0.8,
+     "released_by_older_owners_2027_2031_pct": -4.0
+    },
+    "central": {
+     "net_homes_2027_2031": 4098,
+     "released_by_older_owners_2027_2031": -22171,
+     "long_range_balance_2027_2040": -7056,
+     "net_homes_2027_2031_pct": 2.5,
+     "released_by_older_owners_2027_2031_pct": -9.7
+    },
+    "strong": {
+     "net_homes_2027_2031": 6863,
+     "released_by_older_owners_2027_2031": -39113,
+     "long_range_balance_2027_2040": -11122,
+     "net_homes_2027_2031_pct": 4.1,
+     "released_by_older_owners_2027_2031_pct": -17.2
+    }
+   },
+   "effect_range_mild_to_strong": {
+    "net_homes_2027_2031": [
+     1368,
+     6863
+    ],
+    "released_by_older_owners_2027_2031": [
+     -9005,
+     -39113
+    ],
+    "long_range_balance_2027_2040": [
+     -3241,
+     -11122
+    ],
+    "net_homes_2027_2031_pct": [
+     0.8,
+     4.1
+    ],
+    "released_by_older_owners_2027_2031_pct": [
+     -4.0,
+     -17.2
+    ]
+   },
+   "check": "pass"
+  },
+  "33": {
+   "name": "New Hampshire",
+   "unstressed": {
+    "net_homes_2027_2031": {
+     "p10": 20600,
+     "p50": 25887,
+     "p90": 37604
+    },
+    "released_by_older_owners_2027_2031": {
+     "p10": 20669,
+     "p50": 24024,
+     "p90": 27897
+    },
+    "long_range_balance_2027_2040": {
+     "p10": 12922,
+     "p50": 37272,
+     "p90": 72209
+    },
+    "long_range_status": "likely surplus before 2030",
+    "long_range_first_likely_surplus_year": 2027
+   },
+   "stressed": {
+    "mild": {
+     "net_homes_2027_2031": {
+      "p10": 20813,
+      "p50": 26153,
+      "p90": 37988
+     },
+     "released_by_older_owners_2027_2031": {
+      "p10": 19851,
+      "p50": 23073,
+      "p90": 26792
+     },
+     "long_range_balance_2027_2040": {
+      "p10": 12668,
+      "p50": 37096,
+      "p90": 72384
+     },
+     "long_range_status": "likely surplus before 2030",
+     "long_range_first_likely_surplus_year": 2027
+    },
+    "central": {
+     "net_homes_2027_2031": {
+      "p10": 21239,
+      "p50": 26686,
+      "p90": 38755
+     },
+     "released_by_older_owners_2027_2031": {
+      "p10": 18654,
+      "p50": 21682,
+      "p90": 25177
+     },
+     "long_range_balance_2027_2040": {
+      "p10": 12701,
+      "p50": 37032,
+      "p90": 72944
+     },
+     "long_range_status": "likely surplus before 2030",
+     "long_range_first_likely_surplus_year": 2027
+    },
+    "strong": {
+     "net_homes_2027_2031": {
+      "p10": 21665,
+      "p50": 27219,
+      "p90": 39523
+     },
+     "released_by_older_owners_2027_2031": {
+      "p10": 17114,
+      "p50": 19892,
+      "p90": 23099
+     },
+     "long_range_balance_2027_2040": {
+      "p10": 12711,
+      "p50": 37438,
+      "p90": 73538
+     },
+     "long_range_status": "likely surplus before 2030",
+     "long_range_first_likely_surplus_year": 2027
+    }
+   },
+   "change_p50": {
+    "mild": {
+     "net_homes_2027_2031": 266,
+     "released_by_older_owners_2027_2031": -951,
+     "long_range_balance_2027_2040": -176,
+     "net_homes_2027_2031_pct": 1.0,
+     "released_by_older_owners_2027_2031_pct": -4.0
+    },
+    "central": {
+     "net_homes_2027_2031": 799,
+     "released_by_older_owners_2027_2031": -2342,
+     "long_range_balance_2027_2040": -240,
+     "net_homes_2027_2031_pct": 3.1,
+     "released_by_older_owners_2027_2031_pct": -9.7
+    },
+    "strong": {
+     "net_homes_2027_2031": 1332,
+     "released_by_older_owners_2027_2031": -4132,
+     "long_range_balance_2027_2040": 166,
+     "net_homes_2027_2031_pct": 5.1,
+     "released_by_older_owners_2027_2031_pct": -17.2
+    }
+   },
+   "effect_range_mild_to_strong": {
+    "net_homes_2027_2031": [
+     266,
+     1332
+    ],
+    "released_by_older_owners_2027_2031": [
+     -951,
+     -4132
+    ],
+    "long_range_balance_2027_2040": [
+     -176,
+     166
+    ],
+    "net_homes_2027_2031_pct": [
+     1.0,
+     5.1
+    ],
+    "released_by_older_owners_2027_2031_pct": [
+     -4.0,
+     -17.2
+    ]
+   },
+   "check": "pass"
+  }
+ },
+ "masked_states_pass_fail": {
+  "WA": "pass",
+  "NC": "pass",
+  "MI": "pass",
+  "MT": "pass"
+ },
+ "passed": true
+}

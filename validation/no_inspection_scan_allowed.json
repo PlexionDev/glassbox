@@ -275,6 +275,14 @@
   "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/expanding/own",
   "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/expanding/pooled",
   "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/contracting/own",
-  "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/contracting/pooled"
+  "validation/experiments/e131/fits.json | value at folds/####/by_held_out_state/##/contracting/pooled",
+  "validation/experiments/e129/signal.json | value at by_state/MI/####",
+  "validation/experiments/e129/signal.json | value at by_state/MT/####",
+  "validation/experiments/e129/signal.json | value at by_state/NC/####",
+  "validation/experiments/e129/signal.json | value at by_state/WA/####",
+  "validation/experiments/e129/signal.json | value at first_year_by_state/MI",
+  "validation/experiments/e129/signal.json | value at first_year_by_state/MT",
+  "validation/experiments/e129/signal.json | value at first_year_by_state/NC",
+  "validation/experiments/e129/signal.json | value at first_year_by_state/WA"
  ]
 }
