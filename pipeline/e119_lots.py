@@ -18,7 +18,8 @@ Data:   training counties only (eligible_lots.load, split "train", ordinary coun
         read by the lot-count family, so no sealed county-year (D-087) can enter; the headline runs are ordinary
         production runs (seals applied at load as everywhere).
 Output: validation/experiments/e119/diagnosis.json, validation/experiments/e119/result.json
-Usage:  uv run python -m pipeline.e119_lots diagnose|score|headlines|gates
+          retro     — report only (added after the gates ran): the six tuning retrocasts with pooling off and on.
+Usage:  uv run python -m pipeline.e119_lots diagnose|score|headlines|gates|retro
 """
 
 from __future__ import annotations
@@ -416,10 +417,40 @@ def cmd_gates() -> None:
     print(res["decision"])
 
 
+def cmd_retro() -> None:
+    """Report only (added after the gates ran; not a gate): the six tuning retrocasts re-run as of their dates with
+    state pooling off and on, as E-115 did. Tuning cases only (in-sample; never a sealed case)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from pipeline.e105_anchor import CASES, SEALED_NEVER, actual
+    from pipeline.retrocast import extract, interval_score as retro_is, load_case, run_command
+
+    def one(j):
+        case_id, mode = j
+        assert case_id in CASES and case_id not in SEALED_NEVER
+        case = load_case(case_id)
+        run_dir = OUT_RUNS / "retro" / mode / case_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        cmd = run_command(case, ROOT / f"data/asof/{case_id}", run_dir, ROOT / f"validation/retrocasts/{case_id}") + ["--lot-state-pooling", mode]
+        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        if p.returncode not in (0, 2):
+            raise SystemExit(f"{case_id} {mode}: run failed\n{p.stderr or p.stdout}")
+        q = extract(json.loads((run_dir / f"run_{case['state']}.json").read_text()), case["forecast"])
+        y = actual(case_id)
+        return {"case": case_id, "mode": mode, "p10": round(q["p10"]), "p50": round(q["p50"]), "p90": round(q["p90"]),
+                "inside_80": q["p10"] <= y <= q["p90"], "is_over_actual": round(retro_is(q, y) / y, 4)}
+
+    with ThreadPoolExecutor(4) as ex:
+        rows = list(ex.map(one, [(c, m) for m in ("off", "on") for c in CASES]))
+    (OUT_DIR / "retro.json").write_text(json.dumps(rows, indent=1) + "\n")
+    for r in rows:
+        print(r)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["diagnose", "score", "headlines", "gates"])
-    {"diagnose": cmd_diagnose, "score": cmd_score, "headlines": cmd_headlines, "gates": cmd_gates}[ap.parse_args().cmd]()
+    ap.add_argument("cmd", choices=["diagnose", "score", "headlines", "gates", "retro"])
+    {"diagnose": cmd_diagnose, "score": cmd_score, "headlines": cmd_headlines, "gates": cmd_gates, "retro": cmd_retro}[ap.parse_args().cmd]()
     return 0
 
 

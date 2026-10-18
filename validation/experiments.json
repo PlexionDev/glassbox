@@ -3647,8 +3647,25 @@
    "disclosures": "Not blind: the diagnosis (same data) was run and committed before this registration, and the components on the full training set (between-state variance 0.0065, within 0.0111, PA shift -0.014) were printed while writing the code; no candidate coverage, interval score or headline was computed before this commit. Only 9 independent states: the state-clustered 95% CI on state hold-out coverage spans roughly 0.43-0.88 today, so the test detects only gross miscalibration; the gates use point estimates. The between-state variance is estimated from 8 states in each fold (method of moments, floored at 0) with no allowance for its own estimation error. The pooled hide-one-county errors and the hide-one-state errors are both from the density-class ratio (the chosen model).",
    "registered": "2026-10-17",
    "decisions": "D-153",
-   "decision": "pending",
-   "status": "pre-registered"
+   "decision": "keep",
+   "before": {
+    "basis": "production ranges today (humming.loo_rows): other states' hide-one-state errors (state hold-out), other counties' hide-one-county errors (county hold-out), same density class",
+    "state_holdout": "80% 0.611 (95% CI 0.429-0.876), 50% 0.337 (0.186-0.602); interval score 80% 0.682, 50% 0.398 (log units); median relative 80% width 0.237; Indiana 0.37 / 0.13, Washington 0.23 / 0.09",
+    "county_holdout": "80% 0.777 (0.685-0.871), 50% 0.487 (0.362-0.633); interval score 80% 0.443, 50% 0.271; median relative 80% width 0.271",
+    "PA": "ADU 3,713 (2,096-6,215); missing middle 6,645 (3,674-10,810); baseline 136,542",
+    "NH": "ADU 26 (14-47); missing middle 914 (453-1,608); baseline 26,790"
+   },
+   "after": {
+    "state_holdout": "80% 0.762 (0.650-0.944), 50% 0.580 (0.412-0.835) (T1 pass); interval score 80% 0.511 (change -0.171, SE 0.098), 50% 0.312 (-0.086, SE 0.041) (T2 pass); median relative 80% width 0.289; Indiana 0.60 / 0.36, Washington 0.50 / 0.18, the other seven states 0.75-1.00 / 0.50-1.00; state-weighted 0.84 / 0.67",
+    "county_holdout": "80% 0.793 (0.739-0.881), 50% 0.534 (0.417-0.709) (N1 pass: distance from nominal 0.023 -> 0.007 and 0.013 -> 0.034); interval score 80% 0.405 (-0.037, SE 0.023), 50% 0.241 (-0.030, SE 0.022) (N2 pass); median relative 80% width 0.226 (N4 pass)",
+    "PA": "ADU 3,665 (2,080-6,163), -1.3%; missing middle 6,549 (3,634-10,706), -1.4%; baseline unchanged (N3 pass); widths 0.99x (N4 pass)",
+    "NH": "ADU 26 (14-47), unchanged; missing middle 913 (455-1,612), -0.1%; baseline unchanged; widths 1.00x",
+    "components": "between-state variance 0.0065, within-state 0.0111 (log scale); weights CT/PA 0.78, UT 0.70, MA 0.85, MD 0.92, NY 0.93, WA 0.93, OH 0.95, IN 0.98; PA shift -0.014; a state with no validation county: shift 0, variance 0.0065",
+    "goldens_300_draws": "medians: PA ADU -1.9%, MM -1.4%; NH ADU 25 -> 24, MM +0.1%; CA ADU 0.0%, MM +3.1%; FL +1.2% / -0.7%; OH -1.3% / +0.4%; TX +2.0% / +1.5%; WA +0.9% / +0.8%; baselines, parking, fees and TOD unchanged (field diff: eligible lots, ADU, ADU types, missing middle, sensitivity, long-range context and the report-only rent and price block only)",
+    "retrocasts_report_only": "six tuning cases re-run as of their dates (added after the gates; not a gate): every 80% inside/outside status unchanged, medians within 2% (validation/experiments/e119/retro.json)"
+   },
+   "note": "ADOPT: all six pre-registered gates pass (validation/experiments/e119/result.json). Weak test: 9 independent states; the 80% coverage CI still spans 0.65-0.94 and the interval-score gains' CIs include zero at the state level. Coverage in band is helped by Indiana's weight (70 of 193 counties): Indiana and Washington stay under-covered and the other seven states are over-covered (state-weighted 0.84 / 0.67), so a state without parcel data gets a range that is about right on average across these nine states, not for each. Gate N3 covered PA and NH only, as registered; California's missing-middle median moved +3.1% in the golden run (300 draws). Adopted: eligible_lot_state_pooling = 1 (assumptions/eligibility.yaml, eligibility-v3); validation writes production_ranges; criterion 1 reads production's own held-out ranges (both eligible-lot rows now met); goldens accepted after a field diff; external benchmark panel rebuilt; scorecard unaffected (its eligible-lot rows read the unchanged hide-one-county errors), not regenerated.",
+   "closed": "2026-10-17"
   }
  ]
 }

@@ -12,7 +12,7 @@
    "name": "Calibration",
    "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
    "status": "not met",
-   "summary": "state all: 50 0.382 (gap -0.018); held-out state eligible lots, hide-one-state: 80 0.611 (gap -0.089); held-out state eligible lots, hide-one-state: 50 0.337 (gap -0.063); held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)",
+   "summary": "state all: 50 0.382 (gap -0.018); held-out state releases, owners 65-74 -> 75-84: 80 0.514 (gap -0.186); held-out state releases, owners 75-plus -> 85-plus: 80 0.996 (gap +0.096)",
    "not_yet_measurable": [
     "city 2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges) 50%",
     "held-out state releases, owners 65-74 -> 75-84 50%",
@@ -1082,27 +1082,27 @@
      "level": "county",
      "horizon": "current",
      "breakdown": "eligible lots, hide-one-county",
-     "source": "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
+     "source": "validation/eligible_lots_validation.json lot_count.production_ranges (training counties; locked counties excluded)",
      "n_obs": 193,
      "n_independent_cases": 9,
      "n_folds": null,
-     "coverage_80": 0.777,
+     "coverage_80": 0.793,
      "ci95_80": [
-      0.685,
-      0.87
+      0.74,
+      0.879
      ],
-     "coverage_50": 0.487,
+     "coverage_50": 0.534,
      "ci95_50": [
-      0.368,
-      0.63
+      0.419,
+      0.714
      ],
      "median_width_abs": null,
      "median_width_rel": {
-      "50": 0.122,
-      "80": 0.271
+      "50": 0.105,
+      "80": 0.226
      },
      "gating": true,
-     "note": "range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
+     "note": "range = production's state-pooled range (E-119): partially pooled state shift + between-state normal term + within-state errors of the same density class, every part refitted without the held-out unit (the state's other counties as evidence); independent cases = states; relative width = exp(hi) - exp(lo)",
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
@@ -1142,31 +1142,31 @@
      "level": "held-out state",
      "horizon": "current",
      "breakdown": "eligible lots, hide-one-state",
-     "source": "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
+     "source": "validation/eligible_lots_validation.json lot_count.production_ranges (training counties; locked counties excluded)",
      "n_obs": 193,
      "n_independent_cases": 9,
      "n_folds": null,
-     "coverage_80": 0.611,
+     "coverage_80": 0.762,
      "ci95_80": [
-      0.428,
-      0.876
+      0.639,
+      0.942
      ],
-     "coverage_50": 0.337,
+     "coverage_50": 0.58,
      "ci95_50": [
-      0.182,
-      0.578
+      0.398,
+      0.834
      ],
      "median_width_abs": null,
      "median_width_rel": {
-      "50": 0.138,
-      "80": 0.237
+      "50": 0.146,
+      "80": 0.289
      },
      "gating": true,
-     "note": "range = 10th-90th (25th-75th) percentile of the other states' hide-one-state errors in the same density class, the distribution the model draws from; independent cases = states; relative width = exp(hi) - exp(lo)",
-     "status_80": "not met",
-     "gap_80": -0.089,
-     "status_50": "not met",
-     "gap_50": -0.063
+     "note": "range = production's state-pooled range (E-119): partially pooled state shift + between-state normal term + within-state errors of the same density class, every part refitted without the held-out unit (no county of the state in the fit); independent cases = states; relative width = exp(hi) - exp(lo)",
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "held-out state",
@@ -2709,7 +2709,7 @@
  "inputs": {
   "validation/baseline_humming_rows.json": "c68aa37efcfad42dd003d02e35e3634ddaf262c25f700eb82fb77386807384d0",
   "validation/baseline_benchmarks.json": "6857003491a70dc311a7f0e44bf6bacdd7679863d9d96f8b0a714364da7e977e",
-  "validation/eligible_lots_validation.json": "5e888c0edc723c43912374d312ad3e35c73611d4af4068e90be328da0e27179d",
+  "validation/eligible_lots_validation.json": "729be56482dfd04258fd782d02459547cd20f22c84794c3d93a5e34e6bc6c3ea",
   "validation/release_validation_states.json": "3e496ea28bad907f9e005d507b192c0a16b6cc921752d7d0878a95e09e875603",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
