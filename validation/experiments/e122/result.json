@@ -634,6 +634,15 @@
  },
  "passes_all": false,
  "decision": "REJECT: production unchanged",
+ "inputs": {
+  "commit": "98ccf0d",
+  "bt_prod.json": "8bcd815da29ba523eff7b8c4ce7f9ff47918d3981c9664d6b4e057e127e6f62e",
+  "bt_E122.json": "4e606e2715e30ee046b7a198d0ffc77876fa445a8788c338cf997d7efe2772e2",
+  "hr_prod.json": "13aaf0eb72a233b0b7a79372a30c0e42f1d96982343a16acadcfab171885e5bc",
+  "hr_E122.json": "8a3fbb0dfd56cc12a6fb1bb2fd61cc68c523430578824698218dd7b4da02721f",
+  "retro.json": "f61a92ace139cebfec149b45b16b71db3319590fe68c09084d37b990509be296",
+  "anchor_E122.json": "8fc08b10e5bb4c7785da2ac7aeee4d9bb107c8d642e76ea07c295f7768ec7a45"
+ },
  "humming_before_after": {
   "method": "make humming HUMMING_DIR=outputs/e122/humming_{before,after}; after = validation/baseline_benchmarks.json and baseline_humming_rows.json regenerated with the candidate (E-058 benchmark-table command plus --anchor outputs/e122/anchor_E122.json), then restored; the cycle rows (criterion 4, reported) are not regenerated: the candidate's bust/expansion/full-cycle bias is in targets",
   "summary": {
@@ -746,5 +755,8 @@
   },
   "note": "reported, not gating: the gain on the 2010-2019 start years is reversed by the bust start years"
  },
- "retrocast_note": "ca_adu_2017 and nh_adu_2017 score the ADU increment, not the baseline, so they cannot move; Houston, Portland and Austin (city series) worsen"
+ "retrocast_note": "ca_adu_2017 and nh_adu_2017 score the ADU increment, not the baseline, so they cannot move; Houston, Portland and Austin (city series) worsen",
+ "note_n1": "N1 fails by 0.001 on 3-decimal coverage (|0.653-0.80| = 0.147 vs 0.126 + 0.02); the verdict does not depend on it (7 other gates fail)",
+ "note_fit_timing": "Fits use outcomes of non-overlapping later start years (registered cross-validation, leave-state-out), so start years 2005-2009 and the retrocasts are out of sample but not real time",
+ "note_rerun": "gates re-run after review (commit recorded in inputs) only to record input hashes; every gate, target and summary identical"
 }

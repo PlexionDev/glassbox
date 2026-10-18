@@ -5552,8 +5552,8 @@
    "information_date": "2016-06-01",
    "vintage": 2015,
    "vintage_public": "2016-04-01",
-   "irs_pair": "1314",
-   "irs_public": "2016-04-01",
+   "irs_pair": null,
+   "irs_public": null,
    "states": {
     "01": {
      "m": 0.001275,
@@ -5564,8 +5564,7 @@
       2014,
       2015
      ],
-     "population_last": 4858979,
-     "irs_m_domestic": -0.000856
+     "population_last": 4858979
     },
     "02": {
      "m": -0.006306,
@@ -5576,8 +5575,7 @@
       2014,
       2015
      ],
-     "population_last": 738432,
-     "irs_m_domestic": -0.010888
+     "population_last": 738432
     },
     "04": {
      "m": 0.00813,
@@ -5588,8 +5586,7 @@
       2014,
       2015
      ],
-     "population_last": 6828065,
-     "irs_m_domestic": 0.00332
+     "population_last": 6828065
     },
     "05": {
      "m": 0.000604,
@@ -5600,8 +5597,7 @@
       2014,
       2015
      ],
-     "population_last": 2978204,
-     "irs_m_domestic": -0.001429
+     "population_last": 2978204
     },
     "06": {
      "m": 0.003057,
@@ -5612,8 +5608,7 @@
       2014,
       2015
      ],
-     "population_last": 39144818,
-     "irs_m_domestic": -0.001447
+     "population_last": 39144818
     },
     "08": {
      "m": 0.01054,
@@ -5624,8 +5619,7 @@
       2014,
       2015
      ],
-     "population_last": 5456574,
-     "irs_m_domestic": 0.00548
+     "population_last": 5456574
     },
     "09": {
      "m": -0.001706,
@@ -5636,8 +5630,7 @@
       2014,
       2015
      ],
-     "population_last": 3590886,
-     "irs_m_domestic": -0.004622
+     "population_last": 3590886
     },
     "10": {
      "m": 0.00731,
@@ -5648,8 +5641,7 @@
       2014,
       2015
      ],
-     "population_last": 945934,
-     "irs_m_domestic": 0.001867
+     "population_last": 945934
     },
     "11": {
      "m": 0.012268,
@@ -5660,8 +5652,7 @@
       2014,
       2015
      ],
-     "population_last": 672228,
-     "irs_m_domestic": -0.006372
+     "population_last": 672228
     },
     "12": {
      "m": 0.013633,
@@ -5672,8 +5663,7 @@
       2014,
       2015
      ],
-     "population_last": 20271272,
-     "irs_m_domestic": 0.00595
+     "population_last": 20271272
     },
     "13": {
      "m": 0.004391,
@@ -5684,8 +5674,7 @@
       2014,
       2015
      ],
-     "population_last": 10214860,
-     "irs_m_domestic": 0.0013
+     "population_last": 10214860
     },
     "15": {
      "m": 0.003582,
@@ -5696,8 +5685,7 @@
       2014,
       2015
      ],
-     "population_last": 1431603,
-     "irs_m_domestic": -0.003556
+     "population_last": 1431603
     },
     "16": {
      "m": 0.005464,
@@ -5708,8 +5696,7 @@
       2014,
       2015
      ],
-     "population_last": 1654930,
-     "irs_m_domestic": 0.003765
+     "population_last": 1654930
     },
     "17": {
      "m": -0.004233,
@@ -5720,8 +5707,7 @@
       2014,
       2015
      ],
-     "population_last": 12859995,
-     "irs_m_domestic": -0.006295
+     "population_last": 12859995
     },
     "18": {
      "m": 0.000653,
@@ -5732,8 +5718,7 @@
       2014,
       2015
      ],
-     "population_last": 6619680,
-     "irs_m_domestic": -0.000863
+     "population_last": 6619680
     },
     "19": {
      "m": 0.001644,
@@ -5744,8 +5729,7 @@
       2014,
       2015
      ],
-     "population_last": 3123899,
-     "irs_m_domestic": -0.000836
+     "population_last": 3123899
     },
     "20": {
      "m": -0.002108,
@@ -5756,8 +5740,7 @@
       2014,
       2015
      ],
-     "population_last": 2911641,
-     "irs_m_domestic": -0.003906
+     "population_last": 2911641
     },
     "21": {
      "m": 0.00053,
@@ -5768,8 +5751,7 @@
       2014,
       2015
      ],
-     "population_last": 4425092,
-     "irs_m_domestic": -0.001819
+     "population_last": 4425092
     },
     "22": {
      "m": 0.000547,
@@ -5780,8 +5762,7 @@
       2014,
       2015
      ],
-     "population_last": 4670724,
-     "irs_m_domestic": -0.001767
+     "population_last": 4670724
     },
     "23": {
      "m": 0.000498,
@@ -5792,8 +5773,7 @@
       2014,
       2015
      ],
-     "population_last": 1329328,
-     "irs_m_domestic": 0.001164
+     "population_last": 1329328
     },
     "24": {
      "m": 0.002303,
@@ -5804,8 +5784,7 @@
       2014,
       2015
      ],
-     "population_last": 6006401,
-     "irs_m_domestic": -0.000497
+     "population_last": 6006401
     },
     "25": {
      "m": 0.004376,
@@ -5816,8 +5795,7 @@
       2014,
       2015
      ],
-     "population_last": 6794422,
-     "irs_m_domestic": -0.00273
+     "population_last": 6794422
     },
     "26": {
      "m": -0.000902,
@@ -5828,8 +5806,7 @@
       2014,
       2015
      ],
-     "population_last": 9922576,
-     "irs_m_domestic": -0.002368
+     "population_last": 9922576
     },
     "27": {
      "m": 0.001489,
@@ -5840,8 +5817,7 @@
       2014,
       2015
      ],
-     "population_last": 5489594,
-     "irs_m_domestic": -0.001578
+     "population_last": 5489594
     },
     "28": {
      "m": -0.002035,
@@ -5852,8 +5828,7 @@
       2014,
       2015
      ],
-     "population_last": 2992333,
-     "irs_m_domestic": -0.002773
+     "population_last": 2992333
     },
     "29": {
      "m": 0.000248,
@@ -5864,8 +5839,7 @@
       2014,
       2015
      ],
-     "population_last": 6083672,
-     "irs_m_domestic": -0.001244
+     "population_last": 6083672
     },
     "30": {
      "m": 0.005765,
@@ -5876,8 +5850,7 @@
       2014,
       2015
      ],
-     "population_last": 1032949,
-     "irs_m_domestic": 0.003079
+     "population_last": 1032949
     },
     "31": {
      "m": 0.001422,
@@ -5888,8 +5861,7 @@
       2014,
       2015
      ],
-     "population_last": 1896190,
-     "irs_m_domestic": -0.00138
+     "population_last": 1896190
     },
     "32": {
      "m": 0.010785,
@@ -5900,8 +5872,7 @@
       2014,
       2015
      ],
-     "population_last": 2890845,
-     "irs_m_domestic": 0.005612
+     "population_last": 2890845
     },
     "33": {
      "m": 0.00114,
@@ -5912,8 +5883,7 @@
       2014,
       2015
      ],
-     "population_last": 1330608,
-     "irs_m_domestic": 0.000846
+     "population_last": 1330608
     },
     "34": {
      "m": -8.7e-05,
@@ -5924,8 +5894,7 @@
       2014,
       2015
      ],
-     "population_last": 8958013,
-     "irs_m_domestic": -0.004986
+     "population_last": 8958013
     },
     "35": {
      "m": -0.004479,
@@ -5936,8 +5905,7 @@
       2014,
       2015
      ],
-     "population_last": 2085109,
-     "irs_m_domestic": -0.004742
+     "population_last": 2085109
     },
     "36": {
      "m": -0.000712,
@@ -5948,8 +5916,7 @@
       2014,
       2015
      ],
-     "population_last": 19795791,
-     "irs_m_domestic": -0.006263
+     "population_last": 19795791
     },
     "37": {
      "m": 0.006134,
@@ -5960,8 +5927,7 @@
       2014,
       2015
      ],
-     "population_last": 10042802,
-     "irs_m_domestic": 0.002027
+     "population_last": 10042802
     },
     "38": {
      "m": 0.018542,
@@ -5972,8 +5938,7 @@
       2014,
       2015
      ],
-     "population_last": 756927,
-     "irs_m_domestic": 0.007612
+     "population_last": 756927
     },
     "39": {
      "m": -0.000356,
@@ -5984,8 +5949,7 @@
       2014,
       2015
      ],
-     "population_last": 11613423,
-     "irs_m_domestic": -0.001542
+     "population_last": 11613423
     },
     "40": {
      "m": 0.004078,
@@ -5996,8 +5960,7 @@
       2014,
       2015
      ],
-     "population_last": 3911338,
-     "irs_m_domestic": 0.000838
+     "population_last": 3911338
     },
     "41": {
      "m": 0.007635,
@@ -6008,8 +5971,7 @@
       2014,
       2015
      ],
-     "population_last": 4028977,
-     "irs_m_domestic": 0.004858
+     "population_last": 4028977
     },
     "42": {
      "m": -9.2e-05,
@@ -6020,8 +5982,7 @@
       2014,
       2015
      ],
-     "population_last": 12802503,
-     "irs_m_domestic": -0.002072
+     "population_last": 12802503
     },
     "44": {
      "m": 0.000151,
@@ -6032,8 +5993,7 @@
       2014,
       2015
      ],
-     "population_last": 1056298,
-     "irs_m_domestic": -0.003594
+     "population_last": 1056298
     },
     "45": {
      "m": 0.009204,
@@ -6044,8 +6004,7 @@
       2014,
       2015
      ],
-     "population_last": 4896146,
-     "irs_m_domestic": 0.006263
+     "population_last": 4896146
     },
     "46": {
      "m": 0.003173,
@@ -6056,8 +6015,7 @@
       2014,
       2015
      ],
-     "population_last": 858469,
-     "irs_m_domestic": -0.00037
+     "population_last": 858469
     },
     "47": {
      "m": 0.004546,
@@ -6068,8 +6026,7 @@
       2014,
       2015
      ],
-     "population_last": 6600299,
-     "irs_m_domestic": 0.002521
+     "population_last": 6600299
     },
     "48": {
      "m": 0.009246,
@@ -6080,8 +6037,7 @@
       2014,
       2015
      ],
-     "population_last": 27469114,
-     "irs_m_domestic": 0.008657
+     "population_last": 27469114
     },
     "49": {
      "m": 0.00383,
@@ -6092,8 +6048,7 @@
       2014,
       2015
      ],
-     "population_last": 2995919,
-     "irs_m_domestic": -0.000923
+     "population_last": 2995919
     },
     "50": {
      "m": -0.000865,
@@ -6104,8 +6059,7 @@
       2014,
       2015
      ],
-     "population_last": 626042,
-     "irs_m_domestic": -0.001894
+     "population_last": 626042
     },
     "51": {
      "m": 0.002864,
@@ -6116,8 +6070,7 @@
       2014,
       2015
      ],
-     "population_last": 8382993,
-     "irs_m_domestic": -0.003435
+     "population_last": 8382993
     },
     "53": {
      "m": 0.007774,
@@ -6128,8 +6081,7 @@
       2014,
       2015
      ],
-     "population_last": 7170351,
-     "irs_m_domestic": 0.003818
+     "population_last": 7170351
     },
     "54": {
      "m": -0.00137,
@@ -6140,8 +6092,7 @@
       2014,
       2015
      ],
-     "population_last": 1844128,
-     "irs_m_domestic": -0.002009
+     "population_last": 1844128
     },
     "55": {
      "m": -0.000483,
@@ -6152,8 +6103,7 @@
       2014,
       2015
      ],
-     "population_last": 5771337,
-     "irs_m_domestic": -0.001741
+     "population_last": 5771337
     },
     "56": {
      "m": -0.000119,
@@ -6164,8 +6114,7 @@
       2014,
       2015
      ],
-     "population_last": 586107,
-     "irs_m_domestic": -0.002619
+     "population_last": 586107
     }
    }
   },
@@ -6174,7 +6123,7 @@
    "vintage": 2016,
    "vintage_public": "2017-04-01",
    "irs_pair": "1415",
-   "irs_public": "2016-11-01",
+   "irs_public": "2017-05-01",
    "states": {
     "01": {
      "m": 0.000759,
@@ -6795,7 +6744,7 @@
    "vintage": 2017,
    "vintage_public": "2018-04-01",
    "irs_pair": "1516",
-   "irs_public": "2017-12-01",
+   "irs_public": "2018-06-01",
    "states": {
     "01": {
      "m": 0.000983,
@@ -7416,7 +7365,7 @@
    "vintage": 2018,
    "vintage_public": "2019-05-01",
    "irs_pair": "1617",
-   "irs_public": "2018-11-01",
+   "irs_public": "2019-05-01",
    "states": {
     "01": {
      "m": 0.001253,
@@ -8036,8 +7985,8 @@
    "information_date": "2020-06-01",
    "vintage": 2019,
    "vintage_public": "2020-04-01",
-   "irs_pair": "1718",
-   "irs_public": "2020-01-01",
+   "irs_pair": "1617",
+   "irs_public": "2019-05-01",
    "states": {
     "01": {
      "m": 0.001785,
@@ -8049,7 +7998,7 @@
       2019
      ],
      "population_last": 4903185,
-     "irs_m_domestic": 0.001674
+     "irs_m_domestic": 0.002529
     },
     "02": {
      "m": -0.012266,
@@ -8061,7 +8010,7 @@
       2019
      ],
      "population_last": 731545,
-     "irs_m_domestic": -0.012175
+     "irs_m_domestic": -0.020611
     },
     "04": {
      "m": 0.01261,
@@ -8073,7 +8022,7 @@
       2019
      ],
      "population_last": 7278717,
-     "irs_m_domestic": 0.009285
+     "irs_m_domestic": 0.010883
     },
     "05": {
      "m": 0.001299,
@@ -8085,7 +8034,7 @@
       2019
      ],
      "population_last": 3017804,
-     "irs_m_domestic": 0.000796
+     "irs_m_domestic": 0.001723
     },
     "06": {
      "m": -0.002015,
@@ -8097,7 +8046,7 @@
       2019
      ],
      "population_last": 39512223,
-     "irs_m_domestic": -0.003892
+     "irs_m_domestic": -0.004546
     },
     "08": {
      "m": 0.008306,
@@ -8109,7 +8058,7 @@
       2019
      ],
      "population_last": 5758736,
-     "irs_m_domestic": 0.004633
+     "irs_m_domestic": 0.005912
     },
     "09": {
      "m": -0.002291,
@@ -8121,7 +8070,7 @@
       2019
      ],
      "population_last": 3565287,
-     "irs_m_domestic": -0.004099
+     "irs_m_domestic": -0.005519
     },
     "10": {
      "m": 0.007077,
@@ -8133,7 +8082,7 @@
       2019
      ],
      "population_last": 973764,
-     "irs_m_domestic": 0.007324
+     "irs_m_domestic": 0.007564
     },
     "11": {
      "m": 0.003551,
@@ -8145,7 +8094,7 @@
       2019
      ],
      "population_last": 705749,
-     "irs_m_domestic": -0.009565
+     "irs_m_domestic": -0.018126
     },
     "12": {
      "m": 0.01299,
@@ -8157,7 +8106,7 @@
       2019
      ],
      "population_last": 21477737,
-     "irs_m_domestic": 0.005485
+     "irs_m_domestic": 0.009258
     },
     "13": {
      "m": 0.00584,
@@ -8169,7 +8118,7 @@
       2019
      ],
      "population_last": 10617423,
-     "irs_m_domestic": 0.003446
+     "irs_m_domestic": 0.004632
     },
     "15": {
      "m": -0.006344,
@@ -8181,7 +8130,7 @@
       2019
      ],
      "population_last": 1415872,
-     "irs_m_domestic": -0.006861
+     "irs_m_domestic": -0.013866
     },
     "16": {
      "m": 0.015182,
@@ -8193,7 +8142,7 @@
       2019
      ],
      "population_last": 1787065,
-     "irs_m_domestic": 0.013134
+     "irs_m_domestic": 0.019008
     },
     "17": {
      "m": -0.006898,
@@ -8205,7 +8154,7 @@
       2019
      ],
      "population_last": 12671821,
-     "irs_m_domestic": -0.006877
+     "irs_m_domestic": -0.010422
     },
     "18": {
      "m": 0.002217,
@@ -8217,7 +8166,7 @@
       2019
      ],
      "population_last": 6732219,
-     "irs_m_domestic": 0.000939
+     "irs_m_domestic": 0.000468
     },
     "19": {
      "m": -0.000261,
@@ -8229,7 +8178,7 @@
       2019
      ],
      "population_last": 3155070,
-     "irs_m_domestic": -0.000798
+     "irs_m_domestic": -0.001393
     },
     "20": {
      "m": -0.003235,
@@ -8241,7 +8190,7 @@
       2019
      ],
      "population_last": 2913314,
-     "irs_m_domestic": -0.003474
+     "irs_m_domestic": -0.006243
     },
     "21": {
      "m": 0.000616,
@@ -8253,7 +8202,7 @@
       2019
      ],
      "population_last": 4467673,
-     "irs_m_domestic": 3.5e-05
+     "irs_m_domestic": 5.2e-05
     },
     "22": {
      "m": -0.005172,
@@ -8265,7 +8214,7 @@
       2019
      ],
      "population_last": 4648794,
-     "irs_m_domestic": -0.004279
+     "irs_m_domestic": -0.006074
     },
     "23": {
      "m": 0.00488,
@@ -8277,7 +8226,7 @@
       2019
      ],
      "population_last": 1344212,
-     "irs_m_domestic": 0.004442
+     "irs_m_domestic": 0.007303
     },
     "24": {
      "m": -0.001031,
@@ -8289,7 +8238,7 @@
       2019
      ],
      "population_last": 6045680,
-     "irs_m_domestic": -0.002722
+     "irs_m_domestic": -0.004247
     },
     "25": {
      "m": 0.001613,
@@ -8301,7 +8250,7 @@
       2019
      ],
      "population_last": 6892503,
-     "irs_m_domestic": -0.003938
+     "irs_m_domestic": -0.005272
     },
     "26": {
      "m": -0.000191,
@@ -8313,7 +8262,7 @@
       2019
      ],
      "population_last": 9986857,
-     "irs_m_domestic": -0.000767
+     "irs_m_domestic": -0.000243
     },
     "27": {
      "m": 0.002588,
@@ -8325,7 +8274,7 @@
       2019
      ],
      "population_last": 5639632,
-     "irs_m_domestic": 0.000667
+     "irs_m_domestic": 0.001757
     },
     "28": {
      "m": -0.003022,
@@ -8337,7 +8286,7 @@
       2019
      ],
      "population_last": 2976149,
-     "irs_m_domestic": -0.0022
+     "irs_m_domestic": -0.002408
     },
     "29": {
      "m": 0.000823,
@@ -8349,7 +8298,7 @@
       2019
      ],
      "population_last": 6137428,
-     "irs_m_domestic": -0.000211
+     "irs_m_domestic": -4.6e-05
     },
     "30": {
      "m": 0.007074,
@@ -8361,7 +8310,7 @@
       2019
      ],
      "population_last": 1068778,
-     "irs_m_domestic": 0.003426
+     "irs_m_domestic": 0.008806
     },
     "31": {
      "m": 1.3e-05,
@@ -8373,7 +8322,7 @@
       2019
      ],
      "population_last": 1934408,
-     "irs_m_domestic": -0.002028
+     "irs_m_domestic": -0.003043
     },
     "32": {
      "m": 0.014515,
@@ -8385,7 +8334,7 @@
       2019
      ],
      "population_last": 3080156,
-     "irs_m_domestic": 0.012416
+     "irs_m_domestic": 0.014511
     },
     "33": {
      "m": 0.004478,
@@ -8397,7 +8346,7 @@
       2019
      ],
      "population_last": 1359711,
-     "irs_m_domestic": 0.003254
+     "irs_m_domestic": 0.00599
     },
     "34": {
      "m": -0.002427,
@@ -8409,7 +8358,7 @@
       2019
      ],
      "population_last": 8882190,
-     "irs_m_domestic": -0.003726
+     "irs_m_domestic": -0.005257
     },
     "35": {
      "m": -0.001565,
@@ -8421,7 +8370,7 @@
       2019
      ],
      "population_last": 2096829,
-     "irs_m_domestic": -0.001075
+     "irs_m_domestic": -0.003442
     },
     "36": {
      "m": -0.006475,
@@ -8433,7 +8382,7 @@
       2019
      ],
      "population_last": 19453561,
-     "irs_m_domestic": -0.008156
+     "irs_m_domestic": -0.011517
     },
     "37": {
      "m": 0.008222,
@@ -8445,7 +8394,7 @@
       2019
      ],
      "population_last": 10488084,
-     "irs_m_domestic": 0.005451
+     "irs_m_domestic": 0.007518
     },
     "38": {
      "m": -0.002606,
@@ -8457,7 +8406,7 @@
       2019
      ],
      "population_last": 762062,
-     "irs_m_domestic": -0.00493
+     "irs_m_domestic": -0.01426
     },
     "39": {
      "m": 0.000243,
@@ -8469,7 +8418,7 @@
       2019
      ],
      "population_last": 11689100,
-     "irs_m_domestic": -0.000581
+     "irs_m_domestic": -0.000906
     },
     "40": {
      "m": 0.00018,
@@ -8481,7 +8430,7 @@
       2019
      ],
      "population_last": 3956971,
-     "irs_m_domestic": 2.7e-05
+     "irs_m_domestic": -0.00218
     },
     "41": {
      "m": 0.008539,
@@ -8493,7 +8442,7 @@
       2019
      ],
      "population_last": 4217737,
-     "irs_m_domestic": 0.004479
+     "irs_m_domestic": 0.008412
     },
     "42": {
      "m": 0.000379,
@@ -8505,7 +8454,7 @@
       2019
      ],
      "population_last": 12801989,
-     "irs_m_domestic": -0.000858
+     "irs_m_domestic": -0.001576
     },
     "44": {
      "m": 0.000199,
@@ -8517,7 +8466,7 @@
       2019
      ],
      "population_last": 1059361,
-     "irs_m_domestic": -0.002003
+     "irs_m_domestic": -0.003224
     },
     "45": {
      "m": 0.011295,
@@ -8529,7 +8478,7 @@
       2019
      ],
      "population_last": 5148714,
-     "irs_m_domestic": 0.00883
+     "irs_m_domestic": 0.01313
     },
     "46": {
      "m": 0.003199,
@@ -8541,7 +8490,7 @@
       2019
      ],
      "population_last": 884659,
-     "irs_m_domestic": 0.000831
+     "irs_m_domestic": 0.001023
     },
     "47": {
      "m": 0.007327,
@@ -8553,7 +8502,7 @@
       2019
      ],
      "population_last": 6829174,
-     "irs_m_domestic": 0.004816
+     "irs_m_domestic": 0.006806
     },
     "48": {
      "m": 0.006232,
@@ -8565,7 +8514,7 @@
       2019
      ],
      "population_last": 28995881,
-     "irs_m_domestic": 0.002738
+     "irs_m_domestic": 0.003519
     },
     "49": {
      "m": 0.007569,
@@ -8577,7 +8526,7 @@
       2019
      ],
      "population_last": 3205958,
-     "irs_m_domestic": 0.002458
+     "irs_m_domestic": 0.004004
     },
     "50": {
      "m": 0.000502,
@@ -8589,7 +8538,7 @@
       2019
      ],
      "population_last": 623989,
-     "irs_m_domestic": -0.000879
+     "irs_m_domestic": -1.1e-05
     },
     "51": {
      "m": 0.001284,
@@ -8601,7 +8550,7 @@
       2019
      ],
      "population_last": 8535519,
-     "irs_m_domestic": -0.000968
+     "irs_m_domestic": -0.002282
     },
     "53": {
      "m": 0.010232,
@@ -8613,7 +8562,7 @@
       2019
      ],
      "population_last": 7614893,
-     "irs_m_domestic": 0.003929
+     "irs_m_domestic": 0.008032
     },
     "54": {
      "m": -0.004633,
@@ -8625,7 +8574,7 @@
       2019
      ],
      "population_last": 1792147,
-     "irs_m_domestic": -0.002318
+     "irs_m_domestic": -0.004574
     },
     "55": {
      "m": 0.000608,
@@ -8637,7 +8586,7 @@
       2019
      ],
      "population_last": 5822434,
-     "irs_m_domestic": 7.7e-05
+     "irs_m_domestic": 0.000102
     },
     "56": {
      "m": -0.006601,
@@ -8649,7 +8598,7 @@
       2019
      ],
      "population_last": 578759,
-     "irs_m_domestic": -0.003097
+     "irs_m_domestic": -0.015982
     }
    }
   }
@@ -8659,8 +8608,8 @@
    "information_date": "2016-12-31",
    "vintage": 2015,
    "vintage_public": "2016-04-01",
-   "irs_pair": "1415",
-   "irs_public": "2016-11-01",
+   "irs_pair": "1314",
+   "irs_public": "2016-10-01",
    "states": {
     "01": {
      "m": 0.001275,
@@ -8672,7 +8621,7 @@
       2015
      ],
      "population_last": 4858979,
-     "irs_m_domestic": -0.000467
+     "irs_m_domestic": -0.000856
     },
     "02": {
      "m": -0.006306,
@@ -8684,7 +8633,7 @@
       2015
      ],
      "population_last": 738432,
-     "irs_m_domestic": -0.003658
+     "irs_m_domestic": -0.010888
     },
     "04": {
      "m": 0.00813,
@@ -8696,7 +8645,7 @@
       2015
      ],
      "population_last": 6828065,
-     "irs_m_domestic": 0.002577
+     "irs_m_domestic": 0.00332
     },
     "05": {
      "m": 0.000604,
@@ -8708,7 +8657,7 @@
       2015
      ],
      "population_last": 2978204,
-     "irs_m_domestic": -0.000491
+     "irs_m_domestic": -0.001429
     },
     "06": {
      "m": 0.003057,
@@ -8720,7 +8669,7 @@
       2015
      ],
      "population_last": 39144818,
-     "irs_m_domestic": -0.001105
+     "irs_m_domestic": -0.001447
     },
     "08": {
      "m": 0.01054,
@@ -8732,7 +8681,7 @@
       2015
      ],
      "population_last": 5456574,
-     "irs_m_domestic": 0.005095
+     "irs_m_domestic": 0.00548
     },
     "09": {
      "m": -0.001706,
@@ -8744,7 +8693,7 @@
       2015
      ],
      "population_last": 3590886,
-     "irs_m_domestic": -0.003372
+     "irs_m_domestic": -0.004622
     },
     "10": {
      "m": 0.00731,
@@ -8756,7 +8705,7 @@
       2015
      ],
      "population_last": 945934,
-     "irs_m_domestic": 0.002423
+     "irs_m_domestic": 0.001867
     },
     "11": {
      "m": 0.012268,
@@ -8768,7 +8717,7 @@
       2015
      ],
      "population_last": 672228,
-     "irs_m_domestic": -0.00137
+     "irs_m_domestic": -0.006372
     },
     "12": {
      "m": 0.013633,
@@ -8780,7 +8729,7 @@
       2015
      ],
      "population_last": 20271272,
-     "irs_m_domestic": 0.005758
+     "irs_m_domestic": 0.00595
     },
     "13": {
      "m": 0.004391,
@@ -8792,7 +8741,7 @@
       2015
      ],
      "population_last": 10214860,
-     "irs_m_domestic": 0.001863
+     "irs_m_domestic": 0.0013
     },
     "15": {
      "m": 0.003582,
@@ -8804,7 +8753,7 @@
       2015
      ],
      "population_last": 1431603,
-     "irs_m_domestic": -0.000171
+     "irs_m_domestic": -0.003556
     },
     "16": {
      "m": 0.005464,
@@ -8816,7 +8765,7 @@
       2015
      ],
      "population_last": 1654930,
-     "irs_m_domestic": 0.00188
+     "irs_m_domestic": 0.003765
     },
     "17": {
      "m": -0.004233,
@@ -8828,7 +8777,7 @@
       2015
      ],
      "population_last": 12859995,
-     "irs_m_domestic": -0.003852
+     "irs_m_domestic": -0.006295
     },
     "18": {
      "m": 0.000653,
@@ -8840,7 +8789,7 @@
       2015
      ],
      "population_last": 6619680,
-     "irs_m_domestic": -0.0007
+     "irs_m_domestic": -0.000863
     },
     "19": {
      "m": 0.001644,
@@ -8852,7 +8801,7 @@
       2015
      ],
      "population_last": 3123899,
-     "irs_m_domestic": -0.000473
+     "irs_m_domestic": -0.000836
     },
     "20": {
      "m": -0.002108,
@@ -8864,7 +8813,7 @@
       2015
      ],
      "population_last": 2911641,
-     "irs_m_domestic": -0.002002
+     "irs_m_domestic": -0.003906
     },
     "21": {
      "m": 0.00053,
@@ -8876,7 +8825,7 @@
       2015
      ],
      "population_last": 4425092,
-     "irs_m_domestic": -0.000902
+     "irs_m_domestic": -0.001819
     },
     "22": {
      "m": 0.000547,
@@ -8888,7 +8837,7 @@
       2015
      ],
      "population_last": 4670724,
-     "irs_m_domestic": -0.000883
+     "irs_m_domestic": -0.001767
     },
     "23": {
      "m": 0.000498,
@@ -8900,7 +8849,7 @@
       2015
      ],
      "population_last": 1329328,
-     "irs_m_domestic": -0.000821
+     "irs_m_domestic": 0.001164
     },
     "24": {
      "m": 0.002303,
@@ -8912,7 +8861,7 @@
       2015
      ],
      "population_last": 6006401,
-     "irs_m_domestic": -0.002368
+     "irs_m_domestic": -0.000497
     },
     "25": {
      "m": 0.004376,
@@ -8924,7 +8873,7 @@
       2015
      ],
      "population_last": 6794422,
-     "irs_m_domestic": -0.001812
+     "irs_m_domestic": -0.00273
     },
     "26": {
      "m": -0.000902,
@@ -8936,7 +8885,7 @@
       2015
      ],
      "population_last": 9922576,
-     "irs_m_domestic": -0.001562
+     "irs_m_domestic": -0.002368
     },
     "27": {
      "m": 0.001489,
@@ -8948,7 +8897,7 @@
       2015
      ],
      "population_last": 5489594,
-     "irs_m_domestic": -0.000848
+     "irs_m_domestic": -0.001578
     },
     "28": {
      "m": -0.002035,
@@ -8960,7 +8909,7 @@
       2015
      ],
      "population_last": 2992333,
-     "irs_m_domestic": -0.001971
+     "irs_m_domestic": -0.002773
     },
     "29": {
      "m": 0.000248,
@@ -8972,7 +8921,7 @@
       2015
      ],
      "population_last": 6083672,
-     "irs_m_domestic": -0.000986
+     "irs_m_domestic": -0.001244
     },
     "30": {
      "m": 0.005765,
@@ -8984,7 +8933,7 @@
       2015
      ],
      "population_last": 1032949,
-     "irs_m_domestic": 0.001878
+     "irs_m_domestic": 0.003079
     },
     "31": {
      "m": 0.001422,
@@ -8996,7 +8945,7 @@
       2015
      ],
      "population_last": 1896190,
-     "irs_m_domestic": -0.000608
+     "irs_m_domestic": -0.00138
     },
     "32": {
      "m": 0.010785,
@@ -9008,7 +8957,7 @@
       2015
      ],
      "population_last": 2890845,
-     "irs_m_domestic": 0.006856
+     "irs_m_domestic": 0.005612
     },
     "33": {
      "m": 0.00114,
@@ -9020,7 +8969,7 @@
       2015
      ],
      "population_last": 1330608,
-     "irs_m_domestic": 0.000372
+     "irs_m_domestic": 0.000846
     },
     "34": {
      "m": -8.7e-05,
@@ -9032,7 +8981,7 @@
       2015
      ],
      "population_last": 8958013,
-     "irs_m_domestic": -0.003662
+     "irs_m_domestic": -0.004986
     },
     "35": {
      "m": -0.004479,
@@ -9044,7 +8993,7 @@
       2015
      ],
      "population_last": 2085109,
-     "irs_m_domestic": -0.003079
+     "irs_m_domestic": -0.004742
     },
     "36": {
      "m": -0.000712,
@@ -9056,7 +9005,7 @@
       2015
      ],
      "population_last": 19795791,
-     "irs_m_domestic": -0.004489
+     "irs_m_domestic": -0.006263
     },
     "37": {
      "m": 0.006134,
@@ -9068,7 +9017,7 @@
       2015
      ],
      "population_last": 10042802,
-     "irs_m_domestic": 0.001945
+     "irs_m_domestic": 0.002027
     },
     "38": {
      "m": 0.018542,
@@ -9080,7 +9029,7 @@
       2015
      ],
      "population_last": 756927,
-     "irs_m_domestic": 0.007408
+     "irs_m_domestic": 0.007612
     },
     "39": {
      "m": -0.000356,
@@ -9092,7 +9041,7 @@
       2015
      ],
      "population_last": 11613423,
-     "irs_m_domestic": -0.001189
+     "irs_m_domestic": -0.001542
     },
     "40": {
      "m": 0.004078,
@@ -9104,7 +9053,7 @@
       2015
      ],
      "population_last": 3911338,
-     "irs_m_domestic": 0.00052
+     "irs_m_domestic": 0.000838
     },
     "41": {
      "m": 0.007635,
@@ -9116,7 +9065,7 @@
       2015
      ],
      "population_last": 4028977,
-     "irs_m_domestic": 0.003701
+     "irs_m_domestic": 0.004858
     },
     "42": {
      "m": -9.2e-05,
@@ -9128,7 +9077,7 @@
       2015
      ],
      "population_last": 12802503,
-     "irs_m_domestic": -0.001285
+     "irs_m_domestic": -0.002072
     },
     "44": {
      "m": 0.000151,
@@ -9140,7 +9089,7 @@
       2015
      ],
      "population_last": 1056298,
-     "irs_m_domestic": -0.002632
+     "irs_m_domestic": -0.003594
     },
     "45": {
      "m": 0.009204,
@@ -9152,7 +9101,7 @@
       2015
      ],
      "population_last": 4896146,
-     "irs_m_domestic": 0.00425
+     "irs_m_domestic": 0.006263
     },
     "46": {
      "m": 0.003173,
@@ -9164,7 +9113,7 @@
       2015
      ],
      "population_last": 858469,
-     "irs_m_domestic": 0.000336
+     "irs_m_domestic": -0.00037
     },
     "47": {
      "m": 0.004546,
@@ -9176,7 +9125,7 @@
       2015
      ],
      "population_last": 6600299,
-     "irs_m_domestic": 0.002107
+     "irs_m_domestic": 0.002521
     },
     "48": {
      "m": 0.009246,
@@ -9188,7 +9137,7 @@
       2015
      ],
      "population_last": 27469114,
-     "irs_m_domestic": 0.002199
+     "irs_m_domestic": 0.008657
     },
     "49": {
      "m": 0.00383,
@@ -9200,7 +9149,7 @@
       2015
      ],
      "population_last": 2995919,
-     "irs_m_domestic": 0.000336
+     "irs_m_domestic": -0.000923
     },
     "50": {
      "m": -0.000865,
@@ -9212,7 +9161,7 @@
       2015
      ],
      "population_last": 626042,
-     "irs_m_domestic": -0.001603
+     "irs_m_domestic": -0.001894
     },
     "51": {
      "m": 0.002864,
@@ -9224,7 +9173,7 @@
       2015
      ],
      "population_last": 8382993,
-     "irs_m_domestic": -0.000601
+     "irs_m_domestic": -0.003435
     },
     "53": {
      "m": 0.007774,
@@ -9236,7 +9185,7 @@
       2015
      ],
      "population_last": 7170351,
-     "irs_m_domestic": 0.003972
+     "irs_m_domestic": 0.003818
     },
     "54": {
      "m": -0.00137,
@@ -9248,7 +9197,7 @@
       2015
      ],
      "population_last": 1844128,
-     "irs_m_domestic": -0.001703
+     "irs_m_domestic": -0.002009
     },
     "55": {
      "m": -0.000483,
@@ -9260,7 +9209,7 @@
       2015
      ],
      "population_last": 5771337,
-     "irs_m_domestic": -0.001248
+     "irs_m_domestic": -0.001741
     },
     "56": {
      "m": -0.000119,
@@ -9272,7 +9221,7 @@
       2015
      ],
      "population_last": 586107,
-     "irs_m_domestic": 0.000334
+     "irs_m_domestic": -0.002619
     }
    }
   },
@@ -9281,7 +9230,7 @@
    "vintage": 2018,
    "vintage_public": "2019-05-01",
    "irs_pair": "1617",
-   "irs_public": "2018-11-01",
+   "irs_public": "2019-05-01",
    "states": {
     "01": {
      "m": 0.001253,
@@ -9901,8 +9850,8 @@
    "information_date": "2016-12-31",
    "vintage": 2015,
    "vintage_public": "2016-04-01",
-   "irs_pair": "1415",
-   "irs_public": "2016-11-01",
+   "irs_pair": "1314",
+   "irs_public": "2016-10-01",
    "states": {
     "01": {
      "m": 0.001275,
@@ -9914,7 +9863,7 @@
       2015
      ],
      "population_last": 4858979,
-     "irs_m_domestic": -0.000467
+     "irs_m_domestic": -0.000856
     },
     "02": {
      "m": -0.006306,
@@ -9926,7 +9875,7 @@
       2015
      ],
      "population_last": 738432,
-     "irs_m_domestic": -0.003658
+     "irs_m_domestic": -0.010888
     },
     "04": {
      "m": 0.00813,
@@ -9938,7 +9887,7 @@
       2015
      ],
      "population_last": 6828065,
-     "irs_m_domestic": 0.002577
+     "irs_m_domestic": 0.00332
     },
     "05": {
      "m": 0.000604,
@@ -9950,7 +9899,7 @@
       2015
      ],
      "population_last": 2978204,
-     "irs_m_domestic": -0.000491
+     "irs_m_domestic": -0.001429
     },
     "06": {
      "m": 0.003057,
@@ -9962,7 +9911,7 @@
       2015
      ],
      "population_last": 39144818,
-     "irs_m_domestic": -0.001105
+     "irs_m_domestic": -0.001447
     },
     "08": {
      "m": 0.01054,
@@ -9974,7 +9923,7 @@
       2015
      ],
      "population_last": 5456574,
-     "irs_m_domestic": 0.005095
+     "irs_m_domestic": 0.00548
     },
     "09": {
      "m": -0.001706,
@@ -9986,7 +9935,7 @@
       2015
      ],
      "population_last": 3590886,
-     "irs_m_domestic": -0.003372
+     "irs_m_domestic": -0.004622
     },
     "10": {
      "m": 0.00731,
@@ -9998,7 +9947,7 @@
       2015
      ],
      "population_last": 945934,
-     "irs_m_domestic": 0.002423
+     "irs_m_domestic": 0.001867
     },
     "11": {
      "m": 0.012268,
@@ -10010,7 +9959,7 @@
       2015
      ],
      "population_last": 672228,
-     "irs_m_domestic": -0.00137
+     "irs_m_domestic": -0.006372
     },
     "12": {
      "m": 0.013633,
@@ -10022,7 +9971,7 @@
       2015
      ],
      "population_last": 20271272,
-     "irs_m_domestic": 0.005758
+     "irs_m_domestic": 0.00595
     },
     "13": {
      "m": 0.004391,
@@ -10034,7 +9983,7 @@
       2015
      ],
      "population_last": 10214860,
-     "irs_m_domestic": 0.001863
+     "irs_m_domestic": 0.0013
     },
     "15": {
      "m": 0.003582,
@@ -10046,7 +9995,7 @@
       2015
      ],
      "population_last": 1431603,
-     "irs_m_domestic": -0.000171
+     "irs_m_domestic": -0.003556
     },
     "16": {
      "m": 0.005464,
@@ -10058,7 +10007,7 @@
       2015
      ],
      "population_last": 1654930,
-     "irs_m_domestic": 0.00188
+     "irs_m_domestic": 0.003765
     },
     "17": {
      "m": -0.004233,
@@ -10070,7 +10019,7 @@
       2015
      ],
      "population_last": 12859995,
-     "irs_m_domestic": -0.003852
+     "irs_m_domestic": -0.006295
     },
     "18": {
      "m": 0.000653,
@@ -10082,7 +10031,7 @@
       2015
      ],
      "population_last": 6619680,
-     "irs_m_domestic": -0.0007
+     "irs_m_domestic": -0.000863
     },
     "19": {
      "m": 0.001644,
@@ -10094,7 +10043,7 @@
       2015
      ],
      "population_last": 3123899,
-     "irs_m_domestic": -0.000473
+     "irs_m_domestic": -0.000836
     },
     "20": {
      "m": -0.002108,
@@ -10106,7 +10055,7 @@
       2015
      ],
      "population_last": 2911641,
-     "irs_m_domestic": -0.002002
+     "irs_m_domestic": -0.003906
     },
     "21": {
      "m": 0.00053,
@@ -10118,7 +10067,7 @@
       2015
      ],
      "population_last": 4425092,
-     "irs_m_domestic": -0.000902
+     "irs_m_domestic": -0.001819
     },
     "22": {
      "m": 0.000547,
@@ -10130,7 +10079,7 @@
       2015
      ],
      "population_last": 4670724,
-     "irs_m_domestic": -0.000883
+     "irs_m_domestic": -0.001767
     },
     "23": {
      "m": 0.000498,
@@ -10142,7 +10091,7 @@
       2015
      ],
      "population_last": 1329328,
-     "irs_m_domestic": -0.000821
+     "irs_m_domestic": 0.001164
     },
     "24": {
      "m": 0.002303,
@@ -10154,7 +10103,7 @@
       2015
      ],
      "population_last": 6006401,
-     "irs_m_domestic": -0.002368
+     "irs_m_domestic": -0.000497
     },
     "25": {
      "m": 0.004376,
@@ -10166,7 +10115,7 @@
       2015
      ],
      "population_last": 6794422,
-     "irs_m_domestic": -0.001812
+     "irs_m_domestic": -0.00273
     },
     "26": {
      "m": -0.000902,
@@ -10178,7 +10127,7 @@
       2015
      ],
      "population_last": 9922576,
-     "irs_m_domestic": -0.001562
+     "irs_m_domestic": -0.002368
     },
     "27": {
      "m": 0.001489,
@@ -10190,7 +10139,7 @@
       2015
      ],
      "population_last": 5489594,
-     "irs_m_domestic": -0.000848
+     "irs_m_domestic": -0.001578
     },
     "28": {
      "m": -0.002035,
@@ -10202,7 +10151,7 @@
       2015
      ],
      "population_last": 2992333,
-     "irs_m_domestic": -0.001971
+     "irs_m_domestic": -0.002773
     },
     "29": {
      "m": 0.000248,
@@ -10214,7 +10163,7 @@
       2015
      ],
      "population_last": 6083672,
-     "irs_m_domestic": -0.000986
+     "irs_m_domestic": -0.001244
     },
     "30": {
      "m": 0.005765,
@@ -10226,7 +10175,7 @@
       2015
      ],
      "population_last": 1032949,
-     "irs_m_domestic": 0.001878
+     "irs_m_domestic": 0.003079
     },
     "31": {
      "m": 0.001422,
@@ -10238,7 +10187,7 @@
       2015
      ],
      "population_last": 1896190,
-     "irs_m_domestic": -0.000608
+     "irs_m_domestic": -0.00138
     },
     "32": {
      "m": 0.010785,
@@ -10250,7 +10199,7 @@
       2015
      ],
      "population_last": 2890845,
-     "irs_m_domestic": 0.006856
+     "irs_m_domestic": 0.005612
     },
     "33": {
      "m": 0.00114,
@@ -10262,7 +10211,7 @@
       2015
      ],
      "population_last": 1330608,
-     "irs_m_domestic": 0.000372
+     "irs_m_domestic": 0.000846
     },
     "34": {
      "m": -8.7e-05,
@@ -10274,7 +10223,7 @@
       2015
      ],
      "population_last": 8958013,
-     "irs_m_domestic": -0.003662
+     "irs_m_domestic": -0.004986
     },
     "35": {
      "m": -0.004479,
@@ -10286,7 +10235,7 @@
       2015
      ],
      "population_last": 2085109,
-     "irs_m_domestic": -0.003079
+     "irs_m_domestic": -0.004742
     },
     "36": {
      "m": -0.000712,
@@ -10298,7 +10247,7 @@
       2015
      ],
      "population_last": 19795791,
-     "irs_m_domestic": -0.004489
+     "irs_m_domestic": -0.006263
     },
     "37": {
      "m": 0.006134,
@@ -10310,7 +10259,7 @@
       2015
      ],
      "population_last": 10042802,
-     "irs_m_domestic": 0.001945
+     "irs_m_domestic": 0.002027
     },
     "38": {
      "m": 0.018542,
@@ -10322,7 +10271,7 @@
       2015
      ],
      "population_last": 756927,
-     "irs_m_domestic": 0.007408
+     "irs_m_domestic": 0.007612
     },
     "39": {
      "m": -0.000356,
@@ -10334,7 +10283,7 @@
       2015
      ],
      "population_last": 11613423,
-     "irs_m_domestic": -0.001189
+     "irs_m_domestic": -0.001542
     },
     "40": {
      "m": 0.004078,
@@ -10346,7 +10295,7 @@
       2015
      ],
      "population_last": 3911338,
-     "irs_m_domestic": 0.00052
+     "irs_m_domestic": 0.000838
     },
     "41": {
      "m": 0.007635,
@@ -10358,7 +10307,7 @@
       2015
      ],
      "population_last": 4028977,
-     "irs_m_domestic": 0.003701
+     "irs_m_domestic": 0.004858
     },
     "42": {
      "m": -9.2e-05,
@@ -10370,7 +10319,7 @@
       2015
      ],
      "population_last": 12802503,
-     "irs_m_domestic": -0.001285
+     "irs_m_domestic": -0.002072
     },
     "44": {
      "m": 0.000151,
@@ -10382,7 +10331,7 @@
       2015
      ],
      "population_last": 1056298,
-     "irs_m_domestic": -0.002632
+     "irs_m_domestic": -0.003594
     },
     "45": {
      "m": 0.009204,
@@ -10394,7 +10343,7 @@
       2015
      ],
      "population_last": 4896146,
-     "irs_m_domestic": 0.00425
+     "irs_m_domestic": 0.006263
     },
     "46": {
      "m": 0.003173,
@@ -10406,7 +10355,7 @@
       2015
      ],
      "population_last": 858469,
-     "irs_m_domestic": 0.000336
+     "irs_m_domestic": -0.00037
     },
     "47": {
      "m": 0.004546,
@@ -10418,7 +10367,7 @@
       2015
      ],
      "population_last": 6600299,
-     "irs_m_domestic": 0.002107
+     "irs_m_domestic": 0.002521
     },
     "48": {
      "m": 0.009246,
@@ -10430,7 +10379,7 @@
       2015
      ],
      "population_last": 27469114,
-     "irs_m_domestic": 0.002199
+     "irs_m_domestic": 0.008657
     },
     "49": {
      "m": 0.00383,
@@ -10442,7 +10391,7 @@
       2015
      ],
      "population_last": 2995919,
-     "irs_m_domestic": 0.000336
+     "irs_m_domestic": -0.000923
     },
     "50": {
      "m": -0.000865,
@@ -10454,7 +10403,7 @@
       2015
      ],
      "population_last": 626042,
-     "irs_m_domestic": -0.001603
+     "irs_m_domestic": -0.001894
     },
     "51": {
      "m": 0.002864,
@@ -10466,7 +10415,7 @@
       2015
      ],
      "population_last": 8382993,
-     "irs_m_domestic": -0.000601
+     "irs_m_domestic": -0.003435
     },
     "53": {
      "m": 0.007774,
@@ -10478,7 +10427,7 @@
       2015
      ],
      "population_last": 7170351,
-     "irs_m_domestic": 0.003972
+     "irs_m_domestic": 0.003818
     },
     "54": {
      "m": -0.00137,
@@ -10490,7 +10439,7 @@
       2015
      ],
      "population_last": 1844128,
-     "irs_m_domestic": -0.001703
+     "irs_m_domestic": -0.002009
     },
     "55": {
      "m": -0.000483,
@@ -10502,7 +10451,7 @@
       2015
      ],
      "population_last": 5771337,
-     "irs_m_domestic": -0.001248
+     "irs_m_domestic": -0.001741
     },
     "56": {
      "m": -0.000119,
@@ -10514,7 +10463,7 @@
       2015
      ],
      "population_last": 586107,
-     "irs_m_domestic": 0.000334
+     "irs_m_domestic": -0.002619
     }
    }
   },
@@ -11042,7 +10991,7 @@
    "vintage": 2019,
    "vintage_public": "2020-04-01",
    "irs_pair": "1718",
-   "irs_public": "2020-01-01",
+   "irs_public": "2020-07-01",
    "states": {
     "01": {
      "m": 0.001785,
@@ -11663,7 +11612,7 @@
    "vintage": 2022,
    "vintage_public": "2023-04-01",
    "irs_pair": "1920",
-   "irs_public": "2022-06-01",
+   "irs_public": "2022-12-01",
    "states": {
     "01": {
      "m": 0.00622,
@@ -12229,12 +12178,12 @@
    }
   }
  },
- "production": {
+ "as_of_2026_10_17": {
   "information_date": "2026-10-17",
   "vintage": 2025,
   "vintage_public": "2026-04-01",
   "irs_pair": "1920",
-  "irs_public": "2022-06-01",
+  "irs_public": "2022-12-01",
   "states": {
    "01": {
     "m": 0.007934,
@@ -12972,8 +12921,8 @@
   }
  ],
  "irs_cross_check": {
-  "pairs": 255,
-  "correlation_census_domestic_vs_irs_domestic": 0.876,
+  "pairs": 204,
+  "correlation_census_domestic_vs_irs_domestic": 0.874,
   "note": "IRS lags the Census vintage public on the same date by one to three years; cross-check only, not an input"
  }
 }

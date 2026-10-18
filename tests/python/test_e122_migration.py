@@ -85,7 +85,7 @@ def test_irs_interstate_net_ignores_total_rows(tmp_path):
     assert df.height == 51
     nv = df.filter(df["state"] == "32").row(0, named=True)
     assert (nv["inflow_exemptions"], nv["outflow_exemptions"], nv["net_domestic"]) == (110, 44, 66)
-    assert irs.public_date(buf) == dt.date(2018, 11, 1)  # month after the latest member date
+    assert irs.public_date(buf) == dt.date(2019, 5, 1)  # six months after the month after the latest member date
 
 
 def test_irs_loose_member():

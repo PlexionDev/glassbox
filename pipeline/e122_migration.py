@@ -126,7 +126,7 @@ def cmd_build() -> None:
                           "m = net domestic + international; mean of the vintage's last up-to-3 full July-to-July years / population July 1 before)",
            "start_years": {str(o): at(info_date(o)) for o in START_YEARS},
            "retrocasts": {c: at(dt.date.fromisoformat(d)) for c, d in RETRO.items()},
-           "production": at(PRODUCTION_DATE)}
+           "as_of_2026_10_17": at(PRODUCTION_DATE)}
     # revision check: the same calendar year's rate as first published vs in Vintage 2019 / 2009 (reported)
     rev = []
     for v in pep.VINTAGES:
@@ -332,7 +332,7 @@ def cmd_retro() -> None:
 
 def cmd_headlines() -> None:
     fits = json.loads((VAL / "fits.json").read_text())
-    sig = signal()["production"]["states"]
+    sig = signal()["as_of_2026_10_17"]["states"]
     def one(j):
         name, s = j
         cmd = ["node", "cli/run.ts", "--state", s, "--sensitivity", "skip", "--out-dir", f"outputs/e122/headline_{name}"]
@@ -458,6 +458,8 @@ def cmd_gates() -> None:
            "retrocasts": {"C0": list(c0.values()), NAME: list(c1.values()), "mean_is_over_actual": {"C0": round(is0, 4), NAME: round(is1, 4), "ratio": round(is1 / is0, 4), "left_80_range": left}},
            "headlines_pa_nh_five_year": heads, "gates": gates, "passes_all": all(gates.values())}
     res["decision"] = "ADOPT" if res["passes_all"] else "REJECT: production unchanged"
+    res["inputs"] = {"commit": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+                     **{f.name: sha256_of(f) for f in [OUT / "bt_prod.json", OUT / f"bt_{NAME}.json", OUT / "hr_prod.json", OUT / f"hr_{NAME}.json", OUT / "retro.json", OUT / f"anchor_{NAME}.json"]}}
     (VAL / "result.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
     print(json.dumps({"gates": gates, "targets": T, "P": {k: P[k] for k in P if k != "bias_by_start_year"}, "C": {k: C[k] for k in C if k != "bias_by_start_year"},
                       "retro": res["retrocasts"]["mean_is_over_actual"], "down": res["downturn_mae_change"], "heads": heads}, indent=1))

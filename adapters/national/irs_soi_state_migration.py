@@ -9,9 +9,10 @@ What:   For each filing-year pair (A-1, A) from 2011-2012 on, each state's inflo
 Why:    E-122 (D-156): a second, independent-release measure of the domestic part of net migration, as a cross-check
         on the Census estimates (whose domestic component is itself built mostly from IRS returns). Not an input to
         the candidate.
-As-of:  IRS does not revise a released year and posts no first-release date. A pair counts as public from the 1st of
-        the month after the LATEST file date inside its zip (a repack can only be later than the first release, so
-        this is conservative). Pairs before 2011-2012 are Excel 97 (.xls) only; no permissive .xls reader is in the
+As-of:  IRS does not revise a released year and posts no first-release date. File dates inside a zip usually precede
+        the web posting, so they are a LOWER bound on the release; a pair counts as public only from the 1st of the month
+        six months after the latest file date inside its zip (margin chosen before any IRS-based figure was looked at
+        again; cross-check only, never an input). Pairs before 2011-2012 are Excel 97 (.xls) only; no permissive .xls reader is in the
         locked dependencies, so they are not read (documented exclusion).
 Source: https://www.irs.gov/pub/irs-soi/{yy}{yy}migrationdata.zip (IRS SOI Tax Stats, Migration Data; U.S. Government
         work, public domain, 17 U.S.C. 105; keyless).
@@ -49,10 +50,14 @@ def files(pair: str) -> list[tuple[str, str]]:
     return out
 
 
+MARGIN_MONTHS = 6
+
+
 def public_date(zip_path: Path) -> dt.date:
     with zipfile.ZipFile(zip_path) as z:
         y, m, *_ = max(i.date_time for i in z.infolist())
-    return dt.date(y + (m == 12), m % 12 + 1, 1)
+    k = y * 12 + (m - 1) + 1 + MARGIN_MONTHS
+    return dt.date(k // 12, k % 12 + 1, 1)
 
 
 def _member(z: zipfile.ZipFile, name: str) -> bytes:

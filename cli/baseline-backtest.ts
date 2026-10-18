@@ -263,6 +263,7 @@ async function main(): Promise<void> {
   const anchorFor = (origin: number) => {
     const p = anchorFile?.by_origin?.[String(origin)] ?? anchorFile?.all;
     if (anchorFile && !p) throw new Error(`--anchor ${values.anchor}: no settings for origin ${origin}`);
+    if (p?.drift_state && values.geography === "place") throw new Error("--anchor drift_state needs county FIPS ids (--geography county)");
     return p ? { weight: p.weight, poolingK: p.pooling_k, drift: p.drift || p.drift_state
       ? (g: string) => (p.drift?.[cls(g)] ?? 0) + (p.drift_state?.[g.slice(0, 2)] ?? 0) : undefined } : undefined;
   };
