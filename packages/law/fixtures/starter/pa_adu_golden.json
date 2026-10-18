@@ -1,0 +1,692 @@
+{
+ "bill": {
+  "schema_version": 1,
+  "kind": "glassbox.starter_bill",
+  "law_package_version": "0.4.0",
+  "bill": "adu",
+  "name": "Accessory dwelling units",
+  "jurisdiction": {
+   "state_fips": "42",
+   "abbr": "PA",
+   "name": "Pennsylvania"
+  },
+  "snapshot_date": "2026-10-18",
+  "settings": {
+   "deadline_days": 14,
+   "min_floor_area_cap_sqft": 150,
+   "max_floor_area_floor_sqft": 1250,
+   "max_floor_area_share_pct": 50,
+   "height_floor_ft": 25,
+   "include_owner_occupancy_ban": true,
+   "include_no_added_parking": true,
+   "include_utility_fee_relief": true,
+   "effective_days": 60
+  },
+  "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), entitled \"An act to empower cities of the second class A, and third class, boroughs, incorporated towns, townships of the first and second classes including those within a county of the second class and counties of the second through eighth classes, individually or jointly, to plan their development and to govern the same by zoning, subdivision and land development ordinances, planned residential development and other ordinances, by official maps, by the reservation of certain land for future public purpose and by the acquisition of such land; to promote the conservation of energy through the use of planning practices and to promote the effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in general provisions, further providing for definitions; and, in zoning, further providing for ordinance provisions and providing for accessory dwelling units.",
+  "parts": [
+   {
+    "id": "defs",
+    "label": "Section 1.",
+    "kind": "amend",
+    "target": "MPC 107",
+    "lead": "Section 107(a) of the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, is amended by adding definitions to read:",
+    "paras": [
+     {
+      "text": "Section 107. Definitions.--(a) * * *",
+      "clause": null,
+      "new": false
+     },
+     {
+      "text": "\"Accessory dwelling unit,\" a residential living unit on the same parcel or lot on which a single-family dwelling is present or may be constructed that provides complete independent living facilities for one or more persons and may take various forms, including an attached or detached unit, a unit that is part of an accessory structure, including a detached garage, or a unit that is part of an expanded or remodeled dwelling. The term does not include a recreational vehicle.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+      "new": true
+     },
+     {
+      "text": "* * *",
+      "clause": null,
+      "new": false
+     },
+     {
+      "text": "\"Dwelling unit,\" a residential living unit that provides complete independent living facilities for one or more persons and includes permanent provisions for living, sleeping, eating, cooking and sanitation.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+      "new": true
+     },
+     {
+      "text": "* * *",
+      "clause": null,
+      "new": false
+     },
+     {
+      "text": "\"Recreational vehicle,\" a vehicle such as a bus, motor home or pickup truck with an attached camper.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+      "new": true
+     },
+     {
+      "text": "* * *",
+      "clause": null,
+      "new": false
+     }
+    ]
+   },
+   {
+    "id": "ordinance",
+    "label": "Section 2.",
+    "kind": "amend",
+    "target": "MPC 603",
+    "lead": "Section 603 of the act is amended by adding a subsection to read:",
+    "paras": [
+     {
+      "text": "Section 603. Ordinance Provisions.--* * *",
+      "clause": null,
+      "new": false
+     },
+     {
+      "text": "(m) Accessory dwelling units under section 603.2 shall be a permitted use by right in all zoning districts in every municipality where single-family detached dwelling units are permitted uses, except that the permission may not supersede any deed restriction, covenant or agreement restricting the use of land or any master deed, bylaw or other document applicable to a planned community.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603",
+      "new": true
+     },
+     {
+      "text": "* * *",
+      "clause": null,
+      "new": false
+     }
+    ]
+   },
+   {
+    "id": "adu_section",
+    "label": "Section 3.",
+    "kind": "add",
+    "target": "MPC 603.2",
+    "lead": "The act is amended by adding a section to read:",
+    "paras": [
+     {
+      "text": "Section 603.2. Accessory Dwelling Units.--",
+      "clause": null,
+      "new": true
+     },
+     {
+      "text": "(a) A municipality shall adopt an ordinance to permit the development of at least one accessory dwelling unit for each single-family detached dwelling unit, subject to reasonable regulation.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(b) A permit application for an accessory dwelling unit shall be considered and approved ministerially without discretionary review or a hearing. The municipality shall approve or deny an application to create or serve an accessory dwelling unit within 14 days from the date the municipality receives a completed application if there is an existing single-family detached dwelling unit on the lot. If the permit application to create or serve an accessory dwelling unit is submitted with a permit application to create or serve a new single-family dwelling unit on the lot, the municipality may delay approving or denying the permit application for the accessory dwelling unit until the municipality approves or denies the permit application to create or serve the new single-family dwelling unit. If the applicant requests a delay, the 14-day time period shall be tolled for the period of the delay. If the municipality has not approved or denied the completed application within 14 days, the application shall be deemed approved. A municipality may charge a fee to reimburse it for costs incurred to review the permit application for the creation or service of an accessory dwelling unit. No renewals of a permit shall be required.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(c) If a municipality denies an application for an accessory dwelling unit, the municipality shall return in writing a full set of comments to the applicant with a list of items that are defective or deficient and a description of how the application can be remedied by the applicant.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(d) Accessory dwelling units may be either attached to or located within the proposed or existing single-family detached dwelling unit or detached from the proposed or existing single-family detached dwelling unit and located on the same lot as such dwelling.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(e) A municipality may not establish a minimum net floor area for an accessory dwelling unit of more than 150 square feet.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(f) A municipality may establish a maximum net floor area for an accessory dwelling unit of not less than 50% of the net floor area of the single-family detached dwelling unit or 1,250 square feet, whichever is less.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(g) A municipality may establish a height limitation for an accessory dwelling unit of no less than 25 feet or the height of the single-family detached dwelling unit, whichever is less.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(h) No setback shall be required for an existing living area or accessory structure or for a structure constructed in the same location and to the same dimensions as an existing structure that is converted to an accessory dwelling unit or for a portion of an accessory dwelling unit. A setback of no more than four feet from the side and rear lot lines may be required for an accessory dwelling unit that is not converted from an existing structure or a new structure constructed in the same location and to the same dimensions as an existing structure.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(i) A municipality may not require a passageway between an accessory dwelling unit and a single-family detached dwelling unit, except as required by the applicable building or fire code.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(j) A municipality shall not condition the approval of an accessory dwelling unit on the correction of a nonconforming use, structure or lot or require the installation of fire sprinklers in an accessory dwelling unit if such sprinklers are not required for the single-family detached dwelling unit located on the same lot.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(k) A municipality, municipal authority or public utility may not consider an accessory dwelling unit to be a new residential use for the purposes of calculating connection fees or capacity charges for utilities, including water and sewer service, unless such accessory dwelling unit was constructed with a new single-family dwelling unit on the same lot, nor shall it be required to install a new or separate utility connection directly to an accessory dwelling unit or impose a related connection fee or capacity charge.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(l) A municipality may not require owner-occupancy requirements of either the single-family detached dwelling unit or the accessory dwelling unit.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(m) An accessory dwelling unit may be rented separate from the single-family detached dwelling unit but may not be sold or otherwise conveyed separate from the single-family detached dwelling unit.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(n) No additional off-street parking shall be required for the construction of an accessory dwelling unit. If a garage, carport or covered parking structure is demolished in conjunction with the construction of an accessory dwelling unit or converted to an accessory dwelling unit, a municipality may not require those off-street parking spaces to be replaced.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     },
+     {
+      "text": "(o) An accessory dwelling unit that conforms to this section shall be deemed to be an accessory use or an accessory building and shall not be considered to exceed the allowable density for the lot upon which it is located and shall be deemed to be a residential use that is consistent with the existing general plan and zoning designations for the lot.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "new": true
+     }
+    ]
+   },
+   {
+    "id": "effective",
+    "label": "Section 4.",
+    "kind": "effective",
+    "target": "",
+    "lead": "This act shall take effect in 60 days.",
+    "paras": []
+   }
+  ],
+  "provenance": [
+   {
+    "provision": "definitions",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "adaptations": [
+     {
+      "rule": "pdf_split_word",
+      "before": "co mplete",
+      "after": "complete"
+     }
+    ],
+    "fills": []
+   },
+   {
+    "provision": "by_right_use",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "m",
+    "adaptations": [
+     {
+      "rule": "pdf_hyphen_join",
+      "before": "e- ",
+      "after": "e-"
+     }
+    ],
+    "fills": []
+   },
+   {
+    "provision": "ordinance_required",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "a",
+    "adaptations": [],
+    "fills": []
+   },
+   {
+    "provision": "ministerial_deadline",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "b",
+    "adaptations": [
+     {
+      "rule": "pdf_hyphen_join",
+      "before": "e- ",
+      "after": "e-"
+     },
+     {
+      "rule": "pdf_hyphen_join",
+      "before": "e- ",
+      "after": "e-"
+     },
+     {
+      "rule": "pdf_hyphen_join",
+      "before": "4- ",
+      "after": "4-"
+     }
+    ],
+    "fills": [
+     {
+      "key": "deadline_days",
+      "value": 14,
+      "before": "within 14 days",
+      "after": "within 14 days"
+     },
+     {
+      "key": "deadline_days",
+      "value": 14,
+      "before": "14-day",
+      "after": "14-day"
+     }
+    ]
+   },
+   {
+    "provision": "written_denial",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "c",
+    "adaptations": [],
+    "fills": []
+   },
+   {
+    "provision": "attached_or_detached",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "d",
+    "adaptations": [
+     {
+      "rule": "pdf_hyphen_join",
+      "before": "e- ",
+      "after": "e-"
+     }
+    ],
+    "fills": []
+   },
+   {
+    "provision": "minimum_floor_area",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "e",
+    "adaptations": [],
+    "fills": [
+     {
+      "key": "min_floor_area_cap_sqft",
+      "value": 150,
+      "before": "150 square feet",
+      "after": "150 square feet"
+     }
+    ]
+   },
+   {
+    "provision": "maximum_floor_area",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "f",
+    "adaptations": [
+     {
+      "rule": "pdf_hyphen_join",
+      "before": "e- ",
+      "after": "e-"
+     }
+    ],
+    "fills": [
+     {
+      "key": "max_floor_area_share_pct",
+      "value": 50,
+      "before": "50%",
+      "after": "50%"
+     },
+     {
+      "key": "max_floor_area_floor_sqft",
+      "value": 1250,
+      "before": "1,250 square feet",
+      "after": "1,250 square feet"
+     }
+    ]
+   },
+   {
+    "provision": "height",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "g",
+    "adaptations": [],
+    "fills": [
+     {
+      "key": "height_floor_ft",
+      "value": 25,
+      "before": "25 feet",
+      "after": "25 feet"
+     }
+    ]
+   },
+   {
+    "provision": "setbacks",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "h",
+    "adaptations": [],
+    "fills": []
+   },
+   {
+    "provision": "passageway",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "i",
+    "adaptations": [],
+    "fills": []
+   },
+   {
+    "provision": "nonconformity_sprinklers",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "j",
+    "adaptations": [],
+    "fills": []
+   },
+   {
+    "provision": "utility_fee_relief",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "k",
+    "adaptations": [],
+    "fills": []
+   },
+   {
+    "provision": "owner_occupancy_ban",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "l",
+    "adaptations": [
+     {
+      "rule": "pdf_hyphen_join",
+      "before": "e- ",
+      "after": "e-"
+     }
+    ],
+    "fills": []
+   },
+   {
+    "provision": "rental_and_conveyance",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "m",
+    "adaptations": [],
+    "fills": []
+   },
+   {
+    "provision": "no_added_parking",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "n",
+    "adaptations": [
+     {
+      "rule": "pdf_hyphen_join",
+      "before": "f- ",
+      "after": "f-"
+     }
+    ],
+    "fills": []
+   },
+   {
+    "provision": "conformity",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "part": "o",
+    "adaptations": [],
+    "fills": []
+   }
+  ],
+  "lever_settings": {
+   "schema_version": 1,
+   "kind": "glassbox.lever_settings",
+   "law_package_version": "0.4.0",
+   "jurisdiction": {
+    "state_fips": "42",
+    "name": "Pennsylvania"
+   },
+   "source": {
+    "kind": "manual",
+    "snapshot_date": "2026-10-18"
+   },
+   "provisions": [
+    {
+     "id": "definitions",
+     "lever": "adu_by_right",
+     "mapping": "structural",
+     "description": "ADU and dwelling-unit definitions: the ADU types the run counts (all types, D-175)."
+    },
+    {
+     "id": "by_right_use",
+     "lever": "adu_by_right",
+     "mapping": "option",
+     "description": "Permitted use by right: the ADU run (--adu-headline all_types)."
+    },
+    {
+     "id": "ordinance_required",
+     "lever": "adu_by_right",
+     "mapping": "option",
+     "description": "One ADU per single-family detached home: the ADU run's eligible lots."
+    },
+    {
+     "id": "ministerial_deadline",
+     "lever": "permit_shot_clocks",
+     "mapping": "option",
+     "description": "14-day deemed approval: --approval-clock pa_sb1346 (E-080), reported separately."
+    },
+    {
+     "id": "written_denial",
+     "lever": "permit_shot_clocks",
+     "mapping": "not_modeled",
+     "bias": "unknown",
+     "reason": "Written reasons for denial are not a model input."
+    },
+    {
+     "id": "attached_or_detached",
+     "lever": "adu_by_right",
+     "mapping": "option",
+     "description": "Attached and detached units: headlined on all ADU types."
+    },
+    {
+     "id": "minimum_floor_area",
+     "lever": "adu_by_right",
+     "mapping": "default",
+     "description": "The 600 sq ft benchmark unit fits the minimum-size cap."
+    },
+    {
+     "id": "maximum_floor_area",
+     "lever": "adu_by_right",
+     "mapping": "default",
+     "description": "The 600 sq ft benchmark unit fits the maximum-size floor; the half-the-house part is not applied (house sizes are not in the model)."
+    },
+    {
+     "id": "height",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "unknown",
+     "reason": "Height limits are not a model input."
+    },
+    {
+     "id": "setbacks",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "unknown",
+     "reason": "Setbacks are not a model input; lots with room are counted from parcel data."
+    },
+    {
+     "id": "passageway",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "unknown",
+     "reason": "Passageway rules are not a model input."
+    },
+    {
+     "id": "nonconformity_sprinklers",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "under",
+     "reason": "Sprinkler and nonconformity costs avoided are not in the ADU cost."
+    },
+    {
+     "id": "utility_fee_relief",
+     "lever": "impact_fees",
+     "mapping": "not_modeled",
+     "bias": "under",
+     "reason": "Connection-fee relief for ADUs is not a model input; the ADU cost is all-in."
+    },
+    {
+     "id": "owner_occupancy_ban",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "unknown",
+     "reason": "Owner-occupancy rules are not a model input."
+    },
+    {
+     "id": "rental_and_conveyance",
+     "lever": "adu_by_right",
+     "mapping": "default",
+     "description": "Rental allowed: the ADU is valued on rent."
+    },
+    {
+     "id": "no_added_parking",
+     "lever": "parking_minimums",
+     "mapping": "default",
+     "description": "The ADU benchmark prices no added parking."
+    },
+    {
+     "id": "conformity",
+     "lever": "adu_by_right",
+     "mapping": "structural",
+     "description": "The ADU does not count against density: eligibility is by lot, not density."
+    },
+    {
+     "id": "mpc_reach",
+     "lever": "adu_by_right",
+     "mapping": "option",
+     "description": "An MPC amendment does not reach cities of the first and second class: --exclude-places (D-093)."
+    }
+   ],
+   "model_inputs": {
+    "set": [],
+    "options": {
+     "exclude-places": "4260000:42101,4261000:42003",
+     "adu-headline": "all_types",
+     "approval-clock": "pa_sb1346"
+    }
+   },
+   "model_pin": {
+    "model_code_sha256": "99eac08e40e383d7",
+    "integration_commit": "85ee157"
+   }
+  },
+  "ai_use": "Template fill only: no AI adapted any wording. Every operative provision is official text of a library clause; the only changes are the listed rule-based adaptations and the filled settings.",
+  "edited": false,
+  "header_footer": "Starter draft generated by Glassbox. Not legal advice. Requires review by legislative counsel / the state's bill-drafting office before introduction."
+ },
+ "checks": [
+  {
+   "check": "cited sections exist in the snapshot",
+   "status": "pass",
+   "detail": "amends MPC 107, MPC 603 (in the 2026-10-18 snapshot); adds MPC 603.2 (not in it)"
+  },
+  {
+   "check": "defined terms defined once and used",
+   "status": "pass",
+   "detail": "3 terms"
+  },
+  {
+   "check": "effective date present; severability per convention",
+   "status": "pass",
+   "detail": "This act shall take effect in 60 days. Severability: no clause, by convention PA:pa_severability_practice (1 Pa.C.S. § 1925 default)."
+  },
+  {
+   "check": "each provision maps to a lever or is not modeled with a bias",
+   "status": "pass",
+   "detail": "18 provisions; not modeled: written_denial (bias unknown), height (bias unknown), setbacks (bias unknown), passageway (bias unknown), nonconformity_sprinklers (bias under), utility_fee_relief (bias under), owner_occupancy_ban (bias unknown)"
+  },
+  {
+   "check": "reach check run",
+   "status": "flag",
+   "detail": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: city of the first class (Philadelphia); city of the second class (Pittsburgh); county of the first class (Philadelphia County (coterminous with the city)). Home-rule question for counsel: Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The bill layer reads it as not covered (D-092, D-093)."
+  },
+  {
+   "check": "banned words and neutrality (generated wording)",
+   "status": "pass",
+   "detail": "none found"
+  },
+  {
+   "check": "number validator (appendix numbers match the run bundle)",
+   "status": "pending",
+   "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
+  }
+ ],
+ "docx_sha256": "73345b049edf5089789c1c2cf6603ec49451a7f012dff82db9fedc7dd1bb5949",
+ "html_sha256": "67018366c0acfa51c1e0c1ded7b7b7abe400b8f0e46d5f306e5ec635a093f005"
+}

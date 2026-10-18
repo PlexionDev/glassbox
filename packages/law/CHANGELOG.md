@@ -2,6 +2,20 @@
 
 The law package has its own version, independent of the forecasting model (LAW-MOTOR-BUILD.md §1.4).
 
+## 0.4.0 — 2026-10-18
+
+- L4 Pennsylvania starter bills (D-192): `src/starter.ts` assembles an ADU and a missing-middle starter bill amending
+  the Municipalities Planning Code (sections 107 and 603 amended; new sections 603.2 and 603.3) from the clause
+  library by the §4b preference order, with deterministic, logged adaptations and filled settings (template fill
+  only; no AI); settings drive both the text and the lever-settings document; edits are tracked with the §4c
+  disclaimer; §4e checks (citations, defined terms, effective date and severability convention, lever mapping, reach,
+  banned words; numbers at export).
+- `src/docx.ts` (dependency-free, byte-stable Word writer) and `src/render.ts` (HTML for the PDF, impact appendix
+  with Rules Gate R14 anchors). The §4d header and footer are on every page of both.
+- `make law-starter`: one model run per bill through the documented interface, appendix checked by
+  tools/brief_check.py, PDF printed with the local permissive Chromium, `pipeline/law/pdfcheck.py` checks every page.
+- Golden starter bills (`fixtures/starter/`), built from the fixture snapshot, byte-stable.
+
 ## 0.3.0 — 2026-10-18
 
 - L3 clause library (D-186): clauses split from official texts and tagged by documented rules (pipeline/law/clauses.py:

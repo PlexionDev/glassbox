@@ -7,7 +7,7 @@
   "name": "Pennsylvania"
  },
  "snapshot_date": "2026-10-18",
- "law_package_version": "0.3.0",
+ "law_package_version": "0.4.0",
  "fixture": true,
  "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus.",
  "sources": [
@@ -92,8 +92,8 @@
    "terms_url": "https://leginfo.legislature.ca.gov/",
    "terms_checked": "2026-10-18",
    "terms_page_sha256": null,
-   "robots_result": "HTTP 403: unreadable.",
-   "reason": "leginfo.legislature.ca.gov answers HTTP 403 to automated requests (robots.txt included), and the bulk host's certificate chain fails verification (self-signed certificate in chain); its session archives are whole-session database files. California enacted reforms are not acquired."
+   "robots_result": "leginfo.legislature.ca.gov: HTTP 403 (Cloudflare challenge), unreadable; downloads.leginfo.legislature.ca.gov: HTTP 404 (no rules), verified with the Homebrew OpenSSL CA bundle.",
+   "reason": "leginfo.legislature.ca.gov answers automated requests with a Cloudflare challenge (HTTP 403, 'cf-mitigated: challenge'), a bot block, so its pages and terms cannot be read. Retried 2026-10-18 (L4): the bulk host downloads.leginfo.legislature.ca.gov fails verification against the default certificate store but verifies, with verification on, against the Homebrew OpenSSL CA bundle that pipeline.http already tries; its robots.txt answers HTTP 404 (no rules). Its files are whole-session database archives (pubinfo_2025.zip is 1,288,568,136 bytes), and the terms that would govern them sit behind the bot block, so California stays limited. Note: one inspection connection to read the presented certificate chain was made with verification off (no data requested); no download used it."
   }
  ],
  "records": {
@@ -108,6 +108,28 @@
     "heading": "Definitions",
     "text": "Section 107. Definitions.--(a) The following words and phrases when used in this act shall have the meanings given to them in this section unless the context clearly indicates otherwise:\n\"Municipality,\" any city of the second class A or third\nclass, borough, incorporated town, township of the first or\nsecond class, county of the second class through eighth class,\nhome rule municipality, or any similar general purpose unit of\ngovernment which shall hereafter be created by the General\nAssembly. (Def. amended Dec. 14, 1992, P.L.815, No.131)",
     "text_sha256": "2b418e67b59f14aa1e5ba26bb86680bf673f18fba0cd08d2a0b879bc70af061d",
+    "effective": null,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:27:37+00:00",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "section split from the official PDF's text by heading (pipeline/law/text.py)"
+    }
+   },
+   {
+    "id": "PA:MPC:603",
+    "jurisdiction": "PA",
+    "code": "MPC",
+    "title": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247)",
+    "chapter": "VI",
+    "section": "603",
+    "heading": "Ordinance Provisions",
+    "text": "Section 603. Ordinance Provisions.--(a) Zoning ordinances\nshould reflect the policy goals of the statement of community\ndevelopment objectives required in section 606, and give",
+    "text_sha256": "57ba3d86737644c83d21e36ed5f9ec334c7a558979f7c81b89444dba1835a27f",
     "effective": null,
     "provenance": {
      "snapshot_date": "2026-10-18",
@@ -352,11 +374,17 @@
       "version": "PN 1747",
       "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
       "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
-      "text_sha256": "307e433c8836bf235010ef80e7ed7baa2f57f12b145b8e17a94a0e12cd34e158",
-      "lines": 3,
-      "text": "p1 l1: Amending the act of July 31, 1968 (P.L.805, No.247), entitled\np1 l2: \"An act to empower cities of the second class A, and third\np1 l3: class, boroughs, incorporated towns, townships of the first\n",
-      "amends": [],
-      "adds": []
+      "text_sha256": "678284ec3b86da8b4c228243870acadb7514ca5d6bf51b1c9cfdaa0fcd70e5e4",
+      "lines": 172,
+      "text": "p1 l1: Amending the act of July 31, 1968 (P.L.805, No.247), entitled\np1 l2: \"An act to empower cities of the second class A, and third\np1 l3: class, boroughs, incorporated towns, townships of the first\np1 l4: and second classes including those within a county of the\np1 l5: second class and counties of the second through eighth\np1 l6: classes, individually or jointly, to plan their development\np1 l7: and to govern the same by zoning, subdivision and land\np1 l8: development ordinances, planned residential development and\np1 l9: other ordinances, by official maps, by the reservation of\np1 l10: certain land for future public purpose and by the acquisition\np1 l11: of such land; to promote the conservation of energy through\np1 l12: the use of planning practices and to promote the effective\np1 l13: utilization of renewable energy sources; providing for the\np1 l14: establishment of planning commissions, planning departments,\np1 l15: planning committees and zoning hearing boards, authorizing\np1 l16: them to charge fees, make inspections and hold public\np1 l17: hearings; providing for mediation; providing for transferable\np1 l18: development rights; providing for appropriations, appeals to\np1 l19: courts and penalties for violations; and repealing acts and\np1 l20: parts of acts,\" in general provisions, further providing for\np1 l21: definitions; in subdivision and land development, further\np1 l22: providing for contents of subdivision and land development\np1 l23: ordinance; and, in zoning, further providing for ordinance\np1 l24: provisions and providing for accessory dwelling units.\np1 l25: The General Assembly of the Commonwealth of Pennsylvania\np1 l26: hereby enacts as follows:\np1 l27: Section 1. Section 107(a) of the act of July 31, 1968\np1 l28: (P.L.805, No.247), known as the Pennsylvania Municipalities\np2 l1: Planning Code, is amended by adding definitions to read:\np2 l2: Section 107. Definitions.--(a) The following words and\np2 l3: phrases when used in this act shall have the meanings given to\np2 l4: them in this subsection unless the context clearly indicates\np2 l5: otherwise:\np2 l6: \"Accessory dwelling unit,\" a residential living unit on the\np2 l7: same parcel or lot on which a single-family dwelling is present\np2 l8: or may be constructed that provides complete independent living\np2 l9: facilities for one or more persons and may take various forms,\np2 l10: including an attached or detached unit, a unit that is part of\np2 l11: an accessory structure, including a detached garage, or a unit\np2 l12: that is part of an expanded or remodeled dwelling. The term does\np2 l13: not include a recreational vehicle.\np2 l14: * * *\np2 l15: \"Dwelling unit,\" a residential living unit that provides\np2 l16: co mplete independent living facilities for one or more persons\np2 l17: and includes permanent provisions for living, sleeping, eating,\np2 l18: cooking and sanitation.\np2 l19: * * *\np2 l20: \"Recreational vehicle,\" a vehicle such as a bus, motor home\np2 l21: or pickup truck with an attached camper.\np2 l22: * * *\np2 l23: Section 2. Section 503 of the act is amended by adding a\np2 l24: paragraph to read:\np2 l25: Section 503. Contents of Subdivision and Land Development\np2 l26: Ordinance.--The subdivision and land development ordinance may\np2 l27: include, but need not be limited to:\np2 l28: * * *\np2 l29: (4.2) Provisions for ensuring that all forms of single-\np2 l30: family detached dwelling units are regulated uniformly\np3 l1: throughout the municipality, in the event the municipality\np3 l2: has not enacted a zoning ordinance.\np3 l3: * * *\np3 l4: Section 3. Section 603(l) of the act is amended and the\np3 l5: section is amended by adding a subsection to read:\np3 l6: Section 603. Ordinance Provisions.--* * *\np3 l7: (l) Zoning ordinances shall permit no-impact home-based\np3 l8: businesses in all residential zones of the municipality as a use\np3 l9: permitted by right, except that such permission shall not\np3 l10: supersede any deed restriction, covenant or agreement\np3 l11: restricting the use of land nor any master deed, bylaw or other\np3 l12: document applicable to a [common interest ownership] planned\np3 l13: community.\np3 l14: (m) Accessory dwelling units under section 603.2 shall be a\np3 l15: permitted use by right in all zoning districts in every\np3 l16: municipality where single- family detached dwelling units are\np3 l17: permitted uses, except that the permission may not supersede any\np3 l18: deed restriction, covenant or agreement restricting the use of\np3 l19: land or any master deed, bylaw or other document applicable to a\np3 l20: planned community.\np3 l21: Section 4. The act is amended by adding a section to read:\np3 l22: Section 603.2. Accessory Dwelling Units.--(a) A\np3 l23: municipality shall adopt an ordinance to permit the development\np3 l24: of at least one accessory dwelling unit for each single-family\np3 l25: detached dwelling unit, subject to reasonable regulation.\np3 l26: (b) A permit application for an accessory dwelling unit\np3 l27: shall be considered and approved ministerially without\np3 l28: discretionary review or a hearing. The municipality shall\np3 l29: approve or deny an application to create or serve an accessory\np3 l30: dwelling unit within 14 days from the date the municipality\np4 l1: receives a completed application if there is an existing single-\np4 l2: family detached dwelling unit on the lot. If the permit\np4 l3: application to create or serve an accessory dwelling unit is\np4 l4: submitted with a permit application to create or serve a new\np4 l5: single-family dwelling unit on the lot, the municipality may\np4 l6: delay approving or denying the permit application for the\np4 l7: accessory dwelling unit until the municipality approves or\np4 l8: denies the permit application to create or serve the new single-\np4 l9: family dwelling unit. If the applicant requests a delay, the 14-\np4 l10: day time period shall be tolled for the period of the delay. If\np4 l11: the municipality has not approved or denied the completed\np4 l12: application within 14 days, the application shall be deemed\np4 l13: approved. A municipality may charge a fee to reimburse it for\np4 l14: costs incurred to review the permit application for the creation\np4 l15: or service of an accessory dwelling unit. No renewals of a\np4 l16: permit shall be required.\np4 l17: (c) If a municipality denies an application for an accessory\np4 l18: dwelling unit, the municipality shall return in writing a full\np4 l19: set of comments to the applicant with a list of items that are\np4 l20: defective or deficient and a description of how the application\np4 l21: can be remedied by the applicant.\np4 l22: (d) Accessory dwelling units may be either attached to or\np4 l23: located within the proposed or existing single-family detached\np4 l24: dwelling unit or detached from the proposed or existing single-\np4 l25: family detached dwelling unit and located on the same lot as\np4 l26: such dwelling.\np4 l27: (e) A municipality may not establish a minimum net floor\np4 l28: area for an accessory dwelling unit of more than 150 square\np4 l29: feet.\np4 l30: (f) A municipality may establish a maximum net floor area\np5 l1: for an accessory dwelling unit of not less than 50% of the net\np5 l2: floor area of the single- family detached dwelling unit or 1,250\np5 l3: square feet, whichever is less.\np5 l4: (g) A municipality may establish a height limitation for an\np5 l5: accessory dwelling unit of no less than 25 feet or the height of\np5 l6: the single-family detached dwelling unit, whichever is less.\np5 l7: (h) No setback shall be required for an existing living area\np5 l8: or accessory structure or for a structure constructed in the\np5 l9: same location and to the same dimensions as an existing\np5 l10: structure that is converted to an accessory dwelling unit or for\np5 l11: a portion of an accessory dwelling unit. A setback of no more\np5 l12: than four feet from the side and rear lot lines may be required\np5 l13: for an accessory dwelling unit that is not converted from an\np5 l14: existing structure or a new structure constructed in the same\np5 l15: location and to the same dimensions as an existing structure.\np5 l16: (i) A municipality may not require a passageway between an\np5 l17: accessory dwelling unit and a single-family detached dwelling\np5 l18: unit, except as required by the applicable building or fire\np5 l19: code.\np5 l20: (j) A municipality shall not condition the approval of an\np5 l21: accessory dwelling unit on the correction of a nonconforming\np5 l22: use, structure or lot or require the installation of fire\np5 l23: sprinklers in an accessory dwelling unit if such sprinklers are\np5 l24: not required for the single-family detached dwelling unit\np5 l25: located on the same lot.\np5 l26: (k) A municipality, municipal authority or public utility\np5 l27: may not consider an accessory dwelling unit to be a new\np5 l28: residential use for the purposes of calculating connection fees\np5 l29: or capacity charges for utilities, including water and sewer\np5 l30: service, unless such accessory dwelling unit was constructed\np6 l1: with a new single-family dwelling unit on the same lot, nor\np6 l2: shall it be required to install a new or separate utility\np6 l3: connection directly to an accessory dwelling unit or impose a\np6 l4: related connection fee or capacity charge.\np6 l5: (l) A municipality may not require owner-occupancy\np6 l6: requirements of either the single- family detached dwelling unit\np6 l7: or the accessory dwelling unit.\np6 l8: (m) An accessory dwelling unit may be rented separate from\np6 l9: the single-family detached dwelling unit but may not be sold or\np6 l10: otherwise conveyed separate from the single-family detached\np6 l11: dwelling unit.\np6 l12: (n) No additional off-street parking shall be required for\np6 l13: the construction of an accessory dwelling unit. If a garage,\np6 l14: carport or covered parking structure is demolished in\np6 l15: conjunction with the construction of an accessory dwelling unit\np6 l16: or converted to an accessory dwelling unit, a municipality may\np6 l17: not require those off- street parking spaces to be replaced.\np6 l18: (o) An accessory dwelling unit that conforms to this section\np6 l19: shall be deemed to be an accessory use or an accessory building\np6 l20: and shall not be considered to exceed the allowable density for\np6 l21: the lot upon which it is located and shall be deemed to be a\np6 l22: residential use that is consistent with the existing general\np6 l23: plan and zoning designations for the lot.\np6 l24: Section 5. This act shall take effect in 60 days.\n",
+      "amends": [
+       "MPC 107",
+       "MPC 603"
+      ],
+      "adds": [
+       "MPC 503",
+       "MPC 603.2"
+      ]
      }
     ],
     "tags": [
@@ -372,6 +400,53 @@
      "confidence": "official_text",
      "retrieved_at": "2026-10-18T16:27:53+00:00",
      "document_sha256": "6355d007d8c4a28617c0473141eaa4b2c530d28008d2879ed7df2799d2a064d0",
+     "confidence_note": "title, sponsor and history read from the official bill page; 'amends'/'adds' are sections the text names, split by whether the snapshot holds them"
+    }
+   },
+   {
+    "id": "PA:2025-2026:HB2185",
+    "jurisdiction": "PA",
+    "session": "2025-2026 Regular Session",
+    "number": "HB 2185",
+    "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, providing for special provisions relating to ordinances.",
+    "status_history": [
+     {
+      "version": "PN 2841",
+      "action": "Referred to Local Government, Feb. 2, 2026"
+     }
+    ],
+    "sponsors": {
+     "prime": "John Inglis III"
+    },
+    "versions": [
+     {
+      "version": "PN 2841",
+      "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2185/PN2841",
+      "document_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611",
+      "text_sha256": "32fc35b9f985951156ebb517ddb1400ee41e7c0ea7eb31cb2278002258d2e586",
+      "lines": 171,
+      "text": "p1 l1: Amending Title 53 (Municipalities Generally) of the Pennsylvania\np1 l2: Consolidated Statutes, providing for special provisions\np1 l3: relating to ordinances.\np1 l4: The General Assembly of the Commonwealth of Pennsylvania\np1 l5: hereby enacts as follows:\np1 l6: Section 1. Part I of Title 53 of the Pennsylvania\np1 l7: Consolidated Statutes is amended by adding a chapter to read:\np1 l8: CHAPTER 6\np1 l9: SPECIAL PROVISIONS RELATING TO ORDINANCES\np1 l10: Sec.\np1 l11: 601. Definitions.\np1 l12: 602. Duplex, triplex and quadplex housing zoning ordinances.\np1 l13: 603. Limitations on duplex, triplex and quadplex housing\np1 l14: regulation approvals and exactions.\np1 l15: § 601. Definitions.\np1 l16: The following words and phrases when used in this chapter\np1 l17: shall have the meanings given to them in this section unless the\np1 l18: context clearly indicates otherwise:\np2 l1: \"Application.\" A proposed subdivision application, zoning\np2 l2: permit application, building permit application or other\np2 l3: application required by a municipality to provide duplex\np2 l4: housing, triplex housing or quadplex housing under this chapter.\np2 l5: \"Concurrency.\" The capacity of a municipality's\np2 l6: infrastructure to accommodate a proposed development permitted\np2 l7: under section 602(a). The term includes capacity of water and\np2 l8: sewer systems, storm water systems, road safety infrastructure\np2 l9: and emergency services.\np2 l10: \"Duplex housing.\" A residential building with two dwelling\np2 l11: units separated by a horizontal or vertical wall.\np2 l12: \"Dwelling unit.\" A single unit providing complete,\np2 l13: independent living facilities for one or more individuals,\np2 l14: including permanent facilities for cooking, eating, living,\np2 l15: sanitation and sleeping.\np2 l16: \"Municipality.\" A city, borough, incorporated town or\np2 l17: township.\np2 l18: \"Quadplex housing.\" A residential building with four\np2 l19: dwelling units separated by a horizontal or vertical wall.\np2 l20: \"Single-family residence.\" A structure maintained and used\np2 l21: as a single dwelling unit. A dwelling unit that shares one or\np2 l22: more walls with another dwelling unit is a single-family\np2 l23: residence if the dwelling unit has direct access to a street or\np2 l24: thoroughfare and does not share heating facilities, hot water\np2 l25: equipment or another facility or service with another dwelling\np2 l26: unit.\np2 l27: \"Triplex housing.\" A residential building with three\np2 l28: dwelling units separated by a horizontal or vertical wall.\np2 l29: § 602. Duplex, triplex and quadplex housing zoning ordinances.\np2 l30: (a) Permitted use by right.--A zoning ordinance of a\np3 l1: municipality shall allow duplex housing, triplex housing or\np3 l2: quadplex housing as a permitted use by right on any lot on which\np3 l3: a single-family residence is permitted by right in the\np3 l4: municipality. Zoning, subdivision and design regulations of a\np3 l5: municipality that apply to duplex housing, triplex housing or\np3 l6: quadplex housing shall be objective and may not be more\np3 l7: restrictive than zoning, subdivision and design regulations\np3 l8: applicable to single-family residences.\np3 l9: (b) Planning agency review.--\np3 l10: (1) A municipality may petition the appropriate county\np3 l11: or regional planning agency to review a proposed development\np3 l12: permitted under subsection (a) and the impact the proposed\np3 l13: development will have on existing infrastructure.\np3 l14: (2) If a petition is filed, the agency shall review the\np3 l15: petition and determine whether existing infrastructure has\np3 l16: the capacity to accommodate the proposed development. The\np3 l17: agency may require the developer to make reasonable\np3 l18: improvements to existing infrastructure as a condition of\np3 l19: allowing the development. Required improvements shall be\np3 l20: limited to those necessary to upgrade infrastructure capacity\np3 l21: for the proposed development.\np3 l22: (c) Proof of concurrency.--A municipality may require an\np3 l23: applicant to demonstrate proof of concurrency before issuing a\np3 l24: permit for a proposed duplex housing, triplex housing or\np3 l25: quadplex housing development under this chapter.\np3 l26: (d) Applicability.--This section shall apply to all of the\np3 l27: following:\np3 l28: (1) Duplex housing in a municipality with a population\np3 l29: of at least 5,000 residents as of the most recent Federal\np3 l30: decennial census or in a municipality zoning district with a\np4 l1: density that exceeds 300 residents per square mile calculated\np4 l2: as the total population as of the most recent Federal\np4 l3: decennial census divided by the land area of the municipality\np4 l4: as reported by the United States Census Bureau.\np4 l5: (2) Duplex housing or triplex housing in a municipality\np4 l6: with a population of at least 10,000 residents as of the most\np4 l7: recent Federal decennial census or in a municipality zoning\np4 l8: district with a density that exceeds 400 residents per square\np4 l9: mile calculated as the total population as of the most recent\np4 l10: Federal decennial census divided by the land area of the\np4 l11: municipality as reported by the United States Census Bureau.\np4 l12: (3) Duplex housing, triplex housing or quadplex housing\np4 l13: in a municipality with a population of at least 20,000\np4 l14: residents as of the most recent Federal decennial census or\np4 l15: in a municipality zoning district with a density that exceeds\np4 l16: 500 residents per square mile calculated as the total\np4 l17: population as of the most recent Federal decennial census\np4 l18: divided by the land area of the municipality as reported by\np4 l19: the United States Census Bureau.\np4 l20: § 603. Limitations on duplex, triplex and quadplex housing\np4 l21: regulation approvals and exactions.\np4 l22: (a) Prohibited regulations.--A municipality may not adopt or\np4 l23: enforce a zoning, subdivision or design regulation that:\np4 l24: (1) is more restrictive for duplex housing, triplex\np4 l25: housing or quadplex housing than for a single-family\np4 l26: residence;\np4 l27: (2) is more restrictive for a structure with two to four\np4 l28: dwelling units than for a similarly sized structure with one\np4 l29: dwelling unit;\np4 l30: (3) has the effect of physically precluding construction\np5 l1: of duplex housing, triplex housing or quadplex housing;\np5 l2: (4) has the effect of precluding the use of a new or\np5 l3: existing structure for two to four dwelling units if the\np5 l4: structure could otherwise be used for one dwelling unit;\np5 l5: (5) has the effect of precluding any individual dwelling\np5 l6: unit from containing not less than 500 square feet of floor\np5 l7: area;\np5 l8: (6) requires the property owner to reside at the\np5 l9: property; or\np5 l10: (7) requires a minimum number of parking spaces to be\np5 l11: provided.\np5 l12: (b) Permitting and licensing.--A municipality may not adopt\np5 l13: or enforce permitting or licensing requirements for duplex\np5 l14: housing, triplex housing or quadplex housing that are more\np5 l15: restrictive than those applicable to a similarly situated\np5 l16: single-family residence.\np5 l17: (c) Reasonable accommodations.--A municipality shall make\np5 l18: reasonable accommodations in rules, regulations, ordinances,\np5 l19: policies and practices when the accommodations are necessary to\np5 l20: allow development or use of duplex housing, triplex housing or\np5 l21: quadplex housing.\np5 l22: (d) Administrative approval.--If a municipality determines\np5 l23: that a proposed subdivision, zoning permit or other development\np5 l24: application to construct or use duplex housing, triplex housing\np5 l25: or quadplex housing complies with applicable rules, regulations\np5 l26: and standards, the municipality shall administratively approve\np5 l27: the application. A municipality may not adopt or enforce a\np5 l28: regulation that requires a proposed duplex housing, triplex\np5 l29: housing or quadplex housing development under this chapter to\np5 l30: present or appear at a meeting of the governing body or a board\np6 l1: or commission of the municipality or to seek an approval from\np6 l2: the governing body or a board or commission in addition to the\np6 l3: approvals otherwise required by this chapter.\np6 l4: (e) Time for decision.--A municipality shall approve or deny\np6 l5: an application under this chapter within 60 days after receipt\np6 l6: of a completed application. If a municipality denies an\np6 l7: application, the municipality shall provide the applicant with a\np6 l8: written list of defective or deficient items and a description\np6 l9: of how the applicant may remedy the items. If a municipality\np6 l10: does not approve or deny a completed application within 60 days,\np6 l11: the application shall be deemed approved.\np6 l12: (f) Prohibited exactions and studies.--A municipality may\np6 l13: not require an applicant for an application to:\np6 l14: (1) dedicate land or an easement for park or\np6 l15: recreational purposes;\np6 l16: (2) pay a fee related to park or recreational purposes;\np6 l17: (3) provide a transportation impact analysis; or\np6 l18: (4) provide another impact analysis or pay an impact fee\np6 l19: that:\np6 l20: (i) is not directly related to mitigation of an\np6 l21: impact for which there is a compelling governmental\np6 l22: interest;\np6 l23: (ii) is not roughly proportionate to the impact that\np6 l24: requires mitigation; or\np6 l25: (iii) would not also be required of an applicant for\np6 l26: an application to provide a single-family residence or\np6 l27: use.\np6 l28: (g) Construction.--Nothing in this section shall be\np6 l29: construed to affect a municipality's authority to apply\np6 l30: regulations that are generally applicable to other projects in\np7 l1: the municipality related to sewer and water access, building\np7 l2: codes, storm water mitigation or historic preservation.\np7 l3: Section 2. This act shall take effect in 180 days.\n",
+      "amends": [],
+      "adds": [
+       "53 Pa.C.S. 601",
+       "53 Pa.C.S. 602",
+       "53 Pa.C.S. 603"
+      ]
+     }
+    ],
+    "tags": [
+     "missing_middle",
+     "parking"
+    ],
+    "enacted": false,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/2025/hb2185",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T17:12:39+00:00",
+     "document_sha256": "9bda59e2f2dc777b35f51e134f1fe10e3a26fafa832f715afcef343f2a7b4b53",
      "confidence_note": "title, sponsor and history read from the official bill page; 'amends'/'adds' are sections the text names, split by whether the snapshot holds them"
     }
    },
@@ -442,6 +517,189 @@
      "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
     },
     "source_version": "PN 3373"
+   },
+   {
+    "id": "PA:2025-2026:SB1346:PN 1747 Section 107",
+    "text": "Section 107. Definitions.--(a) The following words and phrases when used in this act shall have the meanings given to them in this subsection unless the context clearly indicates otherwise: \"Accessory dwelling unit,\" a residential living unit on the same parcel or lot on which a single-family dwelling is present or may be constructed that provides complete independent living facilities for one or more persons and may take various forms, including an attached or detached unit, a unit that is part of an accessory structure, including a detached garage, or a unit that is part of an expanded or remodeled dwelling. The term does not include a recreational vehicle. * * * \"Dwelling unit,\" a residential living unit that provides co mplete independent living facilities for one or more persons and includes permanent provisions for living, sleeping, eating, cooking and sanitation. * * * \"Recreational vehicle,\" a vehicle such as a bus, motor home or pickup truck with an attached camper. * * *",
+    "source": "PA:2025-2026:SB1346",
+    "section": "PN 1747 Section 107",
+    "jurisdiction": "PA",
+    "year": 2026,
+    "enacted": false,
+    "reform_type": "adu",
+    "function": "define",
+    "parameters": {},
+    "lever": "adu_by_right",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T16:27:53+00:00",
+     "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    },
+    "source_version": "PN 1747"
+   },
+   {
+    "id": "PA:2025-2026:SB1346:PN 1747 Section 603",
+    "text": "Section 603. Ordinance Provisions.--* * * (l) Zoning ordinances shall permit no-impact home-based businesses in all residential zones of the municipality as a use permitted by right, except that such permission shall not supersede any deed restriction, covenant or agreement restricting the use of land nor any master deed, bylaw or other document applicable to a [common interest ownership] planned community. (m) Accessory dwelling units under section 603.2 shall be a permitted use by right in all zoning districts in every municipality where single- family detached dwelling units are permitted uses, except that the permission may not supersede any deed restriction, covenant or agreement restricting the use of land or any master deed, bylaw or other document applicable to a planned community.",
+    "source": "PA:2025-2026:SB1346",
+    "section": "PN 1747 Section 603",
+    "jurisdiction": "PA",
+    "year": 2026,
+    "enacted": false,
+    "reform_type": "adu",
+    "function": "preempt",
+    "parameters": {},
+    "lever": "adu_by_right",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T16:27:53+00:00",
+     "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    },
+    "source_version": "PN 1747"
+   },
+   {
+    "id": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "text": "Section 603.2. Accessory Dwelling Units.--(a) A municipality shall adopt an ordinance to permit the development of at least one accessory dwelling unit for each single-family detached dwelling unit, subject to reasonable regulation. (b) A permit application for an accessory dwelling unit shall be considered and approved ministerially without discretionary review or a hearing. The municipality shall approve or deny an application to create or serve an accessory dwelling unit within 14 days from the date the municipality receives a completed application if there is an existing single- family detached dwelling unit on the lot. If the permit application to create or serve an accessory dwelling unit is submitted with a permit application to create or serve a new single-family dwelling unit on the lot, the municipality may delay approving or denying the permit application for the accessory dwelling unit until the municipality approves or denies the permit application to create or serve the new single- family dwelling unit. If the applicant requests a delay, the 14- day time period shall be tolled for the period of the delay. If the municipality has not approved or denied the completed application within 14 days, the application shall be deemed approved. A municipality may charge a fee to reimburse it for costs incurred to review the permit application for the creation or service of an accessory dwelling unit. No renewals of a permit shall be required. (c) If a municipality denies an application for an accessory dwelling unit, the municipality shall return in writing a full set of comments to the applicant with a list of items that are defective or deficient and a description of how the application can be remedied by the applicant. (d) Accessory dwelling units may be either attached to or located within the proposed or existing single-family detached dwelling unit or detached from the proposed or existing single- family detached dwelling unit and located on the same lot as such dwelling. (e) A municipality may not establish a minimum net floor area for an accessory dwelling unit of more than 150 square feet. (f) A municipality may establish a maximum net floor area for an accessory dwelling unit of not less than 50% of the net floor area of the single- family detached dwelling unit or 1,250 square feet, whichever is less. (g) A municipality may establish a height limitation for an accessory dwelling unit of no less than 25 feet or the height of the single-family detached dwelling unit, whichever is less. (h) No setback shall be required for an existing living area or accessory structure or for a structure constructed in the same location and to the same dimensions as an existing structure that is converted to an accessory dwelling unit or for a portion of an accessory dwelling unit. A setback of no more than four feet from the side and rear lot lines may be required for an accessory dwelling unit that is not converted from an existing structure or a new structure constructed in the same location and to the same dimensions as an existing structure. (i) A municipality may not require a passageway between an accessory dwelling unit and a single-family detached dwelling unit, except as required by the applicable building or fire code. (j) A municipality shall not condition the approval of an accessory dwelling unit on the correction of a nonconforming use, structure or lot or require the installation of fire sprinklers in an accessory dwelling unit if such sprinklers are not required for the single-family detached dwelling unit located on the same lot. (k) A municipality, municipal authority or public utility may not consider an accessory dwelling unit to be a new residential use for the purposes of calculating connection fees or capacity charges for utilities, including water and sewer service, unless such accessory dwelling unit was constructed with a new single-family dwelling unit on the same lot, nor shall it be required to install a new or separate utility connection directly to an accessory dwelling unit or impose a related connection fee or capacity charge. (l) A municipality may not require owner-occupancy requirements of either the single- family detached dwelling unit or the accessory dwelling unit. (m) An accessory dwelling unit may be rented separate from the single-family detached dwelling unit but may not be sold or otherwise conveyed separate from the single-family detached dwelling unit. (n) No additional off-street parking shall be required for the construction of an accessory dwelling unit. If a garage, carport or covered parking structure is demolished in conjunction with the construction of an accessory dwelling unit or converted to an accessory dwelling unit, a municipality may not require those off- street parking spaces to be replaced. (o) An accessory dwelling unit that conforms to this section shall be deemed to be an accessory use or an accessory building and shall not be considered to exceed the allowable density for the lot upon which it is located and shall be deemed to be a residential use that is consistent with the existing general plan and zoning designations for the lot.",
+    "source": "PA:2025-2026:SB1346",
+    "section": "PN 1747 Section 603.2",
+    "jurisdiction": "PA",
+    "year": 2026,
+    "enacted": false,
+    "reform_type": "adu",
+    "function": "deadline",
+    "parameters": {
+     "square_feet": [
+      150,
+      1250
+     ],
+     "days": [
+      14
+     ],
+     "percent": [
+      50
+     ],
+     "feet": [
+      25,
+      4
+     ]
+    },
+    "lever": "adu_by_right",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T16:27:53+00:00",
+     "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    },
+    "split_note": "long clause (5,191 characters): its subsections could not be separated by the rules; split by hand before reuse",
+    "source_version": "PN 1747"
+   },
+   {
+    "id": "PA:2025-2026:HB2185:PN 2841 § 601",
+    "text": "§ 601. Definitions. The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Application.\" A proposed subdivision application, zoning permit application, building permit application or other application required by a municipality to provide duplex housing, triplex housing or quadplex housing under this chapter. \"Concurrency.\" The capacity of a municipality's infrastructure to accommodate a proposed development permitted under section 602(a). The term includes capacity of water and sewer systems, storm water systems, road safety infrastructure and emergency services. \"Duplex housing.\" A residential building with two dwelling units separated by a horizontal or vertical wall. \"Dwelling unit.\" A single unit providing complete, independent living facilities for one or more individuals, including permanent facilities for cooking, eating, living, sanitation and sleeping. \"Municipality.\" A city, borough, incorporated town or township. \"Quadplex housing.\" A residential building with four dwelling units separated by a horizontal or vertical wall. \"Single-family residence.\" A structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit. \"Triplex housing.\" A residential building with three dwelling units separated by a horizontal or vertical wall.",
+    "source": "PA:2025-2026:HB2185",
+    "section": "PN 2841 § 601",
+    "jurisdiction": "PA",
+    "year": 2026,
+    "enacted": false,
+    "reform_type": "missing_middle",
+    "function": "define",
+    "parameters": {
+     "units": [
+      2,
+      4,
+      3
+     ]
+    },
+    "lever": "missing_middle",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2185/PN2841",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T17:12:39+00:00",
+     "document_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    },
+    "source_version": "PN 2841"
+   },
+   {
+    "id": "PA:2025-2026:HB2185:PN 2841 § 602",
+    "text": "§ 602. Duplex, triplex and quadplex housing zoning ordinances. (a) Permitted use by right.--A zoning ordinance of a municipality shall allow duplex housing, triplex housing or quadplex housing as a permitted use by right on any lot on which a single-family residence is permitted by right in the municipality. Zoning, subdivision and design regulations of a municipality that apply to duplex housing, triplex housing or quadplex housing shall be objective and may not be more restrictive than zoning, subdivision and design regulations applicable to single-family residences. (b) Planning agency review.-- (1) A municipality may petition the appropriate county or regional planning agency to review a proposed development permitted under subsection (a) and the impact the proposed development will have on existing infrastructure. (2) If a petition is filed, the agency shall review the petition and determine whether existing infrastructure has the capacity to accommodate the proposed development. The agency may require the developer to make reasonable improvements to existing infrastructure as a condition of allowing the development. Required improvements shall be limited to those necessary to upgrade infrastructure capacity for the proposed development. (c) Proof of concurrency.--A municipality may require an applicant to demonstrate proof of concurrency before issuing a permit for a proposed duplex housing, triplex housing or quadplex housing development under this chapter. (d) Applicability.--This section shall apply to all of the following: (1) Duplex housing in a municipality with a population of at least 5,000 residents as of the most recent Federal decennial census or in a municipality zoning district with a density that exceeds 300 residents per square mile calculated as the total population as of the most recent Federal decennial census divided by the land area of the municipality as reported by the United States Census Bureau. (2) Duplex housing or triplex housing in a municipality with a population of at least 10,000 residents as of the most recent Federal decennial census or in a municipality zoning district with a density that exceeds 400 residents per square mile calculated as the total population as of the most recent Federal decennial census divided by the land area of the municipality as reported by the United States Census Bureau. (3) Duplex housing, triplex housing or quadplex housing in a municipality with a population of at least 20,000 residents as of the most recent Federal decennial census or in a municipality zoning district with a density that exceeds 500 residents per square mile calculated as the total population as of the most recent Federal decennial census divided by the land area of the municipality as reported by the United States Census Bureau.",
+    "source": "PA:2025-2026:HB2185",
+    "section": "PN 2841 § 602",
+    "jurisdiction": "PA",
+    "year": 2026,
+    "enacted": false,
+    "reform_type": "missing_middle",
+    "function": "preempt",
+    "parameters": {
+     "population": [
+      5000,
+      10000,
+      20000
+     ]
+    },
+    "lever": "missing_middle",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2185/PN2841",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T17:12:39+00:00",
+     "document_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    },
+    "source_version": "PN 2841"
+   },
+   {
+    "id": "PA:2025-2026:HB2185:PN 2841 § 603",
+    "text": "§ 603. Limitations on duplex, triplex and quadplex housing regulation approvals and exactions. (a) Prohibited regulations.--A municipality may not adopt or enforce a zoning, subdivision or design regulation that: (1) is more restrictive for duplex housing, triplex housing or quadplex housing than for a single-family residence; (2) is more restrictive for a structure with two to four dwelling units than for a similarly sized structure with one dwelling unit; (3) has the effect of physically precluding construction of duplex housing, triplex housing or quadplex housing; (4) has the effect of precluding the use of a new or existing structure for two to four dwelling units if the structure could otherwise be used for one dwelling unit; (5) has the effect of precluding any individual dwelling unit from containing not less than 500 square feet of floor area; (6) requires the property owner to reside at the property; or (7) requires a minimum number of parking spaces to be provided. (b) Permitting and licensing.--A municipality may not adopt or enforce permitting or licensing requirements for duplex housing, triplex housing or quadplex housing that are more restrictive than those applicable to a similarly situated single-family residence. (c) Reasonable accommodations.--A municipality shall make reasonable accommodations in rules, regulations, ordinances, policies and practices when the accommodations are necessary to allow development or use of duplex housing, triplex housing or quadplex housing. (d) Administrative approval.--If a municipality determines that a proposed subdivision, zoning permit or other development application to construct or use duplex housing, triplex housing or quadplex housing complies with applicable rules, regulations and standards, the municipality shall administratively approve the application. A municipality may not adopt or enforce a regulation that requires a proposed duplex housing, triplex housing or quadplex housing development under this chapter to present or appear at a meeting of the governing body or a board or commission of the municipality or to seek an approval from the governing body or a board or commission in addition to the approvals otherwise required by this chapter. (e) Time for decision.--A municipality shall approve or deny an application under this chapter within 60 days after receipt of a completed application. If a municipality denies an application, the municipality shall provide the applicant with a written list of defective or deficient items and a description of how the applicant may remedy the items. If a municipality does not approve or deny a completed application within 60 days, the application shall be deemed approved. (f) Prohibited exactions and studies.--A municipality may not require an applicant for an application to: (1) dedicate land or an easement for park or recreational purposes; (2) pay a fee related to park or recreational purposes; (3) provide a transportation impact analysis; or (4) provide another impact analysis or pay an impact fee that: (i) is not directly related to mitigation of an impact for which there is a compelling governmental interest; (ii) is not roughly proportionate to the impact that requires mitigation; or (iii) would not also be required of an applicant for an application to provide a single-family residence or use. (g) Construction.--Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable to other projects in the municipality related to sewer and water access, building codes, storm water mitigation or historic preservation. Section 2. This act shall take effect in 180 days.",
+    "source": "PA:2025-2026:HB2185",
+    "section": "PN 2841 § 603",
+    "jurisdiction": "PA",
+    "year": 2026,
+    "enacted": false,
+    "reform_type": "missing_middle",
+    "function": "deadline",
+    "parameters": {
+     "square_feet": [
+      500
+     ],
+     "units": [
+      4
+     ],
+     "days": [
+      60,
+      180
+     ]
+    },
+    "lever": "missing_middle",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2185/PN2841",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "retrieved_at": "2026-10-18T17:12:39+00:00",
+     "document_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611",
+     "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py"
+    },
+    "source_version": "PN 2841"
    },
    {
     "id": "PA:2021:Act97:Act 2021-97 Section 1",
@@ -1107,7 +1365,7 @@
   "items": {
    "zoning_enabling_statutes": {
     "status": "partial",
-    "note": "2 sections (53 Pa.C.S., MPC); missing 53 Pa.C.S. 2961, FCCHRA 17; fewer sections than expected in MPC, 53 Pa.C.S."
+    "note": "3 sections (53 Pa.C.S., MPC); missing 53 Pa.C.S. 2961, FCCHRA 17; fewer sections than expected in MPC, 53 Pa.C.S."
    },
    "enacted_reforms": {
     "status": "present",
@@ -1115,7 +1373,7 @@
    },
    "introduced_bills": {
     "status": "present",
-    "note": "2 of 2 bills, 2 printer's numbers"
+    "note": "3 of 3 bills, 3 printer's numbers"
    },
    "drafting_rules": {
     "status": "present",

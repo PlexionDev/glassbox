@@ -1,5 +1,5 @@
 {
- "note": "Tiny extracts of the official texts, cut from the 2026-10-18 acquisition (data/law/pa/2026-10-18/) for offline tests. The opening lines of MPC section 107 and First Class City Home Rule Act section 18 are joined and shortened, and the bill pages keep only the title, prime sponsor, printer's-number links and history table; every other line is verbatim. document_sha256 is the full document's checksum on that date. The Act 2021-97 extract joins four verbatim pieces of the act (number and title opening, section 1's amending line, subsection (h), the effective-date section).",
+ "note": "Tiny extracts of the official texts, cut from the 2026-10-18 acquisition (data/law/pa/2026-10-18/) for offline tests. The opening lines of MPC section 107 and First Class City Home Rule Act section 18 are joined and shortened, and the bill pages keep only the title, prime sponsor, printer's-number links and history table; every other line is verbatim. document_sha256 is the full document's checksum on that date. The Act 2021-97 extract joins four verbatim pieces of the act (number and title opening, section 1's amending line, subsection (h), the effective-date section). SB 1346 PN 1747 and HB 2185 PN 2841 are the bills' full numbered text (the same files as bills/sources/), for the starter-bill goldens; the MPC extract adds the opening lines of section 603.",
  "snapshot_date": "2026-10-18",
  "statutes": {
   "MPC": {
@@ -51,12 +51,27 @@
    "versions": [
     {
      "pn": 1747,
-     "file": "sb1346_PN1747_extract.txt",
+     "file": "sb1346_PN1747.txt",
      "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
      "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76"
     }
    ],
    "page_document_sha256": "6355d007d8c4a28617c0473141eaa4b2c530d28008d2879ed7df2799d2a064d0"
+  },
+  {
+   "number": "HB 2185",
+   "page": "hb2185_page.html",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/hb2185",
+   "retrieved": "2026-10-18T17:12:39+00:00",
+   "versions": [
+    {
+     "pn": 2841,
+     "file": "hb2185_PN2841.txt",
+     "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2185/PN2841",
+     "document_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611"
+    }
+   ],
+   "page_document_sha256": "9bda59e2f2dc777b35f51e134f1fe10e3a26fafa832f715afcef343f2a7b4b53"
   }
  ],
  "acts": [

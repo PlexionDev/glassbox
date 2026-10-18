@@ -5,6 +5,12 @@
  *         bundle <run.json> [--levers <doc.json>] [--out <file>]   run-bundle reference from a model run file
  *         impact [<bundle.json>]                   impact section ("impact not computed" without a bundle)
  *         status                                   package version, model pin, whether a model is present and matches it
+ *         starter <adu|missing_middle> [--settings s.json] [--edits e.json] [--fixture] [--run run.json] [--out dir]
+ *                                                  starter bill (§4): bill.json with §4e checks, lever_settings.json,
+ *                                                  model_command.txt, Word file; with --run, the impact appendix
+ *                                                  (R14-checkable tree under <out>/<kind>/r14) and bill.html for the PDF
+ *         run-model <out>/<kind>                   one model run from the bill's lever-settings document (subprocess)
+ *         pdf <out>/<kind>                         print bill.html and the appendix with a local permissive Chromium
  *         snapshot [<snapshot.json>]               check a law snapshot (schema, citations, provenance, coverage tier) and
  *                                                  print its coverage; default: the latest Pennsylvania snapshot
  *                                                  (data/law/pa/latest.json), else the committed fixture
@@ -14,11 +20,17 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { checkSnapshot } from "./corpus.ts";
-import { checkLeverSettings, impactSection, MODEL_PIN, PACKAGE_VERSION, runBundleFromRunFile, toModelCommand, type LeverSettings, type RunBundleRef } from "./contract.ts";
+import { docx } from "./docx.ts";
+import { appendixHtml, billBlocks, billHtml } from "./render.ts";
+import { applyEdits, buildStarterBill, checkStarterBill, type Kind } from "./starter.ts";
+import { execFileSync, spawn } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { checkLeverSettings, impactSection, MODEL_PIN, PACKAGE_VERSION, runBundleFromRunFile, toModelArgs, toModelCommand, type LeverSettings, type RunBundleRef } from "./contract.ts";
 
 const readJson = (p: string): unknown => JSON.parse(readFileSync(p, "utf8"));
 
@@ -33,10 +45,11 @@ export function modelCodeHash(root: string): string | null {
 
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { levers: { type: "string" }, out: { type: "string" }, root: { type: "string" } } });
-  const USAGE = "usage: node packages/law/src/cli.ts levers <doc.json> | bundle <run.json> [--levers <doc.json>] [--out <file>] | impact [<bundle.json>] | status [--root <repo>] | snapshot [<snapshot.json>]";
+  const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { levers: { type: "string" }, out: { type: "string" }, root: { type: "string" },
+    settings: { type: "string" }, edits: { type: "string" }, fixture: { type: "boolean", default: false }, run: { type: "string" } } });
+  const USAGE = "usage: node packages/law/src/cli.ts levers <doc.json> | bundle <run.json> [--levers <doc.json>] [--out <file>] | impact [<bundle.json>] | status [--root <repo>] | snapshot [<snapshot.json>] | starter <adu|missing_middle> [...] | pdf <dir>";
   if ((cmd === "levers" || cmd === "bundle") && !positionals[0]) { console.error(USAGE); return 2; }
-  for (const f of [positionals[0], values.levers]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
+  for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
   if (cmd === "levers") {
     const doc = readJson(positionals[0]!);
     const errs = checkLeverSettings(doc);
@@ -68,6 +81,11 @@ export function main(argv: string[]): number {
     console.log("checks: schema, citations, provenance, coverage tier PASS");
     return 0;
   }
+  if (cmd === "starter") {
+    try { return starter(positionals[0] as Kind, values); } catch (e) { console.error(`starter: ${(e as Error).message}`); return 1; }
+  }
+  if (cmd === "pdf") return printPdfs(positionals[0] ?? "") as number;
+  if (cmd === "run-model") return runModel(positionals[0] ?? "");
   if (cmd === "status") {
     const root = resolve(values.root ?? fileURLToPath(new URL("../../../", import.meta.url)));
     const found = modelCodeHash(root);
@@ -80,4 +98,126 @@ export function main(argv: string[]): number {
   return 2;
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));
+
+
+const PKG_ROOT = fileURLToPath(new URL("../", import.meta.url));
+const REPO = resolve(PKG_ROOT, "../..");
+const STATES = ["pa", "wa", "or", "mt", "me", "nh", "tx", "ca"];
+
+/** Pennsylvania first, then the reference states: the acquired snapshots (data/law/<st>/latest.json), or with
+ *  --fixture the committed fixture snapshots. */
+export function loadSnapshots(fixture: boolean): any[] {
+  if (fixture) {
+    const ref = join(PKG_ROOT, "fixtures/reference");
+    return [readJson(join(PKG_ROOT, "fixtures/pa/snapshot_fixture.json")),
+      ...readdirSync(ref).filter((f) => f.endsWith(".json")).sort().map((f) => readJson(join(ref, f)))];
+  }
+  const out: any[] = [];
+  for (const st of STATES) {
+    const latest = join(REPO, "data/law", st, "latest.json");
+    if (existsSync(latest)) out.push(readJson(join(REPO, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot)));
+  }
+  if (!out.length || out[0].jurisdiction.abbr !== "PA") throw new Error("no Pennsylvania law snapshot: run make law-data, or pass --fixture");
+  return out;
+}
+
+function starter(kind: Kind, v: Record<string, any>): number {
+  if (kind !== "adu" && kind !== "missing_middle") { console.error("starter: kind is adu or missing_middle"); return 2; }
+  const snaps = loadSnapshots(!!v.fixture);
+  let bill = buildStarterBill(kind, v.settings ? readJson(v.settings) as Record<string, number | boolean> : {}, snaps);
+  if (v.edits) bill = applyEdits(bill, readJson(v.edits) as { part: string; find: string; replace: string }[]);
+  const checks = checkStarterBill(bill, snaps[0]);
+  const dir = join(v.out ?? join(REPO, "outputs/law/starter"), kind);
+  mkdirSync(dir, { recursive: true });
+  const command = toModelCommand(bill.lever_settings);
+  writeFileSync(join(dir, "lever_settings.json"), JSON.stringify(bill.lever_settings, null, 1) + "\n");
+  writeFileSync(join(dir, "model_command.txt"), command + "\n");
+  let note = "Impact: not computed in this file; the PDF carries the impact appendix from one model run.";
+  if (v.run) {
+    const run = readJson(v.run) as Record<string, any>;
+    const ref = runBundleFromRunFile(run, bill.lever_settings);
+    // The run must come from exactly this bill's command (the reproduce command ends with it, nothing added).
+    const ran = String(run.reproduce?.command ?? "").split("node cli/run.ts ").pop();
+    if (`node cli/run.ts ${ran}` !== command) throw new Error(`run file was not made by this bill's command: ${command}`);
+    const r14 = join(dir, "r14");
+    mkdirSync(join(r14, "docs/generated/runs"), { recursive: true }); mkdirSync(join(r14, "docs/generated", `pa-starter-${kind}`), { recursive: true });
+    const runRel = `docs/generated/runs/pa_starter_${kind}.json`;
+    writeFileSync(join(r14, runRel), JSON.stringify({ ...run, law: { as_of: bill.snapshot_date, bill: kind } }) + "\n");
+    const app = appendixHtml(bill, { ...run, law: { as_of: bill.snapshot_date } }, runRel);
+    writeFileSync(join(r14, "docs/generated", `pa-starter-${kind}`, "appendix.html"), app.html);
+    writeFileSync(join(dir, "bundle.json"), JSON.stringify(ref, null, 1) + "\n");
+    note = `Impact: from model run ${ref.run_id} (PDF appendix).`;
+    writeFileSync(join(dir, "bill.html"), billHtml(bill, checks, note, app.body));
+  } else {
+    writeFileSync(join(dir, "bill.html"), billHtml(bill, checks, note, null));
+  }
+  writeFileSync(join(dir, `pa_${kind}_starter.docx`), docx(billBlocks(bill, checks, note), bill.header_footer));
+  writeFileSync(join(dir, "bill.json"), JSON.stringify({ bill, checks }, null, 1) + "\n");
+  const fails = checks.filter((c) => c.status === "fail");
+  console.log(`${kind}: ${bill.parts.length} sections, ${bill.provenance.length} provisions; checks: ${checks.map((c) => c.status).join(", ")}; model command: ${command}`);
+  if (fails.length) { console.error(fails.map((c) => `FAIL ${c.check}: ${c.detail}`).join("\n")); return 1; }
+  return 0;
+}
+
+/** One model run through the documented interface: the bill's lever-settings document becomes the arguments of the
+ *  model's own command line (no import of model code), run in the repository with the run file written beside the bill. */
+function runModel(dir: string): number {
+  const doc = readJson(join(dir, "lever_settings.json")) as LeverSettings;
+  if (!existsSync(join(REPO, "cli/run.ts"))) { console.error("run-model: the model is not present; impact not computed"); return 2; }
+  execFileSync(process.execPath, ["cli/run.ts", ...toModelArgs(doc), "--out-dir", resolve(dir, "run")], { cwd: REPO, stdio: ["ignore", "ignore", "inherit"] });
+  console.log(`ran ${toModelCommand(doc)} -> ${join(dir, "run")}`);
+  return 0;
+}
+
+/** A permissive (BSD-3) Chromium build, as pipeline/briefs.py finds it; closed-license browsers are not used. */
+function chromium(): string | null {
+  const caches = [join(homedir(), "Library/Caches/ms-playwright"), join(homedir(), ".cache/ms-playwright")];
+  for (const c of caches) {
+    if (!existsSync(c)) continue;
+    for (const d of readdirSync(c).filter((x) => x.startsWith("chromium-")).sort().reverse()) {
+      for (const exe of [join(c, d, "chrome-mac/Chromium.app/Contents/MacOS/Chromium"), join(c, d, "chrome-linux/chrome")]) if (existsSync(exe)) return exe;
+    }
+  }
+  return null;
+}
+
+async function printOne(exe: string, html: string, pdf: string): Promise<void> {
+  const prof = mkdtempSync(join(tmpdir(), "glassbox-law-chromium-"));
+  const p = spawn(exe, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--disable-background-networking",
+    "--disable-component-update", "--disable-sync", "--disable-extensions", `--user-data-dir=${prof}`, "--no-pdf-header-footer", `--print-to-pdf=${pdf}`,
+    pathToFileURL(resolve(html)).href], { stdio: "ignore" });
+  const t0 = Date.now();
+  while (Date.now() - t0 < 120000) {
+    if (existsSync(pdf) && readFileSync(pdf).subarray(-8).toString().includes("%%EOF")) break;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  // Headless Chromium on macOS writes the PDF but may not exit (as in pipeline/briefs.py): stop it, wait, clean up.
+  const exited = new Promise((r) => p.once("exit", r));
+  p.kill();
+  await Promise.race([exited, new Promise((r) => setTimeout(r, 10000))]);
+  rmSync(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  if (!(existsSync(pdf) && statSync(pdf).size > 0)) throw new Error(`PDF print failed: ${html}`);
+}
+
+function printPdfs(dir: string): number | Promise<number> {
+  const exe = chromium();
+  if (!exe) { console.error("pdf: no permissive local Chromium found (Playwright cache); Word file only"); return 2; }
+  const kind = dir.replace(/\/$/, "").split("/").pop()!;
+  if (kind !== "adu" && kind !== "missing_middle") { console.error("pdf: the directory must be outputs/law/starter/<adu|missing_middle>"); return 2; }
+  const app = join(dir, "r14/docs/generated", `pa-starter-${kind}`, "appendix.html");
+  if (!existsSync(app)) { console.error("pdf: no appendix; run starter with --run first"); return 2; }
+  const jobs: [string, string][] = [[join(dir, "bill.html"), join(dir, `pa_${kind}_starter.pdf`)], [app, app.replace(/\.html$/, ".pdf")]];
+  return (async (): Promise<number> => {
+    for (const [h, p] of jobs) { rmSync(p, { force: true }); await printOne(exe, h, p); }
+    const rec = join(dir, "r14/docs/generated/pdf_sources.json");
+    const rel = `docs/generated/pa-starter-${kind}/appendix.pdf`;
+    writeFileSync(rec, JSON.stringify({ [rel]: createHash("sha256").update(readFileSync(app)).digest("hex") }, null, 1) + "\n");
+    console.log(`printed ${jobs.map(([, p]) => p).join(", ")}`);
+    return 0;
+  })();
+}
+
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const r = main(process.argv.slice(2)) as number | Promise<number>;
+  Promise.resolve(r).then((code) => { process.exitCode = code; });
+}

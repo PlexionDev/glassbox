@@ -1,0 +1,65 @@
+{
+ "note": "Pennsylvania starter-bill templates (LAW-MOTOR-BUILD.md §4; D-192). Template wording here is limited to the act's own framing (amending lines, section headings taken from the source clauses' bills, the effective-date section), each following a convention observed in official enacted acts (drafting rules PA:pa_title_form, PA:pa_section_structure, PA:pa_effective_date_phrase). Every operative provision is official text of a clause in the snapshot's clause library, chosen by the preference order of §4b, with only the listed adaptations and slot fills applied.",
+ "act": {"citation": "the act of July 31, 1968 (P.L.805, No.247)", "known_as": "known as the Pennsylvania Municipalities Planning Code", "code": "MPC",
+         "entitled_from": {"bill": "SB 1346", "start": "entitled \"", "end": ",\" in"}},
+ "bills": {
+  "adu": {
+   "name": "Accessory dwelling units",
+   "title_tail": "in general provisions, further providing for definitions; and, in zoning, further providing for ordinance provisions and providing for accessory dwelling units.",
+   "defaults": {"deadline_days": 14, "min_floor_area_cap_sqft": 150, "max_floor_area_floor_sqft": 1250, "max_floor_area_share_pct": 50, "height_floor_ft": 25,
+                "include_owner_occupancy_ban": true, "include_no_added_parking": true, "include_utility_fee_relief": true, "effective_days": 60},
+   "sections": [
+    {"id": "defs", "kind": "amend", "target": "107", "lead": "Section 107(a) of {act}, {known_as}, is amended by adding definitions to read:",
+     "heading_text": "Section 107. Definitions.--(a) * * *",
+     "provisions": [{"id": "definitions", "match": {"reform_type": "adu", "function": "define", "text": "^Section 107\\. Definitions"},
+                     "definitions": ["Accessory dwelling unit", "Dwelling unit", "Recreational vehicle"]}]},
+    {"id": "ordinance", "kind": "amend", "target": "603", "lead": "Section 603 of the act is amended by adding a subsection to read:",
+     "heading_from_clause": "^Section 603\\. Ordinance Provisions\\.--\\* \\* \\*",
+     "provisions": [{"id": "by_right_use", "match": {"reform_type": "adu", "text": "^Section 603\\. Ordinance Provisions"}, "part": "m"}]},
+    {"id": "adu_section", "kind": "add", "target": "603.2", "lead": "The act is amended by adding a section to read:",
+     "heading_from_clause": "^Section 603\\.2\\. Accessory Dwelling Units\\.--",
+     "provisions": [
+      {"id": "ordinance_required", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "a"},
+      {"id": "ministerial_deadline", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "b",
+       "slots": [{"find": "within 14 days", "key": "deadline_days", "fmt": "within {v} days"}, {"find": "14-day", "key": "deadline_days", "fmt": "{v}-day"}]},
+      {"id": "written_denial", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "c"},
+      {"id": "attached_or_detached", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "d"},
+      {"id": "minimum_floor_area", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "e",
+       "slots": [{"find": "150 square feet", "key": "min_floor_area_cap_sqft", "fmt": "{v} square feet"}]},
+      {"id": "maximum_floor_area", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "f",
+       "slots": [{"find": "50%", "key": "max_floor_area_share_pct", "fmt": "{v}%"}, {"find": "1,250 square feet", "key": "max_floor_area_floor_sqft", "fmt": "{v} square feet"}]},
+      {"id": "height", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "g",
+       "slots": [{"find": "25 feet", "key": "height_floor_ft", "fmt": "{v} feet"}]},
+      {"id": "setbacks", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "h"},
+      {"id": "passageway", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "i"},
+      {"id": "nonconformity_sprinklers", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "j"},
+      {"id": "utility_fee_relief", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "k", "include_if": "include_utility_fee_relief"},
+      {"id": "owner_occupancy_ban", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "l", "include_if": "include_owner_occupancy_ban"},
+      {"id": "rental_and_conveyance", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "m"},
+      {"id": "no_added_parking", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "n", "include_if": "include_no_added_parking"},
+      {"id": "conformity", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "o"}]}
+   ]
+  },
+  "missing_middle": {
+   "name": "Duplex, triplex and quadplex housing",
+   "title_tail": "in general provisions, further providing for definitions; and, in zoning, providing for {types_title}.",
+   "defaults": {"max_units": 4, "include_population_thresholds": true, "min_unit_floor_area_sqft": 500, "include_owner_residency_ban": true,
+                "include_no_parking_minimums": true, "decision_days": 60, "effective_days": 60},
+   "sections": [
+    {"id": "defs", "kind": "amend", "target": "107", "lead": "Section 107(a) of {act}, {known_as}, is amended by adding definitions to read:",
+     "heading_text": "Section 107. Definitions.--(a) * * *",
+     "provisions": [{"id": "definitions", "match": {"reform_type": "missing_middle", "function": "define", "text": "^§ 601\\. Definitions"},
+                     "definitions": ["Duplex housing", "Triplex housing", "Quadplex housing", "Single-family residence"], "max_units_terms": {"Triplex housing": 3, "Quadplex housing": 4}}]},
+    {"id": "middle_section", "kind": "add", "target": "603.3", "lead": "The act is amended by adding a section to read:",
+     "heading_text": "Section 603.3. {types_heading}.--",
+     "provisions": [
+      {"id": "by_right_use", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "a", "types_slot": true},
+      {"id": "population_thresholds", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "d", "include_if": "include_population_thresholds", "types_items": true},
+      {"id": "prohibited_regulations", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "a", "types_slot": true,
+       "items": {"5": {"slots": [{"find": "500 square feet", "key": "min_unit_floor_area_sqft", "fmt": "{v} square feet"}]}, "6": {"include_if": "include_owner_residency_ban"}, "7": {"include_if": "include_no_parking_minimums"}}},
+      {"id": "decision_deadline", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "e", "types_slot": true,
+       "slots": [{"find": "within 60 days", "key": "decision_days", "fmt": "within {v} days"}]}]}
+   ]
+  }
+ }
+}
