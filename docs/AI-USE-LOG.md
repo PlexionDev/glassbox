@@ -578,3 +578,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-17 | Claude Code / Claude Opus 5.5 | Merged stageD/e133 (E-133 rejected; D-167) | Branch reviewed; tests and golden green on the merge |
 | 2026-10-18 | Claude Code / Claude Opus 5.5 | make humming regenerated on the merged head (stale calibration-card input hash) | make humming; Rules Gate |
 | 2026-10-18 | Claude Code / Claude Opus 5.5 | D-168: cycle series stopped; runway plan (tuning stop Oct 25, freeze Nov 8); post-freeze list | Rules Gate |
+| 2026-10-18 | Claude Code / Claude Opus 5.5 | E-134 (D-169) pre-registered: cycle phase as a user-selected economic condition (typical, expansion, downturn) from the E-108b back-test rows; design, transformation and ship rule fixed before building | Rules Gate |
