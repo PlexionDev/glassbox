@@ -1,0 +1,57 @@
+/*
+ * Design tokens: the only place colour, type, spacing and radius values live (with theme.css and map-colors.ts,
+ * which read these tokens). Neutral placeholder values (plain greys, system fonts); the designer's theme replaces
+ * this file and theme.css. See app/README.md, "Swapping the theme".
+ */
+:root {
+  --color-fg: #1a1a1a;
+  --color-bg: #ffffff;
+  --color-muted: #4d4d4d;
+  --color-line: #c4c4c4;
+  --color-surface: #f4f4f4;
+  --color-surface-strong: #e6e6e6;
+  --color-accent: #333333;
+  --color-focus: #000000;
+  --color-notice-bg: #ededed;
+  --color-notice-fg: #1a1a1a;
+  --color-error: #6b0000;
+  --color-map-bg: #ffffff;
+  --color-map-line: #333333;
+  --map-ramp-0: #f2f2f2;
+  --map-ramp-1: #cccccc;
+  --map-ramp-2: #999999;
+  --map-ramp-3: #666666;
+  --map-ramp-4: #333333;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --font-size-base: 16px;
+  --font-size-small: 0.85rem;
+  --font-size-note: 0.9rem;
+  --font-size-big: 1.5rem;
+  --line-height: 1.5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 4px;
+  --page-width: 1100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #ececec;
+    --color-bg: #161616;
+    --color-muted: #b3b3b3;
+    --color-line: #444444;
+    --color-surface: #222222;
+    --color-surface-strong: #2e2e2e;
+    --color-accent: #dddddd;
+    --color-focus: #ffffff;
+    --color-notice-bg: #2a2a2a;
+    --color-notice-fg: #ececec;
+    --color-error: #ff9c9c;
+  }
+}

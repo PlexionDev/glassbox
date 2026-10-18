@@ -1,0 +1,47 @@
+{
+  "about": "States the app bundles are built for (app/scripts/build-bundles.ts). Adding a state is a configuration change: add an entry to states. A state needs only fips, abbr and name; it then gets the default_choices from its default run. States in validation/no_inspection.json (D-157) are refused until that rule is lifted. Today: Pennsylvania and New Hampshire only; the submission build lists all 50 states and DC once masking is lifted.",
+  "runs_dir": "outputs/app-runs",
+  "out_dir": "app/public/bundles",
+  "default_choices": [
+    { "id": "adu", "kind": "reform", "label": "ADU benchmark", "description": "One detached accessory dwelling unit (ADU) allowed per single-family lot, statewide, with no parking required.", "run": "current", "scenario": "adu_benchmark", "sensitivity": "adu" },
+    { "id": "middle", "kind": "reform", "label": "Missing-middle benchmark", "description": "Two to six homes allowed on single-family lots, up to three stories, current parking rules.", "run": "current", "scenario": "missing_middle_benchmark", "sensitivity": "middle" },
+    { "id": "parking", "kind": "reform", "label": "Parking benchmark", "description": "Minimum parking requirements removed for buildings of two or more homes.", "run": "current", "scenario": "parking_benchmark", "sensitivity": "parking" },
+    { "id": "tod", "kind": "reform", "label": "Transit-oriented benchmark", "description": "Higher density allowed within half a mile of major transit stops.", "run": "current", "scenario": "tod_benchmark", "sensitivity": "tod" },
+    { "id": "fees", "kind": "reform", "label": "Fee benchmark", "description": "Development fees cut from $50,000 to $25,000 per home.", "run": "current", "scenario": "fee_benchmark", "sensitivity": "fees" }
+  ],
+  "states": [
+    {
+      "fips": "42",
+      "abbr": "PA",
+      "name": "Pennsylvania",
+      "runs": {
+        "current": [],
+        "sb1346": ["--exclude-places", "4260000:42101,4261000:42003", "--approval-clock", "pa_sb1346"],
+        "hb2185": ["--set", "middle_max_units=4", "--middle-parking", "market"]
+      },
+      "choices": [
+        { "id": "hb2186", "kind": "bill", "label": "HB 2186 (House ADU bill)", "description": "One ADU per residential lot by right, in every municipality with zoning (Inglis; passed the House, in the Senate).", "run": "current", "scenario": "adu_benchmark", "sensitivity": "adu" },
+        { "id": "sb1346", "kind": "bill", "label": "SB 1346 (Senate ADU bill)", "description": "ADUs by right through the Municipalities Planning Code, which does not reach Philadelphia or Pittsburgh, plus a 14-day deemed approval of ADU permits (Rothman; pending).", "run": "sb1346", "scenario": "adu_benchmark", "sensitivity": "adu", "sensitivity_basis": "This panel was computed for the ADU benchmark without SB 1346's municipal exclusions (the run reuses the cached panel, whose key does not include bill overlays), so its results run slightly higher than this bill's.", "separate_lines": ["approval_clock"] },
+        { "id": "hb2185", "kind": "bill", "label": "HB 2185 (missing middle)", "description": "Duplexes to quadplexes where single-family homes are allowed, with no parking minimums for them (Inglis; in committee).", "run": "hb2185", "scenario": "missing_middle_benchmark", "sensitivity": "middle" },
+        { "id": "hb2155", "kind": "bill", "label": "HB 2155 (parking minimums)", "description": "No municipal minimum parking requirements (Scott; in committee).", "run": "current", "scenario": "parking_benchmark", "sensitivity": "parking" },
+        { "id": "middle", "kind": "reform", "label": "Missing-middle benchmark", "description": "Two to six homes allowed on single-family lots, up to three stories, current parking rules.", "run": "current", "scenario": "missing_middle_benchmark", "sensitivity": "middle" },
+        { "id": "tod", "kind": "reform", "label": "Transit-oriented benchmark", "description": "Higher density allowed within half a mile of major transit stops.", "run": "current", "scenario": "tod_benchmark", "sensitivity": "tod" },
+        { "id": "fees", "kind": "reform", "label": "Fee benchmark", "description": "Development fees cut from $50,000 to $25,000 per home.", "run": "current", "scenario": "fee_benchmark", "sensitivity": "fees" },
+        { "id": "fees_documented", "kind": "reform", "label": "Fee cut on documented local fees", "description": "The same 50% fee cut, applied to each county's documented (or pooled) fee level instead of $50,000.", "run": "current", "scenario": "fee_companion_documented_fees" }
+      ],
+      "districts": { "run": "current", "names": { "4260000": "Philadelphia", "4261000": "Pittsburgh", "42101": "Philadelphia County", "42003": "Allegheny County" }, "scenarios": [ { "choice": "hb2186", "bill": "HB 2186", "chamber_of_origin": "house" }, { "choice": "sb1346", "bill": "SB 1346", "chamber_of_origin": "senate" } ] }
+    },
+    {
+      "fips": "33",
+      "abbr": "NH",
+      "name": "New Hampshire",
+      "runs": {
+        "current": [],
+        "sb282": ["--single-stair", "nh_sb282"]
+      },
+      "extra_choices": [
+        { "id": "single_stair", "kind": "reform", "label": "Single-stair rule (SB 282, 2025)", "description": "Residential buildings up to four floors may have one stairway (RSA 155-A:2, XII). Headline counts the cost saving only.", "run": "sb282", "scenario": "single_stair_scenario", "cost_only": true }
+      ]
+    }
+  ]
+}

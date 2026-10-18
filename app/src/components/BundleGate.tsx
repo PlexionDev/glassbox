@@ -3,29 +3,30 @@
  * Shows the fixture label above anything built from a fixture bundle, and the
  * reproduce details (run ID, model version, freeze tag) for every bundle.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import type { Bundle } from "../../lib/contract.ts";
 import { BundleError, fetchReader, loadBundle } from "../../lib/loader.ts";
 
-export const BUNDLE_URL = `${import.meta.env.BASE_URL}fixtures/frozen-run-fixture`;
+/** Pennsylvania House and Senate (built by app/scripts/build-bundles.ts); the synthetic fixture stays for tests. */
+export const BUNDLE_URL = `${import.meta.env.BASE_URL}bundles/pa/districts`;
 
-export function BundleGate({ children }: { children: (b: Bundle) => ReactNode }) {
+export function BundleGate({ children, url = BUNDLE_URL }: { children: (b: Bundle) => ReactNode; url?: string }) {
   const [bundle, setBundle] = useState<Bundle | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let live = true;
-    loadBundle(fetchReader(BUNDLE_URL))
+    loadBundle(fetchReader(url))
       .then((b) => live && setBundle(b))
       .catch((e: unknown) => live && setError(e instanceof BundleError ? `${e.code}: ${e.message}` : String(e)));
     return () => {
       live = false;
     };
-  }, []);
+  }, [url]);
 
   if (error) {
     return (
-      <div role="alert" className="card err">
+      <div role="alert" className="panel panel-error">
         <h2>This run bundle could not be used</h2>
         <p>The numbers were not shown because the bundle failed its checks.</p>
         <pre>{error}</pre>
@@ -37,17 +38,20 @@ export function BundleGate({ children }: { children: (b: Bundle) => ReactNode })
   return (
     <>
       {m.fixture && (
-        <div className="banner" role="note">
+        <div className="notice" role="note">
           <strong>Fixture, not model output.</strong> The numbers and shapes on this page are synthetic and exist only to build and test the screens. Final numbers will come from a frozen run.
         </div>
       )}
       {children(bundle)}
-      <details className="card repro">
+      <details className="panel reproduce">
         <summary>Reproduce: which run these numbers come from</summary>
         <dl>
           <dt>Run ID</dt><dd>{m.run_id}</dd>
           <dt>Model version</dt><dd>{m.model_version}</dd>
           <dt>Freeze tag</dt><dd>{m.freeze_tag}</dd>
+          {m.scenarios.filter((s) => s.run_id).map((s) => (
+            <Fragment key={s.id}><dt>{s.bill}</dt><dd>run {s.run_id}: <span className="mono">{s.command}</span></dd></Fragment>
+          ))}
           <dt>Draws per series</dt><dd>{m.draws ?? "summaries only"}</dd>
           <dt>Checks on load</dt>
           <dd>

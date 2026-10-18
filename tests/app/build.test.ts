@@ -1,4 +1,4 @@
-// The static Vite build produces the home, /chamber and /map pages. Needs the app's own dependencies (npm --prefix app ci);
+// The static Vite build produces the home, /compare, /chamber and /map pages and copies the state bundles. Needs the app's own dependencies (npm --prefix app ci);
 // skipped, with a message, when they are not installed.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -9,10 +9,10 @@ import { test } from "node:test";
 const APP = join(import.meta.dirname, "..", "..", "app");
 const have = existsSync(join(APP, "node_modules", "vite"));
 
-test("static build writes the home, chamber and map pages", { skip: have ? false : "app dependencies not installed: run `npm --prefix app ci`", timeout: 300_000 }, () => {
+test("static build writes the home, compare, chamber and map pages", { skip: have ? false : "app dependencies not installed: run `npm --prefix app ci`", timeout: 300_000 }, () => {
   const r = spawnSync("npm", ["run", "build"], { cwd: APP, encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  for (const f of ["index.html", "chamber/index.html", "map/index.html", "fixtures/frozen-run-fixture/manifest.json", "vendor/maplibre-gl-worker.mjs"]) {
+  for (const f of ["index.html", "compare/index.html", "chamber/index.html", "map/index.html", "bundles/index.json", "bundles/pa/answers.json", "bundles/pa/districts/manifest.json", "bundles/nh/answers.json", "fixtures/frozen-run-fixture/manifest.json", "vendor/maplibre-gl-worker.mjs"]) {
     assert.ok(existsSync(join(APP, "dist", f)), `dist/${f} missing`);
   }
 });

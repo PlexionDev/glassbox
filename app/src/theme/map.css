@@ -1,0 +1,2 @@
+/* Map page styles: MapLibre's own stylesheet (controls, canvas), loaded on the map page only. */
+@import "maplibre-gl/dist/maplibre-gl.css";

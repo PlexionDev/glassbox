@@ -3,12 +3,12 @@
  * and no tile service; district polygons only. A table below carries the same
  * numbers for keyboard and screen-reader use.
  */
-import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MlMap, GeoJSONSource, MapMouseEvent } from "maplibre-gl";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
 import { MAP_MEASURES, chambersPresent, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
 import { formatCount } from "../../lib/stats.ts";
+import { mapColors } from "../theme/map-colors.ts";
 
 function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -22,7 +22,6 @@ function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
   return Number.isFinite(x0) ? [[x0, y0], [x1, y1]] : [[-180, -85], [180, 85]];
 }
 
-const RAMP = ["#f1eef6", "#bdc9e1", "#74a9cf", "#2b8cbe", "#045a8d"];
 
 export function DistrictMap({ bundle }: { bundle: Bundle }) {
   const chambers = chambersPresent(bundle);
@@ -65,18 +64,20 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
     void import("maplibre-gl").then((maplibregl) => {
       maplibregl.setWorkerUrl(`${import.meta.env.BASE_URL}vendor/maplibre-gl-worker.mjs`);
       if (dead || !el.current) return;
+      const colors = mapColors();
+      const ramp = colors.ramp;
       const m = new maplibregl.Map({
         container: el.current,
         style: {
           version: 8,
           sources: { d: { type: "geojson", data: { type: "FeatureCollection", features: [] } } },
           layers: [
-            { id: "bg", type: "background", paint: { "background-color": "#ffffff" } },
+            { id: "bg", type: "background", paint: { "background-color": colors.background } },
             {
               id: "fill", type: "fill", source: "d",
-              paint: { "fill-color": ["interpolate", ["linear"], ["get", "t"], 0, RAMP[0]!, 0.25, RAMP[1]!, 0.5, RAMP[2]!, 0.75, RAMP[3]!, 1, RAMP[4]!], "fill-opacity": 1 },
+              paint: { "fill-color": ["interpolate", ["linear"], ["get", "t"], 0, ramp[0]!, 0.25, ramp[1]!, 0.5, ramp[2]!, 0.75, ramp[3]!, 1, ramp[4]!], "fill-opacity": 1 },
             },
-            { id: "line", type: "line", source: "d", paint: { "line-color": "#333", "line-width": 1 } },
+            { id: "line", type: "line", source: "d", paint: { "line-color": colors.line, "line-width": 1 } },
           ],
         },
         bounds: boundsOf(bundle.geometry),
@@ -114,8 +115,6 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   const lr = selected ? longRangeFor(bundle, chamber, selected) : null;
   const reformNotes = lr?.notes_with_reform ? Object.keys(lr.notes_with_reform) : [];
 
-  if (!bundle.geometry) return <p className="card">This bundle has no district shapes, so the map is unavailable. The chamber view still works.</p>;
-
   return (
     <>
       <div className="controls">
@@ -137,35 +136,39 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
         </label>
       </div>
 
-      <div className="mapgrid">
-        <div>
-          <div ref={el} className="map" role="img" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${sc?.bill ?? ""}. A table with the same numbers follows.`} />
-          <div className="legend" aria-hidden="true">
-            <span>{formatCount(lo)}</span>
-            <span className="ramp" style={{ background: `linear-gradient(to right, ${RAMP.join(",")})` }} />
-            <span>{formatCount(hi)}</span>
-            <span className="small"> {unit}, {measureLabel.toLowerCase()}</span>
+      <div className="map-grid">
+        {bundle.geometry ? (
+          <div>
+            <div ref={el} className="map-canvas" role="img" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${sc?.bill ?? ""}. A table with the same numbers follows.`} />
+            <div className="map-legend" aria-hidden="true">
+              <span>{formatCount(lo)}</span>
+              <span className="map-ramp" />
+              <span>{formatCount(hi)}</span>
+              <span className="text-small"> {unit}, {measureLabel.toLowerCase()}</span>
+            </div>
           </div>
-        </div>
-        <aside className="card" aria-live="polite">
+        ) : (
+          <p className="notice">District shapes are not in this bundle (they come from the districts build, <code>make districts</code>, which has not run here), so the map is not drawn. The table below holds every district; select one to see its range and long-range note.</p>
+        )}
+        <aside className="panel" aria-live="polite">
           {detail && selected ? (
             <>
               <h2>{districtName(bundle, chamber, selected)}</h2>
               {detail.map(({ s, st }) => (
-                <p key={s.id}><strong>{s.bill}</strong>: median {formatCount(st.p50)}, 80% range {formatCount(st.p10)} to {formatCount(st.p90)} {s.unit}, relative to current law.</p>
+                <p key={s.id}><strong>{s.bill}</strong>: likely to be permitted, 80% range {formatCount(st.p10)} to {formatCount(st.p90)} added {s.unit}, median {formatCount(st.p50)}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
               ))}
               {lr?.note && (
-                <div className="longrange" role="note" aria-label="Long-range context">
+                <div className="long-range" role="note" aria-label="Long-range context">
                   <p><strong>Short-term shortage, possible long-term surplus</strong></p>
-                  <p className="small">{lr.note}</p>
+                  <p className="text-small">{lr.note}</p>
                 </div>
               )}
               {!lr?.note && reformNotes.length > 0 && (
-                <div className="longrange" role="note" aria-label="Long-range context">
-                  <p className="small"><strong>Long-range context, outside the 5-year horizon:</strong> under {reformNotes.join(", ")} (generic reform benchmarks, not the bills above), this district shows a short-term shortage and a likely surplus of homes added over household growth in the 2030s. Ranges are wide; today's backlog is not counted.</p>
+                <div className="long-range" role="note" aria-label="Long-range context">
+                  <p className="text-small"><strong>Long-range context, outside the 5-year horizon:</strong> under {reformNotes.join(", ")} (generic reform benchmarks, not the bills above), this district shows a short-term shortage and a likely surplus of homes added over household growth in the 2030s. Ranges are wide; today's backlog is not counted.</p>
                 </div>
               )}
-              {bundle.manifest.fixture && <p className="small">Fixture numbers, not model output.</p>}
+              {bundle.manifest.fixture && <p className="text-small">Fixture numbers, not model output.</p>}
             </>
           ) : (
             <p>Select a district on the map or in the table to see its range for each bill.</p>
@@ -173,22 +176,22 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
         </aside>
       </div>
 
-      <div className="tablewrap">
-        <table>
+      <div className="table-wrap">
+        <table className="data-table">
           <caption>{chamber === "house" ? "House" : "Senate"} districts, {sc?.bill}: {measureLabel.toLowerCase()}</caption>
           <thead><tr><th scope="col">District</th><th scope="col">Value ({unit})</th></tr></thead>
           <tbody>
             {districtIds(bundle, chamber).map((id) => (
               <tr key={id} aria-selected={selected === id}>
-                <th scope="row"><button type="button" className="link" onClick={() => setSelected(id)}>{districtName(bundle, chamber, id)}</button></th>
+                <th scope="row"><button type="button" className="link-button" onClick={() => setSelected(id)}>{districtName(bundle, chamber, id)}</button></th>
                 <td className="num">{formatCount(values[id] ?? 0)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {bundle.manifest.fixture && <p className="note">Shapes are invented rectangles in a fixture bundle. Real boundaries (Census state legislative districts, public domain) arrive with the districts branch.</p>}
-      {bundle.manifest.note && <p className="note">{bundle.manifest.note}</p>}
+      {bundle.manifest.fixture && <p className="text-note">Shapes are invented rectangles in a fixture bundle. Real boundaries (Census state legislative districts, public domain) arrive with the districts branch.</p>}
+      {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
     </>
   );
 }
