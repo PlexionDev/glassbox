@@ -60,6 +60,7 @@ EXPANSION = list(range(2010, 2020))
 E058 = [2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019]
 TYPES = ["rural", "suburban", "urban"]
 N0 = 2000
+MASKED = {"53", "37", "26", "30"}  # no-inspection states (Paul, 2026-10-18; D-157)
 BETA_GRID = [round(-0.10 + 0.0025 * i, 4) for i in range(81)]
 MIN_INFORMED, MIN_BUST, MIN_MAPPED = 10, 1, 0.90  # registered feasibility thresholds (F1, F2, F4)
 EP = "data/asof/ca_adu_2017/permits_county_annual.parquet"
@@ -459,7 +460,11 @@ def cmd_fit() -> None:
         drift[str(o)] = d
     allfit = pooled(set(states), informed)
     loso = {s: pooled(set(states) - {s}, informed)["regions"][REG[s]]["pooled"] for s in states}
-    (VAL / "fits.json").write_text(json.dumps({
+    # D-157: the committed record omits the masked states' fold betas (kept in outputs/e139/fits_full.json, git-ignored).
+    (OUT / "fits_full.json").write_text(json.dumps({"all_start_years_leave_state_out": loso, "by_start_year": folds}) + "\n")
+    loso = {s: v for s, v in loso.items() if s not in MASKED}
+    folds = {o: {**f, "beta_by_held_out_state": {s: v for s, v in f["beta_by_held_out_state"].items() if s not in MASKED}} for o, f in folds.items()}
+    (VAL / "fits.json").write_text(json.dumps({"masked_states_omitted": "WA, NC, MI, MT fold betas not written here (D-157)",
         "description": "E-139 beta (annual log drift per unit of centred ln(1 + LCA positions per 1,000 jobs)): per scored start year and held-out state, fitted on OTHER states at informed start years whose windows do not overlap; region pooled toward national, (n_r beta_r + 2000 beta) / (n_r + 2000)",
         "grid": [BETA_GRID[0], BETA_GRID[-1], 0.0025], "pooling_n0": N0, "all_start_years_all_states": allfit,
         "all_start_years_leave_state_out": loso, "by_start_year": folds}, indent=1) + "\n")
@@ -492,7 +497,7 @@ def retro_one(case_id: str, name: str) -> dict:
     cmd = run_command(case, ROOT / f"data/asof/{case_id}", run_dir, ROOT / f"validation/retrocasts/{case_id}")
     if name == NAME:
         sig = json.loads((OUT / "signal.json").read_text())["retrocasts"][case_id]
-        beta = json.loads((VAL / "fits.json").read_text())["all_start_years_leave_state_out"][case["state"]]
+        beta = json.loads((OUT / "fits_full.json").read_text())["all_start_years_leave_state_out"][case["state"]]
         f = OUT / f"drift_case_{case_id}.json"
         f.write_text(json.dumps({"all": {g: round(beta * x, 6) for g, x in (sig["county"] or {}).items()}}))
         cmd += ["--baseline-cycle-drift", str(f.relative_to(ROOT))]

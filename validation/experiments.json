@@ -4627,7 +4627,40 @@
    "disclosures": "Before registration: the DOL performance-data page and file list were read; one file (FY2008) was downloaded and its header and first two rows read to see the layout (worksite city and state only, no county or postal code for the worksite). No exposure value had been computed and no back-test or fit run. DOL terms: the page states the files give public access; DOL is a federal agency (U.S. Government works, 17 U.S.C. 105); flcdatacenter.com (older years, a DOL contractor site) not used. QCEW county employment is the vintage in data/processed (latest; QCEW annual county figures are revised little after their first release, so this is a mild look-ahead, disclosed). Masked states: the back-test includes every state as before (sealed county-years dropped at load, D-087, D-151); only pooled figures are read; worksite counts in sealed counties are signal inputs, not outcomes. Comparator: production at this branch (E-117 anchor, E-134 opt-in only).",
    "registered": "2026-10-18",
    "decisions": "D-179",
-   "decision": "pending"
+   "decision": "reject",
+   "closed": "2026-10-18",
+   "amendments": "2026-10-18, after the first signal build and before any back-test, fit or outcome read; no threshold, lag, gate or signal form changed: (1) the FY2010 file names its worksite columns WORK_LOCATION_CITY1/STATE1, added to the column list (the first build stopped on it); (2) worksite aliases for consolidated and statistical Census names (Nashville-Davidson, Lexington-Fayette, Louisville/Jefferson County, Urban Honolulu, Boise City) after the coverage report listed them among the largest unmapped names; mapped share rose from 92.1-99.8% to 92.8-99.8% by fiscal year (F4 passed either way).",
+   "before": {
+    "basis": "production at this branch (E-117 anchor), start years 2009-2019",
+    "pooled_bias": 0.1479,
+    "bust_bias_2009": -0.3441,
+    "expansion_bias": 0.1878,
+    "county_mae": 0.5374,
+    "statewide_mae": 0.2123,
+    "coverage_county_80_50": "0.7295 / 0.4139",
+    "coverage_state_80_50": "0.7335 / 0.4118",
+    "bias_by_type": "rural 0.121, suburban 0.214, urban 0.239",
+    "retro_is_over_actual": 13.155,
+    "humming_3": "met"
+   },
+   "after": {
+    "feasibility": "pass (start years 2009-2019; mapped 92.8-99.8%)",
+    "beta_all_national": 0.02,
+    "fold_betas": "median by start year -0.006 (2012-2013) to +0.060 (2017)",
+    "pooled_bias": "0.1389 (reduction 0.009, SE 0.0026): T1 pass",
+    "bust_bias_2009": "-0.3445: T2a fail",
+    "expansion_bias": "0.1810 (reduction 0.0068, SE 0.0029): T2b pass",
+    "county_mae": "0.5428 (gain -0.0053, SE 0.0010): T3 fail",
+    "statewide_mae": "0.2272 (gain -0.0148, SE 0.0066): T4 fail",
+    "coverage_county_80_50": "0.7253 / 0.4081: N1 pass",
+    "coverage_state_80_50": "0.6654 / 0.3952: N2 fail",
+    "bias_by_type": "rural 0.128, suburban 0.177, urban 0.120: N3 pass",
+    "retro_is_over_actual": "14.112 (1.073x): N4 fail",
+    "downturn_mae_change": "+0.0001: N5 pass",
+    "humming": "criterion 3 met -> not met (shadow); others unchanged",
+    "result": "validation/experiments/e139/result.json"
+   },
+   "note": "REJECTED: fails T2a, T3, T4, N2, N4. Production unchanged; goldens byte-identical. The signal helps urban bias but its out-of-sample coefficient is unstable (sign differs between training on 2014-2019 and on 2009-2014). Masked states: pooled figures only."
   },
   {
    "id": "E-140",
