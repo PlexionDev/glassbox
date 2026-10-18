@@ -4200,11 +4200,32 @@
    "disclosures": "THE N5 GATE WAS REVISED AFTER E-128 FAILED THE STRICTER VERSION (Paul, 2026-10-18): E-128's N5 required the sensitivity block unchanged and failed because the variance shares reordered; E-132's gating N5 asks only that the top drivers do not change. Both versions are kept (n5_versions) and E-132 is reported under both. Follows a failed version (E-128, rejected; its diagnosis, score and headlines were seen, including that its N2 failure came from the slower/faster multipliers). The sym2 fit was smoke-tested on PA and NH only (85+ half-width collapses to 0 there because the PA/NH between-state variance is 0); no fresh-state coverage, interval score, six-state fit or headline under sym2 was computed before registration. Not changed after seeing E-128: the long-range release-speed derivation (it still reads the range ends; pinning it is a separate question for Paul). No production output for WA, NC, MI or MT read; masked states reported pass/fail only. Registration revised before any E-132 run (Paul, 2026-10-18): migration diagnosis first (validation/experiments/e132/migration_diagnosis.json; pipeline.e132_releases migration): realized older-age cohort migration 2010-2020 (household count net of life-table survival; diagnostic, not real-time) tracks the county spread within states (slope 0.92, corr 0.88) but explains about 8% of the +0.078 fresh-state offset (0.072 net of migration) and almost none of the FL/AZ vs OH/MN gap (error gap 0.069, migration gap 0.002); the D-062 2020-2025 component (as published, Vintage 2025) ranks counties similarly (corr 0.58) but postdates the window, so it fails the real-time rule for this back-test. Not confirmed, so no migration term is added (release rates are not lowered on a migration argument either way); the two-parameter shape goes ahead as planned. Caveat: the level of the realized measure is not identified (household vs person survival; state life tables 2022).",
    "registered": "2026-10-17",
    "decisions": "D-166",
-   "decision": "pending",
+   "decision": "reject",
    "n5_versions": {
     "strict_E128": "golden field diff, both modes: only release-related fields move (assumptions_versions; demographics; long_range_context; any path containing 'releas' or 'reaching_market'); baseline, scenarios, net homes, rent_price_effects and sensitivity unchanged. E-128 FAILED this version (the sensitivity variance shares reordered). Reported for E-132, not gating.",
     "revised_E132_gating": "as the rule's N5: outside the release-related paths only the sensitivity variance shares (and 'other') may move; every scenario's top 5 drivers keep ids, order and shares within 0.01; no release-rate parameter in a top 5; tornado and all other fields unchanged. Gating."
-   }
+   },
+   "before": {
+    "basis": "production (demographics-v1), range production draws (D-158 amendment measurement); four fresh states",
+    "65_74": "80% 0.206 (0.134-0.243), 50% 0.128; interval score 0.780 / 0.384",
+    "75_plus": "80% 0.879 (0.814-0.946), 50% 0.650; interval score 0.390 / 0.2565",
+    "PA": "releases 227,488; speed multipliers 0.80/0.80/0.774, 1.40/1.30/1.29",
+    "NH": "releases 24,004"
+   },
+   "after": {
+    "65_74": "80% 0.817 (0.524-0.954) T1 pass; 50% 0.576 (0.280-0.717) T2 pass; interval score 0.388 / 0.234 (change -0.392, -0.149) T3 pass; AZ 0.47, FL 0.54, MN 0.93, OH 0.98",
+    "75_plus": "80% 0.755 (0.676-0.845) T1 pass; 50% 0.451 (0.381-0.534) T2 pass; interval score 80% 0.3871 (change -0.0032, CI -0.034 to +0.031), 50% 0.2597 (+0.0032, CI -0.005 to +0.011): T3 FAILS at 50%",
+    "fit": "symmetric shapes, converged from both starts; six-state 65-74 0.0136/0.0204/0.0272, 75-84 0.0273/0.0409/0.0544, 85+ 0.1556/0.1649/0.1743; county scales 0.231, 0.231, 0.029; leave-one-state-out 65-74 modes 0.0202-0.0215 (stable; E-128 swung onto range ends)",
+    "N1": "pass",
+    "N2": "FAIL: 22 flag counts beyond the small-count floor (E-128: 85), none at central (3 slower, 19 faster; PA 13, NH 9); speed multipliers 0.667/0.667/0.944 and 1.333/1.33/1.057",
+    "N3": "pass",
+    "N4": "pass",
+    "N5_revised_gating": "pass: in every golden state (fixtures 3/3, live 7/7; WA pass/fail only: pass) only variance shares move and every scenario's top 5 drivers are unchanged",
+    "N5_strict_E128_version_reported": "fail (the variance shares reorder, as in E-128)",
+    "releases": "PA 227,488 -> 198,913 (-12.6%); NH 24,004 -> 20,653 (-14.0%)"
+   },
+   "closed": "2026-10-17",
+   "note": "REJECTED under the registered rule: T3 fails on the 75+ row (50% interval score 0.2565 -> 0.2597) and N2 fails (22 slower/faster flag counts beyond the small-count floor); T1, T2, T3 (65-74), N1, N3, N4 and the revised N5 pass; the strict E-128 N5 (reported, not gating) fails. The two-parameter shape fixed the instability (stable leave-one-state-out fits; N2 failures 85 -> 22) but not the 75+ interval score, where today's drawn range is already near the band (0.879 / 0.650). Production unchanged (demographics-v1); goldens byte-identical. Migration check before registration: in-migration explains ~8% of the 65-74 offset, so no migration term. Results: validation/experiments/e132/."
   }
  ]
 }

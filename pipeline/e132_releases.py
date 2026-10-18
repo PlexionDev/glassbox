@@ -153,7 +153,7 @@ def cmd_fielddiff(before: str, after: str) -> None:
     (one input at a time) and every other field must be unchanged. Masked states: pass/fail only."""
     allow = re.compile(E.ALLOWED)
     out: dict = {"definition": cmd_fielddiff.__doc__, "allowed": E.ALLOWED, "modes": {}}
-    ok = True
+    ok, strict = True, True
     for mode in ("fixtures", "live"):
         out["modes"][mode] = {}
         for fb in sorted((Path(before) / mode).glob("run_*.json")):
@@ -173,13 +173,16 @@ def cmd_fielddiff(before: str, after: str) -> None:
                 detail[name] = {"top5_same": same, "release_rate_in_top5": rel}
             passed = not other and top_ok and not release_in_top
             ok &= passed
-            out["modes"][mode][fips] = {"pass": passed} if fips in E.MASKED else {
-                "pass": passed, "fields_outside_allowed": len(moved), "outside_variance_shares": len(other), "scenarios": detail}
+            strict &= not moved
+            out["modes"][mode][fips] = {"pass": passed, "strict_pass": not moved} if fips in E.MASKED else {
+                "pass": passed, "strict_pass": not moved, "fields_outside_allowed": len(moved), "outside_variance_shares": len(other), "scenarios": detail}
     out["N5_top_drivers_unchanged"] = ok
+    out["N5_strict_E128_version_reported_not_gating"] = strict
     (OUT_DIR / "golden_field_diff.json").write_text(json.dumps(out, indent=1) + "\n")
     res = json.loads((OUT_DIR / "result.json").read_text())
     res["gates"]["N5_top_drivers_unchanged"] = ok
     res["adopt"] = all(res["gates"].values())
+    res["reported_not_gating"] = {"N5_strict_E128_version": strict}
     res.pop("note", None)
     (OUT_DIR / "result.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({"N5": ok, "adopt": res["adopt"]}))
