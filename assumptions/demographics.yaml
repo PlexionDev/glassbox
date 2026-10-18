@@ -1,44 +1,83 @@
-version: demographics-v1
+version: demographics-v2
 # Demographics: population to 2040, households, releases by older owners, county balance (D-062).
 parameters:
   - id: dg_release_rate_65_74
     label: "Homes released per year by owners aged 65–74 (death, move to care, move to renting or another region), as a share of those owners"
-    value: 0.025
-    distribution: { type: triangular, min: 0.02, mode: 0.025, max: 0.035 }
+    value: 0.0194
+    distribution: { type: triangular, min: 0.0155, mode: 0.0194, max: 0.0272 }
     units: share per year
-    source: "Glassbox estimate from ACS 2020–2024 mobility by age (B07001), CDC/NCHS life tables (U.S. 2024 qx 1.3–2.8% at 65–75), and Engelhardt for MBA (2022) release counts"
+    source: "Glassbox estimate from ACS 2020–2024 mobility by age (B07001), CDC/NCHS life tables (U.S. 2024 qx 1.3–2.8% at 65–75), and Engelhardt for MBA (2022) release counts; scaled by E-145 (D-187) to the 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ"
     citation: >-
       Movers in the past year: 5.8% at 65–69, 5.3% at 70–74 (ACS B07001, all tenures); 2.9% of householders 65+ moved (CPS 2023). Engelhardt (2022): owners 50+ released ≈1.1M homes through deaths, 1.5M through sales into another owned home and 2.26M through moves to renting in 2019.
     rationale: >-
-      Applied to owner households 65–74; the national total (≈1.2M homes a year across the bands) is consistent with published estimates.
+      Applied to owner households 65–74; the national total (≈1.2M homes a year across the bands) is consistent with published estimates. E-145 (D-187): the D-062 range (min, mode, max) scaled by 0.776 so the median of the county draws matches the pooled 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ (relative shape kept, so the release-speed test is unchanged); validated on Vermont, Nebraska, Oklahoma and New Mexico, not used in the fit.
     evidence: derived
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-18
 
   - id: dg_release_rate_75_84
     label: "Homes released per year by owners aged 75–84, as a share of those owners"
-    value: 0.05
-    distribution: { type: triangular, min: 0.04, mode: 0.05, max: 0.065 }
+    value: 0.0388
+    distribution: { type: triangular, min: 0.031, mode: 0.0388, max: 0.0504 }
     units: share per year
-    source: "Glassbox estimate from ACS B07001, CDC/NCHS life tables (qx 2.8–7.8% at 75–85) and Fannie Mae owner-retention research (Myers)"
+    source: "Glassbox estimate from ACS B07001, CDC/NCHS life tables (qx 2.8–7.8% at 75–85) and Fannie Mae owner-retention research (Myers); scaled by E-145 (D-187) to the 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ"
     citation: >-
       Two-thirds to three-quarters of owners kept owning from 65–74 to 75–84 over a decade (Fannie Mae/Myers, summary).
     rationale: >-
-      Applied to owner households 75–84.
+      Applied to owner households 75–84. E-145 (D-187): the D-062 range (min, mode, max) scaled by 0.776 so the median of the county draws matches the pooled 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ (relative shape kept, so the release-speed test is unchanged); validated on Vermont, Nebraska, Oklahoma and New Mexico, not used in the fit.
     evidence: derived
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-18
 
   - id: dg_release_rate_85_plus
     label: "Homes released per year by owners aged 85 and over, as a share of those owners"
-    value: 0.155
-    distribution: { type: triangular, min: 0.12, mode: 0.155, max: 0.20 }
+    value: 0.1626
+    distribution: { type: triangular, min: 0.1259, mode: 0.1626, max: 0.2098 }
     units: share per year
-    source: "Fitted to the 2010 → 2020 census in Pennsylvania and New Hampshire (tuning data, D-062); starting value from CDC/NCHS life tables and Fannie Mae/Myers retention"
+    source: "Fitted to the 2010 → 2020 census in Pennsylvania and New Hampshire (tuning data, D-062), then scaled by E-145 (D-187) on the owner cohorts of PA, NH, FL, OH, MN and AZ; starting value from CDC/NCHS life tables and Fannie Mae/Myers retention"
     citation: >-
       Owner households 75+ in 2010 vs 85+ in 2020 (2010 SF1 H17, 2020 DHC H13), all 77 PA and NH counties, with the 75–84 rate at 5%: mean absolute log error 0.253 at the earlier 12%, 0.067 at 15%, 0.059 at 16%; median error ≈ 0 at 15.5%. NCHS U.S. 2024 death rates 7.8% at 85 and 13.8% at 90 bound it from below.
     rationale: >-
-      The back-test showed the earlier 12% released too few homes at the oldest ages. The range is widened (12–20%): the observed share still owning is net of older owners moving in, so true exits may be higher. Validated on Florida, Ohio, Minnesota and Arizona, which were not used to fit it.
+      The back-test showed the earlier 12% released too few homes at the oldest ages. The range is widened (12–20%): the observed share still owning is net of older owners moving in, so true exits may be higher. (Before E-145 it was validated on Florida, Ohio, Minnesota and Arizona; since E-145 those states are in the fit and the validation states are Vermont, Nebraska, Oklahoma and New Mexico.) E-145 (D-187): the D-062 range (min, mode, max) scaled by 1.049 so the median of the county draws matches the pooled 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ (relative shape kept, so the release-speed test is unchanged); validated on Vermont, Nebraska, Oklahoma and New Mexico, not used in the fit.
     evidence: derived
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-18
+
+  - id: dg_release_county_sd_65_74
+    label: "County release term, owners 65–74: scale s of the county factor exp(s z) on the drawn rate (E-145; each age group its own spread)"
+    value: 0.657
+    distribution: { type: fixed }
+    units: log scale (z ~ N(0, 1), one per county and draw, shared by the three bands)
+    source: "Fitted to the 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ (E-145; validation/experiments/e145/release_fit_candidate.json)"
+    citation: >-
+      Within-state spread of county log errors in the share still owning (10th–90th percentile, states weighted equally), plus the shared state shift, matched by the 10th–90th width of the combined draws (never narrowing); each age group's spread fitted on the cohort that starts in it; pipeline/release_backtest.py fit_scale_own (E-145, D-187).
+    rationale: >-
+      Counties within a state differ in how many older owners stay owners (mostly through the cohort's household count: deaths, moves out and moves in), far more than the national rate is uncertain; the county term carries that spread, so state totals are not given it in full.
+    evidence: derived
+    last_reviewed: 2026-10-18
+
+  - id: dg_release_county_sd_75_84
+    label: "County release term, owners 75–84: scale s of the county factor exp(s z) on the drawn rate (E-145; each age group its own spread)"
+    value: 0.0
+    distribution: { type: fixed }
+    units: log scale (z ~ N(0, 1), one per county and draw, shared by the three bands)
+    source: "Fitted to the 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ (E-145; validation/experiments/e145/release_fit_candidate.json)"
+    citation: >-
+      Within-state spread of county log errors in the share still owning (10th–90th percentile, states weighted equally), plus the shared state shift, matched by the 10th–90th width of the combined draws (never narrowing); each age group's spread fitted on the cohort that starts in it; pipeline/release_backtest.py fit_scale_own (E-145, D-187).
+    rationale: >-
+      Counties within a state differ in how many older owners stay owners (mostly through the cohort's household count: deaths, moves out and moves in), far more than the national rate is uncertain; the county term carries that spread, so state totals are not given it in full.
+    evidence: derived
+    last_reviewed: 2026-10-18
+
+  - id: dg_release_county_sd_85_plus
+    label: "County release term, owners 85+: scale s of the county factor exp(s z) on the drawn rate (E-145; each age group its own spread)"
+    value: 0.0
+    distribution: { type: fixed }
+    units: log scale (z ~ N(0, 1), one per county and draw, shared by the three bands)
+    source: "Fitted to the 2010 → 2020 census owner cohorts of PA, NH, FL, OH, MN and AZ (E-145; validation/experiments/e145/release_fit_candidate.json)"
+    citation: >-
+      Within-state spread of county log errors in the share still owning (10th–90th percentile, states weighted equally), plus the shared state shift, matched by the 10th–90th width of the combined draws (never narrowing); each age group's spread fitted on the cohort that starts in it; pipeline/release_backtest.py fit_scale_own (E-145, D-187).
+    rationale: >-
+      Counties within a state differ in how many older owners stay owners (mostly through the cohort's household count: deaths, moves out and moves in), far more than the national rate is uncertain; the county term carries that spread, so state totals are not given it in full.
+    evidence: derived
+    last_reviewed: 2026-10-18
 
   - id: dg_share_released_to_market
     label: "Share of released homes that reach the market (sold or rented to a new household)"

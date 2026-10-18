@@ -68,7 +68,7 @@
    "PA": -1
   },
   "seed": 145,
-  "commit": "85ee157",
+  "commit": "run from the uncommitted tree on 85ee157; code committed in 0197efa (deterministic)",
   "se": "one state-clustered SE (CR1, six clusters: weak) of the paired county change, per row and metric",
   "scope": "valid for re-scalings and county terms of E-144's size on the release ranges; other mechanisms need their own placebo",
   "tolerances": {
@@ -86,6 +86,7 @@
     "interval_score_50": 0.0076,
     "counties": 334
    }
-  }
+  },
+  "caveat": "not a true null: sign +1 states get E-144's fitted scale (tuned on these states), sign -1 its mirror, so the 65-74 values mix effect size with noise (wide); E-145's 65-74 spread (0.657) exceeds this placebo's scope (E-144's 0.244)"
  }
 }

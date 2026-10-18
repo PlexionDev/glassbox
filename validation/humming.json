@@ -12,7 +12,7 @@
    "name": "Calibration",
    "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
    "status": "not met",
-   "summary": "held-out state releases, owners 65-74 -> 75-84 [80% as published (full-support range): 0.514]: 80 0.206 (gap -0.494); held-out state releases, owners 65-74 -> 75-84 [80% as published (full-support range): 0.514]: 50 0.128 (gap -0.272); held-out state releases, owners 75-plus -> 85-plus [80% as published (full-support range): 0.996]: 50 0.65 (gap +0.05)",
+   "summary": "held-out state releases, owners 75-plus -> 85-plus [80% as published (full-support range): 0.996]: 50 0.615 (gap +0.015)",
    "not_yet_measurable": [
     "locked test set locked test set: not yet scored (D-057, D-082) 50%",
     "locked test set locked test set: not yet scored (D-057, D-082) 80%",
@@ -1213,33 +1213,33 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 65-74 -> 75-84 [80% as published (full-support range): 0.514]",
+     "breakdown": "releases, owners 65-74 -> 75-84 [80% as published (full-support range): 0.716]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ: not used to set any rate) holdout",
      "n_obs": 257,
      "n_independent_cases": 4,
      "n_folds": null,
-     "coverage_80": 0.206,
+     "coverage_80": 0.786,
      "ci95_80": [
-      0.134,
-      0.243
+      0.488,
+      0.928
      ],
-     "coverage_50": 0.128,
+     "coverage_50": 0.525,
      "ci95_50": [
-      0.073,
-      0.168
+      0.256,
+      0.652
      ],
      "median_width_abs": null,
      "median_width_rel": {
-      "50 (log width)": 0.044,
-      "80 (log width)": 0.082
+      "50 (log width)": 0.106,
+      "80 (log width)": 0.225
      },
      "gating": true,
      "gating_50": true,
-     "note": "range = the one production draws, per county (D-158 amendment: measurement corrected, production unchanged): each band's rate from its own triangular, drawn independently as production does (times a county term if one is set); production's rates as they are (none set from these states); no county term; 'as published' = the earlier figure, the triangulars' full support with every band at one end (not an 80% range): 0.514; width in log units of the share still owning; independent cases = states",
-     "status_80": "not met",
-     "gap_80": -0.494,
-     "status_50": "not met",
-     "gap_50": -0.272
+     "note": "range = the one production draws, per county (D-158 amendment: measurement corrected; production ranges since E-145, D-187): each band's rate from its own triangular, drawn independently as production does (times a county term if one is set); pooled (scale1own): rates and county terms refitted without the scored state (the other five of PA, NH, FL, OH, MN, AZ); 'as published' = the earlier figure, the triangulars' full support with every band at one end (not an 80% range): 0.716; width in log units of the share still owning; independent cases = states",
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "held-out state",
@@ -1249,28 +1249,28 @@
      "n_obs": 257,
      "n_independent_cases": 4,
      "n_folds": null,
-     "coverage_80": 0.879,
+     "coverage_80": 0.883,
      "ci95_80": [
-      0.814,
+      0.824,
       0.946
      ],
-     "coverage_50": 0.65,
+     "coverage_50": 0.615,
      "ci95_50": [
-      0.562,
-      0.767
+      0.549,
+      0.699
      ],
      "median_width_abs": null,
      "median_width_rel": {
-      "50 (log width)": 0.164,
-      "80 (log width)": 0.308
+      "50 (log width)": 0.17,
+      "80 (log width)": 0.32
      },
      "gating": true,
      "gating_50": true,
-     "note": "range = the one production draws, per county (D-158 amendment: measurement corrected, production unchanged): each band's rate from its own triangular, drawn independently as production does (times a county term if one is set); production's rates as they are (none set from these states); no county term; 'as published' = the earlier figure, the triangulars' full support with every band at one end (not an 80% range): 0.996; width in log units of the share still owning; independent cases = states",
+     "note": "range = the one production draws, per county (D-158 amendment: measurement corrected; production ranges since E-145, D-187): each band's rate from its own triangular, drawn independently as production does (times a county term if one is set); pooled (scale1own): rates and county terms refitted without the scored state (the other five of PA, NH, FL, OH, MN, AZ); 'as published' = the earlier figure, the triangulars' full support with every band at one end (not an 80% range): 0.996; width in log units of the share still owning; independent cases = states",
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": 0.05
+     "gap_50": 0.015
     },
     {
      "level": "retrocast (tuning)",
@@ -4111,7 +4111,7 @@
   "validation/baseline_benchmarks_builder.json": "dd769175ac8212539149010ce3a981948eeedbd929edb3c0698951be7569ebbd",
   "validation/baseline_humming_rows_builder.json": "605dd39c76a19e081417638c70e2f8f2a3e8cc3f5c1a1e1a0de02bfa863a1403",
   "validation/eligible_lots_validation.json": "729be56482dfd04258fd782d02459547cd20f22c84794c3d93a5e34e6bc6c3ea",
-  "validation/release_validation_states.json": "d8a32faabc748f166e131b00902e6121d79691cf235e75126028bfd10ce682f2",
+  "validation/release_validation_states.json": "eea9e002ef152b5f45ad33fe3fa12d42867092a0db7b56a1633bd55f0fb07ec6",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
   "validation/calibration_card.json": "5575db0ffa241303140f7c0c2dfccbad8e99168a66ae7889189835fccbbd67d8",

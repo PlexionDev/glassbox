@@ -1,4 +1,4 @@
-"""E-145 (D-186 or next free): older-owner release ranges, each age group with its own county spread (follows E-128,
+"""E-145 (D-187): older-owner release ranges, each age group with its own county spread (follows E-128,
 E-132, E-144); fresh held-out states as the primary test; placebo noise for the release rows.
 
 Paul (2026-10-18): "Retest: give each age group its own county spread. Before running, (1) build placebo noise values
@@ -185,10 +185,10 @@ def _cov_change_se(before: list[dict], after: list[dict], lv: str) -> float:
 
 
 def _block(before: dict, after: dict) -> dict:
+    E.ABBR.update(fresh_states())  # once per call: state labels for the fresh states
     out = {}
     for c in R.POOLED_COHORTS:
         b, a = before[c], after[c]
-        E.ABBR.update({k: v for k, v in fresh_states().items()})
         out[c] = {"before": E._metrics(b, f"{c}|b"), "candidate": E._metrics(a, f"{c}|c"),
                   "coverage_change_se_state_bootstrap": {lv: round(_cov_change_se(b, a, lv), 4) for lv in E.LEVELS},
                   "unrounded_interval_score": {k: {lv: sum(E.interval_score(r[f"lo{lv}"], r[f"hi{lv}"], r["e"], 1 - al) for r in rows) / len(rows)

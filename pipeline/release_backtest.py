@@ -12,7 +12,7 @@ Ranges (E-128, D-158): the published range above (every band at one end at once)
         model/src/params.ts), times a county term exp(s_b z) with one z ~ N(0, 1) per county and draw shared by the bands
         (s_b = dg_release_county_sd_<band>; 0 = no county term). `holdout` in the validation file scores the four fresh
         states: with the pooled mechanism on (any s_b > 0) every state is scored with rates and county terms refitted
-        without it (`fit_pooled`, leave-one-state-out); otherwise with production's rates as they are (none was set from
+        without it (leave-one-state-out with production's shape: E-145 scale1own since D-187); otherwise with production's rates as they are (none was set from
         these states). E-128's fix was rejected (D-158), so production's rates are scored as they are; the measurement
         itself was adopted (D-158 amendment, Paul 2026-10-18): humming and the scorecard score this block.
 Pooled fit (`fit_pooled`, D-136 partial pooling): log errors against the demographics-v1 modes (REFERENCE), per cohort;
@@ -23,7 +23,7 @@ Pooled fit (`fit_pooled`, D-136 partial pooling): log errors against the demogra
         80% spread of the county term matches the 10th-90th percentile spread of the within-state residuals (states
         weighted equally); s_85 given s_75. The candidate's production values are the fit on all six states (`--fit`; not adopted).
 Usage:  uv run python -m pipeline.release_backtest                      (PA and NH: tuning data for the 85+ rate)
-        uv run python -m pipeline.release_backtest --validation         (FL, OH, MN, AZ: untouched validation states)
+        uv run python -m pipeline.release_backtest --validation         (FL, OH, MN, AZ: held-out states, scored leave-one-state-out; since E-145 also in the production fit)
         uv run python -m pipeline.release_backtest --fit                (pooled fit on all six states -> validation/experiments/e128/release_fit_candidate.json)
 Output: validation/release_backtest.json, validation/release_validation_states.json
 """
@@ -218,6 +218,8 @@ def _county_width(cohort: str, dists: dict, sd: dict, w: float | None) -> float:
 def _bisect(f, target: float, lo: float = 0.0, hi: float = 3.0) -> float:
     if f(lo) >= target:
         return lo
+    if f(hi) < target:
+        raise SystemExit(f"_bisect: target {target:.4f} not reached at the upper bound {hi}")
     for _ in range(80):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if f(mid) < target else (lo, mid)
@@ -232,7 +234,7 @@ def _sym(theta: list[float], ref: float) -> dict:
 
 # Shape used when production's pooled mechanism is on (any county scale > 0): E-128's free three-parameter shape was
 # rejected (D-158) and E-132's two-parameter shape too (D-166).
-PRODUCTION_SHAPE: str | None = None  # neither shape adopted (E-128, E-132 rejected): a pooled production must name its shape
+PRODUCTION_SHAPE: str | None = "scale1own"  # E-145 adopted; neither shape adopted (E-128, E-132 rejected): a pooled production must name its shape
 # E-144 "scale1": the demographics-v1 triangulars that the scale factors multiply (pinned, so a refit after adoption
 # starts from the same shapes).
 SCALE_BASE = {"65_74": {"min": 0.02, "mode": 0.025, "max": 0.035}, "75_84": {"min": 0.04, "mode": 0.05, "max": 0.065},
@@ -464,7 +466,7 @@ def production_ranges(path: Path = ROOT / "assumptions/demographics.yaml") -> tu
 
 def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict, shape: str | None = PRODUCTION_SHAPE) -> dict:
     """Ranges for the four fresh states: leave-one-state-out refits of the pooled mechanism, or production as it is."""
-    out: dict = {"mechanism": ("pooled (E-128): rates and county terms refitted without the scored state (the other five of PA, NH, FL, OH, MN, AZ)"
+    out: dict = {"mechanism": (f"pooled ({shape}): rates and county terms refitted without the scored state (the other five of PA, NH, FL, OH, MN, AZ)"
                                if pooled else "production's rates as they are (none set from these states); no county term"),
                  "error": "log(observed share still owning) - log(share at the demographics-v1 modes)", "fits": {}, "cohorts": {}}
     for cohort in POOLED_COHORTS:
@@ -498,7 +500,7 @@ def main() -> int:
     params = {k: {"central": v["value"], "low": v["distribution"]["min"], "high": v["distribution"]["max"]} for k, v in p.items()
               if v["distribution"]["type"] == "triangular"}  # the E-128 county scales are fixed parameters
     ap = argparse.ArgumentParser()
-    ap.add_argument("--validation", action="store_true", help="score the untouched validation states (FL, OH, MN, AZ)")
+    ap.add_argument("--validation", action="store_true", help="score the held-out states FL, OH, MN, AZ (leave-one-state-out when the pooled mechanism is on)")
     ap.add_argument("--fit", action="store_true", help="E-128 pooled fit on all six states -> validation/experiments/e128/release_fit_candidate.json")
 
     args = ap.parse_args()
@@ -511,7 +513,7 @@ def main() -> int:
     val = args.validation
     table = "decennial_tenure_by_age_validation" if val else "decennial_tenure_by_age"
     d = pl.read_parquet(ROOT / f"data/processed/{table}.parquet").filter(pl.col("tenure") == "owner_occupied")
-    out = {"description": __doc__.split("\n\n")[0], "role": "validation states, not used to set any rate" if val else "tuning data for the 85+ rate (D-062)", "cohorts": {}}
+    out = {"description": __doc__.split("\n\n")[0], "role": ("held-out states, scored leave-one-state-out (each state refitted without itself); since E-145 (D-187) all four are in the production fit" if any(v > 0 for v in production_ranges()[1].values()) else "validation states, not used to set any rate") if val else "tuning data for the 85+ rate (D-062)", "cohorts": {}}
     for name, (b10, b20, ids) in COHORTS.items():
         a = d.filter(pl.col("year") == 2010, pl.col("age_band").is_in(b10)).group_by("geoid").agg(pl.col("households").sum().alias("h2010"))
         b = d.filter(pl.col("year") == 2020, pl.col("age_band").is_in(b20)).group_by("geoid").agg(pl.col("households").sum().alias("h2020"))

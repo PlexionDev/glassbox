@@ -121,7 +121,7 @@ def build() -> dict:
                 v = round(sum(r["lo80"] <= r["e"] <= r["hi80"] for r in ho) / len(ho), 3)
                 detail = {s: round(sum(r["lo80"] <= r["e"] <= r["hi80"] for r in rs) / len(rs), 3)
                           for s in sorted({r["state"] for r in ho}) for rs in [[r for r in ho if r["state"] == s]]}
-                add("Range honesty", f"Releases, {label}: fresh-state counties inside the 80% range production draws (FL, OH, MN, AZ; E-128)",
+                add("Range honesty", f"Releases, {label}: held-out counties inside the 80% range production draws (FL, OH, MN, AZ, leave-one-state-out; in the production fit since E-145; fresh-state test VT, NE, OK, NM in validation/experiments/e145)",
                     "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", detail)
                 continue
             v = co["share_of_counties_within_model_range"]
