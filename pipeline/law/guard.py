@@ -28,10 +28,12 @@ CUT_MARKER = re.compile(GUARD["cut_marker"] + "|(?m:" + GUARD["line_start_marker
 RESUMABLE = re.compile(GUARD["resume_marker"])  # notes inside a section: the statute resumes after them
 RESUME = re.compile(GUARD["resume_line"])
 DROP_LINE = re.compile(GUARD["drop_line"])
+TRAILING_HEADING = re.compile(GUARD["trailing_heading"])
 FORBID_SOURCE = GUARD["cut_marker"] + "|" + GUARD["line_start_marker"] + "|" + GUARD["forbid_extra"]
 FORBID = re.compile(FORBID_SOURCE, re.I | re.M)
 MAX_LOSS = 3000
 SINGLE_LINE_TAIL = 600
+MAX_NOTE_LOSS = 20000  # a line-start note (ORS 'Note:') may be long, but not this long
 
 
 class TextLoss(ValueError):
@@ -40,6 +42,13 @@ class TextLoss(ValueError):
 
 def drop(lines: list[str]) -> list[str]:
     return [l for l in lines if not DROP_LINE.search(l.strip())]
+
+
+def _trim(out: list[str]) -> str:
+    """The kept lines, without all-caps subheadings of the next part left at the end (caps inside are kept)."""
+    while len(out) > 1 and TRAILING_HEADING.match(out[-1].strip()):
+        out = out[:-1]
+    return "\n".join(out).rstrip()
 
 
 def clean(text: str, where: str = "") -> str:
@@ -64,12 +73,15 @@ def clean(text: str, where: str = "") -> str:
                 if len(lines) == 1 and len(line) - m.start() > SINGLE_LINE_TAIL:
                     raise TextLoss(f"{where}: a note in the middle of a one-line section ({len(line) - m.start():,} characters after it)")
                 if ors_note:
-                    return "\n".join(out).rstrip()
+                    lost = sum(len(x) + 1 for x in lines[i:]) - len(line[:m.start()])
+                    if lost > MAX_NOTE_LOSS:
+                        raise TextLoss(f"{where}: a line-start note would remove {lost:,} characters; check this section by hand")
+                    return _trim(out)
                 break
             in_note = True
             continue
         out.append(line)
-    t = "\n".join(out).rstrip()
+    t = _trim(out)
     lost = len(text) - len(t)
     if lost > MAX_LOSS and lost > len(text) / 2:
         raise TextLoss(f"{where}: cleaning would remove {lost:,} of {len(text):,} characters; give this format its own pattern")

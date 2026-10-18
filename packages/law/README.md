@@ -216,6 +216,39 @@ The commands:
 Generic jurisdictions are **Partial**: only their main zoning-enabling chapter is collected in L8. Drafting rules,
 introduced bills and the reach map wait for a later step, and nothing more is claimed.
 
+## Keeping current (L9)
+
+`make law-repull` runs one pass and exits; the repository runs no daemon. It is configured in
+`pipeline/law/repull.json` (D-199). A pass does the following:
+
+- **Selects** every non-limited jurisdiction whose latest snapshot is at least `interval_days` old (30 days; PA and NH
+  14).
+- **Re-checks, mandatory, before any download:**
+  - the robots files against the reviewed hashes in `sources.json` (`robots_reviewed`);
+  - the terms excerpt;
+  - the AI-agent rule, against every URL the last acquisition fetched.
+
+  If a robots or terms file changed, or the AI-agent rule blocks, the jurisdiction is **demoted**. Its snapshot for
+  the day has tier `limited` and the reason, nothing is downloaded, and `make law-health` lists it as DEMOTED until
+  someone re-reviews the source.
+- **Re-acquires** what passed under the day's date. The previous snapshots stay in `data/law/<st>/<date>/`, indexed
+  in `data/law/<st>/history.json`.
+- **Writes a diff report** to `data/law/<st>/diffs/<old>_<new>.json` and `.md`: sections added, removed and
+  changed, bills added and removed, versions and status entries added, and the tier.
+  `make law-diff` writes the latest diff for every jurisdiction.
+
+Every request goes through `pipeline.http`, so the schedule window, monthly budget and caps in
+`pipeline/bandwidth.yaml` apply. A pass started outside the window does nothing. A pass that hits a limit stops and
+records "deferred".
+
+To schedule it, add an entry like this to a machine's own crontab, or a scheduled CI job that runs the same command.
+None is installed in the repository.
+
+```
+# m h dom mon dow   (inside pipeline/bandwidth.yaml's window)
+30 1 * * 1   cd /path/to/repo && make law-repull >> logs/law-repull.log 2>&1
+```
+
 ## Commands
 
 ```sh
@@ -226,6 +259,7 @@ node packages/law/src/cli.ts bundle outputs/run_42.json --levers <doc.json> --ou
 node packages/law/src/cli.ts impact [bundle.json]         # "impact not computed" without a bundle
 make law-data                                             # acquire the law corpus, all 51 jurisdictions (network)
 make law-health                                           # all 51 jurisdictions: tier, counts, limit reasons (offline)
+make law-repull                                           # one re-pull pass: re-check, re-acquire what is due, diffs, history
 node packages/law/src/cli.ts snapshot [snapshot.json]     # check a law snapshot; print its coverage
 node packages/law/src/cli.ts starter adu [--settings s.json] [--edits e.json] [--run run.json]   # starter bill
 make law-starter                                          # both PA starter bills: Word + PDF with impact appendix

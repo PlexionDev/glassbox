@@ -1,0 +1,100 @@
+"""Keeping current (LAW-MOTOR-BUILD.md §3e, L9; D-199): schedule, mandatory re-check, demotion, diffs and history."""
+
+from __future__ import annotations
+
+import copy
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from pipeline.law import access, repull
+
+HERE = Path(__file__).resolve().parent
+FIX = HERE.parents[2] / "packages" / "law" / "fixtures" / "nh" / "snapshot_fixture.json"
+
+
+def _snap(date: str) -> dict:
+    s = json.loads(FIX.read_text())
+    s["snapshot_date"] = date
+    return s
+
+
+def test_config_is_a_schedule_not_a_daemon():
+    cfg = repull.load_config()
+    assert cfg["interval_days"] >= 1 and "cron" in cfg["note"] and "none is installed" in cfg["note"]
+    for path in (HERE.parents[2] / ".github").rglob("*.y*ml") if (HERE.parents[2] / ".github").exists() else []:
+        assert "law-repull" not in path.read_text(), f"{path}: no scheduled job is created (coordinator, L9)"
+
+
+def test_due_by_interval(tmp_path, monkeypatch):
+    monkeypatch.setattr(repull, "LAW", tmp_path)
+    (tmp_path / "nh").mkdir()
+    (tmp_path / "nh" / "latest.json").write_text(json.dumps({"snapshot_date": "2026-10-01"}))
+    j = {"abbr": "NH"}
+    assert repull.due(j, {"interval_days": 30, "interval_days_by_jurisdiction": {"NH": 14}}, "2026-10-15")
+    assert not repull.due(j, {"interval_days": 30}, "2026-10-15")
+    assert repull.due({"abbr": "AK"}, {"interval_days": 30}, "2026-10-15"), "never acquired: due"
+
+
+def test_diff_reports_changed_sections_and_bills():
+    old, new = _snap("2026-10-18"), _snap("2026-11-18")
+    new["records"]["statute_section"][0]["text_sha256"] = "0" * 64
+    new["records"]["statute_section"].pop()
+    b = new["records"]["bill"][0]
+    b["versions"].append({**b["versions"][0], "version": "Passed the House (HA)"})
+    b["status_history"].append({"version": None, "action": "11/01/2026 House: Committee Report"})
+    d = repull.diff(old, new)
+    assert d["sections"]["changed"] == [old["records"]["statute_section"][0]["id"]]
+    assert d["sections"]["removed"] == [old["records"]["statute_section"][-1]["id"]]
+    assert d["bills"]["changed"][0]["versions_added"] == ["Passed the House (HA)"] and len(d["bills"]["changed"][0]["status_added"]) == 1
+    md = repull.diff_markdown(d)
+    assert "2026-10-18 to 2026-11-18" in md and "Sections changed" in md
+
+
+def test_history_keeps_every_dated_snapshot(tmp_path, monkeypatch):
+    monkeypatch.setattr(repull, "LAW", tmp_path)
+    for date in ("2026-10-18", "2026-11-18"):
+        repull.write_snapshot("nh", date, _snap(date))
+    h = repull.history("nh")
+    assert [r["snapshot_date"] for r in h["snapshots"]] == ["2026-10-18", "2026-11-18"] and h["latest"] == "2026-11-18"
+    assert (tmp_path / "nh" / "2026-10-18" / "snapshot.json").exists(), "an older snapshot is kept"
+
+
+class _Gate:
+    def __init__(self, robots: dict, terms_changed: bool = False):
+        self.robots_text, self._robots, self._terms = {}, robots, terms_changed
+
+    def check(self, src):
+        if self._terms:
+            raise access.TermsChanged(f"{src['id']}: terms changed")
+        for h in src["hosts"]:
+            self.robots_text[h] = self._robots.get(h, "")
+        return {}
+
+
+def test_recheck_demotes_on_changed_robots_terms_or_ai_rule():
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("User-agent: *\nCrawl-delay: 11\n")}]}
+    doc = {"sources": [src]}
+    j = {"abbr": "NH", "adapter": "nh"}
+    urls = ["https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm"]
+    assert repull.recheck(j, doc, _Gate({"gc.nh.gov": "User-agent: *\nCrawl-delay: 11\n"}), urls) == []
+    changed = repull.recheck(j, doc, _Gate({"gc.nh.gov": "User-agent: *\nCrawl-delay: 20\n"}), urls)
+    assert changed and "robots.txt of gc.nh.gov changed since review" in changed[0]
+    assert "terms changed" in repull.recheck(j, doc, _Gate({}, terms_changed=True), urls)[0]
+    ai = "User-agent: *\nCrawl-delay: 11\n\nUser-agent: ClaudeBot\nDisallow: /\n"
+    src2 = {**src, "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text(ai)}]}
+    assert any("AI-agent rule" in r for r in repull.recheck(j, {"sources": [src2]}, _Gate({"gc.nh.gov": ai}), urls))
+
+
+def test_a_demoted_snapshot_is_limited_with_its_reason_and_passes_the_snapshot_checks(tmp_path):
+    prev = _snap("2026-10-18")
+    d = repull.demoted_snapshot({"abbr": "NH"}, prev, "2026-11-18", ["robots.txt of gc.nh.gov changed since review"])
+    assert d["coverage"]["tier"] == "limited" and d["coverage"]["demoted"]["from_tier"] == prev["coverage"]["tier"]
+    assert all("demoted on 2026-11-18" in v["note"] for v in d["coverage"]["items"].values())
+    p = tmp_path / "s.json"
+    p.write_text(json.dumps(d))
+    root = HERE.parents[2]
+    out = subprocess.run(["node", str(root / "packages/law/src/cli.ts"), "snapshot", str(p)], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr + out.stdout

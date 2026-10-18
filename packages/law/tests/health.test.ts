@@ -49,3 +49,21 @@ test("health check reports a stale snapshot after a failed or newer acquisition 
   try { assert.equal(health(tmp, CFG_PATH), 1); } finally { console.log = log; console.error = err; }
   assert.ok(out.join("\n").includes("FAIL WY: stored snapshot 2026-10-18 is stale"));
 });
+
+test("health check reports a demotion (changed robots or terms on re-pull) with its reason", { skip: !existsSync(join(ROOT, "data/law/wy/latest.json")) && "corpus not acquired (make law-data)" }, () => {
+  const tmp = mkdtempSync(join(tmpdir(), "glassbox-law-demoted-"));
+  cpSync(join(ROOT, "data/law"), join(tmp, "data/law"), { recursive: true });
+  const prev = JSON.parse(readFileSync(join(tmp, "data/law/wy/2026-10-18/snapshot.json"), "utf8"));
+  const items = Object.fromEntries(Object.keys(prev.coverage.items).map((k) => [k, { status: "limited", note: "demoted on 2099-01-01: robots.txt of wyoleg.gov changed since review" }]));
+  const demoted = { ...prev, snapshot_date: "2099-01-01", records: Object.fromEntries(Object.keys(prev.records).map((k) => [k, []])),
+    coverage: { tier: "limited", items, demoted: { date: "2099-01-01", from_tier: "partial", previous_snapshot: "2026-10-18", reason: "robots.txt of wyoleg.gov changed since review" } } };
+  mkdirSync(join(tmp, "data/law/wy/2099-01-01"), { recursive: true });
+  writeFileSync(join(tmp, "data/law/wy/2099-01-01/snapshot.json"), JSON.stringify(demoted));
+  writeFileSync(join(tmp, "data/law/wy/latest.json"), JSON.stringify({ snapshot_date: "2099-01-01", snapshot: "2099-01-01/snapshot.json" }));
+  const st = join(tmp, "data/law/_review/acquire_status.json");
+  if (existsSync(st)) { const s = JSON.parse(readFileSync(st, "utf8")); delete s.jurisdictions.WY; writeFileSync(st, JSON.stringify(s)); }
+  const log = console.log, err = console.error; const out: string[] = [];
+  console.log = (x: string) => out.push(x); console.error = (x: string) => out.push(x);
+  try { assert.equal(health(tmp, CFG_PATH), 0, out.join("\n")); } finally { console.log = log; console.error = err; }
+  assert.ok(out.join("\n").includes("DEMOTED WY: demoted on 2099-01-01 from partial: robots.txt of wyoleg.gov changed since review"));
+});

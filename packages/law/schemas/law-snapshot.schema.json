@@ -181,6 +181,38 @@
         "ruling": {
           "type": "string",
           "description": "a ruling that sets how the tier is read, with its source"
+        },
+        "demoted": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "date",
+            "from_tier",
+            "previous_snapshot",
+            "reason"
+          ],
+          "description": "Set when a re-pull (L9) found a changed robots or terms file, or an AI-agent block: the tier is limited until the source is re-reviewed; the previous snapshot stays in the jurisdiction's history.",
+          "properties": {
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "from_tier": {
+              "enum": [
+                "full",
+                "partial",
+                "bills_only",
+                "limited"
+              ]
+            },
+            "previous_snapshot": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     }

@@ -1,0 +1,5 @@
+{
+ "note": "Re-pull schedule for the law corpus (LAW-MOTOR-BUILD.md §3e, L9; D-199). `make law-repull` runs ONE pass and exits; nothing in the repository runs on its own. A pass re-acquires every non-limited jurisdiction whose latest snapshot is at least interval_days old (interval_days_by_jurisdiction overrides it), under the day's date, after the mandatory re-check of robots, terms and the AI-agent rule. Bandwidth: every request goes through pipeline.http, so pipeline/bandwidth.yaml's schedule window, monthly budget and per-run caps apply; a pass started outside the window does nothing, and one that reaches a limit stops and records 'deferred'. To schedule it, run `make law-repull` from cron or a CI job inside the bandwidth window (see packages/law/README.md, 'Keeping current'); none is installed.",
+ "interval_days": 30,
+ "interval_days_by_jurisdiction": {"PA": 14, "NH": 14}
+}

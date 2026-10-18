@@ -14,6 +14,7 @@
 #   make law-reach    reach, conflict and preemption check: PA's HB 2186, SB 1346 and starter bills (D-195); NH's starter bills (D-197)
 #   make law-starter-nh  New Hampshire ADU and missing-middle starter bills, Word and PDF with impact appendix (D-197)
 #   make law-loopholes-nh  New Hampshire durability report for the two starter bills, homes at stake from one run (D-197)
+#   make law-repull   one re-pull pass of the law corpus: re-check, re-acquire what is due, diffs, history (D-199)
 #   make law-health   all 51 jurisdictions: adapter, last snapshot, counts, tier, limit reasons; offline (D-198)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
@@ -34,7 +35,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-repull law-diff app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -120,6 +121,17 @@ law-loopholes-nh:
 law-reach:
 	node packages/law/src/cli.ts reach
 	node packages/law/src/cli.ts reach --state nh
+
+# Keeping current (packages/law, L9; D-199): ONE re-pull pass and exit (no daemon): every jurisdiction due by
+# pipeline/law/repull.json is re-checked first (robots, terms, AI-agent rule; a change demotes it to limited with the
+# reason), then re-acquired under the day's date inside pipeline/bandwidth.yaml's window, budget and caps; diff reports
+# and history.json per jurisdiction. Schedule it from cron or CI (packages/law/README.md); none is installed.
+law-repull:
+	uv run --frozen python -m pipeline.law.repull run
+	node packages/law/src/cli.ts health
+
+law-diff:
+	uv run --frozen python -m pipeline.law.repull diff
 
 # All 51 jurisdictions (packages/law, L8; D-198): health check, offline, from the stored law snapshots: adapter, last
 # snapshot, record counts, coverage tier and the reason for any limit (network use only in law-data).
