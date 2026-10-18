@@ -151,3 +151,9 @@ def test_an_ors_note_quoting_session_law_ends_the_section():
     t = ("197.022 Policy considerations. Text of the statute. [2005 c.22 §1]\nNote: Sections 2 and 5, chapter 217, Oregon Laws 2021, provide:\n"
          "Sec. 2. (1) As used in this section: quoted session law.\n(2) More quoted session law.\nSec. 5. Still quoted session law.")
     assert guard.clean(t) == "197.022 Policy considerations. Text of the statute. [2005 c.22 §1]"
+
+
+def test_every_resumable_note_is_also_a_cut_marker():
+    from pipeline.law import guard
+    for alt in ["Revisor's Note", "Revisor’s Note", "Effective date note"]:
+        assert guard.RESUMABLE.match(alt) and guard.CUT_MARKER.search(alt), alt
