@@ -403,6 +403,8 @@ const ECONOMY: Economy = ECON?.chosen ?? "typical";
 const DOWNTURN_STRESS = { treasuryShiftPp: -1, riskPremiumUp: 0.02, constructionSpreadUp: 0.02, costToValueDriftPct: 1, jobs: -0.01, lf: -0.005, creditShock: [60, 60] } as const;
 const DOWNTURN_STRESS_LABEL = "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship";
 const STRESS_APPLIES_TO = ["adu_benchmark", "adu_types_variant", "missing_middle_benchmark", "tod_benchmark (with its radius and definition variants)"] as const;
+// E-135 amendment 1 (D-173): opt-in lever increments that do not read the baseline also take it under downturn.
+const LEVER_STRESS_APPLIES_TO = ["commercial_by_right_scenario (every variant)", "manufactured_housing_scenario: chassis channel (road301; absorption)", "office_conversion_scenario (every variant and cross-check)"] as const;
 const DOWNTURN_STRESS_IDS = ["treasury_10y_shift_pp", "risk_premium_small_builder", "construction_rate_spread", "cost_to_value_drift_pct"];
 // Every --economy run computes the downturn entry, so none takes its own values for the stress settings.
 if (ECON && ((values.set ?? []).some((x) => DOWNTURN_STRESS_IDS.includes(x.split("=")[0]!)) || values["demand-shock"] || values["credit-shock"])) {
@@ -1455,8 +1457,11 @@ async function main(): Promise<void> {
   // Housing by right on commercial land (E-078): commercial parcels = homes × parcels per 1,000 homes (measured for
   // Pennsylvania and Florida; a judgment range elsewhere); Florida (Live Local) is the anchor whose observed rate is
   // borrowed, priced with Florida hazard costs and insurance weighted by recent multi-unit permits and insurance for the mid-rise prototype.
-  const runCommercialLand = (variant: CommercialVariant) => {
-    const cp: Draws = applyPins(new Map([...params, ...drawParameters([cbrFile!], cbrFile!.parameters.map((q) => q.id), draws, seed)]));
+  // E-135 amendment 1 (D-173): under downturn the lever takes the stress path (it does not read the baseline).
+  const runCommercialLand = (variant: CommercialVariant) => withEnv(SC_ENV, () => runCommercialLand0(variant));
+  const runCommercialLand0 = (variant: CommercialVariant) => {
+    const cp0: Draws = applyPins(new Map([...params, ...drawParameters([cbrFile!], cbrFile!.parameters.map((q) => q.id), draws, seed)]));
+    const cp = SC_ENV ? SC_ENV.credit(cp0) : cp0;
     ensureHazards(cp, draws, "midrise");
     const ratioId = stateFips === "42" ? "cbr_commercial_parcels_per_1000_homes_pa" : stateFips === FLORIDA_FIPS ? "cbr_commercial_parcels_per_1000_homes_fl" : "cbr_commercial_parcels_per_1000_homes_other";
     const ratio = get(cp, ratioId);
@@ -1477,7 +1482,8 @@ async function main(): Promise<void> {
     const anchor = { name: "Florida (Live Local)", medianGrossRent: flAcs.median_gross_rent_usd, costScaler: flValuation1 / refValuation1,
       hazardCostMultiplier: perDraw((d) => flWeighted((h) => hazardCostMultiplier(hazardAddOns(h, "midrise", cp, d).total, mdRef ? hazardAddOns(mdRef, "midrise", cp, d).total : 0, cp, d))),
       insurancePerHome: perDraw((d) => flWeighted((h) => extraInsurancePerHome(h, "midrise", cp, d).total)) };
-    const run = (v: CommercialVariant) => runCommercialByRight({ counties: contexts, parcels, variant: v, anchor, years, draws, params: cp, treasury10y, rateShift: shift0 / 100, costFactor: costFactorMid, premiumShift });
+    const run = (v: CommercialVariant) => runCommercialByRight({ counties: contexts, parcels, variant: v, anchor, years, draws, params: cp, treasury10y,
+      rateShift: SC_ENV?.rateShift ?? shift0 / 100, costFactor: SC_ENV?.costFactor ?? costFactorMid, premiumShift: SC_ENV?.premiumShift ?? premiumShift });
     const all = { tx: run("tx"), fl: run("fl"), sb6: run("sb6") };
     const r = all[variant];
     const others = (["tx", "fl", "sb6"] as const).filter((x) => x !== variant).map((x) => ({ variant: x, label: COMMERCIAL_VARIANTS[x].label, five_year_total: roundRange(all[x].state.total) }));
@@ -1565,6 +1571,8 @@ async function main(): Promise<void> {
     const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
     const run = (t: typeof terms, p: Draws = ap, name: ApprovalClockVariant = variant) => {
       if (t.coverage !== "adu") return { ...runApprovalClock({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, variant: name, terms: t, years, draws, params: p, treasury10y: treasuryForProjects }), target: "new 1-unit homes" };
+      // E-135 amendment 1: the ADU-coverage clause (pa_sb1346) was registered to take the downturn stress path but rose
+      // under it (A4 failed: a costlier wait makes the clock worth more), so it is not adopted and stays unstressed.
       const effect = clockEffect(t, p, treasuryForProjects, draws);
       const sc = scenarios(p, draws, baseline.countyYearDraws!);
       // E-083: the covered draws (every ADU on the reached lots, current-law ADUs included) are always computed; the
@@ -1714,10 +1722,11 @@ async function main(): Promise<void> {
         settings: { treasury_10y_shift_pp: DOWNTURN_STRESS.treasuryShiftPp, risk_premium_small_builder_change: DOWNTURN_STRESS.riskPremiumUp, construction_rate_spread_change: DOWNTURN_STRESS.constructionSpreadUp,
           cost_to_value_drift_pct: DOWNTURN_STRESS.costToValueDriftPct, job_growth_change_per_year: DOWNTURN_STRESS.jobs, labour_force_growth_change_per_year: DOWNTURN_STRESS.lf },
         how: "The two credit settings: each draw shifted by the stress's change from today (the stress test pins them at central + 0.02; the shift keeps the run's draw uncertainty); the California ADU calibration keeps the unstressed draws (E-047). Rates: the scenario pro formas' 10-year Treasury moves by the shift. Demand: each county's absorption is recomputed with the job and labour-force changes added (the --demand-shock path); the run's demand block reports the unstressed absorption (used by parking and fees).",
-        not_applied: "The baseline (it already carries the historical downturn; the stress's rate, channel and credit-shock multipliers would count the cycle twice, D-169), so the E-043 credit shock (net 60% of banks tightening in each of the first two years), which enters only the baseline channel, has no effect; parking and fee increments (computed on the downturn baseline's homes, with unstressed demand absorption); opt-in levers (lot size, commercial land, lot-size cap, approval clock, single stair, manufactured homes, office conversion), which are not stressed in this version.",
+        not_applied: "The baseline (it already carries the historical downturn; the stress's rate, channel and credit-shock multipliers would count the cycle twice, D-169), so the E-043 credit shock (net 60% of banks tightening in each of the first two years), which enters only the baseline channel, has no effect; parking and fee increments (computed on the downturn baseline's homes, with unstressed demand absorption); and the opt-in lever increments that read the baseline: the lot-size cap (its subdivision channel scales baseline homes), single stair, manufactured parity and modular variants, and the approval clocks on new 1-unit homes (wy_hb2, az_sb1353, ks_sb418, ga_sb447); the SB 1346 clock on ADU pro formas (pa_sb1346) was registered for the stress but not adopted, because its increment rose under it (E-135 amendment 1, check A4). Minimum lot size cannot run with --economy (it needs --refit).",
+        levers_applies_to: [...LEVER_STRESS_APPLIES_TO],
         expansion: "Expansion has no stress path: E-043 is a recession path with no expansion counterpart (the job-boom stress, +5%/yr jobs, is an extreme test, not a paired expansion path), so expansion's ADU, missing-middle and TOD increments equal typical's.",
       },
-      limits: "County ranges under expansion and downturn were checked leave-one-state-out on the back-test (validation/experiments/e134/check.json); statewide ranges were not, and are likely too narrow, because a phase's miss is shared by a state's counties in a start year while county range positions are drawn partly independently. Levers, sensitivity and long-range results elsewhere in this file are under the chosen condition only; under downturn the opt-in levers keep unstressed rates, credit and demand.",
+      limits: "County ranges under expansion and downturn were checked leave-one-state-out on the back-test (validation/experiments/e134/check.json); statewide ranges were not, and are likely too narrow, because a phase's miss is shared by a state's counties in a start year while county range positions are drawn partly independently. Levers, sensitivity and long-range results elsewhere in this file are under the chosen condition only; under downturn the opt-in levers that do not read the baseline take the stress path (each such block carries stress_path), and those that read it do not.",
       source: { file: ECON_FILE, rows_file_sha256: ECON.f.source_rows.rows_file_sha256, checked_against: ECON.f.source_rows.file_checked_against },
       conditions: Object.fromEntries(ECONOMIES.map((c) => [c, entry(c)])),
     };
@@ -2053,8 +2062,9 @@ async function main(): Promise<void> {
     const every = (f: (d: number) => boolean) => Array.from({ length: draws }, (_, d) => d).every(f);
     // E-090: the chassis channel's base is the placements line's per-year draws (same stream and draws), not shipments.
     const chassisBase = placementDraws(placeBase!.b, 1, draws, seed);
-    const run = (variant: ManufacturedVariant, p: Draws = mp, terms = MANUFACTURED_VARIANTS[variant]) => runManufactured({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, cost, variant, terms, stateFips,
-      stateShipmentsPerYear: shipMean, chassisBasePerYear: chassisBase, mobileHomeShare: mobileShare, years, draws, params: p });
+    // E-135 amendment 1: the chassis channel (placements base, no baseline input) takes the downturn's demand absorption.
+    const run = (variant: ManufacturedVariant, p: Draws = mp, terms = MANUFACTURED_VARIANTS[variant]) => withEnv(terms.channel === "chassis" ? SC_ENV : undefined, () => runManufactured({ counties: contexts, baselineCountyYear: baseline.countyYearDraws!, cost, variant, terms, stateFips,
+      stateShipmentsPerYear: shipMean, chassisBasePerYear: chassisBase, mobileHomeShare: mobileShare, years, draws, params: p }));
     const r = run(MHL);
     const withParam = (id: string, f: (x: number) => number) => { const q: Draws = new Map(mp); q.set(id, Float64Array.from(get(mp, id), f)); return q; };
     const zero = (ids: string[]) => { const q: Draws = new Map(mp); for (const id of ids) q.set(id, new Float64Array(draws)); return q; };
@@ -2139,13 +2149,16 @@ async function main(): Promise<void> {
   // other states get a "not estimated" block. Its own parameter draws (per-parameter streams), so no other draw changes.
   const officeConv = OCV ? (() => {
     if (stateFips !== "42") return { estimated: false as const, variant: OCV };
-    const op: Draws = applyPins(new Map([...params, ...drawParameters([ocFile!], ocFile!.parameters.map((q) => q.id), draws, seed)]));
+    // E-135 amendment 1: under downturn the lever (no baseline input) takes the stress path's rates, credit and absorption.
+    const op0: Draws = applyPins(new Map([...params, ...drawParameters([ocFile!], ocFile!.parameters.map((q) => q.id), draws, seed)]));
+    const op = SC_ENV ? SC_ENV.credit(op0) : op0;
+    const ocTreasury = SC_ENV?.treasuryForProjects ?? treasuryForProjects;
     const markets = PA_OFFICE_MARKETS.map((m) => {
-      const c = contexts.find((x) => x.geoid === m.geoid);
-      if (!c) throw new Error(`--office-conversion: county ${m.geoid} (${m.countyName}) missing from the run`);
-      return { ...m, absorption: c.absorptionDraws };
+      const i = contexts.findIndex((x) => x.geoid === m.geoid);
+      if (i < 0) throw new Error(`--office-conversion: county ${m.geoid} (${m.countyName}) missing from the run`);
+      return { ...m, absorption: SC_ENV ? SC_ENV.absorption[i] : contexts[i]!.absorptionDraws };
     });
-    const run = (v: OfficeConversionVariant, p: Draws = op, layers: OfficeLayer[] = OCL) => runOfficeConversion({ markets, variant: v, layers, treasury10y: treasuryForProjects, years, draws, params: p });
+    const run = (v: OfficeConversionVariant, p: Draws = op, layers: OfficeLayer[] = OCL) => runOfficeConversion({ markets, variant: v, layers, treasury10y: ocTreasury, years, draws, params: p });
     const r = run(OCV);
     const variants = Object.keys(OFFICE_CONVERSION_VARIANTS) as OfficeConversionVariant[];
     const all = Object.fromEntries(variants.map((v) => [v, v === OCV ? r : run(v)])) as Record<OfficeConversionVariant, ReturnType<typeof run>>;
@@ -2175,7 +2188,7 @@ async function main(): Promise<void> {
     // E-097: the same cross-check under each of the two design follow-ups (funded buildings bypass the pace up to the
     // programme capacity; unit-mix rent limits) and E-092's rules, for the before/after decomposition.
     const pghOnly = (ls: OfficeLayer[], fundedPace: OfficeFundedPace = "bypass", rentLimits: OfficeRentLimits = "unit_mix") => {
-      const x = runOfficeConversion({ markets: markets.filter((m) => m.key === "pittsburgh"), variant: "budget_pdcp", layers: ls, treasury10y: treasuryForProjects, years, draws, params: op, fundedPace, rentLimits });
+      const x = runOfficeConversion({ markets: markets.filter((m) => m.key === "pittsburgh"), variant: "budget_pdcp", layers: ls, treasury10y: ocTreasury, years, draws, params: op, fundedPace, rentLimits });
       const m = x.markets[0]!, f = (a: Float64Array) => { const g = finiteRange(a); return g ? { p10: Math.round(g.p10), p50: Math.round(g.p50), p90: Math.round(g.p90), draws: g.draws } : null; };
       return { layers: ls, homes_funded_by_grant: roundRange(range(m.addedHomes)), homes_with_layers_only: roundRange(range(m.layeredHomes)),
         grant_per_funded_home: f(x.subsidyPerAddedHomeDraws), public_money_per_home_induced: f(x.publicCostPerHomeDraws),
@@ -2883,6 +2896,14 @@ async function main(): Promise<void> {
     },
     sensitivity,
   };
+  // E-135 amendment 1: each lever block that took the downturn stress path says so, with the same label.
+  if (SC_ENV) {
+    const blocks = out as unknown as Record<string, Record<string, unknown> | undefined>;
+    const tag = (k: string, appliesTo: string) => { if (blocks[k]) blocks[k]!.stress_path = { label: DOWNTURN_STRESS_LABEL, experiment: "E-135", decision: "D-173", applies_to: appliesTo }; };
+    if (commercial) tag("commercial_by_right_scenario", "every variant in this block (rates, credit, costs vs values, demand absorption)");
+    if (mfd && mfd.terms.channel === "chassis") tag("manufactured_housing_scenario", "the chassis channel (demand absorption; its value-gap cost inputs stay at today's rates, as the run's value-gap block does)");
+    if (oc) tag("office_conversion_scenario", "every variant and cross-check in this block (rates, credit, demand absorption)");
+  }
   mkdirSync(OUT_DIR, { recursive: true });
   const path = `${OUT_DIR}/run_${stateFips}.json`;
   writeFileSync(path, JSON.stringify(out, null, 2) + "\n");

@@ -345,6 +345,72 @@ def stress_compare() -> int:
     return 0 if ok else 1
 
 
+# E-135 amendment 1 (D-173): opt-in lever increments that do not read the baseline take the stress path under downturn.
+E135_LEV = ROOT / "outputs/e135lev"
+E135_LEVERS = ROOT / "validation/experiments/e135/levers.json"
+LEVER_BLOCKS = ["commercial_by_right_scenario", "lot_size_cap_scenario", "approval_clock_scenario", "single_stair_scenario",
+                "manufactured_housing_scenario", "office_conversion_scenario"]
+LEVER_SETS = {"L": "--commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
+              "B": "the SB 1346 clock (--approval-clock pa_sb1346; PA with its --exclude-places)"}
+
+
+def _lever_headline(b: dict) -> dict | None:
+    if "increment_vs_baseline" in b:
+        return b["increment_vs_baseline"]["five_year_total"]
+    if b.get("estimated") and "homes_added_by_programme" in b:  # office conversion: the programme's added homes
+        return b["homes_added_by_programme"]["increment_vs_baseline"]["five_year_total"]
+    return None
+
+
+def lever_check(st: str) -> tuple[dict, dict]:
+    """A1-A4 for one unmasked state (PA, NH): checks and the lever P50 table, before and after."""
+    ld = lambda lab, ls, c: json.loads((E135_LEV / lab / st / ls / c / f"run_{st}.json").read_text())
+    ck: dict[str, bool] = {}
+    table: dict[str, dict] = {}
+    for ls in LEVER_SETS:
+        b = {c: ld("before", ls, c) for c in ["none", *CONDITIONS]}
+        a = {c: ld("after", ls, c) for c in ["none", *CONDITIONS]}
+        ck[f"{ls}_A1_no_flag_unchanged"] = _strip(a["none"]) == _strip(b["none"])
+        def drop_dsp(r):
+            r = _strip(r)
+            for f in ("downturn_stress_path", "limits"):  # disclosure text updated by the amendment; no number
+                r.get("economy_conditions", {}).pop(f, None)
+            return r
+        ck[f"{ls}_A2_typical_expansion_unchanged"] = all(drop_dsp(a[c]) == drop_dsp(b[c]) for c in ["typical", "expansion"])
+        da, db = a["downturn"], b["downturn"]
+        stressed = [k for k in LEVER_BLOCKS if k in da and "stress_path" in da[k]]
+        ck[f"{ls}_A3_downturn_rest_unchanged"] = (da["baseline"] == db["baseline"] and da["scenarios"] == db["scenarios"]
+            and da["economy_conditions"]["conditions"] == db["economy_conditions"]["conditions"]
+            and all(da[k] == db[k] for k in LEVER_BLOCKS if k in da and k not in stressed))
+        ok4 = True
+        for k in stressed:
+            ha, hb = _lever_headline(da[k]), _lever_headline(db[k])
+            label_ok = da[k]["stress_path"]["label"] == STRESS_LABEL
+            ordered = ha is not None and ha["p10"] <= ha["p50"] <= ha["p90"]
+            ok4 &= label_ok and ordered and ha["p50"] <= hb["p50"]
+            table[f"{ls}:{k}"] = {"applies_to": da[k]["stress_path"]["applies_to"],
+                                  "before": {c: _lever_headline(b[c][k]) for c in CONDITIONS}, "after": {c: _lever_headline(a[c][k]) for c in CONDITIONS}}
+        ck[f"{ls}_A4_stressed_down_or_flat_labelled"] = ok4 and (bool(stressed) if ls == "L" else not stressed)
+        for k in LEVER_BLOCKS:
+            if k in da and k not in stressed and _lever_headline(da[k]) is not None:
+                table[f"{ls}:{k}"] = {"applies_to": "not stressed (reads the baseline)", "downturn": _lever_headline(da[k])}
+    return ck, table
+
+
+def lever_compare() -> int:
+    out: dict = {"experiment": "E-135 amendment 1", "decision": "D-173", "label": STRESS_LABEL, "lever_sets": LEVER_SETS,
+                 "masked": "not run for levers (D-157); goldens cover their production runs", "states": {}}
+    ok = True
+    for st in ["42", "33"]:
+        checks, table = lever_check(st)
+        ok &= all(checks.values())
+        out["states"][st] = {"pass": all(checks.values()), "checks": checks, "levers_five_year": table}
+        print(st, "pass" if all(checks.values()) else "FAIL", {k: v for k, v in checks.items() if not v} or "")
+    out["pass"] = ok
+    E135_LEVERS.write_text(json.dumps(out, indent=1) + "\n")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -357,6 +423,7 @@ def main() -> int:
     sr.add_argument("--label", required=True, choices=["before", "after"])
     sr.add_argument("--draws")
     sub.add_parser("stress-compare")
+    sub.add_parser("lever-compare")
     a = ap.parse_args()
     global REUSE
     REUSE = getattr(a, "reuse", False)
@@ -364,6 +431,8 @@ def main() -> int:
         return stress_runs(a.label, a.draws)
     if a.cmd == "stress-compare":
         return stress_compare()
+    if a.cmd == "lever-compare":
+        return lever_compare()
     return build(ROOT / a.rows) if a.cmd == "build" else runs(a.draws)
 
 
