@@ -24,6 +24,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from pipeline.no_inspection import is_masked
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "validation/external_benchmarks.json"
 OUT_MD = ROOT / "docs/EXTERNAL-BENCHMARKS.md"
@@ -36,6 +38,10 @@ RUNS = {
     "SB 1346": "outputs/bill_sb1346/run_42.json",
     "HB 2185": "outputs/bill_hb2185/run_42.json",
 }
+
+# D-157: the panel reads Pennsylvania and New Hampshire runs only; a no-inspection state must never be added here.
+if any(is_masked(Path(v).stem.removeprefix("run_")) for v in RUNS.values()):
+    raise SystemExit("no-inspection state in the external benchmark panel (D-157)")
 
 SOURCES = {
     "pa_hap_2026": {

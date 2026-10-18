@@ -3001,7 +3001,7 @@
   {
    "id": 7,
    "name": "Robustness",
-   "target": "(a) placebo effects centred near zero; (b) every case and pool reports its minimum detectable effect; (c) separation from the placebos where the expected effect is at least the MDE; and the top drivers stable across seeds (E-108c, amending D-143 and D-147)",
+   "target": "(a) placebo effects centred near zero; (b) every case and pool reports its minimum detectable effect, the placebo-distribution MDE governing with the diagnostic MDE beside it; (c) separation from the placebos where the expected effect is at least the placebo-distribution MDE; and the top drivers stable across seeds (E-108c, amending D-143 and D-147; Paul, 2026-10-18)",
    "status": "not met",
    "parts": [
     {
@@ -3013,7 +3013,7 @@
     {
      "part": "(b) minimum detectable effect reported for every pool and case (E-108c)",
      "status": "reported",
-     "value": "expected / MDE: ca_adu_2017 0.46, nh_adu_2017 0.44, mpls_2040_2019 0.9, portland_rip_2020 2.95, austin_home_2023 0.5, houston_lot_size_2013 0.21, pool: adu 0.63, pool: missing_middle 1.36, pool: lot_size 0.21, pool: all_six 1.45",
+     "value": "expected / MDE, placebo-distribution (governing) / diagnostic: ca_adu_2017 0.28 / 0.46, nh_adu_2017 0.24 / 0.44, mpls_2040_2019 0.41 / 0.90, portland_rip_2020 0.54 / 2.95, austin_home_2023 0.52 / 0.50, houston_lot_size_2013 0.13 / 0.21, pool: adu 0.38 / 0.63, pool: missing_middle 0.85 / 1.36, pool: lot_size 0.14 / 0.21, pool: all_six 0.88 / 1.45",
      "power": [
       {
        "kind": "case",
@@ -3053,8 +3053,10 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": true,
-       "in_rule": true
+       "in_rule": true,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
        "kind": "case",
@@ -3094,8 +3096,10 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": true,
-       "in_rule": true
+       "in_rule": true,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
        "kind": "case",
@@ -3135,8 +3139,10 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": false,
-       "in_rule": true
+       "in_rule": true,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
        "kind": "case",
@@ -3175,9 +3181,11 @@
          "passes": false
         }
        },
-       "powered": true,
+       "powered": false,
+       "powered_diagnostic": true,
        "centred": false,
-       "in_rule": true
+       "in_rule": true,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
        "kind": "case",
@@ -3217,8 +3225,10 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": false,
-       "in_rule": true
+       "in_rule": true,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
        "kind": "case",
@@ -3258,8 +3268,10 @@
         }
        },
        "powered": false,
+       "powered_diagnostic": false,
        "centred": true,
-       "in_rule": true
+       "in_rule": true,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
        "kind": "pool",
@@ -3300,7 +3312,9 @@
         }
        },
        "powered": false,
-       "centred": true
+       "powered_diagnostic": false,
+       "centred": true,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
        "kind": "pool",
@@ -3341,8 +3355,10 @@
          "passes": false
         }
        },
-       "powered": true,
-       "centred": false
+       "powered": false,
+       "powered_diagnostic": true,
+       "centred": false,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
        "kind": "pool",
@@ -3382,7 +3398,9 @@
         }
        },
        "powered": false,
-       "centred": true
+       "powered_diagnostic": false,
+       "centred": true,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       },
       {
        "kind": "pool",
@@ -3426,21 +3444,26 @@
          "passes": true
         }
        },
-       "powered": true,
-       "centred": true
+       "powered": false,
+       "powered_diagnostic": true,
+       "centred": true,
+       "powered_basis": "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
       }
      ]
     },
     {
-     "part": "(c) separation where powered (expected effect >= MDE)",
-     "status": "not met",
-     "value": "powered: portland_rip_2020, pool: missing_middle; separates: none",
-     "gap": "powered rows that do not separate: portland_rip_2020, pool: missing_middle; Portland's measured change is negative, contrary to the model's expected positive effect (limit 33, E-074 hold)"
+     "part": "(c) separation where powered (expected effect >= placebo-distribution MDE; diagnostic MDE shown beside it)",
+     "status": "met",
+     "value": "no row is powered on the placebo-distribution MDE (met vacuously). Diagnostic MDE (shown beside it, not governing): powered portland_rip_2020, pool: missing_middle; separates: none",
+     "flags": [
+      "Portland (Multnomah): negative measured change, inconclusive under the placebo-based test (expected / MDE 0.54 on the placebo-distribution measure, 2.95 on the diagnostic measure; limit 33, E-074 missing-middle hold)"
+     ],
+     "gap": null
     },
     {
      "part": "original rule (D-143, D-147): placebos separate in every pool and case (reported, superseded by E-108c)",
      "status": "reported",
-     "value": "original rule: not met, underpowered (expected effects 21–90% of MDE in 5 of 6 cases). E-107: placebos separate from the real effect in 0 of 3 reform-type pools and 0 of 6 cases (two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants). Explanation: where the model's own expected effect is below the minimum detectable effect, even a correct model could not separate from the placebos, so the original rule could not be met by those cases whatever the model's quality (E-107 diagnosis)",
+     "value": "original rule: not met, underpowered (expected effects 13–54% of the placebo-distribution MDE in 6 of 6 cases; 21–90% of the diagnostic MDE in 5 of 6 cases). E-107: placebos separate from the real effect in 0 of 3 reform-type pools and 0 of 6 cases (two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants). Explanation: where the model's own expected effect is below the minimum detectable effect, even a correct model could not separate from the placebos, so the original rule could not be met by those cases whatever the model's quality (E-107 diagnosis)",
      "e107": [
       {
        "kind": "pool",
@@ -3805,7 +3828,7 @@
      "value": "14 of 14"
     }
    ],
-   "summary": "(a) centred 5 of 9; (c) powered portland_rip_2020, pool: missing_middle, separating 0; original rule not met, underpowered; seeds 12 of 12 state x scenario x configuration panels"
+   "summary": "(a) centred 5 of 9; (c) powered on the placebo-distribution MDE none, separating 0 (diagnostic MDE: portland_rip_2020, pool: missing_middle); original rule not met, underpowered; seeds 12 of 12 state x scenario x configuration panels"
   },
   {
    "id": 8,
@@ -4050,7 +4073,7 @@
   "validation/release_validation_states.json": "3e496ea28bad907f9e005d507b192c0a16b6cc921752d7d0878a95e09e875603",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "500473a55a0cd2b58e4a6318ce8d4f4672820e4ec2c9d45df3b89b0494faac13",
+  "validation/calibration_card.json": "da192690da8dbe168bbb69a182c8697a93d0d98d2a82d3210cc891c79f599a02",
   "validation/retrocasts/fresh_cases.json": "e1ee719a916db1f8b189f7b4cf1525d20ad021671ddd679813d293e140949de5",
   "validation/sensitivity_sobol.json": "13490f23cf9a2e50a63ca5c9c358f0a7a6960b651c2547d1989c3109216eaad7",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
@@ -4058,7 +4081,7 @@
   "validation/experiments/e107/results.json": "810ef76a950d7f3d803f200796a1f6e5a73a59700a087e0fd3176bda464a5656",
   "validation/e056_city_quantiles.json": "8c939fee1b2fff81486f1d7c0eea0513e6a5ed4d1a2c90c8ef809d93643b5b8c",
   "validation/baseline_cycle_bias.json": "30dc3cd729515129622ad2eabb620ca407608023cebef5945f49cae2689844af",
-  "validation/experiments/e108c/power.json": "dc64480cd8805d61c25cfa01f1835fbc7423ea06dd635ba3a26074a3bfce03db",
+  "validation/experiments/e108c/power.json": "6eaf7328430e6d4ab4afacd5e6f6d99c915d097070dd29d22aace8502f54dc90",
   "validation/experiments/e107/diagnosis.json": "0bc42f7f13252a3f64536ad3576089ff4c2385b75a9abb59deee2497fd1ee020",
   "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
   "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
