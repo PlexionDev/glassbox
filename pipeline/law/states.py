@@ -23,7 +23,7 @@ import re
 import sys
 from pathlib import Path
 
-from pipeline.law import access, clauses
+from pipeline.law import access, clauses, guard
 from pipeline.law.text import running_text as pdf_running_text, strip_line_numbers  # noqa: F401 (re-exported for tests)
 from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, sha
 
@@ -86,6 +86,9 @@ def build_state(state: dict, fetched: dict[str, dict], sources_doc: dict, date: 
                           "provenance": {**prov, "confidence_note": "enacted text as published by the legislature"}})
         else:
             cp = code_page(got["page"], d["code"], d["section"])
+            cp["body"] = guard.clean(cp["body"], f"{d['code']} {d['section']}")  # editorial notes are not statute text
+            if (bad := guard.forbidden(cp["body"])):
+                raise ValueError(f"{d['code']} {d['section']}: {bad!r} left in the statute text")
             ys = [y for y in years(cp["history"], d["code"]) if y >= 2016]
             rid = f"{jur}:{d['code']}:{d['section']}"
             sections.append({"id": rid, "jurisdiction": jur, "code": d["code"], "title": None, "chapter": None, "section": d["section"],

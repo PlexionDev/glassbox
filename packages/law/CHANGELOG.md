@@ -9,6 +9,23 @@ The law package has its own version, independent of the forecasting model (LAW-M
   approval clock and the rowhouse/attached-lot eligibility inputs land (docs/TUNING-PROGRAM.md queue;
   `data/pending_inputs.json`). Until then both are marked "biased low, pending rerun", and a test keeps them so.
 
+## 0.8.0 — 2026-10-18
+
+- L8 all 51 jurisdictions (D-198).
+  - One adapter framework, `pipeline/law/jurisdictions.py`, configured per jurisdiction in
+    `pipeline/law/jurisdictions.json`. The code knows formats (page, PDF, contents page, running text), not states.
+  - Adapters: 2 full (PA, NH), 29 generic and 20 limited, each limited one with its reason.
+  - AI-agent rule: robots lines that disallow AI agents or crawlers by name, or AI content signals, make a
+    jurisdiction limited (Idaho). `ai-check` records the result; `make law-health` requires a pass.
+  - Site text (sign-in forms, footers, not-found pages) and case annotations are never stored as statute text.
+  - `review` reads robots files (including AI-agent lines) and terms pages before access is recorded.
+  - `acquire` writes robots and terms quotes into provenance.
+  - `make law-health` is offline: `cli.ts health` reports, per jurisdiction, adapter, last snapshot, record counts,
+    tier and limit reason.
+- `access.Gate` follows one same-host https redirect of robots.txt and keeps the rules it read, so they can be
+  quoted.
+- The package reads the jurisdictions config only when it needs it, so it still runs alone.
+
 ## 0.7.0 — 2026-10-18
 
 - L7 New Hampshire (D-197):

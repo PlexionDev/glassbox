@@ -106,7 +106,7 @@ for (const st of ["wa", "or", "mt", "me", "tx", "ca"]) {
 }
 
 test("New Hampshire fixture snapshot (L7): schema, citations, provenance; reach map with no class excluded and home rule procedural", () => {
-  const snap = JSON.parse(readFileSync(join(ROOT, "packages/law/fixtures/nh/snapshot_fixture.json"), "utf8"));
+  const snap = JSON.parse(readFileSync(new URL("../fixtures/nh/snapshot_fixture.json", import.meta.url), "utf8"));
   assert.deepEqual(checkSnapshot(snap), []);
   assert.equal(snap.coverage.tier, "partial", "the fixture holds a few sections only");
   assert.ok(snap.records.reach.every((r: any) => r.covered === "y") && snap.records.reach.some((r: any) => /49-B/.test(r.local_government_class) && r.no_excluded_class));

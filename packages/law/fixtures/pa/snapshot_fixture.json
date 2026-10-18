@@ -7,7 +7,7 @@
   "name": "Pennsylvania"
  },
  "snapshot_date": "2026-10-18",
- "law_package_version": "0.7.0",
+ "law_package_version": "0.8.0",
  "fixture": true,
  "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus.",
  "sources": [
@@ -94,6 +94,242 @@
    "terms_page_sha256": null,
    "robots_result": "leginfo.legislature.ca.gov: HTTP 403 (Cloudflare challenge), unreadable; downloads.leginfo.legislature.ca.gov: HTTP 404 (no rules), verified with the Homebrew OpenSSL CA bundle.",
    "reason": "leginfo.legislature.ca.gov answers automated requests with a Cloudflare challenge (HTTP 403, 'cf-mitigated: challenge'), a bot block, so its pages and terms cannot be read. Retried 2026-10-18 (L4): the bulk host downloads.leginfo.legislature.ca.gov fails verification against the default certificate store but verifies, with verification on, against the Homebrew OpenSSL CA bundle that pipeline.http already tries; its robots.txt answers HTTP 404 (no rules). Its files are whole-session database archives (pubinfo_2025.zip is 1,288,568,136 bytes), and the terms that would govern them sit behind the bot block, so California stays limited. Note: one inspection connection to read the presented certificate chain was made with verification off (no data requested); no download used it."
+  },
+  {
+   "id": "ak_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: www.akleg.gov: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "az_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: www.azleg.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 120."
+  },
+  {
+   "id": "co_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: content.leg.colorado.gov: '*' group with path rules that do not cover the statute pages; leg.colorado.gov: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "de_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: delcode.delaware.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "dc_council",
+   "access": "limited",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "'User-Agent: *' / 'Allow: /' with AI crawlers disallowed by name and 'Content-signal: search=yes,ai-train=no' (2026-10-18).",
+   "reason": "robots bar AI crawlers ('User-agent: ClaudeBot' / 'Disallow: /', likewise GPTBot, CCBot, Google-Extended, Bytespider) and signal 'Content-signal: search=yes,ai-train=no'; this corpus is gathered by an AI-directed pipeline, so the D.C. Code is not downloaded (reviewed 2026-10-18)."
+  },
+  {
+   "id": "fl_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: www.leg.state.fl.us: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "hi_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: www.capitol.hawaii.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "id_leg",
+   "access": "limited",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: legislature.idaho.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 1; User-agent: ChatGPT-User; User-agent: GPTBot; User-agent: PerplexityBot.",
+   "reason": "AI-agent rule (2026-10-18): robots.txt disallows '/' for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; 'User-agent: Applebot' / 'Disallow: /', which also governs Applebot-Extended); a ClaudeBot disallow is present but commented out."
+  },
+  {
+   "id": "ia_leg",
+   "access": "automated",
+   "terms_url": "https://www.legis.iowa.gov/law/disclaimer",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "b8226e9fa51271500fde5ba6ac1ed00ce4d837776bcc94671dce6816a4042c76",
+   "robots_result": "Checked 2026-10-18: www.legis.iowa.gov: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "ks_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: www.ksrevisor.gov: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "ky_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: apps.legislature.ky.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "la_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: legis.la.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "md_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: mgaleg.maryland.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "ma_leg",
+   "access": "automated",
+   "terms_url": "https://malegislature.gov/StateHouse/TermsAndConditions",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "3782b3c6214d07d7ae6d4561b2e2fb4412958085673306342b3bc6071d86b420",
+   "robots_result": "Checked 2026-10-18: malegislature.gov: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "mi_leg",
+   "access": "automated",
+   "terms_url": "https://www.legislature.mi.gov/Home/AutomatedDataCollectionPolicy",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "97c0f5c14a833c4451f0eecfa1d6501abc4c7667801f06c399f9bea85841e02c",
+   "robots_result": "Checked 2026-10-18: www.legislature.mi.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "mn_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: www.revisor.mn.gov: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "ne_leg",
+   "access": "automated",
+   "terms_url": "https://nebraskalegislature.gov/contact/disclaimer.php",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "aa4ccc5629406eace89f13e6d3fc84940a2e58cc055c96789e26cd3962218654",
+   "robots_result": "Checked 2026-10-18: nebraskalegislature.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 3."
+  },
+  {
+   "id": "nv_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: www.leg.state.nv.us: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "nc_leg",
+   "access": "automated",
+   "terms_url": "https://www.ncleg.gov/Disclaimer",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "71de6517cb7cdfb49c6a3892aa64219d94297b7e6353cd4af238209bf87238c4",
+   "robots_result": "Checked 2026-10-18: www.ncleg.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "nd_leg",
+   "access": "automated",
+   "terms_url": "https://ndlegis.gov/disclaimer",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "baf20c9099699bdaa9981a7f7812b9162b61cfbacda46cedc69136ecb956a2d4",
+   "robots_result": "Checked 2026-10-18: ndlegis.gov: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "oh_leg",
+   "access": "automated",
+   "terms_url": "https://codes.ohio.gov/legal/disclaimer",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "a7e5e2c9acb6a1ac0be0433ad619a27b5701aec9aef6524b1690d8b283773120",
+   "robots_result": "Checked 2026-10-18: codes.ohio.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "ri_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: webserver.rilegislature.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "sc_leg",
+   "access": "limited",
+   "terms_url": "https://www.scstatehouse.gov/disclaimer.php",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "7f416d0334c079a9b9e011475fd53364801a1b19b29525f6866000db7be16654",
+   "robots_result": "Checked 2026-10-18: www.scstatehouse.gov: '*' group with path rules that do not cover the statute pages.",
+   "reason": "Terms unclear for this use (2026-10-18): the disclaimer says the information is \"intended for personal, not commercial, uses\"; a public open-source project is neither plainly personal nor commercial, so the conservative default (limited) applies."
+  },
+  {
+   "id": "sd_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: sdlegislature.gov: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "vt_leg",
+   "access": "automated",
+   "terms_url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "bf6730f01a89ddf7876881a78a4597fef08396641b4d90a633bbfd63bd925482",
+   "robots_result": "Checked 2026-10-18: legislature.vermont.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 30."
+  },
+  {
+   "id": "va_leg",
+   "access": "limited",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: law.lis.virginia.gov: no group for '*' or an AI agent: allowed.",
+   "reason": "Section pages write the statute text by script (the served HTML holds only a print template); the data service needs an account. Checked 2026-10-18."
+  },
+  {
+   "id": "wv_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: code.wvlegislature.gov: '*' group with path rules that do not cover the statute pages."
+  },
+  {
+   "id": "wi_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: docs.legis.wisconsin.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "wy_leg",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "Checked 2026-10-18: wyoleg.gov: no group for '*' or an AI agent: allowed."
   }
  ],
  "records": {

@@ -20,6 +20,7 @@ import html
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.robotparser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -34,8 +35,11 @@ def visible_text(page: str) -> str:
 
 
 def terms_excerpt(page: str, anchor: str, end: str) -> str:
-    """The reviewed part of a terms page: from `anchor` up to (not including) `end`."""
+    """The reviewed part of a terms page: from `anchor` up to (not including) `end`; with both empty (a source
+    marked terms_whole_page, L8), the page's whole visible text, so any change stops the run for a re-review."""
     text = visible_text(page)
+    if anchor == "" and end == "":
+        return text
     i = text.find(anchor)
     if i < 0:
         raise ValueError(f"terms page no longer contains {anchor!r}")
@@ -71,6 +75,7 @@ class Gate:
 
     def __init__(self) -> None:
         self.robots: dict[str, urllib.robotparser.RobotFileParser] = {}  # by host
+        self.robots_text: dict[str, str] = {}  # the rules as read, by host (quoted in provenance)
         self.cleared: dict[str, dict] = {}
         self._last: dict[str, float] = {}
 
@@ -90,6 +95,29 @@ class Gate:
         with http.open_url(url, timeout=120, follow_redirects=False) as r:
             return r.read()
 
+    def read_robots(self, host: str, fetch=None) -> str:
+        """A host's robots.txt text ('' for a 404). One redirect is followed only to the same https host (some
+        servers redirect /robots.txt to /robots.txt/); anything else, or an HTML page, leaves the rules unreadable."""
+        url = f"https://{host}/robots.txt"
+        for hop in range(2):
+            try:
+                txt = self._get(url, fetch).decode("utf-8", "replace")
+                break
+            except urllib.error.HTTPError as exc:
+                loc = exc.headers.get("Location") if exc.headers else None
+                if exc.code in (301, 302, 307, 308) and hop == 0 and loc:
+                    nxt = urllib.parse.urljoin(url, loc)
+                    if urlparse(nxt).scheme == "https" and urlparse(nxt).netloc == host:
+                        url = nxt
+                        continue
+                if exc.code != 404:
+                    raise RuntimeError(f"{url}: HTTP {exc.code}; robots rules unreadable, nothing downloaded") from exc
+                txt = ""
+                break
+        if "<html" in txt[:2000].lower():
+            raise RuntimeError(f"{url}: an HTML page, not robots rules; unreadable, nothing downloaded")
+        return txt
+
     def check(self, src: dict, fetch=None) -> dict:
         """Run both checks for one automated source; returns the provenance entry. Raises TermsChanged, or
         RuntimeError when robots.txt cannot be read (anything but a file or a 404)."""
@@ -100,15 +128,8 @@ class Gate:
                 raise PermissionError(f"{src['id']}: {u} is not on the source's hosts {src['hosts']}")
         robots_sha = {}
         for host in src["hosts"]:  # every host the source is reached on has its own robots rules
-            url = f"https://{host}/robots.txt"
-            try:
-                robots_txt = self._get(url, fetch).decode("utf-8", "replace")
-            except urllib.error.HTTPError as exc:
-                if exc.code != 404:
-                    raise RuntimeError(f"{url}: HTTP {exc.code}; robots rules unreadable, nothing downloaded") from exc
-                robots_txt = ""
-            if "<html" in robots_txt[:2000].lower():
-                raise RuntimeError(f"{url}: an HTML page, not robots rules; unreadable, nothing downloaded")
+            robots_txt = self.read_robots(host, fetch)
+            self.robots_text[host] = robots_txt
             self.robots[host] = parse_robots(robots_txt)
             robots_sha[host] = sha256_text(robots_txt)
         if src["terms_url"] == "none":  # no terms page exists; the review is recorded in sources.json

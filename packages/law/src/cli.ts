@@ -110,6 +110,7 @@ export function main(argv: string[]): number {
   if (cmd === "loopholes") {
     try { return loopholes(values); } catch (e) { console.error(`loopholes: ${(e as Error).message}`); return 1; }
   }
+  if (cmd === "health") return health(values.root ? resolve(values.root) : REPO, join(REPO, "pipeline/law/jurisdictions.json"));
   if (cmd === "status") {
     const root = resolve(values.root ?? fileURLToPath(new URL("../../../", import.meta.url)));
     const found = modelCodeHash(root);
@@ -126,7 +127,11 @@ export function main(argv: string[]): number {
 
 const PKG_ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REPO = resolve(PKG_ROOT, "../..");
-const STATES = ["pa", "nh", "wa", "or", "mt", "me", "tx", "ca"];
+/** Every jurisdiction in the L8 config (pipeline/law/jurisdictions.json), Pennsylvania and New Hampshire first. */
+type Jur = { abbr: string; fips: string; name: string; adapter: string; limited?: { reason: string; evidence?: string } };
+/** Read when needed: the package also runs alone, with no pipeline/law beside it (§1.2). */
+const jurisdictions = (p = join(REPO, "pipeline/law/jurisdictions.json")): Jur[] => existsSync(p) ? (readJson(p) as { jurisdictions: Jur[] }).jurisdictions : [];
+const states = (): string[] => [...new Set(["pa", "nh", ...jurisdictions().map((j) => j.abbr.toLowerCase()), "wa", "or", "mt", "me", "tx", "ca"])];
 /** States with a full corpus adapter (home of starter bills, scans and reach checks). */
 export const HOMES = ["PA", "NH"] as const;
 export type Home = typeof HOMES[number];
@@ -140,7 +145,7 @@ export function loadSnapshots(fixture: boolean, home: Home = "PA"): any[] {
     out = [readJson(join(PKG_ROOT, "fixtures/pa/snapshot_fixture.json")), readJson(join(PKG_ROOT, "fixtures/nh/snapshot_fixture.json")),
       ...readdirSync(ref).filter((f) => f.endsWith(".json")).sort().map((f) => readJson(join(ref, f)))];
   } else {
-    for (const st of STATES) {
+    for (const st of states()) {
       const latest = join(REPO, "data/law", st, "latest.json");
       if (existsSync(latest)) out.push(readJson(join(REPO, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot)));
     }
@@ -154,6 +159,69 @@ function homeOf(v: Record<string, any>): Home {
   const st = String(v.state ?? "pa").toUpperCase();
   if (!(HOMES as readonly string[]).includes(st)) throw new Error(`--state ${v.state}: one of ${HOMES.join(", ").toLowerCase()}`);
   return st as Home;
+}
+
+/** The all-jurisdictions health check (L8; `make law-health`): offline, from the stored snapshots. For each of the 51
+ *  jurisdictions in pipeline/law/jurisdictions.json: adapter, last snapshot, record counts, tier and the reason for
+ *  any limit. Fails when a jurisdiction is missing from the config or has no stored snapshot, a snapshot fails the
+ *  snapshot checks (schema, citations, provenance, tier), a limited jurisdiction has no recorded reason or a tier
+ *  other than limited, or an adapter that downloads collected nothing. */
+/** What may never be stored as statute text: pipeline/law/text_guard.json, the list the acquisition applies too. */
+const guard = (root = REPO): RegExp | null => {
+  const p = join(root, "pipeline/law/text_guard.json");
+  if (!existsSync(p)) return null;
+  const g = readJson(p) as { cut_marker: string; line_start_marker: string; forbid_extra: string };
+  return new RegExp(`${g.cut_marker}|${g.line_start_marker}|${g.forbid_extra}`, "im");  // as pipeline/law/guard.py FORBID
+};
+
+export function health(root: string, config = join(root, "pipeline/law/jurisdictions.json")): number {
+  const JURISDICTIONS = jurisdictions(config);
+  const fails: string[] = [];
+  // The AI-agent rule (D-198): every downloading jurisdiction needs a recorded pass (data/law/_review/ai_rule.json).
+  const aiPath = join(root, "data/law/_review/ai_rule.json");
+  const ai = existsSync(aiPath) ? (readJson(aiPath) as { date: string; jurisdictions: Record<string, { status: string; reasons: string[]; snapshot_date?: string; provenance_sha256?: string }> }) : null;
+  const CHROME = guard(existsSync(join(root, "pipeline/law/text_guard.json")) ? root : REPO);
+  // The last acquisition attempt per jurisdiction (pipeline.law.jurisdictions): a failed attempt, or one newer than
+  // the stored snapshot, makes that snapshot stale.
+  const stPath = join(root, "data/law/_review/acquire_status.json");
+  const attempts = existsSync(stPath) ? (readJson(stPath) as { jurisdictions: Record<string, { attempt_date: string; ok: boolean; detail: string }> }).jurisdictions : {};
+  const rows: string[][] = [];
+  const tiers: Record<string, number> = {};
+  if (JURISDICTIONS.length !== 51 || new Set(JURISDICTIONS.map((j) => j.abbr)).size !== 51 || !JURISDICTIONS.some((j) => j.abbr === "DC")) fails.push("config: 50 states and DC expected, once each");
+  for (const j of JURISDICTIONS) {
+    const st = j.abbr.toLowerCase();
+    const latest = join(root, "data/law", st, "latest.json");
+    if (!existsSync(latest)) { fails.push(`${j.abbr}: no stored snapshot (run the acquisition)`); rows.push([j.abbr, j.adapter, "-", "-", "-", "-", "-", "-", "missing", "-", ""]); continue; }
+    const snap = readJson(join(root, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot)) as any;
+    const errs = checkSnapshot(snap);
+    if (errs.length) fails.push(`${j.abbr}: ${errs.length} snapshot check failure(s), first: ${errs[0]}`);
+    const r = snap.records;
+    const tier = snap.coverage.tier;
+    tiers[tier] = (tiers[tier] ?? 0) + 1;
+    const reason = j.adapter === "limited" ? j.limited?.reason ?? "" : Object.entries(snap.coverage.items as Record<string, { status: string; note: string }>).filter(([, v]) => v.status === "limited").map(([k, v]) => `${k}: ${v.note}`).join("; ");
+    if (j.adapter === "limited" && (!j.limited?.reason || tier !== "limited")) fails.push(`${j.abbr}: limited without a reason, or tier ${tier}`);
+    if (j.adapter !== "limited" && tier === "limited") fails.push(`${j.abbr}: adapter ${j.adapter} collected nothing`);
+    if (snap.jurisdiction.abbr !== j.abbr || snap.jurisdiction.state_fips !== j.fips) fails.push(`${j.abbr}: snapshot jurisdiction ${snap.jurisdiction.abbr}/${snap.jurisdiction.state_fips} differs from the config`);
+    const at = attempts[j.abbr];
+    if (at && (!at.ok || at.attempt_date > snap.snapshot_date)) fails.push(`${j.abbr}: stored snapshot ${snap.snapshot_date} is stale (last attempt ${at.attempt_date}: ${at.ok ? "newer" : at.detail})`);
+    const chrome = CHROME ? r.statute_section.filter((x: any) => CHROME.test(x.text)).map((x: any) => x.id) : [];
+    if (chrome.length) fails.push(`${j.abbr}: editorial notes or site text stored as statute text in ${chrome.slice(0, 3).join(", ")} (pipeline/law/text_guard.json)`);
+    // The AI-agent rule's record must be for this very acquisition (its provenance file), not an earlier one.
+    const rec = ai?.jurisdictions[j.abbr];
+    const provPath = join(root, "data/law", st, snap.snapshot_date, "provenance.json");
+    const provSha = existsSync(provPath) ? createHash("sha256").update(readFileSync(provPath)).digest("hex") : null;
+    const stale = j.adapter !== "limited" && rec && (rec.snapshot_date !== snap.snapshot_date || rec.provenance_sha256 !== provSha);
+    if (stale) fails.push(`${j.abbr}: AI-agent rule record is for another acquisition (re-run pipeline.law.jurisdictions ai-check)`);
+    const rule = j.adapter === "limited" ? "n/a" : stale ? "stale" : rec?.status ?? "not checked";
+    if (j.adapter !== "limited" && rule !== "pass" && rule !== "stale") fails.push(`${j.abbr}: AI-agent rule ${rule}${ai?.jurisdictions[j.abbr]?.reasons.length ? `: ${ai.jurisdictions[j.abbr]!.reasons[0]}` : " (run pipeline.law.jurisdictions ai-check)"}`);
+    rows.push([j.abbr, j.adapter, snap.snapshot_date, String(r.statute_section.length), String(r.bill.length), String(r.clause.length), String(r.drafting_rule.length), String(r.reach.length), tier, rule, reason]);
+  }
+  console.log(["jur", "adapter", "snapshot", "sections", "bills", "clauses", "rules", "reach", "tier", "AI-agent rule", "limit reason"].join("\t"));
+  for (const row of rows) console.log(row.join("\t"));
+  console.log(`tiers: ${Object.entries(tiers).sort().map(([k, v]) => `${k} ${v}`).join(", ")} (${rows.length} jurisdictions)`);
+  if (fails.length) { console.error(fails.map((f) => "FAIL " + f).join("\n")); console.log(`law-health: ${fails.length} failure(s)`); return 1; }
+  console.log(`law-health: PASS (51 jurisdictions; every snapshot checked; every limit explained; AI-agent rule passed by every downloading jurisdiction, checked ${ai?.date})`);
+  return 0;
 }
 
 /** A starter bill for the home state (§4): Pennsylvania (L4) or New Hampshire (L7). */

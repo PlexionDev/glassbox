@@ -28,7 +28,7 @@ import re
 import sys
 from pathlib import Path
 
-from pipeline.law import access, clauses
+from pipeline.law import access, clauses, guard
 from pipeline.law.pa import ROOT, SOURCES, coverage_tier, drafting_core_missing, dumps, law_version, provenance, sha
 
 HERE = Path(__file__).resolve().parent
@@ -209,6 +209,9 @@ def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sour
         for s in rsa_sections(got["page"]):
             if st.get("sections") and s["section"] not in st["sections"]:
                 continue
+            s["text"] = guard.clean(s["text"], f"RSA {s['section']}")
+            if (bad := guard.forbidden(s["text"])):
+                raise ValueError(f"RSA {s['section']}: {bad!r} left in the statute text")
             sections.append({"id": f"{jur}:RSA:{s['section']}", "jurisdiction": jur, "code": "RSA", "title": st["title"], "chapter": s["chapter"],
                              "section": s["section"], "heading": s["heading"], "text": s["text"], "text_sha256": sha(s["text"]), "effective": s["effective"],
                              "provenance": provenance(date, got["url"], got.get("sha256"), got.get("retrieved_at"), "official_text",
@@ -498,8 +501,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--resume", action="store_true", help="acquire: reuse files this date's acquisition already downloaded (checksums checked)")
     a = ap.parse_args(argv)
     if a.command == "acquire":
-        return cmd_acquire(a.date, a.resume)
-    return cmd_build(a.date) if a.command == "build" else cmd_fixture()
+        from pipeline.law.jurisdictions import record_status
+        try:
+            rc = cmd_acquire(a.date, a.resume)
+        except Exception as exc:
+            record_status("NH", a.date, False, f"acquire failed: {type(exc).__name__}: {exc}")
+            raise
+        record_status("NH", a.date, rc == 0, "acquire")
+        return rc
+    if a.command == "build":
+        from pipeline.law.jurisdictions import record_status
+        try:
+            rc = cmd_build(a.date)
+        except Exception as exc:
+            record_status("NH", a.date, False, f"build failed: {type(exc).__name__}: {exc}")
+            raise
+        record_status("NH", a.date, rc == 0, "build")
+        return rc
+    return cmd_fixture()
 
 
 if __name__ == "__main__":

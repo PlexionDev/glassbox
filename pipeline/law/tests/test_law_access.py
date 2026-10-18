@@ -23,7 +23,8 @@ def test_every_source_records_terms_and_robots_before_use():
             assert s.get(k), f"{s['id']}: {k}"
         assert s["access"] in ("automated", "limited", "not_used")
         if s["access"] == "automated" and s["terms_url"] != "none":
-            assert len(s["terms_page_sha256"]) == 64 and s["terms_anchor"] and s["terms_end"]
+            # the reviewed excerpt: between an anchor and an end, or (L8) the whole page's text, so any change stops the run
+            assert len(s["terms_page_sha256"]) == 64 and ((s["terms_anchor"] and s["terms_end"]) or (s.get("terms_whole_page") and s["terms_anchor"] == s["terms_end"] == ""))
         elif s["access"] == "automated":
             assert s["terms_page_sha256"] is None and "No terms" in s["terms_summary"], s["id"]
         else:
@@ -138,3 +139,35 @@ def test_reference_documents_belong_to_their_states_source():
         for d in st["docs"]:
             from urllib.parse import urlparse
             assert d["url"].startswith("https://") and urlparse(d["url"]).netloc in src["hosts"], d["url"]
+
+
+def _redirect_fetch(table):
+    """A fake fetch: url -> bytes, or an int status with a Location (raised as HTTPError)."""
+    import email.message
+    import urllib.error
+
+    def fetch(url):
+        v = table[url]
+        if isinstance(v, tuple):
+            h = email.message.Message()
+            h["Location"] = v[1]
+            raise urllib.error.HTTPError(url, v[0], "redirect", h, None)
+        return v
+    return fetch
+
+
+def test_robots_redirect_followed_once_on_the_same_https_host_only():
+    import pytest
+    g = access.Gate()
+    access.MIN_INTERVAL_S, old = 0.0, access.MIN_INTERVAL_S
+    try:
+        ok = _redirect_fetch({"https://a.gov/robots.txt": (301, "/robots.txt/"), "https://a.gov/robots.txt/": b"User-agent: *\nDisallow: /x\n"})
+        assert "Disallow: /x" in g.read_robots("a.gov", ok)
+        for table in ({"https://a.gov/robots.txt": (302, "https://b.gov/robots.txt")},          # another host
+                      {"https://a.gov/robots.txt": (301, "http://a.gov/robots.txt")},           # downgrade to http
+                      {"https://a.gov/robots.txt": (301, "/r1"), "https://a.gov/r1": (301, "/r2")},  # a second redirect
+                      {"https://a.gov/robots.txt": (301, "/home"), "https://a.gov/home": b"<html><body>Home</body></html>"}):  # HTML
+            with pytest.raises(RuntimeError):
+                g.read_robots("a.gov", _redirect_fetch(table))
+    finally:
+        access.MIN_INTERVAL_S = old
