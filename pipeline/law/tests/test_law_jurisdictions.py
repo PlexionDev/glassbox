@@ -112,6 +112,10 @@ def test_no_editorial_note_or_site_text_in_any_stored_snapshot():
         # an NRS section ends with its history note, '(Added to NRS ...)' or '[...]': nothing may follow it
         if snap["jurisdiction"]["abbr"] == "NV":
             bad += [f"{s['id']}: text after the history note" for s in snap["records"]["statute_section"] if not re.search(r"[)\]]\s*$", s["text"])]
+        # an Iowa section ends with its source note or Acts credits (or a repeal line); nothing may follow them
+        if snap["jurisdiction"]["abbr"] == "IA":
+            bad += [f"{s['id']}: text after the history note" for s in snap["records"]["statute_section"]
+                    if not re.search(r"(\]|Acts, ch \d+, §[\d, A-Z–-]+?|Repealed by .+ \.)\s*$", s["text"])]
     assert bad == [], bad[:10]
 
 
@@ -194,6 +198,19 @@ def test_the_gate_fails_closed_when_the_robots_text_is_missing():
     g.robots["x.gov"] = J.access.parse_robots("User-agent: *\nAllow: /\n")
     with pytest.raises(PermissionError, match="robots text"):
         g.allowed("s", "https://x.gov/statutes/1")
+
+
+def test_iowa_editorial_references_after_the_acts_credits_are_removed():
+    import pytest
+    doc = json.loads((Path(J.__file__).parent / "jurisdictions.json").read_text())
+    ia = next(d for j in doc["jurisdictions"] if j["abbr"] == "IA" for d in j["statutes"])
+    body = "1. The board shall act within thirty days."
+    for tail in ("Terms for additional members, see §414.25", "Nuisances in general, chapter 657", "Subsection 2 amended"):
+        for hist in ("[C24, 27, § 6459; C81, §414.8 ] 2005 Acts, ch 66, §1", "2024 Acts, ch 1106, §1 ; 2025 Acts, ch 30, §71", "[ C81, §414.25 ] 2005 Acts, ch 66, §3, 4"):
+            got = J.split_sections([f"414.8 Board of adjustment. {body} {hist} {tail}"], ia)
+            assert got[0]["text"].endswith(hist.split()[-1]) and tail not in got[0]["text"], (hist, tail)
+    with pytest.raises(ValueError, match="after the history note"):  # a long remainder is statute text: stop, do not drop it
+        J.split_sections([f"414.8 Board of adjustment. {body} 2005 Acts, ch 66, §1 " + "More statute text follows here. " * 20], ia)
 
 
 def test_nrs_subheadings_after_the_history_note_are_removed():

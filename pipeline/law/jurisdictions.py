@@ -272,6 +272,17 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
             hist = [i for i, l in enumerate(s["lines"]) if re.search(doc["after_history"], l)]
             if hist and hist[-1] < len(s["lines"]) - 1 and not any(re.search(r"[.]", l) for l in s["lines"][hist[-1] + 1:]):
                 s["lines"] = s["lines"][:hist[-1] + 1]
+        if doc.get("history_end"):
+            # The format closes each section with its source note and Acts credits (Iowa '[C24, ... §414.8 ] 2005 Acts,
+            # ch 66, §1'); text after them is the publisher's editorial reference ('... see §414.25', 'Subsection 2
+            # amended'), not statute text. A long remainder is statute text the pattern missed: stop rather than drop it.
+            body = "\n".join(s["lines"])
+            m = re.search(doc["history_end"], body)
+            if m and m.end() < len(body):
+                rest = body[m.end():].strip()
+                if len(rest) > 400:
+                    raise ValueError(f"{doc['id']} {s['section']}: {len(rest)} characters after the history note; check 'history_end'")
+                s["lines"] = body[:m.end()].rstrip().split("\n")
         if doc.get("trailing"):  # a format's own heading residue left at a section's end (e.g. DE's bare '§')
             tr = re.compile(doc["trailing"])
             while len(s["lines"]) > 1 and tr.match(s["lines"][-1]):

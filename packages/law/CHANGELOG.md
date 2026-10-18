@@ -21,6 +21,8 @@ The law package has its own version, independent of the forecasting model (LAW-M
   - an "(Temporary provisions ...)" line ends a section;
   - trailing all-caps subheadings are removed (ORS, NRS);
   - a line-start note (ORS 'Note:') fails above 20,000 characters removed.
+  - NRS subheadings after a section's history note are removed;
+  - Iowa editorial references after a section's Acts credits ('... see §414.25', 'Subsection 2 amended') are removed (`history_end`); a remainder over 400 characters stops the build.
 
 ## 0.8.0 — 2026-10-18
 
