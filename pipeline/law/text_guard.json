@@ -1,0 +1,6 @@
+{
+ "note": "What may never be stored as statute text (D-198), shared by pipeline/law/jurisdictions.py (applied at build) and packages/law/src/cli.ts health (checked offline). cut_line: a line that starts site navigation or annotation matter; the section ends before it. drop_line: page headers and footers printed inside a PDF's text, removed line by line. forbid: text that, if still present, fails the build and the health check (site chrome, not-found pages, annotations).",
+ "cut_line": "^(Previous|Next)\\b|^Loading Articles$|^Search$|^Menu$|^» |^Cross References?:?$|^Rules of Court$|^Attorney General'?s? Opinions$|^Law Journals|^Case Notes$|^CASE ANNOTATIONS|^Law Review|^Contact Us|^My Saved|^Editor'?s note|^Annotations?$|^Research References|^Notes of Decisions",
+ "drop_line": "^Page \\d+ of \\d+|Uncertified Printout",
+ "forbid": "Forgot (your )?Password|Sign in to|File Not Found|Page Not Found|Privacy Policy|Register for MyLegislature|Frequent Questions|Contact Us|PDF Help|Loading Articles|My Saved|Search in this|Uncertified Printout|Case Notes|Attorney General Opinions|CASE ANNOTATIONS|Law Review and Bar Journal"
+}

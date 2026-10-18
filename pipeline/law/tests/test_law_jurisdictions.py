@@ -65,3 +65,26 @@ def test_tiers_are_honest():
     assert J.coverage_tier(J.items_for(gen, [], [], 0, 1, None)) == "limited", "a generic adapter that collected nothing is not presented as partial"
     lim = {"adapter": "limited", "limited": {"reason": "robots disallow"}}
     assert J.coverage_tier(J.items_for(lim, [], [], 0, 0, None)) == "limited"
+
+
+def test_text_guard_cuts_navigation_and_annotations_and_refuses_what_remains():
+    import pytest
+    lines = ["§46-4 County zoning. (a) This section and any ordinance adopted under it shall apply.", "(b) More statute text here.", "Cross References", "Case Notes", "Some court case."]
+    got = J.split_sections(lines, {"id": "h", "single": r"^§(46-4) (.+)$", "start": r"^§46-4 "})
+    assert "Case Notes" not in got[0]["text"] and got[0]["text"].endswith("(b) More statute text here.")
+    with pytest.raises(ValueError):
+        J.split_sections(["§1. Title. A municipality may zone.", "body Forgot Password? here"], {"id": "x", "single": r"^§(\d+)\. (.+)$", "start": r"^§\d+\."})
+
+
+def test_ai_agent_rule_blocks_named_ai_crawlers_and_content_signals():
+    txt = "User-agent: *\nAllow: /\n\nUser-agent: Applebot\nDisallow: /\n"
+    assert J.ai_agent_block(txt, ["https://x.gov/statutes/1"]), "Applebot governs Applebot-Extended"
+    assert J.ai_agent_block("User-agent: *\nContent-signal: search=yes,ai-train=no\nAllow: /\n", ["https://x.gov/a"])
+    assert J.ai_agent_block("User-agent: *\nDisallow: /private/\n", ["https://x.gov/statutes/1"]) == []
+    g = J.access.Gate()
+    g.robots_text["x.gov"] = txt
+    import pytest
+    with pytest.raises(PermissionError, match="AI-agent rule"):
+        J.ai_guarded_download(g, "s", "https://x.gov/statutes/1", Path("/nonexistent"))
+    with pytest.raises(PermissionError, match="not read"):
+        J.ai_guarded_download(J.access.Gate(), "s", "https://y.gov/a", Path("/nonexistent"))

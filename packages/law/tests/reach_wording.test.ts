@@ -7,7 +7,7 @@
  */
 
 import { strict as assert } from "node:assert";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -61,7 +61,7 @@ test("the guard fails on wording that contradicts a reach record (and passes the
   for (const g of good) assert.deepEqual(wordingErrors(g, SUBS_PA, null), [], g);
 });
 
-test("PA bill briefs: every reach sentence agrees with the bill's reach record", () => {
+test("PA bill briefs: every reach sentence agrees with the bill's reach record", { skip: !existsSync(join(ROOT, "docs/generated/pa-hb2186/brief.html")) && "no docs/generated beside the package" }, () => {
   for (const [bill, fb] of [["hb2186", T53], ["sb1346", MPC]] as const) for (const f of ["brief.html", "full.html"]) {
     const p = join(ROOT, "docs/generated", `pa-${bill}`, f);
     assert.deepEqual(wordingErrors(readFileSync(p, "utf8"), SUBS_PA, fb, `pa-${bill}/${f}`), []);

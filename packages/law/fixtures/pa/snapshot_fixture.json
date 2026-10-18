@@ -159,7 +159,7 @@
    "terms_checked": "2026-10-18",
    "terms_page_sha256": null,
    "robots_result": "Checked 2026-10-18: legislature.idaho.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 1; User-agent: ChatGPT-User; User-agent: GPTBot; User-agent: PerplexityBot.",
-   "reason": "AI-agent rule (2026-10-18): robots.txt disallows the needed paths for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; Applebot-Extended likewise)."
+   "reason": "AI-agent rule (2026-10-18): robots.txt disallows '/' for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; 'User-agent: Applebot' / 'Disallow: /', which also governs Applebot-Extended); a ClaudeBot disallow is present but commented out."
   },
   {
    "id": "ia_leg",
@@ -275,11 +275,12 @@
   },
   {
    "id": "sc_leg",
-   "access": "automated",
+   "access": "limited",
    "terms_url": "https://www.scstatehouse.gov/disclaimer.php",
    "terms_checked": "2026-10-18",
    "terms_page_sha256": "7f416d0334c079a9b9e011475fd53364801a1b19b29525f6866000db7be16654",
-   "robots_result": "Checked 2026-10-18: www.scstatehouse.gov: '*' group with path rules that do not cover the statute pages."
+   "robots_result": "Checked 2026-10-18: www.scstatehouse.gov: '*' group with path rules that do not cover the statute pages.",
+   "reason": "Terms unclear for this use (2026-10-18): the disclaimer says the information is \"intended for personal, not commercial, uses\"; a public open-source project is neither plainly personal nor commercial, so the conservative default (limited) applies."
   },
   {
    "id": "sd_leg",

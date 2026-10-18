@@ -411,15 +411,13 @@
       "downloads": [],
       "terms_page_sha256": null,
       "robots_quote": [
-        "User-agent: *",
-        "User-agent: ChatGPT-User",
-        "Crawl-delay: 1",
-        "User-agent: GPTBot",
-        "Crawl-delay: 1",
-        "User-agent: PerplexityBot"
+        "User-agent: Applebot",
+        "Disallow: /",
+        "User-agent: PerplexityBot",
+        "Disallow: /"
       ],
       "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "limited_reason": "AI-agent rule (2026-10-18): robots.txt disallows the needed paths for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; Applebot-Extended likewise)."
+      "limited_reason": "AI-agent rule (2026-10-18): robots.txt disallows '/' for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; 'User-agent: Applebot' / 'Disallow: /', which also governs Applebot-Extended); a ClaudeBot disallow is present but commented out."
     },
     {
       "id": "ia_leg",
@@ -800,16 +798,14 @@
         "www.scstatehouse.gov"
       ],
       "home": "https://www.scstatehouse.gov/",
-      "access": "automated",
+      "access": "limited",
       "terms_url": "https://www.scstatehouse.gov/disclaimer.php",
       "terms_checked": "2026-10-18",
-      "terms_summary": "Disclaimer: the information is \"intended for personal, not commercial, uses\"; this is a non-commercial open-source project using the code text with citation; nothing bars automated access. JUDGMENT, flagged for Paul (2026-10-18): this reading of 'personal, not commercial' is the reviewer's, not settled.",
+      "terms_summary": "Disclaimer (reviewed 2026-10-18): the information is \"intended for personal, not commercial, uses\". A public open-source project is neither plainly personal nor commercial, so the reading is unclear and the source is held limited as the conservative default (coordinator, 2026-10-18).",
       "robots_url": "https://www.scstatehouse.gov/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: www.scstatehouse.gov: '*' group with path rules that do not cover the statute pages.",
-      "downloads": [
-        "statute pages or PDFs: S.C. Code ch. 6-29 (comprehensive planning)"
-      ],
+      "downloads": [],
       "terms_anchor": "",
       "terms_end": "",
       "terms_page_sha256": "7f416d0334c079a9b9e011475fd53364801a1b19b29525f6866000db7be16654",
@@ -820,7 +816,8 @@
         "User-Agent:*"
       ],
       "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "terms_whole_page": true
+      "terms_whole_page": true,
+      "limited_reason": "Terms unclear for this use (2026-10-18): the disclaimer says the information is \"intended for personal, not commercial, uses\"; a public open-source project is neither plainly personal nor commercial, so the conservative default (limited) applies."
     },
     {
       "id": "sd_leg",

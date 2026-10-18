@@ -166,15 +166,16 @@ function homeOf(v: Record<string, any>): Home {
  *  any limit. Fails when a jurisdiction is missing from the config or has no stored snapshot, a snapshot fails the
  *  snapshot checks (schema, citations, provenance, tier), a limited jurisdiction has no recorded reason or a tier
  *  other than limited, or an adapter that downloads collected nothing. */
-/** Site text that must never be stored as statute text (as pipeline/law/jurisdictions.py CHROME). */
-const CHROME = /Forgot (your )?Password|Sign in to|File Not Found|Page Not Found|Privacy Policy|Register for MyLegislature|Frequent Questions/i;
+/** What may never be stored as statute text: pipeline/law/text_guard.json, the list the acquisition applies too. */
+const guard = (): RegExp | null => { const p = join(REPO, "pipeline/law/text_guard.json"); return existsSync(p) ? new RegExp((readJson(p) as { forbid: string }).forbid, "i") : null; };
 
 export function health(root: string, config = join(root, "pipeline/law/jurisdictions.json")): number {
   const JURISDICTIONS = jurisdictions(config);
   const fails: string[] = [];
   // The AI-agent rule (D-198): every downloading jurisdiction needs a recorded pass (data/law/_review/ai_rule.json).
   const aiPath = join(root, "data/law/_review/ai_rule.json");
-  const ai = existsSync(aiPath) ? (readJson(aiPath) as { date: string; jurisdictions: Record<string, { status: string; reasons: string[] }> }) : null;
+  const ai = existsSync(aiPath) ? (readJson(aiPath) as { date: string; jurisdictions: Record<string, { status: string; reasons: string[]; snapshot_date?: string; provenance_sha256?: string }> }) : null;
+  const CHROME = guard();
   const rows: string[][] = [];
   const tiers: Record<string, number> = {};
   if (JURISDICTIONS.length !== 51 || new Set(JURISDICTIONS.map((j) => j.abbr)).size !== 51 || !JURISDICTIONS.some((j) => j.abbr === "DC")) fails.push("config: 50 states and DC expected, once each");
@@ -192,10 +193,16 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
     if (j.adapter === "limited" && (!j.limited?.reason || tier !== "limited")) fails.push(`${j.abbr}: limited without a reason, or tier ${tier}`);
     if (j.adapter !== "limited" && tier === "limited") fails.push(`${j.abbr}: adapter ${j.adapter} collected nothing`);
     if (snap.jurisdiction.abbr !== j.abbr || snap.jurisdiction.state_fips !== j.fips) fails.push(`${j.abbr}: snapshot jurisdiction ${snap.jurisdiction.abbr}/${snap.jurisdiction.state_fips} differs from the config`);
-    const chrome = r.statute_section.filter((x: any) => CHROME.test(x.text)).map((x: any) => x.id);
+    const chrome = CHROME ? r.statute_section.filter((x: any) => CHROME.test(x.text)).map((x: any) => x.id) : [];
     if (chrome.length) fails.push(`${j.abbr}: site text stored as statute text in ${chrome.slice(0, 3).join(", ")}`);
-    const rule = j.adapter === "limited" ? "n/a" : ai?.jurisdictions[j.abbr]?.status ?? "not checked";
-    if (j.adapter !== "limited" && rule !== "pass") fails.push(`${j.abbr}: AI-agent rule ${rule}${ai?.jurisdictions[j.abbr]?.reasons.length ? `: ${ai.jurisdictions[j.abbr]!.reasons[0]}` : " (run pipeline.law.jurisdictions ai-check)"}`);
+    // The AI-agent rule's record must be for this very acquisition (its provenance file), not an earlier one.
+    const rec = ai?.jurisdictions[j.abbr];
+    const provPath = join(root, "data/law", st, snap.snapshot_date, "provenance.json");
+    const provSha = existsSync(provPath) ? createHash("sha256").update(readFileSync(provPath)).digest("hex") : null;
+    const stale = j.adapter !== "limited" && rec && (rec.snapshot_date !== snap.snapshot_date || rec.provenance_sha256 !== provSha);
+    if (stale) fails.push(`${j.abbr}: AI-agent rule record is for another acquisition (re-run pipeline.law.jurisdictions ai-check)`);
+    const rule = j.adapter === "limited" ? "n/a" : stale ? "stale" : rec?.status ?? "not checked";
+    if (j.adapter !== "limited" && rule !== "pass" && rule !== "stale") fails.push(`${j.abbr}: AI-agent rule ${rule}${ai?.jurisdictions[j.abbr]?.reasons.length ? `: ${ai.jurisdictions[j.abbr]!.reasons[0]}` : " (run pipeline.law.jurisdictions ai-check)"}`);
     rows.push([j.abbr, j.adapter, snap.snapshot_date, String(r.statute_section.length), String(r.bill.length), String(r.clause.length), String(r.drafting_rule.length), String(r.reach.length), tier, rule, reason]);
   }
   console.log(["jur", "adapter", "snapshot", "sections", "bills", "clauses", "rules", "reach", "tier", "AI-agent rule", "limit reason"].join("\t"));

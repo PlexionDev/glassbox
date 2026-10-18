@@ -183,8 +183,8 @@
    "adapter": "limited",
    "source": "id_leg",
    "limited": {
-    "reason": "AI-agent rule: legislature.idaho.gov's robots.txt disallows the statute paths for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; Applebot-Extended likewise); this corpus is gathered by an AI-directed pipeline, so the Idaho Code is not used",
-    "evidence": "data/law/_review/ai_rule.json and pipeline/law/sources.json#id_leg (checked 2026-10-18)"
+    "reason": "AI-agent rule: legislature.idaho.gov's robots.txt disallows '/' for AI crawlers by name ('User-agent: PerplexityBot' / 'Disallow: /'; 'User-agent: Applebot' / 'Disallow: /', which also governs Applebot-Extended); this corpus is gathered by an AI-directed pipeline, so the Idaho Code is not used",
+    "evidence": "pipeline/law/sources.json#id_leg robots_quote (read 2026-10-18 by pipeline.law.jurisdictions ai-check)"
    }
   },
   {
@@ -656,18 +656,12 @@
    "abbr": "SC",
    "fips": "45",
    "name": "South Carolina",
-   "adapter": "generic",
+   "adapter": "limited",
    "source": "sc_leg",
-   "statute_scope": "S.C. Code ch. 6-29 (comprehensive planning)",
-   "statutes": [
-    {
-     "id": "SCC-6-29",
-     "code": "S.C. Code",
-     "url": "https://www.scstatehouse.gov/code/t06c029.php",
-     "split": "^SECTION (6-29-\\d+)\\. (.+)$",
-     "end": "^(PART|ARTICLE|CHAPTER|SUBPART) [\\dIVXL]+\\b"
-    }
-   ]
+   "limited": {
+    "reason": "terms unclear for this use: scstatehouse.gov's disclaimer says the information is \"intended for personal, not commercial, uses\"; a public open-source project is neither plainly personal nor commercial, so the conservative default applies and the South Carolina Code is not used until the reading is settled",
+    "evidence": "https://www.scstatehouse.gov/disclaimer.php (reviewed 2026-10-18); pipeline/law/sources.json#sc_leg"
+   }
   },
   {
    "abbr": "SD",
@@ -803,7 +797,8 @@
      "code": "Wis. Stat.",
      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/62/i/23",
      "single": "^(62\\.23) (.+)$",
-     "start": "^62\\.23 "
+     "start": "^62\\.23 ",
+     "end": "^Down$|^Chs\\. \\d|^/?statutes/|^Published under s\\. 35\\.18"
     }
    ]
   },

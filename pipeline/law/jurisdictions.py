@@ -48,11 +48,13 @@ MAX_FOLLOW = 150  # section pages followed from one contents page, at most
 
 TERMS_LINK = re.compile(r"terms|disclaimer|legal notice|copyright|site polic(?:y|ies)|conditions of use|use of (?:this|the) (?:site|website)|acceptable use|automated", re.I)
 TERMS_HIT = re.compile(r"automat|scrap|crawl|robot|spider|harvest|bulk|download|reproduc|republish|redistribut|commercial|copyright|permission|prohibit|not be (?:copied|used)|terms of use", re.I)
-AI_AGENTS = re.compile(r"^user-agent:\s*(\*|.*(gpt|chatgpt|claude|anthropic|openai|ai2|ccbot|perplexity|bytespider|google-extended).*)$", re.I)
 
 
-# Site text that must never be stored as statute text (a page's sign-in form, footer or not-found notice).
-CHROME = re.compile(r"Forgot (your )?Password|Sign in to|File Not Found|Page Not Found|Privacy Policy|Register for MyLegislature|Frequent Questions", re.I)
+
+# What may never be stored as statute text (site chrome, not-found pages, annotations): pipeline/law/text_guard.json,
+# shared with the law package's health check.
+GUARD = json.loads((Path(__file__).resolve().parent / "text_guard.json").read_text())
+CUT_LINE, DROP_LINE, CHROME = re.compile(GUARD["cut_line"]), re.compile(GUARD["drop_line"]), re.compile(GUARD["forbid"], re.I)
 
 
 def load_config() -> dict:
@@ -77,8 +79,10 @@ def robots_quote(txt: str) -> list[str]:
 # jurisdiction is limited for an item when a host's robots.txt disallows the paths it needs for any AI agent or AI
 # crawler named below, or signals that content may not be used by AI (ai-train=no, ai-input=no), even though the
 # project's own User-Agent is not named.
-AI_AGENT_NAMES = ["ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "ChatGPT-User", "GPTBot", "OAI-SearchBot", "CCBot", "Google-Extended",
-                  "PerplexityBot", "Perplexity-User", "Bytespider", "Applebot-Extended", "cohere-ai", "Meta-ExternalAgent", "Diffbot", "AI2Bot"]
+AI_AGENT_NAMES = ["ClaudeBot", "Claude-User", "Claude-SearchBot", "Claude-Web", "anthropic-ai", "ChatGPT-User", "GPTBot", "OAI-SearchBot", "CCBot",
+                  "Google-Extended", "PerplexityBot", "Perplexity-User", "Bytespider", "Applebot-Extended", "cohere-ai", "Meta-ExternalAgent",
+                  "Meta-ExternalFetcher", "FacebookBot", "Amazonbot", "MistralAI-User", "YouBot", "Diffbot", "AI2Bot"]
+AI_AGENTS = re.compile(r"^user-agent:\s*(\*|.*(" + "|".join(re.escape(n) for n in AI_AGENT_NAMES) + r"|claude|anthropic|openai|gpt).*)$", re.I)
 CONTENT_SIGNAL_NO = re.compile(r"^content-signal:.*\b(ai-train|ai-input)\s*=\s*no\b", re.I | re.M)
 
 
@@ -123,7 +127,9 @@ def cmd_ai_check(date: str) -> int:
             r = ai_agent_block(txt, us)
             hosts[host] = {"robots_sha256": access.sha256_text(txt), "urls": len(us), "blocked": r, "ai_lines": robots_quote(txt)[:20]}
             reasons += [f"{host}: {x}" for x in r]
-        res["jurisdictions"][j["abbr"]] = {"status": "blocked" if reasons else "pass", "reasons": reasons, "hosts": hosts, "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+        prov_sha = hashlib.sha256((ROOT / "data" / "law" / st / snap_date / "provenance.json").read_bytes()).hexdigest()
+        res["jurisdictions"][j["abbr"]] = {"status": "blocked" if reasons else "pass", "reasons": reasons, "hosts": hosts, "snapshot_date": snap_date,
+                                           "provenance_sha256": prov_sha, "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
         print(j["abbr"], "BLOCKED " + "; ".join(reasons) if reasons else "pass", flush=True)
     d = ROOT / "data" / "law" / "_review"
     d.mkdir(parents=True, exist_ok=True)
@@ -204,7 +210,7 @@ def cmd_review(date: str, only: set[str] | None) -> int:
 def page_lines(body: bytes, fmt: str, path: Path | None = None) -> list[str]:
     """A document's text as lines: HTML block elements and line breaks end a line; a PDF's extracted text lines."""
     if fmt == "pdf":
-        return [l.strip() for l in ptext.pdf_text(path).splitlines() if l.strip()]
+        return [l.strip() for l in ptext.pdf_text(path).splitlines() if l.strip() and not DROP_LINE.search(l.strip())]
     try:
         t = body.decode("utf-8")
     except UnicodeDecodeError:  # a page served in Windows-1252 (e.g. NRS, ORS chapter pages)
@@ -271,10 +277,13 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
     seen: dict[str, int] = {}
     res = []
     for s in out:
-        if CHROME.search("\n".join(s["lines"])):
-            raise ValueError(f"{doc['id']} {s['section']}: site text (sign-in form, footer or not-found page) inside the section; add an 'end' pattern")
+        k = next((i for i, l in enumerate(s["lines"]) if i > 0 and CUT_LINE.search(l)), None)  # navigation or annotations
+        if k is not None:
+            s["lines"] = s["lines"][:k]
         if scope and not scope.search(s["section"]):
             continue
+        if CHROME.search("\n".join(s["lines"])):
+            raise ValueError(f"{doc['id']} {s['section']}: site text or annotations inside the section ({CHROME.search(chr(10).join(s['lines'])).group(0)!r}); add an 'end' pattern")
         t = "\n".join(s["lines"]).strip()
         if len(t) < 40:
             continue
@@ -361,6 +370,17 @@ def build_snapshot(j: dict, sources_doc: dict, date: str, fetched: dict, ref_fet
 # --------------------------------------------------------------------------- acquire / build
 
 
+def ai_guarded_download(gate: access.Gate, src_id: str, url: str, dest: Path) -> dict:
+    """gate.download, refused by the AI-agent rule for this URL (every download: planned, followed or reference)."""
+    host = urlparse(url).netloc
+    if host not in gate.robots_text:
+        raise PermissionError(f"{url}: robots of {host} not read in this run")
+    block = ai_agent_block(gate.robots_text[host], [url])
+    if block:
+        raise PermissionError(f"{url}: AI-agent rule: {'; '.join(block)}")
+    return gate.download(src_id, url, dest)
+
+
 def _record(prov: dict, d: dict, out: Path) -> None:
     prov["downloads"].append(d)
     (out / "provenance.json").write_text(dumps(prov))  # after every file, so a stopped run's downloads are recorded
@@ -389,14 +409,16 @@ def acquire_one(j: dict, sources_doc: dict, gate: access.Gate, date: str) -> dic
             urls = doc["urls"] if "urls" in doc else [doc["url"]]
             for k, u in enumerate(urls):
                 dest = raw / f"{doc['id']}_{k}{ext}"
-                d = gate.download(src["id"], u, dest)
+                d = ai_guarded_download(gate, src["id"], u, dest)
                 _record(prov, d, out)
                 if doc.get("follow"):
                     for m, fu in enumerate(follow_links(dest.read_bytes(), doc, u, src["hosts"])):
                         fdest = raw / f"{doc['id']}_{k}_{m}{'.pdf' if doc['follow'].get('format') == 'pdf' else '.html'}"
                         try:
-                            fd = gate.download(src["id"], fu, fdest)
+                            fd = ai_guarded_download(gate, src["id"], fu, fdest)
                         except (PermissionError, RuntimeError) as exc:  # a followed page that is refused or missing is noted, not fatal
+                            if "AI-agent rule" in str(exc):
+                                raise
                             prov.setdefault("skipped", []).append({"url": fu, "reason": str(exc)[:200]})
                             continue
                         _record(prov, {**fd, "followed_from": u}, out)
@@ -405,7 +427,7 @@ def acquire_one(j: dict, sources_doc: dict, gate: access.Gate, date: str) -> dic
                             for n, iu in enumerate(follow_links(fdest.read_bytes(), inner, fu, src["hosts"])):
                                 idest = raw / f"{doc['id']}_{k}_{m}_{n}.html"
                                 try:
-                                    idd = gate.download(src["id"], iu, idest)
+                                    idd = ai_guarded_download(gate, src["id"], iu, idest)
                                 except (PermissionError, RuntimeError) as exc:
                                     prov.setdefault("skipped", []).append({"url": iu, "reason": str(exc)[:200]})
                                     continue
@@ -418,7 +440,7 @@ def acquire_one(j: dict, sources_doc: dict, gate: access.Gate, date: str) -> dic
                 prov["sources"].append(gate.check(rsrc))
             for d0 in ref["docs"]:
                 ext = ".pdf" if d0["kind"] == "session_law" else ".html"
-                _record(prov, {**gate.download(rsrc["id"], d0["url"], raw / f"ref_{d0['id']}{ext}"), "reference_doc": d0["id"]}, out)
+                _record(prov, {**ai_guarded_download(gate, rsrc["id"], d0["url"], raw / f"ref_{d0['id']}{ext}"), "reference_doc": d0["id"]}, out)
     (out / "provenance.json").write_text(dumps(prov))
     return build_one(j, sources_doc, date)
 
