@@ -76,9 +76,10 @@ NO_REFORM = {
     "houston_lot_size_2013": (14111, "model's no-reform city 1-unit baseline median"),
     "austin_home_2023": (402, "model's no-reform city 2-4 unit baseline median"),
 }
-# P1 levers named by Paul (freeze criterion 6 and lever 6): lever -> yaml files. Out-of-sample status is read from each
-# file's cross_check text and recorded here with its source. A lever whose cross_check.retrocast is set (none today) is
-# reported as needing review (not met) until this table is updated.
+# Every P1 lever in the catalog (Paul's six, freeze criterion 6 and lever 6, then the other P1 entries; D-145): lever ->
+# yaml files; a test checks that no P1 file is left out. Out-of-sample status is read from each
+# file's cross_check text and recorded here with its source. A lever whose cross_check.retrocast is set to a case not
+# listed in IN_SAMPLE_RETROCASTS is reported as needing review until this table is updated.
 P1_LEVERS = {
     "commercial land by right": ["commercial_land_by_right"],
     "lot-size caps": ["min_lot_size_caps"],
@@ -86,6 +87,12 @@ P1_LEVERS = {
     "single-stair": ["single_stair"],
     "manufactured / modular": ["manufactured_housing"],
     "office conversion (adaptive reuse)": ["adaptive_reuse"],
+    # The catalog's other P1 levers (coordinator, 2026-10-17, D-145): every P1 lever is scored.
+    "construction labour": ["construction_labor"],
+    "infrastructure funds": ["infrastructure_funds"],
+    "LIHTC expansion": ["lihtc_expansion"],
+    "occupancy limits and co-living": ["occupancy_coliving"],
+    "tariffs on materials": ["tariffs_materials"],
 }
 OUT_OF_SAMPLE = {
     "commercial_land_by_right": ("none", "in-sample Florida check only (82% of the count the rate is calibrated on); no Texas SB 840 counts yet"),
@@ -95,7 +102,58 @@ OUT_OF_SAMPLE = {
     "single_stair": ("not confirmed", "pre-registered crude sign check not confirmed (1 of 3 single-stair places below the peer median; expected 2 of 3)"),
     "manufactured_housing": ("none", "no post-reform data (laws in force 2026-07-01); placement logic check (E-088) is not an outcome check"),
     "adaptive_reuse": ("none", "Pittsburgh PDCP is information only (not tuned, not an outcome check)"),
+    "construction_labor": ("none", "E-031 labour-tightness test not kept; no outcome check"),
+    "infrastructure_funds": ("none", "not modeled; no programme results in a usable form"),
+    "lihtc_expansion": ("none", "not modeled; no outcome check"),
+    "occupancy_coliving": ("none", "not modeled (skeleton); no outcome data"),
+    "tariffs_materials": ("none", "only a generic cost-drift stress; no outcome check"),
 }
+
+# Retrocasts named in a lever's cross_check that are tuning cases (in-sample: designers saw the outcome), so they are
+# not out-of-sample checks (D-145): houston_lot_size_2013 is T5, the lot-size caps' tuning case.
+IN_SAMPLE_RETROCASTS = {"min_lot_size_caps": "houston_lot_size_2013"}
+
+
+def lever_met(out_of_sample: str, grade: str, bias: str) -> bool:
+    """Criterion 8 rule (D-143, D-145): a passed out-of-sample check, or graded limited with an over/under bias.
+    'unknown' (or anything else) is not a stated direction, so it is not met; 'review needed' is never met."""
+    if out_of_sample == "review needed":
+        return False
+    return out_of_sample == "passed" or (grade == "limited" and bias in ("over", "under"))
+
+
+def lever_row(lever: str, f: str, d: dict) -> dict:
+    """One criterion 8 row from a lever file's parsed yaml. With bias.by_output (several headline outputs, D-145) every
+    output needs a stated direction and the lever's own evidence grade, and the top-level direction must equal the
+    first output's (the primary one)."""
+    oos, why = OUT_OF_SAMPLE[f]
+    grade, bias = d["evidence"]["grade"], d["bias"]["direction"]
+    rc = d.get("cross_check", {}).get("retrocast")
+    if rc and IN_SAMPLE_RETROCASTS.get(f) != rc:
+        oos, why = "review needed", f"cross_check.retrocast is now set ({rc}); update OUT_OF_SAMPLE in pipeline/humming.py"
+    elif rc:
+        why += f"; retrocast {rc} is a tuning case (in-sample)"
+    outs = d["bias"].get("by_output") or []
+    parts = [(o["output"], o["grade"], o["direction"]) for o in outs] or [(None, grade, bias)]
+    gaps = []
+    if oos == "review needed":
+        gaps.append("out-of-sample status needs review")
+    elif oos != "passed":
+        if any(b not in ("over", "under") for _, _, b in parts):
+            gaps.append("no passed out-of-sample check and a bias direction is not stated (unknown)")
+        if any(g != "limited" for _, g, _ in parts):
+            gaps.append("no passed out-of-sample check and not graded limited")
+    if outs:
+        if any(g != grade for _, g, _ in parts):
+            gaps.append(f"a by_output grade differs from evidence.grade ({grade})")
+        if bias != parts[0][2]:
+            gaps.append("top-level bias direction does not equal the first by_output direction")
+    ok = not gaps and all(lever_met(oos, g, b) for _, g, b in parts)
+    return {"lever": lever, "file": f"levers/{f}.yaml", "priority": d.get("priority"), "evidence_grade": grade,
+            "provisional": bool(d["evidence"].get("provisional")), "bias_direction": bias,
+            "by_output": [{"output": o, "grade": g, "direction": b} for o, g, b in parts if o] or None,
+            "out_of_sample": oos, "out_of_sample_source": why, "retrocast_field": rc,
+            "status": MET if ok else NOT_MET, "gap": "; ".join(gaps) or None}
 
 
 def _load(rel: str) -> dict:
@@ -537,27 +595,14 @@ def criterion_7(sobol, stress) -> dict:
 
 
 def criterion_8() -> dict:
-    rows = []
-    for lever, files in P1_LEVERS.items():
-        for f in files:
-            d = yaml.safe_load((ROOT / f"levers/{f}.yaml").read_text())
-            oos, why = OUT_OF_SAMPLE[f]
-            grade = d["evidence"]["grade"]
-            bias = d["bias"]["direction"]
-            if d.get("cross_check", {}).get("retrocast"):
-                oos, why = "review needed", "cross_check.retrocast is now set; update OUT_OF_SAMPLE in pipeline/humming.py"
-            ok = oos == "passed" or (grade == "limited" and bias in ("over", "under"))
-            gap = None if ok else ("no passed out-of-sample check and the bias direction is stated as unknown" if bias == "unknown"
-                                   else "no passed out-of-sample check and not graded limited")
-            rows.append({"lever": lever, "file": f"levers/{f}.yaml", "priority": d.get("priority"), "evidence_grade": grade, "bias_direction": bias,
-                         "out_of_sample": oos, "out_of_sample_source": why, "retrocast_field": d.get("cross_check", {}).get("retrocast"),
-                         "status": MET if ok else NOT_MET, "gap": gap})
-    bad = [r["file"].split("/")[-1][:-5] for r in rows if r["status"] == NOT_MET]
-    return {"id": 8, "name": "Levers", "target": "every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: Paul's six (freeze criterion 6 levers 1-5 plus office conversion)",
-            "other_p1_files_not_scored_here": sorted(f.stem for f in (ROOT / "levers").glob("*.yaml") if (yaml.safe_load(f.read_text()) or {}).get("priority") == "P1"
-                                                     and f.stem not in {x for fs in P1_LEVERS.values() for x in fs}),
+    rows = [lever_row(lever, f, yaml.safe_load((ROOT / f"levers/{f}.yaml").read_text()))
+            for lever, files in P1_LEVERS.items() for f in files]
+    bad = [r["file"].split("/")[-1][:-5] + f" ({r['gap']})" for r in rows if r["status"] == NOT_MET]
+    return {"id": 8, "name": "Levers", "target": "every P1 lever passes an out-of-sample check, or is graded limited with its bias direction stated (over or under; 'unknown' is not a direction). Levers: every P1 lever in the catalog (Paul's six, freeze criterion 6 levers 1-5 plus office conversion, and the other P1 entries; D-145)",
+            "p1_files_not_scored_here": sorted(f.stem for f in (ROOT / "levers").glob("*.yaml") if (yaml.safe_load(f.read_text()) or {}).get("priority") == "P1"
+                                               and f.stem not in {x for fs in P1_LEVERS.values() for x in fs}),
             "status": roll_up([r["status"] for r in rows]), "levers": rows,
-            "summary": f"{len(rows) - len(bad)} of {len(rows)} pass; bias direction unknown and no passed check: {', '.join(bad) or 'none'}"}
+            "summary": f"{len(rows) - len(bad)} of {len(rows)} pass; not met: {'; '.join(bad) or 'none'}"}
 
 
 # --------------------------------------------------------------------------- plots
@@ -690,7 +735,9 @@ def markdown(doc: dict) -> str:
                     o.append(f"| {p['case']} | not run ({p['reason']}) | - | - |")
         if x["id"] == 8:
             o += ["", "| Lever | File | Grade | Bias direction | Out-of-sample check | Status |", "|---|---|---|---|---|---|"]
-            o += [f"| {r['lever']} | {r['file']} | {r['evidence_grade']} | {r['bias_direction']} | {r['out_of_sample']}: {r['out_of_sample_source']} | {r['status']} |" for r in x["levers"]]
+            o += [f"| {r['lever']} | {r['file']} | {r['evidence_grade']}{' (provisional)' if r.get('provisional') else ''} | "
+                  f"{'; '.join(f'{b["output"]}: {b["direction"]} ({b["grade"]})' for b in r['by_output']) if r.get('by_output') else r['bias_direction']} | "
+                  f"{r['out_of_sample']}: {r['out_of_sample_source']} | {r['status']} |" for r in x["levers"]]
         o.append("")
     o += ["## Inputs", "", "| File | SHA-256 |", "|---|---|"] + [f"| {k} | `{v[:16]}...` |" for k, v in doc["inputs"].items()] + [""]
     return "\n".join(o)

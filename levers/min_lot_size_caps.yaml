@@ -125,11 +125,26 @@ limits:
   - County and state results only (no city results); not with --place or the case-only --lot-size.
   - Do not add to the missing-middle benchmark's result where both split the same lots.
 bias:
-  direction: unknown
-  case: for Pennsylvania and New Hampshire what-if runs
+  direction: over
+  case: for Pennsylvania and New Hampshire what-if runs (homes from lot splits and smaller new-subdivision lots)
   reason: >-
-    Unknown in sign: most PA and NH counties lie outside the evidence places' density range, so their prior is close
-    to the log-mean of all 15 places' rates (a wide spread); the SB 9 leave-one-out median is 0.79 times the observed (E-104).
+    Reasoned, not checked (D-145; no outside check is possible: no split counts exist outside the 15 pooled places).
+    Most likely over; confidence medium for Pennsylvania, low for New Hampshire. Over: (1) PA and NH counties borrow
+    a prior near the log-mean of the 15 places (PA median county 0.327 splits per 1,000 eligible lot-years), but PA's
+    median county log land price (FHFA, validation/split_rate_evidence.json) is 10.06, below all 15 places (lowest
+    10.61), and the two lowest-land-price places have the lowest shrunk rates (Houston beyond the Loop 0.050,
+    Bakersfield 0.027 per 1,000; across the 15, log land price and log rate correlate +0.46); NH's median county
+    (11.21) sits just above those two and below the other California cities (lowest, Sacramento, 11.63); (2) the split mechanism and homes per split
+    (E-071, E-093) come from Houston, which has no use or density zoning, so a split there meets few other rules,
+    while in PA and NH frontage, setback, parking, subdivision-review and utility rules still apply after a cap, and
+    the binding-share judgment (0.25-0.75) covers only local minimums and covenants (the rates themselves are pooled
+    from all 15 places); (3) the 13 SB 9 counts are applications, not homes. Under:
+    (4) the rate is applied to a narrower lot base than the evidence used (about 0.65-0.89 of it; E-099 review item
+    6); (5) the SB 9 leave-one-out median is 0.79 times observed applications (E-104), and SB 9's owner-occupancy and
+    two-unit terms hold the California rates down (partly offsets 3); (6) KS SB 418's clock and TX SB 15's setback
+    and parking caps are not modeled (small). Net: the under terms are bounded (together about 0.5-0.9 times); terms
+    1 and 2 are structural and can be several-fold, so over is the more likely sign. The new-subdivision channel's
+    take (0.15-0.6) has no clear sign.
 not_modeled_reason: >-
   Off by default (E-079). A what-if scenario: the variants' terms are applied to the run's state, with coverage mapped
   to density classes, and the split rate is transferred from Houston without a market-strength adjustment.
@@ -153,5 +168,5 @@ cross_check:
     baseline. No out-of-sample check is possible yet: SB 15 took effect 2025-09-01, it covers tracts not yet platted,
     the latest permit year is 2025, and building permits do not record lot size.
   retrocast: houston_lot_size_2013
-records: [D-098, D-114, D-129, D-131, D-135, D-139, D-140, D-141, E-071, E-079, E-093, E-095, E-099, E-102, E-103, E-104]
+records: [D-098, D-114, D-129, D-131, D-135, D-139, D-140, D-141, D-145, E-071, E-079, E-093, E-095, E-099, E-102, E-103, E-104]
 last_reviewed: "2026-10-17"
