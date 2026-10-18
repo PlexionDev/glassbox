@@ -12,7 +12,9 @@
  *                  by the validated ratio k.
  *         medium — rural and suburban counties: ACS detached homes × exp(e), e
  *                  drawn from that density class's validation errors
- *                  (leave-one-out on training counties + the held-out test set).
+ *                  (leave-one-out on training counties + the held-out test set);
+ *                  with state pooling (E-119), e = the state's pooled shift +
+ *                  a between-state normal term + a within-state error.
  *         low    — urban counties (few validation counties, New York City
  *                  boroughs missed by 30–40%), rowhouse-dominant counties
  *                  (attached ≥ 50% of single-unit homes) and dense cores
@@ -22,7 +24,7 @@
  *         before 1940, with that class's validation errors added.
  */
 
-import { makeRng, randInt } from "./rng.ts";
+import { makeRng, randInt, sample } from "./rng.ts";
 
 export type Confidence = "high" | "medium" | "low";
 export type DensityClass = "rural" | "suburban" | "urban";
@@ -59,6 +61,10 @@ export interface EligibilitySettings {
   roomCoefficients: [number, number, number];
   /** Validation errors in share points, by density class. */
   roomErrorsByClass: Record<DensityClass, number[]>;
+  /** E-119 (D-153, D-136): when set, a national estimate's log error is shift + sqrt(variance)·z + w — the run
+   *  state's partially pooled shift and its remaining variance (a state with no validation county: shift 0 and the
+   *  between-state variance), z standard normal, w from the class's within-state errors — instead of lotErrorsByClass. */
+  statePooling?: { shift: number; variance: number; withinErrorsByClass: Record<DensityClass, number[]> };
 }
 
 export interface EligibleLots {
@@ -138,9 +144,16 @@ export function eligibleLots(inp: EligibilityInput, s: EligibilitySettings, draw
     for (let d = 0; d < draws; d++) lots[d] = inp.acsDetached * (min + (max - min) * rng());
     return { draws: lots, roomShare: room, confidence: "low", densityClass: cls, basis: "national estimate (rowhouse-dominant or dense core)" };
   }
-  const errs = s.lotErrorsByClass[cls];
+  const sp = s.statePooling;
+  const errs = sp ? sp.withinErrorsByClass[cls] : s.lotErrorsByClass[cls];
   if (!errs.length) throw new Error(`no validation errors for ${cls} counties`);
-  for (let d = 0; d < draws; d++) lots[d] = inp.acsDetached * Math.exp(errs[randInt(rng, errs.length)]!);
+  if (sp) {
+    const sd = Math.sqrt(Math.max(0, sp.variance));
+    for (let d = 0; d < draws; d++) {
+      const w = errs[randInt(rng, errs.length)]!;
+      lots[d] = inp.acsDetached * Math.exp(sp.shift + sample({ type: "normal", mean: 0, sd }, 0, rng) + w);
+    }
+  } else for (let d = 0; d < draws; d++) lots[d] = inp.acsDetached * Math.exp(errs[randInt(rng, errs.length)]!);
   return { draws: lots, roomShare: room, confidence: cls === "urban" ? "low" : "medium", densityClass: cls, basis: "national estimate" };
 }
 

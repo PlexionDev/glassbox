@@ -298,12 +298,37 @@ def loo_rows(lots: dict) -> list[dict]:
         ci = cluster_ci(list(clusters.values()), [1, 2], key)
         return n, len(clusters), sum(hits[0.8]) / n, sum(hits[0.5]) / n, ci, {"50": r3(median(rel[0.5])), "80": r3(median(rel[0.8]))}
 
+    def cov_ranges(rows: list[dict], key: str):
+        """E-119: production's own held-out ranges (eligible_lots.pooled_holdout_ranges), log scale."""
+        clusters: dict[str, list[float]] = {}
+        rel = {0.8: [], 0.5: []}
+        for r in rows:
+            v = clusters.setdefault(r["state"], [0, 0, 0])
+            v[0] += 1
+            for i, (L, lo, hi) in enumerate(((0.8, r["q10"], r["q90"]), (0.5, r["q25"], r["q75"]))):
+                v[1 + i] += 1 if lo <= r["y"] <= hi else 0
+                rel[L].append(math.exp(hi) - math.exp(lo))
+        n = len(rows)
+        ci = cluster_ci(list(clusters.values()), [1, 2], key)
+        return (n, len(clusters), sum(v[1] for v in clusters.values()) / n, sum(v[2] for v in clusters.values()) / n, ci,
+                {"50": r3(median(rel[0.5])), "80": r3(median(rel[0.8]))})
+
+    pooled = lots["lot_count"].get("production_ranges")
     specs = [
         ("county", "eligible lots, hide-one-county", lots["lot_count"]["errors"], "geoid", True),
         ("county", "lot room, hide-one-county (share points)", lots["lot_room"]["errors"], "geoid", False),
         ("held-out state", "eligible lots, hide-one-state", lots["lot_count"]["errors_hide_one_state"], "state", True),
     ]
     for level, name, errs, hold, log_scale in specs:
+        if pooled and name.startswith("eligible lots"):
+            n, states, c80, c50, ci, w = cov_ranges(pooled["hide_one_state" if hold == "state" else "hide_one_county"], name)
+            evidence = "no county of the state in the fit" if hold == "state" else "the state's other counties as evidence"
+            out.append(_row(level, "current", name, "validation/eligible_lots_validation.json lot_count.production_ranges (training counties; locked counties excluded)",
+                            n, states, c80, c50, ci[0], ci[1], None, w, gating=True,
+                            note=f"range = production's state-pooled range (E-119): partially pooled state shift + between-state normal term + "
+                                 f"within-state errors of the same density class, every part refitted without the held-out unit ({evidence}); "
+                                 "independent cases = states; relative width = exp(hi) - exp(lo)"))
+            continue
         n, states, c80, c50, ci, w = cov(errs, hold, name, log_scale)
         held = "other states' hide-one-state errors" if hold == "state" else "other counties' errors"
         out.append(_row(level, "current", name, "validation/eligible_lots_validation.json (training counties; locked counties excluded)",

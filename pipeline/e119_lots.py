@@ -310,10 +310,116 @@ def cmd_diagnose() -> None:
     print(doc["conclusion"])
 
 
+# --------------------------------------------------------------------------- candidate (pre-registered E-119)
+
+OUT_RUNS = ROOT / "outputs/e119"
+STATES = {"42": "PA", "33": "NH"}
+SCENARIOS = ["adu_benchmark", "missing_middle_benchmark"]
+# Pre-registered tolerances (E-119 rule; fixed before any candidate result was seen).
+TOL_COUNTY_NOMINAL = 0.03   # county hold-out: |coverage - nominal| may grow by at most 0.03 (80% and 50%), and stay in band
+TOL_COUNTY_IS = 1.05        # county hold-out interval scores (80%, 50%): at most 5% worse
+TOL_MEDIAN = 0.02           # PA and NH ADU and missing-middle five-year medians: within 2%; baseline exactly unchanged
+TOL_WIDTH = 1.15            # widths: county hold-out median 80% width and PA/NH ADU and missing-middle p10-p90 at most 15% wider
+
+
+def cmd_score() -> None:
+    lots = json.loads(EL.OUT.read_text())
+    T = train_points()
+    feats = chosen_feats(lots)
+    hs, hc = hide_state(T, feats), hide_county(T, feats)
+    pooled = EL.pooled_holdout_ranges(T, feats)
+    res = {
+        "before": {"hide_one_state": public(score(empirical_ranges(hs, "state"), "e119|before|state")),
+                   "hide_one_county": public(score(empirical_ranges(hc, "geoid"), "e119|before|county"))},
+        "after": {"hide_one_state": score(pooled["hide_one_state"], "e119|after|state"),
+                  "hide_one_county": score(pooled["hide_one_county"], "e119|after|county")},
+        "components_full_training_set": {k: lots["lot_count"]["state_pooling"][k] for k in ("between_state_variance", "within_state_variance", "states")},
+    }
+    # Interval-score change after - before, county by county, state-cluster bootstrap SE (same counties scored).
+    for hold in ("hide_one_state", "hide_one_county"):
+        b = {r["geoid"]: r for r in (empirical_ranges(hs, "state") if hold == "hide_one_state" else empirical_ranges(hc, "geoid"))}
+        a = {r["geoid"]: r for r in pooled[hold]}
+        both = sorted(set(a) & set(b))
+        for L, alpha, lo, hi in ((80, 0.2, "q10", "q90"), (50, 0.5, "q25", "q75")):
+            d = [interval_score(a[g][lo], a[g][hi], a[g]["y"], alpha) - interval_score(b[g][lo], b[g][hi], b[g]["y"], alpha) for g in both]
+            res["after"][hold][f"interval_score_{L}_change"] = H.cluster_mean_se(d, [a[g]["state"] for g in both], f"e119|d{L}|{hold}")
+        res["after"][hold] = public(res["after"][hold])
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "score.json").write_text(json.dumps(res, indent=1) + "\n")
+    for k in ("before", "after"):
+        for hold in ("hide_one_state", "hide_one_county"):
+            x = res[k][hold]
+            print(f"{k:6s} {hold:16s} 80 {x['coverage_80']} {x['ci95_80']} 50 {x['coverage_50']} {x['ci95_50']} "
+                  f"IS80 {x['interval_score_80']['mean']} IS50 {x['interval_score_50']['mean']} w80 {x['median_width_rel_80']}")
+
+
+def cmd_headlines() -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(j):
+        mode, s = j
+        cmd = ["node", "cli/run.ts", "--state", s, "--sensitivity", "skip", "--lot-state-pooling", mode, "--out-dir", str(OUT_RUNS / f"headline_{mode}")]
+        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        if p.returncode not in (0, 2):
+            raise SystemExit(p.stderr)
+
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(one, [(m, s) for m in ("off", "on") for s in STATES]))
+
+
+def headline(mode: str, s: str) -> dict:
+    run = json.loads((OUT_RUNS / f"headline_{mode}/run_{s}.json").read_text())
+    q = lambda x: {k: round(x[k]) for k in ("p10", "p50", "p90")}
+    out = {"run_id": run["run_id"], "baseline": q(run["baseline"]["five_year_total"])}
+    for sc in run["scenarios"]:
+        if sc["scenario"] in SCENARIOS:
+            out[sc["scenario"]] = q(sc["increment_vs_baseline"]["five_year_total"])
+    cs = run["eligible_lots"]["counties"]
+    out["eligible_lots_national_estimate_counties"] = sum(1 for c in cs if c["basis"] == "national estimate")
+    out["eligible_lots_sum_of_county_p50"] = round(sum(c["eligible_lots"]["p50"] for c in cs))
+    return out
+
+
+def cmd_gates() -> None:
+    sc = json.loads((OUT_DIR / "score.json").read_text())
+    bs, as_ = sc["before"]["hide_one_state"], sc["after"]["hide_one_state"]
+    bc, ac = sc["before"]["hide_one_county"], sc["after"]["hide_one_county"]
+    heads = {f"{STATES[s]}_{m}": headline(m, s) for s in STATES for m in ("off", "on")}
+    moves, widths = {}, {}
+    for s in STATES.values():
+        o, n = heads[f"{s}_off"], heads[f"{s}_on"]
+        for k in SCENARIOS:
+            moves[f"{s}_{k}_p50"] = r4(n[k]["p50"] / o[k]["p50"] - 1)
+            widths[f"{s}_{k}_p10_p90"] = r4((n[k]["p90"] - n[k]["p10"]) / (o[k]["p90"] - o[k]["p10"]))
+        moves[f"{s}_baseline_p50"] = r4(n["baseline"]["p50"] / o["baseline"]["p50"] - 1)
+    near = lambda a, b, nom: abs(a - nom) <= abs(b - nom) + TOL_COUNTY_NOMINAL
+    gates = {
+        "T1_state_coverage_in_band": 0.70 <= as_["coverage_80"] <= 0.90 and 0.40 <= as_["coverage_50"] <= 0.60,
+        "T2_state_interval_scores_improve": as_["interval_score_80"]["mean"] < bs["interval_score_80"]["mean"] and as_["interval_score_50"]["mean"] < bs["interval_score_50"]["mean"],
+        "N1_county_coverage_in_band_and_within_0_03": (0.70 <= ac["coverage_80"] <= 0.90 and 0.40 <= ac["coverage_50"] <= 0.60
+                                                       and near(ac["coverage_80"], bc["coverage_80"], 0.8) and near(ac["coverage_50"], bc["coverage_50"], 0.5)),
+        "N2_county_interval_scores_within_5pct": (ac["interval_score_80"]["mean"] <= TOL_COUNTY_IS * bc["interval_score_80"]["mean"]
+                                                  and ac["interval_score_50"]["mean"] <= TOL_COUNTY_IS * bc["interval_score_50"]["mean"]),
+        "N3_pa_nh_medians_within_2pct_baseline_unchanged": all(abs(v) <= TOL_MEDIAN for k, v in moves.items() if "baseline" not in k)
+                                                           and all(v == 0 for k, v in moves.items() if "baseline" in k),
+        "N4_widths_not_inflated": (ac["median_width_rel_80"] <= TOL_WIDTH * bc["median_width_rel_80"] and all(v <= TOL_WIDTH for v in widths.values())),
+    }
+    res = {"id": "E-119", "decision_record": "D-153",
+           "candidate": "state pooling: partially pooled state shift + between-state normal term (variance from hide-one-state errors) + within-state errors (pipeline/eligible_lots.py state_pooling)",
+           "score": sc, "headlines_pa_nh_five_year": heads, "median_moves": moves, "width_ratios": widths,
+           "tolerances": {"county_nominal": TOL_COUNTY_NOMINAL, "county_interval_score": TOL_COUNTY_IS, "median": TOL_MEDIAN, "width": TOL_WIDTH},
+           "weakness": "9 independent states: the state-clustered 95% CI on state hold-out coverage is wide (see ci95_80 / ci95_50); the gates use point estimates, so this test can detect only gross miscalibration",
+           "gates": gates, "passes_all": all(gates.values())}
+    res["decision"] = "ADOPT" if res["passes_all"] else "REJECT: production unchanged"
+    (OUT_DIR / "result.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({"gates": gates, "moves": moves, "widths": widths}, indent=1))
+    print(res["decision"])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["diagnose"])
-    {"diagnose": cmd_diagnose}[ap.parse_args().cmd]()
+    ap.add_argument("cmd", choices=["diagnose", "score", "headlines", "gates"])
+    {"diagnose": cmd_diagnose, "score": cmd_score, "headlines": cmd_headlines, "gates": cmd_gates}[ap.parse_args().cmd]()
     return 0
 
 

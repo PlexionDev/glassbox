@@ -3141,7 +3141,1053 @@
     "class": "rural",
     "error": 0.15053891799376704
    }
-  ]
+  ],
+  "state_pooling": {
+   "method": "log error = shift_j + sqrt(variance_j) z + within; between-state variance from hide-one-state errors (method of moments), within from hide-one-county errors minus their state mean; weight_j = n_j P / (n_j P + within variance); a state with no training county: shift 0, variance P (E-119, D-136)",
+   "between_state_variance": 0.006472,
+   "within_state_variance": 0.011147,
+   "states": {
+    "CT": {
+     "fips": "09",
+     "n": 6,
+     "mean_error": -0.014505,
+     "weight": 0.776978,
+     "shift": -0.01127,
+     "variance": 0.001443
+    },
+    "IN": {
+     "fips": "18",
+     "n": 70,
+     "mean_error": -0.046567,
+     "weight": 0.975988,
+     "shift": -0.045449,
+     "variance": 0.000155
+    },
+    "MA": {
+     "fips": "25",
+     "n": 10,
+     "mean_error": -0.040851,
+     "weight": 0.85308,
+     "shift": -0.034849,
+     "variance": 0.000951
+    },
+    "MD": {
+     "fips": "24",
+     "n": 19,
+     "mean_error": 0.047456,
+     "weight": 0.91689,
+     "shift": 0.043512,
+     "variance": 0.000538
+    },
+    "NY": {
+     "fips": "36",
+     "n": 23,
+     "mean_error": -0.009802,
+     "weight": 0.930337,
+     "shift": -0.009119,
+     "variance": 0.000451
+    },
+    "OH": {
+     "fips": "39",
+     "n": 33,
+     "mean_error": 0.006567,
+     "weight": 0.9504,
+     "shift": 0.006241,
+     "variance": 0.000321
+    },
+    "PA": {
+     "fips": "42",
+     "n": 6,
+     "mean_error": -0.017727,
+     "weight": 0.776978,
+     "shift": -0.013773,
+     "variance": 0.001443
+    },
+    "UT": {
+     "fips": "49",
+     "n": 4,
+     "mean_error": 0.067585,
+     "weight": 0.699029,
+     "shift": 0.047243,
+     "variance": 0.001948
+    },
+    "WA": {
+     "fips": "53",
+     "n": 22,
+     "mean_error": 0.122654,
+     "weight": 0.9274,
+     "shift": 0.113749,
+     "variance": 0.00047
+    }
+   },
+   "within_errors": [
+    {
+     "geoid": "09110",
+     "class": "suburban",
+     "error": 0.02769
+    },
+    {
+     "geoid": "09120",
+     "class": "urban",
+     "error": 0.059696
+    },
+    {
+     "geoid": "09130",
+     "class": "suburban",
+     "error": -0.015826
+    },
+    {
+     "geoid": "09150",
+     "class": "suburban",
+     "error": 0.000408
+    },
+    {
+     "geoid": "09170",
+     "class": "suburban",
+     "error": -0.012734
+    },
+    {
+     "geoid": "09190",
+     "class": "suburban",
+     "error": -0.059234
+    },
+    {
+     "geoid": "18001",
+     "class": "rural",
+     "error": -0.098327
+    },
+    {
+     "geoid": "18005",
+     "class": "suburban",
+     "error": -0.008937
+    },
+    {
+     "geoid": "18007",
+     "class": "rural",
+     "error": 0.083347
+    },
+    {
+     "geoid": "18011",
+     "class": "rural",
+     "error": 0.262667
+    },
+    {
+     "geoid": "18015",
+     "class": "rural",
+     "error": 0.014211
+    },
+    {
+     "geoid": "18019",
+     "class": "suburban",
+     "error": 0.019117
+    },
+    {
+     "geoid": "18027",
+     "class": "rural",
+     "error": -0.038963
+    },
+    {
+     "geoid": "18029",
+     "class": "rural",
+     "error": -0.072267
+    },
+    {
+     "geoid": "18031",
+     "class": "rural",
+     "error": -0.057941
+    },
+    {
+     "geoid": "18035",
+     "class": "suburban",
+     "error": 0.008786
+    },
+    {
+     "geoid": "18037",
+     "class": "rural",
+     "error": 0.082246
+    },
+    {
+     "geoid": "18039",
+     "class": "suburban",
+     "error": 0.045383
+    },
+    {
+     "geoid": "18041",
+     "class": "rural",
+     "error": 0.02695
+    },
+    {
+     "geoid": "18043",
+     "class": "suburban",
+     "error": 0.183515
+    },
+    {
+     "geoid": "18045",
+     "class": "rural",
+     "error": 0.052175
+    },
+    {
+     "geoid": "18047",
+     "class": "rural",
+     "error": -0.227898
+    },
+    {
+     "geoid": "18051",
+     "class": "rural",
+     "error": 0.061864
+    },
+    {
+     "geoid": "18053",
+     "class": "rural",
+     "error": -0.002946
+    },
+    {
+     "geoid": "18055",
+     "class": "rural",
+     "error": 0.037736
+    },
+    {
+     "geoid": "18057",
+     "class": "suburban",
+     "error": 0.116054
+    },
+    {
+     "geoid": "18059",
+     "class": "suburban",
+     "error": 0.127088
+    },
+    {
+     "geoid": "18061",
+     "class": "rural",
+     "error": -0.073513
+    },
+    {
+     "geoid": "18065",
+     "class": "rural",
+     "error": -0.025856
+    },
+    {
+     "geoid": "18067",
+     "class": "suburban",
+     "error": 0.04504
+    },
+    {
+     "geoid": "18069",
+     "class": "rural",
+     "error": 0.100612
+    },
+    {
+     "geoid": "18071",
+     "class": "rural",
+     "error": -0.03379
+    },
+    {
+     "geoid": "18073",
+     "class": "rural",
+     "error": 0.031347
+    },
+    {
+     "geoid": "18077",
+     "class": "rural",
+     "error": 0.004376
+    },
+    {
+     "geoid": "18079",
+     "class": "rural",
+     "error": -0.131802
+    },
+    {
+     "geoid": "18085",
+     "class": "rural",
+     "error": 0.006179
+    },
+    {
+     "geoid": "18087",
+     "class": "rural",
+     "error": -0.205167
+    },
+    {
+     "geoid": "18091",
+     "class": "suburban",
+     "error": -0.025942
+    },
+    {
+     "geoid": "18093",
+     "class": "rural",
+     "error": -0.025897
+    },
+    {
+     "geoid": "18097",
+     "class": "urban",
+     "error": 0.17618
+    },
+    {
+     "geoid": "18099",
+     "class": "rural",
+     "error": 0.139885
+    },
+    {
+     "geoid": "18101",
+     "class": "rural",
+     "error": 0.003478
+    },
+    {
+     "geoid": "18103",
+     "class": "rural",
+     "error": 0.069574
+    },
+    {
+     "geoid": "18105",
+     "class": "suburban",
+     "error": -0.073442
+    },
+    {
+     "geoid": "18107",
+     "class": "rural",
+     "error": 0.085686
+    },
+    {
+     "geoid": "18109",
+     "class": "rural",
+     "error": 0.076093
+    },
+    {
+     "geoid": "18111",
+     "class": "rural",
+     "error": 0.008284
+    },
+    {
+     "geoid": "18113",
+     "class": "rural",
+     "error": -0.041635
+    },
+    {
+     "geoid": "18115",
+     "class": "rural",
+     "error": -0.295199
+    },
+    {
+     "geoid": "18117",
+     "class": "rural",
+     "error": 0.133263
+    },
+    {
+     "geoid": "18119",
+     "class": "rural",
+     "error": -0.257355
+    },
+    {
+     "geoid": "18121",
+     "class": "rural",
+     "error": -0.105186
+    },
+    {
+     "geoid": "18125",
+     "class": "rural",
+     "error": -0.019078
+    },
+    {
+     "geoid": "18127",
+     "class": "suburban",
+     "error": 0.079522
+    },
+    {
+     "geoid": "18129",
+     "class": "rural",
+     "error": 0.007073
+    },
+    {
+     "geoid": "18133",
+     "class": "rural",
+     "error": -0.141545
+    },
+    {
+     "geoid": "18135",
+     "class": "rural",
+     "error": -0.034785
+    },
+    {
+     "geoid": "18137",
+     "class": "rural",
+     "error": -0.145199
+    },
+    {
+     "geoid": "18139",
+     "class": "rural",
+     "error": 0.062075
+    },
+    {
+     "geoid": "18141",
+     "class": "suburban",
+     "error": 0.057225
+    },
+    {
+     "geoid": "18145",
+     "class": "rural",
+     "error": 0.079604
+    },
+    {
+     "geoid": "18147",
+     "class": "rural",
+     "error": -0.07238
+    },
+    {
+     "geoid": "18149",
+     "class": "rural",
+     "error": -0.005353
+    },
+    {
+     "geoid": "18151",
+     "class": "rural",
+     "error": 0.096331
+    },
+    {
+     "geoid": "18153",
+     "class": "rural",
+     "error": -0.063858
+    },
+    {
+     "geoid": "18155",
+     "class": "rural",
+     "error": -0.440778
+    },
+    {
+     "geoid": "18157",
+     "class": "suburban",
+     "error": 0.121303
+    },
+    {
+     "geoid": "18159",
+     "class": "rural",
+     "error": -0.068693
+    },
+    {
+     "geoid": "18163",
+     "class": "suburban",
+     "error": 0.037082
+    },
+    {
+     "geoid": "18165",
+     "class": "rural",
+     "error": 0.03232
+    },
+    {
+     "geoid": "18169",
+     "class": "rural",
+     "error": -0.018634
+    },
+    {
+     "geoid": "18171",
+     "class": "rural",
+     "error": -0.21017
+    },
+    {
+     "geoid": "18173",
+     "class": "rural",
+     "error": 0.101124
+    },
+    {
+     "geoid": "18179",
+     "class": "rural",
+     "error": 0.118344
+    },
+    {
+     "geoid": "18181",
+     "class": "rural",
+     "error": 0.257944
+    },
+    {
+     "geoid": "18183",
+     "class": "rural",
+     "error": -0.028546
+    },
+    {
+     "geoid": "24001",
+     "class": "suburban",
+     "error": -0.035807
+    },
+    {
+     "geoid": "24003",
+     "class": "suburban",
+     "error": -0.030273
+    },
+    {
+     "geoid": "24005",
+     "class": "suburban",
+     "error": -0.039875
+    },
+    {
+     "geoid": "24009",
+     "class": "suburban",
+     "error": -0.020357
+    },
+    {
+     "geoid": "24011",
+     "class": "rural",
+     "error": 0.085816
+    },
+    {
+     "geoid": "24017",
+     "class": "suburban",
+     "error": 0.001471
+    },
+    {
+     "geoid": "24021",
+     "class": "suburban",
+     "error": -0.018565
+    },
+    {
+     "geoid": "24023",
+     "class": "rural",
+     "error": 0.038904
+    },
+    {
+     "geoid": "24025",
+     "class": "suburban",
+     "error": -0.038488
+    },
+    {
+     "geoid": "24027",
+     "class": "suburban",
+     "error": -0.012955
+    },
+    {
+     "geoid": "24029",
+     "class": "rural",
+     "error": 0.029665
+    },
+    {
+     "geoid": "24033",
+     "class": "urban",
+     "error": 0.065536
+    },
+    {
+     "geoid": "24035",
+     "class": "rural",
+     "error": 0.10845
+    },
+    {
+     "geoid": "24037",
+     "class": "suburban",
+     "error": -0.015539
+    },
+    {
+     "geoid": "24039",
+     "class": "rural",
+     "error": -0.040488
+    },
+    {
+     "geoid": "24041",
+     "class": "rural",
+     "error": 0.037715
+    },
+    {
+     "geoid": "24043",
+     "class": "suburban",
+     "error": -0.030379
+    },
+    {
+     "geoid": "24045",
+     "class": "suburban",
+     "error": -0.033102
+    },
+    {
+     "geoid": "24047",
+     "class": "suburban",
+     "error": -0.05173
+    },
+    {
+     "geoid": "25001",
+     "class": "suburban",
+     "error": -0.012951
+    },
+    {
+     "geoid": "25005",
+     "class": "suburban",
+     "error": 0.049542
+    },
+    {
+     "geoid": "25007",
+     "class": "suburban",
+     "error": -0.205472
+    },
+    {
+     "geoid": "25011",
+     "class": "rural",
+     "error": 0.049098
+    },
+    {
+     "geoid": "25013",
+     "class": "suburban",
+     "error": 0.035921
+    },
+    {
+     "geoid": "25015",
+     "class": "suburban",
+     "error": 0.031813
+    },
+    {
+     "geoid": "25017",
+     "class": "urban",
+     "error": 0.084481
+    },
+    {
+     "geoid": "25021",
+     "class": "suburban",
+     "error": 0.018638
+    },
+    {
+     "geoid": "25025",
+     "class": "urban",
+     "error": -0.083473
+    },
+    {
+     "geoid": "25027",
+     "class": "suburban",
+     "error": 0.032403
+    },
+    {
+     "geoid": "36001",
+     "class": "suburban",
+     "error": -0.003474
+    },
+    {
+     "geoid": "36007",
+     "class": "suburban",
+     "error": -0.028328
+    },
+    {
+     "geoid": "36011",
+     "class": "rural",
+     "error": 0.059464
+    },
+    {
+     "geoid": "36013",
+     "class": "rural",
+     "error": 0.064586
+    },
+    {
+     "geoid": "36023",
+     "class": "rural",
+     "error": 0.049889
+    },
+    {
+     "geoid": "36029",
+     "class": "suburban",
+     "error": -0.02755
+    },
+    {
+     "geoid": "36039",
+     "class": "rural",
+     "error": -0.014676
+    },
+    {
+     "geoid": "36049",
+     "class": "rural",
+     "error": 0.032777
+    },
+    {
+     "geoid": "36051",
+     "class": "rural",
+     "error": 0.027829
+    },
+    {
+     "geoid": "36065",
+     "class": "suburban",
+     "error": -0.02613
+    },
+    {
+     "geoid": "36067",
+     "class": "suburban",
+     "error": 0.003978
+    },
+    {
+     "geoid": "36069",
+     "class": "suburban",
+     "error": -0.034634
+    },
+    {
+     "geoid": "36075",
+     "class": "rural",
+     "error": 0.076653
+    },
+    {
+     "geoid": "36077",
+     "class": "rural",
+     "error": 0.046284
+    },
+    {
+     "geoid": "36085",
+     "class": "urban",
+     "error": -0.36074
+    },
+    {
+     "geoid": "36097",
+     "class": "rural",
+     "error": 0.138473
+    },
+    {
+     "geoid": "36101",
+     "class": "rural",
+     "error": 0.084654
+    },
+    {
+     "geoid": "36105",
+     "class": "rural",
+     "error": 0.016634
+    },
+    {
+     "geoid": "36107",
+     "class": "rural",
+     "error": 0.058701
+    },
+    {
+     "geoid": "36109",
+     "class": "suburban",
+     "error": -0.19844
+    },
+    {
+     "geoid": "36111",
+     "class": "suburban",
+     "error": -0.02354
+    },
+    {
+     "geoid": "36113",
+     "class": "rural",
+     "error": 0.014018
+    },
+    {
+     "geoid": "36121",
+     "class": "rural",
+     "error": 0.043575
+    },
+    {
+     "geoid": "39003",
+     "class": "suburban",
+     "error": -0.052138
+    },
+    {
+     "geoid": "39011",
+     "class": "rural",
+     "error": -0.02709
+    },
+    {
+     "geoid": "39021",
+     "class": "rural",
+     "error": -0.081479
+    },
+    {
+     "geoid": "39029",
+     "class": "suburban",
+     "error": -0.047688
+    },
+    {
+     "geoid": "39033",
+     "class": "rural",
+     "error": -0.04135
+    },
+    {
+     "geoid": "39041",
+     "class": "suburban",
+     "error": 0.018209
+    },
+    {
+     "geoid": "39043",
+     "class": "suburban",
+     "error": -0.061289
+    },
+    {
+     "geoid": "39051",
+     "class": "rural",
+     "error": -0.01234
+    },
+    {
+     "geoid": "39055",
+     "class": "suburban",
+     "error": -0.102685
+    },
+    {
+     "geoid": "39057",
+     "class": "suburban",
+     "error": -0.013968
+    },
+    {
+     "geoid": "39061",
+     "class": "urban",
+     "error": 0.067843
+    },
+    {
+     "geoid": "39063",
+     "class": "rural",
+     "error": -0.003683
+    },
+    {
+     "geoid": "39077",
+     "class": "rural",
+     "error": -0.052622
+    },
+    {
+     "geoid": "39083",
+     "class": "rural",
+     "error": -0.136687
+    },
+    {
+     "geoid": "39089",
+     "class": "suburban",
+     "error": 0.119467
+    },
+    {
+     "geoid": "39091",
+     "class": "rural",
+     "error": -0.047095
+    },
+    {
+     "geoid": "39093",
+     "class": "suburban",
+     "error": 0.011335
+    },
+    {
+     "geoid": "39097",
+     "class": "rural",
+     "error": 0.005458
+    },
+    {
+     "geoid": "39107",
+     "class": "rural",
+     "error": -0.021777
+    },
+    {
+     "geoid": "39109",
+     "class": "suburban",
+     "error": 0.018964
+    },
+    {
+     "geoid": "39125",
+     "class": "rural",
+     "error": 0.001858
+    },
+    {
+     "geoid": "39133",
+     "class": "suburban",
+     "error": 0.231081
+    },
+    {
+     "geoid": "39139",
+     "class": "suburban",
+     "error": 0.01506
+    },
+    {
+     "geoid": "39141",
+     "class": "rural",
+     "error": -0.061483
+    },
+    {
+     "geoid": "39147",
+     "class": "rural",
+     "error": 0.20927
+    },
+    {
+     "geoid": "39149",
+     "class": "rural",
+     "error": -0.024155
+    },
+    {
+     "geoid": "39151",
+     "class": "suburban",
+     "error": -0.020412
+    },
+    {
+     "geoid": "39155",
+     "class": "suburban",
+     "error": -0.084027
+    },
+    {
+     "geoid": "39157",
+     "class": "rural",
+     "error": -0.002915
+    },
+    {
+     "geoid": "39159",
+     "class": "rural",
+     "error": -0.028528
+    },
+    {
+     "geoid": "39161",
+     "class": "rural",
+     "error": -0.012934
+    },
+    {
+     "geoid": "39171",
+     "class": "rural",
+     "error": 0.029316
+    },
+    {
+     "geoid": "39173",
+     "class": "suburban",
+     "error": 0.20848
+    },
+    {
+     "geoid": "42003",
+     "class": "urban",
+     "error": 0.11845
+    },
+    {
+     "geoid": "42009",
+     "class": "rural",
+     "error": -0.068801
+    },
+    {
+     "geoid": "42049",
+     "class": "suburban",
+     "error": -0.109285
+    },
+    {
+     "geoid": "42063",
+     "class": "rural",
+     "error": 0.109121
+    },
+    {
+     "geoid": "42091",
+     "class": "suburban",
+     "error": 0.009269
+    },
+    {
+     "geoid": "42133",
+     "class": "suburban",
+     "error": -0.058753
+    },
+    {
+     "geoid": "49011",
+     "class": "suburban",
+     "error": -0.056108
+    },
+    {
+     "geoid": "49035",
+     "class": "suburban",
+     "error": -0.144378
+    },
+    {
+     "geoid": "49045",
+     "class": "rural",
+     "error": 0.128315
+    },
+    {
+     "geoid": "49049",
+     "class": "suburban",
+     "error": 0.072171
+    },
+    {
+     "geoid": "53003",
+     "class": "rural",
+     "error": 0.105935
+    },
+    {
+     "geoid": "53011",
+     "class": "suburban",
+     "error": 0.043477
+    },
+    {
+     "geoid": "53013",
+     "class": "rural",
+     "error": 0.024893
+    },
+    {
+     "geoid": "53015",
+     "class": "rural",
+     "error": 0.135396
+    },
+    {
+     "geoid": "53017",
+     "class": "rural",
+     "error": 0.044751
+    },
+    {
+     "geoid": "53021",
+     "class": "rural",
+     "error": -0.062902
+    },
+    {
+     "geoid": "53027",
+     "class": "rural",
+     "error": 0.039584
+    },
+    {
+     "geoid": "53029",
+     "class": "suburban",
+     "error": 0.03797
+    },
+    {
+     "geoid": "53031",
+     "class": "rural",
+     "error": -0.014597
+    },
+    {
+     "geoid": "53033",
+     "class": "suburban",
+     "error": -0.106429
+    },
+    {
+     "geoid": "53037",
+     "class": "rural",
+     "error": -0.045347
+    },
+    {
+     "geoid": "53049",
+     "class": "rural",
+     "error": 0.525911
+    },
+    {
+     "geoid": "53053",
+     "class": "suburban",
+     "error": -0.059934
+    },
+    {
+     "geoid": "53055",
+     "class": "suburban",
+     "error": -0.314599
+    },
+    {
+     "geoid": "53059",
+     "class": "rural",
+     "error": -0.013282
+    },
+    {
+     "geoid": "53061",
+     "class": "suburban",
+     "error": -0.03908
+    },
+    {
+     "geoid": "53063",
+     "class": "suburban",
+     "error": -0.112355
+    },
+    {
+     "geoid": "53065",
+     "class": "rural",
+     "error": -0.126253
+    },
+    {
+     "geoid": "53069",
+     "class": "rural",
+     "error": -0.081474
+    },
+    {
+     "geoid": "53071",
+     "class": "rural",
+     "error": -0.022954
+    },
+    {
+     "geoid": "53073",
+     "class": "rural",
+     "error": 0.036453
+    },
+    {
+     "geoid": "53077",
+     "class": "rural",
+     "error": 0.004836
+    }
+   ]
+  }
  },
  "lot_room": {
   "definition": "share of single-family detached lots of at least 0.115 acre (~5,000 sq ft)",
