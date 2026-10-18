@@ -1,0 +1,951 @@
+{
+ "description": "E-137 fitted coefficients by scored start year (b over held-out states: min, median, max; each fold fits on other states' rows of start years 1990..o-5). Production setting (if adopted) = the fit on all states and start years 1990-2020. Residual pools are in outputs/e137/state_cycle_<arm>.json (git-ignored; rebuilt by fit).",
+ "arms": {
+  "mom": {
+   "grid": [
+    -2.0,
+    3.0,
+    0.01
+   ],
+   "production_b_all_states_start_years_1990_2020": 0.68,
+   "folds": {
+    "2005": {
+     "training_start_years": [
+      1990,
+      2000
+     ],
+     "b_min": 0.52,
+     "b_max": 0.55,
+     "b_median": 0.53,
+     "n_training_rows_median": 550,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2006": {
+     "training_start_years": [
+      1990,
+      2001
+     ],
+     "b_min": 0.5,
+     "b_max": 0.54,
+     "b_median": 0.52,
+     "n_training_rows_median": 600,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2007": {
+     "training_start_years": [
+      1990,
+      2002
+     ],
+     "b_min": 0.5,
+     "b_max": 0.55,
+     "b_median": 0.52,
+     "n_training_rows_median": 650,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2008": {
+     "training_start_years": [
+      1990,
+      2003
+     ],
+     "b_min": 0.46,
+     "b_max": 0.52,
+     "b_median": 0.46,
+     "n_training_rows_median": 700,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2009": {
+     "training_start_years": [
+      1990,
+      2004
+     ],
+     "b_min": 0.46,
+     "b_max": 0.49,
+     "b_median": 0.46,
+     "n_training_rows_median": 750,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2010": {
+     "training_start_years": [
+      1990,
+      2005
+     ],
+     "b_min": 0.46,
+     "b_max": 0.5,
+     "b_median": 0.46,
+     "n_training_rows_median": 800,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2011": {
+     "training_start_years": [
+      1990,
+      2006
+     ],
+     "b_min": 0.54,
+     "b_max": 0.61,
+     "b_median": 0.55,
+     "n_training_rows_median": 850,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2012": {
+     "training_start_years": [
+      1990,
+      2007
+     ],
+     "b_min": 0.7,
+     "b_max": 0.83,
+     "b_median": 0.72,
+     "n_training_rows_median": 900,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2013": {
+     "training_start_years": [
+      1990,
+      2008
+     ],
+     "b_min": 0.8,
+     "b_max": 0.9,
+     "b_median": 0.8,
+     "n_training_rows_median": 950,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2014": {
+     "training_start_years": [
+      1990,
+      2009
+     ],
+     "b_min": 0.74,
+     "b_max": 0.8,
+     "b_median": 0.74,
+     "n_training_rows_median": 1000,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2015": {
+     "training_start_years": [
+      1990,
+      2010
+     ],
+     "b_min": 0.69,
+     "b_max": 0.74,
+     "b_median": 0.7,
+     "n_training_rows_median": 1050,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2016": {
+     "training_start_years": [
+      1990,
+      2011
+     ],
+     "b_min": 0.74,
+     "b_max": 0.78,
+     "b_median": 0.74,
+     "n_training_rows_median": 1100,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2017": {
+     "training_start_years": [
+      1990,
+      2012
+     ],
+     "b_min": 0.75,
+     "b_max": 0.8,
+     "b_median": 0.76,
+     "n_training_rows_median": 1150,
+     "any_at_grid_edge": false,
+     "states_without_signal": 1
+    },
+    "2018": {
+     "training_start_years": [
+      1990,
+      2013
+     ],
+     "b_min": 0.75,
+     "b_max": 0.8,
+     "b_median": 0.75,
+     "n_training_rows_median": 1200,
+     "any_at_grid_edge": false,
+     "states_without_signal": 1
+    },
+    "2019": {
+     "training_start_years": [
+      1990,
+      2014
+     ],
+     "b_min": 0.74,
+     "b_max": 0.8,
+     "b_median": 0.75,
+     "n_training_rows_median": 1250,
+     "any_at_grid_edge": false,
+     "states_without_signal": 1
+    }
+   }
+  },
+  "hpi": {
+   "grid": [
+    -10.0,
+    10.0,
+    0.05
+   ],
+   "production_b_all_states_start_years_1990_2020": -1.6,
+   "folds": {
+    "2005": {
+     "training_start_years": [
+      1990,
+      2000
+     ],
+     "b_min": -1.05,
+     "b_max": -0.8,
+     "b_median": -1.0,
+     "n_training_rows_median": 500,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2006": {
+     "training_start_years": [
+      1990,
+      2001
+     ],
+     "b_min": -0.85,
+     "b_max": -0.6,
+     "b_median": -0.8,
+     "n_training_rows_median": 550,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2007": {
+     "training_start_years": [
+      1990,
+      2002
+     ],
+     "b_min": -0.6,
+     "b_max": -0.45,
+     "b_median": -0.55,
+     "n_training_rows_median": 600,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2008": {
+     "training_start_years": [
+      1990,
+      2003
+     ],
+     "b_min": -0.65,
+     "b_max": -0.55,
+     "b_median": -0.6,
+     "n_training_rows_median": 650,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2009": {
+     "training_start_years": [
+      1990,
+      2004
+     ],
+     "b_min": -0.85,
+     "b_max": -0.6,
+     "b_median": -0.75,
+     "n_training_rows_median": 700,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2010": {
+     "training_start_years": [
+      1990,
+      2005
+     ],
+     "b_min": -1.15,
+     "b_max": -1.1,
+     "b_median": -1.15,
+     "n_training_rows_median": 750,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2011": {
+     "training_start_years": [
+      1990,
+      2006
+     ],
+     "b_min": -1.95,
+     "b_max": -1.65,
+     "b_median": -1.75,
+     "n_training_rows_median": 800,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2012": {
+     "training_start_years": [
+      1990,
+      2007
+     ],
+     "b_min": -2.35,
+     "b_max": -1.8,
+     "b_median": -2.0,
+     "n_training_rows_median": 850,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2013": {
+     "training_start_years": [
+      1990,
+      2008
+     ],
+     "b_min": -1.8,
+     "b_max": -1.5,
+     "b_median": -1.65,
+     "n_training_rows_median": 900,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2014": {
+     "training_start_years": [
+      1990,
+      2009
+     ],
+     "b_min": -1.05,
+     "b_max": -0.9,
+     "b_median": -1.0,
+     "n_training_rows_median": 950,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2015": {
+     "training_start_years": [
+      1990,
+      2010
+     ],
+     "b_min": -1.25,
+     "b_max": -1.15,
+     "b_median": -1.2,
+     "n_training_rows_median": 1000,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2016": {
+     "training_start_years": [
+      1990,
+      2011
+     ],
+     "b_min": -1.9,
+     "b_max": -1.65,
+     "b_median": -1.75,
+     "n_training_rows_median": 1050,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2017": {
+     "training_start_years": [
+      1990,
+      2012
+     ],
+     "b_min": -2.55,
+     "b_max": -2.25,
+     "b_median": -2.3,
+     "n_training_rows_median": 1100,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2018": {
+     "training_start_years": [
+      1990,
+      2013
+     ],
+     "b_min": -2.75,
+     "b_max": -2.5,
+     "b_median": -2.65,
+     "n_training_rows_median": 1150,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2019": {
+     "training_start_years": [
+      1990,
+      2014
+     ],
+     "b_min": -2.65,
+     "b_max": -2.45,
+     "b_median": -2.6,
+     "n_training_rows_median": 1200,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    }
+   }
+  },
+  "rvr": {
+   "grid": [
+    -0.3,
+    0.3,
+    0.0025
+   ],
+   "production_b_all_states_start_years_1990_2020": -0.0525,
+   "folds": {
+    "2005": {
+     "training_start_years": [
+      1990,
+      2000
+     ],
+     "b_min": 0.0175,
+     "b_max": 0.025,
+     "b_median": 0.0225,
+     "n_training_rows_median": 300,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2006": {
+     "training_start_years": [
+      1990,
+      2001
+     ],
+     "b_min": 0.0225,
+     "b_max": 0.03,
+     "b_median": 0.0275,
+     "n_training_rows_median": 350,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2007": {
+     "training_start_years": [
+      1990,
+      2002
+     ],
+     "b_min": 0.025,
+     "b_max": 0.03,
+     "b_median": 0.03,
+     "n_training_rows_median": 400,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2008": {
+     "training_start_years": [
+      1990,
+      2003
+     ],
+     "b_min": 0.0225,
+     "b_max": 0.03,
+     "b_median": 0.0275,
+     "n_training_rows_median": 450,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2009": {
+     "training_start_years": [
+      1990,
+      2004
+     ],
+     "b_min": 0.0125,
+     "b_max": 0.0175,
+     "b_median": 0.015,
+     "n_training_rows_median": 500,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2010": {
+     "training_start_years": [
+      1990,
+      2005
+     ],
+     "b_min": -0.0075,
+     "b_max": 0.01,
+     "b_median": 0.0025,
+     "n_training_rows_median": 550,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2011": {
+     "training_start_years": [
+      1990,
+      2006
+     ],
+     "b_min": -0.015,
+     "b_max": -0.005,
+     "b_median": -0.01,
+     "n_training_rows_median": 600,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2012": {
+     "training_start_years": [
+      1990,
+      2007
+     ],
+     "b_min": -0.025,
+     "b_max": -0.0125,
+     "b_median": -0.015,
+     "n_training_rows_median": 650,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2013": {
+     "training_start_years": [
+      1990,
+      2008
+     ],
+     "b_min": -0.03,
+     "b_max": -0.0175,
+     "b_median": -0.025,
+     "n_training_rows_median": 700,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2014": {
+     "training_start_years": [
+      1990,
+      2009
+     ],
+     "b_min": -0.03,
+     "b_max": -0.02,
+     "b_median": -0.025,
+     "n_training_rows_median": 750,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2015": {
+     "training_start_years": [
+      1990,
+      2010
+     ],
+     "b_min": -0.0275,
+     "b_max": -0.015,
+     "b_median": -0.02,
+     "n_training_rows_median": 800,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2016": {
+     "training_start_years": [
+      1990,
+      2011
+     ],
+     "b_min": -0.025,
+     "b_max": -0.0125,
+     "b_median": -0.02,
+     "n_training_rows_median": 850,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2017": {
+     "training_start_years": [
+      1990,
+      2012
+     ],
+     "b_min": -0.0275,
+     "b_max": -0.0175,
+     "b_median": -0.025,
+     "n_training_rows_median": 900,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2018": {
+     "training_start_years": [
+      1990,
+      2013
+     ],
+     "b_min": -0.0325,
+     "b_max": -0.025,
+     "b_median": -0.0275,
+     "n_training_rows_median": 950,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2019": {
+     "training_start_years": [
+      1990,
+      2014
+     ],
+     "b_min": -0.04,
+     "b_max": -0.03,
+     "b_median": -0.035,
+     "n_training_rows_median": 1000,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    }
+   }
+  },
+  "rate": {
+   "grid": [
+    -1.0,
+    1.0,
+    0.01
+   ],
+   "production_b_all_states_start_years_1990_2020": -0.05,
+   "folds": {
+    "2005": {
+     "training_start_years": [
+      1990,
+      2000
+     ],
+     "b_min": -0.13,
+     "b_max": -0.1,
+     "b_median": -0.11,
+     "n_training_rows_median": 550,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2006": {
+     "training_start_years": [
+      1990,
+      2001
+     ],
+     "b_min": -0.11,
+     "b_max": -0.1,
+     "b_median": -0.1,
+     "n_training_rows_median": 600,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2007": {
+     "training_start_years": [
+      1990,
+      2002
+     ],
+     "b_min": -0.13,
+     "b_max": -0.11,
+     "b_median": -0.12,
+     "n_training_rows_median": 650,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2008": {
+     "training_start_years": [
+      1990,
+      2003
+     ],
+     "b_min": -0.13,
+     "b_max": -0.11,
+     "b_median": -0.12,
+     "n_training_rows_median": 700,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2009": {
+     "training_start_years": [
+      1990,
+      2004
+     ],
+     "b_min": -0.13,
+     "b_max": -0.12,
+     "b_median": -0.12,
+     "n_training_rows_median": 750,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2010": {
+     "training_start_years": [
+      1990,
+      2005
+     ],
+     "b_min": -0.16,
+     "b_max": -0.15,
+     "b_median": -0.15,
+     "n_training_rows_median": 800,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2011": {
+     "training_start_years": [
+      1990,
+      2006
+     ],
+     "b_min": -0.15,
+     "b_max": -0.14,
+     "b_median": -0.14,
+     "n_training_rows_median": 850,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2012": {
+     "training_start_years": [
+      1990,
+      2007
+     ],
+     "b_min": -0.09,
+     "b_max": -0.07,
+     "b_median": -0.07,
+     "n_training_rows_median": 900,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2013": {
+     "training_start_years": [
+      1990,
+      2008
+     ],
+     "b_min": -0.02,
+     "b_max": -0.01,
+     "b_median": -0.01,
+     "n_training_rows_median": 950,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2014": {
+     "training_start_years": [
+      1990,
+      2009
+     ],
+     "b_min": -0.04,
+     "b_max": -0.02,
+     "b_median": -0.03,
+     "n_training_rows_median": 1000,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2015": {
+     "training_start_years": [
+      1990,
+      2010
+     ],
+     "b_min": -0.02,
+     "b_max": -0.01,
+     "b_median": -0.02,
+     "n_training_rows_median": 1050,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2016": {
+     "training_start_years": [
+      1990,
+      2011
+     ],
+     "b_min": -0.08,
+     "b_max": -0.06,
+     "b_median": -0.07,
+     "n_training_rows_median": 1100,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2017": {
+     "training_start_years": [
+      1990,
+      2012
+     ],
+     "b_min": -0.07,
+     "b_max": -0.06,
+     "b_median": -0.06,
+     "n_training_rows_median": 1150,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2018": {
+     "training_start_years": [
+      1990,
+      2013
+     ],
+     "b_min": -0.05,
+     "b_max": -0.03,
+     "b_median": -0.04,
+     "n_training_rows_median": 1200,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2019": {
+     "training_start_years": [
+      1990,
+      2014
+     ],
+     "b_min": -0.08,
+     "b_max": -0.06,
+     "b_median": -0.07,
+     "n_training_rows_median": 1250,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    }
+   }
+  },
+  "S0": {
+   "grid": null,
+   "production_b_all_states_start_years_1990_2020": 0.0,
+   "folds": {
+    "2005": {
+     "training_start_years": [
+      1990,
+      2000
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 550,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2006": {
+     "training_start_years": [
+      1990,
+      2001
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 600,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2007": {
+     "training_start_years": [
+      1990,
+      2002
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 650,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2008": {
+     "training_start_years": [
+      1990,
+      2003
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 700,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2009": {
+     "training_start_years": [
+      1990,
+      2004
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 750,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2010": {
+     "training_start_years": [
+      1990,
+      2005
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 800,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2011": {
+     "training_start_years": [
+      1990,
+      2006
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 850,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2012": {
+     "training_start_years": [
+      1990,
+      2007
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 900,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2013": {
+     "training_start_years": [
+      1990,
+      2008
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 950,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2014": {
+     "training_start_years": [
+      1990,
+      2009
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 1000,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2015": {
+     "training_start_years": [
+      1990,
+      2010
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 1050,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2016": {
+     "training_start_years": [
+      1990,
+      2011
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 1100,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2017": {
+     "training_start_years": [
+      1990,
+      2012
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 1150,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2018": {
+     "training_start_years": [
+      1990,
+      2013
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 1200,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    },
+    "2019": {
+     "training_start_years": [
+      1990,
+      2014
+     ],
+     "b_min": 0.0,
+     "b_max": 0.0,
+     "b_median": 0.0,
+     "n_training_rows_median": 1250,
+     "any_at_grid_edge": false,
+     "states_without_signal": 0
+    }
+   }
+  }
+ }
+}

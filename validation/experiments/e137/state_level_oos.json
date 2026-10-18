@@ -1,0 +1,121 @@
+{
+ "description": "State-level out-of-sample table (reported, not gated): each arm's state forecast 5L exp(f) against last1 and last3,\nstart years 1995-2019 (1995 trains on 1990 only), by phase; pooled over states, WA/NC/MI/MT inside pooled figures only.",
+ "error": "log((A+1)/(forecast+1)), + = forecast low",
+ "arms": {
+  "mom": {
+   "bust_2005_2009": {
+    "n": 255,
+    "median_signed": -0.4981,
+    "mae": 0.5092,
+    "mae_last1": 0.5004,
+    "mae_last3": 0.611
+   },
+   "expansion_2010_2019": {
+    "n": 509,
+    "median_signed": 0.1952,
+    "mae": 0.2515,
+    "mae_last1": 0.232,
+    "mae_last3": 0.2768
+   },
+   "start_1995_2004": {
+    "n": 510,
+    "median_signed": 0.0677,
+    "mae": 0.1835,
+    "mae_last1": 0.2027,
+    "mae_last3": 0.1927
+   }
+  },
+  "hpi": {
+   "bust_2005_2009": {
+    "n": 255,
+    "median_signed": -0.5982,
+    "mae": 0.6035,
+    "mae_last1": 0.5004,
+    "mae_last3": 0.611
+   },
+   "expansion_2010_2019": {
+    "n": 509,
+    "median_signed": 0.2317,
+    "mae": 0.26,
+    "mae_last1": 0.232,
+    "mae_last3": 0.2768
+   },
+   "start_1995_2004": {
+    "n": 510,
+    "median_signed": 0.0917,
+    "mae": 0.1922,
+    "mae_last1": 0.2027,
+    "mae_last3": 0.1927
+   }
+  },
+  "rvr": {
+   "bust_2005_2009": {
+    "n": 255,
+    "median_signed": -0.6497,
+    "mae": 0.6348,
+    "mae_last1": 0.5004,
+    "mae_last3": 0.611
+   },
+   "expansion_2010_2019": {
+    "n": 509,
+    "median_signed": 0.2049,
+    "mae": 0.2549,
+    "mae_last1": 0.232,
+    "mae_last3": 0.2768
+   },
+   "start_1995_2004": {
+    "n": 510,
+    "median_signed": 0.0825,
+    "mae": 0.1948,
+    "mae_last1": 0.2027,
+    "mae_last3": 0.1927
+   }
+  },
+  "rate": {
+   "bust_2005_2009": {
+    "n": 255,
+    "median_signed": -0.6499,
+    "mae": 0.641,
+    "mae_last1": 0.5004,
+    "mae_last3": 0.611
+   },
+   "expansion_2010_2019": {
+    "n": 509,
+    "median_signed": 0.2317,
+    "mae": 0.2696,
+    "mae_last1": 0.232,
+    "mae_last3": 0.2768
+   },
+   "start_1995_2004": {
+    "n": 510,
+    "median_signed": 0.0391,
+    "mae": 0.1942,
+    "mae_last1": 0.2027,
+    "mae_last3": 0.1927
+   }
+  },
+  "S0": {
+   "bust_2005_2009": {
+    "n": 255,
+    "median_signed": -0.6191,
+    "mae": 0.611,
+    "mae_last1": 0.5004,
+    "mae_last3": 0.611
+   },
+   "expansion_2010_2019": {
+    "n": 509,
+    "median_signed": 0.2376,
+    "mae": 0.2768,
+    "mae_last1": 0.232,
+    "mae_last3": 0.2768
+   },
+   "start_1995_2004": {
+    "n": 510,
+    "median_signed": 0.0848,
+    "mae": 0.1927,
+    "mae_last1": 0.2027,
+    "mae_last3": 0.1927
+   }
+  }
+ }
+}

@@ -15,15 +15,19 @@ What:   State cycle forecast (one mechanism for every state, D-136): for state s
         Counties: cli/baseline-backtest.ts --metro-first with groups "state" (one aggregate per state) and state_cycle:
                       the state aggregate is run by the baseline's method, its five-year totals are given the state
                       forecast's widths (E-036 calibration) and scaled so their median is 5 x the aggregate's recent
-                      annual level x exp(f), then allocated to counties by the E-120 shares (recent share pulled toward
+                      annual level x exp(f) (H L e^f, not (5L+1)e^f - 1: negligible at state size; the level is the
+                      aggregate's, which keeps counties later sealed or without outcomes, while the fit's L uses
+                      counties unsealed in the row's span: f is a ratio, so this matters little), then allocated to counties by the E-120 shares (recent share pulled toward
                       the 15-year share, k fitted out of sample, share-allocation noise; E-120 pools and bands).
         S0 (reported only, not a candidate): b = 0 (state recent level, the structure without a signal).
 Usage:  uv run python -m pipeline.e137_cycle fit             # every arm: folds -> validation/experiments/e137/fits.json,
                                                              # state-cycle files under outputs/e137/
+        uv run python -m pipeline.e137_cycle score prod      # the production comparator (outputs/e137/bt_prod.json, hr_prod.json)
         uv run python -m pipeline.e137_cycle score <arm>     # county back-test 2005-2019 and the E-058 benchmark run
         uv run python -m pipeline.e137_cycle gates <arm>     # the registered rule -> validation/experiments/e137/<arm>/result.json
         uv run python -m pipeline.e137_cycle humming <arm>   # make humming in a shadow tree with the candidate's E-058 files
         uv run python -m pipeline.e137_cycle state           # state-level out-of-sample table 1995-2019 (reported)
+        uv run python -m pipeline.e137_cycle summary         # one comparison table -> validation/experiments/e137/result.json
 """
 
 from __future__ import annotations
@@ -89,12 +93,13 @@ def fit_b(train: list[tuple[float, float]], grid: list[float]) -> float:
     S = lambda b: sum(abs(y - b * x) for y, x in train)
     if not pts:
         return min(grid, key=lambda g: (abs(g), g))
-    half, cum, lo, hi = sum(w for _, w in pts) / 2, 0.0, None, None
+    tot = sum(w for _, w in pts)
+    half, cum, lo, hi, tol = tot / 2, 0.0, None, None, 1e-12 * max(1.0, tot)
     for r, w in pts:
         cum += w
-        if lo is None and cum >= half - 1e-12:
+        if lo is None and cum >= half - tol:
             lo = r
-        if cum > half + 1e-12:
+        if cum > half + tol:
             hi = r
             break
     hi = lo if hi is None else hi
@@ -117,9 +122,9 @@ def fold(rows: list[dict], sig: dict, arm: str, o: int, s: str | None) -> dict:
         b, pairs = 0.0, [(target(r), 0.0) for r in tr]
     else:
         pairs = [(target(r), x) for r in tr if (x := x_of(sig, arm, r["o"], r["s"])) is not None]
-        b = fit_b(pairs, GRIDS[arm])
+        b = fit_b(pairs, GRIDS[arm]) if pairs else 0.0
     res = sorted(y - b * x for y, x in pairs)
-    m = st.median(res)
+    m = st.median(res) if res else 0.0  # no training row with the signal (state table, early start years): b = 0
     return {"b": b, "n": len(pairs), "errors": [round(e - m, 4) for e in res], "at_grid_edge": arm != REFERENCE and b in (GRIDS[arm][0], GRIDS[arm][-1])}
 
 
@@ -169,7 +174,21 @@ def run_backtest(origins: list[int], out: str, hr: str, cfg: Path, rows: bool) -
         raise SystemExit(f"back-test failed: {' '.join(cmd)}\n{p.stderr[-3000:]}")
 
 
+def cmd_score_prod() -> None:
+    """The production comparator (no --metro-first): the same origins, flags, draws and LOO widths as the arms."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    cmd = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, ORIGINS)), "--early-permits", E.EP, "--calibrate-from", E.CAL,
+           "--loo", "--rows", "yes", "--annual-rows", "--statewide-pairs", "--row-decimals", "3",
+           "--out", "outputs/e137/bt_prod.json", "--humming-rows", "outputs/e137/hr_prod.json"]
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    if p.returncode != 0:
+        raise SystemExit(f"back-test failed: {' '.join(cmd)}\n{p.stderr[-3000:]}")
+
+
 def cmd_score(arm: str) -> None:
+    if arm == "prod":
+        cmd_score_prod()
+        return
     cfg = OUT / f"config_{arm}.json"
     jobs = [lambda: run_backtest(ORIGINS, f"outputs/e137/bt_{arm}.json", f"outputs/e137/hr_{arm}.json", cfg, True),
             lambda: run_backtest(E.E058, f"outputs/e137/bench_{arm}.json", f"outputs/e137/bench_hr_{arm}.json", cfg, False)]
@@ -284,13 +303,40 @@ def cmd_state() -> None:
     print(json.dumps(out, indent=1))
 
 
+def cmd_summary() -> None:
+    """One comparison table over the arms (validation/experiments/e137/result.json)."""
+    rows = {}
+    for arm in [*ARMS, REFERENCE]:
+        r = json.loads((VAL / arm / "result.json").read_text())
+        hc = VAL / arm / "humming_compare.json"
+        hum = json.loads(hc.read_text())["after"] if hc.exists() else {}
+        rows[arm] = {
+            "pooled_bias": r["bias_pooled"]["candidate"], "bust_bias": r["bias_bust"]["candidate"], "expansion_bias": r["bias_expansion"]["candidate"],
+            "county_mae_gain": [r["county"]["gain"], r["county"]["se"]], "state_mae_gain": [r["state"]["gain"], r["state"]["se"]],
+            "state_skill_vs_last1": r["state"]["skill_vs_last1_candidate"], "county_skill_vs_last3": r["county"]["skill_vs_last3_candidate"],
+            "coverage": {k: v["candidate"] for k, v in r["coverage"].items()}, "bias_by_type": r["bias_by_type"]["candidate"],
+            "downturn_mae_change": r["downturn_mae_change"], "production_b": r["production_b"], "gates": r["gates"], "decision": r["decision"],
+            "humming_after": {k: v["status"] for k, v in hum.items()}}
+    r0 = json.loads((VAL / "mom" / "result.json").read_text())
+    prod = {"pooled_bias": r0["bias_pooled"]["production"], "bust_bias": r0["bias_bust"]["production"], "expansion_bias": r0["bias_expansion"]["production"],
+            "state_skill_vs_last1": r0["state"]["skill_vs_last1_production"], "county_skill_vs_last3": r0["county"]["skill_vs_last3_production"],
+            "coverage": {k: v["production"] for k, v in r0["coverage"].items()}, "bias_by_type": r0["bias_by_type"]["production"],
+            "humming": {k: v["status"] for k, v in json.loads((VAL / "mom" / "humming_compare.json").read_text())["before"].items()}}
+    doc = {"id": "E-137", "decision_record": "D-177", "basis": "production db14329 (E-117 baseline), start years 2005-2019, 44,548 county rows; each arm alone",
+           "production": prod, "arms": rows, "state_level_out_of_sample": json.loads((VAL / "state_level_oos.json").read_text())["arms"],
+           "decision": "REJECT every arm: production unchanged" if not any(v["decision"].startswith("pending") for v in rows.values()) else "see arms"}
+    (VAL / "result.json").write_text(json.dumps(doc, indent=1) + "\n")
+    for a, v in rows.items():
+        print(a, v["pooled_bias"], v["bust_bias"], v["expansion_bias"], v["county_mae_gain"], v["state_mae_gain"], [k for k, ok in v["gates"].items() if not ok])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fit", "score", "gates", "humming", "state"])
-    ap.add_argument("arm", nargs="?", choices=[*ARMS, REFERENCE])
+    ap.add_argument("cmd", choices=["fit", "score", "gates", "humming", "state", "summary"])
+    ap.add_argument("arm", nargs="?", choices=[*ARMS, REFERENCE, "prod"])
     a = ap.parse_args()
-    if a.cmd in ("fit", "state"):
-        {"fit": cmd_fit, "state": cmd_state}[a.cmd]()
+    if a.cmd in ("fit", "state", "summary"):
+        {"fit": cmd_fit, "state": cmd_state, "summary": cmd_summary}[a.cmd]()
         return 0
     if not a.arm:
         raise SystemExit("give an arm: " + ", ".join([*ARMS, REFERENCE]))

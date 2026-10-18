@@ -26,7 +26,7 @@ def test_fit_b_matches_brute_force():
             tr += [(0.2, 0.0)] * 3
         b, v = _brute(tr, g)
         f = fit_b(tr, g)
-        assert abs(sum(abs(y - f * x) for y, x in tr) - v) < 1e-9 and (f == b or abs(f) >= abs(b))
+        assert f == b, (t, f, b)
 
 
 def test_fit_b_ties_and_edges():

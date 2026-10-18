@@ -9,7 +9,7 @@ What:   fetch     downloads, through pipeline.http (R7; project User-Agent only)
                     Treasury daily par yield curve files 1990 ... 2026 (the constant-maturity yields H.15 reports).
                   Each file's URL, bytes, SHA-256, access date and, for BPS files, the server's posting time.
         build     validation/experiments/e137/{provenance,state_series,signals}.json: the state permit series, the
-                  state-level back-test rows (start years 1990-2019, plus 2020-2025 without outcomes) and four signals,
+                  state-level back-test rows (start years 1990-2019, plus 2020-2025 for signals and fits; 2021-2025 have no full outcome window) and four signals,
                   each as public on the start year's information date (1 June of the year after the start year, when
                   the start year's annual county permits are public; pipeline/retrocast.py SERIES).
         diagnose  validation/experiments/e137/diagnosis.json: independent expansion and bust episodes in 1990-2019
@@ -61,8 +61,6 @@ from pipeline.http import download, fetch_bytes, sha256_of
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw_asof/e137"
 VAL = ROOT / "validation/experiments/e137"
-EARLY = ROOT / "data/asof/ca_adu_2017/permits_county_annual.parquet"  # BPS county files 1990-1999 (E-058 early permits)
-PERMITS = ROOT / "data/processed/permits_county_annual.parquet"
 BPS_STATE = "https://www2.census.gov/econ/bps/State/"
 BPS_COUNTY = "https://www2.census.gov/econ/bps/County/"
 FHFA_STATE = "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv"
@@ -177,7 +175,7 @@ def county_permits(log: list[dict]) -> pl.DataFrame:
     as-of early table leaves out, such as Dade County FL 12025 before 1997 and the 'statewide' 999 rows, so state sums
     are complete; Connecticut's old counties) and data/processed for 2000 on; sealed county-years dropped at load."""
     cast = [pl.col("geoid").cast(pl.Utf8), pl.col("year").cast(pl.Int64), pl.col("units_total").cast(pl.Float64)]
-    main = sealed.read_county_permits(PERMITS, ["geoid", "year", "units_total"]).select(cast)
+    main = sealed.read_county_permits(sealed.PERMITS, ["geoid", "year", "units_total"]).select(cast)
     rows = [r for f in log if f["group"] == "bps_county_annual" for r in bps.parse_file(RAW / f["file"])]
     early = (pl.DataFrame(rows).with_columns(units_total=pl.sum_horizontal(f"units_{g}" for g in bps.GROUPS))
              .select(cast).filter(pl.col("year") < main["year"].min()))
@@ -192,7 +190,8 @@ def check_early_counties(log: list[dict]) -> dict:
     cast = [pl.col("geoid").cast(pl.Utf8), pl.col("year").cast(pl.Int64), pl.col("units_total").cast(pl.Float64)]
     df = sealed.drop_sealed(pl.DataFrame(rows).with_columns(units_total=pl.sum_horizontal(f"units_{g}" for g in bps.GROUPS))
                             .filter(pl.col("state_fips") != CT).select(cast))
-    early = sealed.read_county_permits(EARLY, ["geoid", "year", "units_total"]).filter(pl.col("year") < 2000).select(cast)
+    # the as-of early table (BPS county files 1990-1999 as built for E-058), sealed county-years dropped at load
+    early = sealed.read_county_permits(ROOT / "data/asof/ca_adu_2017/permits_county_annual.parquet", ["geoid", "year", "units_total"]).filter(pl.col("year") < 2000).select(cast)
     both = df.join(early, on=["geoid", "year"], suffix="_early")
     only = df.join(early, on=["geoid", "year"], how="anti")
     return {"rows_fetched_excluding_connecticut": df.height, "rows_early_table": early.height, "rows_in_both": both.height,
@@ -266,7 +265,8 @@ def parse_old_hvs(path: Path, v: int) -> dict:
         if not m or head is None:
             continue
         key = re.sub(r"[^a-z]", "", m.group(1).lower())
-        hits = [f for n, f in _NORM.items() if n.startswith(key)] if len(key) >= 4 else []
+        # exact name, or a prefix only for names cut at the column width (keys of 9+ letters, e.g. "connecticu")
+        hits = [_NORM[key]] if key in _NORM else [f for n, f in _NORM.items() if n.startswith(key)] if len(key) >= 9 else []
         if len(hits) != 1:
             continue
         vals = m.group(2).split()
@@ -332,7 +332,8 @@ def state_rows(log: list[dict]) -> tuple[list[dict], dict]:
                     return ann.get(y, {}).get(s)
                 if not cset:
                     return None
-                return float(sum(by.get((g, y), 0.0) for g in cset))
+                vals = [by[(g, y)] for g in cset if (g, y) in by]
+                return float(sum(vals)) if vals else None  # no county record that year: missing, not zero
             lvl = [units(y) for y in range(o - SL + 1, o + 1)]
             if any(x is None for x in lvl):
                 continue

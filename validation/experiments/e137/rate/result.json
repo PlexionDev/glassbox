@@ -1,0 +1,224 @@
+{
+ "id": "E-137",
+ "arm": "rate",
+ "decision_record": "D-177",
+ "bias_pooled": {
+  "production": -0.0165,
+  "candidate": 0.0129,
+  "reduction": 0.0036,
+  "bootstrap_se": 0.0282,
+  "n": 44548
+ },
+ "bias_bust": {
+  "production": -0.5814,
+  "candidate": -0.5917,
+  "reduction": -0.0103,
+  "bootstrap_se": 0.0071,
+  "n": 14877
+ },
+ "bias_expansion": {
+  "production": 0.1878,
+  "candidate": 0.2483,
+  "reduction": -0.0606,
+  "bootstrap_se": 0.0063,
+  "n": 29671
+ },
+ "county": {
+  "gain": -0.0213,
+  "se": 0.0036,
+  "mae_production": 0.6013,
+  "mae_candidate": 0.6226,
+  "mae_last3": 0.6028,
+  "skill_vs_last3_production": 0.0015,
+  "skill_vs_last3_candidate": -0.0198,
+  "n": 44548
+ },
+ "state": {
+  "gain": -0.0082,
+  "se": 0.0051,
+  "mae_production": 0.3839,
+  "mae_candidate": 0.3921,
+  "mae_last1": 0.3181,
+  "skill_vs_last1_production": -0.0658,
+  "skill_vs_last1_candidate": -0.074,
+  "n": 740
+ },
+ "coverage": {
+  "county_80": {
+   "production": 0.6744,
+   "candidate": 0.7057
+  },
+  "county_50": {
+   "production": 0.3552,
+   "candidate": 0.4214
+  },
+  "state_80": {
+   "production": 0.5446,
+   "candidate": 0.5324
+  },
+  "state_50": {
+   "production": 0.3054,
+   "candidate": 0.2757
+  }
+ },
+ "bias_by_type": {
+  "production": {
+   "rural": -0.0416,
+   "suburban": 0.0511,
+   "urban": 0.0546
+  },
+  "candidate": {
+   "rural": -0.0047,
+   "suburban": 0.1317,
+   "urban": 0.1453
+  }
+ },
+ "downturn_mae_change": {
+  "mean": 0.0116,
+  "se": 0.0043
+ },
+ "bias_by_start_year": {
+  "production": {
+   "2005": -0.4768,
+   "2006": -0.6867,
+   "2007": -0.7782,
+   "2008": -0.6353,
+   "2009": -0.3441,
+   "2010": -0.0552,
+   "2011": 0.1755,
+   "2012": 0.2405,
+   "2013": 0.2438,
+   "2014": 0.2137,
+   "2015": 0.2014,
+   "2016": 0.2197,
+   "2017": 0.2032,
+   "2018": 0.2046,
+   "2019": 0.205
+  },
+  "candidate": {
+   "2005": -0.4127,
+   "2006": -0.6703,
+   "2007": -0.8861,
+   "2008": -0.724,
+   "2009": -0.2637,
+   "2010": 0.0365,
+   "2011": 0.1386,
+   "2012": 0.3251,
+   "2013": 0.3145,
+   "2014": 0.2679,
+   "2015": 0.1873,
+   "2016": 0.2624,
+   "2017": 0.3578,
+   "2018": 0.3127,
+   "2019": 0.2524
+  }
+ },
+ "gates": {
+  "T1_pooled_bias": true,
+  "T2_bias_bust_and_expansion_each_reduced_by_1se": false,
+  "T3_county_skill_vs_last3_up_by_1se": false,
+  "T4_state_skill_vs_last1_up_by_1se": false,
+  "N1_coverage_80_county_and_state": true,
+  "N2_coverage_50_county_and_state": false,
+  "N3_bias_by_county_type": false,
+  "N5_downturn_guard": true
+ },
+ "passes_all_but_N4": false,
+ "N4_retrocasts": "run only if every other gate passes (registered): not run, the arm already fails",
+ "production_b": -0.05,
+ "fold_b": {
+  "2005": [
+   -0.13,
+   -0.11,
+   -0.1
+  ],
+  "2006": [
+   -0.11,
+   -0.1,
+   -0.1
+  ],
+  "2007": [
+   -0.13,
+   -0.12,
+   -0.11
+  ],
+  "2008": [
+   -0.13,
+   -0.12,
+   -0.11
+  ],
+  "2009": [
+   -0.13,
+   -0.12,
+   -0.12
+  ],
+  "2010": [
+   -0.16,
+   -0.15,
+   -0.15
+  ],
+  "2011": [
+   -0.15,
+   -0.14,
+   -0.14
+  ],
+  "2012": [
+   -0.09,
+   -0.07,
+   -0.07
+  ],
+  "2013": [
+   -0.02,
+   -0.01,
+   -0.01
+  ],
+  "2014": [
+   -0.04,
+   -0.03,
+   -0.02
+  ],
+  "2015": [
+   -0.02,
+   -0.02,
+   -0.01
+  ],
+  "2016": [
+   -0.08,
+   -0.07,
+   -0.06
+  ],
+  "2017": [
+   -0.07,
+   -0.06,
+   -0.06
+  ],
+  "2018": [
+   -0.05,
+   -0.04,
+   -0.03
+  ],
+  "2019": [
+   -0.08,
+   -0.07,
+   -0.06
+  ]
+ },
+ "share_k_by_fold": {
+  "0": 250,
+  "1": 8,
+  "2": 22,
+  "5": 357,
+  "10": 8,
+  "20": 1,
+  "500": 39,
+  "1000": 56
+ },
+ "inputs": {
+  "bt_prod.json": "8bcd815da29ba523eff7b8c4ce7f9ff47918d3981c9664d6b4e057e127e6f62e",
+  "hr_prod.json": "250e53f5d1c629f237d795450eb08d39e882feee337055774b8e7532278eb0b1",
+  "bt_rate.json": "341d58b8f169bb80d4fdaf5a0c0bcfa4c8b5d1353e768914a591995210e5f69e",
+  "hr_rate.json": "dc5694e1202a5b441d41060e0372815714eb965ff6ea36ca2e1ede9074396c3f",
+  "state_cycle_rate.json": "4e87fc613544676dbc009760e3d1588088455d2c6b379b4558d07708843c72d7"
+ },
+ "decision": "REJECT: production unchanged"
+}

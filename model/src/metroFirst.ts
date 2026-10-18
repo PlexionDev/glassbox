@@ -174,6 +174,8 @@ export function scaleGroupDraws(run: BaselineResult, j: number, median: number):
   for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) gyd[h]![d] = med > 0 ? gyd[h]![d]! * (median / med) : gyd[h]![d]! + median / H;
   tot.fill(0);
   for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) tot[d]! += gyd[h]![d]!;
+  const ctd = run.countyTotalDraws?.[j];
+  if (ctd) ctd.set(tot); // keepCountyDraws runs: the group's five-year totals follow the scaled years
   const c = run.counties[j]!;
   run.counties[j] = { ...c, byYear: gyd.map(range), total: range(tot) };
   if (run.counties.length === 1) {
