@@ -47,7 +47,6 @@ import shutil
 import sys
 import time
 import urllib.error
-import urllib.request
 import zipfile
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -131,9 +130,9 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
 
 # --- reading layers out of the archive zips ----------------------------------------------------------
 
-def _headers() -> dict[str, str]:
-    from pipeline.http import user_agent  # same identification as every other download
-    return {"User-Agent": user_agent(), "Accept": "*/*"}
+def _open(url: str, rng: str):
+    from pipeline.http import open_url  # same identification as every other download
+    return open_url(url, timeout=120, extra_headers={"Range": rng})
 
 
 class RangeFile(io.RawIOBase):
@@ -146,8 +145,7 @@ class RangeFile(io.RawIOBase):
     def _resolve(self) -> int:
         for attempt in range(self.retries + 1):
             try:
-                req = urllib.request.Request(self.url, headers=_headers() | {"Range": "bytes=0-0"})
-                with urllib.request.urlopen(req, timeout=120) as resp:
+                with _open(self.url, "bytes=0-0") as resp:
                     self.final = resp.geturl()  # Box redirects to a signed host; re-resolved on failure
                     return int(resp.headers["Content-Range"].split("/")[1])
             except (urllib.error.URLError, TimeoutError, ConnectionError, KeyError):
@@ -175,8 +173,7 @@ class RangeFile(io.RawIOBase):
             return 0
         for attempt in range(self.retries + 1):
             try:
-                req = urllib.request.Request(self.final, headers=_headers() | {"Range": f"bytes={self.pos}-{self.pos + n - 1}"})
-                with urllib.request.urlopen(req, timeout=120) as resp:
+                with _open(self.final, f"bytes={self.pos}-{self.pos + n - 1}") as resp:
                     data = resp.read()
                 if len(data) != n:
                     raise ConnectionError("short read")

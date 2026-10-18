@@ -680,6 +680,9 @@ def criterion_6(fresh) -> dict:
             "summary": "Raleigh and Grand Rapids not pre-registered or scored"}
 
 
+POWER_BASIS = "placebo-distribution MDE (governing; diagnostic MDE shown beside it; Paul, 2026-10-18)"
+
+
 def criterion_7(sobol, stress, e107, power) -> dict:
     plac = []  # single-case D-084 placebos (reported, superseded as the criterion input by E-107)
     for case in RETRO:
@@ -705,13 +708,24 @@ def criterion_7(sobol, stress, e107, power) -> dict:
             for k, a in c["configurations"].items():
                 seeds.append({"state": s, "scenario": sc, "configuration": k, "top3_stable": a["top3_stable_across_seeds"], "same_order": a["top3_same_order"]})
     stable = sum(x["top3_stable"] for x in seeds)
-    prow = power["rows"]
+    # Power is decided on the placebo-distribution MDE; the diagnostic MDE (E-107 diagnosis) is shown beside it in every
+    # row (Paul, 2026-10-18: "the stricter placebo-distribution measure governs, with the diagnostic measure shown beside it").
+    prow = [dict(r, powered=r["expected_over_mde_placebo"] >= 1, powered_diagnostic=r["expected_over_mde"] >= 1,
+                 powered_basis=POWER_BASIS) for r in power["rows"]]
     rule = [r for r in prow if r["in_rule"]]
     powered = [r for r in rule if r["powered"]]
+    powered_diag = [r for r in rule if r["powered_diagnostic"]]
+    c_met = all(r["separates"] for r in powered)
     uncentred = [r["row"] for r in rule if not r["centred"]]
-    under = [r for r in prow if r["kind"] == "case" and r["expected_over_mde"] < 1]
-    lo_u, hi_u = (min(r["expected_over_mde"] for r in under), max(r["expected_over_mde"] for r in under)) if under else (None, None)
     ncase = sum(1 for r in prow if r["kind"] == "case")
+
+    def under(key: str, name: str) -> str:
+        u = [r[key] for r in prow if r["kind"] == "case" and r[key] < 1]
+        return f"{round(100 * min(u))}–{round(100 * max(u))}% of the {name} in {len(u)} of {ncase} cases" if u else f"at least the {name} in every case"
+    flags = [f"Portland (Multnomah): negative measured change, inconclusive under the placebo-based test (expected / MDE "
+             f"{r['expected_over_mde_placebo']:.2f} on the placebo-distribution measure, {r['expected_over_mde']:.2f} on the diagnostic measure; "
+             "limit 33, E-074 missing-middle hold)"
+             for r in rule if r["row"] == "portland_rip_2020" and r["effect_share"] < 0 and not r["separates"] and not r["powered"]]
     parts = [
         {"part": "(a) no spurious effects: placebo effects centred near zero (E-108c)", "status": MET if power["a_met"] else NOT_MET,
          "value": f"{len(rule) - len(uncentred)} of {len(rule)} in-rule pools and cases centred (median placebo effect's 90% interval contains 0, "
@@ -721,17 +735,23 @@ def criterion_7(sobol, stress, e107, power) -> dict:
              + (" (placebo medians below zero: the placebo design itself leans negative there)"
                 if all(r["centring"]["main"]["median"] < 0 for r in rule if not r["centred"]) else "")},
         {"part": "(b) minimum detectable effect reported for every pool and case (E-108c)", "status": REPORTED,
-         "value": f"expected / MDE: " + ", ".join(f"{r['row']} {r['expected_over_mde']}" for r in prow),
+         "value": "expected / MDE, placebo-distribution (governing) / diagnostic: "
+                  + ", ".join(f"{r['row']} {r['expected_over_mde_placebo']:.2f} / {r['expected_over_mde']:.2f}" for r in prow),
          "power": prow},
-        {"part": "(c) separation where powered (expected effect >= MDE)", "status": MET if power["c_met"] else NOT_MET,
-         "value": (f"powered: {', '.join(r['row'] for r in powered)}; separates: {', '.join(r['row'] for r in powered if r['separates']) or 'none'}"
-                   if powered else "no row is powered (met vacuously)"),
-         "gap": None if power["c_met"] else "powered rows that do not separate: " + ", ".join(r["row"] for r in powered if not r["separates"])
-                + ("; Portland's measured change is negative, contrary to the model's expected positive effect (limit 33, E-074 hold)"
-                   if any(r["row"] == "portland_rip_2020" and not r["separates"] and r["effect_share"] < 0 for r in powered) else "")},
+        {"part": "(c) separation where powered (expected effect >= placebo-distribution MDE; diagnostic MDE shown beside it)",
+         "status": MET if c_met else NOT_MET,
+         "value": (f"powered (placebo-distribution MDE): {', '.join(r['row'] for r in powered)}; separates: "
+                   f"{', '.join(r['row'] for r in powered if r['separates']) or 'none'}" if powered
+                   else "no row is powered on the placebo-distribution MDE (met vacuously)")
+                  + (f". Diagnostic MDE (shown beside it, not governing): powered {', '.join(r['row'] for r in powered_diag)}; separates: "
+                     f"{', '.join(r['row'] for r in powered_diag if r['separates']) or 'none'}" if powered_diag
+                     else ". Diagnostic MDE (shown beside it, not governing): no row powered"),
+         "flags": flags,
+         "gap": None if c_met else "powered rows that do not separate: " + ", ".join(r["row"] for r in powered if not r["separates"])},
         {"part": "original rule (D-143, D-147): placebos separate in every pool and case (reported, superseded by E-108c)", "status": REPORTED,
          "value": (f"original rule: {'met' if n_sep_pools == len(pools) and n_sep_cases == len(cases) else 'not met'}"
-                   + (f", underpowered (expected effects {round(100 * lo_u)}–{round(100 * hi_u)}% of MDE in {len(under)} of {ncase} cases). " if under else ". "))
+                   + f", underpowered (expected effects {under('expected_over_mde_placebo', 'placebo-distribution MDE')}; "
+                     f"{under('expected_over_mde', 'diagnostic MDE')}). ")
                   + 
                   f"E-107: placebos separate from the real effect in {n_sep_pools} of {len(pools)} reform-type pools and {n_sep_cases} of {len(cases)} cases "
                   "(two-sided permutation p <= 0.10 across placebo units and dates, outside the placebo 90% band, both variants). Explanation: where the "
@@ -750,11 +770,14 @@ def criterion_7(sobol, stress, e107, power) -> dict:
         {"part": "stress tests (reported)", "status": REPORTED, "value": f"{stress['passed']} of {stress['total']}"},
     ]
     return {"id": 7, "name": "Robustness",
-            "target": "(a) placebo effects centred near zero; (b) every case and pool reports its minimum detectable effect; (c) separation from "
-                      "the placebos where the expected effect is at least the MDE; and the top drivers stable across seeds (E-108c, amending D-143 and D-147)",
+            "target": "(a) placebo effects centred near zero; (b) every case and pool reports its minimum detectable effect, the placebo-distribution "
+                      "MDE governing with the diagnostic MDE beside it; (c) separation from the placebos where the expected effect is at least the "
+                      "placebo-distribution MDE; and the top drivers stable across seeds (E-108c, amending D-143 and D-147; Paul, 2026-10-18)",
             "status": roll_up([p["status"] for p in parts]), "parts": parts,
-            "summary": f"(a) centred {len(rule) - len(uncentred)} of {len(rule)}; (c) powered {', '.join(r['row'] for r in powered) or 'none'}, "
-                       f"separating {sum(r['separates'] for r in powered)}; original rule not met, underpowered; seeds " + parts[5]["value"]}
+            "summary": f"(a) centred {len(rule) - len(uncentred)} of {len(rule)}; (c) powered on the placebo-distribution MDE "
+                       f"{', '.join(r['row'] for r in powered) or 'none'}, separating {sum(r['separates'] for r in powered)} "
+                       f"(diagnostic MDE: {', '.join(r['row'] for r in powered_diag) or 'none'}); original rule not met, underpowered; seeds "
+                       + parts[5]["value"]}
 
 
 def e107_rows(e107) -> list[dict]:
@@ -899,7 +922,7 @@ def markdown(doc: dict) -> str:
     for x in c[1:]:
         o += [f"## {x['id']}. {x['name']}", "", f"Target: {x['target']}. Status: **{x['status']}**.", ""]
         for p in x.get("parts", []):
-            extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "e107", "power") and v is not None}
+            extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "e107", "power", "flags") and v is not None}
             o.append(f"- {p['part']}: **{p['status']}**. " + "; ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in extra.items()))
         if x["id"] == 4:
             cy = x["cycle"]
@@ -919,17 +942,21 @@ def markdown(doc: dict) -> str:
         if x["id"] == 7:
             pw = next(p for p in x["parts"] if "power" in p)["power"]
             o += ["", "E-108c (amends D-143, D-147): per case and pool. Effect = E-107's synthetic-control effect (share of the pre-period level, main variant); "
-                  "placebo p = E-107's two-sided permutation p (main / anticipation-free); MDE = E-107 diagnosis minimum detectable effect, "
-                  "(1.645 + 0.84) x DiD pre-trend SD / sqrt(post years), log points (pools: sqrt(sum MDE^2) / n); expected = the model's own expected "
-                  "effect, log points; powered = expected / MDE >= 1; placebo median = median of the eligible placebo effects (main variant) with its "
-                  "90% bootstrap interval; placebo-distribution MDE = 2.485 x their SD (share; reported, not governing).", "",
-                  "| Case or pool | Effect | Placebo p | MDE (log) | Expected / MDE | Powered? | Separates? | Placebo median (90% CI) | Centred? | Expected / placebo MDE |",
-                  "|---|---|---|---|---|---|---|---|---|---|"]
+                  "placebo p = E-107's two-sided permutation p (main / anticipation-free); placebo-distribution MDE (governing; Paul, 2026-10-18) = "
+                  "2.485 x the SD of the eligible placebo effects (main variant; share of the pre-period level), against the expected share "
+                  "exp(expected log) - 1; diagnostic MDE (shown beside it, not governing) = E-107 diagnosis minimum detectable effect, "
+                  "(1.645 + 0.84) x DiD pre-trend SD / sqrt(post years), log points (pools: sqrt(sum MDE^2) / n), against the model's own expected "
+                  "effect in log points; powered = expected / placebo-distribution MDE >= 1; placebo median = median of the eligible placebo "
+                  "effects (main variant) with its 90% bootstrap interval.", "",
+                  "| Case or pool | Effect | Placebo p | Placebo MDE (share) | Expected / placebo MDE (governing) | Diagnostic MDE (log) | Expected / diagnostic MDE | Powered? | Separates? | Placebo median (90% CI) | Centred? |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
             for r in pw:
                 cm = r["centring"]["main"]
                 o.append(f"| {r['row']}{'' if r['in_rule'] else ' (reported)'} | {r['effect_share']:+.3f} | {r['placebo_p']:.3f} / {r['placebo_p_anticipation_free']:.3f} | "
-                         f"{r['mde_log']:.3f} | {r['expected_over_mde']:.2f} | {'yes' if r['powered'] else 'no'} | {'yes' if r['separates'] else 'no'} | "
-                         f"{cm['median']:+.3f} ({cm['ci_90'][0]:+.3f} to {cm['ci_90'][1]:+.3f}) | {'yes' if r['centred'] else 'no'} | {r['expected_over_mde_placebo']:.2f} |")
+                         f"{r['mde_placebo_share']:.3f} | {r['expected_over_mde_placebo']:.2f} | {r['mde_log']:.3f} | {r['expected_over_mde']:.2f} | "
+                         f"{'yes' if r['powered'] else 'no'} | {'yes' if r['separates'] else 'no'} | "
+                         f"{cm['median']:+.3f} ({cm['ci_90'][0]:+.3f} to {cm['ci_90'][1]:+.3f}) | {'yes' if r['centred'] else 'no'} |")
+            o += [""] + [f"Flagged: {f}." for f in next(p for p in x["parts"] if "flags" in p)["flags"]]
             o += ["", "E-107 (D-147): pooled placebo separation on national county donors (effect = mean post-reform gap as a share of the pre-period level, main variant; separation and label over both variants).", "",
                   "| Pool or case | Effect (90% interval) | Placebo p (main / anticipation-free) | Separates | D-084 label |", "|---|---|---|---|---|"]
             for r in next(p for p in x["parts"] if "e107" in p)["e107"]:
