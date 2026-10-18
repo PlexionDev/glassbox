@@ -23,9 +23,12 @@
 #   make districts-check  all-states check of that build (counts, seats, population sums, shares)
 #   make districts-profile  peak memory and runtime of the full build and check -> validation/compute/districts_profile.json
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
+#   make bandwidth    bandwidth protection status: settings (pipeline/bandwidth.yaml), this month's use, latest run report (D-190)
+#   make bulk-archives  reproducible .tar.gz / .tar.zst archives with SHA256SUMS of the app bundles and input tables
+#                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test test-law law-data app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -65,6 +68,12 @@ test-law:
 	npx --no-install tsc --noEmit -p packages/law
 	npm --prefix packages/law test --silent
 	node packages/law/tools/rules.ts
+
+bandwidth:
+	uv run --frozen python -m pipeline.run --bandwidth-status
+
+bulk-archives:
+	uv run --frozen python -m tools.bulk_archives $(if $(BULK_SETS),--only $(BULK_SETS),)
 
 app:
 	node cli/run.ts --state 42
