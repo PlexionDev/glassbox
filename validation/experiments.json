@@ -4628,6 +4628,25 @@
    "registered": "2026-10-18",
    "decisions": "D-179",
    "decision": "pending"
+  },
+  {
+   "id": "E-140",
+   "date": "2026-10-18",
+   "stage": "D local supply signals (Paul, 2026-10-18; cycle_rules)",
+   "role": "tuning",
+   "title": "Months of finished-lot supply as a baseline signal: source search first; stop if no permissive public source exists",
+   "hypothesis": "Paul (2026-10-18): 'months of finished-lot supply'. Builders start homes on finished (developed, vacant) lots; few months of lot supply should precede fewer permits, many months more. Tested like E-139 only if a permissive public series exists.",
+   "change": "None unless the source step passes. Source step: look for a public, permissive series of finished (vacant developed) lots or months of lot supply, at county, metro or state level, back to at least 2004 (start years 2005-2019 with a lag). Candidates named by Paul: Census Survey of Construction and New Residential Sales fields; HUD; the Federal Reserve. Barred: Zonda/Metrostudy, John Burns (commercial), the national home builders’ association (barred by the repo rules).",
+   "commands": [
+    "source search (documented in validation/experiments/e140/source_search.json)",
+    "ONLY IF S1 passes: a registration amendment with the signal, lag and gates of E-139 before any data is built"
+   ],
+   "expected": "No federal agency publishes a finished-lot count: Census NRS and SOC measure homes (for sale by stage of construction, including not yet started, and their months' supply; lot value and size per home), not developed vacant lots; HUD's housing-market reports republish Census and private data; the Federal Reserve has no lot series (Beige Book anecdotes only). Expect STOP: not tested.",
+   "rule": "S1 (fixed here): a source qualifies only if it (a) measures finished or developed vacant lots, or months of their supply, not homes; (b) is public and permissive (federal or public-domain, or an open licence allowing reuse and redistribution, terms checked); (c) covers at least 10 of the start years 2005-2019 at state level or finer, as published then or with a documented conservative lag. If none qualifies: STOP, record 'not tested: no permissive source', no proxy substituted (a different measure, e.g. new homes for sale not yet started, would be a new experiment for Paul to ask for). If one qualifies: amend this registration with E-139's signal form, lag, partial pooling and gates before building anything.",
+   "disclosures": "No data read. Commercial lot-supply series (Zonda's New Home Lot Supply Index, Metrostudy, John Burns) and builder-association surveys are not opened or used.",
+   "registered": "2026-10-18",
+   "decisions": "D-180",
+   "decision": "pending"
   }
  ]
 }
