@@ -3289,7 +3289,7 @@
     "retrocasts": "CA 2017 and NH 2017 as-of reruns identical to before (no cell ends before 2016, so the overlay's flat factor applies unchanged; CA uses prior rates, so no county shrinks); scores unchanged (tuning, not gating)",
     "guard": "assertAduTuningRows unchanged and passing (run.ts, cli/adu-transfer.ts; tests)",
     "panels": "external benchmark panel and scorecard rebuilt: ADU rows move with the headlines (PA share of plan gap 0.047 -> 0.040); scorecard transfer row uses each state's leave-one-state-out factor (3/4 in band: OR urban 0.44 below). The live-run speed row misses (8.4 s vs 5 s) on the base commit too (7.6 s: the E-094 long-range block), not from E-100",
-    "review": "Independent code-reviewer agent: approve with fixes; independent joint-normal solve matches pool.json. Applied: (1) a year-to-year term tau (0.353, chosen after seeing in-sample coverage 34% -> 84%) was added at review and then WITHDRAWN per Paul, 2026-10-17, to be tested separately (E-106); the model uses the registered California form; tau stays only as a diagnostic in ca_year_check.json; (2) limit 30 bias direction corrected; (3) as-of runs use no evidence cell at all (admissibleCells; the cells' estimates rest on today's calibration); (4) pooling settings must be fixed (throws otherwise); (5) a county type missing from the pooled factors throws instead of falling back; (6) cells use ln((obs+0.5)/(est+0.5)) and 1/(obs+0.5), so a zero cell is usable; (7) reported factor ranges labelled normal approximations; (8) golden-diff classifier hardened; (9) scorecard comment; (10) cli/adu-units.ts noted as flat-factor; (11) tests: closed-form posterior, fixed prior, zero cell, one-type borrowing, as-of cells, missing type. Disclosed, not changed: the county deviation uses the type level including the county (not leave-one-out; conservative); both types share one flat draw."
+    "review": "Independent code-reviewer agent: approve with fixes; independent joint-normal solve matches pool.json. Applied: (1) a year-to-year term tau (0.353, chosen after seeing in-sample coverage 34% -> 84%) was added at review and then WITHDRAWN per Paul, 2026-10-17, to be tested separately (E-106); the model uses the registered California form; tau stays only as a diagnostic in ca_year_check.json; (2) limit 31 bias direction corrected; (3) as-of runs use no evidence cell at all (admissibleCells; the cells' estimates rest on today's calibration); (4) pooling settings must be fixed (throws otherwise); (5) a county type missing from the pooled factors throws instead of falling back; (6) cells use ln((obs+0.5)/(est+0.5)) and 1/(obs+0.5), so a zero cell is usable; (7) reported factor ranges labelled normal approximations; (8) golden-diff classifier hardened; (9) scorecard comment; (10) cli/adu-units.ts noted as flat-factor; (11) tests: closed-form posterior, fixed prior, zero cell, one-type borrowing, as-of cells, missing type. Disclosed, not changed: the county deviation uses the type level including the county (not leave-one-out; conservative); both types share one flat draw."
    },
    "closed": "2026-10-17",
    "note": "ADOPTED under the registered rule: both checks pass, the guard holds, the retrocasts are unchanged and the golden diff stays in the ADU path. A review-stage California year-to-year term was withdrawn per Paul, 2026-10-17 (to be tested separately, E-106): E-100 stands exactly as registered plus the non-tau review fixes, and California county ranges are disclosed as too narrow (in-sample 2023 coverage 34%). One mechanism everywhere: every state's factor is the same pooled model with its own evidence (Oregon, New Hampshire) or its county type's pool (all others); California is the reference and its tuning counties move to their own permits. The headline effect comes from the type split the flat factor ignored (not urban about 1.1x California, urban 0.28-0.45x): states whose ADU output sits in urban counties fall (PA -14%, TX -25%, FL -26%, WA [withheld under D-157 (no-inspection rule); value hashed: masked:c1031b3a6327a892], OH -12%), NH rises slightly. Limits: the evidence is two states; the prior was set from these cells (E-022), so the evidence states use them twice; the leave-one-state-out check is not blind; with two states the type share (0.5) and the similarity rule cannot be tested; Oregon's urban cell is still 0.44x its leave-one-out factor; Washington's cell (1.47, mixed measures) is not used."
@@ -3622,51 +3622,6 @@
    "review": "Independent code-reviewer agent: approve with fixes; results and humming reproduced byte for byte; prereg code unchanged before the run. Applied after the run (no effect, p, interval or separation changed): (1) pool condition (d) now checks the POOL's sign under each case's leave-one-donor-out and each case left out, as the rule reads (the code had required each case's own sign; ADU main (d) now passes; every pool still fails b and c); (2) a DiD placebo element is kept when its synthetic fit fails (no element was dropped); (3) pool JSON no longer reports the draw count as n_eligible; (4) wording: California 2024-25 'dropped at load, never used'; pre-fit result stated as 3 of 6 at or under 0.10; (5) criterion 5 counts the 9 rule rows; p printed to 3 decimals; event-time definition and empty-placebo guard documented; (6) tests for p, quantile, interval and the pool sign rule. Disclosed, not changed: the two-sided p assumes placebos centred at zero (Houston's band is off-centre); fake windows (3 years) also include the main variant's anticipation year."
   },
   {
-   "id": "E-115",
-   "date": "2026-10-17",
-   "stage": "D fix (baseline centring; Paul ruling on E-105)",
-   "role": "tuning",
-   "title": "Baseline centring correction alone: median-matched shocks (centre median), no share pull, no drift, with E-105's gates",
-   "hypothesis": "The E-105 diagnosis found a structural centring gap: shocks are centred so each county's MEAN matches the recent level, so the median sits below it (+0.046 pooled on the eight E-058 origins; +0.018 to +0.051 at all 16 origins 2005-2020) and this gap is the whole loss to the last-3-year average x 5. Median-matching each county's draws to its recent level removes it. Expected from E-062 (same mechanism, scored under a different rule): county MAE equal to the last-3-year average (a tie), statewide lead kept, bias about +0.18 (fails G2), coverage near 0.74; retrocasts move as E-105 C1's place series did (centring only there), so G4 is at risk.",
-   "change": "No new model code: model/src/baseline.ts centre 'median' (E-062). cli/run.ts --baseline-centre mean|median (what-if; enters the run ID) and a centre_on_median entry read from assumptions/baseline.yaml if present (1 = median; none today); cli/baseline-backtest.ts --centre now defaults to the production centre from assumptions/baseline.yaml, and the calibration-input guard accepts the production centre. No fitted parameter, so no fold fitting; same data and folds as E-105 (eight E-058 origins scored; downturn origins 2005-2009 for G5; range widths leave-one-origin-out from validation/baseline_backtest.json; sealed county-years dropped at load; the six tuning cases re-run as of their dates without (C0) and with the candidate). Script pipeline/e115_centre.py; result validation/experiments/e115/result.json.",
-   "commands": [
-    "uv run python -m pipeline.e115_centre score",
-    "uv run python -m pipeline.e115_centre retro",
-    "uv run python -m pipeline.e115_centre headlines",
-    "uv run python -m pipeline.e115_centre gates",
-    "IF ADOPTED: centre_on_median: 1 in assumptions/baseline.yaml; regenerate validation/baseline_backtest.json (E-058 calibration-input command), validation/baseline_benchmarks.json with --humming-rows validation/baseline_humming_rows.json, validation/baseline_range_errors.json (E-063 command) and validation/baseline_backtest_calibrated.json; make humming; make golden ACCEPT=E-115 and make golden-ci ACCEPT=E-115 after a field diff; external benchmark panel runs and rebuild; make scorecard; bills runs re-checked"
-   ],
-   "expected": "G1a pass, G1b tie (pass), G2 FAIL (pooled about +0.18; urban about +0.32), G3 pass, G4 at risk (about 1.1-1.2x), G5 pass (about +0.02). Most likely REJECT.",
-   "rule": "E-105's gates unchanged, applied to the single candidate: ADOPT only if ALL of G1a (statewide: last-3-year average x 5 minus candidate mean absolute log error > 1 x SE clustered by state), G1b (county: E-058 verdict vs the last-3-year average beats or ties), G2 (|pooled median signed log error| <= 0.10 and the same for rural, suburban and urban), G3 (pooled 80% coverage 0.70-0.90 for counties and for statewide totals), G4 (six tuning cases: mean interval score / actual <= 1.10 x C0's, and no case inside its 80% range under C0 falls outside), G5 (origins 2005-2009: candidate minus production county mean absolute log error <= 0.05) hold, all on the E-058 origins except G4 and G5. Otherwise REJECT: production unchanged, bias disclosed. Reported either way: every gate metric before and after, bias by type, year and origin, |bias| reduction with its state-block bootstrap SE (2,000 resamples, seed 105), PA and NH baseline headlines.",
-   "disclosures": "Not blind: E-062 scored the same mechanism (2026-10-16) and E-105 scored C1, which includes it, before this registration; E-115 exists because Paul ruled on E-105 (C1 not adopted; centring alone to be tested with E-105's gates). E-105's G5 and G4 tolerance carried over unchanged. Back-test widths come from the production (mean-centred) calibration input, as in E-105; E-062 used a re-centred one. G4 uses each case's committed refit folder (range widths not regenerated).",
-   "registered": "2026-10-17",
-   "decisions": "D-148",
-   "decision": "reject",
-   "before": {
-    "basis": "production, eight E-058 origins, widths leave-one-origin-out (as E-105)",
-    "county_mae": "0.551; vs last-3 -0.017 +/- 0.004 (loses)",
-    "statewide_mae": "0.231; beats last-3 by 0.060 +/- 0.006",
-    "bias": "+0.231; rural +0.207, suburban +0.299, urban +0.384",
-    "coverage_80": "county 0.721, statewide 0.709",
-    "retrocasts_C0": "mean IS/actual 13.07 (today's merged code)",
-    "PA": "136,542 (119,061-167,130)",
-    "NH": "26,790 (21,279-37,520)"
-   },
-   "after": {
-    "county_mae": "0.532; beats last-3 by 0.0026 +/- 0.0012 (G1b pass)",
-    "statewide_mae": "0.209; beats last-3 by 0.082 +/- 0.008 (G1a pass)",
-    "bias": "+0.182 (reduction 0.049, bootstrap SE 0.004); rural +0.151, suburban +0.255, urban +0.309 (G2 FAIL); by year +0.01/+0.11/+0.17/+0.20/+0.24",
-    "coverage_80": "county 0.736, statewide 0.744 (G3 pass)",
-    "interval_score_80": "2.933 -> 2.865",
-    "retrocasts": "mean IS/actual 15.18 = 1.161 x C0 (G4 FAIL: Portland 61.6 -> 73.5, Minneapolis 4.48 -> 5.04, Austin 9.47 -> 9.62, Houston 1.02 -> 1.03; ADU cases unchanged; none leaves its range)",
-    "downturn": "county MAE +0.017 +/- 0.002 (G5 pass)",
-    "PA": "139,255 (121,286-170,552), +2.0%; net homes 164,702 -> 167,404",
-    "NH": "26,918 (21,386-37,650), +0.5%; net homes 26,062 -> 26,194"
-   },
-   "note": "Fails G2 (bias by type) and G4 (retrocast tolerance, 1.161 x against 1.10); passes G1a, G1b (narrowly beats the last-3-year average), G3 and G5. Production, assumptions and golden outputs unchanged; the bias stays disclosed (limit 23, calibration card). The centring correction is the part of C1 that fails G4 (C1 1.160 x): raising city 2-4 unit baselines that were already above their outcomes (Portland, Minneapolis, Austin). D-148. Review notes: C0 passes --baseline-centre mean explicitly (identical behaviour to production, different run IDs); the plain-language bias sentence reads 'about 16%' (log +0.18 = about 16% under, the item's own convention), not Paul's draft 18%; E-105's closed note gained merge and seal-record context in 3924e14 (no result changed).",
-   "closed": "2026-10-17"
-  },
-  {
    "id": "E-108",
    "date": "2026-10-17",
    "stage": "D reporting (humming, deciles)",
@@ -3803,7 +3758,52 @@
     "tests": "make test, make humming, make rules-check pass"
    },
    "closed": "2026-10-17",
-   "note": "ADOPTED as the criterion 7 rule (Paul's ruling); criterion 7 stays not met under it. Independent code-reviewer: approve once the pool bootstrap followed the registration; fixed before adoption: each pool replicate now rebuilds 5,000 draws as registered (verdicts unchanged), gap texts derived from the rows, original-rule text computed and guarded, share-unit note in power.json, the governing-vs-placebo MDE caveat in limit 33 and the D-147 amendment (on the placebo MDE no row reaches 1: Portland 0.54), limit 32 pointer, formula and median-interval tests."
+   "note": "ADOPTED as the criterion 7 rule (Paul's ruling); criterion 7 stays not met under it. Independent code-reviewer: approve once the pool bootstrap followed the registration; fixed before adoption: each pool replicate now rebuilds 5,000 draws as registered (verdicts unchanged), gap texts derived from the rows, original-rule text computed and guarded, share-unit note in power.json, the governing-vs-placebo MDE caveat in limit 33 and the D-147 amendment (on the placebo MDE no row reaches 1: Portland 0.54), limit 32 pointer, formula and median-interval tests. Amended (Paul, 2026-10-18): the placebo-distribution MDE governs (c), the diagnostic MDE is shown beside it; no row is then powered and (c) is met vacuously; Portland is flagged as 'negative measured change, inconclusive under the placebo-based test' (limit 33). power.json regenerated with both bases (powered / c_met governing, powered_diagnostic / c_met_diagnostic beside them; every other value unchanged; E-107 reproduced exactly), and humming applies the same basis (D-143, D-147 amendments)."
+  },
+  {
+   "id": "E-115",
+   "date": "2026-10-17",
+   "stage": "D fix (baseline centring; Paul ruling on E-105)",
+   "role": "tuning",
+   "title": "Baseline centring correction alone: median-matched shocks (centre median), no share pull, no drift, with E-105's gates",
+   "hypothesis": "The E-105 diagnosis found a structural centring gap: shocks are centred so each county's MEAN matches the recent level, so the median sits below it (+0.046 pooled on the eight E-058 origins; +0.018 to +0.051 at all 16 origins 2005-2020) and this gap is the whole loss to the last-3-year average x 5. Median-matching each county's draws to its recent level removes it. Expected from E-062 (same mechanism, scored under a different rule): county MAE equal to the last-3-year average (a tie), statewide lead kept, bias about +0.18 (fails G2), coverage near 0.74; retrocasts move as E-105 C1's place series did (centring only there), so G4 is at risk.",
+   "change": "No new model code: model/src/baseline.ts centre 'median' (E-062). cli/run.ts --baseline-centre mean|median (what-if; enters the run ID) and a centre_on_median entry read from assumptions/baseline.yaml if present (1 = median; none today); cli/baseline-backtest.ts --centre now defaults to the production centre from assumptions/baseline.yaml, and the calibration-input guard accepts the production centre. No fitted parameter, so no fold fitting; same data and folds as E-105 (eight E-058 origins scored; downturn origins 2005-2009 for G5; range widths leave-one-origin-out from validation/baseline_backtest.json; sealed county-years dropped at load; the six tuning cases re-run as of their dates without (C0) and with the candidate). Script pipeline/e115_centre.py; result validation/experiments/e115/result.json.",
+   "commands": [
+    "uv run python -m pipeline.e115_centre score",
+    "uv run python -m pipeline.e115_centre retro",
+    "uv run python -m pipeline.e115_centre headlines",
+    "uv run python -m pipeline.e115_centre gates",
+    "IF ADOPTED: centre_on_median: 1 in assumptions/baseline.yaml; regenerate validation/baseline_backtest.json (E-058 calibration-input command), validation/baseline_benchmarks.json with --humming-rows validation/baseline_humming_rows.json, validation/baseline_range_errors.json (E-063 command) and validation/baseline_backtest_calibrated.json; make humming; make golden ACCEPT=E-115 and make golden-ci ACCEPT=E-115 after a field diff; external benchmark panel runs and rebuild; make scorecard; bills runs re-checked"
+   ],
+   "expected": "G1a pass, G1b tie (pass), G2 FAIL (pooled about +0.18; urban about +0.32), G3 pass, G4 at risk (about 1.1-1.2x), G5 pass (about +0.02). Most likely REJECT.",
+   "rule": "E-105's gates unchanged, applied to the single candidate: ADOPT only if ALL of G1a (statewide: last-3-year average x 5 minus candidate mean absolute log error > 1 x SE clustered by state), G1b (county: E-058 verdict vs the last-3-year average beats or ties), G2 (|pooled median signed log error| <= 0.10 and the same for rural, suburban and urban), G3 (pooled 80% coverage 0.70-0.90 for counties and for statewide totals), G4 (six tuning cases: mean interval score / actual <= 1.10 x C0's, and no case inside its 80% range under C0 falls outside), G5 (origins 2005-2009: candidate minus production county mean absolute log error <= 0.05) hold, all on the E-058 origins except G4 and G5. Otherwise REJECT: production unchanged, bias disclosed. Reported either way: every gate metric before and after, bias by type, year and origin, |bias| reduction with its state-block bootstrap SE (2,000 resamples, seed 105), PA and NH baseline headlines.",
+   "disclosures": "Not blind: E-062 scored the same mechanism (2026-10-16) and E-105 scored C1, which includes it, before this registration; E-115 exists because Paul ruled on E-105 (C1 not adopted; centring alone to be tested with E-105's gates). E-105's G5 and G4 tolerance carried over unchanged. Back-test widths come from the production (mean-centred) calibration input, as in E-105; E-062 used a re-centred one. G4 uses each case's committed refit folder (range widths not regenerated).",
+   "registered": "2026-10-17",
+   "decisions": "D-148",
+   "decision": "reject",
+   "before": {
+    "basis": "production, eight E-058 origins, widths leave-one-origin-out (as E-105)",
+    "county_mae": "0.551; vs last-3 -0.017 +/- 0.004 (loses)",
+    "statewide_mae": "0.231; beats last-3 by 0.060 +/- 0.006",
+    "bias": "+0.231; rural +0.207, suburban +0.299, urban +0.384",
+    "coverage_80": "county 0.721, statewide 0.709",
+    "retrocasts_C0": "mean IS/actual 13.07 (today's merged code)",
+    "PA": "136,542 (119,061-167,130)",
+    "NH": "26,790 (21,279-37,520)"
+   },
+   "after": {
+    "county_mae": "0.532; beats last-3 by 0.0026 +/- 0.0012 (G1b pass)",
+    "statewide_mae": "0.209; beats last-3 by 0.082 +/- 0.008 (G1a pass)",
+    "bias": "+0.182 (reduction 0.049, bootstrap SE 0.004); rural +0.151, suburban +0.255, urban +0.309 (G2 FAIL); by year +0.01/+0.11/+0.17/+0.20/+0.24",
+    "coverage_80": "county 0.736, statewide 0.744 (G3 pass)",
+    "interval_score_80": "2.933 -> 2.865",
+    "retrocasts": "mean IS/actual 15.18 = 1.161 x C0 (G4 FAIL: Portland 61.6 -> 73.5, Minneapolis 4.48 -> 5.04, Austin 9.47 -> 9.62, Houston 1.02 -> 1.03; ADU cases unchanged; none leaves its range)",
+    "downturn": "county MAE +0.017 +/- 0.002 (G5 pass)",
+    "PA": "139,255 (121,286-170,552), +2.0%; net homes 164,702 -> 167,404",
+    "NH": "26,918 (21,386-37,650), +0.5%; net homes 26,062 -> 26,194"
+   },
+   "note": "Fails G2 (bias by type) and G4 (retrocast tolerance, 1.161 x against 1.10); passes G1a, G1b (narrowly beats the last-3-year average), G3 and G5. Production, assumptions and golden outputs unchanged; the bias stays disclosed (limit 23, calibration card). The centring correction is the part of C1 that fails G4 (C1 1.160 x): raising city 2-4 unit baselines that were already above their outcomes (Portland, Minneapolis, Austin). D-148. Review notes: C0 passes --baseline-centre mean explicitly (identical behaviour to production, different run IDs); the plain-language bias sentence reads 'about 16%' (log +0.18 = about 16% under, the item's own convention), not Paul's draft 18%; E-105's closed note gained merge and seal-record context in 3924e14 (no result changed).",
+   "closed": "2026-10-17"
   },
   {
    "id": "E-116",
@@ -3835,7 +3835,7 @@
     "line_if_adopted": "PA 171 (140-211) over 2027-2031, far below the registered 700-2,500; NH 92 (68-123), inside its registered 60-400 only because its 29 projects are cleanly coded",
     "part2": "guard test passes with the opt-in line on the audit copy of its inputs; goldens unchanged with the line off (3/3, 7/7; field diff 0 changed, 0 new); not re-accepted"
    },
-   "note": "NOT ADOPTED, overriding the registered adoption rule (Part 1 not evaluable would allow adoption if Part 2 passes; the registration sends a not-evaluable check to Paul as a judgment call): Paul to confirm (D-149). Part 2 (3) passes mechanically, but the line's own inputs show the conversion is invalid because of missing and inconsistent HUD codes, so adopting it would publish a number known to be wrong. Disclosed instead (limit 34, calibration card, lever file), as Paul's fallback provides. The code is kept off by default (--lihtc-line; input file not committed; inputs and check in validation/experiments/e116/). Deviations: the HUD source (eGIS layer instead of huduser.gov) and the windows (amendment fff8717, before any comparison). One early IRS request carried a contact email in its User-Agent; every later request used the project agent (pipeline/http.py). Further deviations from the registration text: register id US-RP-LIHTC-2012-2019 became US-RP-LIHTC-2011-2019 (2011 amounts added); the line is opt-in (--lihtc-line, --lihtc-line-file) instead of on by default with --without-lihtc-line; z1 and z2 (level and growth) are drawn independently although they correlate about 0.8 in the fit, so the range is somewhat narrow; allocation years after placed-in-service years count as lag 0."
+   "note": "Ruling (Paul, 2026-10-18): not adopted: data-validity deviation (the available HUD extract was too incomplete to produce a valid estimate); Paul, 2026-10-18. Paul: \"the LIHTC line stays out with the disclosure, recorded as a data-validity deviation ... I'll download the full HUD LIHTC Database by hand from huduser.gov; when it's in place, redo the line as a new pre-registered experiment.\" The redo is a new experiment with its own number, not a re-run of E-116 (docs/TUNING-PROGRAM.md, Amendments, 2026-10-18). Record before the ruling: NOT ADOPTED, overriding the registered adoption rule (Part 1 not evaluable would allow adoption if Part 2 passes; the registration sends a not-evaluable check to Paul as a judgment call): Paul to confirm (D-149). Part 2 (3) passes mechanically, but the line's own inputs show the conversion is invalid because of missing and inconsistent HUD codes, so adopting it would publish a number known to be wrong. Disclosed instead (limit 34, calibration card, lever file), as Paul's fallback provides. The code is kept off by default (--lihtc-line; input file not committed; inputs and check in validation/experiments/e116/). Deviations: the HUD source (eGIS layer instead of huduser.gov) and the windows (amendment fff8717, before any comparison). One early IRS request carried a contact email in its User-Agent; every later request used the project agent (pipeline/http.py). Further deviations from the registration text: register id US-RP-LIHTC-2012-2019 became US-RP-LIHTC-2011-2019 (2011 amounts added); the line is opt-in (--lihtc-line, --lihtc-line-file) instead of on by default with --without-lihtc-line; z1 and z2 (level and growth) are drawn independently although they correlate about 0.8 in the fit, so the range is somewhat narrow; allocation years after placed-in-service years count as lag 0."
   },
   {
    "id": "E-117",
@@ -3928,6 +3928,206 @@
    "note": "Not adopted under the pre-registered rule at first; ADOPTED 2026-10-18 as a logged deviation (see deviation). The registered mechanism passed all six gates, but the independent code review found that production drew the between-state term independently for each county, so the shared state shift averaged out of state totals (the per-county ranges scored for criterion 1 were right; state sums were not). The amendment (one state-shift draw per draw index shared by the run state's counties; cli/run.ts, model/src/eligibility.ts) is the faithful implementation; with it, gate N3 fails on New Hampshire's ADU median, 26 -> 25 homes (-3.8%), a one-home move that the whole-home output cannot resolve against a 2% tolerance. Under the rule, not adopted; eligible_lot_state_pooling stays absent (off). Whether to adopt the amended mechanism as a logged deviation is Paul's call. If adopted: state hold-out 0.762 / 0.580 (CI 0.650-0.944 / 0.412-0.835, 9 states), county hold-out 0.793 / 0.534, interval scores lower in both; Indiana and Washington stay under-covered and the other seven states over-covered (state-weighted 0.84 / 0.67). Review also noted: the shrinkage uses P (state absent from the fit) as the prior for in-fit mean errors, so weights are somewhat high and remaining variance somewhat low for heavily weighted states (Indiana); a separate experiment if pursued. Code fixes kept (inert while off): shared draw, scorecard reads production_ranges when present, guards in one_way and humming, near-zero variance branch.",
    "closed": "2026-10-17",
    "deviation": "LOGGED DEVIATION (Paul, 2026-10-18): adopt the amended (shared-draw) mechanism although gate N3 failed. Paul's ruling: the 2% tolerance could not resolve a one-home change at a count of 26 (NH ADU median 26 -> 25), so the rule was mis-specified for small counts; future gates carry a small-count floor (e.g. within 2% or 2 homes, whichever is larger; added to the gate style in docs/TUNING-PROGRAM.md by another helper). Adopted: eligible_lot_state_pooling = 1 (assumptions/eligibility.yaml, eligibility-v3); validation writes production_ranges; criterion 1 eligible-lot rows read them (state hold-out 0.762 / 0.580, county 0.793 / 0.534, both met); scorecard row 0.793; goldens accepted under E-119 after a field diff (validation/experiments/e119/golden_field_diff_adoption_{live,fixtures}.json: only eligible lots, ADU, ADU types, missing middle, ADU sensitivity, long-range context and the report-only rent-price block move; baselines, parking, fees and TOD unchanged; WA masked); external benchmark panel and scorecard rebuilt."
+  },
+  {
+   "id": "E-121",
+   "date": "2026-10-17",
+   "stage": "D fix (cycle-signal series E-120 onward, cycle rules 2026-10-17)",
+   "role": "tuning",
+   "title": "Price-to-cost ratio as a cycle signal: the baseline's trend responds to the lagged ratio of FHFA home values to the cost floor's own construction cost (BPS 1-unit valuation), metro with partial pooling to state, coefficient fitted leave-state-out; tested alone against the production baseline (with E-117)",
+   "hypothesis": "The baseline holds the recent level, so it runs high in the 2005-2009 bust (-0.56) and low in the 2010s expansion (+0.23; E-108b). When home values are high against construction cost relative to a market's own 15-year norm (2005-2007), building has run ahead and falls; when low (2011-2016), it recovers. A drift proportional to that signal, with one coefficient fitted out of sample, should cut the phase biases in both directions and raise county and state skill. Built without outcomes before this registration: the signal by start year (validation/experiments/e121/signal.json) has a state median of +0.03 to +0.06 at 2005-2008, -0.15 to -0.19 at 2012-2016, +0.17 at 2025 (production); its sign pattern was seen before registration, no outcome was read.",
+   "change": "pipeline/e121_price_cost.py (new; method in its header). Signal x per county and start year o: t = o - 1; r(y) = log(FHFA all-transactions index, annual mean of quarters) - log(BPS 1-unit valuation per unit summed over the market's counties); x = r(t) - mean r(t-14..t); market = OMB 2023 metropolitan division else MSA (Census list1_2023.xlsx; not Geocorr); x_c = lam x_market + (1 - lam) x_state, lam = N/(N + 500), N = market's mean 1-unit permits a year in the window (fixed, judgment); outside a metro or without a full market window: x_state; no signal (DC before 2012, Montana at 2025 whose 2024-25 permits are sealed): 0. Counties enter sums only with records in all 15 window years (fixed composition); sealed county-years dropped at load and every sum guarded (assert_unsealed_years). Response: annual log drift g = beta x_c on each county's draws, exp(g s), s = years since the last data year (model/src/baseline.ts anchor drift, the E-105 C2 path), layered on the production anchor (E-117's centring, weight 1 for county totals) or weight 0 where none; one beta everywhere (D-136; the partial pooling is in the signal, metro toward state by evidence). cli/baseline-backtest.ts --cycle-drift (per-origin drift by county; refused for the calibration input) and cli/run.ts --baseline-cycle-drift (candidate checks; enters the run ID); with no drift file both are unchanged (checked: an empty drift file reproduces production rows exactly at origin 2012). Fit (out of sample): for scored state S and start year o, beta minimises pooled county mean absolute log error on production rows of the other states at start years in 2005-2019 whose outcome windows do not overlap o (|o' - o| >= 5); grid -0.50..+0.50 step 0.01, ties to smaller |beta|; the fit uses rows' annual medians (approximate); scoring runs the candidate in the back-test. Production beta = fit on all states, 2005-2019 (retrocasts, PA/NH headlines). Sources: FHFA hpi_at_state.csv and hpi_at_metro.csv (federal, public domain; terms https://www.fhfa.gov/data/hpi), Census/OMB list1_2023.xlsx (public domain); SHA-256 and fetch time in validation/experiments/e121/provenance.json; automated download (pipeline.http, project User-Agent, no email).",
+   "commands": [
+    "uv run python -m pipeline.e121_price_cost fetch",
+    "uv run python -m pipeline.e121_price_cost signal",
+    "uv run python -m pipeline.e121_price_cost rows",
+    "uv run python -m pipeline.e121_price_cost fit",
+    "uv run python -m pipeline.e121_price_cost score",
+    "uv run python -m pipeline.e121_price_cost retro",
+    "uv run python -m pipeline.e121_price_cost headlines",
+    "uv run python -m pipeline.e121_price_cost gates",
+    "make humming (before) and a shadow-tree humming with the candidate's E-058 benchmark table, humming rows and cycle-bias rows (after)",
+    "IF ADOPTED: production signal table and beta in assumptions/baseline.yaml and data pipeline; regenerate baseline validation files; make golden ACCEPT=E-121 and make golden-ci ACCEPT=E-121 after a field diff; panel, scorecard, bills runs"
+   ],
+   "expected": "Uncertain. Bust bias falls (high signal at 2005-2008 with beta < 0 from expansion folds), expansion bias falls partly; county skill gain small; state skill gain possible; the leave-state-out fold at a bust start year is fitted only on 2010-2019 starts, so the sign must carry across phases. Likely fails at least one of T2-T4 or N4. Most likely REJECT.",
+   "rule": "Production = the integration baseline including E-117 (D-150; county anchor weight 1), merged before any gate run. Scored on start years 2005-2019 (county five-year totals, sealed county-years dropped, range widths leave-one-origin-out from validation/baseline_backtest.json, each county with the beta fitted without its state and without overlapping outcome windows). ADOPT only if ALL hold. TARGET: T1 pooled bias: |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 121), or the candidate's |bias| <= 0.05 and no more than production's + 0.01; T2 phase bias: |median signed log error| falls by more than one bootstrap SE in the bust (start years 2005-2009) AND in the expansion (2010-2019); T3 county skill vs last3: production minus candidate county mean absolute log error (paired by county and start year) > 1 x its SE clustered by state; T4 state skill vs last1: production minus candidate statewide mean absolute log error (paired by state and start year) > 1 x its SE clustered by state. NO WORSE: N1 |80% coverage - 0.80| no more than production's + 0.02, for counties and for statewide totals; N2 |50% coverage - 0.50| no more than production's + 0.02, both levels; N3 for rural, suburban, urban |median signed error| no more than production's + 0.02; N4 six tuning cases re-run as of their dates (production beta, signal at each case's last data year): mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009, candidate minus production county mean absolute log error <= 0.05. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: one comparison table (targets, no-worse checks, humming scorecard before and after), betas by fold, PA and NH headlines.",
+   "disclosures": "Signal built and summarised (state medians by start year) before this registration; no outcome, fit or score computed. FHFA indexes are the current vintage (revised quarterly; no archived vintage used): the extra year of lag is the documented conservative substitute; the 2023 delineation is used for every year. BPS valuation is what the permit applicant declares (composition: larger homes raise it). Leave-state-out still learns the common national cycle from other states, but only from non-overlapping outcome windows; at bust start years the fit uses expansion start years only. N4 uses the all-origin beta (fitted on outcomes to 2024) for cases as of 2013-2023: a no-harm check, not an as-of forecast (as E-105 G4). Overlap: E-120 (metro-first) also uses a CBSA delineation; E-122 (migration) is another cycle signal; neither is built on. Sealed: Raleigh, Grand Rapids, Spokane and Montana permits never enter a sum (dropped at load, guarded); FHFA prices are not sealed outcomes.",
+   "registered": "2026-10-17",
+   "decisions": "D-155",
+   "decision": "reject",
+   "before": {
+    "basis": "production (E-117 county centring), start years 2005-2019, 44,548 county forecasts, widths leave-one-origin-out",
+    "bias": "pooled -0.017; bust -0.581, expansion +0.188; rural -0.042, suburban +0.051, urban +0.055",
+    "county_mae": "0.601 (last3 0.603; skill +0.002)",
+    "statewide_mae": "0.384 (last1 0.318; skill -0.066)",
+    "coverage": "county 80% 0.674, 50% 0.355; statewide 80% 0.545, 50% 0.305",
+    "retrocasts_C0": "mean IS/actual 13.07",
+    "humming_e058": "criterion 3 met (county ties last3, -0.0014 +/- 0.0008); criterion 4 not met (+0.184; urban +0.315)",
+    "PA": "138,620 (120,694-169,533)",
+    "NH": "26,678 (21,278-37,232)"
+   },
+   "after": {
+    "beta": "all-origin -0.38; folds -0.30 to -0.50 (at the grid's lower edge for start years 2012-2016 in most folds)",
+    "T1": "pooled bias -0.017 -> -0.162 (|bias| up 0.145, SE 0.015): FAIL",
+    "T2": "bust -0.581 -> -0.561 (reduction 0.021, SE 0.013); expansion +0.188 -> 0.000 (0.188, SE 0.023): pass",
+    "T3": "county MAE 0.601 -> 0.582, gain 0.020 +/- 0.007; skill vs last3 +0.002 -> +0.021: pass",
+    "T4": "statewide MAE 0.384 -> 0.362, gain 0.022 +/- 0.012; skill vs last1 -0.066 -> -0.044: pass",
+    "N1": "80% coverage county 0.674 -> 0.692, statewide 0.545 -> 0.480 (|gap| +0.065 > 0.02): FAIL",
+    "N2": "50% coverage county 0.355 -> 0.376, statewide 0.305 -> 0.291: pass",
+    "N3": "bias by type rural -0.042 -> -0.176, suburban +0.051 -> -0.124, urban +0.055 -> -0.069: FAIL (rural, suburban)",
+    "N4": "retrocast mean IS/actual 13.07 -> 10.80 (0.83x), none leaves its range: pass",
+    "N5": "bust county MAE -0.016 +/- 0.010: pass",
+    "humming_e058_after": "criterion 3 county beats last3 (-0.0231 +/- 0.0067), state -0.0666; criterion 4 +0.005 (rural -0.016, suburban +0.076, urban +0.152): still not met (urban); cycle rows not re-run (start year 2020 not fitted)",
+    "PA": "123,681 (107,625-151,094), -10.8%",
+    "NH": "21,474 (17,243-30,021), -19.5%"
+   },
+   "note": "REJECTED under the registered rule: passes T2-T4, N2, N4, N5; fails T1 (pooled bias over 2005-2019 moves from -0.02 to -0.16), N1 (statewide 80% coverage 0.545 -> 0.480) and N3 (rural and suburban bias). The signal removes the expansion bias and improves county and state skill out of sample, but barely touches the bust (-0.58 -> -0.56): the fitted response is learned from expansion start years and over-corrects the late-2010s and pooled level. Production, assumptions and goldens unchanged (both golden modes match with no --accept). Beta sits at the grid edge (-0.50) in many folds; the grid was fixed in the registration and is not widened after seeing it. Production signal at 2025 is high (+0.17 median state), so the all-origin beta would lower PA and NH by 11% and 20%: not adopted. D-155. Gate tolerances are rates and coverage, not home counts, so the 2026-10-18 small-count floor does not change any verdict. Review (independent code-reviewer: approve; after the result, no registered code path or value changed): drift files are now validated (finite values; run.ts needs an \"all\" object) and --cycle-drift output is refused under validation/; disclosure corrected: Connecticut has no signal at start years 2005-2014 (BPS county records begin in 2000; 9 scored rows at 2014 get 0 drift, in fit and run alike), and DC before 2012 takes its market signal at full weight (not 0; DC is a single county and is never scored); tests added for the gate logic and the CLI refusal.",
+   "closed": "2026-10-17"
+  },
+  {
+   "id": "E-122",
+   "date": "2026-10-17",
+   "stage": "D cycle drivers (Paul, cycle_rules 2026-10-17)",
+   "role": "tuning",
+   "title": "Lagged net migration (Census population estimates as published; IRS SOI cross-check) as a baseline cycle driver, tested alone against the production baseline with E-117",
+   "hypothesis": "Paul (2026-10-17): 'lagged net migration (Census population estimates, IRS county-to-county migration), as-published vintages.' The baseline holds each county at its recent level, so it misses the cycle (E-108b: bust 2005-2009 start years -0.56, expansion 2010-2019 +0.24, E-058 +0.23; with E-117 the E-058 figure is about +0.185). States gaining people by migration need more homes over the next five years; a state-level growth term in the lagged net migration rate may move the forecast toward what was built. Inventory done before registration, no score looked at: state and county components of change are archived for Vintages 2005-2009 and 2011-2025 (no Vintage 2010 county totals: start year 2010 uses Vintage 2009); IRS state-to-state flows in CSV for filing-year pairs 2011-2012 on (earlier pairs are .xls only). The signal table (validation/experiments/e122/signal.json) was built and inspected (rates, vintages, revisions, IRS correlation 0.876 with the Census domestic component) before registration; no back-test was run with it.",
+   "change": "Signal (pipeline/e122_migration.py build; adapters census_popest_components_asof, irs_soi_state_migration): for start year o, information date 1 June o+1 (o's county permits public then, pipeline/retrocast.py SERIES); the Census county totals vintage public then (public from the 1st of the month after the layout's release month; V2005-V2009 layouts are undated: 1 June of V+1, later than their March releases) - start year o uses Vintage o (2010 uses V2009); each vintage used as released, never revised by a later one; m_s = mean over the vintage's last up-to-3 full July-to-July years of (domestic + international net migration) / July 1 population the year before (state rows, SUMLEV 040). IRS: net interstate exemptions / population from the latest pair public then (public from the month after the latest file date in its zip), cross-check only, not an input (the Census domestic component is itself built mostly from IRS returns and is one to three years fresher). Mechanism (one, everywhere, D-136): production (E-117 anchor, assumptions/baseline.yaml) plus an annual log drift g_s = beta_r* x m_s applied to every county of state s (model/src/baseline.ts anchor drift, keyed by state: BaselineSettings.anchor.drift returns the county-type drift plus the state drift; cli/baseline-backtest.ts --anchor and cli/run.ts --baseline-anchor accept drift_state {state FIPS: g}); every county of a state moves by the same factor, so county shares within the state are kept; city series of the state get the same g. Partial pooling: beta_r* = (n_r beta_r + 2000 beta) / (n_r + 2000), beta national and beta_r by Census region, each minimising pooled county mean absolute log error of the candidate median m x sum_h ym_h exp(g (h+1)) / sum_h ym_h on production rows (grid -10 to +20 step 0.25; ties to the smaller |beta|). Out of sample: for each scored start year o and state s, beta fitted on E-058 start years whose five-year windows do not overlap o, OTHER states only (leave-state-out and non-overlapping origins). Retrocasts and headlines: beta on all E-058 start years with the case's state left out (headlines: all states), m as published on the case's as-of date (headlines: V2025). Scoring runs the candidate in cli/baseline-backtest.ts on start years 2005-2019 (early permits from data/asof/ca_adu_2017, range widths leave-one-origin-out from validation/baseline_backtest.json, sealed county-years dropped at load), production = the same command without --anchor (production anchor read from assumptions/baseline.yaml).",
+   "commands": [
+    "uv run python -m pipeline.e122_migration fetch",
+    "uv run python -m pipeline.e122_migration build",
+    "uv run python -m pipeline.e122_migration score   # production rows",
+    "uv run python -m pipeline.e122_migration fit",
+    "uv run python -m pipeline.e122_migration score   # candidate",
+    "uv run python -m pipeline.e122_migration retro",
+    "uv run python -m pipeline.e122_migration headlines",
+    "uv run python -m pipeline.e122_migration gates",
+    "humming before/after: make humming HUMMING_DIR=outputs/e122/humming_before; the baseline back-test inputs regenerated with the candidate in a scratch copy, then make humming HUMMING_DIR=outputs/e122/humming_after (validation/ restored)",
+    "IF ADOPTED: drift_state from migration in production (assumptions + run.ts), regenerate the baseline calibration inputs, make humming, make golden ACCEPT=E-122 and make golden-ci ACCEPT=E-122 after a field diff, external panel, scorecard, bills runs"
+   ],
+   "expected": "beta positive and small; cross-state gain in the expansion (Sun Belt and Mountain states gained migrants and permits); the bust is the risk: the states with the highest 2005-2007 net migration (NV, AZ, FL) had the deepest permit collapse, so the bust bias likely worsens (T2a fail) and the downturn guard is at risk. Most likely REJECT.",
+   "rule": "New gate style (Paul, 2026-10-17; cycle_rules), tolerances fixed here; start years 2005-2019 unless named. ADOPT only if ALL hold. TARGET: T1 pooled bias (full cycle): |median signed log error| falls by more than one state-block bootstrap SE (2,000 resamples, seed 122); T2a bust (2005-2009) and T2b expansion (2010-2019): the same, each; T3 county skill vs last3: production minus candidate county mean absolute log error > 1 x SE clustered by state (paired by county and start year; the benchmark is unchanged, so this equals the gain in skill vs last3); T4 state skill vs last1: production minus candidate statewide mean absolute log error (state five-year totals, paired by state and start year) > 1 x SE clustered by state. NO WORSE: N1 county 50% and 80% coverage: |coverage - nominal| no more than production's + 0.02; N2 the same for statewide totals; N3 bias by county type (rural, suburban, urban): |median signed error| no more than production's + 0.02; N4 six tuning retrocasts: mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009 candidate minus production county mean absolute log error <= 0.05. Otherwise REJECT: production unchanged, goldens byte-identical. Reported either way: every metric before and after, bias by start year, the E-058 subset, PA and NH headlines, humming before and after.",
+   "disclosures": "Comparator: production at integration commit a80b531 (E-117 adopted, D-150), per the coordinator; registered after that merge. Not blind to the cycle: E-108b and E-105 showed the bias by phase. Parallel experiments E-120 and E-121 (other cycle drivers) and E-117 overlap in purpose; nothing here builds on E-120/E-121. IRS pairs before 2011-2012 not read (.xls only; no permissive reader in the locked dependencies). The IRS county-to-county series enters through its state aggregate (state-to-state files of the same release): summing county files would count moves between counties of one state. Rules added after drafting and before any run (coordinator; Paul's rule dated 2026-10-18 UTC, received 2026-10-17 local time): no production output for Washington, North Carolina, Michigan or Montana is read, printed or summarised (only hashes or pass/fail; the back-test's sealed county-years are already out; the gates and tables here are pooled or PA/NH only); the small-count floor ('within X% or N homes, whichever is larger') does not bite: no tolerance here is a count (all are log errors, coverage rates or a ratio of interval scores).",
+   "registered": "2026-10-17",
+   "decisions": "D-156",
+   "decision": "reject",
+   "before": {
+    "start_years_2005_2019": {
+     "county_mae": 0.6013,
+     "statewide_mae": 0.3839,
+     "bias_full_cycle": -0.0165,
+     "bias_bust": -0.5814,
+     "bias_expansion": 0.1878,
+     "bias_by_type": {
+      "rural": -0.0416,
+      "suburban": 0.0511,
+      "urban": 0.0546
+     },
+     "coverage_county": {
+      "50": 0.355,
+      "80": 0.674,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.305,
+      "80": 0.545,
+      "n": 740
+     },
+     "downturn_county_mae": 0.7403,
+     "bias_e058": 0.1836
+    },
+    "retro_mean_is_over_actual": 13.072
+   },
+   "after": {
+    "start_years_2005_2019": {
+     "county_mae": 0.6348,
+     "statewide_mae": 0.4251,
+     "bias_full_cycle": -0.0766,
+     "bias_bust": -0.7023,
+     "bias_expansion": 0.1331,
+     "bias_by_type": {
+      "rural": -0.0985,
+      "suburban": -0.0066,
+      "urban": 0.0197
+     },
+     "coverage_county": {
+      "50": 0.352,
+      "80": 0.653,
+      "n": 44548
+     },
+     "coverage_state": {
+      "50": 0.323,
+      "80": 0.547,
+      "n": 740
+     },
+     "downturn_county_mae": 0.86,
+     "bias_e058": 0.1197
+    },
+    "retro_mean_is_over_actual": 16.8772,
+    "gates": {
+     "T1_pooled_bias_reduced_by_more_than_1se": false,
+     "T2a_bust_bias_reduced_by_more_than_1se": false,
+     "T2b_expansion_bias_reduced_by_more_than_1se": true,
+     "T3_county_mae_gain_more_than_1se": false,
+     "T4_statewide_mae_gain_more_than_1se": false,
+     "N1_coverage_50_80_county_within_0_02": false,
+     "N2_coverage_50_80_statewide_within_0_02": true,
+     "N3_bias_by_type_no_worse_than_0_02": false,
+     "N4_retrocasts_1_05x_and_none_leaves_range": false,
+     "N5_downturn_mae_not_worse_than_0_05": false
+    },
+    "goldens": "match in both modes (no --accept)"
+   },
+   "closed": "2026-10-17",
+   "note": "REJECTED under the registered rule: passes only T2b (expansion bias) and N2; fails T1, T2a, T3, T4, N1, N3, N4, N5. Production unchanged. Result validation/experiments/e122/result.json. Amendment after review (2026-10-17): IRS pairs now count as public six months after their latest zip file date (file dates are a lower bound on posting); the cross-check correlation is 0.874 (was 0.876 in the hypothesis text); no Census rate, fit or gate changed; result.json records input hashes."
+  },
+  {
+   "id": "E-120",
+   "date": "2026-10-17",
+   "stage": "D fix (baseline structure; cycle-signal series, Paul's common rules)",
+   "role": "tuning",
+   "title": "Metro-first baseline: forecast each metro area (inside its state) and each state's non-metro remainder by the baseline's method, then allocate to counties by recent shares pooled toward long-run shares, with out-of-sample share-allocation noise; new-style gate",
+   "hypothesis": "Paul (2026-10-17): 'forecast at metro/state level first, then allocate to counties by their recent shares, so shared metro cycles are captured. (Structural, test first.)' Diagnosis (validation/experiments/e120/diagnosis.json, committed de129b1 before this registration; production rows at b527102, start years 2005-2019): the bias is shared at state x start-year level (its median equals the pooled bias in each phase: bust -0.55, expansion +0.24; residual median within state x start-year about -0.01); across all counties the metro part of the error variance is 0 by the nested estimate and 26% is state x start-year, 74% county; among metro counties the metro part is 1.6% (bust 7%, expansion 0.3%) against 48% state x start-year; metro counties' residuals move together (pair correlation 0.22 against 0.01 for pairs in different metros of the state); whole-CBSA effects across state lines are 7% of the metro residual. So a metro-first structure cannot remove the state x start-year level behind the cycle bias; what it can change is the county level through the shares (E-105 found counties revert toward their 15-year share) and the noise structure of the ranges.",
+   "change": "model/src/metroFirst.ts (new): buildGroups, allocationShares, shareErrors, fitPoolingK, allocateToCounties, runMetroFirst. Aggregates = a metropolitan statistical area's counties inside one state (OMB delineation in force at the end of the origin year: validation/experiments/e120/delineations.json, real time), and the state's non-metro remainder (micropolitan and outside any CBSA; Connecticut all remainder before 2023, county codes differ). Each aggregate series is forecast by runBaseline with production settings (persistence estimated on the state's aggregate panel; the production centring/anchor setting as in assumptions/baseline.yaml at the run, E-117 included once merged), range widths from the aggregates' own centred back-test errors by aggregate size band (permits in the 3 start-level years < 300, 300-2,999, >= 3,000). Allocation: share s_i proportional to (1 - lambda_i) x recent share + lambda_i x 15-year share, lambda_i = k/(k + county permits in the 3 start-level years) (D-136 partial pooling), k on {0,1,2,5,10,20,50,100,200,500,1000,2000,5000} minimising mean |share-allocation log error| log((a+1)/(s A + 1)) (A the aggregate's actual), ties to the smaller k. Ranges keep county noise: each draw multiplies s_i by exp(e), e drawn from centred share-allocation errors by county band (< 30, 30-299, >= 300 permits in the 3 start-level years), renormalised within the aggregate, so counties add up to the aggregate draw (aggregate uncertainty plus share-allocation error). Out of sample for every scored state and start year: k, share errors and aggregate widths from rows of the E-058 origins whose five-year windows do not overlap the start year, from OTHER states only (leave-state-out plus non-overlapping windows). cli/baseline-backtest.ts --metro-first validation/experiments/e120/config.json and --write-metro-pools; cli/run.ts --baseline-metro validation/experiments/e120/pools.json (all-origin, all-state pools; state county panel only, city series unchanged; enters the run ID). Script pipeline/e120_metro.py (score, retro, headlines, humming, gates); production path byte-identical (checked on start years 2008 and 2014).",
+   "commands": [
+    "uv run python -m pipeline.e120_metro score",
+    "uv run python -m pipeline.e120_metro retro",
+    "uv run python -m pipeline.e120_metro headlines",
+    "uv run python -m pipeline.e120_metro humming",
+    "uv run python -m pipeline.e120_metro gates",
+    "IF ADOPTED: metro-first entries in assumptions/baseline.yaml read by cli/run.ts and cli/baseline-backtest.ts (pools file and delineations moved to a pipeline-built input); regenerate validation/baseline_backtest.json, validation/baseline_benchmarks.json with --humming-rows, validation/baseline_range_errors.json, validation/baseline_backtest_calibrated.json and validation/baseline_cycle_bias.json; make humming; make golden ACCEPT=E-120 and make golden-ci ACCEPT=E-120 after a field diff; external benchmark panel runs and rebuild; make scorecard; bills runs re-checked"
+   ],
+   "expected": "From the diagnosis: no change to the state x start-year level, so T2 (bust) and T1 (pooled, already near 0) are unlikely to pass; the share pull should lower county error (T4 likely passes, as E-105 C1's share part did) and may cut the expansion bias a little (T3 uncertain); statewide totals change only through aggregate noise and widths (T5 unlikely); coverage near production; retrocasts near 1.00x (every baseline-sensitive tuning case is a city series, unchanged by design; N4 weakly informative). Most likely REJECT.",
+   "rule": "New gate style (Paul's cycle rules, 2026-10-17; docs/TUNING-PROGRAM.md): ADOPT only if it improves every target metric and is no worse elsewhere, all tolerances fixed here. Basis: back-test start years 2005-2019 (15 origins; full cycle), states held out (every fitted quantity leave-state-out), real-time delineations, sealed county-years dropped at load, against the production baseline at the gate run (the integration branch with E-117 merged), same data, folds and seeds. TARGET (all five): T1 pooled bias (2005-2019): |median signed log error| of five-year county totals falls by more than one state-block bootstrap SE of the reduction (2,000 resamples, seed 105); T2 bust bias (start years 2005-2009): the same; T3 expansion bias (start years 2010-2019): the same; T4 county skill vs last3: production minus candidate county mean absolute log error > 1 x its SE clustered by state (paired by county and start year; last3 is common, so skill vs last3 improves by the same amount); T5 state skill vs last1: production minus candidate statewide mean absolute log error > 1 x its SE clustered by state (paired by state and start year). NO WORSE ELSEWHERE (all): N1 |80% coverage - 0.80| no more than production's + 0.02, for county and for statewide totals; N2 |50% coverage - 0.50| no more than production's + 0.02, county and statewide (central ranges from the same draws, humming cells); N3 rural, suburban, urban: |median signed error| (2005-2019) no more than production's + 0.02; N4 six tuning cases (California ADU 2017, Minneapolis 2040, New Hampshire ADU 2017, Houston lot size 2013, Portland RIP 2020, Austin HOME 2023) re-run as of their dates without (C0) and with the candidate's all-origin pools: mean interval score / actual <= 1.05 x C0's and no case inside its 80% range under C0 falls outside; N5 downturn guard: start years 2005-2009, candidate minus production county mean absolute log error <= 0.05. Otherwise REJECT: production, assumptions and goldens unchanged (byte-identical). Reported either way: one comparison table (every target and check, before and after), the humming scorecard before and after (make humming with the candidate's back-test files), fold k values, PA and NH baseline headlines.",
+   "disclosures": "Not blind: the diagnosis (above) was read before this registration; E-105 scored a share pull toward 15-year shares of the state (C1) on E-058 origins, so the direction of the share effect on county error is expected. The metro-first runs were executed once for mechanics only (start years 2008 and 2014, exit status, row count and fold k values read; no score read), and run.ts once for New Hampshire with trial pools (exit status only). Retrocast cases use all-origin pools (later years than some as-of dates, as E-105's G4) and the delineation in force at each case's last data year; city series are unchanged by design, so N4 is weakly informative. 2020-2022 data use the 2018 delineation (the March 2020 list is an .xls workbook the pinned dependencies cannot read; conservative). The 2013-2023 delineations are read from the Population Estimates CBSA files of the vintage using each delineation. Overlap: stageD/seal2 (E-117, D-150) changes the production centring; this experiment does not build on that branch and is scored against whatever production is after E-117 merges (coordinator, 2026-10-17).",
+   "registered": "2026-10-17",
+   "decisions": "D-154",
+   "decision": "reject",
+   "amendments": "2026-10-18, before any gate run (coordinator instruction): production for every comparison is the integration branch at a80b531 with E-117 adopted (anchor_weight 1, anchor_pooling_k 0 for county totals; city series 0), merged into stageD/e120 at 4c6b533; the candidate's aggregates are county-total series and take the same production anchor. Production path checked byte-identical: the E-058 benchmark command reproduces the committed validation/baseline_benchmarks.json exactly. Paul's count-tolerance floor ('within X% or N homes, whichever is larger') does not change this rule: no tolerance here is a count (all are log errors, coverage rates or an interval-score ratio). Paul's display rule (2026-10-18): no production output values for Washington, North Carolina, Michigan or Montana are read, printed or summarised; headlines are PA and NH only, back-test figures are pooled (sealed county-years dropped), and any golden comparison for those states is reported by hash or pass/fail only. Rule, tolerances and expected outcome otherwise unchanged.",
+   "closed": "2026-10-18",
+   "before": {
+    "basis": "production a80b531 (E-117), start years 2005-2019, 44,548 county rows, 740 state rows, sealed county-years dropped",
+    "bias": "pooled -0.017; bust -0.581; expansion +0.188; rural -0.042, suburban +0.051, urban +0.055",
+    "county_mae": "0.601 (last3 0.603)",
+    "statewide_mae": "0.384 (last1 0.318)",
+    "coverage": "county 80% 0.674, 50% 0.355; statewide 80% 0.545, 50% 0.305",
+    "retrocasts_C0": "mean IS/actual 13.072",
+    "PA": "138,620 (120,694-169,533)",
+    "NH": "26,678 (21,278-37,232)",
+    "humming": "2 met, 4 not met, 2 not yet measurable"
+   },
+   "after": {
+    "bias": "pooled -0.002 (reduction 0.015, SE 0.012: T1 pass); bust -0.592 (worse by 0.011: T2 FAIL); expansion +0.211 (worse by 0.023, SE 0.006: T3 FAIL); rural -0.024, suburban +0.063, urban +0.058 (N3 pass)",
+    "county_mae": "0.607: worse by 0.006 +/- 0.003 (T4 FAIL; ties last3)",
+    "statewide_mae": "0.378: better by 0.006 +/- 0.004 (T5 pass; still loses to last1)",
+    "coverage": "county 80% 0.666, 50% 0.391; statewide 80% 0.415, 50% 0.255 (N1 FAIL, N2 FAIL: statewide ranges too narrow)",
+    "retrocasts": "13.072 -> 13.072 (1.00x), none leaves its range (N4 pass; weakly informative)",
+    "downturn": "county MAE worse by 0.007 +/- 0.006 (N5 pass)",
+    "fold_k": "k 50 at 2005-2008 and 2018-2019, 0-20 at 2009-2017 (thin pools); all-origin k 50",
+    "PA": "131,035 (111,754-159,152), -5.5%",
+    "NH": "25,000 (19,593-32,860), -6.3%",
+    "humming": "1 met, 5 not met, 2 not yet measurable (criterion 3 state level met -> not met: E-058 state MAE 0.212 -> 0.267 vs last1 0.247; criterion 2 county interval score vs avg5 not met -> met; criterion 4 E-058 bias +0.184 -> +0.203)"
+   },
+   "note": "REJECTED under the registered rule: fails T2, T3, T4, N1 and N2; passes T1, T5, N3, N4, N5. As the diagnosis said, the metro level holds little of the error (the bias sits at state x start-year), so forecasting aggregates first does not move the cycle bias; the share pull did not lower county error under leave-state-out folds, and statewide ranges narrowed (aggregate widths with independent aggregates miss the shared state x start-year error). Production, assumptions and goldens unchanged (both modes match with no accept). Independent code review: approve with fixes; applied before the final run (results identical): humming required before gates, gates on unrounded values, --write-metro-pools inside the include-sealed guard with sealed_excluded recorded and checked by run.ts, kill-safe humming swap with backup and a git check, band fallbacks counted (0), aggregate anchor drift disabled (none in production), share errors returned in row order (test added), vintage lookup past 2025. D-154."
   }
  ]
 }

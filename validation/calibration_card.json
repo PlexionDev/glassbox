@@ -286,7 +286,17 @@
    "prereg_commit": "c577e63c7f3cc93e143734c85df18a3852fd331d",
    "pushed": "2026-10-17T14:34:59Z",
    "decisions": "D-099, D-102",
-   "effect_estimation": "Inconclusive — no attribution (D-084 gate): fails (b) the DiD pre-trend (1.17 against 0.38 main; 0.92 against 0.26 anticipation-free) and (c) placebo rank (synthetic p 0.80 and 0.60 with only 4 eligible placebos; DiD p 0.46 and 0.75 with 10 and 3 eligible); (a) passes (pre-RMSPE about 0.00 with 102 West-region donors — an interpolating fit with near-uniform weights, so its RMSPE-ratio placebos are not meaningful; not evidence) and (d) passes. Actual minus counterfactual over 2021–25 runs from −904 to −358 units across estimators and bases; unattributed point values."
+   "effect_estimation": "Inconclusive — no attribution (D-084 gate): fails (b) the DiD pre-trend (1.17 against 0.38 main; 0.92 against 0.26 anticipation-free) and (c) placebo rank (synthetic p 0.80 and 0.60 with only 4 eligible placebos; DiD p 0.46 and 0.75 with 10 and 3 eligible); (a) passes (pre-RMSPE about 0.00 with 102 West-region donors — an interpolating fit with near-uniform weights, so its RMSPE-ratio placebos are not meaningful; not evidence) and (d) passes. Actual minus counterfactual over 2021–25 runs from −904 to −358 units across estimators and bases; unattributed point values.",
+   "criterion_7": {
+    "flag": "Portland (Multnomah): negative measured change, inconclusive under the placebo-based test",
+    "effect_share": -0.616,
+    "placebo_p_main": 0.3524,
+    "placebo_p_anticipation_free": 0.3889,
+    "expected_over_mde_placebo_governing": 0.54,
+    "expected_over_mde_diagnostic": 2.95,
+    "basis": "placebo-distribution MDE governs criterion 7, the diagnostic MDE shown beside it (Paul, 2026-10-18; E-108c, D-143, D-147)",
+    "links": "MODEL_AND_ASSUMPTIONS limit 33; E-074 missing-middle hold (D-113 amendment); post-freeze missing-middle revisit (docs/TUNING-PROGRAM.md)"
+   }
   },
   {
    "case": "houston_lot_size_2013",
@@ -478,7 +488,8 @@
     "lag_0_1_diagnostic_2018": "observed 3,641 vs 5,027-6,990 with the increase and 4,469-6,214 without (not gating; recent allocation years under-recorded)",
     "added_9pct_credits_per_year": "PA about $4.8 million, NH about $0.52 million (statute)"
    },
-   "disclosure": "The baseline excludes the 2025 LIHTC expansion and likely understates subsidized production from 2026. The separate line (E-116) was not adopted (D-149): the HUD LIHTC extract reachable by script lacks credit, bond or construction-type codes for many projects (PA: 47% no bond code; allocation year after placed-in-service year for 96%), so its credits-to-homes conversion was not valid. Limit 34."
+   "disclosure": "The baseline excludes the 2025 LIHTC expansion and likely understates subsidized production from 2026. The separate line (E-116) was not adopted (D-149): the HUD LIHTC extract reachable by script lacks credit, bond or construction-type codes for many projects (PA: 47% no bond code; allocation year after placed-in-service year for 96%), so its credits-to-homes conversion was not valid. Limit 34.",
+   "decision": "not adopted: data-validity deviation (the available HUD extract was too incomplete to produce a valid estimate); Paul, 2026-10-18. To be redone as a new pre-registered experiment once Paul's hand-downloaded full HUD LIHTC Database is at data/raw/hud_lihtc/ (docs/TUNING-PROGRAM.md)."
   }
  ],
  "literature_benchmarks": {

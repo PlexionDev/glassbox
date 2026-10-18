@@ -28,7 +28,7 @@ STATES_ANY = r"(?<![A-Za-z])(?:WA|NC|MI|MT|Washington|North Carolina|Michigan|Mo
 # (2) a number, optional "in"/"for", then the state.
 PAT = re.compile(TOK + r"(?:['’]s|\))?(\"?\s*[:=]?\s*\"?\s*(?:(?!" + STATES_ANY + r")[^.;\n|\d]){0,40}?)(" + NUM + r")")
 REV = re.compile(r"(?<![\d,.])(" + NUM + r")\s*(?:homes\s*)?(?:in |for )?\(?" + TOK)
-DATE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
+DATE = re.compile(r"^(\d{4}-\d{2}(-\d{2})?|(19|20)\d{2})$")  # dates and bare years
 KEY = re.compile(r"^(WA|NC|MI|MT|Washington|North Carolina|Michigan|Montana|53|37|26|30|run_53|run_37|run_26|run_30)$"
                  r"|(^|_)(WA|NC|MI|MT)(_|$)|^(53|37|26|30)\d{3}$")
 VALUE_STR = re.compile(r"(→|->)|^\s*[+−-]?\d[\d,]*(\.\d+)?%?\s*$")

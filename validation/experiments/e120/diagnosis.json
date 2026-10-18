@@ -1,0 +1,482 @@
+{
+ "id": "E-120",
+ "decision": "D-154",
+ "stage": "diagnosis (committed before the pre-registration)",
+ "question": "How much of the county back-test error is shared at metro (CBSA) level, at state level, and county-idiosyncratic, start years 2005-2019?",
+ "command": "node cli/baseline-backtest.ts --origins 2005,...,2019 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --calibrate-from validation/baseline_backtest.json --loo --rows yes --row-decimals 3 --row-quantiles --anchor-rows --statewide-pairs --out <rows file>",
+ "rows_file": "outputs/e120/bt_prod_pre117.json",
+ "rows_file_sha256": "15b0e2d1bc47c8542689181bf0ba175388fe15a52689f08b9ccdc077a0f72110",
+ "error": "log((actual + 1) / (model median + 1)), five-year county totals, production baseline at b527102 (before E-117), widths leave-one-origin-out; + = model too low",
+ "groups": "metro group = a metropolitan statistical area's counties inside one state (delineation of each start year, real time); remainder = the state's non-metro counties (micropolitan and outside any CBSA)",
+ "method": "method-of-moments variance components, nested state x start-year > group > county (unbalanced; Searle, Casella & McCulloch 1992); whole-CBSA component across state lines on the residuals after state x start-year means; state-block bootstrap (200 resamples) for the shares",
+ "rows": 44548,
+ "metro_county_rows": 16566,
+ "sealed": {
+  "county_years_dropped": 114,
+  "file": "validation/sealed_county_years.json",
+  "geography": "county",
+  "rules": [
+   "Wake County NC (Raleigh, TC-5-20 effective 2021-08-05): 37183* from 2021",
+   "Durham County NC (part of Raleigh): 37063* from 2021",
+   "Kent County MI (Grand Rapids; sealed from 2018 as in sealed_places): 26081* from 2018",
+   "Spokane County WA (Spokane, reform year 2022): 53063* from 2022",
+   "Montana, every county (reserve cases SB 323 and SB 528; place files sealed from 2024): 30* from 2024"
+  ]
+ },
+ "results": {
+  "all_2005_2019": {
+   "nested": {
+    "n_rows": 44548,
+    "state_origin_groups": 740,
+    "metro_groups": 7043,
+    "variance": {
+     "state_origin": 0.1836,
+     "metro_within_state_origin": 0.0,
+     "county": 0.5163,
+     "total": 0.6999,
+     "metro_within_state_origin_untruncated": -0.0459
+    },
+    "share": {
+     "state_origin": 0.262,
+     "metro_within_state_origin": 0.0,
+     "county": 0.738
+    }
+   },
+   "pairwise_icc_within_state_origin": {
+    "metro": {
+     "icc": 0.2183,
+     "pairs": 36736
+    },
+    "remainder": {
+     "icc": -0.0061,
+     "pairs": 811012
+    },
+    "placebo_different_metros_same_state": {
+     "icc": 0.014,
+     "pairs": 267201
+    },
+    "note": "mean residual product over pairs / mean squared residual of the counties of that kind (metro or remainder)"
+   },
+   "metro_counties_only": {
+    "n_rows": 16566,
+    "state_origin_groups": 734,
+    "metro_groups": 6340,
+    "variance": {
+     "state_origin": 0.2471,
+     "metro_within_state_origin": 0.0083,
+     "county": 0.2568,
+     "total": 0.5122,
+     "metro_within_state_origin_untruncated": 0.0083
+    },
+    "share": {
+     "state_origin": 0.482,
+     "metro_within_state_origin": 0.016,
+     "county": 0.501
+    }
+   },
+   "whole_cbsa_after_state_origin": {
+    "n_metro_county_rows": 16566,
+    "cbsa_origin_groups": 5526,
+    "cross_state_groups": 679,
+    "variance_cbsa": 0.0183,
+    "variance_within": 0.2552,
+    "share_of_residual": 0.067
+   },
+   "group_bias": {
+    "metro_groups_median_deviation": 0.0045,
+    "metro_groups_mean_abs_deviation": 0.2848,
+    "remainder_groups_median_deviation": -0.0079,
+    "n_metro_group_origins": 6340,
+    "n_remainder_group_origins": 703
+   },
+   "group_level_errors": {
+    "groups": 7043,
+    "group_level_median_error": 0.0834,
+    "group_level_sd": 0.6004,
+    "group_level_sd_within_state_origin": 0.3339
+   },
+   "bias": {
+    "pooled_median": 0.0212,
+    "state_origin_mean_median": 0.1003,
+    "within_state_origin_residual_median": -0.0119
+   },
+   "nested_share_ci95_state_bootstrap": {
+    "state_origin": [
+     0.198,
+     0.337
+    ],
+    "metro_within_state_origin": [
+     0.0,
+     0.0
+    ],
+    "county": [
+     0.659,
+     0.802
+    ]
+   }
+  },
+  "bust_2005_2009": {
+   "nested": {
+    "n_rows": 14877,
+    "state_origin_groups": 245,
+    "metro_groups": 2301,
+    "variance": {
+     "state_origin": 0.0943,
+     "metro_within_state_origin": 0.0,
+     "county": 0.4785,
+     "total": 0.5729,
+     "metro_within_state_origin_untruncated": -0.0321
+    },
+    "share": {
+     "state_origin": 0.165,
+     "metro_within_state_origin": 0.0,
+     "county": 0.835
+    }
+   },
+   "pairwise_icc_within_state_origin": {
+    "metro": {
+     "icc": 0.3294,
+     "pairs": 11795
+    },
+    "remainder": {
+     "icc": -0.0035,
+     "pairs": 279633
+    },
+    "placebo_different_metros_same_state": {
+     "icc": 0.0216,
+     "pairs": 84504
+    },
+    "note": "mean residual product over pairs / mean squared residual of the counties of that kind (metro or remainder)"
+   },
+   "metro_counties_only": {
+    "n_rows": 5362,
+    "state_origin_groups": 245,
+    "metro_groups": 2066,
+    "variance": {
+     "state_origin": 0.0927,
+     "metro_within_state_origin": 0.0236,
+     "county": 0.2188,
+     "total": 0.3351,
+     "metro_within_state_origin_untruncated": 0.0236
+    },
+    "share": {
+     "state_origin": 0.277,
+     "metro_within_state_origin": 0.07,
+     "county": 0.653
+    }
+   },
+   "whole_cbsa_after_state_origin": {
+    "n_metro_county_rows": 5362,
+    "cbsa_origin_groups": 1799,
+    "cross_state_groups": 222,
+    "variance_cbsa": 0.0331,
+    "variance_within": 0.2192,
+    "share_of_residual": 0.131
+   },
+   "group_bias": {
+    "metro_groups_median_deviation": -0.0345,
+    "metro_groups_mean_abs_deviation": 0.2926,
+    "remainder_groups_median_deviation": 0.0191,
+    "n_metro_group_origins": 2066,
+    "n_remainder_group_origins": 235
+   },
+   "group_level_errors": {
+    "groups": 2301,
+    "group_level_median_error": -0.6132,
+    "group_level_sd": 0.4868,
+    "group_level_sd_within_state_origin": 0.333
+   },
+   "bias": {
+    "pooled_median": -0.5593,
+    "state_origin_mean_median": -0.5535,
+    "within_state_origin_residual_median": -0.0185
+   }
+  },
+  "expansion_2010_2019": {
+   "nested": {
+    "n_rows": 29671,
+    "state_origin_groups": 495,
+    "metro_groups": 4742,
+    "variance": {
+     "state_origin": 0.0407,
+     "metro_within_state_origin": 0.0,
+     "county": 0.5353,
+     "total": 0.5761,
+     "metro_within_state_origin_untruncated": -0.0528
+    },
+    "share": {
+     "state_origin": 0.071,
+     "metro_within_state_origin": 0.0,
+     "county": 0.929
+    }
+   },
+   "pairwise_icc_within_state_origin": {
+    "metro": {
+     "icc": 0.1709,
+     "pairs": 24941
+    },
+    "remainder": {
+     "icc": -0.0073,
+     "pairs": 531379
+    },
+    "placebo_different_metros_same_state": {
+     "icc": 0.0108,
+     "pairs": 182697
+    },
+    "note": "mean residual product over pairs / mean squared residual of the counties of that kind (metro or remainder)"
+   },
+   "metro_counties_only": {
+    "n_rows": 11204,
+    "state_origin_groups": 489,
+    "metro_groups": 4274,
+    "variance": {
+     "state_origin": 0.0349,
+     "metro_within_state_origin": 0.0011,
+     "county": 0.275,
+     "total": 0.311,
+     "metro_within_state_origin_untruncated": 0.0011
+    },
+    "share": {
+     "state_origin": 0.112,
+     "metro_within_state_origin": 0.003,
+     "county": 0.884
+    }
+   },
+   "whole_cbsa_after_state_origin": {
+    "n_metro_county_rows": 11204,
+    "cbsa_origin_groups": 3727,
+    "cross_state_groups": 457,
+    "variance_cbsa": 0.0076,
+    "variance_within": 0.2724,
+    "share_of_residual": 0.027
+   },
+   "group_bias": {
+    "metro_groups_median_deviation": 0.0231,
+    "metro_groups_mean_abs_deviation": 0.2811,
+    "remainder_groups_median_deviation": -0.0204,
+    "n_metro_group_origins": 4274,
+    "n_remainder_group_origins": 468
+   },
+   "group_level_errors": {
+    "groups": 4742,
+    "group_level_median_error": 0.2582,
+    "group_level_sd": 0.4067,
+    "group_level_sd_within_state_origin": 0.3344
+   },
+   "bias": {
+    "pooled_median": 0.2349,
+    "state_origin_mean_median": 0.2356,
+    "within_state_origin_residual_median": -0.0088
+   }
+  }
+ },
+ "by_origin": {
+  "2005": {
+   "vintage": "2005-12",
+   "share": {
+    "state_origin": 0.11,
+    "metro_within_state_origin": 0.0,
+    "county": 0.89
+   },
+   "n": 2964,
+   "metro_county_rows": 1068
+  },
+  "2006": {
+   "vintage": "2006-12",
+   "share": {
+    "state_origin": 0.142,
+    "metro_within_state_origin": 0.0,
+    "county": 0.858
+   },
+   "n": 2975,
+   "metro_county_rows": 1070
+  },
+  "2007": {
+   "vintage": "2007-11",
+   "share": {
+    "state_origin": 0.162,
+    "metro_within_state_origin": 0.0,
+    "county": 0.838
+   },
+   "n": 2981,
+   "metro_county_rows": 1070
+  },
+  "2008": {
+   "vintage": "2008-11",
+   "share": {
+    "state_origin": 0.142,
+    "metro_within_state_origin": 0.0,
+    "county": 0.858
+   },
+   "n": 2978,
+   "metro_county_rows": 1077
+  },
+  "2009": {
+   "vintage": "2009-12",
+   "share": {
+    "state_origin": 0.102,
+    "metro_within_state_origin": 0.0,
+    "county": 0.898
+   },
+   "n": 2979,
+   "metro_county_rows": 1077
+  },
+  "2010": {
+   "vintage": "2009-12",
+   "share": {
+    "state_origin": 0.056,
+    "metro_within_state_origin": 0.0,
+    "county": 0.944
+   },
+   "n": 2966,
+   "metro_county_rows": 1077
+  },
+  "2011": {
+   "vintage": "2009-12",
+   "share": {
+    "state_origin": 0.038,
+    "metro_within_state_origin": 0.0,
+    "county": 0.962
+   },
+   "n": 2966,
+   "metro_county_rows": 1077
+  },
+  "2012": {
+   "vintage": "2009-12",
+   "share": {
+    "state_origin": 0.049,
+    "metro_within_state_origin": 0.0,
+    "county": 0.951
+   },
+   "n": 2965,
+   "metro_county_rows": 1077
+  },
+  "2013": {
+   "vintage": "2013-02",
+   "share": {
+    "state_origin": 0.061,
+    "metro_within_state_origin": 0.0,
+    "county": 0.939
+   },
+   "n": 2964,
+   "metro_county_rows": 1138
+  },
+  "2014": {
+   "vintage": "2013-02",
+   "share": {
+    "state_origin": 0.084,
+    "metro_within_state_origin": 0.0,
+    "county": 0.916
+   },
+   "n": 2971,
+   "metro_county_rows": 1138
+  },
+  "2015": {
+   "vintage": "2015-07",
+   "share": {
+    "state_origin": 0.101,
+    "metro_within_state_origin": 0.0,
+    "county": 0.899
+   },
+   "n": 2969,
+   "metro_county_rows": 1138
+  },
+  "2016": {
+   "vintage": "2015-07",
+   "share": {
+    "state_origin": 0.091,
+    "metro_within_state_origin": 0.0,
+    "county": 0.909
+   },
+   "n": 2967,
+   "metro_county_rows": 1136
+  },
+  "2017": {
+   "vintage": "2017-08",
+   "share": {
+    "state_origin": 0.074,
+    "metro_within_state_origin": 0.0,
+    "county": 0.926
+   },
+   "n": 2970,
+   "metro_county_rows": 1137
+  },
+  "2018": {
+   "vintage": "2018-09",
+   "share": {
+    "state_origin": 0.042,
+    "metro_within_state_origin": 0.0,
+    "county": 0.958
+   },
+   "n": 2989,
+   "metro_county_rows": 1145
+  },
+  "2019": {
+   "vintage": "2018-09",
+   "share": {
+    "state_origin": 0.037,
+    "metro_within_state_origin": 0.0,
+    "county": 0.963
+   },
+   "n": 2944,
+   "metro_county_rows": 1141
+  }
+ },
+ "summary": {
+  "all_counties_share_of_error_variance": {
+   "state_origin": 0.262,
+   "metro_within_state_origin": 0.0,
+   "county": 0.738
+  },
+  "metro_counties_share_of_error_variance": {
+   "all_2005_2019": {
+    "state_origin": 0.482,
+    "metro_within_state_origin": 0.016,
+    "county": 0.501
+   },
+   "bust_2005_2009": {
+    "state_origin": 0.277,
+    "metro_within_state_origin": 0.07,
+    "county": 0.653
+   },
+   "expansion_2010_2019": {
+    "state_origin": 0.112,
+    "metro_within_state_origin": 0.003,
+    "county": 0.884
+   }
+  },
+  "metro_pair_correlation_within_state_origin": {
+   "all_2005_2019": 0.2183,
+   "bust_2005_2009": 0.3294,
+   "expansion_2010_2019": 0.1709
+  },
+  "placebo_pairs_in_different_metros": {
+   "all_2005_2019": 0.014,
+   "bust_2005_2009": 0.0216,
+   "expansion_2010_2019": 0.0108
+  },
+  "whole_cbsa_share_of_residual_across_state_lines": {
+   "all_2005_2019": 0.067,
+   "bust_2005_2009": 0.131,
+   "expansion_2010_2019": 0.027
+  },
+  "bias": {
+   "all_2005_2019": {
+    "pooled_median": 0.0212,
+    "state_origin_mean_median": 0.1003,
+    "within_state_origin_residual_median": -0.0119
+   },
+   "bust_2005_2009": {
+    "pooled_median": -0.5593,
+    "state_origin_mean_median": -0.5535,
+    "within_state_origin_residual_median": -0.0185
+   },
+   "expansion_2010_2019": {
+    "pooled_median": 0.2349,
+    "state_origin_mean_median": 0.2356,
+    "within_state_origin_residual_median": -0.0088
+   }
+  },
+  "reading": "The bias is shared at state x start-year level (its median equals the pooled bias in each phase; residuals within state x start-year have a median near 0). Across all counties the metro part of the error variance is zero by the nested estimate (remainder counties' noise dominates); among metro counties it is small next to the state part (full 0.016, bust 0.07, expansion 0.003 against state 0.482), though metro counties' residuals do move together (pair correlation well above the different-metro placebo). Most error is county-idiosyncratic. A metro-first structure can therefore change the noise and the shares, but not the shared state x start-year level behind the cycle bias."
+ }
+}

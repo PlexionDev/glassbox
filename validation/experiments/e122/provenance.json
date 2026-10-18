@@ -1,0 +1,597 @@
+{
+ "description": "E-122 raw files (data/raw_asof/e122/, git-ignored; re-fetch with `uv run python -m pipeline.e122_migration fetch`)",
+ "terms": {
+  "census_popest_components": "U.S. Census Bureau, Population Estimates Program: public domain (17 U.S.C. 105), keyless",
+  "irs_soi_migration": "IRS Statistics of Income, Migration Data: U.S. Government work, public domain (17 U.S.C. 105), keyless"
+ },
+ "vintage_public_dates": {
+  "2005": {
+   "release": null,
+   "public_from": "2006-06-01"
+  },
+  "2006": {
+   "release": null,
+   "public_from": "2007-06-01"
+  },
+  "2007": {
+   "release": null,
+   "public_from": "2008-06-01"
+  },
+  "2008": {
+   "release": null,
+   "public_from": "2009-06-01"
+  },
+  "2009": {
+   "release": null,
+   "public_from": "2010-06-01"
+  },
+  "2011": {
+   "release": [
+    2012,
+    4
+   ],
+   "public_from": "2012-05-01"
+  },
+  "2012": {
+   "release": [
+    2013,
+    3
+   ],
+   "public_from": "2013-04-01"
+  },
+  "2013": {
+   "release": [
+    2014,
+    3
+   ],
+   "public_from": "2014-04-01"
+  },
+  "2014": {
+   "release": [
+    2015,
+    3
+   ],
+   "public_from": "2015-04-01"
+  },
+  "2015": {
+   "release": [
+    2016,
+    3
+   ],
+   "public_from": "2016-04-01"
+  },
+  "2016": {
+   "release": [
+    2017,
+    3
+   ],
+   "public_from": "2017-04-01"
+  },
+  "2017": {
+   "release": [
+    2018,
+    3
+   ],
+   "public_from": "2018-04-01"
+  },
+  "2018": {
+   "release": [
+    2019,
+    4
+   ],
+   "public_from": "2019-05-01"
+  },
+  "2019": {
+   "release": [
+    2020,
+    3
+   ],
+   "public_from": "2020-04-01"
+  },
+  "2020": {
+   "release": [
+    2021,
+    5
+   ],
+   "public_from": "2021-06-01"
+  },
+  "2021": {
+   "release": [
+    2022,
+    3
+   ],
+   "public_from": "2022-04-01"
+  },
+  "2022": {
+   "release": [
+    2023,
+    3
+   ],
+   "public_from": "2023-04-01"
+  },
+  "2023": {
+   "release": [
+    2024,
+    3
+   ],
+   "public_from": "2024-04-01"
+  },
+  "2024": {
+   "release": [
+    2025,
+    3
+   ],
+   "public_from": "2025-04-01"
+  },
+  "2025": {
+   "release": [
+    2026,
+    3
+   ],
+   "public_from": "2026-04-01"
+  }
+ },
+ "irs_public_dates": {
+  "1112": "2016-12-01",
+  "1213": "2017-11-01",
+  "1314": "2016-10-01",
+  "1415": "2017-05-01",
+  "1516": "2018-06-01",
+  "1617": "2019-05-01",
+  "1718": "2020-07-01",
+  "1819": "2021-11-01",
+  "1920": "2022-12-01"
+ },
+ "files": [
+  {
+   "source": "census_popest_components",
+   "vintage": 2005,
+   "file": "co-est2005-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2005/counties/totals/co-est2005-alldata.csv",
+   "bytes": 725188,
+   "sha256": "19fab26700e189ce1ae9f2fb8b57e74bf4b711914eacdd46837ed05c8f92a14b",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2005,
+   "file": "layout_2005_co-est2005-alldata.txt",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2000-2005/co-est2005-alldata.txt",
+   "bytes": 3833,
+   "sha256": "8b6fb4f83b4fd4db2d970d17a54eb5846364407bd0c53c522648960ba09153b2",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2006,
+   "file": "co-est2006-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2006/counties/totals/co-est2006-alldata.csv",
+   "bytes": 815424,
+   "sha256": "b27de545fb94edced4984ee7824bbaf8203a067af661ee154cff8355b6ba7127",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2006,
+   "file": "layout_2006_co-est2006-alldata.txt",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2000-2006/co-est2006-alldata.txt",
+   "bytes": 4216,
+   "sha256": "3ec7da8719c7ab8b5bb92a202e4203a2a1786153ae40f46cdc130e7712089c7d",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2007,
+   "file": "co-est2007-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2007/counties/totals/co-est2007-alldata.csv",
+   "bytes": 2928816,
+   "sha256": "dbb8b6d1bea4834356174baceab314e0a9cd1796a5b976fc13d530f84c764872",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2007,
+   "file": "layout_2007_co-est2007-alldata.txt",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2000-2007/co-est2007-alldata.txt",
+   "bytes": 9393,
+   "sha256": "c02c54290e9585f1ce2ea084e7674f208b0f5e6c20f4fcc06448bd34235297a8",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2008,
+   "file": "co-est2008-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2008/counties/totals/co-est2008-alldata.csv",
+   "bytes": 3301018,
+   "sha256": "dba7c058b904957872711b66aa27dd9922fc4edd7c54169c8c3f2918055fc58d",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2008,
+   "file": "layout_2008_co-est2008-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2000-2008/co-est2008-alldata.pdf",
+   "bytes": 20215,
+   "sha256": "d2c904052cd27f4f3751f9b80bc6c9585bb623ec43855aa41267f06d4777e048",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2009,
+   "file": "co-est2009-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2009/counties/totals/co-est2009-alldata.csv",
+   "bytes": 3678541,
+   "sha256": "e33e150ef30497085e1c287b994dfad6cf0b553bee1921916e55b0cf35174f26",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2009,
+   "file": "layout_2009_co-est2009-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2000-2009/co-est2009-alldata.pdf",
+   "bytes": 11658,
+   "sha256": "bad7322af71e6e71720a889120abf2f4585089ef3494e5937c07d742d8784db3",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2011,
+   "file": "co-est2011-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2011/counties/totals/co-est2011-alldata.csv",
+   "bytes": 663721,
+   "sha256": "f39b6ee24be39e334c6176f2ce69af38cb6632b4d060e7cffe26569c6e05cc9a",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2011,
+   "file": "layout_2011_co-est2011-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2011/co-est2011-alldata.pdf",
+   "bytes": 23450,
+   "sha256": "6d8504395e846c1c6c08dc84cda424a96e52c262f9135d834e64784c457091bc",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2012,
+   "file": "co-est2012-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2012/counties/totals/co-est2012-alldata.csv",
+   "bytes": 1037972,
+   "sha256": "f9f3f930f447af6faa71f13c213b951c02bbaa72cc9886a4f232522b301b1405",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2012,
+   "file": "layout_2012_co-est2012-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2012/co-est2012-alldata.pdf",
+   "bytes": 9852,
+   "sha256": "c1c29aaff5c0154069f0a2d2d217ccb90a9b9b3415e810d1ea5b0fb3d4432f33",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2013,
+   "file": "co-est2013-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2013/counties/totals/co-est2013-alldata.csv",
+   "bytes": 1409868,
+   "sha256": "e35bb4a207d59c813a77369aa57f64def3fa9e58f31b292bbdcf212574120d2c",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2013,
+   "file": "layout_2013_co-est2013-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2013/co-est2013-alldata.pdf",
+   "bytes": 95579,
+   "sha256": "3ef449f25c8f9ee6c994e763ce9b515ffa4227de3ed79f19e9513c85d6b57418",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2014,
+   "file": "co-est2014-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2014/counties/totals/co-est2014-alldata.csv",
+   "bytes": 1784294,
+   "sha256": "f21e4f5fdf63389100b5bcc5205d44e7050da2dc45a16facb83bd2bc10553add",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2014,
+   "file": "layout_2014_co-est2014-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2014/co-est2014-alldata.pdf",
+   "bytes": 43819,
+   "sha256": "3fd638ec3eab3db33ae2c1143c099d69f8add4bc00d0ce7e347c063300844b5d",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2015,
+   "file": "co-est2015-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2015/counties/totals/co-est2015-alldata.csv",
+   "bytes": 2159052,
+   "sha256": "db83e6a598301e8e7fd6e5b0ed71e73c8e4f700540f54af62a2efd7020942af2",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2015,
+   "file": "layout_2015_co-est2015-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2015/co-est2015-alldata.pdf",
+   "bytes": 45557,
+   "sha256": "58c427d008a1b27069b3e9636ff197bf9fc8680dd7dbf1737c28f852e98ef50d",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2016,
+   "file": "co-est2016-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2016/counties/totals/co-est2016-alldata.csv",
+   "bytes": 2532069,
+   "sha256": "51550f951cd08c8e3b49d994f66eea1c3aa86db729dc199105e555e101c94125",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2016,
+   "file": "layout_2016_co-est2016-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2016/co-est2016-alldata.pdf",
+   "bytes": 46122,
+   "sha256": "a234369b3669b153cfac58305b658d184950eead2f4d4bc91375640d427f12d3",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2017,
+   "file": "co-est2017-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2017/counties/totals/co-est2017-alldata.csv",
+   "bytes": 2900248,
+   "sha256": "2fe7b96731d62def805de3616fcdbf30be008c17aefa12de751e0f04136f818b",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2017,
+   "file": "layout_2017_co-est2017-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2017/co-est2017-alldata.pdf",
+   "bytes": 47950,
+   "sha256": "b8912aebeaa3c1fdabcc3cf0d9baddab8a6d0dfa43d0092fb690e3c0e44786d1",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2018,
+   "file": "co-est2018-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2018/counties/totals/co-est2018-alldata.csv",
+   "bytes": 3272289,
+   "sha256": "53735dd399c4b2bf667e82e5f5605146286bf0e486d43e897a83fe1b05eb802d",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2018,
+   "file": "layout_2018_co-est2018-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2018/co-est2018-alldata.pdf",
+   "bytes": 109451,
+   "sha256": "917b72e0bb70006d0f9085163fe5d7a720c1c02657df66d3f37fed18bc99da3a",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2019,
+   "file": "co-est2019-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/counties/totals/co-est2019-alldata.csv",
+   "bytes": 3644730,
+   "sha256": "654032fbb805bc9a7c124ba04ad47e170f5d9dc9d4974a73edfc20598fde77d8",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2019,
+   "file": "layout_2019_co-est2019-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2019/co-est2019-alldata.pdf",
+   "bytes": 213575,
+   "sha256": "42670240dfd594dece0bd256f2deffbc8a7b20c2a2dd652493e73a880876ad9f",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2020,
+   "file": "co-est2020-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv",
+   "bytes": 4012355,
+   "sha256": "983708e1b68c8e7c4ecbef4d45137bea34ee286abe07662ccc0d6dfc6411fe83",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2020,
+   "file": "layout_2020_co-est2020-alldata.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2020/co-est2020-alldata.pdf",
+   "bytes": 104916,
+   "sha256": "f3ff25a1dc7fcf39c2604c82a48f7df76f8f7d2a8a706979bd963c5e0eea3ecf",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2021,
+   "file": "co-est2021-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2021/counties/totals/co-est2021-alldata.csv",
+   "bytes": 645814,
+   "sha256": "684883133405a88edbd43156382ccd7771fe1d6608b7ea1b992cb28bb6d31c83",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2021,
+   "file": "layout_2021_CO-EST2021-ALLDATA.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2021/CO-EST2021-ALLDATA.pdf",
+   "bytes": 65980,
+   "sha256": "39ff58b9bbb177577950e382cce10399d892e14f8466fcf8795fcac9743c0681",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2022,
+   "file": "co-est2022-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2022/counties/totals/co-est2022-alldata.csv",
+   "bytes": 1023779,
+   "sha256": "dc531340e127d323319100fd4eeb36ba5a25a3d067d3e6c63de1c0e187016cfa",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2022,
+   "file": "layout_2022_CO-EST2022-ALLDATA.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2022/CO-EST2022-ALLDATA.pdf",
+   "bytes": 67754,
+   "sha256": "e96c7199080544fa9c8cb087d0899805b6a0d79e75b2f7340bf1b61c5548b051",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2023,
+   "file": "co-est2023-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/counties/totals/co-est2023-alldata.csv",
+   "bytes": 1396427,
+   "sha256": "38dd59c70ef8067a3d476b6f5039e60f288e2d492015525ba9711faffd12c418",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2023,
+   "file": "layout_2023_CO-EST2023-ALLDATA.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2023/CO-EST2023-ALLDATA.pdf",
+   "bytes": 69801,
+   "sha256": "72a8df05a5df2f07bb1ce0fddf34806c98377c333d03bb92cc300e6236f1754a",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2024,
+   "file": "co-est2024-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv",
+   "bytes": 1769182,
+   "sha256": "abcc8720d669e793bbfdcd440eeec37a78db3b452adbe4ccd1eadf7c72b522b9",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2024,
+   "file": "layout_2024_CO-EST2024-ALLDATA.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2024/CO-EST2024-ALLDATA.pdf",
+   "bytes": 69698,
+   "sha256": "02a942b2277e91c1912b2fbea28c9f17615e57c38cb5b4b40ce955fa1dcf511e",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2025,
+   "file": "co-est2025-alldata.csv",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+   "bytes": 2071735,
+   "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "census_popest_components",
+   "vintage": 2025,
+   "file": "layout_2025_CO-EST2025-ALLDATA.pdf",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CO-EST2025-ALLDATA.pdf",
+   "bytes": 77003,
+   "sha256": "e4505092c49ce54a3b73867f446b341655c8cc137e3d61ed7cce6b4423e6fb90",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1112",
+   "file": "1112migrationdata.zip",
+   "url": "https://www.irs.gov/pub/irs-soi/1112migrationdata.zip",
+   "bytes": 11770554,
+   "sha256": "99b941fd551ee27cb2a56c8be9b3d0f7610e8500edeb0f8566f6c7c239264b54",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1213",
+   "file": "1213migrationdata.zip",
+   "url": "https://www.irs.gov/pub/irs-soi/1213migrationdata.zip",
+   "bytes": 11868484,
+   "sha256": "39bedf94705606507e15cdba21cd0110b31ca2fbef472328fddba5d011973f15",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1314",
+   "file": "1314migrationdata.zip",
+   "url": "https://www.irs.gov/pub/irs-soi/1314migrationdata.zip",
+   "bytes": 8489837,
+   "sha256": "182a2bb53a0873e23caa6164e5e11bdca9e04b04c9ac1d0c989405a7b99124df",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1415",
+   "file": "1415migrationdata.zip",
+   "url": "https://www.irs.gov/pub/irs-soi/1415migrationdata.zip",
+   "bytes": 7789209,
+   "sha256": "7ac549af83e751396d1a1e0c6ffa33c8e4d3a521aa44e6d208691a459db27c5d",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1516",
+   "file": "1516migrationdata.zip",
+   "url": "https://www.irs.gov/pub/irs-soi/1516migrationdata.zip",
+   "bytes": 8738722,
+   "sha256": "e19fbb08f8c99f4878db8ed1bc7aadd43de2f83754376dd452d5657d6013a038",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1617",
+   "file": "1617migrationdata.zip",
+   "url": "https://www.irs.gov/pub/irs-soi/1617migrationdata.zip",
+   "bytes": 9788994,
+   "sha256": "50d54b50165dbeef8e03dd68e0d7d0ab01ec58d94d9531bf7705a6a62d1ddd7d",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1718",
+   "file": "1718migrationdata.zip",
+   "url": "https://www.irs.gov/pub/irs-soi/1718migrationdata.zip",
+   "bytes": 8432115,
+   "sha256": "79971c2887dd2ffbee36715977dafe0eb653c411d72413c8bc67be9bc28dcfc9",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1718",
+   "file": "stateoutflow1718.csv",
+   "url": "https://www.irs.gov/pub/irs-soi/stateoutflow1718.csv",
+   "bytes": 100117,
+   "sha256": "996b3a698c8da238bee296c458638160618af0fb300822d0721bf5345771159a",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1819",
+   "file": "1819migrationdata.zip",
+   "url": "https://www.irs.gov/pub/irs-soi/1819migrationdata.zip",
+   "bytes": 8529657,
+   "sha256": "e0629e920f5c7df3dfbe32248ac7f87f23df3da591c7134a8cb8c9b708e85053",
+   "accessed": "2026-10-17"
+  },
+  {
+   "source": "irs_soi_migration",
+   "pair": "1920",
+   "file": "1920migrationdata.zip",
+   "url": "https://www.irs.gov/pub/irs-soi/1920migrationdata.zip",
+   "bytes": 8882041,
+   "sha256": "016d9c79271281d5e1d2482d1e6f2dadcdb733d1f88326f37733e7dd224bbc9f",
+   "accessed": "2026-10-17"
+  }
+ ]
+}

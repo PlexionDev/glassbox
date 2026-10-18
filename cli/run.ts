@@ -55,6 +55,8 @@ import {
   quantiles,
   runAduBenchmark,
   runBaseline,
+  allocateToCounties,
+  buildGroups,
   runFeeBenchmark,
   runMissingMiddleBenchmark,
   runMinLotSizeScenario,
@@ -114,6 +116,7 @@ import {
   inverseCdf,
   discreteChoice,
   type BaselineInput,
+  type BaselineSettings,
   type Draws,
   tracing,
   validateAssumptions,
@@ -227,10 +230,19 @@ const { values } = parseArgs({ options: {
   // { "all": { weight, pooling_k, drift?: { rural, suburban, urban } } }; overrides assumptions/baseline.yaml's
   // anchor_* entries and enters the run ID. Absent (and no anchor_* entries) = no anchor.
   "baseline-anchor": { type: "string" },
+  // E-121 (D-155): price-to-cost cycle drift for a candidate check, a JSON file { "all": { "<county FIPS>": g } }: an annual
+  // log drift per county (a place takes its county's; unlisted: 0) on top of the baseline anchor (weight 0 if none);
+  // enters the run ID. Absent = production.
+  "baseline-cycle-drift": { type: "string" },
   // E-115 (D-148): centre of each county's simulated futures, mean (production) or median (shocks median-matched to the
   // recent level, model/src/baseline.ts centre "median"); overrides assumptions/baseline.yaml's centre_on_median entry
   // (1 = median) and enters the run ID. Absent (and no entry) = mean.
   "baseline-centre": { type: "string" },
+  // E-120 (D-154): metro-first candidate for a what-if or a candidate check: the pools file written by
+  // cli/baseline-backtest.ts --write-metro-pools (k, share errors, aggregate widths; its delineations file). The state's
+  // county panel is forecast by aggregate (a metro area's counties in the state; the non-metro remainder) and allocated
+  // to counties (model/src/metroFirst.ts); city series (--place) are unchanged. Enters the run ID. Absent = production.
+  "baseline-metro": { type: "string" },
   // E-119 (D-153): eligible-lot ranges with a between-state term and partial pooling (on) or the pooled
   // hide-one-county errors (off); overrides assumptions/eligibility.yaml's eligible_lot_state_pooling entry if present
   "lot-state-pooling": { type: "string" },
@@ -658,8 +670,10 @@ async function main(): Promise<void> {
   const rangeErrors = rangeFile ? (g0: string) => rangeByType.get(countyType(g0 === values.place ? values["place-county"]! : g0)) : undefined; // a place takes its county's type
   // E-105 recent-level anchor (model/src/baseline.ts BaselineSettings.anchor): --baseline-anchor, else the anchor_*
   // entries of assumptions/baseline.yaml when present, else none. Drift by the county's type (a place takes its county's).
-  const anchorParams = ((): { weight: number; pooling_k: number; drift?: Record<string, number> } | undefined => {
-    if (values["baseline-anchor"]) return (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { all: { weight: number; pooling_k: number; drift?: Record<string, number> } }).all;
+  // E-122 (D-156): drift_state {state FIPS: annual log drift} in the file adds a state drift (every county and city series of the state).
+  type AnchorJ = { weight: number; pooling_k: number; drift?: Record<string, number>; drift_state?: Record<string, number> };
+  const anchorParams = ((): AnchorJ | undefined => {
+    if (values["baseline-anchor"]) return (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { all: AnchorJ }).all;
     const has = (id: string) => base.parameters.some((q) => q.id === id);
     if (!has("anchor_weight")) return undefined;
     const drift = ["rural", "suburban", "urban"].every((t) => has(`anchor_drift_${t}`))
@@ -667,7 +681,9 @@ async function main(): Promise<void> {
     return { weight: v(base, "anchor_weight"), pooling_k: v(base, "anchor_pooling_k"), ...(drift ? { drift } : {}) };
   })();
   const anchorSetting = anchorParams ? { weight: anchorParams.weight, poolingK: anchorParams.pooling_k,
-    drift: anchorParams.drift ? (g0: string) => anchorParams.drift![countyType(g0 === values.place ? values["place-county"]! : g0)] ?? 0 : undefined } : undefined;
+    drift: anchorParams.drift || anchorParams.drift_state
+      ? (g0: string) => (anchorParams.drift?.[countyType(g0 === values.place ? values["place-county"]! : g0)] ?? 0) + (anchorParams.drift_state?.[stateFips] ?? 0)
+      : undefined } : undefined;
   // E-117 (D-150): city series (a --place run's own permit history) may carry their own anchor weight, set by the city
   // series' out-of-sample evidence: "place" in the --baseline-anchor file, else anchor_weight_place in
   // assumptions/baseline.yaml; absent = the county setting (as in E-105). Same mechanism; only the weight differs by family.
@@ -679,14 +695,39 @@ async function main(): Promise<void> {
     return base.parameters.some((q) => q.id === "anchor_weight_place") ? { weight: v(base, "anchor_weight_place") } : undefined;
   })();
   const anchorPlace = anchorSetting ? { ...anchorSetting, weight: anchorPlaceP?.weight ?? anchorSetting.weight, poolingK: anchorPlaceP?.pooling_k ?? 0 } : undefined;
+  // E-121 (D-155): --baseline-cycle-drift layers a per-county drift onto the anchor (county and place settings alike).
+  const cycleDrift = values["baseline-cycle-drift"] ? (JSON.parse(readFileSync(values["baseline-cycle-drift"], "utf8")) as { all: Record<string, number> }).all : undefined;
+  if (values["baseline-cycle-drift"]) {
+    if (!cycleDrift || typeof cycleDrift !== "object") throw new Error("--baseline-cycle-drift: the file needs an \"all\" object { \"<county FIPS>\": g }");
+    for (const [g, x] of Object.entries(cycleDrift)) if (typeof x !== "number" || !Number.isFinite(x)) throw new Error(`--baseline-cycle-drift: drift for ${g} is not a finite number`);
+  }
+  if (cycleDrift && anchorSetting?.drift) throw new Error("--baseline-cycle-drift: the anchor already has a drift (E-105 C2); not combined");
+  const withCycle = <T extends { weight: number; poolingK: number } | undefined>(a: T) => cycleDrift
+    ? { ...(a ?? { weight: 0, poolingK: 0 }), drift: (g0: string) => cycleDrift[g0 === values.place ? values["place-county"]! : g0] ?? 0 }
+    : a;
   const centreSetting = ((): "mean" | "median" => {
     const c = values["baseline-centre"];
     if (c !== undefined) { if (c !== "mean" && c !== "median") throw new Error("--baseline-centre must be mean or median"); return c; }
     return base.parameters.some((q) => q.id === "centre_on_median") && v(base, "centre_on_median") === 1 ? "median" : "mean";
   })();
+  // E-120 metro-first (--baseline-metro): pools and the delineation in force at the last data year (real time).
+  const metro = values["baseline-metro"] ? ((): { k: number; share: Map<number, Float64Array>; group: Map<number, Float64Array>; shareBands: number[]; groupBands: number[]; cbsa: Record<string, string>; vintage: string } => {
+    const pf = JSON.parse(readFileSync(values["baseline-metro"]!, "utf8")) as { k: number; share_bands: number[]; group_bands: number[]; share_errors: Record<string, number[]>; group_errors: Record<string, number[]>; delineations: string; sealed_excluded?: { county_years_dropped: number } };
+    if (!pf.sealed_excluded?.county_years_dropped) throw new Error(`--baseline-metro ${values["baseline-metro"]}: pools not built with sealed county-years dropped (D-087)`);
+    const del = JSON.parse(readFileSync(pf.delineations, "utf8")) as { origin_vintage: Record<string, string>; vintages: Record<string, Record<string, string>> };
+    const vintage = del.origin_vintage[String(lastDataYear)] ?? (lastDataYear > 2025 ? del.origin_vintage["2025"] : undefined); // a newer bulletin needs a new delineations file
+    if (!vintage) throw new Error(`--baseline-metro: no delineation vintage for data ending ${lastDataYear}`);
+    const m = (o: Record<string, number[]>) => new Map(Object.entries(o).map(([b, e]) => [Number(b), Float64Array.from(e)]));
+    return { k: pf.k, share: m(pf.share_errors), group: m(pf.group_errors), shareBands: pf.share_bands, groupBands: pf.group_bands, cbsa: del.vintages[vintage]!, vintage };
+  })() : undefined;
+  const bandOf = (x: number, cuts: number[]) => { let b = 0; while (b < cuts.length && x >= cuts[b]!) b++; return b; };
+  if (values["baseline-metro"] && values["baseline-cycle-drift"]) throw new Error("--baseline-metro and --baseline-cycle-drift are separate candidates (E-120, E-121); not combined");
   const runBase = (inp: BaselineInput, D: number, p: Draws, over: Over = {}) => {
     const fit = over.fit ?? fit0;
-    const raw = runBaseline(inp, {
+    const metroRun = metro && !over.rangeErrors && !over.place && inp.counties.every((c) => /^\d{5}$/.test(c.geoid) && c.geoid.startsWith(stateFips));
+    const groups = metroRun ? buildGroups(inp, (g) => (metro!.cbsa[g] ? `M${metro!.cbsa[g]}|${stateFips}` : `R|${stateFips}`)) : undefined;
+    const groupN3 = groups ? new Map(groups.input.counties.map((c) => [c.geoid, startYears * (c.units.slice(-startYears).reduce((a, b) => a + b, 0) / startYears)])) : undefined;
+    const settings: BaselineSettings = {
       horizonYears: v(base, "horizon_years"),
       firstReportYear: v(base, "horizon_start_year"),
       fitWindowYears: fit,
@@ -698,8 +739,15 @@ async function main(): Promise<void> {
       persistence: rhoDist(fit === fit0 ? persistence.rho : estimatePersistence(inp, fit).rho),
       draws: D,
       seed,
-      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: over.place ? anchorPlace : anchorSetting, centre: centreSetting,
-    }, { keepCountyYearDraws: true });
+      rangeErrors: over.rangeErrors ?? rangeErrors, rangeIndependence: v(base, "range_independence"), anchor: withCycle(over.place ? anchorPlace : anchorSetting), centre: centreSetting,
+    };
+    const raw = groups
+      ? allocateToCounties(inp, groups, runBaseline(groups.input, {
+        ...settings, persistence: rhoDist(estimatePersistence(groups.input, fit).rho),
+        ...(settings.anchor ? { anchor: { ...settings.anchor, drift: undefined } } : {}), // aggregates are not counties (no drift in production)
+        rangeErrors: (gid: string) => metro!.group.get(bandOf(groupN3!.get(gid)!, metro!.groupBands)),
+      }, { keepCountyYearDraws: true }), settings, { poolingK: metro!.k, shareErrors: (_g, n) => metro!.share.get(bandOf(n, metro!.shareBands)) })
+      : runBaseline(inp, settings, { keepCountyYearDraws: true });
     const mult = conditionMultipliers(conditionsFor(over.shift ?? shift0, over.drift ?? drift0), {
       shareNow: get(p, "share_penciling_now"), sigma: get(p, "yield_dispersion"), premium: get(p, "risk_premium_small_builder"),
       passThrough: get(p, "rate_passthrough"),
@@ -2295,7 +2343,7 @@ async function main(): Promise<void> {
   const drawFlags = (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "");
   runId.update(drawFlags);
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
@@ -2307,7 +2355,9 @@ async function main(): Promise<void> {
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
+  if (values["baseline-cycle-drift"]) runId.update(readFileSync(values["baseline-cycle-drift"])); // E-121 candidate cycle drift
   if (values["baseline-centre"]) runId.update(`centre:${values["baseline-centre"]}`); // E-115 centre what-if
+  if (values["baseline-metro"]) runId.update(readFileSync(values["baseline-metro"])).update(`metro-vintage:${metro?.vintage}`); // E-120 metro-first what-if
   if (values["lot-state-pooling"]) runId.update(`lot-state-pooling:${values["lot-state-pooling"]}`); // E-119 what-if
   if (PLACEMENTS_ON || MHL === "road301") runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088) and the chassis base (E-090)
   if (LIHTC_ON) runId.update(readFileSync(LIHTC_FILE)); // the federal LIHTC expansion line (E-116)

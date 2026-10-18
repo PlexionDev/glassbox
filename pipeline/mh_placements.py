@@ -42,7 +42,6 @@ import hashlib
 import json
 import math
 import statistics
-import urllib.request
 from datetime import date
 from io import BytesIO
 from pathlib import Path
@@ -50,6 +49,7 @@ from pathlib import Path
 import openpyxl
 
 from pipeline import mh_shipments
+from pipeline.http import fetch_bytes
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "validation/manufactured_placements.json"
@@ -279,8 +279,7 @@ def baseline(ship_now: dict[str, dict], region_now: dict[str, dict], split_sd: f
 def _get(name: str, path: str | None) -> bytes:
     if path:
         return Path(path).read_bytes()
-    with urllib.request.urlopen(URLS[name], timeout=60) as r:  # noqa: S310 (fixed https URL)
-        return r.read()
+    return fetch_bytes(URLS[name], timeout=60)
 
 
 def main() -> None:
