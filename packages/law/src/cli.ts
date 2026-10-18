@@ -167,7 +167,7 @@ function homeOf(v: Record<string, any>): Home {
  *  snapshot checks (schema, citations, provenance, tier), a limited jurisdiction has no recorded reason or a tier
  *  other than limited, or an adapter that downloads collected nothing. */
 /** What may never be stored as statute text: pipeline/law/text_guard.json, the list the acquisition applies too. */
-const guard = (): RegExp | null => { const p = join(REPO, "pipeline/law/text_guard.json"); return existsSync(p) ? new RegExp((readJson(p) as { forbid: string }).forbid, "i") : null; };
+const guard = (): RegExp | null => { const p = join(REPO, "pipeline/law/text_guard.json"); return existsSync(p) ? new RegExp((readJson(p) as { forbid: string }).forbid, "im") : null; };
 
 export function health(root: string, config = join(root, "pipeline/law/jurisdictions.json")): number {
   const JURISDICTIONS = jurisdictions(config);
@@ -176,6 +176,10 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
   const aiPath = join(root, "data/law/_review/ai_rule.json");
   const ai = existsSync(aiPath) ? (readJson(aiPath) as { date: string; jurisdictions: Record<string, { status: string; reasons: string[]; snapshot_date?: string; provenance_sha256?: string }> }) : null;
   const CHROME = guard();
+  // The last acquisition attempt per jurisdiction (pipeline.law.jurisdictions): a failed attempt, or one newer than
+  // the stored snapshot, makes that snapshot stale.
+  const stPath = join(root, "data/law/_review/acquire_status.json");
+  const attempts = existsSync(stPath) ? (readJson(stPath) as { jurisdictions: Record<string, { attempt_date: string; ok: boolean; detail: string }> }).jurisdictions : {};
   const rows: string[][] = [];
   const tiers: Record<string, number> = {};
   if (JURISDICTIONS.length !== 51 || new Set(JURISDICTIONS.map((j) => j.abbr)).size !== 51 || !JURISDICTIONS.some((j) => j.abbr === "DC")) fails.push("config: 50 states and DC expected, once each");
@@ -193,8 +197,10 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
     if (j.adapter === "limited" && (!j.limited?.reason || tier !== "limited")) fails.push(`${j.abbr}: limited without a reason, or tier ${tier}`);
     if (j.adapter !== "limited" && tier === "limited") fails.push(`${j.abbr}: adapter ${j.adapter} collected nothing`);
     if (snap.jurisdiction.abbr !== j.abbr || snap.jurisdiction.state_fips !== j.fips) fails.push(`${j.abbr}: snapshot jurisdiction ${snap.jurisdiction.abbr}/${snap.jurisdiction.state_fips} differs from the config`);
+    const at = attempts[j.abbr];
+    if (at && (!at.ok || at.attempt_date > snap.snapshot_date)) fails.push(`${j.abbr}: stored snapshot ${snap.snapshot_date} is stale (last attempt ${at.attempt_date}: ${at.ok ? "newer" : at.detail})`);
     const chrome = CHROME ? r.statute_section.filter((x: any) => CHROME.test(x.text)).map((x: any) => x.id) : [];
-    if (chrome.length) fails.push(`${j.abbr}: site text stored as statute text in ${chrome.slice(0, 3).join(", ")}`);
+    if (chrome.length) fails.push(`${j.abbr}: editorial notes or site text stored as statute text in ${chrome.slice(0, 3).join(", ")} (pipeline/law/text_guard.json)`);
     // The AI-agent rule's record must be for this very acquisition (its provenance file), not an earlier one.
     const rec = ai?.jurisdictions[j.abbr];
     const provPath = join(root, "data/law", st, snap.snapshot_date, "provenance.json");

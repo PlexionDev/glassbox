@@ -24,7 +24,7 @@ import re
 import sys
 from pathlib import Path
 
-from pipeline.law import access, clauses, text
+from pipeline.law import access, clauses, guard, text
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -35,6 +35,7 @@ FIXTURES = HERE / "tests" / "fixtures"
 FIXTURE_OUT = ROOT / "packages" / "law" / "fixtures" / "pa" / "snapshot_fixture.json"
 BASE = "https://www.palegis.us"
 TERMS_REF = "pipeline/law/sources.json#"
+PA_SOURCES = {"palegis", "lrb_drafting_manual", "openstates_bulk"}  # the sources this adapter uses or considered
 
 
 def sha(s: str) -> str:
@@ -175,7 +176,9 @@ def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sour
         for s in parsed:
             if not in_scope(s, st["scope"]):
                 continue
-            body = s["text"]
+            body = guard.clean(s["text"])  # editorial notes (Compiler's Note, Cross References) are not statute text
+            if (bad := guard.forbidden(body)):
+                raise ValueError(f"{st['code']} {s['section']}: {bad!r} left in the statute text")
             sections.append({"id": f"{jur}:{st['code']}:{s['section']}", "jurisdiction": jur, "code": st["code"], "title": st["title"],
                              "chapter": (s["chapter"] or "").rstrip(".") or None, "section": s["section"], "heading": s["heading"], "text": body,
                              "text_sha256": sha(body), "effective": s["effective"],
@@ -365,6 +368,8 @@ def cmd_acquire(date: str) -> int:
     gate = access.Gate()
     prov = {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "sources": [], "downloads": []}
     for src in sources_doc["sources"]:  # terms and robots first, before any download
+        if src["id"] not in PA_SOURCES:
+            continue  # other jurisdictions' sources are checked by their own adapters
         if src["access"] == "automated":
             prov["sources"].append(gate.check(src))
         else:

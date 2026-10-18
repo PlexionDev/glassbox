@@ -88,3 +88,38 @@ def test_ai_agent_rule_blocks_named_ai_crawlers_and_content_signals():
         J.ai_guarded_download(g, "s", "https://x.gov/statutes/1", Path("/nonexistent"))
     with pytest.raises(PermissionError, match="not read"):
         J.ai_guarded_download(J.access.Gate(), "s", "https://y.gov/a", Path("/nonexistent"))
+
+
+def test_no_editorial_note_or_site_text_in_any_stored_snapshot():
+    """Over the real stored pages (data/law/<st>/latest.json, when acquired): no statute section holds a compiler's,
+    reviser's or code editor's note, cross references, annotations or site text (pipeline/law/text_guard.json)."""
+    import pytest
+    from pipeline.law import guard
+    root = HERE.parents[2] / "data" / "law"
+    snaps = sorted(root.glob("*/latest.json"))
+    if not snaps:
+        pytest.skip("no stored snapshots (make law-data)")
+    bad = []
+    for latest in snaps:
+        snap = json.loads((latest.parent / json.loads(latest.read_text())["snapshot"]).read_text())
+        bad += [f"{s['id']}: {guard.forbidden(s['text'])!r}" for s in snap["records"]["statute_section"] if guard.forbidden(s["text"])]
+    assert bad == [], bad[:10]
+
+
+def test_guard_cuts_editorial_markers_anywhere_in_a_line():
+    from pipeline.law import guard
+    assert guard.clean("§ 1. Title. Text of the law. [1967 c 119] PDF RCW") == "§ 1. Title. Text of the law. [1967 c 119]"
+    assert guard.clean("108. Text.\n(108 added 2008)\nCompiler's Note: Section 6 of Act 39") == "108. Text.\n(108 added 2008)"
+    assert guard.clean("414.1 Powers. Text. 2024 Acts, ch 1174 Referred to in §364.3") == "414.1 Powers. Text. 2024 Acts, ch 1174"
+    assert guard.clean("76-2-301 Municipal zoning authorized\nMontana Code Annotated 2025\nBody.") == "76-2-301 Municipal zoning authorized\nBody."
+    assert guard.forbidden("text\nNote: 197.012 was enacted") and guard.forbidden("Revisor's Note:")
+
+
+def test_a_failed_acquisition_exits_non_zero_and_is_recorded(tmp_path, monkeypatch):
+    monkeypatch.setattr(J, "STATUS", tmp_path / "acquire_status.json")
+    def boom(*a, **k):
+        raise RuntimeError("HTTP 503")
+    monkeypatch.setattr(J, "acquire_one", boom)
+    assert J.cmd_acquire("2026-10-19", {"AK"}) == 1
+    st = json.loads((tmp_path / "acquire_status.json").read_text())["jurisdictions"]["AK"]
+    assert st["ok"] is False and st["attempt_date"] == "2026-10-19" and "HTTP 503" in st["detail"]

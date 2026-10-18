@@ -28,7 +28,7 @@ import re
 import sys
 from pathlib import Path
 
-from pipeline.law import access, clauses
+from pipeline.law import access, clauses, guard
 from pipeline.law.pa import ROOT, SOURCES, coverage_tier, drafting_core_missing, dumps, law_version, provenance, sha
 
 HERE = Path(__file__).resolve().parent
@@ -209,6 +209,9 @@ def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sour
         for s in rsa_sections(got["page"]):
             if st.get("sections") and s["section"] not in st["sections"]:
                 continue
+            s["text"] = guard.clean(s["text"])
+            if (bad := guard.forbidden(s["text"])):
+                raise ValueError(f"RSA {s['section']}: {bad!r} left in the statute text")
             sections.append({"id": f"{jur}:RSA:{s['section']}", "jurisdiction": jur, "code": "RSA", "title": st["title"], "chapter": s["chapter"],
                              "section": s["section"], "heading": s["heading"], "text": s["text"], "text_sha256": sha(s["text"]), "effective": s["effective"],
                              "provenance": provenance(date, got["url"], got.get("sha256"), got.get("retrieved_at"), "official_text",

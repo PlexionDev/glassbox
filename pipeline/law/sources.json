@@ -552,16 +552,16 @@
       "access": "automated",
       "terms_url": "https://malegislature.gov/StateHouse/TermsAndConditions",
       "terms_checked": "2026-10-18",
-      "terms_summary": "Terms of use: photographs and video may not be reproduced without permission, and the General Court claims copyright in the site's design and layout; the General Laws text is an official public record, quoted with citation; nothing bars automated access.",
+      "terms_summary": "Terms of use: photographs and video may not be reproduced without permission, and the General Court claims copyright in the site's design and layout; the General Laws text is an official public record, quoted with citation; nothing bars automated access. Excerpt re-anchored 2026-10-18 (the page's header carries the date and session status).",
       "robots_url": "https://malegislature.gov/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: malegislature.gov: '*' group with path rules that do not cover the statute pages.",
       "downloads": [
         "statute pages or PDFs: M.G.L. ch. 40A (the Zoning Act)"
       ],
-      "terms_anchor": "",
-      "terms_end": "",
-      "terms_page_sha256": "52d0537033d19f113b6e7092a6ce903bf751507d8a7d0594c7bb16ba35c7397a",
+      "terms_anchor": "This document contains terms of use",
+      "terms_end": "Disclaimer The information contained",
+      "terms_page_sha256": "3782b3c6214d07d7ae6d4561b2e2fb4412958085673306342b3bc6071d86b420",
       "terms_quote": [
         "This document contains terms of use for the General Court website.",
         "Images and Copyright No photograph or video on this website may be downloaded, reproduced ...",
@@ -570,8 +570,7 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "terms_whole_page": true
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
     },
     {
       "id": "mi_leg",
@@ -584,24 +583,23 @@
       "access": "automated",
       "terms_url": "https://www.legislature.mi.gov/Home/AutomatedDataCollectionPolicy",
       "terms_checked": "2026-10-18",
-      "terms_summary": "Automated Data Collection Policy: automated requests are allowed at most one per second and may be blocked under high load; this run spaces requests at least one second apart.",
+      "terms_summary": "Automated Data Collection Policy: automated requests are allowed at most one per second and may be blocked under high load; this run spaces requests at least one second apart. Excerpt re-anchored 2026-10-18 (the page's header carries the date and session status).",
       "robots_url": "https://www.legislature.mi.gov/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: www.legislature.mi.gov: no group for '*' or an AI agent: allowed.",
       "downloads": [
         "statute pages or PDFs: MCL 125.3101 et seq. (Michigan Zoning Enabling Act)"
       ],
-      "terms_anchor": "",
-      "terms_end": "",
-      "terms_page_sha256": "1543bc4800b1893031f3e20db2b3e3595c8436e0f586e53a158053f4f782adad",
+      "terms_anchor": "Automated collection of data from the Michigan Legislature Website",
+      "terms_end": "Resources Resources exist",
+      "terms_page_sha256": "97c0f5c14a833c4451f0eecfa1d6501abc4c7667801f06c399f9bea85841e02c",
       "terms_quote": [
         "Automated requests are limited to a maximum of one (1) request per second.",
         "During periods of high server load, automated data collection may be temporarily blocked or ...",
         "Resources Resources exist which may reduce the need to crawl the site: https://legislature.mi.gov/litwebservices/litwebservices.asmx The ..."
       ],
       "robots_quote": [],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "terms_whole_page": true
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
     },
     {
       "id": "mn_leg",
@@ -720,16 +718,16 @@
       "access": "automated",
       "terms_url": "https://ndlegis.gov/disclaimer",
       "terms_checked": "2026-10-18",
-      "terms_summary": "Disclaimer and privacy statement: the server logs visits; no clause restricts automated access or reuse of the code text.",
+      "terms_summary": "Disclaimer and privacy statement: the server logs visits; no clause restricts automated access or reuse of the code text. Excerpt re-anchored 2026-10-18 (the page's header carries the date and session status).",
       "robots_url": "https://ndlegis.gov/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: ndlegis.gov: '*' group with path rules that do not cover the statute pages.",
       "downloads": [
         "statute pages or PDFs: N.D.C.C. ch. 40-47 (city zoning)"
       ],
-      "terms_anchor": "",
-      "terms_end": "",
-      "terms_page_sha256": "44029dd73cb12cdf201ff1093405c72eea97071108d35cd4d4ef8443eb54ff57",
+      "terms_anchor": "We do not warrant the accuracy",
+      "terms_end": "Information We Collect and Store",
+      "terms_page_sha256": "baf20c9099699bdaa9981a7f7812b9162b61cfbacda46cedc69136ecb956a2d4",
       "terms_quote": [
         "For each visitor to our website, our web server automatically gathers and stores certain ...",
         "The visitor's email address is not automatically collected."
@@ -737,8 +735,7 @@
       "robots_quote": [
         "User-agent: *"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "terms_whole_page": true
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
     },
     {
       "id": "oh_leg",
@@ -854,16 +851,16 @@
       "access": "automated",
       "terms_url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
       "terms_checked": "2026-10-18",
-      "terms_summary": "Disclaimers: unauthorized attempts to upload or change information are barred; nothing restricts reading or reusing the statute text; robots asks for a 30-second crawl delay, which the run honours.",
+      "terms_summary": "Disclaimers: unauthorized attempts to upload or change information are barred; nothing restricts reading or reusing the statute text; robots asks for a 30-second crawl delay, which the run honours. Excerpt re-anchored 2026-10-18 (the page's header carries the date and session status).",
       "robots_url": "https://legislature.vermont.gov/robots.txt",
       "robots_checked": "2026-10-18",
       "robots_result": "Checked 2026-10-18: legislature.vermont.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 30.",
       "downloads": [
         "statute pages or PDFs: 24 V.S.A. ch. 117 (municipal and regional planning and development)"
       ],
-      "terms_anchor": "",
-      "terms_end": "",
-      "terms_page_sha256": "c34f87fe6adb0d592148b72bf5b1935ad3eaf4fdee03bf09a5e16ff66a7858c9",
+      "terms_anchor": "Unauthorized Use",
+      "terms_end": "If there is an unauthorized intrusion",
+      "terms_page_sha256": "bf6730f01a89ddf7876881a78a4597fef08396641b4d90a633bbfd63bd925482",
       "terms_quote": [
         "Unauthorized Use Unauthorized attempts to upload information or change information on this site are ...",
         "Developers Copyright 2026 State of Vermont."
@@ -872,8 +869,7 @@
         "User-agent: *",
         "Crawl-delay: 30"
       ],
-      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
-      "terms_whole_page": true
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
     },
     {
       "id": "va_leg",

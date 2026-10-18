@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-from pipeline.law import access, states, text as ptext
+from pipeline.law import access, guard, states, text as ptext
 from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, sha
 
 HERE = Path(__file__).resolve().parent
@@ -53,8 +53,7 @@ TERMS_HIT = re.compile(r"automat|scrap|crawl|robot|spider|harvest|bulk|download|
 
 # What may never be stored as statute text (site chrome, not-found pages, annotations): pipeline/law/text_guard.json,
 # shared with the law package's health check.
-GUARD = json.loads((Path(__file__).resolve().parent / "text_guard.json").read_text())
-CUT_LINE, DROP_LINE, CHROME = re.compile(GUARD["cut_line"]), re.compile(GUARD["drop_line"]), re.compile(GUARD["forbid"], re.I)
+CUT_LINE, DROP_LINE, CHROME = guard.CUT_LINE, guard.DROP_LINE, guard.FORBID
 
 
 def load_config() -> dict:
@@ -218,7 +217,7 @@ def page_lines(body: bytes, fmt: str, path: Path | None = None) -> list[str]:
     t = re.sub(r"(?is)<script.*?</script>|<style.*?</style>|<!--.*?-->|<head.*?</head>|<nav.*?</nav>|<header.*?</header>|<footer.*?</footer>", " ", t)
     t = re.sub(r"(?i)<br\s*/?>|</?(?:p|div|li|tr|h\d|section|article|dd|dt|pre|table)\b[^>]*>", "\n", t)
     t = html.unescape(re.sub(r"<[^>]+>", " ", t)).replace("\xa0", " ")
-    return [l for l in (re.sub(r"\s+", " ", x).strip() for x in t.split("\n")) if l]
+    return guard.drop([l for l in (re.sub(r"\s+", " ", x).strip() for x in t.split("\n")) if l])
 
 
 def split_sections(lines: list[str], doc: dict) -> list[dict]:
@@ -282,6 +281,7 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
             s["lines"] = s["lines"][:k]
         if scope and not scope.search(s["section"]):
             continue
+        s["lines"] = guard.clean("\n".join(s["lines"])).split("\n")  # editorial notes and site text are not statute text
         if CHROME.search("\n".join(s["lines"])):
             raise ValueError(f"{doc['id']} {s['section']}: site text or annotations inside the section ({CHROME.search(chr(10).join(s['lines'])).group(0)!r}); add an 'end' pattern")
         t = "\n".join(s["lines"]).strip()
@@ -498,10 +498,26 @@ def build_one(j: dict, sources_doc: dict, date: str) -> dict:
     return snap
 
 
+STATUS = ROOT / "data" / "law" / "_review" / "acquire_status.json"
+
+
+def record_status(abbr: str, date: str, ok: bool, detail: str) -> None:
+    """The last acquisition attempt per jurisdiction (data/law/_review/acquire_status.json), which law-health reads: a
+    failed or newer attempt than the stored snapshot shows that snapshot as stale."""
+    STATUS.parent.mkdir(parents=True, exist_ok=True)
+    st = json.loads(STATUS.read_text()) if STATUS.exists() else {"jurisdictions": {}}
+    st["jurisdictions"][abbr] = {"attempt_date": date, "ok": ok, "detail": detail[:300],
+                                 "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+    STATUS.write_text(dumps(st))
+
+
 def cmd_acquire(date: str, only: set[str] | None, rebuild: bool = False) -> int:
+    """Every jurisdiction is attempted; a failure is recorded (its stored snapshot is then stale) and the command
+    exits non-zero, so `make law-data` stops instead of carrying on."""
     cfg = load_config()
     sources_doc = json.loads(SOURCES.read_text())
     gate = access.Gate()
+    failed = []
     for j in cfg["jurisdictions"]:
         if j["adapter"] in ("pa", "nh") or (only and j["abbr"] not in only):
             continue
@@ -509,10 +525,14 @@ def cmd_acquire(date: str, only: set[str] | None, rebuild: bool = False) -> int:
             snap = build_one(j, sources_doc, date) if rebuild else acquire_one(j, sources_doc, gate, date)
         except Exception as exc:
             print(f"{j['abbr']}: FAILED {type(exc).__name__}: {exc}", flush=True)
-            if rebuild:
-                raise
+            failed.append(j["abbr"])
+            record_status(j["abbr"], date, False, f"{'build' if rebuild else 'acquire'} failed: {type(exc).__name__}: {exc}")
             continue
+        record_status(j["abbr"], date, True, "build" if rebuild else "acquire")
         print(f"{j['abbr']}: {len(snap['records']['statute_section'])} sections, {len(snap['records']['clause'])} clauses; tier {snap['coverage']['tier']}", flush=True)
+    if failed:
+        print(f"FAILED: {', '.join(failed)} (their stored snapshots are stale)", flush=True)
+        return 1
     return 0
 
 
