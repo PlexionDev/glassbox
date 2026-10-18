@@ -132,7 +132,8 @@ def test_scan_catches_new_production_values():
     from tools import no_inspection_scan as scan
     allowed = set(json.loads(scan.ALLOWED_FILE.read_text())["allowed"])
     for text in ("golden live baseline p50: WA 917,253 -> 917,260", "Washington 917,253 (−9.3%)", "North Carolina: 917253",
-                 "Michigan +12.5%", "\"MT\": 917253"):
+                 "Michigan +12.5%", "\"MT\": 917253", "917,253 in Washington", "Washington's median 917,253", "(WA) rose 9.3%",
+                 "WA ADU median 917", "Washington: p50 917,253", "Montana — 917,253", "FL, OH, TX, WA within 5%"):
         sig = scan._text_hits("validation/experiments.json", text)
         assert sig and not (set(sig) & allowed) and not any(_leaks(s) for s in sig)
 
@@ -143,4 +144,16 @@ def test_redaction_map_holds_hashes_not_values():
     for r in doc["redactions"]:
         assert set(r) == {"hash", "state_fips", "file", "location", "source_commit"}
         assert r["hash"].startswith(no_inspection.MASK_PREFIX) and len(r["hash"]) == len(no_inspection.MASK_PREFIX) + 16
-        assert r["hash"] in (ROOT / r["file"]).read_text()
+        ok = r["hash"] in (ROOT / r["file"]).read_text()  # boolean only: a failure must not print the file
+        assert ok, f"hash missing in {r['file']}"
+
+
+def test_scan_json_walk_catches_masked_keys_and_value_strings():
+    from tools import no_inspection_scan as scan
+    seeded = {"states": {"53": {"p50": 917253, "counties": 39}, "WA_2025": "917,253 -> 917,260", "run_37": {"before": "917253"},
+              "42": {"p50": 1}, "run_26": {"by_block": {"baseline": 4}, "fields_moved": 12}, "26163": {"x": 917253.5}}}
+    sig = scan.json_hits("validation/experiments/e999/result.json", seeded)
+    assert not any(_leaks(s) for s in sig)
+    wanted = {"states/##/p##", "states/WA_####", "states/run_##/before", "states/#####/x"}
+    got = {s.split("value at ", 1)[1] for s in sig}
+    assert wanted <= got and not any(g.endswith(("counties", "fields_moved", "baseline")) for g in got)
