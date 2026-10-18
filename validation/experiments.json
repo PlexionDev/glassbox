@@ -4159,7 +4159,7 @@
     "NH": "26,678 (21,278-37,232)"
    },
    "after": {
-    "settings": "production c = 1.0, beta -0.38 (identical to E-121's); fold c 0.6-1.0 (median 0.9-1.0), fold beta -0.30 to -0.68 (inside the widened grid)",
+    "settings": "production c = 1.0, beta -0.38 (identical to E-121's); fold c 0.6-1.0 (median 0.8-1.0), fold beta -0.30 to -0.68 (inside the widened grid)",
     "T1": "pooled bias -0.017 -> -0.166 (reduction -0.150, SE 0.016): FAIL",
     "T2": "bust -0.581 -> -0.561 (reduction +0.020, SE 0.012); expansion +0.188 -> +0.000 (reduction +0.188, SE 0.025): pass",
     "T3": "county MAE gain 0.0181 +/- 0.0065; skill vs last3 +0.0015 -> +0.0196: pass",
@@ -4172,7 +4172,7 @@
     "PA_NH": "before_42: 138,620; before_33: 26,678; e130_42: 123,681; e130_33: 21,474",
     "humming": "humming E-058 basis after: criterion 4 +0.184 -> +0.000 (urban +0.147, not met); criterion 3 county beats last3 (-0.0205 +/- 0.0066)"
    },
-   "note": "FOLLOWS A FAILED VERSION (E-121). REJECTED under the registered rule (E-121's gate unchanged): fails T1, N1, N3; passes the others. The out-of-sample shrinkage barely damps (c 0.9-1.0 in most folds, 1.0 in production), so the result repeats E-121's: the expansion bias goes, county and state skill rise, but pooled bias, statewide 80% coverage and rural/suburban bias worsen. Damping does not rescue the price-to-cost response. Production, assumptions and goldens unchanged. D-163.",
+   "note": "FOLLOWS A FAILED VERSION (E-121). REJECTED under the registered rule (E-121's gate unchanged): fails T1, N1, N3; passes the others. The out-of-sample shrinkage barely damps (c 0.9-1.0 in most folds, 1.0 in production), so the result repeats E-121's: the expansion bias goes, county and state skill rise, but pooled bias, statewide 80% coverage and rural/suburban bias worsen. Damping does not rescue the price-to-cost response. Production, assumptions and goldens unchanged. D-163. Review (independent code-reviewer: approve; after the result): fold-range wording corrected; one reporting-only edit after registration disclosed (the retrocast summary key renamed from E121 to the experiment id; no fit or gate affected); fits.json regime labels for WA, NC, MI and MT replaced by SHA-256 hashes (no-inspection rule, strict reading).",
    "closed": "2026-10-18"
   },
   {
@@ -4205,7 +4205,7 @@
     "NH": "26,678 (21,278-37,232)"
    },
    "after": {
-    "settings": "production beta expanding -0.371, contracting -0.398 (own -0.37 / -0.40, n 24,249 / 20,299); fold contracting own beta -0.20 to -0.85",
+    "settings": "production beta expanding -0.371, contracting -0.398 (own -0.37 / -0.40, n 24,249 / 20,299); fold contracting own beta -0.20 to -0.90",
     "T1": "pooled bias -0.017 -> -0.149 (reduction -0.132, SE 0.014): FAIL",
     "T2": "bust -0.581 -> -0.566 (reduction +0.016, SE 0.010); expansion +0.188 -> +0.019 (reduction +0.168, SE 0.015): pass",
     "T3": "county MAE gain 0.0189 +/- 0.0059; skill vs last3 +0.0015 -> +0.0204: pass",
@@ -4218,7 +4218,7 @@
     "PA_NH": "before_42: 138,620; before_33: 26,678; e131_42: 124,251; e131_33: 21,583",
     "humming": "humming E-058 basis after: criterion 4 +0.184 -> +0.035 (urban +0.198, not met); criterion 3 county beats last3 (-0.0247 +/- 0.006)"
    },
-   "note": "REJECTED under the registered rule (E-121's gate unchanged): fails T1, N1, N3; passes the others. The contracting-regime coefficient is not weaker than the expanding one (production -0.40 vs -0.37), so the sticky-downward asymmetry is not found in the form tested; the bust bias barely moves (-0.581 -> -0.566) and the over-correction elsewhere remains. A combination with E-130 is not possible (neither passes). Production, assumptions and goldens unchanged. D-164.",
+   "note": "REJECTED under the registered rule (E-121's gate unchanged): fails T1, N1, N3; passes the others. The contracting-regime coefficient is not weaker than the expanding one (production -0.40 vs -0.37), so the sticky-downward asymmetry is not found in the form tested; the bust bias barely moves (-0.581 -> -0.566) and the over-correction elsewhere remains. A combination with E-130 is not possible (neither passes). Production, assumptions and goldens unchanged. D-164. Review (independent code-reviewer: approve; after the result): fold-range wording corrected; one reporting-only edit after registration disclosed (the retrocast summary key renamed from E121 to the experiment id; no fit or gate affected); fits.json regime labels for WA, NC, MI and MT replaced by SHA-256 hashes (no-inspection rule, strict reading).",
    "closed": "2026-10-18"
   }
  ]

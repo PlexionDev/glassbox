@@ -17,15 +17,21 @@
    "18": "contracting",
    "20": "contracting",
    "24": "expanding",
-   "26": "contracting",
-   "37": "expanding",
+   "26": {
+    "masked_sha256": "0e98cbf264fc3aceb7f9ba58dd2346098a1d46f3dfb96f91e53e6e3405fb298e"
+   },
+   "37": {
+    "masked_sha256": "5405d6428f505c42d8c94cd8d84a0b58565033bed596bd07639d6c0e9479c5be"
+   },
    "47": "expanding",
    "51": "expanding",
    "15": "expanding",
    "21": "expanding",
    "22": "expanding",
    "28": "expanding",
-   "30": "expanding",
+   "30": {
+    "masked_sha256": "3f671e444156b239bc0b341625791d01d7f9d92d673ea123bfb972e09e1b6fd3"
+   },
    "33": "contracting",
    "36": "expanding",
    "44": "expanding",
@@ -58,7 +64,9 @@
    "46": "expanding",
    "11": "expanding",
    "49": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "16995d09921433885d1c8add54a41b9b76d7cd8a897787af35857024920b6b32"
+   },
    "54": "expanding"
   },
   "2006": {
@@ -77,17 +85,25 @@
    "39": "contracting",
    "20": "expanding",
    "27": "contracting",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "09780d86763a98e24f4bd7b0a50d30149e764bd6e68ce63f4e54bfbfc75d2044"
+   },
    "19": "contracting",
    "24": "contracting",
    "56": "expanding",
-   "30": "contracting",
+   "30": {
+    "masked_sha256": "86c2d1a7634b03741e7d3ace534fe6aa07688aaefe2250fc3237ca84da710975"
+   },
    "05": "contracting",
    "44": "contracting",
    "45": "expanding",
    "22": "expanding",
-   "26": "contracting",
-   "53": "contracting",
+   "26": {
+    "masked_sha256": "a088c6fb663355a8b293319bf200a2b4cbfb3dc2a13a5ab1508677159b8f4322"
+   },
+   "53": {
+    "masked_sha256": "ed24ae69c0227ee50b8284fb2871cd4a6341a30ddbe0c6c64d9421a36848466d"
+   },
    "55": "contracting",
    "31": "contracting",
    "34": "contracting",
@@ -130,11 +146,15 @@
    "34": "contracting",
    "10": "contracting",
    "17": "contracting",
-   "30": "contracting",
+   "30": {
+    "masked_sha256": "bfe8050bb46b4aa63e8e0f7b723c33c06533bb668c9e531d937c7a20b58c64b5"
+   },
    "32": "contracting",
    "35": "contracting",
    "12": "contracting",
-   "37": "contracting",
+   "37": {
+    "masked_sha256": "6848be10b3e0dc4634b4b3867238c2ad96634a693fe462279276cd934517e76e"
+   },
    "38": "contracting",
    "41": "contracting",
    "44": "contracting",
@@ -155,12 +175,16 @@
    "42": "contracting",
    "47": "contracting",
    "48": "contracting",
-   "26": "contracting",
+   "26": {
+    "masked_sha256": "edc52b3c4ace553580aac4c1c0ec1fa989800ec3d327db905404f18ac6554706"
+   },
    "56": "expanding",
    "36": "contracting",
    "45": "contracting",
    "19": "contracting",
-   "53": "contracting",
+   "53": {
+    "masked_sha256": "1835de7ff2ef614ffe805542b1e601e20f490d80e640c20d2a597c267f53dde6"
+   },
    "54": "contracting",
    "13": "contracting",
    "06": "contracting",
@@ -201,17 +225,25 @@
    "02": "contracting",
    "08": "contracting",
    "11": "contracting",
-   "30": "contracting",
+   "30": {
+    "masked_sha256": "dea3d5ae08b3cc2c276d58e33aff77d85dd8baeaf853a3cd695f3885ff71f14f"
+   },
    "35": "contracting",
-   "53": "contracting",
+   "53": {
+    "masked_sha256": "3bbf923b91ce0c8efd29699109be898d415dbb6fc490c80566d461c8c54fdbe6"
+   },
    "48": "contracting",
-   "37": "contracting",
+   "37": {
+    "masked_sha256": "e8148e552cae4ecc757801e52f82d59bb7c4542b35d06570b83ff38115fa55e4"
+   },
    "04": "contracting",
    "31": "contracting",
    "51": "contracting",
    "56": "contracting",
    "19": "contracting",
-   "26": "contracting",
+   "26": {
+    "masked_sha256": "2cba82ac752d8e940346e29bff78e7b0c305f80d95bf1e34b21b5561cfebfac8"
+   },
    "50": "contracting",
    "05": "contracting",
    "09": "contracting",
@@ -225,7 +257,9 @@
    "04": "contracting",
    "09": "contracting",
    "19": "contracting",
-   "26": "contracting",
+   "26": {
+    "masked_sha256": "2c3922dac98547a4add94d220b1dd7abed6b8283dd299be16beb1b34bd700130"
+   },
    "48": "contracting",
    "51": "contracting",
    "22": "contracting",
@@ -233,7 +267,9 @@
    "35": "contracting",
    "44": "contracting",
    "45": "contracting",
-   "53": "contracting",
+   "53": {
+    "masked_sha256": "450d5cc1b931297823e5d3b4aa235b815eae559e952d5bf2d951bb3d2aa4fd9f"
+   },
    "54": "contracting",
    "55": "contracting",
    "13": "contracting",
@@ -250,7 +286,9 @@
    "16": "contracting",
    "17": "contracting",
    "28": "contracting",
-   "37": "contracting",
+   "37": {
+    "masked_sha256": "1f188c25db856f14c7acdb0320ab3145c60f5e3b1356a8a7be2c1c543ca05ef0"
+   },
    "49": "contracting",
    "10": "contracting",
    "33": "contracting",
@@ -262,7 +300,9 @@
    "32": "contracting",
    "06": "contracting",
    "36": "contracting",
-   "30": "contracting",
+   "30": {
+    "masked_sha256": "8a6551e4632031e3e2dee62ba06c6d6e8bfc814e66246bb8a50a0ddb201da7f3"
+   },
    "05": "contracting",
    "08": "contracting",
    "18": "contracting",
@@ -289,7 +329,9 @@
    "44": "contracting",
    "45": "contracting",
    "47": "contracting",
-   "30": "contracting",
+   "30": {
+    "masked_sha256": "c4bc9b62304cbdd0c6cd3e87a04de14b0bfbd53508229e3ab459f9fa2aac3fa0"
+   },
    "19": "contracting",
    "20": "contracting",
    "38": "expanding",
@@ -305,12 +347,16 @@
    "33": "contracting",
    "23": "contracting",
    "25": "contracting",
-   "26": "contracting",
+   "26": {
+    "masked_sha256": "deb4b1ed9581f06d5a51aa7e334d18a479028393c0cd7a7b9fc077bdb2b6823d"
+   },
    "01": "contracting",
    "18": "contracting",
    "21": "contracting",
    "22": "contracting",
-   "53": "contracting",
+   "53": {
+    "masked_sha256": "f1a31fdc1b91751bfd9184e486b1db4f4767b6aef35f562bf4ea9cc01c2a8bf4"
+   },
    "55": "contracting",
    "48": "contracting",
    "09": "contracting",
@@ -322,7 +368,9 @@
    "12": "contracting",
    "17": "contracting",
    "04": "contracting",
-   "37": "contracting",
+   "37": {
+    "masked_sha256": "4d88f4835702e62c29b5b51224bea568e5ed3d2bcbc64cd120bbbc3bc9d83b7c"
+   },
    "11": "expanding",
    "36": "contracting"
   },
@@ -337,7 +385,9 @@
    "18": "expanding",
    "19": "contracting",
    "25": "contracting",
-   "26": "expanding",
+   "26": {
+    "masked_sha256": "ae520ae8ee9c5f1bbb85b697a47f25b34ff6144039c463b4ca4bf5f428c71826"
+   },
    "50": "contracting",
    "32": "contracting",
    "35": "contracting",
@@ -346,19 +396,25 @@
    "10": "contracting",
    "15": "expanding",
    "46": "contracting",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "8d9b7ce3b687ed7dc636f60d8bbe9ee5264bc8dfd96970721da3f769ecf2b609"
+   },
    "49": "expanding",
    "28": "contracting",
    "31": "expanding",
    "34": "expanding",
    "36": "expanding",
-   "37": "contracting",
+   "37": {
+    "masked_sha256": "00ed9245bf735bb2bd0c1d8498c5ed0bf40ef47c477e71328dd6cd24937d4053"
+   },
    "02": "contracting",
    "11": "expanding",
    "45": "expanding",
    "56": "contracting",
    "20": "contracting",
-   "30": "expanding",
+   "30": {
+    "masked_sha256": "36eaa793f858819694c46993948e6d0fdc0567d68e8489f07f89b3b02c614079"
+   },
    "33": "expanding",
    "05": "contracting",
    "42": "contracting",
@@ -393,12 +449,18 @@
    "35": "expanding",
    "41": "expanding",
    "51": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "f179a505a0a2d0ca4190f611b3de0a86c23dd9112444542f1b4316e552fee232"
+   },
    "02": "expanding",
    "04": "expanding",
    "06": "expanding",
-   "26": "expanding",
-   "30": "expanding",
+   "26": {
+    "masked_sha256": "a69915b6daa5911ddcf09770d8c79f4c83f9daebb990244910a7cdbddb4a4ddd"
+   },
+   "30": {
+    "masked_sha256": "b6b05b40a721f6286305280dca932b176859afd30570e609f5c67c28ebffe842"
+   },
    "44": "contracting",
    "49": "expanding",
    "22": "expanding",
@@ -406,7 +468,9 @@
    "24": "expanding",
    "09": "expanding",
    "36": "expanding",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "70c92ed77be910f4866f3eb1fd0c6a975786dffa2d6e85e79b2ca6fb8e9227e9"
+   },
    "38": "expanding",
    "10": "expanding",
    "34": "expanding",
@@ -441,25 +505,33 @@
    "01": "expanding",
    "02": "expanding",
    "06": "expanding",
-   "26": "expanding",
+   "26": {
+    "masked_sha256": "cab0edd5b6effd811b4ec00ab7e07ce5557233eeb9c5b5cd392b6372c2e6af9c"
+   },
    "29": "expanding",
    "39": "expanding",
    "54": "expanding",
    "10": "expanding",
    "12": "expanding",
    "13": "expanding",
-   "30": "expanding",
+   "30": {
+    "masked_sha256": "c638ae23a394257d11f805ee82da4cef1597fb5857f8e0fc2305cebc2dd1bd9e"
+   },
    "50": "expanding",
    "04": "expanding",
    "05": "expanding",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "e5ba84902c9dcaaf158fa6658c1e03b147fb0614872b7b74837887274f8fff6d"
+   },
    "31": "expanding",
    "35": "expanding",
    "47": "expanding",
    "24": "expanding",
    "38": "expanding",
    "51": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "81ea26538c5e6450c8fc3ef7791f36a4edacc9fc42e25df12c275c1cb63d1be4"
+   },
    "34": "expanding",
    "45": "expanding",
    "20": "expanding",
@@ -492,7 +564,9 @@
    "42": "expanding",
    "46": "expanding",
    "17": "expanding",
-   "30": "expanding",
+   "30": {
+    "masked_sha256": "ee9115cd6860da5ccb2d67fe333229eee13af12ac1dc7de5e8ac975a14fd1dfd"
+   },
    "35": "expanding",
    "19": "expanding",
    "54": "contracting",
@@ -513,10 +587,14 @@
    "40": "expanding",
    "16": "expanding",
    "51": "expanding",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "bc1b9ca26258131473e408d19b346a4826a3bd81fe0f8e86c6fc8f57df1b26ec"
+   },
    "24": "expanding",
    "06": "expanding",
-   "26": "expanding",
+   "26": {
+    "masked_sha256": "204e265733bee776a49609a1787d4477661e1ed1f87c307418eab284301905b3"
+   },
    "47": "expanding",
    "36": "expanding",
    "48": "expanding",
@@ -530,7 +608,9 @@
    "49": "expanding",
    "22": "expanding",
    "25": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "3b9f5a1d1d30b97454643535d38685465d3cababfd3610825907ac0f4d2618bd"
+   },
    "55": "expanding",
    "08": "expanding",
    "32": "expanding",
@@ -554,12 +634,16 @@
    "38": "contracting",
    "20": "expanding",
    "13": "expanding",
-   "26": "expanding",
+   "26": {
+    "masked_sha256": "a34169be449b8f2d662544d38fd5dac54c894e16546908f6b99c100f0646fb6a"
+   },
    "27": "expanding",
    "42": "expanding",
    "46": "contracting",
    "08": "expanding",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "c0cb1108b7d7057133838635b68fa0c900ef82fa337154fea6a458df0e2f1a3e"
+   },
    "18": "expanding",
    "51": "contracting",
    "21": "expanding",
@@ -576,14 +660,18 @@
    "04": "expanding",
    "11": "expanding",
    "54": "expanding",
-   "30": "contracting",
+   "30": {
+    "masked_sha256": "cdbf576319224c3bdf737759058a96fb935a031aed9b97255e3d2b9ed8bd3d86"
+   },
    "41": "expanding",
    "50": "expanding",
    "31": "expanding",
    "32": "expanding",
    "34": "expanding",
    "12": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "97e5f92de5211a54cf4a45cd0e074692055cae37260e3b1e8808d0a9e241a5ae"
+   },
    "55": "expanding",
    "17": "expanding",
    "23": "expanding",
@@ -594,7 +682,9 @@
   "2016": {
    "04": "expanding",
    "05": "expanding",
-   "26": "expanding",
+   "26": {
+    "masked_sha256": "af3480b2e5ff69a80cf0b493db9b998e2ce9c153dff01a0dce14ae08c3cab383"
+   },
    "28": "expanding",
    "51": "expanding",
    "56": "contracting",
@@ -608,7 +698,9 @@
    "02": "contracting",
    "09": "expanding",
    "13": "expanding",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "d82009431de7d644d9068f3692cc7b7fa90781d4335217629dab175ea76dbce8"
+   },
    "39": "expanding",
    "23": "expanding",
    "06": "expanding",
@@ -621,7 +713,9 @@
    "01": "expanding",
    "08": "expanding",
    "29": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "827db5c6130b18a3f03618ce5d1df561408daac3da414fcd38c00c26d4b88936"
+   },
    "50": "expanding",
    "19": "expanding",
    "20": "expanding",
@@ -631,7 +725,9 @@
    "42": "contracting",
    "48": "contracting",
    "21": "expanding",
-   "30": "expanding",
+   "30": {
+    "masked_sha256": "8a4ec992a3f53d5499c644552efc8396c19e934961c1f2e01874eeb5f3c6366e"
+   },
    "34": "contracting",
    "11": "expanding",
    "40": "contracting",
@@ -654,7 +750,9 @@
    "16": "expanding",
    "17": "expanding",
    "27": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "cf7a6ec36b1fbf7e67d10cdf983c340173d2e508bc838b231ff5ba31d972bd6f"
+   },
    "56": "expanding",
    "04": "expanding",
    "21": "expanding",
@@ -667,7 +765,9 @@
    "54": "contracting",
    "08": "expanding",
    "25": "expanding",
-   "26": "expanding",
+   "26": {
+    "masked_sha256": "c91819295fc0d11b1c03cf20b6e3e796de6f91e4161cc020a1e600a5504e2c4c"
+   },
    "31": "expanding",
    "35": "expanding",
    "36": "contracting",
@@ -675,7 +775,9 @@
    "01": "expanding",
    "20": "expanding",
    "23": "expanding",
-   "30": "expanding",
+   "30": {
+    "masked_sha256": "823f27ab1481960f2b8144c14c7aa8689a7323e2c6a5fe54ad732547d79350e1"
+   },
    "51": "expanding",
    "12": "expanding",
    "15": "contracting",
@@ -691,7 +793,9 @@
    "19": "expanding",
    "42": "contracting",
    "18": "expanding",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "b7249a4806d59d56aa38a5c96266ef5baffce00da001b1cf2dd3f55d220ee834"
+   },
    "38": "contracting",
    "02": "expanding",
    "05": "expanding",
@@ -703,7 +807,9 @@
    "09": "contracting",
    "22": "expanding",
    "36": "expanding",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "4dd9a0a2036cdba2c67485e45f4fec3e54981c8e452a563d5ae77a084d54665c"
+   },
    "40": "contracting",
    "51": "expanding",
    "54": "expanding",
@@ -711,14 +817,18 @@
    "44": "expanding",
    "47": "expanding",
    "18": "expanding",
-   "30": "expanding",
+   "30": {
+    "masked_sha256": "94de82c78ffe8c65e2d96b58e37bd51a06f9315a1a5994eeb98775550a6f169e"
+   },
    "11": "contracting",
    "13": "expanding",
    "31": "contracting",
    "34": "expanding",
    "21": "expanding",
    "25": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "e22f05a4538592003d981ed9a96dacaea4683a51b1497f05c954d7cd10745c2f"
+   },
    "17": "contracting",
    "45": "expanding",
    "32": "contracting",
@@ -726,7 +836,9 @@
    "48": "expanding",
    "01": "contracting",
    "24": "expanding",
-   "26": "contracting",
+   "26": {
+    "masked_sha256": "8b33cc5388159f242dac6e1eed7ec6b847e99f60b321d77bc863edda5f9547ea"
+   },
    "55": "contracting",
    "16": "expanding",
    "27": "expanding",
@@ -769,7 +881,9 @@
    "10": "contracting",
    "15": "expanding",
    "16": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "bc34f8fd3e44578e9459002ec31c22bd5010f468214227aa950c0f74c7ee1934"
+   },
    "54": "expanding",
    "56": "contracting",
    "45": "expanding",
@@ -785,11 +899,15 @@
    "27": "expanding",
    "50": "expanding",
    "38": "contracting",
-   "30": "contracting",
+   "30": {
+    "masked_sha256": "968d06ed9ff762f809c6b9f7b9fdb9f55429ae4d1185e3d27bfdf38562085eeb"
+   },
    "32": "expanding",
    "13": "expanding",
    "22": "expanding",
-   "26": "contracting",
+   "26": {
+    "masked_sha256": "b43d1208fb0acd559810c6ab28ab43f0df070fcca82713f9bba0dd47ac9bdb6a"
+   },
    "28": "contracting",
    "49": "expanding",
    "11": "contracting",
@@ -797,7 +915,9 @@
    "24": "expanding",
    "20": "contracting",
    "04": "expanding",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "9d92bf90197cab4b5b8fa64ac2e69f5898a441a90556cb3dc0a473e49e5024ac"
+   },
    "01": "expanding",
    "19": "contracting",
    "06": "contracting",
@@ -811,7 +931,9 @@
    "49": "contracting",
    "51": "expanding",
    "11": "expanding",
-   "53": "expanding",
+   "53": {
+    "masked_sha256": "a9cc88387f008f182e57646b504d0521c611a950eea222417821380e4b545a22"
+   },
    "21": "expanding",
    "42": "expanding",
    "44": "contracting",
@@ -829,7 +951,9 @@
    "18": "expanding",
    "31": "expanding",
    "33": "expanding",
-   "37": "expanding",
+   "37": {
+    "masked_sha256": "d4694ddeff71d5fb06f83327373a89eff2ccdde0501f2739914c2fbc5972fa34"
+   },
    "40": "expanding",
    "10": "contracting",
    "27": "expanding",
@@ -853,8 +977,12 @@
    "35": "expanding",
    "17": "expanding",
    "55": "contracting",
-   "30": "expanding",
-   "26": "expanding"
+   "30": {
+    "masked_sha256": "2a0555200ba455a76dfe40ced37f73f5dc48cb6f68ee61835db0a8b21bd07595"
+   },
+   "26": {
+    "masked_sha256": "b0e20b1afaec7da9952fe81c266ae4d052ae7f72acc439bfde9c95f134d6beea"
+   }
   },
   "2025": {
    "15": "contracting",
@@ -886,13 +1014,19 @@
    "29": "expanding",
    "38": "contracting",
    "16": "expanding",
-   "53": "contracting",
+   "53": {
+    "masked_sha256": "d9161100e633975bf7848dddd2aa11023c7b923f9dc9e32dc2b8793736c65b8a"
+   },
    "46": "contracting",
    "24": "contracting",
-   "26": "expanding",
+   "26": {
+    "masked_sha256": "42a4442a08dfdc0e2162d7448cc005a02454bccec43e72864e3326d3d8170cb2"
+   },
    "31": "expanding",
    "34": "contracting",
-   "37": "contracting",
+   "37": {
+    "masked_sha256": "49fb872f25a799dfd2b0d36b35a5633367228da76366febb2266402c4f737c1d"
+   },
    "42": "expanding",
    "20": "expanding",
    "06": "contracting",
@@ -10896,5 +11030,6 @@
     }
    }
   }
- }
+ },
+ "regimes_masking": "WA (53), NC (37), MI (26), MT (30): label replaced by sha256('<state>|<origin>|<label>') (no-inspection rule, Paul 2026-10-18); the fitted values used the labels"
 }

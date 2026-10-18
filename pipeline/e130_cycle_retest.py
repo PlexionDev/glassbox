@@ -226,7 +226,7 @@ def production_drift(exp: str, origin: int) -> dict[str, float]:
     xs = signals()[str(origin)]
     if exp == "e130":
         return {g: round(f["beta_used"] * x, 6) for g, x in xs.items()}
-    reg = fits["regimes"][str(origin)]
+    reg = regimes([origin])[str(origin)]  # recomputed (fits.json masks the WA, NC, MI and MT labels)
     return {g: round(f[reg.get(g[:2], "expanding")]["pooled"] * x, 6) for g, x in xs.items()}
 
 
