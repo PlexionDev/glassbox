@@ -80,6 +80,8 @@ import {
   runManufactured,
   MANUFACTURED_VARIANTS,
   placementDraws,
+  lihtcDraws,
+  type LihtcState,
   splitByShare,
   addDraws,
   type PlacementBaseline,
@@ -260,6 +262,10 @@ const { values } = parseArgs({ options: {
   // never in permit counts. This flag drops the line; it exists for the test that permit fields are byte-identical with
   // and without it (tests/python/test_mh_placements.py).
   "without-placements-line": { type: "boolean", default: false },
+  // Federal LIHTC expansion (E-116, D-149): every run except --as-of reports it on its own labelled line beside net
+  // homes ("federal LIHTC expansion (current law from 2026)"), never in permit counts or the baseline number. This flag
+  // turns the line off, only for the guard test that every other field is byte-identical with and without it.
+  "without-lihtc-line": { type: "boolean", default: false },
   // Office-to-residential conversion with public gap funding (P1 lever 7, E-091, D-127; off unless given): market (no
   // public money), cap_pdcp (gap grant capped at the Pittsburgh programme's average award), budget_pdcp (a five-year
   // budget the size of its committed awards) or full_gap (every gap closed: upper bound). Pennsylvania only (downtown
@@ -289,6 +295,7 @@ const SINGLE_STAIR_STATE_FIPS: Record<string, string> = { MT: "30", NH: "33", CO
 const MHL_PARAMS = "assumptions/levers/manufactured_housing.yaml"; // P1 lever 5 (E-087): read only with --manufactured
 const MH_SHIPMENTS = "validation/manufactured_shipments.json"; // Census MHS shipments to states (pipeline/mh_shipments.py)
 const MH_PLACEMENTS = "validation/manufactured_placements.json"; // Census MHS placements line (pipeline/mh_placements.py; E-088)
+const LIHTC_LINE = "validation/lihtc_expansion.json"; // federal LIHTC expansion line (pipeline/lihtc_expansion.py; E-116)
 const OC_PARAMS = "assumptions/levers/office_conversion.yaml"; // P1 lever 7 (E-091): read only with --office-conversion
 const OC_STOCK = "validation/office_stock.json"; // count and aggregate queries (pipeline/office_stock.py)
 const OC_RENTS = "validation/downtown_rents.json"; // ACS B25111 downtown rents behind oc_rent_month_* (pipeline/downtown_rents.py; E-092)
@@ -1836,6 +1843,30 @@ async function main(): Promise<void> {
     return { state, county: splitByShare(state, mobileShare), row, pl, b };
   })() : undefined;
   if (placed) mark("manufactured homes placed");
+  // Federal LIHTC expansion (E-116, D-149): current law from 2026 (Pub. L. 119-21 sec. 70422), a separate labelled line
+  // beside net homes. Its own random stream; reads the permit draws only to report a separate total, never changes them.
+  // Off only before validation/lihtc_expansion.json is built (E-116 pre-registration); once built it is committed.
+  const LIHTC_ON = !asOf && !values["without-lihtc-line"] && existsSync(LIHTC_LINE);
+  const lihtc = LIHTC_ON ? (() => {
+    type LihtcFile = { label: string; method: string; retrieved: string; sources: Record<string, unknown>;
+      states: Record<string, { added_credits_per_year: number; ln_credits_per_home_2025: number; credits_per_home_2025_central: number; ln_credits_per_home_sd: number;
+        growth: number; growth_sd: number; lag9: number[]; lag4: number[]; bond_homes_per_year: number; bond_uptake: { min: number; mode: number; max: number; basis: string };
+        allocated_homes_per_year_central_2026: number; county_share: Record<string, number> }> };
+    const f = JSON.parse(readFileSync(LIHTC_LINE, "utf8")) as LihtcFile;
+    const row = f.states[stateFips];
+    if (!row) throw new Error(`${LIHTC_LINE}: no row for state ${stateFips}`);
+    const st: LihtcState = { addedCreditsPerYear: row.added_credits_per_year, lnCreditsPerHome2025: row.ln_credits_per_home_2025, lnCreditsPerHomeSd: row.ln_credits_per_home_sd,
+      growth: row.growth, growthSd: row.growth_sd, lag9: row.lag9, lag4: row.lag4, bondHomesPerYear: row.bond_homes_per_year,
+      bondUptake: { min: row.bond_uptake.min, mode: row.bond_uptake.mode, max: row.bond_uptake.max } };
+    const r = lihtcDraws(st, years, draws, seed);
+    // Counties by their share of the state's LIHTC new-construction homes 2010-2022 (HUD, 2010 county codes); if no run
+    // county matches (e.g. Connecticut's planning regions), by the counties' baseline medians.
+    let shares = contexts.map((c) => row.county_share[c.geoid] ?? 0);
+    const matched = shares.reduce((a, x) => a + x, 0);
+    if (!(matched > 0)) shares = contexts.map((_, i) => (baseline.countyTotalDraws ? range(baseline.countyTotalDraws[i]!).p50 : 0));
+    return { ...r, county: splitByShare(r.total, shares), row, f, matchedShare: matched };
+  })() : undefined;
+  if (lihtc) mark("federal LIHTC expansion line");
   // Office-to-residential conversion (E-091, D-127): off unless --office-conversion names a variant. Pennsylvania only;
   // other states get a "not estimated" block. Its own parameter draws (per-parameter streams), so no other draw changes.
   const officeConv = OCV ? (() => {
@@ -2219,6 +2250,7 @@ async function main(): Promise<void> {
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
   if (values["baseline-centre"]) runId.update(`centre:${values["baseline-centre"]}`); // E-115 centre what-if
   if (PLACEMENTS_ON || MHL === "road301") runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088) and the chassis base (E-090)
+  if (LIHTC_ON) runId.update(readFileSync(LIHTC_LINE)); // the federal LIHTC expansion line (E-116)
   if (REFIT && existsSync(`${REFIT}/place_2_4_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_2_4_range_errors.json`));
   if (REFIT && values["place-structure"] === "1" && existsSync(`${REFIT}/place_1_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_1_range_errors.json`));
   const id = runId.digest("hex").slice(0, 12);
@@ -2508,6 +2540,24 @@ async function main(): Promise<void> {
             ? { variant: mfd.variant, note: "modular homes are in building-permit counts (Census BPS); not added to this line" }
             : { variant: mfd.variant, not_in_permit_counts: true, five_year: roundRange(mfd.state.total),
                 total_with_manufactured_homes_placed_and_lever: roundRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws))) } } : {}),
+        } : {}),
+        // E-116 (D-149): the federal LIHTC expansion, a separate labelled line; "total" and "new_permitted" never include it.
+        ...(lihtc ? {
+          federal_lihtc_expansion_current_law_from_2026: {
+            label: lihtc.f.label,
+            definition: "homes added by the 2025 federal tax law's housing-credit changes (Pub. L. 119-21 sec. 70422; current law from 2026), counted when placed in service; NOT in the permit baseline and never added to new_permitted or total. Gross: homes the added credits finance, not net of homes that would have been built anyway",
+            five_year: roundRange(range(lihtc.total)),
+            by_year: Object.fromEntries(years.map((y, i) => [String(y), roundRange(range(lihtc.byYear[i]!))])),
+            nine_percent_credits: { basis: "statute (26 U.S.C. 42(h)(3)(C)(ii), (I); Rev. Proc. 2025-32) and HUD LIHTC database", five_year: roundRange(range(lihtc.ninePercent)),
+              added_credits_per_year: Math.round(lihtc.row.added_credits_per_year), credits_per_home_2025_central: Math.round(lihtc.row.credits_per_home_2025_central),
+              allocated_homes_per_year_central_2026: lihtc.row.allocated_homes_per_year_central_2026 },
+            four_percent_bond_test: { basis: "judgment (no published estimate the repo may use): bond-financed new-construction LIHTC homes a year × uptake", five_year: roundRange(range(lihtc.bondTest)),
+              bond_homes_per_year_2018_2022: lihtc.row.bond_homes_per_year, uptake: lihtc.row.bond_uptake },
+            county_key_matched_share: Number(lihtc.matchedShare.toFixed(3)),
+            method: lihtc.f.method, source_file: LIHTC_LINE, sources: lihtc.f.sources, retrieved: lihtc.f.retrieved,
+            limits: "Gross of crowd-out (some credit-financed homes would be built anyway; leans over); counted when placed in service, about two years after allocation, so the first years are small and homes permitted in the window but finished after it are left out (leans under on a permit basis); added credits held at the 2026 amount (indexing after 2026 not encoded); only the per-capita / small-state part of the ceiling (no carryovers or returned credits); the 4% bond-test component is judgment; credits per home carried from 2019 by a materials price index plus a judgment term for labour and land; independent of the permit draws (no correlation modeled)",
+          },
+          total_with_federal_lihtc_expansion: roundRange(range(addDraws(netHomesDraws, lihtc.total))),
         } : {}) },
       ...(oc && ocHomes ? { homes_from_office_conversion_not_new_construction_permits: {
         definition: "homes in office-to-residential conversions started (E-091, E-092, --office-conversion); not new-construction permits and never added to new_permitted or total",
@@ -2524,6 +2574,7 @@ async function main(): Promise<void> {
         long_term_vacant_change_per_year: Math.round(r.vacantChangePerYear), vacant_returned_per_year_net: roundRange(range(r.netVacantReturnsPerYear)),
         share_where_rehab_pays: roundTo2(range(r.rehabPaysShare)),
         ...(placed ? { manufactured_homes_placed_five_year_not_in_permit_counts: roundRange(range(placed.county[i]!)) } : {}),
+        ...(lihtc ? { federal_lihtc_expansion_five_year_not_in_permit_baseline: roundRange(range(lihtc.county[i]!)) } : {}),
       })),
     },
     demographics: {
@@ -2640,6 +2691,7 @@ async function main(): Promise<void> {
       ? `    ${mfd.variant} adds modular homes, which are in permit counts: not added to this line.`
       : `    + ${mfd.variant} increment (manufactured homes, not in permit counts) ${fmtRange(mfd.state.total)}; with it = ${fmtRange(range(addDraws(addDraws(netHomesDraws, placed.state), mfd.stateTotalDraws)))}.`);
   }
+  if (lihtc) console.log(`  Federal LIHTC expansion (current law from 2026; added credit-financed homes placed in service ${y0}–${y1}, not in the permit baseline) ${fmtRange(range(lihtc.total))}; net homes with it = ${fmtRange(range(addDraws(netHomesDraws, lihtc.total)))}.`);
   if (oc && ocHomes) console.log(`  Homes from office conversion ${y0}–${y1} (not new-construction permits; ${oc.variant}) ${fmtRange(range(ocHomes))}; net homes with them = ${fmtRange(range(addDraws(netHomesDraws, ocHomes)))}.`);
   console.log(`  Homes reaching the market for new households (adds ${fmtRange(range(releaseStateDraws))} released by older owners — turnover, not net additions) = ${fmtRange(range(toMarketDraws))}.`);
   const short = demoCounties.filter((c) => c.balance_2027_2031.reading.startsWith("shortage")).length;
