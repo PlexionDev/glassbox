@@ -1,7 +1,7 @@
 /** Sobol indices (E-061): Saltelli design and Jansen estimators against functions with known indices. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { discreteChoice, inverseCdf, makeRng, sample, saltelliDesign, sobolIndices } from "../../model/index.ts";
+import { discreteChoice, inverseCdf, makeRng, normalCdf, sample, saltelliDesign, sobolIndices } from "../../model/index.ts";
 
 /** Evaluate f on every row of a Saltelli design whose inputs are the uniforms mapped by `to`. */
 function evaluate(k: number, N: number, seed: number, f: (x: number[]) => number, to: (u: number) => number) {
@@ -61,4 +61,19 @@ test("inverse CDF matches the sampler and discrete choices are equally likely", 
   const counts = [0, 0, 0];
   for (let i = 0; i < 3000; i++) counts[discreteChoice((i + 0.5) / 3000, 3)]!++;
   assert.deepEqual(counts, [1000, 1000, 1000]);
+});
+
+test("normal inputs map through the normal quantile (fee pool and insurance-trend draws, E-101/E-136)", () => {
+  const n = { type: "normal" as const, mean: 1, sd: 2 };
+  assert.equal(inverseCdf(n, 0, 0.5), 1);
+  let last = -Infinity;
+  for (const u of [0, 1e-9, 0.01, 0.2, 0.5, 0.8, 0.99, 1 - 1e-12]) {
+    const x = inverseCdf(n, 0, u);
+    assert.ok(Number.isFinite(x) && x > last);
+    last = x;
+    if (u > 0.001 && u < 0.999) assert.ok(Math.abs(normalCdf((x - 1) / 2) - u) < 1e-6);
+  }
+  assert.ok(inverseCdf(n, 0, 0) < inverseCdf(n, 0, 2 ** -32) && inverseCdf(n, 0, 0) > inverseCdf(n, 0, 2 ** -32) - 2 * 0.5);
+  assert.throws(() => inverseCdf(n, 0, 1));
+  assert.throws(() => inverseCdf({ type: "normal", mean: 0, sd: 0 }, 0, 0.5));
 });
