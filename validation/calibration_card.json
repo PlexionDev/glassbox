@@ -467,6 +467,17 @@
     "all_16_start_years": "flat level 0.00, model +0.04"
    },
    "disclosure": "Across 2011–2024 the baseline ran low by about 16% because it holds a county's recent level flat through a decade-long expansion that no county's own history anticipated; in the 2005–2009 downturn the same feature ran high. The centring part alone was tested (E-115, D-148) and not adopted (bias by type and retrocast tolerance gates); the expansion part is not fixed before the freeze (D-142; post-freeze candidate: state-level cycle drivers)."
+  },
+  {
+   "id": "E-116",
+   "label": "known weakness, disclosed (current law not in the baseline)",
+   "what": "the 2025 federal LIHTC expansion (Pub. L. 119-21 sec. 70422: 9% credit ceiling x 1.12 from 2026, permanent; 4% bond test 25%) as a separate current-law line",
+   "out_of_sample": {
+    "check_2018_increase": "not evaluable: the reachable HUD extract is complete only through placed-in-service 2019, so 2018-2019 allocations are not complete to lag 3",
+    "lag_0_1_diagnostic_2018": "observed 3,641 vs 5,027-6,990 with the increase and 4,469-6,214 without (not gating; recent allocation years under-recorded)",
+    "added_9pct_credits_per_year": "PA about $4.8 million, NH about $0.52 million (statute)"
+   },
+   "disclosure": "The baseline excludes the 2025 LIHTC expansion and likely understates subsidized production from 2026. The separate line (E-116) was not adopted (D-149): the HUD LIHTC extract reachable by script lacks credit, bond or construction-type codes for many projects (PA: 47% no bond code; allocation year after placed-in-service year for 96%), so its credits-to-homes conversion was not valid. Limit 34."
   }
  ],
  "literature_benchmarks": {

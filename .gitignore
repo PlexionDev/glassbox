@@ -72,3 +72,7 @@ outputs/
 # App build output
 app/*.tsbuildinfo
 node_modules
+
+# E-116 (not adopted, D-149): locally built LIHTC line inputs; the audit copy is validation/experiments/e116/
+validation/lihtc_expansion.json
+validation/lihtc_expansion_check.json
