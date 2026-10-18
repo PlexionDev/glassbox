@@ -8,12 +8,12 @@ Five-year county permit totals, forecast from 8 origins (2010–2014, 2016, 2018
 
 | Headline (key `all` in the file) | Published |
 | --- | --- |
-| Mean absolute log error: model / last-5-yr avg / last-3-yr avg / last year / drift / 10-yr trend | 0.551 / 0.552 / 0.534 / 0.588 / 1.023 / 1.693 |
-| Model vs last-5-yr average (MAE; benchmark − model ± SE) | +0.0006 ± 0.0045, **ties** |
-| Model vs last-3-yr average (MAE) | −0.0169 ± 0.0039, **loses** |
+| Mean absolute log error: model / last-5-yr avg / last-3-yr avg / last year / drift / 10-yr trend | 0.533 / 0.552 / 0.534 / 0.588 / 1.023 / 1.693 |
+| Model vs last-5-yr average (MAE; benchmark − model ± SE) | +0.0188 ± 0.0054, **beats** |
+| Model vs last-3-yr average (MAE) | +0.0014 ± 0.0008, **ties** |
 | Model vs last year, drift, 10-yr trend (MAE) | **beats** all three |
-| 80% interval score: model 2.933; vs each benchmark | ties avg5 and last3; beats the rest |
-| Out-of-sample (leave-one-origin-out) coverage of the 80% range: county / statewide | 0.721 / 0.709 |
+| 80% interval score: model 2.903; vs each benchmark | ties avg5; beats the rest |
+| Out-of-sample (leave-one-origin-out) coverage of the 80% range: county / statewide | 0.727 / 0.749 |
 
 ## Prerequisites
 

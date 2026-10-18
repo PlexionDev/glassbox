@@ -1,6 +1,9 @@
 /** Sealed county-years (D-087): the TypeScript list is the same file as pipeline/sealed.py's, applied from the first sealed year. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { dropSealed, isSealed, nationalTotals, regionalTotals, sealedRules, stateTotals } from "../../cli/sealed.ts";
 
 test("sealed rules: Wake/Durham 2021, Kent 2018, Spokane County 2022, Montana 2024", () => {
@@ -29,6 +32,13 @@ test("D-151: national, state and regional aggregates exclude sealed county-years
   assert.deepEqual(Object.fromEntries(g.totals), { "midwest|2017": 1, "midwest|2019": 3, "south|2020": 5, "west|2019": 7 });
 });
 
-test("D-151: opting out of the seal needs a reason", () => {
+test("D-151: opting out of the seal needs a reason and is logged", () => {
   assert.throws(() => nationalTotals(cy, (r) => r.u, { includeSealed: true }), /explicit reason/);
+  const dir = mkdtempSync(join(tmpdir(), "seal-")), log = join(dir, "optouts.jsonl");
+  const n = nationalTotals(cy, (r) => r.u, { includeSealed: true, reason: "test: reproduce a pre-D-087 file", logPath: log });
+  assert.equal(n.dropped, 0);
+  assert.ok(n.totals.get("2019")! > 1e9);
+  const rec = JSON.parse(readFileSync(log, "utf8").trim().split("\n").at(-1)!);
+  assert.equal(rec.what, "national aggregate");
+  assert.ok(rec.reason.startsWith("test:"));
 });

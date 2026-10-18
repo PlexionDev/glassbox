@@ -144,7 +144,7 @@ parameters:
       E-117 (D-150), eight E-058 start years, out of sample: county mean absolute log error 0.551 → 0.533 (gain
       0.018 ± 0.0035, SE clustered by state), now tied with the last-3-year average × 5 (was beaten by it); pooled median
       bias +0.231 → +0.185; statewide error 0.231 → 0.209; coverage county 0.721 → 0.734, statewide 0.709 → 0.744;
-      the six tuning retrocasts unchanged (1.00×); downturn start years 2005–2009 +0.018.
+      the six tuning retrocasts unchanged (1.00×); downturn start years 2005–2009 MAE worse by 0.018 (all as scored; the regenerated benchmark table has coverage 0.727 and bias +0.184).
     rationale: >-
       Shocks are centred so each county's mean matches its recent level, so the median sat below it (the centring gap,
       +0.05 at the median county in every start year 2005–2020) and the baseline lost to the plain 3-year average.

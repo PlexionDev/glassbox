@@ -5,6 +5,7 @@
  */
 
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname } from "node:path";
 
 export type SealedRule = { prefix: string; from: number; case_id: string; why: string };
 
@@ -28,15 +29,17 @@ export function dropSealed<T extends { geoid: string; year: unknown }>(rows: T[]
 /**
  * D-151: an explicit opt-out of the seal needs a reason; it is logged to stderr and outputs/logs/sealed_optouts.jsonl.
  */
-export function logOptOut(what: string, reason: string | undefined): void {
+export const OPTOUT_LOG = "outputs/logs/sealed_optouts.jsonl";
+
+export function logOptOut(what: string, reason: string | undefined, logPath = OPTOUT_LOG): void {
   if (!reason || !reason.trim()) throw new Error(`${what}: including sealed county-years needs an explicit reason (D-151)`);
   const rec = { at: new Date().toISOString(), what, reason };
   console.error(`SEALED OPT-OUT (D-151): ${what}: ${reason}`);
-  mkdirSync("outputs/logs", { recursive: true });
-  appendFileSync("outputs/logs/sealed_optouts.jsonl", JSON.stringify(rec) + "\n");
+  mkdirSync(dirname(logPath), { recursive: true });
+  appendFileSync(logPath, JSON.stringify(rec) + "\n");
 }
 
-export type AggregateOptions = { includeSealed?: boolean; reason?: string; rules?: SealedRule[] };
+export type AggregateOptions = { includeSealed?: boolean; reason?: string; rules?: SealedRule[]; logPath?: string };
 
 /**
  * D-151: sum `value` over county-year rows grouped by `key` (national, regional or state), with sealed county-years
@@ -45,7 +48,7 @@ export type AggregateOptions = { includeSealed?: boolean; reason?: string; rules
 export function aggregateCountyYears<T extends { geoid: string; year: unknown }>(rows: T[], key: (r: T) => string | undefined,
   value: (r: T) => number, level: string, opts: AggregateOptions = {}): { totals: Map<string, number>; dropped: number } {
   let use = rows, dropped = 0;
-  if (opts.includeSealed) logOptOut(`${level} aggregate`, opts.reason);
+  if (opts.includeSealed) logOptOut(`${level} aggregate`, opts.reason, opts.logPath);
   else ({ rows: use, dropped } = dropSealed(rows, opts.rules ?? sealedRules()));
   const totals = new Map<string, number>();
   for (const r of use) {

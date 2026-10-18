@@ -247,12 +247,13 @@ async function main(): Promise<void> {
   };
   const pools: Record<string, unknown> = {};
   // Production anchor (E-117, D-150): anchor_weight / anchor_pooling_k in assumptions/baseline.yaml, and for
-  // --geography place anchor_weight_place, when present (none today); --anchor overrides it.
+  // --geography place anchor_weight_place, when present (adopted in E-117: county 1, city 0); --anchor overrides it (its "place" entry for --geography place).
   const has = (id: string) => base.parameters.some((q) => q.id === id);
   const prodAnchor: AnchorP | undefined = has("anchor_weight")
     ? { weight: values.geography === "place" && has("anchor_weight_place") ? v("anchor_weight_place") : v("anchor_weight"), pooling_k: values.geography === "place" ? 0 : v("anchor_pooling_k") }
     : undefined;
-  const anchorFile = values.anchor ? JSON.parse(readFileSync(values.anchor, "utf8")) as { by_origin?: Record<string, AnchorP>; all?: AnchorP }
+  const anchorRaw = values.anchor ? JSON.parse(readFileSync(values.anchor, "utf8")) as { by_origin?: Record<string, AnchorP>; all?: AnchorP; place?: AnchorP } : undefined;
+  const anchorFile = anchorRaw ? (values.geography === "place" && anchorRaw.place ? { all: { ...anchorRaw.place, pooling_k: anchorRaw.place.pooling_k ?? 0 } } : anchorRaw)
     : prodAnchor ? { all: prodAnchor } : undefined;
   const anchorFor = (origin: number) => {
     const p = anchorFile?.by_origin?.[String(origin)] ?? anchorFile?.all;

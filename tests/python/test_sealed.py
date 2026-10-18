@@ -189,3 +189,13 @@ def test_d151_opting_out_needs_a_reason_and_is_logged(tmp_path, monkeypatch):
     assert rec["what"] == "national aggregate" and rec["reason"].startswith("test:")
     with pytest.raises(SystemExit, match="explicit reason"):
         S.read_county_permits(tmp_path / "missing.parquet", include_sealed=True)
+
+
+def test_d151_read_county_permits_opt_out_keeps_sealed_rows_and_logs(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "OPTOUT_LOG", tmp_path / "optouts.jsonl")
+    f = tmp_path / "permits_county_annual.parquet"
+    pl.DataFrame({"geoid": ["26081", "26081", "42003"], "year": [2017, 2019, 2019], "units_total": [1, 10**9, 3]}).write_parquet(f)
+    assert S.read_county_permits(f, columns=["units_total"])["units_total"].to_list() == [1, 3]
+    got = S.read_county_permits(f, columns=["units_total"], include_sealed=True, reason="test: audit")
+    assert got["units_total"].to_list() == [1, 10**9, 3]
+    assert json.loads((tmp_path / "optouts.jsonl").read_text().splitlines()[-1])["reason"] == "test: audit"

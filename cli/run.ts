@@ -638,11 +638,14 @@ async function main(): Promise<void> {
   // E-117 (D-150): city series (a --place run's own permit history) may carry their own anchor weight, set by the city
   // series' out-of-sample evidence: "place" in the --baseline-anchor file, else anchor_weight_place in
   // assumptions/baseline.yaml; absent = the county setting (as in E-105). Same mechanism; only the weight differs by family.
-  const anchorPlaceWeight = ((): number | undefined => {
-    if (values["baseline-anchor"]) return (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { place?: { weight: number } }).place?.weight;
-    return base.parameters.some((q) => q.id === "anchor_weight_place") ? v(base, "anchor_weight_place") : undefined;
+  // A --baseline-anchor file without a "place" entry falls back to the yaml entry. Without any place weight, city series
+  // take the county weight with no share pull (pooling_k 0), as the back-test's --geography place does.
+  const anchorPlaceP = ((): { weight: number; pooling_k?: number } | undefined => {
+    const fromFile = values["baseline-anchor"] ? (JSON.parse(readFileSync(values["baseline-anchor"], "utf8")) as { place?: { weight: number; pooling_k?: number } }).place : undefined;
+    if (fromFile) return fromFile;
+    return base.parameters.some((q) => q.id === "anchor_weight_place") ? { weight: v(base, "anchor_weight_place") } : undefined;
   })();
-  const anchorPlace = anchorSetting && anchorPlaceWeight !== undefined ? { ...anchorSetting, weight: anchorPlaceWeight, poolingK: 0 } : anchorSetting;
+  const anchorPlace = anchorSetting ? { ...anchorSetting, weight: anchorPlaceP?.weight ?? anchorSetting.weight, poolingK: anchorPlaceP?.pooling_k ?? 0 } : undefined;
   const centreSetting = ((): "mean" | "median" => {
     const c = values["baseline-centre"];
     if (c !== undefined) { if (c !== "mean" && c !== "median") throw new Error("--baseline-centre must be mean or median"); return c; }
