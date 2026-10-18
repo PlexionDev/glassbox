@@ -31,6 +31,10 @@ Method: Central L% range = the draws' quantiles (1 - L)/2 and (1 + L)/2 (as p10/
         same state-cluster bootstrap at state level and as published (clustered by state) at county level. The
         benchmark is named per level (Paul, 2026-10-17; D-146): at state level the simple benchmark that scores best
         there (today last1, "last year"), at county level the 3-year average (last3); the best by data is reported at both.
+        The builder-rule benchmark (E-138, D-178; validation/builder_rule.json) joins both levels from its own table
+        (validation/baseline_benchmarks_builder.json and _humming_rows_builder.json; the pinned E-058 replication
+        target stays as published, D-110): in the state-level set, and at county level in place of last3 if it scores
+        better there.
         City and tuning-retrocast 50% coverage (E-108, D-146) are reported and do not gate (as before).
 Usage:  uv run python -m pipeline.humming [--out-dir DIR]
 """
@@ -63,7 +67,8 @@ MET, NOT_MET, NYM, REPORTED = "met", "not met", "not yet measurable", "reported"
 EXEMPT = "exempt (not modeled)"
 
 INPUTS = [
-    "validation/baseline_humming_rows.json", "validation/baseline_benchmarks.json", "validation/eligible_lots_validation.json",
+    "validation/baseline_humming_rows.json", "validation/baseline_benchmarks.json", "validation/baseline_benchmarks_builder.json",
+    "validation/baseline_humming_rows_builder.json", "validation/eligible_lots_validation.json",
     "validation/release_validation_states.json", "validation/e056_city_range_bins.json", "validation/sigma_calibration.json",
     "validation/calibration_card.json", "validation/retrocasts/fresh_cases.json", "validation/sensitivity_sobol.json",
     "validation/stress_tests.json", "validation/locked_test_set.json", "validation/experiments/e107/results.json",
@@ -73,6 +78,7 @@ INPUTS = [
 COUNTY_BENCHMARK = "last3"  # D-146: the 3-year average at county level (Paul, 2026-10-17)
 STATE_RULING = "last1"  # D-146: "last year at state level" (Paul's ruling names it; the best by data is checked against it)
 STATE_BENCHMARKS = ["avg5", "last3", "last1", "drift", "trend10"]  # D-146: the best of these by data at state level (today last1)
+BUILDER = "builder"  # E-138 (D-178): the builder-rule benchmark, when the benchmark table carries it (validation/builder_rule.json)
 RETRO = {  # case: (state FIPS, level, scenario)
     "ca_adu_2017": ("06", "state", "ADU"),
     "mpls_2040_2019": ("27", "city", "missing middle"),
@@ -536,7 +542,9 @@ def criterion_2(bb, hr, card) -> dict:
         parts.append({"part": f"county interval score (80%, log units) vs {b}", "status": st, "model": m,
                       "benchmark": bb["all"]["forecasters"][b]["interval_score_80"], "model_minus_benchmark": round(-isc["benchmark_minus_model"], 4),
                       "se_clustered_by_state": isc["se_clustered_by_state"], "verdict_E058": isc["verdict"],
-                      "gap": None if st == MET else f"needs a difference beyond 1.96 SE ({isc['se_clustered_by_state']}) in the model's favour"})
+                      "gap": None if st == MET else f"needs a difference beyond 1.96 SE ({isc['se_clustered_by_state']}) in the model's favour",
+                      **({"note": "equals last1: the builder rule is not triggered on any scored start year (E-138)"}
+                         if b == BUILDER and bb["all"]["forecasters"][b] == bb["all"]["forecasters"].get("last1") else {})})
     S = [dict(zip(hr["state_columns"], r)) for r in hr["state_rows"]]
 
     def isl(a, lo, hi, alpha=0.2):
@@ -570,11 +578,17 @@ def criterion_2(bb, hr, card) -> dict:
 def criterion_3(bb, hr) -> dict:
     """Skill against the best simple benchmark per level (D-146, amending D-143; Paul, 2026-10-17): at state level the
     simple benchmark that scores best there (today last1, "last year"), at county level the 3-year average (last3).
-    The best by data is reported at both levels."""
+    The best by data is reported at both levels. D-178 (E-138): the builder-rule benchmark, when the benchmark table
+    carries it, joins the state-level set and replaces last3 at county level if it scores better there by data."""
     fc = bb["all"]["forecasters"]
     bench = {k: v["mean_abs_log_error"] for k, v in fc.items() if k != "model"}
     county_best = min(bench, key=bench.get)
     named = COUNTY_BENCHMARK
+    # D-178: at county level the builder rule replaces last3 as the comparator if it scores better there by data.
+    # Compared on the unrounded-to-4-decimals paired differences (the forecaster MAEs are rounded to 3 decimals).
+    vsm = bb["all"]["vs_model"]
+    if BUILDER in bench and vsm[BUILDER]["mean_abs_log_error"]["benchmark_minus_model"] < vsm[COUNTY_BENCHMARK]["mean_abs_log_error"]["benchmark_minus_model"]:
+        named = BUILDER
     x = bb["all"]["vs_model"][named]["mean_abs_log_error"]
     diff = -x["benchmark_minus_model"]
     se = x["se_clustered_by_state"]
@@ -584,14 +598,20 @@ def criterion_3(bb, hr) -> dict:
               "benchmark": fc[named]["mean_abs_log_error"], "model_minus_benchmark": round(diff, 4), "se_clustered_by_state": se,
               "bootstrap_ci95_benchmark_minus_model": x["bootstrap_ci95"], "verdict_E058": x["verdict"],
               "best_benchmark_by_data": county_best,
+              **({"comparator_rule": "last3 (D-146) unless the builder rule has the lower county mean absolute log error, then the builder rule (D-178)",
+                  "builder_rule": {"mean_abs_log_error": fc[BUILDER]["mean_abs_log_error"],
+                                   "model_minus_benchmark": round(-bb["all"]["vs_model"][BUILDER]["mean_abs_log_error"]["benchmark_minus_model"], 4),
+                                   "se_clustered_by_state": bb["all"]["vs_model"][BUILDER]["mean_abs_log_error"]["se_clustered_by_state"],
+                                   "verdict_E058": bb["all"]["vs_model"][BUILDER]["mean_abs_log_error"]["verdict"]}} if BUILDER in fc else {}),
               "gap": None if c_status == MET else f"model worse by {round(diff / se, 1)} SE; needs at most a tie (|difference| within 1.96 SE)"}
     S = [dict(zip(hr["state_columns"], r)) for r in hr["state_rows"]]
     le = lambda a, e: abs(math.log((a + 1) / (e + 1)))
     groups = [r["s"] for r in S]
-    mae = {f: sum(le(r["a"], r[f]) for r in S) / len(S) for f in ["p50", *STATE_BENCHMARKS]}
-    state_best = min(STATE_BENCHMARKS, key=mae.get)  # D-146: the state level is scored against its best simple benchmark
+    benches = STATE_BENCHMARKS + ([BUILDER] if BUILDER in hr["state_columns"] else [])  # D-178
+    mae = {f: sum(le(r["a"], r[f]) for r in S) / len(S) for f in ["p50", *benches]}
+    state_best = min(benches, key=mae.get)  # D-146: the state level is scored against its best simple benchmark
     vs = {}
-    for b in STATE_BENCHMARKS:
+    for b in benches:
         d = [le(r["a"], r["p50"]) - le(r["a"], r[b]) for r in S]
         vs[b] = cluster_mean_se(d, groups, f"skill|{b}")
     s = vs[state_best]
@@ -601,11 +621,12 @@ def criterion_3(bb, hr) -> dict:
              "ruling_benchmark": STATE_RULING, "best_by_data_differs_from_ruling": state_best != STATE_RULING,
              "model": round(mae["p50"], 4), "benchmark": round(mae[state_best], 4), "model_minus_benchmark": s["mean"], "se_state_bootstrap": s["se"],
              "ci95": s["ci95"], "n_state_origins": s["n"], "states": s["states"], "best_benchmark_by_data": state_best,
-             "every_benchmark": {b: {"mean_abs_log_error": round(mae[b], 4), "model_minus_benchmark": vs[b]["mean"], "se": vs[b]["se"]} for b in STATE_BENCHMARKS},
+             "every_benchmark": {b: {"mean_abs_log_error": round(mae[b], 4), "model_minus_benchmark": vs[b]["mean"], "se": vs[b]["se"]} for b in benches},
              "gap": None if s_status == MET else "needs the model better by more than one SE"}
     return {"id": 3, "name": "Skill",
             "target": f"beat the best simple benchmark at state level ({state_best}, the best there by data) by more than one SE; "
-                      f"at least tie the 3-year average ({named}) at county level (D-146)",
+                      + (f"at least tie the 3-year average ({named}) at county level (D-146)" if named == COUNTY_BENCHMARK
+                         else f"at least tie the builder rule ({named}), better there by data than the 3-year average, at county level (D-146, D-178)"),
             "status": roll_up([county["status"], state["status"]]), "best_benchmark": {"state": state_best, "county": named}, "parts": [state, county],
             "summary": f"state: model - {state_best} = {s['mean']:+.4f} (SE {s['se']})"
                        + (f" [best by data differs from the ruling's {STATE_RULING}: review]" if state_best != STATE_RULING else "")
@@ -1003,12 +1024,45 @@ def markdown(doc: dict) -> str:
     return "\n".join(o)
 
 
+BUILDER_TABLE = "validation/baseline_benchmarks_builder.json"  # E-138 (D-178): the benchmark-table command plus --builder-rule
+BUILDER_ROWS = "validation/baseline_humming_rows_builder.json"
+
+
+def _strip_builder(x):
+    if isinstance(x, dict):
+        return {k: _strip_builder(v) for k, v in x.items() if k not in (BUILDER, "builder_rule")}
+    if isinstance(x, list):
+        return [_strip_builder(v) for v in x]
+    return x
+
+
+def with_builder(bb: dict, hr: dict) -> tuple[dict, dict]:
+    """E-138 (D-178): the builder-rule benchmark joins criteria 2 and 3 from its own table, kept apart from the pinned
+    E-058 replication target (validation/baseline_benchmarks.json, D-110). It is used only if that table, minus its
+    builder entries, equals the E-058 table and its humming rows match the E-058 rows column for column; otherwise (for
+    example in an experiment's shadow tree with other benchmark files) the report runs without it."""
+    if not ((ROOT / BUILDER_TABLE).exists() and (ROOT / BUILDER_ROWS).exists()):
+        return bb, hr
+    bt, br = _load(BUILDER_TABLE), _load(BUILDER_ROWS)
+    if br["main_output_sha256"] != _sha(BUILDER_TABLE):
+        raise SystemExit(f"{BUILDER_ROWS} was not written with the committed {BUILDER_TABLE} (cli/baseline-backtest.ts header, E-138)")
+    n = len(hr["state_columns"])
+    if (_strip_builder(bt) != _strip_builder(bb) or br["state_columns"][:n] != hr["state_columns"] or br["state_columns"][n:] != [BUILDER]
+            or [r[:n] for r in br["state_rows"]] != hr["state_rows"]):
+        return bb, hr
+    bb = json.loads(json.dumps(bb))
+    bb["all"]["forecasters"][BUILDER] = bt["all"]["forecasters"][BUILDER]
+    bb["all"]["vs_model"][BUILDER] = bt["all"]["vs_model"][BUILDER]
+    return bb, {**hr, "state_columns": br["state_columns"], "state_rows": br["state_rows"]}
+
+
 def build() -> dict:
     hr = _load(INPUTS[0])
     bb = _load("validation/baseline_benchmarks.json")
     if hr["main_output_sha256"] != _sha("validation/baseline_benchmarks.json"):
         raise SystemExit("validation/baseline_humming_rows.json was not written with the committed validation/baseline_benchmarks.json: "
                          "re-run the benchmark-table command with --humming-rows (cli/baseline-backtest.ts header)")
+    bb, hr = with_builder(bb, hr)
     lots = _load("validation/eligible_lots_validation.json")
     card = _load("validation/calibration_card.json")
     fresh = _load("validation/retrocasts/fresh_cases.json")

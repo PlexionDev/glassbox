@@ -1,0 +1,1111 @@
+{
+ "description": "E-139 signal: x = ln(1 + 1000 certified LCA positions at the primary worksite in FY o - 1 / QCEW jobs in o - 1), centred on that start year's county mean; start year o uses FY o - 1 (registered lag)",
+ "coverage_by_fiscal_year": {
+  "2008": {
+   "files": [
+    "H-1B_Case_Data_FY2008.xlsx"
+   ],
+   "positions": 706660,
+   "mapped_share": 0.9276,
+   "columns": [
+    {
+     "case": "CASE_NO",
+     "status": "APPROVAL_STATUS",
+     "workers": "NBR_IMMIGRANTS",
+     "city": "CITY_1",
+     "state": "STATE_1",
+     "county": null
+    }
+   ],
+   "positions_by_method": [
+    {
+     "city": 655512.0,
+     "unmapped": 51148.0
+    }
+   ]
+  },
+  "2009": {
+   "files": [
+    "H-1B_Case_Data_FY2009.xlsx",
+    "Icert_LCA_FY2009.xlsx"
+   ],
+   "positions": 557397,
+   "mapped_share": 0.9311,
+   "columns": [
+    {
+     "case": "CASE_NO",
+     "status": "APPROVAL_STATUS",
+     "workers": "NBR_IMMIGRANTS",
+     "city": "CITY_1",
+     "state": "STATE_1",
+     "county": null
+    },
+    {
+     "case": "LCA_CASE_NUMBER",
+     "status": "STATUS",
+     "workers": "TOTAL_WORKERS",
+     "city": "LCA_CASE_WORKLOC1_CITY",
+     "state": "LCA_CASE_WORKLOC1_STATE",
+     "county": null
+    }
+   ],
+   "positions_by_method": [
+    {
+     "city": 448064.0,
+     "unmapped": 35139.0
+    },
+    {
+     "city": 70939.0,
+     "unmapped": 3255.0
+    }
+   ]
+  },
+  "2010": {
+   "files": [
+    "H-1B_FY2010.xlsx"
+   ],
+   "positions": 518701,
+   "mapped_share": 0.962,
+   "columns": [
+    {
+     "case": "LCA_CASE_NUMBER",
+     "status": "STATUS",
+     "workers": "TOTAL_WORKERS",
+     "city": "WORK_LOCATION_CITY1",
+     "state": "WORK_LOCATION_STATE1",
+     "county": null
+    }
+   ],
+   "positions_by_method": [
+    {
+     "city": 499002.0,
+     "unmapped": 19699.0
+    }
+   ]
+  },
+  "2011": {
+   "files": [
+    "H-1B_iCert_LCA_FY2011_Q4.xlsx"
+   ],
+   "positions": 687506,
+   "mapped_share": 0.9632,
+   "columns": [
+    {
+     "case": "LCA_CASE_NUMBER",
+     "status": "STATUS",
+     "workers": "TOTAL_WORKERS",
+     "city": "LCA_CASE_WORKLOC1_CITY",
+     "state": "LCA_CASE_WORKLOC1_STATE",
+     "county": null
+    }
+   ],
+   "positions_by_method": [
+    {
+     "unmapped": 25297.0,
+     "city": 662209.0
+    }
+   ]
+  },
+  "2012": {
+   "files": [
+    "LCA_FY2012_Q4.xlsx"
+   ],
+   "positions": 855292,
+   "mapped_share": 0.9576,
+   "columns": [
+    {
+     "case": "LCA_CASE_NUMBER",
+     "status": "STATUS",
+     "workers": "TOTAL_WORKERS",
+     "city": "LCA_CASE_WORKLOC1_CITY",
+     "state": "LCA_CASE_WORKLOC1_STATE",
+     "county": null
+    }
+   ],
+   "positions_by_method": [
+    {
+     "city": 819000.0,
+     "unmapped": 36292.0
+    }
+   ]
+  },
+  "2013": {
+   "files": [
+    "LCA_FY2013.xlsx"
+   ],
+   "positions": 954359,
+   "mapped_share": 0.9667,
+   "columns": [
+    {
+     "case": "LCA_CASE_NUMBER",
+     "status": "STATUS",
+     "workers": "TOTAL_WORKERS",
+     "city": "LCA_CASE_WORKLOC1_CITY",
+     "state": "LCA_CASE_WORKLOC1_STATE",
+     "county": null
+    }
+   ],
+   "positions_by_method": [
+    {
+     "unmapped": 31733.0,
+     "city": 922626.0
+    }
+   ]
+  },
+  "2014": {
+   "files": [
+    "H-1B_FY14_Q4.xlsx"
+   ],
+   "positions": 966523,
+   "mapped_share": 0.9688,
+   "columns": [
+    {
+     "case": "LCA_CASE_NUMBER",
+     "status": "STATUS",
+     "workers": "TOTAL_WORKERS",
+     "city": "LCA_CASE_WORKLOC1_CITY",
+     "state": "LCA_CASE_WORKLOC1_STATE",
+     "county": null
+    }
+   ],
+   "positions_by_method": [
+    {
+     "city": 936406.0,
+     "unmapped": 30117.0
+    }
+   ]
+  },
+  "2015": {
+   "files": [
+    "H-1B_Disclosure_Data_FY15_Q4.xlsx"
+   ],
+   "positions": 1209943,
+   "mapped_share": 0.9976,
+   "columns": [
+    {
+     "case": "CASE_NUMBER",
+     "status": "CASE_STATUS",
+     "workers": "TOTAL WORKERS",
+     "city": "WORKSITE_CITY",
+     "state": "WORKSITE_STATE",
+     "county": "WORKSITE_COUNTY"
+    }
+   ],
+   "positions_by_method": [
+    {
+     "county name": 1191578.0,
+     "city": 15461.0,
+     "unmapped": 2904.0
+    }
+   ]
+  },
+  "2016": {
+   "files": [
+    "H-1B_Disclosure_Data_FY16.xlsx"
+   ],
+   "positions": 1252525,
+   "mapped_share": 0.9977,
+   "columns": [
+    {
+     "case": "CASE_NUMBER",
+     "status": "CASE_STATUS",
+     "workers": "TOTAL_WORKERS",
+     "city": "WORKSITE_CITY",
+     "state": "WORKSITE_STATE",
+     "county": "WORKSITE_COUNTY"
+    }
+   ],
+   "positions_by_method": [
+    {
+     "county name": 1231382.0,
+     "city": 18209.0,
+     "unmapped": 2934.0
+    }
+   ]
+  },
+  "2017": {
+   "files": [
+    "H-1B_Disclosure_Data_FY17.xlsx"
+   ],
+   "positions": 1133804,
+   "mapped_share": 0.997,
+   "columns": [
+    {
+     "case": "CASE_NUMBER",
+     "status": "CASE_STATUS",
+     "workers": "TOTAL_WORKERS",
+     "city": "WORKSITE_CITY",
+     "state": "WORKSITE_STATE",
+     "county": "WORKSITE_COUNTY"
+    }
+   ],
+   "positions_by_method": [
+    {
+     "county name": 1112186.0,
+     "city": 18169.0,
+     "unmapped": 3449.0
+    }
+   ]
+  },
+  "2018": {
+   "files": [
+    "H-1B_Disclosure_Data_FY2018_EOY.xlsx"
+   ],
+   "positions": 1253080,
+   "mapped_share": 0.9969,
+   "columns": [
+    {
+     "case": "CASE_NUMBER",
+     "status": "CASE_STATUS",
+     "workers": "TOTAL_WORKERS",
+     "city": "WORKSITE_CITY",
+     "state": "WORKSITE_STATE",
+     "county": "WORKSITE_COUNTY"
+    }
+   ],
+   "positions_by_method": [
+    {
+     "county name": 1232056.0,
+     "city": 17179.0,
+     "unmapped": 3845.0
+    }
+   ]
+  },
+  "2021": {
+   "files": [
+    "LCA_Disclosure_Data_FY2021_Q1.xlsx",
+    "LCA_Disclosure_Data_FY2021_Q2.xlsx",
+    "LCA_Disclosure_Data_FY2021_Q3.xlsx",
+    "LCA_Disclosure_Data_FY2021_Q4.xlsx"
+   ],
+   "positions": 1762981,
+   "mapped_share": 0.9977,
+   "columns": [
+    {
+     "case": "CASE_NUMBER",
+     "status": "CASE_STATUS",
+     "workers": "TOTAL_WORKER_POSITIONS",
+     "city": "WORKSITE_CITY",
+     "state": "WORKSITE_STATE",
+     "county": "WORKSITE_COUNTY"
+    },
+    {
+     "case": "CASE_NUMBER",
+     "status": "CASE_STATUS",
+     "workers": "TOTAL_WORKER_POSITIONS",
+     "city": "WORKSITE_CITY",
+     "state": "WORKSITE_STATE",
+     "county": "WORKSITE_COUNTY"
+    },
+    {
+     "case": "CASE_NUMBER",
+     "status": "CASE_STATUS",
+     "workers": "TOTAL_WORKER_POSITIONS",
+     "city": "WORKSITE_CITY",
+     "state": "WORKSITE_STATE",
+     "county": "WORKSITE_COUNTY"
+    },
+    {
+     "case": "CASE_NUMBER",
+     "status": "CASE_STATUS",
+     "workers": "TOTAL_WORKER_POSITIONS",
+     "city": "WORKSITE_CITY",
+     "state": "WORKSITE_STATE",
+     "county": "WORKSITE_COUNTY"
+    }
+   ],
+   "positions_by_method": [
+    {
+     "county name": 190071.0,
+     "city": 10397.0,
+     "unmapped": 516.0
+    },
+    {
+     "county name": 483462.0,
+     "city": 23748.0,
+     "unmapped": 1169.0
+    },
+    {
+     "county name": 799802.0,
+     "unmapped": 2034.0,
+     "city": 40916.0
+    },
+    {
+     "county name": 200955.0,
+     "city": 9510.0,
+     "unmapped": 401.0
+    }
+   ]
+  }
+ },
+ "by_origin": {
+  "2009": {
+   "fiscal_year": 2008,
+   "centre": 0.44546,
+   "counties": 3274
+  },
+  "2010": {
+   "fiscal_year": 2009,
+   "centre": 0.43983,
+   "counties": 3272
+  },
+  "2011": {
+   "fiscal_year": 2010,
+   "centre": 0.42518,
+   "counties": 3270
+  },
+  "2012": {
+   "fiscal_year": 2011,
+   "centre": 0.44303,
+   "counties": 3272
+  },
+  "2013": {
+   "fiscal_year": 2012,
+   "centre": 0.47423,
+   "counties": 3271
+  },
+  "2014": {
+   "fiscal_year": 2013,
+   "centre": 0.46662,
+   "counties": 3268
+  },
+  "2015": {
+   "fiscal_year": 2014,
+   "centre": 0.48004,
+   "counties": 3271
+  },
+  "2016": {
+   "fiscal_year": 2015,
+   "centre": 0.56518,
+   "counties": 3272
+  },
+  "2017": {
+   "fiscal_year": 2016,
+   "centre": 0.54086,
+   "counties": 3271
+  },
+  "2018": {
+   "fiscal_year": 2017,
+   "centre": 0.52918,
+   "counties": 3271
+  },
+  "2019": {
+   "fiscal_year": 2018,
+   "centre": 0.53007,
+   "counties": 3271
+  }
+ },
+ "retrocasts": {
+  "ca_adu_2017": {
+   "state": "06",
+   "start_year": 2015,
+   "fiscal_year": 2014,
+   "centre": 0.48004
+  },
+  "mpls_2040_2019": {
+   "state": "27",
+   "start_year": 2018,
+   "fiscal_year": 2017,
+   "centre": 0.52918
+  },
+  "nh_adu_2017": {
+   "state": "33",
+   "start_year": 2015,
+   "fiscal_year": 2014,
+   "centre": 0.48004
+  },
+  "houston_lot_size_2013": {
+   "state": "48",
+   "start_year": 2011,
+   "fiscal_year": 2010,
+   "centre": 0.42518
+  },
+  "portland_rip_2020": {
+   "state": "41",
+   "start_year": 2019,
+   "fiscal_year": 2018,
+   "centre": 0.53007
+  },
+  "austin_home_2023": {
+   "state": "48",
+   "start_year": 2022,
+   "fiscal_year": 2021,
+   "centre": 0.54517
+  }
+ },
+ "unmapped_top_by_file": {
+  "H-1B_Case_Data_FY2008.xlsx": [
+   [
+    "46|AZ",
+    3241.0
+   ],
+   [
+    "SAN JOSE MILPITAS AND SANTA CLARA|CA",
+    2553.0
+   ],
+   [
+    "SAN JOSE MILPITAS SANTA CLARA|CA",
+    1356.0
+   ],
+   [
+    "SAN JOSE AND MILPITAS|CA",
+    1227.0
+   ],
+   [
+    "LONG ISLAND CITY|NY",
+    619.0
+   ],
+   [
+    "FLUSHING|NY",
+    595.0
+   ],
+   [
+    "DFSDF|AR",
+    565.0
+   ],
+   [
+    "FDGDFG|AR",
+    546.0
+   ],
+   [
+    "WOODLAND HILLS|CA",
+    534.0
+   ],
+   [
+    "REDWOOD SHORES|CA",
+    517.0
+   ]
+  ],
+  "H-1B_Case_Data_FY2009.xlsx": [
+   [
+    "SAN JOSE MILPITAS AND SANTA CLARA|CA",
+    1770.0
+   ],
+   [
+    "LA JOLLA|CA",
+    1324.0
+   ],
+   [
+    "WHITEHOUSE STATION|NJ",
+    1093.0
+   ],
+   [
+    "MURRAY HILL|NJ",
+    1074.0
+   ],
+   [
+    "PITTSBURG|PA",
+    1074.0
+   ],
+   [
+    "LONG ISLAND|NY",
+    1066.0
+   ],
+   [
+    "WATERTOWN|MA",
+    1007.0
+   ],
+   [
+    "CALABASSAS|CA",
+    938.0
+   ],
+   [
+    "SALT LAKER|AS",
+    928.0
+   ],
+   [
+    "GRONTON|CT",
+    912.0
+   ]
+  ],
+  "Icert_LCA_FY2009.xlsx": [
+   [
+    "LA JOLLA|CA",
+    135.0
+   ],
+   [
+    "LONG ISLAND CITY|NY",
+    132.0
+   ],
+   [
+    "WASHINGTON D C|DC",
+    74.0
+   ],
+   [
+    "REDWOOD SHORES|CA",
+    73.0
+   ],
+   [
+    "WOODLAND HILLS|CA",
+    73.0
+   ],
+   [
+    "FLUSHING|NY",
+    73.0
+   ],
+   [
+    "WASHINGTON DC|DC",
+    72.0
+   ],
+   [
+    "UNIVERSITY PARK|PA",
+    48.0
+   ],
+   [
+    "CITY OF INDUSTRY|CA",
+    46.0
+   ],
+   [
+    "FOREST HILLS|NY",
+    37.0
+   ]
+  ],
+  "H-1B_FY2010.xlsx": [
+   [
+    "WOODLAND HILLS|CA",
+    963.0
+   ],
+   [
+    "LONG ISLAND CITY|NY",
+    834.0
+   ],
+   [
+    "REDWOOD SHORES|CA",
+    434.0
+   ],
+   [
+    "FLUSHING|NY",
+    431.0
+   ],
+   [
+    "LA JOLLA|CA",
+    410.0
+   ],
+   [
+    "WEST POINT|PA",
+    326.0
+   ],
+   [
+    "FORTWORTH|TX",
+    322.0
+   ],
+   [
+    "WASHINGTON DC|DC",
+    295.0
+   ],
+   [
+    "CITY OF INDUSTRY|CA",
+    242.0
+   ],
+   [
+    "WHITEHOUSE STATION|NJ",
+    240.0
+   ]
+  ],
+  "H-1B_iCert_LCA_FY2011_Q4.xlsx": [
+   [
+    "LONG ISLAND CITY|NY",
+    1456.0
+   ],
+   [
+    "WOODLAND HILLS|CA",
+    1122.0
+   ],
+   [
+    "COLMAR|PA",
+    543.0
+   ],
+   [
+    "REDWOOD SHORES|CA",
+    540.0
+   ],
+   [
+    "WEST POINT|PA",
+    423.0
+   ],
+   [
+    "UNIVERSAL CITY|CA",
+    412.0
+   ],
+   [
+    "LA JOLLA|CA",
+    382.0
+   ],
+   [
+    "FLUSHING|NY",
+    369.0
+   ],
+   [
+    "NEWBURY PARK|CA",
+    356.0
+   ],
+   [
+    "WHITEHOUSE STATION|NJ",
+    356.0
+   ]
+  ],
+  "LCA_FY2012_Q4.xlsx": [
+   [
+    "WOODLAND HILLS|CA",
+    2212.0
+   ],
+   [
+    "LONG ISLAND CITY|NY",
+    2146.0
+   ],
+   [
+    "UNIVERSAL CITY|CA",
+    1959.0
+   ],
+   [
+    "SHADY GROVE|PA",
+    1312.0
+   ],
+   [
+    "HUNT VALLEY|MD",
+    1113.0
+   ],
+   [
+    "NEWBURY PARK|CA",
+    971.0
+   ],
+   [
+    "SYLMAR|CA",
+    826.0
+   ],
+   [
+    "REDWOOD SHORES|CA",
+    808.0
+   ],
+   [
+    "JACKSON VILLE|FL",
+    800.0
+   ],
+   [
+    "SANJOSE|CA",
+    691.0
+   ]
+  ],
+  "LCA_FY2013.xlsx": [
+   [
+    "LONG ISLAND CITY|NY",
+    2155.0
+   ],
+   [
+    "WOODLAND HILLS|CA",
+    1212.0
+   ],
+   [
+    "UNIVERSAL CITY|CA",
+    1130.0
+   ],
+   [
+    "MC LEAN|VA",
+    979.0
+   ],
+   [
+    "HUNT VALLEY|MD",
+    930.0
+   ],
+   [
+    "NEWBURY PARK|CA",
+    879.0
+   ],
+   [
+    "SHADY GROVE|PA",
+    807.0
+   ],
+   [
+    "REDWOOD SHORES|CA",
+    799.0
+   ],
+   [
+    "WHITEHOUSE STATION|NJ",
+    714.0
+   ],
+   [
+    "SYLMAR|CA",
+    626.0
+   ]
+  ],
+  "H-1B_FY14_Q4.xlsx": [
+   [
+    "WOODLAND HILLS|CA",
+    1780.0
+   ],
+   [
+    "LONG ISLAND CITY|NY",
+    1438.0
+   ],
+   [
+    "REDWOOD SHORES|CA",
+    1044.0
+   ],
+   [
+    "HUNT VALLEY|MD",
+    555.0
+   ],
+   [
+    "SPARKS GLENCOE|MD",
+    500.0
+   ],
+   [
+    "LA JOLLA|CA",
+    457.0
+   ],
+   [
+    "FLUSHING|NY",
+    443.0
+   ],
+   [
+    "UNIVERSAL CITY|CA",
+    411.0
+   ],
+   [
+    "MURRAY HILL|NJ",
+    369.0
+   ],
+   [
+    "FOREST HILLS|NY",
+    369.0
+   ]
+  ],
+  "H-1B_Disclosure_Data_FY15_Q4.xlsx": [
+   [
+    "WASHINGTON DC|DC",
+    125.0
+   ],
+   [
+    "TROY|MA",
+    115.0
+   ],
+   [
+    "OAKBROOK|IL",
+    86.0
+   ],
+   [
+    "NEWYORK|NY",
+    82.0
+   ],
+   [
+    "WASHINGTON D C|DC",
+    79.0
+   ],
+   [
+    "PHILDELAPHIA|PA",
+    45.0
+   ],
+   [
+    "BROOKLYN PARK|IL",
+    40.0
+   ],
+   [
+    "SAN JOSE|NJ",
+    40.0
+   ],
+   [
+    "SAINT THOMAS|VI",
+    38.0
+   ],
+   [
+    "WOODBRIDGE|NY",
+    35.0
+   ]
+  ],
+  "H-1B_Disclosure_Data_FY16.xlsx": [
+   [
+    "WASHINGTON|DE",
+    90.0
+   ],
+   [
+    "SAIPAN|MP",
+    84.0
+   ],
+   [
+    "WASHINGTON DC|DC",
+    83.0
+   ],
+   [
+    "WASHINGTON D C|DC",
+    74.0
+   ],
+   [
+    "SAN DEIGO|CA",
+    56.0
+   ],
+   [
+    "NEWYORK|NY",
+    51.0
+   ],
+   [
+    "SECAUCUS|NY",
+    46.0
+   ],
+   [
+    "WEST CHESTER|CT",
+    45.0
+   ],
+   [
+    "SANFRANCISCO|CA",
+    41.0
+   ],
+   [
+    "JOHNS CREEK|NJ",
+    40.0
+   ]
+  ],
+  "H-1B_Disclosure_Data_FY17.xlsx": [
+   [
+    "JERSEY CITY|NY",
+    233.0
+   ],
+   [
+    "SAIPAN|MP",
+    184.0
+   ],
+   [
+    "WOODLAND HILLS|CA",
+    98.0
+   ],
+   [
+    "WASHINGTON DC|DC",
+    81.0
+   ],
+   [
+    "WASHINGTON D C|DC",
+    65.0
+   ],
+   [
+    "SOUTHFIELD|CA",
+    50.0
+   ],
+   [
+    "NEWYORK|NY",
+    35.0
+   ],
+   [
+    "SAINT THOMAS|VI",
+    34.0
+   ],
+   [
+    "CHANDLER|CA",
+    33.0
+   ],
+   [
+    "BELLEVUE|CA",
+    32.0
+   ]
+  ],
+  "H-1B_Disclosure_Data_FY2018_EOY.xlsx": [
+   [
+    "ALPHARETTA|CA",
+    351.0
+   ],
+   [
+    "SAIPAN|MP",
+    167.0
+   ],
+   [
+    "SEATTLE|CA",
+    157.0
+   ],
+   [
+    "HUDSON|NJ",
+    153.0
+   ],
+   [
+    "BUCKS|PA",
+    142.0
+   ],
+   [
+    "AUSTIN|CA",
+    111.0
+   ],
+   [
+    "WASHINGTON DC|DC",
+    72.0
+   ],
+   [
+    "WASHINGTON D C|DC",
+    63.0
+   ],
+   [
+    "NEW YORK|NJ",
+    54.0
+   ],
+   [
+    "BOSTON|CA",
+    51.0
+   ]
+  ],
+  "LCA_Disclosure_Data_FY2021_Q1.xlsx": [
+   [
+    "WATERTOWN|MA",
+    251.0
+   ],
+   [
+    "MASSACHUSETTS|MA",
+    100.0
+   ],
+   [
+    "CHARLESTOWN|MA",
+    18.0
+   ],
+   [
+    "DORCHESTER|MA",
+    15.0
+   ],
+   [
+    "BRIGHTON|MA",
+    14.0
+   ],
+   [
+    "AMHERST|MA",
+    11.0
+   ],
+   [
+    "NORTH QUINCY|MA",
+    10.0
+   ],
+   [
+    "RIVERSIDE|RI",
+    9.0
+   ],
+   [
+    "ALLSTON|MA",
+    6.0
+   ],
+   [
+    "HARMON|GU",
+    6.0
+   ]
+  ],
+  "LCA_Disclosure_Data_FY2021_Q2.xlsx": [
+   [
+    "WATERTOWN|MA",
+    288.0
+   ],
+   [
+    "RIVERSIDE|RI",
+    238.0
+   ],
+   [
+    "NORTH QUINCY|MA",
+    175.0
+   ],
+   [
+    "MASSACHUSETTS|MA",
+    100.0
+   ],
+   [
+    "CHARLESTOWN|MA",
+    43.0
+   ],
+   [
+    "BRIGHTON|MA",
+    40.0
+   ],
+   [
+    "DORCHESTER|MA",
+    30.0
+   ],
+   [
+    "AMHERST|MA",
+    26.0
+   ],
+   [
+    "CHESTNUT HILL|MA",
+    21.0
+   ],
+   [
+    "ALLSTON|MA",
+    18.0
+   ]
+  ],
+  "LCA_Disclosure_Data_FY2021_Q3.xlsx": [
+   [
+    "WATERTOWN|MA",
+    397.0
+   ],
+   [
+    "RIVERSIDE|RI",
+    369.0
+   ],
+   [
+    "NORTH QUINCY|MA",
+    272.0
+   ],
+   [
+    "MASSACHUSETTS|MA",
+    103.0
+   ],
+   [
+    "DORCHESTER|MA",
+    85.0
+   ],
+   [
+    "AMHERST|MA",
+    80.0
+   ],
+   [
+    "WEST KINGSTON|RI",
+    80.0
+   ],
+   [
+    "BRIGHTON|MA",
+    68.0
+   ],
+   [
+    "CHARLESTOWN|MA",
+    68.0
+   ],
+   [
+    "ALLSTON|MA",
+    38.0
+   ]
+  ],
+  "LCA_Disclosure_Data_FY2021_Q4.xlsx": [
+   [
+    "RIVERSIDE|RI",
+    56.0
+   ],
+   [
+    "WATERTOWN|MA",
+    55.0
+   ],
+   [
+    "CHARLESTOWN|MA",
+    33.0
+   ],
+   [
+    "DORCHESTER|MA",
+    29.0
+   ],
+   [
+    "NORTH QUINCY|MA",
+    22.0
+   ],
+   [
+    "AMHERST|MA",
+    21.0
+   ],
+   [
+    "ALLSTON|MA",
+    16.0
+   ],
+   [
+    "NORTH BILLERICA|MA",
+    14.0
+   ],
+   [
+    "BRIGHTON|MA",
+    13.0
+   ],
+   [
+    "WEYMOUTH|MA",
+    9.0
+   ]
+  ]
+ },
+ "unmapped_masked_states_omitted": "WA, NC, MI, MT (D-157)"
+}

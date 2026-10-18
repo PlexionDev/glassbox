@@ -1,0 +1,196 @@
+{
+ "description": "E-139 raw files (outputs/e139/raw/, git-ignored; re-fetch with `uv run python -m pipeline.e139_h1b fetch`)",
+ "not_used": "flcdatacenter.com (older LCA years, a DOL contractor site): not used; the dol.gov files start in FY2008",
+ "files": [
+  {
+   "file": "H-1B_Case_Data_FY2008.xlsx",
+   "fiscal_year": 2008,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_Case_Data_FY2008.xlsx",
+   "bytes": 73226780,
+   "sha256": "25a641b9bb3d11b21782c91d1566fdae3af13c32e6598e4b98de8f5553498070",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "H-1B_Case_Data_FY2009.xlsx",
+   "fiscal_year": 2009,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_Case_Data_FY2009.xlsx",
+   "bytes": 50864468,
+   "sha256": "a18bf07c0410ca8abcb87d3130ce7cd30689d549abf261b198ab5ade2dd80e82",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "Icert_LCA_FY2009.xlsx",
+   "fiscal_year": 2009,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/Icert_%20LCA_%20FY2009.xlsx",
+   "bytes": 16704480,
+   "sha256": "1bab16964f8c09f9e75f5cd1926e7a6b9fbdd826af3cdab6c866e8dbe6ae27ca",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "H-1B_FY2010.xlsx",
+   "fiscal_year": 2010,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_FY2010.xlsx",
+   "bytes": 60578502,
+   "sha256": "01c905de6fdb49489cca5a93942e04bd453ef671147696e19bfc564fc5c1d43b",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "H-1B_iCert_LCA_FY2011_Q4.xlsx",
+   "fiscal_year": 2011,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_iCert_LCA_FY2011_Q4.xlsx",
+   "bytes": 69991476,
+   "sha256": "9809d00bf463d777d579976756414136faf136caeeac03a5025f3fc28730c4d3",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "LCA_FY2012_Q4.xlsx",
+   "fiscal_year": 2012,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_FY2012_Q4.xlsx",
+   "bytes": 78627234,
+   "sha256": "90a7de23d839563c0803535ca3ef0a8a15afaf3d644eea6dbce4207cb6f462bb",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "LCA_FY2013.xlsx",
+   "fiscal_year": 2013,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_FY2013.xlsx",
+   "bytes": 85384165,
+   "sha256": "50ebe2aa040449e7f403ba6e0e777837738e936cc769ef31ba7435aa9421c8ad",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "H-1B_FY14_Q4.xlsx",
+   "fiscal_year": 2014,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_FY14_Q4.xlsx",
+   "bytes": 106063179,
+   "sha256": "2d57b3d27a17e637b3222b5033a03761b78e34aee62834fa933ff07792fc78c2",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "H-1B_Disclosure_Data_FY15_Q4.xlsx",
+   "fiscal_year": 2015,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_Disclosure_Data_FY15_Q4.xlsx",
+   "bytes": 150875842,
+   "sha256": "72b06426f1c22b6bd2108b4ff96431bd51b6e6bf17d826ae676cf07bf967ff90",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "H-1B_Disclosure_Data_FY16.xlsx",
+   "fiscal_year": 2016,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_Disclosure_Data_FY16.xlsx",
+   "bytes": 144169222,
+   "sha256": "98ba07a1fc3f0a9c837d589b20a9dd86b594076eb83f0ca28b59b5ed847cb63a",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "H-1B_Disclosure_Data_FY17.xlsx",
+   "fiscal_year": 2017,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_Disclosure_Data_FY17.xlsx",
+   "bytes": 171765635,
+   "sha256": "2d3a3afc990a877ee67303e5e0895e285b5857f9d79150ab9f6e9ce07b0a141d",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "H-1B_Disclosure_Data_FY2018_EOY.xlsx",
+   "fiscal_year": 2018,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_Disclosure_Data_FY2018_EOY.xlsx",
+   "bytes": 177555506,
+   "sha256": "3fa3fd4cd8ccffded104969da6df144477429cc27cd95ee3fb2016a9a3eb4e8c",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2021_Q1.xlsx",
+   "fiscal_year": 2021,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2021_Q1.xlsx",
+   "bytes": 59677180,
+   "sha256": "2c78f5c51a66e92aa32be81e5e8d2b55680cc9e7324ac384f8198ff7398f54ca",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2021_Q2.xlsx",
+   "fiscal_year": 2021,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2021_Q2.xlsx",
+   "bytes": 164947430,
+   "sha256": "b8d00413afb250e2a9a500ce438c68f4636d50bbf39016174a1dadc9050f5b5a",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2021_Q3.xlsx",
+   "fiscal_year": 2021,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2021_Q3.xlsx",
+   "bytes": 289711469,
+   "sha256": "8831a35fd26e02f24442fd256d5ad5b73d136549c151e1fa19ddf3b4f0944c4c",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2021_Q4.xlsx",
+   "fiscal_year": 2021,
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2021_Q4.xlsx",
+   "bytes": 96581991,
+   "sha256": "02bc4e046a251ce61b6f0790d2f4ff1dc07758ec3a39bee0c6b5d58003840051",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "Checked 2026-10-18: the OFLC performance-data page states the disclosure files 'provide public access' to the program data; no other terms; DOL is a federal agency and the files are U.S. Government works (17 U.S.C. 105), public domain. https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  },
+  {
+   "file": "national_place_by_county2020.txt",
+   "fiscal_year": null,
+   "url": "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt",
+   "bytes": 2736928,
+   "sha256": "9996494d33cf6ee4527491508aa1b8dae85dcff3a979886e19b0b375e5d06ec6",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "U.S. Census Bureau code lists: public domain (17 U.S.C. 105), keyless; https://www.census.gov/about/policies/open-gov/open-data.html"
+  },
+  {
+   "file": "national_cousub2020.txt",
+   "fiscal_year": null,
+   "url": "https://www2.census.gov/geo/docs/reference/codes2020/national_cousub2020.txt",
+   "bytes": 2259730,
+   "sha256": "2f292e90e56b1c1b085402bef6e4dc9d9404b0006e44988860226759217c7cf3",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "U.S. Census Bureau code lists: public domain (17 U.S.C. 105), keyless; https://www.census.gov/about/policies/open-gov/open-data.html"
+  },
+  {
+   "file": "national_county2020.txt",
+   "fiscal_year": null,
+   "url": "https://www2.census.gov/geo/docs/reference/codes2020/national_county2020.txt",
+   "bytes": 126639,
+   "sha256": "9f6e5f6eb6ac2f5e9a36d5fd01dec77991bddc75118f748a069441a4782970d6",
+   "accessed": "2026-10-18",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_note": "U.S. Census Bureau code lists: public domain (17 U.S.C. 105), keyless; https://www.census.gov/about/policies/open-gov/open-data.html"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "E-140",
+ "decision_record": "D-180",
+ "date": "2026-10-18",
+ "question": "Is there a public, permissive series of finished (developed, vacant) lots or months of finished-lot supply, state level or finer, covering at least 10 of the start years 2005-2019 (registered rule S1)?",
+ "candidates": [
+  {"source": "Census Bureau, New Residential Sales (NRS)", "terms": "public domain (17 U.S.C. 105)", "measures": "new single-family houses sold and for sale, by stage of construction (completed, under construction, not started), and months' supply of houses for sale; national and four Census regions",
+   "qualifies": false, "why": "S1(a): counts homes, not lots; S1(c): regions only, no state or county detail", "checked": "https://www.census.gov/construction/nrs/index.html (2026-10-18)"},
+  {"source": "Census Bureau, Survey of Construction (SOC) and its public use microdata", "terms": "public domain", "measures": "characteristics of each sampled new house (start, completion and sale dates, price, square feet, lot size and lot value for houses sold)",
+   "qualifies": false, "why": "S1(a): no count of lots held or developed; a lot is recorded only once a house is started on it"},
+  {"source": "HUD, U.S. Housing Market Conditions (national and regional reports) and comprehensive market analyses", "terms": "public domain",
+   "qualifies": false, "why": "S1(a)/(c): no lot-supply series; where lot conditions are mentioned they are narrative or republished from commercial providers, not a HUD measure"},
+  {"source": "Federal Reserve (Board and regional banks; Beige Book)", "terms": "public",
+   "qualifies": false, "why": "S1(a)/(c): no lot-supply statistic; Beige Book mentions of lot shortages are anecdotes by district, not a series"},
+  {"source": "Commercial lot-supply indexes (Zonda/Metrostudy, John Burns) and builder-association surveys", "terms": "commercial or barred by the repo rules",
+   "qualifies": false, "why": "S1(b): not permissive; barred by Paul's instruction and the repo rules; not opened"}
+ ],
+ "result": "No candidate meets S1: no permissive public series of finished-lot supply exists at state level or finer for 2005-2019.",
+ "decision": "STOP: not tested; no proxy substituted (registered rule). Closest permissive measure: NRS new homes for sale not yet started and months' supply of homes (national and regional) - a different signal that would need its own request and registration."
+}
