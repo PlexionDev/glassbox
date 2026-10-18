@@ -1,0 +1,41 @@
+{
+ "description": "E-121 sources (downloaded by `uv run python -m pipeline.e121_price_cost fetch`; files kept under outputs/e121/raw, git-ignored). Also read: BPS county permits and FHFA county table already in data/processed (see data/processed/provenance.json: census_bps_county, fhfa_hpi_county; state codes only).",
+ "sources": [
+  {
+   "id": "fhfa_hpi_at_state",
+   "name": "FHFA House Price Index, all-transactions, states (quarterly)",
+   "publisher": "Federal Housing Finance Agency",
+   "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv",
+   "file": "hpi_at_state.csv",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.fhfa.gov/data/hpi",
+   "fetched_at": "2026-10-18T01:18:18+00:00",
+   "bytes": 187977,
+   "sha256": "b6bf3687c230c2ad008657fdb0c2b7489b5f99b6d1193f72c46c68d88df83d90"
+  },
+  {
+   "id": "fhfa_hpi_at_metro",
+   "name": "FHFA House Price Index, all-transactions, metropolitan areas and divisions (quarterly)",
+   "publisher": "Federal Housing Finance Agency",
+   "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_metro.csv",
+   "file": "hpi_at_metro.csv",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.fhfa.gov/data/hpi",
+   "fetched_at": "2026-10-18T01:18:20+00:00",
+   "bytes": 4186906,
+   "sha256": "07e3e98998806df830fd1ec141dbf234e66d66675258ecd705078028aafedee0"
+  },
+  {
+   "id": "omb_cbsa_delineation_2023",
+   "name": "OMB core based statistical area delineation, July 2023 (Census list 1)",
+   "publisher": "U.S. Census Bureau / OMB",
+   "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx",
+   "file": "list1_2023.xlsx",
+   "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+   "terms_url": "https://www.census.gov/data/developers/about/terms-of-service.html",
+   "fetched_at": "2026-10-18T01:18:20+00:00",
+   "bytes": 143798,
+   "sha256": "952c4b1e78acbb54e6ec9412434b7602fedacbf021736351a63c181bdb753629"
+  }
+ ]
+}
