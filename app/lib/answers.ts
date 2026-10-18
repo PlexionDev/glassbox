@@ -60,6 +60,8 @@ export interface SeparateLine {
   note: string;
   /** Its own calculation chain for Show the math. */
   steps: MathStep[];
+  /** A part of the headline figure (an ADU bill's detached ADUs or another ADU type, D-175), not an extra line. */
+  in_headline?: boolean;
 }
 
 export interface MathStep {

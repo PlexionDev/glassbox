@@ -49,7 +49,9 @@ LITERALS: dict[str, object] = {
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
     "def": {"600 sq ft", "2–6", "3 stories", "$50,000", "50%", "10-year"},
     # Decision, experiment, weakness and limit references; statute sections.
-    "ref": {"E-065", "E-117", "limit 23"},
+    "ref": {"E-065", "E-117", "limit 23", "Title 53"},
+    # Dates of rulings quoted in briefs (Paul's HB 2186 coverage ruling, D-175).
+    "date": {"2026-10-18"},
 }
 
 # Text fields whose quoted strings may contain digits (identifiers, vintages, and the run's own labels, notes and

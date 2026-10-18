@@ -4,8 +4,8 @@ Rule-based bill reader and bill definitions for the Pennsylvania bills (CLAUDE.m
 
 | Bill | Printer's no. | What | Scenario | Overlay flags |
 | ---- | ------------- | ---- | -------- | ------------- |
-| HB 2186 (Inglis) | 3373 | One ADU per lot by right, all municipalities with zoning (Philadelphia and Pittsburgh included: a legal reading flagged for Paul); detached and attached ADUs and conversions | its own run: `adu_benchmark` + the ADU-types variant (all types, D-175) | none |
-| SB 1346 (Rothman) | 1747 | ADUs by right through the Municipalities Planning Code, excluding Philadelphia and Pittsburgh; 14-day deemed approval of ADU permits | `adu_benchmark` (+ `approval_clock_scenario`) | `--exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346` |
+| HB 2186 (Inglis) | 3373 | One ADU per lot by right, all municipalities with zoning; covers Philadelphia and Pittsburgh (Title 53 reading; Paul, 2026-10-18); detached and attached ADUs and conversions | headline `adu_all_types_scenario` (detached `adu_benchmark` + the ADU-types variant, D-175) | `--adu-headline all_types` |
+| SB 1346 (Rothman) | 1747 | ADUs by right through the Municipalities Planning Code, excluding Philadelphia and Pittsburgh; 14-day deemed approval of ADU permits | headline `adu_all_types_scenario` (+ `approval_clock_scenario`, separate) | `--exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types` |
 | HB 2185 (Inglis) | 2841 | Duplex to quadplex where single-family homes are allowed | `missing_middle_benchmark` | `--set middle_max_units=4 --middle-parking market` |
 | HB 2155 (Scott) | 2789 | No municipal parking minimums | `parking_benchmark` | none |
 
@@ -31,7 +31,7 @@ Status, sponsors and printer's numbers are as of 2026-10-16 from each bill's pag
 - **set** — the clause changes an existing assumption; it becomes a `--set id=value` flag.
 - **default** — the clause matches an existing assumption's current value; with `parameters` and `bound`, every draw of each listed parameter lies within a limit read from the quote (HB 2186's size limits on every priced ADU size, D-175).
 - **structural** — the clause matches how the model is built (a named element in a named file; the tests check it still exists).
-- **flag** — the clause is applied by a scenario input of `cli/run.ts` (D-093): `--exclude-places <place>:<county>,…` (municipalities a bill does not reach: a place that is a whole county drops it; a place inside a county scales that county's increment by the share of its homes outside the place, ACS B25024), `--middle-parking market` (no parking minimums for missing-middle buildings: builders provide the parking scenario's spaces built anyway) or `--approval-clock pa_sb1346` (SB 1346's 14-day ADU deemed approval, P1 lever 3, E-080: a pending bill run as a proposal; its ADUs are reported as a separate increment, `approval_clock_scenario`).
+- **flag** — the clause is applied by a scenario input of `cli/run.ts` (D-093): `--exclude-places <place>:<county>,…` (municipalities a bill does not reach: a place that is a whole county drops it; a place inside a county scales that county's increment by the share of its homes outside the place, ACS B25024), `--middle-parking market` (no parking minimums for missing-middle buildings: builders provide the parking scenario's spaces built anyway) or `--adu-headline all_types` (an ADU bill that allows every ADU type is headlined on all types, adu_all_types_scenario, D-175) or `--approval-clock pa_sb1346` (SB 1346's 14-day ADU deemed approval, P1 lever 3, E-080: a pending bill run as a proposal; its ADUs are reported as a separate increment, `approval_clock_scenario`).
 - **not_modeled** — no existing parameter expresses the clause; the reason says whether the run over- or understates the bill.
 
 Parameters are never invented, and the reader never changes model code or `assumptions/`. With none of these flags set, every model result is identical to a run without them (golden tests, D-093).
@@ -41,9 +41,9 @@ Parameters are never invented, and the reader never changes model code or `assum
 ```sh
 uv run python -m bills.reader check                    # definitions match the rules and hashed texts
 node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market   # HB 2185 (missing_middle_benchmark)
-node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346   # SB 1346 (adu_benchmark + its 14-day clause)
-node cli/run.ts --state 42 --out-dir outputs/bill_hb2186   # HB 2186's own run (all ADU types, D-175); HB 2155 (parking_benchmark)
-node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --out-dir outputs/bill_sb1346
+node cli/run.ts --state 42 --adu-headline all_types --out-dir outputs/bill_hb2186   # HB 2186 (all ADU types, D-175)
+node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --out-dir outputs/bill_sb1346   # SB 1346 (all types + its 14-day clause)
+node cli/run.ts --state 42                             # HB 2155 (parking_benchmark)
 uv run python -m bills.reader results                  # extract both ADU bill runs -> bills/results/pa_adu_runs.json, then `read`
 uv run python -m bills.reader fetch                    # refresh texts from palegis.us (network), then `read`
 ```

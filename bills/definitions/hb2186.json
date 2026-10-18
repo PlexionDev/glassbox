@@ -32,12 +32,14 @@
     "state_fips": "42",
     "scenario": "adu_benchmark",
     "set": {},
-    "flags": {},
-    "command": "node cli/run.ts --state 42",
-    "note": "HB 2186's own bill run (D-175): the Pennsylvania ADU run with no municipality excluded (the bill reaches every municipality with zoning, Philadelphia and Pittsburgh included; see coverage). The bill allows detached ADUs, attached ADUs and conversions (sections 6301 and 6304), so its result is all ADU types, summed draw by draw: detached ADUs (the ADU benchmark's 600 sq ft unit) plus garage conversions, interior conversions and attached additions (the ADU-types variant, D-076 and E-053, reported in every run's adu_types_variant block). Every priced unit size lies within the bill's fixed size limits (200 sq ft minimum, 850 sq ft cap floor; section 6305(1) and (2)), so no size is pinned; the 50%-of-house part is not applied. No added parking and no owner-occupancy rule (Pennsylvania has no current-law ADU entry in cli/run.ts). Clauses marked not_modeled are where the bill differs from that run.",
+    "flags": {
+      "adu-headline": "all_types"
+    },
+    "command": "node cli/run.ts --state 42 --adu-headline all_types",
+    "note": "HB 2186's own bill run (D-175): the Pennsylvania ADU run with no municipality excluded (the bill covers Philadelphia and Pittsburgh: Title 53 reading; Paul, 2026-10-18; see coverage). The bill allows detached ADUs, attached ADUs and conversions (sections 6301 and 6304), so its headline is all ADU types (Paul, 2026-10-18), summed draw by draw per county and year (--adu-headline all_types, adu_all_types_scenario): detached ADUs (the ADU benchmark's 600 sq ft unit) plus garage conversions, interior conversions and attached additions (the ADU-types variant, D-076 and E-053); detached ADUs are shown as their own line. Every priced unit size lies within the bill's fixed size limits (200 sq ft minimum, 850 sq ft cap floor; section 6305(1) and (2)), so no size is pinned; the 50%-of-house part is not applied. No added parking and no owner-occupancy rule (Pennsylvania has no current-law ADU entry in cli/run.ts). Clauses marked not_modeled are where the bill differs from that run.",
     "result": {
       "measure": "Added ADUs of every type the bill allows, five years, relative to current law (detached + garage conversions + interior conversions + attached additions, summed draw by draw)",
-      "total": "adu_types_variant.all_types_five_year_total",
+      "total": "adu_all_types_scenario.increment_vs_baseline.five_year_total",
       "parts": {
         "detached": "scenarios[adu_benchmark].increment_vs_baseline.five_year_total",
         "garage_conversion": "adu_types_variant.components.garage_conversion.five_year_total",
@@ -232,12 +234,10 @@
         "detached": true
       },
       "model": {
-        "kind": "structural",
-        "model_element": {
-          "file": "cli/run.ts",
-          "contains": "interior: \"interior_conversion_or_junior_adu\", attached: \"attached_addition\""
-        },
-        "note": "The bill run's result adds the ADU-types variant's interior conversions and attached additions to the detached benchmark (overlay.result; D-076, E-053), each type with its own size, cost, rent and eligible-lot share.",
+        "kind": "flag",
+        "flag": "adu-headline",
+        "value": "all_types",
+        "note": "Headline on all ADU types (Paul, 2026-10-18): --adu-headline all_types adds the ADU-types variant's garage conversions, interior conversions and attached additions to the detached benchmark, county by county and draw by draw (adu_all_types_scenario; D-076, E-053), each type with its own size, cost, rent and eligible-lot share.",
         "gap": "The interior type's California level includes junior ADUs, which may share a bathroom with the house; the bill requires complete independent living facilities (§ 6301), so this part may slightly overstate."
       }
     },
@@ -743,10 +743,10 @@
       "Pittsburgh city (second class",
       "in county 42003)"
     ],
-    "status": "A legal reading, so Paul's call (D-175): flagged, not decided. The bill text is not ambiguous about which municipalities it names (every city, no class; \"home rule municipality\", p2 l19, so cities of the first and second class are read as included). The open point is general home rule law, mainly for Pittsburgh: whether a statute that applies \"in every municipality with zoning\" counts as one applying in every part of the Commonwealth (§ 2962(c)(2), (e)); for Philadelphia, § 18(c) also covers acts applicable to all cities. If the narrower reading were taken, the run would carry SB 1346's exclusions.",
+    "status": "Decided by Paul, 2026-10-18 (D-175): HB 2186 covers Philadelphia and Pittsburgh (Title 53 reading). The bill text names every city (no class) and every \"home rule municipality\" (p2 l19). The point raised before the ruling was general home rule law, mainly for Pittsburgh: whether a statute that applies \"in every municipality with zoning\" counts as one applying in every part of the Commonwealth (§ 2962(c)(2), (e)); for Philadelphia, § 18(c) also covers acts applicable to all cities.",
     "narrower_reading": {
       "exclude_places": "4260000:42101,4261000:42003",
-      "note": "Philadelphia and Pittsburgh left out, as in SB 1346's run; the ADU blocks of that run give this reading's result (bills/results/pa_adu_runs.json, SB 1346)."
+      "note": "Noted alternative, not taken: Philadelphia and Pittsburgh left out, as in SB 1346's run; that run's results give this reading's figures (bills/results/pa_adu_runs.json, SB 1346)."
     }
   },
   "municipal_exclusions": [],
@@ -783,8 +783,8 @@
     "encoded": 13,
     "set": 0,
     "default": 5,
-    "structural": 8,
-    "flag": 0,
+    "structural": 7,
+    "flag": 1,
     "not_modeled": 12
   }
 }

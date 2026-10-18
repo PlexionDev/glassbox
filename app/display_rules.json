@@ -63,6 +63,7 @@
       },
       "scenario_mechanism": {
         "adu_benchmark": "adu",
+        "adu_all_types": "adu",
         "missing_middle_benchmark": "missing_middle",
         "parking_benchmark": "parking",
         "tod_benchmark": "tod",

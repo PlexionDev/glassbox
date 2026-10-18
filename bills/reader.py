@@ -35,7 +35,9 @@ Mapping kinds (per clause):
                         --exclude-places (municipalities a bill does not reach) or
                         --middle-parking market (parking minimums removed for
                         missing-middle buildings) or --approval-clock pa_sb1346
-                        (SB 1346's 14-day ADU deemed approval, E-080, a proposal);
+                        (SB 1346's 14-day ADU deemed approval, E-080, a proposal) or
+                        --adu-headline all_types (a bill that allows every ADU type is
+                        headlined on all types, D-175);
           not_modeled   no existing parameter expresses the clause; the reason
                         says what the run therefore over- or understates.
         No parameter is invented: `set` and `default` must name an id that
@@ -70,7 +72,7 @@ RAW = ROOT / "data" / "raw" / "bills"  # PDFs are not committed (git-ignored dat
 KINDS = ("set", "default", "structural", "flag", "not_modeled")
 # Scenario inputs a clause may map to (cli/run.ts options; D-093), with the values each accepts.
 FLAGS = {"exclude-places": re.compile(r"^\d{7}:\d{5}(,\d{7}:\d{5})*$"), "middle-parking": re.compile(r"^market$"),
-         "approval-clock": re.compile(r"^pa_sb1346$")}
+         "approval-clock": re.compile(r"^pa_sb1346$"), "adu-headline": re.compile(r"^all_types$")}
 MAX_QUOTE_WORDS = 14  # "under 15 words"
 WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 LINE_RX = re.compile(r"^p(\d+) l(\d+): (.*)$")
@@ -403,8 +405,8 @@ def q3(x: dict) -> dict:
 
 
 def extract_results(defs: dict[str, dict]) -> dict:
-    """Each ADU bill's own run, reduced to what the comparison cites: run ID, command, file hash, and the House bill's
-    result parts (the same paths on both runs, since both bills allow every ADU type), plus the two big cities' counties."""
+    """Each ADU bill's own run, reduced to what the comparison cites: run ID, command, file hash, the all-types headline
+    and its parts (the same paths on both runs; both bills allow every ADU type), plus the two big cities' counties."""
     hb = defs["hb2186.json"]
     spec = hb["overlay"]["result"]
     out = {"note": ("Extract of the ADU bill runs (bills/reader.py results, D-175). Each run is its bill's overlay command "
@@ -516,10 +518,11 @@ def compare(a: dict, b: dict, results: dict | None = None) -> dict:
             "SB 1346 amends the Municipalities Planning Code, whose 'Municipality' (section 107) covers cities of "
             "the second class A and third class, so it excludes Philadelphia (first class) and Pittsburgh (second "
             "class). The SB 1346 run applies the exclusion: Philadelphia County drops out and Allegheny County's "
-            "increment is scaled by the share of its homes outside Pittsburgh. HB 2186's coverage is a legal reading "
-            "flagged for Paul (coverage.status; D-175). Results (when bills/results/pa_adu_runs.json is present): each "
-            "bill's own run, split by ADU type with HB 2186's result paths on both runs, since both bills allow "
-            "detached, attached and interior ADUs; SB 1346's 14-day clause stays a separate line, never in the total."
+            "increment is scaled by the share of its homes outside Pittsburgh. HB 2186 covers Philadelphia and Pittsburgh "
+            "(Title 53 reading; Paul, 2026-10-18; coverage.status, D-175). Results (when bills/results/pa_adu_runs.json is "
+            "present): each bill's own run, headlined on all ADU types (both bills allow detached, attached and interior "
+            "ADUs; Paul, 2026-10-18), with detached ADUs and each other type as their own parts; SB 1346's 14-day clause "
+            "stays a separate line, never in the total."
         ),
     }
 

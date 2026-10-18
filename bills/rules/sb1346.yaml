@@ -21,8 +21,21 @@ overlay_note: >-
   Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024).
   The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); it
   covers every ADU permit on the reached lots, current-law ADUs included (E-083), and its ADUs are reported as a
-  separate increment (approval_clock_scenario), not inside adu_benchmark.
+  separate increment (approval_clock_scenario), not inside adu_benchmark. Headline: all ADU types the bill
+  allows on the lots it reaches (--adu-headline all_types, adu_all_types_scenario; Paul, 2026-10-18, D-175),
+  with detached ADUs as their own line.
 
+result:
+  measure: "Added ADUs of every type the bill allows on the lots it reaches, five years, relative to current law (detached + garage conversions + interior conversions + attached additions, summed draw by draw); the 14-day clause is a separate line"
+  total: adu_all_types_scenario.increment_vs_baseline.five_year_total
+  parts:
+    detached: scenarios[adu_benchmark].increment_vs_baseline.five_year_total
+    garage_conversion: adu_types_variant.components.garage_conversion.five_year_total
+    interior_conversion_or_junior_adu: adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total
+    attached_addition: adu_types_variant.components.attached_addition.five_year_total
+  note: >-
+    As for HB 2186 (D-175). The 14-day deemed-approval clause (approval_clock_scenario) covers detached ADU
+    permits in the model and stays a separate line, never in this total.
 clauses:
   - id: units_per_lot
     topic: units_per_lot
@@ -161,13 +174,13 @@ clauses:
     reading: Attached, within the house, or detached on the same lot.
     values: {attached: true, interior: true, detached: true}
     model:
-      kind: structural
-      model_element: {file: model/src/benchmarks.ts, contains: "id: \"adu_detached\""}
-      gap: >-
-        The benchmark prices detached ADUs only. Attached and interior types run only in the separate
-        ADU-types variant (D-076), which is not part of the scenario; SB 1346's result stays the detached
-        benchmark. The House-vs-Senate comparison reads the variant's types from SB 1346's run for a
-        like-for-like view with HB 2186 (D-175, a comparison read, not this bill's result).
+      kind: flag
+      flag: adu-headline
+      value: all_types
+      note: >-
+        Headline on all ADU types (Paul, 2026-10-18; D-175): --adu-headline all_types adds the ADU-types
+        variant's garage conversions, interior conversions and attached additions to the detached benchmark on
+        the reached lots (adu_all_types_scenario); detached ADUs are shown as their own line.
 
   - id: garage_and_accessory_structures
     topic: adu_types
@@ -179,8 +192,7 @@ clauses:
       kind: structural
       model_element: {file: cli/run.ts, contains: "garage: \"garage_conversion\""}
       note: >-
-        The ADU-types variant's garage conversions; not in SB 1346's result (the detached benchmark), read
-        only in the House-vs-Senate comparison (D-175).
+        The ADU-types variant's garage conversions, part of SB 1346's all-types headline (D-175).
 
   - id: min_size_cap
     topic: min_size_cap

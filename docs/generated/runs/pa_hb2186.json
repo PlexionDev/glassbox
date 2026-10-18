@@ -1,0 +1,1335 @@
+{
+ "adu_all_types_scenario": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "name": "Adams County",
+    "five_year_total": {
+     "p10": 17,
+     "p50": 45,
+     "p90": 113
+    }
+   },
+   {
+    "geoid": "42003",
+    "name": "Allegheny County",
+    "five_year_total": {
+     "p10": 169,
+     "p50": 448,
+     "p90": 1154
+    }
+   },
+   {
+    "geoid": "42005",
+    "name": "Armstrong County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 11,
+     "p90": 29
+    }
+   },
+   {
+    "geoid": "42007",
+    "name": "Beaver County",
+    "five_year_total": {
+     "p10": 12,
+     "p50": 33,
+     "p90": 85
+    }
+   },
+   {
+    "geoid": "42009",
+    "name": "Bedford County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 11,
+     "p90": 28
+    }
+   },
+   {
+    "geoid": "42011",
+    "name": "Berks County",
+    "five_year_total": {
+     "p10": 82,
+     "p50": 206,
+     "p90": 499
+    }
+   },
+   {
+    "geoid": "42013",
+    "name": "Blair County",
+    "five_year_total": {
+     "p10": 8,
+     "p50": 25,
+     "p90": 77
+    }
+   },
+   {
+    "geoid": "42015",
+    "name": "Bradford County",
+    "five_year_total": {
+     "p10": 6,
+     "p50": 16,
+     "p90": 41
+    }
+   },
+   {
+    "geoid": "42017",
+    "name": "Bucks County",
+    "five_year_total": {
+     "p10": 377,
+     "p50": 934,
+     "p90": 2298
+    }
+   },
+   {
+    "geoid": "42019",
+    "name": "Butler County",
+    "five_year_total": {
+     "p10": 35,
+     "p50": 95,
+     "p90": 246
+    }
+   },
+   {
+    "geoid": "42021",
+    "name": "Cambria County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 11,
+     "p90": 32
+    }
+   },
+   {
+    "geoid": "42023",
+    "name": "Cameron County",
+    "five_year_total": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 1
+    }
+   },
+   {
+    "geoid": "42025",
+    "name": "Carbon County",
+    "five_year_total": {
+     "p10": 9,
+     "p50": 24,
+     "p90": 59
+    }
+   },
+   {
+    "geoid": "42027",
+    "name": "Centre County",
+    "five_year_total": {
+     "p10": 35,
+     "p50": 88,
+     "p90": 219
+    }
+   },
+   {
+    "geoid": "42029",
+    "name": "Chester County",
+    "five_year_total": {
+     "p10": 317,
+     "p50": 820,
+     "p90": 2172
+    }
+   },
+   {
+    "geoid": "42031",
+    "name": "Clarion County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 6,
+     "p90": 17
+    }
+   },
+   {
+    "geoid": "42033",
+    "name": "Clearfield County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 12,
+     "p90": 32
+    }
+   },
+   {
+    "geoid": "42035",
+    "name": "Clinton County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 10,
+     "p90": 24
+    }
+   },
+   {
+    "geoid": "42037",
+    "name": "Columbia County",
+    "five_year_total": {
+     "p10": 8,
+     "p50": 21,
+     "p90": 51
+    }
+   },
+   {
+    "geoid": "42039",
+    "name": "Crawford County",
+    "five_year_total": {
+     "p10": 7,
+     "p50": 18,
+     "p90": 47
+    }
+   },
+   {
+    "geoid": "42041",
+    "name": "Cumberland County",
+    "five_year_total": {
+     "p10": 72,
+     "p50": 182,
+     "p90": 446
+    }
+   },
+   {
+    "geoid": "42043",
+    "name": "Dauphin County",
+    "five_year_total": {
+     "p10": 54,
+     "p50": 137,
+     "p90": 336
+    }
+   },
+   {
+    "geoid": "42045",
+    "name": "Delaware County",
+    "five_year_total": {
+     "p10": 92,
+     "p50": 244,
+     "p90": 621
+    }
+   },
+   {
+    "geoid": "42047",
+    "name": "Elk County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 5,
+     "p90": 13
+    }
+   },
+   {
+    "geoid": "42049",
+    "name": "Erie County",
+    "five_year_total": {
+     "p10": 10,
+     "p50": 30,
+     "p90": 86
+    }
+   },
+   {
+    "geoid": "42051",
+    "name": "Fayette County",
+    "five_year_total": {
+     "p10": 7,
+     "p50": 19,
+     "p90": 51
+    }
+   },
+   {
+    "geoid": "42053",
+    "name": "Forest County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 9
+    }
+   },
+   {
+    "geoid": "42055",
+    "name": "Franklin County",
+    "five_year_total": {
+     "p10": 27,
+     "p50": 69,
+     "p90": 174
+    }
+   },
+   {
+    "geoid": "42057",
+    "name": "Fulton County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 4,
+     "p90": 11
+    }
+   },
+   {
+    "geoid": "42059",
+    "name": "Greene County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 5,
+     "p90": 14
+    }
+   },
+   {
+    "geoid": "42061",
+    "name": "Huntingdon County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 11,
+     "p90": 29
+    }
+   },
+   {
+    "geoid": "42063",
+    "name": "Indiana County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 10,
+     "p90": 26
+    }
+   },
+   {
+    "geoid": "42065",
+    "name": "Jefferson County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 9,
+     "p90": 23
+    }
+   },
+   {
+    "geoid": "42067",
+    "name": "Juniata County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 6,
+     "p90": 17
+    }
+   },
+   {
+    "geoid": "42069",
+    "name": "Lackawanna County",
+    "five_year_total": {
+     "p10": 12,
+     "p50": 34,
+     "p90": 88
+    }
+   },
+   {
+    "geoid": "42071",
+    "name": "Lancaster County",
+    "five_year_total": {
+     "p10": 118,
+     "p50": 288,
+     "p90": 718
+    }
+   },
+   {
+    "geoid": "42073",
+    "name": "Lawrence County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 11,
+     "p90": 31
+    }
+   },
+   {
+    "geoid": "42075",
+    "name": "Lebanon County",
+    "five_year_total": {
+     "p10": 28,
+     "p50": 69,
+     "p90": 171
+    }
+   },
+   {
+    "geoid": "42077",
+    "name": "Lehigh County",
+    "five_year_total": {
+     "p10": 77,
+     "p50": 193,
+     "p90": 459
+    }
+   },
+   {
+    "geoid": "42079",
+    "name": "Luzerne County",
+    "five_year_total": {
+     "p10": 31,
+     "p50": 78,
+     "p90": 193
+    }
+   },
+   {
+    "geoid": "42081",
+    "name": "Lycoming County",
+    "five_year_total": {
+     "p10": 9,
+     "p50": 26,
+     "p90": 72
+    }
+   },
+   {
+    "geoid": "42083",
+    "name": "McKean County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 5,
+     "p90": 14
+    }
+   },
+   {
+    "geoid": "42085",
+    "name": "Mercer County",
+    "five_year_total": {
+     "p10": 7,
+     "p50": 19,
+     "p90": 49
+    }
+   },
+   {
+    "geoid": "42087",
+    "name": "Mifflin County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 10,
+     "p90": 25
+    }
+   },
+   {
+    "geoid": "42089",
+    "name": "Monroe County",
+    "five_year_total": {
+     "p10": 53,
+     "p50": 125,
+     "p90": 312
+    }
+   },
+   {
+    "geoid": "42091",
+    "name": "Montgomery County",
+    "five_year_total": {
+     "p10": 419,
+     "p50": 1038,
+     "p90": 2514
+    }
+   },
+   {
+    "geoid": "42093",
+    "name": "Montour County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 7,
+     "p90": 18
+    }
+   },
+   {
+    "geoid": "42095",
+    "name": "Northampton County",
+    "five_year_total": {
+     "p10": 97,
+     "p50": 244,
+     "p90": 599
+    }
+   },
+   {
+    "geoid": "42097",
+    "name": "Northumberland County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 13,
+     "p90": 35
+    }
+   },
+   {
+    "geoid": "42099",
+    "name": "Perry County",
+    "five_year_total": {
+     "p10": 7,
+     "p50": 18,
+     "p90": 47
+    }
+   },
+   {
+    "geoid": "42101",
+    "name": "Philadelphia County",
+    "five_year_total": {
+     "p10": 18,
+     "p50": 45,
+     "p90": 113
+    }
+   },
+   {
+    "geoid": "42103",
+    "name": "Pike County",
+    "five_year_total": {
+     "p10": 27,
+     "p50": 66,
+     "p90": 163
+    }
+   },
+   {
+    "geoid": "42105",
+    "name": "Potter County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 6,
+     "p90": 14
+    }
+   },
+   {
+    "geoid": "42107",
+    "name": "Schuylkill County",
+    "five_year_total": {
+     "p10": 9,
+     "p50": 23,
+     "p90": 60
+    }
+   },
+   {
+    "geoid": "42109",
+    "name": "Snyder County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 12,
+     "p90": 29
+    }
+   },
+   {
+    "geoid": "42111",
+    "name": "Somerset County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 11,
+     "p90": 30
+    }
+   },
+   {
+    "geoid": "42113",
+    "name": "Sullivan County",
+    "five_year_total": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 8
+    }
+   },
+   {
+    "geoid": "42115",
+    "name": "Susquehanna County",
+    "five_year_total": {
+     "p10": 6,
+     "p50": 16,
+     "p90": 40
+    }
+   },
+   {
+    "geoid": "42117",
+    "name": "Tioga County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 11,
+     "p90": 29
+    }
+   },
+   {
+    "geoid": "42119",
+    "name": "Union County",
+    "five_year_total": {
+     "p10": 3,
+     "p50": 9,
+     "p90": 26
+    }
+   },
+   {
+    "geoid": "42121",
+    "name": "Venango County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 5,
+     "p90": 15
+    }
+   },
+   {
+    "geoid": "42123",
+    "name": "Warren County",
+    "five_year_total": {
+     "p10": 2,
+     "p50": 6,
+     "p90": 16
+    }
+   },
+   {
+    "geoid": "42125",
+    "name": "Washington County",
+    "five_year_total": {
+     "p10": 24,
+     "p50": 66,
+     "p90": 173
+    }
+   },
+   {
+    "geoid": "42127",
+    "name": "Wayne County",
+    "five_year_total": {
+     "p10": 12,
+     "p50": 33,
+     "p90": 84
+    }
+   },
+   {
+    "geoid": "42129",
+    "name": "Westmoreland County",
+    "five_year_total": {
+     "p10": 24,
+     "p50": 75,
+     "p90": 211
+    }
+   },
+   {
+    "geoid": "42131",
+    "name": "Wyoming County",
+    "five_year_total": {
+     "p10": 4,
+     "p50": 10,
+     "p90": 25
+    }
+   },
+   {
+    "geoid": "42133",
+    "name": "York County",
+    "five_year_total": {
+     "p10": 89,
+     "p50": 218,
+     "p90": 528
+    }
+   }
+  ],
+  "increment_vs_baseline": {
+   "by_year": [
+    {
+     "p10": 317,
+     "p50": 576,
+     "p90": 1065
+    },
+    {
+     "p10": 634,
+     "p50": 1151,
+     "p90": 2128
+    },
+    {
+     "p10": 946,
+     "p50": 1678,
+     "p90": 2880
+    },
+    {
+     "p10": 1216,
+     "p50": 2021,
+     "p90": 3221
+    },
+    {
+     "p10": 1360,
+     "p50": 2200,
+     "p90": 3397
+    }
+   ],
+   "five_year_total": {
+    "p10": 4546,
+    "p50": 7722,
+    "p90": 12484,
+    "quantiles": {
+     "p05": 3953,
+     "p95": 14118
+    }
+   }
+  }
+ },
+ "adu_types_variant": {
+  "components": {
+   "attached_addition": {
+    "five_year_total": {
+     "p10": 510,
+     "p50": 933,
+     "p90": 1645
+    }
+   },
+   "garage_conversion": {
+    "five_year_total": {
+     "p10": 1219,
+     "p50": 2131,
+     "p90": 3593
+    }
+   },
+   "interior_conversion_or_junior_adu": {
+    "five_year_total": {
+     "p10": 486,
+     "p50": 857,
+     "p90": 1483
+    }
+   }
+  }
+ },
+ "assumptions_versions": [
+  "baseline-v1",
+  "benchmarks-v0",
+  "demographics-v1",
+  "eligibility-v3",
+  "hazards-v1",
+  "scenarios-v1",
+  "value-gap-v1"
+ ],
+ "baseline": {
+  "five_year_total": {
+   "p10": 120694,
+   "p50": 138620,
+   "p90": 169533
+  }
+ },
+ "conditions": {
+  "cost_to_value_drift_pct": 0,
+  "treasury_10y_path_pct": [
+   4.293,
+   4.293,
+   4.293,
+   4.293,
+   4.293
+  ]
+ },
+ "forecast_years": [
+  2027,
+  2028,
+  2029,
+  2030,
+  2031
+ ],
+ "long_range_context": {
+  "counts": {
+   "adu_benchmark": {
+    "central": {
+     "counties": {
+      "areas": 67,
+      "short_term_shortage": 14
+     },
+     "lower_districts": {
+      "areas": 203,
+      "short_term_shortage": 47
+     },
+     "upper_districts": {
+      "areas": 50,
+      "short_term_shortage": 10
+     }
+    }
+   },
+   "baseline": {
+    "central": {
+     "counties": {
+      "areas": 67,
+      "short_term_shortage": 14
+     },
+     "lower_districts": {
+      "areas": 203,
+      "short_term_shortage": 47
+     },
+     "upper_districts": {
+      "areas": 50,
+      "short_term_shortage": 10
+     }
+    }
+   }
+  }
+ },
+ "outcome": "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
+ "reproduce": {
+  "command": "make setup && make data && node cli/run.ts --state 42 --adu-headline all_types",
+  "model_code_sha256": "b552ae4f8ec27382",
+  "assumptions_versions": [
+   "baseline-v1",
+   "benchmarks-v0",
+   "demographics-v1",
+   "eligibility-v3",
+   "hazards-v1",
+   "scenarios-v1",
+   "value-gap-v1"
+  ],
+  "data_mode": "mixed",
+  "data_versions": [
+   {
+    "source": "bls_laus_county",
+    "version": "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)",
+    "fetched_at": "2026-10-16T12:31:02+00:00",
+    "table_sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8"
+   },
+   {
+    "source": "bls_ppi_residential_inputs",
+    "version": "Monthly from December 2014 (= 100); averaged to years; partial years flagged",
+    "fetched_at": "2026-10-15T14:00:37+00:00",
+    "table_sha256": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1"
+   },
+   {
+    "source": "bls_qcew_county",
+    "version": "Annual averages 2005–2024 (2024 = latest full year)",
+    "fetched_at": "2026-10-16T13:45:13+00:00",
+    "table_sha256": "48d439384d93f2c94e3a7a0a328e43f49a45bd809497c8427a057de0007e75a3"
+   },
+   {
+    "source": "bts_ntm_rail_stops",
+    "version": "Compiled 2026-03-09 (quarterly maintenance); stop download_date recorded per row",
+    "fetched_at": "2026-10-16T03:03:10+00:00",
+    "table_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
+   },
+   {
+    "source": "census_acs5_county",
+    "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+    "fetched_at": "2026-10-15T17:47:37+00:00",
+    "table_sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321"
+   },
+   {
+    "source": "census_acs5_county_2021",
+    "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+    "fetched_at": "2026-10-15T19:51:43+00:00",
+    "table_sha256": "f9dbeffc93273201857a3216e816724fb0bd0ca7e9e5854fcb0eb46770fc35bc"
+   },
+   {
+    "source": "census_acs5_households",
+    "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+    "fetched_at": "2026-10-15T20:07:33+00:00",
+    "table_sha256": "3408d1f4c2a6db4ed65411ac58c5d6274ed93624ac4562048494848d4e8782f4"
+   },
+   {
+    "source": "census_acs5_place",
+    "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+    "fetched_at": "2026-10-17T15:55:46+00:00",
+    "table_sha256": "ab7cedf4cf654413699858021a8077c8144260e313ae2693acc04aa28ce01e8c"
+   },
+   {
+    "source": "census_bps_county",
+    "version": "Annual county files, survey years 2000–2025 (2025 = latest annual release)",
+    "fetched_at": "2026-10-16T14:24:36+00:00",
+    "table_sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce"
+   },
+   {
+    "source": "census_cb_counties",
+    "version": "2024 cartographic boundary file, 1:20,000,000",
+    "fetched_at": "2026-10-15T14:47:24+00:00",
+    "table_sha256": "dcbe10aa8960d762105200e9bb9c7a11765a6d29eb058eeb4524a10b5c12e190"
+   },
+   {
+    "source": "census_gazetteer_counties",
+    "version": "2024 Gazetteer (county-equivalents incl. Connecticut planning regions), matching ACS 2024",
+    "fetched_at": "2026-10-15T14:44:19+00:00",
+    "table_sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
+   },
+   {
+    "source": "census_pl_occupancy",
+    "version": "2010 Census and 2020 Census Redistricting Data (PL 94-171) table H1, Occupancy Status",
+    "fetched_at": "2026-10-16T13:42:52+00:00",
+    "table_sha256": "6e474e1e0ac5514bc2b6da22d932ac15869cd1152d21ffcfa679af1f5b643938"
+   },
+   {
+    "source": "census_popest_county",
+    "version": "Vintage 2025 (released 2026); July 1 2020 to July 1 2025",
+    "fetched_at": "2026-10-15T20:07:58+00:00",
+    "table_sha256": "5cc20b4f9feaaf81dfa2158dd74b7f4847aa3812d586651ee2db98a643a4c74f"
+   },
+   {
+    "source": "census_popproj_national",
+    "version": "2023 National Population Projections (release November 2023), 2023-2045 kept",
+    "fetched_at": "2026-10-15T20:08:04+00:00",
+    "table_sha256": "8bcbb93748272b2a15715088b01b5c5ae6b97f2852420a764618de23631d4984"
+   },
+   {
+    "source": "census_pums_bedrooms",
+    "version": "ACS 2020–2024 5-year PUMS (housing records); Census 2020 tract-to-PUMA relationship file; ACS 2020–2024 B25003",
+    "fetched_at": "2026-10-15T20:07:43+00:00",
+    "table_sha256": "e9192f4087261ce9490b074bae93045e46d40715a0e9f023eca9703f2255ab4e"
+   },
+   {
+    "source": "census_tract_housing",
+    "version": "2024 Gazetteer tracts; ACS 2020–2024 5-year",
+    "fetched_at": "2026-10-16T03:03:13+00:00",
+    "table_sha256": "68c441979f401cceb8e2489901fba9f65d496229f57a7d38416dadd3b4ad4d60"
+   },
+   {
+    "source": "dot_ntd_agency_service",
+    "version": "NTD Annual Data View — Service (by Agency), report years 2022 onward",
+    "fetched_at": "2026-10-16T03:02:31+00:00",
+    "table_sha256": "4680f0160bc64eae14b61cbd41eac0669340ad38da44a123945d7f0c3543eb12"
+   },
+   {
+    "source": "fed_h15_treasury",
+    "version": "Daily series from 1962; refreshed each business day",
+    "fetched_at": "2026-10-15T14:00:37+00:00",
+    "table_sha256": "76d253f0c3c1126cf31581ebb1b8b0a2b69f8169b5c353cf6dc66a1a1605e91a"
+   },
+   {
+    "source": "fed_sloos_credit",
+    "version": "Quarterly survey, 1990 Q2 onward; downloaded 2026-10-16 (latest quarter 2026 Q3)",
+    "fetched_at": "2026-10-16T14:43:44+00:00",
+    "table_sha256": "3d0aace77db97c555962fe8d760866d0ec7c408fe722d1fb7d35516201439267"
+   },
+   {
+    "source": "fhfa_hpi_county",
+    "version": "Annual county indexes, last updated 2026-03-31 (through 2025)",
+    "fetched_at": "2026-10-16T03:02:30+00:00",
+    "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
+   },
+   {
+    "source": "hcd_apr_adu_county",
+    "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
+    "fetched_at": "2026-10-15T14:00:38+00:00",
+    "table_sha256": "598486c0ec6ad0eebc3a5c1909c17482d403a0be7e8a1564e9ab7507b6b00874"
+   },
+   {
+    "source": "hud_mh_zones_county",
+    "version": "24 CFR 3280.305 as in force on 2026-09-28 (eCFR); wind zones on the ANSI/ASCE 7-88 basis",
+    "fetched_at": "2026-10-15T14:23:11+00:00",
+    "table_sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
+   },
+   {
+    "source": "nchs_state_life_tables",
+    "version": "NVSR 74-12 (state, 2022) and NVSR 75-05 (U.S., 2024)",
+    "fetched_at": "2026-10-15T20:16:20+00:00",
+    "table_sha256": "30b032404e983b5211bf55903353cf05ae861b36a8244a58581e295210a231ed"
+   },
+   {
+    "source": "openfema_nfip_policies",
+    "version": "OpenFEMA NfipPolicies v3 (v2 retired 2026-10-15); data set refreshed 2026-09-09 (monthly); policy terms effective 2025-09-01 to 2026-08-31",
+    "fetched_at": "2026-10-15T18:31:48+00:00",
+    "table_sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
+   },
+   {
+    "source": "pnnl_climate_zones_county",
+    "version": "PNNL-33270, September 2022 (IECC 2021 zones; Building America zones)",
+    "fetched_at": "2026-10-15T23:59:53+00:00",
+    "table_sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
+   },
+   {
+    "source": "treasury_daily_yields",
+    "version": "Daily par yield curve rates, 1990 onward; refreshed each business day",
+    "fetched_at": "2026-10-16T00:49:36+00:00",
+    "table_sha256": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3"
+   },
+   {
+    "source": "treasury_fio_homeowners_zip",
+    "version": "FIO Analyses of U.S. Homeowners Insurance Markets 2018-2022 (released 2025-01-16); 2022 rows; Census 2020 relationship file",
+    "fetched_at": "2026-10-15T14:32:37+00:00",
+    "table_sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
+   },
+   {
+    "source": "usfs_wildfire_county",
+    "version": "Scott et al. 2024, doi:10.2737/RDS-2020-0016-2 (BP, RPS, Exposure Type; burn probability as of end-2020, fire intensity as of end-2022) and Jaffe et al. 2024, doi:10.2737/RDS-2020-0060-2 (HUCount; 2020 Census housing units placed on 2022 building footprints); county boundaries Census TIGER/Line 2024",
+    "fetched_at": "2026-10-16T01:32:01+00:00",
+    "table_sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
+   },
+   {
+    "source": "usgs_seismic_county",
+    "version": "ASCE7-22 web service (erp-design-ws 1.2.2, model v5.0.x), queried 2026-10-15; Census 2020 centers of population",
+    "fetched_at": "2026-10-16T01:04:11+00:00",
+    "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
+   }
+  ],
+  "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
+ },
+ "run_id": "2670ff60f76d",
+ "scenarios": [
+  {
+   "current_law_alone_five_year": {
+    "p10": 185,
+    "p50": 493,
+    "p90": 1106
+   },
+   "decisive_assumption": {
+    "five_year_total_p50_at": {
+     "factor_0.3": 1818,
+     "factor_0.65": 3554,
+     "factor_1": 5163
+    },
+    "transfer_by_type": {
+     "not urban": {
+      "factor_geometric_centre": 0.873,
+      "factor_80pct_normal_approx": [
+       0.629,
+       1.211
+      ],
+      "weight_on_own_evidence": 0,
+      "source": "borrowed"
+     },
+     "urban": {
+      "factor_geometric_centre": 0.458,
+      "factor_80pct_normal_approx": [
+       0.329,
+       0.637
+      ],
+      "weight_on_own_evidence": 0,
+      "source": "borrowed"
+     }
+    },
+    "why_decisive": "California's uptake reflects its strong ADU laws and market; tested elsewhere it ran 0.28–1.14 of California's by county type (Oregon, New Hampshire)"
+   },
+   "increment_vs_baseline": {
+    "five_year_total": {
+     "p10": 2077,
+     "p50": 3655,
+     "p90": 6192
+    }
+   },
+   "scenario": "adu_benchmark",
+   "side_by_side": {
+    "all_adu_types_five_year_total": {
+     "p10": 4546,
+     "p50": 7722,
+     "p90": 12484
+    }
+   }
+  }
+ ],
+ "sensitivity": {
+  "scenarios": {
+   "adu": {
+    "tornado": [
+     {
+      "id": "adu_transfer_factor_outside_ca",
+      "label": "ADU uptake outside California relative to California's per-type levels",
+      "evidence": "derived",
+      "low_value": 0.45225658642468236,
+      "high_value": 0.957448820246833,
+      "result_at_low": 2627,
+      "result_at_high": 5031,
+      "swing": 2404
+     },
+     {
+      "id": "adu_ramp_years",
+      "label": "Years for ADU building to reach its mature pace",
+      "evidence": "derived",
+      "low_value": 2.418629761878401,
+      "high_value": 5.590620043501258,
+      "result_at_low": 4608,
+      "result_at_high": 2917,
+      "swing": 1691
+     },
+     {
+      "id": "yield_dispersion",
+      "label": "How much project returns vary within a county (σ of log yield)",
+      "evidence": "derived",
+      "low_value": 0.5046280612662988,
+      "high_value": 1.4966991727168157,
+      "result_at_low": 2895,
+      "result_at_high": 4401,
+      "swing": 1506
+     },
+     {
+      "id": "local_adu_unknown_in_force",
+      "label": "Local ADU rules (W4): share of the benchmark's ADUs already allowed where a town's rules are unknown",
+      "evidence": "judgment",
+      "low_value": 0.016909494896903843,
+      "high_value": 0.2033860380239134,
+      "result_at_low": 4057,
+      "result_at_high": 3358,
+      "swing": 698
+     },
+     {
+      "id": "adu_uptake_home_value_elasticity",
+      "label": "How strongly ADU uptake rises with local home values (beyond the rental pro forma)",
+      "evidence": "derived",
+      "low_value": 1.0738779137720769,
+      "high_value": 2.0209281505042824,
+      "result_at_low": 3429,
+      "result_at_high": 4035,
+      "swing": 606
+     },
+     {
+      "id": "adu_types_share_garage",
+      "label": "Share of California ADU permits that are garage conversions (calibrates the garage conversion level)",
+      "evidence": "derived",
+      "low_value": 0.17427009502043067,
+      "high_value": 0.32602468300277726,
+      "result_at_low": 3975,
+      "result_at_high": 3414,
+      "swing": 562
+     },
+     {
+      "id": "adu_detached_share_ca",
+      "label": "Share of California ADU permits that are detached new construction (fits the detached benchmark's level)",
+      "evidence": "derived",
+      "low_value": 0.4621763808913514,
+      "high_value": 0.5991802498078499,
+      "result_at_low": 3453,
+      "result_at_high": 3908,
+      "swing": 454
+     },
+     {
+      "id": "adu_types_share_attached",
+      "label": "Share of California ADU permits that are attached additions (calibrates the attached addition level)",
+      "evidence": "derived",
+      "low_value": 0.09888297345643947,
+      "high_value": 0.17147162540574382,
+      "result_at_low": 3795,
+      "result_at_high": 3523,
+      "swing": 272
+     },
+     {
+      "id": "adu_rent_to_median_ratio",
+      "label": "An ADU's rent relative to the county's median gross rent",
+      "evidence": "judgment",
+      "low_value": 0.7750206462224014,
+      "high_value": 0.976267813029699,
+      "result_at_low": 3558,
+      "result_at_high": 3812,
+      "swing": 254
+     },
+     {
+      "id": "adu_all_in_cost_per_sqft_ca",
+      "label": "All-in cost to build a detached ADU, per square foot (California reference)",
+      "evidence": "sourced",
+      "low_value": 270.3411368192629,
+      "high_value": 316.66427081638255,
+      "result_at_low": 3801,
+      "result_at_high": 3590,
+      "swing": 211
+     },
+     {
+      "id": "opex_vacancy_share",
+      "label": "Vacancy and operating costs as a share of rent",
+      "evidence": "judgment",
+      "low_value": 0.2656680017488543,
+      "high_value": 0.38668706885306164,
+      "result_at_low": 3770,
+      "result_at_high": 3560,
+      "swing": 210
+     },
+     {
+      "id": "adu_types_share_interior",
+      "label": "Share of California ADU permits that are interior conversion or junior ADUs (calibrates the interior conversion or junior ADU level)",
+      "evidence": "derived",
+      "low_value": 0.0704744000983028,
+      "high_value": 0.12448051118854135,
+      "result_at_low": 3769,
+      "result_at_high": 3569,
+      "swing": 200
+     },
+     {
+      "id": "local_adu_partial_credit",
+      "label": "Local ADU rules (W4): share of the benchmark's ADUs a 'partial' town already allows",
+      "evidence": "judgment",
+      "low_value": 0.14440491964342073,
+      "high_value": 0.5495104748522862,
+      "result_at_low": 3765,
+      "result_at_high": 3616,
+      "swing": 150
+     },
+     {
+      "id": "ins_per_unit_1unit",
+      "label": "Property insurance per home per year, single-unit rentals (national median)",
+      "evidence": "sourced",
+      "low_value": 1032.9875716945767,
+      "high_value": 1856.82053107397,
+      "result_at_low": 3639,
+      "result_at_high": 3732,
+      "swing": 93
+     },
+     {
+      "id": "risk_premium_small_builder",
+      "label": "Return a small builder or homeowner needs above the 10-year Treasury",
+      "evidence": "judgment",
+      "low_value": 0.03091361971083097,
+      "high_value": 0.038813888689037415,
+      "result_at_low": 3706,
+      "result_at_high": 3614,
+      "swing": 92
+     },
+     {
+      "id": "ins_adu_incremental_share",
+      "label": "Added insurance for an ADU as a share of a single-unit policy",
+      "evidence": "judgment",
+      "low_value": 0.4028832360799351,
+      "high_value": 0.5358511519421384,
+      "result_at_low": 3658,
+      "result_at_high": 3705,
+      "swing": 47
+     },
+     {
+      "id": "adu_substitution_share",
+      "label": "Share of these ADUs that would have been built under current law anyway",
+      "evidence": "derived",
+      "low_value": 0.04109923300566152,
+      "high_value": 0.048844834867166356,
+      "result_at_low": 3689,
+      "result_at_high": 3659,
+      "swing": 30
+     },
+     {
+      "id": "adu_construction_months",
+      "label": "Months to build a detached ADU",
+      "evidence": "judgment",
+      "low_value": 6.591539938934147,
+      "high_value": 11.389344507968053,
+      "result_at_low": 3690,
+      "result_at_high": 3661,
+      "swing": 29
+     },
+     {
+      "id": "hz_cost_in_valuation_share",
+      "label": "Share of local hazard construction costs already reflected in county permit valuations",
+      "evidence": "judgment",
+      "low_value": 0.2981965804938227,
+      "high_value": 0.7006560558453202,
+      "result_at_low": 3691,
+      "result_at_high": 3665,
+      "swing": 27
+     },
+     {
+      "id": "ins_premium_growth_since_2022",
+      "label": "Growth in property insurance premiums from 2022 to the forecast years",
+      "evidence": "judgment",
+      "low_value": 1.2436837211662752,
+      "high_value": 1.4989193137087835,
+      "result_at_low": 3660,
+      "result_at_high": 3682,
+      "swing": 22
+     },
+     {
+      "id": "hz_flood_new_building_share",
+      "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+      "evidence": "judgment",
+      "low_value": 0.3659942632913589,
+      "high_value": 0.9228922014869748,
+      "result_at_low": 3686,
+      "result_at_high": 3667,
+      "swing": 19
+     },
+     {
+      "id": "hz_seismic_e_adu",
+      "label": "Seismic: Seismic Design Category E — ADU",
+      "evidence": "judgment",
+      "low_value": 0.02010000234267592,
+      "high_value": 0.03362859588731666,
+      "result_at_low": 3667,
+      "result_at_high": 3680,
+      "swing": 12
+     },
+     {
+      "id": "construction_rate_spread",
+      "label": "Construction-loan rate above the 10-year Treasury",
+      "evidence": "judgment",
+      "low_value": 0.021692230564076456,
+      "high_value": 0.03809074067883193,
+      "result_at_low": 3681,
+      "result_at_high": 3670,
+      "swing": 10
+     },
+     {
+      "id": "hz_seismic_d_adu",
+      "label": "Seismic: Seismic Design Category D0–D2 (shear walls, hold-downs) — ADU",
+      "evidence": "sourced",
+      "low_value": 0.007715566567358712,
+      "high_value": 0.01573500622181345,
+      "result_at_low": 3670,
+      "result_at_high": 3678,
+      "swing": 9
+     },
+     {
+      "id": "ins_flood_adu_incremental_share",
+      "label": "Added flood insurance for an ADU as a share of a single-family policy",
+      "evidence": "judgment",
+      "low_value": 0.6885751087969242,
+      "high_value": 0.9192712829712072,
+      "result_at_low": 3679,
+      "result_at_high": 3674,
+      "swing": 5
+     },
+     {
+      "id": "hz_wildfire_high_adu",
+      "label": "Wildfire: high exposure (moderate-tier items plus under-deck enclosure, noncombustible 0–5 ft zone; IWUIC IR1) — ADU",
+      "evidence": "derived",
+      "low_value": 0.012858258916684236,
+      "high_value": 0.038736133742047235,
+      "result_at_low": 3672,
+      "result_at_high": 3677,
+      "swing": 5
+     },
+     {
+      "id": "adu_surface_parking_cost",
+      "label": "Cost of one surface parking space for an ADU",
+      "evidence": "derived",
+      "low_value": 3827.6788544394612,
+      "high_value": 8041.046241208226,
+      "result_at_low": 3673,
+      "result_at_high": 3676,
+      "swing": 4
+     },
+     {
+      "id": "hz_cold_cz5_adu",
+      "label": "Cold climate: IECC climate zone 5 (insulation vs zones 3–4) — ADU",
+      "evidence": "derived",
+      "low_value": 0.004475908334275987,
+      "high_value": 0.008283014109871636,
+      "result_at_low": 3677,
+      "result_at_high": 3674,
+      "swing": 3
+     },
+     {
+      "id": "adu_owner_rule_blocks_share",
+      "label": "Share of renter-occupied lots where an owner-occupancy rule stops an ADU",
+      "evidence": "judgment",
+      "low_value": 0.5530087775783613,
+      "high_value": 0.9503494529286399,
+      "result_at_low": 3674,
+      "result_at_high": 3676,
+      "swing": 3
+     },
+     {
+      "id": "hz_flood_a_adu",
+      "label": "Flood: building in a Special Flood Hazard Area (A zones) — elevation about 3 ft above grade incl. 1 ft freeboard, flood vents, flood-resistant materials — ADU",
+      "evidence": "derived",
+      "low_value": 0.0341771974047769,
+      "high_value": 0.05977912684982121,
+      "result_at_low": 3676,
+      "result_at_high": 3676,
+      "swing": 1
+     },
+     {
+      "id": "hz_wildfire_moderate_adu",
+      "label": "Wildfire: moderate exposure (ignition-resistant roof, vents, glazing, siding — California Chapter 7A / IWUIC class IR2–3 equivalent) — ADU",
+      "evidence": "derived",
+      "low_value": 0.004662072842112604,
+      "high_value": 0.01866644305418798,
+      "result_at_low": 3676,
+      "result_at_high": 3676,
+      "swing": 0
+     },
+     {
+      "id": "hz_flood_v_adu",
+      "label": "Flood: coastal high-hazard V zones — open pile foundation, breakaway walls — ADU",
+      "evidence": "judgment",
+      "low_value": 0.08985293463441069,
+      "high_value": 0.1661553769461694,
+      "result_at_low": 3676,
+      "result_at_high": 3676,
+      "swing": 0
+     },
+     {
+      "id": "hz_cold_cz6_adu",
+      "label": "Cold climate: IECC climate zone 6 (insulation + deeper frost foundations) — ADU",
+      "evidence": "derived",
+      "low_value": 0.014289871152667095,
+      "high_value": 0.03632212637740592,
+      "result_at_low": 3676,
+      "result_at_high": 3676,
+      "swing": 0
+     }
+    ]
+   }
+  }
+ },
+ "state_fips": "42",
+ "treasury_10y_used": {
+  "pct": 4.293,
+  "year": 2025
+ },
+ "_extract": {
+  "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
+  "full_run_bytes": 8413218,
+  "full_run_sha256": "2315267bd524923801861d24ef49694df9cd50880c56deeffe94ca7a7d475177",
+  "remake": "make briefs-runs"
+ }
+}

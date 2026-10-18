@@ -59,7 +59,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
 
       {choice.separate_lines.map((l) => (
         <p key={l.id} className="separate-line">
-          <strong>Separate line, not added above: {l.label}{typicalOnly ? " (typical economy)" : ""}.</strong> <RangeText q={l.five_year} choice={choice} what={l.label} onShowMath={onShowMath} steps={l.steps} />. <span className="text-small">{l.note}</span>
+          <strong>{l.in_headline ? (typicalOnly ? "Part of the typical-economy figure" : "Included in the figure above") : "Separate line, not added above"}: {l.label}{typicalOnly ? " (typical economy)" : ""}.</strong> <RangeText q={l.five_year} choice={choice} what={l.label} onShowMath={onShowMath} steps={l.steps} />. <span className="text-small">{l.note}</span>
         </p>
       ))}
       {mh && (
