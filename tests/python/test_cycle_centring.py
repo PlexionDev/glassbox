@@ -52,3 +52,16 @@ def test_ties_go_to_the_smaller_beta_and_groups_pool_toward_the_all_row_beta():
         v = f["groups"][g]
         assert v["pooled"] == pytest.approx((v["n"] * v["own"] + 4 * f["beta"]) / (v["n"] + 4))
     assert C.fit(C.frame(rows[:0], lambda r: r["x"]), GRID)["n"] == 0
+
+
+def test_loss_matches_the_shared_approximation_including_zero_medians():
+    from pipeline import e121_price_cost as E
+    rows = _rows(-0.3, [-0.2, 0.0, 0.3])
+    rows[0]["m"] = 0.0
+    rows[1]["ym"] = [0.0] * 5
+    df = C.frame(rows, lambda r: r["x"])
+    xb = C.xbar(df)
+    for beta in (-0.5, 0.0, 0.4):
+        got = C.losses(df, [beta], xb)["sum"][0]
+        want = sum(abs(E.le(r["a"], E.cand_median(r["m"], r["ym"], beta * (r["x"] - xb)))) for r in rows)
+        assert got == pytest.approx(want, abs=1e-9)

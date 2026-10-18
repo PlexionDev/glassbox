@@ -28,6 +28,7 @@ def frame(rows: list[dict], xfun, group=None) -> pl.DataFrame:
         x = xfun(r)
         if x is None:
             continue
+        assert len(r["ym"]) <= 5, "annual medians beyond the five-year horizon"
         ym = list(r["ym"]) + [0.0] * (5 - len(r["ym"]))
         recs.append({"o": r["o"], "g": r["g"], "s": r["s"], "a": float(r["a"]), "m": float(r["m"]), **{f"y{h}": float(ym[h - 1]) for h in range(1, 6)},
                      "x": float(x), "grp": group(r) if group else "all"})

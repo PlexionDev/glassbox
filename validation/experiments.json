@@ -4395,7 +4395,7 @@
    "decision": "reject",
    "before": {
     "basis": "production 9e11777 (E-117), start years 2005-2019, 44,548 county forecasts",
-    "humming": "baseline overall +0.184, rural +0.154, suburban +0.256, urban +0.315 (+ = model too low); over the cycle (reported): ful; criterion 3: state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties)"
+    "humming": "criterion 4: baseline overall +0.184, rural +0.154, suburban +0.256, urban +0.315 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188; criterion 3: state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties)"
    },
    "after": {
     "ptc": {
@@ -4410,7 +4410,7 @@
      "N4": "retrocast ratio 0.668: pass",
      "N5": "bust county MAE change -0.0470 +/- 0.0053: pass",
      "PA_NH_p50": "before_42 138,620; before_33 26,678; ptc_42 96,244; ptc_33 15,760",
-     "humming": "criterion 3 met: state: model - last1 = -0.0515 (SE 0.0139); county: model - last3 = -0.0114 (SE 0.0068, ties); criterion 4 not met: baseline overall +0.029, rural +0.002, suburban +0.095, urban +0.180 (+ = model too low); over the cycle (repo"
+     "humming": "criterion 3 met: state: model - last1 = -0.0515 (SE 0.0139); county: model - last3 = -0.0114 (SE 0.0068, ties); criterion 4 not met: baseline overall +0.029, rural +0.002, suburban +0.095, urban +0.180 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188"
     },
     "rvr": {
      "setting": "production xbar -0.2668, beta -0.0425",
@@ -4418,16 +4418,16 @@
      "T2": "bust -0.581 -> -0.378 (reduction +0.204, SE 0.021); expansion +0.188 -> +0.022 (reduction +0.165, SE 0.022): pass",
      "T3": "county MAE gain 0.0233 +/- 0.0098: pass",
      "T4": "statewide MAE gain -0.0239 +/- 0.0120; skill vs last1 -0.0658 -> -0.0897: FAIL",
-     "N1": "80% coverage county 0.674 -> 0.692, statewide 0.545 -> 0.409: FAIL",
+     "N1": "80% coverage county 0.674 -> 0.692, statewide 0.545 -> 0.410: FAIL",
      "N2": "50% coverage county 0.355 -> 0.372, statewide 0.305 -> 0.203: FAIL",
      "N3": "bias by type rural -0.042 -> -0.122, suburban +0.051 -> -0.058, urban +0.055 -> -0.048: FAIL",
      "N4": "retrocast ratio 1.056: FAIL",
      "N5": "bust county MAE change -0.1099 +/- 0.0130: pass",
      "PA_NH_p50": "before_42 138,620; before_33 26,678; rvr_42 143,961; rvr_33 28,735",
-     "humming": "criterion 3 not met: state: model - last1 = +0.0524 (SE 0.0163); county: model - last3 = +0.0098 (SE 0.0105, ties); criterion 4 not met: baseline overall +0.038, rural +0.008, suburban +0.119, urban +0.222 (+ = model too low); over the cycle (repo"
+     "humming": "criterion 3 not met: state: model - last1 = +0.0524 (SE 0.0163); county: model - last3 = +0.0098 (SE 0.0105, ties); criterion 4 not met: baseline overall +0.038, rural +0.008, suburban +0.119, urban +0.222 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188"
     }
    },
-   "note": "DESIGNED AFTER THE CYCLE-DRIFT DIAGNOSIS (following failed E-121, E-123, E-130, E-131). REJECTED for both signals under E-121's unchanged gate. Price-to-cost: passes T2-T4, N4, N5; fails T1 (pooled bias -0.017 -> -0.136), N1, N2 (statewide coverage) and N3. Rental vacancy: passes T2, T3, N5; fails T1 (-0.106), T4 (state skill worse), N1, N2, N3 and N4 (1.056x). Centring on the fit rows does not remove the level shift out of sample: the fold's xbar comes from start years whose outcome windows do not overlap the scored one, i.e. from the other phase of the cycle (bust folds: expansion xbar, and the reverse), so x - xbar keeps a phase-wide offset; the diagnosis's slope-only figures were centred on the scored rows themselves (in sample). The fitted coefficients also grew (ptc production beta -0.62; PA headline -31%). Humming criterion 3 county skill stays tied with last3 for ptc and criterion 3 is lost for rvr (state skill). Production, assumptions and goldens unchanged. D-167.",
+   "note": "DESIGNED AFTER THE CYCLE-DRIFT DIAGNOSIS (following failed E-121, E-123, E-130, E-131). REJECTED for both signals under E-121's unchanged gate. Price-to-cost: passes T2-T4, N4, N5; fails T1 (pooled bias -0.017 -> -0.136), N1, N2 (statewide coverage) and N3. Rental vacancy: passes T2, T3, N5; fails T1 (-0.106), T4 (state skill worse), N1, N2, N3 and N4 (1.056x). Why the rule did not help (corrected after review): with non-overlapping folds the fold's xbar comes largely from the other phase of the cycle (bust folds fit on expansion start years; 2015-2019 folds mostly on bust and early starts; 2010-2014 folds mix both), so x - xbar enlarges each phase's drift in its corrective direction (mean drift a year over scored rows: ptc bust -0.023, expansion +0.050; rvr bust -0.074, expansion +0.054). The expansion bias is then removed (+0.188 -> +0.02) while the bust bias stays large (-0.51 ptc, -0.38 rvr), so the two phases' errors stop offsetting in the pooled median and T1 fails; the overall mean drift stays positive (ptc +0.025, rvr +0.012) because expansion start years outnumber bust ones, but rvr fails T1 even with a small mean, so a residual level shift alone does not explain it. The diagnosis's slope-only figures were centred on the scored rows (in sample). The fitted coefficients also grew (ptc production beta -0.62; PA headline -31%). Humming criterion 3 county skill stays tied with last3 for ptc and criterion 3 is lost for rvr (state skill). Production, assumptions and goldens unchanged. D-167. Review (independent code-reviewer: comment; after the result only a ym length assertion was added to pipeline/cycle_centring.py, no behaviour change, every row has five years): explanation corrected as above; humming strings written in full; rvr leave-state-out fits kept only for the case states; disclosed: the ptc retrocast setting (all-state fit, xbar and beta from start years to 2019, outcomes to 2024) uses information after some cases' as-of dates (inherited from E-121's N4 design).",
    "closed": "2026-10-18"
   }
  ]
