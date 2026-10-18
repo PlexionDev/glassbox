@@ -272,8 +272,10 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 
 | File | SHA-256 |
 |---|---|
-| validation/baseline_humming_rows.json | `94aa19da6a6111e1...` |
-| validation/baseline_benchmarks.json | `dd769175ac821253...` |
+| validation/baseline_humming_rows.json | `b1fb776c8ff32cde...` |
+| validation/baseline_benchmarks.json | `0bdf22abc66e0482...` |
+| validation/baseline_benchmarks_builder.json | `dd769175ac821253...` |
+| validation/baseline_humming_rows_builder.json | `605dd39c76a19e08...` |
 | validation/eligible_lots_validation.json | `729be56482dfd042...` |
 | validation/release_validation_states.json | `d8a32faabc748f16...` |
 | validation/e056_city_range_bins.json | `71369f916a66585c...` |

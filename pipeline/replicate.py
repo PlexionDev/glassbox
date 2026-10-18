@@ -40,10 +40,9 @@ REFERENCE_SHA256 = {
 
 # The published file itself is pinned: `compare` reads the reference with `git show HEAD:`, so after a checkout or a
 # commit HEAD could hold the regenerated file and the comparison would test the file against itself. It fails instead
-# if HEAD's copy is not this one (SHA-256 of the file content; git blob bf8dfa373d23f16e69aa54cd8386330640b79622,
-# regenerated under E-138, D-178: the builder-rule benchmark added, every earlier field unchanged; before it:
-# f6ff34643f620b3df38c3508c09eafdea394f505 under E-117, D-150; b27e3371668c23a0234ace96a0a186d6bd69d045 at commit fe9aaed).
-PUBLISHED_SHA256 = "dd769175ac8212539149010ce3a981948eeedbd929edb3c0698951be7569ebbd"
+# if HEAD's copy is not this one (SHA-256 of the file content; git blob f6ff34643f620b3df38c3508c09eafdea394f505,
+# regenerated under E-117, D-150; before it: b27e3371668c23a0234ace96a0a186d6bd69d045 at commit fe9aaed).
+PUBLISHED_SHA256 = "0bdf22abc66e048234d256b462295f24dc87f358c335432da8ee898750c77411"
 
 # Absolute tolerances when the input hashes differ (with identical hashes every number should match exactly).
 # Paired differences are on the scale of their metric: log error (0.003) or interval score (0.03, as for the level).
@@ -51,7 +50,7 @@ PUBLISHED_SHA256 = "dd769175ac8212539149010ce3a981948eeedbd929edb3c0698951be7569
 # inputs they must match; under revised vintages a count difference is expected and is reported, not a failed replication.
 TOL = {"mean_abs_log_error": 0.005, "coverage_80": 0.01, "interval_score_80": 0.03,
        "benchmark_minus_model.mean_abs_log_error": 0.003, "benchmark_minus_model.interval_score_80": 0.03}
-BENCHMARKS = ("avg5", "last3", "last1", "drift", "trend10", "builder")  # builder: E-138 (D-178)
+BENCHMARKS = ("avg5", "last3", "last1", "drift", "trend10")
 METRICS = ("mean_abs_log_error", "interval_score_80")
 
 

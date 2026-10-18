@@ -8,6 +8,7 @@ State legislative districts for all 50 states and DC (D-081): House/Assembly (SL
 | `check.py` | `make districts-check`: the all-states check, one line per state |
 | `seats.yaml` | Seats per district and chamber totals, with the official source for each state and chamber |
 | `manifest.json` | Source URLs, vintages and SHA-256 of every raw file and output of the last full build (no data) |
+| `app_shapes.py` | `uv run python -m districts.app_shapes --state PA`: display copy of one state's boundaries for the app's district map (shared borders simplified once, so neighbours meet without gaps; about 50 m; not for legal boundary use), the district table and the D-081 county shares, to `outputs/app-districts/<abbr>/` (D-174) |
 
 **Sources** (public domain, U.S. Census Bureau; entries `census_tiger_sld`, `census_sld_bef`, `census_pl_blocks` in `pipeline/sources.yaml`): TIGER/Line 2026 SLDU/SLDL shapefiles (session year 2026 plans); the Redistricting Data Office's 2026 SLD block equivalency files (block → district); 2020 PL 94-171 block populations.
 

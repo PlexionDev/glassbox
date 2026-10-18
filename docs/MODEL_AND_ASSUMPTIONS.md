@@ -178,19 +178,19 @@ Review procedures and deadlines are marked *unknown* throughout: the reference p
 
 ### HB 2186 (accessory dwelling units, PN 3373)
 
-The run is the ADU benchmark for Pennsylvania, unchanged.
+HB 2186 has its own bill run (D-175): the Pennsylvania run with no municipality excluded, whose result is every ADU type the bill allows, summed draw by draw: detached ADUs (the ADU benchmark) plus garage conversions, interior conversions and attached additions (the ADU-types variant, D-076, E-053). Every priced unit size lies within the bill's fixed size limits (200 sq ft minimum, 850 sq ft cap floor), so no size is pinned; the 50%-of-house part is not applied. Its coverage of Philadelphia and Pittsburgh is a legal reading flagged for Paul (bills/definitions/hb2186.json, coverage). Results, 2027–2031 (bills/results/pa_adu_runs.json, run `de798d703d37`): all ADU types 4,546–12,484 (middle 7,722); detached 2,077–6,192 (3,655), garage conversions 1,219–3,593 (2,131), interior conversions 486–1,483 (857), attached additions 510–1,645 (933).
 
 | Provision | Status | Direction | Citation |
 | --- | --- | --- | --- |
 | One ADU per lot | set by the bill and modeled | — | § 6302, p2 l29 |
 | ADU is a use by right | set by the bill and modeled | — | § 6302, p2 l30 |
 | Applies to any lot where a residential building is permitted; the model counts only single-family detached lots with room | set by the bill, modeled in part | raises | § 6302, p3 l1 |
-| Reaches every municipality with zoning, Philadelphia and Pittsburgh included | set by the bill and modeled | — | § 6301, p2 l18; § 6302, p3 l1 |
+| Reaches every municipality with zoning, Philadelphia and Pittsburgh included (the bill names every city and every home rule municipality; a legal reading flagged for Paul, D-175, with the home rule laws in hashed excerpts) | set by the bill and modeled | — | § 6301, p2 l18; § 6302, p3 l1 |
 | Deed restrictions, covenants and community rules still apply | set by the bill, not modeled | lowers | § 6302, p3 l2–3 |
 | Applications and inspections follow the existing Construction Code Act process; no new deadline | set by the bill, not modeled | unknown | § 6303, p3 l7 |
-| Attached, interior and detached ADUs allowed; the model prices detached only | set by the bill, modeled in part | raises | § 6304, p3 l12 |
-| Municipality may not require an ADU larger than 200 sq ft | set by the bill, not modeled | raises | § 6305(1), p3 l22 |
-| Size cap may not be below 50% of the house or 850 sq ft, whichever is less, or a whole basement or attic floor; the model's 600 sq ft ADU fits where the house is at least 1,200 sq ft | set by the bill, modeled in part | lowers where houses are smaller | § 6305(2), p3 l25–26 |
+| Attached, interior and detached ADUs allowed, including units in a detached garage; the bill run adds the ADU-types variant to the detached benchmark (the interior type's California level includes junior ADUs, some without full facilities) | set by the bill and modeled | lowers (slight) | § 6304, p3 l12; § 6301, p2 l14 |
+| Municipality may not require an ADU larger than 200 sq ft; every priced size (300–800 sq ft, detached 600) is above it, so smaller ADUs are not priced | set by the bill, modeled in part | raises (slight) | § 6305(1), p3 l22 |
+| Size cap may not be below 50% of the house or 850 sq ft, whichever is less, or a whole basement or attic floor; every priced size is at most 850 sq ft (checked by the bill reader), but house sizes are not in the model, so the 50%-of-house part is not applied | set by the bill, modeled in part | lowers where houses are smaller | § 6305(2), p3 l25–26 |
 | Height limit at least 25 ft or the house's height | set by the bill, not modeled | raises | § 6305(3), p3 l30 |
 | Building or impervious cover allowance at least 200 sq ft | set by the bill, not modeled | raises | § 6305(4), p4 l3–4 |
 | Stormwater standards no stricter than for the house | set by the bill, not modeled | raises | § 6305(5), p4 l6 |
@@ -206,7 +206,7 @@ The run is the ADU benchmark for Pennsylvania, unchanged.
 | Municipality may bar rentals under 30 days | left to municipalities (current local rules held) | unknown | § 6305(14), p5 l20 |
 | ADU does not count against density limits | set by the bill and modeled | — | § 6306, p5 l26 |
 | Effective 60 days after enactment | set by the bill, not modeled | lowers (under one model year) | Section 2, p5 l30 |
-| Approval deadline, review-fee limits, utility connection fees | not addressed by the bill | unknown | — |
+| Approval deadline, review-fee limits, utility connection fees | not addressed by the bill (no fee clause; full-text search) | unknown | — |
 
 ### SB 1346 (accessory dwelling units, PN 1747)
 
@@ -289,7 +289,7 @@ SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented he
 
 ### HB 2186 and SB 1346: how they differ
 
-In the bill definitions, the main difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). That difference is applied: on the committed sample data, the ADU increment's middle estimate is 5,085 under HB 2186 and 4,970 under SB 1346 (D-093). The other difference the model can act on is SB 1346's 14-day ADU deadline (`--approval-clock pa_sb1346`, E-080, a proposal input): about 90 ADUs over five years on live data, reported separately. The bills also differ in ways the model does not capture:
+In the bill definitions, the main difference the model can act on is **reach**: SB 1346 leaves out Philadelphia (all of Philadelphia County) and Pittsburgh (part of Allegheny County), and HB 2186 does not (bills/definitions/adu_hb2186_vs_sb1346.json). That difference is applied: on the committed sample data, the ADU increment's middle estimate is 5,085 under HB 2186 and 4,970 under SB 1346 (D-093). On live data, each bill's own run (D-175, bills/results/pa_adu_runs.json) gives all ADU types 4,546–12,484 (middle 7,722) under HB 2186 and 4,443–12,204 (7,543) on the SB 1346 run (a comparison read: SB 1346's own result stays the detached benchmark); detached ADUs alone 2,077–6,192 (3,655) and 2,034–6,087 (3,594). The gap is small because the model counts single-family detached lots only, which are few in Philadelphia (detached middle 20 ADUs, 0 under SB 1346) and Pittsburgh (Allegheny County 173 vs 137); HB 2186 also covers rowhouse and twin lots, not counted. The other difference the model can act on is SB 1346's 14-day ADU deadline (`--approval-clock pa_sb1346`, E-080, a proposal input): about 90 ADUs over five years on live data, reported separately. The bills also differ in ways the model does not capture:
 
 | Provision | HB 2186 | SB 1346 | Effect on SB 1346 relative to HB 2186, if modeled |
 | --- | --- | --- | --- |
@@ -363,3 +363,21 @@ Glassbox is built for legislative staff, state housing agencies and analysts who
 **How to read the ranges**
 
 Ranges are 80% ranges: about 1 in 5 real outcomes should fall outside them. Baseline ranges are set from the tool's own errors on past years; on held-out years, 77% of county outcomes fell inside (E-036). The track record for reforms is small: two past reforms have been run end to end, and both were used during tuning, so neither is an independent test (validation/calibration_card.json). In both, the outcome fell inside the 80% range. For the California 2017 ADU laws the middle estimate was about 1.7 times too low; for Minneapolis's three-home and parking rules (2020–2021) it was about 1.4 times too high. Fresh cases, chosen without looking at their outcomes, have not yet been scored (D-078). [pending: Stage E fresh cases]
+
+**How to read the odds and confidence labels**
+
+Every result in the app carries two chances and a confidence label. They are display rules, not model outputs: they read the run's own percentiles, the State Data Availability Ledger and the committed validation results, and change no number (D-174). The rules and cutoffs are in one committed file, app/display_rules.json, which the app prints under "About these labels"; tests/app/display-rules.test.ts checks them and checks that this text states the same cutoffs.
+
+- *Chance it adds any homes:* the chance that the result is above zero over the five years, relative to current law.
+- *Chance it clears the meaningful threshold:* the chance of at least 1% of the homes likely to be permitted under current law over the same five years (the current-law median under the same economy; in Pennsylvania under typical conditions, 1% of 138,620 is 1,386 homes). 1% of the five-year total is about 5% of one average year's permits: a change of that size, if it lasted, would show in annual permit counts. A share of current-law homes means the same thing in a large and a small state and keeps the comparison relative to current law; a count per 1,000 existing homes was not used because the link between the housing stock and new permits differs by state growth. It is a low bar by design: it asks whether the effect is more than a rounding error, not whether it is large.
+- Both chances are read from the run's percentile grid of the result (5th to 95th percentile; for results that move under the expansion or downturn economy only the 10th, 50th and 90th, while results that do not move keep the typical grid), with straight-line steps between grid points, to the nearest 5 points. Beyond the grid only a bound is given ("over 95%").
+
+*Confidence* is high, medium or low: the lowest of three grades, so one weak input is enough to lower it and a narrow range alone never makes a result high.
+
+| Input | High | Medium | Low |
+| --- | --- | --- | --- |
+| Range width: high end of the 80% range ÷ its low end | up to 1.5 times | above 1.5, up to 3 times | above 3 times, or a low end at or below zero |
+| Data tier: the state's tier in the State Data Availability Ledger (data-catalog/coverage-matrix.json, "tool runs at"); for ADU, missing-middle and transit-oriented results, also the share of the state's counties whose eligible-lot counts are at high or medium confidence (run JSON) | ledger T1 or T2, and at least 50% of counties at high confidence | ledger T3, or at least 50% of counties at high or medium confidence | ledger T4 or R, or fewer counties than that |
+| Checks against past reforms: retrocasts for this kind of reform (validation/humming.json, criterion 5) or, for a policy lever, its out-of-sample check (criterion 8) | at least one retrocast passes the effect gate (D-084) with the model's direction, and none goes against it | at least one retrocast and all agree with the model's direction (not yet conclusive), or a lever whose out-of-sample check is confirmed | no retrocast for this kind of reform, one against the model's direction, or a lever whose check is not confirmed |
+
+The retrocasts counted for each kind of reform are listed in app/display_rules.json (ADU: California 2017 and New Hampshire 2017; missing middle: Minneapolis 2040, Portland RIP and Austin HOME; parking, transit-oriented density and fees: none yet; single-stair: its lever check). With today's validation results no result can be graded high on the third input, because no retrocast effect estimate is yet conclusive; the labels will move as the fresh cases are scored. These labels describe how much support a result has, not how likely the reform is to pass or to work as written.

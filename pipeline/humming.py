@@ -31,8 +31,10 @@ Method: Central L% range = the draws' quantiles (1 - L)/2 and (1 + L)/2 (as p10/
         same state-cluster bootstrap at state level and as published (clustered by state) at county level. The
         benchmark is named per level (Paul, 2026-10-17; D-146): at state level the simple benchmark that scores best
         there (today last1, "last year"), at county level the 3-year average (last3); the best by data is reported at both.
-        The builder-rule benchmark (E-138, D-178; validation/builder_rule.json) joins both levels when the benchmark
-        table carries it: in the state-level set, and at county level in place of last3 if it scores better there.
+        The builder-rule benchmark (E-138, D-178; validation/builder_rule.json) joins both levels from its own table
+        (validation/baseline_benchmarks_builder.json and _humming_rows_builder.json; the pinned E-058 replication
+        target stays as published, D-110): in the state-level set, and at county level in place of last3 if it scores
+        better there.
         City and tuning-retrocast 50% coverage (E-108, D-146) are reported and do not gate (as before).
 Usage:  uv run python -m pipeline.humming [--out-dir DIR]
 """
@@ -65,7 +67,8 @@ MET, NOT_MET, NYM, REPORTED = "met", "not met", "not yet measurable", "reported"
 EXEMPT = "exempt (not modeled)"
 
 INPUTS = [
-    "validation/baseline_humming_rows.json", "validation/baseline_benchmarks.json", "validation/eligible_lots_validation.json",
+    "validation/baseline_humming_rows.json", "validation/baseline_benchmarks.json", "validation/baseline_benchmarks_builder.json",
+    "validation/baseline_humming_rows_builder.json", "validation/eligible_lots_validation.json",
     "validation/release_validation_states.json", "validation/e056_city_range_bins.json", "validation/sigma_calibration.json",
     "validation/calibration_card.json", "validation/retrocasts/fresh_cases.json", "validation/sensitivity_sobol.json",
     "validation/stress_tests.json", "validation/locked_test_set.json", "validation/experiments/e107/results.json",
@@ -1021,12 +1024,45 @@ def markdown(doc: dict) -> str:
     return "\n".join(o)
 
 
+BUILDER_TABLE = "validation/baseline_benchmarks_builder.json"  # E-138 (D-178): the benchmark-table command plus --builder-rule
+BUILDER_ROWS = "validation/baseline_humming_rows_builder.json"
+
+
+def _strip_builder(x):
+    if isinstance(x, dict):
+        return {k: _strip_builder(v) for k, v in x.items() if k not in (BUILDER, "builder_rule")}
+    if isinstance(x, list):
+        return [_strip_builder(v) for v in x]
+    return x
+
+
+def with_builder(bb: dict, hr: dict) -> tuple[dict, dict]:
+    """E-138 (D-178): the builder-rule benchmark joins criteria 2 and 3 from its own table, kept apart from the pinned
+    E-058 replication target (validation/baseline_benchmarks.json, D-110). It is used only if that table, minus its
+    builder entries, equals the E-058 table and its humming rows match the E-058 rows column for column; otherwise (for
+    example in an experiment's shadow tree with other benchmark files) the report runs without it."""
+    if not ((ROOT / BUILDER_TABLE).exists() and (ROOT / BUILDER_ROWS).exists()):
+        return bb, hr
+    bt, br = _load(BUILDER_TABLE), _load(BUILDER_ROWS)
+    if br["main_output_sha256"] != _sha(BUILDER_TABLE):
+        raise SystemExit(f"{BUILDER_ROWS} was not written with the committed {BUILDER_TABLE} (cli/baseline-backtest.ts header, E-138)")
+    n = len(hr["state_columns"])
+    if (_strip_builder(bt) != _strip_builder(bb) or br["state_columns"][:n] != hr["state_columns"] or br["state_columns"][n:] != [BUILDER]
+            or [r[:n] for r in br["state_rows"]] != hr["state_rows"]):
+        return bb, hr
+    bb = json.loads(json.dumps(bb))
+    bb["all"]["forecasters"][BUILDER] = bt["all"]["forecasters"][BUILDER]
+    bb["all"]["vs_model"][BUILDER] = bt["all"]["vs_model"][BUILDER]
+    return bb, {**hr, "state_columns": br["state_columns"], "state_rows": br["state_rows"]}
+
+
 def build() -> dict:
     hr = _load(INPUTS[0])
     bb = _load("validation/baseline_benchmarks.json")
     if hr["main_output_sha256"] != _sha("validation/baseline_benchmarks.json"):
         raise SystemExit("validation/baseline_humming_rows.json was not written with the committed validation/baseline_benchmarks.json: "
                          "re-run the benchmark-table command with --humming-rows (cli/baseline-backtest.ts header)")
+    bb, hr = with_builder(bb, hr)
     lots = _load("validation/eligible_lots_validation.json")
     card = _load("validation/calibration_card.json")
     fresh = _load("validation/retrocasts/fresh_cases.json")

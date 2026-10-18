@@ -6,16 +6,16 @@ Static Vite + React build with MapLibre; no server, no database, no telemetry, a
 
 | Page | What | Status |
 | ---- | ---- | ------ |
-| `/` | Landing (what Glassbox is) and the **guided answer** in three clicks: state → bill or reform → economic conditions. Ends in one sentence with the 80% range, median, odds and confidence, a "why" line, separate lines (SB 1346's 14-day clause, manufactured placements, single-stair site feasibility), the literature benchmark for rents and values, limits, and the reproduce line. Below it, **Change an assumption**. | Done; expansion and downturn are disabled until the run JSON carries the D-169 economy block |
+| `/` | Landing (what Glassbox is) and the **guided answer** in three clicks: state → bill or reform → economic conditions. Ends in one sentence with the 80% range, median, the two odds, the confidence label, a "why" line, separate lines (SB 1346's 14-day clause, manufactured placements, single-stair site feasibility), the literature benchmark for rents and values, limits, and the reproduce line. Below it, **About these labels** and **Change an assumption**. | Done; typical, expansion and downturn (E-134 block in every run; single-stair typical only) |
 | `/compare/` | **Scenario comparison**: two to four bills or reforms side by side, ranges relative to current law on one scale, odds, confidence, what drives the difference. | Done |
 | `/chamber/` | Pennsylvania House (203) and Senate (50) districts, HB 2186 beside SB 1346. | Done (table; hemicycle not built) |
-| `/map/` | District map and side panel with the long-range note (E-094). | Panel and table done; shapes absent from the bundle, so the map is not drawn |
+| `/map/` | District map (PA House 203, Senate 50; TIGER/Line 2026 boundaries, simplified for display) and side panel with the long-range note (E-094). | Done |
 
 Every figure is a button: one click opens **Show the math** (equation, calculation chain with inputs, method notes, top counties, sources with vintages and table SHA-256, reproduce block with run ID, command, model code hash, assumption versions and the run file's SHA-256). Choices are kept in the query string, so links can be shared.
 
 **Editable assumptions** read the run's precomputed sensitivity panel (one assumption pinned at its 10th or 90th percentile, others varying). Live rerun in the browser is not wired yet; the panel says so on screen.
 
-**Display rules** (stated on screen; not model outputs): odds are the chance of more than 1% of the current-law homes, read from the run's quantile grid (5th to 95th percentile); confidence is the 80% range's high end over its low end (≤ 1.5 higher, ≤ 3 medium, > 3 low).
+**Display rules** (D-174; `app/display_rules.json`, copied into every bundle and printed under "About these labels"; not model outputs): two odds, the chance the result adds any homes (above zero) and the chance it clears the meaningful threshold (at least 1% of the current-law median homes over the five years, about 5% of one average year's permits), read from the run's percentile grid; confidence high / medium / low is the lowest of three grades: range width (high end ÷ low end of the 80% range: ≤ 1.5 high, ≤ 3 medium, above that or a low end at or below zero low), data tier (State Data Availability Ledger tier, and for ADU, missing-middle and TOD the counties' eligible-lot confidence) and checks against past reforms (humming report retrocasts and lever checks). Methods: docs/MODEL_AND_ASSUMPTIONS.md, "How to read the odds and confidence labels". **Stand-ins:** a choice's `stand_in` is shown with its label wherever it appears; HB 2186 is shown as "stand-in: ADU benchmark until HB 2186's own bill run is built" (Paul, 2026-10-18).
 
 ## Bundles
 
@@ -23,8 +23,9 @@ Every figure is a button: one click opens **Show the math** (equation, calculati
 
 - **Adding a state is a configuration change:** add `{ "fips", "abbr", "name" }` to `states`; it gets `default_choices` from its default run. Bills, extra runs (bill overlays) and district bundles are optional fields.
 - **No-inspection rule (D-157):** the builder refuses any state in `validation/no_inspection.json` before reading its runs, and the Vite build check (`scripts/no-inspection-check.ts`) refuses any bundle that names one. Today the config lists Pennsylvania and New Hampshire only; the submission build lists all 50 states and DC once the rule is lifted.
+- **District shapes** (`districts.shapes` in the config): `make districts` (or `uv run python -m districts.build --states PA`), then `uv run python -m districts.app_shapes --state PA` writes `outputs/app-districts/pa/` (simplified boundaries keeping shared borders identical, district table, D-081 county shares); the builder copies `shapes.json` and `districts.json` into the district bundle and states how far the run's ACS district shares are from the block crosswalk. Without them the map page says the shapes are absent.
 - **District figures** allocate each county's P10 / P50 / P90 to districts by the district's share of the county's people (ACS, from the run's `long_range_context`), as if counties move together: exact for medians in that case, wider than the true range otherwise. The bundle is summaries-only, so the draw-by-draw sum check does not run, and the screens say so.
-- **Economic conditions (D-169):** when a run carries `economic_conditions` (or `economy`) with `typical` / `expansion` / `downturn` blocks (each with `baseline` and `scenarios`), the builder reads them and the app enables those choices; otherwise typical only.
+- **Economic conditions (D-169, E-134):** `run_flags` (`--economy typical`) is added to every run, so each run carries `economy_conditions.conditions.<economy>` (statewide baseline and each benchmark's increment); the builder reads them (typical from the main block, which must agree with the block's typical entry) and the app enables each economy a choice has. Scenarios outside the block (single-stair, separate lines) are typical only. A run made before a configured flag was added is refused.
 
 ## Swapping the theme
 
@@ -41,6 +42,7 @@ Components carry structure and behaviour only. To apply the designer's layouts a
 
 ```
 npm --prefix app ci            # app dependencies live in app/node_modules
+uv run python -m districts.build --states PA && uv run python -m districts.app_shapes --state PA   # optional: district shapes
 node app/scripts/build-bundles.ts --run   # state bundles from cli/run.ts outputs (about 1 minute per run)
 npm --prefix app run build     # static build to app/dist (also copies MapLibre's worker files to dist/vendor)
 npm --prefix app run serve     # http://localhost:4173/

@@ -525,7 +525,8 @@ def cmd_humming() -> None:
     """Before = make humming on the branch; after = a shadow tree whose E-058 benchmark files come from the candidate's
     benchmark-table run (as E-123). The production benchmark-table run must reproduce the committed files."""
     _feasible()
-    for a, b in [("validation/baseline_benchmarks.json", "outputs/e139/bench_prod.json"), ("validation/baseline_humming_rows.json", "outputs/e139/bench_hr_prod.json")]:
+    # the benchmark-table runs here carry --builder-rule, so they reproduce the builder table (E-138, D-178)
+    for a, b in [("validation/baseline_benchmarks_builder.json", "outputs/e139/bench_prod.json"), ("validation/baseline_humming_rows_builder.json", "outputs/e139/bench_hr_prod.json")]:
         x, y = json.loads((ROOT / a).read_text()), json.loads((ROOT / b).read_text())
         x.pop("main_output", None), y.pop("main_output", None)
         x.pop("main_output_sha256", None), y.pop("main_output_sha256", None)

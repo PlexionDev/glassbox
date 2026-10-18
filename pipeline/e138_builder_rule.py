@@ -26,7 +26,7 @@ Output: validation/builder_rule.json (the frozen definition the back-test reads)
 Usage:  uv run python -m pipeline.e138_builder_rule fetch
         uv run python -m pipeline.e138_builder_rule fit
         uv run python -m pipeline.e138_builder_rule compare   # after the benchmark-table run, the full-cycle run and make humming
-Compare: model vs the builder rule from validation/baseline_benchmarks.json (E-058 start years; humming criteria 2-3) and
+Compare: model vs the builder rule from validation/baseline_benchmarks_builder.json (E-058 start years; humming criteria 2-3) and
         from outputs/e138/full_cycle.json (start years 2005-2019, reported only; cli/baseline-backtest.ts with
         --statewide-pairs --builder-rule), pooled figures only -> validation/experiments/e138/result.json.
 """
@@ -180,7 +180,7 @@ def cmd_fit() -> None:
 
 
 def cmd_compare() -> None:
-    bb = json.loads((ROOT / "validation/baseline_benchmarks.json").read_text())
+    bb = json.loads((ROOT / "validation/baseline_benchmarks_builder.json").read_text())
     fc = json.loads((ROOT / "outputs/e138/full_cycle.json").read_text())
     hum = {str(c["id"]): c for c in json.loads((ROOT / "validation/humming.json").read_text())["criteria"]}
     rule = json.loads(RULE.read_text())
@@ -204,7 +204,7 @@ def cmd_compare() -> None:
            "full_cycle_2005_2019_reported": pick(fc, True),
            "humming": {"2": {"status": hum["2"]["status"], "summary": hum["2"]["summary"]}, "3": {"status": hum["3"]["status"], "summary": hum["3"]["summary"],
                        "best_benchmark": hum["3"]["best_benchmark"]}},
-           "inputs": {"validation/baseline_benchmarks.json": sha256_of(ROOT / "validation/baseline_benchmarks.json"),
+           "inputs": {"validation/baseline_benchmarks_builder.json": sha256_of(ROOT / "validation/baseline_benchmarks_builder.json"),
                       "outputs/e138/full_cycle.json": sha256_of(ROOT / "outputs/e138/full_cycle.json"), "validation/builder_rule.json": sha256_of(RULE)}}
     (VAL / "result.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))

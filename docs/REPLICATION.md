@@ -34,10 +34,10 @@ make replicate    # downloads, both back-test steps, comparison                 
 1. `pipeline.run --only census_bps_county census_acs5_county census_gazetteer_counties`: BPS county permits 2000–2025, ACS 2020–2024 5-year housing, 2024 Gazetteer → `data/processed/` (about 2–3 min, mostly download).
 2. `pipeline.replicate early`: BPS county files 1990–1999 → `outputs/replication/early_permits_1990s.parquet`, so 2010–2013 origins have 15-year fit windows (about 10 s).
 3. `cli/baseline-backtest.ts … --rows yes`: the calibration input, `validation/baseline_backtest.json` (about 25 s).
-4. `cli/baseline-backtest.ts … --calibrate-from validation/baseline_backtest.json --loo --builder-rule validation/builder_rule.json`: the benchmark table, `validation/baseline_benchmarks.json` (about 35 s). The builder-rule benchmark (E-138, D-178) reads its frozen threshold and cut from the committed `validation/builder_rule.json`; no extra download.
+4. `cli/baseline-backtest.ts … --calibrate-from validation/baseline_backtest.json --loo`: the benchmark table, `validation/baseline_benchmarks.json` (about 35 s).
 5. `pipeline.replicate compare`: every headline number against the committed file (`git show HEAD:`, which must be the pinned published file: its SHA-256 is stored in `pipeline/replicate.py` and the check fails if HEAD's copy differs), plus input checksums → `outputs/replication/e058_compare.json`. Exits non-zero if a number is outside tolerance.
 
-**Measured (2026-10-17, clean clone, empty uv and npm caches, 10-core laptop):** setup 21 s, `make replicate` 190 s, total **3.5 min** on that machine; expect about 4 minutes on a typical laptop, most of it download. All 31 headline rows matched exactly, and all four input tables were byte-identical to the reference run. Since E-138 (D-178) the table also carries the builder-rule benchmark, so `compare` checks 36 rows.
+**Measured (2026-10-17, clean clone, empty uv and npm caches, 10-core laptop):** setup 21 s, `make replicate` 190 s, total **3.5 min** on that machine; expect about 4 minutes on a typical laptop, most of it download. All 31 headline rows matched exactly, and all four input tables were byte-identical to the reference run.
 
 Steps 3–4 overwrite the two committed files, so run `make replicate` on a clean checkout and compare with `git diff validation/`:
 

@@ -35,7 +35,10 @@
  *         E-058 commands (EP = data/asof/ca_adu_2017/permits_county_annual.parquet, O = 2010,2011,2012,2013,2014,2016,2018,2019):
  *           calibration input  --origins O --early-permits EP --exclude-sealed --rows yes   (writes validation/baseline_backtest.json)
  *           benchmark table    --origins O --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json --loo
- *                              --rows no --builder-rule validation/builder_rule.json --out validation/baseline_benchmarks.json
+ *                              --rows no --out validation/baseline_benchmarks.json   (the pinned replication target, D-110)
+ *           builder table      the benchmark-table command plus --builder-rule validation/builder_rule.json
+ *                              --out validation/baseline_benchmarks_builder.json --humming-rows validation/baseline_humming_rows_builder.json
+ *                              (E-138, D-178; `make humming` adds its builder entries to criteria 2 and 3)
  *           E-036 re-run       --origins 2018,2019 --early-permits EP --exclude-sealed --calibrate-from validation/baseline_backtest.json
  *                              --calibrate-origins 2014,2016 --rows no --out validation/baseline_backtest_calibrated.json
  *         E-063 production range widths (validation/baseline_range_errors.json; the E-036 command, sealed rows dropped):
@@ -50,8 +53,8 @@
  *         E-138 (D-178): --builder-rule validation/builder_rule.json adds the builder-rule benchmark ("builder": last year × 5,
  *                            cut by the rule's fixed share when the national mortgage rate rose by at least its threshold in
  *                            the start year; pipeline/e138_builder_rule.py) to every table, the paired comparisons and the
- *                            humming state rows (last column). The benchmark-table command carries it (D-178); without the
- *                            flag every output is as before. Its 80% range comes from the pool rows' last1 × the factor.
+ *                            humming state rows (last column), written to separate files (the builder table, above), so the
+ *                            pinned E-058 table is unchanged (D-178, D-110); without the flag every output is as before. Its 80% range comes from the pool rows' last1 × the factor.
  *                            The rule file has factors for start years 1964-2019 only (MIRS ends in 2019): a later
  *                            origin, or a pool row from one, stops the run with an error rather than guessing a factor.
  *         E-108 (D-146): --row-quantiles adds each written row's five-year-total draw quantiles p05-p95 (q); reporting only.

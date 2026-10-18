@@ -4606,7 +4606,8 @@
     "K4": "pass (make humming: criteria 2 and 3 list it, statuses unchanged: 2 not met, 3 met; goldens byte-identical, both modes)",
     "result": "validation/experiments/e138/result.json"
    },
-   "note": "KEPT as a comparator (no model change). The builder rule never fires on a scored start year with MIRS annual averages, so it equals last1 throughout 2005-2019; the model compares with it exactly as with last1. MIRS ends in 2019: start years after 2019 need another permissive rate series before the rule is scored there."
+   "note": "KEPT as a comparator (no model change). The builder rule never fires on a scored start year with MIRS annual averages, so it equals last1 throughout 2005-2019; the model compares with it exactly as with last1. MIRS ends in 2019: start years after 2019 need another permissive rate series before the rule is scored there.",
+   "amendments": "2026-10-18, after the close, at merge review (coordinator): the builder table moved out of the pinned replication target. validation/baseline_benchmarks.json, baseline_humming_rows.json, pipeline/replicate.py, the replication test, Makefile replicate and docs/REPLICATION.md are back to the published E-058 versions (D-110); the table with the builder rule is validation/baseline_benchmarks_builder.json and baseline_humming_rows_builder.json (byte-identical to the file closed here), and make humming adds its builder entries only when its other fields equal the E-058 table. K2/K3 now hold by construction; no number changed. Next scoring: the long 1990-onward back-test once E-137 lands (1994 rate rise); no NMDB series now."
   },
   {
    "id": "E-139",
