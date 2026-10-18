@@ -1088,6 +1088,30 @@ sources:
       The archived files are today's postings of each vintage; a quiet re-posting with corrections cannot be ruled out.
       V2011's release month (May 2012, from its layout file) makes it public exactly on origin 2011's information date.
 
+  - id: census_cbsa_delineation_asof
+    name: OMB metropolitan statistical area delineations (CBSA to county) as published in each vintage, 2005-2023, for E-120
+    publisher: U.S. Census Bureau (delineations by the Office of Management and Budget)
+    adapter: adapters.national.census_cbsa_delineation
+    retrocast_only: true
+    url: https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/
+    files: "{2005,2006,2007,2008,2009}/historical-delineation-files/list4.txt; popest/datasets/2010-{2013,2015,2017,2018}/metro/totals/cbsa-est{V}-alldata.csv and 2020-2023/metro/totals/cbsa-est2023-alldata.csv"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "OMB bulletins 06-01, 07-01, 08-01, 09-01, 10-02, 13-01, 15-01, 17-01, 18-04, 23-01 (Dec 2005 to Jul 2023)"
+    access_date: 2026-10-17
+    access_method: http_download
+    cleaning: >-
+      Metropolitan counties only (micropolitan and outside-CBSA counties form each state's non-metro remainder in
+      E-120). 2005-2009: fixed-column text lists (county FIPS columns 17-21). 2013 onward: the Population Estimates CBSA
+      totals file of the vintage using that delineation (CBSA, STCOU, LSAD), because the 2013-2018 Census lists are
+      legacy .xls workbooks; leading zeros restored. Fetched by `python -m pipeline.e120_metro fetch` into
+      data/raw_asof/e120_cbsa/; the parsed map with each file's SHA-256 is validation/experiments/e120/delineations.json.
+    limitations: >-
+      County codes are each vintage's own: Connecticut's 2005-2018 delineations use the old counties while the permit
+      table uses planning regions, so Connecticut is all remainder before 2023. A vintage is used from the end of its
+      bulletin year (real time); the minor annual updates of 2004 and 2010-2012 are not separately archived as text.
+
   - id: census_acs5_headship_asof
     name: American Community Survey 5-year, 2009–2018 releases — county householders and population by age (headship), for E-067
     publisher: U.S. Census Bureau
