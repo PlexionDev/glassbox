@@ -1,0 +1,8 @@
+{
+ "description": "E-120 metro-first candidate settings (cli/baseline-backtest.ts --metro-first; model/src/metroFirst.ts). Pools: rows of these origins whose five-year windows do not overlap the scored origin, from other states only. Bands: a county's (share errors) or an aggregate's (range widths) permits in the 3 start-level years.",
+ "delineations": "validation/experiments/e120/delineations.json",
+ "pool_origins": [2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019],
+ "k_grid": [0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000],
+ "share_bands": [30, 300],
+ "group_bands": [300, 3000]
+}
