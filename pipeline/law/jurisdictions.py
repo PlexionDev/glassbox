@@ -266,7 +266,13 @@ def split_sections(lines: list[str], doc: dict) -> list[dict]:
             s["lines"] = s["lines"][:k]
         if scope and not scope.search(s["section"]):
             continue
-        if doc.get("trailing"):  # a format's own subheading lines left at a section's end (e.g. NRS 'Parcel Maps')
+        if doc.get("after_history"):
+            # Every section of the format ends with its history note (NRS '(Added to NRS ...)'): lines after the last
+            # history line that hold no digit or period are the next part's subheadings, not statute text.
+            hist = [i for i, l in enumerate(s["lines"]) if re.search(doc["after_history"], l)]
+            if hist and hist[-1] < len(s["lines"]) - 1 and not any(re.search(r"[\d.]", l) for l in s["lines"][hist[-1] + 1:]):
+                s["lines"] = s["lines"][:hist[-1] + 1]
+        if doc.get("trailing"):  # a format's own heading residue left at a section's end (e.g. DE's bare '§')
             tr = re.compile(doc["trailing"])
             while len(s["lines"]) > 1 and tr.match(s["lines"][-1]):
                 s["lines"] = s["lines"][:-1]

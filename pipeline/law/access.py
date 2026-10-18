@@ -182,7 +182,9 @@ class Gate:
             raise PermissionError(f"{url}: robots.txt of {host} not checked in this run")
         if not robots_allows(self.robots[host], url):
             raise PermissionError(f"{url}: disallowed by robots.txt for the project User-Agent")
-        if block := ai_agent_block(self.robots_text.get(host, ""), [url]):
+        if host not in self.robots_text:  # fail closed: the AI-agent rule needs the rules as read
+            raise PermissionError(f"{url}: robots text of {host} not kept in this run")
+        if block := ai_agent_block(self.robots_text[host], [url]):
             raise PermissionError(f"{url}: AI-agent rule: {'; '.join(block)}")
 
     def download(self, src_id: str, url: str, dest: Path, retries: int = 3) -> dict:

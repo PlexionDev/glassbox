@@ -106,8 +106,16 @@ def test_no_editorial_note_or_site_text_in_any_stored_snapshot():
         bad += [f"{s['id']}: {guard.forbidden(s['text'])!r}" for s in snap["records"]["statute_section"] if guard.forbidden(s["text"])]
         # a section cut mid-sentence (its closing cross-reference lost) ends on a dangling phrase
         bad += [f"{s['id']}: ends mid-sentence" for s in snap["records"]["statute_section"] if re.search(r"(pursuant to|ascribed to it in|\b(under|to|of|and|or|ORS|NRS)|,)\s*$", s["text"])]
-        # a heading that starts lowercase, with '(' or ',' is a wrapped cross-reference taken for a section
+        # a heading that starts lowercase or with ',' is a wrapped cross-reference taken for a section ('(a) ...' headings are
+        # Maryland's first text line, kept)
         bad += [f"{s['id']}: heading {s['heading'][:30]!r}" for s in snap["records"]["statute_section"] if re.match(r"[a-z,]", s.get("heading") or "") and not re.match(r"through .* reserved", s.get("heading") or "")]
+        # an NRS section ends with its history note: nothing but statute text before it, and nothing after it
+        if snap["jurisdiction"]["abbr"] == "NV":
+            for s in snap["records"]["statute_section"]:
+                tail = s["text"].split("\n")
+                hist = [i for i, l in enumerate(tail) if l.rstrip().endswith(")")]
+                if hist and hist[-1] < len(tail) - 1 and not any(re.search(r"[\d.]", l) for l in tail[hist[-1] + 1:]):
+                    bad.append(f"{s['id']}: subheading after the history note")
     assert bad == [], bad[:10]
 
 
@@ -180,3 +188,12 @@ def test_the_gate_refuses_an_ai_blocked_url_itself():
     g.robots["x.gov"], g.robots_text["x.gov"] = J.access.parse_robots(txt), txt
     with pytest.raises(PermissionError, match="AI-agent rule"):
         g.allowed("s", "https://x.gov/statutes/1")
+
+
+def test_nrs_subheadings_after_the_history_note_are_removed():
+    doc = {"id": "NRS-278", "split": r"^NRS (278\.\d+)\s+([A-Z“\"].+)$", "after_history": r"\)\s*$"}
+    for tail in (["DIVISIONS OF LAND", "Subdivision of Land: General Provisions"], ["Agency’s Powers"], ["Deed Restrictions in Unincorporated Areas", "of Certain Counties"],
+                 ["Vacation or Abandonment of Streets, Easements or Maps;"]):
+        lines = ["NRS 278.3195 Rule.", "1. A governing body may act under this section.", "(Added to NRS by 2019,", "2531 )"] + tail
+        got = J.split_sections(lines, doc)
+        assert got[0]["text"].endswith("2531 )"), tail

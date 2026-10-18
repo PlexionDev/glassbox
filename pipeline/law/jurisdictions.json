@@ -116,7 +116,8 @@
       "https://delcode.delaware.gov/title22/c003/sc01/index.html",
       "https://delcode.delaware.gov/title22/c003/sc02/index.html"
      ],
-     "split": "^(3\\d\\d[A-Z]?)\\. (.+)$"
+     "split": "^(3\\d\\d[A-Z]?)\\. (.+)$",
+     "trailing": "^§$"
     }
    ]
   },
@@ -514,7 +515,7 @@
      "code": "NRS",
      "url": "https://www.leg.state.nv.us/NRS/NRS-278.html",
      "split": "^NRS (278\\.\\d+)\\s+([A-Z“\\\"].+)$",
-     "trailing": "^[A-Z][A-Za-z ,'&-]{2,80}$"
+     "after_history": "\\)\\s*$"
     }
    ]
   },
