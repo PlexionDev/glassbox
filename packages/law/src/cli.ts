@@ -170,8 +170,8 @@ function homeOf(v: Record<string, any>): Home {
 const guard = (root = REPO): RegExp | null => {
   const p = join(root, "pipeline/law/text_guard.json");
   if (!existsSync(p)) return null;
-  const g = readJson(p) as { cut_marker: string; forbid_extra: string };
-  return new RegExp(`${g.cut_marker.replace("(?m:^Note: )", "^Note: ")}|${g.forbid_extra}`, "im");  // as pipeline/law/guard.py FORBID
+  const g = readJson(p) as { cut_marker: string; line_start_marker: string; forbid_extra: string };
+  return new RegExp(`${g.cut_marker}|${g.line_start_marker}|${g.forbid_extra}`, "im");  // as pipeline/law/guard.py FORBID
 };
 
 export function health(root: string, config = join(root, "pipeline/law/jurisdictions.json")): number {

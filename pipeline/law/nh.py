@@ -509,7 +509,16 @@ def main(argv: list[str] | None = None) -> int:
             raise
         record_status("NH", a.date, rc == 0, "acquire")
         return rc
-    return cmd_build(a.date) if a.command == "build" else cmd_fixture()
+    if a.command == "build":
+        from pipeline.law.jurisdictions import record_status
+        try:
+            rc = cmd_build(a.date)
+        except Exception as exc:
+            record_status("NH", a.date, False, f"build failed: {type(exc).__name__}: {exc}")
+            raise
+        record_status("NH", a.date, rc == 0, "build")
+        return rc
+    return cmd_fixture()
 
 
 if __name__ == "__main__":

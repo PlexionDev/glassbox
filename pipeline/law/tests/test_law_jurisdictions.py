@@ -143,4 +143,11 @@ def test_every_cut_marker_is_also_forbidden():
                 "Referred to in §", "Similar provisions, see", "Similar provision on fireworks, see", "See Code editor", "See Preface to Oregon Revised Statutes", "PDF RCW",
                 "Iowa Code 2026, Chapter 414", "Effective date text"]:
         assert guard.forbidden(f"text {alt} more"), alt
-    assert guard.CUT_MARKER.pattern in guard.FORBID_SOURCE
+    assert guard.GUARD["cut_marker"] in guard.FORBID_SOURCE and guard.GUARD["line_start_marker"] in guard.FORBID_SOURCE
+
+
+def test_an_ors_note_quoting_session_law_ends_the_section():
+    from pipeline.law import guard
+    t = ("197.022 Policy considerations. Text of the statute. [2005 c.22 §1]\nNote: Sections 2 and 5, chapter 217, Oregon Laws 2021, provide:\n"
+         "Sec. 2. (1) As used in this section: quoted session law.\n(2) More quoted session law.\nSec. 5. Still quoted session law.")
+    assert guard.clean(t) == "197.022 Policy considerations. Text of the statute. [2005 c.22 §1]"

@@ -1,10 +1,11 @@
 """What may never be stored as statute text (LAW-MOTOR-BUILD.md §2 'official legislative text only'; D-198).
 
 What:   clean(text)    the section text with editorial notes and site text removed. Page headers and footers are dropped
-                       line by line (drop_line); the section ends at a navigation or annotation line (cut_line); an
-                       editorial note (cut_marker, anywhere in a line) is excised from the marker up to the next line that
-                       resumes the statute (resume_line: a subsection or paragraph label such as '(c)', '1-B.' or
-                       '62.23(2)'), or to the end, so a note in the middle of a section does not take the text after it.
+                       line by line (drop_line); the section ends at a navigation or annotation line (cut_line) or at
+                       an editorial note (cut_marker anywhere in a line; line_start_marker at a line's start), except a
+                       note that sits inside a section (resume_marker: revisor's and effective-date notes), which is
+                       excised up to the next line that resumes the statute (resume_line: '(c)', '1-B.', '62.23(2)').
+                       An ORS 'Note:' quotes uncodified session law, so it always ends the section.
                        A section that loses more than half its text (and over MAX_LOSS characters) fails: its format
                        needs its own pattern.
         drop(lines)    the lines without page headers and footers;
@@ -23,12 +24,14 @@ from pathlib import Path
 
 GUARD = json.loads((Path(__file__).resolve().parent / "text_guard.json").read_text())
 CUT_LINE = re.compile(GUARD["cut_line"])
-CUT_MARKER = re.compile(GUARD["cut_marker"])
+CUT_MARKER = re.compile(GUARD["cut_marker"] + "|(?m:" + GUARD["line_start_marker"] + ")")
+RESUMABLE = re.compile(GUARD["resume_marker"])  # notes inside a section: the statute resumes after them
 RESUME = re.compile(GUARD["resume_line"])
 DROP_LINE = re.compile(GUARD["drop_line"])
-FORBID_SOURCE = GUARD["cut_marker"] + "|" + GUARD["forbid_extra"]
+FORBID_SOURCE = GUARD["cut_marker"] + "|" + GUARD["line_start_marker"] + "|" + GUARD["forbid_extra"]
 FORBID = re.compile(FORBID_SOURCE, re.I | re.M)
 MAX_LOSS = 3000
+SINGLE_LINE_TAIL = 600
 
 
 class TextLoss(ValueError):
@@ -55,6 +58,14 @@ def clean(text: str, where: str = "") -> str:
         if m and (i > 0 or m.start() > 0):
             if line[:m.start()].strip():
                 out.append(line[:m.start()].rstrip())
+            if not RESUMABLE.match(line, m.start()):
+                ors_note = bool(re.match(GUARD["line_start_marker"], line[m.start():]))  # explicit block: may be long
+                # Every other note ends the section; text after it in a one-line format would be lost silently.
+                if len(lines) == 1 and len(line) - m.start() > SINGLE_LINE_TAIL:
+                    raise TextLoss(f"{where}: a note in the middle of a one-line section ({len(line) - m.start():,} characters after it)")
+                if ors_note:
+                    return "\n".join(out).rstrip()
+                break
             in_note = True
             continue
         out.append(line)
