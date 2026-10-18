@@ -5014,6 +5014,53 @@
    },
    "note": "REJECTED: fails the pooled-bias no-worse check (|bias| up 0.020 against a 0.0070 tolerance) and N3 rural (up 0.015 against 0.0073); every target (T2-T4) and N1, N2, N4, N5 pass. The flat, capped shape changes the back-test result very little from E-141 (pooled -0.036 vs -0.037; same phase gains), so the pooled shift is the signal's, not the drift's shape; it does cut NH's headline shift from +17.8% to +10.8%. Production, assumptions and goldens unchanged. Arm A not run. Contrary to the registered expectation, the pooled shift is slightly larger than E-141's (|bias| up 0.0203 vs 0.0198). In headlines 2031's factor is 1, but range calibration still moves its median slightly (about 0.3-0.4% for PA and NH). Review (code-reviewer, approve): wording added; bridge-year unit test added; gate inputs are compared after 4-decimal rounding (as E-141), far from both limits.",
    "closed": "2026-10-18"
+  },
+  {
+   "id": "E-144",
+   "date": "2026-10-18",
+   "stage": "D fix (calibration; Paul queued the older-owner release fix, 2026-10-18)",
+   "role": "tuning",
+   "title": "FOLLOWS E-128 AND E-132: older-owner release ranges by scaling production's D-062 ranges (relative shape kept) with the existing county term, one estimator for every cohort with partial pooling across states",
+   "hypothesis": "Diagnosis (6769cb8, training states PA and NH only): the 65-74 -> 75-84 range is off centre (median error +0.056) and too narrow (observed 10th-90th width 1.6x production's 80% width), the spread being in the cohort's household count (deaths and moves). E-128 and E-132 fixed the row by re-shaping the ranges, which moved the release-speed stress test (it reads low end / mode and high end / mode) and the sensitivity panels; scaling the ranges keeps those multipliers fixed. Disclosed: a training-only, in-sample check of this candidate on PA and NH was run while writing the code (65-74 80% coverage 0.78, 75+ 0.96); no held-out state was read.",
+   "change": "pipeline/release_backtest.py fit_scale (shape 'scale1') and pipeline/e144_releases.py (6769cb8). For each cohort in age order, the bands no earlier cohort fixed (65-74 and 75-84 from the 65-74 cohort; 85+ from the 75+ cohort) get one scale k on the demographics-v1 (min, mode, max) and one county-term scale s (dg_release_county_sd_<band>, existing production path, one z per county and draw shared by the bands): s so the combined draws' 10th-90th width equals the out-of-sample width (shared state shift N(0, tau2 + var mu) plus within-state residuals, states weighted equally), 0 if the scaled range is already as wide; k so the combined median equals the pooled mean mu (one-way random effects by state, precision-weighted: partial pooling); two passes. Scored on the four held-out states (FL, OH, MN, AZ) with every part refitted without the scored state (the other five states); production values = the fit on all six. No age-specific code beyond the inputs.",
+   "commands": [
+    "uv run python -m pipeline.e144_releases score",
+    "uv run python -m pipeline.e144_releases fit",
+    "make golden; copy outputs/golden to outputs/e144/golden_before",
+    "uv run python -m pipeline.e144_releases headlines --label before",
+    "uv run python -m pipeline.e144_releases apply",
+    "uv run python -m pipeline.release_backtest --validation; make humming",
+    "uv run python -m pipeline.e144_releases headlines --label after",
+    "make golden (writes the candidate runs)",
+    "uv run python -m pipeline.e144_releases gates --before-ref <registration commit>",
+    "uv run python -m pipeline.e144_releases fielddiff",
+    "IF ADOPTED: make golden ACCEPT=E-144 and make golden-ci ACCEPT=E-144 after the field diff; panel, scorecard, briefs; ELSE revert assumptions/demographics.yaml and release_backtest.PRODUCTION_SHAPE"
+   ],
+   "expected": "65-74 80% coverage into 0.70-0.90 (E-128/E-132 reached 0.817 by re-shaping); 75+ stays near 0.88 (its range changes only through the 75-84 scale and the 85+ recentring); 50% ranges improve for 65-74; speed multipliers unchanged by construction; releases fall about 10-15% in PA and NH (as E-128/E-132), net homes and balances within tolerance. Likeliest failure: 75+ interval score or coverage moving with the 75-84 scale.",
+   "rule": "Fixed before any held-out state is scored. TARGET: T 65-74 -> 75-84 80% coverage on the held-out states in 0.70-0.90, or up by more than one state-cluster bootstrap SE of the paired change (2,000 resamples, seed 144). NO WORSE (validation/noise_tolerances.json has no release rows, so stated tolerances): NW1 75+ -> 85+ 80% coverage in 0.70-0.90, or |coverage - 0.80| no worse than production's by more than 0.03; NW2 both rows' 50% coverage: |coverage - 0.50| no worse by more than 0.03; NW3 both rows' mean interval scores at 80% and 50% no more than 3% above production's (unrounded); NW4 every other criterion-1 calibration row unchanged within 0.005 and the same status (humming before = this registration commit); NW5 PA and NH net homes (five-year p50) and long-range state balances (2027-2031, 2036, 2040 p50) within 2% or 2 homes; NW6 PA and NH county balances 2027-2031 within 2% or 2 homes; NW7 goldens (E-132's definition): outside release-related fields only the sensitivity panels' variance shares move, every scenario's top-5 drivers unchanged in order with shares within 0.01 and no release-rate parameter in a top 5, masked states pass/fail only. ADOPT only if all hold, then accept goldens under E-144 after the field diff and rebuild panel, scorecard and briefs; otherwise production unchanged (revert). Reported, not gating: long-range flag counts (E-128/E-132's N2), release-speed multipliers (unchanged by construction), PA and NH releases.",
+   "disclosures": "FOLLOWS E-128 (D-158) and E-132 (D-166), whose results and failure modes (N2 stress flags, N5 sensitivity reorder, 75+ interval-score tie) were known; the shape was chosen to keep the stress multipliers fixed. The no-worse list follows the coordinator's instruction (2026-10-18): the long-range flag counts, gated in E-128/E-132, are reported here, not gated. Stated tolerances (0.03 coverage, 3% interval score) were set knowing E-128/E-132's 75+ 50% interval-score change (+1.2 to +1.6%). Four held-out states (weak; 65-74 coverage intervals wide). A training-only in-sample check was run before registration (see hypothesis).",
+   "registered": "2026-10-18",
+   "decisions": "D-185",
+   "decision": "reject",
+   "before": {
+    "basis": "production de16323 (demographics-v1, no county term), held-out FL, OH, MN, AZ (257 counties)",
+    "65_74": "80% 0.206, 50% 0.128; interval score 0.780 / 0.384",
+    "75_plus": "80% 0.879, 50% 0.650; interval score 0.390 / 0.257",
+    "releases_2027_2031_sum_county_p50": "PA 227,488; NH 24,004"
+   },
+   "after": {
+    "fit_all_six": "65-74 cohort: k 0.78 (rates 65-74 and 75-84 scaled down), s 0.24; 75+ cohort: 85+ k 1.04, s 0",
+    "T": "65-74 80% 0.206 -> 0.813 (in 0.70-0.90): pass; 50% 0.128 -> 0.568",
+    "NW1": "75+ 80% 0.879 -> 0.895 (in band): pass",
+    "NW2": "50%: 65-74 0.568, 75+ 0.650 -> 0.665 (worse by 0.016 <= 0.03): pass",
+    "NW3": "75+ interval score 0.390 -> 0.409 (+4.7%) at 80% and 0.257 -> 0.268 (+4.3%) at 50%, above the 3% tolerance (paired change +0.018, state-cluster 95% interval 0.008-0.027): FAIL; 65-74 0.780 -> 0.385 and 0.384 -> 0.234",
+    "NW4": "other calibration rows unchanged: pass",
+    "NW5_NW6": "PA and NH net homes, long-range medians and county balances within 2% or 2: pass",
+    "NW7": "goldens: only release fields and variance shares move, top-5 drivers unchanged: pass (strict version fails, as E-132)",
+    "reported": "release-speed multipliers moved by rounding only (the fit keeps each range's ratios; the yaml writer rounds rates to 4 decimals: at most 0.005, e.g. faster 65-74 1.400 -> 1.405); 7 long-range flag counts outside 10% or 2 (E-128 85, E-132 22); releases 2027-2031 PA 227,488 -> 199,930 (-12.1%), NH 24,004 -> 20,789 (-13.4%); net homes unchanged (PA 166,725, NH 25,942)"
+   },
+   "note": "REJECTED on NW3 only: the 75+ row's interval score rises 4.3-4.7% (beyond its interval and the 3% tolerance) while every other gate passes and the 65-74 row reaches 0.813. Why: the county term fitted on the 65-74 cohort (s 0.24) applies to the 75-84 band, which the 75+ cohort also uses, so the already-wide 75+ ranges widen further; the 85+ term stays at 0 because the estimator never narrows. A fix would need the 75+ cohort to set or offset its own county spread on the shared 75-84 band, a design change after this result. assumptions/demographics.yaml and release_backtest.PRODUCTION_SHAPE reverted; humming and goldens unchanged. Review (code-reviewer, comment): multiplier wording corrected (rounding only); the held-out score used unrounded refits while humming and goldens ran on the 4-decimal yaml (tiny difference); reported fields restored in result.json; an unbracketed scale now stops the fit. FL, OH, MN and AZ were already scored under E-128 and E-132: this is a third look at the same held-out states.",
+   "closed": "2026-10-18"
   }
  ]
 }

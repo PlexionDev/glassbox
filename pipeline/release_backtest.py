@@ -231,6 +231,10 @@ def _sym(theta: list[float], ref: float) -> dict:
 # Shape used when production's pooled mechanism is on (any county scale > 0): E-128's free three-parameter shape was
 # rejected (D-158) and E-132's two-parameter shape too (D-166).
 PRODUCTION_SHAPE: str | None = None  # neither shape adopted (E-128, E-132 rejected): a pooled production must name its shape
+# E-144 "scale1": the demographics-v1 triangulars that the scale factors multiply (pinned, so a refit after adoption
+# starts from the same shapes).
+SCALE_BASE = {"65_74": {"min": 0.02, "mode": 0.025, "max": 0.035}, "75_84": {"min": 0.04, "mode": 0.05, "max": 0.065},
+              "85_plus": {"min": 0.12, "mode": 0.155, "max": 0.20}}
 
 
 def fit_pooled(cohorts: dict[str, list[dict]], states: list[str], shape: str = "free3") -> dict:
@@ -298,6 +302,72 @@ def fit_pooled(cohorts: dict[str, list[dict]], states: list[str], shape: str = "
     return out
 
 
+def _target_width(comp: dict) -> float:
+    """10th-90th percentile width of the out-of-sample error for a county of an unseen state: a shared state shift
+    N(0, tau2 + var(mu)) plus the within-state residuals (states weighted equally), on a deterministic grid."""
+    sh = math.sqrt(comp["tau2"] + comp["var_mu"])
+    zs = [st.NormalDist().inv_cdf((j + 0.5) / 25) * sh for j in range(25)]
+    vals, wts = [], []
+    for x, w in comp["resid"]:
+        for z in zs:
+            vals.append(x + z)
+            wts.append(w)
+    return wquantile(vals, wts, 0.9) - wquantile(vals, wts, 0.1)
+
+
+def fit_scale(cohorts: dict[str, list[dict]], states: list[str], base: dict) -> dict:
+    """E-144 (D-185; follows E-128/D-158 and E-132/D-166) shape "scale1": production's triangulars keep their relative shape (so the
+    release-speed multipliers, low end / mode and high end / mode, do not change) and are scaled by one factor k per
+    cohort, with a county term s; one estimator for every cohort, in age order, each fitting the bands no earlier cohort
+    fixed (65-74 and 75-84 from the 65-74 cohort, 85+ from the 75+ cohort): from the cohort's log errors against the
+    demographics-v1 modes, one-way random effects by state (partial pooling, `components`); s so the 10th-90th width of
+    the combined draws matches `_target_width` (0 if the scaled range plus any county term already fixed is as wide:
+    the term never narrows); k so the combined draws' median equals the pooled mean mu; two passes."""
+    out: dict = {"states": sorted(states), "shape": "scale1", "components": {}}
+    dists = {b: dict(base[b]) for b in BANDS}
+    sd: dict = {b: 0.0 for b in BANDS}
+    fixed: set[str] = set()
+    for cohort in POOLED_COHORTS:
+        errs = errors([r for r in cohorts[cohort] if r["state"] in states], cohort)
+        comp = components(errs)
+        w_med = None if cohort == "65_74_to_75_84" else st.median(r["w"] for r in errs)
+        free = [b for b in _pair(cohort) if b not in fixed]
+        target = _target_width(comp)
+        k, s = 1.0, 0.0
+
+        def trial(k, s, free=free):
+            return {**dists, **{b: {x: v * k for x, v in base[b].items()} for b in free}}, {**sd, **{b: s for b in free}}
+
+        def width(k, s, cohort=cohort, w_med=w_med):
+            d, ss = trial(k, s)
+            m = model_errors(cohort, d, ss, w_med, kx=30, kz=15)
+            return quantile(m, 0.9) - quantile(m, 0.1)
+
+        def med(k, s, cohort=cohort, w_med=w_med):
+            d, ss = trial(k, s)
+            return quantile(model_errors(cohort, d, ss, w_med, kx=30, kz=15), 0.5)
+        for _ in range(2):
+            s = _bisect(lambda x: width(k, x), target)
+            lo, hi = 0.3, 3.0  # a larger rate multiplier lowers retention, so med() falls in k
+            bracketed = med(hi, s) <= comp["mu"] <= med(lo, s)
+            for _ in range(50):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if med(mid, s) > comp["mu"] else (lo, mid)
+            k = (lo + hi) / 2
+        if not bracketed:
+            raise SystemExit(f"fit_scale {cohort}: the scale k is not bracketed in [0.3, 3.0]")
+        d, ss = trial(k, s)
+        dists.update({b: d[b] for b in free})
+        sd.update({b: ss[b] for b in free})
+        fixed |= set(free)
+        out["components"][cohort] = {"free_bands": free, "k": k, "s": s, "target_width_80": target, "width_80_after": width(k, s), "median_after": med(k, s),
+                                     "k_bracketed": bracketed, "mu": comp["mu"], "tau2_between": comp["tau2"], "sigma2_within": comp["within"], "var_mu": comp["var_mu"],
+                                     "state_means": comp["means"], "counties": comp["n"], "w_median": w_med}
+    out["rates"] = dists
+    out["county_sd"] = sd
+    return out
+
+
 def county_ranges(cohort: str, rows: list[dict], dists: dict, sd: dict) -> list[dict]:
     """Per-county 80% (p10-p90) and 50% (p25-p75) ranges of log error against REFERENCE, with the observed error."""
     cache: dict = {}
@@ -331,7 +401,8 @@ def holdout(cohorts: dict[str, list[dict]], pooled: bool, dists: dict, sd: dict,
         raise SystemExit("pooled release ranges in production but no adopted shape (release_backtest.PRODUCTION_SHAPE)")
     for h in VALIDATION_STATES:
         if pooled:
-            f = fit_pooled(cohorts, [s for s in ALL_STATES if s != h], shape)
+            others = [s for s in ALL_STATES if s != h]
+            f = fit_scale(cohorts, others, SCALE_BASE) if shape == "scale1" else fit_pooled(cohorts, others, shape)
             dd, ss = f["rates"], f["county_sd"]
             out["fits"][h] = {"rates": {b: {k: round(v, 5) for k, v in d.items()} for b, d in dd.items()}, "county_sd": {b: round(v, 4) for b, v in ss.items()}}
         else:

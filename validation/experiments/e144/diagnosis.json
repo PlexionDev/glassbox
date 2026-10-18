@@ -1,0 +1,50 @@
+{
+ "id": "E-144",
+ "states": "PA, NH only (training); the held-out states are not read",
+ "error": "log(observed share still owning / share at the demographics-v1 modes); + = model releases too many",
+ "cohorts": {
+  "65_74_to_75_84": {
+   "counties": 77,
+   "production_coverage_80": 0.247,
+   "production_coverage_50": 0.091,
+   "level_offset_median_error": 0.0564,
+   "state_means": {
+    "NH": 0.0746,
+    "PA": 0.041
+   },
+   "observed_p10_p90_width": 0.1301,
+   "production_median_80_width": 0.0825,
+   "coverage_80_if_production_recentred_on_the_offset": 0.636,
+   "variance": {
+    "log_owner_retention": 0.00389,
+    "log_cohort_household_retention": 0.00519,
+    "log_owner_share_change": 0.00077,
+    "binomial_noise_approx": 0.00018
+   },
+   "median_household_retention": 0.753,
+   "median_owner_share_ratio": 0.954
+  },
+  "75_plus_to_85_plus": {
+   "counties": 77,
+   "production_coverage_80": 0.961,
+   "production_coverage_50": 0.753,
+   "level_offset_median_error": -0.0105,
+   "state_means": {
+    "NH": -0.0004,
+    "PA": -0.0167
+   },
+   "observed_p10_p90_width": 0.1752,
+   "production_median_80_width": 0.3083,
+   "coverage_80_if_production_recentred_on_the_offset": 0.961,
+   "variance": {
+    "log_owner_retention": 0.00499,
+    "log_cohort_household_retention": 0.00647,
+    "log_owner_share_change": 0.00165,
+    "binomial_noise_approx": 0.00117
+   },
+   "median_household_retention": 0.305,
+   "median_owner_share_ratio": 0.963
+  }
+ },
+ "reading": "65-74 (training): an offset (owners stay more than the D-062 modes imply; recentring alone lifts 80% coverage from about 0.25 to 0.64) and missing county spread (the observed 10th-90th width is about 1.6x production's 80% width). The spread sits in the cohort's household count (deaths and moves; its variance is several times that of the owner-share change in place), so it is mortality and migration at county level, not tenure switching; between-state dispersion cannot be estimated from two states (it is from six in the fit, partially pooled). 75+ (training): centred and already wider than its observed spread. Migration as a separate term was tested in E-132's diagnosis and not confirmed, so E-144 adds none."
+}
