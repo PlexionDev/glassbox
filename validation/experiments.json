@@ -3666,6 +3666,24 @@
    },
    "closed": "2026-10-17",
    "note": "ADOPTED under the registered rule: all five conditions hold. Independent code-reviewer: approve with fixes; applied: state five-year totals carry quantiles, fixture-run test of every quantiles object, stricter regeneration checks (missing tables fail, report_also keys rebuilt and zipped strictly, clear errors), state ruling benchmark recorded and flagged if the best by data differs, city 50% recomputed from saved quantiles, provenance in the city file, reported-not-scored quantiles kept beside an unchanged range. Not done: a unit test of score()'s inside_50pct branch (score() needs a pushed pre-registration; covered by split_quantiles tests); a --place fixture run (the committed fixtures have no city permit table; the six real place runs were checked against HEAD instead, identical except quantiles)."
+  },
+  {
+   "id": "E-108b",
+   "date": "2026-10-17",
+   "stage": "D reporting (humming, cycle bias)",
+   "role": "validation",
+   "title": "Criterion 4 bias over the housing cycle: back-test start years 2005-2020 (full cycle), 2005-2009 (bust), 2010-2019 (expansion), beside the unchanged E-058 figure; reported, not gating",
+   "hypothesis": "Paul (2026-10-17): 'add 2005-2009 start years to the back-test and report bias both over the full cycle and within each phase (expansion vs bust), keeping the existing 2010-2019 figure visible; state plainly that the model doesn't anticipate cycle turns.' Reporting only: no setting, draw or production output changes. Disclosure: the E-105 diagnosis (validation/experiments/e105/diagnosis.json) already showed the bust origins' bias (about -0.45 to -0.76 by origin) and a 16-origin pooled bias of +0.04, so the direction of these rows is known before this run.",
+   "change": "pipeline/cycle_bias.py (new): runs the E-105 back-test path (cli/baseline-backtest.ts, origins 2005-2020, early permits from data/asof/ca_adu_2017, range widths leave-one-origin-out from validation/baseline_backtest.json, sealed county-years dropped at load) and writes validation/baseline_cycle_bias.json: median signed log error overall and by county type per window, with state-cluster bootstrap 95% intervals (2,000 replicates, seed 143) and counts (rows, states, state x start-year folds). pipeline/humming.py criterion 4 shows these rows (reported, not gating) and the plain statement; the statement also goes in validation/calibration_card.json and docs/MODEL_AND_ASSUMPTIONS.md.",
+   "commands": [
+    "uv run --frozen python -m pipeline.cycle_bias",
+    "make humming; make test; make golden; make golden-ci; make rules-check"
+   ],
+   "expected": "Bust phase (2005-2009 starts) strongly negative (model too high); expansion (2010-2019 starts) positive, near the E-058 figure (+0.231); full cycle (2005-2020) near zero. The E-058 origins recomputed from the new rows reproduce the committed criterion 4 figures (overall and by type) exactly. Criterion 4 status unchanged (not met). Goldens byte-identical.",
+   "rule": "ADOPT the reporting rows only if: (1) the E-058 subset of the new rows reproduces validation/baseline_benchmarks.json's model bias overall and by county type to three decimals (else report, do not show the rows); (2) criterion 4's status is computed on the existing basis only; (3) goldens match with no --accept; (4) make test, make humming and make rules-check pass.",
+   "registered": "2026-10-17",
+   "decisions": "D-146",
+   "decision": "pending"
   }
  ]
 }
