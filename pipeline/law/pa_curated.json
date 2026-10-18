@@ -1,0 +1,413 @@
+{
+ "note": "Hand-written Pennsylvania inputs to the law snapshot (D-186): which statutes and bills to collect, the reach map and the drafting rules. Every quote (under 15 words) must occur in the cited section or bill version of the snapshot, checked by the citation validator; nothing here is a source of legal text.",
+ "jurisdiction": {
+  "state_fips": "42",
+  "abbr": "PA",
+  "name": "Pennsylvania"
+ },
+ "session": {
+  "name": "2025-2026 Regular Session",
+  "year": 2025,
+  "ind": 0,
+  "checked": "2026-10-18",
+  "how": "each bill page on palegis.us is titled '2025-2026 Regular Session' and the bill text URLs carry 2025/0"
+ },
+ "statutes": [
+  {
+   "code": "MPC",
+   "title": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247)",
+   "kind": "unconsolidated",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+   "scope": {
+    "all": true
+   },
+   "why": "The zoning-enabling law; SB 1346 amends it",
+   "zoning_enabling": true,
+   "min_sections": 200
+  },
+  {
+   "code": "53 Pa.C.S.",
+   "title": "Title 53, Municipalities Generally",
+   "kind": "consolidated",
+   "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=53",
+   "scope": {
+    "chapters": [
+     "3",
+     "5"
+    ],
+    "sections": [
+     "2961",
+     "2962"
+    ]
+   },
+   "why": "Chapter 3 (preemptions; HB 2109 adds § 307), Chapter 5 (HB 2155 amends it), §§ 2961-2962 (home rule limits behind the reach map). HB 2186 (Chapter 63) and HB 2185 (Chapter 6) add new chapters",
+   "zoning_enabling": true,
+   "min_sections": 8
+  },
+  {
+   "code": "1 Pa.C.S.",
+   "title": "Title 1, General Provisions (Statutory Construction Act of 1972)",
+   "kind": "consolidated",
+   "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=1",
+   "scope": {
+    "chapters": [
+     "17",
+     "19"
+    ]
+   },
+   "why": "Effective-date, severability and definition rules every Pennsylvania statute follows (drafting rules)"
+  },
+  {
+   "code": "FCCHRA",
+   "title": "First Class City Home Rule Act (Act of April 21, 1949, P.L.665, No.155)",
+   "kind": "unconsolidated",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1949&ActNum=0155.&SessInd=0",
+   "scope": {
+    "sections": [
+     "17",
+     "18"
+    ]
+   },
+   "why": "Philadelphia's home rule limits (reach map caveat, D-175)"
+  }
+ ],
+ "bills": [
+  {
+   "number": "HB 2186",
+   "slug": "hb2186",
+   "amends": "53 Pa.C.S.",
+   "tags": [
+    "adu"
+   ]
+  },
+  {
+   "number": "SB 1346",
+   "slug": "sb1346",
+   "amends": "MPC",
+   "tags": [
+    "adu",
+    "permit_deadlines"
+   ]
+  },
+  {
+   "number": "HB 2185",
+   "slug": "hb2185",
+   "amends": "53 Pa.C.S.",
+   "tags": [
+    "missing_middle",
+    "parking"
+   ]
+  },
+  {
+   "number": "HB 2155",
+   "slug": "hb2155",
+   "amends": "53 Pa.C.S.",
+   "tags": [
+    "parking"
+   ]
+  },
+  {
+   "number": "HB 2109",
+   "slug": "hb2109",
+   "amends": "53 Pa.C.S.",
+   "tags": [
+    "occupancy_limits"
+   ]
+  }
+ ],
+ "drafting_rules": [
+  {
+   "id": "pa_effective_date_default",
+   "rule_type": "effective_date",
+   "status": "present",
+   "value": "A statute that names no effective date takes effect 60 days after final enactment; a bill states its own effective date to depart from that.",
+   "citation": {
+    "code": "1 Pa.C.S.",
+    "section": "1701",
+    "quote": "Final enactment on or after June 6, 1969.-- 60 days after final enactment."
+   }
+  },
+  {
+   "id": "pa_severability_default",
+   "rule_type": "severability",
+   "status": "present",
+   "value": "Every statute is severable by default; a severability clause only restates this, and a nonseverability clause departs from it.",
+   "citation": {
+    "code": "1 Pa.C.S.",
+    "section": "1925",
+    "quote": "The provisions of every statute shall be severable."
+   }
+  },
+  {
+   "id": "pa_general_definitions",
+   "rule_type": "definitions",
+   "status": "present",
+   "value": "Words defined in 1 Pa.C.S. § 1991 carry those meanings in every later statute unless the context indicates otherwise; a bill defines its own terms in a definitions section.",
+   "citation": {
+    "code": "1 Pa.C.S.",
+    "section": "1991",
+    "quote": "when used in any statute finally enacted on or after September 1, 1937"
+   }
+  },
+  {
+   "id": "pa_amendment_marking",
+   "rule_type": "amendment_marking",
+   "status": "limited",
+   "value": "Not acquired: the Legislative Reference Bureau's drafting manual (101 Pa. Code) sets how amended text is marked, and its host does not permit automated access (pipeline/law/sources.json#lrb_drafting_manual)."
+  },
+  {
+   "id": "pa_format_and_citation",
+   "rule_type": "format",
+   "status": "limited",
+   "value": "Not acquired: bill format, section numbering and citation form are set by the same manual (limited for the same reason)."
+  }
+ ],
+ "reach": [
+  {
+   "id": "mpc_city_first_class",
+   "statute": "MPC (Act 247 of 1968)",
+   "local_government_class": "city of the first class",
+   "examples": [
+    "Philadelphia"
+   ],
+   "covered": "n",
+   "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no first-class city is named, so the MPC does not govern zoning in Philadelphia.",
+   "citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "any city of the second class A or third"
+   },
+   "home_rule_caveat": "Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The bill layer reads it as not covered (D-092, D-093).",
+   "caveat_citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "home rule municipality, or any similar general purpose unit"
+   },
+   "decision": "D-093"
+  },
+  {
+   "id": "mpc_city_second_class",
+   "statute": "MPC (Act 247 of 1968)",
+   "local_government_class": "city of the second class",
+   "examples": [
+    "Pittsburgh"
+   ],
+   "covered": "n",
+   "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no second-class city is named, so the MPC does not govern zoning in Pittsburgh.",
+   "citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "any city of the second class A or third"
+   },
+   "home_rule_caveat": "Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The bill layer reads it as not covered (D-092, D-093).",
+   "caveat_citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "home rule municipality, or any similar general purpose unit"
+   },
+   "decision": "D-093"
+  },
+  {
+   "id": "mpc_city_second_class_a",
+   "statute": "MPC (Act 247 of 1968)",
+   "local_government_class": "city of the second class A",
+   "examples": [
+    "Scranton"
+   ],
+   "covered": "y",
+   "basis": "Named in section 107's \"Municipality\".",
+   "citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "any city of the second class A or third"
+   }
+  },
+  {
+   "id": "mpc_city_third_class",
+   "statute": "MPC (Act 247 of 1968)",
+   "local_government_class": "city of the third class",
+   "covered": "y",
+   "basis": "Named in section 107's \"Municipality\".",
+   "citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "any city of the second class A or third"
+   }
+  },
+  {
+   "id": "mpc_borough_town",
+   "statute": "MPC (Act 247 of 1968)",
+   "local_government_class": "borough; incorporated town",
+   "covered": "y",
+   "basis": "Named in section 107's \"Municipality\".",
+   "citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "class, borough, incorporated town, township of the first or"
+   }
+  },
+  {
+   "id": "mpc_townships",
+   "statute": "MPC (Act 247 of 1968)",
+   "local_government_class": "township of the first or second class",
+   "covered": "y",
+   "basis": "Named in section 107's \"Municipality\".",
+   "citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "township of the first or second class"
+   }
+  },
+  {
+   "id": "mpc_counties_2_8",
+   "statute": "MPC (Act 247 of 1968)",
+   "local_government_class": "county of the second through eighth class",
+   "covered": "y",
+   "basis": "Named in section 107's \"Municipality\".",
+   "citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "county of the second class through eighth class"
+   }
+  },
+  {
+   "id": "mpc_county_first_class",
+   "statute": "MPC (Act 247 of 1968)",
+   "local_government_class": "county of the first class",
+   "examples": [
+    "Philadelphia County (coterminous with the city)"
+   ],
+   "covered": "n",
+   "basis": "Section 107 names counties of the second through eighth class only.",
+   "citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "county of the second class through eighth class"
+   }
+  },
+  {
+   "id": "mpc_home_rule",
+   "statute": "MPC (Act 247 of 1968)",
+   "local_government_class": "home rule municipality (other than first- and second-class cities)",
+   "covered": "y",
+   "basis": "Named in section 107's \"Municipality\".",
+   "citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "home rule municipality, or any similar general purpose unit"
+   }
+  },
+  {
+   "id": "sb1346_city_first_class",
+   "statute": "MPC as amended by SB 1346 PN 1747",
+   "local_government_class": "city of the first class",
+   "examples": [
+    "Philadelphia"
+   ],
+   "covered": "n",
+   "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
+   "citation": {
+    "code": "bill",
+    "section": "SB 1346 PN 1747",
+    "quote": "An act to empower cities of the second class A, and third"
+   },
+   "home_rule_caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Philadelphia has a home rule charter. Run with --exclude-places (D-093).",
+   "caveat_citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "home rule municipality, or any similar general purpose unit"
+   },
+   "decision": "D-093; Paul, 2026-10-18"
+  },
+  {
+   "id": "sb1346_city_second_class",
+   "statute": "MPC as amended by SB 1346 PN 1747",
+   "local_government_class": "city of the second class",
+   "examples": [
+    "Pittsburgh"
+   ],
+   "covered": "n",
+   "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
+   "citation": {
+    "code": "bill",
+    "section": "SB 1346 PN 1747",
+    "quote": "An act to empower cities of the second class A, and third"
+   },
+   "home_rule_caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Pittsburgh has a home rule charter. Run with --exclude-places (D-093).",
+   "caveat_citation": {
+    "code": "MPC",
+    "section": "107",
+    "quote": "home rule municipality, or any similar general purpose unit"
+   },
+   "decision": "D-093; Paul, 2026-10-18"
+  },
+  {
+   "id": "hb2186_city_first_class",
+   "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+   "local_government_class": "city of the first class",
+   "examples": [
+    "Philadelphia"
+   ],
+   "covered": "y",
+   "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2186 PN 3373",
+    "quote": "A city, borough, incorporated town, township, home rule municipality"
+   },
+   "home_rule_caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+   "caveat_citation": {
+    "code": "FCCHRA",
+    "section": "18",
+    "quote": "(b) Applicable in every part of the Commonwealth."
+   },
+   "decision": "D-175; Paul, 2026-10-18"
+  },
+  {
+   "id": "hb2186_city_second_class",
+   "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+   "local_government_class": "city of the second class",
+   "examples": [
+    "Pittsburgh"
+   ],
+   "covered": "y",
+   "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2186 PN 3373",
+    "quote": "A city, borough, incorporated town, township, home rule municipality"
+   },
+   "home_rule_caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+   "caveat_citation": {
+    "code": "53 Pa.C.S.",
+    "section": "2962",
+    "quote": "applicable in every part of this Commonwealth"
+   },
+   "decision": "D-175; Paul, 2026-10-18"
+  },
+  {
+   "id": "hb2186_other_municipalities",
+   "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+   "local_government_class": "cities of other classes, boroughs, incorporated towns, townships, home rule municipalities",
+   "covered": "y",
+   "basis": "Listed in HB 2186's \"Municipality\".",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2186 PN 3373",
+    "quote": "A city, borough, incorporated town, township, home rule municipality"
+   }
+  },
+  {
+   "id": "hb2186_counties",
+   "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+   "local_government_class": "county",
+   "covered": "n",
+   "basis": "HB 2186's \"Municipality\" lists no county.",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2186 PN 3373",
+    "quote": "A city, borough, incorporated town, township, home rule municipality"
+   }
+  }
+ ]
+}

@@ -8,6 +8,7 @@
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a), the D-157 no-inspection scan of the records and the law package's rules
+#   make law-data     the Pennsylvania law corpus for the law package (official texts, about 5 MB; D-186)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
@@ -24,7 +25,7 @@
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 # No API keys are needed for any target.
 
-.PHONY: setup data data-live test test-law app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: setup data data-live test test-law law-data app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -51,6 +52,12 @@ test:
 	npm --prefix app run typecheck --silent
 	npm test --silent
 	$(MAKE) test-law
+
+# Pennsylvania law corpus (packages/law, L2; D-186): terms and robots checked first, then official texts from palegis.us
+# -> data/law/pa/<date>/ (about 5 MB, not committed). No API keys.
+law-data:
+	uv run --frozen python -m pipeline.law.pa acquire
+	node packages/law/src/cli.ts snapshot
 
 # The law package (packages/law, LAW-MOTOR-BUILD.md; D-186): its own typecheck, tests and rules. Needs no model run.
 test-law:

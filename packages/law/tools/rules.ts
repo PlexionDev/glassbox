@@ -5,7 +5,7 @@
  *         L2 email addresses: only the project address may appear;
  *         L3 neutrality: no vote-counting, persuasion or legislator-targeting language in data and fixtures;
  *         L4 terms first: every acquisition source in pipeline/law/sources.json records its terms and robots check
- *            and an access decision, and a source marked limited is never downloaded (no URL list for it).
+ *            and an access decision (automated, limited or not_used); only automated sources list downloads.
  * Why:    The package keeps its own checks so it can change while the model is frozen.
  * Usage:  node packages/law/tools/rules.ts [--root <repo>]   (exit 1 on any failure)
  */
@@ -62,9 +62,10 @@ export function sourceFailures(doc: { sources?: Record<string, unknown>[] }, whe
     for (const k of ["publisher", "terms_url", "terms_checked", "terms_summary", "robots_url", "robots_checked", "robots_result", "access"]) {
       if (s[k] === undefined || s[k] === null || s[k] === "") out.push(`${where}: source ${id} has no ${k} (terms are recorded before any download)`);
     }
-    if (!["automated", "limited"].includes(String(s["access"]))) out.push(`${where}: source ${id}: access must be automated or limited`);
-    if (s["access"] === "limited" && !s["limited_reason"]) out.push(`${where}: source ${id} is limited without a limited_reason`);
-    if (s["access"] === "limited" && Array.isArray(s["downloads"]) && (s["downloads"] as unknown[]).length) out.push(`${where}: source ${id} is limited but lists downloads`);
+    if (!["automated", "limited", "not_used"].includes(String(s["access"]))) out.push(`${where}: source ${id}: access must be automated, limited or not_used`);
+    if (s["access"] !== "automated" && !s["limited_reason"]) out.push(`${where}: source ${id} is ${s["access"]} without a limited_reason`);
+    if (s["access"] !== "automated" && Array.isArray(s["downloads"]) && (s["downloads"] as unknown[]).length) out.push(`${where}: source ${id} is ${s["access"]} but lists downloads`);
+    if (s["access"] === "automated" && !/^[0-9a-f]{64}$/.test(String(s["terms_page_sha256"] ?? ""))) out.push(`${where}: source ${id} has no terms_page_sha256 (the reviewed terms excerpt)`);
   }
   return out;
 }

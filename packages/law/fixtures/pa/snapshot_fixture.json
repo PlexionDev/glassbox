@@ -1,0 +1,840 @@
+{
+ "schema_version": 1,
+ "kind": "glassbox.law_snapshot",
+ "jurisdiction": {
+  "state_fips": "42",
+  "abbr": "PA",
+  "name": "Pennsylvania"
+ },
+ "snapshot_date": "2026-10-18",
+ "law_package_version": "0.2.0",
+ "fixture": true,
+ "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus.",
+ "sources": [
+  {
+   "id": "palegis",
+   "access": "automated",
+   "terms_url": "https://www.palegis.us/legal",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": "fbe89997228578d19faddb0833b6e062078e54944e255f62e10070bd463a0cc3",
+   "robots_result": "One group only, for a UserWay accessibility-scanner agent (Disallow /cfdocs/, /legislation/bills/*). No group for other agents and no '*' group, so every path used here is allowed for the project User-Agent."
+  },
+  {
+   "id": "lrb_drafting_manual",
+   "access": "limited",
+   "terms_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "'User-agent: *' with 'Disallow: /' (after named groups for Googlebot and others): disallowed for the project User-Agent.",
+   "reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /'), and the site's terms say no part may be reproduced for profit. Automated access is not permitted, so the manual is not acquired; rules that the statutes themselves state (1 Pa.C.S.) are used instead."
+  },
+  {
+   "id": "openstates_bulk",
+   "access": "not_used",
+   "terms_url": "https://open.pluralpolicy.com/tos/",
+   "terms_checked": "2026-10-18",
+   "terms_page_sha256": null,
+   "robots_result": "open.pluralpolicy.com: '*' disallows /admin/, /api/v1/, /graphql, /get_district/ only (/data/ allowed); data.openstates.org/robots.txt: HTTP 403, rules unreadable.",
+   "reason": "Not used. Checked 2026-10-18: every per-session CSV and JSON archive link goes to an account login (/accounts/login/?next=/data/session-csv/), so the session files need an account. Only the monthly PostgreSQL dump downloads without one (about 10.8 GB, needs a PostgreSQL restore), and data.openstates.org answers robots.txt with HTTP 403, so its robots rules cannot be read. The data licence is a public-domain dedication (\"Unless otherwise noted data is provided under a public domain dedication\"), but the Terms of Service say the services are \"offered subject to your acceptance of the terms\" and do not address automated download. Account-gated files and unreadable robots rules fail the keyless, terms-clear test; the official legislature sites stay the only source."
+  }
+ ],
+ "records": {
+  "statute_section": [
+   {
+    "id": "PA:MPC:107",
+    "jurisdiction": "PA",
+    "code": "MPC",
+    "title": "Pennsylvania Municipalities Planning Code (Act of July 31, 1968, P.L.805, No.247)",
+    "chapter": "I",
+    "section": "107",
+    "heading": "Definitions",
+    "text": "Section 107. Definitions.--(a) The following words and phrases when used in this act shall have the meanings given to them in this section unless the context clearly indicates otherwise:\n\"Municipality,\" any city of the second class A or third\nclass, borough, incorporated town, township of the first or\nsecond class, county of the second class through eighth class,\nhome rule municipality, or any similar general purpose unit of\ngovernment which shall hereafter be created by the General\nAssembly. (Def. amended Dec. 14, 1992, P.L.815, No.131)",
+    "text_sha256": "2b418e67b59f14aa1e5ba26bb86680bf673f18fba0cd08d2a0b879bc70af061d",
+    "effective": null,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:27:37+00:00",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "section split from the official PDF's text by heading (pipeline/law/text.py)"
+    }
+   },
+   {
+    "id": "PA:53 Pa.C.S.:2962",
+    "jurisdiction": "PA",
+    "code": "53 Pa.C.S.",
+    "title": "Title 53, Municipalities Generally",
+    "chapter": "29",
+    "section": "2962",
+    "heading": "Limitation on municipal powers",
+    "text": "(c) Prohibited powers.-- A municipality shall not:\n(2) Exercise powers contrary to or in limitation or\nenlargement of powers granted by statutes which are\napplicable in every part of this Commonwealth.",
+    "text_sha256": "b75ff4633e7c9b45981e7d19e1dbdbdcfd86a11911e8724046ba777df3719ac4",
+    "effective": null,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=53",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:27:40+00:00",
+     "document_sha256": "e34fca96545f457e77412e34a550b267082e1c3f41e5a41fd2656f37d618c989",
+     "confidence_note": "section split from the official PDF's text by heading (pipeline/law/text.py)"
+    }
+   },
+   {
+    "id": "PA:1 Pa.C.S.:1701",
+    "jurisdiction": "PA",
+    "code": "1 Pa.C.S.",
+    "title": "Title 1, General Provisions (Statutory Construction Act of 1972)",
+    "chapter": "17",
+    "section": "1701",
+    "heading": "Statutes generally",
+    "text": "(5) Final enactment on or after June 6, 1969.-- 60 days\nafter final enactment.",
+    "text_sha256": "eb8f5b7208a613755ebcafd43dab81854ee636f8eb89bf12960ba603c791fee4",
+    "effective": null,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=1",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:27:48+00:00",
+     "document_sha256": "68fb858d8eecc9f7bbc49a682ec19659fe4a662870c98f3783f31922f738d867",
+     "confidence_note": "section split from the official PDF's text by heading (pipeline/law/text.py)"
+    }
+   },
+   {
+    "id": "PA:1 Pa.C.S.:1925",
+    "jurisdiction": "PA",
+    "code": "1 Pa.C.S.",
+    "title": "Title 1, General Provisions (Statutory Construction Act of 1972)",
+    "chapter": "19",
+    "section": "1925",
+    "heading": "Constitutional construction of statutes",
+    "text": "The provisions of every statute shall be severable. If any",
+    "text_sha256": "c0a5bef7a260ea050b296bc1cba67313bf5e6e98a538c652a5f95a28f723e679",
+    "effective": null,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=1",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:27:48+00:00",
+     "document_sha256": "68fb858d8eecc9f7bbc49a682ec19659fe4a662870c98f3783f31922f738d867",
+     "confidence_note": "section split from the official PDF's text by heading (pipeline/law/text.py)"
+    }
+   },
+   {
+    "id": "PA:1 Pa.C.S.:1991",
+    "jurisdiction": "PA",
+    "code": "1 Pa.C.S.",
+    "title": "Title 1, General Provisions (Statutory Construction Act of 1972)",
+    "chapter": "19",
+    "section": "1991",
+    "heading": "Definitions",
+    "text": "The following words and phrases, when used in any statute\nfinally enacted on or after September 1, 1937, unless the\ncontext clearly indicates otherwise, shall have the meanings\ngiven to them in this section:",
+    "text_sha256": "5d54c852aa2041dd44eac9a08c419728899598d8d15d2b14d741013c906a9824",
+    "effective": null,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=1",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:27:48+00:00",
+     "document_sha256": "68fb858d8eecc9f7bbc49a682ec19659fe4a662870c98f3783f31922f738d867",
+     "confidence_note": "section split from the official PDF's text by heading (pipeline/law/text.py)"
+    }
+   },
+   {
+    "id": "PA:FCCHRA:18",
+    "jurisdiction": "PA",
+    "code": "FCCHRA",
+    "title": "First Class City Home Rule Act (Act of April 21, 1949, P.L.665, No.155)",
+    "chapter": "II",
+    "section": "18",
+    "heading": "Limitations",
+    "text": "Section 18. Limitations.--Notwithstanding the grant of powers contained in this act, no city shall exercise powers contrary to acts of the General Assembly which are--\n(b) Applicable in every part of the Commonwealth.\n(c) Applicable to all the cities of the Commonwealth,",
+    "text_sha256": "776d6d1e1522d201bb4c2f5691bedeaa11e6d82ed4222847afcc1349a2d55b87",
+    "effective": null,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1949&ActNum=0155.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:27:49+00:00",
+     "document_sha256": "3156ed9fa4e792fef36e8ccb821325d4d963ababef863e105d6b8b1fcdb1ad6f",
+     "confidence_note": "section split from the official PDF's text by heading (pipeline/law/text.py)"
+    }
+   }
+  ],
+  "bill": [
+   {
+    "id": "PA:2025-2026:HB2186",
+    "jurisdiction": "PA",
+    "session": "2025-2026 Regular Session",
+    "number": "HB 2186",
+    "title": "An Act amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, providing for accessory dwelling units.",
+    "status_history": [
+     {
+      "version": "PN 2842",
+      "action": "Referred to Housing & Community Development, Feb. 2, 2026"
+     },
+     {
+      "version": "PN 3173",
+      "action": "Reported as amended, April 13, 2026"
+     },
+     {
+      "version": "PN 3173",
+      "action": "First consideration, April 13, 2026"
+     },
+     {
+      "version": "PN 3173",
+      "action": "Laid on the table, April 13, 2026"
+     },
+     {
+      "version": "PN 3173",
+      "action": "Removed from table, May 5, 2026"
+     },
+     {
+      "version": "PN 3373",
+      "action": "Second consideration, with amendments, May 6, 2026"
+     },
+     {
+      "version": "PN 3373",
+      "action": "Re-committed to Appropriations, May 6, 2026"
+     },
+     {
+      "version": "PN 3373",
+      "action": "(Remarks see House Journal Page ), May 6, 2026"
+     },
+     {
+      "version": "PN 3373",
+      "action": "Re-reported as committed, June 1, 2026"
+     },
+     {
+      "version": "PN 3373",
+      "action": "Third consideration and final passage, June 1, 2026 (139-62)"
+     },
+     {
+      "version": "PN 3373",
+      "action": "(Remarks see House Journal Page ), June 1, 2026"
+     },
+     {
+      "version": "PN 3373",
+      "action": "In the Senate"
+     },
+     {
+      "version": "PN 3373",
+      "action": "Referred to Urban Affairs & Housing, June 5, 2026"
+     }
+    ],
+    "sponsors": {
+     "prime": "John Inglis III"
+    },
+    "versions": [
+     {
+      "version": "PN 3373",
+      "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+      "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+      "text_sha256": "efa7ee9599d24d9d8065ce8c79c7e94167cb55f7934e41bb3c5a045847396637",
+      "lines": 3,
+      "text": "p2 l18: \"Municipality.\" A city, borough, incorporated town,\np2 l19: township, home rule municipality, optional plan municipality or\np2 l20: optional charter municipality, located in this Commonwealth.\n",
+      "amends": [],
+      "adds": []
+     }
+    ],
+    "tags": [
+     "adu"
+    ],
+    "enacted": false,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/2025/hb2186",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:27:50+00:00",
+     "document_sha256": "e99c941d9e08d0e5d63ec699815b6df9300a1c096628494c0e129511d030bd4b",
+     "confidence_note": "title, sponsor and history read from the official bill page; 'amends'/'adds' are sections the text names, split by whether the snapshot holds them"
+    }
+   },
+   {
+    "id": "PA:2025-2026:SB1346",
+    "jurisdiction": "PA",
+    "session": "2025-2026 Regular Session",
+    "number": "SB 1346",
+    "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, in general provisions, further providing for definitions; in subdivision and land de . . . velopment, further providing for contents of subdivision and land development ordinance; and, in zoning, further providing for ordinance provisions and providing for accessory dwelling units.",
+    "status_history": [
+     {
+      "version": "PN 1747",
+      "action": "Referred to Urban Affairs & Housing, May 26, 2026"
+     },
+     {
+      "version": "PN 1747",
+      "action": "Reported as committed, July 12, 2026"
+     },
+     {
+      "version": "PN 1747",
+      "action": "First consideration, July 12, 2026"
+     }
+    ],
+    "sponsors": {
+     "prime": "Greg Rothman"
+    },
+    "versions": [
+     {
+      "version": "PN 1747",
+      "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+      "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
+      "text_sha256": "307e433c8836bf235010ef80e7ed7baa2f57f12b145b8e17a94a0e12cd34e158",
+      "lines": 3,
+      "text": "p1 l1: Amending the act of July 31, 1968 (P.L.805, No.247), entitled\np1 l2: \"An act to empower cities of the second class A, and third\np1 l3: class, boroughs, incorporated towns, townships of the first\n",
+      "amends": [],
+      "adds": []
+     }
+    ],
+    "tags": [
+     "adu",
+     "permit_deadlines"
+    ],
+    "enacted": false,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/2025/sb1346",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "official_text",
+     "retrieved_at": "2026-10-18T16:27:53+00:00",
+     "document_sha256": "6355d007d8c4a28617c0473141eaa4b2c530d28008d2879ed7df2799d2a064d0",
+     "confidence_note": "title, sponsor and history read from the official bill page; 'amends'/'adds' are sections the text names, split by whether the snapshot holds them"
+    }
+   }
+  ],
+  "clause": [],
+  "drafting_rule": [
+   {
+    "id": "PA:pa_effective_date_default",
+    "jurisdiction": "PA",
+    "rule_type": "effective_date",
+    "value": "A statute that names no effective date takes effect 60 days after final enactment; a bill states its own effective date to depart from that.",
+    "status": "present",
+    "citation": {
+     "code": "1 Pa.C.S.",
+     "section": "1701",
+     "quote": "Final enactment on or after June 6, 1969.-- 60 days after final enactment."
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=1",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "68fb858d8eecc9f7bbc49a682ec19659fe4a662870c98f3783f31922f738d867",
+     "confidence_note": "rule stated by the statute itself; quote checked against the snapshot"
+    }
+   },
+   {
+    "id": "PA:pa_severability_default",
+    "jurisdiction": "PA",
+    "rule_type": "severability",
+    "value": "Every statute is severable by default; a severability clause only restates this, and a nonseverability clause departs from it.",
+    "status": "present",
+    "citation": {
+     "code": "1 Pa.C.S.",
+     "section": "1925",
+     "quote": "The provisions of every statute shall be severable."
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=1",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "68fb858d8eecc9f7bbc49a682ec19659fe4a662870c98f3783f31922f738d867",
+     "confidence_note": "rule stated by the statute itself; quote checked against the snapshot"
+    }
+   },
+   {
+    "id": "PA:pa_general_definitions",
+    "jurisdiction": "PA",
+    "rule_type": "definitions",
+    "value": "Words defined in 1 Pa.C.S. § 1991 carry those meanings in every later statute unless the context indicates otherwise; a bill defines its own terms in a definitions section.",
+    "status": "present",
+    "citation": {
+     "code": "1 Pa.C.S.",
+     "section": "1991",
+     "quote": "when used in any statute finally enacted on or after September 1, 1937"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=1",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "68fb858d8eecc9f7bbc49a682ec19659fe4a662870c98f3783f31922f738d867",
+     "confidence_note": "rule stated by the statute itself; quote checked against the snapshot"
+    }
+   },
+   {
+    "id": "PA:pa_amendment_marking",
+    "jurisdiction": "PA",
+    "rule_type": "amendment_marking",
+    "value": "Not acquired: the Legislative Reference Bureau's drafting manual (101 Pa. Code) sets how amended text is marked, and its host does not permit automated access (pipeline/law/sources.json#lrb_drafting_manual).",
+    "status": "limited",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "lrb_drafting_manual",
+     "source_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
+     "terms_ref": "pipeline/law/sources.json#lrb_drafting_manual",
+     "confidence": "judgment",
+     "confidence_note": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /'), and the site's terms say no part may be reproduced for profit. Automated access is not permitted, so the manual is not acquired; rules that the statutes themselves state (1 Pa.C.S.) are used instead."
+    }
+   },
+   {
+    "id": "PA:pa_format_and_citation",
+    "jurisdiction": "PA",
+    "rule_type": "format",
+    "value": "Not acquired: bill format, section numbering and citation form are set by the same manual (limited for the same reason).",
+    "status": "limited",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "lrb_drafting_manual",
+     "source_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
+     "terms_ref": "pipeline/law/sources.json#lrb_drafting_manual",
+     "confidence": "judgment",
+     "confidence_note": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /'), and the site's terms say no part may be reproduced for profit. Automated access is not permitted, so the manual is not acquired; rules that the statutes themselves state (1 Pa.C.S.) are used instead."
+    }
+   }
+  ],
+  "reach": [
+   {
+    "id": "PA:mpc_city_first_class",
+    "jurisdiction": "PA",
+    "local_government_class": "city of the first class",
+    "statute": "MPC (Act 247 of 1968)",
+    "covered": "n",
+    "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no first-class city is named, so the MPC does not govern zoning in Philadelphia.",
+    "citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "any city of the second class A or third"
+    },
+    "examples": [
+     "Philadelphia"
+    ],
+    "home_rule_caveat": "Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The bill layer reads it as not covered (D-092, D-093).",
+    "caveat_citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "home rule municipality, or any similar general purpose unit"
+    },
+    "decision": "D-093",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:mpc_city_second_class",
+    "jurisdiction": "PA",
+    "local_government_class": "city of the second class",
+    "statute": "MPC (Act 247 of 1968)",
+    "covered": "n",
+    "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no second-class city is named, so the MPC does not govern zoning in Pittsburgh.",
+    "citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "any city of the second class A or third"
+    },
+    "examples": [
+     "Pittsburgh"
+    ],
+    "home_rule_caveat": "Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The bill layer reads it as not covered (D-092, D-093).",
+    "caveat_citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "home rule municipality, or any similar general purpose unit"
+    },
+    "decision": "D-093",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:mpc_city_second_class_a",
+    "jurisdiction": "PA",
+    "local_government_class": "city of the second class A",
+    "statute": "MPC (Act 247 of 1968)",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "any city of the second class A or third"
+    },
+    "examples": [
+     "Scranton"
+    ],
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:mpc_city_third_class",
+    "jurisdiction": "PA",
+    "local_government_class": "city of the third class",
+    "statute": "MPC (Act 247 of 1968)",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "any city of the second class A or third"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:mpc_borough_town",
+    "jurisdiction": "PA",
+    "local_government_class": "borough; incorporated town",
+    "statute": "MPC (Act 247 of 1968)",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "class, borough, incorporated town, township of the first or"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:mpc_townships",
+    "jurisdiction": "PA",
+    "local_government_class": "township of the first or second class",
+    "statute": "MPC (Act 247 of 1968)",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "township of the first or second class"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:mpc_counties_2_8",
+    "jurisdiction": "PA",
+    "local_government_class": "county of the second through eighth class",
+    "statute": "MPC (Act 247 of 1968)",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "county of the second class through eighth class"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:mpc_county_first_class",
+    "jurisdiction": "PA",
+    "local_government_class": "county of the first class",
+    "statute": "MPC (Act 247 of 1968)",
+    "covered": "n",
+    "basis": "Section 107 names counties of the second through eighth class only.",
+    "citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "county of the second class through eighth class"
+    },
+    "examples": [
+     "Philadelphia County (coterminous with the city)"
+    ],
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:mpc_home_rule",
+    "jurisdiction": "PA",
+    "local_government_class": "home rule municipality (other than first- and second-class cities)",
+    "statute": "MPC (Act 247 of 1968)",
+    "covered": "y",
+    "basis": "Named in section 107's \"Municipality\".",
+    "citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "home rule municipality, or any similar general purpose unit"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:sb1346_city_first_class",
+    "jurisdiction": "PA",
+    "local_government_class": "city of the first class",
+    "statute": "MPC as amended by SB 1346 PN 1747",
+    "covered": "n",
+    "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
+    "citation": {
+     "code": "bill",
+     "section": "SB 1346 PN 1747",
+     "quote": "An act to empower cities of the second class A, and third"
+    },
+    "examples": [
+     "Philadelphia"
+    ],
+    "home_rule_caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Philadelphia has a home rule charter. Run with --exclude-places (D-093).",
+    "caveat_citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "home rule municipality, or any similar general purpose unit"
+    },
+    "decision": "D-093; Paul, 2026-10-18",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "ruling",
+     "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
+     "confidence_note": "reach read from the cited definition; Paul's ruling recorded in decision"
+    }
+   },
+   {
+    "id": "PA:sb1346_city_second_class",
+    "jurisdiction": "PA",
+    "local_government_class": "city of the second class",
+    "statute": "MPC as amended by SB 1346 PN 1747",
+    "covered": "n",
+    "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
+    "citation": {
+     "code": "bill",
+     "section": "SB 1346 PN 1747",
+     "quote": "An act to empower cities of the second class A, and third"
+    },
+    "examples": [
+     "Pittsburgh"
+    ],
+    "home_rule_caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Pittsburgh has a home rule charter. Run with --exclude-places (D-093).",
+    "caveat_citation": {
+     "code": "MPC",
+     "section": "107",
+     "quote": "home rule municipality, or any similar general purpose unit"
+    },
+    "decision": "D-093; Paul, 2026-10-18",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "ruling",
+     "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
+     "confidence_note": "reach read from the cited definition; Paul's ruling recorded in decision"
+    }
+   },
+   {
+    "id": "PA:hb2186_city_first_class",
+    "jurisdiction": "PA",
+    "local_government_class": "city of the first class",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "y",
+    "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "A city, borough, incorporated town, township, home rule municipality"
+    },
+    "examples": [
+     "Philadelphia"
+    ],
+    "home_rule_caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+    "caveat_citation": {
+     "code": "FCCHRA",
+     "section": "18",
+     "quote": "(b) Applicable in every part of the Commonwealth."
+    },
+    "decision": "D-175; Paul, 2026-10-18",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "ruling",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition; Paul's ruling recorded in decision"
+    }
+   },
+   {
+    "id": "PA:hb2186_city_second_class",
+    "jurisdiction": "PA",
+    "local_government_class": "city of the second class",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "y",
+    "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "A city, borough, incorporated town, township, home rule municipality"
+    },
+    "examples": [
+     "Pittsburgh"
+    ],
+    "home_rule_caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+    "caveat_citation": {
+     "code": "53 Pa.C.S.",
+     "section": "2962",
+     "quote": "applicable in every part of this Commonwealth"
+    },
+    "decision": "D-175; Paul, 2026-10-18",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "ruling",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition; Paul's ruling recorded in decision"
+    }
+   },
+   {
+    "id": "PA:hb2186_other_municipalities",
+    "jurisdiction": "PA",
+    "local_government_class": "cities of other classes, boroughs, incorporated towns, townships, home rule municipalities",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "y",
+    "basis": "Listed in HB 2186's \"Municipality\".",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "A city, borough, incorporated town, township, home rule municipality"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:hb2186_counties",
+    "jurisdiction": "PA",
+    "local_government_class": "county",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "n",
+    "basis": "HB 2186's \"Municipality\" lists no county.",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "A city, borough, incorporated town, township, home rule municipality"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition"
+    }
+   }
+  ],
+  "loophole": []
+ },
+ "coverage": {
+  "tier": "partial",
+  "items": {
+   "zoning_enabling_statutes": {
+    "status": "partial",
+    "note": "2 sections (53 Pa.C.S., MPC); missing 53 Pa.C.S. 2961, FCCHRA 17; fewer sections than expected in MPC, 53 Pa.C.S."
+   },
+   "enacted_reforms": {
+    "status": "not_collected",
+    "note": "Enacted housing reforms from about 2016 are gathered with the clause library (step L3), not in L2."
+   },
+   "introduced_bills": {
+    "status": "present",
+    "note": "2 of 2 bills, 2 printer's numbers"
+   },
+   "drafting_rules": {
+    "status": "partial",
+    "note": "3 rules from the statutes (1 Pa.C.S.); 2 limited: the Legislative Reference Bureau's drafting manual is not reachable by automated access"
+   },
+   "reach_map": {
+    "status": "present",
+    "note": "15 rows: MPC, SB 1346 and HB 2186 by local government class, first- and second-class cities included"
+   }
+  }
+ }
+}

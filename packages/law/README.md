@@ -36,6 +36,26 @@ assumption versions), the reproduce command, the baseline and each scenario's fi
 file the command writes (`node packages/law/src/cli.ts bundle outputs/run_42.json`). For Washington, North Carolina,
 Michigan and Montana (no-inspection rule, D-157) the results are a hash.
 
+## Law corpus (L2: Pennsylvania)
+
+`make law-data` runs `pipeline/law/pa.py acquire`: robots and terms are checked for every source first
+(`pipeline/law/sources.json`, `pipeline/law/access.py`), then the official texts are downloaded from palegis.us into
+`data/law/pa/<date>/` (PDFs and bill pages, `snapshot.json`, `provenance.json` with every URL, size and SHA-256;
+not committed). `node packages/law/src/cli.ts snapshot` checks it and prints its coverage.
+
+| Item | Pennsylvania, 2026-10-18 |
+| ---- | ------------------------ |
+| Zoning-enabling statutes | Municipalities Planning Code (all sections); 53 Pa.C.S. Chapters 3 and 5, §§ 2961-2962; First Class City Home Rule Act §§ 17-18 |
+| Bills (2025-2026 Regular Session) | HB 2186 (PN 2842, 3173, 3373), SB 1346 (PN 1747), HB 2185 (PN 2841), HB 2155 (PN 2789), HB 2109 (PN 2728, 3172, 3488): text of every version, title, prime sponsor, status history |
+| Drafting rules | Partial: effective date, severability and definitions from 1 Pa.C.S. §§ 1701, 1925, 1991. The Legislative Reference Bureau's drafting manual is limited (its host's robots.txt disallows all agents) |
+| Reach map | By local government class for the MPC, SB 1346 and HB 2186: first- and second-class cities (Philadelphia, Pittsburgh) not reached by the MPC or SB 1346, with the home-rule question for counsel (D-093); reached by HB 2186 (Title 53 reading, D-175) |
+| Enacted reforms | Not collected yet (clause library, step L3) |
+| Coverage tier (§3d) | Partial |
+
+Hand-written inputs (scope, reach map, drafting rules, each with a quote under 15 words that the citation validator
+finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk files were checked and are not used
+(account needed for the session archives; see `pipeline/law/sources.json`).
+
 ## Commands
 
 ```sh
@@ -44,16 +64,19 @@ node packages/law/src/cli.ts status                       # version, model pin, 
 node packages/law/src/cli.ts levers packages/law/fixtures/lever-settings/pa_sb1346.json
 node packages/law/src/cli.ts bundle outputs/run_42.json --levers <doc.json> --out bundle.json
 node packages/law/src/cli.ts impact [bundle.json]         # "impact not computed" without a bundle
+make law-data                                             # acquire the Pennsylvania law corpus (network)
+node packages/law/src/cli.ts snapshot [snapshot.json]     # check a law snapshot; print its coverage
 ```
 
 ## Files
 
 | Path | What |
 | ---- | ---- |
-| `schemas/` | JSON Schemas of the two interface documents |
+| `schemas/` | JSON Schemas of the two interface documents and of the law snapshot |
+| `src/corpus.ts` | Snapshot checks: schema, citations, provenance, coverage tier |
 | `src/jsonschema.ts` | Small schema validator (the subset these schemas use; unknown keywords throw) |
 | `src/contract.ts` | Checks and converts both documents; impact text |
 | `src/cli.ts` | Command line |
 | `tools/rules.ts` | The package's rules: banned words, emails, neutrality of data, terms recorded per source |
-| `fixtures/` | Lever-settings documents for the Pennsylvania bills; one synthetic run file (made-up numbers) |
+| `fixtures/` | Lever-settings documents for the Pennsylvania bills; one synthetic run file (made-up numbers); a Pennsylvania snapshot built from tiny extracts (`fixtures/pa/`) |
 | `model-pin.json`, `masked-states.json` | Pinned model version; pinned copy of the D-157 state list |

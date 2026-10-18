@@ -1,0 +1,53 @@
+{
+  "note": "Sources of the law corpus (LAW-MOTOR-BUILD.md §2, §3b; D-186). Terms and robots are reviewed and recorded here BEFORE any download; pipeline/law/access.py re-checks both at run time (robots per URL; the terms excerpt's SHA-256 must match terms_page_sha256, or the run stops for a re-review). A source marked limited or not_used is never downloaded. Quotes are under 15 words.",
+  "sources": [
+    {
+      "id": "palegis",
+      "publisher": "Pennsylvania General Assembly (Legislative Data Processing Center), palegis.us",
+      "what": "Official text of bills (every printer's number, PDF), bill pages (title, sponsors, status history), the Consolidated Statutes (Titles 1 and 53, PDF) and the Municipalities Planning Code (Act 247 of 1968, PDF)",
+      "hosts": ["www.palegis.us"],
+      "access": "automated",
+      "terms_url": "https://www.palegis.us/legal",
+      "terms_anchor": "Disclaimer",
+      "terms_end": "Visitor Information",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": "fbe89997228578d19faddb0833b6e062078e54944e255f62e10070bd463a0cc3",
+      "terms_summary": "Legal Notices: a disclaimer (\"made available as an information service only\", \"presented AS IS\") and a DMCA agent notice. No clause restricts automated access, copying or reuse. The content is official legislative text, a public record not open to copyright (Georgia v. Public.Resource.Org, 2020); quoted with citation.",
+      "robots_url": "https://www.palegis.us/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "One group only, for a UserWay accessibility-scanner agent (Disallow /cfdocs/, /legislation/bills/*). No group for other agents and no '*' group, so every path used here is allowed for the project User-Agent.",
+      "rate": "pipeline.http: at least 1 s between requests to the host, project User-Agent only",
+      "downloads": ["bill pages", "bill text PDFs (all printer's numbers)", "53 Pa.C.S. (whole title PDF)", "1 Pa.C.S. (whole title PDF)", "Municipalities Planning Code PDF"]
+    },
+    {
+      "id": "lrb_drafting_manual",
+      "publisher": "Legislative Reference Bureau, Legislative Drafting Manual (101 Pa. Code), hosted on pacodeandbulletin.gov",
+      "what": "Pennsylvania's bill-drafting manual: format, amendment marking, citation form. palrb.gov links to it there; no copy on palrb.gov or palegis.us",
+      "hosts": ["www.pacodeandbulletin.gov"],
+      "access": "limited",
+      "limited_reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /'), and the site's terms say no part may be reproduced for profit. Automated access is not permitted, so the manual is not acquired; rules that the statutes themselves state (1 Pa.C.S.) are used instead.",
+      "terms_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Disclaimer and Terms of Use: \"No part of the information on this site may be reproduced for profit\" (continues: \"or sold for profit\").",
+      "robots_url": "https://www.pacodeandbulletin.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "'User-agent: *' with 'Disallow: /' (after named groups for Googlebot and others): disallowed for the project User-Agent.",
+      "downloads": []
+    },
+    {
+      "id": "openstates_bulk",
+      "publisher": "Open States (Plural Policy), open.pluralpolicy.com/data and data.openstates.org",
+      "what": "Bulk bill and vote data per session (CSV, JSON) and a monthly PostgreSQL dump; considered only to locate bills and versions across jurisdictions (Paul, 2026-10-18)",
+      "hosts": ["open.pluralpolicy.com", "data.openstates.org"],
+      "access": "not_used",
+      "limited_reason": "Not used. Checked 2026-10-18: every per-session CSV and JSON archive link goes to an account login (/accounts/login/?next=/data/session-csv/), so the session files need an account. Only the monthly PostgreSQL dump downloads without one (about 10.8 GB, needs a PostgreSQL restore), and data.openstates.org answers robots.txt with HTTP 403, so its robots rules cannot be read. The data licence is a public-domain dedication (\"Unless otherwise noted data is provided under a public domain dedication\"), but the Terms of Service say the services are \"offered subject to your acceptance of the terms\" and do not address automated download. Account-gated files and unreadable robots rules fail the keyless, terms-clear test; the official legislature sites stay the only source.",
+      "terms_url": "https://open.pluralpolicy.com/tos/",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Terms effective September 15, 2021; services \"offered subject to your acceptance of the terms and conditions\". Bulk data page: public-domain dedication unless otherwise noted; attribution appreciated.",
+      "robots_url": "https://open.pluralpolicy.com/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "open.pluralpolicy.com: '*' disallows /admin/, /api/v1/, /graphql, /get_district/ only (/data/ allowed); data.openstates.org/robots.txt: HTTP 403, rules unreadable.",
+      "downloads": []
+    }
+  ]
+}

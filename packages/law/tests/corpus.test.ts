@@ -1,0 +1,80 @@
+/**
+ * Law snapshot tests (LAW-MOTOR-BUILD.md §10): schema, citation validator, provenance completeness and coverage tier,
+ * on the committed fixture snapshot and, when one has been acquired (uv run python -m pipeline.law.pa acquire), on the
+ * real Pennsylvania snapshot in data/law/pa/.
+ */
+
+import { strict as assert } from "node:assert";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { checkSnapshot, citationErrors, coverageTier, provenanceErrors } from "../src/corpus.ts";
+
+const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = resolve(PKG, "../..");
+const FIXTURE = JSON.parse(readFileSync(join(PKG, "fixtures/pa/snapshot_fixture.json"), "utf8"));
+const LATEST = join(ROOT, "data/law/pa/latest.json");
+const clone = () => structuredClone(FIXTURE);
+
+test("fixture snapshot passes schema, citation, provenance and coverage checks", () => {
+  assert.deepEqual(checkSnapshot(FIXTURE), []);
+  assert.equal(FIXTURE.coverage.tier, "partial");
+});
+
+test("citation validator: a cited section missing from the snapshot, or a quote not in it, fails", () => {
+  const a = clone(); a.records.reach[0].citation.section = "9999";
+  assert.ok(citationErrors(a).some((e: string) => /not in the snapshot/.test(e)));
+  const b = clone(); b.records.drafting_rule[0].citation.quote = "words that are not in the statute";
+  assert.ok(citationErrors(b).some((e: string) => /quote not found/.test(e)));
+  const c = clone(); c.records.reach.find((r: { citation?: { code: string } }) => r.citation?.code === "bill").citation.section = "SB 1346 PN 1";
+  assert.ok(citationErrors(c).length > 0, "a bill version that is not in the snapshot fails");
+  const d = clone(); d.records.bill[0].versions[0].amends = ["53 Pa.C.S. 9999"];
+  assert.ok(citationErrors(d).some((e: string) => /amends/.test(e)));
+});
+
+test("provenance: every record names a listed source; downloads carry checksums; not-used sources back nothing", () => {
+  const a = clone(); delete a.records.statute_section[0].provenance.document_sha256;
+  assert.ok(provenanceErrors(a).some((e: string) => /checksum/.test(e)));
+  const b = clone(); b.records.reach[0].provenance.source_id = "openstates_bulk"; b.records.reach[0].provenance.terms_ref = "pipeline/law/sources.json#openstates_bulk";
+  assert.ok(provenanceErrors(b).some((e: string) => /not used/.test(e)));
+  const c = clone(); c.records.statute_section[0].provenance.source_id = "nowhere";
+  assert.ok(provenanceErrors(c).some((e: string) => /not listed/.test(e)));
+  const d = clone(); delete d.records.bill[0].provenance; assert.ok(checkSnapshot(d).length > 0, "schema requires provenance");
+});
+
+test("integrity: tampered text, a stray date, or an item claiming present without records fail", () => {
+  const a = clone(); a.records.statute_section[0].text += " x"; assert.ok(checkSnapshot(a).some((e: string) => /text_sha256/.test(e)));
+  const b = clone(); b.records.reach[0].provenance.snapshot_date = "2020-01-01"; assert.ok(checkSnapshot(b).some((e: string) => /snapshot date/.test(e)));
+  const c = clone(); c.coverage.items.enacted_reforms.status = "present"; assert.ok(checkSnapshot(c).some((e: string) => /claims present/.test(e)));
+  const d = clone(); d.coverage.items.drafting_rules.status = "present"; assert.ok(checkSnapshot(d).some((e: string) => /claims present/.test(e)));
+});
+
+test("coverage tier follows §3d", () => {
+  const it = (s: string) => ({ status: s, note: "" });
+  const base = { zoning_enabling_statutes: it("present"), enacted_reforms: it("present"), introduced_bills: it("present"), drafting_rules: it("present"), reach_map: it("present") };
+  assert.equal(coverageTier(base as never), "full");
+  assert.equal(coverageTier({ ...base, enacted_reforms: it("not_collected") } as never), "partial");
+  assert.equal(coverageTier({ ...base, zoning_enabling_statutes: it("limited"), enacted_reforms: it("not_collected"), drafting_rules: it("limited"), reach_map: it("not_collected") } as never), "bills_only");
+  assert.equal(coverageTier({ zoning_enabling_statutes: it("limited"), enacted_reforms: it("limited"), introduced_bills: it("limited"), drafting_rules: it("limited"), reach_map: it("limited") } as never), "limited");
+  const bad = clone(); bad.coverage.tier = "full"; assert.ok(checkSnapshot(bad).some((e: string) => /coverage tier/.test(e)));
+});
+
+test("reach map encodes the rulings: SB 1346 excludes Philadelphia and Pittsburgh (caveat for counsel); HB 2186 covers both", () => {
+  const r = (id: string) => FIXTURE.records.reach.find((x: { id: string }) => x.id === `PA:${id}`);
+  for (const c of ["city_first_class", "city_second_class"]) {
+    assert.equal(r(`sb1346_${c}`).covered, "n"); assert.match(r(`sb1346_${c}`).home_rule_caveat, /counsel/);
+    assert.equal(r(`hb2186_${c}`).covered, "y"); assert.match(r(`hb2186_${c}`).decision, /D-175/);
+    assert.equal(r(`mpc_${c}`).covered, "n");
+  }
+});
+
+test("acquired Pennsylvania snapshot passes every check", { skip: !existsSync(LATEST) && "no acquired snapshot (uv run python -m pipeline.law.pa acquire)" }, () => {
+  const latest = JSON.parse(readFileSync(LATEST, "utf8"));
+  const snap = JSON.parse(readFileSync(join(ROOT, "data/law/pa", latest.snapshot), "utf8"));
+  assert.deepEqual(checkSnapshot(snap), []);
+  const bills = new Set(snap.records.bill.map((b: { number: string }) => b.number));
+  for (const n of ["HB 2186", "SB 1346", "HB 2185", "HB 2155", "HB 2109"]) assert.ok(bills.has(n), n);
+  const codes = new Set(snap.records.statute_section.map((s: { code: string }) => s.code));
+  for (const c of ["MPC", "53 Pa.C.S.", "1 Pa.C.S."]) assert.ok(codes.has(c), c);
+});
