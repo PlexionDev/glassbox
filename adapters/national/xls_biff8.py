@@ -7,8 +7,9 @@ What:   Reads every cell's value (number or text) from each worksheet of a .xls 
 Why:    The pinned dependencies (openpyxl) read .xlsx only, and no permissive .xls reader is locked; some federal
         archives (E-123: Census HVS annual statistics 2008-2014) are .xls only.
 Input:  path to a .xls file.  Output: {sheet name: {(row, col): value}} (0-based row and column).
-Limits: Raises ValueError on anything it does not understand (not OLE2, no Workbook stream, BIFF5 or older,
-        workbook stream held in the mini stream). Spec: [MS-CFB] and [MS-XLS] (Microsoft Open Specifications).
+Limits: Reads the regular and the mini stream. Raises ValueError on anything it does not understand (not OLE2, no
+        Workbook stream, BIFF5 or older, a sector number out of range, a rich-text RSTRING cell). Not handled: a CONTINUE
+        after a STRING record (long formula text) and embedded chart substreams. Spec: [MS-CFB] and [MS-XLS].
 """
 
 from __future__ import annotations
@@ -43,6 +44,8 @@ def _ole_stream(data: bytes, names: tuple[str, ...] = ("Workbook", "Book")) -> b
     def chain(start: int, table: list[int], get) -> bytes:
         out, s, guard = [], start, 0
         while s not in (_ENDOFCHAIN, _FREESECT):
+            if s >= len(table):
+                raise ValueError(f"sector {s} out of range")
             out.append(get(s))
             s, guard = table[s], guard + 1
             if guard > len(table):
@@ -200,6 +203,8 @@ def read(path: Path) -> dict[str, dict[tuple[int, int], float | str]]:
                     cells[(r, c)] = struct.unpack("<d", res)[0]
                 elif res[0] == 0:
                     pending = (r, c)  # text result: the STRING record follows
+            elif typ == 0x00D6:
+                raise ValueError("RSTRING cell (rich text) not supported")
             elif typ == 0x0207 and pending:
                 cells[pending] = _label(d); pending = None
         out[name] = cells

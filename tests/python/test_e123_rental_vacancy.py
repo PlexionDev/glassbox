@@ -119,3 +119,17 @@ def test_biff8_rejects_non_ole(tmp_path):
 def test_grid_is_fixed_before_results():
     assert E.BETA_GRID[0] == -0.15 and E.BETA_GRID[-1] == 0.10 and len(E.BETA_GRID) == 101
     assert E.N0 == 2000 and E.MEAN_YEARS == 15 and E.H == 5 and E.SEED == 123
+
+
+def test_rk_negative_integer():
+    assert xb._rk(((-7) << 2) & 0xFFFFFFFF | 2) == -7
+    assert xb._rk(((-250) << 2) & 0xFFFFFFFF | 3) == pytest.approx(-2.5)
+
+
+RAW = E.RAW
+
+
+@pytest.mark.skipif(not (RAW / "ann14t_3.xls").exists() or not (RAW / "ann15t_3.xlsx").exists(), reason="raw HVS files not fetched")
+def test_xls_report_equals_next_xlsx_report_where_they_overlap():
+    a, b = hvs.clean(RAW, 2014)["rates"], hvs.clean(RAW, 2015)["rates"]
+    assert all(a[s][y] == b[s][y] for s in a for y in a[s])

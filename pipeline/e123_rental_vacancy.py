@@ -144,7 +144,7 @@ def cmd_build() -> None:
     prov = {"description": "E-123 raw files (data/raw_asof/e123/, git-ignored; re-fetch with `uv run python -m pipeline.e123_rental_vacancy fetch`)",
             "terms": {"census_hvs_annual": "U.S. Census Bureau, CPS/Housing Vacancy Survey Annual Statistics: public domain (17 U.S.C. 105), keyless; "
                                            "https://www.census.gov/about/policies/open-gov/open-data.html"},
-            "public_rule": "a report counts as public from the later of 1 June of the year after its last year and the 1st of the month after the file's own saved date (xls Last Saved, xlsx dcterms:modified; text files carry none)",
+            "public_rule": "a report counts as public from the later of 1 June of the year after its last year and the 1st of the month after the file's own saved date (xls Last Saved, xlsx dcterms:modified; text files carry none) and after its footnoted release date (reports 2017 on)",
             "files": log}
     (VAL / "provenance.json").write_text(json.dumps(prov, indent=1) + "\n")
     for o, x in sig["start_years"].items():
@@ -315,30 +315,38 @@ def cmd_humming() -> None:
     want, got = json.loads((ROOT / "validation/baseline_benchmarks.json").read_text()), json.loads((OUT / "bench_prod.json").read_text())
     if json.dumps(want["all"], sort_keys=True) != json.dumps(got["all"], sort_keys=True):
         raise SystemExit("production benchmark-table run does not reproduce validation/baseline_benchmarks.json")
-    subprocess.run(["make", "humming", "HUMMING_DIR=outputs/e123/humming_before"], cwd=ROOT, check=True, capture_output=True)
+    hw, hg = json.loads((ROOT / "validation/baseline_humming_rows.json").read_text()), json.loads((OUT / "bench_hr_prod.json").read_text())
+    if json.dumps([hw["cells"], hw["state_rows"]], sort_keys=True) != json.dumps([hg["cells"], hg["state_rows"]], sort_keys=True):
+        raise SystemExit("production benchmark-table run does not reproduce validation/baseline_humming_rows.json")
+    def run(cmd, cwd):
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+        if p.returncode != 0:
+            raise SystemExit(f"{' '.join(cmd)} failed\n{p.stderr[-3000:]}")
+    run(["make", "humming", "HUMMING_DIR=outputs/e123/humming_before"], ROOT)
     sh = OUT / "shadow"
     if sh.exists():
         shutil.rmtree(sh)
     sh.mkdir(parents=True)
-    for p in ROOT.iterdir():
-        if p.name in ("validation", "pipeline", "outputs", ".git", ".venv"):
-            continue
-        (sh / p.name).symlink_to(p)
-    shutil.copytree(ROOT / "pipeline", sh / "pipeline", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copytree(ROOT / "validation", sh / "validation")
-    shutil.copy(OUT / f"bench_{NAME}.json", sh / "validation/baseline_benchmarks.json")
-    shutil.copy(OUT / f"bench_hr_{NAME}.json", sh / "validation/baseline_humming_rows.json")
-    after = (OUT / "humming_after").resolve()
-    after.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["uv", "run", "--frozen", "--project", str(ROOT), "python", "-m", "pipeline.humming", "--out-dir", str(after)],
-                   cwd=sh, check=True, capture_output=True)
+    try:
+        for p in ROOT.iterdir():
+            if p.name in ("validation", "pipeline", "outputs", ".git", ".venv"):
+                continue
+            (sh / p.name).symlink_to(p)
+        shutil.copytree(ROOT / "pipeline", sh / "pipeline", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(ROOT / "validation", sh / "validation")
+        shutil.copy(OUT / f"bench_{NAME}.json", sh / "validation/baseline_benchmarks.json")
+        shutil.copy(OUT / f"bench_hr_{NAME}.json", sh / "validation/baseline_humming_rows.json")
+        after = (OUT / "humming_after").resolve()
+        after.mkdir(parents=True, exist_ok=True)
+        run(["uv", "run", "--frozen", "--project", str(ROOT), "python", "-m", "pipeline.humming", "--out-dir", str(after)], sh)
+    finally:
+        shutil.rmtree(sh, ignore_errors=True)
     pick = lambda f: {str(c["id"]): {"status": c["status"], "summary": c["summary"]} for c in json.loads(f.read_text())["criteria"]}
     doc = {"description": "E-123 humming scorecard: before = make humming on the branch (production, committed inputs); after = the same report in a shadow tree whose "
                           "validation/baseline_benchmarks.json and baseline_humming_rows.json come from the E-058 benchmark-table command with the candidate's "
                           "drift (outputs/e123/bench_E123.json); the cycle-bias rows (E-108b) were not re-run for the candidate. Reported only.",
            "before": pick(OUT / "humming_before/humming.json"), "after": pick(after / "humming.json")}
     (VAL / "humming_compare.json").write_text(json.dumps(doc, indent=1) + "\n")
-    shutil.rmtree(sh)
     for k in doc["before"]:
         print(k, doc["before"][k]["status"], "->", doc["after"][k]["status"])
 

@@ -3,7 +3,7 @@
  "terms": {
   "census_hvs_annual": "U.S. Census Bureau, CPS/Housing Vacancy Survey Annual Statistics: public domain (17 U.S.C. 105), keyless; https://www.census.gov/about/policies/open-gov/open-data.html"
  },
- "public_rule": "a report counts as public from the later of 1 June of the year after its last year and the 1st of the month after the file's own saved date (xls Last Saved, xlsx dcterms:modified; text files carry none)",
+ "public_rule": "a report counts as public from the later of 1 June of the year after its last year and the 1st of the month after the file's own saved date (xls Last Saved, xlsx dcterms:modified; text files carry none) and after its footnoted release date (reports 2017 on)",
  "files": [
   {
    "report": 2005,

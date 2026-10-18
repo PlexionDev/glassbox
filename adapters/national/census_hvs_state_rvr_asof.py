@@ -14,7 +14,7 @@ Source: https://www.census.gov/housing/hvs/files/annual{yy}/ (U.S. Census Bureau
         Vacancy Survey, Annual Statistics; public domain, 17 U.S.C. 105; keyless). Index: https://www.census.gov/housing/hvs/data/prevann.html.
 Dates:  The pages give no release date. A report counts as public from the LATER of (a) 1 June of V + 1, a documented
         conservative date (HVS publishes the fourth quarter and the annual tables in late January to March of V + 1;
-        the file dates seen are January-March), and (b) the 1st of the month after the file's own saved date where the
+        the file and footnoted release dates seen are January-April), and (b) the 1st of the month after the file's own saved date where the
         file has one (xls "Last Saved", xlsx dcterms:modified) and after the release date its footnote states ("Source:
         ... Housing Vacancy Survey, March 24, 2026."; reports 2017 on): a file re-saved later counts only from then, so a
         report changed after its first posting is never used before the change. The text files (V2005-V2007) carry no date.
