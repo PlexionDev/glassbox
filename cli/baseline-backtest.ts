@@ -63,6 +63,7 @@ import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
   naiveScale, param, pinballLog, quantile, quantiles, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
+  allocateToCounties, buildGroups, fitPoolingK, shareErrors, type BaselineInput, type BaselineSettings, type ShareRow,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -125,6 +126,11 @@ const { values } = parseArgs({ options: {
   "statewide-pairs": { type: "boolean", default: false },
   // D-143 (`make humming`): calibration cells from the same draws, written to this file (see the header). Reporting only.
   "humming-rows": { type: "string" },
+  // E-120 (D-154): metro-first candidate, a JSON config { delineations, pool_origins, k_grid, fixed_k?, share_bands,
+  // group_bands } (model/src/metroFirst.ts; see the header). Absent = production.
+  "metro-first": { type: "string" },
+  // E-120: write the all-origin, all-state pools (k, share errors, aggregate widths) for cli/run.ts --baseline-metro.
+  "write-metro-pools": { type: "string" },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
@@ -141,14 +147,15 @@ const PROD_CENTRE = ((): "mean" | "median" => {
 const CENTRE = (values.centre ?? PROD_CENTRE) as "mean" | "median";
 if (!["mean", "median"].includes(CENTRE)) throw new Error("--centre must be mean or median");
 const inValidation = (f?: string) => f !== undefined && resolve(f).startsWith(resolve("validation") + sep);
-if (!EXCLUDE && (inValidation(values.out) || inValidation(values["write-range-errors"]))) {
+if (!EXCLUDE && (inValidation(values.out) || inValidation(values["write-range-errors"]) || values["write-metro-pools"] !== undefined)) {
   throw new Error("--include-sealed output may not be written under validation/ (D-087: sealed county-years never reach a committed fit)");
 }
 // validation/baseline_backtest.json is the committed calibration input (E-058): only the E-058 command may rewrite it.
 if (values["cycle-drift"] && (inValidation(values.out) || inValidation(values["write-range-errors"]))) {
   throw new Error("--cycle-drift (E-121 candidate) output may not be written under validation/");
 }
-if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && CENTRE === PROD_CENTRE && values.rows === "yes" && !values.anchor && !values["anchor-rows"] && !values["cycle-drift"])) {
+if (values["cycle-drift"] && values["metro-first"]) throw new Error("--cycle-drift and --metro-first are separate candidates (E-121, E-120); not combined");
+if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && CENTRE === PROD_CENTRE && values.rows === "yes" && !values.anchor && !values["anchor-rows"] && !values["cycle-drift"] && !values["metro-first"])) {
   throw new Error("validation/baseline_backtest.json is the committed calibration input; regenerate it only with the E-058 command (see the header) or pass --out");
 }
 
@@ -164,6 +171,7 @@ async function read<T>(file: string, columns: string[]): Promise<T[]> {
 }
 const num = (x: unknown) => (x == null ? null : Number(x));
 const med = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)]! : NaN; };
+const meanOfArr = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : NaN);
 const r3 = (x: number) => (Number.isFinite(x) ? +x.toFixed(3) : null);
 const r4 = (x: number) => (Number.isFinite(x) ? +x.toFixed(4) : null);
@@ -323,26 +331,126 @@ async function main(): Promise<void> {
   };
   const skippedStates: Record<number, string[]> = {};
   const statewidePartial: Record<number, string[]> = {};
+  /** Baseline settings of one state's run at an origin (production unless overridden on the command line). */
+  const settingsFor = (origin: number, rho: number, rangeErrors: ((g: string) => Float64Array | undefined) | undefined): BaselineSettings => ({
+    horizonYears: H, firstReportYear: origin + 1, fitWindowYears: W, startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
+    trendDamping: values.damping === "uniform" ? { value: 0.5, distribution: { type: "uniform", min: 0, max: 1 } }
+      : values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
+    shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
+    persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
+    draws: DRAWS, seed: v("seed"), centre: CENTRE, anchor: withCycleDrift(anchorFor(origin), origin),
+  });
+  /** A state's aligned county panel at an origin, or undefined when it lacks a full fit window (skipped). */
+  const stateInputs = (origin: number) => {
+    const out: { st: string; input: BaselineInput | undefined }[] = [];
+    for (const [st, recs] of Map.groupBy(permits.filter((r) => Number(r.year) <= origin), (r) => r.state_fips)) {
+      const records: PermitRecord[] = recs.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
+      const { input } = alignCounties(records, W);
+      if (input.counties.length < 2 || input.years.at(-1) !== origin || input.years.length < W) { out.push({ st, input: undefined }); continue; }
+      out.push({ st, input });
+    }
+    return out;
+  };
+  const futureOf = (geoid: string, origin: number) => Array.from({ length: H }, (_, k) => actual.get(`${geoid}|${origin + 1 + k}`) ?? NaN);
+
+  // E-120 (D-154) metro-first candidate: aggregates (a metro area's counties inside one state; the state's non-metro
+  // remainder) forecast by the baseline's method, then allocated to counties by pooled shares with share-allocation
+  // noise. k, the share errors and the aggregate range widths are estimated out of sample for every scored state and
+  // origin: rows of the pool origins whose five-year windows do not overlap the origin, from OTHER states only.
+  type MF = { delineations: string; pool_origins: number[]; k_grid: number[]; fixed_k?: number; share_bands: number[]; group_bands: number[] };
+  const MFC = values["metro-first"] ? JSON.parse(readFileSync(values["metro-first"], "utf8")) as MF : undefined;
+  const SL = values["start-level"] ? Number(values["start-level"]) : v("start_level_years");
+  const band = (x: number, cuts: number[]) => { let b = 0; while (b < cuts.length && x >= cuts[b]!) b++; return b; };
+  let mf: undefined | {
+    groupOf: (origin: number, st: string) => (g: string) => string;
+    fold: (origin: number, st: string | null) => { k: number; fitMeanAbs: number; share: Map<number, Float64Array>; group: Map<number, Float64Array>; nShare: number; nGroup: number };
+    folds: Map<string, { k: number }>; meta: Record<string, unknown>; fallbacks: { group: number; share: number };
+  };
+  if (MFC) {
+    if (values.geography !== "county") throw new Error("--metro-first: county geography only");
+    const del = JSON.parse(readFileSync(MFC.delineations, "utf8")) as { origin_vintage: Record<string, string>; vintages: Record<string, Record<string, string>> };
+    const groupOf = (origin: number, st: string) => {
+      const vin = del.origin_vintage[String(origin)] ?? (origin > 2025 ? del.origin_vintage["2025"] : undefined);
+      const cb = vin ? del.vintages[vin] : undefined;
+      if (!cb) throw new Error(`--metro-first: no delineation vintage for origin ${origin}`);
+      return (g: string) => (cb[g] ? `M${cb[g]}|${st}` : `R|${st}`);
+    };
+    type GRow = { o: number; s: string; n3: number; e: number };
+    type SRow = ShareRow & { o: number; s: string; n3: number };
+    const gRows: GRow[] = [], sRows: SRow[] = [];
+    for (const po of MFC.pool_origins) {
+      for (const { st, input } of stateInputs(po)) {
+        if (!input) continue;
+        const gr = buildGroups(input, groupOf(po, st));
+        const run = runBaseline(gr.input, settingsFor(po, estimatePersistence(gr.input, W).rho, undefined));
+        gr.members.forEach((mem, j) => {
+          const fut = mem.map((i) => futureOf(input.counties[i]!.geoid, po).reduce((a, b) => a + b, 0));
+          if (fut.some((x) => !Number.isFinite(x))) return; // a member without all five outcome years: group not in the pool
+          const A = fut.reduce((a, b) => a + b, 0);
+          const rec = mem.map((i) => meanOfArr(input.counties[i]!.units.slice(-SL)));
+          gRows.push({ o: po, s: st, n3: SL * rec.reduce((a, b) => a + b, 0), e: logError(A, run.counties[j]!.total.p50) });
+          if (mem.length > 1) mem.forEach((i, m) => sRows.push({ o: po, s: st, group: `${po}|${gr.input.counties[j]!.geoid}`, recent: rec[m]!, longRun: meanOfArr(input.counties[i]!.units.slice(-W)), actual: fut[m]!, groupActual: A, n3: SL * rec[m]! }));
+        });
+      }
+    }
+    const cache = new Map<string, ReturnType<NonNullable<typeof mf>["fold"]>>();
+    const folds = new Map<string, { k: number }>();
+    const fold = (origin: number, st: string | null) => {
+      const key = `${origin}|${st}`;
+      const hit = cache.get(key);
+      if (hit) return hit;
+      const okO = (o: number) => st === null || (o !== origin && Math.abs(o - origin) >= H);
+      const sr = sRows.filter((r) => okO(r.o) && r.s !== st), gr = gRows.filter((r) => okO(r.o) && r.s !== st);
+      if (!sr.length || !gr.length) throw new Error(`--metro-first: empty pool for origin ${origin}, state ${st}`);
+      const fit = MFC.fixed_k !== undefined ? { k: MFC.fixed_k, meanAbs: NaN } : fitPoolingK(sr, SL, MFC.k_grid);
+      const se = shareErrors(sr, SL, fit.k); // in the order of sr
+      const share = new Map<number, Float64Array>();
+      for (const [b, es] of Map.groupBy(se.map((e, i) => ({ e, b: band(sr[i]!.n3, MFC.share_bands) })), (x) => x.b)) share.set(b, centredSorted(es.map((x) => x.e)));
+      const group = new Map<number, Float64Array>();
+      for (const [b, rs] of Map.groupBy(gr, (r) => band(r.n3, MFC.group_bands))) group.set(b, centredSorted(rs.map((r) => r.e)));
+      const out = { k: fit.k, fitMeanAbs: fit.meanAbs, share, group, nShare: sr.length, nGroup: gr.length };
+      cache.set(key, out);
+      if (st !== null) folds.set(key, { k: fit.k });
+      return out;
+    };
+    mf = { groupOf, fold, folds, fallbacks: { group: 0, share: 0 }, meta: { config: values["metro-first"], sha256: sha256(values["metro-first"]!), settings: MFC, delineations_sha256: sha256(MFC.delineations), pool_group_rows: gRows.length, pool_share_rows: sRows.length } };
+    if (values["write-metro-pools"]) {
+      const all = fold(-1, null);
+      const ser = (m: Map<number, Float64Array>) => Object.fromEntries([...m].sort((a, b) => a[0] - b[0]).map(([b, e]) => [b, Array.from(e, (x) => +x.toFixed(4))]));
+      writeFileSync(values["write-metro-pools"], JSON.stringify({
+        description: "E-120 metro-first pools on all pool origins and all states (production values if adopted): pooling k, share-allocation errors by county recent-permit band, aggregate range widths by aggregate recent-permit band (centred, sorted log errors).",
+        pool_origins: MFC.pool_origins, k: all.k, k_fit_mean_abs_share_error: +all.fitMeanAbs.toFixed(5), share_bands: MFC.share_bands, group_bands: MFC.group_bands,
+        n_share_rows: all.nShare, n_group_rows: all.nGroup, sealed_excluded: { county_years_dropped: sealedDropped, file: SEALED_FILE }, delineations: MFC.delineations, delineations_sha256: sha256(MFC.delineations),
+        share_errors: ser(all.share), group_errors: ser(all.group),
+      }) + "\n");
+    }
+  }
+
   for (const origin of ORIGINS) {
     const pool = poolFor(origin);
     const wByF = pool ? Object.fromEntries(FORECASTERS.map((f) => [f, widths(pool, f)])) as Record<F, Map<string, Float64Array>> : undefined;
     if (pool) pools[origin] = { origins: [...new Set(pool.map((r) => r.o))].sort(), n_by_type: Object.fromEntries([...(wByF!.model)].map(([t, e]) => [t, e.length])) };
     if (pool && pool.length === 0) throw new Error(`origin ${origin}: no calibration rows outside its outcome window`);
     const rangeErrors = wByF ? (g: string) => wByF.model.get(cls(g)) : undefined;
-    for (const [st, recs] of Map.groupBy(permits.filter((r) => Number(r.year) <= origin), (r) => r.state_fips)) {
-      const records: PermitRecord[] = recs.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
-      const { input } = alignCounties(records, W);
+    for (const { st, input } of stateInputs(origin)) {
       // A state without a full fit window before the origin is skipped (retrocast refits: Connecticut has no 1990s counties).
-      if (input.counties.length < 2 || input.years.at(-1) !== origin || input.years.length < W) { (skippedStates[origin] ??= []).push(st); continue; }
-      const rho = estimatePersistence(input, W).rho;
-      const res = runBaseline(input, {
-        horizonYears: H, firstReportYear: origin + 1, fitWindowYears: W, startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
-        trendDamping: values.damping === "uniform" ? { value: 0.5, distribution: { type: "uniform", min: 0, max: 1 } }
-          : values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
-        shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
-        persistence: hw > 0 ? { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - hw), max: Math.min(1, rho + hw) } } : { value: rho, distribution: { type: "fixed" } },
-        draws: DRAWS, seed: v("seed"), centre: CENTRE, anchor: withCycleDrift(anchorFor(origin), origin),
-      }, { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) });
+      if (!input) { (skippedStates[origin] ??= []).push(st); continue; }
+      let res;
+      if (mf) {
+        const f = mf.fold(origin, st);
+        const gr = buildGroups(input, mf.groupOf(origin, st));
+        const n3 = new Map(gr.input.counties.map((c) => [c.geoid, SL * meanOfArr(c.units.slice(-SL))]));
+        const m = mf;
+        const gw = (gid: string) => { const e = f.group.get(band(n3.get(gid)!, MFC!.group_bands)); if (!e) m.fallbacks.group++; return e; };
+        const gs0 = settingsFor(origin, estimatePersistence(gr.input, W).rho, gw);
+        // Aggregates are not counties: an anchor drift by county type would not apply to them (none in production).
+        const gs: BaselineSettings = { ...gs0, ...(gs0.anchor ? { anchor: { ...gs0.anchor, drift: undefined } } : {}) };
+        const run = runBaseline(gr.input, gs, { keepCountyYearDraws: true });
+        res = allocateToCounties(input, gr, run, gs, { poolingK: f.k, shareErrors: (_g, n) => { const e = f.share.get(band(n, MFC!.share_bands)); if (!e) m.fallbacks.share++; return e; } });
+      } else {
+        const rho = estimatePersistence(input, W).rho;
+        res = runBaseline(input, settingsFor(origin, rho, rangeErrors), { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) });
+      }
       const sl = v("start_level_years");
       const meanOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
       let stR = 0, stL = 0;
@@ -503,6 +611,7 @@ async function main(): Promise<void> {
     ...(anchorFile ? { anchor: values.anchor ? { file: values.anchor, sha256: sha256(values.anchor), settings: anchorFile } : { source: "assumptions/baseline.yaml anchor_* (production)", settings: anchorFile } } : {}),
     ...(cycleFile ? { cycle_drift: { file: values["cycle-drift"], sha256: sha256(values["cycle-drift"]!) } } : {}),
     calibration, ...(calibration ? { independence, pools } : {}),
+    ...(mf ? { metro_first: { ...mf.meta, band_fallbacks_without_pool_errors: mf.fallbacks, k_by_fold_counts: Object.fromEntries([...Map.groupBy([...mf.folds.values()], (x) => x.k)].sort((a, b) => a[0] - b[0]).map(([k, xs]) => [k, xs.length])), k_by_origin: Object.fromEntries(ORIGINS.map((o) => [o, Object.fromEntries([...Map.groupBy([...mf!.folds].filter(([key]) => key.startsWith(`${o}|`)).map(([, x]) => x), (x) => x.k)].map(([k, xs]) => [k, xs.length]))])) } } : {}),
     early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,
     states_skipped_without_full_fit_window: skippedStates, statewide_states_summed_over_counties_with_outcomes: statewidePartial, bootstrap_reps: REPS,
   };

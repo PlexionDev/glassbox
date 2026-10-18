@@ -24,6 +24,7 @@ NOT_A_FIT = {
     "pipeline/e122_migration.py": "passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads no permit value itself",
     "pipeline/e117_diagnosis.py": "hashes the city pool file (a refit's back-test input, sealed places already out); its values reach only the back-test, which drops sealed rows",
     "pipeline/cycle_bias.py": "passes the table's path to the back-test, which drops sealed rows at load (D-087; its rows record sealed_excluded); reads the back-test's rows only",
+    "pipeline/e120_metro.py": "passes the table's path to the back-test, which drops sealed rows at load (D-087; the script refuses rows without sealed_excluded); reads the back-test's rows only",
     "pipeline/e121_price_cost.py": "load_permits drops sealed county-years at load (drop_sealed) and every market or state sum passes assert_unsealed_years; case_origin reads only the as-of tables' last year; back-test runs drop sealed rows at load; its cli/run.ts runs are the six unsealed tuning cases (SEALED_NEVER guard) and PA/NH production",
     "pipeline/e105_anchor.py": "passes the table's path to the back-test, which drops sealed rows; fits read its rows only; its cli/run.ts runs are the six unsealed tuning cases (SEALED_NEVER guard) and PA/NH production",
 }

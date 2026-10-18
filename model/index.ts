@@ -30,4 +30,5 @@ export * from "./src/manufactured.ts";
 export * from "./src/placements.ts";
 export * from "./src/officeConversion.ts";
 export * from "./src/longRange.ts";
+export * from "./src/metroFirst.ts";
 export * from "./src/lihtc.ts";
