@@ -24,6 +24,11 @@ Output: validation/economy_conditions.json (read by node cli/run.ts --economy); 
         (G2, G3) and runs.json (G4; PA and NH figures; masked states pass/fail only).
 Usage:  uv run --frozen python -m pipeline.economy_conditions build --rows outputs/e134/backtest_2005_2020.json
         uv run --frozen python -m pipeline.economy_conditions runs [--draws N]
+        uv run --frozen python -m pipeline.economy_conditions stress-runs --label before|after [--draws N]
+        uv run --frozen python -m pipeline.economy_conditions stress-compare
+        (E-135, D-173: runs every state without the flag and under each condition, before and after the downturn is
+        paired with the E-043 recession stress path, and checks S1-S4; validation/experiments/e135/runs.json, PA and NH
+        figures, masked states pass/fail only.)
 """
 
 from __future__ import annotations
@@ -245,6 +250,91 @@ def runs(draws: str | None) -> int:
     return 0 if ok else 1
 
 
+# E-135 (D-173): the downturn paired with the E-043 recession stress path for ADU, missing middle and TOD.
+STRESS_LABEL = "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship"
+E135 = ROOT / "outputs/e135"
+E135_RUNS = ROOT / "validation/experiments/e135/runs.json"
+VOLATILE = {"run_id", "model_code_sha256"}  # differ between code versions by construction (E-134 G1)
+
+
+def _strip(x):
+    if isinstance(x, dict):
+        return {k: _strip(v) for k, v in x.items() if k not in VOLATILE}
+    if isinstance(x, list):
+        return [_strip(v) for v in x]
+    return x
+
+
+def stress_runs(label: str, draws: str | None) -> int:
+    """Runs every state (PA, NH, masked) without the flag and under each condition into outputs/e135/<label>/."""
+    for st in ["42", "33", *sorted(no_inspection.masked_fips())]:
+        base = E135 / label / st
+        _run(st, base / "none", None, draws)
+        for c in CONDITIONS:
+            _run(st, base / c, c, draws)
+        print(st, label, "done")
+    return 0
+
+
+def _load(label: str, st: str, c: str) -> dict:
+    return json.loads((E135 / label / st / c / f"run_{st}.json").read_text())
+
+
+def stress_check(st: str) -> tuple[dict, dict]:
+    """E-135 S1-S4 for one state: (checks, table). Tables are for unmasked states only (callers drop masked ones)."""
+    b = {c: _load("before", st, c) for c in ["none", *CONDITIONS]}
+    a = {c: _load("after", st, c) for c in ["none", *CONDITIONS]}
+    eb = {c: b["typical"]["economy_conditions"]["conditions"][c] for c in CONDITIONS}
+    ea = {c: a["typical"]["economy_conditions"]["conditions"][c] for c in CONDITIONS}
+    nochosen = lambda e: {k: v for k, v in e.items() if k != "chosen"}
+    on_base = ON_BASELINE + [k for k in ["fee_companion_documented_fees"] if k in ea["typical"]["increments_five_year"]]
+    inc = lambda run, k: next(x for x in run["scenarios"] if x["scenario"] == k)["increment_vs_baseline"]["five_year_total"]
+    ck: dict[str, bool] = {}
+    ck["S1_no_flag_run_unchanged"] = _strip(a["none"]) == _strip(b["none"]) and "economy_conditions" not in a["none"]
+    ck["S2_typical_expansion_entries_unchanged"] = all(nochosen(ea[c]) == nochosen(eb[c]) for c in ["typical", "expansion"])
+    ck["S2_typical_expansion_runs_unchanged"] = all(a[c]["baseline"] == b[c]["baseline"] and a[c]["scenarios"] == b[c]["scenarios"] for c in ["typical", "expansion"])
+    ck["S2_downturn_baseline_parking_fees_unchanged"] = (ea["downturn"]["baseline_five_year"] == eb["downturn"]["baseline_five_year"]
+        and all(ea["downturn"]["increments_five_year"][k] == eb["downturn"]["increments_five_year"][k] for k in on_base)
+        and a["downturn"]["baseline"] == b["downturn"]["baseline"]
+        and all(inc(a["downturn"], k) == inc(b["downturn"], k) for k in on_base))
+    p50 = lambda c, k: ea[c]["increments_five_year"][k]["p50"]
+    ck["S3_adu_lower"] = p50("downturn", "adu_benchmark") < p50("typical", "adu_benchmark")
+    ck["S3_mm_tod_not_higher"] = all(p50("downturn", k) <= p50("typical", k) for k in ["missing_middle_benchmark", "tod_benchmark"])
+    blk = {c: a[c]["economy_conditions"] for c in CONDITIONS}
+    same = lambda bl: json.dumps({k: nochosen(v) for k, v in bl["conditions"].items()}, sort_keys=True)
+    ck["S4_blocks_identical_across_runs"] = all(same(blk[c]) == same(blk["typical"]) and blk[c]["conditions"][c]["chosen"] for c in CONDITIONS)
+    ck["S4_headline_equals_entry"] = all(_rng(a[c]["baseline"]["five_year_total"]) == _rng(ea[c]["baseline_five_year"])
+                                         and all(_rng(inc(a[c], k)) == _rng(ea[c]["increments_five_year"][k]) for k in SCEN) for c in CONDITIONS)
+    ck["S4_adu_mm_tod_same_typical_expansion"] = all(ea["expansion"]["increments_five_year"][k] == ea["typical"]["increments_five_year"][k] for k in NOT_BASELINE)
+    ck["S4_parking_fee_ordered"] = all(p50("downturn", k) < p50("typical", k) < p50("expansion", k) for k in on_base)
+    ranges = [ea[c]["baseline_five_year"] for c in CONDITIONS] + [ea[c]["increments_five_year"][k] for c in CONDITIONS for k in ea[c]["increments_five_year"]]
+    ck["S4_p10_le_p50_le_p90"] = all(r["p10"] <= r["p50"] <= r["p90"] for r in ranges)
+    ck["S4_label_verbatim"] = (ea["downturn"].get("stress_path", {}).get("label") == STRESS_LABEL
+                               and blk["typical"].get("downturn_stress_path", {}).get("label") == STRESS_LABEL)
+    tab = lambda e: {c: {"baseline_five_year": e[c]["baseline_five_year"], **{k: e[c]["increments_five_year"][k] for k in SCEN}} for c in CONDITIONS}
+    return ck, {"before": tab(eb), "after": tab(ea)}
+
+
+def stress_compare() -> int:
+    masked = no_inspection.masked_fips()
+    out: dict[str, dict] = {"experiment": "E-135", "decision": "D-173", "label": STRESS_LABEL, "states": {}}
+    ok = True
+    for st in ["42", "33", *sorted(masked)]:
+        checks, table = stress_check(st)
+        passed = all(checks.values())
+        ok &= passed
+        if st in masked:
+            out["states"][st] = {"masked_D157": True, "pass": passed}  # pass/fail only
+            print(st, "masked (D-157):", "pass" if passed else "FAIL")
+        else:
+            out["states"][st] = {"pass": passed, "checks": checks, "five_year_by_condition": table}
+            print(st, "pass" if passed else "FAIL", {k: v for k, v in checks.items() if not v} or "")
+    out["pass"] = ok
+    E135_RUNS.parent.mkdir(parents=True, exist_ok=True)
+    E135_RUNS.write_text(json.dumps(out, indent=1) + "\n")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -253,9 +343,17 @@ def main() -> int:
     r = sub.add_parser("runs")
     r.add_argument("--draws")
     r.add_argument("--reuse", action="store_true")
+    sr = sub.add_parser("stress-runs")
+    sr.add_argument("--label", required=True, choices=["before", "after"])
+    sr.add_argument("--draws")
+    sub.add_parser("stress-compare")
     a = ap.parse_args()
     global REUSE
     REUSE = getattr(a, "reuse", False)
+    if a.cmd == "stress-runs":
+        return stress_runs(a.label, a.draws)
+    if a.cmd == "stress-compare":
+        return stress_compare()
     return build(ROOT / a.rows) if a.cmd == "build" else runs(a.draws)
 
 
