@@ -69,7 +69,8 @@
       "what": "Session laws (enacted bill text as filed, PDF)",
       "hosts": [
         "lawfilesext.leg.wa.gov",
-        "leg.wa.gov"
+        "leg.wa.gov",
+        "app.leg.wa.gov"
       ],
       "access": "automated",
       "terms_url": "https://leg.wa.gov/disclaimer/",
@@ -212,6 +213,761 @@
       "robots_checked": "2026-10-18",
       "robots_result": "leginfo.legislature.ca.gov: HTTP 403 (Cloudflare challenge), unreadable; downloads.leginfo.legislature.ca.gov: HTTP 404 (no rules), verified with the Homebrew OpenSSL CA bundle.",
       "downloads": []
+    },
+    {
+      "id": "ak_leg",
+      "publisher": "Alaska State Legislature (akleg.gov)",
+      "what": "Official statute text: AS 29.40 (planning, platting and land use regulation)",
+      "hosts": [
+        "www.akleg.gov"
+      ],
+      "home": "https://www.akleg.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://www.akleg.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.akleg.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: AS 29.40 (planning, platting and land use regulation)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "az_leg",
+      "publisher": "Arizona State Legislature (azleg.gov)",
+      "what": "Official statute text: A.R.S. 9-462 to 9-462.05 (municipal zoning)",
+      "hosts": [
+        "www.azleg.gov"
+      ],
+      "home": "https://www.azleg.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://www.azleg.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.azleg.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 120.",
+      "downloads": [
+        "statute pages or PDFs: A.R.S. 9-462 to 9-462.05 (municipal zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *",
+        "Crawl-delay: 120"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "co_leg",
+      "publisher": "Colorado General Assembly, Office of Legislative Legal Services (leg.colorado.gov)",
+      "what": "Official statute text: C.R.S. 31-23-301 to 31-23-316 (municipal zoning)",
+      "hosts": [
+        "content.leg.colorado.gov",
+        "leg.colorado.gov"
+      ],
+      "home": "https://leg.colorado.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://content.leg.colorado.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: content.leg.colorado.gov: '*' group with path rules that do not cover the statute pages; leg.colorado.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: C.R.S. 31-23-301 to 31-23-316 (municipal zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *",
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "de_leg",
+      "publisher": "Delaware General Assembly, Delaware Code Online (delcode.delaware.gov)",
+      "what": "Official statute text: 22 Del. C. ch. 3 (municipal zoning regulations)",
+      "hosts": [
+        "delcode.delaware.gov"
+      ],
+      "home": "https://delcode.delaware.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://delcode.delaware.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: delcode.delaware.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: 22 Del. C. ch. 3 (municipal zoning regulations)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "dc_council",
+      "publisher": "Council of the District of Columbia, D.C. Law Library (code.dccouncil.gov)",
+      "what": "Official statute text: D.C. Code 6-641.01 to 6-641.07 (Zoning Act)",
+      "hosts": [
+        "code.dccouncil.gov"
+      ],
+      "home": "https://code.dccouncil.gov/",
+      "access": "limited",
+      "limited_reason": "robots bar AI crawlers ('User-agent: ClaudeBot' / 'Disallow: /', likewise GPTBot, CCBot, Google-Extended, Bytespider) and signal 'Content-signal: search=yes,ai-train=no'; this corpus is gathered by an AI-directed pipeline, so the D.C. Code is not downloaded (reviewed 2026-10-18).",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms page linked from the home page; access decided by the robots file's AI lines.",
+      "robots_url": "https://code.dccouncil.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "'User-Agent: *' / 'Allow: /' with AI crawlers disallowed by name and 'Content-signal: search=yes,ai-train=no' (2026-10-18).",
+      "downloads": [],
+      "robots_quote": [
+        "User-Agent: *",
+        "Content-signal: search=yes,ai-train=no",
+        "Allow: /",
+        "User-agent: Bytespider",
+        "Disallow: /",
+        "User-agent: CCBot",
+        "Disallow: /",
+        "User-agent: ClaudeBot",
+        "Disallow: /",
+        "User-agent: Google-Extended",
+        "Disallow: /",
+        "User-agent: GPTBot",
+        "Disallow: /",
+        "User-agent: *",
+        "Disallow: /_*"
+      ]
+    },
+    {
+      "id": "fl_leg",
+      "publisher": "Florida Legislature, Online Sunshine (leg.state.fl.us)",
+      "what": "Official statute text: F.S. ch. 163 part II (growth policy; county and municipal planning; land development regulation)",
+      "hosts": [
+        "www.leg.state.fl.us"
+      ],
+      "home": "https://www.leg.state.fl.us/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://www.leg.state.fl.us/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.leg.state.fl.us: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: F.S. ch. 163 part II (growth policy; county and municipal planning; land development regulation)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "hi_leg",
+      "publisher": "Hawaii State Legislature (capitol.hawaii.gov)",
+      "what": "Official statute text: HRS 46-4 (county zoning)",
+      "hosts": [
+        "www.capitol.hawaii.gov"
+      ],
+      "home": "https://www.capitol.hawaii.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://www.capitol.hawaii.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.capitol.hawaii.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: HRS 46-4 (county zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "id_leg",
+      "publisher": "Idaho Legislature (legislature.idaho.gov)",
+      "what": "Official statute text: Idaho Code 67-65 (Local Land Use Planning Act)",
+      "hosts": [
+        "legislature.idaho.gov"
+      ],
+      "home": "https://legislature.idaho.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://legislature.idaho.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: legislature.idaho.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 1; User-agent: ChatGPT-User; User-agent: GPTBot; User-agent: PerplexityBot.",
+      "downloads": [
+        "statute pages or PDFs: Idaho Code 67-65 (Local Land Use Planning Act)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *",
+        "User-agent: ChatGPT-User",
+        "Crawl-delay: 1",
+        "User-agent: GPTBot",
+        "Crawl-delay: 1",
+        "User-agent: PerplexityBot"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "ia_leg",
+      "publisher": "Iowa Legislature (legis.iowa.gov)",
+      "what": "Official statute text: Iowa Code ch. 414 (city zoning)",
+      "hosts": [
+        "www.legis.iowa.gov"
+      ],
+      "home": "https://www.legis.iowa.gov/",
+      "access": "automated",
+      "terms_url": "https://www.legis.iowa.gov/law/disclaimer",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Disclaimer: the restrictions on reproduction concern an image (photograph) on the site; nothing restricts automated access to or reuse of the statute text, an official public record.",
+      "robots_url": "https://www.legis.iowa.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.legis.iowa.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: Iowa Code ch. 414 (city zoning)"
+      ],
+      "terms_anchor": "",
+      "terms_end": "",
+      "terms_page_sha256": "b8226e9fa51271500fde5ba6ac1ed00ce4d837776bcc94671dce6816a4042c76",
+      "terms_quote": [
+        "Unauthorized reproduction, distribution, modification, or commercial use of this image is prohibited.",
+        "Permission for any other use must be obtained in advance by submitting a written ...",
+        "The image may not be copied, reproduced, distributed, or otherwise used without prior written ..."
+      ],
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "terms_whole_page": true
+    },
+    {
+      "id": "ks_leg",
+      "publisher": "Kansas Office of Revisor of Statutes (ksrevisor.gov)",
+      "what": "Official statute text: K.S.A. 12-741 to 12-771 (planning and zoning)",
+      "hosts": [
+        "www.ksrevisor.gov"
+      ],
+      "home": "https://www.ksrevisor.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://www.ksrevisor.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.ksrevisor.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: K.S.A. 12-741 to 12-771 (planning and zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "ky_leg",
+      "publisher": "Kentucky General Assembly (legislature.ky.gov)",
+      "what": "Official statute text: KRS ch. 100 (planning and zoning)",
+      "hosts": [
+        "apps.legislature.ky.gov"
+      ],
+      "home": "https://apps.legislature.ky.gov/law/statutes/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://apps.legislature.ky.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: apps.legislature.ky.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: KRS ch. 100 (planning and zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "la_leg",
+      "publisher": "Louisiana State Legislature (legis.la.gov)",
+      "what": "Official statute text: R.S. 33:4780.40 to 33:4780.50 (parish zoning)",
+      "hosts": [
+        "legis.la.gov"
+      ],
+      "home": "https://legis.la.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://legis.la.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: legis.la.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: R.S. 33:4780.40 to 33:4780.50 (parish zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "md_leg",
+      "publisher": "Maryland General Assembly (mgaleg.maryland.gov)",
+      "what": "Official statute text: Md. Code, Land Use 4-101 to 4-105 (zoning, non-charter counties and municipalities)",
+      "hosts": [
+        "mgaleg.maryland.gov"
+      ],
+      "home": "https://mgaleg.maryland.gov/mgawebsite/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://mgaleg.maryland.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: mgaleg.maryland.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: Md. Code, Land Use 4-101 to 4-105 (zoning, non-charter counties and municipalities)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "ma_leg",
+      "publisher": "Massachusetts Legislature (malegislature.gov)",
+      "what": "Official statute text: M.G.L. ch. 40A (the Zoning Act)",
+      "hosts": [
+        "malegislature.gov"
+      ],
+      "home": "https://malegislature.gov/",
+      "access": "automated",
+      "terms_url": "https://malegislature.gov/StateHouse/TermsAndConditions",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Terms of use: photographs and video may not be reproduced without permission, and the General Court claims copyright in the site's design and layout; the General Laws text is an official public record, quoted with citation; nothing bars automated access.",
+      "robots_url": "https://malegislature.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: malegislature.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: M.G.L. ch. 40A (the Zoning Act)"
+      ],
+      "terms_anchor": "",
+      "terms_end": "",
+      "terms_page_sha256": "52d0537033d19f113b6e7092a6ce903bf751507d8a7d0594c7bb16ba35c7397a",
+      "terms_quote": [
+        "This document contains terms of use for the General Court website.",
+        "Images and Copyright No photograph or video on this website may be downloaded, reproduced ...",
+        "To request permission to use a photograph or video, please contact the General Court ..."
+      ],
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "terms_whole_page": true
+    },
+    {
+      "id": "mi_leg",
+      "publisher": "Michigan Legislature (legislature.mi.gov)",
+      "what": "Official statute text: MCL 125.3101 et seq. (Michigan Zoning Enabling Act)",
+      "hosts": [
+        "www.legislature.mi.gov"
+      ],
+      "home": "https://www.legislature.mi.gov/",
+      "access": "automated",
+      "terms_url": "https://www.legislature.mi.gov/Home/AutomatedDataCollectionPolicy",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Automated Data Collection Policy: automated requests are allowed at most one per second and may be blocked under high load; this run spaces requests at least one second apart.",
+      "robots_url": "https://www.legislature.mi.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.legislature.mi.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: MCL 125.3101 et seq. (Michigan Zoning Enabling Act)"
+      ],
+      "terms_anchor": "",
+      "terms_end": "",
+      "terms_page_sha256": "1543bc4800b1893031f3e20db2b3e3595c8436e0f586e53a158053f4f782adad",
+      "terms_quote": [
+        "Automated requests are limited to a maximum of one (1) request per second.",
+        "During periods of high server load, automated data collection may be temporarily blocked or ...",
+        "Resources Resources exist which may reduce the need to crawl the site: https://legislature.mi.gov/litwebservices/litwebservices.asmx The ..."
+      ],
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "terms_whole_page": true
+    },
+    {
+      "id": "mn_leg",
+      "publisher": "Minnesota Office of the Revisor of Statutes (revisor.mn.gov)",
+      "what": "Official statute text: Minn. Stat. 462.351 to 462.365 (municipal planning)",
+      "hosts": [
+        "www.revisor.mn.gov"
+      ],
+      "home": "https://www.revisor.mn.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://www.revisor.mn.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.revisor.mn.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: Minn. Stat. 462.351 to 462.365 (municipal planning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "ne_leg",
+      "publisher": "Nebraska Legislature (nebraskalegislature.gov)",
+      "what": "Official statute text: Neb. Rev. Stat. 19-901 to 19-915 (city and village zoning)",
+      "hosts": [
+        "nebraskalegislature.gov"
+      ],
+      "home": "https://nebraskalegislature.gov/",
+      "access": "automated",
+      "terms_url": "https://nebraskalegislature.gov/contact/disclaimer.php",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Disclaimer page: no clause restricts automated access or reuse of statute text.",
+      "robots_url": "https://nebraskalegislature.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: nebraskalegislature.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 3.",
+      "downloads": [
+        "statute pages or PDFs: Neb. Rev. Stat. 19-901 to 19-915 (city and village zoning)"
+      ],
+      "terms_anchor": "",
+      "terms_end": "",
+      "terms_page_sha256": "aa4ccc5629406eace89f13e6d3fc84940a2e58cc055c96789e26cd3962218654",
+      "terms_quote": [
+        "Apply to work for the Legislature Apply Here Frequent Questions Americans with Disabilities Act ..."
+      ],
+      "robots_quote": [
+        "User-agent: *",
+        "Crawl-delay: 3"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "terms_whole_page": true
+    },
+    {
+      "id": "nv_leg",
+      "publisher": "Nevada Legislature (leg.state.nv.us)",
+      "what": "Official statute text: NRS ch. 278 (planning and zoning)",
+      "hosts": [
+        "www.leg.state.nv.us"
+      ],
+      "home": "https://www.leg.state.nv.us/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://www.leg.state.nv.us/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.leg.state.nv.us: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: NRS ch. 278 (planning and zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "nc_leg",
+      "publisher": "North Carolina General Assembly (ncleg.gov)",
+      "what": "Official statute text: G.S. ch. 160D (local planning and development regulation)",
+      "hosts": [
+        "www.ncleg.gov"
+      ],
+      "home": "https://www.ncleg.gov/",
+      "access": "automated",
+      "terms_url": "https://www.ncleg.gov/Disclaimer",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Disclaimer: the use limits concern photographs and graphics; nothing restricts automated access or reuse of statute text.",
+      "robots_url": "https://www.ncleg.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.ncleg.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: G.S. ch. 160D (local planning and development regulation)"
+      ],
+      "terms_anchor": "",
+      "terms_end": "",
+      "terms_page_sha256": "71de6517cb7cdfb49c6a3892aa64219d94297b7e6353cd4af238209bf87238c4",
+      "terms_quote": [
+        "Use of Photographs and Graphics Photographs and graphics on the North Carolina General Assembly ...",
+        "Photos of House and Senate Members on the individual NCGA Website member webpages are ..."
+      ],
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "terms_whole_page": true
+    },
+    {
+      "id": "nd_leg",
+      "publisher": "North Dakota Legislative Branch (ndlegis.gov)",
+      "what": "Official statute text: N.D.C.C. ch. 40-47 (city zoning)",
+      "hosts": [
+        "ndlegis.gov"
+      ],
+      "home": "https://ndlegis.gov/",
+      "access": "automated",
+      "terms_url": "https://ndlegis.gov/disclaimer",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Disclaimer and privacy statement: the server logs visits; no clause restricts automated access or reuse of the code text.",
+      "robots_url": "https://ndlegis.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: ndlegis.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: N.D.C.C. ch. 40-47 (city zoning)"
+      ],
+      "terms_anchor": "",
+      "terms_end": "",
+      "terms_page_sha256": "44029dd73cb12cdf201ff1093405c72eea97071108d35cd4d4ef8443eb54ff57",
+      "terms_quote": [
+        "For each visitor to our website, our web server automatically gathers and stores certain ...",
+        "The visitor's email address is not automatically collected."
+      ],
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "terms_whole_page": true
+    },
+    {
+      "id": "oh_leg",
+      "publisher": "Ohio Legislative Service Commission, Ohio Laws (codes.ohio.gov)",
+      "what": "Official statute text: R.C. ch. 713 (planning commissions; municipal zoning)",
+      "hosts": [
+        "codes.ohio.gov"
+      ],
+      "home": "https://codes.ohio.gov/",
+      "access": "automated",
+      "terms_url": "https://codes.ohio.gov/legal/disclaimer",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Disclaimer: use of the service for unlawful activity is barred; nothing restricts automated access or reuse of the Revised Code text.",
+      "robots_url": "https://codes.ohio.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: codes.ohio.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: R.C. ch. 713 (planning commissions; municipal zoning)"
+      ],
+      "terms_anchor": "",
+      "terms_end": "",
+      "terms_page_sha256": "a7e5e2c9acb6a1ac0be0433ad619a27b5701aec9aef6524b1690d8b283773120",
+      "terms_quote": [
+        "The use of this service to engage in any activity which constitutes violation of ..."
+      ],
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "terms_whole_page": true
+    },
+    {
+      "id": "ri_leg",
+      "publisher": "State of Rhode Island General Assembly (rilegislature.gov)",
+      "what": "Official statute text: R.I. Gen. Laws ch. 45-24 (zoning ordinances)",
+      "hosts": [
+        "webserver.rilegislature.gov"
+      ],
+      "home": "https://webserver.rilegislature.gov/Statutes/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://webserver.rilegislature.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: webserver.rilegislature.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: R.I. Gen. Laws ch. 45-24 (zoning ordinances)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "sc_leg",
+      "publisher": "South Carolina Legislature (scstatehouse.gov)",
+      "what": "Official statute text: S.C. Code ch. 6-29 (comprehensive planning)",
+      "hosts": [
+        "www.scstatehouse.gov"
+      ],
+      "home": "https://www.scstatehouse.gov/",
+      "access": "automated",
+      "terms_url": "https://www.scstatehouse.gov/disclaimer.php",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Disclaimer: the information is \"intended for personal, not commercial, uses\"; this is a non-commercial open-source project using the code text with citation; nothing bars automated access.",
+      "robots_url": "https://www.scstatehouse.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: www.scstatehouse.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: S.C. Code ch. 6-29 (comprehensive planning)"
+      ],
+      "terms_anchor": "",
+      "terms_end": "",
+      "terms_page_sha256": "7f416d0334c079a9b9e011475fd53364801a1b19b29525f6866000db7be16654",
+      "terms_quote": [
+        "This information is intended for personal, not commercial, uses."
+      ],
+      "robots_quote": [
+        "User-Agent:*"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "terms_whole_page": true
+    },
+    {
+      "id": "sd_leg",
+      "publisher": "South Dakota Legislature (sdlegislature.gov)",
+      "what": "Official statute text: SDCL ch. 11-4 (municipal planning and zoning)",
+      "hosts": [
+        "sdlegislature.gov"
+      ],
+      "home": "https://sdlegislature.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://sdlegislature.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: sdlegislature.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: SDCL ch. 11-4 (municipal planning and zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "vt_leg",
+      "publisher": "Vermont General Assembly (legislature.vermont.gov)",
+      "what": "Official statute text: 24 V.S.A. ch. 117 (municipal and regional planning and development)",
+      "hosts": [
+        "legislature.vermont.gov"
+      ],
+      "home": "https://legislature.vermont.gov/",
+      "access": "automated",
+      "terms_url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "Disclaimers: unauthorized attempts to upload or change information are barred; nothing restricts reading or reusing the statute text; robots asks for a 30-second crawl delay, which the run honours.",
+      "robots_url": "https://legislature.vermont.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: legislature.vermont.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 30.",
+      "downloads": [
+        "statute pages or PDFs: 24 V.S.A. ch. 117 (municipal and regional planning and development)"
+      ],
+      "terms_anchor": "",
+      "terms_end": "",
+      "terms_page_sha256": "c34f87fe6adb0d592148b72bf5b1935ad3eaf4fdee03bf09a5e16ff66a7858c9",
+      "terms_quote": [
+        "Unauthorized Use Unauthorized attempts to upload information or change information on this site are ...",
+        "Developers Copyright 2026 State of Vermont."
+      ],
+      "robots_quote": [
+        "User-agent: *",
+        "Crawl-delay: 30"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "terms_whole_page": true
+    },
+    {
+      "id": "va_leg",
+      "publisher": "Virginia Legislative Information System, Code of Virginia (law.lis.virginia.gov)",
+      "what": "Official statute text: Va. Code 15.2-2280 to 15.2-2316 (zoning)",
+      "hosts": [
+        "law.lis.virginia.gov"
+      ],
+      "home": "https://law.lis.virginia.gov/",
+      "access": "limited",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://law.lis.virginia.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: law.lis.virginia.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [],
+      "terms_page_sha256": null,
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+      "limited_reason": "Section pages write the statute text by script (the served HTML holds only a print template); the data service needs an account. Checked 2026-10-18."
+    },
+    {
+      "id": "wv_leg",
+      "publisher": "West Virginia Legislature, West Virginia Code (code.wvlegislature.gov)",
+      "what": "Official statute text: W. Va. Code art. 8A-7 (zoning ordinance)",
+      "hosts": [
+        "code.wvlegislature.gov"
+      ],
+      "home": "https://code.wvlegislature.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://code.wvlegislature.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: code.wvlegislature.gov: '*' group with path rules that do not cover the statute pages.",
+      "downloads": [
+        "statute pages or PDFs: W. Va. Code art. 8A-7 (zoning ordinance)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [
+        "User-agent: *"
+      ],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "wi_leg",
+      "publisher": "Wisconsin State Legislature (docs.legis.wisconsin.gov)",
+      "what": "Official statute text: Wis. Stat. 62.23 (city planning and zoning)",
+      "hosts": [
+        "docs.legis.wisconsin.gov"
+      ],
+      "home": "https://docs.legis.wisconsin.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://docs.legis.wisconsin.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: docs.legis.wisconsin.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: Wis. Stat. 62.23 (city planning and zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
+    },
+    {
+      "id": "wy_leg",
+      "publisher": "Wyoming Legislature (wyoleg.gov)",
+      "what": "Official statute text: W.S. 15-1-601 to 15-1-611 (city and town planning and zoning)",
+      "hosts": [
+        "wyoleg.gov"
+      ],
+      "home": "https://wyoleg.gov/",
+      "access": "automated",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_summary": "No terms-of-use page found among the home page's terms, disclaimer, legal and policy links (checked 2026-10-18; pages that were only privacy, accessibility or workplace policies do not govern reuse). Official statute text, a public record; quoted with citation.",
+      "robots_url": "https://wyoleg.gov/robots.txt",
+      "robots_checked": "2026-10-18",
+      "robots_result": "Checked 2026-10-18: wyoleg.gov: no group for '*' or an AI agent: allowed.",
+      "downloads": [
+        "statute pages or PDFs: W.S. 15-1-601 to 15-1-611 (city and town planning and zoning)"
+      ],
+      "terms_page_sha256": null,
+      "robots_quote": [],
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed"
     }
   ]
 }

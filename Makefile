@@ -14,6 +14,7 @@
 #   make law-reach    reach, conflict and preemption check: PA's HB 2186, SB 1346 and starter bills (D-195); NH's starter bills (D-197)
 #   make law-starter-nh  New Hampshire ADU and missing-middle starter bills, Word and PDF with impact appendix (D-197)
 #   make law-loopholes-nh  New Hampshire durability report for the two starter bills, homes at stake from one run (D-197)
+#   make law-health   all 51 jurisdictions: adapter, last snapshot, counts, tier, limit reasons; offline (D-198)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
@@ -33,7 +34,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -66,8 +67,9 @@ test:
 # Hampshire corpus from gc.nh.gov (one request per 11 s, about 20 min) -> data/law/nh/<date>/ (about 9 MB in all, not committed). No API keys.
 law-data:
 	uv run --frozen python -m pipeline.law.pa acquire
-	uv run --frozen python -m pipeline.law.states acquire
 	uv run --frozen python -m pipeline.law.nh acquire
+	uv run --frozen python -m pipeline.law.jurisdictions review
+	uv run --frozen python -m pipeline.law.jurisdictions acquire
 	node packages/law/src/cli.ts snapshot
 	node packages/law/src/cli.ts snapshot --state nh
 
@@ -117,6 +119,11 @@ law-loopholes-nh:
 law-reach:
 	node packages/law/src/cli.ts reach
 	node packages/law/src/cli.ts reach --state nh
+
+# All 51 jurisdictions (packages/law, L8; D-198): health check, offline, from the stored law snapshots: adapter, last
+# snapshot, record counts, coverage tier and the reason for any limit (network use only in law-data).
+law-health:
+	node packages/law/src/cli.ts health
 
 # The law package (packages/law, LAW-MOTOR-BUILD.md; D-186): its own typecheck, tests and rules. Needs no model run.
 test-law:

@@ -2,7 +2,7 @@
  "bill": {
   "schema_version": 1,
   "kind": "glassbox.starter_bill",
-  "law_package_version": "0.7.0",
+  "law_package_version": "0.8.0",
   "bill": "adu",
   "name": "Accessory dwelling units",
   "jurisdiction": {
@@ -169,7 +169,7 @@
   "lever_settings": {
    "schema_version": 1,
    "kind": "glassbox.lever_settings",
-   "law_package_version": "0.7.0",
+   "law_package_version": "0.8.0",
    "jurisdiction": {
     "state_fips": "33",
     "name": "New Hampshire"
@@ -263,6 +263,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "7c2ac236c24ae3d90dcbfbcac56894956b454f3993c62644f9f227ddf249c119",
- "html_sha256": "111d6da17ae7e7ec1b32b6e1df85652a441572f4dd59b15c105dab838c99e59c"
+ "docx_sha256": "16cf9d61f8d38cf90eedb5726c3cbdde4c4951e4afb12460667a445a89fbd1ef",
+ "html_sha256": "bba51465768a93ffd3b9ab7af7659f6c825f12ecbe9fde52a6843272683a19ee"
 }

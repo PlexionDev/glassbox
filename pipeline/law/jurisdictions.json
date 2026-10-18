@@ -1,0 +1,837 @@
+{
+ "note": "Every jurisdiction's law adapter config (LAW-MOTOR-BUILD.md L8; D-198): one framework (pipeline/law/jurisdictions.py), per-jurisdiction sources, documents and section-heading patterns only. adapter pa and nh are the full L2-L7 adapters; generic collects the zoning-enabling statute named in statute_scope from the official source in pipeline/law/sources.json (terms and robots reviewed first); limited records why nothing is downloaded, with the date of the check. Washington, North Carolina, Michigan and Montana are D-157 states for model outputs only: their law text is collected, with no lever mapping.",
+ "jurisdictions": [
+  {
+   "abbr": "AL",
+   "fips": "01",
+   "name": "Alabama",
+   "adapter": "limited",
+   "limited": {
+    "reason": "robots rules unreadable: https://alison.legislature.state.al.us/robots.txt answers with an HTML page, so no path may be assumed allowed and nothing is downloaded",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "AK",
+   "fips": "02",
+   "name": "Alaska",
+   "adapter": "generic",
+   "source": "ak_leg",
+   "statute_scope": "AS 29.40 (planning, platting and land use regulation)",
+   "statutes": [
+    {
+     "id": "AS-29.40",
+     "code": "AS",
+     "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.40.010&secEnd=29.40.200",
+     "split": "^Sec\\. (29\\.40\\.\\d+)\\. (.+)$"
+    }
+   ]
+  },
+  {
+   "abbr": "AZ",
+   "fips": "04",
+   "name": "Arizona",
+   "adapter": "generic",
+   "source": "az_leg",
+   "statute_scope": "A.R.S. 9-462 to 9-462.05 (municipal zoning)",
+   "statutes": [
+    {
+     "id": "ARS-9-462",
+     "code": "A.R.S.",
+     "urls": [
+      "https://www.azleg.gov/ars/9/00462.htm",
+      "https://www.azleg.gov/ars/9/00462-01.htm",
+      "https://www.azleg.gov/ars/9/00462-02.htm",
+      "https://www.azleg.gov/ars/9/00462-03.htm",
+      "https://www.azleg.gov/ars/9/00462-04.htm",
+      "https://www.azleg.gov/ars/9/00462-05.htm"
+     ],
+     "single": "^(9-462(?:\\.\\d+)?) ?\\. (.+)$",
+     "start": "^9-462(?:\\.\\d+)? ?\\. "
+    }
+   ]
+  },
+  {
+   "abbr": "AR",
+   "fips": "05",
+   "name": "Arkansas",
+   "adapter": "limited",
+   "limited": {
+    "reason": "no official free text host: the Arkansas Code is published through a private vendor's site linked from arkleg.state.ar.us, which is not used (mirrors and vendor sites are not sources)",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "CA",
+   "fips": "06",
+   "name": "California",
+   "adapter": "limited",
+   "limited": {
+    "reason": "access refused and certificate not verifiable: leginfo.legislature.ca.gov answers HTTP 403 to the project, and the bulk download host's certificate fails verification (recorded in L3)",
+    "evidence": "pipeline/law/sources.json#ca_leginfo"
+   },
+   "source": "ca_leginfo"
+  },
+  {
+   "abbr": "CO",
+   "fips": "08",
+   "name": "Colorado",
+   "adapter": "generic",
+   "source": "co_leg",
+   "statute_scope": "C.R.S. 31-23-301 to 31-23-316 (municipal zoning)",
+   "statutes": [
+    {
+     "id": "CRS-31",
+     "code": "C.R.S.",
+     "format": "pdf",
+     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-31.pdf",
+     "split": "^(31-\\d+-\\d+(?:\\.\\d+)?)\\. (.+)$",
+     "scope": "^31-23-3"
+    }
+   ]
+  },
+  {
+   "abbr": "CT",
+   "fips": "09",
+   "name": "Connecticut",
+   "adapter": "limited",
+   "limited": {
+    "reason": "TLS certificate not verifiable: www.cga.ct.gov does not present a chain that verifies against the system trust store (unable to get local issuer certificate); TLS verification is never disabled",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "DE",
+   "fips": "10",
+   "name": "Delaware",
+   "adapter": "generic",
+   "source": "de_leg",
+   "statute_scope": "22 Del. C. ch. 3 (municipal zoning regulations)",
+   "statutes": [
+    {
+     "id": "22DelC-3",
+     "code": "Del. C.",
+     "urls": [
+      "https://delcode.delaware.gov/title22/c003/sc01/index.html",
+      "https://delcode.delaware.gov/title22/c003/sc02/index.html"
+     ],
+     "split": "^(3\\d\\d[A-Z]?)\\. (.+)$"
+    }
+   ]
+  },
+  {
+   "abbr": "DC",
+   "fips": "11",
+   "name": "District of Columbia",
+   "adapter": "limited",
+   "source": "dc_council",
+   "limited": {
+    "reason": "robots bar AI crawlers by name (ClaudeBot, GPTBot, CCBot, Google-Extended, Bytespider) and signal ai-train=no; this corpus is gathered by an AI-directed pipeline, so the D.C. Code is not downloaded",
+    "evidence": "pipeline/law/sources.json#dc_council (reviewed 2026-10-18)"
+   }
+  },
+  {
+   "abbr": "FL",
+   "fips": "12",
+   "name": "Florida",
+   "adapter": "generic",
+   "source": "fl_leg",
+   "statute_scope": "F.S. ch. 163 part II (growth policy; county and municipal planning; land development regulation)",
+   "statutes": [
+    {
+     "id": "FS-163",
+     "code": "F.S.",
+     "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0163/0163.html",
+     "split": "^(163\\.\\d+)\\s+(.+?)\\.?—",
+     "scope": "^163\\.3[12]"
+    }
+   ]
+  },
+  {
+   "abbr": "GA",
+   "fips": "13",
+   "name": "Georgia",
+   "adapter": "limited",
+   "limited": {
+    "reason": "robots rules unreadable: https://www.legis.ga.gov/robots.txt answers with an HTML page; the Official Code of Georgia Annotated is published through a private vendor's site, which is not used",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "HI",
+   "fips": "15",
+   "name": "Hawaii",
+   "adapter": "generic",
+   "source": "hi_leg",
+   "statute_scope": "HRS 46-4 (county zoning)",
+   "statutes": [
+    {
+     "id": "HRS-46-4",
+     "code": "HRS",
+     "url": "https://www.capitol.hawaii.gov/hrscurrent/Vol02_Ch0046-0115/HRS0046/HRS_0046-0004.htm",
+     "single": "^§(46-4) (.+)$",
+     "start": "^§46-4 "
+    }
+   ]
+  },
+  {
+   "abbr": "ID",
+   "fips": "16",
+   "name": "Idaho",
+   "adapter": "generic",
+   "source": "id_leg",
+   "statute_scope": "Idaho Code 67-65 (Local Land Use Planning Act)",
+   "statutes": [
+    {
+     "id": "IC-67-65",
+     "code": "Idaho Code",
+     "format": "pdf",
+     "url": "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title67/T67CH65.pdf",
+     "running": "(?<![\\d-])(67-65\\d\\d[A-Z]?)\\.\\s+([A-Z][A-Z ,;'—\\-]{3,200}?)\\.\\s",
+     "normalize": [
+      [
+       "(\\d) - (\\d)",
+       "\\1-\\2"
+      ],
+      [
+       " ([.,;])",
+       "\\1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "abbr": "IL",
+   "fips": "17",
+   "name": "Illinois",
+   "adapter": "limited",
+   "limited": {
+    "reason": "TLS certificate not verifiable: www.ilga.gov does not present a chain that verifies against the system trust store (unable to get local issuer certificate); TLS verification is never disabled",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "IN",
+   "fips": "18",
+   "name": "Indiana",
+   "adapter": "limited",
+   "limited": {
+    "reason": "robots rules unreadable: https://iga.in.gov/robots.txt answers with an HTML page, so nothing is downloaded",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "IA",
+   "fips": "19",
+   "name": "Iowa",
+   "adapter": "generic",
+   "source": "ia_leg",
+   "statute_scope": "Iowa Code ch. 414 (city zoning)",
+   "statutes": [
+    {
+     "id": "IC-414",
+     "code": "Iowa Code",
+     "format": "pdf",
+     "url": "https://www.legis.iowa.gov/docs/code/414.pdf",
+     "running": "(?<![\\d.§])(414\\.\\d+[A-Z]?)\\s+([A-Z][^.]{3,200}?)\\.\\s"
+    }
+   ]
+  },
+  {
+   "abbr": "KS",
+   "fips": "20",
+   "name": "Kansas",
+   "adapter": "generic",
+   "source": "ks_leg",
+   "statute_scope": "K.S.A. 12-741 to 12-771 (planning and zoning)",
+   "statutes": [
+    {
+     "id": "KSA-12-7",
+     "code": "K.S.A.",
+     "url": "https://www.ksrevisor.gov/statutes/ksa_ch12.html",
+     "follow": {
+      "rx": "href=\"(/statutes/chapters/ch12/012_007_00(?:4[1-9]|[5-7]\\d)\\w*\\.html)\"",
+      "parse": {
+       "single": "^(12-7\\d\\d[a-z]?)\\.?\\s*(.*)$",
+       "start": "^12-7\\d\\d[a-z]?\\b"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "abbr": "KY",
+   "fips": "21",
+   "name": "Kentucky",
+   "adapter": "generic",
+   "source": "ky_leg",
+   "statute_scope": "KRS ch. 100 (planning and zoning)",
+   "statutes": [
+    {
+     "id": "KRS-100",
+     "code": "KRS",
+     "url": "https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=37543",
+     "follow": {
+      "rx": "href=\"(statute\\.aspx\\?id=\\d+)\"",
+      "format": "pdf",
+      "parse": {
+       "single": "^(100\\.\\d+)\\s+(.+)$",
+       "start": "^100\\.\\d+\\s"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "abbr": "LA",
+   "fips": "22",
+   "name": "Louisiana",
+   "adapter": "generic",
+   "source": "la_leg",
+   "statute_scope": "R.S. 33:4780.40 to 33:4780.50 (parish zoning)",
+   "statutes": [
+    {
+     "id": "RS-33-4780",
+     "code": "R.S.",
+     "urls": [
+      "https://legis.la.gov/Legis/Law.aspx?d=91176",
+      "https://legis.la.gov/Legis/Law.aspx?d=91177",
+      "https://legis.la.gov/Legis/Law.aspx?d=91178",
+      "https://legis.la.gov/Legis/Law.aspx?d=91179",
+      "https://legis.la.gov/Legis/Law.aspx?d=91180",
+      "https://legis.la.gov/Legis/Law.aspx?d=91181",
+      "https://legis.la.gov/Legis/Law.aspx?d=91182",
+      "https://legis.la.gov/Legis/Law.aspx?d=91183",
+      "https://legis.la.gov/Legis/Law.aspx?d=91184",
+      "https://legis.la.gov/Legis/Law.aspx?d=91185",
+      "https://legis.la.gov/Legis/Law.aspx?d=91186",
+      "https://legis.la.gov/Legis/Law.aspx?d=91187",
+      "https://legis.la.gov/Legis/Law.aspx?d=91188",
+      "https://legis.la.gov/Legis/Law.aspx?d=91189",
+      "https://legis.la.gov/Legis/Law.aspx?d=91190"
+     ],
+     "single": "^§(4780\\.\\d+)\\. (.+)$",
+     "start": "^§\\d+(?:\\.\\d+)?\\. ",
+     "end": "^Acts \\d{4}|^Added by Acts"
+    }
+   ]
+  },
+  {
+   "abbr": "ME",
+   "fips": "23",
+   "name": "Maine",
+   "adapter": "generic",
+   "source": "me_leg",
+   "statute_scope": "30-A M.R.S. 4351 to 4364-B (land use regulation)",
+   "statutes": [
+    {
+     "id": "30A-MRS-43",
+     "code": "M.R.S. tit. 30-A",
+     "urls": [
+      "https://legislature.maine.gov/statutes/30-A/title30-Asec4351.html",
+      "https://legislature.maine.gov/statutes/30-A/title30-Asec4352.html",
+      "https://legislature.maine.gov/statutes/30-A/title30-Asec4353.html",
+      "https://legislature.maine.gov/statutes/30-A/title30-Asec4354.html",
+      "https://legislature.maine.gov/statutes/30-A/title30-Asec4364.html",
+      "https://legislature.maine.gov/statutes/30-A/title30-Asec4364-B.html"
+     ],
+     "single": "^§(\\d+(?:-[A-Z])?)\\. (.+)$",
+     "start": "^§\\d+(?:-[A-Z])?\\. ",
+     "end": "^SECTION HISTORY"
+    }
+   ]
+  },
+  {
+   "abbr": "MD",
+   "fips": "24",
+   "name": "Maryland",
+   "adapter": "generic",
+   "source": "md_leg",
+   "statute_scope": "Md. Code, Land Use 4-101 to 4-105 (zoning, non-charter counties and municipalities)",
+   "statutes": [
+    {
+     "id": "LU-4",
+     "code": "Md. Code, Land Use",
+     "urls": [
+      "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-101&enactments=false",
+      "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-102&enactments=false",
+      "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-103&enactments=false",
+      "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-104&enactments=false",
+      "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section=4-105&enactments=false"
+     ],
+     "single": "^§(4–10\\d)\\.\\s*(.*)$",
+     "start": "^§4–10\\d\\."
+    }
+   ]
+  },
+  {
+   "abbr": "MA",
+   "fips": "25",
+   "name": "Massachusetts",
+   "adapter": "generic",
+   "source": "ma_leg",
+   "statute_scope": "M.G.L. ch. 40A (the Zoning Act)",
+   "statutes": [
+    {
+     "id": "MGL-40A",
+     "code": "M.G.L. c. 40A",
+     "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A",
+     "follow": {
+      "rx": "href=\"(/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section\\w+)\"",
+      "parse": {
+       "single": "^Section (\\w+): (.+)$",
+       "start": "^Section \\w+: "
+      }
+     }
+    }
+   ]
+  },
+  {
+   "abbr": "MI",
+   "fips": "26",
+   "name": "Michigan",
+   "adapter": "generic",
+   "source": "mi_leg",
+   "statute_scope": "MCL 125.3101 et seq. (Michigan Zoning Enabling Act)",
+   "statutes": [
+    {
+     "id": "MZEA",
+     "code": "MCL",
+     "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-110-of-2006",
+     "follow": {
+      "rx": "href=\"(/Laws/MCL\\?objectName=mcl-110-2006-[IVX]+)\"",
+      "follow": {
+       "rx": "href=\"(/Laws/MCL\\?objectName=mcl-125-3\\d{3}[a-z]?)\""
+      },
+      "parse": {
+       "single": "^(125\\.3\\d{3}[a-z]?) (.+)$",
+       "start": "^125\\.3\\d{3}[a-z]? "
+      }
+     }
+    }
+   ]
+  },
+  {
+   "abbr": "MN",
+   "fips": "27",
+   "name": "Minnesota",
+   "adapter": "generic",
+   "source": "mn_leg",
+   "statute_scope": "Minn. Stat. 462.351 to 462.365 (municipal planning)",
+   "statutes": [
+    {
+     "id": "MS-462",
+     "code": "Minn. Stat.",
+     "url": "https://www.revisor.mn.gov/statutes/cite/462/full",
+     "split": "^(462\\.3\\d\\d)\\s+(.+)$",
+     "scope": "^462\\.3[56]"
+    }
+   ]
+  },
+  {
+   "abbr": "MS",
+   "fips": "28",
+   "name": "Mississippi",
+   "adapter": "limited",
+   "limited": {
+    "reason": "TLS certificate not verifiable: www.legislature.ms.gov does not present a chain that verifies (unable to get local issuer certificate); its code is published through a private vendor's site, which is not used",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "MO",
+   "fips": "29",
+   "name": "Missouri",
+   "adapter": "limited",
+   "limited": {
+    "reason": "robots rules unreadable: https://revisor.mo.gov/robots.txt redirects to an HTML page (/main/Home.aspx), so nothing is downloaded",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "MT",
+   "fips": "30",
+   "name": "Montana",
+   "adapter": "generic",
+   "source": "mt_leg",
+   "statute_scope": "MCA 76-2-301 to 76-2-345 (municipal zoning)",
+   "statutes": [
+    {
+     "id": "MCA-76-2-3",
+     "code": "MCA",
+     "url": "https://mca.legmt.gov/bills/mca/title_0760/chapter_0020/part_0030/sections_index.html",
+     "follow": {
+      "rx": "href=\"(\\./section_\\d+/0760-0020-0030-\\d+\\.html)\"",
+      "parse": {
+       "single": "^(76-2-3\\d\\d)\\.?\\s+(.+)$",
+       "start": "^76-2-3\\d\\d\\.? "
+      }
+     }
+    }
+   ]
+  },
+  {
+   "abbr": "NE",
+   "fips": "31",
+   "name": "Nebraska",
+   "adapter": "generic",
+   "source": "ne_leg",
+   "statute_scope": "Neb. Rev. Stat. 19-901 to 19-915 (city and village zoning)",
+   "statutes": [
+    {
+     "id": "NRS-19-9",
+     "code": "Neb. Rev. Stat.",
+     "urls": [
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-901",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-902",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-903",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-904",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-905",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-906",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-907",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-908",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-909",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-910",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-911",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-912",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-913",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-914",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=19-915"
+     ],
+     "single": "^(19-9\\d\\d)\\.$",
+     "start": "^19-9\\d\\d\\.$"
+    }
+   ]
+  },
+  {
+   "abbr": "NV",
+   "fips": "32",
+   "name": "Nevada",
+   "adapter": "generic",
+   "source": "nv_leg",
+   "statute_scope": "NRS ch. 278 (planning and zoning)",
+   "statutes": [
+    {
+     "id": "NRS-278",
+     "code": "NRS",
+     "url": "https://www.leg.state.nv.us/NRS/NRS-278.html",
+     "split": "^NRS (278\\.\\d+)\\s+(.+)$"
+    }
+   ]
+  },
+  {
+   "abbr": "NH",
+   "fips": "33",
+   "name": "New Hampshire",
+   "adapter": "nh",
+   "note": "full adapter (L7): pipeline/law/nh.py"
+  },
+  {
+   "abbr": "NJ",
+   "fips": "34",
+   "name": "New Jersey",
+   "adapter": "limited",
+   "limited": {
+    "reason": "robots rules unreadable: https://lis.njleg.state.nj.us/robots.txt answers with a redirect (HTTP 302) that is not followed, so the statutes gateway is not used",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "NM",
+   "fips": "35",
+   "name": "New Mexico",
+   "adapter": "limited",
+   "limited": {
+    "reason": "no stable document address: the official compilation (nmonesource.com, the New Mexico Compilation Commission's site) serves statute text only through its search application, with no direct section addresses found in its pages",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "NY",
+   "fips": "36",
+   "name": "New York",
+   "adapter": "limited",
+   "limited": {
+    "reason": "access refused: the official laws pages on www.nysenate.gov answer HTTP 403 to the project, and public.leginfo.state.ny.us did not answer; an account-keyed API is not used",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "NC",
+   "fips": "37",
+   "name": "North Carolina",
+   "adapter": "generic",
+   "source": "nc_leg",
+   "statute_scope": "G.S. ch. 160D (local planning and development regulation)",
+   "statutes": [
+    {
+     "id": "GS-160D",
+     "code": "G.S.",
+     "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_160D.html",
+     "split": "^§ (160D-\\d+(?:\\.\\d+)?)\\. (.+)$"
+    }
+   ]
+  },
+  {
+   "abbr": "ND",
+   "fips": "38",
+   "name": "North Dakota",
+   "adapter": "generic",
+   "source": "nd_leg",
+   "statute_scope": "N.D.C.C. ch. 40-47 (city zoning)",
+   "statutes": [
+    {
+     "id": "NDCC-40-47",
+     "code": "N.D.C.C.",
+     "format": "pdf",
+     "url": "https://ndlegis.gov/cencode/t40c47.pdf",
+     "split": "^(40-47-\\d+(?:\\.\\d+)?)\\. (.+)$"
+    }
+   ]
+  },
+  {
+   "abbr": "OH",
+   "fips": "39",
+   "name": "Ohio",
+   "adapter": "generic",
+   "source": "oh_leg",
+   "statute_scope": "R.C. ch. 713 (planning commissions; municipal zoning)",
+   "statutes": [
+    {
+     "id": "ORC-713",
+     "code": "R.C.",
+     "url": "https://codes.ohio.gov/ohio-revised-code/chapter-713",
+     "split": "^Section (713\\.\\d+) \\| (.+)$"
+    }
+   ]
+  },
+  {
+   "abbr": "OK",
+   "fips": "40",
+   "name": "Oklahoma",
+   "adapter": "limited",
+   "limited": {
+    "reason": "robots disallow: https://www.oscn.net/robots.txt has 'User-agent: *' / 'Disallow: /', so the Oklahoma Statutes on OSCN are not downloaded",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "OR",
+   "fips": "41",
+   "name": "Oregon",
+   "adapter": "generic",
+   "source": "or_leg",
+   "statute_scope": "ORS ch. 197 (comprehensive land use planning)",
+   "statutes": [
+    {
+     "id": "ORS-197",
+     "code": "ORS",
+     "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors197.html",
+     "split": "^(197\\.\\d+)(?:\\s+(.+))?$"
+    }
+   ]
+  },
+  {
+   "abbr": "PA",
+   "fips": "42",
+   "name": "Pennsylvania",
+   "adapter": "pa",
+   "note": "full adapter (L2-L6): pipeline/law/pa.py"
+  },
+  {
+   "abbr": "RI",
+   "fips": "44",
+   "name": "Rhode Island",
+   "adapter": "generic",
+   "source": "ri_leg",
+   "statute_scope": "R.I. Gen. Laws ch. 45-24 (zoning ordinances)",
+   "statutes": [
+    {
+     "id": "RIGL-45-24",
+     "code": "R.I. Gen. Laws",
+     "url": "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/INDEX.htm",
+     "follow": {
+      "rx": "href=\"(45-24-\\d+(?:\\.\\d+)?\\.htm)\"",
+      "parse": {
+       "single": "^§ (45-24-\\d+(?:\\.\\d+)?)\\. (.+)$",
+       "start": "^§ 45-24-\\d+"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "abbr": "SC",
+   "fips": "45",
+   "name": "South Carolina",
+   "adapter": "generic",
+   "source": "sc_leg",
+   "statute_scope": "S.C. Code ch. 6-29 (comprehensive planning)",
+   "statutes": [
+    {
+     "id": "SCC-6-29",
+     "code": "S.C. Code",
+     "url": "https://www.scstatehouse.gov/code/t06c029.php",
+     "split": "^SECTION (6-29-\\d+)\\. (.+)$"
+    }
+   ]
+  },
+  {
+   "abbr": "SD",
+   "fips": "46",
+   "name": "South Dakota",
+   "adapter": "generic",
+   "source": "sd_leg",
+   "statute_scope": "SDCL ch. 11-4 (municipal planning and zoning)",
+   "statutes": [
+    {
+     "id": "SDCL-11-4",
+     "code": "SDCL",
+     "url": "https://sdlegislature.gov/api/Statutes/11-4.html",
+     "follow": {
+      "rx": "Statute=(11-4-[\\d.]+)",
+      "template": "https://sdlegislature.gov/api/Statutes/{1}.html",
+      "parse": {
+       "single": "^(11-4-[\\d.]+?) ?\\.\\s*(.+)$",
+       "start": "^11-4-[\\d.]+ ?\\. "
+      }
+     }
+    }
+   ]
+  },
+  {
+   "abbr": "TN",
+   "fips": "47",
+   "name": "Tennessee",
+   "adapter": "limited",
+   "limited": {
+    "reason": "robots disallow: https://www.capitol.tn.gov/robots.txt ends with 'User-agent: *' / 'Disallow: /'; the Tennessee Code is published through a private vendor's site, which is not used",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "TX",
+   "fips": "48",
+   "name": "Texas",
+   "adapter": "limited",
+   "limited": {
+    "reason": "robots disallow and robots unreadable: capitol.texas.gov robots.txt disallows /TLODOCS/ (bill and statute documents), and statutes.capitol.texas.gov/robots.txt answers with an HTML page (recorded in L3)",
+    "evidence": "pipeline/law/sources.json#tx_tlo"
+   },
+   "source": "tx_tlo"
+  },
+  {
+   "abbr": "UT",
+   "fips": "49",
+   "name": "Utah",
+   "adapter": "limited",
+   "limited": {
+    "reason": "text loaded by script: le.utah.gov's code pages load the statute text by script from a version list that the page leaves empty for automated readers, so no text is available to download",
+    "evidence": "checked 2026-10-18"
+   }
+  },
+  {
+   "abbr": "VT",
+   "fips": "50",
+   "name": "Vermont",
+   "adapter": "generic",
+   "source": "vt_leg",
+   "statute_scope": "24 V.S.A. ch. 117 (municipal and regional planning and development)",
+   "statutes": [
+    {
+     "id": "24VSA-117",
+     "code": "V.S.A. tit. 24",
+     "url": "https://legislature.vermont.gov/statutes/fullchapter/24/117",
+     "split": "^§ (\\d+[a-z]?)\\. (.+)$"
+    }
+   ]
+  },
+  {
+   "abbr": "VA",
+   "fips": "51",
+   "name": "Virginia",
+   "adapter": "limited",
+   "source": "va_leg",
+   "limited": {
+    "reason": "text loaded by script: law.lis.virginia.gov's section pages write the statute text by script (the served HTML holds only a print template), and the site's data service needs an account, so no statute text is downloaded; only the chapter's contents list is served as text",
+    "evidence": "checked 2026-10-18 (43 section pages fetched, none with the text in the served HTML)"
+   }
+  },
+  {
+   "abbr": "WA",
+   "fips": "53",
+   "name": "Washington",
+   "adapter": "generic",
+   "source": "wa_leg",
+   "statute_scope": "RCW 35A.63 (planning and zoning in code cities)",
+   "statutes": [
+    {
+     "id": "RCW-35A.63",
+     "code": "RCW",
+     "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=35A.63&full=true",
+     "running": "(?<![\\d.])(35A\\.63\\.\\d{3})\\s+([A-Z\\\"][^.]{2,200}?)\\.\\s"
+    }
+   ]
+  },
+  {
+   "abbr": "WV",
+   "fips": "54",
+   "name": "West Virginia",
+   "adapter": "generic",
+   "source": "wv_leg",
+   "statute_scope": "W. Va. Code art. 8A-7 (zoning ordinance)",
+   "statutes": [
+    {
+     "id": "WVC-8A-7",
+     "code": "W. Va. Code",
+     "url": "https://code.wvlegislature.gov/8A-7/",
+     "follow": {
+      "in": "text",
+      "rx": "§(8A-7-\\d+[a-z]?)\\. ",
+      "template": "https://code.wvlegislature.gov/{1}/",
+      "parse": {
+       "single": "^§(8A-7-\\d+[a-z]?)\\. (.+)$",
+       "start": "^§8A-7-\\d+[a-z]?\\. "
+      }
+     }
+    }
+   ]
+  },
+  {
+   "abbr": "WI",
+   "fips": "55",
+   "name": "Wisconsin",
+   "adapter": "generic",
+   "source": "wi_leg",
+   "statute_scope": "Wis. Stat. 62.23 (city planning and zoning)",
+   "statutes": [
+    {
+     "id": "WS-62.23",
+     "code": "Wis. Stat.",
+     "url": "https://docs.legis.wisconsin.gov/statutes/statutes/62/i/23",
+     "single": "^(62\\.23) (.+)$",
+     "start": "^62\\.23 "
+    }
+   ]
+  },
+  {
+   "abbr": "WY",
+   "fips": "56",
+   "name": "Wyoming",
+   "adapter": "generic",
+   "source": "wy_leg",
+   "statute_scope": "W.S. 15-1-601 to 15-1-611 (city and town planning and zoning)",
+   "statutes": [
+    {
+     "id": "WS-15",
+     "code": "W.S.",
+     "format": "pdf",
+     "url": "https://wyoleg.gov/statutes/compress/title15.pdf",
+     "split": "^(15-\\d+-\\d+(?:\\.\\d+)?)\\. (.+)$",
+     "scope": "^15-1-6"
+    }
+   ]
+  }
+ ]
+}

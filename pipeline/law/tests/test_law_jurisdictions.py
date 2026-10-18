@@ -1,0 +1,67 @@
+"""All 51 jurisdictions (LAW-MOTOR-BUILD.md L8; D-198): the config, the shared framework's parsers and honest tiers."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from pipeline.law import jurisdictions as J
+
+HERE = Path(__file__).resolve().parent
+CFG = J.load_config()
+SOURCES = {s["id"]: s for s in json.loads((HERE.parent / "sources.json").read_text())["sources"]}
+
+
+def test_config_covers_50_states_and_dc_once_each_with_an_adapter():
+    js = CFG["jurisdictions"]
+    assert len(js) == 51 and len({j["abbr"] for j in js}) == 51 and len({j["fips"] for j in js}) == 51
+    assert any(j["abbr"] == "DC" for j in js)
+    assert {j["adapter"] for j in js} <= {"pa", "nh", "generic", "limited"}
+    assert [j["abbr"] for j in js if j["adapter"] in ("pa", "nh")] == ["NH", "PA"]
+
+
+def test_every_limited_jurisdiction_is_explained_and_every_generic_source_was_reviewed():
+    for j in CFG["jurisdictions"]:
+        if j["adapter"] == "limited":
+            assert len(j["limited"]["reason"]) > 40 and j["limited"].get("evidence"), j["abbr"]
+        if j["adapter"] == "generic":
+            s = SOURCES[j["source"]]
+            assert s["access"] == "automated", j["abbr"]
+            assert s["robots_result"].startswith("Checked 2026-10-18") or "Re-checked" in s["robots_result"] or s["id"] in ("wa_leg", "or_leg", "mt_leg", "me_leg"), j["abbr"]
+            assert j["statutes"] and all(d.get("urls") or d.get("url") for d in j["statutes"])
+            hosts = {u.split("/")[2] for d in j["statutes"] for u in (d.get("urls") or [d["url"]])}
+            assert hosts <= set(s["hosts"]), j["abbr"]
+
+
+def test_robots_quote_keeps_the_star_group_and_ai_agent_lines_only():
+    txt = "User-agent: Foo\nDisallow: /x\n\nUser-agent: *\nCrawl-delay: 30\nDisallow: /a\n\nUser-agent: ClaudeBot\nDisallow: /\n"
+    assert J.robots_quote(txt) == ["User-agent: *", "Crawl-delay: 30", "Disallow: /a", "User-agent: ClaudeBot", "Disallow: /"]
+
+
+def test_split_sections_by_heading_pattern_scope_and_single_page():
+    lines = ["Title 31", "31-23-301. Grant of power.", "(1) For the purpose of promoting health, safety, morals, or the general welfare", "31-23-302. Districts.",
+             "Body of section three hundred two, long enough to keep.", "31-24-101. Other.", "Body of another article that the scope leaves out entirely."]
+    got = J.split_sections(lines, {"id": "x", "split": r"^(31-2\d-\d+)\. (.+)$", "scope": r"^31-23-3"})
+    assert [s["section"] for s in got] == ["31-23-301", "31-23-302"] and got[0]["heading"] == "Grant of power"
+    page = ["Menu", "Home", "§4352. Zoning ordinances", "A municipality may adopt a zoning ordinance under its home rule authority.", "SECTION HISTORY", "PL 1989"]
+    one = J.split_sections(page, {"id": "y", "single": r"^§(\d+)\. (.+)$", "start": r"^§\d+\. ", "end": r"^SECTION HISTORY"})
+    assert one == [{"section": "4352", "heading": "Zoning ordinances", "text": "§4352. Zoning ordinances\nA municipality may adopt a zoning ordinance under its home rule authority."}]
+
+
+def test_follow_links_stay_on_the_source_hosts_and_https():
+    page = b'<a href="45-24-27.htm">x</a><a href="https://evil.example/45-24-28.htm">y</a><a href="45-24-27.htm">dup</a>'
+    doc = {"follow": {"rx": r'href="([^"]*45-24-\d+\.htm)"'}}
+    assert J.follow_links(page, doc, "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/INDEX.htm", ["webserver.rilegislature.gov"]) == [
+        "https://webserver.rilegislature.gov/Statutes/TITLE45/45-24/45-24-27.htm"]
+    tpl = {"follow": {"in": "text", "rx": r"§(8A-7-\d+)\. ", "template": "https://code.wvlegislature.gov/{1}/"}}
+    assert J.follow_links(b"<p>\xc2\xa78A-7-1. Authority</p>", tpl, "https://code.wvlegislature.gov/8A-7/", ["code.wvlegislature.gov"]) == ["https://code.wvlegislature.gov/8A-7-1/"]
+
+
+def test_tiers_are_honest():
+    gen = {"adapter": "generic", "statute_scope": "x"}
+    items = J.items_for(gen, [{"id": "a"}], [], 1, 1, None)
+    assert items["zoning_enabling_statutes"]["status"] == "partial" and J.coverage_tier(items) == "partial"
+    assert all(items[k]["status"] == "not_collected" for k in ("introduced_bills", "drafting_rules", "reach_map"))
+    assert J.coverage_tier(J.items_for(gen, [], [], 0, 1, None)) == "limited", "a generic adapter that collected nothing is not presented as partial"
+    lim = {"adapter": "limited", "limited": {"reason": "robots disallow"}}
+    assert J.coverage_tier(J.items_for(lim, [], [], 0, 0, None)) == "limited"

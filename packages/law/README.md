@@ -192,6 +192,30 @@ The same contracts as L2-L6, for New Hampshire (D-197).
   briefs, the starter-bill flags and appendix, and the durability report. Wording that says an MPC amendment
   "extends" to or "covers" first- or second-class cities fails.
 
+## All 51 jurisdictions (L8)
+
+`pipeline/law/jurisdictions.py` is one adapter framework, and `pipeline/law/jurisdictions.json` holds the
+per-jurisdiction config (D-198). The code knows formats (HTML page, PDF, contents page with section links), not
+states.
+
+Each jurisdiction has an adapter:
+- **pa, nh:** the full L2-L7 adapters.
+- **generic:** the official source, which must be reviewed before access is recorded in `sources.json`. The
+  zoning-enabling statute documents and a section-heading pattern to split them by. For WA, OR, MT and ME, also the
+  L3 enacted-reform documents.
+- **limited:** why nothing is downloaded, with the date of the check.
+
+The commands:
+- **`review`:** reads every host's robots file, including the lines for `*` and AI agents. It then reads the terms,
+  disclaimer and policy pages linked from the home page and quotes their sentences on reuse or automated access.
+- **`acquire`:** downloads only after `access.Gate` has checked robots and terms again. Robots and terms quotes go
+  into provenance.
+- **`make law-health`:** runs offline. For each jurisdiction it reports the adapter, the last snapshot, record
+  counts, tier and the reason for any limit.
+
+Generic jurisdictions are **Partial**: only their main zoning-enabling chapter is collected in L8. Drafting rules,
+introduced bills and the reach map wait for a later step, and nothing more is claimed.
+
 ## Commands
 
 ```sh
@@ -200,7 +224,8 @@ node packages/law/src/cli.ts status                       # version, model pin, 
 node packages/law/src/cli.ts levers packages/law/fixtures/lever-settings/pa_sb1346.json
 node packages/law/src/cli.ts bundle outputs/run_42.json --levers <doc.json> --out bundle.json
 node packages/law/src/cli.ts impact [bundle.json]         # "impact not computed" without a bundle
-make law-data                                             # acquire the Pennsylvania law corpus (network)
+make law-data                                             # acquire the law corpus, all 51 jurisdictions (network)
+make law-health                                           # all 51 jurisdictions: tier, counts, limit reasons (offline)
 node packages/law/src/cli.ts snapshot [snapshot.json]     # check a law snapshot; print its coverage
 node packages/law/src/cli.ts starter adu [--settings s.json] [--edits e.json] [--run run.json]   # starter bill
 make law-starter                                          # both PA starter bills: Word + PDF with impact appendix

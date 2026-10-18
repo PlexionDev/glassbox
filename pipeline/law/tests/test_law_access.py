@@ -23,7 +23,8 @@ def test_every_source_records_terms_and_robots_before_use():
             assert s.get(k), f"{s['id']}: {k}"
         assert s["access"] in ("automated", "limited", "not_used")
         if s["access"] == "automated" and s["terms_url"] != "none":
-            assert len(s["terms_page_sha256"]) == 64 and s["terms_anchor"] and s["terms_end"]
+            # the reviewed excerpt: between an anchor and an end, or (L8) the whole page's text, so any change stops the run
+            assert len(s["terms_page_sha256"]) == 64 and ((s["terms_anchor"] and s["terms_end"]) or (s.get("terms_whole_page") and s["terms_anchor"] == s["terms_end"] == ""))
         elif s["access"] == "automated":
             assert s["terms_page_sha256"] is None and "No terms" in s["terms_summary"], s["id"]
         else:

@@ -2,7 +2,7 @@
  "bill": {
   "schema_version": 1,
   "kind": "glassbox.starter_bill",
-  "law_package_version": "0.7.0",
+  "law_package_version": "0.8.0",
   "bill": "missing_middle",
   "name": "Duplex, triplex and quadplex housing",
   "jurisdiction": {
@@ -246,7 +246,7 @@
   "lever_settings": {
    "schema_version": 1,
    "kind": "glassbox.lever_settings",
-   "law_package_version": "0.7.0",
+   "law_package_version": "0.8.0",
    "jurisdiction": {
     "state_fips": "42",
     "name": "Pennsylvania"
@@ -353,6 +353,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "7e7f83d6641e60dbb313392faa1a8f392d0047acc12ba00eb7ea471d3233759a",
- "html_sha256": "6767fcd78574f90d8be22843eeb1db7bc54285055cc06e175c612b435725d693"
+ "docx_sha256": "8fb39fbe4c1af2e08fbc6d9b164a7192c1a529369395992c8e5faa17babd3aa1",
+ "html_sha256": "8cfdc69dd29784cf8ab71d08aeedef3a4d23565ca5cc2533928810047c0b580e"
 }
