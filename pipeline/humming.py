@@ -74,6 +74,7 @@ EXEMPT = "exempt (not modeled)"
 
 INPUTS = [
     "validation/baseline_humming_rows.json", "validation/baseline_benchmarks.json", "validation/baseline_benchmarks_builder.json",
+    "validation/baseline_humming_rows_rolling.json", "validation/baseline_benchmarks_rolling.json",
     "validation/baseline_humming_rows_builder.json", "validation/eligible_lots_validation.json",
     "validation/release_validation_states.json", "validation/e056_city_range_bins.json", "validation/sigma_calibration.json",
     "validation/calibration_card.json", "validation/retrocasts/fresh_cases.json", "validation/sensitivity_sobol.json",
@@ -292,18 +293,25 @@ def _row(level, horizon, by, source, n, cases, cov80, cov50, ci80=None, ci50=Non
     return row
 
 
-def backtest_rows(hr: dict) -> tuple[list[dict], dict]:
+ROLLING_ROWS = "validation/baseline_humming_rows_rolling.json"
+ROLLING_MAIN = "validation/baseline_benchmarks_rolling.json"
+SRC_ROLLING = ("baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 "
+               f"(the others have no earlier calibration rows; {ROLLING_ROWS}; G0, D-206, E-157)")
+SRC_OLD = ("baseline back-test, all origins 2010-2019; widths of origins 2010-2014 use LATER outcomes (non-overlapping leave-one-origin-out "
+           "pools; validation/baseline_humming_rows.json); shown beside, does not set the status")
+
+
+def backtest_rows(hr: dict, src: str = SRC_OLD, gate: bool = True) -> tuple[list[dict], dict]:
     rows, plot = [], {}
     labels = {"total": "five-year total"} | {f"h{h}": f"year {h}" for h in range(1, 6)}
-    src = "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)"
     for key, c in hr["cells"].items():
         level, horizon, by = key.split("|")
         cl = list(c["clusters"].values())
         ci = cluster_ci(cl, [1 + I80, 1 + I50], key)
-        gating = horizon == "total" and by == "all"
+        gating = gate and horizon == "total" and by == "all"
         rows.append(_row(level, labels[horizon], by.replace("=", ": "), src, c["n"], len(cl), c["coverage"][I80], c["coverage"][I50],
                          ci[0], ci[1], c["median_width_abs"], c["median_width_rel"], gating=gating, folds=c["folds"]))
-        if gating:
+        if gate and horizon == "total" and by == "all":
             cols = list(range(1, 1 + len(LEVELS)))
             hist_cols = list(range(1 + len(LEVELS), 1 + len(LEVELS) + 10))
             plot[level] = {"n": c["n"], "folds": c["folds"], "states": len(cl), "coverage": c["coverage"], "ci95": cluster_ci(cl, cols, key + "|plot"),
@@ -530,7 +538,14 @@ def eval_rows(ev: dict) -> list[dict]:
 
 
 def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
-    bt_rows, plot = backtest_rows(hr)
+    # G0 follow-up (D-206, E-157): the origin-safe (rolling-origin) back-test sets the status; the all-origin figure, whose
+    # 2010-2014 widths use later outcomes, is shown beside it and does not gate.
+    hr_roll = _load(ROLLING_ROWS)
+    if hr_roll["main_output_sha256"] != _sha(ROLLING_MAIN):
+        raise SystemExit(f"{ROLLING_ROWS} was not written with the committed {ROLLING_MAIN}: re-run the rolling benchmark command (cli/baseline-backtest.ts --loo-rolling)")
+    bt_rows, plot = backtest_rows(hr_roll, SRC_ROLLING, gate=True)
+    old_rows, _ = backtest_rows(hr, SRC_OLD, gate=False)
+    bt_rows = bt_rows + [r for r in old_rows if r["horizon"] == "five-year total" and r["breakdown"] == "all"]
     retro, cases = retro_rows(card)
     fresh_ids = [c["id"] for c in fresh["cases"]]
     scored = [i for i in fresh_ids if (V / f"retrocasts/{i}/score.json").exists()]
@@ -558,12 +573,31 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
             "independent_cases": "distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows)",
             "width": "median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50)",
             "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
-            "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
+            "held_out_only": "back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
         },
         "rows": rows, "retrocast_cases": cases, "plot": plot,
+        "leak_free_origins": leak_free_coverage(),
         "eval_breakdowns": {"decision": "D-207", "gating": False, "source": EVAL, "wis_definition": ev["wis_definition"], "rows_basis": ev["rows"],
                             "excluded": ev["excluded_rule"], "ci": ev["ci"], "rows": eval_rows(ev)},
     }
+
+
+def leak_free_coverage() -> dict:
+    """County 80% coverage of the baseline back-test on the origins whose --loo width pools hold only earlier origins'
+    outcomes (pool origin + 5 <= origin, read from the benchmark table's own pool record), beside the all-origin figure.
+    Not "leakage removed": the other origins cannot be scored leak-free (no earlier calibration rows), and the central
+    settings (start level, damping, anchor) were chosen with every origin in view (G0 item 4, D-206, E-157)."""
+    bb = json.loads((V / "baseline_benchmarks.json").read_text())
+    bo, pools = bb["by_origin"], bb["settings"]["pools"]
+    lf = [o for o in bo if pools.get(o) and all(int(x) + 5 <= int(o) for x in pools[o]["origins"])]
+    num = sum(bo[o]["forecasters"]["model"]["coverage_80"] * bo[o]["counties"] for o in lf)
+    den = sum(bo[o]["counties"] for o in lf)
+    alln = sum(v["counties"] for v in bo.values())
+    allc = sum(v["forecasters"]["model"]["coverage_80"] * v["counties"] for v in bo.values()) / alln
+    return {"origins": lf, "coverage_80": round(num / den, 3) if den else None, "county_rows": den,
+            "all_origins_coverage_80": round(allc, 3), "target": "80% (band 70-90)",
+            "note": "the other origins take widths from later origins' errors (non-overlapping pools) and cannot be scored leak-free; "
+                    "the gap mixes origin effects with that, so it is not an error removed; central settings were tuned with every origin in view"}
 
 
 # --------------------------------------------------------------------------- criteria 2-8
@@ -989,7 +1023,15 @@ def markdown(doc: dict) -> str:
     s = doc["summary"]
     o += ["", f"Summary: {s[MET]} met, {s[NOT_MET]} not met, {s[NYM]} not yet measurable.", ""]
     c1 = c[0]
-    o += ["## 1. Calibration", "", c1["target"] + ".", "", "Definitions:", ""]
+    o += ["## 1. Calibration", "", c1["target"] + ".", ""]
+    safe = [r for r in c1["rows"] if r["source"] == SRC_ROLLING and r["horizon"] == "five-year total" and r["breakdown"] == "all"]
+    old = [r for r in c1["rows"] if r["source"] == SRC_OLD]
+    if safe:
+        o += ["Back-test coverage (G0, D-206): origin-safe widths (rolling-origin; origins 2016, 2018, 2019) set the status: "
+              + "; ".join(f"{r['level']} {cov_txt(r['coverage_80'], '80')}" for r in safe)
+              + ". Beside it, all origins with 2010-2014 widths from later outcomes (does not set the status): "
+              + "; ".join(f"{r['level']} {cov_txt(r['coverage_80'], '80')}" for r in old) + ".", ""]
+    o += ["Definitions:", ""]
     o += [f"- **{k.replace('_', ' ')}**: {v}." for k, v in c1["definitions"].items()]
     o += ["", "![Calibration plot](humming/calibration.svg)", "", "![PIT histogram](humming/pit.svg)", "",
           "| Level | Horizon | Breakdown | 80% | 95% CI | 50% | 95% CI | Median width (units) | Median width (relative) | n obs | n cases | Status 80 / 50 |",
