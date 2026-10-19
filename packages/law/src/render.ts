@@ -95,6 +95,12 @@ const n = (run: any, ptr: string) => { const v = get(run, ptr); if (typeof v !==
 const s = (run: any, ptr: string) => { const v = get(run, ptr); if (typeof v !== "string") throw new Error(`run file: ${ptr} is not a string`); return `<span class="n" data-src="run" data-path="${ptr}" data-rule="str">${h(v)}</span>`; };
 const rng = (run: any, base: string) => `${n(run, base + "/p50")} (<span class="k" data-lit="interval">80%</span> range ${n(run, base + "/p10")} to ${n(run, base + "/p90")})`;
 
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+/** A lever row's name for the appendix, digit-free ('prohibited regulations item six'). */
+export const leverLabel = (p: { id: string }) => p.id.replace(/_/g, " ").replace(/\d/g, (d) => WORDS[Number(d)]!);
+/** The benchmark size in a limit is an R14 definition literal; no other digit may appear outside an anchor. */
+const digitsAsLiterals = (t: string) => t.replace(/600 sq ft/g, '<span class="k" data-lit="def">600 sq ft</span>');
+
 /** Headline scenario and the benchmark whose district balance the run reports, per bill kind. */
 export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/increment_vs_baseline/five_year_total", counts: "adu_benchmark", countsLabel: "the detached ADU benchmark" },
   missing_middle: { headline: "/scenarios/1/increment_vs_baseline/five_year_total", counts: "missing_middle_benchmark", countsLabel: "the missing-middle benchmark" } } as const;
@@ -125,7 +131,7 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachL
 <h2>Limits</h2>
 <ul><li>Per-district increments are not in the run file: the district table uses the run's district balance for ${h(sc.countsLabel)}.</li>
 <li>${h(reachLimit).replace(/D-\d{3}/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
-<li>Provisions not modeled, with the direction of the bias that leaves: ${nm.map((p) => `${h(p.id.replace(/_/g, " "))} (${p.bias})`).join("; ") || "none"}.</li>
+<li>Provisions not modeled, each with the direction of the bias it leaves and its limit${nm.length ? ":" : ": none."}${nm.length ? `<ul>${nm.map((p) => `<li>${h(leverLabel(p))}${(p as any).included === false ? " (left out of this bill)" : ""}: bias ${p.bias}. ${digitsAsLiterals(h(p.reason ?? ""))}</li>`).join("")}</ul>` : ""}</li>
 ${run.reproduce?.model_code_sha256 !== MODEL_PIN.model_code_sha256 ? "<li>The run's model code differs from the model version this law package was tested against.</li>" : ""}
 <li>${h(bill.edited ? "Impact figures reflect the provisions as generated; edited language has not been re-analyzed." : "The figures reflect the provisions as generated.")}</li></ul>
 <p>Reproduce: ${s(run, "/reproduce/command")}</p>`;

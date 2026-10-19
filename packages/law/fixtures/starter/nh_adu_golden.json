@@ -217,6 +217,60 @@
      "lever": "adu_by_right",
      "mapping": "structural",
      "description": "The planning and zoning title reaches every municipality: no place is excluded from the run."
+    },
+    {
+     "id": "local_limits_item_b",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (design matching): local design rules are not model inputs, so the estimate overstates.",
+     "included": false,
+     "category": "design_size"
+    },
+    {
+     "id": "local_limits_item_c",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (owner occupancy, in this list): towns' owner-occupancy rules are not a model input, so the estimate overstates.",
+     "included": false,
+     "category": "owner_occupancy"
+    },
+    {
+     "id": "local_limits_item_d",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (relationship of the occupants): an occupancy rule, not a model input, so the estimate overstates.",
+     "included": false,
+     "category": "owner_occupancy"
+    },
+    {
+     "id": "local_limits_item_f",
+     "lever": "impact_fees",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (street improvements): an exaction above typical costs is not priced, so the estimate overstates.",
+     "included": false,
+     "category": "fees"
+    },
+    {
+     "id": "local_limits_item_g",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (height, setback, lot size and coverage parity): local rules are not model inputs, so the estimate overstates.",
+     "included": false,
+     "category": "design_size"
+    },
+    {
+     "id": "local_limits_item_h",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (other development standards): local rules are not model inputs, so the estimate overstates.",
+     "included": false,
+     "category": "design_size"
     }
    ],
    "model_inputs": {
@@ -333,7 +387,7 @@
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "5 provisions; not modeled: local_limits (bias under)"
+   "detail": "11 rows (6 for provisions left out); not modeled: local_limits (bias under), local_limits_item_b (bias over), local_limits_item_c (bias over), local_limits_item_d (bias over), local_limits_item_f (bias over), local_limits_item_g (bias over), local_limits_item_h (bias over)"
   },
   {
    "check": "reach check run",
@@ -351,6 +405,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "e349b4be6f1bfb0de54808b1bf0909c6de4a03d9d0d3fc2258426bd7f2c975b1",
- "html_sha256": "2d09c59fc084bdc92bbd74dc025a79237e6830dc2bc4fbeab95c8196e19527d8"
+ "docx_sha256": "3b43153c0d5c522fbde4ead5a167462f05e17bb66fd0dd8ad2fce2ac7c28e989",
+ "html_sha256": "9e55760584811b49d07792a6716806321db70dc6249d2a122722506d5b04e573"
 }

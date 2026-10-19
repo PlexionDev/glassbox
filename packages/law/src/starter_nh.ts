@@ -19,7 +19,8 @@
 import { readFileSync } from "node:fs";
 import { checkLeverSettings, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import { textFailures } from "../tools/rules.ts";
-import { AI_USE, applyXrefs, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, tierLabel, transplantCheck, transplantsOf, typesHeading, typesSlot, typesTitle,
+import { leverRows } from "./lever_map.ts";
+import { AI_USE, applyXrefs, leverCheck, toProvision, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, tierLabel, transplantCheck, transplantsOf, typesHeading, typesSlot, typesTitle,
   type Adaptation, type Check, type Fill, type Kind, type Omitted, type Para, type Part, type ProvRow, type Snap, type StarterBill } from "./starter.ts";
 
 export const NH_TEMPLATES = JSON.parse(readFileSync(new URL("../data/nh_starter.json", import.meta.url), "utf8"));
@@ -222,52 +223,21 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
   parts.push({ id: "effective", label: `${n}`, kind: "effective", target: "", lead: `Effective Date. This act shall take effect ${settings.effective_days} days after its passage.`, paras: [] });
   const bill: StarterBill = { schema_version: 1, kind: "glassbox.starter_bill", law_package_version: PACKAGE_VERSION, bill: kind, name: t.name, jurisdiction: home.jurisdiction,
     snapshot_date: home.snapshot_date, settings, title: fmt(t.title), parts, provenance: prov,
-    lever_settings: leverSettingsNH(kind, settings, home, prov.map((r) => r.provision)), ai_use: AI_USE, edited: false, header_footer: HEADER_FOOTER,
+    lever_settings: undefined as unknown as LeverSettings, ai_use: AI_USE, edited: false, header_footer: HEADER_FOOTER,
     omitted: [...omitted, ...(t.not_carried ?? []).map((nc: any) => omittedRow(nc, chooseClause(nc.match, snaps, home.jurisdiction.abbr).clause, nc.part, null))] };
+  bill.lever_settings = leverSettingsNH(kind, settings, home, prov.map((r) => r.provision), bill.omitted);
   bill.transplants = transplantsOf(t, templates.act, prov, bill, snaps, home.jurisdiction.abbr, /^(?:[IVXL]+\. )?"([^"]+)" means/g);
   return bill;
 }
 
 // --------------------------------------------------------------------------- settings -> lever-settings (§4c)
 
-type M = { lever: string; mapping: LeverSettings["provisions"][number]["mapping"]; bias?: "over" | "under" | "unknown"; text: string };
-
-function provisionMapNH(kind: Kind, id: string, s: Record<string, any>): M {
-  const nm = (lever: string, bias: M["bias"], text: string): M => ({ lever, mapping: "not_modeled", bias, text });
-  if (kind === "adu") {
-    const both = s.include_no_added_parking && s.include_owner_occupancy_ban;
-    const m: Record<string, M> = {
-      no_added_parking: both ? { lever: "parking_minimums", mapping: "structural", text: "New Hampshire's ADU run reports the benchmark beyond current law, which removes towns' option to require one added space (nh_adu_parking_required_share, D-052)." }
-        : nm("parking_minimums", "over", "The run removes both current-law options (parking and owner occupancy); with only one closed it overstates."),
-      owner_occupancy_ban: both ? { lever: "adu_by_right", mapping: "structural", text: "The ADU run beyond current law removes towns' option to require owner occupancy (nh_adu_owner_occupancy_share, D-052)." }
-        : nm("adu_by_right", "over", "The run removes both current-law options (parking and owner occupancy); with only one closed it overstates."),
-      local_limits: nm("impact_fees", "under", "Limits on impact fees and recorded covenants are not model inputs; the ADU cost is all-in, so lower fees are not credited."),
-      adu_types: { lever: "adu_by_right", mapping: "option", text: "Attached and detached ADUs and conversions (RSA 674:71-72): the run is headlined on all ADU types (--adu-headline all_types, D-175)." },
-      nh_reach: { lever: "adu_by_right", mapping: "structural", text: "The planning and zoning title reaches every municipality: no place is excluded from the run." },
-    };
-    return m[id] ?? nm("adu_by_right", "unknown", "No mapping recorded.");
-  }
-  const m: Record<string, M> = {
-    definitions: { lever: "missing_middle", mapping: "structural", text: "Building types counted by the missing-middle run." },
-    by_right_use: { lever: "missing_middle", mapping: "set", text: `Up to ${s.max_units} homes per building where single-family homes are allowed: --set middle_max_units=${s.max_units}.` },
-    population_thresholds: nm("missing_middle", "over", "Population and density thresholds need town-level inputs the model does not have; small towns are overstated."),
-    prohibited_regulations: s.include_no_parking_minimums ? { lever: "parking_minimums", mapping: "option", text: "No parking minimums for these buildings: --middle-parking market; the other limits are not model inputs." }
-      : nm("missing_middle", "unknown", "Limits on local regulation are not model inputs."),
-    decision_deadline: nm("permit_shot_clocks", "unknown", "No approval-clock variant covers middle housing."),
-    nh_reach: { lever: "missing_middle", mapping: "structural", text: "The planning and zoning title reaches every municipality: no place is excluded from the run." },
-  };
-  return m[id] ?? nm("missing_middle", "unknown", "No mapping recorded.");
-}
-
-export function leverSettingsNH(kind: Kind, s: Record<string, any>, home: Snap, ids: string[]): LeverSettings {
+export function leverSettingsNH(kind: Kind, s: Record<string, any>, home: Snap, ids: string[], omitted: Omitted[] = []): LeverSettings {
   const set: { id: string; value: number }[] = [];
   const options: Record<string, string> = {};
   if (kind === "adu") options["adu-headline"] = "all_types";
   else { set.push({ id: "middle_max_units", value: s.max_units }); if (s.include_no_parking_minimums) options["middle-parking"] = "market"; }
-  const P = [...ids, ...(kind === "adu" ? ["adu_types"] : []), "nh_reach"].map((id) => {
-    const m = provisionMapNH(kind, id, s);
-    return { id, lever: m.lever, mapping: m.mapping, ...(m.mapping === "not_modeled" ? { bias: m.bias!, reason: m.text } : { description: m.text }) };
-  });
+  const P = leverRows("NH", kind, [...ids, ...(kind === "adu" ? ["adu_types"] : []), "nh_reach"], omitted, s).map(toProvision);
   return { schema_version: 1, kind: "glassbox.lever_settings", law_package_version: PACKAGE_VERSION,
     jurisdiction: { state_fips: home.jurisdiction.state_fips, name: home.jurisdiction.name },
     source: { kind: "manual", snapshot_date: home.snapshot_date }, provisions: P, model_inputs: { set, options },
@@ -322,12 +292,7 @@ export function checkNHStarterBill(bill: StarterBill, home: Snap): Check[] {
     detail: `${eff?.lead ?? "no effective-date section"} Severability: ${sev ? `no clause, by convention ${sev.id} (observed in ${sev.observed_in.length} enacted bills)` : "no convention recorded"}.` });
   out.push(omittedCheck(bill));
   out.push(transplantCheck(bill, home, "RSA", (to) => `"${to}"`));
-  const lv = checkLeverSettings(bill.lever_settings);
-  const mapped = new Set(bill.lever_settings.provisions.map((p) => p.id));
-  for (const r of bill.provenance) if (!mapped.has(r.provision)) lv.push(`provision ${r.provision} has no lever mapping`);
-  const nm = bill.lever_settings.provisions.filter((p) => p.mapping === "not_modeled");
-  out.push({ check: "each provision maps to a lever or is not modeled with a bias", status: lv.length ? "fail" : "pass",
-    detail: lv.length ? lv.join("; ") : `${bill.lever_settings.provisions.length} provisions; not modeled: ${nm.map((p) => `${p.id} (bias ${p.bias})`).join(", ") || "none"}` });
+  out.push(leverCheck(bill));
   const reach = (home.records["reach"] ?? []).filter((r) => r.statute === NH_TEMPLATES.act.reach_statute);
   const excl = reach.filter((r) => r.covered !== "y");
   const none = reach.find((r) => r.no_excluded_class);

@@ -101,6 +101,15 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   building-code, storm-water and historic-preservation rules in force, is carried (`include_construction_clause`,
   on by default). A build fails if a part that limits the permission, or a construction clause, is left out with no
   setting.
+- **Lever map (D-200, `src/lever_map.ts`):** every template provision has a lever row, carried or turned off by a
+  setting (`included: false`, with the setting), and compound provisions are split one row per item (by-right use,
+  objective standards and parity; each item of the prohibited-regulations list; deadline, written deficiency list and
+  deemed approval; ministerial review, no hearing, review fee, no renewals; the half-the-house cap; the covenant
+  carve-out; reasonable regulation; the commercial building code for three or more homes). A not-modeled row on a
+  practice the bill leaves open names its loophole category and carries that category's bias (`data/loopholes.json`);
+  a deemed approval the model does not run is biased under. §4e fails on any missing row or a bias that differs from
+  its category. The impact appendix lists each not-modeled row with its own bias and limit. The model command is
+  unchanged.
 - **Cross-act transplants (D-200):** a clause written for another act (HB 2185's Title 53 chapter into the MPC or
   RSA 674; Maine's and Montana's statutes into RSA 674) keeps its preference tier and is marked "transplanted from
   ... into ..." in the provenance. A §4e check runs a definition diff: each term the source act defined and the bill

@@ -206,3 +206,50 @@ test("cross-act transplant: provenance tier, definition diff and scope check (D-
   const noSub = structuredClone(T); delete noSub.bills.missing_middle.sections[1].provisions[1].xrefs;
   assert.match(checkStarterBill(buildStarterBill("missing_middle", { include_planning_agency_review: true }, SNAPS, noSub), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.detail, /planning_agency_review: "subsection \(a\)" was not re-pointed/);
 });
+
+test("every template provision has a lever row with a bias: toggles left out, items split, biases as loopholes.json (D-200)", async () => {
+  const { CATEGORY_BIAS } = await import("../src/lever_map.ts");
+  const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
+  for (const kind of ["adu", "missing_middle"] as Kind[]) {
+    const b = buildStarterBill(kind, {}, SNAPS);
+    const rows = new Map(b.lever_settings.provisions.map((p) => [p.id, p]));
+    const all = T.bills[kind].sections.flatMap((s: any) => s.provisions.map((p: any) => p.id));
+    for (const id of all) assert.ok(rows.has(id) || [...rows.keys()].some((r) => r.startsWith(`${id}_item_`)), `${kind}: ${id} has no row`);
+    for (const p of b.lever_settings.provisions) {
+      const cat = (p as any).category;
+      if (cat && p.mapping === "not_modeled" && CATEGORY_BIAS[cat]) assert.equal(p.bias, CATEGORY_BIAS[cat], `${p.id} vs ${cat}`);
+    }
+  }
+  const mm = buildStarterBill("missing_middle", {}, SNAPS);
+  const r = (id: string) => mm.lever_settings.provisions.find((p) => p.id === id)!;
+  for (const id of ["objective_standards", "parity_with_single_family", "deemed_approval", "building_code_threshold", ...[1, 2, 3, 4, 5, 6, 7].map((n) => `prohibited_regulations_item_${n}`)]) assert.ok(r(id), id);
+  assert.equal(r("deemed_approval").bias, "under", "a deemed approval the model does not run is biased under");
+  assert.deepEqual([(r("prohibited_exactions") as any).included, r("prohibited_exactions").bias, (r("prohibited_exactions") as any).category], [false, "over", "fees"]);
+  const adu = buildStarterBill("adu", {}, SNAPS);
+  const a = (id: string) => adu.lever_settings.provisions.find((p) => p.id === id)!;
+  assert.equal(a("half_house_cap").bias, "over"); assert.equal(a("covenant_carve_out").bias, "over"); assert.equal(a("no_hearing").bias, "under");
+  const slow = buildStarterBill("adu", { deadline_days: 30, include_owner_occupancy_ban: false }, SNAPS);
+  const z = (id: string) => slow.lever_settings.provisions.find((p) => p.id === id)!;
+  assert.deepEqual([z("deemed_approval").mapping, z("deemed_approval").bias], ["not_modeled", "under"]);
+  assert.deepEqual([(z("owner_occupancy_ban") as any).included, z("owner_occupancy_ban").bias], [false, "over"]);
+  // §4e fails on a missing row, and on a bias that differs from the row's loophole category.
+  const gap = structuredClone(mm); gap.lever_settings.provisions = gap.lever_settings.provisions.filter((p) => p.id !== "objective_standards");
+  assert.match(checkStarterBill(gap, SNAPS[0]).find((c) => c.check.startsWith("each provision"))!.detail, /objective_standards has no lever row/);
+  const off = structuredClone(mm); off.lever_settings.provisions = off.lever_settings.provisions.filter((p) => p.id !== "planning_agency_review");
+  assert.equal(checkStarterBill(off, SNAPS[0]).find((c) => c.check.startsWith("each provision"))!.status, "fail", "a toggle left out still needs its row");
+  const wrong = structuredClone(mm); wrong.lever_settings.provisions.find((p) => p.id === "objective_standards")!.bias = "unknown";
+  assert.match(checkStarterBill(wrong, SNAPS[0]).find((c) => c.check.startsWith("each provision"))!.detail, /bias unknown, but loophole category design_size gives over/);
+  // The model command is unchanged by the added rows.
+  assert.equal(toModelCommand(adu.lever_settings), "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types");
+});
+
+test("impact appendix prints each not-modeled row with its own bias and limit (D-200)", () => {
+  const b = buildStarterBill("missing_middle", {}, SNAPS);
+  const r = { p10: 1, p50: 2, p90: 3 };
+  const counts = { central: { lower_districts: { short_term_shortage: 1, areas: 2 }, upper_districts: { short_term_shortage: 1, areas: 2 }, counties: { short_term_shortage: 1, areas: 2 } } };
+  const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
+    scenarios: [{ scenario: "adu_benchmark" }, { scenario: "missing_middle_benchmark", increment_vs_baseline: { five_year_total: r } }], long_range_context: { counts: { baseline: counts, missing_middle_benchmark: counts } } };
+  const { html } = appendixHtml(b, run, "docs/generated/runs/x.json");
+  assert.match(html, /<li>prohibited exactions \(left out of this bill\): bias over\. Left out: towns may require park land/);
+  assert.match(html, /<li>building code threshold: bias over\. Buildings of three or more homes fall under the commercial building code/);
+});

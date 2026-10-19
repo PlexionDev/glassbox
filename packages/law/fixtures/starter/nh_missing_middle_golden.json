@@ -338,30 +338,174 @@
      "description": "Up to 4 homes per building where single-family homes are allowed: --set middle_max_units=4."
     },
     {
-     "id": "prohibited_regulations",
+     "id": "objective_standards",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Objective standards are required but are not model inputs: local standards that stay in force are not priced, so where they bind the estimate overstates.",
+     "category": "design_size"
+    },
+    {
+     "id": "parity_with_single_family",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Rules no stricter than for single-family homes: local rules are not model inputs, so where towns keep rules the parity test allows the estimate overstates.",
+     "category": "design_size"
+    },
+    {
+     "id": "prohibited_regulations_item_1",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "A limit on local rules (parity, physical preclusion, conversion, minimum unit size): local rules are not model inputs, so where towns keep rules the limit does not reach the estimate overstates.",
+     "category": "design_size"
+    },
+    {
+     "id": "prohibited_regulations_item_2",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "A limit on local rules (parity, physical preclusion, conversion, minimum unit size): local rules are not model inputs, so where towns keep rules the limit does not reach the estimate overstates.",
+     "category": "design_size"
+    },
+    {
+     "id": "prohibited_regulations_item_3",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "A limit on local rules (parity, physical preclusion, conversion, minimum unit size): local rules are not model inputs, so where towns keep rules the limit does not reach the estimate overstates.",
+     "category": "design_size"
+    },
+    {
+     "id": "prohibited_regulations_item_4",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "A limit on local rules (parity, physical preclusion, conversion, minimum unit size): local rules are not model inputs, so where towns keep rules the limit does not reach the estimate overstates.",
+     "category": "design_size"
+    },
+    {
+     "id": "prohibited_regulations_item_5",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "A limit on local rules (parity, physical preclusion, conversion, minimum unit size): local rules are not model inputs, so where towns keep rules the limit does not reach the estimate overstates.",
+     "category": "design_size"
+    },
+    {
+     "id": "prohibited_regulations_item_6",
+     "lever": "missing_middle",
+     "mapping": "default",
+     "description": "The run assumes no owner-residency rule, as the bill requires."
+    },
+    {
+     "id": "prohibited_regulations_item_7",
      "lever": "parking_minimums",
      "mapping": "option",
-     "description": "No parking minimums for these buildings: --middle-parking market; the other limits are not model inputs."
+     "description": "No parking minimums for these buildings: --middle-parking market."
     },
     {
      "id": "decision_deadline",
      "lever": "permit_shot_clocks",
      "mapping": "not_modeled",
+     "bias": "under",
+     "reason": "The decision deadline: no approval-clock variant covers middle housing, so approvals it speeds are not counted."
+    },
+    {
+     "id": "written_deficiency_list",
+     "lever": "permit_shot_clocks",
+     "mapping": "not_modeled",
      "bias": "unknown",
-     "reason": "No approval-clock variant covers middle housing."
+     "reason": "A written list of deficiencies on denial: not a model input; its effect is not estimated."
+    },
+    {
+     "id": "deemed_approval",
+     "lever": "permit_shot_clocks",
+     "mapping": "not_modeled",
+     "bias": "under",
+     "reason": "Deemed approval after the deadline is not modeled for middle housing: the homes it adds are not counted."
     },
     {
      "id": "construction",
      "lever": "missing_middle",
-     "mapping": "not_modeled",
-     "bias": "unknown",
-     "reason": "No mapping recorded."
+     "mapping": "default",
+     "description": "Generally applicable sewer and water, building-code, storm-water and historic-preservation rules stay in force, as the run assumes."
     },
     {
      "id": "nh_reach",
      "lever": "missing_middle",
      "mapping": "structural",
      "description": "The planning and zoning title reaches every municipality: no place is excluded from the run."
+    },
+    {
+     "id": "planning_agency_review",
+     "lever": "infrastructure_funds",
+     "mapping": "default",
+     "description": "Left out: the bill has no planning-agency review, as the run assumes.",
+     "included": false,
+     "setting": "include_planning_agency_review"
+    },
+    {
+     "id": "proof_of_concurrency",
+     "lever": "infrastructure_funds",
+     "mapping": "default",
+     "description": "Left out: the bill has no proof-of-concurrency step, as the run assumes.",
+     "included": false,
+     "setting": "include_proof_of_concurrency"
+    },
+    {
+     "id": "population_thresholds",
+     "lever": "missing_middle",
+     "mapping": "default",
+     "description": "Left out: the permission applies wherever single-family homes are allowed, as the run applies it.",
+     "included": false,
+     "setting": "include_population_thresholds"
+    },
+    {
+     "id": "permitting_parity",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out: towns may keep stricter permitting for these buildings; not a model input, so the estimate overstates.",
+     "included": false,
+     "setting": "include_permitting_parity",
+     "category": "design_size"
+    },
+    {
+     "id": "reasonable_accommodations",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out: no duty of reasonable accommodation; local rules are not model inputs, so the estimate overstates.",
+     "included": false,
+     "setting": "include_reasonable_accommodations",
+     "category": "design_size"
+    },
+    {
+     "id": "administrative_approval",
+     "lever": "permit_shot_clocks",
+     "mapping": "default",
+     "description": "Left out: towns keep their approval steps; the run has no approval-time effect for middle housing.",
+     "included": false,
+     "setting": "include_administrative_approval"
+    },
+    {
+     "id": "prohibited_exactions",
+     "lever": "impact_fees",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out: towns may require park land, park fees, studies or impact fees; fees above typical levels are not priced, so the estimate overstates.",
+     "included": false,
+     "setting": "include_prohibited_exactions",
+     "category": "fees"
+    },
+    {
+     "id": "building_code_threshold",
+     "lever": "missing_middle",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Buildings of three or more homes fall under the commercial building code, not the residential code; the bill does not change that, and the model's middle-housing cost is one benchmark, so where the code step applies the estimate overstates."
     }
    ],
    "model_inputs": {
@@ -518,7 +662,7 @@
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "6 provisions; not modeled: decision_deadline (bias unknown), construction (bias unknown)"
+   "detail": "24 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias under), written_deficiency_list (bias unknown), deemed_approval (bias under), permitting_parity (bias over), reasonable_accommodations (bias over), prohibited_exactions (bias over), building_code_threshold (bias over)"
   },
   {
    "check": "reach check run",
@@ -536,6 +680,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "c55bf77639b2caf0f46cd08b472d7175dcc9ae54c48ad61e5cbf844567d154eb",
- "html_sha256": "447f8ea318bcacc0d0c8de28c13d2a5acd6082630b2eb2f0653cdec5375f67d6"
+ "docx_sha256": "5c6338f1271ed72f66b53194e069cd3689ebc8466b98afed9fd4626770209bbd",
+ "html_sha256": "3e96bf3e1c29cff5a20ac119bd9351651ff08d20dbb32e773ab1237cf29a8beb"
 }

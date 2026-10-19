@@ -47,7 +47,10 @@
           "description": {"type": "string"},
           "bias": {"enum": ["over", "under", "unknown"]},
           "reason": {"type": "string"},
-          "citation": {"type": "string"}
+          "citation": {"type": "string"},
+          "included": {"const": false, "description": "The provision is in the template but a setting turns it off, or its source part is not carried (D-200); the bias is that of leaving it out."},
+          "setting": {"type": "string", "description": "The setting that turns the provision on."},
+          "category": {"type": "string", "pattern": "^[a-z_]+$", "description": "The loophole category (packages/law/data/loopholes.json) of a practice the bill leaves open; the bias must be the category's."}
         }
       }
     },

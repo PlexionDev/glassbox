@@ -21,6 +21,7 @@
 import { readFileSync } from "node:fs";
 import { checkLeverSettings, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import { textFailures } from "../tools/rules.ts";
+import { leverGaps, leverRows, type LeverRow } from "./lever_map.ts";
 
 const TEMPLATES = JSON.parse(readFileSync(new URL("../data/pa_starter.json", import.meta.url), "utf8"));
 
@@ -436,72 +437,35 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
   const title = `An Act amending ${act.citation}, ${entitled(snaps)} ${t.title_tail.replace("{types_title}", typesTitle(settings.max_units))}`;
   const bill: StarterBill = {
     schema_version: 1, kind: "glassbox.starter_bill", law_package_version: PACKAGE_VERSION, bill: kind, name: t.name, jurisdiction: home.jurisdiction,
-    snapshot_date: home.snapshot_date, settings, title, parts, provenance: prov, lever_settings: leverSettings(kind, settings, home, prov.map((r) => r.provision)), ai_use: AI_USE,
+    snapshot_date: home.snapshot_date, settings, title, parts, provenance: prov, lever_settings: undefined as unknown as LeverSettings, ai_use: AI_USE,
     edited: false, header_footer: HEADER_FOOTER,
     omitted: [...omitted, ...(t.not_carried ?? []).map((nc: any) => omittedRow(nc, chooseClause(nc.match, snaps, home.jurisdiction.abbr).clause, nc.part, null))],
   };
+  bill.lever_settings = leverSettings(kind, settings, home, prov.map((r) => r.provision), bill.omitted);
   bill.transplants = transplantsOf(t, act, prov, bill, snaps, home.jurisdiction.abbr, /^"([^"]+),"/g);
   return bill;
 }
 
 // --------------------------------------------------------------------------- settings -> lever-settings (§4c)
 
-type Map = { lever: string; mapping: LeverSettings["provisions"][number]["mapping"]; bias?: "over" | "under" | "unknown"; text: string };
-
-/** How each provision of a starter bill reaches the model (§4c, §4e): one entry per provision, settings-dependent. */
-function provisionMap(kind: Kind, id: string, s: Record<string, any>): Map {
-  const nm = (lever: string, bias: Map["bias"], text: string): Map => ({ lever, mapping: "not_modeled", bias, text });
-  if (kind === "adu") {
-    const sizeOk = s.min_floor_area_cap_sqft <= 600 && s.max_floor_area_floor_sqft >= 600;
-    const m: Record<string, Map> = {
-      definitions: { lever: "adu_by_right", mapping: "structural", text: "ADU and dwelling-unit definitions: the ADU types the run counts (all types, D-175)." },
-      by_right_use: { lever: "adu_by_right", mapping: "option", text: "Permitted use by right: the ADU run (--adu-headline all_types)." },
-      ordinance_required: { lever: "adu_by_right", mapping: "option", text: "One ADU per single-family detached home: the ADU run's eligible lots." },
-      ministerial_deadline: s.deadline_days === 14 ? { lever: "permit_shot_clocks", mapping: "option", text: "14-day deemed approval: --approval-clock pa_sb1346 (E-080), reported separately." }
-        : nm("permit_shot_clocks", "unknown", `A ${s.deadline_days}-day deemed approval has no approval-clock variant; only the 14-day clause is modeled.`),
-      written_denial: nm("permit_shot_clocks", "unknown", "Written reasons for denial are not a model input."),
-      attached_or_detached: { lever: "adu_by_right", mapping: "option", text: "Attached and detached units: headlined on all ADU types." },
-      minimum_floor_area: sizeOk ? { lever: "adu_by_right", mapping: "default", text: "The 600 sq ft benchmark unit fits the minimum-size cap." } : nm("adu_by_right", "over", "The size limits exclude the 600 sq ft benchmark unit."),
-      maximum_floor_area: sizeOk ? { lever: "adu_by_right", mapping: "default", text: "The 600 sq ft benchmark unit fits the maximum-size floor; the half-the-house part is not applied (house sizes are not in the model)." }
-        : nm("adu_by_right", "over", "The size limits exclude the 600 sq ft benchmark unit."),
-      height: nm("adu_by_right", "unknown", "Height limits are not a model input."),
-      setbacks: nm("adu_by_right", "unknown", "Setbacks are not a model input; lots with room are counted from parcel data."),
-      passageway: nm("adu_by_right", "unknown", "Passageway rules are not a model input."),
-      nonconformity_sprinklers: nm("adu_by_right", "under", "Sprinkler and nonconformity costs avoided are not in the ADU cost."),
-      utility_fee_relief: nm("impact_fees", "under", "Connection-fee relief for ADUs is not a model input; the ADU cost is all-in."),
-      owner_occupancy_ban: nm("adu_by_right", "unknown", "Owner-occupancy rules are not a model input."),
-      rental_and_conveyance: { lever: "adu_by_right", mapping: "default", text: "Rental allowed: the ADU is valued on rent." },
-      no_added_parking: { lever: "parking_minimums", mapping: "default", text: "The ADU benchmark prices no added parking." },
-      conformity: { lever: "adu_by_right", mapping: "structural", text: "The ADU does not count against density: eligibility is by lot, not density." },
-      mpc_reach: { lever: "adu_by_right", mapping: "option", text: "An MPC amendment does not reach cities of the first and second class: --exclude-places (D-093)." },
-    };
-    return m[id] ?? nm("adu_by_right", "unknown", "No mapping recorded.");
-  }
-  const m: Record<string, Map> = {
-    definitions: { lever: "missing_middle", mapping: "structural", text: "Building types counted by the missing-middle run." },
-    by_right_use: { lever: "missing_middle", mapping: "set", text: `Up to ${s.max_units} homes per building where single-family homes are allowed: --set middle_max_units=${s.max_units}.` },
-    population_thresholds: nm("missing_middle", "over", "Population and density thresholds need town-level inputs the model does not have; small towns are overstated."),
-    prohibited_regulations: s.include_no_parking_minimums ? { lever: "parking_minimums", mapping: "option", text: "No parking minimums for these buildings: --middle-parking market; the other limits are not model inputs." }
-      : nm("missing_middle", "unknown", "Limits on local regulation are not model inputs."),
-    decision_deadline: nm("permit_shot_clocks", "unknown", "No approval-clock variant covers middle housing."),
-    mpc_reach: { lever: "missing_middle", mapping: "option", text: "An MPC amendment does not reach cities of the first and second class: --exclude-places (D-093)." },
-  };
-  return m[id] ?? nm("missing_middle", "unknown", "No mapping recorded.");
-}
-
-export function leverSettings(kind: Kind, s: Record<string, any>, home: Snap, ids: string[]): LeverSettings {
+/** The lever-settings document (§4c): one row per template provision, carried or left out, split one row per item
+ *  (src/lever_map.ts; D-200); the model inputs come from the settings. */
+export function leverSettings(kind: Kind, s: Record<string, any>, home: Snap, ids: string[], omitted: Omitted[] = []): LeverSettings {
   const set: { id: string; value: number }[] = [];
   const options: Record<string, string> = { "exclude-places": "4260000:42101,4261000:42003" };
   if (kind === "adu") { options["adu-headline"] = "all_types"; if (s.deadline_days === 14) options["approval-clock"] = "pa_sb1346"; }
   else { set.push({ id: "middle_max_units", value: s.max_units }); if (s.include_no_parking_minimums) options["middle-parking"] = "market"; }
-  const P = [...ids, "mpc_reach"].map((id) => {
-    const m = provisionMap(kind, id, s);
-    return { id, lever: m.lever, mapping: m.mapping, ...(m.mapping === "not_modeled" ? { bias: m.bias!, reason: m.text } : { description: m.text }) };
-  });
+  const P = leverRows("PA", kind, [...ids, "mpc_reach"], omitted, s).map(toProvision);
   return { schema_version: 1, kind: "glassbox.lever_settings", law_package_version: PACKAGE_VERSION,
     jurisdiction: { state_fips: home.jurisdiction.state_fips, name: home.jurisdiction.name },
     source: { kind: "manual", snapshot_date: home.snapshot_date }, provisions: P, model_inputs: { set, options },
     model_pin: { model_code_sha256: MODEL_PIN.model_code_sha256, integration_commit: MODEL_PIN.integration_commit } };
+}
+
+/** A lever row as a lever-settings provision. */
+export function toProvision(m: LeverRow): LeverSettings["provisions"][number] {
+  return { id: m.id, lever: m.lever, mapping: m.mapping, ...(m.mapping === "not_modeled" ? { bias: m.bias!, reason: m.text } : { description: m.text }),
+    ...(m.included === false ? { included: false } : {}), ...(m.setting ? { setting: m.setting } : {}), ...(m.category ? { category: m.category } : {}) } as LeverSettings["provisions"][number];
 }
 
 // --------------------------------------------------------------------------- edits (§4c)
@@ -522,6 +486,16 @@ export function applyEdits(bill: StarterBill, edits: { part: string; find: strin
 // --------------------------------------------------------------------------- §4e checks
 
 export interface Check { check: string; status: "pass" | "flag" | "fail" | "pending"; detail: string }
+
+/** §4e: every template provision, carried or left out, has a lever row, split one row per item; a not-modeled row on
+ *  a practice the bill leaves open has its loophole category's bias (src/lever_map.ts; D-200). Any gap fails. */
+export function leverCheck(bill: StarterBill): Check {
+  const lv = checkLeverSettings(bill.lever_settings);
+  lv.push(...leverGaps(bill.bill, bill.provenance.map((r) => r.provision), bill.omitted ?? [], bill.settings, bill.lever_settings.provisions));
+  const nm = bill.lever_settings.provisions.filter((p) => p.mapping === "not_modeled");
+  return { check: "each provision maps to a lever or is not modeled with a bias", status: lv.length ? "fail" : "pass",
+    detail: lv.length ? lv.join("; ") : `${bill.lever_settings.provisions.length} rows (${bill.lever_settings.provisions.filter((p) => (p as any).included === false).length} for provisions left out); not modeled: ${nm.map((p) => `${p.id} (bias ${p.bias})`).join(", ") || "none"}` };
+}
 
 /** Source parts not carried (§4b.5): each listed with its effect and the setting that would carry it. Fails when a part
  *  that limits the permission, or a construction clause, is left out with no setting; flags a construction clause a
@@ -560,12 +534,7 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
     detail: `${eff?.lead ?? "no effective-date section"} Severability: ${sev ? `no clause, by convention ${sev.id} (1 Pa.C.S. § 1925 default)` : "no convention recorded"}.` });
   out.push(omittedCheck(bill));
   out.push(transplantCheck(bill, home, "MPC", (to) => `"${to},"`));
-  const lv = checkLeverSettings(bill.lever_settings);
-  const mapped = new Set(bill.lever_settings.provisions.map((p) => p.id));
-  for (const r of bill.provenance) if (!mapped.has(r.provision)) lv.push(`provision ${r.provision} has no lever mapping`);
-  const nm = bill.lever_settings.provisions.filter((p) => p.mapping === "not_modeled");
-  out.push({ check: "each provision maps to a lever or is not modeled with a bias", status: lv.length ? "fail" : "pass",
-    detail: lv.length ? lv.join("; ") : `${bill.lever_settings.provisions.length} provisions; not modeled: ${nm.map((p) => `${p.id} (bias ${p.bias})`).join(", ") || "none"}` });
+  out.push(leverCheck(bill));
   const reach = (home.records["reach"] ?? []).filter((r) => r.statute === "MPC (Act 247 of 1968)");
   const nm2 = (r: any) => `${r.local_government_class}${r.examples ? ` (${r.examples.join(", ")})` : ""}`;
   const excl = reach.filter((r) => r.covered === "n");

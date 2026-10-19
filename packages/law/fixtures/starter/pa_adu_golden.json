@@ -566,23 +566,67 @@
      "description": "Permitted use by right: the ADU run (--adu-headline all_types)."
     },
     {
+     "id": "covenant_carve_out",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "The permission may not supersede a deed restriction, covenant or planned-community document: recorded restrictions are not model inputs, so where they bar ADUs the estimate overstates.",
+     "category": "str_deed"
+    },
+    {
      "id": "ordinance_required",
      "lever": "adu_by_right",
      "mapping": "option",
      "description": "One ADU per single-family detached home: the ADU run's eligible lots."
     },
     {
+     "id": "reasonable_regulation",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "'Subject to reasonable regulation': local rules within that limit are not model inputs, so where towns use them the estimate overstates.",
+     "category": "design_size"
+    },
+    {
      "id": "ministerial_deadline",
      "lever": "permit_shot_clocks",
      "mapping": "option",
-     "description": "14-day deemed approval: --approval-clock pa_sb1346 (E-080), reported separately."
+     "description": "14-day decision deadline: --approval-clock pa_sb1346 (E-080), reported separately."
+    },
+    {
+     "id": "no_hearing",
+     "lever": "permit_shot_clocks",
+     "mapping": "not_modeled",
+     "bias": "under",
+     "reason": "Ministerial review with no hearing is not modeled beyond the deemed-approval clock: approvals it speeds are not counted."
+    },
+    {
+     "id": "deemed_approval",
+     "lever": "permit_shot_clocks",
+     "mapping": "option",
+     "description": "14-day deemed approval: the approval clock's own increment (--approval-clock pa_sb1346), reported separately."
+    },
+    {
+     "id": "review_fee",
+     "lever": "impact_fees",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "A fee to reimburse review costs is allowed: fees above typical levels are not priced, so where towns set them high the estimate overstates.",
+     "category": "fees"
+    },
+    {
+     "id": "no_permit_renewals",
+     "lever": "permit_shot_clocks",
+     "mapping": "not_modeled",
+     "bias": "unknown",
+     "reason": "No permit renewals: not a model input; its effect on approvals is not estimated."
     },
     {
      "id": "written_denial",
      "lever": "permit_shot_clocks",
      "mapping": "not_modeled",
      "bias": "unknown",
-     "reason": "Written reasons for denial are not a model input."
+     "reason": "Written reasons for denial are not a model input; their effect on approvals is not estimated."
     },
     {
      "id": "attached_or_detached",
@@ -600,49 +644,59 @@
      "id": "maximum_floor_area",
      "lever": "adu_by_right",
      "mapping": "default",
-     "description": "The 600 sq ft benchmark unit fits the maximum-size floor; the half-the-house part is not applied (house sizes are not in the model)."
+     "description": "The 600 sq ft benchmark unit fits the maximum-size floor."
+    },
+    {
+     "id": "half_house_cap",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "The half-the-house cap is not applied (house sizes are not in the model): on small houses the estimate overstates.",
+     "category": "design_size"
     },
     {
      "id": "height",
      "lever": "adu_by_right",
      "mapping": "not_modeled",
-     "bias": "unknown",
-     "reason": "Height limits are not a model input."
+     "bias": "over",
+     "reason": "A town may still set a height limit within the floor: height limits are not a model input, so where they bind the estimate overstates.",
+     "category": "design_size"
     },
     {
      "id": "setbacks",
      "lever": "adu_by_right",
      "mapping": "not_modeled",
-     "bias": "unknown",
-     "reason": "Setbacks are not a model input; lots with room are counted from parcel data."
+     "bias": "over",
+     "reason": "A town may still require a setback of up to four feet: setbacks are not a model input (lots are counted from parcel data), so where they bind the estimate overstates.",
+     "category": "design_size"
     },
     {
      "id": "passageway",
      "lever": "adu_by_right",
      "mapping": "not_modeled",
-     "bias": "unknown",
-     "reason": "Passageway rules are not a model input."
+     "bias": "over",
+     "reason": "Passageways required by the building or fire code stay: not a model input, so where they bind the estimate overstates.",
+     "category": "design_size"
     },
     {
      "id": "nonconformity_sprinklers",
      "lever": "adu_by_right",
      "mapping": "not_modeled",
      "bias": "under",
-     "reason": "Sprinkler and nonconformity costs avoided are not in the ADU cost."
+     "reason": "Sprinkler and nonconformity costs the bill removes are not taken off the ADU cost: the estimate understates."
     },
     {
      "id": "utility_fee_relief",
      "lever": "impact_fees",
      "mapping": "not_modeled",
      "bias": "under",
-     "reason": "Connection-fee relief for ADUs is not a model input; the ADU cost is all-in."
+     "reason": "Connection-fee relief for ADUs is not a model input; the ADU cost is all-in with typical fees, so the relief is not credited."
     },
     {
      "id": "owner_occupancy_ban",
      "lever": "adu_by_right",
-     "mapping": "not_modeled",
-     "bias": "unknown",
-     "reason": "Owner-occupancy rules are not a model input."
+     "mapping": "default",
+     "description": "The run assumes no owner-occupancy rule, as the bill requires."
     },
     {
      "id": "rental_and_conveyance",
@@ -654,7 +708,7 @@
      "id": "no_added_parking",
      "lever": "parking_minimums",
      "mapping": "default",
-     "description": "The ADU benchmark prices no added parking."
+     "description": "The ADU benchmark prices no added parking, as the bill requires."
     },
     {
      "id": "conformity",
@@ -666,7 +720,14 @@
      "id": "mpc_reach",
      "lever": "adu_by_right",
      "mapping": "option",
-     "description": "An MPC amendment does not reach cities of the first and second class: --exclude-places (D-093)."
+     "description": "In the project reading (D-093), not a court decision, an MPC amendment does not reach cities of the first and second class: --exclude-places."
+    },
+    {
+     "id": "not_carried_l",
+     "lever": "adu_by_right",
+     "mapping": "structural",
+     "description": "MPC section 603(l) as in force (no-impact home-based businesses), reprinted by SB 1346; unchanged by the bill.",
+     "included": false
     }
    ],
    "model_inputs": {
@@ -727,7 +788,7 @@
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "18 provisions; not modeled: written_denial (bias unknown), height (bias unknown), setbacks (bias unknown), passageway (bias unknown), nonconformity_sprinklers (bias under), utility_fee_relief (bias under), owner_occupancy_ban (bias unknown)"
+   "detail": "26 rows (1 for provisions left out); not modeled: covenant_carve_out (bias over), reasonable_regulation (bias over), no_hearing (bias under), review_fee (bias over), no_permit_renewals (bias unknown), written_denial (bias unknown), half_house_cap (bias over), height (bias over), setbacks (bias over), passageway (bias over), nonconformity_sprinklers (bias under), utility_fee_relief (bias under)"
   },
   {
    "check": "reach check run",
@@ -745,6 +806,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "695b3ef0e310da7d530969983325f5128a0923ae2b2e46288d47624781930a93",
- "html_sha256": "31734083b1a733becf7c4664457a06801efcf3ab4b6eae9b8fc918c324a351c4"
+ "docx_sha256": "05cb0d47a53eab478b8d0583549e93b90208fa58d1021825621aa411210135d2",
+ "html_sha256": "fae5d2671cb8e2aded02deca90a9a37c62d793ae0f677fe5887e10699c78c39e"
 }
