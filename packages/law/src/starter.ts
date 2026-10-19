@@ -19,7 +19,7 @@
  */
 
 import { readFileSync } from "node:fs";
-import { checkLeverSettings, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
+import { checkLeverSettings, lawInputs, MODEL_PIN, PACKAGE_VERSION, type LawInput, type LeverSettings } from "./contract.ts";
 import { textFailures } from "../tools/rules.ts";
 import { leverGaps, leverRows, type LeverRow } from "./lever_map.ts";
 
@@ -51,6 +51,8 @@ export interface StarterBill {
   snapshot_date: string; settings: Record<string, number | boolean>; title: string; parts: Part[]; provenance: ProvRow[];
   lever_settings: LeverSettings; ai_use: string; edited: boolean; disclaimer?: string; header_footer: string; omitted: Omitted[];
   transplants?: Transplant[];
+  /** Every law snapshot the bill was built from (D-200). */
+  law_inputs: LawInput[];
 }
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -438,10 +440,10 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
   const bill: StarterBill = {
     schema_version: 1, kind: "glassbox.starter_bill", law_package_version: PACKAGE_VERSION, bill: kind, name: t.name, jurisdiction: home.jurisdiction,
     snapshot_date: home.snapshot_date, settings, title, parts, provenance: prov, lever_settings: undefined as unknown as LeverSettings, ai_use: AI_USE,
-    edited: false, header_footer: HEADER_FOOTER,
+    edited: false, header_footer: HEADER_FOOTER, law_inputs: lawInputs(snaps),
     omitted: [...omitted, ...(t.not_carried ?? []).map((nc: any) => omittedRow(nc, chooseClause(nc.match, snaps, home.jurisdiction.abbr).clause, nc.part, null))],
   };
-  bill.lever_settings = leverSettings(kind, settings, home, prov.map((r) => r.provision), bill.omitted);
+  bill.lever_settings = { ...leverSettings(kind, settings, home, prov.map((r) => r.provision), bill.omitted), law_inputs: bill.law_inputs };
   bill.transplants = transplantsOf(t, act, prov, bill, snaps, home.jurisdiction.abbr, /^"([^"]+),"/g);
   return bill;
 }

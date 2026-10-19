@@ -254,6 +254,31 @@
           }
         }
       }
+    },
+    "law_inputs": {
+      "description": "Every law snapshot the document was built from (D-200).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "jurisdiction",
+          "snapshot_date",
+          "snapshot_sha256"
+        ],
+        "properties": {
+          "jurisdiction": {
+            "type": "string"
+          },
+          "snapshot_date": {
+            "type": "string"
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
     }
   },
   "$defs": {

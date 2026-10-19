@@ -90,12 +90,12 @@ function findingHtml(lib: LibraryEntry[], f: Finding, est: Estimate | undefined,
 const STYLE = "<style>body{font:11pt/1.45 Georgia,serif;max-width:46em;margin:2em auto;color:#111;background:#fff}table{border-collapse:collapse;font-size:9pt}td,th{border:1px solid #999;padding:2pt 4pt}</style>";
 
 /** The full durability report (citations included); embeds the R14-checked estimates body verbatim. */
-export function reportHtml(lib: LibraryEntry[], findings: Record<BillNo, Finding[]>, estimatesBody: string | null, ests: Estimate[], asOf: string): string {
+export function reportHtml(lib: LibraryEntry[], findings: Record<BillNo, Finding[]>, estimatesBody: string | null, ests: Estimate[], asOf: string, inputs = ""): string {
   const per = (bill: BillNo) => findings[bill].map((f) => findingHtml(lib, f, ests.find((x) => x.bill === bill && x.category === f.category))).join("\n");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Durability report: Pennsylvania ADU bills</title>
 ${STYLE}</head><body>
 <h1>Durability report: Pennsylvania ADU bills</h1>
-<p>${h(DISCLAIMER)} Law snapshot ${h(asOf)}.</p>
+<p>${h(DISCLAIMER)} Law snapshot ${h(asOf)}.${inputs ? ` ${h(inputs)}` : ""}</p>
 ${estimatesBody ? `<section>${estimatesBody}</section>` : "<p>Homes at stake: impact not computed (no model run loaded).</p>"}
 <h2>HB 2186 (PN 3373)</h2>
 ${per("HB 2186")}

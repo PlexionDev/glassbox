@@ -281,14 +281,31 @@ introduced bills and the reach map wait for a later step, and nothing more is cl
   - the terms excerpt;
   - the AI-agent rule, against every URL the last acquisition fetched.
 
-  If a robots or terms file changed, or the AI-agent rule blocks, the jurisdiction is **demoted**. Its snapshot for
-  the day has tier `limited` and the reason, nothing is downloaded, and `make law-health` lists it as DEMOTED until
-  someone re-reviews the source.
+  - the policy links on each host's home page (terms, policy, privacy, disclaimer, copyright, licence links): the
+    first pass records them in `data/law/_review/policy_links.json`, and a link added or removed later demotes (D-200).
+
+  If a robots or terms file changed, the terms cannot be read, a home page's policy links changed, or the AI-agent
+  rule blocks, the jurisdiction is **demoted**. Its snapshot for the day has tier `limited` and the reason, nothing
+  is downloaded, and `make law-health` lists it as DEMOTED until someone re-reviews the source. Unreadable terms
+  (an HTTP error, no text, or the reviewed passage gone) limit the source at an acquisition too (D-200).
 - **Re-acquires** what passed under the day's date. The previous snapshots stay in `data/law/<st>/<date>/`, indexed
   in `data/law/<st>/history.json`.
 - **Writes a diff report** to `data/law/<st>/diffs/<old>_<new>.json` and `.md`: sections added, removed and
   changed, bills added and removed, versions and status entries added, and the tier.
   `make law-diff` writes the latest diff for every jurisdiction.
+
+**Access and replication (D-200).** Each acquisition archives the robots and terms files as read, byte for byte, in
+the snapshot's `raw/_access/`, and records the whole terms page's hash beside the reviewed excerpt's. A download is
+also refused under the AI-agent rule when a response reserves the content from AI or text-and-data mining
+(`X-Robots-Tag: noai`, a TDMRep `tdm-reservation: 1` header, or a robots meta tag with `noai`), including on a
+second-level followed page; a server's `Retry-After` is honoured (capped at five minutes). A dated snapshot is never
+overwritten with other content (`--label`, formerly `--date`, names it). Text-hash manifests of every jurisdiction's
+latest snapshot are committed in `packages/law/manifests/` (refreshed by a re-pull), and `make law-replicate` checks,
+offline, that the raw files match their recorded checksums, the stored texts match the manifests, and the generic
+adapters' snapshots rebuilt from `raw/` into a scratch folder match too. Every output (starter bills and their lever
+settings, the reach check, the durability reports and comparison) carries `law_inputs`: each loaded snapshot's date
+and SHA-256. The law rows of `docs/DATA_PROVENANCE.md` are generated from `pipeline/law/sources.json`
+(`python -m pipeline.law.provenance_doc write`; a test fails when they differ).
 
 Every request goes through `pipeline.http`, so the schedule window, monthly budget and caps in
 `pipeline/bandwidth.yaml` apply. A pass started outside the window does nothing. A pass that hits a limit stops and

@@ -142,7 +142,7 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
 
 const h = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function reachHtml(results: CheckResult[], snapshotDate: string, state = "Pennsylvania"): string {
+export function reachHtml(results: CheckResult[], snapshotDate: string, state = "Pennsylvania", inputs = ""): string {
   const one = (r: CheckResult) => `<h2>${h(r.target)}</h2>
 <p>Statute amended: ${h(r.statute)}; ${h(r.reading)}.</p>
 <h3>Reach: ${r.reach.status === "flag" ? "flagged" : "no flag"}</h3>
@@ -160,7 +160,7 @@ ${r.topics_without_rule.length ? `<p>Other topics the bill addresses:</p><ul>${r
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Reach and conflict check: ${h(state)}</title>
 <style>body{font:11pt/1.45 Georgia,serif;max-width:48em;margin:2em auto;color:#111;background:#fff}table{border-collapse:collapse;font-size:9pt}td,th{border:1px solid #999;padding:2pt 4pt;vertical-align:top}</style></head><body>
 <h1>Reach and conflict check: ${h(state)}</h1>
-<p>${h(NOTICE)} Law snapshot ${h(snapshotDate)}.</p>
+<p>${h(NOTICE)} Law snapshot ${h(snapshotDate)}.${inputs ? ` ${h(inputs)}` : ""}</p>
 ${results.map(one).join("\n")}
 </body></html>
 `;

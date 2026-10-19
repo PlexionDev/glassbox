@@ -171,3 +171,55 @@ def test_robots_redirect_followed_once_on_the_same_https_host_only():
                 g.read_robots("a.gov", _redirect_fetch(table))
     finally:
         access.MIN_INTERVAL_S = old
+
+
+def _terms_src(**kw):
+    return {"id": "x", "access": "automated", "hosts": ["x.gov"], "robots_url": "https://x.gov/robots.txt", "robots_result": "allowed",
+            "terms_url": "https://x.gov/terms", "terms_checked": "2026-10-18", "terms_anchor": "Use of this site", "terms_end": "Contact",
+            "terms_page_sha256": access.sha256_text("Use of this site is free."), **kw}
+
+
+def test_unreadable_terms_raise_terms_unreadable_and_robots_and_terms_are_archived(tmp_path):
+    """D-200: terms that cannot be read limit the source (TermsUnreadable, a TermsChanged); the robots and terms files
+    as read are archived byte for byte in raw/_access/."""
+    import urllib.error
+    pages = {"https://x.gov/robots.txt": b"User-agent: *\nAllow: /\n", "https://x.gov/terms": b"<p>Use of this site is free.</p><p>Contact</p>"}
+    g = access.Gate()
+    g.check(_terms_src(), fetch=lambda u: pages[u])
+    files = g.archive(tmp_path, _terms_src())
+    assert [f["path"] for f in files] == ["_access/x.gov_robots.txt", "_access/x_terms.html"]
+    assert (tmp_path / "_access/x_terms.html").read_bytes() == pages["https://x.gov/terms"]
+    def gone(u):
+        if u.endswith("/terms"):
+            raise urllib.error.HTTPError(u, 404, "Not Found", {}, None)
+        return pages[u]
+    with pytest.raises(access.TermsUnreadable, match="HTTP 404"):
+        access.Gate().check(_terms_src(), fetch=gone)
+    with pytest.raises(access.TermsUnreadable, match="no longer contains"):
+        access.Gate().check(_terms_src(), fetch=lambda u: pages[u] if u.endswith("robots.txt") else b"<p>A new page.</p>")
+    assert issubclass(access.TermsUnreadable, access.TermsChanged), "callers that demote on changed terms demote on unreadable terms"
+
+
+def test_ai_signals_beyond_robots_refuse_a_download_and_retry_after_is_honoured():
+    assert access.ai_signals({"X-Robots-Tag": "noindex, noai"}, b"")
+    assert access.ai_signals({"tdm-reservation": "1"}, b"")
+    assert access.ai_signals({}, b'<html><head><meta name="robots" content="noai, noimageai"></head></html>')
+    assert access.ai_signals({}, b"<html><head><meta name='robots' content='noindex'></head></html>") == []
+    g = access.Gate()
+    src = {"id": "s", "hosts": ["x.gov"]}
+    g.cleared["s"] = {"src": src, "entry": {}}
+    txt = "User-agent: *\nAllow: /\n"
+    g.robots["x.gov"], g.robots_text["x.gov"] = access.parse_robots(txt), txt
+    with pytest.raises(PermissionError, match="AI-agent rule: robots meta tag"):
+        g.fetch("s", "https://x.gov/a", getter=lambda u: b'<meta name="robots" content="noai">')
+    assert g.fetch("s", "https://x.gov/a", getter=lambda u: b"<p>ok</p>") == b"<p>ok</p>"
+    assert access.retry_after({"Retry-After": "30"}, 2) == 30 and access.retry_after({"Retry-After": "9999"}, 2) == access.RETRY_AFTER_MAX_S
+    assert access.retry_after({}, 4) == 4
+
+
+def test_a_dated_snapshot_is_never_overwritten_with_other_content(tmp_path):
+    from pipeline.law.pa import write_dated
+    write_dated(tmp_path, '{"a": 1}')
+    write_dated(tmp_path, '{"a": 1}')  # the same bytes: allowed
+    with pytest.raises(FileExistsError, match="never overwritten"):
+        write_dated(tmp_path, '{"a": 2}')

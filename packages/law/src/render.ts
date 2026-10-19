@@ -14,7 +14,7 @@
 
 import type { Block, Run } from "./docx.ts";
 import type { Check, StarterBill } from "./starter.ts";
-import { IMPACT_NOT_COMPUTED, MODEL_PIN } from "./contract.ts";
+import { IMPACT_NOT_COMPUTED, lawInputsLine, MODEL_PIN } from "./contract.ts";
 
 const NH_ENACTING = "Be it Enacted by the Senate and House of Representatives in General Court convened:";
 
@@ -25,6 +25,7 @@ export function billBlocks(bill: StarterBill, checks: Check[], impactNote: strin
   const p = (runs: Run[] | string, style?: "title" | "heading" | "small" | "center"): void => { B.push({ kind: "p", runs: typeof runs === "string" ? [{ text: runs }] : runs, ...(style ? { style } : {}) }); };
   p(`${bill.jurisdiction.name} starter bill: ${bill.name}`, "title");
   p(`Law snapshot ${bill.snapshot_date}. Glassbox law package ${bill.law_package_version}.`, "small");
+  p(lawInputsLine(bill.law_inputs ?? []), "small");
   if (bill.disclaimer) p([{ text: bill.disclaimer, bold: true }]);
   p("AN ACT", "center");
   p(bill.title);
@@ -131,7 +132,7 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachL
 ${run.reproduce?.model_code_sha256 !== MODEL_PIN.model_code_sha256 ? "<li>The run's model code differs from the model version this law package was tested against.</li>" : ""}
 <li>${h(bill.edited ? "Impact figures reflect the provisions as generated; edited language has not been re-analyzed." : "The figures reflect the provisions as generated.")}</li></ul>
 <p>Reproduce: ${s(run, "/reproduce/command")}</p>`;
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ run: runRel })}'><title>${h(title)}</title></head><body>
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ run: runRel })}'><meta name="glassbox-law-inputs" content='${h(JSON.stringify(bill.law_inputs ?? []))}'><title>${h(title)}</title></head><body>
 ${body}
 </body></html>
 `;

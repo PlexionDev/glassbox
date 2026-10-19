@@ -317,5 +317,262 @@
    "label": "Short-term-rental or deed-restriction workarounds",
    "status": "open"
   }
+ ],
+ "law_inputs": [
+  {
+   "jurisdiction": "PA",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "22218551f744868c0c7d589d84970442a262d4bff0fe34dbdd908c785d72e7c8"
+  },
+  {
+   "jurisdiction": "NH",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "f7d7ba1b974b0da89f035e89d0fdb06c994d2cc962ae0188eb48277262fbf917"
+  },
+  {
+   "jurisdiction": "AL",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "beabb920f3c0d5ad0eb6afe6bc35d2e1979e73ebbd48add868d082b0cd6558d5"
+  },
+  {
+   "jurisdiction": "AK",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "262d5ceec7febb6fecb8b7807e5560f550943ff4d3b1a88f8bfc0ba6519d0148"
+  },
+  {
+   "jurisdiction": "AZ",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "ae81bc9418e045e760b87ce817f00fa212b82bef8328a86d0a97214719e0fdc7"
+  },
+  {
+   "jurisdiction": "AR",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "7efca9ebf81bac2c14f7cd9780fd5b980cb41775983149cbd0523354f2de427e"
+  },
+  {
+   "jurisdiction": "CA",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "740531ba4e9ff8c34b90b008912ecd5e35b4934dc53120b8c449801d8b41e12c"
+  },
+  {
+   "jurisdiction": "CO",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "ab429790d4e3dffb13ec2f497855373962cda6b438fe6413f199cad948a49d7d"
+  },
+  {
+   "jurisdiction": "CT",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "6cdde09e31b0751635e39d46363a5e78e54415e9e9800daacffa50e0ca022998"
+  },
+  {
+   "jurisdiction": "DE",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "b4546d1c01143d31971759d0cfd6b5e3ca62721e48d11ccf6cbb79c2ed8815e4"
+  },
+  {
+   "jurisdiction": "DC",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "de98ae838931f4e7d9d860c2ba8597ddb14b926b8d17f23eece6ee53d16a5b68"
+  },
+  {
+   "jurisdiction": "FL",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "53f7715f29a098a8e50e43ded8e8f490d09a159d29be3cb83119193bc560c9b3"
+  },
+  {
+   "jurisdiction": "GA",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "d3c2e3204026e6a03c8251f832850c773015f95f33f744c4af3ffc490173d379"
+  },
+  {
+   "jurisdiction": "HI",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "866a7d4582fe8082c2eb3325d75f5016eeb431b85e6324748ae39ac0e5c430be"
+  },
+  {
+   "jurisdiction": "ID",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "dc1106a5d79f304189c6aa725f21b6d72ae85bfac05af8790ade3b1a12ea3ed3"
+  },
+  {
+   "jurisdiction": "IL",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "27f58e3dac5ab5c1e9c105dbe6d06b4247bcef6ed0058d9bd9fd6cd06bf0e05f"
+  },
+  {
+   "jurisdiction": "IN",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "e21445da56511a1dd6f1f7a43aca1d58f894f74f698a4eaf59955f1b33d6b20f"
+  },
+  {
+   "jurisdiction": "IA",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "7f3d24396456dab71b60effffd1b75e7d041b6bfc68119cf99fb99b090529132"
+  },
+  {
+   "jurisdiction": "KS",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "18cf88559e3467dc48f62790590b434928886e60fce3e573759bc3ec260f1124"
+  },
+  {
+   "jurisdiction": "KY",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "df1e07c226d36e4e19fd852bbd706fb5daf70d750bcb924a78a71e6285073be5"
+  },
+  {
+   "jurisdiction": "LA",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "ce105b22ea0c6724430210199d71c3c5aec6c98b65f59351b7f155461a8a2f26"
+  },
+  {
+   "jurisdiction": "ME",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "48a0672738466d3bdfe6a0f5f713b535bbab39f67dfe09920a8e43b35ee39f21"
+  },
+  {
+   "jurisdiction": "MD",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "b1cafb591f761ee7d1fd5d4ff879d430cf25845b45eedb0241471271cfa43b0d"
+  },
+  {
+   "jurisdiction": "MA",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "847a7d4dc1dcd8845551fb975bbf69cee6e58ec18bf4120b90d0b67d1bef1ffe"
+  },
+  {
+   "jurisdiction": "MI",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "d16edc79274be96fa2ec1a244a1b612921f2b07153c0a089e050b08be1bd22f1"
+  },
+  {
+   "jurisdiction": "MN",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "242fdaac2bb8ba23b3ed89ce5ad47213e64e07c03b435422eeac2828f78aba26"
+  },
+  {
+   "jurisdiction": "MS",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "997ff0e3a03c34c3243cfb172e3eecd9d675efa91e99b854b719545a815c6823"
+  },
+  {
+   "jurisdiction": "MO",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "b94f9d2d20e0314e5ae9195101025fe19ecdc14d3981983ab8d05125686d6168"
+  },
+  {
+   "jurisdiction": "MT",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "8cd15681a04e5f21d10b99a4f44b745a132dd552c4a0743327cc157064948b36"
+  },
+  {
+   "jurisdiction": "NE",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "5de166fd603572b3fc8fa99a285913f1778ba9c9b0a71e3164a9d4744da8b75d"
+  },
+  {
+   "jurisdiction": "NV",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "becd72dd81b90c512de8715b7ecd73782512d20c1cdfd46912ba5437436c1af3"
+  },
+  {
+   "jurisdiction": "NJ",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "91286bb17442f4652319abdc57e28d8c4413370c7d68ca44b42a6429c50955bc"
+  },
+  {
+   "jurisdiction": "NM",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "85ee5e47bf94c4f461e2c0fd0f56c0b6bcee67c4d93bd78e934f9c0a0bb9fe97"
+  },
+  {
+   "jurisdiction": "NY",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "cddcd5e39c8eeb6d854091dd785ae3548d09c31480051e9ce6c6e7ff1c0df73c"
+  },
+  {
+   "jurisdiction": "NC",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "68a455e234982b6f8c1b0441f5b84528038ec8cf022d7754adf9ecace8e2d3c5"
+  },
+  {
+   "jurisdiction": "ND",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "f516088e6c937999dad3462975d22d67d07624faa91e1488dc28e7bc667670c8"
+  },
+  {
+   "jurisdiction": "OH",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "de2acea7a1cb7dc7be5302c13a8b00cfb733ad8c823531df84e48df3c10bd3f8"
+  },
+  {
+   "jurisdiction": "OK",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "cdc3a80a6bf734e7bbf6803d65eeeb045454041b2c1bc6251733798d7f29944e"
+  },
+  {
+   "jurisdiction": "OR",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "f44bd1e8df59523b6aa3f79eaad25df05b44c331b6dd9a8cb2e730196f870c40"
+  },
+  {
+   "jurisdiction": "RI",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "e1641b26e275e1448cf19a1dcb8a179331f925024a10008b6675c0c070f9b0b8"
+  },
+  {
+   "jurisdiction": "SC",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "7af6357020d13c58ce81c63bd42465cc716f3f8fbdcf208b1a6b1e6a1162ebb9"
+  },
+  {
+   "jurisdiction": "SD",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "f5a667ac99ed047b2a500a369e78e6565aecfaa737622d41c584f3580e402190"
+  },
+  {
+   "jurisdiction": "TN",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "dcfe87ab026c3580e9fc79ca09e35112db3a60460be43c730aec920d35ff095b"
+  },
+  {
+   "jurisdiction": "TX",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "2b409327a8613f439f49100ae3c15c2149da247e48254c61b07809a1951d4035"
+  },
+  {
+   "jurisdiction": "UT",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "05569ba60937e02a340f07472ad332c9eeee7420ffc295591997f20f8428383b"
+  },
+  {
+   "jurisdiction": "VT",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "e2798d2bbb5560b90e3e0d4f46d2482c4edd3a6c9f79748cc7653a10f507d178"
+  },
+  {
+   "jurisdiction": "VA",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "5d870b230f60b290703020317d473ce03cba1eca22954ab378f562ae149fcce1"
+  },
+  {
+   "jurisdiction": "WA",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "c254bdac7370fa965f5bd5767a0fd71fc2cd505721c424741bff8900d305add8"
+  },
+  {
+   "jurisdiction": "WV",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "4691e5224e1b051a33242f25a356b68dd2e773e6e96df3500d80b45ade60757e"
+  },
+  {
+   "jurisdiction": "WI",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "8e94c18133dad1bbb38187136b65cc62986ce19e6e132d45fb8ca562af6ea58c"
+  },
+  {
+   "jurisdiction": "WY",
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "7cac43eaaf87a2b0d57c2da08e267eaa84aeb7d7a8162abd117399f6535d5aa1"
+  }
  ]
 }

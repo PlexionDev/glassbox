@@ -65,3 +65,27 @@ for (const home of ["PA", "NH"] as const) {
     }
   });
 }
+
+test("every output stamps its law inputs: each loaded snapshot's date and SHA-256 (D-200)", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { mkdtempSync, readFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { canonicalSha256, lawInputs } = await import("../src/contract.ts");
+  const snaps = loadSnapshots(true, "PA");
+  const want = lawInputs(snaps);
+  assert.equal(want.length, snaps.length);
+  assert.deepEqual(want[0], { jurisdiction: "PA", snapshot_date: snaps[0].snapshot_date, snapshot_sha256: canonicalSha256(snaps[0]) });
+  const { bill } = starterFor("PA", "adu", {}, snaps);
+  assert.deepEqual(bill.law_inputs, want); assert.deepEqual(bill.lever_settings.law_inputs, want);
+  assert.match(billHtml(bill, [], "", null), /Law inputs: PA \d{4}-\d{2}-\d{2} \([0-9a-f]{12}\)/);
+  assert.deepEqual(runSettings(snaps[0], snaps).hb2186.law_inputs, want);
+  const dir = mkdtempSync(join(tmpdir(), "glassbox-law-inputs-"));
+  try {
+    const cli = new URL("../src/cli.ts", import.meta.url).pathname;
+    for (const args of [["reach", "--fixture", "--out", join(dir, "reach")], ["loopholes", "--fixture", "--out", join(dir, "loop")]]) execFileSync(process.execPath, [cli, ...args], { stdio: "pipe" });
+    for (const f of [join(dir, "reach", "reach.json"), join(dir, "loop", "loopholes.json")]) assert.deepEqual(JSON.parse(readFileSync(f, "utf8")).law_inputs, want, f);
+    assert.match(readFileSync(join(dir, "reach", "reach.html"), "utf8"), /Law inputs: PA /);
+    assert.match(readFileSync(join(dir, "loop", "report.html"), "utf8"), /Law inputs: PA /);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

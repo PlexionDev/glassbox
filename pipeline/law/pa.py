@@ -11,7 +11,7 @@ Why:    The corpus is acquired at run time with checksums and snapshot dates; on
         Official legislative text only (no annotations or headnotes).
 Inputs: pipeline/law/sources.json (terms), pipeline/law/pa_curated.json (scope, reach map, drafting rules).
 Output: one snapshot in the law package's schema (packages/law/schemas/law-snapshot.schema.json).
-Usage:  uv run python -m pipeline.law.pa acquire [--date YYYY-MM-DD] | fixture
+Usage:  uv run python -m pipeline.law.pa acquire [--label YYYY-MM-DD] | fixture
 """
 
 from __future__ import annotations
@@ -361,6 +361,18 @@ def dumps(o) -> str:
 # --------------------------------------------------------------------------- commands
 
 
+def write_dated(out: Path, body: str) -> None:
+    """Write a dated snapshot.json. One that exists for the same date is never overwritten with other content (D-200):
+    a dated snapshot is history. Rewriting identical bytes is allowed; to rebuild after a code change, build into
+    another folder (make law-replicate) or under a new label."""
+    f = out / "snapshot.json"
+    if f.exists() and f.read_text() != body:
+        raise FileExistsError(f"{f} exists for this date and differs: a dated snapshot is never overwritten "
+                              "(re-pull under a new --label, or build into another folder with make law-replicate)")
+    out.mkdir(parents=True, exist_ok=True)
+    f.write_text(body)
+
+
 def cmd_acquire(date: str) -> int:
     sources_doc = json.loads(SOURCES.read_text())
     curated = json.loads(CURATED.read_text())
@@ -376,6 +388,8 @@ def cmd_acquire(date: str) -> int:
             prov["sources"].append(gate.check(src))
         else:
             prov["sources"].append({"id": src["id"], "access": src["access"], "reason": src["limited_reason"], "downloaded": False})
+    # The robots and terms files as read, byte for byte (D-200).
+    prov["access_files"] = [x for src in sources_doc["sources"] if src["id"] in PA_SOURCES and src["access"] == "automated" for x in gate.archive(raw, src)]
     statutes = {}
     for st in curated["statutes"]:
         dest = raw / (re.sub(r"[^A-Za-z0-9]+", "_", st["code"]).strip("_") + ".pdf")
@@ -412,7 +426,7 @@ def cmd_acquire(date: str) -> int:
         print(f"Act {a['year']}-{a['act']}: {d['bytes']:,} bytes")
     snap = build_snapshot(date, statutes, bills, sources_doc, curated, acts=acts)
     body = dumps(snap)
-    (out / "snapshot.json").write_text(body)
+    write_dated(out, body)
     prov["snapshot_sha256"] = sha(body)
     (out / "provenance.json").write_text(dumps(prov))
     (OUT / "latest.json").write_text(dumps({"snapshot_date": date, "snapshot": f"{date}/snapshot.json", "snapshot_sha256": sha(body)}))
@@ -455,7 +469,8 @@ def cmd_fixture() -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("command", choices=["acquire", "fixture"])
-    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--label", "--date", dest="date", default=dt.date.today().isoformat(),
+                    help="the snapshot's label, a date YYYY-MM-DD (--date is the former name)")
     a = ap.parse_args(argv)
     return main_acquire(a.date) if a.command == "acquire" else cmd_fixture()
 

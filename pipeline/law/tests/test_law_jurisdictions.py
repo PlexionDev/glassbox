@@ -229,3 +229,32 @@ def test_nrs_subheadings_after_the_history_note_are_removed():
         lines = ["NRS 278.3195 Rule.", "1. A governing body may act under this section.", "(Added to NRS by 2019,", "2531 )"] + tail
         got = J.split_sections(lines, doc)
         assert got[0]["text"].endswith("2531 )"), tail
+
+
+def test_ai_agent_rule_at_the_second_follow_level_stops_the_jurisdiction(tmp_path, monkeypatch):
+    """D-200: a refusal under the AI-agent rule on a second-level page re-raises, as at the first level."""
+    import pytest
+    monkeypatch.setattr(J, "ROOT", tmp_path)
+    j = {"abbr": "ZZ", "adapter": "generic", "source": "zz", "statutes": [{"id": "D", "url": "https://zz.gov/c", "follow": {"pattern": "x", "follow": {"pattern": "y"}}}]}
+    src = {"id": "zz", "hosts": ["zz.gov"]}
+
+    class G:
+        robots_text = {"zz.gov": ""}
+        def check(self, s):
+            return {}
+
+    def dl(gate, sid, url, dest):
+        if url.endswith("/l2"):
+            raise PermissionError(f"{url}: AI-agent rule: robots meta tag")
+        dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(b"<a>x</a>")
+        return {"source_id": sid, "url": url, "path": dest.name, "bytes": 8, "sha256": "0" * 64, "retrieved_at": "t"}
+    monkeypatch.setattr(J, "ai_guarded_download", dl)
+    calls = {"n": 0}
+    def links(body, doc, base, hosts):
+        calls["n"] += 1
+        return ["https://zz.gov/l1"] if calls["n"] == 1 else ["https://zz.gov/l2"]
+    monkeypatch.setattr(J, "follow_links", links)
+    monkeypatch.setattr(J, "REFERENCE", tmp_path / "ref.json")
+    (tmp_path / "ref.json").write_text('{"states": []}')
+    with pytest.raises(PermissionError, match="AI-agent rule"):
+        J.acquire_one(j, {"sources": [src]}, G(), "2026-10-19")

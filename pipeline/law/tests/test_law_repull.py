@@ -63,15 +63,23 @@ def test_history_keeps_every_dated_snapshot(tmp_path, monkeypatch):
 
 
 class _Gate:
-    def __init__(self, robots: dict, terms_changed: bool = False):
-        self.robots_text, self._robots, self._terms = {}, robots, terms_changed
+    def __init__(self, robots: dict, terms_changed: bool = False, home: str = '<a href="/terms">Terms of use</a>'):
+        self.robots_text, self._robots, self._terms, self.home = {}, robots, terms_changed, home
 
     def check(self, src):
         if self._terms:
-            raise access.TermsChanged(f"{src['id']}: terms changed")
+            raise self._terms if isinstance(self._terms, Exception) else access.TermsChanged(f"{src['id']}: terms changed")
         for h in src["hosts"]:
             self.robots_text[h] = self._robots.get(h, "")
         return {}
+
+    def fetch(self, src_id, url, retries=1, getter=None):
+        return self.home.encode()
+
+
+@pytest.fixture(autouse=True)
+def _policy_store(tmp_path, monkeypatch):
+    monkeypatch.setattr(repull, "POLICY_LINKS", tmp_path / "policy_links.json")
 
 
 def test_recheck_demotes_on_changed_robots_terms_or_ai_rule():
@@ -161,3 +169,22 @@ def test_trailing_heading_keeps_closing_cross_references():
 def test_recheck_with_no_source_fails():
     with pytest.raises(repull.RecheckFailed):
         repull.recheck({"abbr": "ZZ", "adapter": "generic", "source": "none"}, {"sources": []}, _Gate({}), [])
+
+
+def test_recheck_scans_the_home_page_policy_links_and_demotes_on_change():
+    """D-200: the first pass records each host's policy links; a link added or removed later demotes."""
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
+    j, doc = {"abbr": "NH", "adapter": "nh"}, {"sources": [src]}
+    notes: list[str] = []
+    assert repull.recheck(j, doc, _Gate({}), [], record=True, notes=notes) == [] and "recorded (first scan)" in notes[0]
+    assert repull.recheck(j, doc, _Gate({}), [], record=True) == []
+    moved = _Gate({}, home='<a href="/legal/terms-2027">Terms of use</a> <a href="/privacy">Privacy policy</a>')
+    r = repull.recheck(j, doc, moved, [], record=True)
+    assert r and "policy links on https://gc.nh.gov/ changed" in r[0] and "Privacy policy -> https://gc.nh.gov/privacy" in r[0]
+    assert repull.policy_links('<a href="/about">About</a><a href="https://x.gov/copyright">Copyright</a>', "https://x.gov/") == ["Copyright -> https://x.gov/copyright"]
+
+
+def test_unreadable_terms_demote_the_source():
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
+    r = repull.recheck({"abbr": "NH", "adapter": "nh"}, {"sources": [src]}, _Gate({}, terms_changed=access.TermsUnreadable("nh_gc: terms unreadable (HTTP 404)")), [])
+    assert r and r[0].startswith("terms unreadable")

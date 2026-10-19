@@ -23,7 +23,7 @@ What:   One framework for every jurisdiction (50 states and DC), in the spirit o
 Why:    Every jurisdiction gets an adapter and an honest coverage tier; nothing is claimed that is not collected.
           ai-check (network: robots files only) the AI-agent rule (AI_AGENT_NAMES) for every jurisdiction that
                    downloads, against the URLs its stored acquisition fetched -> data/law/_review/ai_rule.json.
-Usage:  uv run python -m pipeline.law.jurisdictions review|acquire|build|ai-check [--date YYYY-MM-DD] [--only AK,AZ]
+Usage:  uv run python -m pipeline.law.jurisdictions review|acquire|build|ai-check [--label YYYY-MM-DD] [--only AK,AZ]
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 from pipeline.law import access, guard, states, text as ptext
-from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, sha
+from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, sha, write_dated
 
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "jurisdictions.json"
@@ -430,6 +430,8 @@ def acquire_one(j: dict, sources_doc: dict, gate: access.Gate, date: str) -> dic
                                 try:
                                     idd = ai_guarded_download(gate, src["id"], iu, idest)
                                 except (PermissionError, RuntimeError) as exc:
+                                    if "AI-agent rule" in str(exc):  # as at the first level: the rule stops the jurisdiction (D-200)
+                                        raise
                                     prov.setdefault("skipped", []).append({"url": iu, "reason": str(exc)[:200]})
                                     continue
                                 _record(prov, {**idd, "followed_from": fu, "level": 2}, out)
@@ -442,11 +444,16 @@ def acquire_one(j: dict, sources_doc: dict, gate: access.Gate, date: str) -> dic
             for d0 in ref["docs"]:
                 ext = ".pdf" if d0["kind"] == "session_law" else ".html"
                 _record(prov, {**ai_guarded_download(gate, rsrc["id"], d0["url"], raw / f"ref_{d0['id']}{ext}"), "reference_doc": d0["id"]}, out)
+    if j["adapter"] != "limited":  # the robots and terms files as read, byte for byte (D-200)
+        used = [src] + ([rsrc] if ref and ref["docs"] and rsrc["id"] != src["id"] else [])
+        prov["access_files"] = [x for s0 in used for x in gate.archive(raw, s0)]
     (out / "provenance.json").write_text(dumps(prov))
     return build_one(j, sources_doc, date)
 
 
-def build_one(j: dict, sources_doc: dict, date: str) -> dict:
+def build_one(j: dict, sources_doc: dict, date: str, into: Path | None = None) -> dict:
+    """The snapshot from the stored raw files (offline). With `into`, it is written there and latest.json is left
+    alone (make law-replicate); otherwise into the dated folder, which a different snapshot never overwrites."""
     jur = j["abbr"].lower()
     out = ROOT / "data" / "law" / jur / date
     raw = out / "raw"
@@ -494,7 +501,11 @@ def build_one(j: dict, sources_doc: dict, date: str) -> dict:
                 ref_fetched[d0["id"]] = f
     snap = build_snapshot(j, sources_doc, date, fetched, ref_fetched)
     body = dumps(snap)
-    (out / "snapshot.json").write_text(body)
+    if into is not None:
+        into.mkdir(parents=True, exist_ok=True)
+        (into / "snapshot.json").write_text(body)
+        return snap
+    write_dated(out, body)
     (out.parent / "latest.json").write_text(dumps({"snapshot_date": date, "snapshot": f"{date}/snapshot.json", "snapshot_sha256": sha(body)}))
     return snap
 
@@ -524,6 +535,22 @@ def cmd_acquire(date: str, only: set[str] | None, rebuild: bool = False) -> int:
             continue
         try:
             snap = build_one(j, sources_doc, date) if rebuild else acquire_one(j, sources_doc, gate, date)
+        except access.TermsChanged as exc:  # changed or unreadable terms: the source is limited until re-read (D-200)
+            from pipeline.law import repull
+            st = j["abbr"].lower()
+            latest = ROOT / "data" / "law" / st / "latest.json"
+            if latest.exists() and not (ROOT / "data" / "law" / st / date / "snapshot.json").exists():
+                prev = json.loads((ROOT / "data" / "law" / st / json.loads(latest.read_text())["snapshot"]).read_text())
+                reasons = [f"terms {'unreadable' if isinstance(exc, access.TermsUnreadable) else 'changed'}: {exc}"]
+                repull.write_snapshot(st, date, repull.demoted_snapshot(j, prev, date, reasons),
+                                      {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "demoted": True, "reasons": reasons, "downloads": []})
+                record_status(j["abbr"], date, True, "demoted: " + reasons[0])
+                print(f"{j['abbr']}: limited ({reasons[0]})", flush=True)
+                continue
+            print(f"{j['abbr']}: FAILED {type(exc).__name__}: {exc}", flush=True)
+            failed.append(j["abbr"])
+            record_status(j["abbr"], date, False, f"acquire failed: {type(exc).__name__}: {exc}")
+            continue
         except Exception as exc:
             print(f"{j['abbr']}: FAILED {type(exc).__name__}: {exc}", flush=True)
             failed.append(j["abbr"])
@@ -540,7 +567,8 @@ def cmd_acquire(date: str, only: set[str] | None, rebuild: bool = False) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("command", choices=["review", "acquire", "build", "ai-check"])
-    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--label", "--date", dest="date", default=dt.date.today().isoformat(),
+                    help="the snapshot's label, a date YYYY-MM-DD (--date is the former name)")
     ap.add_argument("--only")
     a = ap.parse_args(argv)
     only = set(a.only.split(",")) if a.only else None

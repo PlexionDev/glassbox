@@ -46,7 +46,7 @@ import { checkTarget, reachHtml, type CheckResult } from "./reach.ts";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
-import { checkLeverSettings, impactSection, MODEL_PIN, PACKAGE_VERSION, runBundleFromRunFile, toModelArgs, toModelCommand, type LeverSettings, type RunBundleRef } from "./contract.ts";
+import { checkLeverSettings, impactSection, lawInputs, lawInputsLine, MODEL_PIN, PACKAGE_VERSION, runBundleFromRunFile, toModelArgs, toModelCommand, type LeverSettings, type RunBundleRef } from "./contract.ts";
 
 const readJson = (p: string): unknown => JSON.parse(readFileSync(p, "utf8"));
 
@@ -352,15 +352,15 @@ function loopholesNH(v: Record<string, any>): number {
     writeFileSync(join(r14, "runs/nh_loopholes.json"), JSON.stringify(ext, null, 1) + "\n");
     const page = starterEstimatesHtml(ext, lib, "docs/generated/runs/nh_loopholes.json", "New Hampshire",
       "Decision deadline (slow review): the ADU starter bill sets no decision deadline. Its estimate is the homes the model's ADU deemed-approval clock adds in the run shown below; the clock is the variant named in the run's command (a Pennsylvania Senate bill's clause), which the model applies statewide in New Hampshire as a what-if and to detached ADUs only, so the estimate is biased low. The missing-middle starter bill has a deemed-approval deadline, and the clock covers ADU pro formas only, so middle housing has no modeled loophole.");
-    writeFileSync(join(r14, "nh-loopholes/estimates.html"), page.html);
+    writeFileSync(join(r14, "nh-loopholes/estimates.html"), withInputs(page.html, snaps));
     body = page.body;
   }
   const html = starterReportHtml(lib, targets, body, ests, home.snapshot_date, "New Hampshire",
-    `Scanned: the two New Hampshire starter bills (default settings). New Hampshire ADU bills in bills/definitions: none.`);
+    `Scanned: the two New Hampshire starter bills (default settings). New Hampshire ADU bills in bills/definitions: none. ${lawInputsLine(lawInputs(snaps))}`);
   const words = textFailures(html.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " "), "durability report", true);
   if (words.length) throw new Error(words.join("; "));
   writeFileSync(join(out, "report.html"), html);
-  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: home.snapshot_date, library: lib,
+  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: home.snapshot_date, law_inputs: lawInputs(snaps), library: lib,
     targets: targets.map((t) => ({ name: t.name, findings: t.findings })), bill_definitions: defs, estimates: ests }, null, 1) + "\n");
   for (const t of targets) console.log(`${t.name}: ${t.findings.map((f) => `${f.category} ${f.status}`).join("; ")}`);
   console.log(ests.length ? ests.map((e) => `${e.bill} ${e.category}: ${e.p50} (${e.p10} to ${e.p90}) homes at stake; ${statusText(e)}`).join("\n") : "homes at stake: no run loaded (impact not computed)");
@@ -374,7 +374,7 @@ function loopholes(v: Record<string, any>): number {
   const lib = library(snaps);
   const findings = { "HB 2186": scan("HB 2186", snaps, lib), "SB 1346": scan("SB 1346", snaps, lib) } as Record<BillNo, Finding[]>;
   const out = v.out ?? join(REPO, "outputs/law/loopholes");
-  const docs = runSettings(pa);
+  const docs = runSettings(pa, snaps);
   for (const [k, doc] of Object.entries(docs)) { mkdirSync(join(out, k), { recursive: true }); writeFileSync(join(out, k, "lever_settings.json"), JSON.stringify(doc, null, 1) + "\n"); }
   let ests: ReturnType<typeof estimates> = [];
   let body: string | null = null;
@@ -394,23 +394,23 @@ function loopholes(v: Record<string, any>): number {
     mkdirSync(join(r14, "runs"), { recursive: true }); mkdirSync(join(r14, "pa-loopholes"), { recursive: true });
     writeFileSync(join(r14, "runs/pa_loopholes.json"), JSON.stringify(ext, null, 1) + "\n");
     const page = estimatesHtml(ext, lib, "docs/generated/runs/pa_loopholes.json");
-    writeFileSync(join(r14, "pa-loopholes/estimates.html"), page.html);
+    writeFileSync(join(r14, "pa-loopholes/estimates.html"), withInputs(page.html, snaps));
     body = page.body;
   }
-  const html = reportHtml(lib, findings, body, ests, pa.snapshot_date);
+  const html = reportHtml(lib, findings, body, ests, pa.snapshot_date, lawInputsLine(lawInputs(snaps)));
   const generated = html.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " ");  // quoted official text aside
   const words = textFailures(generated, "durability report", true);
   if (words.length) throw new Error(words.join("; "));
   writeFileSync(join(out, "report.html"), html);
   if (v["export-durability"]) {
     if (!ests.length) throw new Error("--export-durability needs both runs");
-    const doc = durabilityDocument(lib, findings, ests, pa.snapshot_date, PACKAGE_VERSION);
+    const doc = { ...durabilityDocument(lib, findings, ests, pa.snapshot_date, PACKAGE_VERSION), law_inputs: lawInputs(snaps) };
     const errs = validate(readJson(join(PKG_ROOT, "schemas/durability-comparison.schema.json")) as never, doc);
     if (errs.length) throw new Error(errs.join("; "));
     writeFileSync(join(REPO, "docs/generated/runs/pa_durability.json"), JSON.stringify(doc, null, 1) + "\n");
     console.log("wrote docs/generated/runs/pa_durability.json");
   }
-  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: pa.snapshot_date, library: lib,
+  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: pa.snapshot_date, law_inputs: lawInputs(snaps), library: lib,
     records: loopholeRecords(lib, pa.snapshot_date), findings, estimates: ests }, null, 1) + "\n");
   for (const b of Object.keys(findings) as BillNo[]) console.log(`${b}: ${findings[b].map((f) => `${f.category} ${f.status}`).join("; ")}`);
   console.log(ests.length ? ests.map((e) => `${e.bill} ${e.category}: ${e.p50} (${e.p10} to ${e.p90}) homes at stake`).join("\n") : "homes at stake: no runs loaded (impact not computed)");
@@ -418,6 +418,8 @@ function loopholes(v: Record<string, any>): number {
 }
 
 const MASKED = ["53", "37", "26", "30"];
+/** An R14 page with its law inputs in the head (not visible text, so no digit outside an anchor; D-200). */
+const withInputs = (html: string, snaps: any[]) => html.replace("<head>", `<head><meta name="glassbox-law-inputs" content='${JSON.stringify(lawInputs(snaps)).replace(/'/g, "&#39;")}'>`);
 
 /** Reach and conflict results for the two bills and the two starter bills (default settings). */
 export function reachResults(snaps: any[]): CheckResult[] {
@@ -434,14 +436,14 @@ function reach(v: Record<string, any>): number {
   const home = homeOf(v);
   const snaps = loadSnapshots(!!v.fixture, home);
   const results = home === "NH" ? reachResultsNH(snaps) : reachResults(snaps);
-  const html = reachHtml(results, snaps[0].snapshot_date, snaps[0].jurisdiction.name);
+  const html = reachHtml(results, snaps[0].snapshot_date, snaps[0].jurisdiction.name, lawInputsLine(lawInputs(snaps)));
   // Generated wording only: every field except the official-text quotes.
   const generated = JSON.stringify(results, (k, v) => (k === "quote" || k === "qualifier" ? undefined : v));
   const words = textFailures(generated, "reach report", true);
   if (words.length) throw new Error(words.join("; "));
   const out = v.out ?? join(REPO, "outputs/law/reach", ...(home === "PA" ? [] : [home.toLowerCase()]));
   mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, "reach.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: snaps[0].snapshot_date, results }, null, 1) + "\n");
+  writeFileSync(join(out, "reach.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: snaps[0].snapshot_date, law_inputs: lawInputs(snaps), results }, null, 1) + "\n");
   writeFileSync(join(out, "reach.html"), html);
   for (const r of results) console.log(`${r.target}: reach ${r.reach.status} (not reached: ${r.reach.excluded.join("; ") || "none"}); conflicts ${r.conflicts.map((c) => `${c.id} ${c.status} (${c.confidence})`).join(", ") || "none"}; preemption ${r.preemption.status}`);
   return 0;

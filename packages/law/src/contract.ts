@@ -41,6 +41,7 @@ export interface LeverSettings {
   provisions: { id: string; lever: string; mapping: "set" | "option" | "default" | "structural" | "not_modeled"; description?: string; bias?: "over" | "under" | "unknown"; reason?: string; citation?: string }[];
   model_inputs: { set: { id: string; value: number | string }[]; options: Record<string, string> };
   model_pin?: { model_code_sha256: string; integration_commit?: string };
+  law_inputs?: LawInput[];
 }
 
 export interface Range { p10: number; p50: number; p90: number }
@@ -84,6 +85,20 @@ export function toModelArgs(doc: LeverSettings): string[] {
 }
 
 export const toModelCommand = (doc: LeverSettings): string => ["node", "cli/run.ts", ...toModelArgs(doc)].join(" ");
+
+/** The law snapshots an output was built from (D-200): each loaded snapshot's jurisdiction, date and the SHA-256 of
+ *  its canonical JSON, stamped on every output so a reader can tell which corpus produced it. */
+export interface LawInput { jurisdiction: string; snapshot_date: string; snapshot_sha256: string }
+const inputsCache = new WeakMap<object, LawInput>();
+export function lawInputs(snaps: { jurisdiction: { abbr: string }; snapshot_date: string }[]): LawInput[] {
+  return snaps.map((s) => {
+    let v = inputsCache.get(s);
+    if (!v) { v = { jurisdiction: s.jurisdiction.abbr, snapshot_date: s.snapshot_date, snapshot_sha256: canonicalSha256(s) }; inputsCache.set(s, v); }
+    return v;
+  });
+}
+/** One line naming the law inputs, for an HTML or Word output. */
+export const lawInputsLine = (li: LawInput[]) => `Law inputs: ${li.map((x) => `${x.jurisdiction} ${x.snapshot_date} (${x.snapshot_sha256.slice(0, 12)})`).join("; ")}.`;
 
 /** SHA-256 of a document's canonical JSON (keys sorted), to link a run bundle to the settings that produced it. */
 export function canonicalSha256(doc: unknown): string {

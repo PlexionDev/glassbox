@@ -16,7 +16,7 @@ What:   run      one re-pull pass (pipeline/law/repull.json): every jurisdiction
         history  data/law/<st>/history.json: every dated snapshot kept under data/law/<st>/<date>/, with its checksum,
                  tier, record counts and whether it was a demotion. Old snapshots are never overwritten by a later date.
 Why:    §3e: scheduled re-pull (configurable), diff report of changed sections and bills, snapshot history by date.
-Usage:  uv run python -m pipeline.law.repull run [--date YYYY-MM-DD] [--only PA,NH] [--dry-run]
+Usage:  uv run python -m pipeline.law.repull run [--label YYYY-MM-DD] [--only PA,NH] [--dry-run]
         uv run python -m pipeline.law.repull diff --state pa [--from DATE] [--to DATE]
         uv run python -m pipeline.law.repull history [--state pa]
 """
@@ -27,9 +27,10 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 from pipeline import bandwidth
 from pipeline.law import access, jurisdictions as J
@@ -160,17 +161,63 @@ def sources_of(j: dict, sources_doc: dict) -> list[dict]:
     return [s for s in sources_doc["sources"] if s["id"] in ids]
 
 
+POLICY_LINKS = LAW / "_review" / "policy_links.json"
+POLICY_WORDS = re.compile(r"terms|conditions|polic(?:y|ies)|privacy|disclaimer|copyright|legal|licen[cs]e|reuse|\buse of\b", re.I)
+
+
+def policy_links(page: str, base: str) -> list[str]:
+    """The policy links of a home page ('text -> absolute URL'), sorted: links whose text or address names terms,
+    conditions, a policy, privacy, a disclaimer, copyright, legal notices, a licence or reuse."""
+    out = set()
+    for m in re.finditer(r"(?is)<a\b[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page):
+        href, text = m.group(1).strip(), access.visible_text(m.group(2))
+        if POLICY_WORDS.search(text) or POLICY_WORDS.search(href):
+            out.add(f"{text[:80]} -> {urljoin(base, href)}")
+    return sorted(out)
+
+
+def policy_check(src: dict, gate: access.Gate, record: bool, fetch=None) -> tuple[list[str], list[str]]:
+    """The home page of each of the source's hosts, scanned for policy links and compared with the links recorded at
+    the last pass (data/law/_review/policy_links.json; D-200): a link added or removed is a reason to demote (a new
+    or moved policy page must be read before downloading). The first pass records the links. A home page the robots
+    rules or the AI-agent rule refuse is not fetched and is noted. Returns (reasons, notes)."""
+    known = json.loads(POLICY_LINKS.read_text()) if POLICY_LINKS.exists() else {}
+    reasons, notes = [], []
+    for host in src["hosts"]:
+        url = f"https://{host}/"
+        try:
+            page = gate.fetch(src["id"], url, retries=1, getter=fetch).decode("utf-8", "replace")
+        except PermissionError as exc:
+            notes.append(f"{host}: home page not scanned ({exc})")
+            continue
+        links = policy_links(page, url)
+        digest = hashlib.sha256("\n".join(links).encode("utf-8")).hexdigest()
+        if host not in known:
+            notes.append(f"{host}: {len(links)} policy link(s) recorded (first scan)")
+            if record:
+                known[host] = {"links": links, "sha256": digest, "recorded": dt.date.today().isoformat()}
+        elif known[host]["sha256"] != digest:
+            added = sorted(set(links) - set(known[host]["links"])); removed = sorted(set(known[host]["links"]) - set(links))
+            reasons.append(f"policy links on {url} changed since {known[host]['recorded']} (added: {'; '.join(added) or 'none'}; removed: {'; '.join(removed) or 'none'}); read the new or moved policy pages before re-pulling")
+    if record and known:
+        POLICY_LINKS.parent.mkdir(parents=True, exist_ok=True)
+        POLICY_LINKS.write_text(dumps(known))
+    return reasons, notes
+
+
 class RecheckFailed(RuntimeError):
     """The re-check could not be completed (robots or terms unreadable, network error): not a change, so nothing is
     demoted and the current snapshot stays; the pass records the failure and exits non-zero."""
 
 
-def recheck(j: dict, sources_doc: dict, gate: access.Gate, urls: list[str]) -> list[str]:
+def recheck(j: dict, sources_doc: dict, gate: access.Gate, urls: list[str], record: bool = False, fetch=None, notes: list[str] | None = None) -> list[str]:
     """Reasons to demote (empty = the source may be re-pulled), checked before any download:
       - a robots file that differs from the reviewed one, or a host with no reviewed hash (fail closed);
-      - a terms excerpt that changed (access.TermsChanged);
+      - a terms excerpt that changed, or terms that cannot be read (access.TermsChanged, access.TermsUnreadable);
+      - the policy links on each host's home page added or removed since the last pass (D-200);
       - the AI-agent rule blocking any URL the re-pull will fetch (the last acquisition's URLs and the planned ones).
-    Raises RecheckFailed when the files cannot be read, and lets bandwidth stops through (the pass is deferred)."""
+    Raises RecheckFailed when robots cannot be read or the network fails, and lets bandwidth stops through (the pass
+    is deferred)."""
     reasons = []
     srcs = sources_of(j, sources_doc)
     if not srcs:
@@ -180,6 +227,9 @@ def recheck(j: dict, sources_doc: dict, gate: access.Gate, urls: list[str]) -> l
             gate.check(src)  # robots and terms, as at every acquisition
         except bandwidth.BandwidthStop:
             raise
+        except access.TermsUnreadable as exc:
+            reasons.append(f"terms unreadable: {exc}")
+            continue
         except access.TermsChanged as exc:
             reasons.append(f"terms changed: {exc}")
             continue
@@ -194,6 +244,16 @@ def recheck(j: dict, sources_doc: dict, gate: access.Gate, urls: list[str]) -> l
                 reasons.append(f"robots.txt of {host} changed since review (SHA-256 {got[:12]} vs reviewed {reviewed[host][:12]})")
             us = [u for u in urls if urlparse(u).netloc == host]
             reasons += [f"{host}: AI-agent rule: {x}" for x in access.ai_agent_block(gate.robots_text.get(host, ""), us)] if us else []
+        if not reasons:
+            try:
+                more, note = policy_check(src, gate, record, fetch)
+            except bandwidth.BandwidthStop:
+                raise
+            except Exception as exc:  # the home page could not be read: a failure, not a change
+                raise RecheckFailed(f"{src['id']}: home page policy scan: {type(exc).__name__}: {exc}") from exc
+            reasons += more
+            if notes is not None:
+                notes += note
     return reasons
 
 
@@ -282,7 +342,8 @@ def cmd_run(date: str, only: set[str] | None, dry: bool) -> int:
             continue  # this date's snapshot exists: history is never overwritten
         prov = json.loads((LAW / st / prev_date / "provenance.json").read_text()) if prev_date else {"downloads": []}
         try:
-            reasons = recheck(j, sources_doc, gate, [d["url"] for d in prov["downloads"]] + planned_urls(j))
+            notes: list[str] = []
+            reasons = recheck(j, sources_doc, gate, [d["url"] for d in prov["downloads"]] + planned_urls(j), record=not dry, notes=notes)
         except bandwidth.BandwidthStop as exc:
             report["jurisdictions"][j["abbr"]] = {"result": "deferred", "detail": str(exc)[:300]}
             print(f"{j['abbr']}: deferred ({exc})")
@@ -294,7 +355,7 @@ def cmd_run(date: str, only: set[str] | None, dry: bool) -> int:
             rc = 1
             continue
         if dry:
-            report["jurisdictions"][j["abbr"]] = {"result": "due", "recheck": reasons or "pass"}
+            report["jurisdictions"][j["abbr"]] = {"result": "due", "recheck": reasons or "pass", **({"notes": notes} if notes else {})}
             print(f"{j['abbr']}: due; re-check {'pass' if not reasons else 'DEMOTE: ' + '; '.join(reasons)}")
             continue
         if reasons:
@@ -327,6 +388,10 @@ def cmd_run(date: str, only: set[str] | None, dry: bool) -> int:
         print(f"{j['abbr']}: {result['result']}" + (f"; diff {result['diff']}" if "diff" in result else ""))
     if any(v.get("result") == "re-pulled" for v in report["jurisdictions"].values()):
         J.cmd_ai_check(date)  # the AI-agent rule's record for the new acquisitions (law-health requires it)
+    changed = {k for k, v in report["jurisdictions"].items() if v.get("result") in ("re-pulled", "demoted")}
+    if changed:  # the committed text-hash manifests follow the new snapshots (commit them; make law-replicate checks)
+        from pipeline.law import replicate
+        replicate.cmd_manifest(changed)
     rep = LAW / "_review" / "repull"
     rep.mkdir(parents=True, exist_ok=True)
     (rep / f"{date}.json").write_text(dumps(report))
@@ -339,7 +404,8 @@ def cmd_run(date: str, only: set[str] | None, dry: bool) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("command", choices=["run", "diff", "history"])
-    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--label", "--date", dest="date", default=dt.date.today().isoformat(),
+                    help="the snapshot's label, a date YYYY-MM-DD (--date is the former name)")
     ap.add_argument("--only")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--state")

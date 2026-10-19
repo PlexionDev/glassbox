@@ -17,7 +17,7 @@
  */
 
 import { readFileSync } from "node:fs";
-import { MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
+import { lawInputs, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import type { StarterBill } from "./starter.ts";
 import { checkTarget } from "./reach.ts";
 
@@ -187,11 +187,12 @@ const EXCLUDE = "4260000:42101,4261000:42003";
  *  (every municipality reached) and SB 1346 as written (the MPC's exclusions, with its 14-day deemed approval reported
  *  as a separate increment). The model applies the 14-day clock only with the MPC's exclusions (its pa_sb1346 variant
  *  is the SB 1346 clause), so the slow-review estimate for HB 2186 comes from the SB 1346 run: biased low. */
-export function runSettings(pa: Snap): Record<"hb2186" | "sb1346", LeverSettings> {
+export function runSettings(pa: Snap, snaps: Snap[] = [pa]): Record<"hb2186" | "sb1346", LeverSettings> {
   const base = (opts: Record<string, string>, provisions: LeverSettings["provisions"]): LeverSettings => ({
     schema_version: 1, kind: "glassbox.lever_settings", law_package_version: PACKAGE_VERSION,
     jurisdiction: { state_fips: pa.jurisdiction.state_fips, name: pa.jurisdiction.name }, source: { kind: "manual", snapshot_date: pa.snapshot_date },
-    provisions, model_inputs: { set: [], options: opts }, model_pin: { model_code_sha256: MODEL_PIN.model_code_sha256, integration_commit: MODEL_PIN.integration_commit } });
+    provisions, model_inputs: { set: [], options: opts }, model_pin: { model_code_sha256: MODEL_PIN.model_code_sha256, integration_commit: MODEL_PIN.integration_commit },
+    law_inputs: lawInputs(snaps) });
   const adu = { id: "adu_by_right", lever: "adu_by_right", mapping: "option" as const, description: "ADUs by right, headlined on all ADU types (D-175)." };
   const clock = { id: "deadline_closed", lever: "permit_shot_clocks", mapping: "option" as const, description: "The 14-day ADU deemed approval (pa_sb1346), reported as its own increment." };
   return {

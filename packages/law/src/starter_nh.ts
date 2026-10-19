@@ -17,7 +17,7 @@
  */
 
 import { readFileSync } from "node:fs";
-import { checkLeverSettings, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
+import { checkLeverSettings, lawInputs, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import { textFailures } from "../tools/rules.ts";
 import { leverRows } from "./lever_map.ts";
 import { AI_USE, applyXrefs, leverCheck, toProvision, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, tierLabel, transplantCheck, transplantsOf, typesHeading, typesSlot, typesTitle,
@@ -223,9 +223,9 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
   parts.push({ id: "effective", label: `${n}`, kind: "effective", target: "", lead: `Effective Date. This act shall take effect ${settings.effective_days} days after its passage.`, paras: [] });
   const bill: StarterBill = { schema_version: 1, kind: "glassbox.starter_bill", law_package_version: PACKAGE_VERSION, bill: kind, name: t.name, jurisdiction: home.jurisdiction,
     snapshot_date: home.snapshot_date, settings, title: fmt(t.title), parts, provenance: prov,
-    lever_settings: undefined as unknown as LeverSettings, ai_use: AI_USE, edited: false, header_footer: HEADER_FOOTER,
+    lever_settings: undefined as unknown as LeverSettings, ai_use: AI_USE, edited: false, header_footer: HEADER_FOOTER, law_inputs: lawInputs(snaps),
     omitted: [...omitted, ...(t.not_carried ?? []).map((nc: any) => omittedRow(nc, chooseClause(nc.match, snaps, home.jurisdiction.abbr).clause, nc.part, null))] };
-  bill.lever_settings = leverSettingsNH(kind, settings, home, prov.map((r) => r.provision), bill.omitted);
+  bill.lever_settings = { ...leverSettingsNH(kind, settings, home, prov.map((r) => r.provision), bill.omitted), law_inputs: bill.law_inputs };
   bill.transplants = transplantsOf(t, templates.act, prov, bill, snaps, home.jurisdiction.abbr, /^(?:[IVXL]+\. )?"([^"]+)" means/g);
   return bill;
 }
