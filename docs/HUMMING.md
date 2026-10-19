@@ -60,6 +60,7 @@ Definitions:
 | state | year 5 | all | 0.893 vs 80% target (band 70–90%) | 0.847 to 0.933 | 0.570 vs 50% target (band 40–60%) | 0.493 to 0.647 | 50: 6,699 / 80: 13,498 | 50: 0.408 / 80: 0.824 | 149 | 50 | met / met |
 | county | five-year total | all | 0.727 vs 80% target (band 70–90%) | 0.695 to 0.762 | 0.417 vs 50% target (band 40–60%) | 0.386 to 0.451 | 50: 139.841 / 80: 356.910 | 50: 0.675 / 80: 1.763 | 23,732 | 50 | met / met |
 | state | five-year total | all | 0.749 vs 80% target (band 70–90%) | 0.684 to 0.812 | 0.408 vs 50% target (band 40–60%) | 0.343 to 0.479 | 50: 15,139 / 80: 35,006 | 50: 0.242 / 80: 0.550 | 395 | 50 | met / met |
+| state | five-year total | start years 2010-2020 (for information, not gating) | 0.793 vs 80% target (band 70–90%) | - | 0.472 vs 50% target (band 40–60%) | - | - | - | 502 | - | met / met |
 | city | five-year total | 2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges) (gating: 80% only) | 0.789 vs 80% target (band 70–90%) | 0.729 to 0.870 | 0.578 vs 50% target (band 40–60%) | 0.529 to 0.635 | 50: 38.796 / 80: 154.401 | 50 (log width): 1.966 / 80 (log width): 3.789 | 128 | 32 | met / met |
 | county | current | eligible lots, hide-one-county (gating) | 0.793 vs 80% target (band 70–90%) | 0.740 to 0.879 | 0.534 vs 50% target (band 40–60%) | 0.419 to 0.714 | - | 50: 0.105 / 80: 0.226 | 193 | 9 | met / met |
 | county | current | lot room, hide-one-county (share points) (gating) | 0.774 vs 80% target (band 70–90%) | 0.624 to 0.871 | 0.487 vs 50% target (band 40–60%) | 0.356 to 0.580 | - | 50: 0.041 / 80: 0.084 | 199 | 9 | met / met |
@@ -82,6 +83,8 @@ Definitions:
 
 Notes on rows:
 
+- state, all: rests on three start years (2016, 2018, 2019) whose errors are clustered by year, so the effective sample is small (Paul, 2026-10-19; D-220); no state-width test was run (D-219: changing cross-county dependence can only widen state ranges)
+- state, start years 2010-2020 (for information, not gating): for information, not gating (Paul, 2026-10-19; D-220)
 - city, 2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges): cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); 50% from the rows' saved quantiles (E-108, D-146: same pooled errors and median as the 80% range), reported, not gating; cluster interval by state (5 states)
 - county, eligible lots, hide-one-county: range = production's state-pooled range (E-119): partially pooled state shift + between-state normal term + within-state errors of the same density class, every part refitted without the held-out unit (the state's other counties as evidence); independent cases = states; relative width = exp(hi) - exp(lo)
 - county, lot room, hide-one-county (share points): range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; width in share points
@@ -314,7 +317,7 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | validation/e056_city_range_bins.json | `71369f916a66585c...` |
 | validation/sigma_calibration.json | `147d221cb07f9b65...` |
 | validation/calibration_card.json | `f5f77c17bb8d432a...` |
-| validation/retrocasts/fresh_cases.json | `5cd761178f41f846...` |
+| validation/retrocasts/fresh_cases.json | `794e0fde15ba13bf...` |
 | validation/sensitivity_sobol.json | `36e53dba5d765d14...` |
 | validation/stress_tests.json | `255fe352a024949d...` |
 | validation/locked_test_set.json | `9bf9adc3abf94ecc...` |
