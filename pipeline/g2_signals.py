@@ -48,7 +48,9 @@ CAL = "validation/baseline_backtest.json"
 
 SIGNALS = {
     "claims": {"experiment": "E-160", "grid": (-1.0, 0.5, 0.005), "seed": 160,
-               "url": "https://oui.doleta.gov/unemploy/csv/ar539.csv", "file": "ar539.csv"},
+               "url": "https://oui.doleta.gov/unemploy/csv/ar539.csv", "file": "ar539.csv", "public": (2, 15)},
+    "fdic": {"experiment": "E-161", "grid": (-0.5, 1.0, 0.005), "seed": 161, "file": "fdic_cld_by_state.json", "public": (4, 1),
+             "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:{y}1231&agg_by=STALP&agg_sum_fields=LNRECONS&agg_limit=100&limit=1&format=json"},
 }
 ABBR = {"AL": "01", "AK": "02", "AZ": "04", "AR": "05", "CA": "06", "CO": "08", "CT": "09", "DE": "10", "DC": "11", "FL": "12", "GA": "13",
         "HI": "15", "ID": "16", "IL": "17", "IN": "18", "IA": "19", "KS": "20", "KY": "21", "LA": "22", "ME": "23", "MD": "24", "MA": "25",
@@ -70,6 +72,8 @@ def val_dir(sig: str) -> Path:
 
 def fetch(sig: str) -> None:
     s = SIGNALS[sig]
+    if sig == "fdic":
+        return fetch_fdic()
     RAW.mkdir(parents=True, exist_ok=True)
     from pipeline.http import fetch_bytes  # project User-Agent, no personal data in headers
     body = fetch_bytes(s["url"], timeout=180)
@@ -78,6 +82,35 @@ def fetch(sig: str) -> None:
             "sha256": hashlib.sha256(body).hexdigest()}
     (RAW / f"{s['file']}.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     print(meta)
+
+
+def fetch_fdic() -> None:
+    """One aggregated request per year: LNRECONS summed by headquarters state at 31 December, 1984-2024."""
+    from pipeline.http import fetch_bytes
+    s = SIGNALS["fdic"]
+    RAW.mkdir(parents=True, exist_ok=True)
+    out, shas = {}, {}
+    for y in range(1984, 2025):
+        body = fetch_bytes(s["url"].format(y=y), timeout=120)
+        shas[str(y)] = hashlib.sha256(body).hexdigest()
+        rows = json.loads(body)["data"]
+        out[str(y)] = {r["data"]["STALP"]: r["data"]["sum_LNRECONS"] for r in rows if r["data"]["STALP"]}
+    txt = json.dumps(out, sort_keys=True)
+    (RAW / s["file"]).write_text(txt)
+    meta = {"url": s["url"], "years": [1984, 2024], "fetched": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "sha256": hashlib.sha256(txt.encode()).hexdigest(), "response_sha256": shas}
+    (RAW / f"{s['file']}.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+    print({k: meta[k] for k in ("fetched", "sha256")})
+
+
+def fdic_by_year() -> dict[str, dict[int, float]]:
+    raw = json.loads((RAW / SIGNALS["fdic"]["file"]).read_text())
+    out: dict[str, dict[int, float]] = defaultdict(dict)
+    for y, by in raw.items():
+        for ab, v in by.items():
+            if (s := ABBR.get(ab)) is not None and v:
+                out[s][int(y)] = float(v)
+    return out
 
 
 def claims_by_year() -> dict[str, dict[int, float]]:
@@ -107,6 +140,9 @@ def x_table(sig: str) -> dict[tuple[int, str], float]:
     if sig not in _X:
         if sig == "claims":
             c = claims_by_year()
+            _X[sig] = {(y, s): math.log(v / c[s][y - 1]) for s, ys in c.items() for y, v in ys.items() if c[s].get(y - 1, 0) > 0 and v > 0}
+        elif sig == "fdic":
+            c = fdic_by_year()
             _X[sig] = {(y, s): math.log(v / c[s][y - 1]) for s, ys in c.items() for y, v in ys.items() if c[s].get(y - 1, 0) > 0 and v > 0}
         else:
             raise SystemExit(f"unknown signal {sig}")
@@ -195,7 +231,7 @@ def cmd_fit(sig: str) -> None:
                        "median, max), median xbar, rows; mean drift over states. Production setting = all states, start years 1990-2020. "
                        "Summaries run over every state's signal inputs and leave-state-out fits (input fits, D-157); no outcome of a no-inspection state is shown.",
         "grid": list(SIGNALS[sig]["grid"]), "production_setting": prod, "folds": folds,
-        "source_sha256": json.loads((RAW / f"{SIGNALS[sig]['file']}.meta.json").read_text())["sha256"] if sig == "claims" else None}, indent=1) + "\n")
+        "source_sha256": json.loads((RAW / f"{SIGNALS[sig]['file']}.meta.json").read_text())["sha256"]}, indent=1) + "\n")
     print("production", prod)
     for o, f in folds.items():
         print(o, f["beta_min_median_max"], f["mean_drift_over_states"], "edge" if f["any_at_grid_edge"] else "")
@@ -253,7 +289,8 @@ def retro(sig: str) -> None:
             s, o = E.case_origin(case_id)
             f = fit(sig, state_rows(), o - H, s)
             x = x_of(sig, o, s)
-            public = dt.date.fromisoformat(case["as_of_date"]) >= dt.date(o + 1, 2, 15)  # a year's claims are public by early February
+            m, d_ = SIGNALS[sig]["public"]  # the date from which year o's signal is taken as public (registration)
+            public = dt.date.fromisoformat(case["as_of_date"]) >= dt.date(o + 1, m, d_)
             g = round(f["beta"] * (x - f["xbar"]), 6) if (x is not None and public) else 0.0
             p = out_dir(sig) / f"drift_case_{case_id}.json"
             p.write_text(json.dumps({"all": {c: g for c in state_counties(s, ROOT / f"data/asof/{case_id}")}}))
