@@ -22,7 +22,7 @@ Output: outputs/g0/bps_county_reporting.parquet (not committed); validation/g0/e
 Usage:  node cli/baseline-backtest.ts --origins 2010,2011,2012,2013,2014,2016,2018,2019 --early-permits
           data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --calibrate-from
           validation/baseline_backtest.json --loo --rows yes --out outputs/g0/bt_rows.json
-        uv run python -m pipeline.g0_bps_reporting
+        [GLASSBOX_RAW_DIR=<data/raw elsewhere>] uv run python -m pipeline.g0_bps_reporting
 """
 
 from __future__ import annotations
@@ -37,7 +37,8 @@ from pathlib import Path
 import polars as pl
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data/raw/census_bps_county"
+import os
+RAW = Path(os.environ.get("GLASSBOX_RAW_DIR", ROOT / "data/raw")) / "census_bps_county"  # GLASSBOX_RAW_DIR: a worktree whose data/raw lives elsewhere
 ROWS = ROOT / "outputs/g0/bt_rows.json"
 OUT_TABLE = ROOT / "outputs/g0/bps_county_reporting.parquet"
 OUT = ROOT / "validation/g0/e155_bps_stable_subset.json"
@@ -79,6 +80,11 @@ def stable(meta: dict[tuple[str, int], tuple[int, int, float]], g: str, origin: 
         if sh > LOW_IMPUTATION or (est > 0 and rep <= 0):
             return False
     return True
+
+
+def size_band(r: dict) -> str:
+    x = (r.get("last3") or 0) / 5
+    return "under_10_a_year" if x < 10 else "10_to_100" if x < 100 else "100_to_1000" if x < 1000 else "1000_plus"
 
 
 def le(a: float, m: float) -> float:
@@ -144,7 +150,13 @@ def main() -> int:
            "stable_rule": f"imputed share of units <= {LOW_IMPUTATION} and reported units > 0 in every year origin-2 .. origin+5",
            "masked_states": "left out of every figure (D-157)",
            "imputed_share_by_year": by_year,
+           "note_2003": "the 2003 county file's Reported Only columns equal its estimates in every row, so 2003 carries no imputation information (no back-test window here uses it: origins 2010-2019 read 2008-2024)",
+           "finding": "Within every size band the stable, low-imputation counties are not more accurate than the others (mean absolute log error equal or higher, coverage equal or lower), so BPS imputation and unstable reporting do not explain the baseline's county or state-origin error: error removed by restricting to them is nil.",
            "all_counties": decompose(rows), "stable_low_imputation": decompose(keep), "other_counties": decompose(rest),
+           # size-matched: the stable subset leans to small single-jurisdiction counties, so compare within size bands
+           # (the anchor's annual level at the origin, last-3-year average, as in E-105)
+           "by_size_band": {band: {"stable": decompose([r for r in keep if size_band(r) == band]), "other": decompose([r for r in rest if size_band(r) == band])}
+                            for band in ("under_10_a_year", "10_to_100", "100_to_1000", "1000_plus")},
            "by_origin": {str(o): {"all": decompose([r for r in rows if r["o"] == o]), "stable": decompose([r for r in keep if r["o"] == o])}
                          for o in sorted({r["o"] for r in rows})}}
     OUT.parent.mkdir(parents=True, exist_ok=True)

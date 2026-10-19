@@ -777,3 +777,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | G0 (D-206): pre-registered E-154 (SLOOS October 2013 break in the credit channel fit) before scoring | none (registration only) |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-154 scored (D-206): break-explicit SLOOS channel fit; gate fails on block CV, better on 2020-2024; brought to the coordinator, not adopted | uv run python -m pipeline.baseline_channels --e154 |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | G0 (D-206): pre-registered E-155 (BPS imputation metadata, stable-subset error decomposition) before scoring; pipeline/g0_bps_reporting.py | none (registration only) |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | E-155 scored (D-206): stable low-imputation counties not more accurate within size bands; imputation explains none of the baseline error | uv run python -m pipeline.g0_bps_reporting |
