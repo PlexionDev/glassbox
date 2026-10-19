@@ -1123,6 +1123,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
         lever_variants(c, spec, full)
     if spec.bill in ("hb2186", "sb1346"):
         full.add("h2", ["Durability: loopholes side by side"])
+        full.add("p", durability_line(c, spec))
         for b in durability_blocks(c, spec):
             full.add(*b)
     full.add("h2", ["District results"])
@@ -1196,7 +1197,10 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
                           c.text("dur", sb1346_reading(c, "dur")), "); its own bill run, on the same all-types measure: ", *c.rng("compare", other),
                           " (central ", c.n("compare", other + "/p50"), "), plus its deemed-approval clause on a separate line."])
     if spec.bill in ("hb2186", "sb1346"):
-        doc.add("p", durability_line(c, spec))
+        # R16 (one page): the one-page brief points to the full brief, which carries the summary line and the table.
+        durability_check(c)
+        doc.add("p", ["Durability (loophole scan of both ADU bills' text; not legal advice): where ", c.text("bill", "/bill"), " and ",
+                      c.text("bill2", "/bill"), " differ, with the side-by-side table and homes at stake, is in the full brief."])
     if spec.bill == "hb2185":
         mm = ptr("scenarios", scen_index(c, "compare", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
         doc.add("p", ["The run allows up to ", c.n("bill", "/overlay/set/middle_max_units", "exact"), " homes per building and "
@@ -1231,21 +1235,21 @@ def durability_check(c: Ctx) -> None:
 
 
 def durability_line(c: Ctx, spec: Spec) -> list[Seg]:
-    """One brief line (D-196): where the two bills differ on a loophole, the bill that leaves more open and the
-    narrower bill's section; from the law package's loophole scan (docs/generated/runs/pa_durability.json)."""
+    """The durability summary line (D-196; in the full brief since the R16 amendment, the one-page brief points to it):
+    where the two bills differ on a loophole, the bill that leaves more open; from the law package's loophole scan
+    (docs/generated/runs/pa_durability.json)."""
     durability_check(c)
     items: list[Seg] = []
     for j, d in enumerate(c.s["dur"].v("/differences")):
         b = f"/differences/{j}"
-        # The one-page line names the bills only; the sections that close each loophole are in the full brief's table
-        # (D-204: room for the SB 1346 reading within the one-page limit, R16).
+        # The line names the bills only; the sections that close each loophole are in the table below it (D-204).
         seg: list[Seg] = [c.text("dur", b + "/label"), ": ", c.text("dur", b + "/wider/status"), " in ", c.text("dur", b + "/wider/bill"), ", ",
                           c.text("dur", b + "/narrower_status"), " in ", c.text("dur", b + "/closing/bill")]
         if "caveat" in d:
             seg += ["; ", c.text("dur", b + "/caveat")]
         items += (["; "] if items else []) + seg
     return ["Durability, where the two ADU bills differ (loophole scan of both bills' text; not legal advice): ", *(items or ["no difference"]),
-            ". Side-by-side table and homes at stake in the full brief."]
+            ". Side-by-side table and homes at stake below."]
 
 
 def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
@@ -1454,6 +1458,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     full.add(*panel)
     if spec.bill in ("hb2186", "sb1346"):
         full.add("h2", ["Durability: loopholes side by side"])
+        full.add("p", durability_line(c, spec))
         for b in durability_blocks(c, spec):
             full.add(*b)
     full.add("h2", ["District results"])
