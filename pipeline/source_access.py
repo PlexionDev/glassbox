@@ -6,12 +6,12 @@ What:   pipeline.http.open_url() calls check(url) before every request (robots.t
              license, license_status and terms_url), pipeline/access_extra.yaml (fetchers outside the data registry,
              each with its terms basis), or a source gated by its own terms-and-robots gate (the law corpus and the
              sentiment track register their hosts through register_gated() when their check starts).
-             Hosts under the reserved .test top-level domain (RFC 2606; tests only) are exempt.
+             Hosts under the reserved .test top-level domain (RFC 2606) and localhost (tests only) are exempt.
           2. BLS (D-217). On any bls.gov host only BLS's documented data products may be fetched: the QCEW open-data
              CSV slices and the QCEW annual and quarterly zip files on data.bls.gov. Every other bls.gov URL, and any
              HTML page, is refused. LAUS stays limited: BLS documents no programmatic access to the county files.
-          3. Robots. The host's robots.txt is read once per process (RFC 9309: a 404 means no rules; any other failure or
-             an HTML answer means unreadable) and the URL must be allowed for the project User-Agent. The one exception
+          3. Robots. The host's robots.txt is read once per process (a 404 means no rules; any other failure or an HTML
+             answer means unreadable and refused: stricter than RFC 9309, which treats every 4xx as no rules) and the URL must be allowed for the project User-Agent. The one exception
              is rule 2's documented BLS data products, which BLS's open-data page invites programs to retrieve while
              data.bls.gov/robots.txt disallows every path: allowed by Paul's ruling (D-217), recorded in provenance.
 Why:    Automated acquisition only, from sources whose terms allow it, never crawling.
@@ -32,8 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # D-217: BLS's documented data products (QCEW open data: https://www.bls.gov/cew/additional-resources/open-data/,
 # "designed to allow third party programmers, developers, and organizations to retrieve published QCEW data").
 BLS_ALLOWED = [
-    re.compile(r"^https://data\.bls\.gov/cew/data/api/\d{4}/(a|[1-4])/(industry|area|size)/[A-Za-z0-9_]+\.csv$"),
-    re.compile(r"^https://data\.bls\.gov/cew/data/files/\d{4}/csv/\d{4}_(annual|qtrly)_(singlefile|by_industry|by_area|by_size)\.zip$"),
+    re.compile(r"https://data\.bls\.gov/cew/data/api/\d{4}/(a|[1-4])/(industry|area|size)/[A-Za-z0-9_]+\.csv"),
+    re.compile(r"https://data\.bls\.gov/cew/data/files/\d{4}/csv/\d{4}_(annual|qtrly)_(singlefile|by_industry|by_area|by_size)\.zip"),
 ]
 
 
@@ -46,7 +46,7 @@ def is_bls(host: str) -> bool:
 
 
 def bls_documented_product(url: str) -> bool:
-    return any(p.match(url) for p in BLS_ALLOWED)
+    return any(p.fullmatch(url) for p in BLS_ALLOWED)
 
 
 def _hosts_in(obj) -> set[str]:
@@ -64,8 +64,9 @@ def registry() -> dict[str, list[str]]:
         for h in hosts:
             out.setdefault(h, []).append(basis)
     for s in yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())["sources"]:
-        if s.get("license_status") == "ok" and s.get("license"):
-            add(_hosts_in({k: s.get(k) for k in ("url", "files", "terms_url")}), f"sources.yaml:{s['id']} ({s['license']}; terms {s.get('terms_url', 'license')})")
+        if s.get("license_status") in ("ok", "conditional-documented") and s.get("license"):
+            hosts = {h for h in _hosts_in(s) if not is_bls(h)}  # every URL in the entry; BLS only through rule 2
+            add(hosts, f"sources.yaml:{s['id']} ({s['license']}; {s['license_status']}; terms {s.get('terms_url', 'license')})")
     for e in yaml.safe_load((ROOT / "pipeline/access_extra.yaml").read_text())["hosts"]:
         add([e["host"]], f"access_extra.yaml:{e['used_by']} ({e['terms_basis']})")
     for h, basis in _GATED.items():
@@ -74,6 +75,12 @@ def registry() -> dict[str, list[str]]:
 
 
 _GATED: dict[str, str] = {}
+
+
+def unregister_gated(hosts) -> None:
+    for h in hosts:
+        _GATED.pop(h, None)
+    registry.cache_clear()
 
 
 def register_gated(hosts, basis: str) -> None:
@@ -109,6 +116,7 @@ def robots_allows(url: str) -> bool:
     p = urlparse(url)
     key = f"{p.scheme}://{p.netloc}"
     if key not in _ROBOTS:
+        _ROBOTS[key] = AccessRefused(f"{key}/robots.txt: redirected while being read")  # no recursion through a redirect
         try:
             text = _robots_text(f"{key}/robots.txt")
             rp = urllib.robotparser.RobotFileParser()
@@ -128,6 +136,8 @@ def check(url: str) -> str:
     host = p.hostname or ""
     if host.endswith(".test") or host == "localhost":
         return "test host (RFC 2606)"
+    if p.scheme != "https":
+        raise AccessRefused(f"{url}: https only")
     if is_bls(host):
         if not bls_documented_product(url):
             raise AccessRefused(f"{url}: BLS allows only its documented data products (QCEW open data); no other bls.gov URL or HTML page (D-217)")
@@ -138,3 +148,10 @@ def check(url: str) -> str:
     if not robots_allows(url):
         raise AccessRefused(f"{url}: disallowed by {p.scheme}://{p.netloc}/robots.txt for the project User-Agent")
     return basis[0]
+
+
+def is_robots_fetch(url: str) -> bool:
+    """The only URL exempt from check(): exactly https://<host>/robots.txt with no query (reading a host's rules is how
+    the check starts; a gate reads them before it registers the host). Nothing else on any host is exempt."""
+    p = urlparse(url)
+    return p.path == "/robots.txt" and not p.query and not p.params and not p.fragment and p.scheme == "https"

@@ -5805,7 +5805,8 @@
    "decisions": "D-215, D-217",
    "decision": "reject",
    "closed": "2026-10-19",
-   "note": "REJECTED as registered (validation/experiments/e162/result.json): county five-year WIS 0.4693 -> 0.4691 (-0.00024, SE 0.00019; T1 passes); state WIS 0.3117 -> 0.3114 (-0.00029, SE 0.00044; T2 needs a fall beyond 1 SE, fails). Also fails C2 (size 20 to 100 50%; type suburban 50%; horizon year 5 80%), W (type suburban; type urban; phase expansion (start years 2010-2019); phase 2020; horizon year 5) and B (type suburban; type urban; phase expansion (start years 2010-2019); phase 2020): bust start years improve slightly (WIS 0.5748 -> 0.5717), expansion years and 2020 worsen, suburban and urban bias grows. Fitted betas change sign across folds (positive 2008-2014, negative from 2016). Champion unchanged."
+   "note": "REJECTED as registered (validation/experiments/e162/result.json): county five-year WIS 0.4693 -> 0.4691 (-0.00024, SE 0.00019; T1 passes); state WIS 0.3117 -> 0.3114 (-0.00029, SE 0.00044; T2 needs a fall beyond 1 SE, fails). Also fails C2 (size 20 to 100 50%; type suburban 50%; horizon year 5 80%), W (type suburban; type urban; phase expansion (start years 2010-2019); phase 2020; horizon year 5) and B (type suburban; type urban; phase expansion (start years 2010-2019); phase 2020): bust start years improve slightly (WIS 0.5748 -> 0.5717), expansion years and 2020 worsen, suburban and urban bias grows. Fitted betas change sign across folds (fold medians positive in 2005 and 2008-2014, negative in 2006-2007 and from 2015). Champion unchanged.",
+   "amendment": "2026-10-19 (review): the retrocast public date was first coded as 1 October of o + 1, a year later than registered (1 October o); corrected to the registration and the retrocasts and gates re-run (portland_rip_2020 now uses the signal): R still passes, the verdict is unchanged."
   }
  ]
 }

@@ -76,6 +76,19 @@ def request(url: str, *, extra_headers: dict[str, str] | None = None, data: byte
     return urllib.request.Request(url, data=data, headers=headers(extra_headers))
 
 
+class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only after the target passes the terms-and-robots guard (D-217)."""
+
+    def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+        from pipeline import source_access
+        if not source_access.is_robots_fetch(newurl):
+            source_access.check(newurl)
+        return super().redirect_request(req, fp, code, msg, hdrs, newurl)
+
+
+urllib.request.install_opener(urllib.request.build_opener(_CheckedRedirect()))  # urlopen() everywhere re-checks redirects
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k):
         return None
@@ -86,8 +99,8 @@ def open_url(url: str, *, timeout: float, extra_headers: dict[str, str] | None =
     """Open `url` with the project headers; returns the response (use as a context manager). With
     follow_redirects=False a redirect raises urllib.error.HTTPError, whose headers carry its Location.
     Bandwidth protection applies to every call (module docstring); a refusal raises bandwidth.BandwidthStop."""
-    if not urlparse(url).path.endswith("/robots.txt"):
-        from pipeline import source_access
+    from pipeline import source_access
+    if not source_access.is_robots_fetch(url):
         source_access.check(url)  # terms basis, BLS documented products only, robots (D-217): every fetch, no bypass
     req = request(url, extra_headers=extra_headers, data=data)
     if not follow_redirects and context is not None:
@@ -96,10 +109,11 @@ def open_url(url: str, *, timeout: float, extra_headers: dict[str, str] | None =
     meter.gate(url, src)
     release = meter.acquire(url)
     try:
-        if follow_redirects:
-            resp = urllib.request.urlopen(req, timeout=timeout, context=context)  # noqa: S310 (callers pass fixed https URLs)
+        if follow_redirects and context is None:  # the installed opener carries _CheckedRedirect: redirects re-checked (D-217)
+            resp = urllib.request.urlopen(req, timeout=timeout)  # noqa: S310 (callers pass fixed https URLs)
         else:
-            resp = urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout)
+            handlers = [_NoRedirect] if not follow_redirects else [urllib.request.HTTPSHandler(context=context), _CheckedRedirect()]
+            resp = urllib.request.build_opener(*handlers).open(req, timeout=timeout)
         return _Metered(resp, url, src, meter, release)
     except urllib.error.HTTPError:
         release()

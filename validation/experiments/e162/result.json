@@ -14,7 +14,7 @@
   "outputs/g2/qcew/state.json": "fe04286557171dbc246f2a35b98767ce1f9ba70c3ff979f902cdc03662cc20a8",
   "outputs/g2/qcew/hr_rolling.json": "68756e699846126c3a885ec71c95cf03488fb3ca3b811122cae1ae55262bb4f3",
   "outputs/g2/qcew/drift.json": "5f87e6143a096c4499a48ed186ac356379c80d03a796679cef99bc6c6f18bd66",
-  "outputs/g2/qcew/retro.json": "d3b84c01f7830e678cbcc2152ed197b24270a7ba51f8136e915d8313057be7b0"
+  "outputs/g2/qcew/retro.json": "5e0ae1f916c3d5b621c8573fe0b940b61e970dbccd850302cf55c3a50963ce4a"
  },
  "decision_outcome": "REJECT: champion unchanged",
  "T1_county_wis": {
@@ -959,9 +959,9 @@
  "R_retrocasts": {
   "mean_is_over_actual": [
    13.1148,
-   13.0773
+   12.6529
   ],
-  "ratio": 0.9971,
+  "ratio": 0.9648,
   "left_80_range": [],
   "pass": true,
   "cases": [
@@ -1058,13 +1058,13 @@
    {
     "case": "portland_rip_2020",
     "candidate": "qcew",
-    "is_over_actual": 62.0127,
+    "is_over_actual": 59.4667,
     "inside_80": false,
     "drift_meta": {
      "last_permit_year": 2019,
      "beta": -0.09,
-     "signal_public_by_as_of": false,
-     "drift_is_zero": true
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
     }
    },
    {

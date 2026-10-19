@@ -39,6 +39,9 @@ def load_sources(path: Path = SOURCES, retrocast: bool = False) -> list[dict]:
             if not x.get("districts_only") and not x.get("city_permits_only") and (retrocast or not x.get("retrocast_only"))]
 
 
+from pipeline.source_access import AccessRefused  # noqa: E402
+
+
 def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
     """Put the source's raw files in raw_dir; return one record per file."""
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -82,8 +85,13 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
         print(f"[{source['id']}] {source['name']}", flush=True)
         adapter = importlib.import_module(source["adapter"])
         raw_dir = raw_root / source["id"]
-        with bandwidth.source(source["id"]):  # the run's bandwidth report counts bytes per source id (D-190)
-            files = acquire(source, adapter, raw_dir, fixtures)
+        try:
+            with bandwidth.source(source["id"]):  # the run's bandwidth report counts bytes per source id (D-190)
+                files = acquire(source, adapter, raw_dir, fixtures)
+        except AccessRefused as exc:  # D-217: a source the guard refuses is limited; its committed table is kept
+            print(f"  limited (D-217): {exc}; the committed table is kept", flush=True)
+            provenance["sources"].append({"id": source["id"], "name": source["name"], "status": "limited (D-217)", "reason": str(exc)})
+            continue
         table = drop_pii_columns(adapter.clean(raw_dir, source))
         table_name = source.get("table", adapter.TABLE)  # one adapter can serve several vintages
         out = out_dir / f"{table_name}.parquet"

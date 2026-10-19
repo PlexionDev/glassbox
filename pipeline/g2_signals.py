@@ -48,10 +48,10 @@ CAL = "validation/baseline_backtest.json"
 
 SIGNALS = {
     "claims": {"experiment": "E-160", "grid": (-1.0, 0.5, 0.005), "seed": 160,
-               "url": "https://oui.doleta.gov/unemploy/csv/ar539.csv", "file": "ar539.csv", "public": (2, 15)},
-    "qcew": {"experiment": "E-162", "grid": (-0.5, 1.0, 0.005), "seed": 162, "file": "qcew_state_2361_238.json", "public": (10, 1),
+               "url": "https://oui.doleta.gov/unemploy/csv/ar539.csv", "file": "ar539.csv", "public": (1, 2, 15)},
+    "qcew": {"experiment": "E-162", "grid": (-0.5, 1.0, 0.005), "seed": 162, "file": "qcew_state_2361_238.json", "public": (0, 10, 1),
              "url": "https://data.bls.gov/cew/data/files/{y}/csv/{y}_annual_singlefile.zip | https://data.bls.gov/cew/data/api/{y}/a/industry/{n}.csv"},
-    "fdic": {"experiment": "E-161", "grid": (-0.5, 1.0, 0.005), "seed": 161, "file": "fdic_cld_by_state.json", "public": (4, 1),
+    "fdic": {"experiment": "E-161", "grid": (-0.5, 1.0, 0.005), "seed": 161, "file": "fdic_cld_by_state.json", "public": (1, 4, 1),
              "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:{y}1231&agg_by=STALP&agg_sum_fields=LNRECONS&agg_limit=100&limit=1&format=json"},
 }
 ABBR = {"AL": "01", "AK": "02", "AZ": "04", "AR": "05", "CA": "06", "CO": "08", "CT": "09", "DE": "10", "DC": "11", "FL": "12", "GA": "13",
@@ -359,8 +359,8 @@ def retro(sig: str) -> None:
             s, o = E.case_origin(case_id)
             f = fit(sig, state_rows(), o - H, s)
             x = x_of(sig, o, s)
-            m, d_ = SIGNALS[sig]["public"]  # the date from which year o's signal is taken as public (registration)
-            public = dt.date.fromisoformat(case["as_of_date"]) >= dt.date(o + 1, m, d_)
+            dy, m, d_ = SIGNALS[sig]["public"]  # the signal x(o) is public from this date of year o + dy (registration)
+            public = dt.date.fromisoformat(case["as_of_date"]) >= dt.date(o + dy, m, d_)
             g = round(f["beta"] * (x - f["xbar"]), 6) if (x is not None and public) else 0.0
             p = out_dir(sig) / f"drift_case_{case_id}.json"
             p.write_text(json.dumps({"all": {c: g for c in state_counties(s, ROOT / f"data/asof/{case_id}")}}))

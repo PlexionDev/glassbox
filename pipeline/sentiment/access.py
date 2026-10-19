@@ -90,6 +90,18 @@ class Gate:
             return r.read()
 
     def check(self, src: dict, fetch=None) -> dict:
+        """The source's hosts are registered with the download guard (pipeline/source_access.py, D-217) while this
+        gate's own checks run, and stay registered only if they pass."""
+        from pipeline import source_access
+        if src.get("access") == "automated":
+            source_access.register_gated(src["hosts"], f"{src['id']} (sentiment gate: terms excerpt and robots checked by its own gate)")
+        try:
+            return self._check_inner(src, fetch)
+        except BaseException:
+            source_access.unregister_gated(src.get("hosts", []))
+            raise
+
+    def _check_inner(self, src: dict, fetch=None) -> dict:
         """Run both checks for one automated source; returns the provenance entry. Raises TermsChanged, or
         RuntimeError when robots.txt cannot be read (anything but a file or a 404)."""
         if src["access"] != "automated":
@@ -97,8 +109,6 @@ class Gate:
         for u in [src["robots_url"]] + ([src["terms_url"]] if src["terms_url"] != "none" else []):
             if urlparse(u).scheme != "https" or urlparse(u).netloc not in src["hosts"]:
                 raise PermissionError(f"{src['id']}: {u} is not on the source's hosts {src['hosts']}")
-        from pipeline import source_access
-        source_access.register_gated(src["hosts"], f"{src['id']} (sentiment gate: terms excerpt and robots checked by its own gate)")
         robots_sha = {}
         for host in src["hosts"]:  # every host the source is reached on has its own robots rules
             url = f"https://{host}/robots.txt"

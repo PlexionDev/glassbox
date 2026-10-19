@@ -66,3 +66,43 @@ def test_every_sources_yaml_source_has_a_terms_basis():
         if A.is_bls(h):
             continue  # BLS: documented products only (above)
         assert h in reg or s.get("license_status") != "ok", s["id"]
+
+
+def test_a_redirect_is_checked_again(monkeypatch):
+    monkeypatch.setattr(A, "_robots_text", lambda u: "")
+    h = http._CheckedRedirect()
+    req = http.request("https://www2.census.gov/x")
+    with pytest.raises(A.AccessRefused):
+        h.redirect_request(req, None, 302, "Found", {}, "https://unregistered.example.org/y")
+    with pytest.raises(A.AccessRefused):
+        h.redirect_request(req, None, 302, "Found", {}, "https://www.bls.gov/cew/")
+    assert h.redirect_request(req, None, 302, "Found", {}, "https://www2.census.gov/z") is not None
+
+
+def test_only_a_plain_robots_txt_is_exempt():
+    assert A.is_robots_fetch("https://www2.census.gov/robots.txt")
+    assert A.is_robots_fetch("https://data.bls.gov/robots.txt")
+    for u in ("https://www2.census.gov/x/robots.txt", "https://www.bls.gov/robots.txt/../lau/x.xlsx",
+              "https://www2.census.gov/robots.txt?x=1", "http://www2.census.gov/robots.txt"):
+        assert not A.is_robots_fetch(u)
+
+
+def test_every_planned_url_of_every_data_source_passes_or_is_a_named_refusal(monkeypatch):
+    """Walk each adapter's planned URLs offline: each host has a terms basis, except the BLS series D-217 limits."""
+    import importlib
+    from pipeline.run import load_sources
+    limited = {"bls_ppi_residential_inputs", "bls_laus_county"}
+    monkeypatch.setattr(A, "_robots_text", lambda u: "")
+    for s in load_sources(retrocast=True):
+        ad = importlib.import_module(s["adapter"])
+        req = getattr(ad, "requests", None)
+        try:
+            planned = [u for u, *_ in (req(s) if req else ad.files(s))]
+        except Exception:  # adapters that resolve URLs at run time over the network are covered by the redirect check
+            continue
+        for u in planned:
+            if s["id"] in limited:
+                with pytest.raises(A.AccessRefused):
+                    A.check(u)
+            else:
+                assert A.check(u), (s["id"], u)
