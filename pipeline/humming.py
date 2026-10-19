@@ -51,6 +51,8 @@ from statistics import median
 
 import yaml
 
+from pipeline import cycle_bias
+
 ROOT = Path(__file__).resolve().parent.parent
 V = ROOT / "validation"
 REPS = 2000
@@ -680,6 +682,7 @@ def criterion_4(bb, lots, sigma, cyc) -> dict:
             "cycle": {"source": "validation/baseline_cycle_bias.json", "gating": False, "phases": cyc["phases"], "phase_note": cyc["phase_note"],
                       "error": cyc["error"], "rows": cycle_rows(cyc)},
             "statement": cyc["statement"],
+            "disclosure": cycle_bias.disclosure(cyc),
             "summary": "baseline " + ", ".join(f"{k} {v:+.3f}" for k, v in bt.items()) + " (+ = model too low); over the cycle (reported): "
                        + ", ".join(f"{w.replace('_', ' ')} {cyc['windows'][w]['overall']['median_signed_log_error']:+.3f}" for w in ("full_cycle", "bust", "expansion"))}
 
@@ -983,6 +986,7 @@ def markdown(doc: dict) -> str:
         if x["id"] == 4:
             cy = x["cycle"]
             o += ["", f"**Over the housing cycle** (reported, not gating; the status above stays on the existing E-058 basis). {x['statement']}", "",
+                  f"**In plain terms** (Paul, 2026-10-19: both figures wherever the bias is disclosed). {x['disclosure']}", "",
                   "Phases are set by start year (each start year's five-year outcome window follows it): " + "; ".join(cy["phases"].values()) + ". " + cy["phase_note"] + ".", "",
                   "| Window | Breakdown | Median signed log error | 95% CI (state cluster) | Inside ±10% (not gating) | Rows | States (independent cases) | State x start-year folds |",
                   "|---|---|---|---|---|---|---|---|"]

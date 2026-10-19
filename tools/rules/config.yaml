@@ -128,7 +128,7 @@ copy_plain_english: ["docs/POLICY_SCENARIO_COMPARISON.md", "docs/generated/**"]
 copy_allow_technical_patterns: ['\bprediction intervals?\b']
 
 # R16 — page limits for generated brief PDFs (docs/generated/<brief>/; D-170): the Brief is one page by definition.
-generated_pdf_page_limits: {"brief.pdf": 1, "full.pdf": 10}
+generated_pdf_page_limits: {"brief.pdf": 1, "full.pdf": 10, "comparison.pdf": 4}  # comparison: the Policy Scenario Comparison (at most 4 pages)
 
 # Paths never scanned (generated / vendored).
 skip_dirs: [".git", "node_modules", ".venv", "data/raw", "data/processed", "outputs", ".pytest_cache", "dist", "build", "out"]

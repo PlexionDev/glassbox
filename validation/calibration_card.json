@@ -2,6 +2,7 @@
  "description": "Calibration card source (docs/TUNING-PROGRAM.md Stage G): the retrocast table, tuning and fresh cases marked. Rows are added as cases are scored; the published card is rendered from this file at freeze.",
  "baseline_cycle_statement": {
   "text": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.000 (median log error, + = model too low; bust -0.581, expansion +0.188).",
+  "plain": "In back-tests over expansion years (start years 2010–2014, 2016 and 2018–2019), the no-reform baseline's median county five-year total ran about 17% under the actual; over the full housing cycle (start years 2005–2020), which includes the 2005–2009 bust when it ran high, it ran neither under nor over the actual: about 0% (validation/baseline_cycle_bias.json, E-108b).",
   "source": "validation/baseline_cycle_bias.json (E-108b, D-146): held-out county back-test, start years 2005-2020; bust = 2005-2009 starts, expansion = 2010-2019 starts",
   "full_cycle": {
    "median_signed_log_error": 0.0,
@@ -507,7 +508,7 @@
     "all_16_start_years": "flat level 0.00, model +0.04",
     "after_E117": "bias +0.18 pooled (rural +0.15, suburban +0.26, urban +0.32); county MAE ties the last-3-year average (regenerated benchmark table, validation/baseline_benchmarks.json; as scored in E-117: urban +0.31, county coverage 0.734)"
    },
-   "disclosure": "Across 2011–2024 the baseline ran low by about 17% because it holds a county's recent level flat through a decade-long expansion that no county's own history anticipated; in the 2005–2009 downturn the same feature ran high. The centring part was fixed for county totals by E-117 (D-150; bias +0.23 → +0.18, ties the last-3-year average; E-115's version failed its retrocast gate); the expansion part is not fixed before the freeze (D-142; post-freeze candidate: state-level cycle drivers)."
+   "disclosure": "In back-tests over expansion years (start years 2010–2014, 2016 and 2018–2019), the no-reform baseline's median county five-year total ran about 17% under the actual; over the full housing cycle (start years 2005–2020), which includes the 2005–2009 bust when it ran high, it ran neither under nor over the actual: about 0% (validation/baseline_cycle_bias.json, E-108b). The expansion lean comes from holding a county's recent level flat through a decade-long expansion that no county's own history anticipated; the same feature ran high in the downturn. The centring part was fixed for county totals by E-117 (D-150; bias +0.23 → +0.18, ties the last-3-year average; E-115's version failed its retrocast gate); the expansion part is not fixed before the freeze (D-142; post-freeze candidate: state-level cycle drivers)."
   },
   {
    "id": "E-116",

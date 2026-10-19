@@ -79,6 +79,38 @@ def summarise(rows: list[dict], key: str, upper: bool = False) -> dict:
             "n_rows": len(rows), "n_states": len(set(states)), "n_folds": len({(r["s"], r["o"]) for r in rows})}
 
 
+def year_list(years: list[int]) -> str:
+    """2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019 -> '2010–2014, 2016, 2018 and 2019'."""
+    runs: list[list[int]] = []
+    for y in sorted(years):
+        if runs and y == runs[-1][-1] + 1:
+            runs[-1].append(y)
+        else:
+            runs.append([y])
+    parts = [f"{r[0]}–{r[-1]}" if len(r) > 1 else str(r[0]) for r in runs]
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def lean(v: float) -> str:
+    """A median signed log error (+ = model too low) as the share the median county's total ran under or over the actual."""
+    under = round(100 * (1 - math.exp(-v)))
+    if under > 0:
+        return f"about {under}% under the actual"
+    over = round(100 * (math.exp(-v) - 1))
+    return f"about {over}% over the actual" if over > 0 else "neither under nor over the actual: about 0%"
+
+
+def disclosure(cyc: dict) -> str:
+    """Paul (2026-10-19): wherever the baseline bias is disclosed, the expansion-period figure (the E-058 start years,
+    which set humming criterion 4) and the full-cycle figure, each with its start years, from this file."""
+    w = cyc["windows"]
+    exp_, full, bust = w["e058_existing"], w["full_cycle"], w["bust"]
+    return (f"In back-tests over expansion years (start years {year_list(exp_['start_years'])}), the no-reform baseline's median "
+            f"county five-year total ran {lean(exp_['overall']['median_signed_log_error'])}; over the full housing cycle (start years "
+            f"{year_list(full['start_years'])}), which includes the {year_list(bust['start_years'])} bust when it ran high, it ran "
+            f"{lean(full['overall']['median_signed_log_error'])} (validation/baseline_cycle_bias.json, E-108b).")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", help="reuse an existing back-test output written by COMMAND")

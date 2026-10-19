@@ -137,8 +137,56 @@ def test_rules():
     assert bc.check_rule("exact", "2027", 2027) is None and bc.check_rule("exact", "2,027", 2027) is None
     assert bc.check_rule("dp1", "4.3", 4.293) is None and bc.check_rule("dp1", "4.29", 4.293) is not None
     assert bc.check_rule("pct", "17%", 0.17) is None
+    assert bc.check_rule("pct_under_log", "17%", 0.184) is None and bc.check_rule("pct_under_log", "18%", 0.184) is not None
+    assert bc.check_rule("pct_over_log", "22%", -0.2) is None and bc.check_rule("pct_under_log", "0%", 0.0) is None
     assert bc.check_rule("odds_qle", "1 in 2", 0, pointer="/q/p50") is None
     assert bc.check_rule("str", "x", 5) is not None
+
+
+CYC = {"windows": {"e058_existing": {"overall": {"median_signed_log_error": 0.184}},
+                   "full_cycle": {"overall": {"median_signed_log_error": 0.0}}}}
+
+
+def cyc_span(path: str, text: str) -> str:
+    return f'<span class="n" data-src="cycle" data-path="{path}" data-rule="pct_under_log">{text}</span>'
+
+
+def test_bias_disclosure_needs_both_figures(tmp_path):
+    """Paul (2026-10-19): a file that discloses the baseline bias shows the expansion-period and the full-cycle figure."""
+    exp_ = cyc_span("/windows/e058_existing/overall/median_signed_log_error", "17%")
+    full = cyc_span("/windows/full_cycle/overall/median_signed_log_error", "0%")
+    src = '{"cycle": "validation/baseline_cycle_bias.json"}'
+    for body, ok in ((f"<p>{exp_} and {full}</p>", True), (f"<p>{exp_} only</p>", False)):
+        root = tmp_path / str(ok)
+        (root / "validation").mkdir(parents=True)
+        (root / "validation/baseline_cycle_bias.json").write_text(json.dumps(CYC))
+        (root / "docs/generated/x").mkdir(parents=True)
+        (root / "docs/generated/x/brief.html").write_text(html_doc(body).replace(SRC, src))
+        found = problems(root)
+        assert (found == []) if ok else any("both the expansion-period and the full-cycle" in p for p in found), found
+
+
+def test_anchored_docs_check_anchors_but_not_bare_digits(tmp_path):
+    exp_ = cyc_span("/windows/e058_existing/overall/median_signed_log_error", "17%")
+    full = cyc_span("/windows/full_cycle/overall/median_signed_log_error", "0%")
+    root = tmp_path
+    (root / "validation").mkdir()
+    (root / "validation/baseline_cycle_bias.json").write_text(json.dumps(CYC))
+    (root / "docs").mkdir()
+    head = '<!-- glassbox-sources: {"cycle": "validation/baseline_cycle_bias.json"} -->\n# T\n\nSee D-176 (2026) and <id>: '
+    doc = root / bc.ANCHORED_DOCS[0]
+    doc.write_text(head + f"{exp_}, {full}.\n")
+    assert problems(root) == []
+    doc.write_text(head + f"{exp_.replace('>17%<', '>21%<')}, {full}.\n")
+    assert any("!= 16.8%" in p for p in problems(root))
+    doc.write_text(head + "about 17% and 0%.\n")
+    assert any("both the expansion-period" in p for p in problems(root))
+
+
+def test_deliverable_docs_are_checked():
+    found, stats = bc.check_tree(ROOT)
+    assert all((ROOT / d).is_file() for d in bc.CHECKED_DOCS + bc.ANCHORED_DOCS)
+    assert found == [], found[:10]
 
 
 # --------------------------------------------------------------------------- the committed tree

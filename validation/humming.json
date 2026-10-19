@@ -3014,6 +3014,7 @@
     ]
    },
    "statement": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.000 (median log error, + = model too low; bust -0.581, expansion +0.188).",
+   "disclosure": "In back-tests over expansion years (start years 2010–2014, 2016 and 2018–2019), the no-reform baseline's median county five-year total ran about 17% under the actual; over the full housing cycle (start years 2005–2020), which includes the 2005–2009 bust when it ran high, it ran neither under nor over the actual: about 0% (validation/baseline_cycle_bias.json, E-108b).",
    "summary": "baseline overall +0.184, rural +0.154, suburban +0.256, urban +0.315 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188"
   },
   {
@@ -4238,7 +4239,7 @@
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "5575db0ffa241303140f7c0c2dfccbad8e99168a66ae7889189835fccbbd67d8",
+  "validation/calibration_card.json": "06001ac1ea91ad3a5dff4c1efcb2be1a9ac000d67c82836072d8a13b3a583b21",
   "validation/retrocasts/fresh_cases.json": "e1ee719a916db1f8b189f7b4cf1525d20ad021671ddd679813d293e140949de5",
   "validation/sensitivity_sobol.json": "36e53dba5d765d144739b84f67b8fdd0cd74b0108d75e8cf21e7d3f115310be0",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
