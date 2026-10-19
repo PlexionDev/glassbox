@@ -1,7 +1,7 @@
 {
  "experiment": "E-160",
  "decision": "D-215",
- "description": "Per scored start year, over held-out states (each fitted on other states' rows of start years 1990..o-5): beta (min, median, max), median xbar, rows; mean drift over states. Production setting = all states, start years 1990-2020.",
+ "description": "Per scored start year, over held-out states (each fitted on other states' rows of start years 1990..o-5): beta (min, median, max), median xbar, rows; mean drift over states. Production setting = all states, start years 1990-2020. Summaries run over every state's signal inputs and leave-state-out fits (input fits, D-157); no outcome of a no-inspection state is shown.",
  "grid": [
   -1.0,
   0.5,

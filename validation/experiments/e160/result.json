@@ -917,10 +917,19 @@
   "D211": "fail",
   "D191_beside": "fail"
  },
- "S_skill_vs_last3_reported": {
-  "county_mae_last3": 0.59868,
-  "county_mae_champion": 0.59709,
-  "county_mae_candidate": 0.6274
+ "S_skill_reported": {
+  "county_vs_last3": {
+   "rows": 43256,
+   "mae_last3": 0.59868,
+   "mae_champion": 0.59709,
+   "mae_candidate": 0.6274
+  },
+  "state_vs_last1": {
+   "rows": 727,
+   "mae_last1_x5": 0.30197,
+   "mae_champion": 0.36487,
+   "mae_candidate": 0.40467
+  }
  },
  "N_state_wis": {
   "champion": 0.31171,

@@ -12,7 +12,10 @@ Signals:
   claims (E-160)  DOL ETA 539 weekly state UI initial claims (ar539.csv, c3 = IC, not seasonally adjusted):
                   x = log(IC(o) / IC(o - 1)), IC(t) = sum over weeks whose reflected week ending is in year t
                   (at least 50 weeks, else missing). Public domain; keyless; current values only (no vintages), so
-                  the publication lag is used: a year's claims are public by early February of the next year.
+                  the publication lag is used: a year's claims are taken as public from 15 February of the next year (the last week is published
+                  in mid-January; 15 February is the margin). IC (c3) is attributed by the reflected week ending (c2) as registered;
+                  the report week would move one week across year ends, and 53-week years add about 0.019 to x for every state
+                  (not normalised): both negligible, disclosed.
 No-inspection rule (D-157): masked states' inputs may enter fits (input fits); no masked figure is printed or
         committed; drift files keyed by county stay under outputs/g2/.
 Usage:  uv run --frozen python -m pipeline.g2_signals <signal> fetch | fit | score | retro | gates
@@ -186,7 +189,8 @@ def cmd_fit(sig: str) -> None:
     (vd / "fits.json").write_text(json.dumps({
         "experiment": SIGNALS[sig]["experiment"], "decision": "D-215",
         "description": "Per scored start year, over held-out states (each fitted on other states' rows of start years 1990..o-5): beta (min, "
-                       "median, max), median xbar, rows; mean drift over states. Production setting = all states, start years 1990-2020.",
+                       "median, max), median xbar, rows; mean drift over states. Production setting = all states, start years 1990-2020. "
+                       "Summaries run over every state's signal inputs and leave-state-out fits (input fits, D-157); no outcome of a no-inspection state is shown.",
         "grid": list(SIGNALS[sig]["grid"]), "production_setting": prod, "folds": folds,
         "source_sha256": json.loads((RAW / f"{SIGNALS[sig]['file']}.meta.json").read_text())["sha256"] if sig == "claims" else None}, indent=1) + "\n")
     print("production", prod)
@@ -198,7 +202,7 @@ def cmd_fit(sig: str) -> None:
 
 
 def backtest(name: str, drift: Path | None) -> None:
-    od = out_dir(name if drift is None else name)
+    od = out_dir(name)
     od.mkdir(parents=True, exist_ok=True)
     base = ["node", "cli/baseline-backtest.ts", "--early-permits", EP, "--calibrate-from", CAL]
     full = base + ["--origins", ",".join(map(str, ORIGINS)), "--loo", "--rows", "yes", "--row-decimals", "6", "--row-quantiles",

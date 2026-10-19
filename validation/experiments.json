@@ -5754,7 +5754,8 @@
    "decisions": "D-215",
    "decision": "reject",
    "closed": "2026-10-19",
-   "note": "REJECTED as registered (validation/experiments/e160/result.json): county five-year WIS worse by 0.0242 (SE 0.0016), state WIS worse by 0.0336 (SE 0.0023). The loss is start year 2020: 2020 claims rose about 1.4 log points and the fitted negative beta turns that into a steep downturn drift that 2021-2025 permits did not follow (2020 county 80% coverage 0.794 -> 0.305). Bust start years: no change (fitted betas near zero before 2009); expansion start years: WIS 0.4242 -> 0.4206. Champion unchanged; G2(b) is tested against the same champion."
+   "note": "REJECTED as registered (validation/experiments/e160/result.json): county five-year WIS worse by 0.0242 (SE 0.0016), state WIS worse by 0.0336 (SE 0.0023). The loss is start year 2020: 2020 claims rose about 1.8 log points (median over states) and the fitted negative beta turns that into a steep downturn drift that 2021-2025 permits did not follow (2020 county 80% coverage 0.794 -> 0.305). Bust start years: no change (the drift was near zero: mean over states within 0.007 for 2005-2008, and beta was about 0 in the 2009 fold, the year claims spiked); expansion start years: WIS 0.4242 -> 0.4206. Champion unchanged; G2(b) is tested against the same champion.",
+   "amendment": "2026-10-19 (review): the publication-lag rule is 15 February of the next year (the code; the registration said 'early February'); the state skill against last1 is reported beside the county skill against last3; C1 applied as registered (status kept or improved). The champion and retro steps (pipeline.g2_signals champion run; claims retro) run before gates."
   }
  ]
 }

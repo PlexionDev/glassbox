@@ -120,16 +120,20 @@ def main(sig: str) -> int:
         s0, s1 = G.band_dist(a, 80) == 0, G.band_dist(b, 80) == 0
         c1[f"{lvl}_80"] = {"champion": a, "candidate": b, "champion_txt": G.cov_txt(a, 80), "candidate_txt": G.cov_txt(b, 80),
                            "status": ["not met", "met"][s0] + " -> " + ["not met", "met"][s1],
-                           "pass": (s1 or not s0) and (s0 or G.band_dist(b, 80) <= G.band_dist(a, 80))}
+                           "pass": s1 or not s0}  # as registered: keep or improve the status
     out["C1"], out["C1_pass"] = c1, all(v["pass"] for v in c1.values())
     # S: skill
     out["S_county_mae"] = G.no_worse(G.boot([(a["s"], abs(le(a["a"], a["q"]["p50"])), abs(le(b["a"], b["q"]["p50"]))) for a, b in rows], "Smae"), 0.01, relative=True)
     out["S_state_mae"] = G.no_worse(G.boot([(a["s"], abs(le(a["a"], a["q"]["p50"])), abs(le(b["a"], b["q"]["p50"]))) for a, b in st], "Smaest"), 0.03, relative=True)
-    l3 = [r for r, _ in rows if r.get("last3") is not None]
     mae = lambda xs: sum(xs) / len(xs)
-    out["S_skill_vs_last3_reported"] = {"county_mae_last3": round(mae([abs(le(r["a"], r["last3"])) for r in l3]), 5),
-                                        "county_mae_champion": round(mae([abs(le(a["a"], a["q"]["p50"])) for a, _ in rows]), 5),
-                                        "county_mae_candidate": round(mae([abs(le(b["a"], b["q"]["p50"])) for _, b in rows]), 5)}
+    l3 = [(a, b) for a, b in rows if a.get("last3") is not None]  # same rows for all three figures
+    srow = {(r["o"], r["s"]): r for r in json.loads((ROOT / "validation/experiments/e137/state_series.json").read_text())["rows"]}
+    s1 = [(a, b, srow[(a["o"], a["s"])]["last1"]) for a, b in st if srow.get((a["o"], a["s"]), {}).get("last1") is not None]
+    out["S_skill_reported"] = {
+        "county_vs_last3": {"rows": len(l3), "mae_last3": round(mae([abs(le(a["a"], a["last3"])) for a, _ in l3]), 5),
+                            "mae_champion": round(mae([abs(le(a["a"], a["q"]["p50"])) for a, _ in l3]), 5), "mae_candidate": round(mae([abs(le(b["a"], b["q"]["p50"])) for _, b in l3]), 5)},
+        "state_vs_last1": {"rows": len(s1), "mae_last1_x5": round(mae([abs(le(a["a"], 5 * l1)) for a, _, l1 in s1]), 5),
+                           "mae_champion": round(mae([abs(le(a["a"], a["q"]["p50"])) for a, _, _ in s1]), 5), "mae_candidate": round(mae([abs(le(b["a"], b["q"]["p50"])) for _, b, _ in s1]), 5)}}
     # N: state interval and coverage checks
     out["N_state_wis"] = G.no_worse(G.boot([(a["s"], G.wis19(a["a"], a["q"]), G.wis19(b["a"], b["q"])) for a, b in st], "Nwis"), 0.03, relative=True)
     for lev, (lo, hi) in ((80, (0.1, 0.9)), (50, (0.25, 0.75))):
