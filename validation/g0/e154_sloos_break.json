@@ -1,0 +1,56 @@
+{
+ "experiment": "E-154",
+ "decision": "D-206",
+ "break": "October 2013 survey (CRE questions split; construction and land development series from 2013:Q4; Board notice 2014-02-21)",
+ "net_tightening_use": "flow regressor of yearly permit growth (never a level); the stress path sums its growth effects",
+ "current": {
+  "coefficients": {
+   "intercept": -0.0153,
+   "job_growth": 1.6543,
+   "lf_growth": -0.3725,
+   "tightening_lag": -0.2685
+  },
+  "mae_block_cv": 0.3518,
+  "mae_2020_2024": 0.3534
+ },
+ "break_explicit": {
+  "coefficients": {
+   "intercept": {
+    "estimate": -0.0197,
+    "se_state_clustered": 0.0064
+   },
+   "job_growth": {
+    "estimate": 1.4845,
+    "se_state_clustered": 0.2245
+   },
+   "lf_growth": {
+    "estimate": -0.4362,
+    "se_state_clustered": 0.1324
+   },
+   "tl_old": {
+    "estimate": -0.3152,
+    "se_state_clustered": 0.0293
+   },
+   "tl_new": {
+    "estimate": 0.1978,
+    "se_state_clustered": 0.0288
+   }
+  },
+  "rows_left_out_mixed_2013": 2013,
+  "mae_block_cv": 0.3807,
+  "mae_2020_2024": 0.323
+ },
+ "paired_block_cv": {
+  "mean_abs_improvement": -0.03,
+  "se_state_clustered": 0.0013
+ },
+ "paired_2020_2024": {
+  "mean_abs_improvement": 0.0274,
+  "se_state_clustered": 0.0036
+ },
+ "gate_D191": {
+  "block_cv_no_worse": false,
+  "final_no_worse": true
+ },
+ "verdict": "KEEP CURRENT"
+}

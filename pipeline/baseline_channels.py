@@ -158,5 +158,55 @@ def main() -> int:
     return 0
 
 
+# --- E-154 (D-206): the SLOOS definitional break. The October 2013 survey split the commercial real estate questions
+# (Board notice of 2014-02-21); the construction and land development series starts 2013:Q4. Lag year <= 2012 reads the
+# old combined series, >= 2014 the new one; lag year 2013 mixes three old quarters and one new, so it is left out of the
+# fit and predicted with the quarter-weighted coefficient (3/4 old, 1/4 new).
+BREAK_LAG_YEAR = 2013
+FEATS_BREAK = ["job_growth", "lf_growth", "tl_old", "tl_new"]
+
+
+def with_break(r: dict) -> dict:
+    lag = r["year"] - 1
+    w_new = 0.0 if lag < BREAK_LAG_YEAR else 1.0 if lag > BREAK_LAG_YEAR else 0.25
+    return r | {"tl_old": r["tightening_lag"] * (1 - w_new), "tl_new": r["tightening_lag"] * w_new, "mixed": lag == BREAK_LAG_YEAR}
+
+
+def main_break() -> int:
+    d = panel()
+    train = [with_break(r) for r in d.filter(pl.col("year").is_between(2006, 2019)).iter_rows(named=True)]
+    test = [with_break(r) for r in d.filter(pl.col("year").is_between(2020, 2024)).iter_rows(named=True)]
+    fit_rows = [r for r in train if not r["mixed"]]
+    rows_cv, e_cur, e_brk = [], [], []
+    for lo, hi in BLOCKS:
+        ho = [r for r in train if lo <= r["year"] <= hi]
+        b_cur = fit([r for r in train if not lo <= r["year"] <= hi], FEATS)
+        b_brk = fit([r for r in fit_rows if not lo <= r["year"] <= hi], FEATS_BREAK)
+        for r in ho:
+            rows_cv.append(r); e_cur.append(r["dy"] - predict(b_cur, r, FEATS)); e_brk.append(r["dy"] - predict(b_brk, r, FEATS_BREAK))
+    cv = paired(rows_cv, e_cur, e_brk)  # positive = the break-explicit fit has smaller absolute errors
+    b_cur, b_brk = fit(train, FEATS), fit(fit_rows, FEATS_BREAK)
+    se_brk = clustered_se(fit_rows, FEATS_BREAK, b_brk)
+    f_cur = [r["dy"] - predict(b_cur, r, FEATS) for r in test]
+    f_brk = [r["dy"] - predict(b_brk, r, FEATS_BREAK) for r in test]
+    final = paired(test, f_cur, f_brk)
+    mae = lambda e: round(sum(map(abs, e)) / len(e), 4)
+    no_worse = lambda x: x["mean_abs_improvement"] >= -x["se_state_clustered"]
+    out = {"experiment": "E-154", "decision": "D-206",
+           "break": "October 2013 survey (CRE questions split; construction and land development series from 2013:Q4; Board notice 2014-02-21)",
+           "net_tightening_use": "flow regressor of yearly permit growth (never a level); the stress path sums its growth effects",
+           "current": {"coefficients": dict(zip(["intercept", *FEATS], [round(x, 4) for x in b_cur])), "mae_block_cv": mae(e_cur), "mae_2020_2024": mae(f_cur)},
+           "break_explicit": {"coefficients": {n: {"estimate": round(b, 4), "se_state_clustered": round(s, 4)} for n, b, s in zip(["intercept", *FEATS_BREAK], b_brk, se_brk)},
+                              "rows_left_out_mixed_2013": sum(r["mixed"] for r in train), "mae_block_cv": mae(e_brk), "mae_2020_2024": mae(f_brk)},
+           "paired_block_cv": cv, "paired_2020_2024": final,
+           "gate_D191": {"block_cv_no_worse": no_worse(cv), "final_no_worse": no_worse(final)}}
+    out["verdict"] = "ADOPT" if all(out["gate_D191"].values()) else "KEEP CURRENT"
+    (ROOT / "validation/g0").mkdir(exist_ok=True)
+    (ROOT / "validation/g0/e154_sloos_break.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    raise SystemExit(main_break() if "--e154" in sys.argv else main())
