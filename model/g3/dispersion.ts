@@ -96,6 +96,12 @@ export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], 
   const M = quantile(sorted, 0.5);
   const kLo = Math.floor((D - 1) / 2), kHi = Math.floor(D / 2);
   const lowMid = sorted[kLo]!, highMid = sorted[kHi]!;
+  // parameters are checked before any early return, so bad settings never pass silently
+  if (p.shape === "log" && !((p.sigmaUp ?? 0) >= 0 && (p.sigmaDown ?? 0) >= 0)) throw new Error("sigmaUp and sigmaDown must be >= 0");
+  if (p.shape === "nb" && !((p.size ?? NaN) > 0)) throw new Error("nb shape needs size > 0");
+  const H = yearDraws.length;
+  const theta = p.theta;
+  if (theta && theta.length !== H) throw new Error(`theta has ${theta.length} years, draws have ${H}`);
   // Left unchanged (stated rule): a county whose median is below 0.5 homes. A zero (or sub-unit) median gives no
   // scale to widen around: every target would collapse onto it and erase the upper tail the champion has.
   if (M < 0.5) return { iLo: order[kLo]!, iHi: order[kHi]!, changed: false };
@@ -110,9 +116,6 @@ export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], 
     if (!(r > 0)) throw new Error("nb shape needs size > 0");
     target = nbQuantileFn(nbMeanForMedian(M, r), r);
   }
-  const H = yearDraws.length;
-  const theta = p.theta;
-  if (theta && theta.length !== H) throw new Error(`theta has ${theta.length} years, draws have ${H}`);
   for (let k = 0; k < D; k++) {
     const d = order[k]!;
     const u = (k + 0.5) / D;
