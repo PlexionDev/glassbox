@@ -864,3 +864,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the state-width diagnosis (critic APPROVE). | Branch reviewed; tests and golden green on the merge |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-220: humming and scorecard state-row note and 2010-2020 information row (pipeline/humming.py, pipeline/scorecard.py; validation/humming.json, docs/HUMMING.md, validation/scorecard.*) | make humming; make test; golden and golden-ci byte-identical; rules-check; code-reviewer |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-220 review fixes: information row's note names its --loo widths and masked-state exclusion; gating note tagged; missing E-159 file fails loud in both reports | code-reviewer |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the humming state-row disclosure; goldens byte-identical. | Branch reviewed; tests and golden green on the merge |
