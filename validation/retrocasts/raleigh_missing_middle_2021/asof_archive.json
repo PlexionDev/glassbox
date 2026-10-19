@@ -3,9 +3,9 @@
  "case_id": "raleigh_missing_middle_2021",
  "as_of_date": "2020-12-31",
  "built_on": "2026-10-19",
- "build_code_commit": "9ebd622d51e038f874b0c90b0a0eea858764d92c",
+ "build_code_commit": "6ac357fed922544ea788ba8f802203b16d01d332",
  "build_command": "GLASSBOX_ASOF_DIR=outputs/asof uv run python -m pipeline.retrocast build raleigh_missing_middle_2021",
- "acs_vintage": 2018,
+ "acs_vintage": 2019,
  "last_year": {
   "permits_county_annual": 2019,
   "treasury_yields_annual": 2019,
@@ -19,11 +19,11 @@
  "tables": {
   "acs5_housing": {
    "status": "real_time",
-   "sha256": "e707137e55df4951fa6129057225455b19672a2f535d89240f02b39d9a66cc32"
+   "sha256": "02b104ea895afc41848f1f9fc1052ce2da5c652a0b5a130e80d3190eb94c47a7"
   },
   "acs5_housing_2021": {
    "status": "stand_in",
-   "sha256": "e707137e55df4951fa6129057225455b19672a2f535d89240f02b39d9a66cc32"
+   "sha256": "02b104ea895afc41848f1f9fc1052ce2da5c652a0b5a130e80d3190eb94c47a7"
   },
   "ca_adu_county_year": {
    "status": "truncated_current",
@@ -35,7 +35,7 @@
   },
   "county_housing_units": {
    "status": "real_time",
-   "sha256": "4bc9324d069cf86ebb425c3ff9c2cbefdff866100037f95f55bf26f88e533699"
+   "sha256": "e474636b8f5a62b432a7b123526b975d30ecfb0e7f901032b5950ea2da9996d1"
   },
   "county_land_area": {
    "status": "static",
@@ -106,7 +106,7 @@
    "sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
   }
  },
- "tables_digest": "351e6939a8d9c33f6dd308c288cfa7c022820481bfaf0a423b05d2129f2b38a8",
+ "tables_digest": "9ab4bff22de87e1070f8c5d3677b9aa824d98c934643abb8a119db61d7525194",
  "sources": [
   {
    "id": "census_bps_county",
@@ -238,162 +238,162 @@
   {
    "id": "census_acs5_asof",
    "table": "acs5_housing",
-   "version": "ACS 2018 5-year",
+   "version": "ACS 2019 5-year",
    "files": [
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt",
-     "sha256": "407287ea5f7e137a55b9ae4492ea6b93b91883a2379dec16c7bb536562c55d86"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt",
+     "sha256": "19687946ed8c7bf8405d613b746de8c9da2ff1909a3b8a730a19d241d1b3ff2b"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/g20185ca.csv",
-     "sha256": "70575ee3a6e0ca8fea2305f5e07094c2173986b1de2ea95001ea8bc9cd614901"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/g20195ca.csv",
+     "sha256": "486367b1637b8243a5aa64dbbdd4936d0dbeecfcc1f096d350d6516bb83af4f5"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20185ca0059000.zip",
-     "sha256": "7b3e5a52ed47ebb883f78dbafedd700fb5fe70ba3e26a0978d6b596a25d09c79"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20195ca0058000.zip",
+     "sha256": "70646105f96e4f6550a7ae97a0d81df1d3e0a144d638e4954e4650a3757a1571"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20185ca0063000.zip",
-     "sha256": "499231a09f7414f3af3cab59e06741e7f20e45ce5aff6929f71849d55d9be27b"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20195ca0062000.zip",
+     "sha256": "063b243bfbc31b400b7a5c9a48e7a4858b79ba4fbac1306764709b42f8508c5c"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20185ca0112000.zip",
-     "sha256": "995eae021a3f0f35e562a7efc74523fa73ad33453f7175846220df2d1264568f"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20195ca0111000.zip",
+     "sha256": "7ddc26f98ac32d592cf2960d82adda06320583e370e8ed0a018f5e4fec7dba17"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20185ca0113000.zip",
-     "sha256": "46ace1963949539647bc2c44091f4db2c5abbc7ef1004c3fc4acff7004a21a74"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20195ca0112000.zip",
+     "sha256": "2b47528b1bc73d121f9a018eebbbb594e3c6fdc5a3e557483f2ffa2562212e68"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20185ca0114000.zip",
-     "sha256": "9444ce12e4c8a68e9d7b399691f4acce18d98164eb6474cf8717210c12ba820a"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20195ca0113000.zip",
+     "sha256": "76f2cbebe4591d6f0d36cc4ecab7ed3e6acc4128b4e927446cf416a71f7263ed"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20185ca0115000.zip",
-     "sha256": "17af4fe6be70937ec9ada91d1f27cb02c5148c616fd37563dce8fe8ed9a904a5"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20195ca0114000.zip",
+     "sha256": "e83f6c35f2c03987ba2c774135f9809378875b271d02b3d5c7baffb182d93c96"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20185ca0117000.zip",
-     "sha256": "beaceb36d4637f77b7508770d1dfdc0f642d79237fd53bfcd976bb9246059b34"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20195ca0116000.zip",
+     "sha256": "f17ebcc4dc14fc28b082912945fe1ae64e4259ba14eaebdfaaf47b9950083995"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20185ca0118000.zip",
-     "sha256": "3800205eef418240552e8408b39e6e7dc777f50f9278bcec0d790168b1514142"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20195ca0117000.zip",
+     "sha256": "d0338e4595912fdff13f543d218af41b969445e212460f3c93fc3c35591c3f59"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/g20185md.csv",
-     "sha256": "f2bfc69db9a62c8258b0a468e7e5020c1563f9bcdd0608fa670dd4bc14bab52d"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/g20195md.csv",
+     "sha256": "19fbadf7eac72138408086239c35316e7260913826f077b7c57ceb2f9ef39e64"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20185md0059000.zip",
-     "sha256": "843de60256621ac7b25263d0d430b0e701298566864fd002b42122ebf2080940"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20195md0058000.zip",
+     "sha256": "b6c83d002530fcfe236760d9c5b16c67c8946709ecc5bc00219f2c68a6937253"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20185md0063000.zip",
-     "sha256": "8fd6691bdbe7662ae4c0f426a88eeb531665822e5f1ea61ea09fffeeedb0c5c9"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20195md0062000.zip",
+     "sha256": "4f7d765b9f58c6e45b87af68f550dfdb4544b5a188a0b04a0e72829cb38aaee0"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20185md0112000.zip",
-     "sha256": "dc8942a178c41e1a794c3d2596eeb87671117d12576e09717a90f065186708f9"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20195md0111000.zip",
+     "sha256": "cc6542a48ea4d4e53bed196951baf5941c7a8d3ee6bbdbee88e8ca3853b5cf6f"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20185md0113000.zip",
-     "sha256": "e1879945379fc0228c2c1d5efed6c5be14cae256029e632f5fb2916714f0a859"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20195md0112000.zip",
+     "sha256": "542f7f3c3d4ed319776dcdc76df2f8451d373ec211db2837926e62c00488460b"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20185md0114000.zip",
-     "sha256": "2b28d85ff5a79c4823298571aac3a2b3691efa3d8fef6832f66063ff1810cb22"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20195md0113000.zip",
+     "sha256": "37aa66e536488cd6c1c71119184b94137baf5c5d81efb7c0193b01b0ed82d24e"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20185md0115000.zip",
-     "sha256": "2b3819062c83f81f53ab1be017797c59e762bdb5edb365b29e2b4981051fcd60"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20195md0114000.zip",
+     "sha256": "e6ddd0a4681be36015502171f93823dab1dc9eb4f3a17594ac1af5e4ee0959f2"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20185md0117000.zip",
-     "sha256": "db46d81e21837e1bc71149287337116829bf2ae31ac3dbf3edb7dc0acb3e8540"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20195md0116000.zip",
+     "sha256": "49f77a06980b09683640bd347ef87eb94050c6ddea3f1d6923feff7ae0b5c9ca"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20185md0118000.zip",
-     "sha256": "1abdb926a848dcbde2749d548da62460119225a13b7fc4c7e6417d0f61da9e84"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20195md0117000.zip",
+     "sha256": "296f4431fa23429a0e7065d18f597259ae26231c7e30c829d3fdce0661433a55"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/g20185nc.csv",
-     "sha256": "a4d7d11a357235a29b50aafc200790b65495cf2b577fc2285f4a17d48e7b22a7"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/g20195nc.csv",
+     "sha256": "492239590e535e14569ac8eebf2606059ca80b3069646ce1dde5c3034633b10c"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20185nc0059000.zip",
-     "sha256": "1a713a3237becf170919bbcce655fc014c9d8a82a544cf335bc18a41bb57cac1"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0058000.zip",
+     "sha256": "9e0c45a6f96c21e59b1b080f399f0ac1a8afe2fff717343cc78fce54892b9832"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20185nc0063000.zip",
-     "sha256": "f6c75002840605c9cf4dd9a7cdec5e8b6d308f8dde4be9175350dcbd19659c01"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0062000.zip",
+     "sha256": "a7a778af0154d2d61cb36121eb1e8ba20b6904c2626a390e130f4c4c2bc18c2c"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20185nc0112000.zip",
-     "sha256": "f73e951c873420c5a889b42fa598a4b232aa1490e9cd2a09f3d83967bdf21ee7"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0111000.zip",
+     "sha256": "8f64317c2b81aa6340b8b097f0383a03ed46689b2473c504f1ec3c78e3afb659"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20185nc0113000.zip",
-     "sha256": "5201c900071ccbdfc2fb3a3acb9659ec12f46dedb8845be90e4d4bf797ea92a8"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0112000.zip",
+     "sha256": "ef7cf45b9ae38b08da565824f56924be28fb01a308f50637a9eadf3793e42cfd"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20185nc0114000.zip",
-     "sha256": "7ef3188288b7d40883e06425b42f73de171acc4c142898eba337bc0236c9b71e"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0113000.zip",
+     "sha256": "459a86d75e601634b7745cba5ba05b0d4fbbcab0c3e4d3a9b527e965e36a6c8a"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20185nc0115000.zip",
-     "sha256": "e751aad951f89ca2f79077f93df8810264f945854f9f6709de64943e95adbe02"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0114000.zip",
+     "sha256": "ed5f47c5595eddb44ee747ad06601e494e4b91636f8df33785b52de69f8eb392"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20185nc0117000.zip",
-     "sha256": "108f4e85abce16f3bf8f601b8273711dd18162471ffcb0fb2e827a8b2b9ff68e"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0116000.zip",
+     "sha256": "3b922cf180e5aef5e41d576fb6b0ff3fd1fea4dc6e6892f75bb2b6676d80758b"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20185nc0118000.zip",
-     "sha256": "89d3d87e59ee480580336fa8c848c5c32685a26dc492137c64dc399565fd5845"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0117000.zip",
+     "sha256": "d36a2283397f2c30af4947909d6965134043713d7a9b8649811afa1ea85cf015"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/g20185or.csv",
-     "sha256": "8e62d01559174f716cb2eb9d1a5921118c6f4fc2e04194aaab96c27f9b27c72b"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/g20195or.csv",
+     "sha256": "3bff0fe78dee8436f101d060e533dd17b0955a752206cd5ecc7e3d59854c0485"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20185or0059000.zip",
-     "sha256": "ddf76fa79a755df7e789ddf293ac2101dd458f2fff98c468b703439ae6f1e400"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20195or0058000.zip",
+     "sha256": "c4c5550250e4d0daf3c77cd2dca568496f2c49bf010c3416bb8e17b919c9633e"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20185or0063000.zip",
-     "sha256": "208698949fadbb89d8df1f82afe949c7d42c4346160ed2da44779fb5efc7a203"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20195or0062000.zip",
+     "sha256": "73892c15166921721f9901acc48477c0795b52bd28582906c8b0d0340cfd9e73"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20185or0112000.zip",
-     "sha256": "053e99e28a978a40c4b7a02c7a9a8a9d17c0d3c6e09584f0bb1a8b01f5956db9"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20195or0111000.zip",
+     "sha256": "ae6b2768925aa497fa42841ea542bf289b3599c54d1a91f2415efb0a3fce7e61"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20185or0113000.zip",
-     "sha256": "a7d581bbbe3a00df9c917b33f263b9ad7be53c5a0f18c84537136c6f2c24c9df"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20195or0112000.zip",
+     "sha256": "86f738af3f07e11641fe961b4b18c975ed8d135c241d48b18fe373ae10872573"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20185or0114000.zip",
-     "sha256": "0c0beecb206d9d269c9b97848559affaf0d2a150ab650cd66312d5efd3926ad0"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20195or0113000.zip",
+     "sha256": "c7158991a7ea537a3c55450b7ac6d53f4ce887d777c60d3f85c934d30bfd5335"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20185or0115000.zip",
-     "sha256": "ea342de42682d0fcf75a43b03ef35722f660c13d5c82f66d847b88b7952f8aaf"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20195or0114000.zip",
+     "sha256": "61353b3b893c854866d3f53c8c503f3fa2a90e000ab67a64ed027dbfb123959a"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20185or0117000.zip",
-     "sha256": "c4660b716f9b6cf4756e53e321c1deba5a8dd7c64dd83e5631295fabb5e54198"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20195or0116000.zip",
+     "sha256": "b949b159ac67d99690de41a858d92ab561114e7d2ea885d39be501105baa7a34"
     },
     {
-     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20185or0118000.zip",
-     "sha256": "78dd27c50fcb08167d5f6978af499444b6dfcb63951770db03eae5900bb6b8a6"
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20195or0117000.zip",
+     "sha256": "9840d8342d3ee55d42f119365086d2c03ae2f1d3d9e8117b9c51228ad901f857"
     }
    ]
   },
   {
    "id": "census_acs5_asof",
    "table": "acs5_housing_2021",
-   "version": "ACS 2018 5-year (copy)"
+   "version": "ACS 2019 5-year (copy)"
   },
   {
    "id": "census_tracts_2010",
@@ -515,15 +515,15 @@
  ],
  "archive": {
   "file": "raleigh_missing_middle_2021_asof_2020-12-31.tar.gz",
-  "sha256": "0eb8d4e829a09b9f00aac81c11d34717ad84393f5006e8e06556c2b448414c2a",
-  "bytes": 6493067,
+  "sha256": "3a591e7f7a08940af7c1a3a915be97351743989ad648baf00b4062304801ee45",
+  "bytes": 6493836,
   "location": "outputs/asof_archive/raleigh_missing_middle_2021_asof_2020-12-31.tar.gz"
  },
  "checks": {
   "as_of_date": "2020-12-31",
   "vintages_follow_as_of_rules": true,
   "vintage_mismatches": [],
-  "acs_vintage": 2018,
+  "acs_vintage": 2019,
   "acs_vintage_public_on_as_of": true,
   "county_permits_last_year": 2019,
   "own_sealed_county_year_rows": 0,
@@ -567,7 +567,7 @@
    "place_2_4_range_errors.json": "matches committed"
   },
   "ok": true,
-  "code_commit": "9ebd622d51e038f874b0c90b0a0eea858764d92c",
+  "code_commit": "6ac357fed922544ea788ba8f802203b16d01d332",
   "code_paths": [
    "cli",
    "model",
@@ -580,8 +580,8 @@
    "uv.lock"
   ],
   "code_dirty": false,
-  "case_file_sha256": "685f518a8d04b9ca",
+  "case_file_sha256": "5f83f8f92e17e1ca",
   "overlay_sha256": null,
-  "as_of_tables_digest": "351e6939a8d9c33f6dd308c288cfa7c022820481bfaf0a423b05d2129f2b38a8"
+  "as_of_tables_digest": "9ab4bff22de87e1070f8c5d3677b9aa824d98c934643abb8a119db61d7525194"
  }
 }

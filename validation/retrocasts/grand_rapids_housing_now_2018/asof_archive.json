@@ -3,7 +3,7 @@
  "case_id": "grand_rapids_housing_now_2018",
  "as_of_date": "2018-12-17",
  "built_on": "2026-10-19",
- "build_code_commit": "9ebd622d51e038f874b0c90b0a0eea858764d92c",
+ "build_code_commit": "6ac357fed922544ea788ba8f802203b16d01d332",
  "build_command": "GLASSBOX_ASOF_DIR=outputs/asof uv run python -m pipeline.retrocast build grand_rapids_housing_now_2018",
  "acs_vintage": 2016,
  "last_year": {
@@ -507,8 +507,8 @@
  ],
  "archive": {
   "file": "grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz",
-  "sha256": "f98621b9477f12c01571b900dd648a189078ea4740e59d2da0a9e0cb7194b981",
-  "bytes": 6261780,
+  "sha256": "3b2abc71b6bc1912f5c3e6273d9305643323ea79cc6ed4fbcfd2c4626a41fbd8",
+  "bytes": 6261776,
   "location": "outputs/asof_archive/grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz"
  },
  "checks": {
@@ -546,19 +546,22 @@
  "refit": {
   "files": {
    "baseline_range_errors.json": {
-    "sha256": "a5b51d4d79cc19f8eb9907011bfd676e810bcb0fec019239e4a7b0e5f765fd6c",
-    "regenerated_sha256": "96e03fd755de58b5075587b0bf8fcb41c3c29dfd343793a7a53d065807246f15"
+    "sha256": "96e03fd755de58b5075587b0bf8fcb41c3c29dfd343793a7a53d065807246f15",
+    "replaced": {
+     "old_sha256": "a5b51d4d79cc19f8eb9907011bfd676e810bcb0fec019239e4a7b0e5f765fd6c",
+     "new_sha256": "96e03fd755de58b5075587b0bf8fcb41c3c29dfd343793a7a53d065807246f15"
+    }
    },
    "place_2_4_range_errors.json": {
     "sha256": "b94a813c06119261ac70d19bc9794eba67ff8cb7c5e8b784adfb7abd6d9b2286"
    }
   },
   "status": {
-   "baseline_range_errors.json": "differs",
+   "baseline_range_errors.json": "regenerated",
    "place_2_4_range_errors.json": "matches committed"
   },
-  "ok": false,
-  "code_commit": "9ebd622d51e038f874b0c90b0a0eea858764d92c",
+  "ok": true,
+  "code_commit": "6ac357fed922544ea788ba8f802203b16d01d332",
   "code_paths": [
    "cli",
    "model",
@@ -571,7 +574,7 @@
    "uv.lock"
   ],
   "code_dirty": false,
-  "case_file_sha256": "1661bbcdf27c6f0e",
+  "case_file_sha256": "cb246e887aa2ff73",
   "overlay_sha256": "e938261bf7f808137db411aa6067e3c6936925c6dc2c7053179337724bb2138f",
   "as_of_tables_digest": "4ecf0946f544eafe6a1ae48a58971b378cd541d2f758c52d2fb3adfd18e0cbe5"
  }
