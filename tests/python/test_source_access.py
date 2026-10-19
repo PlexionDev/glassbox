@@ -132,3 +132,29 @@ def test_a_limited_source_keeps_its_previous_provenance_record(tmp_path):
     (tmp_path / "provenance.json").write_text(json.dumps({"sources": [{"id": "bls_laus_county", "files": [{"sha256": "x"}], "output_sha256": "y"}]}))
     assert R._previous_record(tmp_path, "bls_laus_county")["output_sha256"] == "y"
     assert R._previous_record(tmp_path, "other") is None
+
+
+def test_run_keeps_a_limited_sources_provenance_record(tmp_path, monkeypatch):
+    """A non-frozen source refused by the guard (LAUS and PPI are frozen since D-218, so they never reach the guard)."""
+    import json
+    from pipeline import run as R
+    proc = tmp_path / "processed"
+    proc.mkdir()
+    old = {"id": "fhfa_land_county", "name": "FHFA land", "files": [{"sha256": "x"}], "table": "fhfa_land_county", "output_sha256": "y"}
+    (proc / "provenance.json").write_text(json.dumps({"mode": "live", "sources": [old]}))
+
+    def refused(*a, **k):
+        raise A.AccessRefused("https://www.fhfa.gov/x: disallowed by robots.txt (test)")
+    monkeypatch.setattr(R, "acquire", refused)
+    R.run(tmp_path, fixtures=False, only={"fhfa_land_county"})
+    rec = next(x for x in json.loads((proc / "provenance.json").read_text())["sources"] if x["id"] == "fhfa_land_county")
+    assert rec["output_sha256"] == "y" and rec["files"] == [{"sha256": "x"}] and rec["status"] == "limited (D-217)"
+
+
+def test_a_redirect_target_passes_the_bandwidth_gate(monkeypatch):
+    from pipeline import bandwidth
+    monkeypatch.setattr(A, "_robots_text", lambda u: "")
+    seen = []
+    monkeypatch.setattr(bandwidth.Meter, "gate", lambda self, url, src: seen.append(url))
+    http._CheckedRedirect().redirect_request(http.request("https://www2.census.gov/x"), None, 302, "Found", {}, "https://www2.census.gov/z")
+    assert seen == ["https://www2.census.gov/z"]

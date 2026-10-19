@@ -2621,7 +2621,7 @@ async function main(): Promise<void> {
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
     : provenance.mode === "fixtures"
     ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}`
-    : `make setup && make data && node cli/run.ts --state ${stateFips}${drawFlags}`;
+    : `make setup && make data-live && node cli/run.ts --state ${stateFips}${drawFlags}`;  // live runs: data-live (D-218 frozen BLS inputs)
   // As of a past date the demographic tables are not built (asof_manifest.json says so).
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
