@@ -63,13 +63,25 @@
    }
   },
   {
-   "id": "slow_review",
-   "label": "Discretionary or slow review (no deadline)",
+   "id": "review_type",
+   "label": "Discretionary review or hearings",
+   "hb2186": {
+    "status": "partly open",
+    "section": "§ 6302"
+   },
+   "sb1346": {
+    "status": "partly open",
+    "section": "Section 603.2(b)"
+   }
+  },
+  {
+   "id": "decision_deadline",
+   "label": "No decision deadline (slow review)",
    "hb2186": {
     "status": "open"
    },
    "sb1346": {
-    "status": "closed",
+    "status": "partly open",
     "section": "Section 603.2(b)"
    }
   },
@@ -121,12 +133,12 @@
    }
   },
   {
-   "label": "Discretionary or slow review (no deadline)",
+   "label": "No decision deadline (slow review)",
    "wider": {
     "bill": "HB 2186",
     "status": "open"
    },
-   "narrower_status": "closed",
+   "narrower_status": "partly open",
    "closing": {
     "bill": "SB 1346",
     "version": "PN 1747",
@@ -164,7 +176,7 @@
  "estimates": [
   {
    "bill": "HB 2186",
-   "label": "Discretionary or slow review (no deadline)",
+   "label": "No decision deadline (slow review)",
    "status": "direction uncertain; pending rerun",
    "pending": true,
    "direction": "direction uncertain",
@@ -185,6 +197,10 @@
     {
      "direction": "high",
      "reason": "Design, size, setback or lot-coverage rules that negate the permission (partly open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Discretionary review or hearings (partly open): not priced by the model"
     },
     {
      "direction": "high",
@@ -226,6 +242,10 @@
     },
     {
      "direction": "high",
+     "reason": "Discretionary review or hearings (partly open): not priced by the model"
+    },
+    {
+     "direction": "high",
      "reason": "Utility hookup charges or infrastructure moratoria (partly open): not priced by the model"
     },
     {
@@ -259,6 +279,11 @@
   },
   {
    "bill": "HB 2186",
+   "label": "Discretionary review or hearings",
+   "status": "partly open"
+  },
+  {
+   "bill": "HB 2186",
    "label": "Utility hookup charges or infrastructure moratoria",
    "status": "open"
   },
@@ -275,6 +300,11 @@
   {
    "bill": "SB 1346",
    "label": "Design, size, setback or lot-coverage rules that negate the permission",
+   "status": "partly open"
+  },
+  {
+   "bill": "SB 1346",
+   "label": "Discretionary review or hearings",
    "status": "partly open"
   },
   {

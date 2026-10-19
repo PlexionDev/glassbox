@@ -116,8 +116,9 @@ test("durability scan of the NH starter bills: open, partly open and closed, cit
   const lib = library(SNAPS);
   const t = nhTargets(SNAPS, lib);
   const st = (k: number) => Object.fromEntries(t[k]!.findings.map((f) => [f.category, f.status]));
-  assert.deepEqual(st(0), { fees: "closed", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "open", utility: "open", str_deed: "closed", coverage: "closed" });
-  assert.deepEqual(st(1), { fees: "open", design_size: "open", owner_occupancy: "closed", parking: "closed", slow_review: "closed", utility: "open", str_deed: "open", coverage: "closed" });
+  assert.deepEqual(st(0), { fees: "closed", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "open", decision_deadline: "open", utility: "open", str_deed: "closed", coverage: "closed" });
+  assert.deepEqual(st(1), { fees: "open", design_size: "open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "partly open", utility: "open", str_deed: "open", coverage: "closed" });
+  assert.match(t[1]!.findings.find((x) => x.category === "decision_deadline")!.detail, /Site plan review \(RSA 674:43\)/);
   const f = (k: number, c: string) => t[k]!.findings.find((x) => x.category === c)!;
   assert.equal(f(0, "fees").section, "RSA 674:72, XIII(b)");
   assert.equal(f(0, "str_deed").section, "RSA 674:72, XIII(c)");
@@ -135,7 +136,7 @@ test("NH estimate: slow review from the one run's clock increment, pending rerun
     adu_all_types_scenario: { increment_vs_baseline: { five_year_total: { p10: 30, p50: 50, p90: 90 } }, limits: "rowhouse lots not counted" },
     approval_clock_scenario: { target: "detached ADUs", increment_vs_baseline: { five_year_total: { p10: 2, p50: 9, p90: 24 } } } };
   const ests = starterEstimates(t, run, lib);
-  assert.deepEqual(ests.map((e) => [e.bill, e.category, e.p50, e.pending, e.direction]), [["Starter bill: Accessory dwelling units", "slow_review", 9, true, "direction uncertain"]]);
+  assert.deepEqual(ests.map((e) => [e.bill, e.category, e.p50, e.pending, e.direction]), [["Starter bill: Accessory dwelling units", "decision_deadline", 9, true, "direction uncertain"]]);
   const ext = starterEstimatesExtract(ests, { nh_adu: run }, NH.snapshot_date);
   assert.deepEqual(verifyStarterExtract(ext, { nh_adu: run }), []);
   assert.ok(verifyStarterExtract({ ...ext, estimates: [{ ...ext.estimates[0], p50: 10 }] }, { nh_adu: run }).length > 0);

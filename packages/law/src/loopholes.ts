@@ -1,7 +1,7 @@
 /**
  * Loophole finder (durability report; LAW-MOTOR-BUILD.md §5; L5; D-194). Pennsylvania ADU bills for now.
  *
- * What:   library()    the eight-category library (data/loopholes.json) resolved against the law snapshots: every case
+ * What:   library()    the nine-category library (data/loopholes.json) resolved against the law snapshots: every case
  *                      and closing clause must exist and contain its quote; output in the §3c loophole record shape;
  *         scan()       for one bill version, each category open, partly open or closed, by the category's written
  *                      pattern on the bill's own clauses (or, for coverage, the snapshot's reach map), citing the
@@ -19,6 +19,7 @@
 import { readFileSync } from "node:fs";
 import { MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import type { StarterBill } from "./starter.ts";
+import { checkTarget } from "./reach.ts";
 
 const LIB = JSON.parse(readFileSync(new URL("../data/loopholes.json", import.meta.url), "utf8"));
 export const PENDING = JSON.parse(readFileSync(new URL("../data/pending_inputs.json", import.meta.url), "utf8"));
@@ -75,7 +76,10 @@ export interface Finding { category: string; status: "open" | "partly open" | "c
 
 /** What a scan reads: the target's own clauses (verbatim text, with where each sits) and the reach rows of the statute
  *  it amends. */
-export interface ScanTarget { name: string; clauses: { id: string; text: string; section: string }[]; reach: any[] }
+export interface ScanTarget { name: string; clauses: { id: string; text: string; section: string }[]; reach: any[];
+  /** The reach check's conflict flags for the same target (topic, statute, status), for categories that a separate
+   *  approval path keeps partly open (D-200). */
+  conflicts?: { topic: string; statute: string; status: string }[] }
 
 export function scan(bill: BillNo, snaps: Snap[], lib: LibraryEntry[]): Finding[] {
   const pa = snaps[0]!;
@@ -83,7 +87,8 @@ export function scan(bill: BillNo, snaps: Snap[], lib: LibraryEntry[]): Finding[
   const ver = BILLS[bill].version;
   const clauses = (pa.records["clause"] ?? []).filter((c) => c.source.endsWith(`:${bill.replace(" ", "")}`) && c.source_version === ver);
   if (!clauses.length) throw new Error(`${bill} ${ver}: no clauses in the snapshot`);
-  return scanTarget({ name: `${bill} ${ver}`, clauses, reach: (pa.records["reach"] ?? []).filter((r) => r.statute === BILLS[bill].statute) }, lib);
+  const conflicts = checkTarget({ kind: "bill", number: bill }, snaps as any).conflicts;
+  return scanTarget({ name: `${bill} ${ver}`, clauses, reach: (pa.records["reach"] ?? []).filter((r) => r.statute === BILLS[bill].statute), conflicts }, lib);
 }
 
 /** A starter bill's scan (§5b for a generated bill): its paragraphs are its clauses, together with the paragraphs of
@@ -106,7 +111,8 @@ export function scanStarter(bill: StarterBill, snaps: Snap[], lib: LibraryEntry[
       clauses.push({ id: `${sec.id}:${q.label}`, text: q.lines.join(" "), section: `${p.target}, ${q.label} (current law)` });
   }
   const reach = (home.records["reach"] ?? []).filter((r) => r.statute === reachStatute);
-  return scanTarget({ name: `Starter bill: ${bill.name} (${bill.jurisdiction.name})`, clauses, reach }, lib);
+  const conflicts = checkTarget({ kind: "starter", bill }, snaps as any).conflicts;
+  return scanTarget({ name: `Starter bill: ${bill.name} (${bill.jurisdiction.name})`, clauses, reach, conflicts }, lib);
 }
 
 /** List items under a prohibition ('A municipality may not: (a) ...; (b) ...'): each item is a prohibited practice. */
@@ -117,8 +123,22 @@ function prohibitedItems(text: string): string[] {
 }
 
 export function scanTarget(t: ScanTarget, lib: LibraryEntry[]): Finding[] {
+  return lib.map((e) => conflictOpen(scanOne(t, e), LIB.categories.find((c: any) => c.id === e.id).scan, t));
+}
+
+/** A category the bill closes, or partly closes, stays partly open while the reach check flags a conflict on a separate
+ *  approval path (land development, site plan, subdivision) that the bill does not address (D-200). */
+function conflictOpen(f: Finding, spec: any, t: ScanTarget): Finding {
+  if (!spec.conflict_topics || f.status === "open") return f;
+  const flagged = (t.conflicts ?? []).filter((c) => c.status === "flagged" && new RegExp(spec.conflict_topics, "i").test(c.topic));
+  if (!flagged.length) return f;
+  const why = flagged.map((c) => `${c.topic} (${c.statute})`).join("; ");
+  return { ...f, status: "partly open", detail: `${f.detail} Partly open while the reach check flags a separate approval path the bill does not address: ${why}.` };
+}
+
+function scanOne(t: ScanTarget, e: LibraryEntry): Finding {
   const clauses = t.clauses;
-  return lib.map((e) => {
+  {
     const spec = LIB.categories.find((c: any) => c.id === e.id).scan;
     if (spec.reach) {
       const all = t.reach;
@@ -155,7 +175,7 @@ export function scanTarget(t: ScanTarget, lib: LibraryEntry[]): Finding[] {
     if (hit) return { category: e.id, status: "closed", bill_clause: hit.id, ...sec(hit, hitRx), detail: `Addressed by ${where(hit, hitRx)}.${extra}` };
     if (part) return { category: e.id, status: "partly open", bill_clause: part.id, ...sec(part, spec.partly_if), detail: `Partly addressed by ${where(part, spec.partly_if)}: ${spec.partly_note}.${extra}` };
     return { category: e.id, status: "open", bill_clause: null, detail: `Not addressed in the bill's text.${extra}` };
-  });
+  }
 }
 
 // --------------------------------------------------------------------------- runs and estimates (§5c)
@@ -224,13 +244,13 @@ export function pendingFor(category: string, pending = PENDING): string[] {
   return Object.entries(pending.inputs as Record<string, { landed: boolean; needed_by: string[] }>).filter(([, v]) => !v.landed && v.needed_by.includes(category)).map(([k]) => k);
 }
 /** An estimate is current only when its inputs have landed AND the runs it reads show them: the deemed-approval clock
- *  applied beyond detached ADUs in a run without the MPC exclusions (slow review), and rowhouse and attached lots no
+ *  applied beyond detached ADUs in a run without the MPC exclusions (decision deadline), and rowhouse and attached lots no
  *  longer listed as a limit of the all-types runs (both estimates). A flag alone never relabels a number. */
 export function runsShowInputs(category: string, runs: { hb2186: any; sb1346: any }): string[] {
   const missing: string[] = [];
   // Only HB 2186's own run (its command checked against its lever settings by the caller) counts as its reach.
   const clockRun = runs.hb2186?.approval_clock_scenario && !/--exclude-places/.test(runs.hb2186.reproduce?.command ?? "") ? runs.hb2186 : undefined;
-  if (category === "slow_review" && (!clockRun || /detached/i.test(String(clockRun.approval_clock_scenario.target ?? ""))))
+  if (category === "decision_deadline" && (!clockRun || /detached/i.test(String(clockRun.approval_clock_scenario.target ?? ""))))
     missing.push("clock_all_adu_types (no run applies the deemed-approval clock to every ADU type under HB 2186's reach)");
   // The run files carry no structured list of eligible lot types; the all-types limits text is the only record.
   if ([runs.hb2186, runs.sb1346].some((r) => /rowhouse/i.test(String(r?.adu_all_types_scenario?.limits ?? ""))))
@@ -292,7 +312,7 @@ export function starterPending(category: string, run: any, pending = PENDING): s
   const flagged = pendingFor(category, pending);
   if (flagged.length) return flagged;
   const out: string[] = [];
-  if (category === "slow_review" && /detached/i.test(String(run?.approval_clock_scenario?.target ?? ""))) out.push("clock_all_adu_types (the run applies the deemed-approval clock to detached ADUs only)");
+  if (category === "decision_deadline" && /detached/i.test(String(run?.approval_clock_scenario?.target ?? ""))) out.push("clock_all_adu_types (the run applies the deemed-approval clock to detached ADUs only)");
   if (/rowhouse/i.test(String(run?.adu_all_types_scenario?.limits ?? ""))) out.push("rowhouse_attached_lots (the run lists rowhouse and attached lots as not counted)");
   return out;
 }

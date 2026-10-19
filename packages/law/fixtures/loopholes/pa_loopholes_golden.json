@@ -271,10 +271,10 @@
    "bias_reason": "The ADU benchmark prices no added parking; where towns require it, the estimate overstates."
   },
   {
-   "id": "slow_review",
-   "label": "Discretionary or slow review (no deadline)",
-   "tactic": "A town keeps a hearing or leaves no time limit on its decision, so applications wait.",
-   "mechanism": "Adds approval time and risk (mechanism M4).",
+   "id": "review_type",
+   "label": "Discretionary review or hearings",
+   "tactic": "A town keeps a hearing or a discretionary approval step (special exception, conditional use, a land-development or site-plan approval) for the unit, so applications can be refused or delayed.",
+   "mechanism": "Adds approval risk and time (mechanism M4).",
    "levers": [
     "permit_shot_clocks"
    ],
@@ -289,7 +289,33 @@
      "enacted": true,
      "kind": "clause",
      "note": "by right: no public hearing or discretionary zoning action for ADUs"
-    },
+    }
+   ],
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
+     "quote": "means the ability to be approved without requiring",
+     "enacted": true,
+     "kind": "clause"
+    }
+   ],
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Discretionary steps and hearings are not model inputs; where towns keep them, fewer units are approved than the estimate counts."
+  },
+  {
+   "id": "decision_deadline",
+   "label": "No decision deadline (slow review)",
+   "tactic": "A town leaves no time limit on its decision, or a deadline only some applications get, so applications wait.",
+   "mechanism": "Adds approval time (mechanism M4).",
+   "levers": [
+    "permit_shot_clocks"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
     {
      "state": "OR",
      "year": 2017,
@@ -301,14 +327,6 @@
     }
    ],
    "closing": [
-    {
-     "state": "MT",
-     "year": 2023,
-     "source": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
-     "quote": "means the ability to be approved without requiring",
-     "enacted": true,
-     "kind": "clause"
-    },
     {
      "state": "OR",
      "year": 2017,
@@ -437,7 +455,14 @@
     "detail": "Addressed by PN 3373 § 6305(13)."
    },
    {
-    "category": "slow_review",
+    "category": "review_type",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6302",
+    "section": "§ 6302",
+    "detail": "Partly addressed by PN 3373 § 6302: a use permitted by right avoids zoning hearings, but the text does not make permit review ministerial. Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
+   },
+   {
+    "category": "decision_deadline",
     "status": "open",
     "bill_clause": null,
     "detail": "Not addressed in the bill's text."
@@ -492,11 +517,18 @@
     "detail": "Addressed by PN 1747 Section 603.2(n)."
    },
    {
-    "category": "slow_review",
-    "status": "closed",
+    "category": "review_type",
+    "status": "partly open",
     "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
     "section": "Section 603.2(b)",
-    "detail": "Addressed by PN 1747 Section 603.2(b)."
+    "detail": "Addressed by PN 1747 Section 603.2(b). Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
+   },
+   {
+    "category": "decision_deadline",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(b)",
+    "detail": "Partly addressed: a decision deadline with deemed approval by PN 1747 Section 603.2(b); the deadline applies only where a house already exists on the lot (an application filed with a new house may wait for the house's permit) (PN 1747 Section 603.2(b)). Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
    },
    {
     "category": "utility",
@@ -667,14 +699,35 @@
    }
   },
   {
-   "id": "loophole:slow_review",
-   "tactic": "Discretionary or slow review (no deadline): A town keeps a hearing or leaves no time limit on its decision, so applications wait.",
+   "id": "loophole:review_type",
+   "tactic": "Discretionary review or hearings: A town keeps a hearing or a discretionary approval step (special exception, conditional use, a land-development or site-plan approval) for the unit, so applications can be refused or delayed.",
    "evidence": [
     {
      "state": "MT",
      "year": 2023,
      "source": "MT:MCA:76-2-345:MCA 76-2-345 (9)"
-    },
+    }
+   ],
+   "levers": [
+    "permit_shot_clocks"
+   ],
+   "mechanism": "Adds approval risk and time (mechanism M4).",
+   "closing_clauses": [
+    "MT:MCA:76-2-345:MCA 76-2-345 (9)"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-18",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:decision_deadline",
+   "tactic": "No decision deadline (slow review): A town leaves no time limit on its decision, or a deadline only some applications get, so applications wait.",
+   "evidence": [
     {
      "state": "OR",
      "year": 2017,
@@ -684,9 +737,8 @@
    "levers": [
     "permit_shot_clocks"
    ],
-   "mechanism": "Adds approval time and risk (mechanism M4).",
+   "mechanism": "Adds approval time (mechanism M4).",
    "closing_clauses": [
-    "MT:MCA:76-2-345:MCA 76-2-345 (9)",
     "OR:2017:SB1051:Section 11(1)"
    ],
    "provenance": {

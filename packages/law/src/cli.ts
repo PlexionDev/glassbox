@@ -296,7 +296,7 @@ export function nhTargets(snaps: any[], lib: ReturnType<typeof library>) {
   return (["adu", "missing_middle"] as Kind[]).map((kind) => {
     const bill = buildNHStarterBill(kind, {}, snaps);
     return { kind, bill, name: `Starter bill: ${bill.name}`, findings: scanStarter(bill, snaps, lib, NH_TEMPLATES.act.reach_statute),
-      ...(kind === "missing_middle" ? { notModeled: { slow_review: "the model's approval clock covers ADU pro formas only, not middle housing." } } : {}) };
+      ...(kind === "missing_middle" ? { notModeled: { decision_deadline: "the model's approval clock covers ADU pro formas only, not middle housing." } } : {}) };
   });
 }
 
@@ -326,7 +326,7 @@ function loopholesNH(v: Record<string, any>): number {
     mkdirSync(join(r14, "runs"), { recursive: true }); mkdirSync(join(r14, "nh-loopholes"), { recursive: true });
     writeFileSync(join(r14, "runs/nh_loopholes.json"), JSON.stringify(ext, null, 1) + "\n");
     const page = starterEstimatesHtml(ext, lib, "docs/generated/runs/nh_loopholes.json", "New Hampshire",
-      "Slow review: the ADU starter bill sets no decision deadline. Its estimate is the homes the model's ADU deemed-approval clock adds in the run shown below; the clock is the variant named in the run's command (a Pennsylvania Senate bill's clause), which the model applies statewide in New Hampshire as a what-if and to detached ADUs only, so the estimate is biased low. The missing-middle starter bill has a deemed-approval deadline, and the clock covers ADU pro formas only, so middle housing has no modeled loophole.");
+      "Decision deadline (slow review): the ADU starter bill sets no decision deadline. Its estimate is the homes the model's ADU deemed-approval clock adds in the run shown below; the clock is the variant named in the run's command (a Pennsylvania Senate bill's clause), which the model applies statewide in New Hampshire as a what-if and to detached ADUs only, so the estimate is biased low. The missing-middle starter bill has a deemed-approval deadline, and the clock covers ADU pro formas only, so middle housing has no modeled loophole.");
     writeFileSync(join(r14, "nh-loopholes/estimates.html"), page.html);
     body = page.body;
   }

@@ -32,8 +32,8 @@ const RUNS = {
     adu_all_types_scenario: { increment_vs_baseline: { five_year_total: range(3900, 6800, 10700) } }, approval_clock_scenario: { increment_vs_baseline: { five_year_total: range(20, 80, 210) } } },
 };
 
-test("library: eight categories, each case and closing clause verbatim in official enacted text, honest grades", () => {
-  assert.equal(LIB.length, 8);
+test("library: nine categories (slow review split in two, D-200), each case and closing clause verbatim in official enacted text, honest grades", () => {
+  assert.equal(LIB.length, 9);
   for (const e of LIB) {
     if (!e.cases.length) { assert.match(e.no_case!, /No documented case found/); assert.equal(e.grade, null); continue; }
     assert.ok(["strong", "limited"].includes(e.grade!), e.id);
@@ -50,10 +50,14 @@ test("a case whose quote is not in the cited clause is refused", () => {
   assert.throws(() => library(broken), /quote not in/);
 });
 
-test("scan: HB 2186 and SB 1346 provisions against the eight categories", () => {
-  assert.deepEqual(status("HB 2186"), { fees: "open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "open", utility: "open", str_deed: "open", coverage: "partly open" });
-  assert.deepEqual(status("SB 1346"), { fees: "partly open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "closed", utility: "partly open", str_deed: "open", coverage: "open" });
-  assert.match(FIND["SB 1346"].find((f) => f.category === "slow_review")!.detail, /603\.2\(b\)/);
+test("scan: HB 2186 and SB 1346 provisions against the nine categories", () => {
+  assert.deepEqual(status("HB 2186"), { fees: "open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "open", utility: "open", str_deed: "open", coverage: "partly open" });
+  assert.deepEqual(status("SB 1346"), { fees: "partly open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "partly open", utility: "partly open", str_deed: "open", coverage: "open" });
+  // Slow review split (D-200): SB 1346's deadline applies only with an existing house, and the land-development
+  // conflict the reach check flags keeps both review findings partly open.
+  const dl = FIND["SB 1346"].find((f) => f.category === "decision_deadline")!;
+  assert.match(dl.detail, /603\.2\(b\)/); assert.match(dl.detail, /only where a house already exists/); assert.match(dl.detail, /Subdivision and land development review \(MPC 107\)/);
+  assert.match(FIND["SB 1346"].find((f) => f.category === "review_type")!.detail, /^Addressed by PN 1747 Section 603\.2\(b\)\. Partly open while the reach check flags/);
   assert.match(FIND["HB 2186"].find((f) => f.category === "str_deed")!.detail, /private deed restrictions/);
   assert.equal(LIB.find((e) => e.id === "coverage")!.grade, "limited");
 });
@@ -74,7 +78,7 @@ test("estimates: the two runs are the bills' own commands; numbers follow from t
   assert.equal(toModelCommand(docs.hb2186), "node cli/run.ts --state 42 --adu-headline all_types");
   assert.equal(toModelCommand(docs.sb1346), "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types");
   const ests = estimates(FIND, RUNS, LIB);
-  assert.deepEqual(ests.map((e) => [e.bill, e.category, e.p10, e.p50, e.p90]), [["HB 2186", "slow_review", 20, 80, 210], ["SB 1346", "coverage", 100, 200, 300]]);
+  assert.deepEqual(ests.map((e) => [e.bill, e.category, e.p10, e.p50, e.p90]), [["HB 2186", "decision_deadline", 20, 80, 210], ["SB 1346", "coverage", 100, 200, 300]]);
   const ext = estimatesExtract(ests, RUNS, "2026-10-18");
   assert.deepEqual(verifyExtract(ext, RUNS), []);
   const tampered = structuredClone(ext); tampered.estimates[1].p50 += 1;
@@ -145,7 +149,7 @@ test("durability document for the briefs: schema-valid; the committed copy match
   const doc = durabilityDocument(LIB, FIND, estimates(FIND, RUNS, LIB), "2026-10-18", "0.0.0");
   assert.deepEqual(validate(schema, doc), []);
   assert.deepEqual(doc.differences.map((d: any) => [d.label.split(" ")[0], d.wider.bill, d.wider.status, d.narrower_status]),
-    [["Fees", "HB 2186", "open", "partly open"], ["Discretionary", "HB 2186", "open", "closed"], ["Utility", "HB 2186", "open", "partly open"], ["Partial-coverage", "SB 1346", "open", "partly open"]]);
+    [["Fees", "HB 2186", "open", "partly open"], ["No", "HB 2186", "open", "partly open"], ["Utility", "HB 2186", "open", "partly open"], ["Partial-coverage", "SB 1346", "open", "partly open"]]);
   assert.equal(doc.differences.find((d: any) => d.label.startsWith("Partial")).caveat, "home-rule question for counsel");
   assert.ok(doc.estimates.every((e: any) => e.direction === "direction uncertain" && e.pending === true && e.biases.length > 1));
   assert.ok(doc.too_high.some((x: any) => x.bill === "HB 2186" && /^Fees set high/.test(x.label)));

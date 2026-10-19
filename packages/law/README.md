@@ -117,6 +117,11 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   "pending rerun"; it is never a one-sided label by default. The durability document lists, per bill, the open
   loopholes that push its estimates too high, and the full bill briefs print them among their limits (the one-page
   briefs are at their page limit, R16).
+- **Slow review split (D-200):** the loophole library has nine categories: "slow review" is now review type
+  (discretionary steps and hearings; a use permitted by right is only partly addressed) and decision deadline (the
+  approval clock's category). A deadline that applies only on a condition (SB 1346 § 603.2(b): only with an existing
+  house) is partly open, and either category is partly open while the reach check flags a land-development,
+  site-plan or subdivision conflict the bill does not address.
 - **Cross-act transplants (D-200):** a clause written for another act (HB 2185's Title 53 chapter into the MPC or
   RSA 674; Maine's and Montana's statutes into RSA 674) keeps its preference tier and is marked "transplanted from
   ... into ..." in the provenance. A §4e check runs a definition diff: each term the source act defined and the bill

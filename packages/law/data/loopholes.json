@@ -1,5 +1,5 @@
 {
- "note": "Loophole library (LAW-MOTOR-BUILD.md §5a; D-194). Eight categories. Each documented case cites an official record held in the law snapshots (an enacted prohibition in another state, or a Pennsylvania statute), located by a short quote (under 15 words) that the library check finds in the cited clause or section. Closing clauses are official enacted text from the clause library. Nothing is copied from annotations, headnotes, research summaries or advocacy text. A category without a documented case says so. Evidence grades: strong = the official text itself establishes the gap; limited = an enacted prohibition shows a legislature acted against the practice, but not how often towns used it. A scan's closed_item_if matches an item of a list headed by a prohibition ('A municipality may not: (a) ...'), which closes the category as a prohibiting sentence would.",
+ "note": "Loophole library (LAW-MOTOR-BUILD.md §5a; D-194). Nine categories. Each documented case cites an official record held in the law snapshots (an enacted prohibition in another state, or a Pennsylvania statute), located by a short quote (under 15 words) that the library check finds in the cited clause or section. Closing clauses are official enacted text from the clause library. Nothing is copied from annotations, headnotes, research summaries or advocacy text. A category without a documented case says so. Evidence grades: strong = the official text itself establishes the gap; limited = an enacted prohibition shows a legislature acted against the practice, but not how often towns used it. A scan's closed_item_if matches an item of a list headed by a prohibition ('A municipality may not: (a) ...'), which closes the category as a prohibiting sentence would. The former 'slow review' category is two (D-200): review type (discretionary steps and hearings) and decision deadline; a scan marks either partly open while a land-development, site-plan or subdivision conflict the reach check flags is not addressed in the bill, and a deadline that applies only on a condition (an existing house) is partly open.",
  "categories": [
   {
    "id": "fees",
@@ -160,21 +160,22 @@
    "grade": "limited"
   },
   {
-   "id": "slow_review",
-   "label": "Discretionary or slow review (no deadline)",
-   "tactic": "A town keeps a hearing or leaves no time limit on its decision, so applications wait.",
-   "mechanism": "Adds approval time and risk (mechanism M4).",
+   "id": "review_type",
+   "label": "Discretionary review or hearings",
+   "tactic": "A town keeps a hearing or a discretionary approval step (special exception, conditional use, a land-development or site-plan approval) for the unit, so applications can be refused or delayed.",
+   "mechanism": "Adds approval risk and time (mechanism M4).",
    "levers": [
     "permit_shot_clocks"
    ],
    "scan": {
-    "closed_if": "deemed (approved|granted)|approved by operation of law"
+    "closed_if": "approved ministerially|ministerial(ly)? (approval|review|approved)|without discretionary review|administratively approve|without (a )?(public )?hearing",
+    "partly_if": "permitted use by right|use permitted by right|as a permitted use",
+    "partly_note": "a use permitted by right avoids zoning hearings, but the text does not make permit review ministerial",
+    "conflict_topics": "land development|site plan|subdivision"
    },
-   "model": {
-    "kind": "approval_clock",
-    "variant": "pa_sb1346",
-    "value_source": "the 14-day deemed approval in SB 1346 PN 1747 (Pennsylvania, introduced; the model's ADU approval-clock variant); enacted deadlines elsewhere are listed as closing clauses"
-   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Discretionary steps and hearings are not model inputs; where towns keep them, fewer units are approved than the estimate counts.",
    "cases": [
     {
      "state": "MT",
@@ -182,7 +183,40 @@
      "clause": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
      "quote": "means the ability to be approved without requiring",
      "note": "by right: no public hearing or discretionary zoning action for ADUs"
-    },
+    }
+   ],
+   "grade": "limited",
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
+     "quote": "means the ability to be approved without requiring"
+    }
+   ]
+  },
+  {
+   "id": "decision_deadline",
+   "label": "No decision deadline (slow review)",
+   "tactic": "A town leaves no time limit on its decision, or a deadline only some applications get, so applications wait.",
+   "mechanism": "Adds approval time (mechanism M4).",
+   "levers": [
+    "permit_shot_clocks"
+   ],
+   "scan": {
+    "closed_if": "deemed (approved|granted)|approved by operation of law",
+    "partly_if": "within \\d+ days[^.]{0,160}\\bif there is an existing|may delay approving or denying",
+    "partly_overrides": true,
+    "closed_note": "a decision deadline with deemed approval",
+    "partly_note": "the deadline applies only where a house already exists on the lot (an application filed with a new house may wait for the house's permit)",
+    "conflict_topics": "land development|site plan|subdivision"
+   },
+   "model": {
+    "kind": "approval_clock",
+    "variant": "pa_sb1346",
+    "value_source": "the 14-day deemed approval in SB 1346 PN 1747 (Pennsylvania, introduced; the model's ADU approval-clock variant); enacted deadlines elsewhere are listed as closing clauses"
+   },
+   "cases": [
     {
      "state": "OR",
      "year": 2017,
@@ -193,12 +227,6 @@
    ],
    "grade": "limited",
    "closing": [
-    {
-     "state": "MT",
-     "year": 2023,
-     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
-     "quote": "means the ability to be approved without requiring"
-    },
     {
      "state": "OR",
      "year": 2017,
