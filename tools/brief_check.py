@@ -179,6 +179,11 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
             pass
         elif t.endswith(("%", "×")) or "$" in t:
             return f"text {text!r}: unit signs belong outside a {rule} anchor"
+        if rule == "ratio_exp_neg":
+            # D-223: a log error shown as a whole-number ratio, exp(-value) to the nearest whole number.
+            v = need_number(value)
+            want = math.exp(-v)
+            return None if "." not in t and abs(d - want) <= 0.5 + 1e-9 else f"text {text!r} is not exp(-{v!r}) = {want:.3g} to the nearest whole number"
         if rule == "exact":
             v = need_number(value)
             return None if d == v else f"text {text!r} != value {v!r}"

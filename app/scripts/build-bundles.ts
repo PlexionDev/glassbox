@@ -359,6 +359,8 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       },
       measure: "Homes likely to be permitted over five years, relative to current law (Census building permits)",
       cost_only: c.cost_only === true,
+      // D-223 (Paul, 2026-10-19): the mechanism's headline caution (app/display_rules.json, generated from the calibration card).
+      headline_caution: (labels.rules.confidence.validation.mechanisms[mechanism] as { headline_caution?: string } | undefined)?.headline_caution ?? null,
       conditions: economyResults(r.run, c.scenario),
       by_year: ((sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? []).map((y) => q3(y)!),
       separate_lines: separateLines(r.run, c, sc),

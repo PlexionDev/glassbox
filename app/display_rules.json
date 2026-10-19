@@ -55,7 +55,7 @@
       },
       "mechanisms": {
         "adu": { "label": "accessory dwelling units", "retrocasts": ["ca_adu_2017", "nh_adu_2017"] },
-        "missing_middle": { "label": "missing middle (2 to 6 homes on a lot)", "retrocasts": ["mpls_2040_2019", "portland_rip_2020", "austin_home_2023"] },
+        "missing_middle": { "label": "missing middle (2 to 6 homes on a lot)", "retrocasts": ["mpls_2040_2019", "portland_rip_2020", "austin_home_2023"], "headline_caution": "Likely high: missing-middle results likely run high. In the Portland retrocast the central estimate (2,508) was about 8× the measured outcome in 2–4 unit buildings (315); part of the gap is measurement (E-074, D-099)." },
         "parking": { "label": "parking minimums", "retrocasts": [], "note": "No past reform isolates parking minimums; Minneapolis 2040 changed parking together with lot rules and is scored as missing middle. Parking and fee results inherit the baseline's lean: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json) (D-150)." },
         "tod": { "label": "transit-oriented density", "retrocasts": [], "note": "No back-test (structural limit 14); the Chicago TOD study's interval contains zero, so it is not conclusive." },
         "fees": { "label": "development fees", "retrocasts": [] },

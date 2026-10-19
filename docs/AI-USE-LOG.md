@@ -887,3 +887,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | R16: HB 2186 and SB 1346 one-page briefs back to one page (durability summary moved to the full brief, one-line pointer kept) | make briefs-pdf (R14, R16 pass: 33 PDFs); make test; code-reviewer |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | R16 review fixes: D-196 amendment recorded; durability docstring updated | code-reviewer APPROVE |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the R16 one-page brief fix (review APPROVE). | Branch reviewed; tests and golden green on the merge |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | D-223: missing-middle 'likely high' caution beside every missing-middle headline (briefs, PSC, app, starter appendix); ratio_exp_neg R14 rule; caution test | make briefs-pdf (R14, R16 pass); make test; law tests; goldens; code-reviewer |

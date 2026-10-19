@@ -243,6 +243,8 @@ class Ctx:
             text = str(v)
         elif rule == "prefix":
             text = str(v)[:chars]
+        elif rule == "ratio_exp_neg":
+            text = str(round(math.exp(-v)))  # a log error shown as a whole-number ratio (D-223)
         elif rule == "keynum":
             text = re.findall(r"-?\d+(?:\.\d+)?", pointer.rsplit("/", 1)[-1])[-1]
         else:
@@ -857,6 +859,24 @@ def mm_lever_bias() -> str:
     return yaml.safe_load((ROOT / "levers/missing_middle.yaml").read_text())["bias"]["direction"]
 
 
+def mm_caution(c: Ctx, words: str = "Likely high") -> list[Seg]:
+    """D-223 (Paul, 2026-10-19): the caution beside every missing-middle headline: results likely run high; in the
+    Portland retrocast the central estimate was about N times the measured outcome (calibration card, anchored)."""
+    pc = f"/retrocasts/{mm_portland_row(c)}"
+    return [f"{words}: missing-middle results likely run high. In the Portland retrocast the central estimate (",
+            c.n("card", pc + "/forecast_80pct/p50", "int"), ") was about ", c.n("card", pc + "/log_error", "ratio_exp_neg"),
+            "× the measured outcome in ", Lit("lim", "2–4"), " unit buildings (", c.n("card", pc + "/actual", "int"),
+            "); part of the gap is measurement (", Lit("ref", "E-074"), ", ", Lit("ref", "D-099"), ")."]
+
+
+def mm_caution_plain(card: dict) -> str:
+    """The D-223 caution as plain text for the app (app/display_rules.json), from the calibration card."""
+    r = next(x for x in card["retrocasts"] if x.get("case") == "portland_rip_2020")
+    return (f"Likely high: missing-middle results likely run high. In the Portland retrocast the central estimate "
+            f"({fmt_int(r['forecast_80pct']['p50'])}) was about {round(math.exp(-r['log_error']))}× the measured outcome in 2–4 unit "
+            f"buildings ({fmt_int(r['actual'])}); part of the gap is measurement (E-074, D-099).")
+
+
 def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
     """D-222: the missing-middle limits wherever its results are shown (full brief, Policy Scenario Comparison); the
     one-page brief carries a one-line pointer (R16)."""
@@ -1085,6 +1105,8 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     brief = Doc(title, rels, "brief")
     brief.add("p", meta, "meta")
     brief.add("p", head, "headline")
+    if spec.scenario == "missing_middle_benchmark":
+        brief.add("p", mm_caution(c), "caution")
     brief.add("p", odds)
     brief.add("p", ctx_line)
     brief.add("p", ["Why: " + why])
@@ -1099,6 +1121,8 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     full.add("p", meta, "meta")
     full.add("h2", ["Bottom line"])
     full.add("p", head, "headline")
+    if spec.scenario == "missing_middle_benchmark":
+        full.add("p", mm_caution(c), "caution")
     full.add("p", odds)
     full.add("p", ctx_line)
     full.add("p", conditions_line(c))
@@ -1584,7 +1608,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                      [*c.rng("run", inc[k]), " (", c.n("run", inc[k] + "/p50"), "; ",
                       c.n("run", inc[k] + "/p50", "pct_of", path2=b + "/p50", dp=1), " of current law)"],
                      [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"],
-                     [confidence(c, "run", inc[k], k)], [PSC_NOTES[k]]])
+                     [confidence(c, "run", inc[k], k)], mm_caution(c) if k == "missing_middle_benchmark" else [PSC_NOTES[k]]])
     doc.add("table", [["Rank"], ["Benchmark"], ["Pennsylvania"], ["New Hampshire"], ["Confidence (Pennsylvania)"], ["Note"]], rows)
     doc.add("p", ["Ranked by the Pennsylvania central estimate. " + (
         "New Hampshire's order is the same." if order_nh == order else
@@ -1605,7 +1629,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
          [*c.rng("sb1346", adu), " (", c.n("sb1346", adu + "/p50"), ")"]],
         [[c.text("bill_hb2185", "/bill")], ["Duplexes to quadplexes by right on single-family lots, with no parking minimums for them; "
                                              "applied in every municipality, so it overstates in small, sparse ones"],
-         [*c.rng("hb2185", mm), " (", c.n("hb2185", mm + "/p50"), ")"]],
+         [*c.rng("hb2185", mm), " (", c.n("hb2185", mm + "/p50"), "). ", *mm_caution(c)]],
         [[c.text("bill_hb2155", "/bill")], ["No municipal parking minimums; runs as the parking benchmark, which counts buildings of two "
                                              "or more homes only; the bill also covers houses and other uses, so the run likely understates it"],
          [*c.rng("run", inc["parking_benchmark"]), " (", c.n("run", inc["parking_benchmark"] + "/p50"), ")"]],
