@@ -31,7 +31,6 @@ from pipeline import sealed
 
 ROOT = Path(__file__).resolve().parent.parent
 VAL = ROOT / "validation/experiments/e152"
-EARLY = "data/asof/ca_adu_2017/permits_county_annual.parquet"
 W, SL, H = 15, 3, 5
 TYPES = ["rural", "suburban", "urban"]
 MIN_BLDGS, MIN_SHARE = 10.0, 0.75
@@ -45,7 +44,7 @@ def load_permits() -> dict[tuple[str, int], tuple[float, float, float]]:
     """(geoid, year) -> (units 1-4, units 5+, buildings 5+), sealed county-years dropped at load."""
     cols = ["geoid", "year", "units_1", "units_2", "units_34", "units_5p", "bldgs_5p"]
     main = sealed.read_county_permits(sealed.PERMITS, cols)
-    early = sealed.read_county_permits(ROOT / EARLY, cols).filter(pl.col("year") < main["year"].min())
+    early = sealed.read_county_permits(ROOT / "data/asof/ca_adu_2017/permits_county_annual.parquet", cols).filter(pl.col("year") < main["year"].min())
     cast = [pl.col("geoid").cast(pl.Utf8), pl.col("year").cast(pl.Int64)] + [pl.col(c).cast(pl.Float64) for c in cols[2:]]
     df = pl.concat([early.select(cast), main.select(cast)])
     sealed.assert_no_sealed(df, "E-152 permits")
