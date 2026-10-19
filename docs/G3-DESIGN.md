@@ -99,6 +99,10 @@ Width starts narrower and grows with horizon at an estimated rate: each draw's y
 
 G1 was scored and not adopted (E-155, D-209), so the champion is unchanged. G3 is registered as **E-159** in validation/experiments.json (the rule text there governs). The registration keeps section 3's gates and adds: champion scored as the humming report scores it; state coverage now runs over-wide, so a move toward the band counts as an improvement, not a no-worse failure; D-191 verdicts beside every D-211 check. Registered simplifications of section 2, stated so nothing is silently changed: fixed penalties (ridge 0.001; state shrinkage n / (n + 200)) instead of a leave-one-state-out choice; every driver kept (no one-SE drop); the horizon rate pooled over county types within each size bin; no type deviation for the negative binomial; z the standard normal quantile. Code: pipeline/g3_fit.py (origin-safe fit), cli/baseline-backtest.ts `--g3-params` (off by default), pipeline/g3_score.py (the gates). Downturn widening stays out of the fit and the scoring (scenario only, no double count).
 
+## Result (E-159, scored once, 2026-10-19): rejected
+
+Production unchanged. County five-year WIS rose and county and state coverage fell on start years 2010–2020; only counties under 20 homes improved. The fitted asymmetric widths learned the training rows' off-centre errors and made county ranges strongly left-skewed. This is consistent with limit 42: an off-centre median cannot be fixed by width. Details, figures and errata: validation/experiments/e159/result.json and E-159 in validation/experiments.json.
+
 ## 3. Draft pre-registration (DRAFT: not registered)
 
 validation/experiments/g3/prereg_draft.json holds the same text. Final registration waits for G1's verdict; the champion is whatever stands after G1.

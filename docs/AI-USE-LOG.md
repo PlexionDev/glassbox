@@ -831,3 +831,5 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-159: seal-guard test lists pipeline/g3_score.py (path only in command text) | test_sealed |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-159: state-level coverage reported beside each county group (reporting only), committed before scoring | rules-check |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-159 (D-212) fitted origin-safe and scored once: rejected under its registered gates; production unchanged; fit coefficients and result committed | make test; make golden and golden-ci; make rules-check; no-inspection scan; code review |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | D-213: G1 bust-period design listed as a post-freeze candidate | make rules-check |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | E-159 review fixes: base merged (D-213 kept); diagnosis corrected (left-skewed ranges, not comonotone draws); errata recorded (state coverage premise, theta leakage, NB grid floor, vintage, commit scope); D-212 headline | make test; make rules-check; code review |
