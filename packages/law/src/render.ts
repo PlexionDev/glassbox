@@ -133,7 +133,7 @@ export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/inc
   missing_middle: { headline: "/scenarios/1/increment_vs_baseline/five_year_total", counts: "missing_middle_benchmark", countsLabel: "the missing-middle benchmark" } } as const;
 
 /** The appendix page (its own HTML document, checked by R14) and its body (inserted into the bill's PDF). */
-const PA_REACH_LIMIT = "In the project reading (D-093), not a court decision, Philadelphia and Pittsburgh are excluded: an amendment of the Municipalities Planning Code does not reach cities of the first and second class (reach check; whether their home rule charters bring them under it is a question for counsel).";
+const PA_REACH_LIMIT = "The run leaves out Philadelphia and Pittsburgh: the Planning Code's definition does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (reach check).";
 
 /** `reachLimit`: the appendix's reach line (the state's template); Pennsylvania's MPC line by default. */
 export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachLimit: string = PA_REACH_LIMIT, notes: string[] = []): { html: string; body: string } {
@@ -154,7 +154,7 @@ ${context(run, bill)}
 <p>District effects not computed. The run file holds no per-district increments, and the district balance it does hold is the same with and without the bill, so it cannot show the bill's effect by district. Computing per-district increments would change the model's output, which waits on a project decision (interim wording).</p>
 <h2>Limits</h2>
 <ul><li>District effects are not computed (see above).</li>
-<li>${h(reachLimit).replace(/D-\d{3}/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
+<li>${h(reachLimit).replace(/D-\d{3}|§ 107/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
 ${localStandards(bill)}
 <li>Fiscal effects (local tax revenue, service and infrastructure costs) are not estimated.</li>
 <li>Supply alone is not an affordability policy: the figures count homes likely to be permitted, not who can afford them.</li>

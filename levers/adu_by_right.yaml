@@ -14,7 +14,7 @@ jurisdictions:
     measure: HB 2186, PN 3373 (one ADU per lot by right, all municipalities with zoning)
     primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2186.json}
   - place: Pennsylvania
-    measure: SB 1346, PN 1747 (ADUs by right through the Municipalities Planning Code; Philadelphia and Pittsburgh not reached)
+    measure: SB 1346, PN 1747 (ADUs by right through the Municipalities Planning Code; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel)
     primary_text: {status: verified, register_id: null, verified_by: bills/definitions/sb1346.json}
   - place: California
     measure: SB 1069, AB 2299 and AB 494 (2016 session)

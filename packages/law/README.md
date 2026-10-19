@@ -165,8 +165,7 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 - **Linked settings (§4c):** the same settings write the lever-settings document; the default ADU bill gives
   SB 1346's model command. Edits are tracked (highlighted) and add the disclaimer.
 - **Checks (§4e):** cited sections exist (new ones do not); defined terms once and used; effective date and
-  severability convention; every provision mapped to a lever or not modeled with a bias; reach (an MPC amendment
-  does not reach Philadelphia or Pittsburgh: flagged, home-rule question for counsel); banned words; appendix numbers
+  severability convention; every provision mapped to a lever or not modeled with a bias; reach (an MPC amendment: the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel: flagged); banned words; appendix numbers
   (R14, at export).
 - **Exports (§4d):** Word (`pa_<kind>_starter.docx`) and PDF (`pa_<kind>_starter.pdf`) with the header and footer on
   every page; the PDF ends with the impact appendix from one model run (statewide range; "district effects not
@@ -208,9 +207,10 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 `make law-reach` checks HB 2186, SB 1346 and the two starter bills from the law snapshot (no model run) and writes
 `outputs/law/reach/`:
 
-- **Reach:** the local government classes the amended statute covers, from the reach map. SB 1346 and the starter
-  bills (MPC amendments) do not reach Philadelphia or Pittsburgh (D-093); HB 2186 reaches both under the Title 53
-  reading (D-175). Home-rule questions are listed for counsel.
+- **Reach:** the local government classes the amended statute covers, from the reach map. For SB 1346 and the starter
+  bills (MPC amendments), the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh
+  are treated as excluded; whether "home rule municipality" brings them in is a question for counsel (D-093, D-204).
+  HB 2186 reaches both under the Title 53 reading (D-175). Home-rule questions are listed for counsel.
 - **Conflicts:** statute sections in the snapshot that keep a rule in force which the bill may contradict, from
   `data/pa_conflicts.json` (each quote found in the snapshot): the MPC's land development definition (a detached ADU
   makes two residential buildings on a lot, unless the ordinance uses the section 503(1.1) accessory-building
@@ -262,8 +262,7 @@ The same contracts as L2-L6, for New Hampshire (D-197).
   New Hampshire's housing sections limit municipalities directly.
 - **Reach wording guard** (`src/reach_wording.ts`, Paul 2026-10-18): one test checks every generated reach text
   against each statute's reach records, in Pennsylvania and New Hampshire alike. It covers the reach check, the bill
-  briefs, the starter-bill flags and appendix, and the durability report. Wording that says an MPC amendment
-  "extends" to or "covers" first- or second-class cities fails.
+  briefs, the starter-bill flags and appendix, and the durability report. Wording that contradicts a reach record fails (for example, an MPC amendment said to "extend" to the cities the MPC does not name).
 - **Uncertain reach, project readings (D-201):** the six first- and second-class city rows (the MPC's, SB 1346's and
   HB 2186's) are `covered: "uncertain"` with a `modeled_reading` (the reading the model runs) and their decision
   (D-093, D-175). Generated text prints a project decision as "project reading (D-...), not a court decision", never

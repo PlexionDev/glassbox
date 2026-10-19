@@ -180,7 +180,9 @@ def test_sb1346_home_rule_caveat_sits_in_its_own_definition():
     sb = load("sb1346")
     j = next(c for c in sb["clauses"] if c["id"] == "jurisdiction")
     cav = [x for x in j["supporting_citations"] if x.get("caveat")]
-    assert len(cav) == 1 and "home rule municipality" in cav[0]["quote"] and "being confirmed" in cav[0]["reading"]
+    # D-204 (Paul, 2026-10-19): the caveat states the reading the tool uses and the question for counsel; never "confirmed".
+    assert len(cav) == 1 and "home rule municipality" in cav[0]["quote"] and "is a question for counsel" in cav[0]["reading"]
+    assert "confirmed" not in json.dumps(sb).lower()
     for name in ["hb2186", "hb2185", "hb2155"]:
         assert "caveat" not in json.dumps(load(name)).lower()
 
@@ -216,11 +218,12 @@ def test_house_vs_senate_adu_comparison():
     # SB 1346's 14-day ADU deemed approval runs as a proposal input (E-080); HB 2186 has no deadline.
     assert topics["approval_deadline"]["SB 1346"]["model"] == ["flag"] and topics["approval_deadline"]["SB 1346"]["values"]["deadline_days"] == 14
     assert topics["approval_deadline"]["HB 2186"]["clauses"] == []
-    # Both reach quotes, and no caveat outside SB 1346's own definition.
+    # Both reach quotes; SB 1346's reach is stated with the counsel caveat (D-204, superseding the rule that kept the
+    # caveat in SB 1346's own definition only).
     quotes = {r["quote"] for rows in d["reach"].values() for r in rows}
     assert '"Municipality." A city, borough, incorporated town,' in quotes
     assert '"Municipality," any city of the second class A or third' in quotes
-    assert "caveat" not in json.dumps(d).lower()
+    assert "is a question for counsel" in d["note"] and "confirmed" not in json.dumps(d).lower()
     for m in excl.values():
         sb = load("sb1346")
         assert m["basis_clause"] in {c["id"] for c in sb["clauses"]}
@@ -346,3 +349,13 @@ def test_results_check_is_exact_on_command_and_parts():
     stale["runs"]["SB 1346"]["parts"].pop("attached_addition")
     with pytest.raises(ValueError, match="parts differ"):
         reader.check_results(stale, defs)
+
+
+def test_external_benchmark_label_is_the_generators():
+    """D-204: the hand-patched external-benchmark outputs carry the generator's SB 1346 label exactly."""
+    from pipeline import external_benchmarks as eb
+    assert "is a question for counsel" in eb.SB1346_LABEL and "confirmed" not in eb.SB1346_LABEL
+    def strings(x):
+        return [x] if isinstance(x, str) else [s for v in (x.values() if isinstance(x, dict) else x if isinstance(x, list) else []) for s in strings(v)]
+    assert any(eb.SB1346_LABEL in t for t in strings(json.loads(Path("validation/external_benchmarks.json").read_text())))
+    assert eb.SB1346_LABEL in Path("docs/EXTERNAL-BENCHMARKS.md").read_text()
