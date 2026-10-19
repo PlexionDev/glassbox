@@ -3,7 +3,7 @@
  "case_id": "raleigh_missing_middle_2021",
  "as_of_date": "2020-12-31",
  "built_on": "2026-10-19",
- "build_code_commit": "e74b388cdbd3d90cf39df379019ba75e34cef14b",
+ "build_code_commit": "90216ec9f5ceafe15fb235b7aa19279782a4fbb8",
  "build_command": "GLASSBOX_ASOF_DIR=outputs/asof uv run python -m pipeline.retrocast build raleigh_missing_middle_2021",
  "acs_vintage": 2019,
  "last_year": {
@@ -515,7 +515,7 @@
  ],
  "archive": {
   "file": "raleigh_missing_middle_2021_asof_2020-12-31.tar.gz",
-  "sha256": "36524e220cfaa0c6751320030d1285d3748bb5d95d9551bfd6eb7f92661ada82",
+  "sha256": "90a3668bdbf75f865dd063476208bb2e9b67b164898214d08fdde85ef9ff354e",
   "bytes": 6493818,
   "location": "outputs/asof_archive/raleigh_missing_middle_2021_asof_2020-12-31.tar.gz"
  },
@@ -567,7 +567,7 @@
    "place_2_4_range_errors.json": "matches committed"
   },
   "ok": true,
-  "code_commit": "e74b388cdbd3d90cf39df379019ba75e34cef14b",
+  "code_commit": "90216ec9f5ceafe15fb235b7aa19279782a4fbb8",
   "code_paths": [
    "cli",
    "model",
@@ -581,7 +581,7 @@
   ],
   "code_dirty": false,
   "case_file_sha256": "3784437236f9bc6f",
-  "overlay_sha256": "f93d7b7126c2727f87392a8ee86fe43f86b9806443af0808c1af6626ef724bca",
+  "overlay_sha256": "6032bb0f1bc9711f489969929f3b213ff907684fdddc21575af60f1686375fe4",
   "as_of_tables_digest": "9ab4bff22de87e1070f8c5d3677b9aa824d98c934643abb8a119db61d7525194"
  }
 }
