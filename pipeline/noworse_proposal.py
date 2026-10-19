@@ -50,7 +50,7 @@ def judge(kind: str, change: float, se: float | None, margin: float, level: floa
     units = "relative to production's level" if rel else ("absolute (an improvement; production's level not in the file)" if kind == "score" else "absolute")
     mixed = kind == "score" and not rel  # log points against a relative margin: 'clear' is not defined
     return {"worse_change": round(worse, 5), "worse_change_units": units, "proposed_margin": margin, "proposed": "pass" if ok else "fail",
-            "clear": None if mixed or se_r is None else bool(ok and worse + se_r <= margin)}
+            "clear": None if mixed or se_r is None else bool(ok and worse + se_r <= margin), "floors_ok": floors_ok}
 
 
 def item(gate: str, label: str, kind: str, change: float, se: float | None, d191: bool, margin: float, level: float | None = None,
@@ -110,7 +110,7 @@ def e152(m: dict) -> dict:
     c0 = [c["is_over_actual"] for c in rc["cases"] if c["candidate"] == "C0"]
     its.append(item("NW6", "six retrocasts, mean interval score / actual", "score", rc["mean_change_is_over_actual"], rc["se_paired_clustered_by_case_state"],
                     g["NW6_retrocasts"], m["score_retrocasts"]["margin"], round(sum(c0) / len(c0), 5), "mean of the file's C0 cases",
-                    floors_ok=not rc["left_80_range"]))
+                    floors_ok=(sum(c0) / len(c0) + rc["mean_change_is_over_actual"]) / (sum(c0) / len(c0)) <= 1.05 and not rc["left_80_range"]))
     its.append(item("NW7", "downturn (2005-2009 starts) county mean absolute log error", "score", r["downturn"]["change"], r["downturn"]["se_paired_state_clustered"],
                     g["NW7_downturn_2005_2009_county_mae"], m["score_county"]["margin"]))
     targets = {k: v for k, v in g.items() if k.startswith("T")}

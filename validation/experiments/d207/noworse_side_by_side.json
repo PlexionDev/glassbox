@@ -87,7 +87,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.01,
      "proposed": "pass",
-     "clear": false
+     "clear": false,
+     "floors_ok": true
     },
     {
      "gate": "N2",
@@ -105,7 +106,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -123,7 +125,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -141,7 +144,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -159,7 +163,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -177,7 +182,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -195,7 +201,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -213,7 +220,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -231,7 +239,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N5",
@@ -249,7 +258,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.05,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     }
    ],
    "d191_decision": "REJECT: production unchanged",
@@ -324,7 +334,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.01,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N2",
@@ -342,7 +353,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": false
+     "clear": false,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -360,7 +372,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "fail",
-     "clear": false
+     "clear": false,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -378,7 +391,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -396,7 +410,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -414,7 +429,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -432,7 +448,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -450,7 +467,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -468,7 +486,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N5",
@@ -486,7 +505,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.05,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     }
    ],
    "d191_decision": "REJECT: production unchanged",
@@ -561,7 +581,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.01,
      "proposed": "fail",
-     "clear": false
+     "clear": false,
+     "floors_ok": true
     },
     {
      "gate": "N2",
@@ -579,7 +600,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -597,7 +619,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -615,7 +638,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -633,7 +657,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -651,7 +676,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -669,7 +695,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -687,7 +714,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -705,7 +733,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N5",
@@ -723,7 +752,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.05,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     }
    ],
    "d191_decision": "REJECT: production unchanged",
@@ -798,7 +828,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.01,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N2",
@@ -816,7 +847,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -834,7 +866,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -852,7 +885,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -870,7 +904,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -888,7 +923,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -906,7 +942,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -924,7 +961,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -942,7 +980,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N5",
@@ -960,7 +999,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.05,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     }
    ],
    "d191_decision": "REJECT: production unchanged",
@@ -1035,7 +1075,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.01,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N2",
@@ -1053,7 +1094,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -1071,7 +1113,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -1089,7 +1132,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N3",
@@ -1107,7 +1151,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -1125,7 +1170,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -1143,7 +1189,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -1161,7 +1208,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N4",
@@ -1179,7 +1227,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "N5",
@@ -1197,7 +1246,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.05,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     }
    ],
    "d191_decision": "REJECT: production unchanged",
@@ -1274,7 +1324,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.01,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "NW2",
@@ -1292,7 +1343,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.03,
      "proposed": "fail",
-     "clear": false
+     "clear": false,
+     "floors_ok": true
     },
     {
      "gate": "NW3",
@@ -1310,7 +1362,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "NW3",
@@ -1328,7 +1381,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "NW3",
@@ -1346,7 +1400,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "pass",
-     "clear": false
+     "clear": false,
+     "floors_ok": true
     },
     {
      "gate": "NW3",
@@ -1364,7 +1419,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.03,
      "proposed": "fail",
-     "clear": false
+     "clear": false,
+     "floors_ok": true
     },
     {
      "gate": "NW4",
@@ -1382,7 +1438,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.01,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "NW5",
@@ -1400,7 +1457,8 @@
      "worse_change_units": "absolute",
      "proposed_margin": 0.02,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "NW6",
@@ -1418,7 +1476,8 @@
      "worse_change_units": "relative to production's level",
      "proposed_margin": 0.05,
      "proposed": "pass",
-     "clear": true
+     "clear": true,
+     "floors_ok": true
     },
     {
      "gate": "NW7",
@@ -1436,7 +1495,8 @@
      "worse_change_units": "absolute (an improvement; production's level not in the file)",
      "proposed_margin": 0.01,
      "proposed": "pass",
-     "clear": null
+     "clear": null,
+     "floors_ok": true
     }
    ],
    "d191_decision": "REJECT: production unchanged",

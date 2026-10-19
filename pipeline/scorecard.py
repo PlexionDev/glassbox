@@ -99,10 +99,10 @@ def status(value, lo=None, hi=None) -> str:
 def build() -> dict:
     rows: list[dict] = []
 
-    def add(area: str, metric: str, target: str, value, st: str, source: str, detail=None):
-        # D-207: a float value under the 70–90% target is an 80% coverage figure (rendered beside its target)
+    def add(area: str, metric: str, target: str, value, st: str, source: str, detail=None, coverage_level: int | None = None):
+        # D-207: coverage_level marks an 80% (or 50%) coverage figure, rendered beside its target and band
         rows.append({"area": area, "metric": metric, "target": target, "value": value, "status": st, "source": source, "detail": detail,
-                     **({"coverage_level": 80} if target == "70–90%" and isinstance(value, float) else {})})
+                     **({"coverage_level": coverage_level} if coverage_level else {})})
 
     lots = _load(V / "eligible_lots_validation.json")
     sigma = _load(V / "sigma_calibration.json")
@@ -118,10 +118,10 @@ def build() -> dict:
         pr = lots["lot_count"].get("production_ranges")
         c = ranges_coverage(pr["hide_one_county"]) if pr else loo_coverage(lots["lot_count"]["errors"])
         add("Range honesty", "Eligible lots: held-out counties inside their 80% range" + (" (production's state-pooled ranges, E-119)" if pr else ""), "70–90%", c["all"]["coverage"],
-            status(c["all"]["coverage"], 0.70, 0.90), "validation/eligible_lots_validation.json", c)
+            status(c["all"]["coverage"], 0.70, 0.90), "validation/eligible_lots_validation.json", c, coverage_level=80)
         c = loo_coverage(lots["lot_room"]["errors"])
         add("Range honesty", "Lot room: held-out counties inside their 80% range", "70–90%", c["all"]["coverage"],
-            status(c["all"]["coverage"], 0.70, 0.90), "validation/eligible_lots_validation.json", c)
+            status(c["all"]["coverage"], 0.70, 0.90), "validation/eligible_lots_validation.json", c, coverage_level=80)
     if rel_val:
         for name, co in rel_val["cohorts"].items():
             if name == "55_64_to_65_74":
@@ -139,11 +139,11 @@ def build() -> dict:
                 where = ("eight held-out states pooled (D-188): FL, OH, MN, AZ leave-one-state-out and VT, NE, OK, NM never in the fit" if fr
                          else "FL, OH, MN, AZ, leave-one-state-out; in the production fit since E-145")
                 add("Range honesty", f"Releases, {label}: held-out counties inside the 80% range production draws ({where})",
-                    "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", detail)
+                    "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", detail, coverage_level=80)
                 continue
             v = co["share_of_counties_within_model_range"]
             add("Range honesty", f"Releases, {label}: fresh-state counties inside the model range (FL, OH, MN, AZ)",
-                "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", co["by_state"])
+                "70–90%", v, status(v, 0.70, 0.90), "validation/release_validation_states.json", co["by_state"], coverage_level=80)
     # Baseline: one benchmark table for the production model (E-058), so every baseline row reads the same file.
     bb = _load(V / "baseline_benchmarks.json")
     BB = "validation/baseline_benchmarks.json"
@@ -155,7 +155,7 @@ def build() -> dict:
             {"se_by_state": m["coverage_80_se_by_state"], "by_origin": {o: s["forecasters"]["model"]["coverage_80"] for o, s in bb["by_origin"].items()},
              "by_type": {k: v["forecasters"]["model"]["coverage_80"] for k, v in bb["by_type"].items()},
              "by_size_band": {k: v["forecasters"]["model"]["coverage_80"] for k, v in bb["by_size_band"].items()},
-             "statewide": bb["statewide"]["coverage_80"], "statewide_by_origin": bb["statewide"]["coverage_80_by_origin"]})
+             "statewide": bb["statewide"]["coverage_80"], "statewide_by_origin": bb["statewide"]["coverage_80_by_origin"]}, coverage_level=80)
     else:
         add("Range honesty", "Baseline: held-out years inside the 80% range (back-test)", "70–90%", None, "not yet measured", "cli/baseline-backtest.ts")
     add("Range honesty", "ADU uptake: held-out counties inside the 80% range", "70–90%", None, "not yet measured",

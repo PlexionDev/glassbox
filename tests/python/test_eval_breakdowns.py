@@ -75,7 +75,7 @@ def test_proposed_rule_judgement():
     assert j("score", -0.01, 0.001, 0.01)["proposed"] == "pass"  # an improvement needs no level
     with pytest.raises(SystemExit):
         j("score", 0.01, 0.001, 0.01)
-    assert j("bias", 0.02, 0.005, 0.02) == {"worse_change": 0.02, "worse_change_units": "absolute", "proposed_margin": 0.02, "proposed": "pass", "clear": False}
+    assert j("bias", 0.02, 0.005, 0.02) == {"worse_change": 0.02, "worse_change_units": "absolute", "proposed_margin": 0.02, "proposed": "pass", "clear": False, "floors_ok": True}
 
 
 def test_proposal_is_marked_and_not_applied():
