@@ -2,7 +2,7 @@
  "bill": {
   "schema_version": 1,
   "kind": "glassbox.starter_bill",
-  "law_package_version": "0.9.0",
+  "law_package_version": "0.10.0",
   "bill": "missing_middle",
   "name": "Duplex, triplex and quadplex housing",
   "jurisdiction": {
@@ -315,7 +315,7 @@
   "lever_settings": {
    "schema_version": 1,
    "kind": "glassbox.lever_settings",
-   "law_package_version": "0.9.0",
+   "law_package_version": "0.10.0",
    "jurisdiction": {
     "state_fips": "33",
     "name": "New Hampshire"
@@ -527,37 +527,37 @@
     {
      "jurisdiction": "NH",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "131bb0e84a6148ca150640eedf907456f847ee07c3e7c1f386c926697666779b"
+     "snapshot_sha256": "bbbeae9139d965ecd14b0342391b37f210bc7b63008d57b65d141461ed56c0d8"
     },
     {
      "jurisdiction": "PA",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "4f2e4c78c568b8d6554d940b7e377db9ef77a584eb3ffa03500e894cf132de30"
+     "snapshot_sha256": "39624a3388cbcd27454761dbfd60814da83e52b688db5a9ea5dd1eb4b88948bc"
     },
     {
      "jurisdiction": "ME",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "c9cf1cacd0bd92aeeb09817c35c73bc6184d1593006f3f742a06ace3894070fe"
+     "snapshot_sha256": "a0861e7a5628548f5fee2abd582a0b4eac5309868539a7c4fffc04d354ede71f"
     },
     {
      "jurisdiction": "MT",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "732ad5112cda4f8f568650499f1e8d5b5aa477b73c2bac0684376db0fed24f53"
+     "snapshot_sha256": "3bc9f56a248f10518a5978db9c27b041b1d14fc3742afb266137445f04e84bc6"
     },
     {
      "jurisdiction": "OR",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "f552dc97c3ed703a91968d913579ba7db45a855714d62e564c51cfbaacbeffb2"
+     "snapshot_sha256": "d2313c64ef66a74f722ab38bc51dad24d08ca6271f729992caea65518f1d7ed3"
     },
     {
      "jurisdiction": "TX",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "5db35e97dbdd70ad33c153c7c5e55c7a72ca607be9397a9c18553217ed518f0b"
+     "snapshot_sha256": "affd97a6aad0ba5296e715dcc2f9302010912db738f53c2c7bb2730a371ddd81"
     },
     {
      "jurisdiction": "WA",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "0e8a59b4da858b7e5f876c3a33fc096addac37d73b211c2fb7f43164d2c0cf74"
+     "snapshot_sha256": "45b8331fb2204d5c61790e9bf56d968b9a70a3b13b1871a4a6bdbae10dcca890"
     }
    ]
   },
@@ -568,37 +568,37 @@
    {
     "jurisdiction": "NH",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "131bb0e84a6148ca150640eedf907456f847ee07c3e7c1f386c926697666779b"
+    "snapshot_sha256": "bbbeae9139d965ecd14b0342391b37f210bc7b63008d57b65d141461ed56c0d8"
    },
    {
     "jurisdiction": "PA",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "4f2e4c78c568b8d6554d940b7e377db9ef77a584eb3ffa03500e894cf132de30"
+    "snapshot_sha256": "39624a3388cbcd27454761dbfd60814da83e52b688db5a9ea5dd1eb4b88948bc"
    },
    {
     "jurisdiction": "ME",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "c9cf1cacd0bd92aeeb09817c35c73bc6184d1593006f3f742a06ace3894070fe"
+    "snapshot_sha256": "a0861e7a5628548f5fee2abd582a0b4eac5309868539a7c4fffc04d354ede71f"
    },
    {
     "jurisdiction": "MT",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "732ad5112cda4f8f568650499f1e8d5b5aa477b73c2bac0684376db0fed24f53"
+    "snapshot_sha256": "3bc9f56a248f10518a5978db9c27b041b1d14fc3742afb266137445f04e84bc6"
    },
    {
     "jurisdiction": "OR",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "f552dc97c3ed703a91968d913579ba7db45a855714d62e564c51cfbaacbeffb2"
+    "snapshot_sha256": "d2313c64ef66a74f722ab38bc51dad24d08ca6271f729992caea65518f1d7ed3"
    },
    {
     "jurisdiction": "TX",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "5db35e97dbdd70ad33c153c7c5e55c7a72ca607be9397a9c18553217ed518f0b"
+    "snapshot_sha256": "affd97a6aad0ba5296e715dcc2f9302010912db738f53c2c7bb2730a371ddd81"
    },
    {
     "jurisdiction": "WA",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "0e8a59b4da858b7e5f876c3a33fc096addac37d73b211c2fb7f43164d2c0cf74"
+    "snapshot_sha256": "45b8331fb2204d5c61790e9bf56d968b9a70a3b13b1871a4a6bdbae10dcca890"
    }
   ],
   "omitted": [
@@ -789,6 +789,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "345309bb14fc48acb438540bb564a8322a9a6513874924de2869f70c1acfccad",
- "html_sha256": "21975a55496faa5bd1d7a7a10ba421ab86c4cb65c445c42a5fc1f6fe4c589487"
+ "docx_sha256": "c79a01e7aa369541edda9f838cb438c8d815d4465e3cf445ed04c62cf48dcefa",
+ "html_sha256": "313f4ef5eb0200be9c065fb93299e0e29964a3d7b736b91a4732c1563f86a50f"
 }

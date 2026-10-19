@@ -4,10 +4,37 @@ The law package has its own version, independent of the forecasting model (LAW-M
 
 ## Pending
 
-- Rerun the biased-low loophole estimates (HB 2186 slow review; SB 1346 coverage gap; since L7 the New Hampshire ADU
-  starter bill's slow review, which uses the same clock) once the all-ADU-types
-  approval clock and the rowhouse/attached-lot eligibility inputs land (docs/TUNING-PROGRAM.md queue;
-  `data/pending_inputs.json`). Until then both are marked "biased low, pending rerun", and a test keeps them so.
+- Rerun the pending loophole estimates (HB 2186 decision deadline; SB 1346 coverage gap; the New Hampshire ADU
+  starter bill's decision deadline, which uses the same clock) once the all-ADU-types approval clock and the
+  rowhouse/attached-lot eligibility inputs land (docs/TUNING-PROGRAM.md queue; `data/pending_inputs.json`). Until
+  then each is marked "pending rerun" with its two-sided bias list (D-200).
+- Held for Paul (D-200): the SB 1346 one-page brief's exclusion sentence and two SB 1346 full-brief sentences from
+  the bill layer (unhedged reach statements; listed in the reach wording test); per-district increments in the
+  starter-bill appendix.
+
+## 0.10.0 — 2026-10-19
+
+- L10 specialist-review findings (D-200):
+  - omitted source parts of HB 2185 logged with their effect and setting; § 603(g) carried by default; a build fails
+    on a limiting or construction part left out with no setting;
+  - cross-act transplants: provenance tier, definition diff, references re-pointed, merged-section scope flagged;
+  - project readings, never "ruling"; no personal names in generated text; uncertain city reach rows with a modeled
+    reading; the reach wording guard requires a hedge on them; every caveat listed;
+  - a lever row with a bias for every template provision (toggles left out, items split), biases tied to loophole
+    categories; §4e fails on any gap; the appendix lists each bias and limit;
+  - two-sided bias on estimates (pending flag, bias list, "direction uncertain");
+  - slow review split into review type and decision deadline; conditional clocks and unaddressed land-development,
+    site-plan and subdivision conflicts partly open;
+  - reach coverage: every class not reached, conditional and optional rows; the cities' conflicts "not checked";
+  - "district effects not computed" in the appendix (interim);
+  - model pin covers model/src, cli/run.ts and the assumption versions;
+  - access and replication: unreadable terms limit a source, home-page policy links re-checked, robots and terms
+    archived, DATA_PROVENANCE law rows generated, text-hash manifests and `make law-replicate`, `law_inputs` on every
+    output, dated snapshots never overwritten, AI signals beyond robots, Retry-After, `--label`;
+  - "practices other states' legislatures have since prohibited", with the evidence grade;
+  - §4e checks for added subsections, used-but-undefined terms, reverse cross-references, RSA 674:73 and conflict
+    treatment (with an optional adoption default from enacted text);
+  - loophole categories for reclassification, non-adoption and reasonable regulation; parity patterns; PA prevalence.
 
 ## 0.9.0 — 2026-10-18
 
