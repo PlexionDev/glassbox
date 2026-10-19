@@ -55,7 +55,7 @@ Not a width problem: part of the misses comes from the median being off centre (
 ## 2. Design
 
 ### 2.1 What is fixed
-- **The median stays exactly fixed.** G3 is applied to the champion's final draws for each county, after the champion's own range calibration. The two middle order statistics of the county's five-year totals are left untouched, so the reported p50 (type-7 quantile, `stats.range`) and the upper-middle draw are equal bit for bit. Every other draw moves to a target quantile, clipped at the middle draws so no draw changes places (model/src/dispersion.ts, `applyDispersion`).
+- **The median stays exactly fixed.** G3 is applied to the champion's final draws for each county, after the champion's own range calibration. The two middle order statistics of the county's five-year totals are left untouched, so the reported p50 (type-7 quantile, `stats.range`) and the upper-middle draw are equal bit for bit. Every other draw moves to a target quantile, clipped at the middle draws so no draw changes places (model/g3/dispersion.ts, `applyDispersion`).
 - **What can still move, stated plainly.** State totals are sums of county draws, so a state's median can shift when county spreads change; state bias and state skill are therefore no-worse checks (section 3). Year medians inside the five-year total can shift a little through the horizon tilt (2.4); they are reported, not held.
 - **Nothing else moves.** Scenario increments, eligibility, uptake and every non-baseline module are untouched. No city-specific path: places use the same mechanism and parameters, driven only by their own history.
 
@@ -89,7 +89,7 @@ Width starts narrower and grows with horizon at an estimated rate: each draw's y
 - **Fit criterion:** mean WIS over the 19 saved quantiles (Bracher et al. 2021, K = 9 plus the median) on log(units + 1), a proper score, so the fit cannot gain by narrowing ranges dishonestly (ground rule 7).
 
 ### 2.7 Code
-- `model/src/dispersion.ts` (this branch): `applyDispersion` (log and negative binomial shapes, middle draws held, clipping, horizon tilt), `nbQuantile`, `nbMeanForMedian`. Not wired into any run; production output and goldens unchanged.
+- `model/g3/dispersion.ts` (this branch): `applyDispersion` (log and negative binomial shapes, middle draws held, clipping, horizon tilt), `nbQuantile`, `nbMeanForMedian`. Not wired into any run; production output and goldens unchanged.
 - `tests/model/g3-dispersion.test.ts`: synthetic data. The five-year p50 and upper-middle draw are unchanged bit for bit under every shape; draws keep their order; upper and lower widths follow σ+ and σ−; the tilt leaves totals unchanged, narrows year 1 and widens year 5, and makes every year-on-year width step larger than without it; a median below 0.5 leaves the county unchanged (upper tail kept); the negative binomial's zero share equals P(N = 0) to the draw grid, zero-total draws have zero years, a smaller size gives a wider range; deterministic; bad parameters refused.
 - To come with the registration (not built): the fit (`pipeline/g3_fit.py`, origin-safe folds, written to validation/experiments/g3/), the wiring behind an off-by-default back-test flag, and the scoring script.
 

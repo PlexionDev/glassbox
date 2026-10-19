@@ -1,11 +1,11 @@
 /**
- * G3 (D-212) synthetic-data tests for model/src/dispersion.ts (not wired into any run): the five-year median is held
+ * G3 (D-212) synthetic-data tests for model/g3/dispersion.ts (not wired into any run): the five-year median is held
  * bit for bit, the draws keep their order, and each range shape behaves as designed (log widths, small-count
  * negative binomial with a zero mass, horizon tilt narrow early and wide late with totals unchanged).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyDispersion, nbMeanForMedian, nbQuantile } from "../../model/src/dispersion.ts";
+import { applyDispersion, nbMeanForMedian, nbQuantile } from "../../model/g3/dispersion.ts";
 import { normalInv } from "../../model/src/normal.ts";
 import { makeRng } from "../../model/src/rng.ts";
 import { quantile, range } from "../../model/src/stats.ts";

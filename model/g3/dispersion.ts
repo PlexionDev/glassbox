@@ -27,8 +27,8 @@
  * Random: none. The transform is deterministic given the champion's draws, so candidate and champion share every
  *         draw (common random numbers by construction).
  */
-import { normalInv } from "./normal.ts";
-import { quantile } from "./stats.ts";
+import { normalInv } from "../src/normal.ts";
+import { quantile } from "../src/stats.ts";
 
 export interface DispersionParams {
   shape: "log" | "nb";
