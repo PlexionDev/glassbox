@@ -115,3 +115,21 @@ test("refuses bad parameters", () => {
   assert.throws(() => applyDispersion(total, years, { shape: "log", sigmaUp: -1, sigmaDown: 0.2 }));
   assert.throws(() => applyDispersion(total, years, { shape: "log", sigmaUp: 0.2, sigmaDown: 0.2, theta: [0, 0] }));
 });
+
+test("downturn stress (scenario only): widens the downside only, median held, 1 = no change", () => {
+  const base = draws(400, 0.4, 21), one = draws(400, 0.4, 21), st = draws(400, 0.4, 21);
+  const prm = { shape: "log" as const, sigmaUp: 0.4, sigmaDown: 0.4 };
+  applyDispersion(base.total, base.years, prm);
+  applyDispersion(one.total, one.years, { ...prm, downturnStress: 1 });
+  applyDispersion(st.total, st.years, { ...prm, downturnStress: 1.25 });
+  assert.deepEqual(Array.from(one.total), Array.from(base.total));
+  assert.equal(range(st.total).p50, range(base.total).p50);
+  const s0 = sortedOf(base.total), s1 = sortedOf(st.total);
+  assert.ok(Math.abs(Math.log(quantile(s1, 0.9) / quantile(s0, 0.9))) < 1e-12);
+  assert.ok(quantile(s1, 0.1) < quantile(s0, 0.1));
+  const M = quantile(s0, 0.5);
+  assert.ok(Math.abs(Math.log(M / quantile(s1, 0.1)) / Math.log(M / quantile(s0, 0.1)) - 1.25) < 0.01);
+  assert.throws(() => applyDispersion(draws(400, 0.4, 1).total, draws(400, 0.4, 1).years, { ...prm, downturnStress: 0.8 }));
+  assert.throws(() => applyDispersion(draws(400, 0.4, 1).total, draws(400, 0.4, 1).years, { ...prm, downturnStress: Infinity }));
+  assert.throws(() => applyDispersion(draws(8, 0.4, 1).total, draws(8, 0.4, 1).years, { shape: "nb", size: 2, downturnStress: 1.25 }));
+});

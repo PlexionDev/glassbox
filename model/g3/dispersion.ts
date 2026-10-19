@@ -41,6 +41,10 @@ export interface DispersionParams {
   size?: number;
   /** Horizon tilt per forecast year (log weight per unit of normal score); absent = no tilt. */
   theta?: number[];
+  /** Downturn scenario only (Paul, 2026-10-19; D-212): a stress assumption, not a fitted relationship (labelled like
+   *  E-043). Multiplies the downside log width σ− ("log" shape only). Absent or 1 = typical economy and every scored
+   *  run; never fitted, never gated. */
+  downturnStress?: number;
 }
 
 /** Negative binomial P(N = k) for mean mu and size r, k = 0..kmax. */
@@ -99,6 +103,9 @@ export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], 
   // parameters are checked before any early return, so bad settings never pass silently
   if (p.shape === "log" && !((p.sigmaUp ?? 0) >= 0 && (p.sigmaDown ?? 0) >= 0)) throw new Error("sigmaUp and sigmaDown must be >= 0");
   if (p.shape === "nb" && !((p.size ?? NaN) > 0)) throw new Error("nb shape needs size > 0");
+  const kappa = p.downturnStress ?? 1;
+  if (!(Number.isFinite(kappa) && kappa >= 1)) throw new Error("downturnStress must be finite and >= 1 (a widening)");
+  if (kappa !== 1 && p.shape !== "log") throw new Error("downturnStress applies to the log shape only (small-count counties keep their fitted shape)");
   const H = yearDraws.length;
   const theta = p.theta;
   if (theta && theta.length !== H) throw new Error(`theta has ${theta.length} years, draws have ${H}`);
@@ -108,7 +115,7 @@ export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], 
   const z = p.z ?? normalInv;
   let target: (u: number) => number;
   if (p.shape === "log") {
-    const up = p.sigmaUp ?? 0, down = p.sigmaDown ?? 0;
+    const up = p.sigmaUp ?? 0, down = (p.sigmaDown ?? 0) * kappa;
     if (!(up >= 0 && down >= 0)) throw new Error("sigmaUp and sigmaDown must be >= 0");
     target = (u) => { const q = z(u); return M * Math.exp((q >= 0 ? up : down) * q); };
   } else {
