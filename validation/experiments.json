@@ -5802,7 +5802,10 @@
    "rule": "Fixed before any fetch, fit or score; identical to E-160's rule (pipeline/g2_score.py): D-211 fixed margins plus a 2-SE guard, D-191 beside. ADOPT only if every gate passes: T1 county five-year WIS falls by more than 1 SE; T2 state five-year WIS falls by more than 1 SE; C1 humming criterion 1 gating rows keep or improve their status; C2 group coverage; W county group WIS within 1%; B |median log error| by type and phase within 0.02; S county MAE within 1%, state within 3%; N state WIS within 3%, state |coverage - nominal| within 0.03; R retrocasts within 5% and no case leaves its 80% range; G goldens field diff after adoption.",
    "expected": "Positive beta; the one-year lag weakens it at turning points.",
    "registered": "2026-10-19",
-   "decisions": "D-215, D-217"
+   "decisions": "D-215, D-217",
+   "decision": "reject",
+   "closed": "2026-10-19",
+   "note": "REJECTED as registered (validation/experiments/e162/result.json): county five-year WIS 0.4693 -> 0.4691 (-0.00024, SE 0.00019; T1 passes); state WIS 0.3117 -> 0.3114 (-0.00029, SE 0.00044; T2 needs a fall beyond 1 SE, fails). Also fails C2 (size 20 to 100 50%; type suburban 50%; horizon year 5 80%), W (type suburban; type urban; phase expansion (start years 2010-2019); phase 2020; horizon year 5) and B (type suburban; type urban; phase expansion (start years 2010-2019); phase 2020): bust start years improve slightly (WIS 0.5748 -> 0.5717), expansion years and 2020 worsen, suburban and urban bias grows. Fitted betas change sign across folds (positive 2008-2014, negative from 2016). Champion unchanged."
   }
  ]
 }

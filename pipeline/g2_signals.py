@@ -49,6 +49,8 @@ CAL = "validation/baseline_backtest.json"
 SIGNALS = {
     "claims": {"experiment": "E-160", "grid": (-1.0, 0.5, 0.005), "seed": 160,
                "url": "https://oui.doleta.gov/unemploy/csv/ar539.csv", "file": "ar539.csv", "public": (2, 15)},
+    "qcew": {"experiment": "E-162", "grid": (-0.5, 1.0, 0.005), "seed": 162, "file": "qcew_state_2361_238.json", "public": (10, 1),
+             "url": "https://data.bls.gov/cew/data/files/{y}/csv/{y}_annual_singlefile.zip | https://data.bls.gov/cew/data/api/{y}/a/industry/{n}.csv"},
     "fdic": {"experiment": "E-161", "grid": (-0.5, 1.0, 0.005), "seed": 161, "file": "fdic_cld_by_state.json", "public": (4, 1),
              "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:{y}1231&agg_by=STALP&agg_sum_fields=LNRECONS&agg_limit=100&limit=1&format=json"},
 }
@@ -74,6 +76,8 @@ def fetch(sig: str) -> None:
     s = SIGNALS[sig]
     if sig == "fdic":
         return fetch_fdic()
+    if sig == "qcew":
+        return fetch_qcew()
     RAW.mkdir(parents=True, exist_ok=True)
     from pipeline.http import fetch_bytes  # project User-Agent, no personal data in headers
     body = fetch_bytes(s["url"], timeout=180)
@@ -101,6 +105,69 @@ def fetch_fdic() -> None:
             "sha256": hashlib.sha256(txt.encode()).hexdigest(), "response_sha256": shas}
     (RAW / f"{s['file']}.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     print({k: meta[k] for k in ("fetched", "sha256")})
+
+
+QCEW_CODES = ("2361", "238")
+
+
+def _qcew_rows(rows, y: int, out: dict) -> None:
+    """State (SS000), private (own 5), NAICS 2361 / 238 annual average employment; suppressed or zero -> missing."""
+    for r in rows:
+        a = r["area_fips"].strip('"')
+        if len(a) != 5 or not a.endswith("000") or a.startswith("US") or a[:2] > "56":
+            continue
+        if r["own_code"].strip('"') != "5" or r["industry_code"].strip('"') not in QCEW_CODES:
+            continue
+        if str(r.get("year", "")).strip('"') not in (str(y), "") or r.get("qtr", "A").strip('"') not in ("A", ""):
+            continue
+        sup = r.get("disclosure_code", "").strip('"') == "N"
+        v = None if sup else float(r["annual_avg_emplvl"] or 0)
+        out.setdefault(a[:2], {}).setdefault(str(y), {})[r["industry_code"].strip('"')] = v
+
+
+def fetch_qcew() -> None:
+    """D-217: documented QCEW products only. 1990-2013 annual single files (a copy already fetched from the same
+    product address is reused when GLASSBOX_RAW_DIR points at it), 2014-2024 annual CSV slices for 2361 and 238."""
+    import io
+    import os
+    import zipfile
+    from pipeline.http import download, fetch_bytes, sha256_of
+    d = RAW / "qcew"
+    d.mkdir(parents=True, exist_ok=True)
+    cached = Path(os.environ.get("GLASSBOX_RAW_DIR", ROOT / "data/raw")) / "bls_qcew_county"
+    out: dict = {}
+    files: dict = {}
+    for y in range(1990, 2014):
+        z = cached / f"qcew_{y}_singlefile.zip"
+        if not z.exists():
+            z = d / f"{y}_annual_singlefile.zip"
+            if not z.exists():
+                download(f"https://data.bls.gov/cew/data/files/{y}/csv/{y}_annual_singlefile.zip", z, timeout_s=900)
+        files[str(y)] = {"file": z.name, "sha256": sha256_of(z), "reused_from_existing_fetch": z.parent == cached}
+        with zipfile.ZipFile(z) as zz:
+            name = next(n for n in zz.namelist() if n.endswith(".csv"))
+            with zz.open(name) as f:
+                _qcew_rows(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace")), y, out)
+    for y in range(2014, 2025):
+        for n in QCEW_CODES:
+            body = fetch_bytes(f"https://data.bls.gov/cew/data/api/{y}/a/industry/{n}.csv", timeout=120)
+            files[f"{y}_{n}"] = {"sha256": hashlib.sha256(body).hexdigest()}
+            _qcew_rows(csv.DictReader(io.StringIO(body.decode("utf-8", errors="replace"))), y, out)
+    txt = json.dumps(out, sort_keys=True)
+    (RAW / SIGNALS["qcew"]["file"]).write_text(txt)
+    meta = {"fetched": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "sha256": hashlib.sha256(txt.encode()).hexdigest(), "inputs": files}
+    (RAW / f"{SIGNALS['qcew']['file']}.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+    print({k: meta[k] for k in ("fetched", "sha256")}, len(out))
+
+
+def qcew_by_year() -> dict[str, dict[int, float]]:
+    raw = json.loads((RAW / SIGNALS["qcew"]["file"]).read_text())
+    out: dict[str, dict[int, float]] = defaultdict(dict)
+    for s, ys in raw.items():
+        for y, v in ys.items():
+            if all(v.get(c) for c in QCEW_CODES):
+                out[s][int(y)] = v["2361"] + v["238"]
+    return out
 
 
 def fdic_by_year() -> dict[str, dict[int, float]]:
@@ -141,6 +208,9 @@ def x_table(sig: str) -> dict[tuple[int, str], float]:
         if sig == "claims":
             c = claims_by_year()
             _X[sig] = {(y, s): math.log(v / c[s][y - 1]) for s, ys in c.items() for y, v in ys.items() if c[s].get(y - 1, 0) > 0 and v > 0}
+        elif sig == "qcew":
+            c = qcew_by_year()  # x(o) = log(E(o - 1) / E(o - 2)): year o's averages are not public by 1 June o + 1
+            _X[sig] = {(y + 1, s): math.log(v / c[s][y - 1]) for s, ys in c.items() for y, v in ys.items() if c[s].get(y - 1, 0) > 0 and v > 0}
         elif sig == "fdic":
             c = fdic_by_year()
             _X[sig] = {(y, s): math.log(v / c[s][y - 1]) for s, ys in c.items() for y, v in ys.items() if c[s].get(y - 1, 0) > 0 and v > 0}
