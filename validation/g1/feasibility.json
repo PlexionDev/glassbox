@@ -1,0 +1,46 @@
+{
+ "description": "G1 feasibility on synthetic data only (cli/g1-feasibility.ts; D-209, E-155). No real permit value read; nothing fitted or scored on real data.",
+ "size": {
+  "states": 51,
+  "counties": 3162,
+  "draws": 5000,
+  "output_years": 6,
+  "observed_quarters": 1
+ },
+ "simulate_seconds": 3.097,
+ "max_relative_gap_counties_vs_state": 1.6041392454274711e-15,
+ "county_response_pooling": {
+  "units": 400,
+  "tau2_true": 0.09,
+  "tau2_hat": 0.098,
+  "mse_raw": 0.158,
+  "mse_pooled": 0.042
+ },
+ "damping_estimator_spread_true_0_6_H20": [
+  {
+   "quarters": 68,
+   "replications": 200,
+   "p10": 0.17,
+   "p50": 0.6,
+   "p90": 0.83
+  },
+  {
+   "quarters": 148,
+   "replications": 200,
+   "p10": 0.36,
+   "p50": 0.57,
+   "p90": 0.76
+  }
+ ],
+ "state_damping_pooling": {
+  "states": 51,
+  "quarters": 148,
+  "true_sd": 0.08,
+  "tau2_hat": 0.049,
+  "mse_raw": 0.029,
+  "mse_pooled": 0.018,
+  "median_bootstrap_se": 0.137,
+  "seconds": 1.356
+ },
+ "node": "v24.15.0"
+}
