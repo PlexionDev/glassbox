@@ -27,6 +27,7 @@ NOT_A_FIT = {
     "pipeline/e117_diagnosis.py": "hashes the city pool file (a refit's back-test input, sealed places already out); its values reach only the back-test, which drops sealed rows",
     "pipeline/cycle_bias.py": "passes the table's path to the back-test, which drops sealed rows at load (D-087; its rows record sealed_excluded); reads the back-test's rows only",
     "pipeline/g3d_score.py": "E-164: the path appears only in the back-test command text (the back-test drops sealed rows at load); reads the back-test's rows only",
+    "pipeline/g3e_score.py": "E-165: the path appears only in the back-test command text (the back-test drops sealed rows at load); reads the back-test's rows only",
     "pipeline/g3_score.py": "E-159: the path appears only in the back-test command text (the back-test drops sealed rows at load); reads the back-test's rows only",
     "pipeline/g3_diagnosis.py": "D-212: the path appears in the back-test command text (the back-test drops sealed rows at load); the module itself reads the table only through read_county_permits",
     "pipeline/eval_breakdowns.py": "D-207: passes the table's path to the back-test, which drops sealed rows at load (D-087; build() refuses rows without sealed_excluded); reads the back-test's rows only",
