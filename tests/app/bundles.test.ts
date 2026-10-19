@@ -130,3 +130,17 @@ test("each bill choice runs its own bill's overlay command (D-175: HB 2186's run
   assert.deepEqual(hb.separate_lines, ["adu_detached", "adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition"]);
   assert.ok(pa.choices!.filter((c) => c.kind === "bill").every((c) => c.bill), "every PA bill choice names its definition");
 });
+
+test("D-224: the long-run literature note sits beside the fee and parking results, numbers from the evidence base", async () => {
+  const { k1Note, K1_SCENARIOS } = await import("../../app/scripts/build-bundles.ts");
+  const t = k1Note();
+  assert.match(t, /median of 3\.85 percent more homes/);
+  assert.match(t, /against the model's 1\.54/);
+  assert.ok(K1_SCENARIOS.has("fee_benchmark") && K1_SCENARIOS.has("parking_benchmark"));
+  for (const [st, n] of [["pa", 3], ["nh", 2]] as const) {
+    const a = JSON.parse(readFileSync(join(ROOT, "app", "public", "bundles", st, "answers.json"), "utf8"));
+    const withNote = a.choices.filter((c: { limits: string[] }) => c.limits.some((l) => l.startsWith("The long-run literature")));
+    assert.equal(withNote.length, n, st);
+    assert.ok(withNote.every((c: { scenario: string }) => K1_SCENARIOS.has(c.scenario)), st);
+  }
+});

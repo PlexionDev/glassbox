@@ -73,6 +73,9 @@ function validateDistribution(d: Distribution | undefined, value: number | undef
     case "uniform":
       if (!(d.min < d.max)) return [`${where}: uniform needs min < max`];
       return v >= d.min && v <= d.max ? [] : [`${where}: value ${v} outside [${d.min}, ${d.max}]`];
+    case "lognormal":
+      if (!(d.median > 0 && d.sdlog > 0)) return [`${where}: lognormal needs median > 0 and sdlog > 0`];
+      return v === d.median ? [] : [`${where}: value ${v} must equal the lognormal median ${d.median}`];
     case "triangular":
       if (!(d.min <= d.mode && d.mode <= d.max && d.min < d.max)) return [`${where}: triangular needs min ≤ mode ≤ max`];
       return v >= d.min && v <= d.max ? [] : [`${where}: value ${v} outside [${d.min}, ${d.max}]`];

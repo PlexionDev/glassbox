@@ -209,6 +209,8 @@ def dist_range(p: dict) -> dict:
         return {"min": d["min"], "central": d.get("mode", v), "max": d["max"]}
     if d["type"] == "normal":
         return {"min": d["mean"] - Z975 * d["sd"], "central": d["mean"], "max": d["mean"] + Z975 * d["sd"]}
+    if d["type"] == "lognormal":  # D-224: 2.5th-97.5th percentiles, as for normal
+        return {"min": d["median"] * math.exp(-Z975 * d["sdlog"]), "central": d["median"], "max": d["median"] * math.exp(Z975 * d["sdlog"])}
     raise ValueError(d["type"])
 
 
@@ -221,6 +223,8 @@ def _draw(rng: random.Random, d: dict, v: float) -> float:
         return rng.triangular(d["min"], d["max"], d["mode"])
     if d["type"] == "normal":
         return rng.gauss(d["mean"], d["sd"])
+    if d["type"] == "lognormal":
+        return d["median"] * math.exp(d["sdlog"] * rng.gauss(0.0, 1.0))
     raise ValueError(d["type"])
 
 

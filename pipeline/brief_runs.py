@@ -97,7 +97,7 @@ def node_run(state: str, flags: list[str], out_dir: Path, extra: list[str] | Non
 
 
 def quantile(dist: dict, u: float) -> float:
-    """Inverse CDF of a fixed / uniform / triangular / normal assumption distribution."""
+    """Inverse CDF of a fixed / uniform / triangular / normal / lognormal assumption distribution."""
     t = dist["type"]
     if t == "uniform":
         return dist["min"] + u * (dist["max"] - dist["min"])
@@ -108,6 +108,10 @@ def quantile(dist: dict, u: float) -> float:
     if t == "normal":
         from statistics import NormalDist
         return NormalDist(dist["mean"], dist["sd"]).inv_cdf(u)
+    if t == "lognormal":  # D-224
+        import math
+        from statistics import NormalDist
+        return dist["median"] * math.exp(dist["sdlog"] * NormalDist().inv_cdf(u))
     raise ValueError(f"no quantile for distribution {t}")
 
 

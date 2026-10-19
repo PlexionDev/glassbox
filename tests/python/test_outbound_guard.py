@@ -60,6 +60,7 @@ GIT_REMOTE_ALLOW = {
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
+    "pipeline/k1_e166.py": "cmd = node cli/run.ts (E-166 before and after runs; offline)",
     "pipeline/g2_signals.py": "cmd = node cli/baseline-backtest.ts (champion and drift back-tests) or retrocast.run_command() (offline)",
     "pipeline/e074_mm_retune.py": "cmd = node cli/run.ts with as-of flags (offline model run)",
     "pipeline/e105_anchor.py": "cmd = node cli/baseline-backtest.ts or node cli/run.ts (retrocast.run_command) (offline)",

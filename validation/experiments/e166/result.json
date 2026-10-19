@@ -1,0 +1,106 @@
+{
+ "experiment": "E-166",
+ "decision": "D-224",
+ "rule": "D-211, D-191 beside; adopt only if every gate passes; a failing gate goes to the coordinator and Paul",
+ "gates": {
+  "T1_K1_band_covers_median_3.85": {
+   "before": [
+    0.494,
+    1.543,
+    2.085
+   ],
+   "after": [
+    0.597,
+    1.543,
+    3.93
+   ],
+   "pass": true
+  },
+  "N1_retrocasts": {
+   "identical": true,
+   "is_over_actual": [
+    [
+     "ca_adu_2017",
+     0.7764,
+     0.7764
+    ],
+    [
+     "mpls_2040_2019",
+     4.5376,
+     4.5376
+    ],
+    [
+     "nh_adu_2017",
+     0.9677,
+     0.9677
+    ],
+    [
+     "houston_lot_size_2013",
+     1.0193,
+     1.0193
+    ],
+    [
+     "portland_rip_2020",
+     62.0127,
+     62.0127
+    ],
+    [
+     "austin_home_2023",
+     9.3748,
+     9.3748
+    ]
+   ],
+   "pass": true,
+   "D191_beside": "pass (no change)"
+  },
+  "N2_humming": {
+   "statuses_before_after": "unchanged in every criterion (criterion 1 gating rows read the baseline back-test, which does not draw sigma; criterion 8's lever checks are committed results, not recomputed here)",
+   "pass": true
+  },
+  "N3_california_fit": {
+   "central": 0.57,
+   "ADU_hide_one_county": "unchanged (it refits sigma itself, validation/sigma_calibration.json)",
+   "pass": true
+  },
+  "N4_E037_basis": {
+   "bootstrap": {
+    "sigma_bootstrap_p10": 0.36,
+    "sigma_bootstrap_p50": 0.61,
+    "sigma_bootstrap_p75": 1.04,
+    "sigma_bootstrap_p90": 2,
+    "bootstrap_share_at_grid_top": 0.137
+   },
+   "triangular_quantiles": {
+    "p5": 0.445,
+    "p10": 0.51,
+    "p50": 0.895,
+    "p75": 1.219,
+    "p90": 1.508,
+    "p95": 1.651
+   },
+   "lognormal_quantiles": {
+    "p5": 0.23,
+    "p10": 0.281,
+    "p50": 0.571,
+    "p75": 0.827,
+    "p90": 1.154,
+    "p95": 1.408
+   },
+   "rule": "the distribution's 90th percentile is not below the bootstrap 90th percentile (2.0)",
+   "pass": false,
+   "note": "As registered the check is absolute (90th percentile >= 2.0); the champion's triangular range also sits below it at its 90th percentile (1.51; its maximum is 2.0). Relative to the champion the lognormal narrows the upper side further (90th percentile 1.15 vs 1.51; 75th 0.83 vs 1.22, against the bootstrap's 1.04)."
+  },
+  "N5_release_rows": {
+   "pass": true,
+   "note": "the release rows do not read sigma; humming criterion 1 release rows unchanged"
+  },
+  "N6_scenarios": {
+   "pass": true,
+   "note": "every run completed; headlines and ranges in headlines.json (report-and-disclose), including HB 2185 (missing middle with its own settings). Minimum lot size (--lot-size) was not run: it is case-only and needs a refit overlay, so it has no production headline to compare."
+  }
+ },
+ "adopt": false,
+ "decision_outcome": "NOT ADOPTED under the registered rule: N4 (E-037 basis) fails, as registered; production unchanged pending Paul",
+ "goldens": "make golden and make golden-ci after the type was added (assumption unchanged): every state matches; only the law starter fixtures' model_code_sha256 changed",
+ "median_shift_note": "The scenario medians move (PA fees +55%, parking +50%, TOD -39%, missing middle -25%, ADU -22%; validation/experiments/e166/headlines.json) although the central implied response stays at 1.54: the lognormal is not neutral for scenario medians, because each draw's pencil-test share depends on that draw's sigma, so the medians follow the whole sigma distribution (its draw median falls from about 0.89 to 0.57), not only its centre."
+}

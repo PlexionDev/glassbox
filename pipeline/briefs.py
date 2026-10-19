@@ -61,6 +61,7 @@ DUR = f"{RUNS}/pa_durability.json"
 # Baseline bias (Paul, 2026-10-19): both the expansion-period figure (E-058 start years, the figure E-117 adopted; humming
 # criterion 4) and the full-cycle figure (start years 2005-2020), each with its start years, from the regenerated cycle file.
 CYCLE = "validation/baseline_cycle_bias.json"
+K1 = "validation/evidence/k01_output_response.json"  # D-224: the long-run literature note beside fee and parking results
 # D-222 (freeze audit item 7): the missing-middle limits, from the Model and Assumptions limits text, with the Portland
 # retrocast (calibration card) and the E-108c power figures anchored to their files.
 CARD = "validation/calibration_card.json"
@@ -726,6 +727,10 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
                     Lit("ref", "E-065"), ") was adopted after seeing results, so its scores are exploratory, not confirmatory."])
     if spec.scenario in ("parking_benchmark", "fee_benchmark") or spec.kind == "state":
         out.append(understatement_note(c))
+        if full:
+            out.append(k1_note(c))
+        elif spec.scenario in ("parking_benchmark", "fee_benchmark"):  # one-page fee and parking briefs: a pointer (R16 checked on the PDFs)
+            out.append(["Long-run studies put the response higher; see the full brief."])
     if spec.headline_block == "adu_all_types_scenario":
         # Where those lots are most common depends on the bill's reach: SB 1346's Planning Code leaves out both cities.
         where = (" where such lots are common" if spec.bill == "sb1346" else ", most of all in Philadelphia and Pittsburgh, where such lots are most common")
@@ -901,6 +906,16 @@ def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
         ["Also simplified (Model and Assumptions ", Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), "): ",
          *[seg for i, (t, b) in enumerate(lims) for seg in ([*title_segs(t[0].lower() + t[1:]), f" (likely bias: {b})"] + (["; "] if i < 2 else ["."]))]],
     ]
+
+
+def k1_note(c: Ctx) -> list[Seg]:
+    """Paul's note beside the fee and parking results (D-224): the long-run literature (K1) puts the response higher."""
+    g = "/syntheses/0"
+    return ["The long-run literature (", c.n("k1", g + "/result/n", "int"), " US studies) puts the response of construction higher than the "
+            "model's central value: a median of ", c.n("k1", g + "/result/median", "dp2"), " percent more homes for each percent of cost "
+            "removed, against the model's ", c.n("k1", g + "/glassbox_range/central", "dp2"), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
+            " estimates, with different methods and only one reporting standard errors; they measure the response to price, not to "
+            "development cost; and fees partly fall back on land prices, which offsets part of the effect (", Lit("ref", "K7"), ")."]
 
 
 def understatement_note(c: Ctx) -> list[Seg]:
@@ -1519,7 +1534,7 @@ PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
             "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
-            "card": CARD, "power": POWER}
+            "card": CARD, "power": POWER, "k1": K1}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -1615,6 +1630,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         "In New Hampshire the order is " + ", ".join(name(k).removeprefix("the ") for k in order_nh) + ".")
         + " Confidence follows the app's published label rules: the lowest of range width, data quality and checks against past reforms."])
     doc.add("p", ["Note on the parking and fee results. ", *understatement_note(c)])
+    doc.add("p", k1_note(c))
     doc.add("h3", ["Pennsylvania bills"])
     adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
     mm = ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
@@ -1702,6 +1718,7 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["pins"] = f"{RUNS}/{PINS}.json"
     if spec.kind == "state" or spec.scenario in ("parking_benchmark", "fee_benchmark"):
         rels["cycle"] = CYCLE
+        rels["k1"] = K1
     if spec.scenario == "missing_middle_benchmark":
         rels["card"] = CARD
         rels["power"] = POWER
