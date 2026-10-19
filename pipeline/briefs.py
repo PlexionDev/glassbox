@@ -1235,14 +1235,14 @@ def durability_check(c: Ctx) -> None:
 
 
 def durability_line(c: Ctx, spec: Spec) -> list[Seg]:
-    """One brief line (D-196): where the two bills differ on a loophole, the bill that leaves more open and the
-    narrower bill's section; from the law package's loophole scan (docs/generated/runs/pa_durability.json)."""
+    """The durability summary line (D-196; in the full brief since the R16 amendment, the one-page brief points to it):
+    where the two bills differ on a loophole, the bill that leaves more open; from the law package's loophole scan
+    (docs/generated/runs/pa_durability.json)."""
     durability_check(c)
     items: list[Seg] = []
     for j, d in enumerate(c.s["dur"].v("/differences")):
         b = f"/differences/{j}"
-        # The one-page line names the bills only; the sections that close each loophole are in the full brief's table
-        # (D-204: room for the SB 1346 reading within the one-page limit, R16).
+        # The line names the bills only; the sections that close each loophole are in the table below it (D-204).
         seg: list[Seg] = [c.text("dur", b + "/label"), ": ", c.text("dur", b + "/wider/status"), " in ", c.text("dur", b + "/wider/bill"), ", ",
                           c.text("dur", b + "/narrower_status"), " in ", c.text("dur", b + "/closing/bill")]
         if "caveat" in d:
