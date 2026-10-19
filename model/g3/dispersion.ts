@@ -1,6 +1,6 @@
 /**
- * G3 dispersion-only range shaping (D-212; docs/G3-DESIGN.md). NOT WIRED INTO ANY RUN: prepared for the G3
- * pre-registration; production output is unchanged.
+ * G3 dispersion-only range shaping (D-212; docs/G3-DESIGN.md). Used only by the back-test behind --g3-params (off by
+ * default; E-159, E-164, E-165, all rejected); production output is unchanged.
  *
  * What:   Reshapes one county's simulated draws (five-year totals and the years inside them) around a median that is
  *         held exactly: the two middle order statistics of the totals are left untouched, so the type-7 p50 (as
@@ -201,7 +201,9 @@ export function applyAnnualDispersion(total: Float64Array, yearDraws: Float64Arr
     if (lam < 1) {
       const sumAt = (l: number) => { let t = 0; for (let h = 0; h < H; h++) { const y0 = orig[h]![d]!; t += y0 + l * (yearDraws[h]![d]! - y0); } return t; };
       // rounding guard: never let the pulled-back total land on the wrong side of the middle value
-      for (let i = 0; i < 80 && lam > 0 && (t0 <= tLo ? sumAt(lam) > tLo : sumAt(lam) < tHi); i++) lam = i < 60 ? lam * (1 - 1e-12 * 2 ** i) : 0;
+      // (fixed after E-165's scoring, D-221 erratum: the earlier factor turned negative from the 41st pass; never reached in the scored run, whose median guards would have stopped it)
+      for (let i = 0; i < 40 && lam > 0 && (t0 <= tLo ? sumAt(lam) > tLo : sumAt(lam) < tHi); i++) lam = i < 30 ? lam * (1 - 1e-12 * 2 ** i) : 0;
+      lam = Math.max(0, lam);
       for (let h = 0; h < H; h++) { const y0 = orig[h]![d]!; yearDraws[h]![d] = y0 + lam * (yearDraws[h]![d]! - y0); }
       tNew = 0;
       for (let h = 0; h < H; h++) tNew += yearDraws[h]![d]!;

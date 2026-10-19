@@ -72,3 +72,18 @@ test("a year whose median is below 0.5 is left as is; deterministic; bad sizes r
   assert.throws(() => applyAnnualDispersion(a.total, a.years, [1, 1]));
   assert.throws(() => applyAnnualDispersion(a.total, a.years, [1, 1, 0, 1, 1]));
 });
+
+test("the five-year middle draws keep the champion's years exactly; odd draw counts hold too", () => {
+  const { total, years } = draws(12, 0.7, 19, 0.05);
+  const order = Array.from({ length: D }, (_, i) => i).sort((a, b) => total[a]! - total[b]! || a - b);
+  const mids = [order[Math.floor((D - 1) / 2)]!, order[Math.floor(D / 2)]!];
+  const before = mids.map((d) => years.map((y) => y[d]!));
+  applyAnnualDispersion(total, years, Array(H).fill(0.6));
+  mids.forEach((d, k) => assert.deepEqual(years.map((y) => y[d]!), before[k]));
+  const odd = draws(12, 0.7, 23);
+  const t = odd.total.slice(0, 999), ys = odd.years.map((y) => y.slice(0, 999));
+  const tp = range(t).p50, yp = ys.map(p50);
+  applyAnnualDispersion(t, ys, Array(H).fill(0.6));
+  assert.equal(range(t).p50, tp);
+  ys.forEach((y, h) => assert.equal(p50(y), yp[h]));
+});
