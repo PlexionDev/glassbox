@@ -781,3 +781,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | G0 (D-206): pre-registered E-156 (measurement map; two output labels corrected, text only) | none (registration only) |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-156 (D-206): measurement map and test; outcome and net-homes labels corrected (text only); goldens accepted after a field diff (two text leaves) | make golden and golden-ci; field diff; law tests |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | G0 (D-206): pre-registered E-157 (rolling-origin width pools, as-of pool guard, leak-free coverage) | none (registration only) |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | E-157 (D-206): --loo-rolling pool and test; --as-of refuses all-origin metro and split pools; humming reports leak-free coverage (0.78 vs 0.727 all origins) | node tests; make humming; goldens unchanged |

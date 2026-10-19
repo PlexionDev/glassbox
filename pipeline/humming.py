@@ -539,7 +539,24 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq) -> dict:
             "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
         },
         "rows": rows, "retrocast_cases": cases, "plot": plot,
+        "leak_free_origins": leak_free_coverage(),
     }
+
+
+LEAK_FREE_ORIGINS = ("2016", "2018", "2019")  # their --loo width pools hold only earlier origins (G0 item 4, D-206, E-157)
+
+
+def leak_free_coverage() -> dict:
+    """County 80% coverage of the baseline back-test on the origins whose range widths come only from outcomes observed by
+    them (2016, 2018, 2019), beside the all-origin figure: origins 2010-2014 take widths from later origins (E-058 --loo)."""
+    bo = json.loads((V / "baseline_benchmarks.json").read_text())["by_origin"]
+    num = sum(bo[o]["forecasters"]["model"]["coverage_80"] * bo[o]["counties"] for o in LEAK_FREE_ORIGINS)
+    den = sum(bo[o]["counties"] for o in LEAK_FREE_ORIGINS)
+    alln = sum(v["counties"] for v in bo.values())
+    allc = sum(v["forecasters"]["model"]["coverage_80"] * v["counties"] for v in bo.values()) / alln
+    return {"origins": list(LEAK_FREE_ORIGINS), "coverage_80": round(num / den, 3), "county_rows": den,
+            "all_origins_coverage_80": round(allc, 3), "target": "80% (band 70-90)",
+            "note": "origins 2010-2014 have widths from later origins' errors (non-overlapping, not rolling); E-157"}
 
 
 # --------------------------------------------------------------------------- criteria 2-8
@@ -965,7 +982,12 @@ def markdown(doc: dict) -> str:
     s = doc["summary"]
     o += ["", f"Summary: {s[MET]} met, {s[NOT_MET]} not met, {s[NYM]} not yet measurable.", ""]
     c1 = c[0]
-    o += ["## 1. Calibration", "", c1["target"] + ".", "", "Definitions:", ""]
+    o += ["## 1. Calibration", "", c1["target"] + ".", ""]
+    lf = c1.get("leak_free_origins")
+    if lf:
+        o += [f"Leak-free origins ({', '.join(lf['origins'])}; widths only from outcomes observed by each origin, E-157): county 80% coverage "
+              f"{lf['coverage_80']} vs 80% target (band 70-90), against {lf['all_origins_coverage_80']} on all origins.", ""]
+    o += ["Definitions:", ""]
     o += [f"- **{k.replace('_', ' ')}**: {v}." for k, v in c1["definitions"].items()]
     o += ["", "![Calibration plot](humming/calibration.svg)", "", "![PIT histogram](humming/pit.svg)", "",
           "| Level | Horizon | Breakdown | 80% | 95% CI | 50% | 95% CI | Median width (units) | Median width (relative) | n obs | n cases | Status 80 / 50 |",

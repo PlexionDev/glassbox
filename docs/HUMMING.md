@@ -19,6 +19,8 @@ Summary: 2 met, 3 not met, 3 not yet measurable.
 
 80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts.
 
+Leak-free origins (2016, 2018, 2019; widths only from outcomes observed by each origin, E-157): county 80% coverage 0.78 vs 80% target (band 70-90), against 0.727 on all origins.
+
 Definitions:
 
 - **central range**: L% range = draws' quantiles (1 - L)/2 and (1 + L)/2; 80% = p10-p90 as published, 50% = p25-p75 from the same draws.

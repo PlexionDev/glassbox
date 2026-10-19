@@ -435,6 +435,9 @@ const SENS_MODE = values.live && values.sensitivity === "auto" ? "cache-only" : 
 if (!["auto", "compute", "cache-only", "skip"].includes(SENS_MODE)) throw new Error(`--sensitivity ${SENS_MODE}: use auto, compute, cache-only or skip`);
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
 const DATA = values["data-dir"]!;
+// G0 (D-206, E-157): the metro and split pools are built from every back-test origin 2010-2019 (outcomes to 2024), so an
+// as-of run would read outcomes after its cutoff.
+if (values["as-of"] && (values["baseline-metro"] || values["baseline-split"])) throw new Error("--as-of: --baseline-metro and --baseline-split pools are fitted on outcomes to 2024 (after any as-of cutoff); not allowed (D-206)");
 /** State ADU laws already in force, by state FIPS → their parameters in scenarios.yaml (D-052). */
 const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string; inForceFrom: string }> = {
   "33": { label: "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)", ownerOccupancyShare: "nh_adu_owner_occupancy_share", parkingShare: "nh_adu_parking_required_share", inForceFrom: "2017-06-01" },
