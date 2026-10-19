@@ -751,3 +751,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | L10 final-review LOW (D-201): a policy-scan exception excuses only a robots.txt refusal | make test; make golden and golden-ci; make rules-check; make law-health |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | L10 (D-201): parametrized test that a policy-scan exception never excuses a gate failure or a redirect | make test; make golden and golden-ci; make rules-check; make law-health |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the reviewed re-pull exception narrowing and its regression test. | Branch reviewed; tests and golden green on the merge |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | D-202: E-127 closed; bias disclosed with both figures at the freeze; 5+ growth post-freeze | make rules-check |
