@@ -95,6 +95,10 @@ Width starts narrower and grows with horizon at an estimated rate: each draw's y
 - `tests/model/g3-dispersion.test.ts`: synthetic data. The five-year p50 and upper-middle draw are unchanged bit for bit under every shape; draws keep their order; upper and lower widths follow σ+ and σ−; the tilt leaves totals unchanged, narrows year 1 and widens year 5, and makes every year-on-year width step larger than without it; a median below 0.5 leaves the county unchanged (upper tail kept); the negative binomial's zero share equals P(N = 0) to the draw grid, zero-total draws have zero years, a smaller size gives a wider range; deterministic; bad parameters refused.
 - To come with the registration (not built): the fit (`pipeline/g3_fit.py`, origin-safe folds, written to validation/experiments/g3/), the wiring behind an off-by-default back-test flag, and the scoring script.
 
+## Registration (E-159, 2026-10-19)
+
+G1 was scored and not adopted (E-155, D-209), so the champion is unchanged. G3 is registered as **E-159** in validation/experiments.json (the rule text there governs). The registration keeps section 3's gates and adds: champion scored as the humming report scores it; state coverage now runs over-wide, so a move toward the band counts as an improvement, not a no-worse failure; D-191 verdicts beside every D-211 check. Registered simplifications of section 2, stated so nothing is silently changed: fixed penalties (ridge 0.001; state shrinkage n / (n + 200)) instead of a leave-one-state-out choice; every driver kept (no one-SE drop); the horizon rate pooled over county types within each size bin; no type deviation for the negative binomial; z the standard normal quantile. Code: pipeline/g3_fit.py (origin-safe fit), cli/baseline-backtest.ts `--g3-params` (off by default), pipeline/g3_score.py (the gates). Downturn widening stays out of the fit and the scoring (scenario only, no double count).
+
 ## 3. Draft pre-registration (DRAFT: not registered)
 
 validation/experiments/g3/prereg_draft.json holds the same text. Final registration waits for G1's verdict; the champion is whatever stands after G1.
