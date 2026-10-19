@@ -221,7 +221,7 @@ def build() -> dict:
                              "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."}))
     bills = [
         ("HB 2186", "adu_benchmark", pa, "HB 2186 (ADU by right, all municipalities): detached ADUs only (its headline counts all ADU types, D-175)", False),
-        ("SB 1346", "adu_benchmark", runs["SB 1346"], "SB 1346 (ADU by right, Philadelphia and Pittsburgh excluded)", False),
+        ("SB 1346", "adu_benchmark", runs["SB 1346"], "SB 1346 (ADU by right; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel)", False),
         ("HB 2185", "missing_middle_benchmark", runs["HB 2185"], "HB 2185 (duplex to quadplex by right, no parking minimums for them)", False),
         ("HB 2155", "parking_benchmark", pa, "HB 2155 (no municipal parking minimums): parking benchmark unchanged", True),
     ]

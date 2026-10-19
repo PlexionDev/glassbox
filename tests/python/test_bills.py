@@ -218,11 +218,12 @@ def test_house_vs_senate_adu_comparison():
     # SB 1346's 14-day ADU deemed approval runs as a proposal input (E-080); HB 2186 has no deadline.
     assert topics["approval_deadline"]["SB 1346"]["model"] == ["flag"] and topics["approval_deadline"]["SB 1346"]["values"]["deadline_days"] == 14
     assert topics["approval_deadline"]["HB 2186"]["clauses"] == []
-    # Both reach quotes, and no caveat outside SB 1346's own definition.
+    # Both reach quotes; SB 1346's reach is stated with the counsel caveat (D-204, superseding the rule that kept the
+    # caveat in SB 1346's own definition only).
     quotes = {r["quote"] for rows in d["reach"].values() for r in rows}
     assert '"Municipality." A city, borough, incorporated town,' in quotes
     assert '"Municipality," any city of the second class A or third' in quotes
-    assert "caveat" not in json.dumps(d).lower()
+    assert "is a question for counsel" in d["note"] and "confirmed" not in json.dumps(d).lower()
     for m in excl.values():
         sb = load("sb1346")
         assert m["basis_clause"] in {c["id"] for c in sb["clauses"]}

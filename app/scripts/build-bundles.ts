@@ -47,7 +47,9 @@ export interface StateConfig {
   choices?: ChoiceConfig[];
   extra_choices?: ChoiceConfig[];
   /** shapes: folder written by `uv run python -m districts.app_shapes --state <abbr>` (D-081 boundaries, simplified). */
-  districts?: { run: string; shapes?: string; names?: Record<string, string>; scenarios: { choice: string; bill: string; chamber_of_origin: Chamber }[] };
+  districts?: { run: string; shapes?: string; names?: Record<string, string>;
+    /** reach_reading: the reading the bill's reach rests on, stated with the exclusion (D-204: SB 1346's counsel caveat). */
+    scenarios: { choice: string; bill: string; chamber_of_origin: Chamber; reach_reading?: string }[] };
 }
 export interface BundlesConfig {
   runs_dir: string; out_dir: string; default_choices: ChoiceConfig[]; states: StateConfig[];
@@ -476,7 +478,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     const nm = (code: string): string => d.names?.[code.split(":")[0]!] ?? code;
     const partial = Object.entries(ex.counties as Record<string, AnyRec>).filter(([, v]) => v.homes_reached > 0 && v.homes_reached < 1).map(([g]) => g);
     const none = Object.entries(ex.counties as Record<string, AnyRec>).filter(([, v]) => v.homes_reached === 0).map(([g]) => g);
-    return `${sd.bill} does not reach ${(ex.places as string[]).length} municipalities (${(ex.places as string[]).map(nm).join(", ")}).${none.length ? ` Counties it does not reach at all (${none.map(nm).join(", ")}) show zero.` : ""}${partial.length ? ` In counties it reaches only in part (${partial.map(nm).join(", ")}), the county's ${sd.bill} figure, which already leaves the excluded municipality out, is spread over all of that county's districts by population, so districts inside the excluded municipality show homes the bill does not allow there and the county's other districts are understated.` : ""}`;
+    return `${sd.bill} does not reach ${(ex.places as string[]).length} municipalities (${(ex.places as string[]).map(nm).join(", ")})${sd.reach_reading ? `: ${sd.reach_reading}` : ""}.${none.length ? ` Counties it does not reach at all (${none.map(nm).join(", ")}) show zero.` : ""}${partial.length ? ` In counties it reaches only in part (${partial.map(nm).join(", ")}), the county's ${sd.bill} figure, which already leaves the excluded municipality out, is spread over all of that county's districts by population, so districts inside the excluded municipality show homes the bill does not allow there and the county's other districts are understated.` : ""}`;
   }).filter(Boolean).join(" ");
   const ref = answers.runs[d.run]!;
   const gap = shapes ? shareGap(lr, shapes.countyShares) : null;

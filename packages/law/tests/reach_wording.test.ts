@@ -144,3 +144,32 @@ test("SB 1346 reach statements carry the reading from the reach rows (D-204): br
     assert.ok(app.includes(`Municipalities Planning Code (${reading})`), `${f}: the app's SB 1346 description`);
   }
 });
+
+test("every surface that states SB 1346's reach passes the guard (D-204): comparison, docs, bill files, app, external benchmarks, durability pages", async () => {
+  const { estimates, runSettings } = await import("../src/loopholes.ts");
+  const { estimatesExtract, estimatesHtml } = await import("../src/loophole_report.ts");
+  const { mpcReading } = await import("../src/reach.ts");
+  const strings = (x: any): string[] => typeof x === "string" ? [x] : Array.isArray(x) ? x.flatMap(strings) : x && typeof x === "object" ? Object.values(x).flatMap(strings) : [];
+  const files: [string, string][] = [];
+  for (const f of ["docs/POLICY_SCENARIO_COMPARISON.md", "docs/generated/policy-scenario-comparison/comparison.html", "docs/MODEL_AND_ASSUMPTIONS.md", "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
+    "docs/EXTERNAL-BENCHMARKS.md", "bills/README.md", "packages/law/README.md"]) if (existsSync(join(ROOT, f))) files.push([f, readFileSync(join(ROOT, f), "utf8")]);
+  for (const f of ["bills/definitions/sb1346.json", "bills/definitions/adu_hb2186_vs_sb1346.json", "app/bundles.config.json", "app/public/bundles/pa/answers.json", "app/public/bundles/pa/districts/manifest.json"])
+    if (existsSync(join(ROOT, f))) files.push([f, strings(JSON.parse(readFileSync(join(ROOT, f), "utf8"))).join("\n")]);
+  // Markdown paragraphs are hard-wrapped: join continuation lines so a sentence is checked whole.
+  const unwrap = (t: string) => t.replace(/\n(?!\s*[-|#*>]|\s*\n|\s*\d+\.)\s*/g, " ");
+  const caveatErrs = (t: string, f: string) => wordingErrors(t, SUBS_PA, null, f).filter((e) => /SB 1346 \/ the MPC/.test(e) && /with no (caveat|hedge)/.test(e));
+  for (const [f, t] of files) assert.deepEqual(caveatErrs(f.endsWith(".md") ? unwrap(t) : t, f), [], f);
+  // The durability report with its estimates, and the R14 estimates page.
+  const lib = library(PA);
+  const findings = { "HB 2186": scan("HB 2186", PA, lib), "SB 1346": scan("SB 1346", PA, lib) } as Record<BillNo, ReturnType<typeof scan>>;
+  const range = (a: number, b: number, c: number) => ({ p10: a, p50: b, p90: c });
+  const docs = runSettings(PA[0]);
+  const runs = { hb2186: { run_id: "aaaaaaaaaaaa", state_fips: "42", reproduce: { command: `make setup && ${"node cli/run.ts --state 42 --adu-headline all_types"}`, model_code_sha256: "0" }, adu_all_types_scenario: { increment_vs_baseline: { five_year_total: range(4000, 7000, 11000) } } },
+    sb1346: { run_id: "bbbbbbbbbbbb", state_fips: "42", reproduce: { command: docs.sb1346 ? "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types" : "", model_code_sha256: "0" },
+      adu_all_types_scenario: { increment_vs_baseline: { five_year_total: range(3900, 6800, 10700) } }, approval_clock_scenario: { increment_vs_baseline: { five_year_total: range(20, 80, 210) } } } };
+  const ests = estimates(findings, runs, lib);
+  const page = estimatesHtml(estimatesExtract(ests, runs, PA[0].snapshot_date, mpcReading(PA[0])), lib, "x.json");
+  assert.deepEqual(caveatErrs(page.html, "estimates page"), []);
+  assert.deepEqual(caveatErrs(reportHtml(lib, findings, page.body, ests, PA[0].snapshot_date), "report"), []);
+  assert.ok(page.html.replace(/&quot;/g, "\"").replace(/&#39;/g, "'").includes(mpcReading(PA[0])), "the estimates page states the reading");
+});

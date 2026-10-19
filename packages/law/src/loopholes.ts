@@ -227,7 +227,7 @@ export function runSettings(pa: Snap, snaps: Snap[] = [pa]): Record<"hb2186" | "
   return {
     hb2186: base({ "adu-headline": "all_types" }, [adu]),
     sb1346: base({ "exclude-places": EXCLUDE, "approval-clock": "pa_sb1346", "adu-headline": "all_types" },
-      [adu, clock, { id: "coverage_gap_used", lever: "adu_by_right", mapping: "option", description: "Coverage gap as written: in the project reading (D-093), not a court decision, the MPC does not reach Philadelphia or Pittsburgh (--exclude-places)." }]),
+      [adu, clock, { id: "coverage_gap_used", lever: "adu_by_right", mapping: "option", description: "Coverage gap as written: the Planning Code's definition does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (--exclude-places)." }]),
     // The coverage-gap pair check (D-201): SB 1346's run without the clock, to show the all-types block the gap reads
     // does not depend on --approval-clock, so the two runs differ, for that block, only by --exclude-places.
     sb1346_noclock: base({ "exclude-places": EXCLUDE, "adu-headline": "all_types" },
@@ -329,13 +329,13 @@ export function estimates(findings: Record<BillNo, Finding[]>, runs: { hb2186: a
         const r = get(src, CLOCK);
         if (!r) throw new Error("run file has no approval_clock_scenario");
         out.push({ bill, category: f.category, kind: "clock_increment", run_ids: [src.run_id], p10: r.p10, p50: r.p50, p90: r.p90,
-          note: "Homes a 14-day deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. Two limits push it low for HB 2186: the model applies the clock only where the MPC reaches (Philadelphia and Pittsburgh left out in the project reading D-093, not a court decision), and only to detached ADUs (the benchmark), not the other ADU types.",
+          note: "Homes a 14-day deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. Two limits push it low for HB 2186: the model applies the clock only where the MPC reaches (the reach check states the Planning Code reading and its question for counsel), and only to detached ADUs (the benchmark), not the other ADU types.",
           ...tag(f.category, pending, runs, findings[bill], lib) });
       }
       if (m.kind === "exclusion") {
         const a = get(runs.hb2186, ALL_TYPES), b = get(runs.sb1346, ALL_TYPES);
         out.push({ bill, category: f.category, kind: "difference_of_runs", run_ids: [runs.hb2186.run_id, runs.sb1346.run_id], p10: a.p10 - b.p10, p50: a.p50 - b.p50, p90: a.p90 - b.p90,
-          note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded (project readings D-175 and D-093, not court decisions; the pair differs, for this block, only by the exclusion: SB 1346's clock does not change it). The range has no stated coverage level. The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, which pushes the figure low, most in Philadelphia.",
+          note: "All-types ADU increment with every municipality reached minus the same under the Planning Code's reach, as the reach check reads it with its question for counsel (the pair differs, for this block, only by the exclusion: SB 1346's clock does not change it). The range has no stated coverage level. The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, which pushes the figure low, most in Philadelphia.",
           ...tag(f.category, pending, runs, findings[bill], lib) });
       }
     }

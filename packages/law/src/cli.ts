@@ -272,7 +272,8 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
 export function starterFor(home: Home, kind: Kind, settings: Record<string, number | boolean>, snaps: any[]): { bill: StarterBill; checks: ReturnType<typeof checkStarterBill>; reachLimit?: string; notes?: string[] } {
   if (home === "NH") { const bill = buildNHStarterBill(kind, settings, snaps); return { bill, checks: checkNHStarterBill(bill, snaps[0]), reachLimit: NH_TEMPLATES.act.appendix_reach_limit, notes: NH_TEMPLATES.act.appendix_notes?.[kind] ? [NH_TEMPLATES.act.appendix_notes[kind]] : [] }; }
   const bill = buildStarterBill(kind, settings, snaps);
-  return { bill, checks: checkStarterBill(bill, snaps[0]) };
+  // The appendix states the MPC reading from the reach rows, with its question for counsel (D-204).
+  return { bill, checks: checkStarterBill(bill, snaps[0]), reachLimit: `The run leaves out Philadelphia and Pittsburgh: ${mpcReading(snaps[0])} (reach check).` };
 }
 
 /** Output folder of a starter bill: outputs/law/starter/<kind> (Pennsylvania, as since L4) or .../nh/<kind>. */
@@ -413,7 +414,7 @@ function loopholes(v: Record<string, any>): number {
       pairing = { run_id: String(nc.run_id), checked: "SB 1346's all-types block is the same with and without --approval-clock pa_sb1346, so the coverage-gap pair differs, for that block, only by --exclude-places" };
     } else if (v["export-durability"]) throw new Error("--export-durability needs --run-sb-noclock (the coverage-gap pair check)");
     ests = estimates(findings, runs, lib);
-    const ext = estimatesExtract(ests, runs, pa.snapshot_date);
+    const ext = estimatesExtract(ests, runs, pa.snapshot_date, mpcReading(pa));
     const bad = verifyExtract(ext, runs);
     if (bad.length) throw new Error(bad.join("; "));
     const r14 = join(out, "r14/docs/generated");
