@@ -35,8 +35,8 @@ for (const kind of ["adu", "missing_middle"] as Kind[]) {
     const golden = join(PKG, "fixtures/starter", `nh_${kind}_golden.json`);
     if (accept) writeFileSync(golden, JSON.stringify(now, null, 1) + "\n");
     assert.deepEqual(now, JSON.parse(readFileSync(golden, "utf8")), "rerun with GLASSBOX_LAW_ACCEPT_GOLDEN=1 only for an intended change");
-    // A cross-act transplant is a question for counsel (D-200): flagged, never failed.
-    // Questions for counsel (D-200) are flagged, never failed: cross-act transplants, reverse cross-references, RSA 674:73.
+    // A cross-act transplant is a question for counsel (D-201): flagged, never failed.
+    // Questions for counsel (D-201) are flagged, never failed: cross-act transplants, reverse cross-references, RSA 674:73.
     assert.ok(checks.every((c) => c.status === "pass" || (c.status === "pending" && /number validator/.test(c.check)) || (c.status === "flag" && /cross-act|reverse cross-references|674:73|conflict treatment/.test(c.check))), JSON.stringify(checks));
   });
 }
@@ -165,7 +165,7 @@ test("NH reach and conflict check: every class reached, home rule procedural; co
   assert.deepEqual(JSON.parse(JSON.stringify([adu, mm])), JSON.parse(readFileSync(golden, "utf8")));
 });
 
-test("New Hampshire missing middle: § 603(g) carried by default; omitted parts logged; a dropped construction clause fails (D-200)", async () => {
+test("New Hampshire missing middle: § 603(g) carried by default; omitted parts logged; a dropped construction clause fails (D-201)", async () => {
   const { buildNHStarterBill, NH_TEMPLATES } = await import("../src/starter_nh.ts");
   const { loadSnapshots } = await import("../src/cli.ts");
   const S = loadSnapshots(true, "NH");
@@ -180,7 +180,7 @@ test("New Hampshire missing middle: § 603(g) carried by default; omitted parts 
   assert.deepEqual(adu.omitted.map((o) => o.source), ["b", "c", "d", "f", "g", "h"].map((l) => `MCA 76-2-345 (2)(${l})`));
 });
 
-test("New Hampshire transplant: terms carried or mapped to RSA 672:10, references re-pointed to paragraphs (D-200)", async () => {
+test("New Hampshire transplant: terms carried or mapped to RSA 672:10, references re-pointed to paragraphs (D-201)", async () => {
   const { buildNHStarterBill, checkNHStarterBill } = await import("../src/starter_nh.ts");
   const { loadSnapshots } = await import("../src/cli.ts");
   const S = loadSnapshots(true, "NH");
@@ -196,7 +196,7 @@ test("New Hampshire transplant: terms carried or mapped to RSA 672:10, reference
 });
 
 
-test("NH §4e (D-200): RSA 674:73 conforming amendment flagged; reverse cross-references listed", () => {
+test("NH §4e (D-201): RSA 674:73 conforming amendment flagged; reverse cross-references listed", () => {
   const b = buildNHStarterBill("adu", {}, SNAPS);
   const checks = checkNHStarterBill(b, NH);
   const c = checks.find((x) => /674:73/.test(x.check))!;

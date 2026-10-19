@@ -172,7 +172,7 @@ def test_recheck_with_no_source_fails():
 
 
 def test_recheck_scans_the_home_page_policy_links_and_demotes_on_change():
-    """D-200: the first pass records each host's policy links; a link added or removed later demotes."""
+    """D-201: the first pass records each host's policy links; a link added or removed later demotes."""
     src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
     j, doc = {"abbr": "NH", "adapter": "nh"}, {"sources": [src]}
     notes: list[str] = []
@@ -191,7 +191,7 @@ def test_unreadable_terms_demote_the_source():
 
 
 def test_policy_scan_fails_closed_on_redirects_robots_and_ai_signals():
-    """D-200 review: a home page that cannot be scanned never lets the re-pull through silently."""
+    """D-201 review: a home page that cannot be scanned never lets the re-pull through silently."""
     src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
     j, doc = {"abbr": "NH", "adapter": "nh"}, {"sources": [src]}
 

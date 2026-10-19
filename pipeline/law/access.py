@@ -91,10 +91,10 @@ class TermsChanged(RuntimeError):
 
 class TermsUnreadable(TermsChanged):
     """The terms page could not be read (an HTTP error, an empty page, or the reviewed passage gone): the source is
-    then limited, as for changed terms (D-200), not merely failed; a network fault (no response) stays a failure."""
+    then limited, as for changed terms (D-201), not merely failed; a network fault (no response) stays a failure."""
 
 
-# AI signals outside robots.txt (D-200): a response header or a page's robots meta tag that reserves the content from
+# AI signals outside robots.txt (D-201): a response header or a page's robots meta tag that reserves the content from
 # AI or text-and-data mining refuses the download under the AI-agent rule.
 AI_HEADER_NO = re.compile(r"\b(noai|noimageai)\b", re.I)
 AI_META_NO = re.compile(r"<meta\b(?=[^>]*\bname=[\"'](?:robots|[a-z-]*bot)[\"'])(?=[^>]*\bcontent=[\"'][^\"']*\b(noai|noimageai)\b)[^>]*>", re.I)
@@ -155,7 +155,7 @@ class Gate:
         self.robots_text: dict[str, str] = {}  # the rules as read, by host (quoted in provenance)
         self.cleared: dict[str, dict] = {}
         self._last: dict[str, float] = {}
-        # The robots and terms files as read, byte for byte, for the snapshot's raw/ folder (D-200): name -> bytes.
+        # The robots and terms files as read, byte for byte, for the snapshot's raw/ folder (D-201): name -> bytes.
         self.access_files: dict[str, bytes] = {}
         self.last_headers = None  # headers of the last response (AI signals, Retry-After)
 
@@ -178,7 +178,7 @@ class Gate:
             return r.read()
 
     def archive(self, raw: Path, src: dict) -> list[dict]:
-        """Write one source's robots and terms files, as read in this run, into raw/_access/ byte for byte (D-200);
+        """Write one source's robots and terms files, as read in this run, into raw/_access/ byte for byte (D-201);
         their entries for the provenance file."""
         out = []
         mine = {f"_access/{h}_robots.txt" for h in src["hosts"]} | {f"_access/{src['id']}_terms.html"}
@@ -288,7 +288,7 @@ class Gate:
             wait = 2 ** attempt * 2
             try:
                 body = self._get(url, getter)
-                if sig := ai_signals(self.last_headers, body):  # AI signals beyond robots.txt (D-200)
+                if sig := ai_signals(self.last_headers, body):  # AI signals beyond robots.txt (D-201)
                     raise PermissionError(f"{url}: AI-agent rule: {'; '.join(sig)}")
                 return body
             except urllib.error.HTTPError as exc:
@@ -297,7 +297,7 @@ class Gate:
                 if exc.code not in (429, 500, 502, 503, 504) or attempt == retries:
                     raise RuntimeError(f"{url}: HTTP {exc.code}") from exc
                 try:
-                    wait = retry_after(exc.headers, wait)  # the server's Retry-After, when it gives one (D-200)
+                    wait = retry_after(exc.headers, wait)  # the server's Retry-After, when it gives one (D-201)
                 except RetryTooLong as too_long:
                     raise RuntimeError(f"{url}: HTTP {exc.code}; {too_long}") from exc
             except (urllib.error.URLError, TimeoutError, ConnectionResetError) as exc:

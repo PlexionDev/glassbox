@@ -1,5 +1,5 @@
 /**
- * Generated text (D-200): no personal name, and no project decision printed as a "ruling". Project decisions are kept
+ * Generated text (D-201): no personal name, and no project decision printed as a "ruling". Project decisions are kept
  * by their D-numbers and printed as "project reading (D-...), not a court decision".
  */
 
@@ -36,7 +36,7 @@ test("generated reach checks, bills and durability reports carry no personal nam
   for (const t of texts) assert.ok(!NAMES.test(t), t.match(/.{0,60}(Paul|ruling).{0,60}/i)?.[0] ?? "");
 });
 
-test("outputs built from the stored corpus carry no personal name and no 'ruling' (D-200 review)", { skip: !existsSync(join(PKG, "../../data/law/pa/latest.json")) && "corpus not acquired" }, () => {
+test("outputs built from the stored corpus carry no personal name and no 'ruling' (D-201 review)", { skip: !existsSync(join(PKG, "../../data/law/pa/latest.json")) && "corpus not acquired" }, () => {
   const PA = loadSnapshots(false, "PA"), NH = loadSnapshots(false, "NH");
   const texts = [reachHtml(reachResults(PA), PA[0].snapshot_date), reachHtml(reachResultsNH(NH), NH[0].snapshot_date, "New Hampshire"), JSON.stringify(reachResults(PA))];
   for (const [home, snaps] of [["PA", PA], ["NH", NH]] as const) for (const kind of ["adu", "missing_middle"] as const) {
@@ -48,7 +48,7 @@ test("outputs built from the stored corpus carry no personal name and no 'ruling
   for (const t of texts) assert.ok(!NAMES.test(t), t.match(/.{0,60}(Paul|ruling).{0,60}/i)?.[0] ?? "");
 });
 
-test("a stored pre-D-200 snapshot is read with today's wording, its official text untouched", async () => {
+test("a stored pre-D-201 snapshot is read with today's wording, its official text untouched", async () => {
   const { normalizeLegacy } = await import("../src/cli.ts");
   const old = { coverage: { tier: "full", ruling: "Paul, 2026-10-18 (D-186): counts as Full" }, records: { statute_section: [{ id: "x", text: "a court ruling under Paul's estate" }],
     reach: [{ decision: "D-175; Paul, 2026-10-18", provenance: { confidence: "ruling", confidence_note: "reach read from the cited definition; Paul's ruling recorded in decision" } }] } };

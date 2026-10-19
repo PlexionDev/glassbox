@@ -26,7 +26,7 @@ export function estimatesExtract(ests: Estimate[], runs: { hb2186: any; sb1346: 
   return { as_of: asOf, runs: { hb2186: run(runs.hb2186, "HB 2186"), sb1346: run(runs.sb1346, "SB 1346") },
     estimates: ests.map(extractEstimate) };
 }
-/** An estimate as the numbers files hold it: its status text, pending flag and bias list (D-200), runs and range. */
+/** An estimate as the numbers files hold it: its status text, pending flag and bias list (D-201), runs and range. */
 const extractEstimate = (e: Estimate) => ({ bill: e.bill, label: e.category, status: statusText(e), pending: e.pending, direction: e.direction,
   biases: e.biases, runs: e.run_ids.map((id) => ({ run_id: id })), p10: e.p10, p50: e.p50, p90: e.p90 });
 /** The estimates' biases under the table: each estimate's reasons, low and high. */
@@ -166,7 +166,7 @@ ${body}
 export function durabilityDocument(lib: LibraryEntry[], findings: Record<BillNo, Finding[]>, ests: Estimate[], asOf: string, version: string): any {
   const V = { "HB 2186": "PN 3373", "SB 1346": "PN 1747" } as Record<BillNo, string>;
   const cell = (f: Finding) => ({ status: f.status, ...(f.section ? { section: f.section } : {}) });
-  // The evidence grade travels with each row (D-200): enacted prohibitions elsewhere, not documented local uses.
+  // The evidence grade travels with each row (D-201): enacted prohibitions elsewhere, not documented local uses.
   const rows = lib.map((e) => ({ id: e.id, label: e.label, grade: e.grade ?? "no documented case", hb2186: cell(findings["HB 2186"].find((f) => f.category === e.id)!), sb1346: cell(findings["SB 1346"].find((f) => f.category === e.id)!) }));
   // Rows where the two bills differ, with the narrower bill's section; the caveat travels with the coverage row.
   const rank = { "open": 2, "partly open": 1, "closed": 0 } as Record<string, number>;
@@ -185,7 +185,7 @@ export function durabilityDocument(lib: LibraryEntry[], findings: Record<BillNo,
     estimates: ests.map((e) => ({ bill: e.bill, label: lib.find((x) => x.id === e.category)!.label, status: statusText(e), pending: e.pending, direction: e.direction,
       interval: e.kind === "clock_increment" ? "eighty_percent" : "approximate", biases: e.biases,
       p10: e.p10, p50: e.p50, p90: e.p90, runs: e.run_ids.map((id) => ({ run_id: id })) })),
-    // Per bill, the open loopholes the model does not price: each pushes the bill's estimates too high (D-200).
+    // Per bill, the open loopholes the model does not price: each pushes the bill's estimates too high (D-201).
     too_high: (Object.keys(findings) as BillNo[]).flatMap((b) => highBiases(findings[b], lib).map((x) => ({ bill: b, label: x.reason.replace(/ \((open|partly open)\): a bill-level loophole not priced by the model$/, ""),
       status: /\(partly open\)/.test(x.reason) ? "partly open" : "open" }))) };
 }

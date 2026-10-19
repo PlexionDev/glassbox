@@ -1,4 +1,4 @@
-"""Law corpus replication (D-200): committed text-hash manifests, and a check that the stored corpus reproduces them.
+"""Law corpus replication (D-201): committed text-hash manifests, and a check that the stored corpus reproduces them.
 
 What:   manifest   writes packages/law/manifests/<st>.json for each jurisdiction's latest stored snapshot: the
                    snapshot date and SHA-256, and per record the SHA-256 of its text (statute sections, bill versions,

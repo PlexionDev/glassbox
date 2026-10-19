@@ -247,7 +247,7 @@ export function leverSettingsNH(kind: Kind, s: Record<string, any>, home: Snap, 
 
 // --------------------------------------------------------------------------- §4e checks
 
-/** §4e (D-200): RSA 674:73 applies RSA 674:72, IV through IX to detached ADUs. A bill that changes or adds paragraphs
+/** §4e (D-201): RSA 674:73 applies RSA 674:72, IV through IX to detached ADUs. A bill that changes or adds paragraphs
  *  of 674:72 outside that range, with no conforming amendment to 674:73, is flagged. */
 export function conformingCheck(bill: StarterBill, home: Snap): Check {
   const sec = section(home, "674:73");

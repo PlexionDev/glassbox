@@ -232,7 +232,7 @@ def test_nrs_subheadings_after_the_history_note_are_removed():
 
 
 def test_ai_agent_rule_at_the_second_follow_level_stops_the_jurisdiction(tmp_path, monkeypatch):
-    """D-200: a refusal under the AI-agent rule on a second-level page re-raises, as at the first level."""
+    """D-201: a refusal under the AI-agent rule on a second-level page re-raises, as at the first level."""
     import pytest
     monkeypatch.setattr(J, "ROOT", tmp_path)
     j = {"abbr": "ZZ", "adapter": "generic", "source": "zz", "statutes": [{"id": "D", "url": "https://zz.gov/c", "follow": {"pattern": "x", "follow": {"pattern": "y"}}}]}

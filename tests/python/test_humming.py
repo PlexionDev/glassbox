@@ -212,6 +212,26 @@ def test_cycle_statement_is_the_generated_one_everywhere():
     assert st in (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
 
 
+def test_bias_disclosure_reports_both_figures():
+    """Paul (2026-10-19): wherever the baseline bias is disclosed, the expansion-period figure (E-058 start years) and the
+    full-cycle figure (start years 2005-2020), each with its start years, generated from validation/baseline_cycle_bias.json."""
+    from pipeline.cycle_bias import disclosure, lean, year_list
+    cyc = json.loads((ROOT / "validation/baseline_cycle_bias.json").read_text())
+    text = disclosure(cyc)
+    w = cyc["windows"]
+    for k in ("e058_existing", "full_cycle"):
+        assert year_list(w[k]["start_years"]) in text and lean(w[k]["overall"]["median_signed_log_error"]) in text
+    assert year_list([2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019]) == "2010–2014, 2016 and 2018–2019"
+    assert lean(0.184) == "about 17% under the actual" and lean(-0.2) == "about 22% over the actual" and "about 0%" in lean(0.0)
+    card = json.loads((ROOT / "validation/calibration_card.json").read_text())
+    assert card["baseline_cycle_statement"]["plain"] == text
+    weak = [x for v in card.values() if isinstance(v, list) for x in v if isinstance(x, dict) and x.get("id") == "E-058 / E-105 / E-115 / E-117"]
+    assert len(weak) == 1 and weak[0]["disclosure"].startswith(text)
+    hum = json.loads((ROOT / "validation/humming.json").read_text())
+    assert next(c for c in hum["criteria"] if c["id"] == 4)["disclosure"] == text
+    assert text in (ROOT / "docs/HUMMING.md").read_text()
+
+
 def test_cycle_bias_sign_and_refusal(tmp_path):
     from pipeline import cycle_bias
     assert cycle_bias.le(110, 99) > 0 and cycle_bias.le(90, 99) < 0  # + = model too low
@@ -283,3 +303,13 @@ def test_e108c_formulas_and_original_rule_text(made):
     orig = next(p for p in c7["parts"] if p["part"].startswith("original rule"))
     assert orig["value"].startswith("original rule: not met, underpowered (expected effects 13–54% of the placebo-distribution MDE in 6 of 6 "
                                     "cases; 21–90% of the diagnostic MDE in 5 of 6 cases)")
+
+
+def test_app_parking_note_carries_both_bias_figures():
+    """Paul (2026-10-19): the app's parking label note discloses both figures, as generated from the cycle file."""
+    from pipeline.cycle_bias import short_disclosure
+    text = short_disclosure(json.loads((ROOT / "validation/baseline_cycle_bias.json").read_text()))
+    rules = json.loads((ROOT / "app/display_rules.json").read_text())
+    assert text in rules["confidence"]["validation"]["mechanisms"]["parking"]["note"]
+    for st in ("pa", "nh"):
+        assert text in (ROOT / f"app/public/bundles/{st}/answers.json").read_text() or text.replace("–", "\\u2013") in (ROOT / f"app/public/bundles/{st}/answers.json").read_text()

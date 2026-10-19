@@ -180,7 +180,7 @@ def _terms_src(**kw):
 
 
 def test_unreadable_terms_raise_terms_unreadable_and_robots_and_terms_are_archived(tmp_path):
-    """D-200: terms that cannot be read limit the source (TermsUnreadable, a TermsChanged); the robots and terms files
+    """D-201: terms that cannot be read limit the source (TermsUnreadable, a TermsChanged); the robots and terms files
     as read are archived byte for byte in raw/_access/."""
     import urllib.error
     pages = {"https://x.gov/robots.txt": b"User-agent: *\nAllow: /\n", "https://x.gov/terms": b"<p>Use of this site is free.</p><p>Contact</p>"}

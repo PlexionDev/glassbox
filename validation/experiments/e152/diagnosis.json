@@ -1,0 +1,104 @@
+{
+ "basis": "validation/baseline_backtest.json rows (E-058 start years; the training rows); sealed county-years dropped",
+ "error": "log((actual + 1) / (model median + 1)), five-year county totals; + = model too low; medians over rows",
+ "rows_used": 23732,
+ "decomposition_by_type": {
+  "rural": {
+   "production": 0.1542,
+   "if_5plus_exact": 0.1178,
+   "if_1_4_exact": 0.0
+  },
+  "suburban": {
+   "production": 0.256,
+   "if_5plus_exact": 0.1561,
+   "if_1_4_exact": 0.0476
+  },
+  "urban": {
+   "production": 0.3175,
+   "if_5plus_exact": 0.0502,
+   "if_1_4_exact": 0.1772
+  }
+ },
+ "decomposition_overall": {
+  "production": 0.1859,
+  "if_5plus_exact": 0.1237,
+  "if_1_4_exact": 0.0
+ },
+ "share_5plus_of_units_fit_window": {
+  "rural": 0.1188,
+  "suburban": 0.212,
+  "urban": 0.4481
+ },
+ "lumpiness_by_type": {
+  "rural": {
+   "median_share_of_years_with_no_5plus": 0.9333,
+   "median_log_recent3_over_15yr_mean_5plus": -0.8473,
+   "median_log_recent3_over_15yr_mean_1_4": -0.461,
+   "median_component_error_vs_last3_5plus": 0.0,
+   "median_component_error_vs_last3_1_4": 0.1431
+  },
+  "suburban": {
+   "median_share_of_years_with_no_5plus": 0.1333,
+   "median_log_recent3_over_15yr_mean_5plus": -0.4053,
+   "median_log_recent3_over_15yr_mean_1_4": -0.541,
+   "median_component_error_vs_last3_5plus": 0.3903,
+   "median_component_error_vs_last3_1_4": 0.2167
+  },
+  "urban": {
+   "median_share_of_years_with_no_5plus": 0.0,
+   "median_log_recent3_over_15yr_mean_5plus": -0.0015,
+   "median_log_recent3_over_15yr_mean_1_4": -0.54,
+   "median_component_error_vs_last3_5plus": 0.4115,
+   "median_component_error_vs_last3_1_4": 0.1604
+  }
+ },
+ "pooling_rule": "finest of county, metro (inside a state; non-metro remainder per state), state at which at least 75% of units average >= 10 buildings with 5+ units a year over the 15-year fit window (mean over the training start years)",
+ "pooling_share_meeting_rule": {
+  "county": 0.116,
+  "metro": 0.578,
+  "state": 0.998
+ },
+ "pooling_share_by_start_year": {
+  "2010": {
+   "county": 0.125,
+   "metro": 0.615,
+   "state": 1.0
+  },
+  "2011": {
+   "county": 0.123,
+   "metro": 0.606,
+   "state": 1.0
+  },
+  "2012": {
+   "county": 0.121,
+   "metro": 0.615,
+   "state": 1.0
+  },
+  "2013": {
+   "county": 0.118,
+   "metro": 0.583,
+   "state": 1.0
+  },
+  "2014": {
+   "county": 0.116,
+   "metro": 0.577,
+   "state": 1.0
+  },
+  "2016": {
+   "county": 0.112,
+   "metro": 0.56,
+   "state": 1.0
+  },
+  "2018": {
+   "county": 0.106,
+   "metro": 0.529,
+   "state": 1.0
+  },
+  "2019": {
+   "county": 0.105,
+   "metro": 0.537,
+   "state": 0.98
+  }
+ },
+ "pooling_level_chosen": "state"
+}

@@ -87,7 +87,7 @@ test("coverage tier follows §3d", () => {
   const bad = clone(); bad.coverage.tier = "full"; assert.ok(checkSnapshot(bad).some((e: string) => /coverage tier/.test(e)));
 });
 
-test("reach map: the city rows are uncertain, each with the reading the model runs (project readings D-093, D-175; D-200)", () => {
+test("reach map: the city rows are uncertain, each with the reading the model runs (project readings D-093, D-175; D-201)", () => {
   const r = (id: string) => FIXTURE.records.reach.find((x: { id: string }) => x.id === `PA:${id}`);
   for (const c of ["city_first_class", "city_second_class"]) {
     assert.deepEqual([r(`sb1346_${c}`).covered, r(`sb1346_${c}`).modeled_reading, r(`sb1346_${c}`).decision], ["uncertain", "n", "D-093"]); assert.match(r(`sb1346_${c}`).home_rule_caveat, /counsel/);

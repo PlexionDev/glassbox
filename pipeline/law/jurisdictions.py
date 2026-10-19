@@ -431,7 +431,7 @@ def acquire_one(j: dict, sources_doc: dict, gate: access.Gate, date: str) -> dic
                                 try:
                                     idd = ai_guarded_download(gate, src["id"], iu, idest)
                                 except (PermissionError, RuntimeError) as exc:
-                                    if "AI-agent rule" in str(exc):  # as at the first level: the rule stops the jurisdiction (D-200)
+                                    if "AI-agent rule" in str(exc):  # as at the first level: the rule stops the jurisdiction (D-201)
                                         raise
                                     prov.setdefault("skipped", []).append({"url": iu, "reason": str(exc)[:200]})
                                     continue
@@ -445,7 +445,7 @@ def acquire_one(j: dict, sources_doc: dict, gate: access.Gate, date: str) -> dic
             for d0 in ref["docs"]:
                 ext = ".pdf" if d0["kind"] == "session_law" else ".html"
                 _record(prov, {**ai_guarded_download(gate, rsrc["id"], d0["url"], raw / f"ref_{d0['id']}{ext}"), "reference_doc": d0["id"]}, out)
-    if j["adapter"] != "limited":  # the robots and terms files as read, byte for byte (D-200)
+    if j["adapter"] != "limited":  # the robots and terms files as read, byte for byte (D-201)
         used = [src] + ([rsrc] if ref and ref["docs"] and rsrc["id"] != src["id"] else [])
         prov["access_files"] = [x for s0 in used for x in gate.archive(raw, s0)]
     (out / "provenance.json").write_text(dumps(prov))
@@ -536,7 +536,7 @@ def cmd_acquire(date: str, only: set[str] | None, rebuild: bool = False) -> int:
             continue
         try:
             snap = build_one(j, sources_doc, date) if rebuild else acquire_one(j, sources_doc, gate, date)
-        except access.TermsChanged as exc:  # changed or unreadable terms: the source is limited until re-read (D-200)
+        except access.TermsChanged as exc:  # changed or unreadable terms: the source is limited until re-read (D-201)
             from pipeline.law import repull
             st = j["abbr"].lower()
             latest = ROOT / "data" / "law" / st / "latest.json"

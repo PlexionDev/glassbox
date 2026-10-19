@@ -405,7 +405,7 @@ def cmd_acquire(date: str, resume: bool = False) -> int:
     gate = access.Gate()
     src = next(s for s in sources_doc["sources"] if s["id"] == SRC)
     prov = {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "sources": [gate.check(src)], "downloads": []}  # terms and robots first
-    prov["access_files"] = gate.archive(raw, src)  # the robots and terms files as read, byte for byte (D-200)
+    prov["access_files"] = gate.archive(raw, src)  # the robots and terms files as read, byte for byte (D-201)
     reuse = {d["path"]: d for d in json.loads((out / "provenance.json").read_text())["downloads"]} if resume and (out / "provenance.json").exists() else {}
     prov["_path"] = str(out / "provenance.json")
     dl = lambda url, dest: _dl(gate, url, dest, prov, reuse)  # noqa: E731

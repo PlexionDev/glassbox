@@ -178,7 +178,7 @@ def policy_links(page: str, base: str) -> list[str]:
 
 def policy_check(src: dict, gate: access.Gate, record: bool, fetch=None) -> tuple[list[str], list[str]]:
     """The home page of each of the source's hosts, scanned for policy links and compared with the links recorded at
-    the last pass (data/law/_review/policy_links.json; D-200): a link added or removed is a reason to demote (a new
+    the last pass (data/law/_review/policy_links.json; D-201): a link added or removed is a reason to demote (a new
     or moved policy page must be read before downloading). The first pass records the links. A home page the robots
     rules or the AI-agent rule refuse is not fetched and is noted. Returns (reasons, notes)."""
     known = json.loads(POLICY_LINKS.read_text()) if POLICY_LINKS.exists() else {}
@@ -197,7 +197,7 @@ def policy_check(src: dict, gate: access.Gate, record: bool, fetch=None) -> tupl
                     raise
                 url = nxt
                 page = gate.fetch(src["id"], url, retries=1, getter=fetch).decode("utf-8", "replace")
-        except PermissionError as exc:  # fail closed (D-200): the policy links cannot be re-checked
+        except PermissionError as exc:  # fail closed (D-201): the policy links cannot be re-checked
             msg = str(exc)
             if host in exceptions:
                 notes.append(f"{host}: home page not scanned ({msg[:120]}); reviewed exception: {exceptions[host]}")
@@ -233,7 +233,7 @@ def recheck(j: dict, sources_doc: dict, gate: access.Gate, urls: list[str], reco
     """Reasons to demote (empty = the source may be re-pulled), checked before any download:
       - a robots file that differs from the reviewed one, or a host with no reviewed hash (fail closed);
       - a terms excerpt that changed, or terms that cannot be read (access.TermsChanged, access.TermsUnreadable);
-      - the policy links on each host's home page added or removed since the last pass (D-200);
+      - the policy links on each host's home page added or removed since the last pass (D-201);
       - the AI-agent rule blocking any URL the re-pull will fetch (the last acquisition's URLs and the planned ones).
     Raises RecheckFailed when robots cannot be read or the network fails, and lets bandwidth stops through (the pass
     is deferred)."""

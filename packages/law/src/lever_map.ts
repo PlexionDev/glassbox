@@ -1,5 +1,5 @@
 /**
- * Lever map of the starter bills (LAW-MOTOR-BUILD.md §4c, §4e; D-200): one row per template provision, carried or
+ * Lever map of the starter bills (LAW-MOTOR-BUILD.md §4c, §4e; D-201): one row per template provision, carried or
  * turned off by a setting, with compound provisions split one row per item.
  *
  * What:   leverRows(state, kind, provisions, s) gives the rows of a bill's lever-settings document: each row maps a

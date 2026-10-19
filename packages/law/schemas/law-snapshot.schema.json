@@ -184,7 +184,7 @@
         },
         "ruling": {
           "type": "string",
-          "description": "the name snapshots made before D-200 used for 'reading'"
+          "description": "the name snapshots made before D-201 used for 'reading'"
         },
         "demoted": {
           "type": "object",
@@ -315,7 +315,7 @@
             "judgment",
             "ruling"
           ],
-          "description": "project_reading: a project decision (a D-number) where the official text is uncertain; not a court decision. 'ruling' is the name stored snapshots made before D-200 used for it."
+          "description": "project_reading: a project decision (a D-number) where the official text is uncertain; not a court decision. 'ruling' is the name stored snapshots made before D-201 used for it."
         },
         "confidence_note": {
           "type": "string"

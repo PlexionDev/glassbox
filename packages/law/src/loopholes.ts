@@ -30,7 +30,7 @@ export interface Ref { state: string; year: number; source: string; quote: strin
 export interface LibraryEntry { id: string; label: string; tactic: string; mechanism: string; levers: string[]; grade: string | null; grade_reason: string;
   cases: Ref[]; closing: Ref[]; no_case?: string; no_closing?: string; model: any; bias?: string; bias_reason?: string; prevalence_pa?: Prevalence }
 /** How common a practice is in Pennsylvania's tracked municipalities (assumptions/local_implementation/42.json,
- *  D-109; D-200): of those whose rule is known, how many have it. */
+ *  D-109; D-201): of those whose rule is known, how many have it. */
 export interface Prevalence { with: number; known: number; tracked: number; what: string; source: string }
 export const MIDDLE_NOT_ASSESSED: string = LIB.middle_housing_not_assessed;
 
@@ -102,7 +102,7 @@ export interface Finding { category: string; status: "open" | "partly open" | "c
  *  it amends. */
 export interface ScanTarget { name: string; clauses: { id: string; text: string; section: string }[]; reach: any[];
   /** The reach check's conflict flags for the same target (topic, statute, status), for categories that a separate
-   *  approval path keeps partly open (D-200). */
+   *  approval path keeps partly open (D-201). */
   conflicts?: { topic: string; statute: string; status: string }[] }
 
 export function scan(bill: BillNo, snaps: Snap[], lib: LibraryEntry[]): Finding[] {
@@ -151,7 +151,7 @@ export function scanTarget(t: ScanTarget, lib: LibraryEntry[]): Finding[] {
 }
 
 /** A category the bill closes, or partly closes, stays partly open while the reach check flags a conflict on a separate
- *  approval path (land development, site plan, subdivision) that the bill does not address (D-200). */
+ *  approval path (land development, site plan, subdivision) that the bill does not address (D-201). */
 function conflictOpen(f: Finding, spec: any, t: ScanTarget): Finding {
   if (!spec.conflict_topics || f.status === "open") return f;
   const flagged = (t.conflicts ?? []).filter((c) => c.status === "flagged" && new RegExp(spec.conflict_topics, "i").test(c.topic));
@@ -166,7 +166,7 @@ function scanOne(t: ScanTarget, e: LibraryEntry): Finding {
     const spec = LIB.categories.find((c: any) => c.id === e.id).scan;
     if (spec.reach) {
       const all = t.reach;
-      // An uncertain row counts as the reading the model runs (its modeled_reading, a project decision; D-200).
+      // An uncertain row counts as the reading the model runs (its modeled_reading, a project decision; D-201).
       const eff = (r: any) => (r.covered === "uncertain" ? r.modeled_reading : r.covered);
       const rows = all.filter((r) => /city/.test(r.local_government_class));
       if (!rows.length) throw new Error(`${t.name}: no reach rows for its statute`);
@@ -235,7 +235,7 @@ export const ALL_TYPES = "/adu_all_types_scenario/increment_vs_baseline/five_yea
 export const CLOCK = "/approval_clock_scenario/increment_vs_baseline/five_year_total";
 const get = (o: any, ptr: string) => ptr.split("/").slice(1).reduce((a, k) => (a == null ? undefined : a[k]), o);
 
-/** One known bias of an estimate (D-200): "low" (a limit of the runs that leaves homes out) or "high" (a loophole the
+/** One known bias of an estimate (D-201): "low" (a limit of the runs that leaves homes out) or "high" (a loophole the
  *  bill leaves open that the model does not price, so homes counted may not be built). */
 export interface Bias { direction: "low" | "high"; reason: string }
 export type Direction = "biased low" | "biased high" | "direction uncertain" | "no known bias";
@@ -260,7 +260,7 @@ const LOW_REASON: Record<string, string> = {
 export function highBiases(findings: Finding[], lib: LibraryEntry[]): Bias[] {
   return findings.filter((f) => f.status !== "closed").flatMap((f) => {
     const e = lib.find((x) => x.id === f.category)!;
-    // Bill-level: each open loophole the model does not price can push any of the bill's estimates high (D-200).
+    // Bill-level: each open loophole the model does not price can push any of the bill's estimates high (D-201).
     return !e.model && e.bias === "over" ? [{ direction: "high" as const, reason: `${e.label} (${f.status}): a bill-level loophole not priced by the model` }] : [];
   });
 }

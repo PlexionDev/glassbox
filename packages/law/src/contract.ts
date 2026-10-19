@@ -86,7 +86,7 @@ export function toModelArgs(doc: LeverSettings): string[] {
 
 export const toModelCommand = (doc: LeverSettings): string => ["node", "cli/run.ts", ...toModelArgs(doc)].join(" ");
 
-/** The law snapshots an output was built from (D-200): each loaded snapshot's jurisdiction, date and the SHA-256 of
+/** The law snapshots an output was built from (D-201): each loaded snapshot's jurisdiction, date and the SHA-256 of
  *  its canonical JSON, stamped on every output so a reader can tell which corpus produced it. */
 export interface LawInput { jurisdiction: string; snapshot_date: string; snapshot_sha256: string }
 const inputsCache = new WeakMap<object, LawInput>();

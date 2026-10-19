@@ -42,7 +42,7 @@ export interface Part { id: string; label: string; lead: string; paras: Para[]; 
 export interface Omitted { provision: string; clause: string; source: string; part: string; effect: string; setting: string | null; note: string }
 export interface ProvRow { provision: string; clause: string; source: string; source_version?: string; state: string; year: number; enacted: boolean;
   tier: string; part?: string; adaptations: Adaptation[]; fills: Fill[]; source_extract?: string; transplant?: string }
-/** A cross-act transplant (D-200): the source act's defined terms the bill's text uses, each carried over (defined in the
+/** A cross-act transplant (D-201): the source act's defined terms the bill's text uses, each carried over (defined in the
  *  bill), mapped to a target-act term (logged; the check confirms the term is in the snapshot), or missing (fails). */
 export interface TermRow { term: string; status: "carried" | "mapped" | "missing"; to?: string; section?: string; note?: string }
 export interface Transplant { from_act: string; to_act: string; source_definitions: string | null; terms: TermRow[] }
@@ -51,9 +51,9 @@ export interface StarterBill {
   snapshot_date: string; settings: Record<string, number | boolean>; title: string; parts: Part[]; provenance: ProvRow[];
   lever_settings: LeverSettings; ai_use: string; edited: boolean; disclaimer?: string; header_footer: string; omitted: Omitted[];
   transplants?: Transplant[];
-  /** Every law snapshot the bill was built from (D-200). */
+  /** Every law snapshot the bill was built from (D-201). */
   law_inputs: LawInput[];
-  /** The definition clauses of the bills and statutes the provisions come from, with the terms each defines (D-200). */
+  /** The definition clauses of the bills and statutes the provisions come from, with the terms each defines (D-201). */
   source_definitions?: { clause: string; terms: string[] }[];
 }
 
@@ -194,7 +194,7 @@ export function transplantsOf(t: any, act: any, prov: ProvRow[], bill: { parts: 
   return out;
 }
 
-/** §4e check of cross-act transplants (D-200): the definition diff (a term the bill uses that the source act defined is
+/** §4e check of cross-act transplants (D-201): the definition diff (a term the bill uses that the source act defined is
  *  carried, or mapped to a target-act term found in the snapshot, else fail) and the scope of 'this section' and
  *  'this chapter' where parts are merged (a reference left pointing at the source act's numbering fails; a source
  *  'this section' that now covers parts merged from other source sections is flagged for counsel). */
@@ -469,7 +469,7 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
 // --------------------------------------------------------------------------- settings -> lever-settings (§4c)
 
 /** The lever-settings document (§4c): one row per template provision, carried or left out, split one row per item
- *  (src/lever_map.ts; D-200); the model inputs come from the settings. */
+ *  (src/lever_map.ts; D-201); the model inputs come from the settings. */
 export function leverSettings(kind: Kind, s: Record<string, any>, home: Snap, ids: string[], omitted: Omitted[] = []): LeverSettings {
   const set: { id: string; value: number }[] = [];
   const options: Record<string, string> = { "exclude-places": "4260000:42101,4261000:42003" };
@@ -507,7 +507,7 @@ export function applyEdits(bill: StarterBill, edits: { part: string; find: strin
 
 export interface Check { check: string; status: "pass" | "flag" | "fail" | "pending"; detail: string }
 
-/** §4e (D-200): a subsection the bill adds to an existing section is free in the snapshot's text of that section, and
+/** §4e (D-201): a subsection the bill adds to an existing section is free in the snapshot's text of that section, and
  *  the subsection before it is there (a missing one is flagged: the snapshot may hold an extract). */
 export function subsectionCheck(bill: StarterBill, home: Snap, code: string): Check {
   const fails: string[] = [], flags: string[] = [], ok: string[] = [];
@@ -528,7 +528,7 @@ export function subsectionCheck(bill: StarterBill, home: Snap, code: string): Ch
     detail: fails.length ? fails.join("; ") : flags.length ? flags.join("; ") : ok.length ? `free: ${ok.join(", ")}` : "the bill adds no subsection to an existing section" };
 }
 
-/** §4e (D-200): every term the bill uses that a source clause of its kind defines (the library's definition clauses)
+/** §4e (D-201): every term the bill uses that a source clause of its kind defines (the library's definition clauses)
  *  is defined in the bill, in the target act's definitions in the snapshot, or mapped with a logged note; otherwise
  *  it is flagged as used but undefined. */
 export function undefinedTermsCheck(bill: StarterBill, targetDefs: string[]): Check {
@@ -544,7 +544,7 @@ export function undefinedTermsCheck(bill: StarterBill, targetDefs: string[]): Ch
     detail: missing.length ? `Used but not defined: ${missing.join(", ")}.` : `${sourceTerms.filter((t) => new RegExp(`\\b${esc(t)}s?\\b`, "i").test(body)).length} source-defined terms used, each defined or mapped.` };
 }
 
-/** §4e (D-200): sections elsewhere in the snapshot that cite a section the bill amends or adds (a reverse
+/** §4e (D-201): sections elsewhere in the snapshot that cite a section the bill amends or adds (a reverse
  *  cross-reference scan): each is listed for counsel, and the check flags when any exists. */
 export function reverseXrefCheck(bill: StarterBill, home: Snap, code: string, cite: (section: string) => RegExp): Check {
   const targets = [...new Set(bill.parts.filter((p) => p.kind !== "effective").flatMap((p) => p.target.replace(new RegExp(`^${esc(code)} `), "").split(", ")))].filter(Boolean);
@@ -563,7 +563,7 @@ const MANDATE = /\b(?:shall|must) (?:allow|permit|adopt|be a permitted use|make|
 const CONFLICT = /\b(?:are|is|shall be) void\b|\bsupersede[sd]?\b[^.]{0,60}\b(?:local|ordinances?|regulations?)\b|\bpreempt|\binvalidat/i;
 const DEFAULT = /\b(?:has not adopted|does not adopt|fails to adopt)\b[^.]{0,200}\b(?:shall|until)\b/i;
 
-/** §4e (D-200): a bill that mandates something of municipalities ('shall allow', 'shall adopt') needs a conflict-
+/** §4e (D-201): a bill that mandates something of municipalities ('shall allow', 'shall adopt') needs a conflict-
  *  treatment clause (non-complying local rules void or superseded) or an adoption default (what applies where a town
  *  does not act); without either it is flagged, naming the optional slot that carries one from enacted text. */
 export function conflictTreatmentCheck(bill: StarterBill, slot?: string): Check {
@@ -577,7 +577,7 @@ export function conflictTreatmentCheck(bill: StarterBill, slot?: string): Check 
 }
 
 /** §4e: every template provision, carried or left out, has a lever row, split one row per item; a not-modeled row on
- *  a practice the bill leaves open has its loophole category's bias (src/lever_map.ts; D-200). Any gap fails. */
+ *  a practice the bill leaves open has its loophole category's bias (src/lever_map.ts; D-201). Any gap fails. */
 export function leverCheck(bill: StarterBill): Check {
   const lv = checkLeverSettings(bill.lever_settings);
   lv.push(...leverGaps(bill.bill, bill.provenance.map((r) => r.provision), bill.omitted ?? [], bill.settings, bill.lever_settings.provisions));
@@ -633,7 +633,7 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
   const nm2 = (r: any) => `${r.local_government_class}${r.examples ? ` (${r.examples.join(", ")})` : ""}`;
   const excl = reach.filter((r) => r.covered === "n");
   const unc = reach.filter((r) => r.covered === "uncertain");
-  // Every caveat, not just the first (D-200).
+  // Every caveat, not just the first (D-201).
   const caveats = [...new Set(reach.filter((r) => r.home_rule_caveat).map((r) => r.home_rule_caveat as string))];
   out.push({ check: "reach check run", status: !reach.length ? "fail" : excl.length || unc.length ? "flag" : "pass",
     detail: `An MPC amendment reaches ${reach.filter((r) => r.covered === "y").map((r) => r.local_government_class).join("; ")}.`

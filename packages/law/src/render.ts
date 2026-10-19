@@ -6,7 +6,7 @@
  *         billHtml()     the same as HTML for printing, with the §4d header and footer on every page (the header and
  *                        footer rows of a page-wide table, which Chromium repeats on each printed page) and the
  *                        impact appendix;
- *         appendixHtml() the impact appendix from ONE model run: statewide range, "district effects not computed" (interim, D-200),
+ *         appendixHtml() the impact appendix from ONE model run: statewide range, "district effects not computed" (interim, D-201),
  *                        limits, run ID and snapshot date. Every number is an anchor (Rules Gate R14 markup) that names
  *                        its JSON Pointer in the run file, so tools/brief_check.py re-checks it against the run.
  * Why:    Word for counsel; a PDF whose numbers are machine-checked against the run.
@@ -105,7 +105,7 @@ const digitsAsLiterals = (t: string) => t.replace(/600 sq ft/g, '<span class="k"
 const x = (run: any, ptr: string) => { const v = get(run, ptr); if (v === undefined) throw new Error(`run file: ${ptr} missing`); return `<span class="n" data-src="run" data-path="${ptr}" data-rule="exact">${h(String(v))}</span>`; };
 const dp1 = (run: any, ptr: string) => `<span class="n" data-src="run" data-path="${ptr}" data-rule="dp1">${(get(run, ptr) as number).toFixed(1)}</span>`;
 
-/** The run's years, economy and decisive assumption, each only when the run file holds it (D-200). */
+/** The run's years, economy and decisive assumption, each only when the run file holds it (D-201). */
 function context(run: any, bill: StarterBill): string {
   const items: string[] = [];
   const fy = get(run, "/forecast_years");

@@ -79,7 +79,7 @@ export function citationErrors(doc: Snapshot): string[] {
   }
   for (const r of doc.records.reach) {
     check(r.citation, r.id); check(r.caveat_citation, `${r.id} (caveat)`);
-    // An uncertain row says what the model runs and which project decision chose it (D-200).
+    // An uncertain row says what the model runs and which project decision chose it (D-201).
     const u = r as unknown as { covered: string; modeled_reading?: string; decision?: string };
     if (u.covered === "uncertain" && (!u.modeled_reading || !u.decision)) errs.push(`${r.id}: coverage uncertain without a modeled reading and its decision`);
   }

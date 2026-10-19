@@ -38,7 +38,7 @@ test("health check passes on the acquired corpus", { skip: !existsSync(join(ROOT
 
 test("health check reports a stale snapshot after a failed or newer acquisition attempt", { skip: !existsSync(join(ROOT, "data/law/wy/latest.json")) && "corpus not acquired (make law-data)" }, () => {
   const tmp = mkdtempSync(join(tmpdir(), "glassbox-law-stale-"));
-  cpSync(join(ROOT, "data/law"), join(tmp, "data/law"), { recursive: true });
+  cpSync(join(ROOT, "data/law"), join(tmp, "data/law"), { recursive: true, dereference: true });  // a copy, never a link into the stored corpus
   mkdirSync(join(tmp, "data/law/_review"), { recursive: true });
   const statusPath = join(tmp, "data/law/_review/acquire_status.json");
   const st = existsSync(statusPath) ? JSON.parse(readFileSync(statusPath, "utf8")) : { jurisdictions: {} };
@@ -53,7 +53,7 @@ test("health check reports a stale snapshot after a failed or newer acquisition 
 
 test("health check reports a demotion (changed robots or terms on re-pull) with its reason", { skip: !existsSync(join(ROOT, "data/law/wy/latest.json")) && "corpus not acquired (make law-data)" }, () => {
   const tmp = mkdtempSync(join(tmpdir(), "glassbox-law-demoted-"));
-  cpSync(join(ROOT, "data/law"), join(tmp, "data/law"), { recursive: true });
+  cpSync(join(ROOT, "data/law"), join(tmp, "data/law"), { recursive: true, dereference: true });  // a copy, never a link into the stored corpus
   const latest = JSON.parse(readFileSync(join(tmp, "data/law/wy/latest.json"), "utf8"));  // the stored snapshot, whatever its date
   const prev = JSON.parse(readFileSync(join(tmp, "data/law/wy", latest.snapshot), "utf8"));
   const items = Object.fromEntries(Object.keys(prev.coverage.items).map((k) => [k, { status: "limited", note: "demoted on 2099-01-01: robots.txt of wyoleg.gov changed since review" }]));

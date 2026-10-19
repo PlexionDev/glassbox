@@ -57,6 +57,7 @@ import hashlib
 import importlib
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -69,8 +70,10 @@ from pipeline.http import download, sha256_of
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data/processed"
-ASOF_ROOT = ROOT / "data/asof"
-RAW_ROOT = ROOT / "data/raw_asof"
+# Both may be moved inside the repository (paths relative to it), so a worktree whose data/asof is shared builds into
+# its own folder: GLASSBOX_ASOF_DIR, GLASSBOX_RAW_ASOF_DIR (pipeline/prereg_fresh.py). Default: data/asof, data/raw_asof.
+ASOF_ROOT = ROOT / os.environ.get("GLASSBOX_ASOF_DIR", "data/asof")
+RAW_ROOT = ROOT / os.environ.get("GLASSBOX_RAW_ASOF_DIR", "data/raw_asof")
 CASES = ROOT / "validation/retrocasts/cases"
 CASE_OUT = ROOT / "validation/retrocasts"
 FRESH = ROOT / "validation/retrocasts/fresh_cases.json"

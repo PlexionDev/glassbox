@@ -16,7 +16,7 @@
 #   make law-loopholes-nh  New Hampshire durability report for the two starter bills, homes at stake from one run (D-197)
 #   make law-repull   one re-pull pass of the law corpus: re-check, re-acquire what is due, diffs, history (D-199)
 #   make law-health   all 51 jurisdictions: adapter, last snapshot, counts, tier, limit reasons; offline (D-198)
-#   make law-replicate  the stored law corpus against its committed text-hash manifests and raw files; offline (D-200)
+#   make law-replicate  the stored law corpus against its committed text-hash manifests and raw files; offline (D-201)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
@@ -32,11 +32,17 @@
 #   make districts-profile  peak memory and runtime of the full build and check -> validation/compute/districts_profile.json
 #   make purge-fema   delete every cached FEMA file and every table built from one (D-055)
 #   make bandwidth    bandwidth protection status: settings (pipeline/bandwidth.yaml), this month's use, latest run report (D-190)
+#   make asof-fresh   as-of inputs of the fresh cases (Raleigh, Grand Rapids): build into outputs/asof, vintage and seal
+#                     checks, byte-reproducible archive, refit; record in validation/retrocasts/<case>/asof_archive.json. CASE= one case
+#   make prereg-fresh MODEL=<model-freeze-* tag>   at the freeze: pre-register both fresh cases, commit, push, timestamp,
+#                     and write the email text for Paul; refuses unless checklist items 5-9 are done (D-078, D-083)
+#   make prereg-fresh-status   what the two pre-registrations need and what is in place (no values)
+#   make prereg-fresh-dry-run  the same command on a synthetic repository, twice; fails unless byte-identical
 #   make bulk-archives  reproducible .tar.gz / .tar.zst archives with SHA256SUMS of the app bundles and input tables
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -104,10 +110,10 @@ law-starter-nh:
 # through the documented interface (about 1 min each), homes at stake checked by the R14 validator -> outputs/law/loopholes/.
 # The stored law corpus reproduces its committed text-hash manifests (packages/law/manifests/): raw files against
 # their recorded SHA-256, stored texts against the manifests, and generic adapters rebuilt from raw/ into a scratch
-# folder (D-200). Offline; never overwrites a stored snapshot.
+# folder (D-201). Offline; never overwrites a stored snapshot.
 law-replicate:
 	uv run --frozen python -m pipeline.law.replicate check
-	uv run --frozen python -m pipeline.law.provenance_doc check
+	uv run --frozen python -m pipeline.law.provenance --check
 
 law-loopholes:
 	node packages/law/src/cli.ts loopholes
@@ -172,6 +178,20 @@ validate:
 	uv run --frozen python -m pipeline.fee_validation
 	node cli/calibrate-sigma.ts
 	uv run --frozen python -m pipeline.miss_maps
+
+# Fresh cases (Raleigh, Grand Rapids): as-of inputs now, pre-registration at the freeze (pipeline/prereg_fresh.py).
+asof-fresh:
+	uv run --frozen python -m pipeline.prereg_fresh asof $(CASE) --refit
+
+prereg-fresh:
+	@if [ -z "$(MODEL)" ]; then echo "make prereg-fresh MODEL=<model-freeze-* tag>: a freeze tag is required"; exit 2; fi
+	uv run --frozen python -m pipeline.prereg_fresh run --model "$(MODEL)"
+
+prereg-fresh-status:
+	uv run --frozen python -m pipeline.prereg_fresh status
+
+prereg-fresh-dry-run:
+	uv run --frozen python -m pipeline.prereg_fresh dry-run
 
 # Score the locked test set ONCE and publish the accuracy figure (D-057). Refuses if already scored.
 final-accuracy:

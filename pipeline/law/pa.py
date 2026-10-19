@@ -362,7 +362,7 @@ def dumps(o) -> str:
 
 
 def write_dated(out: Path, body: str) -> None:
-    """Write a dated snapshot.json. One that exists for the same date is never overwritten with other content (D-200):
+    """Write a dated snapshot.json. One that exists for the same date is never overwritten with other content (D-201):
     a dated snapshot is history. Rewriting identical bytes is allowed; to rebuild after a code change, build into
     another folder (make law-replicate) or under a new label."""
     f = out / "snapshot.json"
@@ -375,7 +375,7 @@ def write_dated(out: Path, body: str) -> None:
 
 def refuse_existing(out: Path) -> None:
     """Before an acquisition writes anything (raw files, provenance): a dated folder that already holds a snapshot is
-    history and is not re-acquired into (D-200); use a new --label."""
+    history and is not re-acquired into (D-201); use a new --label."""
     if (out / "snapshot.json").exists():
         raise FileExistsError(f"{out}/snapshot.json exists: a dated snapshot is never re-acquired in place (use a new --label)")
 
@@ -396,7 +396,7 @@ def cmd_acquire(date: str) -> int:
             prov["sources"].append(gate.check(src))
         else:
             prov["sources"].append({"id": src["id"], "access": src["access"], "reason": src["limited_reason"], "downloaded": False})
-    # The robots and terms files as read, byte for byte (D-200).
+    # The robots and terms files as read, byte for byte (D-201).
     prov["access_files"] = [x for src in sources_doc["sources"] if src["id"] in PA_SOURCES and src["access"] == "automated" for x in gate.archive(raw, src)]
     statutes = {}
     for st in curated["statutes"]:

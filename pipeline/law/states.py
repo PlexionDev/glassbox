@@ -136,7 +136,7 @@ def cmd_acquire(date: str, only: set[str] | None) -> int:
         fetched: dict[str, dict] = {}
         if src["access"] == "automated":
             prov["sources"].append(gate.check(src))  # terms and robots first
-            prov["access_files"] = gate.archive(raw, src)  # the robots and terms files as read, byte for byte (D-200)
+            prov["access_files"] = gate.archive(raw, src)  # the robots and terms files as read, byte for byte (D-201)
             for d in state["docs"]:
                 ext = ".pdf" if d["kind"] == "session_law" else ".html"
                 dl = gate.download(src["id"], d["url"], raw / f"{d['id']}{ext}")

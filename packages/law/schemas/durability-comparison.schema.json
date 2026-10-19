@@ -67,7 +67,7 @@
           },
           "grade": {
             "type": "string",
-            "description": "The category's evidence grade (enacted prohibitions in other states: legislatures acted, frequency of local use not measured), or 'no documented case' (D-200)."
+            "description": "The category's evidence grade (enacted prohibitions in other states: legislatures acted, frequency of local use not measured), or 'no documented case' (D-201)."
           }
         }
       }
@@ -164,7 +164,7 @@
           },
           "status": {
             "type": "string",
-            "description": "The estimate's direction, with '; pending rerun' while an input it needs has not landed (D-200)."
+            "description": "The estimate's direction, with '; pending rerun' while an input it needs has not landed (D-201)."
           },
           "p10": {
             "type": "number"
@@ -235,7 +235,7 @@
     },
     "too_high": {
       "type": "array",
-      "description": "Per bill, the loopholes it leaves open that the model does not price: each pushes its estimates too high (D-200).",
+      "description": "Per bill, the loopholes it leaves open that the model does not price: each pushes its estimates too high (D-201).",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -261,7 +261,7 @@
       }
     },
     "law_inputs": {
-      "description": "Every law snapshot the document was built from (D-200).",
+      "description": "Every law snapshot the document was built from (D-201).",
       "type": "array",
       "items": {
         "type": "object",

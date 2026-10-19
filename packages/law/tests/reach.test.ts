@@ -83,7 +83,7 @@ for (const [t, f] of [["HB 2186", "pa_hb2186_reach_golden.json"], ["SB 1346", "p
   });
 }
 
-test("reach coverage (D-200): every class not reached, conditional and optional rows; the cities' conflicts not checked", async () => {
+test("reach coverage (D-201): every class not reached, conditional and optional rows; the cities' conflicts not checked", async () => {
   const { library, scan } = await import("../src/loopholes.ts");
   const r = by("HB 2186");
   assert.ok(r.reach.excluded.includes("county") && r.reach.excluded.includes("municipality without a zoning ordinance"));

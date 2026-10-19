@@ -172,7 +172,7 @@ test("standalone: no run means 'impact not computed'", () => {
   assert.deepEqual(impactSection(null), [`Impact: ${IMPACT_NOT_COMPUTED}.`]);
 });
 
-test("model pin (D-200): model/src, cli/run.ts and the assumption versions match the model in the repo; status prints each", { skip: !MODEL_PRESENT && "model not present" }, async () => {
+test("model pin (D-201): model/src, cli/run.ts and the assumption versions match the model in the repo; status prints each", { skip: !MODEL_PRESENT && "model not present" }, async () => {
   const { MODEL_PIN } = await import("../src/contract.ts");
   const { assumptionVersions, cliRunHash, modelCodeHash, pinStatus } = await import("../src/cli.ts");
   assert.equal(modelCodeHash(ROOT), MODEL_PIN.model_code_sha256, "model/src changed: re-run the law tests against it and re-pin");

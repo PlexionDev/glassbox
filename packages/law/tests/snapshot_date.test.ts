@@ -66,7 +66,7 @@ for (const home of ["PA", "NH"] as const) {
   });
 }
 
-test("every output stamps its law inputs: each loaded snapshot's date and SHA-256 (D-200)", async () => {
+test("every output stamps its law inputs: each loaded snapshot's date and SHA-256 (D-201)", async () => {
   const { execFileSync } = await import("node:child_process");
   const { mkdtempSync, readFileSync, rmSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");

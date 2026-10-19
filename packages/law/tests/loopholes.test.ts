@@ -32,7 +32,7 @@ const RUNS = {
     adu_all_types_scenario: { increment_vs_baseline: { five_year_total: range(3900, 6800, 10700) } }, approval_clock_scenario: { increment_vs_baseline: { five_year_total: range(20, 80, 210) } } },
 };
 
-test("library: twelve categories (slow review split in two; reclassification, non-adoption, reasonable regulation; D-200), each case and closing clause verbatim in official enacted text, honest grades", () => {
+test("library: twelve categories (slow review split in two; reclassification, non-adoption, reasonable regulation; D-201), each case and closing clause verbatim in official enacted text, honest grades", () => {
   assert.equal(LIB.length, 12);
   for (const e of LIB) {
     if (!e.cases.length) { assert.match(e.no_case!, /No documented case found/); assert.equal(e.grade, null); continue; }
@@ -54,7 +54,7 @@ test("scan: HB 2186 and SB 1346 provisions against the twelve categories", () =>
   assert.deepEqual(status("HB 2186"), { fees: "open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "open", utility: "open", str_deed: "open", reclassification: "open", non_adoption: "partly open", reasonable_regulation: "closed", coverage: "partly open" });
   assert.deepEqual(status("SB 1346"), { fees: "partly open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "partly open", utility: "partly open", str_deed: "open", reclassification: "open", non_adoption: "partly open", reasonable_regulation: "open", coverage: "open" });
   assert.match(FIND["SB 1346"].find((f) => f.category === "reasonable_regulation")!.detail, /subject to reasonable regulation/);
-  // Slow review split (D-200): SB 1346's deadline applies only with an existing house, and the land-development
+  // Slow review split (D-201): SB 1346's deadline applies only with an existing house, and the land-development
   // conflict the reach check flags keeps both review findings partly open.
   const dl = FIND["SB 1346"].find((f) => f.category === "decision_deadline")!;
   assert.match(dl.detail, /603\.2\(b\)/); assert.match(dl.detail, /only where a house already exists/); assert.match(dl.detail, /Subdivision and land development review \(MPC 107\)/);
@@ -121,7 +121,7 @@ test("masked states (D-157) and runs from another command are refused", () => {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test("estimates carry a pending flag and a two-sided bias list; conflicting biases read 'direction uncertain' (D-200)", async () => {
+test("estimates carry a pending flag and a two-sided bias list; conflicting biases read 'direction uncertain' (D-201)", async () => {
   const { statusText } = await import("../src/loopholes.ts");
   const ests = estimates(FIND, RUNS, LIB);
   assert.ok(ests.length === 2 && ests.every((e) => e.pending && e.pending_inputs.length > 0));
@@ -158,7 +158,7 @@ test("durability document for the briefs: schema-valid; the committed copy match
   if (existsSync(committed)) assert.deepEqual(validate(schema, JSON.parse(readFileSync(committed, "utf8"))), []);
 });
 
-test("evidence wording (D-200): cases are practices other states' legislatures have since prohibited; the grade travels with each row", () => {
+test("evidence wording (D-201): cases are practices other states' legislatures have since prohibited; the grade travels with each row", () => {
   const doc = durabilityDocument(LIB, FIND, estimates(FIND, RUNS, LIB), "2026-10-18", "0.0.0");
   assert.ok(doc.rows.every((r: any) => typeof r.grade === "string" && r.grade.length > 0));
   assert.equal(doc.rows.find((r: any) => r.id === "utility").grade, "no documented case");
@@ -168,7 +168,7 @@ test("evidence wording (D-200): cases are practices other states' legislatures h
 });
 
 
-test("Pennsylvania prevalence from the local implementation tracker (D-200), when the file is present", { skip: !existsSync(join(PKG, "../../assumptions/local_implementation/42.json")) && "tracker not beside the package" }, async () => {
+test("Pennsylvania prevalence from the local implementation tracker (D-201), when the file is present", { skip: !existsSync(join(PKG, "../../assumptions/local_implementation/42.json")) && "tracker not beside the package" }, async () => {
   const { prevalencePA } = await import("../src/loopholes.ts");
   const prev = prevalencePA(JSON.parse(readFileSync(join(PKG, "../../assumptions/local_implementation/42.json"), "utf8")));
   for (const k of ["owner_occupancy", "parking", "review_type", "non_adoption", "design_size"]) assert.ok(prev[k]!.known <= prev[k]!.tracked && prev[k]!.with <= prev[k]!.known, k);

@@ -7,14 +7,14 @@ The law package has its own version, independent of the forecasting model (LAW-M
 - Rerun the pending loophole estimates (HB 2186 decision deadline; SB 1346 coverage gap; the New Hampshire ADU
   starter bill's decision deadline, which uses the same clock) once the all-ADU-types approval clock and the
   rowhouse/attached-lot eligibility inputs land (docs/TUNING-PROGRAM.md queue; `data/pending_inputs.json`). Until
-  then each is marked "pending rerun" with its two-sided bias list (D-200).
-- Held for Paul (D-200): the SB 1346 one-page brief's exclusion sentence and two SB 1346 full-brief sentences from
+  then each is marked "pending rerun" with its two-sided bias list (D-201).
+- Held for Paul (D-201): the SB 1346 one-page brief's exclusion sentence and two SB 1346 full-brief sentences from
   the bill layer (unhedged reach statements; listed in the reach wording test); per-district increments in the
   starter-bill appendix.
 
 ## 0.10.0 — 2026-10-19
 
-- L10 specialist-review findings (D-200):
+- L10 specialist-review findings (D-201):
   - omitted source parts of HB 2185 logged with their effect and setting; § 603(g) carried by default; a build fails
     on a limiting or construction part left out with no setting;
   - cross-act transplants: provenance tier, definition diff, references re-pointed, merged-section scope flagged;

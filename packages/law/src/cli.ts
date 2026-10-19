@@ -50,7 +50,7 @@ import { checkLeverSettings, impactSection, lawInputs, lawInputsLine, MODEL_PIN,
 
 const readJson = (p: string): unknown => JSON.parse(readFileSync(p, "utf8"));
 
-/** SHA-256 (first 16 hex) of <root>/cli/run.ts, the model's command line (D-200 pin); null if absent. */
+/** SHA-256 (first 16 hex) of <root>/cli/run.ts, the model's command line (D-201 pin); null if absent. */
 export function cliRunHash(root: string): string | null {
   const f = join(root, "cli", "run.ts");
   return existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 16) : null;
@@ -64,7 +64,7 @@ export function assumptionVersions(root: string): string[] | null {
   return readdirSync(dir).filter((n) => n.endsWith(".yaml")).sort().map((n) => /^version:\s*(\S+)/m.exec(readFileSync(join(dir, n), "utf8"))?.[1]).filter((v): v is string => !!v);
 }
 
-/** What the model in <root> is, against the pin: each part's value and whether it matches (D-200). */
+/** What the model in <root> is, against the pin: each part's value and whether it matches (D-201). */
 export function pinStatus(root: string): { part: string; pinned: string; found: string | null; match: boolean }[] {
   const av = assumptionVersions(root);
   return [
@@ -161,7 +161,7 @@ const states = (): string[] => [...new Set(["pa", "nh", ...jurisdictions().map((
 export const HOMES = ["PA", "NH"] as const;
 export type Home = typeof HOMES[number];
 
-/** A stored snapshot made before D-200, read with today's wording: no personal name, and a project decision never
+/** A stored snapshot made before D-201, read with today's wording: no personal name, and a project decision never
  *  called a ruling (confidence "ruling" read as "project_reading", coverage "ruling" as "reading"). Its records and
  *  their hashes are otherwise untouched; the next re-pull replaces it. */
 export function normalizeLegacy(snap: any): any {
@@ -385,7 +385,7 @@ function loopholes(v: Record<string, any>): number {
   if (homeOf(v) === "NH") return loopholesNH(v);
   const snaps = loadSnapshots(!!v.fixture);
   const pa = snaps[0];
-  // Pennsylvania prevalence from the local implementation tracker, when it is beside the package (D-200).
+  // Pennsylvania prevalence from the local implementation tracker, when it is beside the package (D-201).
   const tracker = join(REPO, "assumptions/local_implementation/42.json");
   const prev = prevalencePA(existsSync(tracker) ? readJson(tracker) : null);
   const lib = library(snaps).map((e) => (prev[e.id] ? { ...e, prevalence_pa: prev[e.id] } : e));
@@ -435,7 +435,7 @@ function loopholes(v: Record<string, any>): number {
 }
 
 const MASKED = ["53", "37", "26", "30"];
-/** An R14 page with its law inputs in the head (not visible text, so no digit outside an anchor; D-200). */
+/** An R14 page with its law inputs in the head (not visible text, so no digit outside an anchor; D-201). */
 const withInputs = (html: string, snaps: any[]) => html.replace("<head>", `<head><meta name="glassbox-law-inputs" content='${JSON.stringify(lawInputs(snaps)).replace(/'/g, "&#39;")}'>`);
 
 /** Reach and conflict results for the two bills and the two starter bills (default settings). */

@@ -14,7 +14,7 @@
  *             place or class that statute does reach ("HB 2186 ... excludes Pittsburgh");
  *           - a place or class the statute does not reach is named with no exclusion word in the few words before it
  *             ("the estimate is likely low ... most in Philadelphia", in a text about SB 1346);
- *           - a place or class whose reach record is uncertain (D-200: the text leaves it open and the model runs a
+ *           - a place or class whose reach record is uncertain (D-201: the text leaves it open and the model runs a
  *             project reading) is said to be reached or not reached with no hedge in the sentence ("reading",
  *             "uncertain", "question for counsel", "whether", "not a court decision" or the decision's D-number).
  *         An uncertain row counts as its modeled reading for the rules above, so a sentence that contradicts the
@@ -82,8 +82,8 @@ const NEGATION = /\b(not|no|never|neither|nor|without)\b|n't\b/i;
 // A clause that excludes, or that asks (a home-rule question for counsel is a question, not a statement of reach).
 const EXCLUDED_NEAR = /\b(not|no|never|neither|nor|without|excludes?|excluded|excluding|leaves? out|left out|outside|other than|except|drops? out|dropped|whether|question)\b|n't\b/i;
 const BREAK = /[;:]|, (?:which|where|so|but)\b/;
-// Words that mark a statement about an uncertain reach as a reading, not a settled fact (D-200).
-// Specific phrases only (D-200 review): "reading" alone or any D-number is not a hedge; the row's own decision is.
+// Words that mark a statement about an uncertain reach as a reading, not a settled fact (D-201).
+// Specific phrases only (D-201 review): "reading" alone or any D-number is not a hedge; the row's own decision is.
 const HEDGE = /\bproject reading\b|\bnot a court decision\b|\bquestion for counsel\b|\bfor counsel\b|\bwhether\b|\buncertain\b|\b(?:Title 53|standard|MPC|Planning Code) reading\b/i;
 /** A place named before a passive reach phrase ("Philadelphia is not governed by the MPC", "falls outside SB 1346"). */
 const PASSIVE = /\b(?:are|is)(?: not)? (?:governed|covered|reached) by\b|\bfalls? outside\b/gi;
@@ -138,7 +138,7 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
       if (bad) add(`${where}: says ${sub.id} ${v[0].toLowerCase()} ${bad.label}, which its reach record covers: "${raw}"`);
     }
     // A place whose reach record is uncertain, named as the object of a reach verb or exclusion phrase tied to its
-    // statute: the sentence needs a hedge (D-200). Names the statute settles (reached or not, e.g. a county named
+    // statute: the sentence needs a hedge (D-201). Names the statute settles (reached or not, e.g. a county named
     // after the city) are masked first.
     const hedged = (sub: Subject) => HEDGE.test(s) || sub.uncertain.some((u) => u.decision && u.decision.split(/;\s*/).some((d) => d && s.includes(d)));
     // The place as the subject: the statute is named after the phrase.

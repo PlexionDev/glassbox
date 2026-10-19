@@ -61,7 +61,7 @@ test("the guard fails on wording that contradicts a reach record (and passes the
   for (const g of good) assert.deepEqual(wordingErrors(g, SUBS_PA, null), [], g);
 });
 
-test("uncertain reach rows (D-200): a statement of reach needs a hedge; the modeled reading is still enforced", () => {
+test("uncertain reach rows (D-201): a statement of reach needs a hedge; the modeled reading is still enforced", () => {
   const mpc = SUBS_PA.find((s) => s.id === MPC)!, t53 = SUBS_PA.find((s) => s.id === T53)!;
   assert.deepEqual(mpc.uncertain.filter((u) => /Philadelphia|Pittsburgh/.test(u.label)).map((u) => [u.label, u.decision]), [["Philadelphia", "D-093"], ["Pittsburgh", "D-093"]]);
   assert.deepEqual(t53.uncertain.filter((u) => /Philadelphia|Pittsburgh/.test(u.label)).map((u) => u.decision), ["D-175", "D-175"]);
@@ -75,7 +75,7 @@ test("uncertain reach rows (D-200): a statement of reach needs a hedge; the mode
 
 /** SB 1346 brief sentences that state the MPC's exclusion with no hedge. They come from the bill layer
  *  (bills/definitions/sb1346.json, bills/rules/sb1346.yaml) and pipeline/briefs.py's SB 1346 text, and changing them
- *  waits on Paul (D-200: the one-page brief's exclusion sentence is held); any other unhedged sentence fails. */
+ *  waits on Paul (D-201: the one-page brief's exclusion sentence is held); any other unhedged sentence fails. */
 const HELD_SB1346 = [/: "How the run reads it: SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern \(--exclude-places\): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh \(ACS B25024\)\."$/,
   /: "It excludes Philadelphia \(a city of the first class\) and Pittsburgh \(a city of the second class\), which the Planning Code does not govern\."$/];
 

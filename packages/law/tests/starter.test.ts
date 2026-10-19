@@ -150,7 +150,7 @@ test("impact appendix: every number is an anchor into the run file", () => {
   assert.ok(html.includes('data-path="/run_id"') && html.includes('data-path="/law/as_of"'));
 });
 
-test("missing middle: § 603(g) carried by default; every omitted source part logged with its effect and setting (D-200)", () => {
+test("missing middle: § 603(g) carried by default; every omitted source part logged with its effect and setting (D-201)", () => {
   const b = buildStarterBill("missing_middle", {}, SNAPS);
   const text = b.parts.flatMap((p) => p.paras.map((x) => x.text)).join(" ");
   assert.match(text, /Construction\.--Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable/);
@@ -165,7 +165,7 @@ test("missing middle: § 603(g) carried by default; every omitted source part lo
   assert.ok(!on.omitted.some((o) => o.effect === "limits"));
 });
 
-test("a limiting or construction clause left out with no logged setting fails the build (D-200)", () => {
+test("a limiting or construction clause left out with no logged setting fails the build (D-201)", () => {
   const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
   const drop = (id: string) => { const t = structuredClone(T); t.bills.missing_middle.sections[1].provisions = t.bills.missing_middle.sections[1].provisions.filter((p: any) => p.id !== id); return t; };
   assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, drop("construction")), /§ 603\(g\) is left out with no logged setting/);
@@ -179,7 +179,7 @@ test("a limiting or construction clause left out with no logged setting fails th
   assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, expands), /§ 603\(b\) is left out with no logged setting/, "an expanding part also needs a setting or a not-carried entry");
 });
 
-test("cross-act transplant: provenance tier, definition diff and scope check (D-200)", () => {
+test("cross-act transplant: provenance tier, definition diff and scope check (D-201)", () => {
   const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
   const b = buildStarterBill("missing_middle", {}, SNAPS);
   const row = b.provenance.find((r) => r.provision === "by_right_use")!;
@@ -207,7 +207,7 @@ test("cross-act transplant: provenance tier, definition diff and scope check (D-
   assert.match(checkStarterBill(buildStarterBill("missing_middle", { include_planning_agency_review: true }, SNAPS, noSub), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.detail, /planning_agency_review: "subsection \(a\)" was not re-pointed/);
 });
 
-test("every template provision has a lever row with a bias: toggles left out, items split, biases as loopholes.json (D-200)", async () => {
+test("every template provision has a lever row with a bias: toggles left out, items split, biases as loopholes.json (D-201)", async () => {
   const { CATEGORY_BIAS } = await import("../src/lever_map.ts");
   const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
   for (const kind of ["adu", "missing_middle"] as Kind[]) {
@@ -243,7 +243,7 @@ test("every template provision has a lever row with a bias: toggles left out, it
   assert.equal(toModelCommand(adu.lever_settings), "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types");
 });
 
-test("impact appendix prints each not-modeled row with its own bias and limit (D-200)", () => {
+test("impact appendix prints each not-modeled row with its own bias and limit (D-201)", () => {
   const b = buildStarterBill("missing_middle", {}, SNAPS);
   const r = { p10: 1, p50: 2, p90: 3 };
   const counts = { central: { lower_districts: { short_term_shortage: 1, areas: 2 }, upper_districts: { short_term_shortage: 1, areas: 2 }, counties: { short_term_shortage: 1, areas: 2 } } };
@@ -254,7 +254,7 @@ test("impact appendix prints each not-modeled row with its own bias and limit (D
   assert.match(html, /<li>building code threshold: bias over\. Buildings of three or more homes fall under the commercial building code/);
 });
 
-test("impact appendix: district effects not computed (interim, D-200): no with/without-bill district table", () => {
+test("impact appendix: district effects not computed (interim, D-201): no with/without-bill district table", () => {
   const b = buildStarterBill("adu", {}, SNAPS);
   const r = { p10: 1, p50: 2, p90: 3 };
   const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
@@ -265,7 +265,7 @@ test("impact appendix: district effects not computed (interim, D-200): no with/w
 });
 
 
-test("§4e (D-200): added subsection free, used-but-undefined terms, reverse cross-references", () => {
+test("§4e (D-201): added subsection free, used-but-undefined terms, reverse cross-references", () => {
   const b = buildStarterBill("adu", {}, SNAPS);
   const c = (snap: any, bill = b) => (name: RegExp) => checkStarterBill(bill, snap).find((x) => name.test(x.check))!;
   assert.equal(c(SNAPS[0])(/added subsections/).status, "flag", "the fixture's MPC 603 is an extract without (l)");
@@ -283,7 +283,7 @@ test("§4e (D-200): added subsection free, used-but-undefined terms, reverse cro
 });
 
 
-test("§4e (D-200): a mandate with no conflict treatment or adoption default is flagged; the optional slot carries Montana's enacted default", () => {
+test("§4e (D-201): a mandate with no conflict treatment or adoption default is flagged; the optional slot carries Montana's enacted default", () => {
   const c = (b: any) => checkStarterBill(b, SNAPS[0]).find((x) => /conflict treatment/.test(x.check))!;
   const off = buildStarterBill("adu", {}, SNAPS);
   assert.equal(c(off).status, "flag");
@@ -303,7 +303,7 @@ test("§4e (D-200): a mandate with no conflict treatment or adoption default is 
   assert.throws(() => buildStarterBill("adu", { adoption_deadline_year: 1999 }, SNAPS), /between/);
 });
 
-test("impact appendix (D-200): years, economy, decisive-assumption swing, local standards left in force, fiscal and affordability lines", () => {
+test("impact appendix (D-201): years, economy, decisive-assumption swing, local standards left in force, fiscal and affordability lines", () => {
   const b = buildStarterBill("adu", {}, SNAPS);
   const r = { p10: 1, p50: 2, p90: 3 };
   const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
