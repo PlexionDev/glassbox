@@ -1,0 +1,86 @@
+{
+ "experiment": "E-158",
+ "rule": "only leaves downstream of eligible lots and zoning shares change (blocks: /eligible_lots, /zoning_single_family_only_share, /scenarios, /adu_types_variant, /adu_all_types_scenario, /district_increments, /long_range_context, /sensitivity, /rent_price_effects, /value_gap, /score_years); the baseline unchanged",
+ "modes": {
+  "live": {
+   "06": {
+    "pass": true,
+    "changed": 7108,
+    "removed": 0,
+    "added": 0,
+    "outside_downstream_blocks": 0,
+    "baseline_changed": 0
+   },
+   "12": {
+    "pass": true,
+    "changed": 8252,
+    "removed": 0,
+    "added": 0,
+    "outside_downstream_blocks": 0,
+    "baseline_changed": 0
+   },
+   "33": {
+    "pass": true,
+    "changed": 3547,
+    "removed": 0,
+    "added": 0,
+    "outside_downstream_blocks": 0,
+    "baseline_changed": 0
+   },
+   "39": {
+    "pass": true,
+    "changed": 4720,
+    "removed": 0,
+    "added": 0,
+    "outside_downstream_blocks": 0,
+    "baseline_changed": 0
+   },
+   "42": {
+    "pass": true,
+    "changed": 8428,
+    "removed": 16,
+    "added": 0,
+    "outside_downstream_blocks": 0,
+    "baseline_changed": 0
+   },
+   "48": {
+    "pass": true,
+    "changed": 13105,
+    "removed": 1,
+    "added": 1,
+    "outside_downstream_blocks": 0,
+    "baseline_changed": 0
+   },
+   "53": {
+    "pass": true
+   }
+  },
+  "fixtures": {
+   "33": {
+    "pass": true,
+    "changed": 3542,
+    "removed": 0,
+    "added": 0,
+    "outside_downstream_blocks": 0,
+    "baseline_changed": 0
+   },
+   "42": {
+    "pass": true,
+    "changed": 8407,
+    "removed": 16,
+    "added": 0,
+    "outside_downstream_blocks": 0,
+    "baseline_changed": 0
+   },
+   "44": {
+    "pass": true,
+    "changed": 1284,
+    "removed": 0,
+    "added": 0,
+    "outside_downstream_blocks": 0,
+    "baseline_changed": 0
+   }
+  }
+ },
+ "pass": true
+}

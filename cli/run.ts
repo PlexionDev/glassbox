@@ -36,6 +36,7 @@ import {
   BASELINE_METHOD,
   countyFlags,
   drawParameters,
+  streamSeed,
   napkinCheck,
   param,
   absorptionDraws,
@@ -1008,7 +1009,7 @@ async function main(): Promise<void> {
     if (!sp) throw new Error("validation/eligible_lots_validation.json has no lot_count.state_pooling — run `make validate`");
     const own = Object.values(sp.states).find((x) => x.fips === stateFips);
     // One state-shift draw per draw index, shared by all the state's counties (E-119 amendment, D-153).
-    const zRng = makeRng((seed + 104729) >>> 0);
+    const zRng = makeRng(streamSeed(seed, "eligible_lot_state_shift")); // keyed stream (G0 item 6, D-206, E-158)
     const z = new Float64Array(draws);
     for (let d = 0; d < draws; d++) z[d] = sample({ type: "normal", mean: 0, sd: 1 }, 0, zRng);
     return { shift: own?.shift ?? 0, variance: own?.variance ?? sp.between_state_variance, withinErrorsByClass: byClass(sp.within_errors), z };
@@ -1048,7 +1049,7 @@ async function main(): Promise<void> {
   const mmRefRoom = refRoom(MM_REFERENCE_GEOID, land.get(MM_REFERENCE_GEOID) ?? 0);
   const eligibility = contexts.map((c, i) => {
     const pr = profile(c.geoid, land.get(c.geoid) ?? 0);
-    const e = eligibleLots({ ...pr, parcelCount: usableTruth.get(c.geoid), parcelRoomShare: usableRoom.get(c.geoid) }, eligSettings, draws, (seed + 7919 * (i + 1)) >>> 0);
+    const e = eligibleLots({ ...pr, parcelCount: usableTruth.get(c.geoid), parcelRoomShare: usableRoom.get(c.geoid) }, eligSettings, draws, streamSeed(seed, `eligible_lots|${c.geoid}`));
     c.eligibleLotsDraws = e.draws;
     c.roomShareDraws = e.roomShare;
     c.densityClass = e.densityClass;
@@ -1152,7 +1153,7 @@ async function main(): Promise<void> {
       return { geoid: c.geoid, basis: "refit overlay: the place's single-family-only share (pre-cutoff evidence)", share: roundTo3(range(c.sfOnlyShareDraws)) };
     }
     if (siblingRows.length === 0) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
-    const z = zoningShare(c.geoid, siblingRows, draws, (seed + 104729 * (i + 1)) >>> 0, zoningBorrowErrors);
+    const z = zoningShare(c.geoid, siblingRows, draws, streamSeed(seed, `zoning_share|${c.geoid}`), zoningBorrowErrors);
     c.sfOnlyShareDraws = z.draws;
     // City retrocasts (D-072): a refit overlay may give the place's single-family-only share (pre-cutoff evidence),
     // used for the place's county, whose increment is scaled to the place.
