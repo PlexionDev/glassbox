@@ -448,3 +448,24 @@ def test_raleigh_overlay_differs_from_grand_rapids_only_in_the_share():
     assert a["parking_spaces_required_per_unit"]["value"] == 2 and b["parking_spaces_required_per_unit"]["value"] == 1.51
     q = a["place_sf_only_share"]["distribution"]
     assert q["min"] < q["mode"] < q["max"] and a["place_sf_only_share"]["evidence"] == "judgment"
+
+
+def test_grand_rapids_parking_weight_matches_the_model_building_mix():
+    """D-210 amendment: 1.51 = homes-weighted two-family 2.0 and multiple-family 1.5 over the production
+    mm_units_per_project (triangular, rounded, held to the case's 2-4 homes). Fails if that distribution changes."""
+    import yaml
+    p = next(q for q in yaml.safe_load((R.ROOT / "assumptions/scenarios.yaml").read_text())["parameters"] if q["id"] == "mm_units_per_project")
+    a, c, b = p["distribution"]["min"], p["distribution"]["mode"], p["distribution"]["max"]
+
+    def cdf(x):
+        if x <= a:
+            return 0.0
+        if x >= b:
+            return 1.0
+        return (x - a) ** 2 / ((b - a) * (c - a)) if x <= c else 1 - (b - x) ** 2 / ((b - a) * (b - c))
+    probs = {2: cdf(2.5), 3: cdf(3.5) - cdf(2.5), 4: 1 - cdf(3.5)}
+    homes = {u: u * q for u, q in probs.items()}
+    w = (homes[2] * 2.0 + (homes[3] + homes[4]) * 1.5) / sum(homes.values())
+    import yaml as _y
+    gr = {q["id"]: q for q in _y.safe_load((R.CASE_OUT / F.CASE_IDS[1] / "overlay.yaml").read_text())["parameters"]}
+    assert round(w, 2) == gr["parking_spaces_required_per_unit"]["value"] == 1.51
