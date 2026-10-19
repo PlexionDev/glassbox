@@ -1449,7 +1449,7 @@ async function main(): Promise<void> {
     const labelOf = (id: string) => id === "trend_persistence_phi" ? { label: "Trend persistence φ ∈ {0, 0.5, 1} (structural; production 0)", evidence: "structural choice (fixed in production)" }
       : id === "fit_window_years" ? { label: "Fit window ∈ {10, 15, 20} years (structural; production 15)", evidence: "structural choice (fixed in production)" }
       : id === "shock_cap_log" ? { label: "Shock cap ∈ {0.6, 0.8, none} (structural; production 0.8)", evidence: "structural choice (fixed in production)" }
-      : id === "yield_dispersion_shape" ? { label: "σ shape ∈ {production triangle 0.29 / 0.57 / 2.0, E-166 lognormal median 0.57 log-sd 0.55} (sensitivity: alternative σ shape, E-166, not adopted)", evidence: "sensitivity (D-226)" }
+      : id === "yield_dispersion_shape" ? { label: "sensitivity: alternative σ shape (E-166, not adopted): σ shape ∈ {production triangle 0.29 / 0.57 / 2.0, lognormal median 0.57 log-sd 0.55}", evidence: "sensitivity (D-226)" }
       : id === "baseline_future" ? { label: `Simulated baseline future (one of ${FUTURES.toLocaleString("en-US")} simulated futures at the sensitivity draw count)`, evidence: "simulated future" }
       : { label: meta.get(id)!.label, evidence: meta.get(id)!.evidence ?? "unlabeled" };
     const N0 = Number(values["sobol-n"]), NMAX = Number(values["sobol-n-max"]), TARGET = 0.03;
@@ -2551,7 +2551,7 @@ async function main(): Promise<void> {
     for (const tb of TABLES) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
     if (existsSync(RANGE_ERRORS_PATH)) h.update(readFileSync(RANGE_ERRORS_PATH));
     if (ECON && ECONOMY !== "typical") h.update(`economy=${ECONOMY}|${readFileSync(ECON_FILE, "utf8")}`); // E-135: an expansion or downturn panel never stands in for production's (typical = production key)
-    h.update("sigma-shape-D-226|"); // the panel's sigma-shape dimension (D-226)
+    h.update("sigma-shape-D-226-v2|"); // the panel's sigma-shape dimension (D-226)
     h.update(`${mainDraws}|${SENSITIVITY_DRAWS}|${pins.map(([id, x]) => `${id}=${x}`).join(",")}|${demandShock.jobs},${demandShock.lf}|${creditShock.join(",")}`);
     return h.digest("hex").slice(0, 16);
   };
@@ -2566,24 +2566,24 @@ async function main(): Promise<void> {
       (scenarios(traced, SENSITIVITY_DRAWS, sBase.countyYearDraws!, SC_ENV)[name] as () => ScenarioResult)();
       return ids.filter((id) => read.has(id));
     };
-    // D-226: sigma's distribution shape as a sensitivity dimension: the same sigma stream drawn from the E-166 lognormal
-    // (median 0.57, log-sd 0.55; tested, not adopted) instead of the production triangle; reported, never a forecast.
-    const shapeDraws = Float64Array.from({ length: SENSITIVITY_DRAWS }, ((r) => () => sample(SIGMA_SHAPE_ALT, 0.57, r))(makeRng(streamSeed(seed, "yield_dispersion"))));
-    const shapeBar = (name: keyof ReturnType<typeof scenarios>) => {
-      if (!readBy(name).includes("yield_dispersion") || pins.some(([id]) => id === "yield_dispersion")) return [];
+    // D-226: sigma's distribution shape as its own sensitivity block (not a tornado bar): the statewide median with sigma's
+    // draws from the production triangle vs the E-166 lognormal (median 0.57, log-sd 0.55; tested, not adopted), paired by
+    // quantile: each draw's own uniform (the triangle uses one per draw on sigma's keyed stream) goes through both shapes.
+    const shapeDraws = ((r) => Float64Array.from({ length: SENSITIVITY_DRAWS }, () => inverseCdf(SIGMA_SHAPE_ALT, 0.57, r())))(makeRng(streamSeed(seed, "yield_dispersion")));
+    const sigmaShape = (name: keyof ReturnType<typeof scenarios>) => {
+      if (!readBy(name).includes("yield_dispersion") || pins.some(([id]) => id === "yield_dispersion")) return undefined;
       const at = (p: Draws) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!, SC_ENV)[name] as () => ScenarioResult)().state.total.p50;
       const lo = at(sParams), hi = at(new Map([...sParams, ["yield_dispersion", shapeDraws]]));
-      return [{ id: "yield_dispersion_shape", lowValue: NaN, highValue: NaN, resultAtLow: lo, resultAtHigh: hi, swing: Math.abs(hi - lo),
-        label: "σ shape: production triangle (0.29 / 0.57 / 2.0) vs the E-166 lognormal (median 0.57, log-sd 0.55); sensitivity: alternative σ shape (E-166, not adopted)",
-        evidence: "sensitivity (D-226)" }];
+      return { label: "sensitivity: alternative σ shape (E-166, not adopted): production triangle 0.29 / 0.57 / 2.0 vs lognormal, median 0.57, log-sd 0.55",
+        p50_production_triangle: Math.round(lo), p50_e166_lognormal: Math.round(hi), change_pct: Number((100 * (hi / lo - 1)).toFixed(1)),
+        method: "statewide five-year median at the sensitivity draws, all other parameters as drawn; sigma's draws paired by quantile across the two shapes" };
     };
     const bars = (name: keyof ReturnType<typeof scenarios>) =>
-      [...tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!, SC_ENV)[name] as () => ScenarioResult)().state.total.p50, sParams, readBy(name))
+      tornado((p) => (scenarios(p, SENSITIVITY_DRAWS, sBase.countyYearDraws!, SC_ENV)[name] as () => ScenarioResult)().state.total.p50, sParams, readBy(name))
         .filter((b) => b.swing > 0)
-        .map((b) => ({ ...b, label: meta.get(b.id)!.label, evidence: meta.get(b.id)!.evidence ?? "unlabeled" })), ...shapeBar(name)]
-        .sort((x, y) => y.swing - x.swing);
+        .map((b) => ({ ...b, label: meta.get(b.id)!.label, evidence: meta.get(b.id)!.evidence ?? "unlabeled" }));
       return {
-      method: `Tornado: statewide five-year median with one parameter pinned at its 10th vs 90th percentile, others varying (${SENSITIVITY_DRAWS.toLocaleString()} draws). Shares: squared correlation with the statewide result across the main run's draws (approximate; the rest is simulated futures and interactions).`,
+      method: `Tornado: statewide five-year median with one parameter pinned at its 10th vs 90th percentile, others varying (${SENSITIVITY_DRAWS.toLocaleString()} draws). sigma_shape (D-226): the same median with sigma's draws from the production triangle vs the E-166 lognormal (sensitivity, not adopted). Shares: squared correlation with the statewide result across the main run's draws (approximate; the rest is simulated futures and interactions).`,
       baseline: [
         // A different fit window needs the county history re-aligned to that many years.
         ...[10, 20].map((fit) => ({ assumption: `fit window ${fit} years`, p50: Math.round(runBase(alignCounties(records, fit).input, SENSITIVITY_DRAWS, sParams, { fit }).state.total.p50) })),
@@ -2596,7 +2596,8 @@ async function main(): Promise<void> {
       scenarios: Object.fromEntries(
         (["adu", "middle", "parking", "tod", "fees"] as const).map((name) => {
           const res = { adu, middle, parking, tod, fees }[name];
-          return [name, { tornado: bars(name).map((b) => ({ id: b.id, label: b.label, evidence: b.evidence, ...(b.id === "yield_dispersion_shape" ? { low_value: "triangle", high_value: "lognormal (E-166)" } : { low_value: b.lowValue, high_value: b.highValue }), result_at_low: Math.round(b.resultAtLow), result_at_high: Math.round(b.resultAtHigh), swing: Math.round(b.swing) })), variance: varianceShares(params, res.stateTotalDraws, name === "adu" ? ids : idsNotAdu) }];
+          const shape = sigmaShape(name);
+          return [name, { tornado: bars(name).map((b) => ({ id: b.id, label: b.label, evidence: b.evidence, low_value: b.lowValue, high_value: b.highValue, result_at_low: Math.round(b.resultAtLow), result_at_high: Math.round(b.resultAtHigh), swing: Math.round(b.swing) })), ...(shape ? { sigma_shape: shape } : {}), variance: varianceShares(params, res.stateTotalDraws, name === "adu" ? ids : idsNotAdu) }];
         }),
       ),
     };

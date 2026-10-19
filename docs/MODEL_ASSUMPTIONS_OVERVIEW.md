@@ -281,7 +281,7 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 | Parking | spread of project returns (yield_dispersion) 0.43; cost per parking space 0.40; spaces required today 0.12; share of spaces dropped 0.11 |
 | Fees | spread of project returns 0.80; share of projects that pay today 0.18; land share of cost 0.03 |
 
-The same top three inputs appeared at two seeds in all 12 state × scenario × configuration panels, in the same order in 10 (validation/sensitivity_sobol.json; docs/HUMMING.md, criterion 7). Several top inputs are judgment values (spaces required today; share of projects that pay today; land share of cost), so the parking and fee results lean on judgment.
+The same top three inputs appeared at two seeds in all 12 state × scenario × configuration panels, in the same order in 11 (validation/sensitivity_sobol.json; docs/HUMMING.md, criterion 7). Several top inputs are judgment values (spaces required today; share of projects that pay today; land share of cost), so the parking and fee results lean on judgment.
 
 **Other scenarios** (one-at-a-time panel, D-027; records named):
 

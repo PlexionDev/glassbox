@@ -91,7 +91,7 @@ def sigma_shape_note(c: Ctx, brief_id: str) -> list[Seg]:
     """D-226 (Paul, 2026-10-19): sigma's shape, not only its centre, moves the medians; E-166's alternative as a sensitivity."""
     parts: list[Seg] = []
     for k, (run, scen) in enumerate(SIGMA_SHAPE_ROWS[brief_id]):
-        parts += ([", " if k else ""] + [SHAPE_WHAT[scen], " in ", STATE_OF_RUN(run), " "] + shape_change(c, run, scen))
+        parts += ([", " if k else ""] + shape_change(c, run, scen) + [" (", SHAPE_WHAT[scen], ", ", STATE_OF_RUN(run), ")"])
     return ["Sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). The shape of σ's range, not only its centre, moves "
             "this result: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " (same centre as production) instead of the production "
             "triangle, the statewide median moves by ", *parts, ". A sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."]
