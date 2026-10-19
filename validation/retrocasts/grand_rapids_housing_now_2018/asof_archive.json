@@ -1,9 +1,9 @@
 {
- "description": "As-of inputs of a fresh case (pipeline/prereg_fresh.py): every table as it stood on the as-of date, with its SHA-256; the archive is byte-reproducible from the folder (git-ignored, kept beside the repository); `make prereg-fresh` refuses if the folder it pre-registers from differs from these tables.",
+ "description": "As-of inputs of a fresh case (pipeline/prereg_fresh.py): every table as it stood on the as-of date, with its SHA-256. A rebuild reproduces the tables byte for byte; the archive (git-ignored, outputs/asof_archive) is byte-reproducible from a folder, and differs between rebuilds only in provenance.json's fetch times. `make prereg-fresh` refuses if the folder it pre-registers from differs from these tables.",
  "case_id": "grand_rapids_housing_now_2018",
  "as_of_date": "2018-12-17",
  "built_on": "2026-10-19",
- "build_code_commit": "dfc086ac36282253f03cda872b2fd3fd6a7c4023",
+ "build_code_commit": "faf482f26fad7a14108cb65a53dfcf35fbf210e7",
  "build_command": "GLASSBOX_ASOF_DIR=outputs/asof uv run python -m pipeline.retrocast build grand_rapids_housing_now_2018",
  "acs_vintage": 2016,
  "last_year": {
@@ -507,8 +507,8 @@
  ],
  "archive": {
   "file": "grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz",
-  "sha256": "ba63b1939a3a82dc011707f87af9c4557ed8bbbcd0d8459356522ba4459a366b",
-  "bytes": 6261772,
+  "sha256": "8ddfa9e1f34c6a8f6c25fb4e73f2ce624cde3c86adb5d8f1e3a2940a060f7571",
+  "bytes": 6261776,
   "location": "outputs/asof_archive/grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz"
  },
  "checks": {
@@ -540,6 +540,7 @@
   },
   "place_last_year": 2017,
   "place_first_sealed_year": 2018,
+  "place_rows_only_the_case_place": true,
   "ok": true
  },
  "refit": {
@@ -557,16 +558,21 @@
    "place_2_4_range_errors.json": "matches committed"
   },
   "ok": false,
-  "code_commit": "dfc086ac36282253f03cda872b2fd3fd6a7c4023",
+  "code_commit": "faf482f26fad7a14108cb65a53dfcf35fbf210e7",
   "code_paths": [
    "cli",
    "model",
-   "pipeline/retrocast.py",
-   "pipeline/sealed.py",
+   "pipeline",
+   "adapters",
+   "assumptions",
    "validation/sealed_county_years.json",
-   "package-lock.json"
+   "validation/retrocasts/fresh_cases.json",
+   "package-lock.json",
+   "uv.lock"
   ],
   "code_dirty": false,
+  "case_file_sha256": "1661bbcdf27c6f0e",
+  "overlay_sha256": "e938261bf7f808137db411aa6067e3c6936925c6dc2c7053179337724bb2138f",
   "as_of_tables_digest": "4ecf0946f544eafe6a1ae48a58971b378cd541d2f758c52d2fb3adfd18e0cbe5"
  }
 }
