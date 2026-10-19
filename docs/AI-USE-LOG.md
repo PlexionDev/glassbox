@@ -828,3 +828,5 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-155 review recorded (APPROVE; fixes listed for any re-run) | independent code-reviewer |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the G1 rejection record; no locked-set outcome read (locked families hold out non-permit quantities). | Branch reviewed; tests and golden green on the merge |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-159 (D-212) registered before any fit or score: G3 fit (pipeline/g3_fit.py), --g3-params switch in the back-test (off by default), scoring script (pipeline/g3_score.py); downturn no-double-count rule recorded | make rules-check; tsc |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | E-159: seal-guard test lists pipeline/g3_score.py (path only in command text) | test_sealed |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | E-159: state-level coverage reported beside each county group (reporting only), committed before scoring | rules-check |

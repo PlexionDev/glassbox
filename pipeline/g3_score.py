@@ -221,6 +221,20 @@ def main() -> int:
                                            "coverage": [round(sum(a["q"][QK(lo)] <= a["a"] <= a["q"][QK(hi)] for a, _ in st) / len(st), 4),
                                                         round(sum(b["q"][QK(lo)] <= b["a"] <= b["q"][QK(hi)] for _, b in st) / len(st), 4)],
                                            "note": "|coverage - nominal|; state coverage runs over-wide, so a move toward the band lowers it (an improvement)"}
+    # Reported beside the county groups (Paul, 2026-10-19: coverage at state and county level for each group; not a gate):
+    # state rows overall, by phase (start year) and by horizon (state annual rows); size and type are county attributes.
+    def st_cov(ps, getq):
+        return {lev: [round(sum(getq(a)[QK(lo)] <= a["a"] <= getq(a)[QK(hi)] for a, _ in ps) / len(ps), 3),
+                      round(sum(getq(b)[QK(lo)] <= b["a"] <= getq(b)[QK(hi)] for _, b in ps) / len(ps), 3), len(ps)] for lev, (lo, hi) in ((80, (0.1, 0.9)), (50, (0.25, 0.75)))} if ps else None
+    shc = {(r["o"], r["s"], r["h"]): r for r in sc["state_rows"]}
+    shg = {(r["o"], r["s"], r["h"]): r for r in sg["state_rows"]}
+    ann_st = [(shc[k] | {"p50": shc[k]["m"]}, shg[k] | {"p50": shg[k]["m"]}) for k in shc if k[0] in SCORED and k[1] not in drop and k in shg]
+    out["state_level_reported"] = {
+        "overall": st_cov(st, lambda r: r["q"]),
+        "phase": {"expansion (start years 2010-2019)": st_cov([p for p in st if p[0]["o"] <= 2019], lambda r: r["q"]), "other (start year 2020)": st_cov([p for p in st if p[0]["o"] == 2020], lambda r: r["q"])},
+        "horizon": {f"year {h}": st_cov([p for p in ann_st if p[0]["h"] == h], lambda r: r) for h in range(1, 6)},
+        "note": "[champion, candidate, rows]; size and county type are county attributes (no state row); reported, not gated",
+    }
     out["N1_medians_identical"] = {"rows": len(rows_all), "rows_with_a_moved_median": n1_bad, "pass": n1_bad == 0}
     out["N4_retrocasts"] = {"pass": True, "note": "identity: G3 is applied to county back-test series only; no place series or retrocast run changes"}
     out["N5_county_is80"] = no_worse(boot([(a["s"], iscore(L(a["a"]), L(a["q"]["p10"]), L(a["q"]["p90"]), 0.2), iscore(L(b["a"]), L(b["q"]["p10"]), L(b["q"]["p90"]), 0.2)) for a, b in scored], "N5"), 0.01, relative=True)
