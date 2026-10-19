@@ -425,6 +425,10 @@ def gate_case(case_id: str) -> dict:
                       "\"decision\": <a D- number whose docs/DECISIONS.md row names this case id>}")
     if not (R.CASE_OUT / case_id / "overlay.yaml").exists():
         raise Refused(f"{case_id}: no overlay.yaml (judgment values derived blind from pre-cutoff text, as D-088)")
+    import yaml
+    ov = yaml.safe_load((R.CASE_OUT / case_id / "overlay.yaml").read_text()) or {}
+    if str(ov.get("status", "")).startswith("proposed"):
+        raise Refused(f"{case_id}: overlay.yaml status {ov['status']!r}: the overlay must be approved (status removed) first")
     case = R.load_case(case_id)
     if case["label"] != "fresh":
         raise Refused(f"{case_id}: label {case['label']!r}, expected fresh")
