@@ -20,7 +20,8 @@ Anchor markup (the same inline HTML in Markdown and HTML files):
          at least 8 characters) | keynum (number = the last number in the pointer's final token) |
          odds_q (shown "a in b" = 1 − NN/100 for a pointer ending in pNN) | odds_qle (shown "a in b" = NN/100) |
          pct_under_log (a median signed log error v, actual over estimate, shown as the share the estimate runs under:
-         100 × (1 − e^−v), whole percent)
+         100 × (1 − e^−v), whole percent) | pct_over_log (the same v shown as the share the estimate runs over:
+         100 × (e^−v − 1), whole percent)
   <span class="k" data-lit="interval">80%</span>   literal kinds: see LITERALS below
 Sources: HTML <meta name="glassbox-sources" content='{"run": "docs/generated/runs/pa.json", ...}'>;
          Markdown first line <!-- glassbox-sources: {...} -->.
@@ -39,7 +40,18 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 GENERATED = "docs/generated"
-SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/experiments/")
+SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/experiments/", "validation/baseline_cycle_bias.json")
+# Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
+# digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
+# each anchor must match its source, and digits outside anchors are not read.
+CHECKED_DOCS = ("docs/POLICY_SCENARIO_COMPARISON.md",)
+ANCHORED_DOCS = ("docs/MODEL_ASSUMPTIONS_OVERVIEW.md", "docs/MODEL_AND_ASSUMPTIONS.md", "docs/EXTERNAL-BENCHMARKS.md")
+# Bias disclosure (Paul, 2026-10-19): wherever the baseline bias is disclosed, both the expansion-period figure and the
+# full-cycle figure, anchored to the cycle file so they follow it when it is regenerated. BIAS_DOCS must cite both;
+# any other checked file that cites one must cite the other.
+CYCLE = "validation/baseline_cycle_bias.json"
+BIAS_POINTERS = ("/windows/e058_existing/overall/median_signed_log_error", "/windows/full_cycle/overall/median_signed_log_error")
+BIAS_DOCS = CHECKED_DOCS + ANCHORED_DOCS
 PDF_SOURCES = "docs/generated/pdf_sources.json"
 
 # Literal kinds: text that contains digits but is not a model number. Each kind is a closed list or a narrow pattern.
@@ -49,7 +61,7 @@ LITERALS: dict[str, object] = {
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
     "def": {"600 sq ft", "2–6", "3 stories", "$50,000", "50%", "10-year"},
     # Decision, experiment, weakness and limit references; statute sections.
-    "ref": {"E-065", "E-117", "limit 23", "Title 53"},
+    "ref": {"E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32"},
 }
 
 # Text fields whose quoted strings may contain digits (identifiers, vintages, and the run's own labels, notes and
@@ -179,9 +191,9 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
             if decimals(text) != n:
                 return f"text {text!r} does not show {n} decimals"
             return None if abs(d - v) <= 0.5 * 10 ** -n * (1 + 1e-9) else f"text {text!r} is not {v!r} to {n} decimals"
-        if rule == "pct_under_log":
+        if rule in ("pct_under_log", "pct_over_log"):
             v = need_number(value)
-            want = 100 * (1 - math.exp(-v))
+            want = 100 * (1 - math.exp(-v)) if rule == "pct_under_log" else 100 * (math.exp(-v) - 1)
             if decimals(text) != 0 or not text.strip().endswith("%"):
                 return f"text {text!r} should be a whole percent"
             return None if abs(d - want) <= 0.5 + 1e-9 else f"text {text!r} != {want:.3g}%"
@@ -301,10 +313,13 @@ def load_sources(root: Path, rel: str, spec: str | None, cache: dict) -> tuple[d
     return out, errs
 
 
-def check_text_file(root: Path, path: Path, cache: dict) -> tuple[list[str], int, str]:
+def check_text_file(root: Path, path: Path, cache: dict, anchors_only: bool = False,
+                    cited: set | None = None) -> tuple[list[str], int, str]:
+    """anchors_only: check every anchor against its source but not digits outside anchors (ANCHORED_DOCS).
+    cited: if given, collects (source file, pointer) for every number anchor."""
     rel = path.relative_to(root).as_posix()
     raw = path.read_text()
-    scan = _Scan({"span", "code"} if path.suffix == ".md" else None)
+    scan = _Scan({"span", "code"} if path.suffix == ".md" and not anchors_only else None)
     if path.suffix == ".md":
         m = re.match(r"<!-- glassbox-sources: (.*?) -->\n", raw)
         spec = m.group(1) if m else None
@@ -323,7 +338,11 @@ def check_text_file(root: Path, path: Path, cache: dict) -> tuple[list[str], int
         problems.append(f"{rel}: <title> {norm(title)!r} differs from the h1 {norm(h1)!r}")
     sources, errs = load_sources(root, rel, spec, cache)
     problems += errs
-    for run in scan.bare:
+    try:
+        src_paths = json.loads(spec) if spec else {}
+    except json.JSONDecodeError:
+        src_paths = {}
+    for run in [] if anchors_only else scan.bare:
         problems.append(f"{rel}: number without an anchor in {run[:80]!r}")
     checked = 0
     for it in scan.items:
@@ -350,6 +369,8 @@ def check_text_file(root: Path, path: Path, cache: dict) -> tuple[list[str], int
         why = check_rule(it.get("data-rule", ""), text, value, value2, ptr, int(it.get("data-dp", "0")))
         if why:
             problems.append(f"{rel}: {src_name}{ptr}: {why}")
+        if cited is not None:
+            cited.add((src_paths.get(src_name), ptr))
         checked += 1
     return problems, checked, norm(" ".join(scan.visible))
 
@@ -378,19 +399,41 @@ def pdf_pages(path: Path) -> int:
     return len(PdfReader(str(path)).pages)
 
 
+def bias_problems(rel: str, cited: set, required: bool) -> list[str]:
+    """Both bias figures, or neither (required: both)."""
+    have = [p for p in BIAS_POINTERS if (CYCLE, p) in cited]
+    # Any anchored bias figure (any cycle window or county type, or an experiment record's bias field) is a disclosure.
+    discloses = any((src == CYCLE and ptr.endswith("median_signed_log_error")) or
+                    (src or "").startswith("validation/experiments/") and "bias" in ptr for src, ptr in cited)
+    if (required or discloses) and len(have) < len(BIAS_POINTERS):
+        missing = [p for p in BIAS_POINTERS if p not in have]
+        return [f"{rel}: baseline bias disclosure needs both the expansion-period and the full-cycle figure anchored to {CYCLE} (missing {missing})"]
+    return []
+
+
 def check_tree(root: Path) -> tuple[list[str], dict]:
     gen = root / GENERATED
     problems: list[str] = []
     stats = {"files": 0, "numbers": 0, "pdfs": 0}
+    cache: dict = {}
+    for rel in CHECKED_DOCS + ANCHORED_DOCS:
+        path = root / rel
+        if not path.is_file():  # a test tree without the deliverables; the repository's own are checked by tests
+            continue
+        cited: set = set()
+        p, n, _vis = check_text_file(root, path, cache, anchors_only=rel in ANCHORED_DOCS, cited=cited)
+        problems += p + bias_problems(rel, cited, rel in BIAS_DOCS)
+        stats["files"] += 1
+        stats["numbers"] += n
     if not gen.exists():
         return problems, stats
-    cache: dict = {}
     visible: dict[str, str] = {}
     for path in sorted(gen.rglob("*")):
         if not path.is_file() or path.suffix not in (".md", ".html"):
             continue
-        p, n, vis = check_text_file(root, path, cache)
-        problems += p
+        cited = set()
+        p, n, vis = check_text_file(root, path, cache, cited=cited)
+        problems += p + bias_problems(path.relative_to(root).as_posix(), cited, False)
         stats["files"] += 1
         stats["numbers"] += n
         visible[path.relative_to(root).as_posix()] = vis

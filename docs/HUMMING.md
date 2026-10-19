@@ -148,6 +148,8 @@ Target: median signed error within ±10% (log error from ln 0.9 = -0.105 to ln 1
 
 **Over the housing cycle** (reported, not gating; the status above stays on the existing E-058 basis). The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.000 (median log error, + = model too low; bust -0.581, expansion +0.188).
 
+**In plain terms** (Paul, 2026-10-19: both figures wherever the bias is disclosed). In back-tests over expansion years (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's), the no-reform baseline's median county five-year total ran about 17% under the actual; over the full housing cycle (start years 2005–2020), which includes the 2005–2009 bust when it ran high, it ran neither under nor over the actual: about 0% (validation/baseline_cycle_bias.json, E-108b).
+
 Phases are set by start year (each start year's five-year outcome window follows it): full cycle (start years 2005-2020); bust phase (start years 2005-2009; outcomes 2006-2014); expansion phase (start years 2010-2019; outcomes 2011-2024); existing figure: E-058 start years 2010-2014, 2016, 2018, 2019 (unchanged; sets the status). Start years define the phases: a start year's five-year outcome window follows it; 2020 is in the full cycle only. The phases' outcome windows overlap in 2011-2014 (2009 starts run 2010-2014, mostly recovery years). Range widths for every start year come from the E-058 rows whose outcome windows do not overlap it, so the 2005-2009 widths use later years' errors; the medians barely depend on them.
 
 | Window | Breakdown | Median signed log error | 95% CI (state cluster) | Inside ±10% (not gating) | Rows | States (independent cases) | State x start-year folds |
@@ -288,7 +290,7 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | validation/release_validation_states.json | `84f259b51c4f5609...` |
 | validation/e056_city_range_bins.json | `71369f916a66585c...` |
 | validation/sigma_calibration.json | `147d221cb07f9b65...` |
-| validation/calibration_card.json | `5575db0ffa241303...` |
+| validation/calibration_card.json | `f5f77c17bb8d432a...` |
 | validation/retrocasts/fresh_cases.json | `e1ee719a916db1f8...` |
 | validation/sensitivity_sobol.json | `36e53dba5d765d14...` |
 | validation/stress_tests.json | `255fe352a024949d...` |
