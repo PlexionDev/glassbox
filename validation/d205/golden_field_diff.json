@@ -1,0 +1,85 @@
+{
+ "rule": "existing leaves (run_id and reproduce excluded) byte-identical; new leaves only under district_increments",
+ "modes": {
+  "fixtures": {
+   "33": {
+    "pass": true,
+    "changed": 0,
+    "removed": 0,
+    "added": 7896,
+    "added_outside_district_increments": 0,
+    "existing_leaves": 88251
+   },
+   "42": {
+    "pass": true,
+    "changed": 0,
+    "removed": 0,
+    "added": 12680,
+    "added_outside_district_increments": 0,
+    "existing_leaves": 171890
+   },
+   "44": {
+    "pass": true,
+    "changed": 0,
+    "removed": 0,
+    "added": 0,
+    "added_outside_district_increments": 0,
+    "existing_leaves": 4704
+   }
+  },
+  "live": {
+   "06": {
+    "pass": true,
+    "changed": 0,
+    "removed": 0,
+    "added": 5515,
+    "added_outside_district_increments": 0,
+    "existing_leaves": 96872
+   },
+   "12": {
+    "pass": true,
+    "changed": 0,
+    "removed": 0,
+    "added": 7058,
+    "added_outside_district_increments": 0,
+    "existing_leaves": 119852
+   },
+   "33": {
+    "pass": true,
+    "changed": 0,
+    "removed": 0,
+    "added": 7896,
+    "added_outside_district_increments": 0,
+    "existing_leaves": 88205
+   },
+   "39": {
+    "pass": true,
+    "changed": 0,
+    "removed": 0,
+    "added": 5906,
+    "added_outside_district_increments": 0,
+    "existing_leaves": 124064
+   },
+   "42": {
+    "pass": true,
+    "changed": 0,
+    "removed": 0,
+    "added": 12680,
+    "added_outside_district_increments": 0,
+    "existing_leaves": 171798
+   },
+   "48": {
+    "pass": true,
+    "changed": 0,
+    "removed": 0,
+    "added": 10256,
+    "added_outside_district_increments": 0,
+    "existing_leaves": 262465
+   },
+   "53": {
+    "pass": true
+   }
+  }
+ },
+ "pass": true
+}

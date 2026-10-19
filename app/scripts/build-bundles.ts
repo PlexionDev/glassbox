@@ -26,7 +26,7 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Chamber, ScenarioDef, Summary } from "../lib/contract.ts";
+import type { Chamber, DistrictDetail, ScenarioDef, Summary } from "../lib/contract.ts";
 import { ECONOMIES, dataGrade, validationGrade, type AnswersFile, type AssumptionRow, type Choice, type DisplayRules, type Economy, type LeverRow, type MathStep, type Quant, type RetrocastRow, type RunRef, type SeparateLine, type StateIndex } from "../lib/answers.ts";
 import { longRangeFromRun, type RunDistrict, type RunWithLongRange } from "./long-range-lib.ts";
 import { loadMaskedStates } from "./no-inspection-check.ts";
@@ -49,7 +49,7 @@ export interface StateConfig {
   /** shapes: folder written by `uv run python -m districts.app_shapes --state <abbr>` (D-081 boundaries, simplified). */
   districts?: { run: string; shapes?: string; names?: Record<string, string>;
     /** reach_reading: the reading the bill's reach rests on, stated with the exclusion (D-204: SB 1346's counsel caveat). */
-    scenarios: { choice: string; bill: string; chamber_of_origin: Chamber; reach_reading?: string }[] };
+    scenarios: { choice: string; bill: string; chamber_of_origin?: Chamber; reach_reading?: string }[] };
 }
 export interface BundlesConfig {
   runs_dir: string; out_dir: string; default_choices: ChoiceConfig[]; states: StateConfig[];
@@ -414,17 +414,6 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
 }
 
 // ------------------------------------------------------------------ district bundle (contract.ts)
-export function allocate(shares: { geoid: string; share_of_county: number }[], counties: Map<string, Summary>): Summary {
-  const out = { p10: 0, p50: 0, p90: 0 };
-  for (const { geoid, share_of_county: w } of shares) {
-    const c = counties.get(geoid);
-    if (!c) throw new Error(`district allocation: county ${geoid} has no result`);
-    out.p10 += w * c.p10; out.p50 += w * c.p50; out.p90 += w * c.p90;
-  }
-  const r = (x: number) => Math.round(x * 10) / 10;
-  return { p10: r(out.p10), p50: r(out.p50), p90: r(out.p90) };
-}
-
 /** The largest gap, in share points, between the run's ACS district shares of each county and the D-081 block crosswalk. */
 export function shareGap(lr: Record<"upper" | "lower", RunDistrict[]>, cw: Record<Chamber, Record<string, Record<string, number>>>): { max: number; pairs: number; at: string } {
   let max = 0, pairs = 0, at = "";
@@ -448,12 +437,47 @@ export function shareGap(lr: Record<"upper" | "lower", RunDistrict[]>, cw: Recor
 
 export const SHARE_GAP_LIMIT = 0.05;
 
-/** The district view's note for a bill that excludes places (its reach reading, D-204, stated with the exclusion). */
+/** D-205: the run file's per-district increments (cli/district-increments.ts). */
+type RunDistrictInc = { district: string; homes_added_five_year: Record<string, { reached: boolean; homes_added_five_year: Summary | null }>;
+  balance_2027_2031?: Record<string, Summary> };
+export type RunDistrictIncrements = { decision: string; scenarios: string[]; checks: { districts_sum_to_state_per_draw: Record<string, boolean>; districts_not_reached: Record<string, string[]> };
+  lower: RunDistrictInc[]; upper: RunDistrictInc[]; limits: string[] };
+
+/** One choice's district figures from its own run's district_increments: the district's own percentiles (D-205), the
+ *  detached ADUs alone for an all-types headline, the balance without and with the bill, and the run-file pointer. */
+export function districtFigures(run: AnyRec, scenario: string): { districts: Record<Chamber, Record<string, Summary>>; detail: Record<Chamber, Record<string, DistrictDetail>>; perDraw: boolean } {
+  const di = run.district_increments as RunDistrictIncrements | undefined;
+  if (!di) throw new Error(`run ${run.run_id}: no district_increments (D-205); rerun it with the current cli/run.ts`);
+  if (!di.scenarios.includes(scenario)) throw new Error(`run ${run.run_id}: district_increments has no ${scenario}`);
+  const detachedId = scenario === "adu_all_types" && di.scenarios.includes("adu_benchmark") ? "adu_benchmark" : null;
+  const esc = (x: string) => x.replace(/~/g, "~0").replace(/\//g, "~1");
+  const districts = { house: {}, senate: {} } as Record<Chamber, Record<string, Summary>>;
+  const detail = { house: {}, senate: {} } as Record<Chamber, Record<string, DistrictDetail>>;
+  let perDraw = true;
+  for (const [runCh, appCh] of [["upper", "senate"], ["lower", "house"]] as const) {
+    perDraw &&= di.checks.districts_sum_to_state_per_draw[`${runCh}:${scenario}`] === true;
+    di[runCh].forEach((d, i) => {
+      const h = d.homes_added_five_year[scenario];
+      if (!h) throw new Error(`run ${run.run_id}: ${runCh} district ${d.district} has no ${scenario}`);
+      const det = detachedId ? d.homes_added_five_year[detachedId] : undefined;
+      districts[appCh][d.district] = h.reached && h.homes_added_five_year ? h.homes_added_five_year : { p10: 0, p50: 0, p90: 0 };
+      detail[appCh][d.district] = { reached: h.reached, source: `/district_increments/${runCh}/${i}/homes_added_five_year/${esc(scenario)}`,
+        ...(detachedId ? { detached: det?.reached ? det.homes_added_five_year : null } : {}),
+        balance_current_law: d.balance_2027_2031?.current_law ?? null, balance_with: d.balance_2027_2031?.[scenario] ?? null };
+    });
+  }
+  return { districts, detail, perDraw };
+}
+
+/** The district view's note for a bill that excludes places: its reach reading (D-204) stated with the exclusion, and
+ *  what the district figures do there (D-205: districts wholly inside show "not reached", partly inside get the outside share). */
 export function exclusionNote(sd: { bill: string; reach_reading?: string }, places: string[], counties: Record<string, AnyRec>, names: Record<string, string>): string {
   const nm = (code: string): string => names[code.split(":")[0]!] ?? code;
-  const partial = Object.entries(counties).filter(([, v]) => v.homes_reached > 0 && v.homes_reached < 1).map(([g]) => g);
   const none = Object.entries(counties).filter(([, v]) => v.homes_reached === 0).map(([g]) => g);
-  return `${sd.bill} does not reach ${places.length} municipalities (${places.map(nm).join(", ")})${sd.reach_reading ? `: ${sd.reach_reading}` : ""}.${none.length ? ` Counties it does not reach at all (${none.map(nm).join(", ")}) show zero.` : ""}${partial.length ? ` In counties it reaches only in part (${partial.map(nm).join(", ")}), the county's ${sd.bill} figure, which already leaves the excluded municipality out, is spread over all of that county's districts by population, so districts inside the excluded municipality show homes the bill does not allow there and the county's other districts are understated.` : ""}`;
+  const munis = [...new Set(places.map((p) => p.split(":")[0]!))];
+  return `${sd.bill} does not reach ${munis.length} municipalities (${munis.map(nm).join(", ")})${sd.reach_reading ? `: ${sd.reach_reading}` : ""}.`
+    + `${none.length ? ` No homes in ${none.map(nm).join(", ")} are reached under that reading.` : ""}`
+    + " Districts wholly inside those municipalities are shown as not reached (no range), not as zero; districts partly inside them get only their share of the population outside.";
 }
 
 export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null) {
@@ -464,25 +488,31 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   const scenarios: ScenarioDef[] = [];
   const state_total: Record<string, Summary> = {};
   const districts: Record<Chamber, Record<string, Record<string, Summary>>> = { house: {}, senate: {} };
+  const detail: Record<Chamber, Record<string, Record<string, DistrictDetail>>> = { house: {}, senate: {} };
+  let perDraw = true;
+  const runIds = new Set<string>();
   for (const sd of d.scenarios) {
     const ch = answers.choices.find((c) => c.id === sd.choice);
     if (!ch) throw new Error(`${s.abbr} districts: no choice ${sd.choice}`);
     const run = runs[ch.run]!.run;
-    const sc = scenarioBlock(run, ch.scenario)!;
-    const counties = new Map<string, Summary>((sc.counties as AnyRec[]).map((x) => [x.geoid as string, q3(x.five_year_total)!]));
     const ref = answers.runs[ch.run]!;
-    scenarios.push({ id: sd.choice, bill: sd.bill, chamber_of_origin: sd.chamber_of_origin, label: ch.label, ...(ch.stand_in ? { stand_in: ch.stand_in } : {}), measure: "Homes likely to be permitted over five years, relative to current law", unit: "homes", run_id: ref.run_id, command: ref.command });
+    runIds.add(ref.run_id);
+    scenarios.push({ id: sd.choice, bill: sd.bill, ...(sd.chamber_of_origin ? { chamber_of_origin: sd.chamber_of_origin } : {}), label: ch.label, ...(ch.stand_in ? { stand_in: ch.stand_in } : {}), measure: "Homes likely to be permitted over five years, relative to current law", unit: "homes", run_id: ref.run_id, command: ref.command });
     const t = ch.conditions.typical!.five_year;
     state_total[sd.choice] = { p10: t.p10, p50: t.p50, p90: t.p90 };
-    for (const [runCh, appCh] of [["upper", "senate"], ["lower", "house"]] as const) {
-      for (const dist of lr[runCh]) (districts[appCh][dist.district] ??= {})[sd.choice] = allocate(dist.counties ?? [], counties);
+    const f = districtFigures(run, ch.scenario);
+    perDraw &&= f.perDraw;
+    for (const appCh of ["house", "senate"] as const) for (const [id, v] of Object.entries(f.districts[appCh])) {
+      (districts[appCh][id] ??= {})[sd.choice] = v;
+      (detail[appCh][id] ??= {})[sd.choice] = f.detail[appCh][id]!;
     }
   }
-  // Bill overlays exclude places inside counties; the run has no place-by-district shares, so flag it (review, 2026-10-18).
+  // Bill overlays (--exclude-places): the run shares a partly excluded county's figure out by the population outside the
+  // excluded places (D-205), so districts wholly inside them show no range.
   const overlayNote = d.scenarios.map((sd) => {
     const ch = answers.choices.find((c) => c.id === sd.choice)!;
     const ex = runs[ch.run]!.run.excluded_places as AnyRec | undefined;
-    if (!ex?.counties) return "";
+    if (!ex?.counties || !Array.isArray(ex.places)) return "";
     return exclusionNote(sd, ex.places as string[], ex.counties as Record<string, AnyRec>, d.names ?? {});
   }).filter(Boolean).join(" ");
   const ref = answers.runs[d.run]!;
@@ -496,9 +526,9 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: "not frozen (development run before the model freeze)",
     created, state: s.name, state_fips: s.fips, draws: null, scenarios,
     files: { draws: "draws.json", long_range: "long-range.json", ...(shapes ? { geometry: "shapes.json", districts: "districts.json" } : {}) },
-    note: (overlayNote ? overlayNote + " " : "") + "District figures allocate each county's range to its districts by population share (ACS) as if counties move together: exact for medians in that case, and it overstates range width otherwise. District medians therefore do not add to the state median. " + shapeNote,
+    note: (overlayNote ? overlayNote + " " : "") + "District figures (D-205): each county's added homes, draw by draw, shared out to its districts by population (ACS), so each range is the district's own and districts add to the state total in every draw; district medians do not add to the state median. Homes are spread over a county's people, not placed where lots or transit are. " + shapeNote,
   };
-  return { manifest, draws: { mode: "summaries", state_total, districts }, longRange: longRangeFromRun(geo, null, `${s.abbr} run ${d.run}`) };
+  return { manifest, draws: { mode: "summaries", state_total, districts, detail, per_draw_check: { run_id: [...runIds].join(", "), passed: perDraw, source: "/district_increments/checks/districts_sum_to_state_per_draw" } }, longRange: longRangeFromRun(geo, null, `${s.abbr} run ${d.run}`) };
 }
 
 // ------------------------------------------------------------------ main

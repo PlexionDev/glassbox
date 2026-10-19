@@ -304,7 +304,7 @@ function starter(kind: Kind, v: Record<string, any>): number {
     mkdirSync(join(r14, "docs/generated/runs"), { recursive: true }); mkdirSync(join(r14, "docs/generated", `${st}-starter-${kind}`), { recursive: true });
     const runRel = `docs/generated/runs/${st}_starter_${kind}.json`;
     writeFileSync(join(r14, runRel), JSON.stringify({ ...run, law: { as_of: bill.snapshot_date, bill: kind } }) + "\n");
-    const app = appendixHtml(bill, { ...run, law: { as_of: bill.snapshot_date } }, runRel, built.reachLimit, built.notes);
+    const app = appendixHtml(bill, { ...run, law: { as_of: bill.snapshot_date } }, runRel, built.reachLimit, built.notes, ref);
     writeFileSync(join(r14, "docs/generated", `${st}-starter-${kind}`, "appendix.html"), app.html);
     writeFileSync(join(dir, "bundle.json"), JSON.stringify(ref, null, 1) + "\n");
     note = `Impact: from model run ${ref.run_id} (PDF appendix).`;

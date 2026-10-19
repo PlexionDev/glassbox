@@ -8,7 +8,15 @@ The law package has its own version, independent of the forecasting model (LAW-M
   starter bill's decision deadline, which uses the same clock) once the all-ADU-types approval clock and the
   rowhouse/attached-lot eligibility inputs land (docs/TUNING-PROGRAM.md queue; `data/pending_inputs.json`). Until
   then each is marked "pending rerun" with its two-sided bias list (D-201).
-- Held for Paul (D-201): per-district increments in the starter-bill appendix.
+- Held for Paul (D-201): the SB 1346 one-page brief's exclusion sentence and two SB 1346 full-brief sentences from
+  the bill layer (unhedged reach statements; listed in the reach wording test).
+
+## Unreleased
+
+- Per-district increments in the impact appendix (D-205, Paul 2026-10-19): the run-bundle reference gains optional
+  `results.districts` (each scenario's per-district homes added and balance, with the run-file pointer of each row);
+  the appendix's interim "district effects not computed" line is replaced by a table per chamber (top ten by central
+  increment; districts the bill does not reach show no range). `cli/run.ts` re-pinned.
 
 ## Unreleased (L11, D-204)
 

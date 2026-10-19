@@ -6,7 +6,8 @@
  *         billHtml()     the same as HTML for printing, with the §4d header and footer on every page (the header and
  *                        footer rows of a page-wide table, which Chromium repeats on each printed page) and the
  *                        impact appendix;
- *         appendixHtml() the impact appendix from ONE model run: statewide range, "district effects not computed" (interim, D-201),
+ *         appendixHtml() the impact appendix from ONE model run: statewide range, the district table read through the
+ *                        run-bundle reference (D-205; replaced D-201's interim "district effects not computed"),
  *                        limits, run ID and snapshot date. Every number is an anchor (Rules Gate R14 markup) that names
  *                        its JSON Pointer in the run file, so tools/brief_check.py re-checks it against the run.
  * Why:    Word for counsel; a PDF whose numbers are machine-checked against the run.
@@ -14,7 +15,7 @@
 
 import type { Block, Run } from "./docx.ts";
 import type { Check, StarterBill } from "./starter.ts";
-import { IMPACT_NOT_COMPUTED, lawInputsLine, MODEL_PIN } from "./contract.ts";
+import { IMPACT_NOT_COMPUTED, lawInputsLine, MODEL_PIN, type RunBundleRef } from "./contract.ts";
 
 const NH_ENACTING = "Be it Enacted by the Senate and House of Representatives in General Court convened:";
 
@@ -136,7 +137,31 @@ export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/inc
 const PA_REACH_LIMIT = "The run leaves out Philadelphia and Pittsburgh: the Planning Code's definition does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (reach check).";
 
 /** `reachLimit`: the appendix's reach line (the state's template); Pennsylvania's MPC line by default. */
-export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachLimit: string = PA_REACH_LIMIT, notes: string[] = []): { html: string; body: string } {
+/** Rows per chamber in the appendix's district table (largest central increments); every district is in the bundle and the run file. */
+export const APPENDIX_DISTRICT_TOP = 10;
+
+/** D-205: the district table, read through the run-bundle reference (its rows name the run-file pointers the anchors use). */
+function districtSection(run: any, bundle: RunBundleRef | undefined, bill: StarterBill): string {
+  const res = bundle?.results;
+  if (!res || res.masked || !res.districts?.length) return "<p>District results: this run file holds no per-district increments (a run made before they were added, or as of a past date).</p>";
+  const want = bill.bill === "adu" ? ["adu_all_types", "adu_benchmark"] : ["missing_middle_benchmark"];
+  const blk = want.map((w) => res.districts!.find((d) => d.scenario === w)).find(Boolean);
+  if (!blk) return "<p>District results: the run's district increments do not include this bill's scenario.</p>";
+  const esc = (x: string) => x.replace(/~/g, "~0").replace(/\//g, "~1");
+  const table = (ch: "lower" | "upper", label: string) => {
+    const rows = blk.rows.filter((r) => r.chamber === ch && r.reached && r.homes_added_five_year).sort((a, b) => b.homes_added_five_year!.p50 - a.homes_added_five_year!.p50 || a.district.localeCompare(b.district)).slice(0, APPENDIX_DISTRICT_TOP);
+    const notReached = blk.rows.filter((r) => r.chamber === ch && !r.reached).length;
+    const body = rows.map((r) => `<tr><td>${s(run, r.pointer + "/district")}</td><td>${rng(run, `${r.pointer}/homes_added_five_year/${esc(blk.scenario)}/homes_added_five_year`)}</td>`
+      + `<td>${r.balance_current_law ? n(run, r.pointer + "/balance_2027_2031/current_law/p50") : "—"}</td><td>${r.balance_with ? n(run, `${r.pointer}/balance_2027_2031/${esc(blk.scenario)}/p50`) : "—"}</td></tr>`).join("\n");
+    return `<h3>${label}</h3>\n<table><thead><tr><th>District</th><th>Homes added over five years</th><th>Balance, current law (central)</th><th>Balance, with the bill (central)</th></tr></thead><tbody>\n${body}\n</tbody></table>`
+      + (notReached ? "\n<p>Some districts are not reached by the bill (wholly inside a place the run leaves out, or with no lots it reaches): they show no range and are listed in the run file's district checks.</p>" : "");
+  };
+  return `<p>Homes the bill adds in each legislative district over the five years: each county's added homes, draw by draw, shared out to its districts by population (in counties with a place the bill does not reach, only the population outside that place), so each range is the district's own; districts with the largest central figures are shown, and every district is in the run file. Balance: net household growth against new homes plus vacant homes returned to use over the same five years (negative means short of homes).</p>
+${table("lower", "State House districts")}
+${table("upper", "State Senate districts")}`;
+}
+
+export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachLimit: string = PA_REACH_LIMIT, notes: string[] = [], bundle?: RunBundleRef): { html: string; body: string } {
   const sc = APPENDIX_SCENARIO[bill.bill];
   if (bill.bill === "missing_middle" && run.scenarios?.[1]?.scenario !== "missing_middle_benchmark") throw new Error("run file: scenarios/1 is not the missing-middle benchmark");
   const title = `Impact appendix: ${bill.name} starter bill (${bill.jurisdiction.name})`;
@@ -150,10 +175,10 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachL
 <li>With the starter bill's provisions, relative to current law: ${rng(run, sc.headline)} more homes.</li>${clock}</ul>
 <p>Confidence: the <span class="k" data-lit="interval">80%</span> range is the statement of confidence; the middle value is not a point forecast.</p>
 ${context(run, bill)}
-<h2>Districts and chamber summary</h2>
-<p>District effects not computed. The run file holds no per-district increments, and the district balance it does hold is the same with and without the bill, so it cannot show the bill's effect by district. Computing per-district increments would change the model's output, which waits on a project decision (interim wording).</p>
+<h2>Districts</h2>
+${districtSection(run, bundle, bill)}
 <h2>Limits</h2>
-<ul><li>District effects are not computed (see above).</li>
+<ul><li>District figures are county figures shared out by population, not placed where lots or transit are; district medians do not add to the state median, though each draw does.</li>
 <li>${h(reachLimit).replace(/D-\d{3}|§ 107/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
 ${localStandards(bill)}
 <li>Fiscal effects (local tax revenue, service and infrastructure costs) are not estimated.</li>

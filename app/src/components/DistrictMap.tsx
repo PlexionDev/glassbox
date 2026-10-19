@@ -6,11 +6,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MlMap, GeoJSONSource, MapMouseEvent } from "maplibre-gl";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
-import { MAP_MEASURES, chambersPresent, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
+import { MAP_MEASURES, chambersPresent, detailFor, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { mapColors } from "../theme/map-colors.ts";
 import { MarketContext, MarketContextError, hasMarketContext, usePulse } from "./MarketContext.tsx";
 import { Tabs } from "./Tabs.tsx";
+import { DistrictDetailLines, RangeText } from "./DistrictFigure.tsx";
 
 function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -38,14 +39,16 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   const map = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
 
+  // D-205: a district the bill does not reach has no range; it is hatched as "not reached", never shaded as 0.
+  const notReached = useMemo(() => new Set(districtIds(bundle, chamber).filter((id) => detailFor(bundle, chamber, id, scenario)?.reached === false)), [bundle, chamber, scenario]);
   const values = useMemo(() => {
     const v: Record<string, number> = {};
-    for (const id of districtIds(bundle, chamber)) v[id] = measureValue(statFor(bundle, chamber, id, scenario), measure);
+    for (const id of districtIds(bundle, chamber)) if (!notReached.has(id)) v[id] = measureValue(statFor(bundle, chamber, id, scenario), measure);
     return v;
-  }, [bundle, chamber, scenario, measure]);
+  }, [bundle, chamber, scenario, measure, notReached]);
   const [lo, hi] = useMemo(() => {
     const a = Object.values(values);
-    return [Math.min(...a), Math.max(...a)] as const;
+    return a.length ? [Math.min(...a), Math.max(...a)] as const : [0, 0] as const;
   }, [values]);
 
   const geo = useMemo(() => {
@@ -56,10 +59,11 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
         .filter((f) => f.properties.chamber === chamber)
         .map((f) => {
           const v = values[f.properties.district];
-          return { ...f, properties: { ...f.properties, t: v === undefined || hi === lo ? 0 : (v - lo) / (hi - lo) } };
+          const nr = notReached.has(f.properties.district) ? 1 : 0;
+          return { ...f, properties: { ...f.properties, nr, t: v === undefined || hi === lo ? 0 : (v - lo) / (hi - lo) } };
         }),
     };
-  }, [bundle, chamber, values, lo, hi]);
+  }, [bundle, chamber, values, lo, hi, notReached]);
 
   // Create the map once.
   useEffect(() => {
@@ -79,8 +83,10 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
             { id: "bg", type: "background", paint: { "background-color": colors.background } },
             {
               id: "fill", type: "fill", source: "d",
-              paint: { "fill-color": ["interpolate", ["linear"], ["get", "t"], 0, ramp[0]!, 0.25, ramp[1]!, 0.5, ramp[2]!, 0.75, ramp[3]!, 1, ramp[4]!], "fill-opacity": 1 },
+              paint: { "fill-color": ["case", ["==", ["get", "nr"], 1], colors.background,
+                ["interpolate", ["linear"], ["get", "t"], 0, ramp[0]!, 0.25, ramp[1]!, 0.5, ramp[2]!, 0.75, ramp[3]!, 1, ramp[4]!]], "fill-opacity": 1 },
             },
+            { id: "not-reached", type: "fill", source: "d", filter: ["==", ["get", "nr"], 1], paint: { "fill-pattern": "hatch" } },
             { id: "line", type: "line", source: "d", paint: { "line-color": colors.line, "line-width": 1 } },
           ],
         },
@@ -89,6 +95,13 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
         attributionControl: false,
       });
       // Fit again once loaded: the container can still be settling its size when the map is created.
+      // Neutral diagonal hatch for districts the bill does not reach (drawn from the map line colour token).
+      const hatch = document.createElement("canvas"); hatch.width = hatch.height = 8;
+      const hc = hatch.getContext("2d");
+      if (hc) { hc.strokeStyle = colors.line; hc.lineWidth = 1; hc.beginPath(); hc.moveTo(0, 8); hc.lineTo(8, 0); hc.stroke(); }
+      const addHatch = () => { if (hc && !m.hasImage("hatch")) m.addImage("hatch", hc.getImageData(0, 0, 8, 8)); };
+      m.on("styleimagemissing", (e: { id: string }) => { if (e.id === "hatch") addHatch(); });
+      m.on("load", addHatch);
       m.on("load", () => { m.resize(); m.fitBounds(boundsOf(bundle.geometry), { padding: 20, animate: false }); setReady(true); });
       m.on("click", "fill", (e: MapMouseEvent & { features?: { properties?: Record<string, unknown> }[] }) => {
         const d = e.features?.[0]?.properties?.district;
@@ -145,12 +158,13 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
       <div className="map-grid">
         {bundle.geometry ? (
           <div>
-            <div ref={el} className="map-canvas" role="img" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${sc?.bill ?? ""}. A table with the same numbers follows.`} />
+            <div ref={el} className="map-canvas" role="img" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${sc?.bill ?? ""}${notReached.size ? `; ${notReached.size} districts the bill does not reach are hatched` : ""}. A table with the same numbers follows.`} />
             <div className="map-legend" aria-hidden="true">
               <span>{formatCount(lo)}</span>
               <span className="map-ramp" />
               <span>{formatCount(hi)}</span>
               <span className="text-small"> {unit}, {measureLabel.toLowerCase()}</span>
+              {notReached.size > 0 && <><span className="map-not-reached" /><span className="text-small">Not reached by the bill (no range)</span></>}
             </div>
           </div>
         ) : (
@@ -161,7 +175,19 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
             const estimate = (
             <div aria-live="polite">
               {detail.map(({ s, st }) => (
-                <p key={s.id}><strong>{s.bill}</strong>{s.stand_in && <> <span className="badge badge-stand-in">{s.stand_in}</span></>}: likely to be permitted, 80% range {formatCount(st.p10)} to {formatCount(st.p90)} added {s.unit}, median {formatCount(st.p50)}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
+                <div key={s.id}>
+                  {(() => {
+                    const dt = detailFor(bundle, chamber, selected, s.id);
+                    const head = <><strong>{s.bill}</strong>{s.stand_in && <> <span className="badge badge-stand-in">{s.stand_in}</span></>}</>;
+                    if (dt && !dt.reached) return <p>{head}: not reached by the bill (no range).</p>;
+                    return (
+                      <>
+                        <p>{head}: likely to be permitted over five years, 80% range {dt ? <RangeText s={st} path={`${dt.source}/homes_added_five_year`} run={s.run_id} /> : <>{formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)})</>} added {s.unit}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
+                        {dt && <DistrictDetailLines d={dt} runId={s.run_id} />}
+                      </>
+                    );
+                  })()}
+                </div>
               ))}
               {lr?.note && (
                 <div className="long-range" role="note" aria-label="Long-range context">
@@ -205,7 +231,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
             {districtIds(bundle, chamber).map((id) => (
               <tr key={id} aria-selected={selected === id}>
                 <th scope="row"><button type="button" className="link-button" onClick={() => setSelected(id)}>{districtName(bundle, chamber, id)}</button></th>
-                <td className="num">{formatCount(values[id] ?? 0)}</td>
+                <td className="num">{notReached.has(id) ? "Not reached (no range)" : formatCount(values[id] ?? 0)}</td>
               </tr>
             ))}
           </tbody>

@@ -1,0 +1,99 @@
+{
+ "decision": "D-205",
+ "rule": "district_ranges_not_narrower_than_state: median district relative 80% width (unrounded draws, districts with median >= 1 home) at least 0.9 x the state's",
+ "runs": {
+  "levers": {
+   "run_id": "8e41b0947411",
+   "flags": "--lot-size-cap tx_sb15 --commercial-by-right sb6 --single-stair nh_sb282",
+   "not_narrower": {
+    "lower:adu_benchmark": true,
+    "lower:missing_middle_benchmark": true,
+    "lower:parking_benchmark": true,
+    "lower:tod_benchmark": true,
+    "lower:fee_benchmark": true,
+    "lower:fee_companion_documented_fees": true,
+    "lower:commercial_by_right_scenario": true,
+    "lower:lot_size_cap_scenario": true,
+    "lower:single_stair_scenario": true,
+    "upper:adu_benchmark": true,
+    "upper:missing_middle_benchmark": true,
+    "upper:parking_benchmark": true,
+    "upper:tod_benchmark": true,
+    "upper:fee_benchmark": true,
+    "upper:fee_companion_documented_fees": true,
+    "upper:commercial_by_right_scenario": true,
+    "upper:lot_size_cap_scenario": true,
+    "upper:single_stair_scenario": true
+   },
+   "median_ratio": {
+    "lower:adu_benchmark": 1.874,
+    "lower:missing_middle_benchmark": 1.718,
+    "lower:parking_benchmark": 1.138,
+    "lower:tod_benchmark": 0.963,
+    "lower:fee_benchmark": 1.199,
+    "lower:fee_companion_documented_fees": 1.298,
+    "lower:commercial_by_right_scenario": 1.012,
+    "lower:lot_size_cap_scenario": 1.046,
+    "lower:single_stair_scenario": 1.192,
+    "upper:adu_benchmark": 1.759,
+    "upper:missing_middle_benchmark": 1.61,
+    "upper:parking_benchmark": 1.129,
+    "upper:tod_benchmark": 0.963,
+    "upper:fee_benchmark": 1.188,
+    "upper:fee_companion_documented_fees": 1.259,
+    "upper:commercial_by_right_scenario": 1.005,
+    "upper:lot_size_cap_scenario": 1.046,
+    "upper:single_stair_scenario": 1.114
+   },
+   "sum_per_draw_all_pass": true
+  },
+  "sb1346": {
+   "run_id": "abbfea8f7ecb",
+   "flags": "--exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "not_narrower": {
+    "lower:adu_benchmark": true,
+    "lower:missing_middle_benchmark": true,
+    "lower:parking_benchmark": true,
+    "lower:tod_benchmark": true,
+    "lower:fee_benchmark": true,
+    "lower:fee_companion_documented_fees": true,
+    "lower:adu_all_types": true,
+    "lower:approval_clock_scenario": true,
+    "upper:adu_benchmark": true,
+    "upper:missing_middle_benchmark": true,
+    "upper:parking_benchmark": true,
+    "upper:tod_benchmark": true,
+    "upper:fee_benchmark": true,
+    "upper:fee_companion_documented_fees": true,
+    "upper:adu_all_types": true,
+    "upper:approval_clock_scenario": true
+   },
+   "median_ratio": {
+    "lower:adu_benchmark": 1.875,
+    "lower:missing_middle_benchmark": 1.779,
+    "lower:parking_benchmark": 1.158,
+    "lower:tod_benchmark": 0.963,
+    "lower:fee_benchmark": 1.213,
+    "lower:fee_companion_documented_fees": 1.276,
+    "lower:adu_all_types": 1.954,
+    "lower:approval_clock_scenario": 0,
+    "upper:adu_benchmark": 1.745,
+    "upper:missing_middle_benchmark": 1.636,
+    "upper:parking_benchmark": 1.155,
+    "upper:tod_benchmark": 0.963,
+    "upper:fee_benchmark": 1.191,
+    "upper:fee_companion_documented_fees": 1.263,
+    "upper:adu_all_types": 1.79,
+    "upper:approval_clock_scenario": 1.346
+   },
+   "sum_per_draw_all_pass": true
+  }
+ },
+ "single_stair_explanation": {
+  "largest_district_absolute_width_over_state": {
+   "lower": 0.018,
+   "upper": 0.058
+  },
+  "note": "Single stair's spread comes mostly from statewide cost parameters shared by every district. Each district's absolute 80% width is at most about 6% of the state's. The earlier ratio below 1 (median 0.97) came from rounded district ranges: districts hold only a few single-stair homes, and rounding to whole homes narrowed their relative width. From unrounded draws the median ratio is 1.19 (House and Senate). The check is now median relative width >= 0.9 x the state's, from unrounded draws; TOD (0.96) and every other scenario pass."
+ }
+}

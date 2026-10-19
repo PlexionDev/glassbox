@@ -168,9 +168,10 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   severability convention; every provision mapped to a lever or not modeled with a bias; reach (an MPC amendment: the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel: flagged); banned words; appendix numbers
   (R14, at export).
 - **Exports (§4d):** Word (`pa_<kind>_starter.docx`) and PDF (`pa_<kind>_starter.pdf`) with the header and footer on
-  every page; the PDF ends with the impact appendix from one model run (statewide range; "district effects not
-  computed" in place of the district table and chamber summary, an interim change, D-201; limits; run ID; snapshot
-  date), whose numbers the Rules Gate's R14 validator checks against the run file.
+  every page; the PDF ends with the impact appendix from one model run (statewide range; the district table, D-205:
+  homes added over five years in each state House and Senate district with its 80% range and the district's balance
+  without and with the bill, top ten per chamber, read from the run-bundle reference's `results.districts`; limits;
+  run ID; snapshot date), whose numbers the Rules Gate's R14 validator checks against the run file.
 - Golden bills (`fixtures/starter/`) are rebuilt by the tests from the fixture snapshot and must match byte for byte.
 
 ## Loophole finder (L5: Pennsylvania)

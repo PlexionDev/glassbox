@@ -3,7 +3,7 @@
 
 # Policy Scenario Comparison: Pennsylvania and New Hampshire, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Glassbox · runs <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">19a32886c102</span></code> (Pennsylvania) and <code><span class="n" data-src="nh" data-path="/run_id" data-rule="str">97f48db70537</span></code> (New Hampshire) · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span> · figures are replaced by the frozen model's at the Model Freeze [updates at freeze]
+Glassbox · runs <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">431cb6e38fa7</span></code> (Pennsylvania) and <code><span class="n" data-src="nh" data-path="/run_id" data-rule="str">01a1172b2c6c</span></code> (New Hampshire) · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span> · figures are replaced by the frozen model's at the Model Freeze [updates at freeze]
 
 **Relative to current law, the transit-oriented benchmark has the largest central estimate in Pennsylvania and the parking benchmark the smallest. Every range is wide, neighbouring ranges overlap, and one assumption can reorder neighbouring reforms. None of the five has yet been confirmed by outcome data as a reform effect.**
 

@@ -290,3 +290,17 @@ test("long-range file (E-094): notes load for the districts where the rule fires
   delete (none["manifest.json"] as any).files.long_range;
   assert.equal((await loadBundle(memReader(none))).longRange, null);
 });
+
+test("D-205 summaries: the run's per-draw check and district detail (signed balances) are read; a failed check is refused", async () => {
+  const f = summariesFiles();
+  const dr = f["draws.json"] as any;
+  dr.per_draw_check = { run_id: "abc", passed: true, source: "/district_increments/checks/districts_sum_to_state_per_draw" };
+  dr.detail = { house: { "01": { hb2186: { reached: true, source: "/district_increments/lower/0/homes_added_five_year/adu_all_types", balance_current_law: { p10: -9, p50: -5, p90: -1 }, balance_with: { p10: -8, p50: -4, p90: 0 } } } } };
+  const b = await loadBundle(memReader(f));
+  assert.ok(b.warnings.some((w) => w.includes("checked that districts add to the state total")));
+  dr.detail.house["01"].hb2186.balance_with = { p10: 0, p50: -4, p90: 1 };
+  await rejects(loadBundle(memReader(f)), "draws_invalid");
+  delete dr.detail;
+  dr.per_draw_check.passed = false;
+  await rejects(loadBundle(memReader(f)), "draws_invalid");
+});

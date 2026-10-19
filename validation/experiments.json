@@ -5569,6 +5569,23 @@
    },
    "note": "REJECTED as registered: the split makes the low bias worse (urban +0.314 -> +0.403 on the E-058 rows; full-cycle urban +0.055 -> +0.141) and fails state skill and statewide coverage; county skill and the downturn guard improve slightly. Why (corrected after review; post-result diagnostic validation/experiments/e152/post_result_share_noise_off.json, reported only): the 5+ share-allocation noise, likely heavy-tailed for small counties (their pool includes rows with no recent 5+; not separately tested), renormalised within the state, moves 5+ units away from large-share urban counties in the median draw (urban medians -0.087 log, about -8.4%). With that noise switched off the candidate's medians barely move from production's and the bias improves only a little (overall +0.184 -> +0.178, suburban +0.256 -> +0.246, urban +0.314 -> +0.301); any such variant would need its own registration. This rejects the registered implementation, not necessarily E-127's idea; the diagnosis had already shown that the urban 5+ shortfall is growth, which pooling cannot add, and the fitted share pull was k = 0. NW6 (retrocasts) barely tests the candidate: four cases are city (--place) runs, which stay on production, and two score ADU uptake, which does not use the baseline. Production bias for urban reads +0.314 here (registered rows), +0.315 in humming (benchmark table) and +0.318 in the diagnosis (calibration rows): different row bases. Known issues for any rerun (registered code left unchanged so the result reproduces): exclude zero-share rows from the share-error pools, cap pool 5+ outcomes at the total, pass the persistence half-width explicitly. Production, assumptions and goldens unchanged.",
    "closed": "2026-10-19"
+  },
+  {
+   "id": "E-153",
+   "date": "2026-10-19",
+   "stage": "Output (D-205; Paul 2026-10-19: per-district effects required before the freeze)",
+   "role": "validation",
+   "title": "Per-district increments (output-only): every scenario's five-year homes added per state House and state Senate district with p10/p50/p90, and each district's balance 2027-2031 without and with it; no model value changes",
+   "hypothesis": "Paul (2026-10-19): 'each bill's estimated homes added per legislative district (as shown in the district panel and district reports) ... is required now, before the freeze.' Output-only: county increments shared out to districts draw by draw.",
+   "change": "cli/district-increments.ts (new) and cli/run.ts (district_increments block, D-205): county five-year increments x the district balance's ACS county-part shares, draw by draw; in counties holding an excluded place, for the scenarios the exclusion reaches (all but TOD), 2020 block shares outside the place (districts wholly inside get 0, no range); balance with = current-law district balance draw + increment draw.",
+   "commands": [
+    "make golden ACCEPT=E-153",
+    "make golden-ci ACCEPT=E-153"
+   ],
+   "expected": "Existing run fields byte-identical (golden field diff); new fields only under district_increments; districts add to the state per draw; SB 1346's Philadelphia and Pittsburgh-only districts not reached.",
+   "rule": "KEEP only if: the golden field diff shows no existing leaf changed or removed and every added leaf under district_increments (both modes; masked states pass/fail only); districts sum to the state increment per draw for every scenario and chamber; in the SB 1346 run no district wholly inside Philadelphia or Pittsburgh shows a range for the ADU scenarios.",
+   "registered": "2026-10-19",
+   "decisions": "D-205"
   }
  ]
 }

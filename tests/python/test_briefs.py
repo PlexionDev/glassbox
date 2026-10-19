@@ -250,3 +250,51 @@ def test_prune_keeps_pointers_and_list_positions():
     assert out == {"a": [None, {"x": 3}], "b": {"c": 4}, "e~f/g": 6}
     for p in ("/a/1/x", "/b/c", "/e~0f~1g"):
         assert bc.pointer_get(out, p) == bc.pointer_get(data, p)
+
+
+def _district_run(with_balance: bool = True, excluded: bool = False) -> dict:
+    rng = lambda a, b, c: {"p10": a, "p50": b, "p90": c}
+    def row(d, inc, det):
+        out = {"district": d, "parts": [], "homes_added_five_year": {
+            "adu_all_types": {"reached": inc is not None, "homes_added_five_year": inc},
+            "adu_benchmark": {"reached": det is not None, "homes_added_five_year": det}}}
+        if with_balance:
+            out["balance_2027_2031"] = {"current_law": rng(-90, -50, -10), "adu_all_types": rng(-80, -40, 0)}
+        return out
+    counts = {"central": {k: {"short_term_shortage": 1, "areas": 2} for k in ("lower_districts", "upper_districts", "counties")}}
+    run = {"district_increments": {"scenarios": ["adu_benchmark", "adu_all_types"],
+                                   "lower": [row("001", rng(4, 6, 9), rng(1, 2, 3)), row("181", None, None)],
+                                   "upper": [row("01", rng(7, 8, 12), None)]},
+           "long_range_context": {"counts": {"baseline": counts, "adu_benchmark": counts}}}
+    if excluded:
+        run["excluded_places"] = {"places": ["4260000:42101"]}
+    return run
+
+
+@pytest.mark.parametrize("with_balance,excluded", [(True, False), (False, True)])
+def test_district_table_renders_and_skips_unreached(with_balance, excluded):
+    c = briefs.Ctx({"run": briefs.Src("run", "docs/generated/runs/x.json", _district_run(with_balance, excluded))})
+    blocks = briefs.districts_blocks(c, "run", "adu_benchmark", all_types=True)
+    html = "\n".join(briefs.blocks_html(blocks, "test"))  # template text is checked here (no digits, no banned words)
+    assert "/district_increments/lower/0/homes_added_five_year/adu_all_types/homes_added_five_year/p10" in html
+    assert "/district_increments/lower/1/homes_added" not in html, "a district the bill does not reach gets no row"
+    assert ("/balance_2027_2031/current_law/p50" in html) == with_balance
+    assert ("including places the bill does not reach" in html) == excluded
+
+
+def test_district_quote_field_only_for_district_ids():
+    from importlib import util
+    spec = util.spec_from_file_location("brief_check", Path(__file__).resolve().parents[2] / "tools" / "brief_check.py")
+    bc = util.module_from_spec(spec); spec.loader.exec_module(bc)
+    assert bc.check_rule("str", "001", "001", pointer="/district_increments/lower/0/district") is None
+    assert bc.check_rule("str", "12 homes", "12 homes", pointer="/district_increments/lower/0/district") is not None
+    assert bc.check_rule("str", "001", "001", pointer="/elsewhere/district") is not None
+
+
+def test_district_section_quotes_the_runs_not_split_reason():
+    run = {"district_increments": {"scenarios": ["adu_benchmark"], "lower": [], "upper": [],
+                                   "not_split": {"office_conversion_scenario": "estimated for two downtown office markets, not county by county"}},
+           "long_range_context": {"counts": {"baseline": {}}}}
+    c = briefs.Ctx({"run": briefs.Src("run", "docs/generated/runs/x.json", run)})
+    html = "\n".join(briefs.blocks_html(briefs.districts_blocks(c, "run", "office_conversion_scenario"), "test"))
+    assert "/district_increments/not_split/office_conversion_scenario" in html and "two downtown office markets" in html

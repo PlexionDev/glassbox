@@ -3,8 +3,8 @@
  "mode": "live",
  "draws": 300,
  "sensitivity_draws": 60,
- "sha256": "7cddfb3f2852bb4a3636cd4e278554506d36d0f1c2916245fd49888af27761c2",
- "experiment": "E-145",
+ "sha256": "489a9f96bda01ff7e7abfa84050722a9e403179df81b180a37cf2dd48d5cdcb0",
+ "experiment": "E-153",
  "summary_masked": "D-157 no-inspection rule: each summary value is a salted SHA-256 (first 16 hex digits), not the value; compare, never invert",
  "summary": {
   "baseline_p50": "masked:c7e88997602e0b94",

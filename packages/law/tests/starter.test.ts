@@ -12,7 +12,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 import { loadSnapshots } from "../src/cli.ts";
-import { checkLeverSettings, toModelCommand } from "../src/contract.ts";
+import { checkLeverSettings, runBundleFromRunFile, toModelCommand } from "../src/contract.ts";
 import { docx } from "../src/docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "../src/render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, EDIT_DISCLAIMER, HEADER_FOOTER, type Kind } from "../src/starter.ts";
@@ -254,14 +254,24 @@ test("impact appendix prints each not-modeled row with its own bias and limit (D
   assert.match(html, /<li>building code threshold: bias over\. Buildings of three or more homes fall under the commercial building code/);
 });
 
-test("impact appendix: district effects not computed (interim, D-201): no with/without-bill district table", () => {
+test("impact appendix (D-205): district table read through the run-bundle reference, R14-anchored", () => {
   const b = buildStarterBill("adu", {}, SNAPS);
   const r = { p10: 1, p50: 2, p90: 3 };
-  const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
-    adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r } }, scenarios: [{ scenario: "adu_benchmark" }] };
-  const { html } = appendixHtml(b, run, "docs/generated/runs/x.json");
-  assert.match(html, /District effects not computed\./);
-  assert.ok(!/long_range_context/.test(html) && !/Short of homes, with/.test(html), "no district table read from the run's balance");
+  const row = (d: string, inc: typeof r | null) => ({ district: d, parts: [], homes_added_five_year: { adu_all_types: { reached: !!inc, homes_added_five_year: inc } },
+    balance_2027_2031: { current_law: { p10: -9, p50: -5, p90: -1 }, adu_all_types: { p10: -8, p50: -4, p90: 0 } } });
+  const run = { run_id: "abcdefabcdef", state_fips: "42", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
+    adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r } }, scenarios: [{ scenario: "adu_benchmark", increment_vs_baseline: { five_year_total: r } }],
+    district_increments: { scenarios: ["adu_all_types"], lower: [row("001", { p10: 4, p50: 6, p90: 9 }), row("181", null)], upper: [row("01", { p10: 7, p50: 8, p90: 12 })] } };
+  const bundle = runBundleFromRunFile(run);
+  const { html } = appendixHtml(b, run, "docs/generated/runs/x.json", undefined, [], bundle);
+  assert.ok(!/District effects not computed/.test(html));
+  assert.match(html, /State House districts/);
+  assert.match(html, /data-path="\/district_increments\/lower\/0\/homes_added_five_year\/adu_all_types\/homes_added_five_year\/p10"/);
+  assert.match(html, /data-path="\/district_increments\/lower\/0\/balance_2027_2031\/adu_all_types\/p50"/);
+  assert.ok(!/district_increments\/lower\/1\/homes_added/.test(html), "a district the bill does not reach gets no range");
+  assert.match(html, /not reached by the bill .*they show no range/);
+  const { html: none } = appendixHtml(b, run, "docs/generated/runs/x.json");
+  assert.match(none, /holds no per-district increments/);
 });
 
 

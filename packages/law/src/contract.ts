@@ -45,6 +45,9 @@ export interface LeverSettings {
 }
 
 export interface Range { p10: number; p50: number; p90: number }
+/** D-205: one district's increment for a scenario, with the JSON Pointers into the run file that hold its values (R14 anchors). */
+export interface DistrictRow { chamber: "lower" | "upper"; district: string; reached: boolean; homes_added_five_year: Range | null;
+  balance_current_law: Range | null; balance_with: Range | null; pointer: string }
 export interface RunBundleRef {
   schema_version: 1;
   kind: "glassbox.run_bundle_ref";
@@ -54,7 +57,8 @@ export interface RunBundleRef {
   command: string;
   lever_settings_sha256?: string;
   results:
-    | { masked: false; baseline_five_year_total: Range; scenarios: { scenario: string; five_year_total: Range }[]; excluded_places?: string[] }
+    | { masked: false; baseline_five_year_total: Range; scenarios: { scenario: string; five_year_total: Range }[]; excluded_places?: string[];
+        districts?: { scenario: string; rows: DistrictRow[] }[] }
     | { masked: true; decision: "D-157"; results_sha256: string };
 }
 
@@ -133,8 +137,16 @@ export function runBundleFromRunFile(run: Record<string, unknown>, leverSettings
       if (t) scenarios.push({ scenario: k, five_year_total: rng(t, k) });
     }
     const ex = run["excluded_places"] as { places?: string[] } | undefined; // "<place>:<county>" codes
+    // D-205: per-district increments (run file district_increments), every scenario, both chambers, with their pointers.
+    const di = run["district_increments"] as { scenarios?: string[]; lower?: any[]; upper?: any[] } | undefined;
+    const districts = di?.scenarios ? di.scenarios.map((sc) => ({ scenario: sc, rows: (["lower", "upper"] as const).flatMap((ch) => (di[ch] ?? []).map((d: any, i: number): DistrictRow => {
+      const h = d.homes_added_five_year?.[sc] ?? { reached: false, homes_added_five_year: null };
+      const b = d.balance_2027_2031;
+      return { chamber: ch, district: String(d.district), reached: !!h.reached, homes_added_five_year: h.homes_added_five_year ? rng(h.homes_added_five_year, `district ${ch} ${d.district}`) : null,
+        balance_current_law: b?.current_law ? rng(b.current_law, "balance") : null, balance_with: b?.[sc] ? rng(b[sc], "balance") : null, pointer: `/district_increments/${ch}/${i}` };
+    })) })) : undefined;
     results = { masked: false, baseline_five_year_total: rng((run["baseline"] as { five_year_total?: unknown } | undefined)?.five_year_total, "baseline"), scenarios,
-      ...(ex?.places ? { excluded_places: ex.places.map(String) } : {}) };
+      ...(ex?.places ? { excluded_places: ex.places.map(String) } : {}), ...(districts ? { districts } : {}) };
   }
   const ref: RunBundleRef = {
     schema_version: 1, kind: "glassbox.run_bundle_ref", run_id: String(run["run_id"]),
