@@ -73,7 +73,7 @@ import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
 import { calibrationPoolKeeps } from "./calibration-pool.ts";
-import { applyDispersion, type DispersionParams } from "../model/g3/dispersion.ts";
+import { applyAnnualDispersion, applyDispersion, type DispersionParams } from "../model/g3/dispersion.ts";
 import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
@@ -622,11 +622,13 @@ async function main(): Promise<void> {
         if (g3o) for (const [i, c] of res.counties.entries()) {
           const p = g3o[c.geoid];
           if (!p) continue;
-          const pre = c.total.p50;
-          applyDispersion(res.countyTotalDraws![i]!, res.countyYearDraws![i]!, p);
+          const pre = c.total.p50, preYears = c.byYear.map((y) => y.p50);
+          if (p.shape === "nb_annual") applyAnnualDispersion(res.countyTotalDraws![i]!, res.countyYearDraws![i]!, p.sizes ?? []);
+          else applyDispersion(res.countyTotalDraws![i]!, res.countyYearDraws![i]!, p);
           c.total = range(res.countyTotalDraws![i]!);
           if (c.total.p50 !== pre) throw new Error(`--g3-params: median moved for ${c.geoid} at ${origin}`);
           c.byYear = res.countyYearDraws![i]!.map((y) => range(y));
+          if (p.shape === "nb_annual" && c.byYear.some((y, h) => y.p50 !== preYears[h])) throw new Error(`--g3-params: a year median moved for ${c.geoid} at ${origin}`);
           g3Applied++;
         }
       }

@@ -31,7 +31,9 @@ import { normalInv } from "../src/normal.ts";
 import { quantile } from "../src/stats.ts";
 
 export interface DispersionParams {
-  shape: "log" | "nb";
+  shape: "log" | "nb" | "nb_annual";
+  /** "nb_annual" (E-165): the negative binomial size for each forecast year; widths only, every year's median held. */
+  sizes?: number[];
   /** "log": log-scale width above and below the median (per unit of z). */
   sigmaUp?: number;
   sigmaDown?: number;
@@ -149,4 +151,62 @@ export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], 
     }
   }
   return { iLo: order[kLo]!, iHi: order[kHi]!, changed: true };
+}
+
+/**
+ * G3 annual-median-holding small-count shape (E-165, D-221). Widths only: every year's median AND the five-year
+ * median are held bit for bit (their middle order statistics are never changed, and no draw changes side of them).
+ *   1. Each year h: draws at year-rank u move to the continuous negative binomial quantile with size sizes[h] and mean
+ *      solved so its median equals that year's median, clipped at the year's two middle draws (kept exactly).
+ *   2. Each draw's new total must stay on the side of the five-year middle values it was on: if it crossed, its years
+ *      are pulled back toward the champion's, y + λ(y' − y), with λ in [0, 1] so the total lands on the middle value;
+ *      the two five-year middle draws keep the champion's years. A convex step keeps every year on its own side of its
+ *      year median, so no year median moves either.
+ * No horizon tilt of the median. Deterministic; no random draws (common random numbers with the champion).
+ */
+export function applyAnnualDispersion(total: Float64Array, yearDraws: Float64Array[], sizes: number[]): { changed: boolean } {
+  const D = total.length, H = yearDraws.length;
+  if (sizes.length !== H) throw new Error(`sizes has ${sizes.length} years, draws have ${H}`);
+  if (!sizes.every((r) => Number.isFinite(r) && r > 0)) throw new Error("every annual size must be finite and > 0");
+  const kLo = Math.floor((D - 1) / 2), kHi = Math.floor(D / 2);
+  const tOrder = Array.from({ length: D }, (_, i) => i).sort((a, b) => total[a]! - total[b]! || a - b);
+  const tLo = total[tOrder[kLo]!]!, tHi = total[tOrder[kHi]!]!;
+  const tMid = new Set([tOrder[kLo]!, tOrder[kHi]!]);
+  const orig = yearDraws.map((y) => Float64Array.from(y));
+  let changed = false;
+  for (let h = 0; h < H; h++) {
+    const y = yearDraws[h]!;
+    const order = Array.from({ length: D }, (_, i) => i).sort((a, b) => y[a]! - y[b]! || a - b);
+    const sorted = Float64Array.from(order, (i) => y[i]!);
+    const m = quantile(sorted, 0.5);
+    if (m < 0.5) continue; // a year median below half a home: that year left as is
+    const lowMid = sorted[kLo]!, highMid = sorted[kHi]!;
+    const target = nbQuantileFn(nbMeanForMedian(m, sizes[h]!), sizes[h]!);
+    for (let k = 0; k < D; k++) {
+      if (k === kLo || k === kHi) continue;
+      const d = order[k]!, u = (k + 0.5) / D;
+      y[d] = k < kLo ? Math.min(target(u), lowMid) : Math.max(target(u), highMid);
+    }
+    changed = true;
+  }
+  if (!changed) return { changed };
+  for (let d = 0; d < D; d++) {
+    let tNew = 0;
+    for (let h = 0; h < H; h++) tNew += yearDraws[h]![d]!;
+    const t0 = total[d]!;
+    let lam = 1;
+    if (tMid.has(d)) lam = 0;
+    else if (t0 <= tLo && tNew > tLo) lam = (tLo - t0) / (tNew - t0);
+    else if (t0 >= tHi && tNew < tHi) lam = (tHi - t0) / (tNew - t0);
+    if (lam < 1) {
+      const sumAt = (l: number) => { let t = 0; for (let h = 0; h < H; h++) { const y0 = orig[h]![d]!; t += y0 + l * (yearDraws[h]![d]! - y0); } return t; };
+      // rounding guard: never let the pulled-back total land on the wrong side of the middle value
+      for (let i = 0; i < 80 && lam > 0 && (t0 <= tLo ? sumAt(lam) > tLo : sumAt(lam) < tHi); i++) lam = i < 60 ? lam * (1 - 1e-12 * 2 ** i) : 0;
+      for (let h = 0; h < H; h++) { const y0 = orig[h]![d]!; yearDraws[h]![d] = y0 + lam * (yearDraws[h]![d]! - y0); }
+      tNew = 0;
+      for (let h = 0; h < H; h++) tNew += yearDraws[h]![d]!;
+    }
+    total[d] = lam === 0 ? t0 : tNew; // a draw pulled all the way back (and the five-year middle draws) keeps the champion's years and total exactly
+  }
+  return { changed };
 }
