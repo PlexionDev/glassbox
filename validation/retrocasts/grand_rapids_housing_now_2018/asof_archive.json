@@ -1,0 +1,572 @@
+{
+ "description": "As-of inputs of a fresh case (pipeline/prereg_fresh.py): every table as it stood on the as-of date, with its SHA-256; the archive is byte-reproducible from the folder (git-ignored, kept beside the repository); `make prereg-fresh` refuses if the folder it pre-registers from differs from these tables.",
+ "case_id": "grand_rapids_housing_now_2018",
+ "as_of_date": "2018-12-17",
+ "built_on": "2026-10-19",
+ "build_code_commit": "dfc086ac36282253f03cda872b2fd3fd6a7c4023",
+ "build_command": "GLASSBOX_ASOF_DIR=outputs/asof uv run python -m pipeline.retrocast build grand_rapids_housing_now_2018",
+ "acs_vintage": 2016,
+ "last_year": {
+  "permits_county_annual": 2017,
+  "treasury_yields_annual": 2017,
+  "credit_tightening_annual": 2017,
+  "qcew_county_annual": 2017,
+  "laus_county_annual": 2017,
+  "ppi_residential_inputs_annual": 2017,
+  "ca_adu_county_year": 2017,
+  "permits_place_annual": 2017
+ },
+ "tables": {
+  "acs5_housing": {
+   "status": "real_time",
+   "sha256": "ef753c78dabb5da83e3950d96792e8d05fa068b03966d75567f80a2fdb6f6565"
+  },
+  "acs5_housing_2021": {
+   "status": "stand_in",
+   "sha256": "ef753c78dabb5da83e3950d96792e8d05fa068b03966d75567f80a2fdb6f6565"
+  },
+  "ca_adu_county_year": {
+   "status": "truncated_current",
+   "sha256": "388b04f4ba9289cde5984cb62e038a27d87d5fa79dc43325189b212105874205"
+  },
+  "climate_zone_county": {
+   "status": "static",
+   "sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
+  },
+  "county_housing_units": {
+   "status": "real_time",
+   "sha256": "7a8b2c2c29da2db5c8102bd4362133d76a72f51c34fe75a2c4fc500ed5988164"
+  },
+  "county_land_area": {
+   "status": "static",
+   "sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
+  },
+  "credit_tightening_annual": {
+   "status": "real_time",
+   "sha256": "87bb38bbdc4705ee726edefa205e6b2b9e9b402c837e1321880f64cf4324bd50"
+  },
+  "flood_insurance_county": {
+   "status": "stand_in",
+   "sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
+  },
+  "hazard_flood_county": {
+   "status": "static",
+   "sha256": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec"
+  },
+  "hazard_seismic_county": {
+   "status": "static",
+   "sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
+  },
+  "homeowners_insurance_county": {
+   "status": "stand_in",
+   "sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
+  },
+  "hud_zones_county": {
+   "status": "static",
+   "sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
+  },
+  "laus_county_annual": {
+   "status": "truncated_current",
+   "sha256": "267adf10286aaf257fb42561f74dfd933e12a8ede61c1fcdd7bd7d5c46ca72f3"
+  },
+  "nri_county": {
+   "status": "static",
+   "sha256": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a"
+  },
+  "permits_county_annual": {
+   "status": "real_time",
+   "sha256": "71a2ceccac527c8783a7079b6c8824edb03c44dff5bfe7c878c220ed7e84542c"
+  },
+  "permits_place_annual": {
+   "status": "real_time",
+   "sha256": "679e8929a6592c48fb621b73ca37fa102fdc1c55be7ad7f2638a7dea7d4c17bd"
+  },
+  "ppi_residential_inputs_annual": {
+   "status": "truncated_current",
+   "sha256": "4a18922f17563df19d891ff5d6a32eef6f15f622c3631085c04065392d49ef48"
+  },
+  "qcew_county_annual": {
+   "status": "truncated_current",
+   "sha256": "9a8189fad6925ff99bdc5dd9d3b45a57e297441feb64d7e39e758fc03e6ff6f1"
+  },
+  "rail_stops": {
+   "status": "static",
+   "sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
+  },
+  "tract_housing": {
+   "status": "real_time",
+   "sha256": "2a14335b57859dda2308d846554656ba0e99da66350174f2846ab789fcd3823e"
+  },
+  "treasury_yields_annual": {
+   "status": "real_time",
+   "sha256": "32f462ab1faee75751c83ed302fd67ffe27ed7cdc07665cb3c346814b8d5d1aa"
+  },
+  "wildfire_county": {
+   "status": "static",
+   "sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
+  }
+ },
+ "tables_digest": "4ecf0946f544eafe6a1ae48a58971b378cd541d2f758c52d2fb3adfd18e0cbe5",
+ "sources": [
+  {
+   "id": "census_bps_county",
+   "table": "permits_county_annual",
+   "version": "cut at 2017",
+   "files": [
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1990a.txt",
+     "sha256": "4087fbf42c14b986d646096ffddf4c8c139af92e86e2b91974835ac3b3bba056"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1991a.txt",
+     "sha256": "e43aee14775b2335c61b6897e1fb7b1b0e9fb7ba6920daac9bfd117b52aeeff2"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1992a.txt",
+     "sha256": "30a45f491a22fa0150c1c4434c63c9c0ad9c4d4b9a5cdcb8aa336990edd570b8"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1993a.txt",
+     "sha256": "050cd38713ddd8ab256780eecaa0b9fd32702296326bf303b33e7c141bc76036"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1994a.txt",
+     "sha256": "92be827e52a8898d84c8b619d2480bfec1440b0274c66850b9fd7f65c3111faa"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1995a.txt",
+     "sha256": "8266f95ccb6f85314141566e9d98c7692ee7c037641a420769da16d08d26231f"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1996a.txt",
+     "sha256": "245e5c9d0c11a63b7b8b0cc3a59279181000534ee99be8ec9f1a923a9aca81ec"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1997a.txt",
+     "sha256": "a1f90d82ec12605f23c9bb8f33d3978693bc5687bdc2686595573a8407b72fbd"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1998a.txt",
+     "sha256": "24a4897fddc863165b31e809f62cea067c1142820ea215f77311d0b2971948ae"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/County/co1999a.txt",
+     "sha256": "f8fe24cffb4ab3df1e51d5730d541969877522c4deeec0be2101798ec41d52f3"
+    }
+   ]
+  },
+  {
+   "id": "treasury_daily_yields",
+   "table": "treasury_yields_annual",
+   "version": "cut at 2017"
+  },
+  {
+   "id": "fed_sloos_credit",
+   "table": "credit_tightening_annual",
+   "version": "cut at 2017"
+  },
+  {
+   "id": "bls_qcew_county",
+   "table": "qcew_county_annual",
+   "version": "cut at 2017"
+  },
+  {
+   "id": "bls_laus_county",
+   "table": "laus_county_annual",
+   "version": "cut at 2017"
+  },
+  {
+   "id": "bls_ppi_residential_inputs",
+   "table": "ppi_residential_inputs_annual",
+   "version": "cut at 2017"
+  },
+  {
+   "id": "hcd_apr_adu_county",
+   "table": "ca_adu_county_year",
+   "version": "cut at 2017"
+  },
+  {
+   "id": "census_gazetteer_counties",
+   "table": "county_land_area",
+   "version": "copied as is"
+  },
+  {
+   "id": "bts_ntm_rail_stops",
+   "table": "rail_stops",
+   "version": "copied as is"
+  },
+  {
+   "id": "hazard_flood_county",
+   "table": "hazard_flood_county",
+   "version": "copied as is"
+  },
+  {
+   "id": "usgs_seismic_county",
+   "table": "hazard_seismic_county",
+   "version": "copied as is"
+  },
+  {
+   "id": "pnnl_climate_zones_county",
+   "table": "climate_zone_county",
+   "version": "copied as is"
+  },
+  {
+   "id": "hud_mh_zones_county",
+   "table": "hud_zones_county",
+   "version": "copied as is"
+  },
+  {
+   "id": "nri_county",
+   "table": "nri_county",
+   "version": "copied as is"
+  },
+  {
+   "id": "usfs_wildfire_county",
+   "table": "wildfire_county",
+   "version": "copied as is"
+  },
+  {
+   "id": "openfema_nfip_policies",
+   "table": "flood_insurance_county",
+   "version": "copied as is"
+  },
+  {
+   "id": "treasury_fio_homeowners_zip",
+   "table": "homeowners_insurance_county",
+   "version": "copied as is"
+  },
+  {
+   "id": "census_acs5_asof",
+   "table": "acs5_housing",
+   "version": "ACS 2016 5-year",
+   "files": [
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt",
+     "sha256": "24f9e3f637567f2162080d60679befe7afc3c7beffad0ee3ec1bb4dbc6a55913"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/g20165ca.csv",
+     "sha256": "5231475573248efe756261f5cb39b2f9a70c0eb3c2df9db7fd8f940c043b37b4"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20165ca0059000.zip",
+     "sha256": "2981ad1dc5c2bf515e4e92e1d90149602b4827feca2abb6f1d54cbf6ae826b90"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20165ca0063000.zip",
+     "sha256": "22eca661b5cef0d2f694cb0751a6eccee218b4b7921c82c340c78cba00bda5c2"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20165ca0103000.zip",
+     "sha256": "62ce6893feb44eecc9e1e5f5d176f2cb07d762bd67dff6b4a3a72206cce5b968"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20165ca0104000.zip",
+     "sha256": "dcd03342481ee72b9c4aa1be5b9752c32ec4daed14934ef03142f1b82b93115f"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20165ca0105000.zip",
+     "sha256": "731d9e16741f351eeae11cf579688d311e874d3279f9b9782d5a1a5e63c13ef4"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20165ca0106000.zip",
+     "sha256": "449e7194eb7fb3079ae24a590ade3c53953d4047c684b6b82d4b63e67d4bc84f"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20165ca0108000.zip",
+     "sha256": "2279bb1af94b05f74f72fb2851943e7b8a6b90e1312edc2c2103ef289537ea92"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/California/All_Geographies_Not_Tracts_Block_Groups/20165ca0109000.zip",
+     "sha256": "5147ee761cf58dc9ae6e05284a37a757604c1d25fb1d8258fae0dbb88fadbb77"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/g20165md.csv",
+     "sha256": "9984674adbd49f8ad0f8d91049c8a6809f6f345901544e2814cda2df97fcc578"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20165md0059000.zip",
+     "sha256": "3852596da711534fa9b6d71aaa4eabc6a18296efc58e46c80ab332ac5d696e6c"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20165md0063000.zip",
+     "sha256": "5d997075f19ad23b5c5f6715e22d2f93f990a4aa5d971548121bb94d542e801a"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20165md0103000.zip",
+     "sha256": "160105b3f64faafc65926669af104ad74cda420720405ddd41d470742a3ab4ee"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20165md0104000.zip",
+     "sha256": "4b79d7f58eb6e6b44acd83f707303755ef1e63761b7dd11c35b7e49ad169ed3b"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20165md0105000.zip",
+     "sha256": "72fb3535c9d7c5a7d6871d5dd3ba6557f6571ebed326bb3127ba890ba3cc976d"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20165md0106000.zip",
+     "sha256": "ed29ab9edd56de91b7eae7aecc8b13abdb029b661ce20079bdae5f5af93dc5a3"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20165md0108000.zip",
+     "sha256": "e514144f7c0bcf958b09dfc1300d687cd9db3b2403e3120fd1996b374c9c0eeb"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Maryland/All_Geographies_Not_Tracts_Block_Groups/20165md0109000.zip",
+     "sha256": "77013dec39937f36a67700ead9ed4f7e4fb5d062ddb1f810d30f62a05cad222c"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/g20165mi.csv",
+     "sha256": "48e1bde19b33e864b7cdcf2f668bf59ea13ed7158fe2757c5ce653f8abe6bd3d"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20165mi0059000.zip",
+     "sha256": "34fd6883fed1616a4615ec8179864926e9013bd567f6acbaa7b4f99eb8cd39e0"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20165mi0063000.zip",
+     "sha256": "1885cd65b0bb4d2e11828c811c142678d99a4ebfe220390ca064b2f9f8dd0530"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20165mi0103000.zip",
+     "sha256": "bdbef09a0dd981db27cf82c31a300dfd15bfcfe1bac84cedd005e8a914c30167"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20165mi0104000.zip",
+     "sha256": "db5d52492d9fc675d9b6513f820bb848df70cb09ba320b18a8c0bb7d5df32127"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20165mi0105000.zip",
+     "sha256": "e82f5a33f8bc5d156a64293363d749015ef268202a43bef208c6f1224f9b1812"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20165mi0106000.zip",
+     "sha256": "4a12d167e941433c2bb6682a2225c3e919a453eda0633a38ba74e86e96972e57"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20165mi0108000.zip",
+     "sha256": "5f98714e986d1ba2abe44a3845dff2b371b4b7c11bcfcebd13474c89ce80a9dd"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20165mi0109000.zip",
+     "sha256": "ecb228a2c4a75b94079f2bd73ae55f0bfcb12d5f042b0cbf03438256783c3e9c"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/g20165or.csv",
+     "sha256": "ed59b5a59ee123353ae345e0765489ec6dac07d234cb3afed25449d8db5e28fc"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20165or0059000.zip",
+     "sha256": "6f2d2769b8d83ee0de2d8c0dd7e032ef3fae923fc3c169d3042158d58a3efeb6"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20165or0063000.zip",
+     "sha256": "e95e71db520b7b19f1b93b990346bb54256d6ca1080ea924933e33274bd5f233"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20165or0103000.zip",
+     "sha256": "900958e9fa39ae4cad1ba39cbceb48e44a1a1f53281a8f8ee2bd13db1d43df3b"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20165or0104000.zip",
+     "sha256": "7cf2ba3e1000225703f60d6872f820340470e81ecac74c38fb274383c4b585bb"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20165or0105000.zip",
+     "sha256": "1f1c232f231e606660d82ab8292a1d1b2e790dff2ceddffc8d22fe11a962f12e"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20165or0106000.zip",
+     "sha256": "d9f9dbe986c6543efd69e21bf56f964301c04481b291b5f0264e203fbf8200e3"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20165or0108000.zip",
+     "sha256": "38cf929d7350dd08c449d31be0a340857bd77223e221cc2e073f96cfd38be31a"
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_seq_by_state/Oregon/All_Geographies_Not_Tracts_Block_Groups/20165or0109000.zip",
+     "sha256": "46476ebc259415b01b33ee4358c31185abf8ce8a3e292862e23262f0f49bf937"
+    }
+   ]
+  },
+  {
+   "id": "census_acs5_asof",
+   "table": "acs5_housing_2021",
+   "version": "ACS 2016 5-year (copy)"
+  },
+  {
+   "id": "census_tracts_2010",
+   "table": "tract_housing",
+   "version": "2010 Gazetteer",
+   "files": [
+    {
+     "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_tracts_national.zip",
+     "sha256": "d1f4f1037e7d96d073a5b7c155289b7a974483b638f045d568848bde5219ad3b"
+    }
+   ]
+  },
+  {
+   "id": "census_counties_2010",
+   "table": "county_housing_units",
+   "version": "as-of ACS + 2010 Gazetteer",
+   "files": [
+    {
+     "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_counties_national.zip",
+     "sha256": "592fd19e5027658a4af44be22396561907032ec56b6fbd7ea2dc65ea9ddf4118"
+    },
+    {
+     "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_cousubs_national.zip",
+     "sha256": "a135d64543798b45a812f409814246a7a0951f9c062942c4ec2ac3d2ab434725"
+    },
+    {
+     "url": "https://www2.census.gov/geo/docs/reference/ct_change/ct_cou_to_cousub_crosswalk.txt",
+     "sha256": "13ad002564e30e6dcd1df112fdaa985f2cd0cdb908f7f3017cd2723db294cff8"
+    }
+   ]
+  },
+  {
+   "id": "census_bps_place",
+   "table": "permits_place_annual",
+   "version": "2000–2017",
+   "files": [
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2000a.txt",
+     "sha256": "567a5a65d073aae83049e9148c8737d96867357e5c20f5dce8d8a002df39df5d"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2001a.txt",
+     "sha256": "7e05265f02db80164a910a199a8b72a6b7ca36ed7008edbfbced6801031302d1"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2002a.txt",
+     "sha256": "c2696b57bf65d5803b6282d365e860aa7a4dd2f8ef973f58f2cb5ec5ed6acd39"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2003a.txt",
+     "sha256": "2fa2ef91e3ba615a2c3ce2355b87e524e5203faa100a8b5bda1e09a3e022d81b"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2004a.txt",
+     "sha256": "8b23b6d5c3edd5bc8f2349fe2bfa0b14a947ad7952bfd2ff17f14f1a87449436"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2005a.txt",
+     "sha256": "02785b0d9bc33985cd80bd4bf7bfb27194faa8df98ce4cc8ef8aea33c28adada"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2006a.txt",
+     "sha256": "660b4586310cd6ac57932c8b94fc10928194f027da2f5a9cbac431c66a46ed76"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2007a.txt",
+     "sha256": "96b96aa9734a1d05a42114fd232dd71afb79f05a100295c950c29b330a16f740"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2008a.txt",
+     "sha256": "4d8724bd6bd80b30070f12473c05eba7c2192d86ab4f8e3be3ba0ad0f6194550"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2009a.txt",
+     "sha256": "e56a6a6af26d1e5b81d66e2039f860e0e47038ad04130f57513e4163512068b6"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2010a.txt",
+     "sha256": "982487ff56d550f0154af1b594b6834536713d04f085ab408948a0bb47e2ac60"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2011a.txt",
+     "sha256": "528a9232aaa22798374ef88f41ef0aeaa1f6062ead72219d500d1216c8bf77c8"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2012a.txt",
+     "sha256": "722d54776215cf1cf32f11f4982db2ee6ad64e3ff9ca4acce110268ab1fb63d5"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2013a.txt",
+     "sha256": "9e25952b022f148d25426e154516ee7205824fabbfab629e337f00d4f0310c2a"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2014a.txt",
+     "sha256": "bfd2b1579ea84e0641ca2e4d7bdbd3d46dcb5887fd25f1192d8449c2e23579fe"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2015a.txt",
+     "sha256": "f8cea1f73b4f7b6a7fc0e1349ff6284f05a398b177485b4e4918ce81d76cb8b3"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2016a.txt",
+     "sha256": "f9c6d29381576d893934f3d80a40384e102a8a5e5cd91344c7444d0f42695717"
+    },
+    {
+     "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2017a.txt",
+     "sha256": "af637041a5a59533b29860075e396abd44e1d5170ce297e257e9ab41bc6de7ad"
+    }
+   ]
+  }
+ ],
+ "archive": {
+  "file": "grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz",
+  "sha256": "ba63b1939a3a82dc011707f87af9c4557ed8bbbcd0d8459356522ba4459a366b",
+  "bytes": 6261772,
+  "location": "outputs/asof_archive/grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz"
+ },
+ "checks": {
+  "as_of_date": "2018-12-17",
+  "vintages_follow_as_of_rules": true,
+  "vintage_mismatches": [],
+  "acs_vintage": 2016,
+  "acs_vintage_public_on_as_of": true,
+  "county_permits_last_year": 2017,
+  "own_sealed_county_year_rows": 0,
+  "other_cases_sealed_county_year_rows": 0,
+  "other_cases_sealed_states": [],
+  "not_real_time": {
+   "acs5_housing_2021": "stand_in",
+   "ca_adu_county_year": "truncated_current",
+   "climate_zone_county": "static",
+   "county_land_area": "static",
+   "flood_insurance_county": "stand_in",
+   "hazard_flood_county": "static",
+   "hazard_seismic_county": "static",
+   "homeowners_insurance_county": "stand_in",
+   "hud_zones_county": "static",
+   "laus_county_annual": "truncated_current",
+   "nri_county": "static",
+   "ppi_residential_inputs_annual": "truncated_current",
+   "qcew_county_annual": "truncated_current",
+   "rail_stops": "static",
+   "wildfire_county": "static"
+  },
+  "place_last_year": 2017,
+  "place_first_sealed_year": 2018,
+  "ok": true
+ },
+ "refit": {
+  "files": {
+   "baseline_range_errors.json": {
+    "sha256": "a5b51d4d79cc19f8eb9907011bfd676e810bcb0fec019239e4a7b0e5f765fd6c",
+    "regenerated_sha256": "96e03fd755de58b5075587b0bf8fcb41c3c29dfd343793a7a53d065807246f15"
+   },
+   "place_2_4_range_errors.json": {
+    "sha256": "b94a813c06119261ac70d19bc9794eba67ff8cb7c5e8b784adfb7abd6d9b2286"
+   }
+  },
+  "status": {
+   "baseline_range_errors.json": "differs",
+   "place_2_4_range_errors.json": "matches committed"
+  },
+  "ok": false,
+  "code_commit": "dfc086ac36282253f03cda872b2fd3fd6a7c4023",
+  "code_paths": [
+   "cli",
+   "model",
+   "pipeline/retrocast.py",
+   "pipeline/sealed.py",
+   "validation/sealed_county_years.json",
+   "package-lock.json"
+  ],
+  "code_dirty": false,
+  "as_of_tables_digest": "4ecf0946f544eafe6a1ae48a58971b378cd541d2f758c52d2fb3adfd18e0cbe5"
+ }
+}

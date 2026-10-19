@@ -250,12 +250,18 @@ def build_asof(case_id: str, refit: bool = False) -> dict:
     if not check["ok"]:
         raise Refused(f"{case_id}: as-of folder fails its vintage or seal check (counts only): {json.dumps(check)}")
     man = json.loads((folder / "asof_manifest.json").read_text())
+    old = json.loads(_record_path(case_id).read_text()) if _record_path(case_id).exists() else {}
+    if not refit and old.get("tables_digest") == _tables_digest(man["tables"]) and old.get("as_of_date") == case["as_of_date"]:
+        # A rebuild (e.g. in another checkout) that reproduces the recorded tables leaves the record and archive as they are.
+        print(f"{case_id}: rebuilt tables match {RECORD} byte for byte; record left unchanged")
+        return old
     prov = json.loads((folder / "provenance.json").read_text())
     built = dt.datetime.now(dt.timezone.utc)
     arch = deterministic_archive(folder, _root() / ARCHIVE_DIR / f"{case_id}_asof_{case['as_of_date']}.tar.gz")
     record = {
         "description": "As-of inputs of a fresh case (pipeline/prereg_fresh.py): every table as it stood on the as-of date, with its "
-                       "SHA-256; the archive is byte-reproducible from the folder (git-ignored, kept beside the repository); "
+                       "SHA-256. A rebuild reproduces the tables byte for byte; the archive (git-ignored, outputs/asof_archive) is byte-reproducible "
+                       "from a folder, and differs between rebuilds only in provenance.json's fetch times. "
                        "`make prereg-fresh` refuses if the folder it pre-registers from differs from these tables.",
         "case_id": case_id, "as_of_date": case["as_of_date"], "built_on": built.date().isoformat(),
         "build_code_commit": _git("rev-parse", "HEAD"),
@@ -269,7 +275,6 @@ def build_asof(case_id: str, refit: bool = False) -> dict:
         "archive": {k: arch[k] for k in ("file", "sha256", "bytes")} | {"location": f"{ARCHIVE_DIR}/{arch['file']}"},
         "checks": check,
     }
-    old = json.loads(_record_path(case_id).read_text()) if _record_path(case_id).exists() else {}
     if old and old.get("tables_digest") != record["tables_digest"]:
         print(f"{case_id}: the rebuilt tables differ from the recorded ones (record updated; review before committing)", file=sys.stderr)
     if refit:
@@ -405,7 +410,8 @@ def gate_asof(case: dict) -> dict:
     if not folder.exists():
         arch = _root() / rec["archive"]["location"]
         if not arch.exists() or sha256_file(arch) != rec["archive"]["sha256"]:
-            raise Refused(f"{case_id}: as-of folder {folder.relative_to(_root())} missing and no matching archive at {rec['archive']['location']}")
+            raise Refused(f"{case_id}: as-of folder {folder.relative_to(_root())} missing and no matching archive at {rec['archive']['location']}: "
+                      f"rebuild it with `uv run python -m pipeline.prereg_fresh asof {case_id}` (it must reproduce the recorded tables)")
         restore_archive(arch, folder.parent)
     man = json.loads((folder / "asof_manifest.json").read_text())
     have = {k: sha256_file(folder / f"{k}.parquet") for k in man["tables"]}
