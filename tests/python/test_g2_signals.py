@@ -60,3 +60,14 @@ def test_qcew_signal_is_lagged_one_year(tmp_path, monkeypatch):
     assert abs(S.x_of("qcew", 2009, "42") - math.log(0.5)) < 1e-12
     assert S.x_of("qcew", 2010, "42") is None  # a suppressed component leaves the year missing
     S._X.pop("qcew", None)
+
+
+def test_nrc_signal_is_regional_starts_over_completions(tmp_path, monkeypatch):
+    import json as _j
+    monkeypatch.setattr(S, "RAW", tmp_path)
+    reg = {r: {"2009": 100.0} for r in ("Northeast", "Midwest", "South", "West")}
+    comps = {r: {"2009": 200.0} for r in reg}
+    (tmp_path / S.SIGNALS["nrc"]["file"]).write_text(_j.dumps({"starts": reg, "comps": comps}))
+    S._X.pop("nrc", None)
+    assert abs(S.x_of("nrc", 2009, "42") - math.log(0.5)) < 1e-12 and S.x_of("nrc", 2009, "06") == S.x_of("nrc", 2009, "42")
+    S._X.pop("nrc", None)

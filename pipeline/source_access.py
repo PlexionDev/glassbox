@@ -108,6 +108,8 @@ def _robots_text(robots_url: str) -> str | None:
         if e.code >= 500:
             raise RobotsUnavailable(f"{robots_url}: robots unavailable (HTTP {e.code}); try again later") from e
         raise AccessRefused(f"{robots_url}: robots unreadable (HTTP {e.code})") from e
+    except AccessRefused:  # e.g. robots.txt redirected to an unregistered host: a definitive refusal
+        raise
     except Exception as e:  # a bandwidth stop or a network failure: not a refusal; never cached, the run fails
         from pipeline import bandwidth
         if isinstance(e, bandwidth.BandwidthStop):
