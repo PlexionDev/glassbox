@@ -234,3 +234,27 @@ def test_a_policy_scan_exception_excuses_only_a_robots_refusal():
         def fetch(self, src_id, url, retries=1, getter=None):
             raise PermissionError(f"{url}: AI-agent rule: X-Robots-Tag 'noai'")
     assert any("AI or text-and-data-mining reservation" in r for r in repull.recheck({"abbr": "NH", "adapter": "nh"}, {"sources": [src]}, G({}), [], record=True))
+
+
+@pytest.mark.parametrize("message", [
+    "https://gc.nh.gov/: robots text of gc.nh.gov not kept in this run",
+    "https://gc.nh.gov/: robots.txt of gc.nh.gov not checked in this run",
+    "https://gc.nh.gov/: host gc.nh.gov is not one of nh_gc's hosts ['x']",
+    "https://gc.nh.gov/: redirected to https://other.gov/; not followed",
+])
+def test_a_policy_scan_exception_never_excuses_a_gate_failure_or_redirect(message):
+    """D-201: with a reviewed exception present, only a robots.txt refusal is excused; any other refusal yields a reason
+    to demote or a failed re-check, never a note."""
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}],
+           "policy_scan_exceptions": [{"host": "gc.nh.gov", "reason": "reviewed"}]}
+
+    class G(_Gate):
+        def fetch(self, src_id, url, retries=1, getter=None):
+            raise PermissionError(message)
+    notes: list[str] = []
+    try:
+        reasons = repull.recheck({"abbr": "NH", "adapter": "nh"}, {"sources": [src]}, G({}), [], record=True, notes=notes)
+    except repull.RecheckFailed:
+        reasons = ["failed"]
+    assert reasons, message
+    assert not any("reviewed exception" in n for n in notes), message
