@@ -28,10 +28,10 @@ test("generated reach checks, bills and durability reports carry no personal nam
   const texts = [reachHtml(reachResults(PA), PA[0].snapshot_date), reachHtml(reachResultsNH(NH), NH[0].snapshot_date, "New Hampshire"), JSON.stringify(reachResults(PA))];
   for (const [home, snaps] of [["PA", PA], ["NH", NH]] as const) for (const kind of ["adu", "missing_middle"] as const) {
     const { bill, checks } = starterFor(home, kind, {}, snaps);
-    texts.push(billHtml(bill, checks, "", null), JSON.stringify(bill));
+    texts.push(billHtml(bill, checks, "", null), JSON.stringify(bill) ?? "");
   }
   const lib = library(PA);
   const findings = { "HB 2186": scan("HB 2186", PA, lib), "SB 1346": scan("SB 1346", PA, lib) } as Record<BillNo, ReturnType<typeof scan>>;
   texts.push(reportHtml(lib, findings, null, [], PA[0].snapshot_date));
-  for (const t of texts) assert.ok(!NAMES.test(t), t.match(/.{0,60}(Paul|ruling).{0,60}/i)?.[0]);
+  for (const t of texts) assert.ok(!NAMES.test(t), t.match(/.{0,60}(Paul|ruling).{0,60}/i)?.[0] ?? "");
 });
