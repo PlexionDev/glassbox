@@ -782,3 +782,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-210 review fixes: Raleigh case file wording marked approved (scoring rule, mapping, open items); D-210 search-summary sightings added to both exposure tables; notes on fixed parking values and on Grand Rapids multiple-family 1.5 (flagged for Paul) | code-reviewer findings |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | As-of records refreshed for the edited case file and overlays (tables unchanged) | make asof-fresh checks |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Raleigh overlay exposure row marked approved (D-210) | reviewer LOW |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | As-of records refreshed after the fresh_cases.json edit (tables unchanged) | make asof-fresh checks |
