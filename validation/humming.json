@@ -1913,7 +1913,7 @@
     "county_rows": 8900,
     "all_origins_coverage_80": 0.727,
     "target": "80% (band 70-90)",
-    "note": "origins 2010-2014 have widths from later origins' errors (non-overlapping, not rolling); E-157"
+    "note": "the other origins take widths from later origins' errors (non-overlapping pools) and cannot be scored leak-free; the gap mixes origin effects with that, so it is not an error removed; central settings were tuned with every origin in view"
    },
    "plot_files": [
     "docs/humming/calibration.svg",

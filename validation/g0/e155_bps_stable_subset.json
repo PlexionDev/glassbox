@@ -155,7 +155,7 @@
   }
  },
  "note_2003": "the 2003 county file's Reported Only columns equal its estimates in every row, so 2003 carries no imputation information (no back-test window here uses it: origins 2010-2019 read 2008-2024)",
- "finding": "Within every size band the stable, low-imputation counties are not more accurate than the others (mean absolute log error equal or higher, coverage equal or lower), so BPS imputation and unstable reporting do not explain the baseline's county or state-origin error: error removed by restricting to them is nil.",
+ "finding": "Stable low-imputation counties minus the others, mean absolute log error by size band: under_10_a_year: -0.2759 (-5.52 SE); 10_to_100: -0.0188 (-0.53 SE); 100_to_1000: +0.0112 (0.41 SE); 1000_plus: +0.0771 (2.31 SE). Lower by more than one SE in under_10_a_year (E-155's G1 flag applies there); not lower in 10_to_100, 100_to_1000, 1000_plus.",
  "all_counties": {
   "n": 21640,
   "states": 46,
@@ -164,85 +164,89 @@
   "mean_abs_log_error": 0.5387,
   "mean_abs_log_error_se_state": 0.0269,
   "mean_square_log_error": 0.6139,
-  "state_origin_common_share": 0.1267,
-  "within_state_county_share": 0.8733,
+  "state_origin_common_share_uncentred": 0.1267,
+  "within_state_county_share_uncentred": 0.8733,
   "coverage_80": 0.7458
  },
  "stable_low_imputation": {
-  "n": 7631,
+  "n": 5228,
   "states": 44,
-  "counties": 1532,
-  "median_log_error": 0.1542,
-  "mean_abs_log_error": 0.5804,
-  "mean_abs_log_error_se_state": 0.0328,
-  "mean_square_log_error": 0.7129,
-  "state_origin_common_share": 0.1321,
-  "within_state_county_share": 0.8679,
-  "coverage_80": 0.7012
+  "counties": 1141,
+  "median_log_error": 0.2044,
+  "mean_abs_log_error": 0.4493,
+  "mean_abs_log_error_se_state": 0.02,
+  "mean_square_log_error": 0.3503,
+  "state_origin_common_share_uncentred": 0.2797,
+  "within_state_county_share_uncentred": 0.7203,
+  "coverage_80": 0.7756
  },
  "other_counties": {
-  "n": 14009,
-  "states": 46,
-  "counties": 2176,
-  "median_log_error": 0.1872,
-  "mean_abs_log_error": 0.5159,
-  "mean_abs_log_error_se_state": 0.0252,
-  "mean_square_log_error": 0.5599,
-  "state_origin_common_share": 0.1426,
-  "within_state_county_share": 0.8574,
-  "coverage_80": 0.7701
+  "n": 16376,
+  "states": 45,
+  "counties": 2393,
+  "median_log_error": 0.1675,
+  "mean_abs_log_error": 0.5679,
+  "mean_abs_log_error_se_state": 0.0304,
+  "mean_square_log_error": 0.6992,
+  "state_origin_common_share_uncentred": 0.116,
+  "within_state_county_share_uncentred": 0.884,
+  "coverage_80": 0.7358
+ },
+ "no_reporting_metadata": {
+  "n": 36,
+  "note": "Connecticut and county-years without a county-file row: left out of both groups"
  },
  "by_size_band": {
   "under_10_a_year": {
    "stable": {
-    "n": 2936,
+    "n": 667,
     "states": 35,
-    "counties": 621,
-    "median_log_error": 0.0,
-    "mean_abs_log_error": 0.7789,
-    "mean_abs_log_error_se_state": 0.0381,
-    "mean_square_log_error": 1.2445,
-    "state_origin_common_share": 0.1738,
-    "within_state_county_share": 0.8262,
-    "coverage_80": 0.5998
+    "counties": 231,
+    "median_log_error": 0.2877,
+    "mean_abs_log_error": 0.5628,
+    "mean_abs_log_error_se_state": 0.0369,
+    "mean_square_log_error": 0.5911,
+    "state_origin_common_share_uncentred": 0.5173,
+    "within_state_county_share_uncentred": 0.4827,
+    "coverage_80": 0.7751
    },
    "other": {
-    "n": 3019,
+    "n": 5288,
     "states": 36,
-    "counties": 711,
-    "median_log_error": 0.3185,
-    "mean_abs_log_error": 0.8359,
-    "mean_abs_log_error_se_state": 0.0395,
-    "mean_square_log_error": 1.3514,
-    "state_origin_common_share": 0.2581,
-    "within_state_county_share": 0.7419,
-    "coverage_80": 0.6068
+    "counties": 951,
+    "median_log_error": 0.2113,
+    "mean_abs_log_error": 0.8387,
+    "mean_abs_log_error_se_state": 0.0337,
+    "mean_square_log_error": 1.3879,
+    "state_origin_common_share_uncentred": 0.1741,
+    "within_state_county_share_uncentred": 0.8259,
+    "coverage_80": 0.5817
    }
   },
   "10_to_100": {
    "stable": {
-    "n": 2413,
+    "n": 2279,
     "states": 40,
-    "counties": 663,
-    "median_log_error": 0.084,
-    "mean_abs_log_error": 0.5043,
-    "mean_abs_log_error_se_state": 0.0319,
-    "mean_square_log_error": 0.4882,
-    "state_origin_common_share": 0.2397,
-    "within_state_county_share": 0.7603,
-    "coverage_80": 0.7895
+    "counties": 609,
+    "median_log_error": 0.1241,
+    "mean_abs_log_error": 0.46,
+    "mean_abs_log_error_se_state": 0.0254,
+    "mean_square_log_error": 0.3637,
+    "state_origin_common_share_uncentred": 0.2942,
+    "within_state_county_share_uncentred": 0.7058,
+    "coverage_80": 0.8131
    },
    "other": {
-    "n": 6413,
-    "states": 44,
-    "counties": 1274,
-    "median_log_error": 0.1335,
-    "mean_abs_log_error": 0.4625,
-    "mean_abs_log_error_se_state": 0.0217,
-    "mean_square_log_error": 0.4071,
-    "state_origin_common_share": 0.1665,
-    "within_state_county_share": 0.8335,
-    "coverage_80": 0.8313
+    "n": 6543,
+    "states": 43,
+    "counties": 1311,
+    "median_log_error": 0.1252,
+    "mean_abs_log_error": 0.4788,
+    "mean_abs_log_error_se_state": 0.0248,
+    "mean_square_log_error": 0.4523,
+    "state_origin_common_share_uncentred": 0.1589,
+    "within_state_county_share_uncentred": 0.8411,
+    "coverage_80": 0.8221
    }
   },
   "100_to_1000": {
@@ -254,21 +258,21 @@
     "mean_abs_log_error": 0.4055,
     "mean_abs_log_error_se_state": 0.0191,
     "mean_square_log_error": 0.2701,
-    "state_origin_common_share": 0.4568,
-    "within_state_county_share": 0.5432,
+    "state_origin_common_share_uncentred": 0.4568,
+    "within_state_county_share_uncentred": 0.5432,
     "coverage_80": 0.7683
    },
    "other": {
-    "n": 3658,
-    "states": 46,
-    "counties": 786,
-    "median_log_error": 0.1919,
-    "mean_abs_log_error": 0.3931,
-    "mean_abs_log_error_se_state": 0.0198,
-    "mean_square_log_error": 0.2687,
-    "state_origin_common_share": 0.3287,
-    "within_state_county_share": 0.6713,
-    "coverage_80": 0.7909
+    "n": 3634,
+    "states": 45,
+    "counties": 779,
+    "median_log_error": 0.193,
+    "mean_abs_log_error": 0.3943,
+    "mean_abs_log_error_se_state": 0.0199,
+    "mean_square_log_error": 0.2701,
+    "state_origin_common_share_uncentred": 0.3286,
+    "within_state_county_share_uncentred": 0.6714,
+    "coverage_80": 0.7898
    }
   },
   "1000_plus": {
@@ -280,21 +284,21 @@
     "mean_abs_log_error": 0.4055,
     "mean_abs_log_error_se_state": 0.0261,
     "mean_square_log_error": 0.2578,
-    "state_origin_common_share": 0.7443,
-    "within_state_county_share": 0.2557,
+    "state_origin_common_share_uncentred": 0.7443,
+    "within_state_county_share_uncentred": 0.2557,
     "coverage_80": 0.6667
    },
    "other": {
-    "n": 919,
-    "states": 42,
-    "counties": 213,
-    "median_log_error": 0.2185,
-    "mean_abs_log_error": 0.327,
-    "mean_abs_log_error_se_state": 0.0208,
-    "mean_square_log_error": 0.1856,
-    "state_origin_common_share": 0.6991,
-    "within_state_county_share": 0.3009,
-    "coverage_80": 0.7976
+    "n": 911,
+    "states": 41,
+    "counties": 211,
+    "median_log_error": 0.2201,
+    "mean_abs_log_error": 0.3284,
+    "mean_abs_log_error_se_state": 0.0209,
+    "mean_square_log_error": 0.1869,
+    "state_origin_common_share_uncentred": 0.6995,
+    "within_state_county_share_uncentred": 0.3005,
+    "coverage_80": 0.7958
    }
   }
  },
@@ -308,21 +312,21 @@
     "mean_abs_log_error": 0.508,
     "mean_abs_log_error_se_state": 0.0241,
     "mean_square_log_error": 0.5714,
-    "state_origin_common_share": 0.0736,
-    "within_state_county_share": 0.9264,
+    "state_origin_common_share_uncentred": 0.0736,
+    "within_state_county_share_uncentred": 0.9264,
     "coverage_80": 0.7548
    },
    "stable": {
-    "n": 1007,
+    "n": 714,
     "states": 43,
-    "counties": 1007,
-    "median_log_error": -0.0345,
-    "mean_abs_log_error": 0.5571,
-    "mean_abs_log_error_se_state": 0.0308,
-    "mean_square_log_error": 0.6634,
-    "state_origin_common_share": 0.0843,
-    "within_state_county_share": 0.9157,
-    "coverage_80": 0.712
+    "counties": 714,
+    "median_log_error": -0.0431,
+    "mean_abs_log_error": 0.4283,
+    "mean_abs_log_error_se_state": 0.0192,
+    "mean_square_log_error": 0.3265,
+    "state_origin_common_share_uncentred": 0.1521,
+    "within_state_county_share_uncentred": 0.8479,
+    "coverage_80": 0.7815
    }
   },
   "2011": {
@@ -334,21 +338,21 @@
     "mean_abs_log_error": 0.5345,
     "mean_abs_log_error_se_state": 0.0273,
     "mean_square_log_error": 0.5938,
-    "state_origin_common_share": 0.1069,
-    "within_state_county_share": 0.8931,
+    "state_origin_common_share_uncentred": 0.1069,
+    "within_state_county_share_uncentred": 0.8931,
     "coverage_80": 0.724
    },
    "stable": {
-    "n": 1014,
+    "n": 703,
     "states": 43,
-    "counties": 1014,
-    "median_log_error": 0.1542,
-    "mean_abs_log_error": 0.5719,
-    "mean_abs_log_error_se_state": 0.0341,
-    "mean_square_log_error": 0.6521,
-    "state_origin_common_share": 0.1077,
-    "within_state_county_share": 0.8923,
-    "coverage_80": 0.6746
+    "counties": 703,
+    "median_log_error": 0.2136,
+    "mean_abs_log_error": 0.4743,
+    "mean_abs_log_error_se_state": 0.0239,
+    "mean_square_log_error": 0.382,
+    "state_origin_common_share_uncentred": 0.236,
+    "within_state_county_share_uncentred": 0.764,
+    "coverage_80": 0.7226
    }
   },
   "2012": {
@@ -360,21 +364,21 @@
     "mean_abs_log_error": 0.5594,
     "mean_abs_log_error_se_state": 0.0299,
     "mean_square_log_error": 0.607,
-    "state_origin_common_share": 0.1383,
-    "within_state_county_share": 0.8617,
+    "state_origin_common_share_uncentred": 0.1383,
+    "within_state_county_share_uncentred": 0.8617,
     "coverage_80": 0.6925
    },
    "stable": {
-    "n": 971,
+    "n": 661,
     "states": 43,
-    "counties": 971,
-    "median_log_error": 0.2244,
-    "mean_abs_log_error": 0.609,
-    "mean_abs_log_error_se_state": 0.0379,
-    "mean_square_log_error": 0.7334,
-    "state_origin_common_share": 0.1418,
-    "within_state_county_share": 0.8582,
-    "coverage_80": 0.6365
+    "counties": 661,
+    "median_log_error": 0.2822,
+    "mean_abs_log_error": 0.51,
+    "mean_abs_log_error_se_state": 0.0287,
+    "mean_square_log_error": 0.4211,
+    "state_origin_common_share_uncentred": 0.3008,
+    "within_state_county_share_uncentred": 0.6992,
+    "coverage_80": 0.6626
    }
   },
   "2013": {
@@ -386,21 +390,21 @@
     "mean_abs_log_error": 0.5722,
     "mean_abs_log_error_se_state": 0.0279,
     "mean_square_log_error": 0.6457,
-    "state_origin_common_share": 0.1344,
-    "within_state_county_share": 0.8656,
+    "state_origin_common_share_uncentred": 0.1344,
+    "within_state_county_share_uncentred": 0.8656,
     "coverage_80": 0.6966
    },
    "stable": {
-    "n": 956,
+    "n": 652,
     "states": 44,
-    "counties": 956,
-    "median_log_error": 0.1845,
-    "mean_abs_log_error": 0.5927,
-    "mean_abs_log_error_se_state": 0.033,
-    "mean_square_log_error": 0.6922,
-    "state_origin_common_share": 0.1309,
-    "within_state_county_share": 0.8691,
-    "coverage_80": 0.6642
+    "counties": 652,
+    "median_log_error": 0.2553,
+    "mean_abs_log_error": 0.476,
+    "mean_abs_log_error_se_state": 0.0272,
+    "mean_square_log_error": 0.3847,
+    "state_origin_common_share_uncentred": 0.3111,
+    "within_state_county_share_uncentred": 0.6889,
+    "coverage_80": 0.7301
    }
   },
   "2014": {
@@ -412,21 +416,21 @@
     "mean_abs_log_error": 0.569,
     "mean_abs_log_error_se_state": 0.0357,
     "mean_square_log_error": 0.6985,
-    "state_origin_common_share": 0.1361,
-    "within_state_county_share": 0.8639,
+    "state_origin_common_share_uncentred": 0.1361,
+    "within_state_county_share_uncentred": 0.8639,
     "coverage_80": 0.7056
    },
    "stable": {
-    "n": 954,
+    "n": 652,
     "states": 43,
-    "counties": 954,
-    "median_log_error": 0.1734,
-    "mean_abs_log_error": 0.5917,
-    "mean_abs_log_error_se_state": 0.0442,
-    "mean_square_log_error": 0.7213,
-    "state_origin_common_share": 0.144,
-    "within_state_county_share": 0.856,
-    "coverage_80": 0.6562
+    "counties": 652,
+    "median_log_error": 0.2168,
+    "mean_abs_log_error": 0.4512,
+    "mean_abs_log_error_se_state": 0.0286,
+    "mean_square_log_error": 0.3512,
+    "state_origin_common_share_uncentred": 0.3384,
+    "within_state_county_share_uncentred": 0.6616,
+    "coverage_80": 0.7347
    }
   },
   "2016": {
@@ -438,21 +442,21 @@
     "mean_abs_log_error": 0.5434,
     "mean_abs_log_error_se_state": 0.0292,
     "mean_square_log_error": 0.628,
-    "state_origin_common_share": 0.1523,
-    "within_state_county_share": 0.8477,
+    "state_origin_common_share_uncentred": 0.1523,
+    "within_state_county_share_uncentred": 0.8477,
     "coverage_80": 0.7739
    },
    "stable": {
-    "n": 904,
+    "n": 617,
     "states": 42,
-    "counties": 904,
-    "median_log_error": 0.1995,
-    "mean_abs_log_error": 0.6033,
-    "mean_abs_log_error_se_state": 0.0445,
-    "mean_square_log_error": 0.7761,
-    "state_origin_common_share": 0.1348,
-    "within_state_county_share": 0.8652,
-    "coverage_80": 0.7257
+    "counties": 617,
+    "median_log_error": 0.253,
+    "mean_abs_log_error": 0.4391,
+    "mean_abs_log_error_se_state": 0.0222,
+    "mean_square_log_error": 0.3163,
+    "state_origin_common_share_uncentred": 0.3235,
+    "within_state_county_share_uncentred": 0.6765,
+    "coverage_80": 0.8314
    }
   },
   "2018": {
@@ -464,21 +468,21 @@
     "mean_abs_log_error": 0.5142,
     "mean_abs_log_error_se_state": 0.0319,
     "mean_square_log_error": 0.5842,
-    "state_origin_common_share": 0.1288,
-    "within_state_county_share": 0.8712,
+    "state_origin_common_share_uncentred": 0.1288,
+    "within_state_county_share_uncentred": 0.8712,
     "coverage_80": 0.8073
    },
    "stable": {
-    "n": 919,
+    "n": 617,
     "states": 41,
-    "counties": 919,
-    "median_log_error": 0.1948,
-    "mean_abs_log_error": 0.5682,
-    "mean_abs_log_error_se_state": 0.0407,
-    "mean_square_log_error": 0.7474,
-    "state_origin_common_share": 0.1445,
-    "within_state_county_share": 0.8555,
-    "coverage_80": 0.7704
+    "counties": 617,
+    "median_log_error": 0.2085,
+    "mean_abs_log_error": 0.4125,
+    "mean_abs_log_error_se_state": 0.0236,
+    "mean_square_log_error": 0.3193,
+    "state_origin_common_share_uncentred": 0.3015,
+    "within_state_county_share_uncentred": 0.6985,
+    "coverage_80": 0.8817
    }
   },
   "2019": {
@@ -490,22 +494,110 @@
     "mean_abs_log_error": 0.5092,
     "mean_abs_log_error_se_state": 0.0257,
     "mean_square_log_error": 0.5827,
-    "state_origin_common_share": 0.1368,
-    "within_state_county_share": 0.8632,
+    "state_origin_common_share_uncentred": 0.1368,
+    "within_state_county_share_uncentred": 0.8632,
     "coverage_80": 0.8106
    },
    "stable": {
-    "n": 906,
+    "n": 612,
     "states": 40,
-    "counties": 906,
-    "median_log_error": 0.2064,
-    "mean_abs_log_error": 0.5498,
-    "mean_abs_log_error_se_state": 0.0284,
-    "mean_square_log_error": 0.7284,
-    "state_origin_common_share": 0.1674,
-    "within_state_county_share": 0.8326,
-    "coverage_80": 0.7804
+    "counties": 612,
+    "median_log_error": 0.2151,
+    "mean_abs_log_error": 0.3967,
+    "mean_abs_log_error_se_state": 0.0191,
+    "mean_square_log_error": 0.2927,
+    "state_origin_common_share_uncentred": 0.2873,
+    "within_state_county_share_uncentred": 0.7127,
+    "coverage_80": 0.8807
    }
   }
- }
+ },
+ "by_size_band_difference": {
+  "under_10_a_year": {
+   "mae_stable_minus_other": -0.2759,
+   "se": 0.05,
+   "in_se": -5.52,
+   "median_log_error_stable": 0.2877,
+   "median_log_error_other": 0.2113,
+   "coverage_80_stable": 0.7751,
+   "coverage_80_other": 0.5817,
+   "g1_flag": true
+  },
+  "10_to_100": {
+   "mae_stable_minus_other": -0.0188,
+   "se": 0.0355,
+   "in_se": -0.53,
+   "median_log_error_stable": 0.1241,
+   "median_log_error_other": 0.1252,
+   "coverage_80_stable": 0.8131,
+   "coverage_80_other": 0.8221,
+   "g1_flag": false
+  },
+  "100_to_1000": {
+   "mae_stable_minus_other": 0.0112,
+   "se": 0.0276,
+   "in_se": 0.41,
+   "median_log_error_stable": 0.2383,
+   "median_log_error_other": 0.193,
+   "coverage_80_stable": 0.7683,
+   "coverage_80_other": 0.7898,
+   "g1_flag": false
+  },
+  "1000_plus": {
+   "mae_stable_minus_other": 0.0771,
+   "se": 0.0334,
+   "in_se": 2.31,
+   "median_log_error_stable": 0.2958,
+   "median_log_error_other": 0.2201,
+   "coverage_80_stable": 0.6667,
+   "coverage_80_other": 0.7958,
+   "g1_flag": false
+  }
+ },
+ "sensitivity_zero_permit_years_allowed": {
+  "rule": "as registered, but a year with no permits estimated (estimate 0) counts as reported",
+  "by_size_band_difference": {
+   "under_10_a_year": {
+    "mae_stable_minus_other": -0.057,
+    "se": 0.0549,
+    "in_se": -1.04,
+    "median_log_error_stable": 0.0,
+    "median_log_error_other": 0.3185,
+    "coverage_80_stable": 0.5998,
+    "coverage_80_other": 0.6068,
+    "g1_flag": true
+   },
+   "10_to_100": {
+    "mae_stable_minus_other": 0.0417,
+    "se": 0.0386,
+    "in_se": 1.08,
+    "median_log_error_stable": 0.084,
+    "median_log_error_other": 0.1335,
+    "coverage_80_stable": 0.7895,
+    "coverage_80_other": 0.8312,
+    "g1_flag": false
+   },
+   "100_to_1000": {
+    "mae_stable_minus_other": 0.0112,
+    "se": 0.0276,
+    "in_se": 0.41,
+    "median_log_error_stable": 0.2383,
+    "median_log_error_other": 0.193,
+    "coverage_80_stable": 0.7683,
+    "coverage_80_other": 0.7898,
+    "g1_flag": false
+   },
+   "1000_plus": {
+    "mae_stable_minus_other": 0.0771,
+    "se": 0.0334,
+    "in_se": 2.31,
+    "median_log_error_stable": 0.2958,
+    "median_log_error_other": 0.2201,
+    "coverage_80_stable": 0.6667,
+    "coverage_80_other": 0.7958,
+    "g1_flag": false
+   }
+  }
+ },
+ "finding_sensitivity": "Stable low-imputation counties minus the others, mean absolute log error by size band: under_10_a_year: -0.057 (-1.04 SE); 10_to_100: +0.0417 (1.08 SE); 100_to_1000: +0.0112 (0.41 SE); 1000_plus: +0.0771 (2.31 SE). Lower by more than one SE in under_10_a_year (E-155's G1 flag applies there); not lower in 10_to_100, 100_to_1000, 1000_plus."
 }

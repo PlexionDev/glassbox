@@ -161,7 +161,7 @@ def main() -> int:
 # --- E-154 (D-206): the SLOOS definitional break. The October 2013 survey split the commercial real estate questions
 # (Board notice of 2014-02-21); the construction and land development series starts 2013:Q4. Lag year <= 2012 reads the
 # old combined series, >= 2014 the new one; lag year 2013 mixes three old quarters and one new, so it is left out of the
-# fit and predicted with the quarter-weighted coefficient (3/4 old, 1/4 new).
+# fit and given the quarter-weighted coefficient (3/4 old, 1/4 new) when scored.
 BREAK_LAG_YEAR = 2013
 FEATS_BREAK = ["job_growth", "lf_growth", "tl_old", "tl_new"]
 
@@ -187,6 +187,9 @@ def main_break() -> int:
     cv = paired(rows_cv, e_cur, e_brk)  # positive = the break-explicit fit has smaller absolute errors
     b_cur, b_brk = fit(train, FEATS), fit(fit_rows, FEATS_BREAK)
     se_brk = clustered_se(fit_rows, FEATS_BREAK, b_brk)
+    # The tightening terms are one national value per year (tl_new: 5 lag years, 2014-2018), so state clustering ignores
+    # year-common shocks: report year-clustered SEs beside them.
+    se_brk_year = clustered_se([r | {"state": str(r["year"])} for r in fit_rows], FEATS_BREAK, b_brk)
     f_cur = [r["dy"] - predict(b_cur, r, FEATS) for r in test]
     f_brk = [r["dy"] - predict(b_brk, r, FEATS_BREAK) for r in test]
     final = paired(test, f_cur, f_brk)
@@ -196,9 +199,14 @@ def main_break() -> int:
            "break": "October 2013 survey (CRE questions split; construction and land development series from 2013:Q4; Board notice 2014-02-21)",
            "net_tightening_use": "flow regressor of yearly permit growth (never a level); the stress path sums its growth effects",
            "current": {"coefficients": dict(zip(["intercept", *FEATS], [round(x, 4) for x in b_cur])), "mae_block_cv": mae(e_cur), "mae_2020_2024": mae(f_cur)},
-           "break_explicit": {"coefficients": {n: {"estimate": round(b, 4), "se_state_clustered": round(s, 4)} for n, b, s in zip(["intercept", *FEATS_BREAK], b_brk, se_brk)},
+           "masked_states": "the fit panel includes every state's county inputs, as the production channel fit does (an input fit, D-157 permits it); no masked output is read",
+           "break_explicit": {"coefficients": {n: {"estimate": round(b, 4), "se_state_clustered": round(s, 4), "se_year_clustered": round(y, 4)}
+                                               for n, b, s, y in zip(["intercept", *FEATS_BREAK], b_brk, se_brk, se_brk_year)},
+                              "identification": "tl_new rests on 5 national values (lag years 2014-2018): weakly identified; its sign is not established",
                               "rows_left_out_mixed_2013": sum(r["mixed"] for r in train), "mae_block_cv": mae(e_brk), "mae_2020_2024": mae(f_brk)},
            "paired_block_cv": cv, "paired_2020_2024": final,
+           "paired_year_clustered_reported_only": {"block_cv": paired([r | {"state": str(r["year"])} for r in rows_cv], e_cur, e_brk),
+                                                   "final_2020_2024": paired([r | {"state": str(r["year"])} for r in test], f_cur, f_brk)},
            "gate_D191": {"block_cv_no_worse": no_worse(cv), "final_no_worse": no_worse(final)}}
     out["verdict"] = "ADOPT" if all(out["gate_D191"].values()) else "KEEP CURRENT"
     (ROOT / "validation/g0").mkdir(exist_ok=True)

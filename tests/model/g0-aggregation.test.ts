@@ -35,9 +35,13 @@ test("district percentiles are the district's own draws", () => {
   assert.deepEqual(out.lower[0].homes_added_five_year.s.homes_added_five_year, { p10: 30, p50: 30, p90: 30 });
 });
 
-test("no source sums percentiles across geographies (code scan)", () => {
+// The one labelled exception: the app's eligible-lot context line, shown as "sum of county central values".
+const ALLOWED = [/sum \+= x\.eligible_lots\?\.p50/];
+test("no source sums percentiles across geographies (code scan; the labelled eligible-lot line excepted)", () => {
   for (const f of ["model/src/baseline.ts", "cli/district-increments.ts", "cli/run.ts", "app/scripts/build-bundles.ts"]) {
-    const src = readFileSync(f, "utf8");
-    assert.ok(!/\.p10\s*\+=|\.p90\s*\+=|\.p50\s*\+=/.test(src), `${f} adds percentiles`);
+    for (const line of readFileSync(f, "utf8").split("\n")) {
+      if (ALLOWED.some((a) => a.test(line))) continue;
+      assert.ok(!/\.p(10|50|90)\s*\+=|\+=\s*[\w.?]*\.p(10|50|90)\b|\.p(10|50|90)\s*\+\s*[\w.?]+\.p(10|50|90)\b/.test(line), `${f}: ${line.trim()}`);
+    }
   }
 });

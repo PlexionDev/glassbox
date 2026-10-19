@@ -13,29 +13,36 @@
   "mae_block_cv": 0.3518,
   "mae_2020_2024": 0.3534
  },
+ "masked_states": "the fit panel includes every state's county inputs, as the production channel fit does (an input fit, D-157 permits it); no masked output is read",
  "break_explicit": {
   "coefficients": {
    "intercept": {
     "estimate": -0.0197,
-    "se_state_clustered": 0.0064
+    "se_state_clustered": 0.0064,
+    "se_year_clustered": 0.0405
    },
    "job_growth": {
     "estimate": 1.4845,
-    "se_state_clustered": 0.2245
+    "se_state_clustered": 0.2245,
+    "se_year_clustered": 0.2944
    },
    "lf_growth": {
     "estimate": -0.4362,
-    "se_state_clustered": 0.1324
+    "se_state_clustered": 0.1324,
+    "se_year_clustered": 0.3383
    },
    "tl_old": {
     "estimate": -0.3152,
-    "se_state_clustered": 0.0293
+    "se_state_clustered": 0.0293,
+    "se_year_clustered": 0.1312
    },
    "tl_new": {
     "estimate": 0.1978,
-    "se_state_clustered": 0.0288
+    "se_state_clustered": 0.0288,
+    "se_year_clustered": 0.2205
    }
   },
+  "identification": "tl_new rests on 5 national values (lag years 2014-2018): weakly identified; its sign is not established",
   "rows_left_out_mixed_2013": 2013,
   "mae_block_cv": 0.3807,
   "mae_2020_2024": 0.323
@@ -47,6 +54,16 @@
  "paired_2020_2024": {
   "mean_abs_improvement": 0.0274,
   "se_state_clustered": 0.0036
+ },
+ "paired_year_clustered_reported_only": {
+  "block_cv": {
+   "mean_abs_improvement": -0.0289,
+   "se_state_clustered": 0.0207
+  },
+  "final_2020_2024": {
+   "mean_abs_improvement": 0.0305,
+   "se_state_clustered": 0.0189
+  }
  },
  "gate_D191": {
   "block_cv_no_worse": false,

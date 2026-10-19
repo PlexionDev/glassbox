@@ -36,6 +36,8 @@ from pathlib import Path
 
 import polars as pl
 
+from pipeline.sealed import is_sealed
+
 ROOT = Path(__file__).resolve().parent.parent
 import os
 RAW = Path(os.environ.get("GLASSBOX_RAW_DIR", ROOT / "data/raw")) / "census_bps_county"  # GLASSBOX_RAW_DIR: a worktree whose data/raw lives elsewhere
@@ -55,11 +57,13 @@ def parse(path: Path) -> list[dict]:
             if len(rec) < 30 or not rec[0].strip().isdigit():
                 continue
             st_ = rec[1].strip().zfill(2)
-            if st_ == "09":
+            year, geoid = int(rec[0][:4]), st_ + rec[2].strip().zfill(3)
+            # masked states (D-157) and sealed county-years (D-087) are dropped before any value is read
+            if st_ == "09" or st_ in MASKED or is_sealed(geoid, year):
                 continue
             est = sum(int(rec[i] or 0) for i in EST_UNITS)
             rep = sum(int(rec[i] or 0) for i in REP_UNITS)
-            out.append({"geoid": st_ + rec[2].strip().zfill(3), "year": int(rec[0][:4]), "units_estimated": est, "units_reported": rep,
+            out.append({"geoid": geoid, "year": year, "units_estimated": est, "units_reported": rep,
                         "imputed_share": (1 - rep / est) if est > 0 else 0.0})
     return out
 
@@ -71,15 +75,13 @@ def reporting_table() -> pl.DataFrame:
     return pl.DataFrame(rows)
 
 
-def stable(meta: dict[tuple[str, int], tuple[int, int, float]], g: str, origin: int) -> bool:
-    for y in range(origin - 2, origin + 6):
-        m = meta.get((g, y))
-        if m is None:
-            return False
-        est, rep, sh = m
-        if sh > LOW_IMPUTATION or (est > 0 and rep <= 0):
-            return False
-    return True
+def stable(meta: dict[tuple[str, int], tuple[int, int, float]], g: str, origin: int, zero_years_ok: bool = False) -> bool | None:
+    """True: stable and low-imputation in every year origin-2 .. origin+5 (as registered: imputed share <= 5% and
+    reported units > 0 every year); False: not; None: no reporting metadata (Connecticut, missing years)."""
+    window = [meta.get((g, y)) for y in range(origin - 2, origin + 6)]
+    if any(m is None for m in window):
+        return None
+    return all(sh <= LOW_IMPUTATION and (rep > 0 or (zero_years_ok and est == 0)) for est, rep, sh in window)
 
 
 def size_band(r: dict) -> str:
@@ -117,9 +119,35 @@ def decompose(rows: list[dict]) -> dict:
     return {"n": len(rows), "states": len({r["s"] for r in rows}), "counties": len({r["g"] for r in rows}),
             "median_log_error": round(st.median(e), 4), "mean_abs_log_error": round(sum(map(abs, e)) / len(e), 4),
             "mean_abs_log_error_se_state": round(clustered_se([abs(x) for x in e], [r["s"] for r in rows]), 4),
-            "mean_square_log_error": round(tot, 4), "state_origin_common_share": round(var(c) / tot, 4) if tot else None,
-            "within_state_county_share": round(var(w) / tot, 4) if tot else None,
+            # shares of the uncentred mean square: the common component includes the overall bias
+            "mean_square_log_error": round(tot, 4), "state_origin_common_share_uncentred": round(var(c) / tot, 4) if tot else None,
+            "within_state_county_share_uncentred": round(var(w) / tot, 4) if tot else None,
             "coverage_80": round(cov, 4)}
+
+
+def band_differences(bands: dict) -> dict:
+    """Stable minus other mean absolute log error per size band, SE = sqrt(se1^2 + se2^2) (independent groups of counties,
+    each state-clustered); flag = stable lower by more than one SE (E-155's G1 rule)."""
+    out = {}
+    for b, v in bands.items():
+        s_, o = v["stable"], v["other"]
+        if "mean_abs_log_error" not in s_ or "mean_abs_log_error" not in o:
+            continue
+        d = s_["mean_abs_log_error"] - o["mean_abs_log_error"]
+        se = math.sqrt(s_["mean_abs_log_error_se_state"] ** 2 + o["mean_abs_log_error_se_state"] ** 2)
+        out[b] = {"mae_stable_minus_other": round(d, 4), "se": round(se, 4), "in_se": round(d / se, 2) if se else None,
+                  "median_log_error_stable": s_["median_log_error"], "median_log_error_other": o["median_log_error"],
+                  "coverage_80_stable": s_["coverage_80"], "coverage_80_other": o["coverage_80"], "g1_flag": d < -se}
+    return out
+
+
+def finding(diff: dict) -> str:
+    lower = [b for b, x in diff.items() if x["g1_flag"]]
+    notb = [b for b, x in diff.items() if not x["g1_flag"]]
+    parts = [f"{b}: {x['mae_stable_minus_other']:+} ({x['in_se']} SE)" for b, x in diff.items()]
+    return (f"Stable low-imputation counties minus the others, mean absolute log error by size band: {'; '.join(parts)}. "
+            + (f"Lower by more than one SE in {', '.join(lower)} (E-155's G1 flag applies there); " if lower else "Not lower by more than one SE in any band; ")
+            + (f"not lower in {', '.join(notb)}." if notb else ""))
 
 
 def main() -> int:
@@ -130,8 +158,11 @@ def main() -> int:
     rows = [r for r in json.loads(ROWS.read_text())["rows"] if str(r["s"]).zfill(2) not in MASKED and r.get("m") is not None]
     for r in rows:
         r["s"] = str(r["s"]).zfill(2)
-    keep = [r for r in rows if stable(meta, r["g"], r["o"])]
-    rest = [r for r in rows if not stable(meta, r["g"], r["o"])]
+    rows = [r for r in rows if not is_sealed(r["g"], r["o"] + 5)]  # belt and braces: the back-test already drops sealed county-years
+    lab = {id(r): stable(meta, r["g"], r["o"]) for r in rows}
+    keep = [r for r in rows if lab[id(r)] is True]
+    rest = [r for r in rows if lab[id(r)] is False]
+    unknown = [r for r in rows if lab[id(r)] is None]
     # national imputed share of units by year (masked states out), and around the documented changes
     nat = (t.filter(~pl.col("geoid").str.slice(0, 2).is_in(list(MASKED))).group_by("year")
            .agg(est=pl.col("units_estimated").sum(), rep=pl.col("units_reported").sum(),
@@ -151,14 +182,25 @@ def main() -> int:
            "masked_states": "left out of every figure (D-157)",
            "imputed_share_by_year": by_year,
            "note_2003": "the 2003 county file's Reported Only columns equal its estimates in every row, so 2003 carries no imputation information (no back-test window here uses it: origins 2010-2019 read 2008-2024)",
-           "finding": "Within every size band the stable, low-imputation counties are not more accurate than the others (mean absolute log error equal or higher, coverage equal or lower), so BPS imputation and unstable reporting do not explain the baseline's county or state-origin error: error removed by restricting to them is nil.",
+           "finding": None,  # computed below from the per-band differences
            "all_counties": decompose(rows), "stable_low_imputation": decompose(keep), "other_counties": decompose(rest),
+           "no_reporting_metadata": {"n": len(unknown), "note": "Connecticut and county-years without a county-file row: left out of both groups"},
            # size-matched: the stable subset leans to small single-jurisdiction counties, so compare within size bands
            # (the anchor's annual level at the origin, last-3-year average, as in E-105)
            "by_size_band": {band: {"stable": decompose([r for r in keep if size_band(r) == band]), "other": decompose([r for r in rest if size_band(r) == band])}
                             for band in ("under_10_a_year", "10_to_100", "100_to_1000", "1000_plus")},
            "by_origin": {str(o): {"all": decompose([r for r in rows if r["o"] == o]), "stable": decompose([r for r in keep if r["o"] == o])}
                          for o in sorted({r["o"] for r in rows})}}
+    out["by_size_band_difference"] = band_differences(out["by_size_band"])
+    # Sensitivity (not registered): the registered rule needs reported units > 0 every year, so it also drops counties
+    # with a year of no permits at all, which mixes "reports throughout" with "builds every year" in small counties.
+    keep2 = [r for r in rows if stable(meta, r["g"], r["o"], zero_years_ok=True) is True]
+    rest2 = [r for r in rows if stable(meta, r["g"], r["o"], zero_years_ok=True) is False]
+    out["sensitivity_zero_permit_years_allowed"] = {"rule": "as registered, but a year with no permits estimated (estimate 0) counts as reported",
+        "by_size_band_difference": band_differences({band: {"stable": decompose([r for r in keep2 if size_band(r) == band]), "other": decompose([r for r in rest2 if size_band(r) == band])}
+                                                    for band in ("under_10_a_year", "10_to_100", "100_to_1000", "1000_plus")})}
+    out["finding_sensitivity"] = finding(out["sensitivity_zero_permit_years_allowed"]["by_size_band_difference"])
+    out["finding"] = finding(out["by_size_band_difference"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("all_counties", "stable_low_imputation", "other_counties")}, indent=1))

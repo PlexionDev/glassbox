@@ -5601,7 +5601,8 @@
    "expected": "Held-out (leave-one-block-out 2006-2019) and final (2020-2024) mean absolute errors about unchanged; the post-break coefficient possibly different in size.",
    "rule": "D-191: ADOPT the break-explicit fit if its paired held-out error (block CV) is no worse than the current fit's by more than one state-clustered SE of the paired change, and the final 2020-2024 check is no worse by one SE; else keep the current fit and report. Baseline forecasts are unaffected either way (the channel acts only in stress tests and what-ifs); any change to stress outputs is reported.",
    "registered": "2026-10-19",
-   "decisions": "D-206"
+   "decisions": "D-206",
+   "amendment": "Amended 2026-10-19 after scoring (review): the command is `uv run python -m pipeline.baseline_channels --e154`; the adapter note was not made (the break is recorded in pipeline/baseline_channels.py and the result file); year-clustered SEs are reported beside the registered state-clustered ones (tl_new rests on 5 national values). The verdict uses the registered state-clustered gate."
   },
   {
    "id": "E-155",
@@ -5618,7 +5619,8 @@
    "expected": "Stable-subset mean absolute log error lower than other counties; reported with state-clustered SEs, coverage beside the 80% target, and the common/within shares. The difference is the error attributable (at most) to imputation and unstable reporting; it is not a model fix.",
    "rule": "Diagnostic: reported as measured, no adopt/reject. If the stable subset's error is lower by more than one state-clustered SE, G1 is told to weight or flag high-imputation county-years.",
    "registered": "2026-10-19",
-   "decisions": "D-206"
+   "decisions": "D-206",
+   "amendment": "Amended 2026-10-19 after scoring (review): the stable rule is applied as registered (reported units > 0 every year, so years with no permits fail it); a sensitivity allowing zero-permit years is reported beside it; counties without metadata (Connecticut) are left out of both groups; masked and sealed county-years are dropped at parse."
   },
   {
    "id": "E-156",
@@ -5652,7 +5654,8 @@
    "expected": "Production central forecasts unchanged (goldens unchanged). Coverage on leak-free origins differs from the all-origin figure; reported exactly beside the 80% target.",
    "rule": "Reporting and guard fix: KEEP if goldens are unchanged and the tests pass; the leak-free coverage is reported beside the current all-origin coverage, and if it moves criterion 1's status the coordinator decides which is the headline.",
    "registered": "2026-10-19",
-   "decisions": "D-206"
+   "decisions": "D-206",
+   "amendment": "Amended 2026-10-19 (review): the coverage on origins whose pools hold only earlier outcomes is reported beside the all-origin figure, not as error removed; origins 2010-2014 cannot be scored leak-free. The E-120 and E-152 retro legs are blocked (they used all-origin pools as-of)."
   },
   {
    "id": "E-158",
@@ -5669,7 +5672,8 @@
    "expected": "Golden field diff: only leaves downstream of eligible lots and zoning shares change (lot counts, the lot-based scenarios, their increments and districts); the baseline and its back-test are unchanged; the size of the changes is within Monte Carlo noise (reported: median absolute change in scenario p50 as a share of the 80% range width).",
    "rule": "KEEP if the baseline, back-test and humming are unchanged, the changed leaves are only those downstream of the re-keyed streams, and the median scenario p50 change is under 5% of its 80% range width; else bring to the coordinator.",
    "registered": "2026-10-19",
-   "decisions": "D-206"
+   "decisions": "D-206",
+   "amendment": "Amended 2026-10-19 (review): the paired-noise check is the measurement in validation/g0/e158_crn.json (not a test); the gate is read on the affected scenarios (ADU, ADU all types, missing middle) against independent-seed spread at the goldens' 300 draws."
   }
  ]
 }

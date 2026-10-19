@@ -19,7 +19,7 @@ Summary: 2 met, 3 not met, 3 not yet measurable.
 
 80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts.
 
-Leak-free origins (2016, 2018, 2019; widths only from outcomes observed by each origin, E-157): county 80% coverage 0.78 vs 80% target (band 70-90), against 0.727 on all origins.
+Origins whose width pools hold only earlier outcomes (2016, 2018, 2019; E-157): county 80% coverage 0.78 vs 80% target (band 70-90); all origins 0.727. The other origins cannot be scored leak-free, and the central settings were tuned with every origin in view, so the gap is not an error removed.
 
 Definitions:
 

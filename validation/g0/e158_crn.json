@@ -56,21 +56,54 @@
    "fixtures:44:fee_benchmark": 0.0
   }
  },
- "independent_seed_noise_PA": {
-  "abs_dp50_over_width_by_scenario": {
-   "adu_benchmark": 0.0026,
-   "missing_middle_benchmark": 0.004,
-   "parking_benchmark": 0.0002,
-   "tod_benchmark": 0.0014,
-   "fee_benchmark": 0.006,
-   "fee_companion_documented_fees": 0.0035
-  },
-  "median": 0.003,
-  "baseline": 0.0019,
-  "seeds": [
-   20261014,
-   20261015
-  ]
+ "note": "E-158 re-keys only the lot and zoning streams; scenarios that do not read lots or zoning (parking, TOD, fees) are unchanged, so the gate is read on the affected scenarios. Their p50 moves are compared with the spread between independent seeds at the goldens' 300 draws. Removing the collision between the lot state-shift stream and county 0's zoning stream changes a correlation as well as the draws, so a small systematic part cannot be ruled out; it is reported, not assumed away.",
+ "seed_noise_golden_settings_PA": {
+  "settings": "300 draws as the goldens, seeds 20261014-20261019, all 15 pairs, data/processed (live)",
+  "by_scenario": {
+   "adu_benchmark": {
+    "e158_abs_dp50_over_width": 0.0166,
+    "seed_pair_noise_median": 0.0299,
+    "seed_pair_noise_max": 0.072
+   },
+   "missing_middle_benchmark": {
+    "e158_abs_dp50_over_width": 0.0057,
+    "seed_pair_noise_median": 0.0152,
+    "seed_pair_noise_max": 0.06
+   },
+   "parking_benchmark": {
+    "e158_abs_dp50_over_width": 0.0,
+    "seed_pair_noise_median": 0.0264,
+    "seed_pair_noise_max": 0.0402
+   },
+   "tod_benchmark": {
+    "e158_abs_dp50_over_width": 0.0,
+    "seed_pair_noise_median": 0.0183,
+    "seed_pair_noise_max": 0.0404
+   },
+   "fee_benchmark": {
+    "e158_abs_dp50_over_width": 0.0,
+    "seed_pair_noise_median": 0.0135,
+    "seed_pair_noise_max": 0.0367
+   },
+   "fee_companion_documented_fees": {
+    "e158_abs_dp50_over_width": 0.0,
+    "seed_pair_noise_median": 0.0171,
+    "seed_pair_noise_max": 0.0541
+   },
+   "adu_all_types": {
+    "e158_abs_dp50_over_width": 0.0093,
+    "seed_pair_noise_median": 0.0177,
+    "seed_pair_noise_max": 0.0726
+   }
+  }
  },
- "note": "Under common random numbers two versions of the model share every draw of every unchanged stream, so a paired comparison carries none of the independent-seed noise above; E-158 removes the last position-keyed streams (eligible lots, zoning, lot state shift), which previously re-drew whenever the county list or order changed."
+ "affected_scenarios_only": {
+  "scenarios": [
+   "adu_benchmark",
+   "missing_middle_benchmark",
+   "adu_all_types"
+  ],
+  "median_e158_change": 0.0093,
+  "median_seed_pair_noise": 0.0177
+ }
 }
