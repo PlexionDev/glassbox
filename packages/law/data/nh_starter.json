@@ -8,6 +8,13 @@
   "appendix_reach_limit": "No municipality is excluded: the planning and zoning title reaches every city, town, village district and county with unincorporated places, and home rule charters do not take a municipality out of it (reach check); a town that has adopted no zoning ordinance has no local rule for the bill to change.",
   "appendix_notes": {
    "adu": "New Hampshire already allows one accessory dwelling unit by right; the run reports only the homes added by removing towns' options to require owner occupancy and an added parking space (the model's current-law adjustment for New Hampshire)."
+  },
+  "to_act": "RSA 674",
+  "source_acts": {
+   "HB2185": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "ME": "the Maine Revised Statutes (LD 1829)",
+   "MT": "the Montana Code Annotated",
+   "NH": "RSA 674"
   }
  },
  "bills": {
@@ -79,6 +86,18 @@
   },
   "missing_middle": {
    "name": "Duplex, triplex and quadplex housing",
+   "source_definitions": {
+    "reform_type": "missing_middle",
+    "function": "define",
+    "text": "^§ 601\\. Definitions"
+   },
+   "term_map": {
+    "Municipality": {
+     "to": "Municipality",
+     "section": "672:10",
+     "note": "RSA 672:10's definition applies in place of the source's (Pennsylvania classes); it reaches cities, towns, village districts and counties with unincorporated places"
+    }
+   },
    "title": "relative to {types_title}.",
    "defaults": {
     "max_units": 4,
@@ -118,7 +137,10 @@
           "text": "^§ 601\\. Definitions"
          },
          "definitions": [
+          "Application",
+          "Concurrency",
           "Duplex housing",
+          "Dwelling unit",
           "Triplex housing",
           "Quadplex housing",
           "Single-family residence"
@@ -126,7 +148,24 @@
          "max_units_terms": {
           "Triplex housing": 3,
           "Quadplex housing": 4
-         }
+         },
+         "definitions_if": {
+          "Concurrency": "include_proof_of_concurrency"
+         },
+         "xrefs": [
+          {
+           "find": "section 602(a)",
+           "match": {
+            "reform_type": "missing_middle",
+            "text": "^§ 602\\. Duplex"
+           },
+           "part": "a"
+          },
+          {
+           "find": "under this chapter",
+           "to": "under this subdivision"
+          }
+         ]
         }
        ]
       },
@@ -153,7 +192,13 @@
          "part": "b",
          "include_if": "include_planning_agency_review",
          "effect": "limits",
-         "note": "lets a municipality send a project to the county or regional planning agency, which may require infrastructure improvements"
+         "note": "lets a municipality send a project to the county or regional planning agency, which may require infrastructure improvements",
+         "xrefs": [
+          {
+           "find": "subsection (a)",
+           "part": "a"
+          }
+         ]
         },
         {
          "id": "proof_of_concurrency",

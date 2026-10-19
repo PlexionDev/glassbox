@@ -33,18 +33,23 @@ export type Kind = "adu" | "missing_middle";
 export interface Adaptation { rule: string; before: string; after: string }
 export interface Fill { key: string; value: string | number; before: string; after: string }
 /** One paragraph. `marks` (New Hampshire form): the paragraph as printed, current-law words kept, added and removed. */
-export interface Para { text: string; clause: string | null; new: boolean; edited?: boolean; marks?: { text: string; mark: "kept" | "added" | "removed" }[] }
+export interface Para { text: string; clause: string | null; provision?: string; new: boolean; edited?: boolean; marks?: { text: string; mark: "kept" | "added" | "removed" }[] }
 export interface Part { id: string; label: string; lead: string; paras: Para[]; target: string; kind: "amend" | "add" | "effective" }
 /** A part of a source clause the bill does not carry (§4b.5 provenance): its effect on the permission ("limits",
  *  "expands", "construction" for a savings clause, "current law" for text the source only reprints) and the setting
  *  that would carry it (null: none; only parts that expand the permission or reprint current law may lack one). */
 export interface Omitted { provision: string; clause: string; source: string; part: string; effect: string; setting: string | null; note: string }
 export interface ProvRow { provision: string; clause: string; source: string; source_version?: string; state: string; year: number; enacted: boolean;
-  tier: string; part?: string; adaptations: Adaptation[]; fills: Fill[] }
+  tier: string; part?: string; adaptations: Adaptation[]; fills: Fill[]; source_extract?: string; transplant?: string }
+/** A cross-act transplant (D-200): the source act's defined terms the bill's text uses, each carried over (defined in the
+ *  bill), mapped to a target-act term (logged; the check confirms the term is in the snapshot), or missing (fails). */
+export interface TermRow { term: string; status: "carried" | "mapped" | "missing"; to?: string; section?: string; note?: string }
+export interface Transplant { from_act: string; to_act: string; source_definitions: string | null; terms: TermRow[] }
 export interface StarterBill {
   schema_version: 1; kind: "glassbox.starter_bill"; law_package_version: string; bill: Kind; name: string; jurisdiction: Snap["jurisdiction"];
   snapshot_date: string; settings: Record<string, number | boolean>; title: string; parts: Part[]; provenance: ProvRow[];
   lever_settings: LeverSettings; ai_use: string; edited: boolean; disclaimer?: string; header_footer: string; omitted: Omitted[];
+  transplants?: Transplant[];
 }
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -103,6 +108,122 @@ export function sourcePartsGaps(provisions: any[], notCarried: any[], snaps: Sna
 /** Omitted-part rows: a provision a setting turns off, its list items a setting drops, and the parts listed as not carried. */
 export function omittedRow(p: any, clause: any, part: string, setting: string | null): Omitted {
   return { provision: p.id ?? `not_carried_${part}`, clause: clause.id, source: partLabel(clause, part), part, effect: p.effect ?? "core", setting, note: p.note ?? "" };
+}
+
+/** The act a clause's text was written for: the template's source_acts by source bill (Pennsylvania) or by state. */
+export function sourceActOf(clause: any, act: any): string {
+  const bill = String(clause.source).split(":").pop()!;
+  return act.source_acts?.[bill] ?? act.source_acts?.[clause.jurisdiction] ?? `${clause.jurisdiction} law`;
+}
+
+/** Provenance tier with the transplant marked: a clause written for another act keeps its preference tier and says so. */
+export function tierLabel(tier: number, clause: any, act: any, fallback = "other"): { tier: string; transplant?: string } {
+  const from = sourceActOf(clause, act);
+  const base = TIER[tier] ?? fallback;
+  return from === act.to_act ? { tier: base } : { tier: `${base}; transplanted from ${from} into ${act.to_act}`, transplant: `from ${from} into ${act.to_act}` };
+}
+
+/** References to another part ('subsection (a)', 'section 602(a)') re-pointed at the place that part has in the new
+ *  bill, each logged (even when the words stay the same: the place was checked); a literal spec ({find, to}) re-points a
+ *  scope phrase. A reference to a part the bill does not carry stops the build. */
+export function applyXrefs(text: string, specs: any[] | undefined, clause: any, snaps: Snap[], home: string,
+  place: (clauseId: string, part: string) => { section: string; label: string } | undefined, here: string, fmt: (pl: { section: string; label: string }, same: boolean) => string, log: Adaptation[]): string {
+  let t = text;
+  for (const x of specs ?? []) {
+    if (!t.includes(x.find)) throw new Error(`reference "${x.find}" not found in ${clause.id}`);
+    let to: string;
+    if (x.to) to = x.to;
+    else {
+      const target = x.match ? chooseClause(x.match, snaps, home).clause : clause;
+      const pl = place(target.id, x.part);
+      if (!pl) throw new Error(`${clause.id}: "${x.find}" refers to ${partLabel(target, x.part)}, which the bill does not carry`);
+      to = fmt(pl, pl.section === here);
+    }
+    t = t.split(x.find).join(to);
+    log.push({ rule: "reference_to_new_place", before: x.find, after: to });
+  }
+  return t;
+}
+
+/** The source act's defined terms (Title 53 form '"Term." ...' or '"Term" means ...' or MPC form '"Term," ...'). */
+export function definedTerms(text: string): string[] {
+  return [...new Set([...norm(text).matchAll(/"([A-Z][^"]{1,50}?)(?:[.,]"|" means)/g)].map((m) => m[1]!))];
+}
+
+/** Definition diff of a transplant: each source-defined term the bill's operative text uses is carried, mapped or missing. */
+export function termRows(sourceDefs: string | null, bill: { parts: Part[] }, termMap: Record<string, any>, carriedRx: RegExp): TermRow[] {
+  if (!sourceDefs) return [];
+  const paras = bill.parts.flatMap((p) => p.paras.map((x) => x.text));
+  const carried = new Set(paras.flatMap((t) => [...t.matchAll(carriedRx)].map((m) => m[1]!)));
+  const out: TermRow[] = [];
+  for (const term of definedTerms(sourceDefs)) {
+    const rx = new RegExp(`\\b${esc(term)}s?\\b`, "i");
+    // Used: in the operative text, or in a carried term's definition other than its own.
+    const used = paras.some((t) => rx.test(t.replace(carriedRx, "")) && !new RegExp(`^(?:[IVXL]+\\. )?"${esc(term)}[,"]`).test(t));
+    if (!used) continue;
+    if (carried.has(term)) out.push({ term, status: "carried" });
+    else if (termMap[term]) out.push({ term, status: "mapped", to: termMap[term].to, section: termMap[term].section, note: termMap[term].note });
+    else out.push({ term, status: "missing" });
+  }
+  return out;
+}
+
+/** The transplants of a bill: one per source act other than the target act, with its definition diff. */
+export function transplantsOf(t: any, act: any, prov: ProvRow[], bill: { parts: Part[] }, snaps: Snap[], home: string, carriedRx: RegExp): Transplant[] {
+  const out: Transplant[] = [];
+  for (const from of [...new Set(prov.filter((r) => r.transplant).map((r) => r.transplant!))]) {
+    const fromAct = from.replace(/^from /, "").replace(` into ${act.to_act}`, "");
+    const defs = t.source_definitions ? chooseClause(t.source_definitions, snaps, home).clause : null;
+    const own = defs && sourceActOf(defs, act) === fromAct ? defs.text : null;
+    out.push({ from_act: fromAct, to_act: act.to_act, source_definitions: own ? defs.id : null, terms: termRows(own, bill, t.term_map ?? {}, carriedRx) });
+  }
+  return out;
+}
+
+/** §4e check of cross-act transplants (D-200): the definition diff (a term the bill uses that the source act defined is
+ *  carried, or mapped to a target-act term found in the snapshot, else fail) and the scope of 'this section' and
+ *  'this chapter' where parts are merged (a reference left pointing at the source act's numbering fails; a source
+ *  'this section' that now covers parts merged from other source sections is flagged for counsel). */
+export function transplantCheck(bill: StarterBill, home: Snap, code: string, defForm: (term: string) => string): Check {
+  const ts = bill.transplants ?? [];
+  const rows = bill.provenance.filter((r) => r.transplant);
+  if (!ts.length && !rows.length) return { check: "cross-act transplants: definitions and scope", status: "pass", detail: "No provision is transplanted from another act." };
+  const fails: string[] = []; const flags: string[] = []; const notes: string[] = [];
+  for (const t of ts) {
+    if (!t.source_definitions) flags.push(`the definitions of ${t.from_act} are not in the clause library: its terms are not checked`);
+    for (const r of t.terms) {
+      if (r.status === "missing") fails.push(`"${r.term}" (defined in ${t.from_act}) is used but neither carried over nor mapped`);
+      if (r.status === "mapped") {
+        const sec = (home.records["statute_section"] ?? []).find((s) => s.code === code && s.section === r.section);
+        if (!sec || !norm(sec.text).includes(defForm(r.to!))) fails.push(`"${r.term}" is mapped to "${r.to}" (${code} ${r.section}), which the snapshot does not define`);
+        else notes.push(`"${r.term}" mapped to ${code} ${r.section} "${r.to}" (${r.note})`);
+      }
+      if (r.status === "carried") notes.push(`"${r.term}" carried over`);
+    }
+  }
+  // Scope: the new section's paragraphs from transplanted clauses.
+  const srcSecs = new Set(rows.map((r) => /(?:§|Section) (\d+(?:\.\d+)?)/.exec(String(r.clause).split(":").pop() ?? "")?.[1]).filter(Boolean) as string[]);
+  const byTarget = new Map<string, Set<string>>();
+  for (const p of bill.parts) { let target = p.target; for (const x of p.paras) {
+    // A new subdivision's paragraphs sit in the new section whose heading precedes them ('674:86 ...').
+    const head = !x.clause ? /^(\d+(?:-[A-Z]+)?:\d+(?:-[a-z])?) /.exec(x.text) : null;
+    if (head) target = `${p.target.split(" ")[0]} ${head[1]}`;
+    const r = rows.find((y) => y.provision === x.provision && y.clause === x.clause);
+    if (!r) continue;
+    const s = byTarget.get(target) ?? new Set<string>(); s.add(r.clause); byTarget.set(target, s);
+    if (/\bthis (chapter|subchapter|article)\b/i.test(x.text)) fails.push(`${r.provision}: "${/\bthis (chapter|subchapter|article)\b/i.exec(x.text)![0]}" still refers to the source act`);
+    for (const n of srcSecs) if (new RegExp(`\\bsection ${esc(n)}(?![.\\d])`, "i").test(x.text) && !r.adaptations.some((a) => a.rule === "reference_to_new_place" && a.after.includes(`section ${n}`))) fails.push(`${r.provision}: "section ${n}" points at the source act's numbering`);
+    const sub = /\bsubsection \([a-z]\)/i.exec(x.text);
+    if (sub && !r.adaptations.some((a) => a.rule === "reference_to_new_place" && a.after.includes(sub[0]))) fails.push(`${r.provision}: "${sub[0]}" was not re-pointed at its new place`);
+  } }
+  for (const r of rows) {
+    const merged = [...byTarget.values()].find((s) => s.has(r.clause) && s.size > 1);
+    const now = bill.parts.flatMap((p) => p.paras).filter((x) => x.provision === r.provision && x.clause === r.clause).map((x) => x.text).join(" ");
+    if (merged && /\bthis section\b/i.test(r.source_extract ?? "") && /\bthis section\b/i.test(now) && !r.adaptations.some((a) => a.rule === "reference_to_new_section" && /this section/.test(a.after) && !/\bthis section\b/i.test(r.source_extract!.replace(/\bthis chapter\b/gi, "")))) flags.push(`${r.provision}: "this section" in ${r.clause.split(":").pop()} referred to that section only; in the new section it also covers parts from ${[...merged].filter((c) => c !== r.clause).map((c) => c.split(":").pop()).join(", ")} (scope widened: question for counsel)`);
+    for (const a of r.adaptations.filter((a) => a.rule === "reference_to_new_section")) notes.push(`${r.provision}: "${a.before}" read as "${a.after}"`);
+  }
+  return { check: "cross-act transplants: definitions and scope", status: fails.length ? "fail" : flags.length ? "flag" : "pass",
+    detail: `Transplanted ${[...new Set(rows.map((r) => r.transplant))].join("; ")}.` + (fails.length ? ` Fails: ${[...new Set(fails)].join("; ")}.` : "") + (flags.length ? ` Flags: ${[...new Set(flags)].join("; ")}.` : "") + (notes.length ? ` Logged: ${[...new Set(notes)].join("; ")}.` : "") };
 }
 
 // --------------------------------------------------------------------------- adaptation rules (§4b.2)
@@ -258,6 +379,16 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
   const parts: Part[] = [];
   const prov: ProvRow[] = [];
   const omitted: Omitted[] = [];
+  // Where each carried part lands (new sections are lettered in order), for references re-pointed at their new place.
+  const places = new Map<string, { section: string; label: string }>();
+  for (const sec of t.sections.filter((x: any) => x.kind === "add")) {
+    let k = 0;
+    for (const p of sec.provisions) if (!(p.include_if && !settings[p.include_if]) && !p.definitions) {
+      if (p.part) places.set(`${chooseClause(p.match, snaps, home.jurisdiction.abbr).clause.id}|${p.part}`, { section: sec.target, label: String.fromCharCode(97 + k) });
+      k += 1;
+    }
+  }
+  const fmtPlace = (pl: { section: string; label: string }, same: boolean) => same ? `subsection (${pl.label})` : `section ${pl.section}(${pl.label})`;
   let secNo = 0;
   for (const sec of t.sections) {
     const paras: Para[] = [];
@@ -272,21 +403,28 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
       if (sec.heading_from_clause && heading === null) { const m = new RegExp(sec.heading_from_clause).exec(norm(text)); if (!m) throw new Error(`heading not found for ${sec.id}`); heading = m[0]; }
       if (p.part) text = excerpt(norm(text), p.part);
       else if (sec.heading_from_clause) text = norm(text).replace(new RegExp(sec.heading_from_clause), "").trim();
+      let extract = norm(text);
       text = cleanExtraction(text, log, sourceText(snaps, clause));
       if (p.definitions) {
-        const terms = (p.definitions as string[]).filter((term) => !p.max_units_terms?.[term] || p.max_units_terms[term] <= settings.max_units);
-        for (const d of definitions(text, terms, log)) paras.push({ text: d, clause: clause.id, new: true }, { text: "* * *", clause: null, new: false });
+        const terms = (p.definitions as string[]).filter((term) => (!p.max_units_terms?.[term] || p.max_units_terms[term] <= settings.max_units)
+          && (!p.definitions_if?.[term] || settings[p.definitions_if[term]]));
+        extract = terms.map((term) => new RegExp(`"${esc(term)}[.,]"\\s(.+?)(?=\\s"[A-Z][^"]{1,40}[.,]"\\s|\\s\\* \\* \\*|$)`).exec(text)?.[0] ?? "").join(" ");
+        for (let d of definitions(text, terms, log)) {
+          d = typesSlot(applyXrefs(d, (p.xrefs ?? []).filter((x: any) => d.includes(x.find)), clause, snaps, home.jurisdiction.abbr, (c, x) => places.get(`${c}|${x}`), "", fmtPlace, log), settings.max_units ?? 4, fills);
+          paras.push({ text: d, clause: clause.id, provision: p.id, new: true }, { text: "* * *", clause: null, new: false });
+        }
       } else {
         if (sec.kind === "add") { const want = String.fromCharCode(97 + letter); if (p.part && p.part !== want) text = reletter(text, want, log); letter += 1; }
         if (p.types_slot) text = typesSlot(text, settings.max_units, fills);
         if (p.types_items) text = items(text, {}, (n) => n <= settings.max_units - 1, settings, fills, log);
         if (p.items) text = items(text, p.items, () => true, settings, fills, log);
+        text = applyXrefs(text, p.xrefs, clause, snaps, home.jurisdiction.abbr, (c, x) => places.get(`${c}|${x}`), sec.target, fmtPlace, log);
         text = rule(text, "reference_to_new_section", /\bthis chapter\b/g, "this section", log);
         text = fill(text, p.slots, settings, fills);
-        paras.push({ text, clause: clause.id, new: true });
+        paras.push({ text, clause: clause.id, provision: p.id, new: true });
       }
       prov.push({ provision: p.id, clause: clause.id, source: clause.source, source_version: clause.source_version, state: clause.jurisdiction, year: clause.year,
-        enacted: clause.enacted, tier: TIER[tier] ?? "other", ...(p.part ? { part: p.part } : {}), adaptations: log, fills });
+        enacted: clause.enacted, ...tierLabel(tier, clause, act), ...(p.part ? { part: p.part } : {}), adaptations: log, fills, source_extract: extract });
     }
     if (sec.kind === "amend" && paras.at(-1)?.text !== "* * *") paras.push({ text: "* * *", clause: null, new: false });
     secNo += 1;
@@ -302,6 +440,7 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
     edited: false, header_footer: HEADER_FOOTER,
     omitted: [...omitted, ...(t.not_carried ?? []).map((nc: any) => omittedRow(nc, chooseClause(nc.match, snaps, home.jurisdiction.abbr).clause, nc.part, null))],
   };
+  bill.transplants = transplantsOf(t, act, prov, bill, snaps, home.jurisdiction.abbr, /^"([^"]+),"/g);
   return bill;
 }
 
@@ -420,6 +559,7 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
   out.push({ check: "effective date present; severability per convention", status: eff && sev && !hasSev ? "pass" : "fail",
     detail: `${eff?.lead ?? "no effective-date section"} Severability: ${sev ? `no clause, by convention ${sev.id} (1 Pa.C.S. § 1925 default)` : "no convention recorded"}.` });
   out.push(omittedCheck(bill));
+  out.push(transplantCheck(bill, home, "MPC", (to) => `"${to},"`));
   const lv = checkLeverSettings(bill.lever_settings);
   const mapped = new Set(bill.lever_settings.provisions.map((p) => p.id));
   for (const r of bill.provenance) if (!mapped.has(r.provision)) lv.push(`provision ${r.provision} has no lever mapping`);

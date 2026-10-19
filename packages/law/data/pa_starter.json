@@ -1,6 +1,7 @@
 {
  "note": "Pennsylvania starter-bill templates (LAW-MOTOR-BUILD.md §4; D-192). Template wording here is limited to the act's own framing (amending lines, section headings taken from the source clauses' bills, the effective-date section), each following a convention observed in official enacted acts (drafting rules PA:pa_title_form, PA:pa_section_structure, PA:pa_effective_date_phrase). Every operative provision is official text of a clause in the snapshot's clause library, chosen by the preference order of §4b, with only the listed adaptations and slot fills applied.",
- "act": {"citation": "the act of July 31, 1968 (P.L.805, No.247)", "known_as": "known as the Pennsylvania Municipalities Planning Code", "code": "MPC",
+ "act": {"citation": "the act of July 31, 1968 (P.L.805, No.247)", "known_as": "known as the Pennsylvania Municipalities Planning Code", "code": "MPC", "to_act": "the MPC",
+         "source_acts": {"SB1346": "the MPC", "HB2185": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841"},
          "entitled_from": {"bill": "SB 1346", "start": "entitled \"", "end": ",\" in"}},
  "bills": {
   "adu": {
@@ -44,6 +45,9 @@
   },
   "missing_middle": {
    "name": "Duplex, triplex and quadplex housing",
+   "source_definitions": {"reform_type": "missing_middle", "function": "define", "text": "^§ 601\\. Definitions"},
+   "term_map": {"Municipality": {"to": "Municipality", "section": "107", "note": "the MPC's own definition applies in place of the source's; it lists no city of the first or second class (reach check)"},
+                "Application": {"to": "Application for development", "section": "107", "note": "the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development'; question for counsel"}},
    "title_tail": "in general provisions, further providing for definitions; and, in zoning, providing for {types_title}.",
    "defaults": {"max_units": 4, "include_population_thresholds": true, "min_unit_floor_area_sqft": 500, "include_owner_residency_ban": true,
                 "include_no_parking_minimums": true, "decision_days": 60, "effective_days": 60,
@@ -54,12 +58,15 @@
     {"id": "defs", "kind": "amend", "target": "107", "lead": "Section 107(a) of {act}, {known_as}, is amended by adding definitions to read:",
      "heading_text": "Section 107. Definitions.--(a) * * *",
      "provisions": [{"id": "definitions", "match": {"reform_type": "missing_middle", "function": "define", "text": "^§ 601\\. Definitions"},
-                     "definitions": ["Duplex housing", "Triplex housing", "Quadplex housing", "Single-family residence"], "max_units_terms": {"Triplex housing": 3, "Quadplex housing": 4}}]},
+                     "definitions": ["Concurrency", "Duplex housing", "Dwelling unit", "Triplex housing", "Quadplex housing", "Single-family residence"],
+                     "definitions_if": {"Concurrency": "include_proof_of_concurrency"}, "max_units_terms": {"Triplex housing": 3, "Quadplex housing": 4},
+                     "xrefs": [{"find": "section 602(a)", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "a"}]}]},
     {"id": "middle_section", "kind": "add", "target": "603.3", "lead": "The act is amended by adding a section to read:",
      "heading_text": "Section 603.3. {types_heading}.--",
      "provisions": [
       {"id": "by_right_use", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "a", "types_slot": true, "effect": "core"},
       {"id": "planning_agency_review", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "b", "include_if": "include_planning_agency_review", "effect": "limits",
+       "xrefs": [{"find": "subsection (a)", "part": "a"}],
        "note": "lets a municipality send a project to the county or regional planning agency, which may require infrastructure improvements"},
       {"id": "proof_of_concurrency", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "c", "include_if": "include_proof_of_concurrency", "types_slot": true, "effect": "limits",
        "note": "lets a municipality require proof of infrastructure capacity before a permit"},

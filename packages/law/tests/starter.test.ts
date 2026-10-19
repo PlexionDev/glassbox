@@ -178,3 +178,31 @@ test("a limiting or construction clause left out with no logged setting fails th
   expands.bills.missing_middle.sections[1].provisions = expands.bills.missing_middle.sections[1].provisions.filter((p: any) => p.id !== "permitting_parity");
   assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, expands), /§ 603\(b\) is left out with no logged setting/, "an expanding part also needs a setting or a not-carried entry");
 });
+
+test("cross-act transplant: provenance tier, definition diff and scope check (D-200)", () => {
+  const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
+  const b = buildStarterBill("missing_middle", {}, SNAPS);
+  const row = b.provenance.find((r) => r.provision === "by_right_use")!;
+  assert.equal(row.tier, "same state, introduced bill; transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC");
+  assert.match(row.source_extract!, /^\(a\) Permitted use by right\.--A zoning ordinance of a municipality shall allow/);
+  assert.ok(!buildStarterBill("adu", {}, SNAPS).provenance.some((r) => r.transplant), "SB 1346 amends the MPC itself: no transplant");
+  assert.deepEqual(b.transplants![0]!.terms.map((t) => [t.term, t.status, t.to ?? ""]), [["Application", "mapped", "Application for development"], ["Duplex housing", "carried", ""],
+    ["Dwelling unit", "carried", ""], ["Municipality", "mapped", "Municipality"], ["Quadplex housing", "carried", ""], ["Single-family residence", "carried", ""], ["Triplex housing", "carried", ""]]);
+  const c = checkStarterBill(b, SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!;
+  assert.equal(c.status, "flag");
+  assert.match(c.detail, /construction: "this section" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602/);
+  // A used term neither carried nor mapped fails; a mapping to a term the snapshot lacks fails.
+  const noMap = structuredClone(T); delete noMap.bills.missing_middle.term_map.Municipality;
+  assert.match(checkStarterBill(buildStarterBill("missing_middle", {}, SNAPS, noMap), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.detail, /"Municipality" \(defined in 53 Pa\.C\.S\. Chapter 6[^)]*\) is used but neither carried over nor mapped/);
+  const bad = structuredClone(T); bad.bills.missing_middle.term_map.Application.to = "Application for zoning relief";
+  assert.equal(checkStarterBill(buildStarterBill("missing_middle", {}, SNAPS, bad), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.status, "fail");
+  // References re-pointed at the new place; a reference left on the source's numbering fails.
+  const on = buildStarterBill("missing_middle", { include_planning_agency_review: true, include_proof_of_concurrency: true }, SNAPS);
+  const text = on.parts.flatMap((p) => p.paras.map((x) => x.text)).join(" ");
+  assert.match(text, /"Concurrency," the capacity of a municipality's infrastructure to accommodate a proposed development permitted under section 603\.3\(a\)\./);
+  assert.ok(!/section 602/.test(text));
+  const noX = structuredClone(T); delete noX.bills.missing_middle.sections[0].provisions[0].xrefs;
+  assert.match(checkStarterBill(buildStarterBill("missing_middle", { include_proof_of_concurrency: true }, SNAPS, noX), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.detail, /"section 602" points at the source act's numbering/);
+  const noSub = structuredClone(T); delete noSub.bills.missing_middle.sections[1].provisions[1].xrefs;
+  assert.match(checkStarterBill(buildStarterBill("missing_middle", { include_planning_agency_review: true }, SNAPS, noSub), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.detail, /planning_agency_review: "subsection \(a\)" was not re-pointed/);
+});

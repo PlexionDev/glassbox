@@ -101,6 +101,14 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   building-code, storm-water and historic-preservation rules in force, is carried (`include_construction_clause`,
   on by default). A build fails if a part that limits the permission, or a construction clause, is left out with no
   setting.
+- **Cross-act transplants (D-200):** a clause written for another act (HB 2185's Title 53 chapter into the MPC or
+  RSA 674; Maine's and Montana's statutes into RSA 674) keeps its preference tier and is marked "transplanted from
+  ... into ..." in the provenance. A §4e check runs a definition diff: each term the source act defined and the bill
+  uses ("Application", "Dwelling unit", "Municipality", ...) is carried over, or mapped to a target-act term with a
+  logged note (the check confirms the snapshot defines it), or the check fails. References to another part are
+  re-pointed at its new place ("section 602(a)" becomes "section 603.3(a)" or "RSA 674:86, I") and logged; a
+  reference left on the source's numbering, or a 'this chapter' left in, fails. Where parts of different source
+  sections are merged into one new section, a source 'this section' that now covers more is flagged for counsel.
 - **Linked settings (§4c):** the same settings write the lever-settings document; the default ADU bill gives
   SB 1346's model command. Edits are tracked (highlighted) and add the disclaimer.
 - **Checks (§4e):** cited sections exist (new ones do not); defined terms once and used; effective date and

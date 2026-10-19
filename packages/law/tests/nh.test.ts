@@ -35,7 +35,8 @@ for (const kind of ["adu", "missing_middle"] as Kind[]) {
     const golden = join(PKG, "fixtures/starter", `nh_${kind}_golden.json`);
     if (accept) writeFileSync(golden, JSON.stringify(now, null, 1) + "\n");
     assert.deepEqual(now, JSON.parse(readFileSync(golden, "utf8")), "rerun with GLASSBOX_LAW_ACCEPT_GOLDEN=1 only for an intended change");
-    assert.ok(checks.every((c) => c.status === "pass" || (c.status === "pending" && /number validator/.test(c.check))), JSON.stringify(checks));
+    // A cross-act transplant is a question for counsel (D-200): flagged, never failed.
+    assert.ok(checks.every((c) => c.status === "pass" || (c.status === "pending" && /number validator/.test(c.check)) || (c.status === "flag" && /cross-act/.test(c.check))), JSON.stringify(checks));
   });
 }
 
@@ -65,7 +66,7 @@ test("amended paragraphs keep current law verbatim, mark removed words, and add 
   assert.equal(norm(vi.marks!.find((m) => m.mark === "removed")!.text), norm(paragraphOf(sec.text, "VI")!.replace(/^VI\. /, "")));
   const lib = new Map(SNAPS.flatMap((s: any) => s.records.clause).map((c: any) => [c.id, norm(c.text)]));
   assert.ok(lib.get(b.provenance[1]!.clause)!.includes(norm(vi.marks!.find((m) => m.mark === "added")!.text)), "the added words are the clause's");
-  assert.deepEqual(b.provenance.map((r) => [r.provision, r.state, r.tier]), [["no_added_parking", "NH", "same state, enacted"], ["owner_occupancy_ban", "ME", "other state, enacted"], ["local_limits", "MT", "other state, enacted"]]);
+  assert.deepEqual(b.provenance.map((r) => [r.provision, r.state, r.tier]), [["no_added_parking", "NH", "same state, enacted"], ["owner_occupancy_ban", "ME", "other state, enacted; transplanted from the Maine Revised Statutes (LD 1829) into RSA 674"], ["local_limits", "MT", "other state, enacted; transplanted from the Montana Code Annotated into RSA 674"]]);
   const xiii = b.parts[2]!.paras[0]!.text;
   assert.match(xiii, /^XIII\. A municipality may not: \(a\) require that a lot .*; \(b\) assess impact fees .*; or \(c\) require a restrictive covenant .* This subparagraph \(c\) may not be construed/);
   for (const r of b.provenance) for (const a of r.adaptations) assert.ok(a.rule && typeof a.before === "string" && typeof a.after === "string");
@@ -172,4 +173,19 @@ test("New Hampshire missing middle: § 603(g) carried by default; omitted parts 
   assert.throws(() => buildNHStarterBill("missing_middle", {}, S, t), /§ 603\(g\) is left out with no logged setting/);
   const adu = buildNHStarterBill("adu", {}, S);
   assert.deepEqual(adu.omitted.map((o) => o.source), ["b", "c", "d", "f", "g", "h"].map((l) => `MCA 76-2-345 (2)(${l})`));
+});
+
+test("New Hampshire transplant: terms carried or mapped to RSA 672:10, references re-pointed to paragraphs (D-200)", async () => {
+  const { buildNHStarterBill, checkNHStarterBill } = await import("../src/starter_nh.ts");
+  const { loadSnapshots } = await import("../src/cli.ts");
+  const S = loadSnapshots(true, "NH");
+  const b = buildNHStarterBill("missing_middle", { include_planning_agency_review: true, include_proof_of_concurrency: true }, S);
+  const text = b.parts.flatMap((p) => p.paras.map((x) => x.text)).join(" ");
+  assert.match(text, /permitted under RSA 674:86, I\. /);
+  assert.match(text, /a proposed development permitted under paragraph I and the impact/);
+  assert.match(text, /"Application" means a proposed subdivision application[^.]*under this subdivision\./);
+  assert.ok(!/this chapter|section 602|subsection \(a\)/.test(text));
+  const c = checkNHStarterBill(b, S[0]).find((x) => x.check.startsWith("cross-act"))!;
+  assert.equal(c.status, "flag");
+  assert.match(c.detail, /"Municipality" mapped to RSA 672:10 "Municipality"/);
 });

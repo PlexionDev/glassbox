@@ -19,7 +19,7 @@
 import { readFileSync } from "node:fs";
 import { checkLeverSettings, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import { textFailures } from "../tools/rules.ts";
-import { AI_USE, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, TIER, typesHeading, typesSlot, typesTitle,
+import { AI_USE, applyXrefs, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, tierLabel, transplantCheck, transplantsOf, typesHeading, typesSlot, typesTitle,
   type Adaptation, type Check, type Fill, type Kind, type Omitted, type Para, type Part, type ProvRow, type Snap, type StarterBill } from "./starter.ts";
 
 export const NH_TEMPLATES = JSON.parse(readFileSync(new URL("../data/nh_starter.json", import.meta.url), "utf8"));
@@ -110,8 +110,16 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
   const parts: Part[] = [];
   const prov: ProvRow[] = [];
   const omitted: Omitted[] = [];
-  const row = (p: any, clause: any, tier: number, log: Adaptation[], fills: Fill[], part?: string) => prov.push({ provision: p.id, clause: clause.id, source: clause.source,
-    ...(clause.source_version ? { source_version: clause.source_version } : {}), state: clause.jurisdiction, year: clause.year, enacted: clause.enacted, tier: TIER[tier] ?? "other state, introduced bill", ...(part ? { part } : {}), adaptations: log, fills });
+  const row = (p: any, clause: any, tier: number, log: Adaptation[], fills: Fill[], part?: string, extract?: string) => prov.push({ provision: p.id, clause: clause.id, source: clause.source,
+    ...(clause.source_version ? { source_version: clause.source_version } : {}), state: clause.jurisdiction, year: clause.year, enacted: clause.enacted, ...tierLabel(tier, clause, templates.act, "other state, introduced bill"),
+    ...(part ? { part } : {}), adaptations: log, fills, ...(extract ? { source_extract: extract } : {}) });
+  // Where each carried part lands (paragraphs of the new sections, in order), for references re-pointed at their new place.
+  const places = new Map<string, { section: string; label: string }>();
+  for (const sec of t.sections) for (const ns of sec.new_sections ?? []) {
+    let k = 0;
+    for (const p of ns.provisions) if (!(p.include_if && !settings[p.include_if]) && !p.definitions) { k += 1; if (p.part) places.set(`${chooseClause(p.match, snaps, home.jurisdiction.abbr).clause.id}|${p.part}`, { section: ns.section, label: ROMAN[k]! }); }
+  }
+  const fmtPlace = (pl: { section: string; label: string }, same: boolean) => same ? `paragraph ${pl.label}` : `RSA ${pl.section}, ${pl.label}`;
   let n = 0;
   for (const sec of t.sections) {
     if (sec.include_if && !settings[sec.include_if]) { if (sec.provision) omitted.push(omittedRow({ effect: "expands", ...sec.provision }, chooseClause(sec.provision.match, snaps, home.jurisdiction.abbr).clause, "", sec.include_if)); continue; }
@@ -146,7 +154,7 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
           log.push({ rule: "source_amending_line_and_label_removed", before, after: text });
           marks = [{ text: body, mark: "removed" }, { text: " " + text, mark: "added" }];
         }
-        paras.push({ text: `${sec.paragraph}. ${text}`, clause: clause.id, new: true, marks: [{ text: `${sec.paragraph}. `, mark: "kept" }, ...marks!] });
+        paras.push({ text: `${sec.paragraph}. ${text}`, clause: clause.id, provision: p.id, new: true, marks: [{ text: `${sec.paragraph}. `, mark: "kept" }, ...marks!] });
         lead = `${sec.heading} Amend RSA ${sec.target}, ${sec.paragraph} to read as follows:`;
       } else {
         if (!paragraphOf(current.text, sec.after) || paragraphOf(current.text, sec.paragraph)) throw new Error(`RSA ${sec.target}: paragraph ${sec.after} missing or ${sec.paragraph} already present`);
@@ -158,10 +166,10 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
         // Items of a 'may not' list left out widen what towns may still require: logged as parts that expand.
         for (const d of dropped) omitted.push({ ...omittedRow({ effect: "expands", note: "an item of the source's list of prohibited requirements" }, clause, `${p.label}(${d.l})`, d.setting), provision: `${p.id}_item_${d.l}`, source: `${partLabel(clause, "")}(${d.l})` });
         if (!text) continue;
-        paras.push({ text, clause: clause.id, new: true });
+        paras.push({ text, clause: clause.id, provision: p.id, new: true });
         lead = `${sec.heading} Amend RSA ${sec.target} by inserting after paragraph ${sec.after} the following new paragraph:`;
       }
-      row(p, clause, tier, log, fills);
+      row(p, clause, tier, log, fills, undefined, norm(clause.text));
       n += 1;
       parts.push({ id: sec.id, label: `${n}`, lead, paras, target: `RSA ${sec.target}`, kind: "amend" });
       continue;
@@ -179,21 +187,29 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
         for (const [n, spec] of Object.entries((p.items ?? {}) as Record<string, any>)) if (spec.include_if && !settings[spec.include_if]) omitted.push({ ...omittedRow(p, clause, `${p.part}(${n})`, spec.include_if), provision: `${p.id}_item_${n}` });
         const log: Adaptation[] = []; const fills: Fill[] = [];
         let text = norm(clause.text);
+        let extract = "";
         if (p.definitions) {
-          const terms = (p.definitions as string[]).filter((term) => !p.max_units_terms?.[term] || p.max_units_terms[term] <= settings.max_units);
-          for (const d of nhDefinitions(cleanExtraction(text, log, sourceText(snaps, clause)), terms, log)) { k += 1; nsParas.push({ text: `${ROMAN[k]}. ${d}`, clause: clause.id, new: true }); }
+          const terms = (p.definitions as string[]).filter((term) => (!p.max_units_terms?.[term] || p.max_units_terms[term] <= settings.max_units)
+            && (!p.definitions_if?.[term] || settings[p.definitions_if[term]]));
+          extract = terms.map((term) => new RegExp(`"${esc(term)}\\."\\s(.+?)(?=\\s"[A-Z][^"]{1,40}\\."\\s|$)`).exec(text)?.[0] ?? "").join(" ");
+          for (let d of nhDefinitions(cleanExtraction(text, log, sourceText(snaps, clause)), terms, log)) {
+            d = typesSlot(applyXrefs(d, (p.xrefs ?? []).filter((x: any) => d.includes(x.find)), clause, snaps, home.jurisdiction.abbr, (c, x) => places.get(`${c}|${x}`), ns.section, fmtPlace, log), settings.max_units, fills);
+            k += 1; nsParas.push({ text: `${ROMAN[k]}. ${d}`, clause: clause.id, provision: p.id, new: true });
+          }
         } else {
-          text = cleanExtraction(excerpt(text, p.part), log, sourceText(snaps, clause));
+          extract = excerpt(text, p.part);
+          text = cleanExtraction(extract, log, sourceText(snaps, clause));
           if (p.types_slot) text = typesSlot(text, settings.max_units, fills);
           if (p.types_items) text = items(text, {}, (x) => x <= settings.max_units - 1, settings, fills, log);
           if (p.items) text = items(text, p.items, () => true, settings, fills, log);
+          text = applyXrefs(text, p.xrefs, clause, snaps, home.jurisdiction.abbr, (c, x) => places.get(`${c}|${x}`), ns.section, fmtPlace, log);
           text = rule(text, "reference_to_new_section", /\bthis chapter\b/g, "this section", log);
           text = fill(text, p.slots, settings, fills);
           k += 1;
           text = nhSubparagraphs(norm(nhParagraph(text, k, log)), log);
-          nsParas.push({ text, clause: clause.id, new: true });
+          nsParas.push({ text, clause: clause.id, provision: p.id, new: true });
         }
-        row(p, clause, tier, log, fills, p.part);
+        row(p, clause, tier, log, fills, p.part, extract);
       }
       paras.push({ text: `${ns.section} ${fmt(ns.heading)}${ns.intro ? ` ${ns.intro}` : ""}`, clause: null, new: true }, ...nsParas);
       added.push(ns.section);
@@ -204,10 +220,12 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
   }
   n += 1;
   parts.push({ id: "effective", label: `${n}`, kind: "effective", target: "", lead: `Effective Date. This act shall take effect ${settings.effective_days} days after its passage.`, paras: [] });
-  return { schema_version: 1, kind: "glassbox.starter_bill", law_package_version: PACKAGE_VERSION, bill: kind, name: t.name, jurisdiction: home.jurisdiction,
+  const bill: StarterBill = { schema_version: 1, kind: "glassbox.starter_bill", law_package_version: PACKAGE_VERSION, bill: kind, name: t.name, jurisdiction: home.jurisdiction,
     snapshot_date: home.snapshot_date, settings, title: fmt(t.title), parts, provenance: prov,
     lever_settings: leverSettingsNH(kind, settings, home, prov.map((r) => r.provision)), ai_use: AI_USE, edited: false, header_footer: HEADER_FOOTER,
     omitted: [...omitted, ...(t.not_carried ?? []).map((nc: any) => omittedRow(nc, chooseClause(nc.match, snaps, home.jurisdiction.abbr).clause, nc.part, null))] };
+  bill.transplants = transplantsOf(t, templates.act, prov, bill, snaps, home.jurisdiction.abbr, /^(?:[IVXL]+\. )?"([^"]+)" means/g);
+  return bill;
 }
 
 // --------------------------------------------------------------------------- settings -> lever-settings (§4c)
@@ -303,6 +321,7 @@ export function checkNHStarterBill(bill: StarterBill, home: Snap): Check[] {
   out.push({ check: "effective date present; severability per convention", status: eff && sev && !hasSev ? "pass" : "fail",
     detail: `${eff?.lead ?? "no effective-date section"} Severability: ${sev ? `no clause, by convention ${sev.id} (observed in ${sev.observed_in.length} enacted bills)` : "no convention recorded"}.` });
   out.push(omittedCheck(bill));
+  out.push(transplantCheck(bill, home, "RSA", (to) => `"${to}"`));
   const lv = checkLeverSettings(bill.lever_settings);
   const mapped = new Set(bill.lever_settings.provisions.map((p) => p.id));
   for (const r of bill.provenance) if (!mapped.has(r.provision)) lv.push(`provision ${r.provision} has no lever mapping`);

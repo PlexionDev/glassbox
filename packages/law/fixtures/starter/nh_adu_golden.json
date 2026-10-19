@@ -28,6 +28,7 @@
      {
       "text": "IV. Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district.",
       "clause": "NH:RSA:674:72:RSA 674:72 IV",
+      "provision": "no_added_parking",
       "new": true,
       "marks": [
        {
@@ -60,6 +61,7 @@
      {
       "text": "VI. A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot.",
       "clause": "ME:2025:LD1829:Sec. 17",
+      "provision": "owner_occupancy_ban",
       "new": true,
       "marks": [
        {
@@ -88,6 +90,7 @@
      {
       "text": "XIII. A municipality may not: (a) require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking; (b) assess impact fees on the construction of an accessory dwelling unit; or (c) require a restrictive covenant concerning an accessory dwelling unit on a parcel zoned for residential use by a single-family dwelling. This subparagraph (c) may not be construed to prohibit restrictive covenants concerning accessory dwelling units entered into between private parties, but the municipality may not condition a permit, license, or use of an accessory dwelling unit on the adoption or implementation of a restrictive covenant entered into between private parties.",
       "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+      "provision": "local_limits",
       "new": true
      }
     ],
@@ -119,7 +122,8 @@
       "after": "Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district."
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "IV. Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district. If a municipality has established regulations requiring parking for the principal dwelling unit, it may require up to one additional parking space for each accessory dwelling unit. Required parking spaces may be provided either on-site or at a legally dedicated off-site location, at the property owner's discretion."
    },
    {
     "provision": "owner_occupancy_ban",
@@ -128,7 +132,8 @@
     "state": "ME",
     "year": 2025,
     "enacted": true,
-    "tier": "other state, enacted",
+    "tier": "other state, enacted; transplanted from the Maine Revised Statutes (LD 1829) into RSA 674",
+    "transplant": "from the Maine Revised Statutes (LD 1829) into RSA 674",
     "adaptations": [
      {
       "rule": "source_amending_line_and_label_removed",
@@ -136,7 +141,8 @@
       "after": "A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot."
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "Sec. 17. 30-A MRSA §4364-B, sub-§4, ¶E is enacted to read: E. A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot."
    },
    {
     "provision": "local_limits",
@@ -145,7 +151,8 @@
     "state": "MT",
     "year": 2023,
     "enacted": true,
-    "tier": "other state, enacted",
+    "tier": "other state, enacted; transplanted from the Montana Code Annotated into RSA 674",
+    "transplant": "from the Montana Code Annotated into RSA 674",
     "adaptations": [
      {
       "rule": "nh_paragraph_label",
@@ -163,7 +170,8 @@
       "after": "XIII. A municipality may not: (a) require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking; (b) assess impact fees on the construction of an accessory dwelling unit; or (c) require a restrictive covenant concerning an accessory dwelling unit on a parcel zoned for residential use by a single-family dwelling. This subparagraph (c) may not be construed to prohibit restrictive covenants concerning accessory dwelling units entered into between private parties, but the municipality may not condition a permit, license, or use of an accessory dwelling unit on the adoption or implementation of a restrictive covenant entered into between private parties."
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "(2) A municipality may not: (a) require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking; (b) require that an accessory dwelling unit match the exterior design, roof pitch, or finishing materials of the single-family dwelling; (c) require that the single-family dwelling or the accessory dwelling unit be occupied by the owner; (d) require a familial, marital, or employment relationship between the occupants of the single-family dwelling and the occupants of the accessory dwelling unit; (e) assess impact fees on the construction of an accessory dwelling unit; (f) require improvements to public streets as a condition of permitting an accessory dwelling unit, except as necessary to reconstruct or repair a public street that is disturbed as a result of the construction of the accessory dwelling unit; (g) set maximum building heights, minimum setback requirements, minimum lot sizes, maximum lot coverages, or minimum building frontages for accessory dwelling units that are more restrictive than those for the single-family dwelling on the lot; (h) impose more onerous development standards on an accessory dwelling unit beyond those set forth in this section; or (i) require a restrictive covenant concerning an accessory dwelling unit on a parcel zoned for residential use by a single-family dwelling. This subsection (2)(i) may not be construed to prohibit restrictive covenants concerning accessory dwelling units entered into between private parties, but the municipality may not condition a permit, license, or use of an accessory dwelling unit on the adoption or implementation of a restrictive covenant entered into between private parties."
    }
   ],
   "lever_settings": {
@@ -280,6 +288,20 @@
     "setting": null,
     "note": "an item of the source's list of prohibited requirements"
    }
+  ],
+  "transplants": [
+   {
+    "from_act": "the Maine Revised Statutes (LD 1829)",
+    "to_act": "RSA 674",
+    "source_definitions": null,
+    "terms": []
+   },
+   {
+    "from_act": "the Montana Code Annotated",
+    "to_act": "RSA 674",
+    "source_definitions": null,
+    "terms": []
+   }
   ]
  },
  "checks": [
@@ -304,6 +326,11 @@
    "detail": "Not carried: MCA 76-2-345 (2)(b) (expands; no setting); MCA 76-2-345 (2)(c) (expands; no setting); MCA 76-2-345 (2)(d) (expands; no setting); MCA 76-2-345 (2)(f) (expands; no setting); MCA 76-2-345 (2)(g) (expands; no setting); MCA 76-2-345 (2)(h) (expands; no setting)."
   },
   {
+   "check": "cross-act transplants: definitions and scope",
+   "status": "flag",
+   "detail": "Transplanted from the Maine Revised Statutes (LD 1829) into RSA 674; from the Montana Code Annotated into RSA 674. Flags: the definitions of the Maine Revised Statutes (LD 1829) are not in the clause library: its terms are not checked; the definitions of the Montana Code Annotated are not in the clause library: its terms are not checked."
+  },
+  {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
    "detail": "5 provisions; not modeled: local_limits (bias under)"
@@ -324,6 +351,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "26a03e2f0025a64cebfd4b0e7238baa1545c28a963d5a5391ac163cd4d3c3750",
- "html_sha256": "4a16fd61638836fa0e5ea8d22d6ed9320c2fb509fd96bd3b77ed42b5c1151445"
+ "docx_sha256": "e349b4be6f1bfb0de54808b1bf0909c6de4a03d9d0d3fc2258426bd7f2c975b1",
+ "html_sha256": "2d09c59fc084bdc92bbd74dc025a79237e6830dc2bc4fbeab95c8196e19527d8"
 }

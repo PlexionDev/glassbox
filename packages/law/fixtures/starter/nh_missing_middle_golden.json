@@ -45,23 +45,39 @@
       "new": true
      },
      {
-      "text": "I. \"Duplex housing\" means a residential building with two dwelling units separated by a horizontal or vertical wall.",
+      "text": "I. \"Application\" means a proposed subdivision application, zoning permit application, building permit application or other application required by a municipality to provide duplex housing, triplex housing or quadplex housing under this subdivision.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "provision": "definitions",
       "new": true
      },
      {
-      "text": "II. \"Triplex housing\" means a residential building with three dwelling units separated by a horizontal or vertical wall.",
+      "text": "II. \"Duplex housing\" means a residential building with two dwelling units separated by a horizontal or vertical wall.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "provision": "definitions",
       "new": true
      },
      {
-      "text": "III. \"Quadplex housing\" means a residential building with four dwelling units separated by a horizontal or vertical wall.",
+      "text": "III. \"Dwelling unit\" means a single unit providing complete, independent living facilities for one or more individuals, including permanent facilities for cooking, eating, living, sanitation and sleeping.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "provision": "definitions",
       "new": true
      },
      {
-      "text": "IV. \"Single-family residence\" means a structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit.",
+      "text": "IV. \"Triplex housing\" means a residential building with three dwelling units separated by a horizontal or vertical wall.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "provision": "definitions",
+      "new": true
+     },
+     {
+      "text": "V. \"Quadplex housing\" means a residential building with four dwelling units separated by a horizontal or vertical wall.",
+      "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "provision": "definitions",
+      "new": true
+     },
+     {
+      "text": "VI. \"Single-family residence\" means a structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit.",
+      "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+      "provision": "definitions",
       "new": true
      },
      {
@@ -72,21 +88,25 @@
      {
       "text": "I. A zoning ordinance of a municipality shall allow duplex housing, triplex housing or quadplex housing as a permitted use by right on any lot on which a single-family residence is permitted by right in the municipality. Zoning, subdivision and design regulations of a municipality that apply to duplex housing, triplex housing or quadplex housing shall be objective and may not be more restrictive than zoning, subdivision and design regulations applicable to single-family residences.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 602",
+      "provision": "by_right_use",
       "new": true
      },
      {
       "text": "II. A municipality may not adopt or enforce a zoning, subdivision or design regulation that: (a) is more restrictive for duplex housing, triplex housing or quadplex housing than for a single-family residence; (b) is more restrictive for a structure with two to four dwelling units than for a similarly sized structure with one dwelling unit; (c) has the effect of physically precluding construction of duplex housing, triplex housing or quadplex housing; (d) has the effect of precluding the use of a new or existing structure for two to four dwelling units if the structure could otherwise be used for one dwelling unit; (e) has the effect of precluding any individual dwelling unit from containing not less than 500 square feet of floor area; (f) requires the property owner to reside at the property; or (g) requires a minimum number of parking spaces to be provided.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+      "provision": "prohibited_regulations",
       "new": true
      },
      {
       "text": "III. A municipality shall approve or deny an application under this section within 60 days after receipt of a completed application. If a municipality denies an application, the municipality shall provide the applicant with a written list of defective or deficient items and a description of how the applicant may remedy the items. If a municipality does not approve or deny a completed application within 60 days, the application shall be deemed approved.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+      "provision": "decision_deadline",
       "new": true
      },
      {
       "text": "IV. Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable to other projects in the municipality related to sewer and water access, building codes, storm water mitigation or historic preservation.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+      "provision": "construction",
       "new": true
      }
     ],
@@ -111,12 +131,23 @@
     "state": "PA",
     "year": 2026,
     "enacted": false,
-    "tier": "other state, introduced bill",
+    "tier": "other state, introduced bill; transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
+    "transplant": "from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
     "adaptations": [
+     {
+      "rule": "nh_definition_form",
+      "before": "\"Application.\" A proposed subdivision application, zoning permit application, building permit application or other application required by a municipality to provide duplex housing, triplex housing or quadplex housing under this chapter.",
+      "after": "\"Application\" means a proposed subdivision application, zoning permit application, building permit application or other application required by a municipality to provide duplex housing, triplex housing or quadplex housing under this chapter."
+     },
      {
       "rule": "nh_definition_form",
       "before": "\"Duplex housing.\" A residential building with two dwelling units separated by a horizontal or vertical wall.",
       "after": "\"Duplex housing\" means a residential building with two dwelling units separated by a horizontal or vertical wall."
+     },
+     {
+      "rule": "nh_definition_form",
+      "before": "\"Dwelling unit.\" A single unit providing complete, independent living facilities for one or more individuals, including permanent facilities for cooking, eating, living, sanitation and sleeping.",
+      "after": "\"Dwelling unit\" means a single unit providing complete, independent living facilities for one or more individuals, including permanent facilities for cooking, eating, living, sanitation and sleeping."
      },
      {
       "rule": "nh_definition_form",
@@ -132,9 +163,15 @@
       "rule": "nh_definition_form",
       "before": "\"Single-family residence.\" A structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit.",
       "after": "\"Single-family residence\" means a structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit."
+     },
+     {
+      "rule": "reference_to_new_place",
+      "before": "under this chapter",
+      "after": "under this subdivision"
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "\"Application.\" A proposed subdivision application, zoning permit application, building permit application or other application required by a municipality to provide duplex housing, triplex housing or quadplex housing under this chapter. \"Duplex housing.\" A residential building with two dwelling units separated by a horizontal or vertical wall. \"Dwelling unit.\" A single unit providing complete, independent living facilities for one or more individuals, including permanent facilities for cooking, eating, living, sanitation and sleeping. \"Triplex housing.\" A residential building with three dwelling units separated by a horizontal or vertical wall. \"Quadplex housing.\" A residential building with four dwelling units separated by a horizontal or vertical wall. \"Single-family residence.\" A structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit."
    },
    {
     "provision": "by_right_use",
@@ -144,7 +181,8 @@
     "state": "PA",
     "year": 2026,
     "enacted": false,
-    "tier": "other state, introduced bill",
+    "tier": "other state, introduced bill; transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
+    "transplant": "from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
     "part": "a",
     "adaptations": [
      {
@@ -153,7 +191,8 @@
       "after": "I. "
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "(a) Permitted use by right.--A zoning ordinance of a municipality shall allow duplex housing, triplex housing or quadplex housing as a permitted use by right on any lot on which a single-family residence is permitted by right in the municipality. Zoning, subdivision and design regulations of a municipality that apply to duplex housing, triplex housing or quadplex housing shall be objective and may not be more restrictive than zoning, subdivision and design regulations applicable to single-family residences."
    },
    {
     "provision": "prohibited_regulations",
@@ -163,7 +202,8 @@
     "state": "PA",
     "year": 2026,
     "enacted": false,
-    "tier": "other state, introduced bill",
+    "tier": "other state, introduced bill; transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
+    "transplant": "from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
     "part": "a",
     "adaptations": [
      {
@@ -214,7 +254,8 @@
       "before": "500 square feet",
       "after": "500 square feet"
      }
-    ]
+    ],
+    "source_extract": "(a) Prohibited regulations.--A municipality may not adopt or enforce a zoning, subdivision or design regulation that: (1) is more restrictive for duplex housing, triplex housing or quadplex housing than for a single-family residence; (2) is more restrictive for a structure with two to four dwelling units than for a similarly sized structure with one dwelling unit; (3) has the effect of physically precluding construction of duplex housing, triplex housing or quadplex housing; (4) has the effect of precluding the use of a new or existing structure for two to four dwelling units if the structure could otherwise be used for one dwelling unit; (5) has the effect of precluding any individual dwelling unit from containing not less than 500 square feet of floor area; (6) requires the property owner to reside at the property; or (7) requires a minimum number of parking spaces to be provided."
    },
    {
     "provision": "decision_deadline",
@@ -224,7 +265,8 @@
     "state": "PA",
     "year": 2026,
     "enacted": false,
-    "tier": "other state, introduced bill",
+    "tier": "other state, introduced bill; transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
+    "transplant": "from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
     "part": "e",
     "adaptations": [
      {
@@ -245,7 +287,8 @@
       "before": "within 60 days",
       "after": "within 60 days"
      }
-    ]
+    ],
+    "source_extract": "(e) Time for decision.--A municipality shall approve or deny an application under this chapter within 60 days after receipt of a completed application. If a municipality denies an application, the municipality shall provide the applicant with a written list of defective or deficient items and a description of how the applicant may remedy the items. If a municipality does not approve or deny a completed application within 60 days, the application shall be deemed approved."
    },
    {
     "provision": "construction",
@@ -255,7 +298,8 @@
     "state": "PA",
     "year": 2026,
     "enacted": false,
-    "tier": "other state, introduced bill",
+    "tier": "other state, introduced bill; transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
+    "transplant": "from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674",
     "part": "g",
     "adaptations": [
      {
@@ -264,7 +308,8 @@
       "after": "IV. "
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "(g) Construction.--Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable to other projects in the municipality related to sewer and water access, building codes, storm water mitigation or historic preservation."
    }
   ],
   "lever_settings": {
@@ -402,6 +447,46 @@
     "setting": "include_prohibited_exactions",
     "note": "no park land, park fees, transportation studies or disproportionate impact fees"
    }
+  ],
+  "transplants": [
+   {
+    "from_act": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+    "to_act": "RSA 674",
+    "source_definitions": "PA:2025-2026:HB2185:PN 2841 § 601",
+    "terms": [
+     {
+      "term": "Application",
+      "status": "carried"
+     },
+     {
+      "term": "Duplex housing",
+      "status": "carried"
+     },
+     {
+      "term": "Dwelling unit",
+      "status": "carried"
+     },
+     {
+      "term": "Municipality",
+      "status": "mapped",
+      "to": "Municipality",
+      "section": "672:10",
+      "note": "RSA 672:10's definition applies in place of the source's (Pennsylvania classes); it reaches cities, towns, village districts and counties with unincorporated places"
+     },
+     {
+      "term": "Quadplex housing",
+      "status": "carried"
+     },
+     {
+      "term": "Single-family residence",
+      "status": "carried"
+     },
+     {
+      "term": "Triplex housing",
+      "status": "carried"
+     }
+    ]
+   }
   ]
  },
  "checks": [
@@ -413,7 +498,7 @@
   {
    "check": "defined terms defined once and used",
    "status": "pass",
-   "detail": "4 terms"
+   "detail": "6 terms"
   },
   {
    "check": "effective date present; severability per convention",
@@ -424,6 +509,11 @@
    "check": "source parts carried, or left out with their effect and setting logged",
    "status": "pass",
    "detail": "Not carried: HB 2185 PN 2841 § 602(b) (limits; setting include_planning_agency_review off); HB 2185 PN 2841 § 602(c) (limits; setting include_proof_of_concurrency off); HB 2185 PN 2841 § 602(d) (limits; setting include_population_thresholds off); HB 2185 PN 2841 § 603(b) (expands; setting include_permitting_parity off); HB 2185 PN 2841 § 603(c) (expands; setting include_reasonable_accommodations off); HB 2185 PN 2841 § 603(d) (expands; setting include_administrative_approval off); HB 2185 PN 2841 § 603(f) (expands; setting include_prohibited_exactions off)."
+  },
+  {
+   "check": "cross-act transplants: definitions and scope",
+   "status": "flag",
+   "detail": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674. Flags: construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" carried over; \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to RSA 672:10 \"Municipality\" (RSA 672:10's definition applies in place of the source's (Pennsylvania classes); it reaches cities, towns, village districts and counties with unincorporated places); \"Quadplex housing\" carried over; \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\"."
   },
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
@@ -446,6 +536,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "f3702167d521ded249f6cae2522aee5efeaad6fffa9bae34a561ae6b79abfb41",
- "html_sha256": "0ceb486e94c9558db18338a2e45e548c2d2535a3d91be89f47e54c181a8c012e"
+ "docx_sha256": "c55bf77639b2caf0f46cd08b472d7175dcc9ae54c48ad61e5cbf844567d154eb",
+ "html_sha256": "447f8ea318bcacc0d0c8de28c13d2a5acd6082630b2eb2f0653cdec5375f67d6"
 }
