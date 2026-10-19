@@ -1,0 +1,1108 @@
+{
+ "experiment": "E-161",
+ "decision": "D-215",
+ "signal": "fdic",
+ "rule": "D-211 (fixed margins plus a 2-SE guard); D-191 verdicts beside",
+ "excluded": "the four no-inspection states (D-157) from every figure except C1; sealed county-years dropped by the back-test",
+ "inputs_sha256": {
+  "outputs/g2/champion/rows.json": "e41a7e64c45cec1a7510dc796888cc1ccf7eeb70d278a2db210d3c2cbaa4c813",
+  "outputs/g2/champion/short.json": "643e20f32e5fdd1a75a12b01b43574b8051e9b3a934f23366b16369c56e52e86",
+  "outputs/g2/champion/state.json": "ba996b90fc522d3753c201b25a408636645f4516243856ca06e75dbe17a5b4e6",
+  "outputs/g2/champion/hr_rolling.json": "0d0bfd12fd4019a4985b6d4d035ae1b3e0708b8d165118b946de9a526a83ed6c",
+  "outputs/g2/fdic/rows.json": "b45648a5715dfd05fd82447faf5af3c433a386e927c77433eb4db2837c73fa6b",
+  "outputs/g2/fdic/short.json": "96649c9ca4929d49f25d80a5bcc467672533af62b6685c4912f4cae6bf3ba45c",
+  "outputs/g2/fdic/state.json": "e3e465e6311b5a628016a13691ed210cfd89f4559c1b400059e358afd5ce1d11",
+  "outputs/g2/fdic/hr_rolling.json": "a03170957ce9a7dccba64460789d09512d671a63f1c16fef49fc021e7214e046",
+  "outputs/g2/fdic/drift.json": "662b6ab3c34807fd2e8d5f4d323cea05827973154ff7d308aa60cdf29ae1b72d",
+  "outputs/g2/fdic/retro.json": "cb1499c94a22527414b639d1d452740d25045d75c22c7045a0425d17e16b0873"
+ },
+ "decision_outcome": "REJECT: champion unchanged",
+ "T1_county_wis": {
+  "champion": 0.46931,
+  "candidate": 0.4695,
+  "change": 0.00019,
+  "se": 0.00018,
+  "n": 43256,
+  "states": 46,
+  "pass": false
+ },
+ "T2_state_wis": {
+  "champion": 0.31171,
+  "candidate": 0.30978,
+  "change": -0.00193,
+  "se": 0.00063,
+  "n": 727,
+  "states": 46,
+  "pass": true
+ },
+ "groups": [
+  {
+   "breakdown": "size",
+   "bin": "under 20",
+   "rows": 6264,
+   "coverage_80": {
+    "champion": 0.40932,
+    "candidate": 0.41028,
+    "change": 0.00096,
+    "se": 0.00059,
+    "n": 6264,
+    "states": 32,
+    "distance_to_band": [
+     0.29068,
+     0.28972
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.20754,
+    "candidate": 0.2069,
+    "change": -0.00064,
+    "se": 0.00088,
+    "n": 6264,
+    "states": 32,
+    "distance_to_band": [
+     0.19246,
+     0.1931
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.74798,
+    "candidate": 0.7482,
+    "change": 0.00022,
+    "se": 0.00021,
+    "n": 6264,
+    "states": 32,
+    "worse_change": 0.00029,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "pass",
+    "D191_beside": "fail"
+   }
+  },
+  {
+   "breakdown": "size",
+   "bin": "20 to 100",
+   "rows": 8641,
+   "coverage_80": {
+    "champion": 0.70652,
+    "candidate": 0.70698,
+    "change": 0.00046,
+    "se": 0.00107,
+    "n": 8641,
+    "states": 37,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.37033,
+    "candidate": 0.37044,
+    "change": 0.00012,
+    "se": 0.00162,
+    "n": 8641,
+    "states": 37,
+    "distance_to_band": [
+     0.02967,
+     0.02956
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.51238,
+    "candidate": 0.51313,
+    "change": 0.00075,
+    "se": 0.00024,
+    "n": 8641,
+    "states": 37,
+    "worse_change": 0.00146,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "fail",
+    "D191_beside": "fail"
+   }
+  },
+  {
+   "breakdown": "size",
+   "bin": "over 100 to 1,000",
+   "rows": 16977,
+   "coverage_80": {
+    "champion": 0.7959,
+    "candidate": 0.79513,
+    "change": -0.00077,
+    "se": 0.00067,
+    "n": 16977,
+    "states": 45,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.42929,
+    "candidate": 0.4277,
+    "change": -0.00159,
+    "se": 0.00091,
+    "n": 16977,
+    "states": 45,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.3875,
+    "candidate": 0.38838,
+    "change": 0.00088,
+    "se": 0.0002,
+    "n": 16977,
+    "states": 45,
+    "worse_change": 0.00227,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "fail",
+    "D191_beside": "fail"
+   }
+  },
+  {
+   "breakdown": "size",
+   "bin": "over 1,000",
+   "rows": 11374,
+   "coverage_80": {
+    "champion": 0.64208,
+    "candidate": 0.64305,
+    "change": 0.00097,
+    "se": 0.00069,
+    "n": 11374,
+    "states": 46,
+    "distance_to_band": [
+     0.05792,
+     0.05695
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.35405,
+    "candidate": 0.35397,
+    "change": -9e-05,
+    "se": 0.00123,
+    "n": 11374,
+    "states": 46,
+    "distance_to_band": [
+     0.04595,
+     0.04603
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.40523,
+    "candidate": 0.40395,
+    "change": -0.00128,
+    "se": 0.00036,
+    "n": 11374,
+    "states": 46,
+    "worse_change": -0.00316,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "pass",
+    "D191_beside": "pass"
+   }
+  },
+  {
+   "breakdown": "type",
+   "bin": "rural",
+   "rows": 34410,
+   "coverage_80": {
+    "champion": 0.70514,
+    "candidate": 0.70497,
+    "change": -0.00017,
+    "se": 0.0004,
+    "n": 34410,
+    "states": 43,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.37071,
+    "candidate": 0.36931,
+    "change": -0.00139,
+    "se": 0.00066,
+    "n": 34410,
+    "states": 43,
+    "distance_to_band": [
+     0.02929,
+     0.03069
+    ],
+    "C2": "fail",
+    "D191_beside": "fail"
+   },
+   "wis": {
+    "champion": 0.48983,
+    "candidate": 0.4906,
+    "change": 0.00076,
+    "se": 0.00016,
+    "n": 34410,
+    "states": 43,
+    "worse_change": 0.00155,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "fail",
+    "D191_beside": "fail"
+   },
+   "abs_bias": {
+    "champion": 0.01992,
+    "candidate": 0.02659,
+    "change": 0.00667,
+    "se": 0.00256,
+    "n": 34410,
+    "states": 43,
+    "worse_change": 0.00667,
+    "margin": 0.02,
+    "relative": false,
+    "D211": "fail",
+    "D191_beside": "fail"
+   },
+   "median_log_error": [
+    -0.0199,
+    -0.0266
+   ]
+  },
+  {
+   "breakdown": "type",
+   "bin": "suburban",
+   "rows": 7635,
+   "coverage_80": {
+    "champion": 0.58153,
+    "candidate": 0.58337,
+    "change": 0.00183,
+    "se": 0.00118,
+    "n": 7635,
+    "states": 43,
+    "distance_to_band": [
+     0.11847,
+     0.11663
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.34486,
+    "candidate": 0.34695,
+    "change": 0.0021,
+    "se": 0.00163,
+    "n": 7635,
+    "states": 43,
+    "distance_to_band": [
+     0.05514,
+     0.05305
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.38286,
+    "candidate": 0.38104,
+    "change": -0.00182,
+    "se": 0.00056,
+    "n": 7635,
+    "states": 43,
+    "worse_change": -0.00475,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "pass",
+    "D191_beside": "pass"
+   },
+   "abs_bias": {
+    "champion": 0.05447,
+    "candidate": 0.04967,
+    "change": -0.00481,
+    "se": 0.00209,
+    "n": 7635,
+    "states": 43,
+    "worse_change": -0.00481,
+    "margin": 0.02,
+    "relative": false,
+    "D211": "pass",
+    "D191_beside": "pass"
+   },
+   "median_log_error": [
+    0.0545,
+    0.0497
+   ]
+  },
+  {
+   "breakdown": "type",
+   "bin": "urban",
+   "rows": 1211,
+   "coverage_80": {
+    "champion": 0.6441,
+    "candidate": 0.6441,
+    "change": 0.0,
+    "se": 0.00222,
+    "n": 1211,
+    "states": 23,
+    "distance_to_band": [
+     0.0559,
+     0.0559
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.35178,
+    "candidate": 0.3526,
+    "change": 0.00083,
+    "se": 0.00284,
+    "n": 1211,
+    "states": 23,
+    "distance_to_band": [
+     0.04822,
+     0.0474
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.43117,
+    "candidate": 0.42783,
+    "change": -0.00334,
+    "se": 0.00087,
+    "n": 1211,
+    "states": 23,
+    "worse_change": -0.00775,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "pass",
+    "D191_beside": "pass"
+   },
+   "abs_bias": {
+    "champion": 0.05183,
+    "candidate": 0.05819,
+    "change": 0.00635,
+    "se": 0.00453,
+    "n": 1211,
+    "states": 23,
+    "worse_change": 0.00635,
+    "margin": 0.02,
+    "relative": false,
+    "D211": "pass",
+    "D191_beside": "fail"
+   },
+   "median_log_error": [
+    0.0518,
+    0.0582
+   ]
+  },
+  {
+   "breakdown": "phase",
+   "bin": "bust (start years 2005-2009)",
+   "rows": 13483,
+   "coverage_80": {
+    "champion": 0.56323,
+    "candidate": 0.56234,
+    "change": -0.00089,
+    "se": 0.00036,
+    "n": 13483,
+    "states": 45,
+    "distance_to_band": [
+     0.13677,
+     0.13766
+    ],
+    "C2": "fail",
+    "D191_beside": "fail"
+   },
+   "coverage_50": {
+    "champion": 0.22399,
+    "candidate": 0.2228,
+    "change": -0.00119,
+    "se": 0.00044,
+    "n": 13483,
+    "states": 45,
+    "distance_to_band": [
+     0.17601,
+     0.1772
+    ],
+    "C2": "fail",
+    "D191_beside": "fail"
+   },
+   "wis": {
+    "champion": 0.57481,
+    "candidate": 0.57586,
+    "change": 0.00105,
+    "se": 0.00013,
+    "n": 13483,
+    "states": 45,
+    "worse_change": 0.00183,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "fail",
+    "D191_beside": "fail"
+   },
+   "abs_bias": {
+    "champion": 0.57189,
+    "candidate": 0.57542,
+    "change": 0.00354,
+    "se": 0.00083,
+    "n": 13483,
+    "states": 45,
+    "worse_change": 0.00354,
+    "margin": 0.02,
+    "relative": false,
+    "D211": "fail",
+    "D191_beside": "fail"
+   },
+   "median_log_error": [
+    -0.5719,
+    -0.5754
+   ]
+  },
+  {
+   "breakdown": "phase",
+   "bin": "expansion (start years 2010-2019)",
+   "rows": 27048,
+   "coverage_80": {
+    "champion": 0.7293,
+    "candidate": 0.73015,
+    "change": 0.00085,
+    "se": 0.00066,
+    "n": 27048,
+    "states": 46,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.42181,
+    "candidate": 0.42136,
+    "change": -0.00044,
+    "se": 0.00097,
+    "n": 27048,
+    "states": 46,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.4242,
+    "candidate": 0.42393,
+    "change": -0.00027,
+    "se": 0.00027,
+    "n": 27048,
+    "states": 46,
+    "worse_change": -0.00064,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "pass",
+    "D191_beside": "pass"
+   },
+   "abs_bias": {
+    "champion": 0.18066,
+    "candidate": 0.17778,
+    "change": -0.00288,
+    "se": 0.00131,
+    "n": 27048,
+    "states": 46,
+    "worse_change": -0.00288,
+    "margin": 0.02,
+    "relative": false,
+    "D211": "pass",
+    "D191_beside": "pass"
+   },
+   "median_log_error": [
+    0.1807,
+    0.1778
+   ]
+  },
+  {
+   "breakdown": "phase",
+   "bin": "2020",
+   "rows": 2725,
+   "coverage_80": {
+    "champion": 0.79413,
+    "candidate": 0.79303,
+    "change": -0.0011,
+    "se": 0.00082,
+    "n": 2725,
+    "states": 46,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.50862,
+    "candidate": 0.50752,
+    "change": -0.0011,
+    "se": 0.00259,
+    "n": 2725,
+    "states": 46,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.39503,
+    "candidate": 0.39558,
+    "change": 0.00055,
+    "se": 0.00063,
+    "n": 2725,
+    "states": 46,
+    "worse_change": 0.00139,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "pass",
+    "D191_beside": "pass"
+   },
+   "abs_bias": {
+    "champion": 0.17792,
+    "candidate": 0.17915,
+    "change": 0.00122,
+    "se": 0.00283,
+    "n": 2725,
+    "states": 46,
+    "worse_change": 0.00122,
+    "margin": 0.02,
+    "relative": false,
+    "D211": "pass",
+    "D191_beside": "pass"
+   },
+   "median_log_error": [
+    0.1779,
+    0.1791
+   ]
+  },
+  {
+   "breakdown": "horizon",
+   "bin": "year 1",
+   "rows": 43327,
+   "coverage_80": {
+    "champion": 0.8242,
+    "candidate": 0.82457,
+    "change": 0.00037,
+    "se": 0.0004,
+    "n": 43327,
+    "states": 46,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.56314,
+    "candidate": 0.56242,
+    "change": -0.00072,
+    "se": 0.00054,
+    "n": 43327,
+    "states": 46,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.35255,
+    "candidate": 0.35277,
+    "change": 0.00023,
+    "se": 4e-05,
+    "n": 43327,
+    "states": 46,
+    "worse_change": 0.00065,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "fail",
+    "D191_beside": "fail"
+   }
+  },
+  {
+   "breakdown": "horizon",
+   "bin": "year 2",
+   "rows": 43311,
+   "coverage_80": {
+    "champion": 0.74805,
+    "candidate": 0.74849,
+    "change": 0.00044,
+    "se": 0.00049,
+    "n": 43311,
+    "states": 46,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.46395,
+    "candidate": 0.46409,
+    "change": 0.00014,
+    "se": 0.00068,
+    "n": 43311,
+    "states": 46,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.41552,
+    "candidate": 0.41576,
+    "change": 0.00023,
+    "se": 8e-05,
+    "n": 43311,
+    "states": 46,
+    "worse_change": 0.00055,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "fail",
+    "D191_beside": "fail"
+   }
+  },
+  {
+   "breakdown": "horizon",
+   "bin": "year 3",
+   "rows": 43292,
+   "coverage_80": {
+    "champion": 0.69542,
+    "candidate": 0.69611,
+    "change": 0.00069,
+    "se": 0.0005,
+    "n": 43292,
+    "states": 46,
+    "distance_to_band": [
+     0.00458,
+     0.00389
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.40929,
+    "candidate": 0.40906,
+    "change": -0.00023,
+    "se": 0.0005,
+    "n": 43292,
+    "states": 46,
+    "distance_to_band": [
+     0.0,
+     0.0
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.46974,
+    "candidate": 0.46989,
+    "change": 0.00015,
+    "se": 0.00017,
+    "n": 43292,
+    "states": 46,
+    "worse_change": 0.00032,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "pass",
+    "D191_beside": "pass"
+   }
+  },
+  {
+   "breakdown": "horizon",
+   "bin": "year 4",
+   "rows": 43274,
+   "coverage_80": {
+    "champion": 0.66527,
+    "candidate": 0.6656,
+    "change": 0.00032,
+    "se": 0.00058,
+    "n": 43274,
+    "states": 46,
+    "distance_to_band": [
+     0.03473,
+     0.0344
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.38619,
+    "candidate": 0.38469,
+    "change": -0.0015,
+    "se": 0.0008,
+    "n": 43274,
+    "states": 46,
+    "distance_to_band": [
+     0.01381,
+     0.01531
+    ],
+    "C2": "pass",
+    "D191_beside": "fail"
+   },
+   "wis": {
+    "champion": 0.50927,
+    "candidate": 0.50924,
+    "change": -3e-05,
+    "se": 0.00025,
+    "n": 43274,
+    "states": 46,
+    "worse_change": -6e-05,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "pass",
+    "D191_beside": "pass"
+   }
+  },
+  {
+   "breakdown": "horizon",
+   "bin": "year 5",
+   "rows": 43257,
+   "coverage_80": {
+    "champion": 0.6626,
+    "candidate": 0.66329,
+    "change": 0.00069,
+    "se": 0.00041,
+    "n": 43257,
+    "states": 46,
+    "distance_to_band": [
+     0.0374,
+     0.03671
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "coverage_50": {
+    "champion": 0.38856,
+    "candidate": 0.38787,
+    "change": -0.00069,
+    "se": 0.0007,
+    "n": 43257,
+    "states": 46,
+    "distance_to_band": [
+     0.01144,
+     0.01213
+    ],
+    "C2": "pass",
+    "D191_beside": "pass"
+   },
+   "wis": {
+    "champion": 0.52909,
+    "candidate": 0.52887,
+    "change": -0.00022,
+    "se": 0.00035,
+    "n": 43257,
+    "states": 46,
+    "worse_change": -0.00042,
+    "margin": 0.01,
+    "relative": true,
+    "D211": "pass",
+    "D191_beside": "pass"
+   }
+  }
+ ],
+ "C2_pass": false,
+ "C2_failures": [
+  "type rural 50%",
+  "phase bust (start years 2005-2009) 80%",
+  "phase bust (start years 2005-2009) 50%"
+ ],
+ "W_pass": false,
+ "W_failures": [
+  "size 20 to 100",
+  "size over 100 to 1,000",
+  "type rural",
+  "phase bust (start years 2005-2009)",
+  "horizon year 1",
+  "horizon year 2"
+ ],
+ "B_pass": false,
+ "B_failures": [
+  "type rural",
+  "phase bust (start years 2005-2009)"
+ ],
+ "C1": {
+  "county_80": {
+   "champion": 0.78,
+   "candidate": 0.778,
+   "champion_txt": "0.780 vs 80% target (band 70–90%)",
+   "candidate_txt": "0.778 vs 80% target (band 70–90%)",
+   "status": "met -> met",
+   "pass": true
+  },
+  "state_80": {
+   "champion": 0.94,
+   "candidate": 0.933,
+   "champion_txt": "0.940 vs 80% target (band 70–90%)",
+   "candidate_txt": "0.933 vs 80% target (band 70–90%)",
+   "status": "not met -> not met",
+   "pass": true
+  }
+ },
+ "C1_pass": true,
+ "S_county_mae": {
+  "champion": 0.59709,
+  "candidate": 0.59756,
+  "change": 0.00046,
+  "se": 0.00026,
+  "n": 43256,
+  "states": 46,
+  "worse_change": 0.00077,
+  "margin": 0.01,
+  "relative": true,
+  "D211": "pass",
+  "D191_beside": "fail"
+ },
+ "S_state_mae": {
+  "champion": 0.36487,
+  "candidate": 0.36274,
+  "change": -0.00213,
+  "se": 0.00078,
+  "n": 727,
+  "states": 46,
+  "worse_change": -0.00584,
+  "margin": 0.03,
+  "relative": true,
+  "D211": "pass",
+  "D191_beside": "pass"
+ },
+ "S_skill_reported": {
+  "county_vs_last3": {
+   "rows": 43256,
+   "mae_last3": 0.59868,
+   "mae_champion": 0.59709,
+   "mae_candidate": 0.59756
+  },
+  "state_vs_last1": {
+   "rows": 727,
+   "mae_last1_x5": 0.30197,
+   "mae_champion": 0.36487,
+   "mae_candidate": 0.36274
+  }
+ },
+ "N_state_wis": {
+  "champion": 0.31171,
+  "candidate": 0.30978,
+  "change": -0.00193,
+  "se": 0.00062,
+  "n": 727,
+  "states": 46,
+  "worse_change": -0.00619,
+  "margin": 0.03,
+  "relative": true,
+  "D211": "pass",
+  "D191_beside": "pass"
+ },
+ "N_state_coverage_80": {
+  "champion": 0.23054,
+  "candidate": 0.22779,
+  "change": -0.00275,
+  "se": 0.00478,
+  "n": 727,
+  "states": 46,
+  "worse_change": -0.00275,
+  "margin": 0.03,
+  "relative": false,
+  "D211": "pass",
+  "D191_beside": "pass",
+  "coverage": [
+   0.5695,
+   0.5722
+  ]
+ },
+ "N_state_coverage_50": {
+  "champion": 0.16437,
+  "candidate": 0.15062,
+  "change": -0.01376,
+  "se": 0.00672,
+  "n": 727,
+  "states": 46,
+  "worse_change": -0.01376,
+  "margin": 0.03,
+  "relative": false,
+  "D211": "pass",
+  "D191_beside": "pass",
+  "coverage": [
+   0.3356,
+   0.3494
+  ]
+ },
+ "R_retrocasts": {
+  "mean_is_over_actual": [
+   13.1148,
+   12.8365
+  ],
+  "ratio": 0.9788,
+  "left_80_range": [],
+  "pass": true,
+  "cases": [
+   {
+    "case": "ca_adu_2017",
+    "candidate": "champion",
+    "is_over_actual": 0.7764,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "champion",
+    "is_over_actual": 4.5376,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "champion",
+    "is_over_actual": 0.9677,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "champion",
+    "is_over_actual": 1.0193,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "champion",
+    "is_over_actual": 62.0127,
+    "inside_80": false,
+    "drift_meta": null
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "champion",
+    "is_over_actual": 9.3748,
+    "inside_80": true,
+    "drift_meta": null
+   },
+   {
+    "case": "ca_adu_2017",
+    "candidate": "fdic",
+    "is_over_actual": 0.7764,
+    "inside_80": true,
+    "drift_meta": {
+     "last_permit_year": 2015,
+     "beta": -0.02,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "mpls_2040_2019",
+    "candidate": "fdic",
+    "is_over_actual": 4.4962,
+    "inside_80": true,
+    "drift_meta": {
+     "last_permit_year": 2018,
+     "beta": -0.055,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "nh_adu_2017",
+    "candidate": "fdic",
+    "is_over_actual": 0.9677,
+    "inside_80": true,
+    "drift_meta": {
+     "last_permit_year": 2015,
+     "beta": -0.02,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "houston_lot_size_2013",
+    "candidate": "fdic",
+    "is_over_actual": 1.0936,
+    "inside_80": true,
+    "drift_meta": {
+     "last_permit_year": 2011,
+     "beta": -0.04,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "portland_rip_2020",
+    "candidate": "fdic",
+    "is_over_actual": 60.7778,
+    "inside_80": false,
+    "drift_meta": {
+     "last_permit_year": 2019,
+     "beta": -0.045,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   },
+   {
+    "case": "austin_home_2023",
+    "candidate": "fdic",
+    "is_over_actual": 8.9073,
+    "inside_80": true,
+    "drift_meta": {
+     "last_permit_year": 2022,
+     "beta": -0.035,
+     "signal_public_by_as_of": true,
+     "drift_is_zero": false
+    }
+   }
+  ]
+ },
+ "county_coverage_reported": {
+  "80": [
+   0.6816,
+   0.6818
+  ],
+  "50": [
+   0.3656,
+   0.3649
+  ]
+ },
+ "gates": {
+  "T1_county_wis": false,
+  "T2_state_wis": true,
+  "C1": true,
+  "C2": false,
+  "W": false,
+  "B": false,
+  "S_county_mae": true,
+  "S_state_mae": true,
+  "N_state_wis": true,
+  "N_state_coverage_80": true,
+  "N_state_coverage_50": true,
+  "R": true
+ },
+ "adopt": false
+}

@@ -1,0 +1,134 @@
+"""D-217: every fetch passes the terms-and-robots guard; on bls.gov only BLS's documented data products."""
+
+import urllib.error
+
+import pytest
+
+from pipeline import http, source_access as A
+
+
+@pytest.fixture(autouse=True)
+def _fresh(monkeypatch):
+    A._ROBOTS.clear()
+    yield
+    A._ROBOTS.clear()
+
+
+def test_bls_only_documented_qcew_products():
+    for ok in ("https://data.bls.gov/cew/data/api/2024/a/industry/2361.csv",
+               "https://data.bls.gov/cew/data/api/2019/3/area/42003.csv",
+               "https://data.bls.gov/cew/data/files/1995/csv/1995_annual_singlefile.zip",
+               "https://data.bls.gov/cew/data/files/2003/csv/2003_annual_by_industry.zip"):
+        assert "D-217" in A.check(ok)
+    for bad in ("https://www.bls.gov/lau/laucnty24.xlsx", "https://www.bls.gov/cew/", "https://data.bls.gov/cew/apps/data_views/data_views.htm",
+                "https://api.bls.gov/publicAPI/v1/timeseries/data/", "https://download.bls.gov/pub/time.series/la/la.data.0.CurrentU",
+                "https://data.bls.gov/cew/data/api/2024/a/industry/2361.csv?x=1", "http://data.bls.gov/cew/data/api/2024/a/industry/2361.csv"):
+        with pytest.raises(A.AccessRefused):
+            A.check(bad)
+
+
+def test_unregistered_host_is_refused():
+    with pytest.raises(A.AccessRefused, match="no recorded terms basis"):
+        A.check("https://www.freddiemac.com/pmms")
+
+
+def test_robots_disallow_refuses_a_registered_host(monkeypatch):
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nDisallow: /private/\n")
+    assert A.check("https://www2.census.gov/econ/bps/County/co2020a.txt")
+    with pytest.raises(A.AccessRefused, match="disallowed"):
+        A.check("https://www2.census.gov/private/x.txt")
+
+
+def test_unreadable_robots_refuses(monkeypatch):
+    def boom(u):
+        raise A.AccessRefused(f"{u}: robots unreadable (HTTP 500)")
+    monkeypatch.setattr(A, "_robots_text", boom)
+    with pytest.raises(A.AccessRefused, match="unreadable"):
+        A.check("https://www2.census.gov/econ/bps/County/co2020a.txt")
+
+
+def test_open_url_runs_the_guard_before_any_request(monkeypatch):
+    calls = []
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: calls.append(a) or (_ for _ in ()).throw(AssertionError("network")))
+    with pytest.raises(A.AccessRefused):
+        http.open_url("https://www.bls.gov/lau/laucnty24.xlsx", timeout=5)
+    with pytest.raises(A.AccessRefused):
+        http.open_url("https://unregistered.example.org/data.csv", timeout=5)
+    assert calls == []
+
+
+def test_every_sources_yaml_source_has_a_terms_basis():
+    import yaml
+    from urllib.parse import urlparse
+    reg = A.registry()
+    for s in yaml.safe_load((A.ROOT / "pipeline/sources.yaml").read_text())["sources"]:
+        h = urlparse(s["url"]).hostname
+        if A.is_bls(h):
+            continue  # BLS: documented products only (above)
+        assert h in reg or s.get("license_status") != "ok", s["id"]
+
+
+def test_a_redirect_is_checked_again(monkeypatch):
+    monkeypatch.setattr(A, "_robots_text", lambda u: "")
+    h = http._CheckedRedirect()
+    req = http.request("https://www2.census.gov/x")
+    with pytest.raises(A.AccessRefused):
+        h.redirect_request(req, None, 302, "Found", {}, "https://unregistered.example.org/y")
+    with pytest.raises(A.AccessRefused):
+        h.redirect_request(req, None, 302, "Found", {}, "https://www.bls.gov/cew/")
+    assert h.redirect_request(req, None, 302, "Found", {}, "https://www2.census.gov/z") is not None
+
+
+def test_only_a_plain_robots_txt_is_exempt():
+    assert A.is_robots_fetch("https://www2.census.gov/robots.txt")
+    assert A.is_robots_fetch("https://data.bls.gov/robots.txt")
+    for u in ("https://www2.census.gov/x/robots.txt", "https://www.bls.gov/robots.txt/../lau/x.xlsx",
+              "https://www2.census.gov/robots.txt?x=1", "http://www2.census.gov/robots.txt"):
+        assert not A.is_robots_fetch(u)
+
+
+def test_every_planned_url_of_every_data_source_passes_or_is_a_named_refusal(monkeypatch):
+    """Walk each adapter's planned URLs offline: each host has a terms basis, except the BLS series D-217 limits."""
+    import importlib
+    from pipeline.run import load_sources
+    limited = {"bls_ppi_residential_inputs", "bls_laus_county"}
+    monkeypatch.setattr(A, "_robots_text", lambda u: "")
+    for s in load_sources(retrocast=True):
+        ad = importlib.import_module(s["adapter"])
+        req = getattr(ad, "requests", None)
+        try:
+            planned = [u for u, *_ in (req(s) if req else ad.files(s))]
+        except Exception:  # adapters that resolve URLs at run time over the network are covered by the redirect check
+            continue
+        for u in planned:
+            if s["id"] in limited:
+                with pytest.raises(A.AccessRefused):
+                    A.check(u)
+            else:
+                assert A.check(u), (s["id"], u)
+
+
+def test_a_bandwidth_stop_or_network_failure_is_not_a_refusal(monkeypatch):
+    from pipeline import bandwidth
+
+    def stop(url, timeout=30):
+        raise bandwidth.BandwidthStop("per-run cap")
+    monkeypatch.setattr("pipeline.http.fetch_bytes", stop)
+    with pytest.raises(bandwidth.BandwidthStop):
+        A.check("https://www2.census.gov/econ/bps/County/co2020a.txt")
+    assert not A._ROBOTS  # not cached
+
+    def down(url, timeout=30):
+        raise OSError("connection reset")
+    monkeypatch.setattr("pipeline.http.fetch_bytes", down)
+    with pytest.raises(A.RobotsUnavailable):
+        A.check("https://www2.census.gov/econ/bps/County/co2020a.txt")
+    assert not A._ROBOTS
+
+
+def test_a_limited_source_keeps_its_previous_provenance_record(tmp_path):
+    import json
+    from pipeline import run as R
+    (tmp_path / "provenance.json").write_text(json.dumps({"sources": [{"id": "bls_laus_county", "files": [{"sha256": "x"}], "output_sha256": "y"}]}))
+    assert R._previous_record(tmp_path, "bls_laus_county")["output_sha256"] == "y"
+    assert R._previous_record(tmp_path, "other") is None

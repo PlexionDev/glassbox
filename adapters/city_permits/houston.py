@@ -40,7 +40,8 @@ def _resolve(url: str) -> str:
     except urllib.error.HTTPError as e:
         loc = e.headers.get("Location") or ""
         if e.code in (301, 302, 303, 307, 308) and loc:
-            if not loc.startswith("https://s3.amazonaws.com"):
+            from urllib.parse import urlparse
+            if urlparse(loc).scheme != "https" or urlparse(loc).hostname != "s3.amazonaws.com":
                 raise RuntimeError(f"houston summary: unexpected redirect target {loc.split('?')[0]}") from e
             return loc.replace("amazonaws.com:443/", "amazonaws.com/")
         raise

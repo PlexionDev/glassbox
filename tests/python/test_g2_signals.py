@@ -38,3 +38,25 @@ def test_backtests_seal_the_early_permit_file_and_report_the_drop():
         f = S.out_dir(n) / "rows.json"
         if f.exists():  # outputs are not committed; when present, the back-test's own drop is recorded
             assert json.loads(f.read_text())["settings"]["sealed_excluded"]["county_years_dropped"] > 0
+
+
+def test_fdic_signal_is_the_log_change_of_december_balances(tmp_path, monkeypatch):
+    import json as _j
+    monkeypatch.setattr(S, "RAW", tmp_path)
+    (tmp_path / S.SIGNALS["fdic"]["file"]).write_text(_j.dumps({"2007": {"PA": 200.0, "XX": 5}, "2008": {"PA": 100.0}, "2009": {"PA": 0}}))
+    S._X.pop("fdic", None)
+    assert abs(S.x_of("fdic", 2008, "42") - math.log(0.5)) < 1e-12
+    assert S.x_of("fdic", 2009, "42") is None  # a zero balance leaves x missing
+    S._X.pop("fdic", None)
+
+
+def test_qcew_signal_is_lagged_one_year(tmp_path, monkeypatch):
+    import json as _j
+    monkeypatch.setattr(S, "RAW", tmp_path)
+    (tmp_path / S.SIGNALS["qcew"]["file"]).write_text(_j.dumps({"42": {"2007": {"2361": 50.0, "238": 50.0}, "2008": {"2361": 25.0, "238": 25.0},
+                                                                         "2009": {"2361": None, "238": 10.0}}}))
+    S._X.pop("qcew", None)
+    # x at start year 2009 uses 2008 over 2007 (2009's averages are not public by 1 June 2010)
+    assert abs(S.x_of("qcew", 2009, "42") - math.log(0.5)) < 1e-12
+    assert S.x_of("qcew", 2010, "42") is None  # a suppressed component leaves the year missing
+    S._X.pop("qcew", None)
