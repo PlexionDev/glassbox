@@ -5636,6 +5636,23 @@
    "rule": "KEEP only if the golden field diff shows only those two text leaves changed (both modes; masked states pass/fail only).",
    "registered": "2026-10-19",
    "decisions": "D-206"
+  },
+  {
+   "id": "E-157",
+   "date": "2026-10-19",
+   "stage": "G0 measurement audit (D-206; Paul 2026-10-19 model plan, item 4)",
+   "role": "validation",
+   "title": "Training outcomes observed by each origin: rolling-origin calibration pool for back-test range widths (--loo-rolling), coverage reported on leak-free origins; --as-of refuses all-origin metro and split pools",
+   "hypothesis": "The audit found no post-origin outcome in any fit of the central forecast (as-of builds cut every table at the last published year; back-test inputs end at the origin). Two leaks touch widths and pooled fits: (1) --loo pools for back-test range widths exclude only overlapping windows, so origins 2010-2014 take widths from later origins (2016-2019) whose outcomes run to 2024; (2) --baseline-metro and --baseline-split accept all-origin pools in as-of runs with no guard (both candidates were rejected, but the path is live). Also disclosed, not changed: adu_place_noise_sd is fitted on 2022-2023 county-years and used as-is in the 2017 ADU retrocasts.",
+   "change": "cli/baseline-backtest.ts: --loo-rolling (pool rows whose outcome window ended by the scored origin, o + H <= origin; refuses an origin with no such rows); cli/run.ts: --as-of refuses --baseline-metro and --baseline-split; tests for both; pipeline/humming.py reports criterion 1 coverage on the leak-free origins (2016, 2018, 2019, whose --loo pools already hold only earlier origins) beside the all-origin figure.",
+   "commands": [
+    "node cli/baseline-backtest.ts (benchmark-table command, --rows yes) --out outputs/g0/bt_rows.json",
+    "make humming"
+   ],
+   "expected": "Production central forecasts unchanged (goldens unchanged). Coverage on leak-free origins differs from the all-origin figure; reported exactly beside the 80% target.",
+   "rule": "Reporting and guard fix: KEEP if goldens are unchanged and the tests pass; the leak-free coverage is reported beside the current all-origin coverage, and if it moves criterion 1's status the coordinator decides which is the headline.",
+   "registered": "2026-10-19",
+   "decisions": "D-206"
   }
  ]
 }

@@ -780,3 +780,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-155 scored (D-206): stable low-imputation counties not more accurate within size bands; imputation explains none of the baseline error | uv run python -m pipeline.g0_bps_reporting |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | G0 (D-206): pre-registered E-156 (measurement map; two output labels corrected, text only) | none (registration only) |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-156 (D-206): measurement map and test; outcome and net-homes labels corrected (text only); goldens accepted after a field diff (two text leaves) | make golden and golden-ci; field diff; law tests |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | G0 (D-206): pre-registered E-157 (rolling-origin width pools, as-of pool guard, leak-free coverage) | none (registration only) |
