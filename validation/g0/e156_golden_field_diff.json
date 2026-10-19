@@ -1,0 +1,117 @@
+{
+ "experiment": "E-156",
+ "rule": "only the allowed leaves changed; nothing added or removed (run_id and reproduce excluded)",
+ "allowed": [
+  "^/outcome$",
+  "^/value_gap/net_homes_five_year/definition$"
+ ],
+ "modes": {
+  "fixtures": {
+   "33": {
+    "pass": true,
+    "changed": 2,
+    "changed_paths": [
+     "/outcome",
+     "/value_gap/net_homes_five_year/definition"
+    ],
+    "unexpected_changed": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "42": {
+    "pass": true,
+    "changed": 2,
+    "changed_paths": [
+     "/outcome",
+     "/value_gap/net_homes_five_year/definition"
+    ],
+    "unexpected_changed": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "44": {
+    "pass": true,
+    "changed": 2,
+    "changed_paths": [
+     "/outcome",
+     "/value_gap/net_homes_five_year/definition"
+    ],
+    "unexpected_changed": 0,
+    "removed": 0,
+    "added": 0
+   }
+  },
+  "live": {
+   "06": {
+    "pass": true,
+    "changed": 2,
+    "changed_paths": [
+     "/outcome",
+     "/value_gap/net_homes_five_year/definition"
+    ],
+    "unexpected_changed": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "12": {
+    "pass": true,
+    "changed": 2,
+    "changed_paths": [
+     "/outcome",
+     "/value_gap/net_homes_five_year/definition"
+    ],
+    "unexpected_changed": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "33": {
+    "pass": true,
+    "changed": 2,
+    "changed_paths": [
+     "/outcome",
+     "/value_gap/net_homes_five_year/definition"
+    ],
+    "unexpected_changed": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "39": {
+    "pass": true,
+    "changed": 2,
+    "changed_paths": [
+     "/outcome",
+     "/value_gap/net_homes_five_year/definition"
+    ],
+    "unexpected_changed": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "42": {
+    "pass": true,
+    "changed": 2,
+    "changed_paths": [
+     "/outcome",
+     "/value_gap/net_homes_five_year/definition"
+    ],
+    "unexpected_changed": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "48": {
+    "pass": true,
+    "changed": 2,
+    "changed_paths": [
+     "/outcome",
+     "/value_gap/net_homes_five_year/definition"
+    ],
+    "unexpected_changed": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "53": {
+    "pass": true
+   }
+  }
+ },
+ "pass": true
+}

@@ -1,0 +1,29 @@
+{
+ "decision": "D-206",
+ "experiment": "E-156",
+ "description": "Every run output's definition and the source it is validated against (G0 item 1). in_bps: whether Census BPS (new privately-owned residential construction authorized by permit) counts it. A test (tests/python/test_g0_measurement_map.py) fails if an output BPS does not count is scored against BPS, or if a scored source counts one project more than once without a guard.",
+ "outputs": [
+  {"output": "baseline (five-year and yearly totals; value_gap.net_homes_five_year.new_permitted)", "definition": "BPS county units_total: units in new 1, 2, 3-4 and 5+ unit buildings authorized", "in_bps": true,
+   "validated_against": ["BPS county annual files (baseline back-test, humming, scorecard)", "BPS place files (place retrocasts: houston units_1; austin, mpls, portland units 2-4)"], "multiple_records": "none: BPS files are jurisdiction totals"},
+  {"output": "scenarios[*].increment_vs_baseline (missing middle, parking, TOD, fees, levers)", "definition": "increment in BPS units over current law", "in_bps": true,
+   "validated_against": ["BPS place files (retrocasts)"], "multiple_records": "none",
+   "caveat": "missing-middle uptake is borrowed from Portland's middle-housing report, which may include conversions and ADUs; it is scored against BPS new 2-4 unit buildings, so the uptake may be high for new construction (raised for G1)"},
+  {"output": "scenarios[adu_benchmark]", "definition": "detached ADUs of at least 600 sq ft (new buildings: BPS counts a detached ADU as a new 1-unit building where reported separately)", "in_bps": "partly",
+   "validated_against": ["California HCD Annual Progress Reports Table A2 ADU permits (ca_adu_2017, hide-one-county uptake, locked test)", "New Hampshire town reports (nh_adu_2017)", "Oregon DLCD city reports (transfer)"], "multiple_records": "HCD: rows kept only where the building-permit date falls in the report year (one row per project-permit); town and city reports are counts"},
+  {"output": "adu_all_types_scenario, side_by_side.all_adu_types_five_year_total, adu_types_variant", "definition": "detached ADUs plus garage and interior conversions, junior ADUs and attached additions", "in_bps": false,
+   "validated_against": ["HCD all-type ADU permits (as-of retrocast fits all permits)"], "multiple_records": "as above"},
+  {"output": "value_gap.net_homes_five_year.manufactured_homes_placed_not_in_permit_counts; manufactured_housing_scenario chassis channel", "definition": "manufactured homes placed (MHS shipments x regional placement ratio)", "in_bps": false,
+   "validated_against": ["Census Manufactured Housing Survey state placements 2009-2013"], "multiple_records": "none"},
+  {"output": "value_gap.net_homes_five_year.vacant_returned_net and total", "definition": "long-term vacant homes returned to use, net of homes newly going vacant and of long-term vacant homes lost from the stock (ACS other-vacant change; HUD CINCH loss share); other demolitions not modeled", "in_bps": false,
+   "validated_against": ["external plan and need figures only (not a data score)"], "multiple_records": "none"},
+  {"output": "homes_reaching_market_five_year (releases by older owners)", "definition": "turnover of existing homes", "in_bps": false,
+   "validated_against": ["2010 to 2020 census owner tenure by age (release back-test)"], "multiple_records": "none"},
+  {"output": "office_conversion_scenario", "definition": "homes from office conversions started", "in_bps": false, "validated_against": [], "multiple_records": "none"},
+  {"output": "lihtc expansion line", "definition": "homes placed in service", "in_bps": false, "validated_against": [], "multiple_records": "none"},
+  {"output": "starts or completions", "definition": "not modeled", "in_bps": null, "validated_against": [], "multiple_records": "n/a"}
+ ],
+ "record_level_sources": {
+  "city permit adapters (pipeline/city_permits.py)": "used only for the D-107 permit-truth plan; no committed case scores on them (every case's permit_truth is null). Dedup: San Francisco by permit number; Austin caps units per master permit; Minneapolis by OBJECTID between its queries; Pittsburgh and Houston none; no adapter links application, amendment or certificate-of-occupancy records. Before any case scores on them, each must collapse a project's records to one.",
+  "HCD APR Table A2": "one row per project and report year; kept only where the permit-issue year equals the report year, so a project's later entitlement or certificate-of-occupancy rows are not counted again"
+ }
+}
