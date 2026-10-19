@@ -42,7 +42,7 @@ import { buildNHStarterBill, checkNHStarterBill, NH_TEMPLATES } from "./starter_
 import { clockIndependence, estimates, library, loopholeRecords, MIDDLE_NOT_ASSESSED, prevalencePA, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, statusText, type BillNo, type Finding } from "./loopholes.ts";
 import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, starterEstimatesExtract, starterEstimatesHtml, starterReportHtml, verifyExtract, verifyStarterExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
-import { checkTarget, reachHtml, type CheckResult } from "./reach.ts";
+import { checkTarget, mpcReading, reachHtml, type CheckResult } from "./reach.ts";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -430,7 +430,9 @@ function loopholes(v: Record<string, any>): number {
   writeFileSync(join(out, "report.html"), html);
   if (v["export-durability"]) {
     if (!ests.length) throw new Error("--export-durability needs both runs");
-    const doc = { ...durabilityDocument(lib, findings, ests, pa.snapshot_date, PACKAGE_VERSION), law_inputs: lawInputs(snaps), ...(pairing ? { coverage_pairing: pairing } : {}) };
+    const doc = { ...durabilityDocument(lib, findings, ests, pa.snapshot_date, PACKAGE_VERSION), law_inputs: lawInputs(snaps), ...(pairing ? { coverage_pairing: pairing } : {}),
+      // The reading the briefs state for SB 1346's reach, from the reach rows (D-204).
+      reach_readings: [{ bill: "SB 1346", reading: mpcReading(pa) }] };
     const errs = validate(readJson(join(PKG_ROOT, "schemas/durability-comparison.schema.json")) as never, doc);
     if (errs.length) throw new Error(errs.join("; "));
     writeFileSync(join(REPO, "docs/generated/runs/pa_durability.json"), JSON.stringify(doc, null, 1) + "\n");

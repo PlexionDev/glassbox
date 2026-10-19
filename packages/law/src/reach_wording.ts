@@ -30,7 +30,7 @@ import { readFileSync } from "node:fs";
 const CONFIG = JSON.parse(readFileSync(new URL("../data/reach_wording.json", import.meta.url), "utf8"));
 
 export interface Subject { id: string; state: string; names: RegExp; notReached: { label: string; rx: RegExp }[]; reached: { label: string; rx: RegExp }[];
-  uncertain: { label: string; rx: RegExp; decision: string }[] }
+  uncertain: { label: string; rx: RegExp; decision: string }[]; requiredCaveat?: string }
 type Snap = { jurisdiction: { abbr: string }; records: Record<string, any[]> };
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -61,7 +61,7 @@ function names(rows: any[], short: boolean): { label: string; rx: RegExp }[] {
 /** The statutes of one snapshot, with what each reaches (data/reach_wording.json; rows from the snapshot). */
 export function subjects(snap: Snap): Subject[] {
   const st = snap.jurisdiction.abbr;
-  const conf = (CONFIG.states[st] ?? []) as { id: string; reach_statutes: string[]; names: string }[];
+  const conf = (CONFIG.states[st] ?? []) as { id: string; reach_statutes: string[]; names: string; required_caveat?: string }[];
   const reach = snap.records["reach"] ?? [];
   return conf.map((c) => {
     // A bill's own rows replace the base statute's rows class by class (as the reach check reads them).
@@ -72,7 +72,7 @@ export function subjects(snap: Snap): Subject[] {
     const eff = (r: any) => (r.covered === "uncertain" ? r.modeled_reading : r.covered);
     const unc = rows.filter((r) => r.covered === "uncertain");
     return { id: c.id, state: st, names: new RegExp(c.names, "g"), notReached: names(rows.filter((r) => eff(r) !== "y"), true), reached: names(rows.filter((r) => eff(r) === "y"), false),
-      uncertain: unc.flatMap((r) => names([r], eff(r) !== "y").map((n) => ({ ...n, decision: String(r.decision ?? "") }))) };
+      uncertain: unc.flatMap((r) => names([r], eff(r) !== "y").map((n) => ({ ...n, decision: String(r.decision ?? "") }))), ...(c.required_caveat ? { requiredCaveat: c.required_caveat } : {}) };
   });
 }
 
@@ -140,7 +140,9 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
     // A place whose reach record is uncertain, named as the object of a reach verb or exclusion phrase tied to its
     // statute: the sentence needs a hedge (D-201). Names the statute settles (reached or not, e.g. a county named
     // after the city) are masked first.
-    const hedged = (sub: Subject) => HEDGE.test(s) || sub.uncertain.some((u) => u.decision && u.decision.split(/;\s*/).some((d) => d && s.includes(d)));
+    // A statute with a required caveat (SB 1346 / the MPC, D-204) needs that caveat itself; others a hedge.
+    const hedged = (sub: Subject) => sub.requiredCaveat ? s.includes(sub.requiredCaveat)
+      : HEDGE.test(s) || sub.uncertain.some((u) => u.decision && u.decision.split(/;\s*/).some((d) => d && s.includes(d)));
     // The place as the subject: the statute is named after the phrase.
     for (const v of s.matchAll(PASSIVE)) {
       const sub = mentions.filter((m) => m.at > v.index!).sort((a, b) => a.at - b.at)[0]?.sub ?? subs.find((x) => x.id === fallback);
@@ -149,7 +151,7 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
       const cut = Math.max(...[...head.matchAll(new RegExp(BREAK.source, "g"))].map((m) => m.index! + m[0].length), 0);
       const clause = head.slice(cut);
       for (const u of sub.uncertain) if (new RegExp(u.rx.source, u.rx.flags.replace("g", "")).test(clause))
-        add(`${where}: states the reach of ${sub.id} for ${u.label} with no hedge (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
+        add(`${where}: states the reach of ${sub.id} for ${u.label} with no ${sub.requiredCaveat ? `caveat ('${sub.requiredCaveat}')` : "hedge"} (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
     }
     for (const v of [...s.matchAll(REACH_VERB), ...s.matchAll(EXCLUDE)]) {
       const sub = subjectAt(v.index!);
@@ -157,7 +159,7 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
       const settled = [...sub.reached, ...sub.notReached].filter((r) => !sub.uncertain.some((x) => x.label === r.label));
       const obj = settled.reduce((x, r) => x.replace(new RegExp(r.rx.source, "gi"), (q) => "\u2063".repeat(q.length)), object(v.index!, v[0].length));
       for (const u of sub.uncertain) if (new RegExp(u.rx.source, u.rx.flags.replace("g", "")).test(obj))
-        add(`${where}: states the reach of ${sub.id} for ${u.label} with no hedge (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
+        add(`${where}: states the reach of ${sub.id} for ${u.label} with no ${sub.requiredCaveat ? `caveat ('${sub.requiredCaveat}')` : "hedge"} (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
     }
     // A place the statute does not reach, named in a clause with no exclusion word (only in a sentence that states
     // something: a table cell or a list of names is not checked by this rule). A colon or semicolon list inherits its

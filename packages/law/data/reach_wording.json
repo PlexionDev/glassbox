@@ -1,8 +1,9 @@
 {
- "note": "Names that refer to each amended statute, for the reach wording guard (packages/law/src/reach_wording.ts; Paul, 2026-10-18; D-197). reach_statutes are the snapshot's reach-row statutes whose rows say what the statute reaches (a bill's own rows replace the base statute's, class by class). A state plugs in by adding its statutes here; its places and classes come from its reach rows.",
+ "note": "Names that refer to each amended statute (required_caveat, D-204: a statement of an uncertain place's reach under that statute must carry this caveat, taken from the reach rows, not only a hedge), for the reach wording guard (packages/law/src/reach_wording.ts; Paul, 2026-10-18; D-197). reach_statutes are the snapshot's reach-row statutes whose rows say what the statute reaches (a bill's own rows replace the base statute's, class by class). A state plugs in by adding its statutes here; its places and classes come from its reach rows.",
  "states": {
   "PA": [
-   {"id": "SB 1346 / the MPC", "reach_statutes": ["MPC (Act 247 of 1968)", "MPC as amended by SB 1346 PN 1747"], "names": "\\bMPC\\b|Municipalities Planning Code|Planning Code|\\bSB ?1346\\b"},
+   {"id": "SB 1346 / the MPC", "reach_statutes": ["MPC (Act 247 of 1968)", "MPC as amended by SB 1346 PN 1747"], "names": "\\bMPC\\b|Municipalities Planning Code|Planning Code|\\bSB ?1346\\b",
+    "required_caveat": "whether \"home rule municipality\" brings them in is a question for counsel"},
    {"id": "HB 2186 / Title 53", "reach_statutes": ["53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373"], "names": "\\bHB ?2186\\b|Title 53|53 Pa\\.C\\.S\\."}
   ],
   "NH": [

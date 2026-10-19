@@ -16,8 +16,8 @@ status:
     - "First consideration, July 12, 2026"
 scenario: adu_benchmark
 overlay_note: >-
-  SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the
-  Municipalities Planning Code does not govern (--exclude-places): Philadelphia County drops out, and
+  SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh (--exclude-places;
+  the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel): Philadelphia County drops out, and
   Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024).
   The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); it
   covers every ADU permit on the reached lots, current-law ADUs included (E-083), and its ADUs are reported as a
@@ -76,8 +76,8 @@ clauses:
     reading: >-
       The bill amends the Municipalities Planning Code, which governs cities of the second class A and
       third class, boroughs, incorporated towns, townships and counties of the second through eighth
-      classes. It excludes Philadelphia (a city of the first class) and Pittsburgh (a city of the second
-      class), which the Planning Code does not govern.
+      classes. It leaves out Philadelphia (a city of the first class) and Pittsburgh (a city of the second
+      class): the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel.
     also_cites:
       - source: MPC_ACT247_P6
         quote: "\"Municipality,\" any city of the second class A or third"
@@ -87,8 +87,7 @@ clauses:
         caveat: true
         reading: >-
           Caveat: section 107 also lists "home rule municipality", and Philadelphia and Pittsburgh both have
-          home rule charters. The exclusion follows the standard reading that the Planning Code does not govern
-          cities of the first and second class; the reading is being confirmed.
+          home rule charters: the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel.
     values: {cities_of_first_class: false, cities_of_second_class: false, municipalities_excluded: Philadelphia and Pittsburgh (see municipal_exclusions)}
     model:
       kind: flag

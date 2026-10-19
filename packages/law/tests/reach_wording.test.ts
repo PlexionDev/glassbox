@@ -53,11 +53,9 @@ test("the guard fails on wording that contradicts a reach record (and passes the
     "HB 2186 omits Philadelphia.", "HB 2186 leaves Pittsburgh outside its reach."];
   for (const b of bad) assert.ok(wordingErrors(b, SUBS_PA, null).length > 0, `not caught: ${b}`);
   assert.ok(wordingErrors("Attached lots are not counted, so the estimate is likely low, most in Philadelphia and Pittsburgh.", SUBS_PA, MPC).length > 0, "a brief about SB 1346 placing its estimate in an excluded city");
-  const good = ["SB 1346 amends the Municipalities Planning Code, which in the project reading (D-093) does not govern Philadelphia or Pittsburgh.", "HB 2186 covers Philadelphia and Pittsburgh (Title 53 reading).",
-    "It excludes Philadelphia (a city of the first class) and Pittsburgh (a city of the second class), which the Planning Code does not govern, in the project reading, not a court decision.",
-    "The Senate version, SB 1346, amends the Municipalities Planning Code, which leaves out Philadelphia and Pittsburgh (whether their charters bring them in is a question for counsel).",
-    "The MPC governs cities of the second class A and third class.", "SB 1346 covers boroughs and townships but not Philadelphia or Pittsburgh (D-093).",
-    "SB 1346 covers all municipalities other than Philadelphia and Pittsburgh, an uncertain reach."];
+  const good = ["SB 1346 amends the Municipalities Planning Code: the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel.", "HB 2186 covers Philadelphia and Pittsburgh (Title 53 reading).",
+    "It leaves out Philadelphia (a city of the first class) and Pittsburgh (a city of the second class): the Planning Code does not name them; whether \"home rule municipality\" brings them in is a question for counsel.",
+    "The MPC governs cities of the second class A and third class."];
   for (const g of good) assert.deepEqual(wordingErrors(g, SUBS_PA, null), [], g);
 });
 
@@ -69,24 +67,17 @@ test("uncertain reach rows (D-201): a statement of reach needs a hedge; the mode
     "The Senate version, SB 1346, amends the Municipalities Planning Code, which leaves out Philadelphia and Pittsburgh.",
     "HB 2186 covers Philadelphia, whether or not towns object.", "Philadelphia lies outside the Municipalities Planning Code.", "Pittsburgh is not subject to SB 1346.",
     "The MPC was never applied to Philadelphia.", "Philadelphia and Pittsburgh are not governed by the Municipalities Planning Code.", "SB 1346 does not apply in Philadelphia or Pittsburgh."]) {
-    assert.ok(wordingErrors(b, SUBS_PA, null).some((e) => /with no hedge/.test(e)), `no hedge not caught: ${b}`);
+    assert.ok(wordingErrors(b, SUBS_PA, null).some((e) => /with no (hedge|caveat)/.test(e)), `no hedge not caught: ${b}`);
   }
   assert.ok(wordingErrors("SB 1346 covers Philadelphia (project reading).", SUBS_PA, null).length > 0, "a hedge does not excuse contradicting the modeled reading");
   assert.deepEqual(wordingErrors("Attached lots, which the bill also covers (the model counts detached lots only), so the estimate is likely low, most in Philadelphia.", SUBS_PA, T53), [], "a place named outside a reach claim needs no hedge");
 });
 
-/** SB 1346 brief sentences that state the MPC's exclusion with no hedge. They come from the bill layer
- *  (bills/definitions/sb1346.json, bills/rules/sb1346.yaml) and pipeline/briefs.py's SB 1346 text, and changing them
- *  waits on Paul (D-201: the one-page brief's exclusion sentence is held); any other unhedged sentence fails. */
-const HELD_SB1346 = [/: "How the run reads it: SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern \(--exclude-places\): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh \(ACS B25024\)\."$/,
-  /: "It excludes Philadelphia \(a city of the first class\) and Pittsburgh \(a city of the second class\), which the Planning Code does not govern\."$/];
-
 test("PA bill briefs: every reach sentence agrees with the bill's reach record", { skip: !existsSync(join(ROOT, "docs/generated/pa-hb2186/brief.html")) && "no docs/generated beside the package" }, () => {
   for (const [bill, fb] of [["hb2186", T53], ["sb1346", MPC]] as const) for (const f of ["brief.html", "full.html"]) {
     const p = join(ROOT, "docs/generated", `pa-${bill}`, f);
-    const errs = wordingErrors(readFileSync(p, "utf8"), SUBS_PA, fb, `pa-${bill}/${f}`);
-    const held = bill === "sb1346" ? errs.filter((e) => /with no hedge/.test(e) && HELD_SB1346.some((rx) => rx.test(e))) : [];
-    assert.deepEqual(errs.filter((e) => !held.includes(e)), []);
+    // D-204 (Paul, 2026-10-19): no sentence is held any more; every SB 1346 reach statement carries the caveat.
+    assert.deepEqual(wordingErrors(readFileSync(p, "utf8"), SUBS_PA, fb, `pa-${bill}/${f}`), []);
   }
   const dur = JSON.parse(readFileSync(join(ROOT, "docs/generated/runs/pa_durability.json"), "utf8"));
   assert.deepEqual(wordingErrors(JSON.stringify(dur.differences.map((d: any) => [d.label, d.caveat ?? ""]).flat().join(". ")), SUBS_PA, null, "pa_durability.json"), []);
@@ -124,4 +115,32 @@ test("New Hampshire plugs in: its reach records, starter bills, reach check and 
   fake.records.reach.push({ ...fake.records.reach[0], id: "NH:test", local_government_class: "city of the first class", examples: ["Testville"], covered: "n" });
   const subs = subjects(fake);
   assert.ok(wordingErrors("An amendment of RSA 674 extends to Testville.", subs, null).length > 0);
+});
+
+
+test("SB 1346 reach statements carry the reading from the reach rows (D-204): briefs, comparison, bill file, app, docs", async () => {
+  const { mpcReading } = await import("../src/reach.ts");
+  const reading = mpcReading(PA[0]);
+  assert.equal(reading, 'the MPC\'s § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel');
+  const mpc = SUBS_PA.find((s) => s.id === MPC)!;
+  assert.ok(mpc.requiredCaveat && reading.endsWith(mpc.requiredCaveat), "the guard requires the reading's own caveat");
+  for (const b of ["SB 1346 amends the Municipalities Planning Code, which in the project reading (D-093) does not govern Philadelphia or Pittsburgh.",
+    "SB 1346 excludes Philadelphia and Pittsburgh (standard Planning Code reading, confirmed against the official text)."]) {
+    assert.ok(wordingErrors(b, SUBS_PA, null).some((e) => /with no caveat/.test(e)), `caveat not required: ${b}`);
+  }
+  const dur = JSON.parse(readFileSync(join(ROOT, "docs/generated/runs/pa_durability.json"), "utf8"));
+  assert.deepEqual(dur.reach_readings, [{ bill: "SB 1346", reading }]);
+  const text = (f: string) => readFileSync(join(ROOT, f), "utf8").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  for (const f of ["docs/generated/pa-sb1346/brief.md", "docs/generated/pa-sb1346/full.md", "docs/generated/pa-hb2186/brief.md", "docs/POLICY_SCENARIO_COMPARISON.md",
+    "docs/MODEL_AND_ASSUMPTIONS.md", "docs/MODEL_ASSUMPTIONS_OVERVIEW.md"]) {
+    const t = text(f);
+    assert.ok(t.includes(reading), `${f}: the SB 1346 reading is not stated`);
+    assert.ok(!/confirmed against the official text|reading is being confirmed|standard (Planning Code )?reading/.test(t), `${f}: old wording`);
+  }
+  const sb = JSON.parse(readFileSync(join(ROOT, "bills/definitions/sb1346.json"), "utf8"));
+  assert.ok(sb.overlay.note.includes(reading) && !/confirmed/i.test(JSON.stringify(sb)));
+  for (const f of ["app/bundles.config.json", "app/public/bundles/pa/answers.json"]) {
+    const app = readFileSync(join(ROOT, f), "utf8").replace(/\\"/g, '"');
+    assert.ok(app.includes(`Municipalities Planning Code (${reading})`), `${f}: the app's SB 1346 description`);
+  }
 });

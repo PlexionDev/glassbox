@@ -180,7 +180,9 @@ def test_sb1346_home_rule_caveat_sits_in_its_own_definition():
     sb = load("sb1346")
     j = next(c for c in sb["clauses"] if c["id"] == "jurisdiction")
     cav = [x for x in j["supporting_citations"] if x.get("caveat")]
-    assert len(cav) == 1 and "home rule municipality" in cav[0]["quote"] and "being confirmed" in cav[0]["reading"]
+    # D-204 (Paul, 2026-10-19): the caveat states the reading the tool uses and the question for counsel; never "confirmed".
+    assert len(cav) == 1 and "home rule municipality" in cav[0]["quote"] and "is a question for counsel" in cav[0]["reading"]
+    assert "confirmed" not in json.dumps(sb).lower()
     for name in ["hb2186", "hb2185", "hb2155"]:
         assert "caveat" not in json.dumps(load(name)).lower()
 

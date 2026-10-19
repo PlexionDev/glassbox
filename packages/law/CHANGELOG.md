@@ -8,9 +8,12 @@ The law package has its own version, independent of the forecasting model (LAW-M
   starter bill's decision deadline, which uses the same clock) once the all-ADU-types approval clock and the
   rowhouse/attached-lot eligibility inputs land (docs/TUNING-PROGRAM.md queue; `data/pending_inputs.json`). Until
   then each is marked "pending rerun" with its two-sided bias list (D-201).
-- Held for Paul (D-201): the SB 1346 one-page brief's exclusion sentence and two SB 1346 full-brief sentences from
-  the bill layer (unhedged reach statements; listed in the reach wording test); per-district increments in the
-  starter-bill appendix.
+- Held for Paul (D-201): per-district increments in the starter-bill appendix.
+
+## Unreleased (L11, D-204)
+
+- SB 1346's reach is stated everywhere with the reading composed from the reach rows and the counsel caveat
+  (`mpcReading`; exported in pa_durability.json `reach_readings`); the reach wording guard requires that caveat.
 
 ## 0.10.0 — 2026-10-19
 
