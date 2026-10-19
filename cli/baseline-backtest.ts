@@ -73,7 +73,7 @@ import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
   naiveScale, param, pinballLog, quantile, quantiles, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
-  allocateToCounties, buildGroups, fitPoolingK, scaleGroupDraws, shareErrors, type BaselineInput, type BaselineSettings, type ShareRow,
+  allocateToCounties, buildGroups, fitPoolingK, runSplitFirst, scaleGroupDraws, shareErrors, splitPanels, type BaselineInput, type BaselineSettings, type ShareRow,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -144,6 +144,12 @@ const { values } = parseArgs({ options: {
   "builder-rule": { type: "string" },
   // E-120: write the all-origin, all-state pools (k, share errors, aggregate widths) for cli/run.ts --baseline-metro.
   "write-metro-pools": { type: "string" },
+  // E-152 (D-200): 1-4 and 5+ units forecast separately (model/src/splitFirst.ts), the 5+ series pooled by state and
+  // allocated to counties by the E-120 shares; a JSON config { pool_origins, k_grid, share_bands } with k and the share
+  // errors estimated out of sample (other states, non-overlapping windows). Absent = production.
+  "split-5plus": { type: "string" },
+  // E-152: write the all-origin, all-state split pools (k, 5+ share errors) for cli/run.ts --baseline-split.
+  "write-split-pools": { type: "string" },
   // D-193 (sentiment track A, E-146..E-150): also score the first K forecast years alone (--short-years K, 1..5), so
   // origins whose five-year window is not complete yet (2021-2024) can be scored on the years they have. Writes, to this
   // file, one row per county, origin and year h <= K with that year's outcome (o, g, s, t, h, a, p10/p25/p50/p75/p90 of
@@ -249,8 +255,8 @@ async function main(): Promise<void> {
   const damping = param(base, "trend_damping");
   const hw = v("mean_reversion_halfwidth");
   const W = v("fit_window_years");
-  type P = { geoid: string; state_fips: string; county_name: string; year: number; units_total: unknown };
-  const cols = ["geoid", "state_fips", "county_name", "year", "units_total"];
+  type P = { geoid: string; state_fips: string; county_name: string; year: number; units_total: unknown; units_5p?: unknown };
+  const cols = ["geoid", "state_fips", "county_name", "year", "units_total", ...(values["split-5plus"] ? ["units_5p"] : [])];
   let permits = await read<P>(`${DATA}/permits_county_annual.parquet`, cols);
   let early: { file: string; sha256: string; years: [number, number] } | null = null;
   if (values["early-permits"]) {
@@ -342,6 +348,10 @@ async function main(): Promise<void> {
 
   const actual = new Map<string, number>();
   for (const r of permits) actual.set(`${r.geoid}|${r.year}`, num(r.units_total) ?? NaN);
+  // E-152: 5+ units by county-year (sealed county-years already dropped with the table).
+  const large5 = new Map<string, number>();
+  if (values["split-5plus"]) for (const r of permits) large5.set(`${r.geoid}|${r.year}`, num(r.units_5p) ?? 0);
+  const largeOf = (g: string, y: number) => large5.get(`${g}|${y}`) ?? 0;
 
   const rows: Row[] = [];
   const stateRows: { origin: number; state: string; actual: number; model: number; p10: number; p90: number; pt: Record<F, number> }[] = [];
@@ -495,6 +505,59 @@ async function main(): Promise<void> {
     }
   }
 
+  // E-152 (D-200) split-5plus candidate: k and the 5+ share-allocation errors out of sample for every scored state and
+  // origin (rows of the pool origins whose windows do not overlap it, OTHER states only), as E-120's shares.
+  type SPCfg = { pool_origins: number[]; k_grid: number[]; share_bands: number[]; fixed_k?: number };
+  const SPC = values["split-5plus"] ? JSON.parse(readFileSync(values["split-5plus"], "utf8")) as SPCfg : undefined;
+  if (SPC && (values["metro-first"] || values["cycle-drift"])) throw new Error("--split-5plus is a separate candidate (E-152); not combined");
+  if (SPC && values.geography !== "county") throw new Error("--split-5plus: county geography only");
+  let sp: undefined | { fold: (origin: number, st: string | null) => { k: number; fitMeanAbs: number; share: Map<number, Float64Array>; nShare: number }; fallbacks: { share: number }; folds: Map<string, number> };
+  if (SPC) {
+    type SRow = ShareRow & { o: number; s: string; n3: number };
+    const sRows: SRow[] = [];
+    for (const po of SPC.pool_origins) {
+      for (const { st, input } of stateInputs(po)) {
+        if (!input) continue;
+        const { big } = splitPanels(input, largeOf);
+        const fut = big.counties.map((c) => Array.from({ length: H }, (_, k) => large5.get(`${c.geoid}|${po + 1 + k}`)));
+        if (fut.some((f) => f.some((x) => x === undefined))) continue; // a county without all five outcome years: the state's group not in the pool
+        const fn = fut as number[][];
+        const A = fn.reduce((a, f) => a + f.reduce((x, y) => x + y, 0), 0);
+        big.counties.forEach((c, i) => {
+          const rec = meanOfArr(c.units.slice(-SL));
+          sRows.push({ o: po, s: st, group: `${po}|${st}`, recent: rec, longRun: meanOfArr(c.units.slice(-W)), actual: fn[i]!.reduce((x, y) => x + y, 0), groupActual: A, n3: SL * rec });
+        });
+      }
+    }
+    const cache = new Map<string, ReturnType<NonNullable<typeof sp>["fold"]>>();
+    const folds = new Map<string, number>();
+    const fold = (origin: number, st: string | null) => {
+      const key = `${origin}|${st}`;
+      const hit = cache.get(key);
+      if (hit) return hit;
+      const sr = sRows.filter((r) => st === null || (r.s !== st && r.o !== origin && Math.abs(r.o - origin) >= H));
+      if (!sr.length) throw new Error(`--split-5plus: empty pool for origin ${origin}, state ${st}`);
+      const fit = SPC.fixed_k !== undefined ? { k: SPC.fixed_k, meanAbs: NaN } : fitPoolingK(sr, SL, SPC.k_grid);
+      const se = shareErrors(sr, SL, fit.k);
+      const share = new Map<number, Float64Array>();
+      for (const [b, es] of Map.groupBy(se.map((e, i) => ({ e, b: band(sr[i]!.n3, SPC.share_bands) })), (x) => x.b)) share.set(b, centredSorted(es.map((x) => x.e)));
+      const out = { k: fit.k, fitMeanAbs: fit.meanAbs, share, nShare: sr.length };
+      cache.set(key, out);
+      if (st !== null) folds.set(key, fit.k);
+      return out;
+    };
+    sp = { fold, fallbacks: { share: 0 }, folds };
+    if (values["write-split-pools"]) {
+      const all = fold(-1, null);
+      writeFileSync(values["write-split-pools"], JSON.stringify({
+        description: "E-152 split-5plus pools on all pool origins and all states (production values if adopted): pooling k and the 5+ share-allocation errors by county recent-5+-permit band (centred, sorted log errors).",
+        pool_origins: SPC.pool_origins, k: all.k, k_fit_mean_abs_share_error: +all.fitMeanAbs.toFixed(5), share_bands: SPC.share_bands, n_share_rows: all.nShare,
+        sealed_excluded: { county_years_dropped: sealedDropped, file: SEALED_FILE }, group: "state",
+        share_errors: Object.fromEntries([...all.share].sort((a, b) => a[0] - b[0]).map(([b, e]) => [b, Array.from(e, (x) => +x.toFixed(4))])),
+      }) + "\n");
+    }
+  }
+
   for (const origin of ORIGINS) {
     const pool = poolFor(origin);
     const wByF = pool ? Object.fromEntries(FORECASTERS.map((f) => [f, widths(pool, f)])) as Record<F, Map<string, Float64Array>> : undefined;
@@ -505,7 +568,12 @@ async function main(): Promise<void> {
       // A state without a full fit window before the origin is skipped (retrocast refits: Connecticut has no 1990s counties).
       if (!input) { (skippedStates[origin] ??= []).push(st); continue; }
       let res;
-      if (mf) {
+      if (sp) {
+        const f = sp.fold(origin, st);
+        const rho = estimatePersistence(input, W).rho;
+        res = runSplitFirst(input, largeOf, settingsFor(origin, rho, rangeErrors), { groupOf: () => `S|${st}`, poolingK: f.k,
+          shareErrors: (_g, n) => { const e = f.share.get(band(n, SPC!.share_bands)); if (!e) sp!.fallbacks.share++; return e; } });
+      } else if (mf) {
         const f = mf.fold(origin, st);
         const gr = buildGroups(input, mf.groupOf(origin, st));
         const n3 = new Map(gr.input.counties.map((c) => [c.geoid, SL * meanOfArr(c.units.slice(-SL))]));
@@ -710,6 +778,8 @@ async function main(): Promise<void> {
     ...(cycleFile ? { cycle_drift: { file: values["cycle-drift"], sha256: sha256(values["cycle-drift"]!), ...(cycleShape ? { shape: cycleFile.shape } : {}) } } : {}),
     ...(BUILDER ? { builder_rule: { file: values["builder-rule"], sha256: sha256(values["builder-rule"]!), threshold_points: BUILDER.threshold_points, cut: BUILDER.cut } } : {}),
     calibration, ...(calibration ? { independence, pools } : {}),
+    ...(sp ? { split_5plus: { config: values["split-5plus"], sha256: sha256(values["split-5plus"]!), settings: SPC, band_fallbacks_without_pool_errors: sp.fallbacks,
+      k_by_fold_counts: Object.fromEntries([...Map.groupBy([...sp.folds.values()], (k) => k)].sort((a, b) => a[0] - b[0]).map(([k, xs]) => [k, xs.length])) } } : {}),
     ...(mf ? { metro_first: { ...mf.meta, band_fallbacks_without_pool_errors: mf.fallbacks, k_by_fold_counts: Object.fromEntries([...Map.groupBy([...mf.folds.values()], (x) => x.k)].sort((a, b) => a[0] - b[0]).map(([k, xs]) => [k, xs.length])), k_by_origin: Object.fromEntries(ORIGINS.map((o) => [o, Object.fromEntries([...Map.groupBy([...mf!.folds].filter(([key]) => key.startsWith(`${o}|`)).map(([, x]) => x), (x) => x.k)].map(([k, xs]) => [k, xs.length]))])) } } : {}),
     early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,
     states_skipped_without_full_fit_window: skippedStates, statewide_states_summed_over_counties_with_outcomes: statewidePartial, bootstrap_reps: REPS,
