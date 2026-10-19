@@ -1,0 +1,69 @@
+{
+ "experiment": "E-155",
+ "decision": "D-209",
+ "registered": "2026-10-19",
+ "registered_commit_note": "committed and pushed on stageG/g1 before any G1 row was scored; the commit hash is in git history and the E-155 entry",
+ "status": "pre-registration: fixed before G1's back-test rows were generated or scored. Before registering, only forecast-to-forecast checks were run on one origin (G1 medians against the champion's medians; no outcome read); they set the start-level, residual-centring and share-allocation choices below.",
+ "hypothesis": "G1 (docs/G1-DESIGN.md) \u2014 quarterly national and state transitions with damped momentum, annual county shares with partially pooled responses, a calendar-pinned bridge year using the published quarters and a block bootstrap of historical years \u2014 beats the champion on pooled bias, county error and state error without being worse elsewhere.",
+ "champion": "production baseline at this commit (E-117 anchor, typical economy), cli/baseline-backtest.ts with reporting flags only (--rows yes --row-decimals 6 --row-quantiles --short-rows --short-years 5 --state-quantile-rows; production geometry adds --bridge-years 1). Widths: --loo for the full-cycle rows (2005-2020) and --loo-rolling (origin-safe, G0 E-157) for origins 2016, 2018, 2019. G0 basis for reference: county 80% coverage 0.780, state 0.940 (over-wide).",
+ "g1_specification": {
+  "data": "pipeline/g1_data.py export: state quarterly sums of current-month files (units_cm) for the 47 never-sealed states (the masked states are exactly the ever-sealed ones and are left out), national = their sum; county annual units from the champion's own table (sealed county-years dropped; early-permits table 1990-1999); every row dated; monthly files without a dated posting are taken public on the first day of the third month after the reference month (G0 2026-10-19: April year to date public by 1 June; 13 of 402 dated files came later than two months, during federal shutdowns). Three monthly files the server refuses (1992-12, 1995-09 current month; 2015-09 year to date) are rebuilt from year-to-date differences (flagged).",
+  "geometry": {
+   "champion": "information date 1 June of o+1; one published quarter of o+1; targets o+1..o+5; origins 2005-2020",
+   "production": "1 October of o+1; two published quarters; targets o+2..o+6; origins 2005-2019"
+  },
+  "defaults_fixed": "m = alpha = kappa = 0; rho = 1; gamma (county year-to-date nowcast) = 0 in this run because G0 found pre-2016 monthly files possibly revised (undetermined), and county monthly tallies are used only from dated files; block length 2 years; no width factor (ranges are simulation quantiles, origin-safe by construction); typical economy; 1,000 draws; seed 155000 + origin.",
+  "estimation": "seasonal factors: median quarter-of-year log deviation over the last 10 complete years, pooled toward the other states; phi_N by multi-step loss (H = 20 quarters, grid 0-0.99); lambda_s by least absolute deviations on the national-excluding-own growth with a block-bootstrap SE (blocks 8 quarters, 50 resamples), pooled toward the other states; phi_s by multi-step loss on the state deviation with a moving-block bootstrap SE, pooled; calib_s = median log(annual county-table state total / sum of quarters), pooled; county beta: OLS of the annual share change on the state's growth over the 15-year window, intercept dropped, pooled within state x county type (>= 10 counties) else toward other states' counties of the type, centred to share-weighted mean 1. Residuals centred to mean zero (no drift carried). Start levels: state = the level whose seasonal quarters sum to the last four published quarters; county share = the last three years' mean units over the state's (start_level_years). Shares on the log(units + 1) basis with the +1 taken back off (floored at 0, rescaled).",
+  "locked_and_sealed": "locked-family counties never fitted or scored (pooled beta, zero residuals, origin share only so the state sums; G1 county rows exclude them, and the scorer drops them from both arms through pipeline.g1_data.fit_rows / assert_no_locked); state rows: the champion's own county set per state-origin (counties with all five actual years), G1's draws summed over the same counties.",
+  "level_shift_2023": "chosen: a training-data test, not an indicator. At the first quarter of 2023, each state's seasonally adjusted growth residual minus its median Q1 residual in other years; pooled across states (precision-weighted, D-136); a level adjustment of the pre-2023 levels by each state's shrunk step is applied only if |pooled step| > 2 state-block bootstrap SEs, and only once 2023 Q1 and four later quarters are public. No back-test origin here reaches 2023 (last information date 2021-10-01), so the rule binds only production; its result is reported when production is run.",
+  "pre_2016_vintages": "disclosed: every monthly file to mid-2016 was re-posted on 2016-09-30, so its first-release content is undetermined (G0); G1 uses state quarterly aggregates from them (the safer use, G0) and no county monthly level."
+ },
+ "rows": "E-058 start years 2010-2014, 2016, 2018, 2019; full cycle 2005-2020 (bust 2005-2009, expansion 2010-2019, other 2020); origin-safe coverage and WIS rows: origins 2016, 2018, 2019 (the only origins with origin-safe champion widths). Pairs: county x start year and state x start year present in both arms; masked states absent.",
+ "targets": {
+  "rule": "each must improve by more than one state-block bootstrap SE of the improvement (2,000 resamples, seed 155)",
+  "T1": "|pooled median signed log error|, county, E-058 rows",
+  "T2": "county mean absolute log error, E-058 rows (paired)",
+  "T3": "state mean absolute log error, E-058 rows (paired)"
+ },
+ "bust_targets_reported_separately": {
+  "source": "Paul (2026-10-19): keep bust performance as a G1 target; G3: bust misses come mainly from an off-centre median",
+  "T4": "bust |median signed log error| (start years 2005-2009), county",
+  "T5a": "bust-start county 80% coverage distance from 0.80 (champion widths --loo; later outcomes, disclosed)",
+  "T5b": "bust-start county WIS",
+  "status": "named targets with their own verdicts (improve by more than one SE), reported in a separate block; they do not enter the adoption rule below, which N0b and N5 already guard on the bust side"
+ },
+ "no_worse": {
+  "rule": "D-211: fail if worse than the fixed margin, or worse by more than 2 state-clustered SEs of G1's own paired change even inside the margin; the D-191 value (one SE) and its verdict reported beside",
+  "margins": {
+   "bias": "0.02 log points",
+   "coverage": "2 points county, 3 points state",
+   "WIS / interval score": "1% county, 3% state, 5% retrocasts",
+   "mean absolute error": "1% county, 3% state (as interval scores)"
+  },
+  "N0": "full-cycle pooled |bias| and bust |bias| (county)",
+  "N1": "80% and 50% coverage distance from nominal: county and state five-year total (origin-safe origins); and county in every D-207 group: horizon year 1-5, size bin, county type, cycle phase (expansion; the origin-safe origins have no bust or other start)",
+  "N2": "|bias| for rural, suburban, urban on E-058 rows and on the full cycle",
+  "N3": "WIS (D-207, K = 2) county and state five-year total (origin-safe origins) and county in every D-207 group",
+  "N4": "six tuning retrocasts (5% margin): NOT RUN in this registration (the retrocast harness has no as-of monthly state files); required and registered under this rule before any adoption",
+  "N5": "downturn guard: county MAE, start years 2005-2009 (1%)",
+  "N6": "scenario-mode coverage: NOT RUN in this registration; required before any adoption",
+  "N7": "release rows unchanged",
+  "N8": "production geometry: |bias| (0.02), county MAE (1%), state MAE (3%), E-058 rows"
+ },
+ "adoption": "only if T1-T3 and every run no-worse check pass; even then G1 is NOT adopted until N4 and N6 are run and pass. Otherwise recorded as not adopted; goldens byte-identical.",
+ "expected": "Uncertain. The bridge year's published quarter should help year 1 at state level (T3, N8 is the check that the gain is not only the bridge year). T1 (the expansion-period low bias) is unlikely to improve much: G1 holds the recent level like the champion and draws shocks from both phases. Prior probability of passing every gate below one half.",
+ "commands": [
+  "uv run --frozen python -m pipeline.g1_data build && uv run --frozen python -m pipeline.g1_data export",
+  "champion: node cli/baseline-backtest.ts (flags above; outputs/g1/champ_*.json)",
+  "node cli/g1-backtest.ts --geometry champion --champion-state outputs/g1/champ_cycle_state.json --out outputs/g1/g1_champion.json",
+  "node cli/g1-backtest.ts --geometry production --origins 2005,...,2019 --champion-state outputs/g1/champ_prod_state.json --out outputs/g1/g1_production.json",
+  "uv run --frozen python -m pipeline.g1_score   # validation/g1/e155_result.json"
+ ],
+ "amendments_before_scoring": [
+  {
+   "n": 1,
+   "date": "2026-10-19",
+   "what": "A monthly file whose posting is more than six months after its reference month is a re-post, not the first release (st0609c.txt and st0609y.txt, posted 2018-05-23): it is dated like the 2016-09-30 bulk re-post (first day of the third month after the reference month) and disclosed as possibly revised. Found when the first G1 run stopped at origin 2006 (the quarter looked unpublished until 2018); no G1 row had been generated or scored. Gates unchanged."
+  }
+ ]
+}

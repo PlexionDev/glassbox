@@ -61,16 +61,18 @@ def test_national_series_uses_only_never_sealed_states():
                        "rep_units_cm": [1] * (len(nat) + 1), "available": ["2000-05-01"] * (len(nat) + 1)})
     out = G.national_frame(sq, nat)
     assert out["units_cm"].to_list() == [len(nat)]
-    # A quarter missing one state's year-to-date difference is dropped, not summed short.
+    # A quarter missing one state's year-to-date difference keeps its current-month sum; the year-to-date sum is null.
     sq2 = sq.with_columns(units_ytd_diff=pl.when(pl.col("state") == nat[0]).then(None).otherwise(pl.col("units_ytd_diff")))
-    assert G.national_frame(sq2, nat).height == 0
+    out2 = G.national_frame(sq2, nat)
+    assert out2["units_cm"].to_list() == [len(nat)] and out2["units_ytd_diff"].to_list() == [None]
 
 
 def test_availability_dates():
-    assert G.monthly_available(2010, 3, "2016-09-30 09:16") == "2010-05-01"  # bulk re-post: reference month + 2
-    assert G.monthly_available(2010, 12, None) == "2011-02-01"
+    assert G.monthly_available(2010, 3, "2016-09-30 09:16") == "2010-06-01"  # bulk re-post: reference month + 3
+    assert G.monthly_available(2010, 12, None) == "2011-03-01"
     assert G.monthly_available(2020, 3, "2020-04-29 08:00") == "2020-04-29"
     assert G.annual_available(2019) == "2020-06-01"
+    assert G.monthly_available(2006, 9, "2018-05-23 15:24") == "2006-12-01"  # a late re-post is not the first release
 
 
 def test_ytd_quarter_difference_never_crosses_a_gap():
@@ -105,8 +107,25 @@ def test_quarterly_frames_carry_no_annual_file_fields(tmp_path, monkeypatch):
     cq, ca = G.county_frames(files)
     for df, what in ((sq, "state"), (cq, "county")):
         G.assert_no_annual_fields(df, what)
-        assert df["available"].to_list() == ["2010-05-01"]  # Q1 2010: March files, reference month + 2
+        assert df["available"].to_list() == ["2010-06-01"]  # Q1 2010: March files, reference month + 3
     assert sa["available"].to_list() == ["2011-06-01"] and ca["available"].to_list() == ["2011-06-01"]
     assert ca["monthly_coverage"].to_list() == [50 / 55]
     with pytest.raises(AssertionError):
         G.assert_no_annual_fields(sq.with_columns(annual_units=pl.lit(1)), "leak")
+
+
+def test_locked_family_counties_never_reach_a_g1_fit_or_score():
+    locked = sorted(G.locked_counties())
+    assert locked  # county-keyed families exist
+    lk = locked[0]
+    df = pl.DataFrame({"geoid": [lk, "42003", "26081"], "year": [2015, 2015, 2019], "units": [POISON, 3, POISON],
+                       "in_locked_family": ["demand", "", ""]})
+    got = G.fit_rows(df, "fixture")
+    assert got["geoid"].to_list() == ["42003"]  # locked county and sealed county-year both gone
+    with pytest.raises(AssertionError):
+        G.assert_no_locked(df.filter(pl.col("geoid") == lk), "fixture")
+    # Refused by geoid even when the flag is missing or blank.
+    with pytest.raises(AssertionError):
+        G.assert_no_locked(pl.DataFrame({"geoid": [lk], "year": [2015]}), "fixture")
+    with pytest.raises(AssertionError):
+        G.assert_no_locked(pl.DataFrame({"geoid": ["42003"], "in_locked_family": ["lot_room"]}), "fixture")

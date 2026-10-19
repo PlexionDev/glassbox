@@ -161,10 +161,18 @@ const { values } = parseArgs({ options: {
   // main output changes (golden outputs unaffected); the five-year rows are written to --out as before.
   "short-rows": { type: "string" },
   "short-years": { type: "string", default: "2" },
+  // G1 (D-209, E-155): also write each state-origin row's five-year-total draw quantiles p05-p95 and the counties summed
+  // (those with all five actual years), so a candidate can be paired on the same county set. Reporting only.
+  "state-quantile-rows": { type: "string" },
+  // G1 (D-209): production geometry, one unreported bridge year (as cli/run.ts, D-019): targets are origin+2..origin+6.
+  // Default 0 (targets origin+1..origin+5, every output as before).
+  "bridge-years": { type: "string", default: "0" },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
 const H = 5;
+const BRIDGE = Number(values["bridge-years"]);
+if (![0, 1].includes(BRIDGE)) throw new Error("--bridge-years must be 0 or 1");
 const DATA = values["data-dir"]!;
 const REPS = Number(values.bootstrap);
 const EXCLUDE = !values["include-sealed"];
@@ -368,6 +376,7 @@ async function main(): Promise<void> {
   const SHORT_K = Number(values["short-years"]);
   if (SHORT && !(Number.isInteger(SHORT_K) && SHORT_K >= 1 && SHORT_K <= H)) throw new Error("--short-years must be an integer 1..5");
   const shortRows: { o: number; g: string; s: string; t: string; h: number; a: number; p10: number; p25: number; p50: number; p75: number; p90: number }[] = [];
+  const stateQ: { o: number; s: string; a: number; q: Record<string, number>; g: string[] }[] = [];
   const shortState: { o: number; s: string; h: number; a: number; n: number; m: number; p10: number; p25: number; p75: number; p90: number }[] = [];
   const LEVELS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
   type Cell = { n: number; hits: number[]; hist: number[]; w80: number[]; w50: number[]; r80: number[]; r50: number[]; folds: Set<string>; clusters: Map<string, number[]> };
@@ -398,7 +407,7 @@ async function main(): Promise<void> {
   const statewidePartial: Record<number, string[]> = {};
   /** Baseline settings of one state's run at an origin (production unless overridden on the command line). */
   const settingsFor = (origin: number, rho: number, rangeErrors: ((g: string) => Float64Array | undefined) | undefined): BaselineSettings => ({
-    horizonYears: H, firstReportYear: origin + 1, fitWindowYears: W, startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
+    horizonYears: H, firstReportYear: origin + 1 + BRIDGE, fitWindowYears: W, startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
     trendDamping: values.damping === "uniform" ? { value: 0.5, distribution: { type: "uniform", min: 0, max: 1 } }
       : values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
     shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
@@ -416,7 +425,7 @@ async function main(): Promise<void> {
     }
     return out;
   };
-  const futureOf = (geoid: string, origin: number) => Array.from({ length: H }, (_, k) => actual.get(`${geoid}|${origin + 1 + k}`) ?? NaN);
+  const futureOf = (geoid: string, origin: number) => Array.from({ length: H }, (_, k) => actual.get(`${geoid}|${origin + 1 + BRIDGE + k}`) ?? NaN);
 
   // E-120 (D-154) metro-first candidate: aggregates (a metro area's counties inside one state; the state's non-metro
   // remainder) forecast by the baseline's method, then allocated to counties by pooled shares with share-allocation
@@ -606,7 +615,7 @@ async function main(): Promise<void> {
         const q4 = (d: Float64Array) => { const s = Float64Array.from(d).sort(); return { p10: r3s(sortedQuantile(s, 0.1)), p25: r3s(sortedQuantile(s, 0.25)), p50: r3s(sortedQuantile(s, 0.5)), p75: r3s(sortedQuantile(s, 0.75)), p90: r3s(sortedQuantile(s, 0.9)) }; };
         for (const [i, c] of res.counties.entries()) {
           for (let h = 0; h < SHORT_K; h++) {
-            const y = actual.get(`${c.geoid}|${origin + 1 + h}`);
+            const y = actual.get(`${c.geoid}|${origin + 1 + BRIDGE + h}`);
             if (y === undefined || !Number.isFinite(y)) continue;
             shortRows.push({ o: origin, g: c.geoid, s: st, t: cls(c.geoid), h: h + 1, a: y, ...q4(res.countyYearDraws![i]![h]!) });
           }
@@ -615,7 +624,7 @@ async function main(): Promise<void> {
           const yd = new Float64Array(DRAWS);
           let a = 0, n = 0;
           for (const [i, c] of res.counties.entries()) {
-            const y = actual.get(`${c.geoid}|${origin + 1 + h}`);
+            const y = actual.get(`${c.geoid}|${origin + 1 + BRIDGE + h}`);
             if (y === undefined || !Number.isFinite(y)) continue;
             const cy = res.countyYearDraws![i]![h]!;
             for (let k = 0; k < DRAWS; k++) yd[k]! += cy[k]!;
@@ -632,7 +641,7 @@ async function main(): Promise<void> {
       const ssum = Object.fromEntries(FORECASTERS.map((f) => [f, 0])) as Record<F, number>;
       let sa = 0;
       for (const [i, c] of res.counties.entries()) {
-        const fut = Array.from({ length: H }, (_, k) => actual.get(`${c.geoid}|${origin + 1 + k}`) ?? NaN);
+        const fut = Array.from({ length: H }, (_, k) => actual.get(`${c.geoid}|${origin + 1 + BRIDGE + k}`) ?? NaN);
         if (fut.some((x) => !Number.isFinite(x))) continue;
         const hist = input.counties[i]!.units;
         const last10 = hist.slice(-10), n = last10.length, xm = (n - 1) / 2, ym = last10.reduce((a, b) => a + b, 0) / n;
@@ -678,7 +687,7 @@ async function main(): Promise<void> {
           for (const i of scored) {
             const cy = res.countyYearDraws![i]![h]!;
             for (let k = 0; k < DRAWS; k++) yd[k]! += cy[k]!;
-            ya += actual.get(`${res.counties[i]!.geoid}|${origin + 1 + h}`)!;
+            ya += actual.get(`${res.counties[i]!.geoid}|${origin + 1 + BRIDGE + h}`)!;
           }
           addCell(`state|h${h + 1}|all`, st, origin, evalDraws(ya, yd));
         }
@@ -686,6 +695,7 @@ async function main(): Promise<void> {
       if (scored.length < res.counties.length) (statewidePartial[origin] ??= []).push(`${st} (${scored.length}/${res.counties.length})`);
       ssum.model = sr.p50;
       if (scored.length) stateRows.push({ origin, state: st, actual: sa, model: sr.p50, p10: sr.p10, p90: sr.p90, pt: ssum });
+      if (scored.length && values["state-quantile-rows"]) stateQ.push({ o: origin, s: st, a: sa, q: quantiles(sd), g: scored.map((i) => res.counties[i]!.geoid) });
     }
   }
 
@@ -726,7 +736,7 @@ async function main(): Promise<void> {
   const yearErr = new Map<number, number[]>(), hErr = new Map<number, number[]>(), thErr = new Map<string, number[]>();
   for (const r of rows) for (let h = 0; h < H; h++) {
     const e = logError(r.yearsActual[h]!, r.yearsModel[h]!);
-    (yearErr.get(r.origin + 1 + h) ?? yearErr.set(r.origin + 1 + h, []).get(r.origin + 1 + h)!).push(e);
+    (yearErr.get(r.origin + 1 + BRIDGE + h) ?? yearErr.set(r.origin + 1 + BRIDGE + h, []).get(r.origin + 1 + BRIDGE + h)!).push(e);
     (hErr.get(h + 1) ?? hErr.set(h + 1, []).get(h + 1)!).push(e);
     const k = `${r.type}|${h + 1}`;
     (thErr.get(k) ?? thErr.set(k, []).get(k)!).push(e);
@@ -795,6 +805,9 @@ async function main(): Promise<void> {
   // Rows one per line (the file stays small enough to commit as a calibration input).
   const head = JSON.stringify({ settings, ...out }, null, 1);
   writeFileSync(values.out!, (extra.rows ? `${head.slice(0, -2)},\n "rows": [\n${extra.rows.map((r) => JSON.stringify(r)).join(",\n")}\n ]\n}` : head) + "\n");
+  if (values["state-quantile-rows"]) {
+    writeFileSync(values["state-quantile-rows"], JSON.stringify({ description: "State-origin rows (G1 pairing, D-209): actual five-year total over the counties with all five actual years, the model's five-year-total draw quantiles p05-p95 summed over the same counties, and those counties.", rows: stateQ }) + "\n");
+  }
   if (SHORT) {
     writeFileSync(SHORT, JSON.stringify({ description: `First ${SHORT_K} forecast years scored alone (D-193, --short-rows): county rows per year with an outcome (a actual; p10-p90 of the year's draws, p50 the median) and state rows per year (draws summed over the state's counties with that year's outcome). Sealed county-years dropped at load.`, settings, short_years: SHORT_K }, null, 1).slice(0, -2)
       + `,\n "county_rows": [\n${shortRows.map((r) => JSON.stringify(r)).join(",\n")}\n ],\n "state_rows": [\n${shortState.map((r) => JSON.stringify(r)).join(",\n")}\n ]\n}\n`);

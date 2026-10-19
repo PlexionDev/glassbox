@@ -24,20 +24,30 @@ Sealing (D-087, D-151): sealed county-years are dropped when a file is parsed an
         no sealed value enters any aggregate. Locked set (validation/locked_test_set.json): its families are imputed
         estimates (eligible lots, lot room, sibling zoning, fees, California ADU uptake from HCD, demand absorption
         from ACS); none is a BPS series and none of their data is read here. County rows of counties listed in a
-        county-keyed family are flagged `in_locked_family` (not dropped; question for Paul, docs/G1-DESIGN.md section 12).
+        county-keyed family are flagged `in_locked_family` and kept in the data; no G1 fit or score may use them
+        (`fit_rows`, `assert_no_locked`; coordinator 2026-10-19, docs/G1-DESIGN.md section 12).
 No-inspection (D-157): nothing printed or committed carries a value for the masked states (validation/no_inspection.json,
         read through pipeline.no_inspection); their coverage appears only as pass/fail.
 Availability (origin safety, docs/G1-DESIGN.md section 7): every row carries `available`, the date its data were
         public: a monthly file's posting date where the listing dates the release (October 2016 on), else the first day
-        of the second month after the reference month; annual files 1 June of the next year (E-137's rule).
+        of the third month after the reference month; annual files 1 June of the next year (E-137's rule).
 Usage:  uv run python -m pipeline.g1_data fetch      # downloads (about 1,440 requests at >= 1 s each)
+        uv run python -m pipeline.g1_data refetch-rejected   # re-downloads any file the server answered with a refusal page
         uv run python -m pipeline.g1_data build      # parses, writes outputs/g1/*.parquet and the summary
+        uv run python -m pipeline.g1_data export     # outputs/g1/g1_inputs.json for cli/g1-backtest.ts (E-155 run)
+Export: the back-test inputs: national and state quarterly series (units_cm, available) for the states that hold no
+        sealed county in any year (the masked states, D-157, are exactly the ever-sealed states and are left out); county
+        annual units from the champion's own table (data/processed/permits_county_annual.parquet, 2000 on, and the
+        early-permits table for 1990-1999, as cli/baseline-backtest.ts --early-permits), read through the seal
+        (pipeline.sealed.read_county_permits), so actuals and Connecticut's planning regions match the champion; each
+        county's locked-family flag. Annual rows are available 1 June of the next year.
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -118,6 +128,38 @@ def plan(lists: dict[str, dict[str, str]]) -> list[dict]:
     return out
 
 
+def rejected(path: Path) -> bool:
+    head = path.read_bytes()[:512].lower()
+    return head.lstrip().startswith(b"<html") or b"request rejected" in head
+
+
+def refetch(url: str, dest: Path, tries: int = 3) -> dict:
+    """Plain re-download (no conditional GET) for a file the server refused; raises if every try is refused."""
+    for _ in range(tries):
+        b = fetch_bytes(url)
+        if not (b[:512].lower().lstrip().startswith(b"<html") or b"request rejected" in b[:512].lower()):
+            dest.write_bytes(b)
+            return {"sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b), "refetched": True}
+    raise RuntimeError(f"{url}: refused by the server {tries} times")
+
+
+def cmd_refetch_rejected() -> None:
+    """Re-download every fetched file that holds a server refusal page and update its provenance entry."""
+    doc = json.loads((VAL / "provenance.json").read_text())
+    n = 0
+    for f in doc["files"]:
+        dest = RAW / f["url"].split("/econ/bps/")[1]
+        if rejected(dest):
+            try:
+                f.update(refetch(f["url"], dest))
+                n += 1
+            except RuntimeError as e:
+                f["refused"] = True
+                print(e)
+    (VAL / "provenance.json").write_text(json.dumps(doc, indent=0) + "\n")
+    print(f"re-fetched {n} refused files")
+
+
 def cmd_fetch() -> None:
     today = dt.date.today().isoformat()
     (RAW / "docs").mkdir(parents=True, exist_ok=True)
@@ -131,8 +173,11 @@ def cmd_fetch() -> None:
         dest = RAW / p["folder"] / p["file"]
         dest.parent.mkdir(parents=True, exist_ok=True)
         files.append({**p, **download(p["url"], dest), "accessed": today})
+        if rejected(dest):  # the server's firewall sometimes answers with an HTML refusal page: fetch again
+            files[-1].update(refetch(p["url"], dest))
+
     VAL.mkdir(parents=True, exist_ok=True)
-    keep = ("group", "file", "url", "posted", "sha256", "bytes", "accessed")
+    keep = ("group", "file", "url", "posted", "sha256", "bytes", "accessed", "refetched")
     doc = {"description": "G1 (D-209, E-155): every file fetched by pipeline/g1_data.py fetch, as posted on www2.census.gov "
                           "(posting time from the directory listing). Public domain (17 U.S.C. 105); terms: "
                           "https://www.census.gov/about/policies/open-gov/open-data.html",
@@ -218,10 +263,15 @@ def _year(yy: str) -> int:
 
 def monthly_available(year: int, month: int, posted: str | None) -> str:
     """Date a monthly file was public: its posting date when the listing dates the first release (not the 2016-09-30
-    bulk re-post), else the first day of the second month after the reference month (conservative)."""
-    if posted and not posted.startswith("2016-09-30"):
+    bulk re-post), else the first day of the third month after the reference month. Conservative: of the 402 dated
+    monthly files (October 2016 on), 364 were posted in the next month, 23 in the second month after the reference
+    month and 13 later (the 2018-19 and 2025 federal shutdowns); G0 (2026-10-19): April year-to-date public by 1 June."""
+    m = month + 3
+    late = dt.date(year + (month + 6 - 1) // 12, (month + 6 - 1) % 12 + 1, 1).isoformat()
+    # A posting more than six months after the reference month is a re-post (st0609c/y, 2018-05-23), not the first
+    # release: treated like the 2016-09-30 bulk re-post (E-155 registration amendment 1, before scoring).
+    if posted and not posted.startswith("2016-09-30") and posted[:10] < late:
         return posted[:10]
-    m = month + 2
     return dt.date(year + (m - 1) // 12, (m - 1) % 12 + 1, 1).isoformat()
 
 
@@ -255,14 +305,38 @@ def state_frames(files: list[dict]) -> tuple[pl.DataFrame, pl.DataFrame]:
     for f in by("state_monthly_c"):
         y, m = _year(f["file"][2:4]), int(f["file"][4:6])
         av = monthly_available(y, m, f.get("posted"))
+        if rejected(RAW / "State" / f["file"]):
+            continue
         for r in parse_state(RAW / "State" / f["file"], y):
             srows.append({"year": y, "month": m, "state": r["state"], "units": r["units"], "rep_units": r["rep_units"],
                           "units_1": r["units_1"], "units_5p": r["units_5p"], "available": av})
-    sm = pl.DataFrame(srows)
+    # A month whose current-month file the server refuses (pipeline provenance "refused") is rebuilt as the difference
+    # of that month's and the previous month's year-to-date files (flagged; January = its year-to-date).
+    have = {(r["year"], r["month"]) for r in srows}
+    ytd_m: dict[tuple[int, int], dict[str, tuple[float, str]]] = {}
+    for f in by("state_monthly_y"):
+        y, m = _year(f["file"][2:4]), int(f["file"][4:6])
+        if rejected(RAW / "State" / f["file"]):
+            continue
+        av = monthly_available(y, m, f.get("posted"))
+        ytd_m[(y, m)] = {r["state"]: (r["units"], av) for r in parse_state(RAW / "State" / f["file"], y)}
+    for f in by("state_monthly_c"):
+        y, m = _year(f["file"][2:4]), int(f["file"][4:6])
+        if (y, m) in have or (y, m) not in ytd_m or (m > 1 and (y, m - 1) not in ytd_m):
+            continue
+        for st, (u, av) in ytd_m[(y, m)].items():
+            prev = ytd_m[(y, m - 1)].get(st, (None, av))[0] if m > 1 else 0
+            if prev is None:
+                continue
+            srows.append({"year": y, "month": m, "state": st, "units": u - prev, "rep_units": None, "units_1": None, "units_5p": None,
+                          "available": av, "from_ytd": True})
+    for r in srows:
+        r.setdefault("from_ytd", False)
+    sm = pl.DataFrame(srows, infer_schema_length=None)
     yrows = []
     for f in by("state_monthly_y"):
         y, m = _year(f["file"][2:4]), int(f["file"][4:6])
-        if m not in QUARTER_END:
+        if m not in QUARTER_END or rejected(RAW / "State" / f["file"]):
             continue
         av = monthly_available(y, m, f.get("posted"))
         for r in parse_state(RAW / "State" / f["file"], y):
@@ -277,7 +351,8 @@ def state_frames(files: list[dict]) -> tuple[pl.DataFrame, pl.DataFrame]:
     sq = (sm.with_columns(quarter=((pl.col("month") - 1) // 3 + 1))
           .group_by(["state", "year", "quarter"])
           .agg(pl.col("units").sum().alias("units_cm"), pl.col("rep_units").sum().alias("rep_units_cm"),
-               pl.col("units_1").sum(), pl.col("units_5p").sum(), pl.col("available").max(), pl.len().alias("months"))
+               pl.col("units_1").sum(), pl.col("units_5p").sum(), pl.col("available").max(), pl.len().alias("months"),
+               pl.col("from_ytd").sum().alias("months_from_ytd"))
           .filter(pl.col("months") == 3).drop("months")
           .join(sy, on=["state", "year", "quarter"], how="left")
           .with_columns(available=pl.max_horizontal("available", "available_ytd")).drop("available_ytd")
@@ -289,13 +364,16 @@ def state_frames(files: list[dict]) -> tuple[pl.DataFrame, pl.DataFrame]:
 
 
 def national_frame(sq: pl.DataFrame, nat_states: list[str]) -> pl.DataFrame:
-    """Sum of the fixed never-sealed states; a quarter is kept only when every state has both quarterly versions."""
+    """Sum of the fixed never-sealed states; a quarter is kept only when every state has it; the year-to-date version
+    is null unless every state has that too."""
     n = len(nat_states)
     return (sq.filter(pl.col("state").is_in(nat_states))
             .group_by(["year", "quarter"]).agg(pl.col("units_cm").sum(), pl.col("units_ytd_diff").sum(),
                                                pl.col("rep_units_cm").sum(), pl.col("available").max(),
                                                pl.len().alias("n_states"), pl.col("units_ytd_diff").is_not_null().sum().alias("n_ytd"))
-            .filter((pl.col("n_states") == n) & (pl.col("n_ytd") == n)).drop("n_ytd").sort(["year", "quarter"])
+            .filter(pl.col("n_states") == n)
+            .with_columns(units_ytd_diff=pl.when(pl.col("n_ytd") == n).then(pl.col("units_ytd_diff")))  # null unless every state has it
+            .drop("n_ytd").sort(["year", "quarter"])
             .with_columns(regime=pl.struct(["year", "quarter"]).map_elements(lambda r: _regime(r["year"], 3 * r["quarter"]), return_dtype=pl.Utf8)))
 
 
@@ -353,6 +431,7 @@ def county_frames(files: list[dict]) -> tuple[pl.DataFrame, pl.DataFrame]:
                         imputed_share=pl.when(pl.col("units_cm") > 0).then(1 - pl.col("rep_units_cm") / pl.col("units_cm")),
                         regime=pl.struct(["year", "quarter"]).map_elements(lambda r: _regime(r["year"], 3 * r["quarter"]), return_dtype=pl.Utf8)))
     ca = ca.join(cov, on=["geoid", "year"], how="left")
+    cq = cq.with_columns(in_locked_family=pl.col("geoid").map_elements(lambda g: ",".join(lockmap.get(g, [])), return_dtype=pl.Utf8))
     return cq, ca
 
 
@@ -365,6 +444,31 @@ def assert_no_annual_fields(df: pl.DataFrame, what: str) -> None:
     leak = ANNUAL_ONLY & set(df.columns)
     if leak:
         raise AssertionError(f"{what}: annual-file fields on quarterly rows: {sorted(leak)}")
+
+
+def assert_no_locked(df: pl.DataFrame, what: str) -> None:
+    """No G1 fit or score row may hold a county listed in a county-keyed locked family (coordinator, 2026-10-19):
+    refused by the in_locked_family flag and, independently, by geoid against validation/locked_test_set.json."""
+    bad = 0
+    if "in_locked_family" in df.columns:
+        bad += df.filter(pl.col("in_locked_family").fill_null("") != "").height
+    if "geoid" in df.columns:
+        bad += df.filter(pl.col("geoid").is_in(sorted(locked_counties()))).height
+    if bad:
+        raise AssertionError(f"{what}: {bad} locked-family county rows reached a G1 fit or score")
+
+
+def fit_rows(df: pl.DataFrame, what: str) -> pl.DataFrame:
+    """The county rows a G1 fit or score may use: sealed county-years and locked-family counties dropped, then
+    asserted absent. Every G1 fit and scoring step reads county rows through this function."""
+    out = sealed.drop_sealed(df)
+    if "geoid" in out.columns:
+        out = out.filter(~pl.col("geoid").is_in(sorted(locked_counties())))
+    if "in_locked_family" in out.columns:
+        out = out.filter(pl.col("in_locked_family").fill_null("") == "")
+    sealed.assert_no_sealed(out, what)
+    assert_no_locked(out, what)
+    return out
 
 
 def assert_unsealed_states(df: pl.DataFrame, what: str) -> None:
@@ -458,15 +562,48 @@ def summarise(sq, nq, cq, ca, nat_states, ev) -> dict:
                           "counties_in_a_locked_family": int(ca.filter(pl.col("in_locked_family") != "")["geoid"].n_unique()),
                           "unmasked_county_years": ca_u.height},
         "g0_metadata": "not yet available (stageG/g0 had reported E-154 only on 2026-10-19); G1 reads G0's reporting metadata when it lands (docs/G1-DESIGN.md section 12)",
-        "locked_set": "no locked family is a BPS series; county rows of counties listed in a county-keyed family are flagged in_locked_family and kept (question for Paul)",
+        "locked_set": "no locked family is a BPS series; county rows of counties listed in a county-keyed family are flagged in_locked_family, kept in the data, and refused by every G1 fit and score (fit_rows, assert_no_locked)",
     }
+
+
+EARLY = ROOT / "data/asof/ca_adu_2017" / sealed.PERMITS.name  # read only through sealed.read_county_permits
+
+
+def cmd_export() -> None:
+    sq = pl.read_parquet(OUT / "g1_state_quarterly.parquet")
+    nq = pl.read_parquet(OUT / "g1_national_quarterly.parquet")
+    keep = sorted(STATES - ever_sealed_states())
+    assert not (set(keep) & MASKED)
+    main = sealed.read_county_permits(columns=["geoid", "year", "units_total"])
+    early = sealed.read_county_permits(EARLY, columns=["geoid", "year", "units_total"])
+    early = early.filter(pl.col("year").cast(pl.Int64) < int(main["year"].cast(pl.Int64).min()))
+    norm = lambda d: d.select(pl.col("geoid").cast(pl.Utf8), pl.col("year").cast(pl.Int64), pl.col("units_total").cast(pl.Float64))  # noqa: E731
+    ca = pl.concat([norm(early), norm(main)])
+    ca = ca.with_columns(state=pl.col("geoid").str.slice(0, 2)).filter(pl.col("state").is_in(keep))
+    sealed.assert_no_sealed(ca, "g1 export")
+    lock = locked_counties()
+    counties: dict[str, dict] = {}
+    for r in ca.sort(["geoid", "year"]).iter_rows(named=True):
+        c = counties.setdefault(r["geoid"], {"state": r["state"], "locked": r["geoid"] in lock, "units": {}})
+        c["units"][str(r["year"])] = r["units_total"]
+    states = {st: [[r["year"], r["quarter"], r["units_cm"], r["available"]] for r in
+                   sq.filter(pl.col("state") == st).sort(["year", "quarter"]).iter_rows(named=True)] for st in keep}
+    doc = {"description": "G1 back-test inputs (pipeline/g1_data.py export; D-209, E-155). Quarterly rows [year, quarter, units "
+                          "(sum of current-month files), available]; county annual units (champion table, sealed county-years "
+                          "dropped), available 1 June of the next year; locked-family counties flagged (never fitted or scored).",
+           "states_kept": keep, "annual_available_month_day": "06-01",
+           "national": [[r["year"], r["quarter"], r["units_cm"], r["available"]] for r in nq.sort(["year", "quarter"]).iter_rows(named=True)],
+           "states": states, "counties": counties,
+           "sources": {"state_quarterly": "outputs/g1/g1_state_quarterly.parquet", "county_annual": [str(EARLY.relative_to(ROOT)), str(Path(sealed.PERMITS).relative_to(ROOT))]}}
+    (OUT / "g1_inputs.json").write_text(json.dumps(doc) + "\n")
+    print(f"exported {len(keep)} states, {len(counties)} counties ({sum(c['locked'] for c in counties.values())} locked-family, flagged)")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("cmd", choices=["fetch", "build"])
+    ap.add_argument("cmd", choices=["fetch", "refetch-rejected", "build", "export"])
     a = ap.parse_args()
-    {"fetch": cmd_fetch, "build": cmd_build}[a.cmd]()
+    {"fetch": cmd_fetch, "refetch-rejected": cmd_refetch_rejected, "build": cmd_build, "export": cmd_export}[a.cmd]()
 
 
 if __name__ == "__main__":

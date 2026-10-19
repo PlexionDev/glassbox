@@ -18,8 +18,9 @@
  *         state annual total = sum of its quarters (seasonal factors applied) x exp(calib_s), the origin-safe ratio of
  *         annual-file totals to quarterly sums; county annual log shares z_i = sbar_i + rho (z_i - sbar_i) +
  *         (beta_i - 1)(G_s - gbar_s) + eta_i, plus gammaYtd x the county's year-to-date signal in the bridge year
- *         (default rho = 1: no pull toward a long-run share), turned into shares by a softmax within the state, so
- *         counties sum to the state exactly in every draw. Shocks: a block bootstrap of whole historical calendar
+ *         (default rho = 1: no pull toward a long-run share), turned into shares by a softmax within the state on the
+ *         log(units + 1) basis (the +1 taken back off each county, floored at 0, then rescaled), so counties sum to
+ *         the state exactly in every draw. Shocks: a block bootstrap of whole historical calendar
  *         years (quarters Q1..Q4 in order), the same historical year for the nation, every state and every county in a
  *         draw; block starts depend only on (seed, draw, block) (common random numbers). A unit missing a residual
  *         for the drawn year (sealed or absent years) takes its own residual from another of its available years,
@@ -251,10 +252,15 @@ export function simulate(p: G1Params, o: SimOptions): SimResult {
           z[i] = c.sbar + s.rho * (z[i]! - c.sbar) + (c.beta - 1) * (gs - s.gbar) + eta + (yi === 0 ? s.gammaYtd * c.ytd : 0);
           if (z[i]! > mx) mx = z[i]!;
         }
+        // Shares are of log(units + 1): allocate S + n in that space, take the 1 back off each county (floored at 0)
+        // and rescale, so a zero-permit county is not handed one home a year and the counties still sum to the state.
         let sum = 0;
         for (let i = 0; i < nc; i++) { ex[i] = Math.exp(z[i]! - mx); sum += ex[i]!; }
-        const scale = annual[yi]! / sum;
-        for (let i = 0; i < nc; i++) outs[i]![yi]![d] = ex[i]! * scale;
+        const tot = annual[yi]! + nc;
+        let pos = 0;
+        for (let i = 0; i < nc; i++) { ex[i] = Math.max(0, (tot * ex[i]!) / sum - 1); pos += ex[i]!; }
+        const scale = pos > 0 ? annual[yi]! / pos : 0;
+        for (let i = 0; i < nc; i++) outs[i]![yi]![d] = pos > 0 ? ex[i]! * scale : annual[yi]! / nc;
       }
     });
   }
