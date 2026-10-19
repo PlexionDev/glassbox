@@ -5622,12 +5622,30 @@
     "node cli/g1-backtest.ts --geometry production --origins 2005,...,2019 --champion-state outputs/g1/champ_prod_state.json --out outputs/g1/g1_production.json",
     "uv run --frozen python -m pipeline.g1_score   # validation/g1/e155_result.json"
    ],
-   "decision": "pending",
-   "note": "pre-registered 2026-10-19 (validation/g1/e155_prereg.json); design stage and data in the earlier commits",
+   "decision": "reject",
+   "note": "scored once 2026-10-19 under the registration (validation/g1/e155_result.json): not adopted. T3 state error improved (0.209 -> 0.196, SE 0.009) and the bust targets reported separately improved (bust bias -0.556 -> -0.325; bust-start county 80% coverage distance 0.236 -> 0.067; WIS 0.556 -> 0.470), but T1 did not move (0.168 -> 0.168) and T2 county error rose (0.564 -> 0.574); no-worse failures: full-cycle bias (-0.009 -> +0.039), state coverage too wide (80% 0.935 -> 0.978), state WIS, horizon years 3-5 coverage and WIS, WIS in three size bins, suburban and urban coverage or WIS, suburban and urban full-cycle bias, production-geometry bias and county error. N4 and N6 not run (not needed: rejected).",
    "decisions": "D-209",
    "expected": "Uncertain. The bridge year's published quarter should help year 1 at state level (T3, N8 is the check that the gain is not only the bridge year). T1 (the expansion-period low bias) is unlikely to improve much: G1 holds the recent level like the champion and draws shocks from both phases. Prior probability of passing every gate below one half.",
    "rule": "Registered in validation/g1/e155_prereg.json (fixed before any G1 row was generated or scored). Targets T1 |pooled bias| E-058, T2 county MAE, T3 state MAE: each improves by more than one state-block bootstrap SE. Bust targets T4 bust |bias|, T5 bust-start county coverage and WIS: reported separately (Paul 2026-10-19), not in the adoption rule. No-worse (D-211 margins + 2-SE guard; D-191 value beside): N0 full-cycle and bust |bias|; N1 coverage (county/state five-year total, origin-safe origins; county by D-207 groups); N2 bias by type; N3 WIS; N4 retrocasts and N6 scenario coverage not run here and required before adoption; N5 downturn guard; N7 release rows; N8 production geometry. ADOPT only if all targets and run checks pass and then N4 and N6 pass.",
-   "registered": "2026-10-19"
+   "registered": "2026-10-19",
+   "before": {
+    "bias_e058": 0.1677,
+    "county_mae_e058": 0.5637,
+    "state_mae_e058": 0.2088,
+    "bias_bust": -0.5564,
+    "bias_full_cycle": -0.0086,
+    "county_cov80_origin_safe": 0.7509,
+    "state_cov80_origin_safe": 0.9348
+   },
+   "after": {
+    "bias_e058": 0.1681,
+    "county_mae_e058": 0.5736,
+    "state_mae_e058": 0.1956,
+    "bias_bust": -0.325,
+    "bias_full_cycle": 0.0392,
+    "county_cov80_origin_safe": 0.84,
+    "state_cov80_origin_safe": 0.9783
+   }
   },
   {
    "id": "E-156",
