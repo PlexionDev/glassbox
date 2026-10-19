@@ -53,6 +53,15 @@ export interface StarterBill {
   transplants?: Transplant[];
   /** Every law snapshot the bill was built from (D-200). */
   law_inputs: LawInput[];
+  /** The definition clauses of the bills and statutes the provisions come from, with the terms each defines (D-200). */
+  source_definitions?: { clause: string; terms: string[] }[];
+}
+
+/** The definition clauses of the sources a bill's provisions come from (same source bill or statute). */
+export function sourceDefinitions(prov: ProvRow[], snaps: Snap[], kind: string): { clause: string; terms: string[] }[] {
+  const sources = new Set(prov.map((r) => r.source));
+  return snaps.flatMap((s) => s.records["clause"] ?? []).filter((c) => c.function === "define" && c.reform_type === kind && sources.has(c.source))
+    .map((c) => ({ clause: c.id, terms: definedTerms(c.text) }));
 }
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -445,6 +454,7 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
   };
   bill.lever_settings = { ...leverSettings(kind, settings, home, prov.map((r) => r.provision), bill.omitted), law_inputs: bill.law_inputs };
   bill.transplants = transplantsOf(t, act, prov, bill, snaps, home.jurisdiction.abbr, /^"([^"]+),"/g);
+  bill.source_definitions = sourceDefinitions(prov, snaps, kind);
   return bill;
 }
 
@@ -488,6 +498,58 @@ export function applyEdits(bill: StarterBill, edits: { part: string; find: strin
 // --------------------------------------------------------------------------- §4e checks
 
 export interface Check { check: string; status: "pass" | "flag" | "fail" | "pending"; detail: string }
+
+/** §4e (D-200): a subsection the bill adds to an existing section is free in the snapshot's text of that section, and
+ *  the subsection before it is there (a missing one is flagged: the snapshot may hold an extract). */
+export function subsectionCheck(bill: StarterBill, home: Snap, code: string): Check {
+  const fails: string[] = [], flags: string[] = [], ok: string[] = [];
+  for (const p of bill.parts.filter((x) => x.kind === "amend")) {
+    const sec = (home.records["statute_section"] ?? []).find((s) => `${s.code} ${s.section}` === p.target);
+    if (!sec || !/adding a subsection/i.test(p.lead)) continue;
+    const have = new Set([...norm(sec.text).matchAll(/(?:^|[\s.]|--)\(([a-z])\)\s(?=[A-Z])/g)].map((m) => m[1]!));
+    for (const x of p.paras.filter((q) => q.new && q.clause)) {
+      const l = /^\(([a-z])\)\s/.exec(x.text)?.[1];
+      if (!l) continue;
+      const prev = String.fromCharCode(l.charCodeAt(0) - 1);
+      if (have.has(l)) fails.push(`${p.target}(${l}) already exists`);
+      else if (l !== "a" && !have.has(prev)) flags.push(`${p.target}(${prev}), the subsection before the new (${l}), is not in the snapshot's text of ${p.target} (it may hold an extract): confirm (${l}) is the next letter`);
+      else ok.push(`${p.target}(${l})`);
+    }
+  }
+  return { check: "added subsections are free in the amended section", status: fails.length ? "fail" : flags.length ? "flag" : "pass",
+    detail: fails.length ? fails.join("; ") : flags.length ? flags.join("; ") : ok.length ? `free: ${ok.join(", ")}` : "the bill adds no subsection to an existing section" };
+}
+
+/** §4e (D-200): every term the bill uses that a source clause of its kind defines (the library's definition clauses)
+ *  is defined in the bill, in the target act's definitions in the snapshot, or mapped with a logged note; otherwise
+ *  it is flagged as used but undefined. */
+export function undefinedTermsCheck(bill: StarterBill, targetDefs: string[]): Check {
+  const paras = bill.parts.flatMap((p) => p.paras.map((x) => x.text));
+  const defPara = /^(?:[IVXL]+\. )?"([^"]+)(?:,"|" means)/;
+  const inBill = new Set(paras.map((t) => defPara.exec(t)?.[1]).filter(Boolean) as string[]);
+  const inAct = new Set(targetDefs.map((t) => t.toLowerCase()));
+  const mapped = new Set((bill.transplants ?? []).flatMap((t) => t.terms.filter((r) => r.status === "mapped").map((r) => r.term)));
+  const sourceTerms = [...new Set((bill.source_definitions ?? []).flatMap((d) => d.terms))];
+  const body = paras.filter((t) => !defPara.test(t)).join(" ");
+  const missing = sourceTerms.filter((term) => new RegExp(`\\b${esc(term)}s?\\b`, "i").test(body) && !inBill.has(term) && !inAct.has(term.toLowerCase()) && !mapped.has(term));
+  return { check: "terms used are defined (in the bill, the target act or a logged mapping)", status: missing.length ? "flag" : "pass",
+    detail: missing.length ? `Used but not defined: ${missing.join(", ")}.` : `${sourceTerms.filter((t) => new RegExp(`\\b${esc(t)}s?\\b`, "i").test(body)).length} source-defined terms used, each defined or mapped.` };
+}
+
+/** §4e (D-200): sections elsewhere in the snapshot that cite a section the bill amends or adds (a reverse
+ *  cross-reference scan): each is listed for counsel, and the check flags when any exists. */
+export function reverseXrefCheck(bill: StarterBill, home: Snap, code: string, cite: (section: string) => RegExp): Check {
+  const targets = [...new Set(bill.parts.filter((p) => p.kind !== "effective").flatMap((p) => p.target.replace(new RegExp(`^${esc(code)} `), "").split(", ")))].filter(Boolean);
+  const hits: string[] = [];
+  for (const t of targets) {
+    for (const s of (home.records["statute_section"] ?? []).filter((x) => x.code === code && x.section !== t)) {
+      const m = cite(t).exec(norm(s.text));
+      if (m) hits.push(`${code} ${s.section} cites ${m[0].trim()}`);
+    }
+  }
+  return { check: "reverse cross-references to the amended sections", status: hits.length ? "flag" : "pass",
+    detail: hits.length ? `${hits.join("; ")}: confirm each still reads correctly with the bill.` : `No other section in the ${home.snapshot_date} snapshot cites ${targets.join(", ")}.` };
+}
 
 /** §4e: every template provision, carried or left out, has a lever row, split one row per item; a not-modeled row on
  *  a practice the bill leaves open has its loophole category's bias (src/lever_map.ts; D-200). Any gap fails. */
@@ -536,6 +598,10 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
     detail: `${eff?.lead ?? "no effective-date section"} Severability: ${sev ? `no clause, by convention ${sev.id} (1 Pa.C.S. § 1925 default)` : "no convention recorded"}.` });
   out.push(omittedCheck(bill));
   out.push(transplantCheck(bill, home, "MPC", (to) => `"${to},"`));
+  out.push(subsectionCheck(bill, home, "MPC"));
+  const mpc107 = (home.records["statute_section"] ?? []).find((s) => s.code === "MPC" && s.section === "107");
+  out.push(undefinedTermsCheck(bill, mpc107 ? definedTerms(mpc107.text) : []));
+  out.push(reverseXrefCheck(bill, home, "MPC", (t) => new RegExp(`\\bsection ${esc(t)}(?![.\\d])(?:\\([a-z0-9]+\\))*`, "i")));
   out.push(leverCheck(bill));
   const reach = (home.records["reach"] ?? []).filter((r) => r.statute === "MPC (Act 247 of 1968)");
   const nm2 = (r: any) => `${r.local_government_class}${r.examples ? ` (${r.examples.join(", ")})` : ""}`;

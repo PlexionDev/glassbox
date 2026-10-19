@@ -263,3 +263,21 @@ test("impact appendix: district effects not computed (interim, D-200): no with/w
   assert.match(html, /District effects not computed\./);
   assert.ok(!/long_range_context/.test(html) && !/Short of homes, with/.test(html), "no district table read from the run's balance");
 });
+
+
+test("§4e (D-200): added subsection free, used-but-undefined terms, reverse cross-references", () => {
+  const b = buildStarterBill("adu", {}, SNAPS);
+  const c = (snap: any, bill = b) => (name: RegExp) => checkStarterBill(bill, snap).find((x) => name.test(x.check))!;
+  assert.equal(c(SNAPS[0])(/added subsections/).status, "flag", "the fixture's MPC 603 is an extract without (l)");
+  const full = structuredClone(SNAPS[0]); const s603 = full.records.statute_section.find((x: any) => x.code === "MPC" && x.section === "603");
+  s603.text += " (l) Zoning ordinances shall permit no-impact home-based businesses.";
+  assert.equal(c(full)(/added subsections/).status, "pass");
+  s603.text += " (m) Something already here.";
+  assert.equal(c(full)(/added subsections/).status, "fail");
+  assert.match(c(SNAPS[0])(/reverse cross-references/).detail, /MPC 503 cites section 107/);
+  const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
+  T.bills.missing_middle.sections[0].provisions[0].definitions = T.bills.missing_middle.sections[0].provisions[0].definitions.filter((d: string) => d !== "Dwelling unit");
+  const mm = buildStarterBill("missing_middle", {}, SNAPS, T);
+  assert.match(c(SNAPS[0], mm)(/terms used are defined/).detail, /Used but not defined: Dwelling unit/);
+  assert.equal(c(SNAPS[0], buildStarterBill("missing_middle", {}, SNAPS))(/terms used are defined/).status, "pass");
+});

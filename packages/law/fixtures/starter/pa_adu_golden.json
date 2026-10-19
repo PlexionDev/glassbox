@@ -831,7 +831,17 @@
     "note": "MPC section 603(l) as in force (no-impact home-based businesses), printed in SB 1346 as context; the bill does not change it"
    }
   ],
-  "transplants": []
+  "transplants": [],
+  "source_definitions": [
+   {
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+    "terms": [
+     "Accessory dwelling unit",
+     "Dwelling unit",
+     "Recreational vehicle"
+    ]
+   }
+  ]
  },
  "checks": [
   {
@@ -860,6 +870,21 @@
    "detail": "No provision is transplanted from another act."
   },
   {
+   "check": "added subsections are free in the amended section",
+   "status": "flag",
+   "detail": "MPC 603(l), the subsection before the new (m), is not in the snapshot's text of MPC 603 (it may hold an extract): confirm (m) is the next letter"
+  },
+  {
+   "check": "terms used are defined (in the bill, the target act or a logged mapping)",
+   "status": "pass",
+   "detail": "2 source-defined terms used, each defined or mapped."
+  },
+  {
+   "check": "reverse cross-references to the amended sections",
+   "status": "flag",
+   "detail": "MPC 503 cites section 107: confirm each still reads correctly with the bill."
+  },
+  {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
    "detail": "26 rows (1 for provisions left out); not modeled: covenant_carve_out (bias over), reasonable_regulation (bias over), no_hearing (bias under), review_fee (bias over), no_permit_renewals (bias unknown), written_denial (bias unknown), half_house_cap (bias over), height (bias over), setbacks (bias over), passageway (bias over), nonconformity_sprinklers (bias under), utility_fee_relief (bias under)"
@@ -880,6 +905,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "2f5eb4b907d4b2f27089fe20fe80013af9838211e2241c6a4f5297f811f03ff9",
- "html_sha256": "bdc7eab377a9a1aa7a56122424161158a30b491877076cb020abcd534b6a76f1"
+ "docx_sha256": "1f7c92c49c0d1aa580eec7f120fc0fc97e7485671bc5e70f835a6a2a5ab2fc7b",
+ "html_sha256": "20c038361f66bd8ab2c282830a6cfb50b778cd1a155a1a5907ae6b2dbd99924d"
 }

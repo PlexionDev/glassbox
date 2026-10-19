@@ -430,6 +430,12 @@
     "source_definitions": null,
     "terms": []
    }
+  ],
+  "source_definitions": [
+   {
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
+    "terms": []
+   }
   ]
  },
  "checks": [
@@ -459,6 +465,21 @@
    "detail": "Transplanted from the Maine Revised Statutes (LD 1829) into RSA 674; from the Montana Code Annotated into RSA 674. Flags: the definitions of the Maine Revised Statutes (LD 1829) are not in the clause library: its terms are not checked; the definitions of the Montana Code Annotated are not in the clause library: its terms are not checked."
   },
   {
+   "check": "terms used are defined (in the bill, the target act or a logged mapping)",
+   "status": "pass",
+   "detail": "0 source-defined terms used, each defined or mapped."
+  },
+  {
+   "check": "reverse cross-references to the amended sections",
+   "status": "flag",
+   "detail": "RSA 674:73 cites RSA 674:72, IV through IX: confirm each still reads correctly with the bill."
+  },
+  {
+   "check": "conforming amendment to RSA 674:73",
+   "status": "flag",
+   "detail": "RSA 674:73 applies RSA 674:72, IV through IX to detached ADUs; the bill changes or adds XIII, outside that range, with no conforming amendment to RSA 674:73: detached ADUs would not get it."
+  },
+  {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
    "detail": "11 rows (6 for provisions left out); not modeled: local_limits (bias under), local_limits_item_b (bias over), local_limits_item_c (bias over), local_limits_item_d (bias over), local_limits_item_f (bias over), local_limits_item_g (bias over), local_limits_item_h (bias over)"
@@ -479,6 +500,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "ea8d6034d1519b93ae507d02baa5f11fe48c8444a37b177bac900b9b18f8119f",
- "html_sha256": "42e11b1c423a82dbe96e7bfdeacddbced4fc6316ce5c124fe1ba4eb9e0dbd42e"
+ "docx_sha256": "2e9b3729eb1579c2fd79f635101b3b1a470ef70f7350c63ddd721c288e02692a",
+ "html_sha256": "805af9e17028eb654b4757464c7790f6e0e148e94f6ab52e89585798102ce947"
 }

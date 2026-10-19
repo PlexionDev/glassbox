@@ -36,7 +36,8 @@ for (const kind of ["adu", "missing_middle"] as Kind[]) {
     if (accept) writeFileSync(golden, JSON.stringify(now, null, 1) + "\n");
     assert.deepEqual(now, JSON.parse(readFileSync(golden, "utf8")), "rerun with GLASSBOX_LAW_ACCEPT_GOLDEN=1 only for an intended change");
     // A cross-act transplant is a question for counsel (D-200): flagged, never failed.
-    assert.ok(checks.every((c) => c.status === "pass" || (c.status === "pending" && /number validator/.test(c.check)) || (c.status === "flag" && /cross-act/.test(c.check))), JSON.stringify(checks));
+    // Questions for counsel (D-200) are flagged, never failed: cross-act transplants, reverse cross-references, RSA 674:73.
+    assert.ok(checks.every((c) => c.status === "pass" || (c.status === "pending" && /number validator/.test(c.check)) || (c.status === "flag" && /cross-act|reverse cross-references|674:73/.test(c.check))), JSON.stringify(checks));
   });
 }
 
@@ -189,4 +190,16 @@ test("New Hampshire transplant: terms carried or mapped to RSA 672:10, reference
   const c = checkNHStarterBill(b, S[0]).find((x) => x.check.startsWith("cross-act"))!;
   assert.equal(c.status, "flag");
   assert.match(c.detail, /"Municipality" mapped to RSA 672:10 "Municipality"/);
+});
+
+
+test("NH §4e (D-200): RSA 674:73 conforming amendment flagged; reverse cross-references listed", () => {
+  const b = buildNHStarterBill("adu", {}, SNAPS);
+  const checks = checkNHStarterBill(b, NH);
+  const c = checks.find((x) => /674:73/.test(x.check))!;
+  assert.equal(c.status, "flag");
+  assert.match(c.detail, /applies RSA 674:72, IV through IX to detached ADUs; the bill changes or adds XIII/);
+  assert.match(checks.find((x) => /reverse cross-references/.test(x.check))!.detail, /RSA 674:73 cites RSA 674:72, IV through IX/);
+  const none = buildNHStarterBill("adu", { include_no_added_parking: false, include_impact_fee_ban: false, include_covenant_ban: false }, SNAPS);
+  assert.equal(checkNHStarterBill(none, NH).find((x) => /674:73/.test(x.check))!.status, "pass", "only VI changed: inside IV through IX");
 });

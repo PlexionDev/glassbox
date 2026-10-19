@@ -705,6 +705,21 @@
      }
     ]
    }
+  ],
+  "source_definitions": [
+   {
+    "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+    "terms": [
+     "Application",
+     "Concurrency",
+     "Duplex housing",
+     "Dwelling unit",
+     "Municipality",
+     "Quadplex housing",
+     "Single-family residence",
+     "Triplex housing"
+    ]
+   }
   ]
  },
  "checks": [
@@ -734,6 +749,21 @@
    "detail": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into RSA 674. Flags: construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" carried over; \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to RSA 672:10 \"Municipality\" (RSA 672:10's definition applies in place of the source's (Pennsylvania classes); it reaches cities, towns, village districts and counties with unincorporated places); \"Quadplex housing\" carried over; \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\"."
   },
   {
+   "check": "terms used are defined (in the bill, the target act or a logged mapping)",
+   "status": "pass",
+   "detail": "7 source-defined terms used, each defined or mapped."
+  },
+  {
+   "check": "reverse cross-references to the amended sections",
+   "status": "pass",
+   "detail": "No other section in the 2026-10-18 snapshot cites 674:85, 674:86."
+  },
+  {
+   "check": "conforming amendment to RSA 674:73",
+   "status": "pass",
+   "detail": "The bill does not change RSA 674:72."
+  },
+  {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
    "detail": "24 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias under), written_deficiency_list (bias unknown), deemed_approval (bias under), permitting_parity (bias over), reasonable_accommodations (bias over), prohibited_exactions (bias over), building_code_threshold (bias over)"
@@ -754,6 +784,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "4f20f8d5304d251cdc92735b0c39f6996b4ea2e8786be2dc0a681f074b129000",
- "html_sha256": "0f0af52b324c8b379f0744a6dfaa6144f9cf13916c15f783554d103408062f9d"
+ "docx_sha256": "34c3414cc6e37f356d018421cd298e784cd83dcbbb8c389c434fbaa0d67baa93",
+ "html_sha256": "e8c3bf667e37a242f7009a9bed650c851b21e52dd6a3c179d83a7e0a4a0ea73c"
 }

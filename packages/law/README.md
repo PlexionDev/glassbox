@@ -127,6 +127,13 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   building is a permitted use) and the optional plan and charter classes. Where a bill reaches Philadelphia and
   Pittsburgh (as modeled), the conflict check says "not checked: these cities zone under statutes not in the
   snapshot" instead of "searched".
+- **More §4e checks (D-200):** a subsection the bill adds is free in the amended section (and the one before it is
+  there; an extract that lacks it is flagged); every term the bill uses that its source clauses define is defined in
+  the bill, in the target act's definitions or by a logged mapping (else flagged); a reverse cross-reference scan
+  lists other sections that cite an amended section; for New Hampshire, a bill that changes RSA 674:72 outside the
+  range RSA 674:73 applies to detached ADUs (IV through IX) without a conforming amendment is flagged. The goldens
+  carry fuller extracts: each provision's verbatim source text (`source_extract`), the parts not carried, and the
+  source definition clauses with their terms.
 - **Cross-act transplants (D-200):** a clause written for another act (HB 2185's Title 53 chapter into the MPC or
   RSA 674; Maine's and Montana's statutes into RSA 674) keeps its preference tier and is marked "transplanted from
   ... into ..." in the provenance. A §4e check runs a definition diff: each term the source act defined and the bill

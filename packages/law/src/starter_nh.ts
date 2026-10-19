@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { checkLeverSettings, lawInputs, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import { textFailures } from "../tools/rules.ts";
 import { leverRows } from "./lever_map.ts";
-import { AI_USE, applyXrefs, leverCheck, toProvision, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, tierLabel, transplantCheck, transplantsOf, typesHeading, typesSlot, typesTitle,
+import { AI_USE, applyXrefs, definedTerms, leverCheck, reverseXrefCheck, sourceDefinitions, toProvision, undefinedTermsCheck, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, tierLabel, transplantCheck, transplantsOf, typesHeading, typesSlot, typesTitle,
   type Adaptation, type Check, type Fill, type Kind, type Omitted, type Para, type Part, type ProvRow, type Snap, type StarterBill } from "./starter.ts";
 
 export const NH_TEMPLATES = JSON.parse(readFileSync(new URL("../data/nh_starter.json", import.meta.url), "utf8"));
@@ -227,6 +227,7 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
     omitted: [...omitted, ...(t.not_carried ?? []).map((nc: any) => omittedRow(nc, chooseClause(nc.match, snaps, home.jurisdiction.abbr).clause, nc.part, null))] };
   bill.lever_settings = { ...leverSettingsNH(kind, settings, home, prov.map((r) => r.provision), bill.omitted), law_inputs: bill.law_inputs };
   bill.transplants = transplantsOf(t, templates.act, prov, bill, snaps, home.jurisdiction.abbr, /^(?:[IVXL]+\. )?"([^"]+)" means/g);
+  bill.source_definitions = sourceDefinitions(prov, snaps, kind);
   return bill;
 }
 
@@ -245,6 +246,22 @@ export function leverSettingsNH(kind: Kind, s: Record<string, any>, home: Snap, 
 }
 
 // --------------------------------------------------------------------------- §4e checks
+
+/** §4e (D-200): RSA 674:73 applies RSA 674:72, IV through IX to detached ADUs. A bill that changes or adds paragraphs
+ *  of 674:72 outside that range, with no conforming amendment to 674:73, is flagged. */
+export function conformingCheck(bill: StarterBill, home: Snap): Check {
+  const sec = section(home, "674:73");
+  const range = sec ? /RSA 674:72, ([IVXL]+) through ([IVXL]+)/.exec(norm(sec.text)) : null;
+  const touches = bill.parts.filter((p) => p.target === "RSA 674:72").map((p) => /, ([IVXL]+) to read/.exec(p.lead)?.[1] ?? (/the following new paragraph/.test(p.lead) ? /^([IVXL]+)\. /.exec(p.paras[0]?.text ?? "")?.[1] : undefined)).filter(Boolean) as string[];
+  if (!touches.length) return { check: "conforming amendment to RSA 674:73", status: "pass", detail: "The bill does not change RSA 674:72." };
+  if (!range) return { check: "conforming amendment to RSA 674:73", status: "flag", detail: "RSA 674:73 is not in the snapshot, or no longer names a range of RSA 674:72: confirm by hand." };
+  const [lo, hi] = [ROMAN.indexOf(range[1]!), ROMAN.indexOf(range[2]!)];
+  const outside = touches.filter((x) => ROMAN.indexOf(x) < lo || ROMAN.indexOf(x) > hi);
+  const conforms = bill.parts.some((p) => p.target === "RSA 674:73");
+  return { check: "conforming amendment to RSA 674:73", status: outside.length && !conforms ? "flag" : "pass",
+    detail: outside.length && !conforms ? `RSA 674:73 applies RSA 674:72, ${range[1]} through ${range[2]} to detached ADUs; the bill changes or adds ${outside.join(", ")}, outside that range, with no conforming amendment to RSA 674:73: detached ADUs would not get it.`
+      : `The bill's paragraphs of RSA 674:72 (${touches.join(", ")}) are within ${range[1]} through ${range[2]}, which RSA 674:73 applies to detached ADUs${conforms ? ", or 674:73 is amended" : ""}.` };
+}
 
 export function checkNHStarterBill(bill: StarterBill, home: Snap): Check[] {
   const out: Check[] = [];
@@ -292,6 +309,11 @@ export function checkNHStarterBill(bill: StarterBill, home: Snap): Check[] {
     detail: `${eff?.lead ?? "no effective-date section"} Severability: ${sev ? `no clause, by convention ${sev.id} (observed in ${sev.observed_in.length} enacted bills)` : "no convention recorded"}.` });
   out.push(omittedCheck(bill));
   out.push(transplantCheck(bill, home, "RSA", (to) => `"${to}"`));
+  // Subsections: New Hampshire paragraphs are checked under "cited sections exist" (a new paragraph must be free).
+  const rsaDefs = (home.records["statute_section"] ?? []).filter((x) => x.code === "RSA").flatMap((x) => definedTerms(x.text));
+  out.push(undefinedTermsCheck(bill, rsaDefs));
+  out.push(reverseXrefCheck(bill, home, "RSA", (t) => new RegExp(`\\bRSA ${esc(t)}(?![:\\d-])(?:, [IVXL]+(?: through [IVXL]+)?)?`)));
+  out.push(conformingCheck(bill, home));
   out.push(leverCheck(bill));
   const reach = (home.records["reach"] ?? []).filter((r) => r.statute === NH_TEMPLATES.act.reach_statute);
   const excl = reach.filter((r) => r.covered !== "y");
