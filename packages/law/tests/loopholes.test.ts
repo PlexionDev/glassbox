@@ -156,3 +156,12 @@ test("durability document for the briefs: schema-valid; the committed copy match
   const committed = join(PKG, "../../docs/generated/runs/pa_durability.json");
   if (existsSync(committed)) assert.deepEqual(validate(schema, JSON.parse(readFileSync(committed, "utf8"))), []);
 });
+
+test("evidence wording (D-200): cases are practices other states' legislatures have since prohibited; the grade travels with each row", () => {
+  const doc = durabilityDocument(LIB, FIND, estimates(FIND, RUNS, LIB), "2026-10-18", "0.0.0");
+  assert.ok(doc.rows.every((r: any) => typeof r.grade === "string" && r.grade.length > 0));
+  assert.equal(doc.rows.find((r: any) => r.id === "utility").grade, "no documented case");
+  const html = reportHtml(LIB, FIND, null, [], "2026-10-18");
+  assert.match(html, /Official records \(practices other states' legislatures have since prohibited\):/);
+  assert.match(html, /Evidence grade: limited\./);
+});

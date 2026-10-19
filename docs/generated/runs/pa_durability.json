@@ -18,6 +18,7 @@
   {
    "id": "fees",
    "label": "Fees set high enough to stop projects",
+   "grade": "limited",
    "hb2186": {
     "status": "open"
    },
@@ -29,6 +30,7 @@
   {
    "id": "design_size",
    "label": "Design, size, setback or lot-coverage rules that negate the permission",
+   "grade": "limited",
    "hb2186": {
     "status": "partly open",
     "section": "§ 6305(7)"
@@ -41,6 +43,7 @@
   {
    "id": "owner_occupancy",
    "label": "Owner-occupancy requirements",
+   "grade": "limited",
    "hb2186": {
     "status": "closed",
     "section": "§ 6305(10)"
@@ -53,6 +56,7 @@
   {
    "id": "parking",
    "label": "Parking requirements left in place",
+   "grade": "limited",
    "hb2186": {
     "status": "closed",
     "section": "§ 6305(13)"
@@ -65,6 +69,7 @@
   {
    "id": "review_type",
    "label": "Discretionary review or hearings",
+   "grade": "limited",
    "hb2186": {
     "status": "partly open",
     "section": "§ 6302"
@@ -77,6 +82,7 @@
   {
    "id": "decision_deadline",
    "label": "No decision deadline (slow review)",
+   "grade": "limited",
    "hb2186": {
     "status": "open"
    },
@@ -88,6 +94,7 @@
   {
    "id": "utility",
    "label": "Utility hookup charges or infrastructure moratoria",
+   "grade": "no documented case",
    "hb2186": {
     "status": "open"
    },
@@ -99,6 +106,7 @@
   {
    "id": "str_deed",
    "label": "Short-term-rental or deed-restriction workarounds",
+   "grade": "limited",
    "hb2186": {
     "status": "open"
    },
@@ -109,6 +117,7 @@
   {
    "id": "coverage",
    "label": "Partial-coverage gaps (classes of municipalities not reached)",
+   "grade": "limited",
    "hb2186": {
     "status": "partly open",
     "section": "§ 6301 (definition of municipality)"

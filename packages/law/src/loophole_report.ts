@@ -84,7 +84,7 @@ function findingHtml(lib: LibraryEntry[], f: Finding, est: Estimate | undefined,
   const ev = e.cases.length ? `<ul>${e.cases.map((c) => `<li>${h(c.state)}, ${c.year}: ${h(c.source)}, "${h(c.quote)}"${c.note ? ` (${h(c.note)})` : ""}</li>`).join("")}</ul><p>Evidence grade: ${h(e.grade ?? "")}. ${h(e.grade_reason)}</p>`
     : `<p>${h(e.no_case ?? "No documented case found.")}</p>`;
   const cl = e.closing.length ? `<ul>${e.closing.map((c) => `<li>${h(c.state)} ${c.year} (enacted): ${h(c.source)}, "${h(c.quote)}"</li>`).join("")}</ul>` : `<p>${h(e.no_closing ?? "No enacted closing clause in the collected texts.")}</p>`;
-  return `<h3>${h(e.label)}: ${h(f.status)}</h3><p>${h(f.detail)}</p><p>How it can be used: ${h(e.tactic)} ${h(e.mechanism)}</p><p>${impact}</p><p>Official records:</p>${ev}<p>Closing clauses (official enacted text, clause library):</p>${cl}`;
+  return `<h3>${h(e.label)}: ${h(f.status)}</h3><p>${h(f.detail)}</p><p>How it can be used: ${h(e.tactic)} ${h(e.mechanism)}</p><p>${impact}</p><p>Official records (practices other states' legislatures have since prohibited):</p>${ev}<p>Closing clauses (official enacted text, clause library):</p>${cl}`;
 }
 
 const STYLE = "<style>body{font:11pt/1.45 Georgia,serif;max-width:46em;margin:2em auto;color:#111;background:#fff}table{border-collapse:collapse;font-size:9pt}td,th{border:1px solid #999;padding:2pt 4pt}</style>";
@@ -165,7 +165,8 @@ ${body}
 export function durabilityDocument(lib: LibraryEntry[], findings: Record<BillNo, Finding[]>, ests: Estimate[], asOf: string, version: string): any {
   const V = { "HB 2186": "PN 3373", "SB 1346": "PN 1747" } as Record<BillNo, string>;
   const cell = (f: Finding) => ({ status: f.status, ...(f.section ? { section: f.section } : {}) });
-  const rows = lib.map((e) => ({ id: e.id, label: e.label, hb2186: cell(findings["HB 2186"].find((f) => f.category === e.id)!), sb1346: cell(findings["SB 1346"].find((f) => f.category === e.id)!) }));
+  // The evidence grade travels with each row (D-200): enacted prohibitions elsewhere, not documented local uses.
+  const rows = lib.map((e) => ({ id: e.id, label: e.label, grade: e.grade ?? "no documented case", hb2186: cell(findings["HB 2186"].find((f) => f.category === e.id)!), sb1346: cell(findings["SB 1346"].find((f) => f.category === e.id)!) }));
   // Rows where the two bills differ, with the narrower bill's section; the caveat travels with the coverage row.
   const rank = { "open": 2, "partly open": 1, "closed": 0 } as Record<string, number>;
   const diffs: any[] = [];

@@ -1073,8 +1073,8 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
             if "section" in r[k]:
                 cell += [" (", c.text("dur", f"/rows/{j}/{k}/section"), ")"]
             cells.append(cell)
-        rows.append([[c.text("dur", f"/rows/{j}/label")], *cells])
-    heads = [["Loophole"], [c.text("dur", "/bills/0/bill"), " ", c.text("dur", "/bills/0/version")], [c.text("dur", "/bills/1/bill"), " ", c.text("dur", "/bills/1/version")]]
+        rows.append([[c.text("dur", f"/rows/{j}/label")], *cells, [c.text("dur", f"/rows/{j}/grade")]])
+    heads = [["Loophole"], [c.text("dur", "/bills/0/bill"), " ", c.text("dur", "/bills/0/version")], [c.text("dur", "/bills/1/bill"), " ", c.text("dur", "/bills/1/version")], ["Evidence grade"]]
     est = []
     for j, e in enumerate(c.s["dur"].v("/estimates")):
         b = f"/estimates/{j}"
@@ -1086,9 +1086,10 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
         est.append([c.text("dur", b + "/bill"), ", ", c.text("dur", b + "/label"), ": ", c.n("dur", b + "/p50"), " homes at stake over five years (",
                     *label, c.n("dur", b + "/p10"), "–", c.n("dur", b + "/p90"), "); ", c.text("dur", b + "/status"), " (pushes it ", *why, ")",
                     "; run ", *join([c.text("dur", f"{b}/runs/{k}/run_id") for k in range(len(e["runs"]))], " and "), "."])
-    return [("p", ["Each bill's text was scanned for the loophole types in the law package's library: ways local rules have limited state "
-                   "ADU laws elsewhere (snapshot ", c.text("dur", "/as_of"), "). A loophole is closed or partly open where the bill's own text "
-                   "addresses it; the section is shown. This describes effects and tradeoffs; it is not legal advice."]),
+    return [("p", ["Each bill's text was scanned for the loophole types in the law package's library: practices other states' legislatures "
+                   "have since prohibited (snapshot ", c.text("dur", "/as_of"), "). The evidence grade is shown for each: an enacted prohibition "
+                   "shows that a legislature acted against a practice, not how often towns used it. A loophole is closed or partly open where the "
+                   "bill's own text addresses it; the section is shown. This describes effects and tradeoffs; it is not legal advice."]),
             ("table", heads, rows, set()),
             ("p", ["Homes at stake where a loophole stays open (model estimates from the bills' own runs):"]),
             ("ul", est)]

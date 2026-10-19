@@ -49,7 +49,8 @@
           "id",
           "label",
           "hb2186",
-          "sb1346"
+          "sb1346",
+          "grade"
         ],
         "properties": {
           "id": {
@@ -63,6 +64,10 @@
           },
           "sb1346": {
             "$ref": "#/$defs/cell"
+          },
+          "grade": {
+            "type": "string",
+            "description": "The category's evidence grade (enacted prohibitions in other states: legislatures acted, frequency of local use not measured), or 'no documented case' (D-200)."
           }
         }
       }

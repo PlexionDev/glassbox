@@ -151,8 +151,10 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 
 `make law-loopholes` writes the durability report for HB 2186 and SB 1346 to `outputs/law/loopholes/` (git-ignored).
 
-- **Library (§5a, `data/loopholes.json`):** eight categories (fees, design and size, owner occupancy, parking, slow
-  review, utility hookups, deed restrictions, coverage gaps). Each case cites an official record held in the
+- **Library (§5a, `data/loopholes.json`):** nine categories (fees, design and size, owner occupancy, parking, review
+  type, decision deadline, utility hookups, deed restrictions, coverage gaps). The cases are practices other states'
+  legislatures have since prohibited, not documented uses by towns: the §5a bar of documented cases is not met
+  (D-194, D-200), and reports and briefs show the evidence grade. Each case cites an official record held in the
   snapshots and found verbatim (enacted prohibitions in other states; the MPC's own definition for the coverage gap);
   closing clauses are official enacted text from the clause library. Grade: limited throughout (a legislature acted against the
   practice, frequency of local use not measured; the coverage gap rests on D-093's reading of the MPC). Each case says
