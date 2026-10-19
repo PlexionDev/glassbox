@@ -110,3 +110,20 @@ def test_quarterly_frames_carry_no_annual_file_fields(tmp_path, monkeypatch):
     assert ca["monthly_coverage"].to_list() == [50 / 55]
     with pytest.raises(AssertionError):
         G.assert_no_annual_fields(sq.with_columns(annual_units=pl.lit(1)), "leak")
+
+
+def test_locked_family_counties_never_reach_a_g1_fit_or_score():
+    locked = sorted(G.locked_counties())
+    assert locked  # county-keyed families exist
+    lk = locked[0]
+    df = pl.DataFrame({"geoid": [lk, "42003", "26081"], "year": [2015, 2015, 2019], "units": [POISON, 3, POISON],
+                       "in_locked_family": ["demand", "", ""]})
+    got = G.fit_rows(df, "fixture")
+    assert got["geoid"].to_list() == ["42003"]  # locked county and sealed county-year both gone
+    with pytest.raises(AssertionError):
+        G.assert_no_locked(df.filter(pl.col("geoid") == lk), "fixture")
+    # Refused by geoid even when the flag is missing or blank.
+    with pytest.raises(AssertionError):
+        G.assert_no_locked(pl.DataFrame({"geoid": [lk], "year": [2015]}), "fixture")
+    with pytest.raises(AssertionError):
+        G.assert_no_locked(pl.DataFrame({"geoid": ["42003"], "in_locked_family": ["lot_room"]}), "fixture")

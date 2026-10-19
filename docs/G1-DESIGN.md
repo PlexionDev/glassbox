@@ -90,6 +90,46 @@ rows, and weighted by the county's monthly coverage in year A0. The current year
 file, which is not public at the origin. Before 2022 it is the growth over the year-ago tally. This is consistent
 within a county, because the counties listed monthly change little from year to year.
 
+**How the bridge-year nowcast handles the 2000–2021 incompleteness.** Before 2022, a county's monthly files tally
+only the places asked to report monthly, and 74% of county-years have no monthly row at all. The nowcast therefore
+uses each county's tally only against itself:
+
+1. **The signal** is log(YTD(A0+1, Q1) + 1) − log(YTD(A0, Q1) + 1). It uses the same months from two
+   year-to-date files of the same county, each dated by its own posting (section 1). A level is never read from a
+   pre-2022 monthly file.
+2. **The county must be listed in both years' files.** Otherwise the signal is 0 and its weight is 0. Such a county's
+   bridge-year share then moves only through its pooled response to the state path and its residual, as in any other
+   year.
+3. **Weight.** The weight is the county's monthly coverage in A0 (December year-to-date ÷ the A0 annual file, both
+   public at the origin), capped at 1. It is set to 0 below 0.9, where the tally misses a material part of the county.
+   The threshold is fixed here; its sensitivity at 0.8 and 0.95 is reported.
+4. **Two regimes, two weights.** The pooled weight γ is estimated separately before 2022 (γ_tally) and from 2022 on
+   (γ_census, imputed universe). The same tally means different things in the two regimes.
+5. **No signal across the redesign.** When the bridge year is 2022, the two files lie on opposite sides of the
+   January 2022 redesign, so the signal is 0 for every county.
+6. **The state level is unaffected.** State monthly series are whole-state estimates in both regimes, and only their
+   residual scale differs by regime (section 3).
+
+**Universe changes (2004, 2014, annually from 2023) and the 2022 redesign: level adjustments decided from training data
+only.**
+
+- **Default.** No level adjustment. Each break is carried as a regime indicator (`BREAKS`).
+- **The test, at each break b with its first quarter t_b (Q1 of 2004, 2014, 2022 and each year from 2023):** compute
+  each state's seasonally adjusted growth residual at t_b. Compare it with that state's Q1 residuals in non-break
+  years. The step is the precision-weighted mean of these differences across states, pooled under D-136 with each
+  state's step shrunk toward it.
+- **When an adjustment is made.** Only if the pooled step's absolute value exceeds two SEs (state-block bootstrap).
+  The adjustment then shifts the pre-break levels by each state's shrunk step, so growth across the break is not
+  counted as a shock.
+- **Counties.** The same test runs on annual county log shares at the break year. Its unit is the county-year, and
+  pooling runs within the state.
+- **Origin safety.** A break enters the test only once its first quarter and four later quarters are public at the
+  fold's information date. Before that, the break quarter's residual is excluded from the residual pool and from φ
+  estimation, which is conservative and needs no adjustment. The decision is re-made in every fold.
+- **Cross-check, not an input.** Census's "Building Permits Universe Overlap table" (units under the new and old
+  universes in the update year; methodology page) is reported beside the estimate where it is available by the
+  information date.
+
 **Which quarterly series.** The state quarterly series is the sum of the current-month files (first releases,
 `units_cm`). The year-to-date difference version (`units_ytd_diff`) is kept as a sensitivity. The level gap between
 quarterly sums and annual-file totals is calibrated (section 3).
@@ -271,7 +311,16 @@ checks that a sum of county medians differs from the state median.
 **Typical (default).** Block starts are drawn from every training year, so the forecast integrates economic
 uncertainty over the historical mix of expansions and contractions in the training window. The damped current signals
 add the near-term momentum known at the origin. It is a probabilistic five-year forecast. It still does not forecast
-turns of the housing cycle beyond what the damped signals carry (wording for Paul, section 12).
+turns of the housing cycle beyond what the damped signals carry.
+
+**Wording, drafted now and applied only if G1 is adopted, as part of the adoption** (coordinator, 2026-10-19). It
+would replace the D-169 sentence:
+
+> "Under a typical economy, the range covers the ups and downs of past housing cycles. The expansion and downturn
+> settings show the comparison if the coming years resemble one of those periods. Glassbox does not forecast when the
+> housing cycle will turn."
+
+Until then, the D-169 sentence stays unchanged.
 
 **Expansion and downturn (scenario mode, D-169 kept).**
 
@@ -419,12 +468,20 @@ goldens stay byte-identical.
 4. The effect of the January 2025 imputation change on 2025–2026 imputed shares.
 5. Any change to the outcome measure or the champion.
 
-**Questions for Paul:**
+**Settled (coordinator, 2026-10-19, under existing rules):**
 
-- **Locked set.** Its families (eligible lots, lot room, sibling zoning, fees, California ADU uptake from HCD, demand
-  absorption from ACS) hold no permit series, and G1 reads none of their data. 543 counties listed in a county-keyed
-  family are flagged in the county data and kept, as in the champion's back-test. Should they be dropped instead?
-- **On-screen wording.** Should the D-169 sentence change once "typical" integrates economic uncertainty?
+- **Locked set: kept flagged, never fitted or scored.**
+  - 543 counties listed in a county-keyed locked family are flagged `in_locked_family` in the county data.
+  - No G1 fit or score row may hold one. `pipeline/g1_data.py` `fit_rows` drops them, and `assert_no_locked` refuses
+    them, by flag or by geoid; `tests/python/test_g1_data.py` checks both.
+  - In the comparison, the same counties are dropped from the champion arm (paired).
+  - In simulation, a flagged county takes pooled parameters only. Its origin share is used, as a starting level, so
+    its state still sums correctly.
+  - State series come from the state files and are not affected.
+- **On-screen wording:** drafted in section 8; it changes only if G1 is adopted.
+
+**Open for Paul:**
+
 - **Masked states.** How should they be treated in production after the fresh cases are scored (section 7)?
 
 ## 13. Expected compute time

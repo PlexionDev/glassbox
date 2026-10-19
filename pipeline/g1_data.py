@@ -24,7 +24,8 @@ Sealing (D-087, D-151): sealed county-years are dropped when a file is parsed an
         no sealed value enters any aggregate. Locked set (validation/locked_test_set.json): its families are imputed
         estimates (eligible lots, lot room, sibling zoning, fees, California ADU uptake from HCD, demand absorption
         from ACS); none is a BPS series and none of their data is read here. County rows of counties listed in a
-        county-keyed family are flagged `in_locked_family` (not dropped; question for Paul, docs/G1-DESIGN.md section 12).
+        county-keyed family are flagged `in_locked_family` and kept in the data; no G1 fit or score may use them
+        (`fit_rows`, `assert_no_locked`; coordinator 2026-10-19, docs/G1-DESIGN.md section 12).
 No-inspection (D-157): nothing printed or committed carries a value for the masked states (validation/no_inspection.json,
         read through pipeline.no_inspection); their coverage appears only as pass/fail.
 Availability (origin safety, docs/G1-DESIGN.md section 7): every row carries `available`, the date its data were
@@ -353,6 +354,7 @@ def county_frames(files: list[dict]) -> tuple[pl.DataFrame, pl.DataFrame]:
                         imputed_share=pl.when(pl.col("units_cm") > 0).then(1 - pl.col("rep_units_cm") / pl.col("units_cm")),
                         regime=pl.struct(["year", "quarter"]).map_elements(lambda r: _regime(r["year"], 3 * r["quarter"]), return_dtype=pl.Utf8)))
     ca = ca.join(cov, on=["geoid", "year"], how="left")
+    cq = cq.with_columns(in_locked_family=pl.col("geoid").map_elements(lambda g: ",".join(lockmap.get(g, [])), return_dtype=pl.Utf8))
     return cq, ca
 
 
@@ -365,6 +367,31 @@ def assert_no_annual_fields(df: pl.DataFrame, what: str) -> None:
     leak = ANNUAL_ONLY & set(df.columns)
     if leak:
         raise AssertionError(f"{what}: annual-file fields on quarterly rows: {sorted(leak)}")
+
+
+def assert_no_locked(df: pl.DataFrame, what: str) -> None:
+    """No G1 fit or score row may hold a county listed in a county-keyed locked family (coordinator, 2026-10-19):
+    refused by the in_locked_family flag and, independently, by geoid against validation/locked_test_set.json."""
+    bad = 0
+    if "in_locked_family" in df.columns:
+        bad += df.filter(pl.col("in_locked_family").fill_null("") != "").height
+    if "geoid" in df.columns:
+        bad += df.filter(pl.col("geoid").is_in(sorted(locked_counties()))).height
+    if bad:
+        raise AssertionError(f"{what}: {bad} locked-family county rows reached a G1 fit or score")
+
+
+def fit_rows(df: pl.DataFrame, what: str) -> pl.DataFrame:
+    """The county rows a G1 fit or score may use: sealed county-years and locked-family counties dropped, then
+    asserted absent. Every G1 fit and scoring step reads county rows through this function."""
+    out = sealed.drop_sealed(df)
+    if "geoid" in out.columns:
+        out = out.filter(~pl.col("geoid").is_in(sorted(locked_counties())))
+    if "in_locked_family" in out.columns:
+        out = out.filter(pl.col("in_locked_family").fill_null("") == "")
+    sealed.assert_no_sealed(out, what)
+    assert_no_locked(out, what)
+    return out
 
 
 def assert_unsealed_states(df: pl.DataFrame, what: str) -> None:
@@ -458,7 +485,7 @@ def summarise(sq, nq, cq, ca, nat_states, ev) -> dict:
                           "counties_in_a_locked_family": int(ca.filter(pl.col("in_locked_family") != "")["geoid"].n_unique()),
                           "unmasked_county_years": ca_u.height},
         "g0_metadata": "not yet available (stageG/g0 had reported E-154 only on 2026-10-19); G1 reads G0's reporting metadata when it lands (docs/G1-DESIGN.md section 12)",
-        "locked_set": "no locked family is a BPS series; county rows of counties listed in a county-keyed family are flagged in_locked_family and kept (question for Paul)",
+        "locked_set": "no locked family is a BPS series; county rows of counties listed in a county-keyed family are flagged in_locked_family, kept in the data, and refused by every G1 fit and score (fit_rows, assert_no_locked)",
     }
 
 
