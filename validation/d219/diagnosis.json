@@ -1,0 +1,45 @@
+{
+ "decision": "D-219",
+ "role": "diagnosis on training rows only (start years 2010-2013; outcomes ended by 2018); nothing fitted or scored",
+ "inputs": {
+  "rows_sha256": "e41a7e64c45cec1a7510dc796888cc1ccf7eeb70d278a2db210d3c2cbaa4c813",
+  "state_rows_sha256": "ba996b90fc522d3753c201b25a408636645f4516243856ca06e75dbe17a5b4e6"
+ },
+ "county_rows": 10784,
+ "state_origins": 180,
+ "masked_states": "dropped (D-157)",
+ "production_dependence": {
+  "range_independence": 1.0,
+  "meaning": "calibrateDraws maps each county's five-year draw to its type's centred error at rank u = Phi(sqrt(1-w) Phi^-1(simulated rank) + sqrt(w) g), g independent per county (seeded by its GEOID); w = 1 discards the simulated rank, so county positions are mutually independent and no shared state shock survives calibration in five-year totals (each draw's year profile keeps its simulated shape)"
+ },
+ "error_decomposition": {
+  "var_county_error": 0.5678,
+  "var_state_origin_common": 0.0514,
+  "var_within_state_residual": 0.5223,
+  "var_state_origin_common_size_weighted": 0.0651,
+  "note": "the unweighted common part carries sampling noise of roughly var_residual / counties per state (roughly 0.009)"
+ },
+ "production_state_coverage_same_start_years": {
+  "state_rows": 180,
+  "state_coverage_80": 0.6,
+  "state_coverage_50": 0.3,
+  "pools": "production --loo widths (rows of later start years: not origin-safe)"
+ },
+ "state_ranges_from_in_sample_type_pools": {
+  "independent (production's w = 1)": {
+   "state_coverage_80": 0.633,
+   "state_coverage_50": 0.35,
+   "median_log_width_80": 0.537
+  },
+  "illustrative: common part shared + residuals": {
+   "state_coverage_80": 0.794,
+   "state_coverage_50": 0.517,
+   "median_log_width_80": 0.803
+  },
+  "comonotonic (w = 0)": {
+   "state_coverage_80": 0.844,
+   "state_coverage_50": 0.467,
+   "median_log_width_80": 1.329
+  }
+ }
+}
