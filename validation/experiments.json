@@ -5602,6 +5602,23 @@
    "rule": "D-191: ADOPT the break-explicit fit if its paired held-out error (block CV) is no worse than the current fit's by more than one state-clustered SE of the paired change, and the final 2020-2024 check is no worse by one SE; else keep the current fit and report. Baseline forecasts are unaffected either way (the channel acts only in stress tests and what-ifs); any change to stress outputs is reported.",
    "registered": "2026-10-19",
    "decisions": "D-206"
+  },
+  {
+   "id": "E-155",
+   "date": "2026-10-19",
+   "stage": "G0 measurement audit (D-206; Paul 2026-10-19 model plan, item 3)",
+   "role": "validation",
+   "title": "BPS reporting and imputation metadata by county-year (Census 'Reported Only' vs 'Estimates With Imputation' columns) and the baseline's state/county error decomposition repeated on stable-reporting, low-imputation counties (diagnostic)",
+   "hypothesis": "Part of the baseline's county error, and of its state-origin common component, may come from BPS imputation for nonreporting places (Census imputes by region-level factors before 2025) rather than from the model. If so, errors on counties whose units are fully reported in every year of the anchor and outcome windows should be smaller, and the common share lower.",
+   "change": "pipeline/g0_bps_reporting.py (new, diagnostic): imputed share = 1 - reported / estimated units per county-year from co{YYYY}a.txt; production benchmark-table back-test rows (origins 2010-2019, leave-one-origin-out ranges, sealed county-years dropped) decomposed into state-origin mean and within-state residual, all counties vs stable subset (imputed share <= 5% and reported units > 0 in every year origin-2 .. origin+5). Masked states left out. No model value changes.",
+   "commands": [
+    "node cli/baseline-backtest.ts --origins 2010,2011,2012,2013,2014,2016,2018,2019 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --calibrate-from validation/baseline_backtest.json --loo --rows yes --out outputs/g0/bt_rows.json",
+    "uv run python -m pipeline.g0_bps_reporting"
+   ],
+   "expected": "Stable-subset mean absolute log error lower than other counties; reported with state-clustered SEs, coverage beside the 80% target, and the common/within shares. The difference is the error attributable (at most) to imputation and unstable reporting; it is not a model fix.",
+   "rule": "Diagnostic: reported as measured, no adopt/reject. If the stable subset's error is lower by more than one state-clustered SE, G1 is told to weight or flag high-imputation county-years.",
+   "registered": "2026-10-19",
+   "decisions": "D-206"
   }
  ]
 }

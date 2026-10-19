@@ -1,0 +1,157 @@
+"""G0 item 3 (D-206): Building Permits Survey reporting and imputation metadata by county-year, and the baseline's
+error decomposition repeated on stable-reporting, low-imputation counties (E-155, diagnostic).
+
+What:   (1) From the Census county annual files co{YYYY}a.txt (2000-2025), each county-year's units "Estimates With
+        Imputation" (fields 7-18) and "Reported Only" (fields 19-30), per the Census county ASCII documentation
+        (www2.census.gov/econ/bps/Documentation/cntyasc.pdf, 2022-02-09): imputed share = 1 - reported / estimated.
+        Census methodology changes that bear on the series (census.gov/construction/bps/methodology.html): universe
+        about 19,300 places 2004-2013, about 20,100 2014-2022, annually updated from January 2023; monthly sample
+        redesigned January 2022; imputation factors region-level before January 2025, division / large-state after.
+        Connecticut is left out (its county files use the old counties to 2022; the model rebuilds planning regions
+        from town files, which carry no county-level reported column here).
+        (2) The production baseline back-test's county rows (five-year totals, origins 2010-2019, leave-one-origin-out
+        ranges; sealed county-years dropped by the back-test), log error e = log((actual + 1) / (median + 1)), split
+        into a state-origin common component (the state-origin mean of e) and the within-state county residual, with
+        80% range coverage, for all counties and for the stable, low-imputation subset: counties whose imputed share
+        of units is at most 5% in every year of the anchor window (origin - 2 .. origin) and the outcome window
+        (origin + 1 .. origin + 5), and whose reported units are positive in every one of those years (reporting
+        throughout). Masked states (WA 53, NC 37, MI 26, MT 30; D-157) are left out of every figure.
+Inputs: data/raw/census_bps_county/co{YYYY}a.txt; outputs/g0/bt_rows.json (cli/baseline-backtest.ts benchmark-table
+        command with --rows yes, below).
+Output: outputs/g0/bps_county_reporting.parquet (not committed); validation/g0/e155_bps_stable_subset.json.
+Usage:  node cli/baseline-backtest.ts --origins 2010,2011,2012,2013,2014,2016,2018,2019 --early-permits
+          data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --calibrate-from
+          validation/baseline_backtest.json --loo --rows yes --out outputs/g0/bt_rows.json
+        uv run python -m pipeline.g0_bps_reporting
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import statistics as st
+from collections import defaultdict
+from pathlib import Path
+
+import polars as pl
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data/raw/census_bps_county"
+ROWS = ROOT / "outputs/g0/bt_rows.json"
+OUT_TABLE = ROOT / "outputs/g0/bps_county_reporting.parquet"
+OUT = ROOT / "validation/g0/e155_bps_stable_subset.json"
+MASKED = {"53", "37", "26", "30"}
+LOW_IMPUTATION = 0.05
+EST_UNITS = [7, 10, 13, 16]  # 0-based field index of units, 1 / 2 / 3-4 / 5+ (Estimates With Imputation)
+REP_UNITS = [19, 22, 25, 28]  # the same, Reported Only
+
+
+def parse(path: Path) -> list[dict]:
+    out = []
+    with path.open(newline="", encoding="latin-1") as f:
+        for rec in csv.reader(f):
+            if len(rec) < 30 or not rec[0].strip().isdigit():
+                continue
+            st_ = rec[1].strip().zfill(2)
+            if st_ == "09":
+                continue
+            est = sum(int(rec[i] or 0) for i in EST_UNITS)
+            rep = sum(int(rec[i] or 0) for i in REP_UNITS)
+            out.append({"geoid": st_ + rec[2].strip().zfill(3), "year": int(rec[0][:4]), "units_estimated": est, "units_reported": rep,
+                        "imputed_share": (1 - rep / est) if est > 0 else 0.0})
+    return out
+
+
+def reporting_table() -> pl.DataFrame:
+    rows = [r for p in sorted(RAW.glob("co*a.txt")) for r in parse(p)]
+    if not rows:
+        raise SystemExit(f"no county files in {RAW}")
+    return pl.DataFrame(rows)
+
+
+def stable(meta: dict[tuple[str, int], tuple[int, int, float]], g: str, origin: int) -> bool:
+    for y in range(origin - 2, origin + 6):
+        m = meta.get((g, y))
+        if m is None:
+            return False
+        est, rep, sh = m
+        if sh > LOW_IMPUTATION or (est > 0 and rep <= 0):
+            return False
+    return True
+
+
+def le(a: float, m: float) -> float:
+    return math.log((a + 1) / (m + 1))
+
+
+def clustered_se(d: list[float], g: list[str]) -> float:
+    n, mu = len(d), sum(d) / len(d)
+    sums: dict[str, float] = defaultdict(float)
+    for x, k in zip(d, g):
+        sums[k] += x - mu
+    G = len(sums)
+    return math.sqrt(G / (G - 1) * sum(s * s for s in sums.values())) / n if G > 1 else float("nan")
+
+
+def decompose(rows: list[dict]) -> dict:
+    """Log error split into the state-origin mean (common component) and the county residual within it."""
+    if len(rows) < 10:
+        return {"n": len(rows)}
+    e = [le(r["a"], r["m"]) for r in rows]
+    by: dict[tuple, list[float]] = defaultdict(list)
+    for r, x in zip(rows, e):
+        by[(r["s"], r["o"])].append(x)
+    common = {k: sum(v) / len(v) for k, v in by.items()}
+    c = [common[(r["s"], r["o"])] for r in rows]
+    w = [x - y for x, y in zip(e, c)]
+    var = lambda xs: sum(x * x for x in xs) / len(xs)
+    tot = var(e)
+    cov = sum(r["p10"] <= r["a"] <= r["p90"] for r in rows) / len(rows)
+    return {"n": len(rows), "states": len({r["s"] for r in rows}), "counties": len({r["g"] for r in rows}),
+            "median_log_error": round(st.median(e), 4), "mean_abs_log_error": round(sum(map(abs, e)) / len(e), 4),
+            "mean_abs_log_error_se_state": round(clustered_se([abs(x) for x in e], [r["s"] for r in rows]), 4),
+            "mean_square_log_error": round(tot, 4), "state_origin_common_share": round(var(c) / tot, 4) if tot else None,
+            "within_state_county_share": round(var(w) / tot, 4) if tot else None,
+            "coverage_80": round(cov, 4)}
+
+
+def main() -> int:
+    t = reporting_table()
+    OUT_TABLE.parent.mkdir(parents=True, exist_ok=True)
+    t.write_parquet(OUT_TABLE)
+    meta = {(g, y): (e, r, s) for g, y, e, r, s in t.select("geoid", "year", "units_estimated", "units_reported", "imputed_share").iter_rows()}
+    rows = [r for r in json.loads(ROWS.read_text())["rows"] if str(r["s"]).zfill(2) not in MASKED and r.get("m") is not None]
+    for r in rows:
+        r["s"] = str(r["s"]).zfill(2)
+    keep = [r for r in rows if stable(meta, r["g"], r["o"])]
+    rest = [r for r in rows if not stable(meta, r["g"], r["o"])]
+    # national imputed share of units by year (masked states out), and around the documented changes
+    nat = (t.filter(~pl.col("geoid").str.slice(0, 2).is_in(list(MASKED))).group_by("year")
+           .agg(est=pl.col("units_estimated").sum(), rep=pl.col("units_reported").sum(),
+                counties_any_imputed=(pl.col("imputed_share") > 0).sum(), counties=pl.len()).sort("year"))
+    by_year = {int(y): {"imputed_share_of_units": round(1 - rep / est, 4) if est else None, "counties_with_any_imputation": int(a), "counties": int(n)}
+               for y, est, rep, a, n in nat.iter_rows()}
+    out = {"experiment": "E-155", "decision": "D-206", "role": "diagnostic (no model value changes)",
+           "census_documentation": {
+               "county_file_layout": {"url": "https://www2.census.gov/econ/bps/Documentation/cntyasc.pdf", "dated": "2022-02-09", "checked": "2026-10-19",
+                                      "quote": "Reported Only - includes only reported data for respondents."},
+               "methodology": {"url": "https://www.census.gov/construction/bps/methodology.html", "checked": "2026-10-19",
+                               "changes": {"universe": "about 19,300 places 2004-2013; about 20,100 2014-2022; annually updated from January 2023",
+                                           "monthly_sample": "probability sample before January 2022; redesigned January 2022",
+                                           "imputation": "region-level factors before January 2025; division and large-state factors from January 2025",
+                                           "revisions": "monthly data not revised except U.S. and regions; annual data replace monthly where both exist"}}},
+           "stable_rule": f"imputed share of units <= {LOW_IMPUTATION} and reported units > 0 in every year origin-2 .. origin+5",
+           "masked_states": "left out of every figure (D-157)",
+           "imputed_share_by_year": by_year,
+           "all_counties": decompose(rows), "stable_low_imputation": decompose(keep), "other_counties": decompose(rest),
+           "by_origin": {str(o): {"all": decompose([r for r in rows if r["o"] == o]), "stable": decompose([r for r in keep if r["o"] == o])}
+                         for o in sorted({r["o"] for r in rows})}}
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps({k: out[k] for k in ("all_counties", "stable_low_imputation", "other_counties")}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
