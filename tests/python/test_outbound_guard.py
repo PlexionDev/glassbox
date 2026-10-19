@@ -84,6 +84,8 @@ VARIABLE_CMD = {
                                  "e141_mom_drift.backtest; no download",
     "pipeline/e141_mom_drift.py": "cmd = node cli/baseline-backtest.ts --cycle-drift (back-test and E-058 benchmark runs), retrocast.run_command() "
                                   "+ --baseline-cycle-drift or node cli/run.ts headlines (offline); no download (reads E-137's committed signals)",
+    "pipeline/e152_lumpy.py": "cmd = node cli/baseline-backtest.ts (--split-5plus), retrocast.run_command() + --baseline-split, or node cli/run.ts "
+                              "headlines (offline); git show of a committed file; no download",
     "pipeline/e133_centred.py": "cmd = retrocast.run_command() + --baseline-cycle-drift, or node cli/run.ts headlines (offline); "
                                 "back-tests via e121_price_cost.backtest; no download (reuses the E-121 and E-123 signals)",
     "pipeline/e122_migration.py": "cmd = node cli/baseline-backtest.ts, retrocast.run_command() or node cli/run.ts (offline); its Census "
