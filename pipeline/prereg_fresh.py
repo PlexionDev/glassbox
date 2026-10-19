@@ -212,7 +212,7 @@ def _overlay_sha(case_id: str) -> str | None:
     return sha256_file(p) if p.exists() else None
 
 
-def _refit(case_id: str, log: Path, replace: tuple[str, ...] = ()) -> dict:
+def _refit(case_id: str, log: Path, replace: tuple[str, ...] = (), ruling: str | None = None, prior: dict | None = None) -> dict:
     """Refit into a scratch copy of the case folder; compare with the committed files. New files are copied in; a
     committed file that differs is left as it is and reported (status 'differs'), unless it is named in `replace`
     (a ruling to regenerate it, e.g. D-203): then it is overwritten and only its old and new SHA-256 are recorded."""
@@ -231,6 +231,7 @@ def _refit(case_id: str, log: Path, replace: tuple[str, ...] = ()) -> dict:
     finally:
         R.CASE_OUT = saved
     files, statuses = {}, {}
+    replaced = None
     for name in REFIT_FILES:
         new = scratch / case_id / name
         if not new.exists():
@@ -243,14 +244,17 @@ def _refit(case_id: str, log: Path, replace: tuple[str, ...] = ()) -> dict:
         elif sha256_file(new) == sha256_file(old):
             statuses[name] = "matches committed"
         elif name in replace:
-            replaced = {"old_sha256": sha256_file(old), "new_sha256": sha256_file(new)}
+            replaced = {"old_sha256": sha256_file(old), "new_sha256": sha256_file(new), "ruling": ruling}
             shutil.copyfile(new, old)
             statuses[name] = "regenerated"
             print(f"{case_id}: {name} regenerated: old sha256 {replaced['old_sha256']}, new sha256 {replaced['new_sha256']}")
         else:
             statuses[name] = "differs"
+        earlier = ((prior or {}).get("files", {}).get(name) or {}).get("replaced")
+        if statuses[name] != "regenerated" and earlier and earlier.get("new_sha256") == sha256_file(old):
+            replaced = earlier  # keep the record of a ruled replacement while the file is unchanged
         files[name] = {"sha256": sha256_file(old), **({"regenerated_sha256": sha256_file(new)} if statuses[name] == "differs" else {}),
-                       **({"replaced": replaced} if statuses[name] == "regenerated" else {})}
+                       **({"replaced": replaced} if statuses[name] == "regenerated" or (earlier and replaced is earlier) else {})}
     shutil.rmtree(scratch)
     head = _git("rev-parse", "HEAD")
     return {"files": files, "status": statuses, "ok": bool(files) and all(s != "differs" for s in statuses.values()),
@@ -258,7 +262,7 @@ def _refit(case_id: str, log: Path, replace: tuple[str, ...] = ()) -> dict:
             "case_file_sha256": R._case_sha(case_id), "overlay_sha256": _overlay_sha(case_id)}
 
 
-def build_asof(case_id: str, refit: bool = False, replace: tuple[str, ...] = ()) -> dict:
+def build_asof(case_id: str, refit: bool = False, replace: tuple[str, ...] = (), ruling: str | None = None) -> dict:
     """Build, check, archive and record one case's as-of inputs (see the module docstring)."""
     R.ASOF_ROOT = asof_root()
     case = R.load_case(case_id)
@@ -298,7 +302,7 @@ def build_asof(case_id: str, refit: bool = False, replace: tuple[str, ...] = ())
     if old and old.get("tables_digest") != record["tables_digest"]:
         print(f"{case_id}: the rebuilt tables differ from the recorded ones (record updated; review before committing)", file=sys.stderr)
     if refit:
-        record["refit"] = _refit(case_id, work / f"refit_{case_id}.log", replace) | {"as_of_tables_digest": record["tables_digest"]}
+        record["refit"] = _refit(case_id, work / f"refit_{case_id}.log", replace, ruling, old.get("refit")) | {"as_of_tables_digest": record["tables_digest"]}
     elif old.get("refit") and old["refit"].get("as_of_tables_digest") == record["tables_digest"]:
         record["refit"] = old["refit"]
     _record_path(case_id).parent.mkdir(parents=True, exist_ok=True)
@@ -306,6 +310,17 @@ def build_asof(case_id: str, refit: bool = False, replace: tuple[str, ...] = ())
     print(f"{case_id}: {len(record['tables'])} tables as of {case['as_of_date']}; checks ok; archive {arch['file']} sha256 {arch['sha256']}"
           + (f"; refit {record['refit']['status']}" if refit else ""))
     return record
+
+
+def check_replace_ruling(refit: bool, ruling: str | None, argv: list[str], cases: list[str]) -> None:
+    """--replace-refit needs --refit, cases named on the command line and a ruling whose DECISIONS.md row names each."""
+    if not refit:
+        raise Refused("--replace-refit needs --refit")
+    if not all(c in argv for c in cases):
+        raise Refused("--replace-refit: name the case(s) explicitly")
+    rows = (_root() / "docs/DECISIONS.md").read_text().splitlines()
+    if not ruling or not re.fullmatch(r"D-\d{3}", ruling) or not all(any(r.startswith(f"| {ruling} |") and c in r for r in rows) for c in cases):
+        raise Refused("--replace-refit needs --ruling D-NNN whose docs/DECISIONS.md row names each case")
 
 
 def place_county_share(case_id: str) -> dict:
@@ -813,6 +828,7 @@ def main() -> int:
     sub.add_parser("status")
     a = sub.add_parser("asof")
     a.add_argument("cases", nargs="*", default=list(CASE_IDS))
+    a.add_argument("--ruling", default=None, help="with --replace-refit: the D- number whose docs/DECISIONS.md row names each case")
     a.add_argument("--refit", action="store_true")
     a.add_argument("--replace-refit", action="append", default=[], choices=list(REFIT_FILES),
                    help="with --refit: overwrite this committed refit file if it no longer reproduces (only on a ruling; SHA-256s logged)")
@@ -829,8 +845,10 @@ def main() -> int:
             print(f"{'ready  ' if row['ready'] else 'MISSING'}  {row['what']}" + (f"  [{row['detail']}]" if row["detail"] else ""))
         return 0
     if args.command == "asof":
+        if args.replace_refit:
+            check_replace_ruling(args.refit, args.ruling, sys.argv[sys.argv.index("asof") + 1:], args.cases)
         for c in args.cases:
-            build_asof(c, refit=args.refit, replace=tuple(args.replace_refit))
+            build_asof(c, refit=args.refit, replace=tuple(args.replace_refit), ruling=args.ruling)
         return 0
     if args.command == "share":
         print(json.dumps(place_county_share(args.case), indent=1))

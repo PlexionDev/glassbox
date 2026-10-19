@@ -396,3 +396,31 @@ def test_d203_raleigh_uses_the_acs_release_public_on_its_as_of_date_and_signing_
     with F.bound_to(repo):
         row = next(r for r in F.status() if r["what"].startswith("signing key"))
     assert row["ready"] and "not required" in row["what"]
+
+
+def test_refit_replacement_needs_a_ruling_and_keeps_its_hashes(syn, monkeypatch, capsys):
+    repo = syn()
+    c = F.CASE_IDS[1]
+    target = repo / f"validation/retrocasts/{c}/baseline_range_errors.json"
+
+    def fake_refit(case_id):  # writes a different file into the scratch folder
+        (R.CASE_OUT / case_id / "baseline_range_errors.json").write_text('{"regenerated": 1}\n')
+
+    monkeypatch.setattr(R, "refit", fake_refit)
+    with F.bound_to(repo):
+        for args in ((False, "D-900", [c], [c]), (True, None, [c], [c]), (True, "D-900", [], [c]), (True, "D-901", [c], [c])):
+            with pytest.raises(SystemExit):
+                F.check_replace_ruling(*args)
+        F.check_replace_ruling(True, "D-900", [c], [c])
+        old = F.sha256_file(target)
+        kept = F._refit(c, repo / "x.log")
+        assert kept["status"]["baseline_range_errors.json"] == "differs" and F.sha256_file(target) == old
+        rec = F._refit(c, repo / "x.log", ("baseline_range_errors.json",), "D-900")
+        r = rec["files"]["baseline_range_errors.json"]["replaced"]
+        assert r == {"old_sha256": old, "new_sha256": F.sha256_file(target), "ruling": "D-900"}
+        again = F._refit(c, repo / "x.log", prior=rec)  # a later refit keeps the replacement record
+        assert again["status"]["baseline_range_errors.json"] == "matches committed"
+        assert again["files"]["baseline_range_errors.json"]["replaced"] == r
+    import re
+    out = [ln for ln in capsys.readouterr().out.splitlines() if ln.strip()]
+    assert out and all(re.fullmatch(rf"{c}: baseline_range_errors\.json regenerated: old sha256 [0-9a-f]{{64}}, new sha256 [0-9a-f]{{64}}", ln) for ln in out)
