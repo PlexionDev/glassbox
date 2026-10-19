@@ -1,4 +1,4 @@
-"""G3 small-county retry (E-160, D-214): score once against the champion under the registered gates (D-211; D-191 beside).
+"""G3 small-county retry (E-164, D-214): score once against the champion under the registered gates (D-211; D-191 beside).
 
 What:   Champion and candidate back-test outputs from the same command (the candidate adds --g3-params from
         pipeline/g3d_fit.py; parameters only for counties under 20 homes in the five years before the start year).
@@ -18,7 +18,7 @@ What:   Champion and candidate back-test outputs from the same command (the cand
         0.03; C1 humming criterion 1 gating rows keep or improve their status.
         ADOPT only if every gate holds.
 Inputs: outputs/g3d/{rows,short,state}_{champ,g3}.json, outputs/g3d/params.json.
-Output: validation/experiments/e160/result.json. Deterministic (bootstraps seeded from 160).
+Output: validation/experiments/e164/result.json. Deterministic (bootstraps seeded from 160).
 Usage:  uv run --frozen python -m pipeline.g3d_score
 """
 
@@ -36,7 +36,7 @@ from pipeline.g3_score import BAND, QK, L, band_dist, iscore, no_worse, size_bin
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs/g3d"
-DEST = ROOT / "validation/experiments/e160/result.json"
+DEST = ROOT / "validation/experiments/e164/result.json"
 SCORED = range(2010, 2021)
 E058 = [2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019]
 COMMAND = ("node cli/baseline-backtest.ts --origins 2005,...,2020 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet "
@@ -169,7 +169,7 @@ def main() -> int:
              "C1": all(v["pass"] for v in c1.values()), **{k: out[k]["D211"] == "pass" for k in nw}}
     out["gates"] = gates
     out["adopt"] = all(gates.values())
-    doc = {"experiment": "E-160", "decision": "D-214", "rule": "D-211 (fixed margins plus a 2-SE guard); D-191 verdicts beside",
+    doc = {"experiment": "E-164", "decision": "D-214", "rule": "D-211 (fixed margins plus a 2-SE guard); D-191 verdicts beside",
            "command": COMMAND, "excluded": "the masked states (D-157) from every figure except C1; sealed county-years dropped at load",
            "inputs_sha256": {f: hashlib.sha256((OUT / f).read_bytes()).hexdigest() for f in ("rows_champ.json", "rows_g3.json", "short_champ.json", "short_g3.json", "state_champ.json", "state_g3.json", "params.json")},
            "decision_outcome": "ADOPT" if out["adopt"] else "REJECT: production unchanged", **out}

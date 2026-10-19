@@ -1,5 +1,5 @@
 {
- "experiment": "E-160",
+ "experiment": "E-164",
  "decision": "D-214",
  "rule": "D-211 (fixed margins plus a 2-SE guard); D-191 verdicts beside",
  "command": "node cli/baseline-backtest.ts --origins 2005,...,2020 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --calibrate-from validation/baseline_backtest.json --loo --rows yes --row-decimals 6 --row-quantiles --short-years 5 --short-rows <short> --state-quantile-rows <state> --out <rows> [--g3-params outputs/g3d/params.json]",

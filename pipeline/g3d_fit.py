@@ -1,4 +1,4 @@
-"""G3 small-county retry (E-160, D-214): origin-safe fit of the small-count range shape, for counties with fewer than
+"""G3 small-county retry (E-164, D-214): origin-safe fit of the small-count range shape, for counties with fewer than
 20 homes permitted in the five years before the start year ONLY.
 
 What:   For each scored start year o in 2010-2020, fits the negative binomial size r and the horizon rate theta on
@@ -18,7 +18,7 @@ What:   For each scored start year o in 2010-2020, fits the negative binomial si
         enter (not its leave-one-origin-out widths), and only rows whose outcomes end by o: origin-safe (the E-159 leak
         is closed).
 Inputs: outputs/g3d/rows_champ.json, outputs/g3d/short_champ.json (champion back-test, command in pipeline/g3d_score.py).
-Output: outputs/g3d/params.json; validation/experiments/e160/fit.json (coefficients per fold). Deterministic.
+Output: outputs/g3d/params.json; validation/experiments/e164/fit.json (coefficients per fold). Deterministic.
 Usage:  uv run --frozen python -m pipeline.g3d_fit
 """
 
@@ -35,7 +35,7 @@ from pipeline.g3_fit import R_GRID, mu_for_median, nb_cdf, nb_q, ninv, pinball, 
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs/g3d"
-FITDEST = ROOT / "validation/experiments/e160/fit.json"
+FITDEST = ROOT / "validation/experiments/e164/fit.json"
 SCORED = list(range(2010, 2021))
 H = 5
 SMALL = 20
@@ -138,7 +138,7 @@ def main() -> int:
         print(o, folds[str(o)], flush=True)
     (OUT / "params.json").write_text(json.dumps({"by_origin": params}) + "\n")
     FITDEST.parent.mkdir(parents=True, exist_ok=True)
-    FITDEST.write_text(json.dumps({"experiment": "E-160", "decision": "D-214",
+    FITDEST.write_text(json.dumps({"experiment": "E-164", "decision": "D-214",
                                    "description": "G3 small-county retry: origin-safe fit per scored start year (centred residuals; small counties only); coefficients only.",
                                    "inputs_sha256": {f: hashlib.sha256((OUT / f).read_bytes()).hexdigest() for f in ("rows_champ.json", "short_champ.json")},
                                    "params_sha256": hashlib.sha256((OUT / "params.json").read_bytes()).hexdigest(),
