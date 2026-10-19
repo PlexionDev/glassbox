@@ -82,3 +82,20 @@ for (const [t, f] of [["HB 2186", "pa_hb2186_reach_golden.json"], ["SB 1346", "p
     assert.equal(now, readFileSync(golden, "utf8"));
   });
 }
+
+test("reach coverage (D-200): every class not reached, conditional and optional rows; the cities' conflicts not checked", async () => {
+  const { library, scan } = await import("../src/loopholes.ts");
+  const r = by("HB 2186");
+  assert.ok(r.reach.excluded.includes("county") && r.reach.excluded.includes("municipality without a zoning ordinance"));
+  assert.deepEqual(r.reach.conditional, ["municipality with zoning: only on a lot or parcel where a residential building is a permitted use (section 6302)"]);
+  assert.ok(r.reach.rows.some((x) => x.local_government_class === "optional plan municipality; optional charter municipality" && x.optional && x.covered === "y"));
+  assert.equal(r.not_checked.length, 2);
+  assert.ok(r.not_checked.every((x) => /not checked: these cities zone under statutes not in the snapshot/.test(x)));
+  assert.ok(r.topics_without_rule.every((t) => !/\(searched\)/.test(t.finding) && /Philadelphia and Pittsburgh not checked: these cities zone under statutes not in the snapshot/.test(t.finding)), "never just 'searched' where the cities are reached");
+  assert.match(reachHtml([r], SNAPS[0].snapshot_date), /Conflict check, city of the first class \(Philadelphia\): not checked/);
+  assert.deepEqual(by("SB 1346").not_checked, [], "SB 1346 is modeled as not reaching the cities");
+  const lib = library(SNAPS);
+  const cov = scan("HB 2186", SNAPS, lib).find((f) => f.category === "coverage")!;
+  assert.match(cov.detail, /Not reached: county; municipality without a zoning ordinance\./);
+  assert.match(cov.detail, /Reached only on a condition: municipality with zoning, only on a lot or parcel where a residential building is a permitted use/);
+});

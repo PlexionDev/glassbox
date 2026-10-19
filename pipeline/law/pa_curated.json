@@ -408,6 +408,44 @@
     "section": "HB 2186 PN 3373",
     "quote": "A city, borough, incorporated town, township, home rule municipality"
    }
+  },
+  {
+   "id": "hb2186_no_zoning",
+   "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+   "local_government_class": "municipality without a zoning ordinance",
+   "covered": "n",
+   "basis": "Section 6302 makes the unit a permitted use 'in every municipality with zoning'; a municipality with no zoning ordinance has no zoning rule for the bill to change.",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2186 PN 3373",
+    "quote": "permitted use by right in every municipality with zoning"
+   }
+  },
+  {
+   "id": "hb2186_where_residential_permitted",
+   "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+   "local_government_class": "municipality with zoning",
+   "covered": "y",
+   "conditional": "only on a lot or parcel where a residential building is a permitted use (section 6302)",
+   "basis": "Section 6302 reaches every municipality with zoning, but only where a residential building is a permitted use.",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2186 PN 3373",
+    "quote": "municipality with zoning in which a residential building is a"
+   }
+  },
+  {
+   "id": "hb2186_optional_plan_charter",
+   "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+   "local_government_class": "optional plan municipality; optional charter municipality",
+   "covered": "y",
+   "optional": true,
+   "basis": "Listed in HB 2186's \"Municipality\"; these classes exist only where a municipality has adopted an optional plan or charter.",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2186 PN 3373",
+    "quote": "home rule municipality, optional plan municipality or"
+   }
   }
  ],
  "enacted_acts": {

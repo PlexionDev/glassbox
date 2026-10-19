@@ -37,7 +37,9 @@ export interface ReachRow { local_government_class: string; covered: string; mod
   conditional?: string; optional?: boolean; confidence: string }
 export interface Flag { id: string; topic: string; statute: string; quote: string; explanation: string; confidence: string; status: "flagged" | "context" | "addressed in the bill"; qualifier?: string }
 export interface CheckResult { target: string; statute: string; reading: string; reach: { rows: ReachRow[]; excluded: string[]; uncertain: string[]; conditional: string[]; counsel: string[]; status: "flag" | "pass" };
-  conflicts: Flag[]; not_triggered: string[]; topics_without_rule: { topic: string; finding: string }[]; preemption: { present: boolean; expected: boolean; status: "present" | "absent" | "absent, not expected"; detail: string; confidence: string };
+  conflicts: Flag[]; not_triggered: string[]; topics_without_rule: { topic: string; finding: string }[];
+  /** Places the target reaches (as modeled) whose zoning statutes are not in the snapshot: their conflicts are not checked (D-200). */
+  not_checked: string[]; preemption: { present: boolean; expected: boolean; status: "present" | "absent" | "absent, not expected"; detail: string; confidence: string };
   notice: string }
 
 function targetText(t: Target, pa: Snap): { name: string; text: string; statute: string; kind: "title53" | "mpc" | "rsa"; reading: string } {
@@ -83,6 +85,10 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
   const conditional = reachRows.filter((r) => r.conditional).map((r) => `${name(r)}: ${r.conditional}`);
   const counsel = [...new Set(reachRows.filter((r) => r.caveat).map((r) => r.caveat!))];
   const reachOut = () => ({ rows: reachRows, excluded, uncertain, conditional, counsel, status: (excluded.length || uncertain.length || counsel.length ? "flag" : "pass") as "flag" | "pass" });
+  // Places reached (as the model runs them) whose zoning statutes the snapshot does not hold: conflicts not checked.
+  const outside = RULES.zoning_outside_snapshot;
+  const notChecked = outside ? reachRows.filter((r) => outside.classes.includes(r.local_government_class) && (r.covered === "y" || (r.covered === "uncertain" && r.modeled_reading === "y")))
+    .map((r) => `${name(r)}: ${outside.note}`) : [];
   // Conflicts (§6): rules whose subject the bill touches, checked against the snapshot.
   const conflicts: Flag[] = []; const notTriggered: string[] = [];
   for (const r of RULES.rules) {
@@ -101,7 +107,10 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
     const scanCodes: string[] = RULES.scan_codes ?? ["MPC", "53 Pa.C.S."];
     const inScope = (x: any) => scanCodes.includes(x.code) && (!RULES.scan_chapters || RULES.scan_chapters.includes(x.chapter));
     const hits = (pa.records["statute_section"] ?? []).filter((x) => inScope(x) && new RegExp(t.statute_scan, "i").test(norm(x.text))).map((x) => `${x.code} ${x.section}`);
-    return { topic: t.topic, finding: hits.length ? `Mentioned in ${hits.join(", ")} (not reviewed; low confidence).` : `No section of ${RULES.scan_label ?? "the MPC or of 53 Pa.C.S."} in the snapshot keeps a contrary rule (searched).` };
+    const places = notChecked.map((x) => x.split(" (")[1]?.split(")")[0] ?? x.split(":")[0]).join(" and ");
+    const searched = notChecked.length ? `searched; ${places} not checked: these cities zone under statutes not in the snapshot` : "searched";
+    return { topic: t.topic, finding: hits.length ? `Mentioned in ${hits.join(", ")} (not reviewed; low confidence).${notChecked.length ? ` For ${places} not checked: these cities zone under statutes not in the snapshot.` : ""}`
+      : `No section of ${RULES.scan_label ?? "the MPC or of 53 Pa.C.S."} in the snapshot keeps a contrary rule (${searched}).` };
   });
   // Preemption language (§6): present or absent, against observed practice for the statute amended.
   const pc = RULES.preemption;
@@ -110,7 +119,7 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
     const present = rx.test(tt.text);
     const withIt = (pa.records["bill"] ?? []).filter((b) => b.enacted && rx.test(norm(b.versions.at(-1).text))).map((b) => b.id);
     if (withIt.length) throw new Error(`enacted New Hampshire bills with preemption language (${withIt.join(", ")}): revise the RSA convention`);
-    return { target: tt.name, statute: tt.statute, reading: tt.reading, reach: reachOut(), conflicts, not_triggered: notTriggered, topics_without_rule: topics,
+    return { target: tt.name, statute: tt.statute, reading: tt.reading, reach: reachOut(), conflicts, not_triggered: notTriggered, topics_without_rule: topics, not_checked: notChecked,
       preemption: { present, expected: false, status: present ? "present" : "absent, not expected", confidence: "low",
         detail: `${present ? "Express preemption language is present." : "No express preemption language."} ${pc.rsa_convention.note}` }, notice: NOTICE };
   }
@@ -128,7 +137,7 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
     : { present, expected, status: present ? "present" as const : "absent, not expected" as const, confidence: "low",
         detail: `${present ? "Express preemption language is present." : "No express preemption language."} ${pc.mpc_convention.note}` };
   return { target: tt.name, statute: tt.statute, reading: tt.reading,
-    reach: reachOut(), conflicts, not_triggered: notTriggered, topics_without_rule: topics, preemption, notice: NOTICE };
+    reach: reachOut(), conflicts, not_triggered: notTriggered, topics_without_rule: topics, not_checked: notChecked, preemption, notice: NOTICE };
 }
 
 const h = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -144,6 +153,7 @@ ${r.reach.uncertain.length ? `<p>Uncertain: ${h(r.reach.uncertain.join("; "))}.<
 ${r.reach.conditional.length ? `<p>Reached only on a condition: ${h(r.reach.conditional.join("; "))}.</p>` : ""}
 ${r.reach.counsel.map((c) => `<p>Question for counsel: ${h(c)}</p>`).join("")}
 <h3>Conflicts</h3>
+${r.not_checked.length ? `<p>Conflict check, ${h(r.not_checked.join("; "))}.</p>` : ""}
 ${r.conflicts.length ? `<ul>${r.conflicts.map((c) => `<li>${h(c.topic)} (${h(c.statute)}, "${h(c.quote)}"${c.qualifier ? `; see also ${h(c.qualifier)}` : ""}): ${h(c.status)}; confidence ${h(c.confidence)}. ${h(c.explanation)}</li>`).join("")}</ul>` : "<p>No conflict rule applies.</p>"}
 ${r.topics_without_rule.length ? `<p>Other topics the bill addresses:</p><ul>${r.topics_without_rule.map((t) => `<li>${h(t.topic)}: ${h(t.finding)}</li>`).join("")}</ul>` : ""}
 <h3>Preemption language: ${h(r.preemption.status)}</h3><p>${h(r.preemption.detail)} Confidence ${h(r.preemption.confidence)}.</p>`;

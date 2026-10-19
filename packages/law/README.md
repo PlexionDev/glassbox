@@ -122,6 +122,11 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   approval clock's category). A deadline that applies only on a condition (SB 1346 § 603.2(b): only with an existing
   house) is partly open, and either category is partly open while the reach check flags a land-development,
   site-plan or subdivision conflict the bill does not address.
+- **Reach coverage (D-200):** the coverage finding names every class a bill does not reach (HB 2186: counties and
+  municipalities without a zoning ordinance), conditional reach rows (HB 2186 reaches only where a residential
+  building is a permitted use) and the optional plan and charter classes. Where a bill reaches Philadelphia and
+  Pittsburgh (as modeled), the conflict check says "not checked: these cities zone under statutes not in the
+  snapshot" instead of "searched".
 - **Cross-act transplants (D-200):** a clause written for another act (HB 2185's Title 53 chapter into the MPC or
   RSA 674; Maine's and Montana's statutes into RSA 674) keeps its preference tier and is marked "transplanted from
   ... into ..." in the provenance. A §4e check runs a definition diff: each term the source act defined and the bill

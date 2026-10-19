@@ -2194,6 +2194,74 @@
      "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
      "confidence_note": "reach read from the cited definition"
     }
+   },
+   {
+    "id": "PA:hb2186_no_zoning",
+    "jurisdiction": "PA",
+    "local_government_class": "municipality without a zoning ordinance",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "n",
+    "basis": "Section 6302 makes the unit a permitted use 'in every municipality with zoning'; a municipality with no zoning ordinance has no zoning rule for the bill to change.",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "permitted use by right in every municipality with zoning"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:hb2186_where_residential_permitted",
+    "jurisdiction": "PA",
+    "local_government_class": "municipality with zoning",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "y",
+    "basis": "Section 6302 reaches every municipality with zoning, but only where a residential building is a permitted use.",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "municipality with zoning in which a residential building is a"
+    },
+    "conditional": "only on a lot or parcel where a residential building is a permitted use (section 6302)",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:hb2186_optional_plan_charter",
+    "jurisdiction": "PA",
+    "local_government_class": "optional plan municipality; optional charter municipality",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "y",
+    "basis": "Listed in HB 2186's \"Municipality\"; these classes exist only where a municipality has adopted an optional plan or charter.",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "home rule municipality, optional plan municipality or"
+    },
+    "optional": true,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition"
+    }
    }
   ],
   "loophole": []
@@ -2219,7 +2287,7 @@
    },
    "reach_map": {
     "status": "present",
-    "note": "15 rows: MPC, SB 1346 and HB 2186 by local government class, first- and second-class cities included"
+    "note": "18 rows: MPC, SB 1346 and HB 2186 by local government class, first- and second-class cities included"
    }
   },
   "reading": "D-186: Pennsylvania counts as Full once L3 adds its enacted reforms, with drafting rules from 1 Pa.C.S. plus conventions observed in official enacted bills, and the LRB drafting manual disclosed as limited (robots file blocks automated access). D-186: use 101 Pa. Code Subparts C and D (B as reference) from pacodeandbulletin.gov if its robots and terms allow, else this fallback; re-checked 2026-10-18: robots disallows all agents, so the fallback applies."

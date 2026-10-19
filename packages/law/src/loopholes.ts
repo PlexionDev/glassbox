@@ -158,7 +158,8 @@ function scanOne(t: ScanTarget, e: LibraryEntry): Finding {
         ...(def ? { section: `${def.section.replace(/^PN \d+ /, "")} (definition of municipality)` } : {}),
         detail: (none && !other.length ? `Reaches every class of local government (reach map): ${none.no_excluded_class}`
           : `Reaches every city class${reading(rows) || " (reach map)"}${counsel}`)
-          + (other.length ? ` Not reached: ${other.map((r) => r.local_government_class).join("; ")}.` : "") };
+          + (other.length ? ` Not reached: ${other.map((r) => r.local_government_class).join("; ")}.` : "")
+          + (all.some((r) => r.conditional) ? ` Reached only on a condition: ${all.filter((r) => r.conditional).map((r) => `${r.local_government_class}, ${r.conditional}`).join("; ")}.` : "") };
     }
     const where = (c: any, rx: string) => { const t = norm(c.text); const i = t.search(new RegExp(rx, "i")); const sub = [...t.slice(0, i).matchAll(/(?:^|[.:;-]\s|;\s(?:or|and)\s|--)\(([a-z0-9]+)\)\s/g)].pop(); return `${c.section}${sub && !c.section.endsWith(`(${sub[1]})`) ? `(${sub[1]})` : ""}`; };
     // A prohibited practice named as an item of a 'may not:' list closes the category like a sentence would.

@@ -39,16 +39,39 @@
     "covered": "n",
     "basis": "HB 2186's \"Municipality\" lists no county.",
     "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "municipality without a zoning ordinance",
+    "covered": "n",
+    "basis": "Section 6302 makes the unit a permitted use 'in every municipality with zoning'; a municipality with no zoning ordinance has no zoning rule for the bill to change.",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "municipality with zoning",
+    "covered": "y",
+    "basis": "Section 6302 reaches every municipality with zoning, but only where a residential building is a permitted use.",
+    "conditional": "only on a lot or parcel where a residential building is a permitted use (section 6302)",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "optional plan municipality; optional charter municipality",
+    "covered": "y",
+    "basis": "Listed in HB 2186's \"Municipality\"; these classes exist only where a municipality has adopted an optional plan or charter.",
+    "optional": true,
+    "confidence": "derived_from_official_text"
    }
   ],
   "excluded": [
-   "county"
+   "county",
+   "municipality without a zoning ordinance"
   ],
   "uncertain": [
    "city of the first class (Philadelphia): uncertain; modeled as reached (project reading (D-175), not a court decision)",
    "city of the second class (Pittsburgh): uncertain; modeled as reached (project reading (D-175), not a court decision)"
   ],
-  "conditional": [],
+  "conditional": [
+   "municipality with zoning: only on a lot or parcel where a residential building is a permitted use (section 6302)"
+  ],
   "counsel": [
    "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
    "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying in every municipality with zoning meets that test is for counsel."
@@ -83,12 +106,16 @@
  "topics_without_rule": [
   {
    "topic": "Owner occupancy",
-   "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched)."
+   "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched; Philadelphia and Pittsburgh not checked: these cities zone under statutes not in the snapshot)."
   },
   {
    "topic": "Familial relationship of occupants",
-   "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched)."
+   "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched; Philadelphia and Pittsburgh not checked: these cities zone under statutes not in the snapshot)."
   }
+ ],
+ "not_checked": [
+  "city of the first class (Philadelphia): not checked: these cities zone under statutes not in the snapshot (the conflict rules and the search cover the MPC and 53 Pa.C.S. only)",
+  "city of the second class (Pittsburgh): not checked: these cities zone under statutes not in the snapshot (the conflict rules and the search cover the MPC and 53 Pa.C.S. only)"
  ],
  "preemption": {
   "present": false,
