@@ -1,0 +1,359 @@
+{
+ "experiment": "E-166",
+ "decision": "D-224",
+ "description": "Five-year totals (baseline) and increments over current law (scenarios), central value and 80% range, before (sigma triangular 0.29 / 0.57 / 2.0) and after (lognormal, median 0.57, log-sd 0.55); runs with --sensitivity skip, default draws.",
+ "rows": [
+  {
+   "run": "pa",
+   "state": "42",
+   "scenario": "adu_benchmark",
+   "before": {
+    "p10": 1812,
+    "p50": 3325,
+    "p90": 5701
+   },
+   "after": {
+    "p10": 1033,
+    "p50": 2583,
+    "p90": 4908
+   },
+   "p50_change_pct": -22.3
+  },
+  {
+   "run": "pa",
+   "state": "42",
+   "scenario": "baseline",
+   "before": {
+    "p10": 120694,
+    "p50": 138620,
+    "p90": 169533
+   },
+   "after": {
+    "p10": 119842,
+    "p50": 137679,
+    "p90": 168763
+   },
+   "p50_change_pct": -0.7
+  },
+  {
+   "run": "pa",
+   "state": "42",
+   "scenario": "fee_benchmark",
+   "before": {
+    "p10": 4004,
+    "p50": 7392,
+    "p90": 14666
+   },
+   "after": {
+    "p10": 5244,
+    "p50": 11440,
+    "p90": 26548
+   },
+   "p50_change_pct": 54.8
+  },
+  {
+   "run": "pa",
+   "state": "42",
+   "scenario": "fee_companion_documented_fees",
+   "before": {
+    "p10": 738,
+    "p50": 1583,
+    "p90": 3579
+   },
+   "after": {
+    "p10": 985,
+    "p50": 2420,
+    "p90": 6216
+   },
+   "p50_change_pct": 52.9
+  },
+  {
+   "run": "pa",
+   "state": "42",
+   "scenario": "missing_middle_benchmark",
+   "before": {
+    "p10": 2959,
+    "p50": 5745,
+    "p90": 9720
+   },
+   "after": {
+    "p10": 1710,
+    "p50": 4329,
+    "p90": 8272
+   },
+   "p50_change_pct": -24.6
+  },
+  {
+   "run": "pa",
+   "state": "42",
+   "scenario": "parking_benchmark",
+   "before": {
+    "p10": 802,
+    "p50": 2272,
+    "p90": 5999
+   },
+   "after": {
+    "p10": 1142,
+    "p50": 3419,
+    "p90": 10595
+   },
+   "p50_change_pct": 50.5
+  },
+  {
+   "run": "pa",
+   "state": "42",
+   "scenario": "tod_benchmark",
+   "before": {
+    "p10": 4126,
+    "p50": 11427,
+    "p90": 20532
+   },
+   "after": {
+    "p10": 1060,
+    "p50": 6948,
+    "p90": 16920
+   },
+   "p50_change_pct": -39.2
+  },
+  {
+   "run": "nh",
+   "state": "33",
+   "scenario": "adu_benchmark",
+   "before": {
+    "p10": 12,
+    "p50": 22,
+    "p90": 41
+   },
+   "after": {
+    "p10": 9,
+    "p50": 21,
+    "p90": 40
+   },
+   "p50_change_pct": -4.5
+  },
+  {
+   "run": "nh",
+   "state": "33",
+   "scenario": "baseline",
+   "before": {
+    "p10": 21278,
+    "p50": 26678,
+    "p90": 37232
+   },
+   "after": {
+    "p10": 21182,
+    "p50": 26490,
+    "p90": 36850
+   },
+   "p50_change_pct": -0.7
+  },
+  {
+   "run": "nh",
+   "state": "33",
+   "scenario": "fee_benchmark",
+   "before": {
+    "p10": 611,
+    "p50": 1167,
+    "p90": 2421
+   },
+   "after": {
+    "p10": 803,
+    "p50": 1808,
+    "p90": 4239
+   },
+   "p50_change_pct": 54.9
+  },
+  {
+   "run": "nh",
+   "state": "33",
+   "scenario": "missing_middle_benchmark",
+   "before": {
+    "p10": 319,
+    "p50": 719,
+    "p90": 1360
+   },
+   "after": {
+    "p10": 129,
+    "p50": 494,
+    "p90": 1122
+   },
+   "p50_change_pct": -31.3
+  },
+  {
+   "run": "nh",
+   "state": "33",
+   "scenario": "parking_benchmark",
+   "before": {
+    "p10": 110,
+    "p50": 301,
+    "p90": 859
+   },
+   "after": {
+    "p10": 151,
+    "p50": 465,
+    "p90": 1402
+   },
+   "p50_change_pct": 54.5
+  },
+  {
+   "run": "nh",
+   "state": "33",
+   "scenario": "tod_benchmark",
+   "before": {
+    "p10": 19,
+    "p50": 58,
+    "p90": 111
+   },
+   "after": {
+    "p10": 3,
+    "p50": 32,
+    "p90": 90
+   },
+   "p50_change_pct": -44.8
+  },
+  {
+   "run": "pa_hb2186",
+   "state": "42",
+   "scenario": "adu_all_types_scenario",
+   "before": {
+    "p10": 4149,
+    "p50": 7098,
+    "p90": 11672
+   },
+   "after": {
+    "p10": 3198,
+    "p50": 6000,
+    "p90": 10478
+   },
+   "p50_change_pct": -15.5
+  },
+  {
+   "run": "pa_sb1346",
+   "state": "42",
+   "scenario": "adu_all_types_scenario",
+   "before": {
+    "p10": 4053,
+    "p50": 6935,
+    "p90": 11416
+   },
+   "after": {
+    "p10": 3128,
+    "p50": 5882,
+    "p90": 10269
+   },
+   "p50_change_pct": -15.2
+  },
+  {
+   "run": "pa_sb1346",
+   "state": "42",
+   "scenario": "approval_clock_scenario",
+   "before": {
+    "p10": 20,
+    "p50": 82,
+    "p90": 215
+   },
+   "after": {
+    "p10": 22,
+    "p50": 101,
+    "p90": 268
+   },
+   "p50_change_pct": 23.2
+  },
+  {
+   "run": "pa_levers",
+   "state": "42",
+   "scenario": "commercial_by_right_scenario",
+   "before": {
+    "p10": 6576,
+    "p50": 10780,
+    "p90": 17006
+   },
+   "after": {
+    "p10": 5113,
+    "p50": 9052,
+    "p90": 14858
+   },
+   "p50_change_pct": -16.0
+  },
+  {
+   "run": "pa_levers",
+   "state": "42",
+   "scenario": "lot_size_cap_scenario",
+   "before": {
+    "p10": 16,
+    "p50": 45,
+    "p90": 133
+   },
+   "after": {
+    "p10": 21,
+    "p50": 69,
+    "p90": 227
+   },
+   "p50_change_pct": 53.3
+  },
+  {
+   "run": "pa_levers",
+   "state": "42",
+   "scenario": "manufactured_housing_scenario",
+   "before": {
+    "p10": 3,
+    "p50": 12,
+    "p90": 37
+   },
+   "after": {
+    "p10": 4,
+    "p50": 17,
+    "p90": 62
+   },
+   "p50_change_pct": 41.7
+  },
+  {
+   "run": "pa_levers",
+   "state": "42",
+   "scenario": "single_stair_scenario",
+   "before": {
+    "p10": 78,
+    "p50": 176,
+    "p90": 427
+   },
+   "after": {
+    "p10": 103,
+    "p50": 270,
+    "p90": 734
+   },
+   "p50_change_pct": 53.4
+  },
+  {
+   "run": "pa_clock",
+   "state": "42",
+   "scenario": "approval_clock_scenario",
+   "before": {
+    "p10": 293,
+    "p50": 1001,
+    "p90": 2596
+   },
+   "after": {
+    "p10": 405,
+    "p50": 1487,
+    "p90": 4369
+   },
+   "p50_change_pct": 48.6
+  },
+  {
+   "run": "nh_sb282",
+   "state": "33",
+   "scenario": "single_stair_scenario",
+   "before": {
+    "p10": 7,
+    "p50": 15,
+    "p90": 38
+   },
+   "after": {
+    "p10": 9,
+    "p50": 24,
+    "p90": 63
+   },
+   "p50_change_pct": 60.0
+  }
+ ]
+}
