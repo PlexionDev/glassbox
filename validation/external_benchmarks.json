@@ -112,7 +112,7 @@
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies: in the back-test the baseline runs about a sixth low for the median county after E-117 (worse by year 5), so actual permits are more likely above this figure than below it.",
+   "limit_23": "Limit 23 applies: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual permits are more likely above this figure than below it.",
    "golden_live_p50_at_build": 137478
   },
   {
@@ -145,7 +145,7 @@
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies to the permitted component: the baseline runs about a sixth low for the median county (after E-117) in the back-test, so actual net additions are more likely above this figure than below it.",
+   "limit_23": "Limit 23 applies to the permitted component: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual net additions are more likely above this figure than below it.",
    "golden_live_p50_at_build": 165227
   },
   {
@@ -242,7 +242,7 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
     "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
    "context": {
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.025,
@@ -310,7 +310,7 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
     "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
    "context": {
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.08,
@@ -344,7 +344,7 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
     "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
    "context": {
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.017,
@@ -493,7 +493,7 @@
     "Up for Growth 2024 and 2025 reports: shortage levels only, no reform-effect projection",
     "Press and advocacy coverage of HB 2186 / SB 1346 (no unit estimate found)"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
    "context": {
     "plan_added_production_five_year": 92500,
     "share_of_plan_gap": 0.025,
@@ -570,7 +570,7 @@
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies: in the back-test the baseline runs about a sixth low for the median county after E-117 (worse by year 5), so actual permits are more likely above this figure than below it.",
+   "limit_23": "Limit 23 applies: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual permits are more likely above this figure than below it.",
    "golden_live_p50_at_build": 26898
   },
   {
@@ -603,7 +603,7 @@
    ],
    "no_comparable_published_projection": false,
    "searched": [],
-   "limit_23": "Limit 23 applies to the permitted component: the baseline runs about a sixth low for the median county (after E-117) in the back-test, so actual net additions are more likely above this figure than below it.",
+   "limit_23": "Limit 23 applies to the permitted component: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual net additions are more likely above this figure than below it.",
    "golden_live_p50_at_build": 26196
   },
   {
@@ -683,7 +683,7 @@
     "Terner Center: no New Hampshire estimates",
     "Up for Growth 2024 and 2025 reports: shortage levels only"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
    "context": null,
    "golden_live_p50_at_build": 321
   },
@@ -737,7 +737,7 @@
     "Terner Center: no New Hampshire estimates",
     "Up for Growth 2024 and 2025 reports: shortage levels only"
    ],
-   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, so it is likely understated by a similar share (about 17%; limit 23, after E-117).",
+   "limit_23": "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)), so in an expansion it is likely understated by a similar share.",
    "context": null,
    "golden_live_p50_at_build": 1249
   }

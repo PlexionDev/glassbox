@@ -24,6 +24,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from pipeline import cycle_bias
 from pipeline.no_inspection import is_masked
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -114,17 +115,18 @@ NOT_USED = [
 # Headlines computed on baseline homes or equal to it, which inherit limit 23's low bias (docs/MODEL_AND_ASSUMPTIONS.md).
 INHERITS_LOW_BIAS = {"baseline", "net_homes", "parking_benchmark", "fee_benchmark", "fee_companion_documented_fees"}
 
+# Limit 23's text carries both bias figures with their start years, from the cycle file (Paul, 2026-10-19).
+_BIAS = cycle_bias.short_disclosure(json.loads((ROOT / "validation/baseline_cycle_bias.json").read_text()))
 LIMIT23_BASELINE = (
-    "Limit 23 applies: in the back-test the baseline runs about a sixth low for the median county after E-117 (worse by year 5), "
-    "so actual permits are more likely above this figure than below it."
+    f"Limit 23 applies: {_BIAS}, so in an expansion actual permits are more likely above this figure than below it."
 )
 LIMIT23_NET = (
-    "Limit 23 applies to the permitted component: the baseline runs about a sixth low for the median county (after E-117) in the "
-    "back-test, so actual net additions are more likely above this figure than below it."
+    f"Limit 23 applies to the permitted component: {_BIAS}, so in an expansion actual net additions are more likely above "
+    "this figure than below it."
 )
 LIMIT23_INCREMENT = (
-    "Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's low bias, "
-    "so it is likely understated by a similar share (about 17%; limit 23, after E-117)."
+    f"Limit 23 applies: this increment is computed on baseline homes and inherits the baseline's lean ({_BIAS}), so in an "
+    "expansion it is likely understated by a similar share."
 )
 
 

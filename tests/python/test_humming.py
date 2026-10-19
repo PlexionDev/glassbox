@@ -303,3 +303,13 @@ def test_e108c_formulas_and_original_rule_text(made):
     orig = next(p for p in c7["parts"] if p["part"].startswith("original rule"))
     assert orig["value"].startswith("original rule: not met, underpowered (expected effects 13–54% of the placebo-distribution MDE in 6 of 6 "
                                     "cases; 21–90% of the diagnostic MDE in 5 of 6 cases)")
+
+
+def test_app_parking_note_carries_both_bias_figures():
+    """Paul (2026-10-19): the app's parking label note discloses both figures, as generated from the cycle file."""
+    from pipeline.cycle_bias import short_disclosure
+    text = short_disclosure(json.loads((ROOT / "validation/baseline_cycle_bias.json").read_text()))
+    rules = json.loads((ROOT / "app/display_rules.json").read_text())
+    assert text in rules["confidence"]["validation"]["mechanisms"]["parking"]["note"]
+    for st in ("pa", "nh"):
+        assert text in (ROOT / f"app/public/bundles/{st}/answers.json").read_text() or text.replace("–", "\\u2013") in (ROOT / f"app/public/bundles/{st}/answers.json").read_text()

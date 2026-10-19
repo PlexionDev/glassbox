@@ -144,6 +144,7 @@ def test_rules():
 
 
 CYC = {"windows": {"e058_existing": {"overall": {"median_signed_log_error": 0.184}},
+                   "expansion": {"overall": {"median_signed_log_error": 0.188}},
                    "full_cycle": {"overall": {"median_signed_log_error": 0.0}}}}
 
 
@@ -156,8 +157,9 @@ def test_bias_disclosure_needs_both_figures(tmp_path):
     exp_ = cyc_span("/windows/e058_existing/overall/median_signed_log_error", "17%")
     full = cyc_span("/windows/full_cycle/overall/median_signed_log_error", "0%")
     src = '{"cycle": "validation/baseline_cycle_bias.json"}'
-    for body, ok in ((f"<p>{exp_} and {full}</p>", True), (f"<p>{exp_} only</p>", False)):
-        root = tmp_path / str(ok)
+    other = cyc_span("/windows/expansion/overall/median_signed_log_error", "17%")
+    for k, (body, ok) in enumerate(((f"<p>{exp_} and {full}</p>", True), (f"<p>{exp_} only</p>", False), (f"<p>{other} only</p>", False))):
+        root = tmp_path / str(k)
         (root / "validation").mkdir(parents=True)
         (root / "validation/baseline_cycle_bias.json").write_text(json.dumps(CYC))
         (root / "docs/generated/x").mkdir(parents=True)

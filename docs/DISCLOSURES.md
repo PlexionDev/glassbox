@@ -28,7 +28,7 @@ None. The tool does not use any pretrained model. (An optional, off-by-default a
 
 The tool needs no API key, account or hosted service to run. The model and the app run entirely on the user's machine. Data acquisition downloads public files, keylessly, from the publishers listed in [DATA_PROVENANCE.md](DATA_PROVENANCE.md), each with its terms recorded:
 
-- **Model and validation data** (`make data`, `pipeline/sources.yaml`): U.S. Census Bureau, FHFA, Federal Reserve Board, U.S. Treasury, BLS, U.S. DOT (FTA, BTS), FEMA, USGS, USDA Forest Service, HUD, NCHS, PNNL, California HCD (data.ca.gov), and city and state open-data and parcel services (count or aggregate queries only).
+- **Model and validation data** (`make data`, `pipeline/sources.yaml`): U.S. Census Bureau, FHFA, Federal Reserve Board, U.S. Treasury, IRS Statistics of Income, BLS, U.S. DOT (FTA, BTS), FEMA, USGS, USDA Forest Service, HUD, NCHS, PNNL, California HCD (data.ca.gov), and city and state open-data and parcel services (count or aggregate queries only).
 - **Market context only** (D-193): New York Fed Survey of Consumer Expectations, the Wikimedia Analytics API, Indeed Hiring Lab's public GitHub repository and Census Household Pulse tables. Shown as context; never in an estimate.
 - **Law corpus of the separate legal package** (D-186): official legislature and code websites. Because the corpus is gathered by an AI-directed pipeline, a site whose robots rules bar any named AI agent or crawler, or signal `ai-train=no` or `ai-input=no`, is not downloaded (the AI-agent rule; DATA_PROVENANCE.md, "Law corpus").
 

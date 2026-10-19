@@ -777,7 +777,7 @@ def lean(c: Ctx, window: str) -> list[Seg]:
 
 def bias_figures(c: Ctx) -> list[Seg]:
     """Both bias figures with their start years (Paul, 2026-10-19), from the cycle file."""
-    return ["in back-tests over expansion years (start years ", *start_years(c, BIAS_EXP), ") the median county's five-year total ran ",
+    return ["in back-tests over expansion years (start years ", *start_years(c, BIAS_EXP), ", the ", Lit("ref", "E-058"), " back-test's) the median county's five-year total ran ",
             *lean(c, BIAS_EXP), " after the centring correction (", Lit("ref", "E-117"), "); over the full housing cycle (start years ",
             *start_years(c, BIAS_FULL), "), which includes the ", *start_years(c, BIAS_BUST), " bust when it ran high, it ran ",
             *lean(c, BIAS_FULL), " (validation/baseline_cycle_bias.json, ", Lit("ref", "E-108b"), ")"]
@@ -787,8 +787,9 @@ def understatement_note(c: Ctx) -> list[Seg]:
     """Paul's required note on the parking and fee results (docs/MODEL_AND_ASSUMPTIONS.md limit 23)."""
     return ["The parking and fee increments are a change applied to the current-law baseline's homes, so they inherit its low "
             "bias: ", *bias_figures(c), ". In an economy like the expansion years they are likely understated by a similar share "
-            "(Model and Assumptions ", Lit("ref", "limit 23"), "). The ADU, missing-middle and transit-oriented increments do not "
-            "depend on the baseline level."]
+            "(Model and Assumptions ", Lit("ref", "limit 23"), "); the typical economy shown is today's baseline, so the figures shown "
+            "are likely understated if the coming years resemble the expansion years. The ADU, missing-middle and transit-oriented "
+            "increments do not depend on the baseline level."]
 
 
 def top_counties(c: Ctx, r: str, base: str, n: int = 5) -> tuple[list, list]:
@@ -1386,14 +1387,22 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     order = sorted(SCEN_ORDER, key=lambda k: -c.s["run"].v(inc[k] + "/p50"))
     order_nh = sorted(SCEN_ORDER, key=lambda k: -c.s["nh"].v(inc_nh[k] + "/p50"))
     name = lambda k: SCEN[k]["name"]
+    span = {}
+    for k in order:
+        t = ptr("sensitivity", "scenarios", SCEN[k]["sens"], "tornado", 0)
+        lo, hi = c.s["run"].v(t + "/result_at_low"), c.s["run"].v(t + "/result_at_high")
+        span[k] = (min(lo, hi), max(lo, hi))
+    p50 = lambda k: c.s["run"].v(inc[k] + "/p50")
+    swaps = [f"{name(a)} and {name(z)}" for a, z in zip(order, order[1:]) if span[z][1] > p50(a) or span[a][0] < p50(z)]
+    overlap = any(c.s["run"].v(inc[z] + "/p90") >= c.s["run"].v(inc[a] + "/p10") for a, z in zip(order, order[1:]))
+    head_tail = ("Every range is wide" + (", neighbouring ranges overlap" if overlap else "")
+                 + (", and one assumption can reorder neighbouring reforms." if swaps else "."))
     doc = Doc(["Policy Scenario Comparison: Pennsylvania and New Hampshire, ", *years(c)], dict(PSC_RELS), "full")
     doc.add("p", ["Glassbox · runs ", c.n("run", "/run_id", "str", code=True), " (Pennsylvania) and ", c.n("nh", "/run_id", "str", code=True),
                   " (New Hampshire) · outcome: ", c.text("run", "/outcome"), " · figures are replaced by the frozen model's at the "
                   "Model Freeze [updates at freeze]"], "meta")
     doc.add("p", ["Relative to current law, " + name(order[0]) + " has the largest central estimate in Pennsylvania and " + name(order[-1])
-                  + " the smallest. Every range is wide, several "
-                  "overlap, and one assumption can reorder neighbouring reforms; none of the five has yet been confirmed by outcome "
-                  "data as a reform effect."], "headline")
+                  + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect."], "headline")
 
     doc.add("h2", ["Scenarios Addressed"])
     doc.add("p", ["The baseline (current law, no policy change) and all five benchmark scenarios of the challenge, statewide, over ",
@@ -1434,7 +1443,8 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         [[c.text("bill_hb2185", "/bill")], ["Duplexes to quadplexes by right on single-family lots, with no parking minimums for them; "
                                              "applied in every municipality, so it overstates in small, sparse ones"],
          [*c.rng("hb2185", mm), " (", c.n("hb2185", mm + "/p50"), ")"]],
-        [[c.text("bill_hb2155", "/bill")], ["No municipal parking minimums; runs as the parking benchmark"],
+        [[c.text("bill_hb2155", "/bill")], ["No municipal parking minimums; runs as the parking benchmark, which counts buildings of two "
+                                             "or more homes only; the bill also covers houses and other uses, so the run likely understates it"],
          [*c.rng("run", inc["parking_benchmark"]), " (", c.n("run", inc["parking_benchmark"] + "/p50"), ")"]],
     ]
     doc.add("table", [["Bill"], ["What the run is"], ["Added homes, ", Lit("interval", "80%"), " range (central)"]], bill_rows)
@@ -1454,15 +1464,11 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("h2", ["Which Assumptions Matter Most"])
     doc.add("p", ["For each benchmark, the input whose low and high settings move the Pennsylvania central estimate most, with the "
                   "other inputs varying:"])
-    trow, span = [], {}
+    trow = []
     for k in order:
         t = ptr("sensitivity", "scenarios", SCEN[k]["sens"], "tornado", 0)
-        lo, hi = c.s["run"].v(t + "/result_at_low"), c.s["run"].v(t + "/result_at_high")
-        span[k] = (min(lo, hi), max(lo, hi))
         trow.append([[SCEN[k]["title"]], [c.text("run", t + "/label")], [c.n("run", t + "/result_at_low")], [c.n("run", t + "/result_at_high")]])
     doc.add("table", [["Benchmark"], ["Decisive input"], ["Central at its low setting"], ["Central at its high setting"]], trow, {2, 3})
-    swaps = [f"{name(a)} and {name(z)}" for a, z in zip(order, order[1:])
-             if span[z][1] > c.s["run"].v(inc[a] + "/p50") or span[a][0] < c.s["run"].v(inc[z] + "/p50")]
     doc.add("p", [("Changing one decisive input alone can reverse these neighbours in the ranking: " + "; ".join(swaps) + ". "
                    if swaps else "No single decisive input reverses neighbours in the ranking on its own. ")
                   + "Each input's evidence label (sourced, derived or judgment) and its other swings are in the full briefs."])
@@ -1483,7 +1489,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         ["The economy ahead: Glassbox compares policies under a chosen economy; it does not forecast the housing cycle."],
         ["Votes or legislators: results describe places, never a member's position or record. Permits are not completions."],
     ])
-    doc.add("p", ["Every figure here is an anchor to a committed run file, checked by the Rules Gate. Reproduce: ",
+    doc.add("p", ["Every figure here is an anchor to a committed run, bill or validation file, checked by the Rules Gate. Reproduce: ",
                   c.n("run", "/reproduce/command", "str", code=True), " and ", c.n("nh", "/reproduce/command", "str", code=True),
                   ". Full briefs for each reform, bill and lever: docs/generated/."], "meta")
     return doc

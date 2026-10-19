@@ -45,7 +45,7 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.
 CHECKED_DOCS = ("docs/POLICY_SCENARIO_COMPARISON.md",)
-ANCHORED_DOCS = ("docs/MODEL_ASSUMPTIONS_OVERVIEW.md", "docs/MODEL_AND_ASSUMPTIONS.md")
+ANCHORED_DOCS = ("docs/MODEL_ASSUMPTIONS_OVERVIEW.md", "docs/MODEL_AND_ASSUMPTIONS.md", "docs/EXTERNAL-BENCHMARKS.md")
 # Bias disclosure (Paul, 2026-10-19): wherever the baseline bias is disclosed, both the expansion-period figure and the
 # full-cycle figure, anchored to the cycle file so they follow it when it is regenerated. BIAS_DOCS must cite both;
 # any other checked file that cites one must cite the other.
@@ -61,7 +61,7 @@ LITERALS: dict[str, object] = {
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
     "def": {"600 sq ft", "2–6", "3 stories", "$50,000", "50%", "10-year"},
     # Decision, experiment, weakness and limit references; statute sections.
-    "ref": {"E-065", "E-117", "limit 23", "Title 53", "E-043", "E-108b", "T2", "T9", "limit 14", "limit 24", "limit 32"},
+    "ref": {"E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32"},
 }
 
 # Text fields whose quoted strings may contain digits (identifiers, vintages, and the run's own labels, notes and
@@ -402,7 +402,10 @@ def pdf_pages(path: Path) -> int:
 def bias_problems(rel: str, cited: set, required: bool) -> list[str]:
     """Both bias figures, or neither (required: both)."""
     have = [p for p in BIAS_POINTERS if (CYCLE, p) in cited]
-    if (required and len(have) < len(BIAS_POINTERS)) or (have and len(have) < len(BIAS_POINTERS)):
+    # Any anchored bias figure (any cycle window or county type, or an experiment record's bias field) is a disclosure.
+    discloses = any((src == CYCLE and ptr.endswith("median_signed_log_error")) or
+                    (src or "").startswith("validation/experiments/") and "bias" in ptr for src, ptr in cited)
+    if (required or discloses) and len(have) < len(BIAS_POINTERS):
         missing = [p for p in BIAS_POINTERS if p not in have]
         return [f"{rel}: baseline bias disclosure needs both the expansion-period and the full-cycle figure anchored to {CYCLE} (missing {missing})"]
     return []
