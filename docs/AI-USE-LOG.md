@@ -827,3 +827,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-155 scored once and closed (not adopted): validation/g1/e155_result.json, D-209 result, experiment log | pipeline/g1_score.py under the pushed registration; tests; golden byte-identical |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-155 review recorded (APPROVE; fixes listed for any re-run) | independent code-reviewer |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the G1 rejection record; no locked-set outcome read (locked families hold out non-permit quantities). | Branch reviewed; tests and golden green on the merge |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | D-213: G1 bust-period design listed as a post-freeze candidate | make rules-check |
