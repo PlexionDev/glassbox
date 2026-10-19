@@ -132,3 +132,28 @@ def test_a_limited_source_keeps_its_previous_provenance_record(tmp_path):
     (tmp_path / "provenance.json").write_text(json.dumps({"sources": [{"id": "bls_laus_county", "files": [{"sha256": "x"}], "output_sha256": "y"}]}))
     assert R._previous_record(tmp_path, "bls_laus_county")["output_sha256"] == "y"
     assert R._previous_record(tmp_path, "other") is None
+
+
+def test_run_keeps_a_limited_sources_provenance_record(tmp_path, monkeypatch):
+    import json
+    from pipeline import run as R
+    proc = tmp_path / "processed"
+    proc.mkdir()
+    old = {"id": "bls_laus_county", "name": "LAUS", "files": [{"sha256": "x"}], "table": "laus_county_annual", "output_sha256": "y"}
+    (proc / "provenance.json").write_text(json.dumps({"mode": "live", "sources": [old]}))
+
+    def refused(*a, **k):
+        raise A.AccessRefused("https://www.bls.gov/lau/laucnty24.xlsx: BLS allows only its documented data products")
+    monkeypatch.setattr(R, "acquire", refused)
+    R.run(tmp_path, fixtures=False, only={"bls_laus_county"})
+    rec = next(x for x in json.loads((proc / "provenance.json").read_text())["sources"] if x["id"] == "bls_laus_county")
+    assert rec["output_sha256"] == "y" and rec["files"] == [{"sha256": "x"}] and rec["status"] == "limited (D-217)"
+
+
+def test_a_redirect_target_passes_the_bandwidth_gate(monkeypatch):
+    from pipeline import bandwidth
+    monkeypatch.setattr(A, "_robots_text", lambda u: "")
+    seen = []
+    monkeypatch.setattr(bandwidth.Meter, "gate", lambda self, url, src: seen.append(url))
+    http._CheckedRedirect().redirect_request(http.request("https://www2.census.gov/x"), None, 302, "Found", {}, "https://www2.census.gov/z")
+    assert seen == ["https://www2.census.gov/z"]

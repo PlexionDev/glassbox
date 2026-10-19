@@ -84,6 +84,7 @@ class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
         same_host_robots = source_access.is_robots_fetch(newurl) and urlparse(newurl).hostname == urlparse(req.full_url).hostname
         if not same_host_robots:
             source_access.check(newurl)
+        bandwidth.meter().gate(newurl, bandwidth.current_source())  # schedule, budget and run caps for the target too
         return super().redirect_request(req, fp, code, msg, hdrs, newurl)
 
 
