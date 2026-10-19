@@ -785,3 +785,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | G0 item 5 (D-206): aggregation audit; tests that state and district quantiles come from per-draw sums; stale build-bundles comment corrected (no output change) | node tests |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | G0 (D-206): pre-registered E-158 (common random numbers: module- and county-keyed streams for lots, zoning, lot state shift) | none (registration only) |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-158 (D-206): lot, zoning and lot-state-shift streams keyed by module and county; goldens accepted after a field diff (baseline unchanged; median scenario p50 change 0 of range width, max 0.077; independent-seed noise 0.003) | make golden and golden-ci; node tests |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | D-206 decision row and validation/g0/g0_summary.json (G0 findings per item, official checks) | none |
