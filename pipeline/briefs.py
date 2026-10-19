@@ -741,8 +741,8 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
                     "cities' charters yield to it (", Lit("ref", "53 Pa.C.S. § 2962"), "; First Class City Home Rule Act ", Lit("ref", "§ 18"),
                     ") is a question for counsel."])
     if spec.bill == "sb1346":
-        out.append([c.text("bill", "/bill"), " amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh, so the "
-                    "estimate excludes both cities (the standard reading of the Planning Code, confirmed against the official text)."])
+        # The reading the tool uses, from the law package's reach rows (D-204; Paul, 2026-10-19), never "confirmed".
+        out.append([c.text("bill", "/bill"), " amends the Municipalities Planning Code: ", c.text("dur", sb1346_reading(c, "dur")), "."])
     if spec.bill == "hb2185":
         out.append(["The bill's population and density thresholds have no model parameter, so the run applies the bill in every "
                     "municipality and overstates it in small, sparse ones."])
@@ -841,6 +841,8 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
     di = "/district_increments"
     out: list[tuple] = []
     have_inc = scenario is not None and c.s[r].has(f"{di}/scenarios") and scenario in c.s[r].v(f"{di}/scenarios")
+    if scenario is not None and not have_inc and c.s[r].has(f"{di}/not_split/{escape_token(scenario)}"):
+        return [("p", ["District results are not split for this lever: ", c.text(r, f"{di}/not_split/{escape_token(scenario)}"), "."])]
     if scenario is not None and not have_inc and not c.s[r].has(f"{lr}/{escape_token(scenario)}"):
         return [("p", ["District results are not available for this lever: the run's district results cover the benchmark "
                        "scenarios, the ADU bills and the levers the run splits by district (district_increments)."])]
@@ -1101,9 +1103,8 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
                           " reading); its own bill run, on the same all-types measure: ", *c.rng("compare", other), " (central ",
                           c.n("compare", other + "/p50"), ")."])
         else:
-            doc.add("p", ["The Senate version, ", c.text("bill2", "/bill"), ", amends the Municipalities Planning Code, which in the project reading (",
-                          Lit("ref", "D-093"), "), not a court decision, leaves out "
-                          "Philadelphia and Pittsburgh; its own bill run, on the same all-types measure: ", *c.rng("compare", other),
+            doc.add("p", ["The Senate version, ", c.text("bill2", "/bill"), ", amends the Municipalities Planning Code (",
+                          c.text("dur", sb1346_reading(c, "dur")), "); its own bill run, on the same all-types measure: ", *c.rng("compare", other),
                           " (central ", c.n("compare", other + "/p50"), "), plus its deemed-approval clause on a separate line."])
     if spec.bill in ("hb2186", "sb1346"):
         doc.add("p", durability_line(c, spec))
@@ -1116,6 +1117,15 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
         g = "/office_conversion_scenario/programme_grant_per_added_home"
         doc.add("p", ["Public grant per added home, in draws where the grant adds homes: $", *c.rng("run", g), " (central $",
                       c.n("run", g + "/p50"), ")."])
+
+
+def sb1346_reading(c: Ctx, src: str) -> str:
+    """Pointer to the reading the law package states for SB 1346's reach (pa_durability.json reach_readings, composed
+    from the reach rows; D-204)."""
+    for j, r in enumerate(c.s[src].v("/reach_readings")):
+        if r["bill"] == "SB 1346":
+            return f"/reach_readings/{j}/reading"
+    raise BriefError("docs/generated/runs/pa_durability.json has no SB 1346 reach reading: rerun make law-loopholes")
 
 
 def dur_bill(spec: Spec) -> tuple[str, str]:
@@ -1138,10 +1148,10 @@ def durability_line(c: Ctx, spec: Spec) -> list[Seg]:
     items: list[Seg] = []
     for j, d in enumerate(c.s["dur"].v("/differences")):
         b = f"/differences/{j}"
+        # The one-page line names the bills only; the sections that close each loophole are in the full brief's table
+        # (D-204: room for the SB 1346 reading within the one-page limit, R16).
         seg: list[Seg] = [c.text("dur", b + "/label"), ": ", c.text("dur", b + "/wider/status"), " in ", c.text("dur", b + "/wider/bill"), ", ",
-                          c.text("dur", b + "/narrower_status"), " in ", c.text("dur", b + "/closing/bill"), " ", c.text("dur", b + "/closing/version")]
-        if "section" in d["closing"]:
-            seg += [" (", c.text("dur", b + "/closing/section"), ")"]
+                          c.text("dur", b + "/narrower_status"), " in ", c.text("dur", b + "/closing/bill")]
         if "caveat" in d:
             seg += ["; ", c.text("dur", b + "/caveat")]
         items += (["; "] if items else []) + seg
@@ -1390,7 +1400,7 @@ PSC_MD = "docs/POLICY_SCENARIO_COMPARISON.md"
 PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
-            "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE}
+            "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -1494,8 +1504,8 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         [[c.text("bill_hb2186", "/bill")], ["ADU by right in every municipality with zoning, every ADU type it allows; covers Philadelphia "
                                              "and Pittsburgh (", Lit("ref", "Title 53"), " reading)"],
          [*c.rng("hb2186", adu), " (", c.n("hb2186", adu + "/p50"), ")"]],
-        [[c.text("bill_sb1346", "/bill")], ["ADU by right, every ADU type it allows; excludes Philadelphia and Pittsburgh (standard "
-                                             "Planning Code reading, confirmed against the official text); its deemed-approval clause adds a "
+        [[c.text("bill_sb1346", "/bill")], ["ADU by right, every ADU type it allows; leaves out Philadelphia and Pittsburgh (",
+                                             c.text("dur", sb1346_reading(c, "dur")), "); its deemed-approval clause adds a "
                                              "separate ", *c.rng("sb1346", clock), " (", c.n("sb1346", clock + "/p50"), ")"],
          [*c.rng("sb1346", adu), " (", c.n("sb1346", adu + "/p50"), ")"]],
         [[c.text("bill_hb2185", "/bill")], ["Duplexes to quadplexes by right on single-family lots, with no parking minimums for them; "

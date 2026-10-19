@@ -5,7 +5,7 @@ Rule-based bill reader and bill definitions for the Pennsylvania bills (CLAUDE.m
 | Bill | Printer's no. | What | Scenario | Overlay flags |
 | ---- | ------------- | ---- | -------- | ------------- |
 | HB 2186 (Inglis) | 3373 | One ADU per lot by right, all municipalities with zoning; covers Philadelphia and Pittsburgh (Title 53 reading; Paul, 2026-10-18); detached and attached ADUs and conversions | headline `adu_all_types_scenario` (detached `adu_benchmark` + the ADU-types variant, D-175) | `--adu-headline all_types` |
-| SB 1346 (Rothman) | 1747 | ADUs by right through the Municipalities Planning Code, excluding Philadelphia and Pittsburgh; 14-day deemed approval of ADU permits | headline `adu_all_types_scenario` (+ `approval_clock_scenario`, separate) | `--exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types` |
+| SB 1346 (Rothman) | 1747 | ADUs by right through the Municipalities Planning Code (the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel); 14-day deemed approval of ADU permits | headline `adu_all_types_scenario` (+ `approval_clock_scenario`, separate) | `--exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types` |
 | HB 2185 (Inglis) | 2841 | Duplex to quadplex where single-family homes are allowed | `missing_middle_benchmark` | `--set middle_max_units=4 --middle-parking market` |
 | HB 2155 (Scott) | 2789 | No municipal parking minimums | `parking_benchmark` | none |
 

@@ -8287,6 +8287,9 @@
     }
    }
   ],
+  "not_split": {
+   "office_conversion_scenario": "estimated for two downtown office markets, not county by county"
+  },
   "scenarios": [
    "adu_benchmark",
    "missing_middle_benchmark",
@@ -11824,7 +11827,7 @@
  "outcome": "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
-  "model_code_sha256": "60599379e2235721",
+  "model_code_sha256": "c29ee32d93ddef66",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -12015,7 +12018,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "8d818f4b7a3d",
+ "run_id": "4d2132214f49",
  "single_stair_scenario": {
   "channels_five_year": {
    "cost": {
@@ -12756,8 +12759,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9713159,
-  "full_run_sha256": "798a5947b6830f7ffb650ffcf368650eb4f8a32fd857dac9d8e868be61fc587a",
+  "full_run_bytes": 9714534,
+  "full_run_sha256": "e87fa6223b9dc12d6de197ee56a902bfcc1e251d44ee26c1ba63c4b3bd263ebd",
   "remake": "make briefs-runs"
  }
 }

@@ -940,7 +940,10 @@ async function main(): Promise<void> {
     };
   });
 
-  // --- municipal exclusions (bill overlays, D-093): the share of each county the reform reaches
+  // --- municipal exclusions (bill overlays, D-093): the share of each county the reform reaches. Every other increment
+  // reads c.reformReach; these do not (the run's excluded_places.not_applied, and the district split's scope, D-205).
+  const EXCLUSION_NOT_APPLIED: Record<string, string> = { tod_benchmark: "station-area homes are not split by place", value_gap: "describes counties, not a reform",
+    office_conversion_scenario: "the two downtown office markets are estimated as they are; the exclusion does not change them" };
   let exclusionOut: Record<string, unknown> | undefined;
   if (EXCLUDE.length) {
     const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null; vintage: number }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total", "vintage"])).map((r) => [r.geoid, r]));
@@ -959,8 +962,8 @@ async function main(): Promise<void> {
     exclusionOut = {
       places: EXCLUDE.map((e) => `${e.place}:${e.county}`),
       counties: Object.fromEntries([...reach].map(([g, r]) => [g, { places: r.places, lots_reached: Number(r.lots.toFixed(4)), homes_reached: Number(r.units.toFixed(4)) }])),
-      applies_to: ["adu_benchmark (and ADU types)", "missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "fee_companion_documented_fees"],
-      not_applied: { tod_benchmark: "station-area homes are not split by place", value_gap: "describes counties, not a reform" },
+      applies_to: [] as string[], // filled once the scenarios are built: every scenario of the run not in not_applied (D-205)
+      not_applied: EXCLUSION_NOT_APPLIED,
       method: `Each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the excluded places; ACS ${Number(rows.get(EXCLUDE[0]!.county)!.vintage) - 4}–${rows.get(EXCLUDE[0]!.county)!.vintage} 5-year B25024, places and counties of the same release. In a state with an ADU law in force, its 'current law alone' note covers the reformed area only.`,
     };
   }
@@ -2633,15 +2636,19 @@ async function main(): Promise<void> {
   if (REFIT && values["place-structure"] === "1" && existsSync(`${REFIT}/place_1_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_1_range_errors.json`));
   const id = runId.digest("hex").slice(0, 12);
 
+  // The exclusion's scope, from the scenarios this run built (every one reads c.reformReach except EXCLUSION_NOT_APPLIED).
+  if (exclusionOut) exclusionOut.applies_to = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])].map((r) => r.scenario)
+    .concat(...[[aduAll, "adu_all_types"], [lotSize, "min_lot_size_scenario"], [commercial, "commercial_by_right_scenario"], [lotCap, "lot_size_cap_scenario"],
+      [clock, "approval_clock_scenario"], [stair, "single_stair_scenario"], [mfd, "manufactured_housing_scenario"], [officeConv, "office_conversion_scenario"]]
+      .filter(([r]) => r).map(([, id]) => id as string))
+    .filter((id) => !(id in EXCLUSION_NOT_APPLIED));
   // D-205: per-district increments for every scenario of this run (state House = lower, state Senate = upper).
   const districtIncrementsOut = asOf ? undefined : await (async () => {
     const shares = await districtCountyShares(DATA, stateFips);
     if (!shares.upper.length && !shares.lower.length) return undefined;
     const outside = await outsidePlaceShares(DATA, EXCLUDE);
-    // Exclusion scope: --exclude-places scales every lot- or home-based county increment (c.reformReach: benchmarks,
-    // lot size, lot-size cap, commercial land, approval clock, single stair, manufactured housing); the TOD station
-    // areas are not split by place (exclusionOut.not_applied).
-    const notReachedByExclusion = new Set(["tod_benchmark"]);
+    // Exclusion scope: the same list the run's excluded_places.not_applied reports (every other increment reads c.reformReach).
+    const notReachedByExclusion = new Set(Object.keys(EXCLUSION_NOT_APPLIED));
     type Res = { scenario: string; counties: { geoid: string }[]; countyYearDraws?: Float64Array[][] };
     const named: [string, Res | undefined][] = [
       ...[adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : []), ...(aduAll ? [aduAll] : [])].map((r): [string, Res] => [r.scenario, r]),

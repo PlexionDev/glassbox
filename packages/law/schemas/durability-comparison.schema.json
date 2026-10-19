@@ -302,6 +302,26 @@
           "type": "string"
         }
       }
+    },
+    "reach_readings": {
+      "type": "array",
+      "description": "The reading the briefs state for a bill's reach, composed from the reach rows (D-204).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bill",
+          "reading"
+        ],
+        "properties": {
+          "bill": {
+            "type": "string"
+          },
+          "reading": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "$defs": {

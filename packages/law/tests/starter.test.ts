@@ -269,7 +269,7 @@ test("impact appendix (D-205): district table read through the run-bundle refere
   assert.match(html, /data-path="\/district_increments\/lower\/0\/homes_added_five_year\/adu_all_types\/homes_added_five_year\/p10"/);
   assert.match(html, /data-path="\/district_increments\/lower\/0\/balance_2027_2031\/adu_all_types\/p50"/);
   assert.ok(!/district_increments\/lower\/1\/homes_added/.test(html), "a district the bill does not reach gets no range");
-  assert.match(html, /get no homes from the bill .*they show no range/);
+  assert.match(html, /not reached by the bill .*they show no range/);
   const { html: none } = appendixHtml(b, run, "docs/generated/runs/x.json");
   assert.match(none, /holds no per-district increments/);
 });

@@ -1,8 +1,9 @@
 /**
  * Municipal exclusions — the share of a county a reform reaches when it leaves named municipalities out.
  *
- * What:   For a bill that excludes places (e.g. SB 1346 does not reach Philadelphia or Pittsburgh, which the
- *         Municipalities Planning Code does not govern), each county's reach is the share of its base outside
+ * What:   For a bill that excludes places (e.g. SB 1346, under the Municipalities Planning Code: the MPC's § 107 does
+ *         not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether
+ *         "home rule municipality" brings them in is a question for counsel; D-204), each county's reach is the share of its base outside
  *         the excluded places: `lots` = single-family detached homes outside them ÷ the county's (ACS B25024_002;
  *         the base of the lot-based ADU and missing-middle scenarios), `units` = all homes outside them ÷ the
  *         county's (ACS B25024_001; the base of the cost-change parking and fee scenarios).

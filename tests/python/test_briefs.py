@@ -289,3 +289,12 @@ def test_district_quote_field_only_for_district_ids():
     assert bc.check_rule("str", "001", "001", pointer="/district_increments/lower/0/district") is None
     assert bc.check_rule("str", "12 homes", "12 homes", pointer="/district_increments/lower/0/district") is not None
     assert bc.check_rule("str", "001", "001", pointer="/elsewhere/district") is not None
+
+
+def test_district_section_quotes_the_runs_not_split_reason():
+    run = {"district_increments": {"scenarios": ["adu_benchmark"], "lower": [], "upper": [],
+                                   "not_split": {"office_conversion_scenario": "estimated for two downtown office markets, not county by county"}},
+           "long_range_context": {"counts": {"baseline": {}}}}
+    c = briefs.Ctx({"run": briefs.Src("run", "docs/generated/runs/x.json", run)})
+    html = "\n".join(briefs.blocks_html(briefs.districts_blocks(c, "run", "office_conversion_scenario"), "test"))
+    assert "/district_increments/not_split/office_conversion_scenario" in html and "two downtown office markets" in html

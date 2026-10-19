@@ -746,7 +746,7 @@
     "status": "Decided by Paul, 2026-10-18 (D-175): HB 2186 covers Philadelphia and Pittsburgh (Title 53 reading). The bill text names every city (no class) and every \"home rule municipality\" (p2 l19). The point raised before the ruling was general home rule law, mainly for Pittsburgh: whether a statute that applies \"in every municipality with zoning\" counts as one applying in every part of the Commonwealth (§ 2962(c)(2), (e)); for Philadelphia, § 18(c) also covers acts applicable to all cities.",
     "narrower_reading": {
       "exclude_places": "4260000:42101,4261000:42003",
-      "note": "Noted alternative, not taken: Philadelphia and Pittsburgh left out, as in SB 1346's run; that run's results give this reading's figures (bills/results/pa_adu_runs.json, SB 1346)."
+      "note": "Noted alternative, not taken: Philadelphia and Pittsburgh left out, as in SB 1346's run, where whether \"home rule municipality\" brings them in is a question for counsel; that run's results give this reading's figures (bills/results/pa_adu_runs.json, SB 1346)."
     }
   },
   "municipal_exclusions": [],

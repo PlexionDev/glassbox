@@ -281,7 +281,7 @@
    "p90": 214,
    "runs": [
     {
-     "run_id": "b87233adca75"
+     "run_id": "21a94fc142c8"
     }
    ]
   },
@@ -335,10 +335,10 @@
    "p90": 263,
    "runs": [
     {
-     "run_id": "1317c319a7bb"
+     "run_id": "3c9621ec896e"
     },
     {
-     "run_id": "b87233adca75"
+     "run_id": "21a94fc142c8"
     }
    ]
   }
@@ -678,7 +678,13 @@
   }
  ],
  "coverage_pairing": {
-  "run_id": "050559ecbed5",
+  "run_id": "fdb703979d9c",
   "checked": "SB 1346's all-types block is the same with and without --approval-clock pa_sb1346, so the coverage-gap pair differs, for that block, only by --exclude-places"
- }
+ },
+ "reach_readings": [
+  {
+   "bill": "SB 1346",
+   "reading": "the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel"
+  }
+ ]
 }

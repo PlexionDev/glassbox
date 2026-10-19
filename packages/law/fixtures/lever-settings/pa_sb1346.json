@@ -6,7 +6,7 @@
   "source": {"kind": "bill", "bill": "SB 1346", "session": "2025-2026 Regular Session", "printers_number": 1747, "snapshot_date": "2026-10-16"},
   "provisions": [
     {"id": "adu_by_right", "lever": "adu_by_right", "mapping": "option", "description": "ADUs by right through the Municipalities Planning Code; headlined on all ADU types (D-175).", "citation": "SB 1346 PN 1747"},
-    {"id": "mpc_reach", "lever": "adu_by_right", "mapping": "option", "description": "The MPC does not reach cities of the first and second class: Philadelphia and Pittsburgh are excluded (D-093).", "citation": "MPC § 107 \"Municipality\""},
+    {"id": "mpc_reach", "lever": "adu_by_right", "mapping": "option", "description": "The MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (D-093, D-204).", "citation": "MPC § 107 \"Municipality\""},
     {"id": "deemed_approval_14_days", "lever": "permit_shot_clocks", "mapping": "option", "description": "14-day deemed approval of ADU permits, run as a separate increment (E-080).", "citation": "SB 1346 PN 1747"}
   ],
   "model_inputs": {"set": [], "options": {"exclude-places": "4260000:42101,4261000:42003", "approval-clock": "pa_sb1346", "adu-headline": "all_types"}},

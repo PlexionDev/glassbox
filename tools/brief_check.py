@@ -61,7 +61,7 @@ LITERALS: dict[str, object] = {
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
     "def": {"600 sq ft", "2–6", "3 stories", "$50,000", "50%", "10-year"},
     # Decision, experiment, weakness and limit references; statute sections.
-    "ref": {"E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32", "D-093", "D-175", "53 Pa.C.S. § 2962", "§ 18"},
+    "ref": {"E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32", "D-093", "D-175", "53 Pa.C.S. § 2962", "§ 18", "§ 107"},
 }
 
 # Text fields whose quoted strings may contain digits (identifiers, vintages, and the run's own labels, notes and

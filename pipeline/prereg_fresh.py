@@ -207,14 +207,24 @@ def _tables_digest(tables: dict) -> str:
     return hashlib.sha256(json.dumps({k: v["sha256"] for k, v in sorted(tables.items())}, sort_keys=True).encode()).hexdigest()
 
 
+def _overlay_status(case_id: str) -> str | None:
+    """The overlay's `status` (None once approved: the field is removed on approval); a malformed overlay counts as unapproved."""
+    import yaml
+    ov = yaml.safe_load((R.CASE_OUT / case_id / "overlay.yaml").read_text())
+    if not isinstance(ov, dict):
+        return "malformed overlay"
+    return str(ov["status"]) if "status" in ov else None
+
+
 def _overlay_sha(case_id: str) -> str | None:
     p = R.CASE_OUT / case_id / "overlay.yaml"
     return sha256_file(p) if p.exists() else None
 
 
-def _refit(case_id: str, log: Path) -> dict:
+def _refit(case_id: str, log: Path, replace: tuple[str, ...] = (), ruling: str | None = None, prior: dict | None = None) -> dict:
     """Refit into a scratch copy of the case folder; compare with the committed files. New files are copied in; a
-    committed file that differs is left as it is and reported (status 'differs')."""
+    committed file that differs is left as it is and reported (status 'differs'), unless it is named in `replace`
+    (a ruling to regenerate it, e.g. D-203): then it is overwritten and only its old and new SHA-256 are recorded."""
     case_dir = R.CASE_OUT / case_id
     (_root() / WORK_DIR).mkdir(parents=True, exist_ok=True)
     scratch = Path(tempfile.mkdtemp(prefix=f"refit_{case_id}_", dir=_root() / WORK_DIR))
@@ -230,6 +240,7 @@ def _refit(case_id: str, log: Path) -> dict:
     finally:
         R.CASE_OUT = saved
     files, statuses = {}, {}
+    replaced = None
     for name in REFIT_FILES:
         new = scratch / case_id / name
         if not new.exists():
@@ -239,9 +250,20 @@ def _refit(case_id: str, log: Path) -> dict:
             case_dir.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(new, old)
             statuses[name] = "new"
+        elif sha256_file(new) == sha256_file(old):
+            statuses[name] = "matches committed"
+        elif name in replace:
+            replaced = {"old_sha256": sha256_file(old), "new_sha256": sha256_file(new), "ruling": ruling}
+            shutil.copyfile(new, old)
+            statuses[name] = "regenerated"
+            print(f"{case_id}: {name} regenerated: old sha256 {replaced['old_sha256']}, new sha256 {replaced['new_sha256']}")
         else:
-            statuses[name] = "matches committed" if sha256_file(new) == sha256_file(old) else "differs"
-        files[name] = {"sha256": sha256_file(old), **({"regenerated_sha256": sha256_file(new)} if statuses[name] == "differs" else {})}
+            statuses[name] = "differs"
+        earlier = ((prior or {}).get("files", {}).get(name) or {}).get("replaced")
+        if statuses[name] != "regenerated" and earlier and earlier.get("new_sha256") == sha256_file(old):
+            replaced = earlier  # keep the record of a ruled replacement while the file is unchanged
+        files[name] = {"sha256": sha256_file(old), **({"regenerated_sha256": sha256_file(new)} if statuses[name] == "differs" else {}),
+                       **({"replaced": replaced} if statuses[name] == "regenerated" or (earlier and replaced is earlier) else {})}
     shutil.rmtree(scratch)
     head = _git("rev-parse", "HEAD")
     return {"files": files, "status": statuses, "ok": bool(files) and all(s != "differs" for s in statuses.values()),
@@ -249,7 +271,7 @@ def _refit(case_id: str, log: Path) -> dict:
             "case_file_sha256": R._case_sha(case_id), "overlay_sha256": _overlay_sha(case_id)}
 
 
-def build_asof(case_id: str, refit: bool = False) -> dict:
+def build_asof(case_id: str, refit: bool = False, replace: tuple[str, ...] = (), ruling: str | None = None) -> dict:
     """Build, check, archive and record one case's as-of inputs (see the module docstring)."""
     R.ASOF_ROOT = asof_root()
     case = R.load_case(case_id)
@@ -289,7 +311,7 @@ def build_asof(case_id: str, refit: bool = False) -> dict:
     if old and old.get("tables_digest") != record["tables_digest"]:
         print(f"{case_id}: the rebuilt tables differ from the recorded ones (record updated; review before committing)", file=sys.stderr)
     if refit:
-        record["refit"] = _refit(case_id, work / f"refit_{case_id}.log") | {"as_of_tables_digest": record["tables_digest"]}
+        record["refit"] = _refit(case_id, work / f"refit_{case_id}.log", replace, ruling, old.get("refit")) | {"as_of_tables_digest": record["tables_digest"]}
     elif old.get("refit") and old["refit"].get("as_of_tables_digest") == record["tables_digest"]:
         record["refit"] = old["refit"]
     _record_path(case_id).parent.mkdir(parents=True, exist_ok=True)
@@ -297,6 +319,17 @@ def build_asof(case_id: str, refit: bool = False) -> dict:
     print(f"{case_id}: {len(record['tables'])} tables as of {case['as_of_date']}; checks ok; archive {arch['file']} sha256 {arch['sha256']}"
           + (f"; refit {record['refit']['status']}" if refit else ""))
     return record
+
+
+def check_replace_ruling(refit: bool, ruling: str | None, argv: list[str], cases: list[str]) -> None:
+    """--replace-refit needs --refit, cases named on the command line and a ruling whose DECISIONS.md row names each."""
+    if not refit:
+        raise Refused("--replace-refit needs --refit")
+    if not all(c in argv for c in cases):
+        raise Refused("--replace-refit: name the case(s) explicitly")
+    rows = (_root() / "docs/DECISIONS.md").read_text().splitlines()
+    if not ruling or not re.fullmatch(r"D-\d{3}", ruling) or not all(any(r.startswith(f"| {ruling} |") and c in r for r in rows) for c in cases):
+        raise Refused("--replace-refit needs --ruling D-NNN whose docs/DECISIONS.md row names each case")
 
 
 def place_county_share(case_id: str) -> dict:
@@ -401,6 +434,9 @@ def gate_case(case_id: str) -> dict:
                       "\"decision\": <a D- number whose docs/DECISIONS.md row names this case id>}")
     if not (R.CASE_OUT / case_id / "overlay.yaml").exists():
         raise Refused(f"{case_id}: no overlay.yaml (judgment values derived blind from pre-cutoff text, as D-088)")
+    ov = _overlay_status(case_id)
+    if ov is not None:
+        raise Refused(f"{case_id}: overlay.yaml status {ov!r}: the overlay must be approved (status removed) first")
     case = R.load_case(case_id)
     if case["label"] != "fresh":
         raise Refused(f"{case_id}: label {case['label']!r}, expected fresh")
@@ -615,7 +651,8 @@ def status() -> list[dict]:
     check("freeze checklist items 5-9 marked done, item 10 open", lambda: gate_checklist() and "ok")
     tags = [t for t in _git("tag", "--list", f"{R.FREEZE_TAG_PREFIX}*").split("\n") if t]
     rows.append({"what": "annotated model-freeze-* tag", "ready": bool(tags), "detail": ", ".join(tags) or "none yet"})
-    rows.append({"what": "git signing key for the prereg/<case> tags (otherwise unsigned, recorded as such)", "ready": R.signing_key_configured(), "detail": ""})
+    rows.append({"what": "signing key: not required (D-203: OpenTimestamps proof plus the pushed hash; prereg/<case> tags unsigned, recorded as such)",
+                 "ready": True, "detail": "configured" if R.signing_key_configured() else "none (not required)"})
     rule = json.loads(R.FRESH.read_text()).get("pass_fail_rule", {})
     rows.append({"what": "pass/fail rule fixed with its four conditions (D-083)", "ready": bool(rule.get("interval_score_80_better_than_distribution")), "detail": ""})
     for case_id in CASE_IDS:
@@ -628,6 +665,9 @@ def status() -> list[dict]:
         def overlay() -> str:
             if not (R.CASE_OUT / case_id / "overlay.yaml").exists():
                 raise Refused("no overlay.yaml (judgment values derived blind from pre-cutoff text, as D-088)")
+            st = _overlay_status(case_id)
+            if st is not None:
+                raise Refused(f"overlay present, not approved: {st[:60]}")
             return "ok"
 
         def refit() -> str:
@@ -803,7 +843,10 @@ def main() -> int:
     sub.add_parser("status")
     a = sub.add_parser("asof")
     a.add_argument("cases", nargs="*", default=list(CASE_IDS))
+    a.add_argument("--ruling", default=None, help="with --replace-refit: the D- number whose docs/DECISIONS.md row names each case")
     a.add_argument("--refit", action="store_true")
+    a.add_argument("--replace-refit", action="append", default=[], choices=list(REFIT_FILES),
+                   help="with --refit: overwrite this committed refit file if it no longer reproduces (only on a ruling; SHA-256s logged)")
     sh = sub.add_parser("share")
     sh.add_argument("case")
     r = sub.add_parser("run")
@@ -817,8 +860,10 @@ def main() -> int:
             print(f"{'ready  ' if row['ready'] else 'MISSING'}  {row['what']}" + (f"  [{row['detail']}]" if row["detail"] else ""))
         return 0
     if args.command == "asof":
+        if args.replace_refit:
+            check_replace_ruling(args.refit, args.ruling, sys.argv[sys.argv.index("asof") + 1:], args.cases)
         for c in args.cases:
-            build_asof(c, refit=args.refit)
+            build_asof(c, refit=args.refit, replace=tuple(args.replace_refit), ruling=args.ruling)
         return 0
     if args.command == "share":
         print(json.dumps(place_county_share(args.case), indent=1))

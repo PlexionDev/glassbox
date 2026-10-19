@@ -38,12 +38,12 @@
      "effective": "2023-11-02"
     }
    ],
-   "as_of": "before the 2021-07-06 adoption (e.g. 2021-07-01: BPS through 2020, ACS 2015–2019); scored as the 2021–2022 bundle, not TC-5-20 alone",
+   "as_of": "2020-12-31 (Paul, 2026-10-19, D-203: 'Raleigh as-of 2020-12-31'): BPS through 2019, ACS 2015-2019 (released 2020-12-10), real-time vintages; forecast 2021-2025; scored as the 2021-2022 bundle, not TC-5-20 alone. Earlier text: 'before the 2021-07-06 adoption (e.g. 2021-07-01 ...)'",
    "open_before_prereg": [
     "Raleigh lies in two counties: the harness scales one county's increment, so the Durham share of the city's homes (2020 Census place-by-county counts) must be checked and either accepted with a note or handled before pre-registration",
     "the 2021–2022 bundle (missing middle, parking, frequent-transit option) must be mapped to the model's scenarios in the case file",
     "the fourth pass/fail condition (D-083 amendment) needs the model's no-reform baseline 80% range on the same quantity in the pre-registration: `prereg` saves it as benchmarks.no_reform_baseline_distribution; confirm the case's run produces it before pre-registering",
-    "signing (Paul): configure a git signing key (user.signingkey, with gpg.format ssh or the default gpg) and, for ssh keys, an allowed-signers file, before running `timestamp`; otherwise the prereg/<case> tag is created unsigned and recorded as unsigned",
+    "signing: not required (Paul, 2026-10-19, D-203: 'no signing, OpenTimestamps plus pushed hash'); the prereg/<case> tag is an unsigned annotated tag, recorded as unsigned, and the timestamp is the OpenTimestamps proof of prereg.json's SHA-256 plus the pushed commit",
     "after the prereg commit is pushed: run `uv run python -m pipeline.retrocast timestamp <case>` (tag + prereg.json.ots + prereg_timestamp.json), commit and push the proof and record; a few hours later run `timestamp-verify` and commit the upgraded proof. `score` refuses a fresh case without the tag on the prereg commit and a proof matching prereg.json's SHA-256 (a pending proof is allowed)"
    ],
    "status": "scored fresh case; not pre-registered; outcomes unopened",
@@ -123,6 +123,16 @@
       "used_in_as_of_run": "no",
       "wake_durham_rows_after_reform": "2021-2025 inside national totals",
       "ruling": "Paul, 2026-10-17: Grand Rapids and Raleigh stay fresh cases, with the national-totals exposure disclosed"
+     },
+     {
+      "fitted_value": "none: blind overlay derivation (place_sf_only_share), search-result snippets",
+      "experiment": "Raleigh overlay draft, 2026-10-19 (proposed, awaiting Paul)",
+      "seen": "2026-10-19, the separate blind reviewer of the TC-5-20 text, in web search results it did not open: a city-linked page with recent ADU permit and completion totals, a third-party zoning-map site with current district acreage, and news, advocacy and city page titles about Missing Middle (their visible text was about policy and lawsuits, with no 2-4 unit construction counts)",
+      "permit_rows": "recent citywide ADU totals (ADUs are outside the scored 2-4 unit measure); no 2-4 unit count seen",
+      "verdict": "disclosed; not used in any value; the share rests on the ordinance text and pre-2021 city documents",
+      "used_in_as_of_run": "no",
+      "wake_durham_rows_after_reform": "none read",
+      "ruling": "pending Paul (with the overlay approval)"
      }
     ],
     "not_exposed": "effect estimation (D-080) leaves Wake and Durham out; city back-test pools leave sealed cities out; no fitted value reads Raleigh city rows",
@@ -150,7 +160,7 @@
    ],
    "open_before_prereg": [
     "the fourth pass/fail condition (D-083 amendment) needs the model's no-reform baseline 80% range on the same quantity in the pre-registration: `prereg` saves it as benchmarks.no_reform_baseline_distribution; confirm the case's run produces it before pre-registering",
-    "signing (Paul): configure a git signing key (user.signingkey, with gpg.format ssh or the default gpg) and, for ssh keys, an allowed-signers file, before running `timestamp`; otherwise the prereg/<case> tag is created unsigned and recorded as unsigned",
+    "signing: not required (Paul, 2026-10-19, D-203: 'no signing, OpenTimestamps plus pushed hash'); the prereg/<case> tag is an unsigned annotated tag, recorded as unsigned, and the timestamp is the OpenTimestamps proof of prereg.json's SHA-256 plus the pushed commit",
     "after the prereg commit is pushed: run `uv run python -m pipeline.retrocast timestamp <case>` (tag + prereg.json.ots + prereg_timestamp.json), commit and push the proof and record; a few hours later run `timestamp-verify` and commit the upgraded proof. `score` refuses a fresh case without the tag on the prereg commit and a proof matching prereg.json's SHA-256 (a pending proof is allowed)"
    ],
    "status": "scored fresh case; not pre-registered; outcomes sealed",
@@ -190,7 +200,7 @@
     "corrections": "no ADU ordinance on 2018-07-10 (that meeting had only a public communication); the city's project page dates the December adoption 2019 in one place — the proceedings say 2018"
    },
    "proposed_definition": {
-    "status": "proposed, awaiting Paul",
+    "status": "approved (Paul, 2026-10-19, D-203: 'approve the Grand Rapids definition as pre-registered'); content unchanged",
     "as_of_date": "2018-12-17 (the day before 2018-69's adoption, so the unverified effective dates do not matter; BPS through 2017)",
     "bundle": "2018-69 + 2019-09 + 2019-10 + 2019-11, scored together",
     "scored_quantity": "units in 2–4 unit buildings permitted in the City of Grand Rapids, 2019–2023 (Census BPS place files), with-reform city forecast (missing-middle benchmark capped at 4 homes, gross new-building units, city 2–4 baseline), log error as the headline score",

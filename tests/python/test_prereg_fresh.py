@@ -385,3 +385,64 @@ def test_run_ts_reference_states_are_covered_by_the_seal_check():
     # every filter of the permit table keys on its own state or one of these constants
     for line in re.findall(r"permits\.filter\(\(r\) => ([^)]*)\)", src):
         assert "stateFips" in line or any(k in line for k in consts), line
+
+
+def test_d203_raleigh_uses_the_acs_release_public_on_its_as_of_date_and_signing_is_not_required(syn):
+    import datetime as dt
+    assert R.acs_vintage(dt.date(2020, 12, 31)) == 2019  # ACS 2015-2019 came out 2020-12-10
+    assert R.acs_vintage(dt.date(2020, 12, 10)) == 2018  # release day itself: not yet
+    assert json.loads((R.CASES / f"{F.CASE_IDS[0]}.json").read_text())["as_of_date"] == "2020-12-31"
+    repo = syn()
+    with F.bound_to(repo):
+        row = next(r for r in F.status() if r["what"].startswith("signing key"))
+    assert row["ready"] and "not required" in row["what"]
+
+
+def test_refit_replacement_needs_a_ruling_and_keeps_its_hashes(syn, monkeypatch, capsys):
+    repo = syn()
+    c = F.CASE_IDS[1]
+    target = repo / f"validation/retrocasts/{c}/baseline_range_errors.json"
+
+    def fake_refit(case_id):  # writes a different file into the scratch folder
+        (R.CASE_OUT / case_id / "baseline_range_errors.json").write_text('{"regenerated": 1}\n')
+
+    monkeypatch.setattr(R, "refit", fake_refit)
+    with F.bound_to(repo):
+        for args in ((False, "D-900", [c], [c]), (True, None, [c], [c]), (True, "D-900", [], [c]), (True, "D-901", [c], [c])):
+            with pytest.raises(SystemExit):
+                F.check_replace_ruling(*args)
+        F.check_replace_ruling(True, "D-900", [c], [c])
+        old = F.sha256_file(target)
+        kept = F._refit(c, repo / "x.log")
+        assert kept["status"]["baseline_range_errors.json"] == "differs" and F.sha256_file(target) == old
+        rec = F._refit(c, repo / "x.log", ("baseline_range_errors.json",), "D-900")
+        r = rec["files"]["baseline_range_errors.json"]["replaced"]
+        assert r == {"old_sha256": old, "new_sha256": F.sha256_file(target), "ruling": "D-900"}
+        again = F._refit(c, repo / "x.log", prior=rec)  # a later refit keeps the replacement record
+        assert again["status"]["baseline_range_errors.json"] == "matches committed"
+        assert again["files"]["baseline_range_errors.json"]["replaced"] == r
+    import re
+    out = [ln for ln in capsys.readouterr().out.splitlines() if ln.strip()]
+    assert out and all(re.fullmatch(rf"{c}: baseline_range_errors\.json regenerated: old sha256 [0-9a-f]{{64}}, new sha256 [0-9a-f]{{64}}", ln) for ln in out)
+
+
+def test_refuses_a_proposed_overlay(syn):
+    repo = syn()
+    p = repo / f"validation/retrocasts/{F.CASE_IDS[0]}/overlay.yaml"
+    p.write_text(p.read_text() + 'status: "Draft"\n')  # any status field blocks, whatever its wording
+    _refused(repo, "overlay must be approved", _commit_and_tag(repo))
+    with F.bound_to(repo):
+        assert any(r["what"].endswith("refit overlay present") and not r["ready"] for r in F.status())
+
+
+def test_raleigh_overlay_differs_from_grand_rapids_only_in_the_share():
+    import yaml
+    d = R.CASE_OUT / F.CASE_IDS[0]
+    ra = yaml.safe_load((d / "overlay.yaml").read_text())
+    gr = yaml.safe_load((R.CASE_OUT / F.CASE_IDS[1] / "overlay.yaml").read_text())
+    assert ra["version"] == f"retrocast-refit-{F.CASE_IDS[0]}"
+    a, b = {p["id"]: p for p in ra["parameters"]}, {p["id"]: p for p in gr["parameters"]}
+    assert a.keys() == b.keys()
+    assert all(a[k] == b[k] for k in a if k != "place_sf_only_share")  # carried unchanged from Grand Rapids
+    q = a["place_sf_only_share"]["distribution"]
+    assert q["min"] < q["mode"] < q["max"] and a["place_sf_only_share"]["evidence"] == "judgment"

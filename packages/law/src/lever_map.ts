@@ -78,7 +78,7 @@ function carried(state: string, kind: string, id: string, s: Record<string, any>
       no_added_parking: [row(id, "parking_minimums", "default", "The ADU benchmark prices no added parking, as the bill requires.")],
       conformity: [row(id, "adu_by_right", "structural", "The ADU does not count against density: eligibility is by lot, not density.")],
       adoption_default: [row(id, "adu_by_right", "default", "Towns that have not adopted rules by the date review under the section, and non-complying rules are void: the run applies the permission everywhere, as the default makes it apply.")],
-      mpc_reach: [row(id, "adu_by_right", "option", "In the project reading (D-093), not a court decision, an MPC amendment does not reach cities of the first and second class: --exclude-places.")],
+      mpc_reach: [row(id, "adu_by_right", "option", "An MPC amendment: the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (D-093): --exclude-places.")],
     };
     return m[id] ?? [nm(id, "adu_by_right", "unknown", "No mapping recorded.")];
   }
@@ -113,7 +113,7 @@ function carried(state: string, kind: string, id: string, s: Record<string, any>
     reasonable_accommodations: [nm(id, "missing_middle", "over", "Reasonable accommodations: not a model input; local rules that stay in force are not priced, so where they bind the estimate overstates.", "design_size")],
     prohibited_exactions: [nm(id, "impact_fees", "under", "Limits on park land, park fees, transportation studies and impact fees are not model inputs; lower exactions are not credited, so the estimate understates.")],
     construction: [row(id, "missing_middle", "default", "Generally applicable sewer and water, building-code, storm-water and historic-preservation rules stay in force, as the run assumes.")],
-    mpc_reach: [row(id, "missing_middle", "option", "In the project reading (D-093), not a court decision, an MPC amendment does not reach cities of the first and second class: --exclude-places.")],
+    mpc_reach: [row(id, "missing_middle", "option", "An MPC amendment: the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (D-093): --exclude-places.")],
     nh_reach: [row(id, "missing_middle", "structural", "The planning and zoning title reaches every municipality: no place is excluded from the run.")],
   };
   for (let n = 1; n <= 5; n += 1) m[`prohibited_regulations_item_${n}`] = [nm(`prohibited_regulations_item_${n}`, "missing_middle", "over", "A limit on local rules (parity, physical preclusion, conversion, minimum unit size): local rules are not model inputs, so where towns keep rules the limit does not reach the estimate overstates.", "design_size")];

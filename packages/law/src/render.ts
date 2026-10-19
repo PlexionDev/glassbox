@@ -134,7 +134,7 @@ export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/inc
   missing_middle: { headline: "/scenarios/1/increment_vs_baseline/five_year_total", counts: "missing_middle_benchmark", countsLabel: "the missing-middle benchmark" } } as const;
 
 /** The appendix page (its own HTML document, checked by R14) and its body (inserted into the bill's PDF). */
-const PA_REACH_LIMIT = "In the project reading (D-093), not a court decision, Philadelphia and Pittsburgh are excluded: an amendment of the Municipalities Planning Code does not reach cities of the first and second class (reach check; whether their home rule charters bring them under it is a question for counsel).";
+const PA_REACH_LIMIT = "The run leaves out Philadelphia and Pittsburgh: the Planning Code's definition does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (reach check).";
 
 /** `reachLimit`: the appendix's reach line (the state's template); Pennsylvania's MPC line by default. */
 /** Rows per chamber in the appendix's district table (largest central increments); every district is in the bundle and the run file. */
@@ -154,7 +154,7 @@ function districtSection(run: any, bundle: RunBundleRef | undefined, bill: Start
     const body = rows.map((r) => `<tr><td>${s(run, r.pointer + "/district")}</td><td>${rng(run, `${r.pointer}/homes_added_five_year/${esc(blk.scenario)}/homes_added_five_year`)}</td>`
       + `<td>${r.balance_current_law ? n(run, r.pointer + "/balance_2027_2031/current_law/p50") : "—"}</td><td>${r.balance_with ? n(run, `${r.pointer}/balance_2027_2031/${esc(blk.scenario)}/p50`) : "—"}</td></tr>`).join("\n");
     return `<h3>${label}</h3>\n<table><thead><tr><th>District</th><th>Homes added over five years</th><th>Balance, current law (central)</th><th>Balance, with the bill (central)</th></tr></thead><tbody>\n${body}\n</tbody></table>`
-      + (notReached ? "\n<p>Some districts get no homes from the bill (wholly inside a place it does not reach, or with no lots it reaches): they show no range and are listed in the run file's district checks.</p>" : "");
+      + (notReached ? "\n<p>Some districts are not reached by the bill (wholly inside a place the run leaves out, or with no lots it reaches): they show no range and are listed in the run file's district checks.</p>" : "");
   };
   return `<p>Homes the bill adds in each legislative district over the five years: each county's added homes, draw by draw, shared out to its districts by population (in counties with a place the bill does not reach, only the population outside that place), so each range is the district's own; districts with the largest central figures are shown, and every district is in the run file. Balance: net household growth against new homes plus vacant homes returned to use over the same five years (negative means short of homes).</p>
 ${table("lower", "State House districts")}
@@ -179,7 +179,7 @@ ${context(run, bill)}
 ${districtSection(run, bundle, bill)}
 <h2>Limits</h2>
 <ul><li>District figures are county figures shared out by population, not placed where lots or transit are; district medians do not add to the state median, though each draw does.</li>
-<li>${h(reachLimit).replace(/D-\d{3}/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
+<li>${h(reachLimit).replace(/D-\d{3}|§ 107/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
 ${localStandards(bill)}
 <li>Fiscal effects (local tax revenue, service and infrastructure costs) are not estimated.</li>
 <li>Supply alone is not an affordability policy: the figures count homes likely to be permitted, not who can afford them.</li>

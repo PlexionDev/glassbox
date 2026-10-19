@@ -22,11 +22,13 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
       name: districtName(bundle, chamber, id),
       stats: Object.fromEntries(scenarios.map((s) => [s.id, statFor(bundle, chamber, id, s.id)])),
     }));
-    if (sortBy !== "district") r.sort((a, b) => (b.stats[sortBy]?.p50 ?? 0) - (a.stats[sortBy]?.p50 ?? 0));
+    // districts the bill does not reach (no range) sort last, never among true zeros (D-205)
+    const nr = (id: string) => (detailFor(bundle, chamber, id, sortBy)?.reached === false ? 1 : 0);
+    if (sortBy !== "district") r.sort((a, b) => nr(a.id) - nr(b.id) || (b.stats[sortBy]?.p50 ?? 0) - (a.stats[sortBy]?.p50 ?? 0));
     return r;
   }, [bundle, chamber, sortBy, scenarios]);
 
-  const max = useMemo(() => Math.max(1, ...rows.flatMap((r) => Object.values(r.stats).map((s) => s.p90))), [rows]);
+  const max = useMemo(() => Math.max(1, ...rows.flatMap((r) => Object.entries(r.stats).filter(([sid]) => detailFor(bundle, chamber, r.id, sid)?.reached !== false).map(([, s]) => s.p90))), [rows, bundle, chamber]);
   const totals = useMemo(() => {
     const st = bundle.draws.state_total;
     return scenarios.map((s) => {

@@ -18,6 +18,11 @@ The law package has its own version, independent of the forecasting model (LAW-M
   the appendix's interim "district effects not computed" line is replaced by a table per chamber (top ten by central
   increment; districts the bill does not reach show no range). `cli/run.ts` re-pinned.
 
+## Unreleased (L11, D-204)
+
+- SB 1346's reach is stated everywhere with the reading composed from the reach rows and the counsel caveat
+  (`mpcReading`; exported in pa_durability.json `reach_readings`); the reach wording guard requires that caveat.
+
 ## 0.10.0 — 2026-10-19
 
 - L10 specialist-review findings (D-201):

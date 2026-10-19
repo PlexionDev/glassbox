@@ -47,7 +47,9 @@ export interface StateConfig {
   choices?: ChoiceConfig[];
   extra_choices?: ChoiceConfig[];
   /** shapes: folder written by `uv run python -m districts.app_shapes --state <abbr>` (D-081 boundaries, simplified). */
-  districts?: { run: string; shapes?: string; names?: Record<string, string>; scenarios: { choice: string; bill: string; chamber_of_origin?: Chamber }[] };
+  districts?: { run: string; shapes?: string; names?: Record<string, string>;
+    /** reach_reading: the reading the bill's reach rests on, stated with the exclusion (D-204: SB 1346's counsel caveat). */
+    scenarios: { choice: string; bill: string; chamber_of_origin?: Chamber; reach_reading?: string }[] };
 }
 export interface BundlesConfig {
   runs_dir: string; out_dir: string; default_choices: ChoiceConfig[]; states: StateConfig[];
@@ -467,6 +469,17 @@ export function districtFigures(run: AnyRec, scenario: string): { districts: Rec
   return { districts, detail, perDraw };
 }
 
+/** The district view's note for a bill that excludes places: its reach reading (D-204) stated with the exclusion, and
+ *  what the district figures do there (D-205: districts wholly inside show "not reached", partly inside get the outside share). */
+export function exclusionNote(sd: { bill: string; reach_reading?: string }, places: string[], counties: Record<string, AnyRec>, names: Record<string, string>): string {
+  const nm = (code: string): string => names[code.split(":")[0]!] ?? code;
+  const none = Object.entries(counties).filter(([, v]) => v.homes_reached === 0).map(([g]) => g);
+  const munis = [...new Set(places.map((p) => p.split(":")[0]!))];
+  return `${sd.bill} does not reach ${munis.length} municipalities (${munis.map(nm).join(", ")})${sd.reach_reading ? `: ${sd.reach_reading}` : ""}.`
+    + `${none.length ? ` No homes in ${none.map(nm).join(", ")} are reached under that reading.` : ""}`
+    + " Districts wholly inside those municipalities are shown as not reached (no range), not as zero; districts partly inside them get only their share of the population outside.";
+}
+
 export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null) {
   const d = s.districts!;
   const geo = runs[d.run]!.run as AnyRec & RunWithLongRange;
@@ -499,9 +512,8 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   const overlayNote = d.scenarios.map((sd) => {
     const ch = answers.choices.find((c) => c.id === sd.choice)!;
     const ex = runs[ch.run]!.run.excluded_places as AnyRec | undefined;
-    if (!ex?.places) return "";
-    const nm = (code: string): string => d.names?.[code.split(":")[0]!] ?? code;
-    return `${sd.bill} does not reach ${(ex.places as string[]).map(nm).join(" or ")}: districts wholly inside them show no range, and districts partly inside them get only their share of the population outside.`;
+    if (!ex?.counties || !Array.isArray(ex.places)) return "";
+    return exclusionNote(sd, ex.places as string[], ex.counties as Record<string, AnyRec>, d.names ?? {});
   }).filter(Boolean).join(" ");
   const ref = answers.runs[d.run]!;
   const gap = shapes ? shareGap(lr, shapes.countyShares) : null;

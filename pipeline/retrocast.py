@@ -102,7 +102,7 @@ STAND_IN = {
 }
 # ACS 5-year releases: (end year) → release date. Known dates; any other release is taken as public only from
 # 1 January two years after its end year (conservative: real releases come in early-to-mid December).
-ACS_RELEASES = {2015: dt.date(2016, 12, 8), 2018: dt.date(2019, 12, 19), 2020: dt.date(2022, 3, 17)}
+ACS_RELEASES = {2015: dt.date(2016, 12, 8), 2018: dt.date(2019, 12, 19), 2019: dt.date(2020, 12, 10), 2020: dt.date(2022, 3, 17)}
 GAZ_2010_PUBLIC = dt.date(2012, 8, 21)  # 2010 Gazetteer files (the 2010 counts themselves were released in 2011)
 PL_2020_PUBLIC = dt.date(2021, 9, 16)
 PREREG_KEYS = ("case_id", "forecast_80pct", "scoring_rule", "run_id", "code_commit", "case_file_sha256", "input_tables_sha256")

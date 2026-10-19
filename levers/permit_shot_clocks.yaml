@@ -32,7 +32,7 @@ jurisdictions:
   - place: Pennsylvania
     measure: SB 1346, PN 1747 (PENDING, not law), § 603.2(b); ADU permit applications on lots with a single-family detached home deemed approved 14 days after a complete application
     primary_text: {status: verified, register_id: PA-SB1346-2025, verified_by: bills/definitions/sb1346.json}
-    note: 'Register "not enacted": run as a PROPOSAL (variant pa_sb1346; bill overlay flag --approval-clock pa_sb1346), ADUs only, reported as its own increment (approval_clock_scenario). Scope (E-083): every ADU permit application on a lot with an existing single-family detached home, current-law ADUs included; Planning Code municipalities only (Philadelphia and Pittsburgh excluded; a PA run without the overlay exclusions is refused). PA 106 ADUs (25-290) over five years; NH what-if 10 (2-29).'
+    note: 'Register "not enacted": run as a PROPOSAL (variant pa_sb1346; bill overlay flag --approval-clock pa_sb1346), ADUs only, reported as its own increment (approval_clock_scenario). Scope (E-083): every ADU permit application on a lot with an existing single-family detached home, current-law ADUs included; Planning Code municipalities only (Philadelphia and Pittsburgh treated as excluded (the MPC''s § 107 does not name first- or second-class cities; whether "home rule municipality" brings them in is a question for counsel); a PA run without the overlay exclusions is refused). PA 106 ADUs (25-290) over five years; NH what-if 10 (2-29).'
   - place: Pennsylvania
     measure: HB 2185, PN 2841, clause approval_deadline (60 days, deemed approved; middle housing)
     primary_text: {status: verified, register_id: null, verified_by: bills/definitions/hb2185.json}
