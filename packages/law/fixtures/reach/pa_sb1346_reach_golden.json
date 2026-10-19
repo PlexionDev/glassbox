@@ -1,7 +1,7 @@
 {
  "target": "SB 1346 PN 1747",
  "statute": "MPC as amended by SB 1346 PN 1747",
- "reading": "MPC reach (D-093)",
+ "reading": "MPC definition, project reading (D-093), not a court decision",
  "reach": {
   "rows": [
    {
@@ -54,32 +54,37 @@
    },
    {
     "local_government_class": "city of the first class",
-    "covered": "n",
+    "covered": "uncertain",
+    "modeled_reading": "n",
     "examples": [
      "Philadelphia"
     ],
     "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
     "caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Philadelphia has a home rule charter.",
-    "decision": "D-093; Paul, 2026-10-18",
-    "confidence": "ruling"
+    "decision": "D-093",
+    "confidence": "project_reading"
    },
    {
     "local_government_class": "city of the second class",
-    "covered": "n",
+    "covered": "uncertain",
+    "modeled_reading": "n",
     "examples": [
      "Pittsburgh"
     ],
     "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
     "caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Pittsburgh has a home rule charter.",
-    "decision": "D-093; Paul, 2026-10-18",
-    "confidence": "ruling"
+    "decision": "D-093",
+    "confidence": "project_reading"
    }
   ],
   "excluded": [
-   "county of the first class (Philadelphia County (coterminous with the city))",
-   "city of the first class (Philadelphia)",
-   "city of the second class (Pittsburgh)"
+   "county of the first class (Philadelphia County (coterminous with the city))"
   ],
+  "uncertain": [
+   "city of the first class (Philadelphia): uncertain; modeled as not reached (project reading (D-093), not a court decision)",
+   "city of the second class (Pittsburgh): uncertain; modeled as not reached (project reading (D-093), not a court decision)"
+  ],
+  "conditional": [],
   "counsel": [
    "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Philadelphia has a home rule charter.",
    "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Pittsburgh has a home rule charter."

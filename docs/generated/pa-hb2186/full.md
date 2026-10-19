@@ -143,7 +143,7 @@ Districts and counties where net household growth over the five years exceeds ne
 - County and place ADU ranges are still too narrow on the low side; the county-to-county variation term (<span class="k" data-lit="ref">E-065</span>) was adopted after seeing results, so its scores are exploratory, not confirmatory.
 - Not counted: rowhouse, twin and other attached single-family lots, which the bill also covers (the model counts detached lots only), so the estimate is likely low, most of all in Philadelphia and Pittsburgh, where such lots are most common. House floor areas are not in the model, so a size cap tied to the house is not applied, which overstates on small houses.
 - The decisive-assumption panel and the district results are the detached ADUs' (no panel or district split is computed for the all-types total).
-- <span class="n" data-src="bill" data-path="/bill" data-rule="str">HB 2186</span> covers Philadelphia and Pittsburgh (<span class="k" data-lit="ref">Title 53</span> reading): its definition of a municipality names every city and every home rule municipality.
+- <span class="n" data-src="bill" data-path="/bill" data-rule="str">HB 2186</span> covers Philadelphia and Pittsburgh (<span class="k" data-lit="ref">Title 53</span> reading; project reading <span class="k" data-lit="ref">D-175</span>, not a court decision): its definition of a municipality names every city and every home rule municipality; whether the cities' charters yield to it (<span class="k" data-lit="ref">53 Pa.C.S. § 2962</span>; First Class City Home Rule Act <span class="k" data-lit="ref">§ 18</span>) is a question for counsel.
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them.
 
 ## What skeptics argue

@@ -727,7 +727,10 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
             out.append(["The decisive-assumption panel and the district results are the detached ADUs' (no panel or district split "
                         "is computed for the all-types total)."])
     if spec.bill == "hb2186":
-        out.append([c.text("bill", "/bill"), " covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"), " reading): its definition of a municipality names every city and every home rule municipality."])
+        out.append([c.text("bill", "/bill"), " covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"), " reading; project reading ", Lit("ref", "D-175"),
+                    ", not a court decision): its definition of a municipality names every city and every home rule municipality; whether the "
+                    "cities' charters yield to it (", Lit("ref", "53 Pa.C.S. § 2962"), "; First Class City Home Rule Act ", Lit("ref", "§ 18"),
+                    ") is a question for counsel."])
     if spec.bill == "sb1346":
         out.append([c.text("bill", "/bill"), " amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh, so the "
                     "estimate excludes both cities (the standard reading of the Planning Code, confirmed against the official text)."])
@@ -1002,7 +1005,8 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
                           " reading); its own bill run, on the same all-types measure: ", *c.rng("compare", other), " (central ",
                           c.n("compare", other + "/p50"), ")."])
         else:
-            doc.add("p", ["The Senate version, ", c.text("bill2", "/bill"), ", amends the Municipalities Planning Code, which leaves out "
+            doc.add("p", ["The Senate version, ", c.text("bill2", "/bill"), ", amends the Municipalities Planning Code, which in the project reading (",
+                          Lit("ref", "D-093"), "), not a court decision, leaves out "
                           "Philadelphia and Pittsburgh; its own bill run, on the same all-types measure: ", *c.rng("compare", other),
                           " (central ", c.n("compare", other + "/p50"), "), plus its deemed-approval clause on a separate line."])
     if spec.bill in ("hb2186", "sb1346"):

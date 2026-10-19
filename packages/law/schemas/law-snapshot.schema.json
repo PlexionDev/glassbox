@@ -178,9 +178,13 @@
             }
           }
         },
+        "reading": {
+          "type": "string",
+          "description": "the project decision (D-number) that sets how the tier is read, with its source; a project reading, not a court decision"
+        },
         "ruling": {
           "type": "string",
-          "description": "a ruling that sets how the tier is read, with its source"
+          "description": "the name snapshots made before D-200 used for 'reading'"
         },
         "demoted": {
           "type": "object",
@@ -307,9 +311,11 @@
           "enum": [
             "official_text",
             "derived_from_official_text",
-            "ruling",
-            "judgment"
-          ]
+            "project_reading",
+            "judgment",
+            "ruling"
+          ],
+          "description": "project_reading: a project decision (a D-number) where the official text is uncertain; not a court decision. 'ruling' is the name stored snapshots made before D-200 used for it."
         },
         "confidence_note": {
           "type": "string"
@@ -715,9 +721,9 @@
         },
         "entered_by": {
           "enum": [
-            "Paul from personal reading"
+            "the project lead from personal reading"
           ],
-          "description": "a rule Paul wrote from his own reading of 101 Pa. Code; its citation is not checked against a snapshot"
+          "description": "a rule the project lead wrote from personal reading of 101 Pa. Code; its citation is not checked against a snapshot"
         }
       }
     },
@@ -785,6 +791,21 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance"
+        },
+        "modeled_reading": {
+          "enum": [
+            "y",
+            "n"
+          ],
+          "description": "For a row whose coverage is uncertain: the reading the model runs (a project reading, with its decision; not a court decision)."
+        },
+        "conditional": {
+          "type": "string",
+          "description": "The condition under which the class is reached (e.g. only where the municipality has a zoning ordinance)."
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "A class that exists only where a municipality has chosen it (an optional plan or a home rule charter)."
         }
       }
     },

@@ -100,7 +100,7 @@ export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/inc
   missing_middle: { headline: "/scenarios/1/increment_vs_baseline/five_year_total", counts: "missing_middle_benchmark", countsLabel: "the missing-middle benchmark" } } as const;
 
 /** The appendix page (its own HTML document, checked by R14) and its body (inserted into the bill's PDF). */
-const PA_REACH_LIMIT = "Philadelphia and Pittsburgh are excluded: an amendment of the Municipalities Planning Code does not reach cities of the first and second class (reach check; home-rule question for counsel).";
+const PA_REACH_LIMIT = "In the project reading (D-093), not a court decision, Philadelphia and Pittsburgh are excluded: an amendment of the Municipalities Planning Code does not reach cities of the first and second class (reach check; whether their home rule charters bring them under it is a question for counsel).";
 
 /** `reachLimit`: the appendix's reach line (the state's template); Pennsylvania's MPC line by default. */
 export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachLimit: string = PA_REACH_LIMIT, notes: string[] = []): { html: string; body: string } {
@@ -124,7 +124,7 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachL
 <p>Chamber summary: State House, ${c("baseline", "lower_districts", "short_term_shortage")} of ${c("baseline", "lower_districts", "areas")} districts short of homes under current law and ${c(sc.counts, "lower_districts", "short_term_shortage")} with ${h(sc.countsLabel)}; State Senate, ${c("baseline", "upper_districts", "short_term_shortage")} of ${c("baseline", "upper_districts", "areas")} and ${c(sc.counts, "upper_districts", "short_term_shortage")}. A district is short of homes when its net household growth over the five years exceeds new homes plus vacant homes returned to use (central release speed; county balances shared out to districts by population).</p>
 <h2>Limits</h2>
 <ul><li>Per-district increments are not in the run file: the district table uses the run's district balance for ${h(sc.countsLabel)}.</li>
-<li>${h(reachLimit)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
+<li>${h(reachLimit).replace(/D-\d{3}/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
 <li>Provisions not modeled, with the direction of the bias that leaves: ${nm.map((p) => `${h(p.id.replace(/_/g, " "))} (${p.bias})`).join("; ") || "none"}.</li>
 ${run.reproduce?.model_code_sha256 !== MODEL_PIN.model_code_sha256 ? "<li>The run's model code differs from the model version this law package was tested against.</li>" : ""}
 <li>${h(bill.edited ? "Impact figures reflect the provisions as generated; edited language has not been re-analyzed." : "The figures reflect the provisions as generated.")}</li></ul>

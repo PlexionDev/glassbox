@@ -208,6 +208,15 @@ The same contracts as L2-L6, for New Hampshire (D-197).
   against each statute's reach records, in Pennsylvania and New Hampshire alike. It covers the reach check, the bill
   briefs, the starter-bill flags and appendix, and the durability report. Wording that says an MPC amendment
   "extends" to or "covers" first- or second-class cities fails.
+- **Uncertain reach, project readings (D-200):** the six first- and second-class city rows (the MPC's, SB 1346's and
+  HB 2186's) are `covered: "uncertain"` with a `modeled_reading` (the reading the model runs) and their decision
+  (D-093, D-175). Generated text prints a project decision as "project reading (D-...), not a court decision", never
+  as a ruling, and carries no personal names (a test scans the fixtures, goldens and generated reports). The guard
+  requires a hedge ("reading", "uncertain", "question for counsel", "whether", "not a court decision" or the
+  D-number) in a sentence that states an uncertain row's reach, and still fails a sentence that contradicts the
+  modeled reading. The starter-bill reach check lists every caveat. Two SB 1346 brief sentences that come from the
+  bill layer are held for Paul and listed in the test; the HB 2186 brief adds the 53 Pa.C.S. § 2962 / FCCHRA § 18
+  question for counsel. Stored data snapshots made before D-200 keep their old wording until their next re-pull.
 
 ## All 51 jurisdictions (L8)
 

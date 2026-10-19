@@ -13,7 +13,12 @@
  *           - an exclusion phrase ("excludes", "leaves out", "does not reach") tied to a statute is followed by a
  *             place or class that statute does reach ("HB 2186 ... excludes Pittsburgh");
  *           - a place or class the statute does not reach is named with no exclusion word in the few words before it
- *             ("the estimate is likely low ... most in Philadelphia", in a text about SB 1346).
+ *             ("the estimate is likely low ... most in Philadelphia", in a text about SB 1346);
+ *           - a place or class whose reach record is uncertain (D-200: the text leaves it open and the model runs a
+ *             project reading) is said to be reached or not reached with no hedge in the sentence ("reading",
+ *             "uncertain", "question for counsel", "whether", "not a court decision" or the decision's D-number).
+ *         An uncertain row counts as its modeled reading for the rules above, so a sentence that contradicts the
+ *         reading the model runs still fails, hedged or not.
  *         The object of a verb runs to the next clause break (';', ':', ', which', ', where', ', so'), the next verb or
  *         the next statute named; table cells, list items and paragraphs are separate sentences.
  * Why:    One wrong sentence ("an MPC amendment extends to Philadelphia") contradicts the reach check it summarises.
@@ -24,7 +29,8 @@ import { readFileSync } from "node:fs";
 
 const CONFIG = JSON.parse(readFileSync(new URL("../data/reach_wording.json", import.meta.url), "utf8"));
 
-export interface Subject { id: string; state: string; names: RegExp; notReached: { label: string; rx: RegExp }[]; reached: { label: string; rx: RegExp }[] }
+export interface Subject { id: string; state: string; names: RegExp; notReached: { label: string; rx: RegExp }[]; reached: { label: string; rx: RegExp }[];
+  uncertain: { label: string; rx: RegExp; decision: string }[] }
 type Snap = { jurisdiction: { abbr: string }; records: Record<string, any[]> };
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -63,7 +69,10 @@ export function subjects(snap: Snap): Subject[] {
     for (const s of c.reach_statutes) for (const r of reach.filter((x) => x.statute === s)) byClass.set(r.local_government_class, r);
     const rows = [...byClass.values()];
     if (!rows.length) throw new Error(`${st} ${c.id}: no reach rows for ${c.reach_statutes.join(", ")}`);
-    return { id: c.id, state: st, names: new RegExp(c.names, "g"), notReached: names(rows.filter((r) => r.covered !== "y"), true), reached: names(rows.filter((r) => r.covered === "y"), false) };
+    const eff = (r: any) => (r.covered === "uncertain" ? r.modeled_reading : r.covered);
+    const unc = rows.filter((r) => r.covered === "uncertain");
+    return { id: c.id, state: st, names: new RegExp(c.names, "g"), notReached: names(rows.filter((r) => eff(r) !== "y"), true), reached: names(rows.filter((r) => eff(r) === "y"), false),
+      uncertain: unc.flatMap((r) => names([r], eff(r) !== "y").map((n) => ({ ...n, decision: String(r.decision ?? "") }))) };
   });
 }
 
@@ -73,6 +82,8 @@ const NEGATION = /\b(not|no|never|neither|nor|without)\b|n't\b/i;
 // A clause that excludes, or that asks (a home-rule question for counsel is a question, not a statement of reach).
 const EXCLUDED_NEAR = /\b(not|no|never|neither|nor|without|excludes?|excluded|excluding|leaves? out|left out|outside|other than|except|drops? out|dropped|whether|question)\b|n't\b/i;
 const BREAK = /[;:]|, (?:which|where|so|but)\b/;
+// Words that mark a statement about an uncertain reach as a reading, not a settled fact (D-200).
+const HEDGE = /\b(reading|uncertain|question|whether|counsel|not a court decision|D-\d{3})\b/i;
 
 /** Sentences of a text: block elements (cells, list items, paragraphs, headings) and line breaks end a sentence. */
 export function sentences(text: string): string[] {
@@ -122,6 +133,17 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
       const after = object(v.index!, v[0].length);
       const bad = sub.reached.find((n) => n.rx.test(after) && !sub.notReached.some((r) => r.label === n.label));
       if (bad) add(`${where}: says ${sub.id} ${v[0].toLowerCase()} ${bad.label}, which its reach record covers: "${raw}"`);
+    }
+    // A place whose reach record is uncertain, named as the object of a reach verb or exclusion phrase tied to its
+    // statute: the sentence needs a hedge (D-200). Names the statute settles (reached or not, e.g. a county named
+    // after the city) are masked first.
+    if (!HEDGE.test(s)) for (const v of [...s.matchAll(REACH_VERB), ...s.matchAll(EXCLUDE)]) {
+      const sub = subjectAt(v.index!);
+      if (!sub?.uncertain.length) continue;
+      const settled = [...sub.reached, ...sub.notReached].filter((r) => !sub.uncertain.some((x) => x.label === r.label));
+      const obj = settled.reduce((x, r) => x.replace(new RegExp(r.rx.source, "gi"), (q) => "\u2063".repeat(q.length)), object(v.index!, v[0].length));
+      for (const u of sub.uncertain) if (new RegExp(u.rx.source, u.rx.flags.replace("g", "")).test(obj))
+        add(`${where}: states the reach of ${sub.id} for ${u.label} with no hedge (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
     }
     // A place the statute does not reach, named in a clause with no exclusion word (only in a sentence that states
     // something: a table cell or a list of names is not checked by this rule). A colon or semicolon list inherits its

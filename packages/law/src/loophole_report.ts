@@ -44,6 +44,8 @@ export function verifyExtract(ext: any, runs: { hb2186: any; sb1346: any }): str
 }
 
 const n = (src: string, ptr: string, v: number) => `<span class="n" data-src="${src}" data-path="${ptr}" data-rule="int">${fmt(v)}</span>`;
+/** A decision reference ('D-093') as an R14 literal: it holds digits but is not a model number. */
+const ref = (t: string) => t.replace(/D-\d{3}/g, (m) => `<span class="k" data-lit="ref">${m}</span>`);
 const s = (src: string, ptr: string, v: string) => `<span class="n" data-src="${src}" data-path="${ptr}" data-rule="str">${h(v)}</span>`;
 
 /** The estimates page (R14-checked): no digit outside an anchor. */
@@ -54,11 +56,11 @@ export function estimatesHtml(ext: any, lib: LibraryEntry[], extRel: string): { 
     + `<td>${n("est", `/estimates/${i}/p50`, e.p50)} (${e.runs.length === 1 ? `<span class="k" data-lit="interval">80%</span> range` : "approximate range, difference of the tenth and ninetieth percentiles,"} ${n("est", `/estimates/${i}/p10`, e.p10)} to ${n("est", `/estimates/${i}/p90`, e.p90)})</td>`
     + `<td>${s("est", `/estimates/${i}/status`, e.status)}</td><td>${e.runs.map((r: any, j: number) => s("est", `/estimates/${i}/runs/${j}/run_id`, r.run_id)).join(" and ")}</td></tr>`).join("");
   const runLine = (k: string, name: string) => `<li>${s("est", `/runs/${k}/bill`, ext.runs[k].bill)} ${h(name)}: run ${s("est", `/runs/${k}/run_id`, ext.runs[k].run_id)}, all ADU types ${n("est", `/runs/${k}/all_types/p50`, ext.runs[k].all_types.p50)} more homes than current law (<span class="k" data-lit="interval">80%</span> range ${n("est", `/runs/${k}/all_types/p10`, ext.runs[k].all_types.p10)} to ${n("est", `/runs/${k}/all_types/p90`, ext.runs[k].all_types.p90)}); reproduce: ${s("est", `/runs/${k}/command`, ext.runs[k].command)}</li>`;
-  const body = `<h1>${h(title)}</h1>
+  const body = ref(`<h1>${h(title)}</h1>
 <p>${h(DISCLAIMER)} Law snapshot ${s("est", "/as_of", ext.as_of)}.</p>
 <table><thead><tr><th>Bill</th><th>Loophole</th><th>Homes at stake over five years</th><th>Status</th><th>Runs</th></tr></thead><tbody>${rows}</tbody></table>
-<p>Slow review: ${s("est", "/runs/hb2186/bill", ext.runs.hb2186.bill)} has no deemed-approval clause, so its estimate borrows the homes that ${s("est", "/runs/sb1346/bill", ext.runs.sb1346.bill)}'s deemed-approval clause adds in its own run. That run follows the Municipalities Planning Code's reach, which leaves out Philadelphia and Pittsburgh, and the clause applies to detached ADUs only; that is why the estimate is biased low. Coverage gap: the all-types increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded; the middle value is the difference of the two medians and the range the difference of the matching percentiles of two runs that share their draws (an approximation: the run files hold percentiles, not draws). The model counts single-family detached lots only, so rowhouse and twin lots, most of Philadelphia's, are not counted: the coverage figure understates.</p>
-<ul>${runLine("hb2186", "as written: every municipality reached")}${runLine("sb1346", "as written: Philadelphia and Pittsburgh excluded, deemed-approval clause reported separately")}</ul>`;
+<p>Slow review: ${s("est", "/runs/hb2186/bill", ext.runs.hb2186.bill)} has no deemed-approval clause, so its estimate borrows the homes that ${s("est", "/runs/sb1346/bill", ext.runs.sb1346.bill)}'s deemed-approval clause adds in its own run. That run follows the Municipalities Planning Code's reach, which in the project reading (D-093), not a court decision, leaves out Philadelphia and Pittsburgh, and the clause applies to detached ADUs only; that is why the estimate is biased low. Coverage gap: the all-types increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded (project readings D-175 and D-093, not court decisions); the middle value is the difference of the two medians and the range the difference of the matching percentiles of two runs that share their draws (an approximation: the run files hold percentiles, not draws). The model counts single-family detached lots only, so rowhouse and twin lots, most of Philadelphia's, are not counted: the coverage figure understates.</p>
+<ul>${runLine("hb2186", "as written: every municipality reached (project reading D-175, not a court decision)")}${runLine("sb1346", "as written: Philadelphia and Pittsburgh excluded (project reading D-093, not a court decision), deemed-approval clause reported separately")}</ul>`);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ est: extRel })}'><title>${h(title)}</title></head><body>
 ${body}
 </body></html>

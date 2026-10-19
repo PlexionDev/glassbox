@@ -122,19 +122,22 @@ export function scanTarget(t: ScanTarget, lib: LibraryEntry[]): Finding[] {
     const spec = LIB.categories.find((c: any) => c.id === e.id).scan;
     if (spec.reach) {
       const all = t.reach;
+      // An uncertain row counts as the reading the model runs (its modeled_reading, a project decision; D-200).
+      const eff = (r: any) => (r.covered === "uncertain" ? r.modeled_reading : r.covered);
       const rows = all.filter((r) => /city/.test(r.local_government_class));
       if (!rows.length) throw new Error(`${t.name}: no reach rows for its statute`);
-      const out = rows.filter((r) => r.covered !== "y");
-      const other = all.filter((r) => !/city/.test(r.local_government_class) && r.covered !== "y");
+      const out = rows.filter((r) => eff(r) !== "y");
+      const other = all.filter((r) => !/city/.test(r.local_government_class) && eff(r) !== "y");
       const def = clauses.find((c) => /"Municipality\.?"/.test(norm(c.text)));
       const counsel = all.some((r) => r.home_rule_caveat) ? "; home-rule question for counsel." : ".";
+      const reading = (rs: any[]) => { const d = [...new Set(rs.filter((r) => r.covered === "uncertain").map((r) => r.decision))]; return d.length ? ` in the project reading (${d.join(", ")}), not a court decision` : ""; };
       if (out.length) return { category: e.id, status: "open", bill_clause: null,
-        detail: `Not reached: ${out.map((r) => `${r.local_government_class} (${(r.examples ?? []).join(", ")})`).join("; ")}${counsel}` };
+        detail: `Not reached${reading(out)}: ${out.map((r) => `${r.local_government_class} (${(r.examples ?? []).join(", ")})`).join("; ")}${counsel}` };
       const none = all.find((r) => r.no_excluded_class);
       return { category: e.id, status: other.length ? "partly open" : "closed", bill_clause: def?.id ?? null,
         ...(def ? { section: `${def.section.replace(/^PN \d+ /, "")} (definition of municipality)` } : {}),
         detail: (none && !other.length ? `Reaches every class of local government (reach map): ${none.no_excluded_class}`
-          : `Reaches every city class (${rows.map((r) => r.decision).filter(Boolean)[0] ?? "reach map"})${counsel}`)
+          : `Reaches every city class${reading(rows) || " (reach map)"}${counsel}`)
           + (other.length ? ` Not reached: ${other.map((r) => r.local_government_class).join("; ")}.` : "") };
     }
     const where = (c: any, rx: string) => { const t = norm(c.text); const i = t.search(new RegExp(rx, "i")); const sub = [...t.slice(0, i).matchAll(/(?:^|[.:;-]\s|;\s(?:or|and)\s|--)\(([a-z0-9]+)\)\s/g)].pop(); return `${c.section}${sub && !c.section.endsWith(`(${sub[1]})`) ? `(${sub[1]})` : ""}`; };
@@ -173,7 +176,7 @@ export function runSettings(pa: Snap): Record<"hb2186" | "sb1346", LeverSettings
   return {
     hb2186: base({ "adu-headline": "all_types" }, [adu]),
     sb1346: base({ "exclude-places": EXCLUDE, "approval-clock": "pa_sb1346", "adu-headline": "all_types" },
-      [adu, clock, { id: "coverage_gap_used", lever: "adu_by_right", mapping: "option", description: "Coverage gap as written: the MPC does not reach Philadelphia or Pittsburgh (--exclude-places)." }]),
+      [adu, clock, { id: "coverage_gap_used", lever: "adu_by_right", mapping: "option", description: "Coverage gap as written: in the project reading (D-093), not a court decision, the MPC does not reach Philadelphia or Pittsburgh (--exclude-places)." }]),
   };
 }
 
@@ -224,13 +227,13 @@ export function estimates(findings: Record<BillNo, Finding[]>, runs: { hb2186: a
         const r = get(src, CLOCK);
         if (!r) throw new Error("run file has no approval_clock_scenario");
         out.push({ bill, category: f.category, kind: "clock_increment", run_ids: [src.run_id], p10: r.p10, p50: r.p50, p90: r.p90,
-          note: "Homes a 14-day deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. Biased low for HB 2186 on two counts: the model applies the clock only where the MPC reaches (Philadelphia and Pittsburgh left out), and only to detached ADUs (the benchmark), not the other ADU types.",
+          note: "Homes a 14-day deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. Biased low for HB 2186 on two counts: the model applies the clock only where the MPC reaches (Philadelphia and Pittsburgh left out in the project reading D-093, not a court decision), and only to detached ADUs (the benchmark), not the other ADU types.",
           ...tag(f.category, pending, runs) });
       }
       if (m.kind === "exclusion") {
         const a = get(runs.hb2186, ALL_TYPES), b = get(runs.sb1346, ALL_TYPES);
         out.push({ bill, category: f.category, kind: "difference_of_runs", run_ids: [runs.hb2186.run_id, runs.sb1346.run_id], p10: a.p10 - b.p10, p50: a.p50 - b.p50, p90: a.p90 - b.p90,
-          note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded. The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, so the figure understates, most in Philadelphia.",
+          note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded (project readings D-175 and D-093, not court decisions). The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, so the figure understates, most in Philadelphia.",
           ...tag(f.category, pending, runs) });
       }
     }

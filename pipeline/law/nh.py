@@ -259,7 +259,7 @@ def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sour
     return {"schema_version": 1, "kind": "glassbox.law_snapshot", "jurisdiction": curated["jurisdiction"], "snapshot_date": date,
             "law_package_version": law_version(), **({"fixture": True, "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus."} if fixture else {}),
             "sources": srcs, "records": {"statute_section": sections, "bill": bill_recs, "clause": cls, "drafting_rule": rules, "reach": reach, "loophole": []},
-            "coverage": {"tier": coverage_tier(items), "items": items, "ruling": curated["coverage_ruling"]}}
+            "coverage": {"tier": coverage_tier(items), "items": items, "reading": curated["coverage_reading"]}}
 
 
 def cited(c: dict, sections: list[dict], bills: list[dict]) -> tuple[str, str | None]:

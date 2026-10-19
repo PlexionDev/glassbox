@@ -732,7 +732,7 @@
   {
    "check": "reach check run",
    "status": "flag",
-   "detail": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: city of the first class (Philadelphia); city of the second class (Pittsburgh); county of the first class (Philadelphia County (coterminous with the city)). Home-rule question for counsel: Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The bill layer reads it as not covered (D-092, D-093)."
+   "detail": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading."
   },
   {
    "check": "banned words and neutrality (generated wording)",
@@ -745,6 +745,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "b7698b15baa9beae81aca68952492cbb9b2108b7072f6261d4a4d4cad69e67d4",
- "html_sha256": "c51ff561dda49b8e6e475b1e97f15533b8ca211271282bcd7eb9ff3f4ed7830e"
+ "docx_sha256": "695b3ef0e310da7d530969983325f5128a0923ae2b2e46288d47624781930a93",
+ "html_sha256": "31734083b1a733becf7c4664457a06801efcf3ab4b6eae9b8fc918c324a351c4"
 }

@@ -69,8 +69,8 @@ test("integrity: tampered text, a stray date, or an item claiming present withou
   assert.ok(checkSnapshot(d).some((e: string) => /claims present/.test(e)), "drafting rules without amendment marking cannot be present");
 });
 
-test("101 Pa. Code citations: accepted only on rules entered by Paul from personal reading (no stored text)", () => {
-  const paul = { id: "PA:pa_lrb_x", jurisdiction: "PA", rule_type: "format", value: "In Paul's words.", status: "present", entered_by: "Paul from personal reading",
+test("101 Pa. Code citations: accepted only on rules entered by the project lead from personal reading (no stored text)", () => {
+  const paul = { id: "PA:pa_lrb_x", jurisdiction: "PA", rule_type: "format", value: "In the project lead's words.", status: "present", entered_by: "the project lead from personal reading",
     citation: { code: "101 Pa. Code", section: "§ 13.1" }, provenance: { ...FIXTURE.records.drafting_rule.find((r: { id: string }) => r.id === "PA:pa_lrb_drafting_manual").provenance } };
   const a = clone(); a.records.drafting_rule.push(paul); assert.deepEqual(checkSnapshot(a), []);
   const b = clone(); const p2 = structuredClone(paul) as Record<string, unknown>; delete p2.entered_by; b.records.drafting_rule.push(p2);
@@ -87,13 +87,17 @@ test("coverage tier follows §3d", () => {
   const bad = clone(); bad.coverage.tier = "full"; assert.ok(checkSnapshot(bad).some((e: string) => /coverage tier/.test(e)));
 });
 
-test("reach map encodes the rulings: SB 1346 excludes Philadelphia and Pittsburgh (caveat for counsel); HB 2186 covers both", () => {
+test("reach map: the city rows are uncertain, each with the reading the model runs (project readings D-093, D-175; D-200)", () => {
   const r = (id: string) => FIXTURE.records.reach.find((x: { id: string }) => x.id === `PA:${id}`);
   for (const c of ["city_first_class", "city_second_class"]) {
-    assert.equal(r(`sb1346_${c}`).covered, "n"); assert.match(r(`sb1346_${c}`).home_rule_caveat, /counsel/);
-    assert.equal(r(`hb2186_${c}`).covered, "y"); assert.match(r(`hb2186_${c}`).decision, /D-175/);
-    assert.equal(r(`mpc_${c}`).covered, "n");
+    assert.deepEqual([r(`sb1346_${c}`).covered, r(`sb1346_${c}`).modeled_reading, r(`sb1346_${c}`).decision], ["uncertain", "n", "D-093"]); assert.match(r(`sb1346_${c}`).home_rule_caveat, /counsel/);
+    assert.deepEqual([r(`hb2186_${c}`).covered, r(`hb2186_${c}`).modeled_reading, r(`hb2186_${c}`).decision], ["uncertain", "y", "D-175"]);
+    assert.deepEqual([r(`mpc_${c}`).covered, r(`mpc_${c}`).modeled_reading], ["uncertain", "n"]);
+    assert.equal(r(`hb2186_${c}`).provenance.confidence, "project_reading");
   }
+  const bad = structuredClone(FIXTURE); delete bad.records.reach.find((x: { id: string }) => x.id === "PA:hb2186_city_first_class").modeled_reading;
+  assert.ok(checkSnapshot(bad).some((e) => /uncertain without a modeled reading/.test(e)));
+  assert.ok(!/ruling|Paul/.test(JSON.stringify(FIXTURE)), "no personal name, and no project decision printed as a ruling, in a generated snapshot");
 });
 
 for (const st of ["wa", "or", "mt", "me", "tx", "ca"]) {
@@ -137,6 +141,6 @@ test("acquired Pennsylvania snapshot passes every check", { skip: !existsSync(LA
   for (const n of ["HB 2186", "SB 1346", "HB 2185", "HB 2155", "HB 2109"]) assert.ok(bills.has(n), n);
   const codes = new Set(snap.records.statute_section.map((s: { code: string }) => s.code));
   for (const c of ["MPC", "53 Pa.C.S.", "1 Pa.C.S."]) assert.ok(codes.has(c), c);
-  assert.equal(snap.coverage.tier, "full", "Paul's ruling 2026-10-18: Full with 1 Pa.C.S. + observed conventions, manual limited");
+  assert.equal(snap.coverage.tier, "full", "D-186: Full with 1 Pa.C.S. + observed conventions, manual limited");
   assert.match(snap.coverage.items.drafting_rules.note, /Disallow/);
 });

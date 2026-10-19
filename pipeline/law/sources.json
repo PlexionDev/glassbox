@@ -36,12 +36,12 @@
     {
       "id": "lrb_drafting_manual",
       "publisher": "Legislative Reference Bureau: 101 Pa. Code (Title 101, General Assembly) Subpart B (Legislative Procedure Manual), Subpart C (Legislative Drafting Manual), Subpart D (Pennsylvania Consolidated Statutes Style Manual), on the official Pennsylvania Code and Bulletin site, pacodeandbulletin.gov",
-      "what": "Pennsylvania's drafting manuals (Paul, 2026-10-18: use Subparts C and D as drafting rules, B as reference, if robots and terms allow). Not taken from palrb.gov or any mirror.",
+      "what": "Pennsylvania's drafting manuals (use Subparts C and D as drafting rules, B as reference, if robots and terms allow). Not taken from palrb.gov or any mirror.",
       "hosts": [
         "www.pacodeandbulletin.gov"
       ],
       "access": "limited",
-      "limited_reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /') and bars AI agents browsing for a user from /Display/ ('User-agent: ChatGPT-User' / 'Disallow: /Display/'), so 101 Pa. Code Subparts B, C and D were not read by any automated or agent means; the terms bar reproduction for profit. Pennsylvania's drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (Paul, 2026-10-18). Note: the robots file and the terms page (/Home/Disclaimer, itself under 'Disallow: /') were fetched to review them, in L2 and again in L3 as instructed; no Title 101 page was requested.",
+      "limited_reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /') and bars AI agents browsing for a user from /Display/ ('User-agent: ChatGPT-User' / 'Disallow: /Display/'), so 101 Pa. Code Subparts B, C and D were not read by any automated or agent means; the terms bar reproduction for profit. Pennsylvania's drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (D-186). Note: the robots file and the terms page (/Home/Disclaimer, itself under 'Disallow: /') were fetched to review them, in L2 and again in L3 as instructed; no Title 101 page was requested.",
       "terms_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
       "terms_checked": "2026-10-18",
       "terms_summary": "Disclaimer and Terms of Use: \"No part of the information on this site may be reproduced for profit or sold for profit.\" It also says the official version of the Pennsylvania Code is the printed edition published by Fry Communications. No clause grants automated access.",
@@ -54,7 +54,7 @@
     {
       "id": "openstates_bulk",
       "publisher": "Open States (Plural Policy), open.pluralpolicy.com/data and data.openstates.org",
-      "what": "Bulk bill and vote data per session (CSV, JSON) and a monthly PostgreSQL dump; considered only to locate bills and versions across jurisdictions (Paul, 2026-10-18)",
+      "what": "Bulk bill and vote data per session (CSV, JSON) and a monthly PostgreSQL dump; considered only to locate bills and versions across jurisdictions (D-186)",
       "hosts": [
         "open.pluralpolicy.com",
         "data.openstates.org"

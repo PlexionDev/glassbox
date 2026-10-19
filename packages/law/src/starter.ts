@@ -567,9 +567,16 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
   out.push({ check: "each provision maps to a lever or is not modeled with a bias", status: lv.length ? "fail" : "pass",
     detail: lv.length ? lv.join("; ") : `${bill.lever_settings.provisions.length} provisions; not modeled: ${nm.map((p) => `${p.id} (bias ${p.bias})`).join(", ") || "none"}` });
   const reach = (home.records["reach"] ?? []).filter((r) => r.statute === "MPC (Act 247 of 1968)");
-  const excl = reach.filter((r) => r.covered !== "y");
-  out.push({ check: "reach check run", status: !reach.length ? "fail" : excl.length ? "flag" : "pass",
-    detail: `An MPC amendment reaches ${reach.filter((r) => r.covered === "y").map((r) => r.local_government_class).join("; ")}. Not reached: ${excl.map((r) => `${r.local_government_class}${r.examples ? ` (${r.examples.join(", ")})` : ""}`).join("; ")}. Home-rule question for counsel: ${excl.find((r) => r.home_rule_caveat)?.home_rule_caveat ?? "none recorded"}` });
+  const nm2 = (r: any) => `${r.local_government_class}${r.examples ? ` (${r.examples.join(", ")})` : ""}`;
+  const excl = reach.filter((r) => r.covered === "n");
+  const unc = reach.filter((r) => r.covered === "uncertain");
+  // Every caveat, not just the first (D-200).
+  const caveats = [...new Set(reach.filter((r) => r.home_rule_caveat).map((r) => r.home_rule_caveat as string))];
+  out.push({ check: "reach check run", status: !reach.length ? "fail" : excl.length || unc.length ? "flag" : "pass",
+    detail: `An MPC amendment reaches ${reach.filter((r) => r.covered === "y").map((r) => r.local_government_class).join("; ")}.`
+      + (excl.length ? ` Not reached: ${excl.map(nm2).join("; ")}.` : "")
+      + (unc.length ? ` Uncertain: ${unc.map((r) => `${nm2(r)}, modeled as ${r.modeled_reading === "y" ? "reached" : "not reached"} (project reading (${r.decision}), not a court decision)`).join("; ")}.` : "")
+      + ` Questions for counsel: ${caveats.length ? caveats.map((c, i) => `(${i + 1}) ${c}`).join(" ") : "none recorded"}` });
   const gen = [bill.title, ...bill.parts.flatMap((p) => [p.lead, ...p.paras.filter((x) => x.clause === null || x.edited).map((x) => x.text)]), bill.ai_use, HEADER_FOOTER, bill.disclaimer ?? ""].join("\n");
   const words = textFailures(gen, "generated text", true);
   out.push({ check: "banned words and neutrality (generated wording)", status: words.length ? "fail" : "pass", detail: words.length ? words.join("; ") : "none found" });

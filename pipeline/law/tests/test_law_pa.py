@@ -59,7 +59,7 @@ def test_fixture_snapshot_is_reproducible_and_honest(tmp_path, monkeypatch):
     assert snap["coverage"]["items"]["enacted_reforms"]["status"] == "present"
     assert snap["coverage"]["items"]["drafting_rules"]["status"] == "present"
     assert "limited" in snap["coverage"]["items"]["drafting_rules"]["note"] and "robots" in snap["coverage"]["items"]["drafting_rules"]["note"]
-    assert "Paul, 2026-10-18" in snap["coverage"]["ruling"]
+    assert "D-186" in snap["coverage"]["reading"] and "Paul" not in json.dumps(snap) and "ruling" not in json.dumps(snap)
     lrb = next(r for r in snap["records"]["drafting_rule"] if r["id"] == "PA:pa_lrb_drafting_manual")
     assert lrb["status"] == "limited" and lrb["provenance"]["source_id"] == "lrb_drafting_manual"
 

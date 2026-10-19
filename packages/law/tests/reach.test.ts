@@ -21,18 +21,25 @@ const by = (t: string) => RES.find((r) => r.target.startsWith(t))!;
 test("SB 1346: MPC reach flags Philadelphia and Pittsburgh, with the home-rule caveat for counsel", () => {
   const r = by("SB 1346");
   assert.equal(r.reach.status, "flag");
-  assert.ok(r.reach.excluded.includes("city of the first class (Philadelphia)") && r.reach.excluded.includes("city of the second class (Pittsburgh)"));
+  assert.deepEqual(r.reach.uncertain, ["city of the first class (Philadelphia): uncertain; modeled as not reached (project reading (D-093), not a court decision)",
+    "city of the second class (Pittsburgh): uncertain; modeled as not reached (project reading (D-093), not a court decision)"]);
+  assert.ok(r.reach.excluded.includes("county of the first class (Philadelphia County (coterminous with the city))"));
   assert.ok(r.reach.rows.some((x) => x.local_government_class === "borough; incorporated town" && x.covered === "y"), "the MPC's covered classes are shown too");
   assert.ok(r.reach.counsel.every((c) => !/--exclude-places/.test(c)), "no model instruction in a question for counsel");
   assert.ok(r.reach.counsel.length === 2 && r.reach.counsel.every((c) => /counsel/.test(c) && /home rule/.test(c)));
-  assert.match(r.reading, /MPC reach \(D-093\)/);
+  assert.match(r.reading, /MPC definition, project reading \(D-093\), not a court decision/);
+  assert.ok(!/ruling/i.test(JSON.stringify(r)), "a project decision is never printed as a ruling");
 });
 
 test("HB 2186: Title 53 reading reaches both cities (D-175), caveat kept for counsel", () => {
   const r = by("HB 2186");
-  for (const c of ["city of the first class", "city of the second class"]) assert.equal(r.reach.rows.find((x) => x.local_government_class === c)!.covered, "y");
+  for (const c of ["city of the first class", "city of the second class"]) {
+    const row = r.reach.rows.find((x) => x.local_government_class === c)!;
+    assert.deepEqual([row.covered, row.modeled_reading, row.decision], ["uncertain", "y", "D-175"]);
+  }
   assert.ok(r.reach.counsel.some((c) => /First Class City Home Rule Act/.test(c)) && r.reach.counsel.some((c) => /2962/.test(c)));
-  assert.match(r.reading, /Title 53 reading \(D-175\)/);
+  assert.match(r.reading, /Title 53 definition, project reading \(D-175\), not a court decision/);
+  assert.match(reachHtml([r], SNAPS[0].snapshot_date), /\[project reading \(D-175\), not a court decision\]/);
 });
 
 test("conflict scan: runs on the snapshot, each flag with a confidence; addressed when the bill says so", () => {

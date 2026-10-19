@@ -69,15 +69,20 @@ export function citationErrors(doc: Snapshot): string[] {
     if (!body.includes(norm(c.quote))) errs.push(`${where}: quote not found in ${c.code} ${c.section}: "${c.quote}"`);
   };
   for (const r of doc.records.drafting_rule) {
-    // 101 Pa. Code: no text is stored (its host bars automated and agent access), so a rule citing it must be one Paul
+    // 101 Pa. Code: no text is stored (its host bars automated and agent access), so a rule citing it must be one the project lead
     // entered from personal reading, and its citation is accepted without a snapshot check.
     if (r.citation?.code === "101 Pa. Code") {
-      if ((r as { entered_by?: string }).entered_by !== "Paul from personal reading") errs.push(`${r.id}: cites 101 Pa. Code, which only rules entered by Paul from personal reading may do`);
+      if ((r as { entered_by?: string }).entered_by !== "the project lead from personal reading") errs.push(`${r.id}: cites 101 Pa. Code, which only rules entered by the project lead from personal reading may do`);
       continue;
     }
     check(r.citation, r.id);
   }
-  for (const r of doc.records.reach) { check(r.citation, r.id); check(r.caveat_citation, `${r.id} (caveat)`); }
+  for (const r of doc.records.reach) {
+    check(r.citation, r.id); check(r.caveat_citation, `${r.id} (caveat)`);
+    // An uncertain row says what the model runs and which project decision chose it (D-200).
+    const u = r as unknown as { covered: string; modeled_reading?: string; decision?: string };
+    if (u.covered === "uncertain" && (!u.modeled_reading || !u.decision)) errs.push(`${r.id}: coverage uncertain without a modeled reading and its decision`);
+  }
   for (const b of doc.records.bill) for (const v of b.versions) for (const a of v.amends ?? []) {
     const i = a.lastIndexOf(" ");
     if (!sections.has(`${a.slice(0, i)}|${a.slice(i + 1)}`)) errs.push(`${b.id} ${v.version}: amends ${a}, which is not in the snapshot`);

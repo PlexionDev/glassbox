@@ -1,30 +1,32 @@
 {
  "target": "HB 2186 PN 3373",
  "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
- "reading": "Title 53 reading (D-175)",
+ "reading": "Title 53 definition, project reading (D-175), not a court decision",
  "reach": {
   "rows": [
    {
     "local_government_class": "city of the first class",
-    "covered": "y",
+    "covered": "uncertain",
+    "modeled_reading": "y",
     "examples": [
      "Philadelphia"
     ],
     "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
     "caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
-    "decision": "D-175; Paul, 2026-10-18",
-    "confidence": "ruling"
+    "decision": "D-175",
+    "confidence": "project_reading"
    },
    {
     "local_government_class": "city of the second class",
-    "covered": "y",
+    "covered": "uncertain",
+    "modeled_reading": "y",
     "examples": [
      "Pittsburgh"
     ],
     "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
     "caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
-    "decision": "D-175; Paul, 2026-10-18",
-    "confidence": "ruling"
+    "decision": "D-175",
+    "confidence": "project_reading"
    },
    {
     "local_government_class": "cities of other classes, boroughs, incorporated towns, townships, home rule municipalities",
@@ -42,6 +44,11 @@
   "excluded": [
    "county"
   ],
+  "uncertain": [
+   "city of the first class (Philadelphia): uncertain; modeled as reached (project reading (D-175), not a court decision)",
+   "city of the second class (Pittsburgh): uncertain; modeled as reached (project reading (D-175), not a court decision)"
+  ],
+  "conditional": [],
   "counsel": [
    "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
    "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying in every municipality with zoning meets that test is for counsel."
