@@ -39,6 +39,8 @@ test("fee and parking increments scale with the already-legal (baseline) flow: d
 test("newly allowed capacity does not enter: lot, zoning and single-family-only inputs leave both levers unchanged", () => {
   const plain = county();
   const newlyAllowed = county({ sfDetached: 5_000_000, eligibleLotsDraws: new Float64Array(D).fill(1e6), roomShareDraws: new Float64Array(D).fill(0.9), sfOnlyShareDraws: new Float64Array(D).fill(1) });
+  const lotReach = county({ reformReach: { lots: 0.2, units: 1 } }); // reach on lots must not matter; on homes it does (exclusions.test.ts)
+  for (const run of [fees, parking]) assert.ok(same(run(plain, flow(1000)), run(lotReach, flow(1000))));
   for (const run of [fees, parking]) assert.ok(same(run(plain, flow(1000)), run(newlyAllowed, flow(1000))));
 });
 
