@@ -43,6 +43,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -65,7 +66,8 @@ WORK_DIR = "outputs/prereg_fresh"
 RECORD = "asof_archive.json"
 REFIT_FILES = ("baseline_range_errors.json", "place_2_4_range_errors.json")
 # The code a refit depends on: if any of these changed since the recorded refit, the refit is stale (re-run `asof --refit`).
-REFIT_CODE_PATHS = ("cli", "model", "pipeline/retrocast.py", "pipeline/sealed.py", "validation/sealed_county_years.json", "package-lock.json")
+REFIT_CODE_PATHS = ("cli", "model", "pipeline", "adapters", "assumptions", "validation/sealed_county_years.json",
+                    "validation/retrocasts/fresh_cases.json", "package-lock.json", "uv.lock")
 REMOTE = "origin"
 SYNTH_TIME = dt.datetime(2026, 12, 1, 12, 0, 0, tzinfo=dt.timezone.utc)
 
@@ -186,9 +188,12 @@ def seal_and_vintage_check(case: dict, folder: Path) -> dict:
     place_file = folder / "permits_place_annual.parquet"
     if place_file.exists():
         first = _place_first_sealed(case["id"])
-        years = pl.read_parquet(place_file, columns=["year"])["year"]
-        out["place_last_year"], out["place_first_sealed_year"] = int(years.max()), first
-        ok = ok and first is not None and int(years.max()) < first
+        pf = pl.read_parquet(place_file)
+        years = pf["year"]
+        geo = [c for c in ("geoid", "fips_place") if c in pf.columns]
+        own_place = (not geo) or set(pf[geo[0]].cast(pl.Utf8).unique().to_list()) <= {case["place"]["geoid"], case["place"]["geoid"][2:]}
+        out["place_last_year"], out["place_first_sealed_year"], out["place_rows_only_the_case_place"] = int(years.max()), first, own_place
+        ok = ok and first is not None and int(years.max()) < first and own_place
     out["ok"] = ok
     return out
 
@@ -200,6 +205,11 @@ def _record_path(case_id: str) -> Path:
 
 def _tables_digest(tables: dict) -> str:
     return hashlib.sha256(json.dumps({k: v["sha256"] for k, v in sorted(tables.items())}, sort_keys=True).encode()).hexdigest()
+
+
+def _overlay_sha(case_id: str) -> str | None:
+    p = R.CASE_OUT / case_id / "overlay.yaml"
+    return sha256_file(p) if p.exists() else None
 
 
 def _refit(case_id: str, log: Path) -> dict:
@@ -235,7 +245,8 @@ def _refit(case_id: str, log: Path) -> dict:
     shutil.rmtree(scratch)
     head = _git("rev-parse", "HEAD")
     return {"files": files, "status": statuses, "ok": bool(files) and all(s != "differs" for s in statuses.values()),
-            "code_commit": head, "code_paths": list(REFIT_CODE_PATHS), "code_dirty": bool(_git("status", "--porcelain", "--", *REFIT_CODE_PATHS))}
+            "code_commit": head, "code_paths": list(REFIT_CODE_PATHS), "code_dirty": bool(_git("status", "--porcelain", "--", *REFIT_CODE_PATHS)),
+            "case_file_sha256": R._case_sha(case_id), "overlay_sha256": _overlay_sha(case_id)}
 
 
 def build_asof(case_id: str, refit: bool = False) -> dict:
@@ -345,8 +356,9 @@ def gate_model_tag(model: str | None) -> str:
     head = _git("rev-parse", "HEAD")
     if _git("rev-parse", f"refs/tags/{model}^{{commit}}") != head:
         raise Refused(f"{model} does not point at HEAD {head[:8]}: check out the freeze commit itself")
-    if R.freeze_tag_of(head, _root()) is None:
-        raise Refused(f"HEAD {head[:8]} carries no annotated {R.FREEZE_TAG_PREFIX}* tag")
+    on_head = [t for t in _git("tag", "--points-at", "HEAD", "--list", f"{R.FREEZE_TAG_PREFIX}*").split("\n") if t]
+    if on_head != [model] or R.freeze_tag_of(head, _root()) != model:
+        raise Refused(f"HEAD {head[:8]} must carry exactly one {R.FREEZE_TAG_PREFIX}* tag, {model}; it carries {on_head}")
     return head
 
 
@@ -380,7 +392,15 @@ def gate_case(case_id: str) -> dict:
         raise Refused(f"{case_id}: no case file {path.relative_to(_root())}")
     raw = json.loads(path.read_text())
     if "status" in raw:
-        raise Refused(f"{case_id}: case file status {raw['status'][:80]!r}: the definition must be approved (status removed) first")
+        raise Refused(f"{case_id}: case file status {raw['status'][:80]!r}: the definition must be approved first")
+    appr = raw.get("approved") or {}
+    dec = str(appr.get("decision", ""))
+    decisions = (_root() / "docs/DECISIONS.md").read_text() if (_root() / "docs/DECISIONS.md").exists() else ""
+    if appr.get("by") != "Paul" or not str(appr.get("on", "")).strip() or not re.fullmatch(r"D-\d{3}", dec) or f"| {dec} |" not in decisions:
+        raise Refused(f"{case_id}: no approval record: the case file needs \"approved\": {{\"by\": \"Paul\", \"on\": <date>, "
+                      "\"decision\": <a D- number logged in docs/DECISIONS.md>}")
+    if not (R.CASE_OUT / case_id / "overlay.yaml").exists():
+        raise Refused(f"{case_id}: no overlay.yaml (judgment values derived blind from pre-cutoff text, as D-088)")
     case = R.load_case(case_id)
     if case["label"] != "fresh":
         raise Refused(f"{case_id}: label {case['label']!r}, expected fresh")
@@ -414,6 +434,9 @@ def gate_asof(case: dict) -> dict:
                       f"rebuild it with `uv run python -m pipeline.prereg_fresh asof {case_id}` (it must reproduce the recorded tables)")
         restore_archive(arch, folder.parent)
     man = json.loads((folder / "asof_manifest.json").read_text())
+    stray = sorted({p.stem for p in folder.glob("*.parquet")} ^ set(rec["tables"]))
+    if stray:
+        raise Refused(f"{case_id}: as-of folder tables differ in name from {RECORD}: {stray}")
     have = {k: sha256_file(folder / f"{k}.parquet") for k in man["tables"]}
     want = {k: v["sha256"] for k, v in rec["tables"].items()}
     if have != want or {k: v["sha256"] for k, v in man["tables"].items()} != want:
@@ -439,7 +462,10 @@ def gate_refit(case: dict, rec: dict) -> None:
             raise Refused(f"{case_id}: {name} differs from the refit record")
     if _git("cat-file", "-t", ref["code_commit"], check=False) != "commit":
         raise Refused(f"{case_id}: refit code commit {ref['code_commit'][:8]} not in this repository")
-    changed = _git("diff", "--name-only", ref["code_commit"], "HEAD", "--", *ref["code_paths"])
+    if ref.get("case_file_sha256") != R._case_sha(case_id) or ref.get("overlay_sha256", "missing") != _overlay_sha(case_id):
+        raise Refused(f"{case_id}: the case file or overlay changed since the refit: re-run `make asof-fresh CASE={case_id}`")
+    paths = sorted(set(REFIT_CODE_PATHS) | set(ref.get("code_paths", [])))  # a record cannot narrow the check
+    changed = _git("diff", "--name-only", ref["code_commit"], "HEAD", "--", *paths)
     if changed:
         raise Refused(f"{case_id}: code used by the refit changed since {ref['code_commit'][:8]} ({len(changed.splitlines())} files): "
                       f"re-run `make asof-fresh CASE={case_id}` on the freeze candidate")
@@ -509,8 +535,11 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
         gate_refit(c, records[c["id"]])
     work = _root() / WORK_DIR / str(model)
     hold = work / "hold"
-    if hold.exists():
-        shutil.rmtree(hold)
+    earlier = sorted(str(x.relative_to(_root())) for x in (_root() / WORK_DIR).glob("*/prereg_*.log")) + \
+        sorted(str(x.relative_to(_root())) for x in (_root() / WORK_DIR).glob("*/hold"))
+    if earlier:
+        raise Refused("an earlier pre-registration attempt left files (a forecast may already exist): "
+                      f"{', '.join(earlier)}; report it to Paul and move them aside by hand before re-running (D-083: pre-registered once)")
     # Both cases from the same commit: prereg refuses a dirty validation/, so each file is held aside until both exist.
     for case_id in CASE_IDS:
         prereg_fn(case_id, work / f"prereg_{case_id}.log")
@@ -525,7 +554,10 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
         shutil.move(hold / case_id / "prereg.json", p)
         pre = json.loads(p.read_text())
         problems = [k for k, ok in {
-            "fresh fields": R._fresh_inputs_ok({**pre, "external_timestamp": {"tag": R.PREREG_TAG_PREFIX + case_id, "ots_proof": "prereg.json.ots"}}),
+            "prereg keys": all(k in pre for k in R.PREREG_KEYS) and pre.get("label") == "fresh" and pre.get("case_id") == case_id,
+            "numeric p10/p50/p90": all(isinstance((pre.get("forecast_80pct") or {}).get(x), (int, float)) and not isinstance(pre["forecast_80pct"][x], bool)
+                                       for x in ("p10", "p50", "p90")),
+            "fresh fields": R._fresh_inputs_ok(pre),
             "code commit is the freeze commit": pre.get("code_commit") == head, "freeze tag": pre.get("freeze_tag") == model,
             "input tables are the recorded as-of tables": pre.get("input_tables_sha256") == {k: v["sha256"] for k, v in records[case_id]["tables"].items()},
             "case file": pre.get("case_file_sha256") == R._case_sha(case_id)}.items() if not ok]
@@ -537,7 +569,7 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
     _ai_log_row(day, f"Pre-registered {', '.join(CASE_IDS)} from {model} with `make prereg-fresh`", "freeze gates passed; prereg.json fresh fields checked")
     commit = _commit([r["path"] for r in regs] + ["docs/AI-USE-LOG.md"],
                      f"Pre-register the fresh cases Raleigh and Grand Rapids from {model} (D-078, D-083)", trailer)
-    push = subprocess.run(["git", "push", REMOTE, f"HEAD:refs/heads/{branch}"], cwd=_root(), capture_output=True, text=True)
+    push = subprocess.run(["git", "push", REMOTE, f"HEAD:refs/heads/{branch}", f"refs/tags/{model}"], cwd=_root(), capture_output=True, text=True)
     if push.returncode != 0:
         raise Refused(f"push failed (pre-registration committed locally as {commit[:8]}): {push.stderr.strip()}")
     pushed_at = now().isoformat(timespec="seconds")
@@ -576,7 +608,7 @@ def status() -> list[dict]:
             out = fn()
             rows.append({"what": what, "ready": True, "detail": out if isinstance(out, str) else ""})
             return out
-        except SystemExit as e:
+        except (SystemExit, OSError, KeyError, ValueError) as e:
             rows.append({"what": what, "ready": False, "detail": str(e)[:300]})
             return None
 
@@ -633,6 +665,7 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
     (repo / ".gitignore").write_text("outputs/\n")
     (repo / "docs").mkdir()
     (repo / "docs/AI-USE-LOG.md").write_text("| date | tool | what | check |\n|---|---|---|---|\n")
+    (repo / "docs/DECISIONS.md").write_text("| D-900 | 2026-11-30 | synthetic approval of both case definitions | x | x |\n")
     v = repo / "validation"
     (v / "retrocasts/cases").mkdir(parents=True)
     (v / "sealed_county_years.json").write_text(json.dumps({"counties": [
@@ -651,7 +684,8 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
         (v / f"retrocasts/cases/{c}.json").write_text(json.dumps({
             "id": c, "label": "fresh", "reform": "synthetic", "reform_date": reform, "as_of_date": as_of, "state": "99",
             "place": {"geoid": place, "county": county, "single_county": True, "structure": "2-4"}, "horizon_start_year": start,
-            "forecast": {"geography": "place", "measure": "with_reform_2_4"}, "scoring_rule": "synthetic"}, indent=1))
+            "forecast": {"geography": "place", "measure": "with_reform_2_4"}, "scoring_rule": "synthetic",
+            "approved": {"by": "Paul", "on": "2026-11-30", "decision": "D-900"}}, indent=1))
         d = v / f"retrocasts/{c}"
         d.mkdir()
         for i, name in enumerate(REFIT_FILES):
@@ -679,7 +713,9 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
         record = {"case_id": c, "as_of_date": as_of, "tables": tables, "tables_digest": _tables_digest(tables),
                   "archive": {"file": arch["file"], "sha256": arch["sha256"], "bytes": arch["bytes"], "location": f"{ARCHIVE_DIR}/{arch['file']}"},
                   "refit": {"files": {n: {"sha256": sha256_file(v / f"retrocasts/{c}/{n}")} for n in REFIT_FILES}, "ok": True, "code_dirty": False,
-                            "code_commit": git("rev-parse", "HEAD"), "code_paths": list(REFIT_CODE_PATHS), "as_of_tables_digest": _tables_digest(tables)}}
+                            "code_commit": git("rev-parse", "HEAD"), "code_paths": list(REFIT_CODE_PATHS), "as_of_tables_digest": _tables_digest(tables),
+                            "case_file_sha256": hashlib.sha256((v / f"retrocasts/cases/{c}.json").read_bytes()).hexdigest()[:16],
+                            "overlay_sha256": sha256_file(v / f"retrocasts/{c}/overlay.yaml")}}
         (v / f"retrocasts/{c}/{RECORD}").write_text(json.dumps(record, indent=1) + "\n")
     git("add", ".")
     git("commit", "-q", "-m", "synthetic as-of records")
@@ -691,6 +727,8 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
 def synthetic_prereg(case_id: str, log: Path) -> None:
     """Stands in for `pipeline.retrocast prereg` in the dry run: a well-formed fresh prereg.json with invented
     numbers (no model run)."""
+    if _git("status", "--porcelain", "--", *R.PREREG_CLEAN):  # as pipeline.retrocast prereg does
+        raise Refused("commit code, assumption, validation and case changes before pre-registering")
     case = json.loads((R.CASES / f"{case_id}.json").read_text())
     rec = json.loads(_record_path(case_id).read_text())
     k = 1 + CASE_IDS.index(case_id)

@@ -278,3 +278,110 @@ def test_committed_as_of_records_pass_their_own_checks():
         assert rec["checks"]["ok"] and rec["checks"]["own_sealed_county_year_rows"] == 0
         assert rec["checks"]["place_last_year"] < rec["checks"]["place_first_sealed_year"]
         assert rec["as_of_date"] == json.loads((R.CASES / f"{c}.json").read_text())["as_of_date"]
+
+
+# --- Review follow-ups ------------------------------------------------------------------------------------------------
+def test_refuses_without_an_approval_record_or_an_overlay(syn):
+    repo = syn()
+    p = repo / f"validation/retrocasts/cases/{F.CASE_IDS[0]}.json"
+    c = json.loads(p.read_text())
+    p.write_text(json.dumps({k: v for k, v in c.items() if k != "approved"}))
+    _refused(repo, "no approval record", _commit_and_tag(repo))
+    p.write_text(json.dumps({**c, "approved": {"by": "Paul", "on": "2026-11-30", "decision": "D-901"}}))  # not in DECISIONS.md
+    _refused(repo, "no approval record", _commit_and_tag(repo, "model-freeze-3"))
+    repo2 = syn()
+    (repo2 / f"validation/retrocasts/{F.CASE_IDS[1]}/overlay.yaml").unlink()
+    _refused(repo2, "no overlay.yaml", _commit_and_tag(repo2))
+
+
+def test_refuses_a_refit_after_the_case_file_changed(syn):
+    repo = syn()
+    p = repo / f"validation/retrocasts/cases/{F.CASE_IDS[0]}.json"
+    p.write_text(json.dumps({**json.loads(p.read_text()), "scoring_rule": "edited"}))
+    _refused(repo, "case file or overlay changed", _commit_and_tag(repo))
+
+
+def test_refuses_when_two_freeze_tags_name_head(syn):
+    repo = syn()
+    _git(repo, "tag", "-a", "model-freeze-other", "-m", "x")
+    _refused(repo, "exactly one", "model-freeze-other")
+    _refused(repo, "exactly one")
+
+
+def test_the_hold_aside_is_needed_and_a_failed_attempt_blocks_a_silent_rerun(syn):
+    repo = syn()
+    calls = Calls()
+
+    def second_fails(case_id, log):
+        if case_id == F.CASE_IDS[1]:
+            raise SystemExit("second prereg failed")
+        calls.prereg_fn(case_id, log)
+
+    with F.bound_to(repo), pytest.raises(SystemExit, match="second prereg failed"):
+        F.run("model-freeze-synthetic", prereg_fn=second_fails, timestamp_fn=calls.stamp_fn, now=lambda: F.SYNTH_TIME)
+    assert (repo / F.WORK_DIR / "model-freeze-synthetic/hold" / F.CASE_IDS[0] / "prereg.json").exists()  # kept, not deleted
+    _refused(repo, "earlier pre-registration attempt")
+    # Without the hold-aside the second prereg would meet a dirty validation/ and refuse, as the real one does.
+    (repo / f"validation/retrocasts/{F.CASE_IDS[0]}/prereg.json").write_text("{}")
+    with F.bound_to(repo), pytest.raises(SystemExit, match="commit code"):
+        F.synthetic_prereg(F.CASE_IDS[1], repo / "x.log")
+
+
+def test_a_rejected_push_leaves_the_local_commit_and_no_email(syn):
+    repo = syn()
+    remote = repo.parent / "remote.git"
+    (remote / "hooks/pre-receive").write_text("#!/bin/sh\nexit 1\n")
+    (remote / "hooks/pre-receive").chmod(0o755)
+    calls = Calls()
+    with pytest.raises(SystemExit, match="push failed"):
+        _run(repo, calls=calls)
+    assert calls.stamp == [] and not list((repo / F.WORK_DIR).glob("*/email.txt"))
+    assert "Pre-register" in _git(repo, "log", "-1", "--format=%s")
+
+
+def test_a_failed_timestamp_is_reported_after_the_email(syn):
+    repo = syn()
+    calls = Calls()
+    with F.bound_to(repo), pytest.raises(SystemExit, match="timestamp failed"):
+        F.run("model-freeze-synthetic", prereg_fn=calls.prereg_fn, timestamp_fn=lambda c, log: False, now=lambda: F.SYNTH_TIME)
+    assert list((repo / F.WORK_DIR).glob("*/email.txt"))
+
+
+def test_the_freeze_tag_is_pushed_with_the_pre_registration(syn):
+    repo = syn()
+    _run(repo)
+    assert _git(repo.parent / "remote.git", "cat-file", "-t", "refs/tags/model-freeze-synthetic") == "tag"
+
+
+def test_refuses_another_cases_sealed_row_in_a_state_the_run_reads_and_foreign_place_rows(syn):
+    repo = syn()
+    c = F.CASE_IDS[0]
+    folder = repo / F.ASOF_DEFAULT / c
+    seals = repo / "validation/sealed_county_years.json"
+    s = json.loads(seals.read_text())
+    s["counties"].append({"prefix": "06001", "from": 2000, "case_id": "other"})
+    seals.write_text(json.dumps(s))
+    t = folder / "permits_county_annual.parquet"
+    pl.DataFrame({"geoid": ["99001", "06001"], "year": [2019, 2019], "value": [1.0, 1.0]}).write_parquet(t)
+    with F.bound_to(repo):
+        case = json.loads((repo / f"validation/retrocasts/cases/{c}.json").read_text())
+        assert not F.seal_and_vintage_check(case, folder)["ok"]
+        pl.DataFrame({"geoid": ["99001"], "year": [2019], "value": [1.0]}).write_parquet(t)
+        pl.DataFrame({"geoid": ["9900100", "9900999"], "year": [2019, 2019], "units_2": [1, 1], "units_34": [1, 1]}).write_parquet(folder / "permits_place_annual.parquet")
+        assert not F.seal_and_vintage_check(case, folder)["place_rows_only_the_case_place"]
+
+
+def test_refuses_a_stray_table_in_the_as_of_folder(syn):
+    repo = syn()
+    pl.DataFrame({"x": [1]}).write_parquet(repo / F.ASOF_DEFAULT / F.CASE_IDS[1] / "extra_table.parquet")
+    _refused(repo, "differ in name")
+
+
+def test_run_ts_reference_states_are_covered_by_the_seal_check():
+    import re
+    src = (R.ROOT / "cli/run.ts").read_text()
+    consts = dict(re.findall(r'const (REFERENCE_FIPS|FLORIDA_FIPS|TOD_ANCHOR_GEOID|MM_REFERENCE_GEOID) = "(\d+)"', src))
+    assert len(consts) == 4 and {v[:2] for v in consts.values()} <= set(F.RUN_READS_STATES)
+    # every filter of the permit table keys on its own state or one of these constants
+    for line in re.findall(r"permits\.filter\(\(r\) => ([^)]*)\)", src):
+        assert "stateFips" in line or any(k in line for k in consts), line
