@@ -21,12 +21,12 @@ Anchor markup (the same inline HTML in Markdown and HTML files):
          odds_q (shown "a in b" = 1 − NN/100 for a pointer ending in pNN) | odds_qle (shown "a in b" = NN/100) |
          pct_under_log (a median signed log error v, actual over estimate, shown as the share the estimate runs under:
          100 × (1 − e^−v), whole percent) | pct_over_log (the same v shown as the share the estimate runs over:
-         100 × (e^−v − 1), whole percent)
+         100 × (e^−v − 1), whole percent) | ratio_exp_neg (D-223: a log error v shown as a whole-number ratio,
+         e^−v to the nearest whole number)
   <span class="k" data-lit="interval">80%</span>   literal kinds: see LITERALS below
 Sources: HTML <meta name="glassbox-sources" content='{"run": "docs/generated/runs/pa.json", ...}'>;
          Markdown first line <!-- glassbox-sources: {...} -->.
 Usage:  uv run python tools/brief_check.py [--root .]
-        ratio_exp_neg (D-223): a log error shown as a whole-number ratio, exp(-value) to the nearest whole number.
 """
 
 from __future__ import annotations
