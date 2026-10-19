@@ -33,18 +33,23 @@
       {"id": "setbacks", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "h"},
       {"id": "passageway", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "i"},
       {"id": "nonconformity_sprinklers", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "j"},
-      {"id": "utility_fee_relief", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "k", "include_if": "include_utility_fee_relief"},
-      {"id": "owner_occupancy_ban", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "l", "include_if": "include_owner_occupancy_ban"},
+      {"id": "utility_fee_relief", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "k", "include_if": "include_utility_fee_relief", "effect": "expands"},
+      {"id": "owner_occupancy_ban", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "l", "include_if": "include_owner_occupancy_ban", "effect": "expands"},
       {"id": "rental_and_conveyance", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "m"},
-      {"id": "no_added_parking", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "n", "include_if": "include_no_added_parking"},
+      {"id": "no_added_parking", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "n", "include_if": "include_no_added_parking", "effect": "expands"},
       {"id": "conformity", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "o"}]}
-   ]
+   ],
+   "not_carried": [{"match": {"reform_type": "adu", "text": "^Section 603\\. Ordinance Provisions"}, "part": "l", "effect": "current law",
+                    "note": "MPC section 603(l) as in force (no-impact home-based businesses), printed in SB 1346 as context; the bill does not change it"}]
   },
   "missing_middle": {
    "name": "Duplex, triplex and quadplex housing",
    "title_tail": "in general provisions, further providing for definitions; and, in zoning, providing for {types_title}.",
    "defaults": {"max_units": 4, "include_population_thresholds": true, "min_unit_floor_area_sqft": 500, "include_owner_residency_ban": true,
-                "include_no_parking_minimums": true, "decision_days": 60, "effective_days": 60},
+                "include_no_parking_minimums": true, "decision_days": 60, "effective_days": 60,
+                "include_planning_agency_review": false, "include_proof_of_concurrency": false, "include_permitting_parity": false,
+                "include_reasonable_accommodations": false, "include_administrative_approval": false, "include_prohibited_exactions": false,
+                "include_construction_clause": true},
    "sections": [
     {"id": "defs", "kind": "amend", "target": "107", "lead": "Section 107(a) of {act}, {known_as}, is amended by adding definitions to read:",
      "heading_text": "Section 107. Definitions.--(a) * * *",
@@ -53,12 +58,27 @@
     {"id": "middle_section", "kind": "add", "target": "603.3", "lead": "The act is amended by adding a section to read:",
      "heading_text": "Section 603.3. {types_heading}.--",
      "provisions": [
-      {"id": "by_right_use", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "a", "types_slot": true},
-      {"id": "population_thresholds", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "d", "include_if": "include_population_thresholds", "types_items": true},
-      {"id": "prohibited_regulations", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "a", "types_slot": true,
+      {"id": "by_right_use", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "a", "types_slot": true, "effect": "core"},
+      {"id": "planning_agency_review", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "b", "include_if": "include_planning_agency_review", "effect": "limits",
+       "note": "lets a municipality send a project to the county or regional planning agency, which may require infrastructure improvements"},
+      {"id": "proof_of_concurrency", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "c", "include_if": "include_proof_of_concurrency", "types_slot": true, "effect": "limits",
+       "note": "lets a municipality require proof of infrastructure capacity before a permit"},
+      {"id": "population_thresholds", "match": {"reform_type": "missing_middle", "text": "^§ 602\\. Duplex"}, "part": "d", "include_if": "include_population_thresholds", "types_items": true, "effect": "limits",
+       "note": "applies the permission only above population or density thresholds"},
+      {"id": "prohibited_regulations", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "a", "types_slot": true, "effect": "expands",
        "items": {"5": {"slots": [{"find": "500 square feet", "key": "min_unit_floor_area_sqft", "fmt": "{v} square feet"}]}, "6": {"include_if": "include_owner_residency_ban"}, "7": {"include_if": "include_no_parking_minimums"}}},
-      {"id": "decision_deadline", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "e", "types_slot": true,
-       "slots": [{"find": "within 60 days", "key": "decision_days", "fmt": "within {v} days"}]}]}
+      {"id": "permitting_parity", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "b", "include_if": "include_permitting_parity", "types_slot": true, "effect": "expands",
+       "note": "permitting and licensing no more restrictive than for a single-family residence"},
+      {"id": "reasonable_accommodations", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "c", "include_if": "include_reasonable_accommodations", "types_slot": true, "effect": "expands",
+       "note": "reasonable accommodations in rules and practices"},
+      {"id": "administrative_approval", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "d", "include_if": "include_administrative_approval", "types_slot": true, "effect": "expands",
+       "note": "administrative approval of a complying application; no added meeting or board approval"},
+      {"id": "decision_deadline", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "e", "types_slot": true, "effect": "expands",
+       "slots": [{"find": "within 60 days", "key": "decision_days", "fmt": "within {v} days"}]},
+      {"id": "prohibited_exactions", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "f", "include_if": "include_prohibited_exactions", "effect": "expands",
+       "note": "no park land, park fees, transportation studies or disproportionate impact fees"},
+      {"id": "construction", "match": {"reform_type": "missing_middle", "text": "^§ 603\\. Limitations"}, "part": "g", "include_if": "include_construction_clause", "effect": "construction",
+       "note": "keeps generally applicable sewer and water, building-code, storm-water and historic-preservation rules in force"}]}
    ]
   }
  }

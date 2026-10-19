@@ -158,3 +158,18 @@ test("NH reach and conflict check: every class reached, home rule procedural; co
   if (accept) writeFileSync(golden, JSON.stringify([adu, mm], null, 1) + "\n");
   assert.deepEqual(JSON.parse(JSON.stringify([adu, mm])), JSON.parse(readFileSync(golden, "utf8")));
 });
+
+test("New Hampshire missing middle: § 603(g) carried by default; omitted parts logged; a dropped construction clause fails (D-200)", async () => {
+  const { buildNHStarterBill, NH_TEMPLATES } = await import("../src/starter_nh.ts");
+  const { loadSnapshots } = await import("../src/cli.ts");
+  const S = loadSnapshots(true, "NH");
+  const b = buildNHStarterBill("missing_middle", {}, S);
+  assert.ok(b.parts.flatMap((p) => p.paras.map((x) => x.text)).some((t) => /^[IVX]+\. Nothing in this section shall be construed to affect a municipality's authority/.test(t)));
+  assert.deepEqual(b.omitted.filter((o) => o.effect === "limits").map((o) => o.source), ["HB 2185 PN 2841 § 602(b)", "HB 2185 PN 2841 § 602(c)", "HB 2185 PN 2841 § 602(d)"]);
+  const t = structuredClone(NH_TEMPLATES);
+  const ns = t.bills.missing_middle.sections[0].new_sections[1];
+  ns.provisions = ns.provisions.filter((p: any) => p.id !== "construction");
+  assert.throws(() => buildNHStarterBill("missing_middle", {}, S, t), /§ 603\(g\) is left out with no logged setting/);
+  const adu = buildNHStarterBill("adu", {}, S);
+  assert.deepEqual(adu.omitted.map((o) => o.source), ["b", "c", "d", "f", "g", "h"].map((l) => `MCA 76-2-345 (2)(${l})`));
+});

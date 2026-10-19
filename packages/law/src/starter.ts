@@ -35,12 +35,16 @@ export interface Fill { key: string; value: string | number; before: string; aft
 /** One paragraph. `marks` (New Hampshire form): the paragraph as printed, current-law words kept, added and removed. */
 export interface Para { text: string; clause: string | null; new: boolean; edited?: boolean; marks?: { text: string; mark: "kept" | "added" | "removed" }[] }
 export interface Part { id: string; label: string; lead: string; paras: Para[]; target: string; kind: "amend" | "add" | "effective" }
+/** A part of a source clause the bill does not carry (§4b.5 provenance): its effect on the permission ("limits",
+ *  "expands", "construction" for a savings clause, "current law" for text the source only reprints) and the setting
+ *  that would carry it (null: none; only parts that expand the permission or reprint current law may lack one). */
+export interface Omitted { provision: string; clause: string; source: string; part: string; effect: string; setting: string | null; note: string }
 export interface ProvRow { provision: string; clause: string; source: string; source_version?: string; state: string; year: number; enacted: boolean;
   tier: string; part?: string; adaptations: Adaptation[]; fills: Fill[] }
 export interface StarterBill {
   schema_version: 1; kind: "glassbox.starter_bill"; law_package_version: string; bill: Kind; name: string; jurisdiction: Snap["jurisdiction"];
   snapshot_date: string; settings: Record<string, number | boolean>; title: string; parts: Part[]; provenance: ProvRow[];
-  lever_settings: LeverSettings; ai_use: string; edited: boolean; disclaimer?: string; header_footer: string;
+  lever_settings: LeverSettings; ai_use: string; edited: boolean; disclaimer?: string; header_footer: string; omitted: Omitted[];
 }
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -65,6 +69,40 @@ export function chooseClause(match: { reform_type: string; function?: string; te
   if (!cands.length) throw new Error(`no clause in the library matches ${JSON.stringify(match)}`);
   cands.sort((a, b) => tierOf(a, home) - tierOf(b, home) || b.year - a.year || (a.id < b.id ? -1 : 1));
   return { clause: cands[0], tier: tierOf(cands[0], home) };
+}
+
+/** Citation of a clause's part: 'HB 2185 PN 2841 § 602(b)'. */
+export function partLabel(clause: any, part: string): string {
+  const bill = String(clause.source).split(":").pop()!.replace(/^([A-Z]+)(\d+)$/, "$1 $2");
+  const tail = String(clause.id).split(":").pop()!;
+  return `${/^[A-Z]+ \d+$/.test(bill) ? `${bill} ` : ""}${tail}${part ? `(${part})` : ""}`;
+}
+
+/** Top-level lettered parts '(a) ...' of a clause's text, in order (not roman items such as '(i) is ...'). */
+export function topParts(text: string): string[] {
+  return [...new Set([...norm(text).matchAll(/(?:^|(?<=[.:;]\s)|(?<=--)|(?<=\* \* \*\s))\(([a-z])\)\s(?=[A-Z])/g)].map((m) => m[1]!))];
+}
+
+/** Every top-level part of each source clause a template excerpts is carried, toggled by a setting, or listed as not
+ *  carried; a part that limits the permission or is a construction clause may only be left out by a setting (empty =
+ *  complete). `provisions`: every provision of the template, carried or not. */
+export function sourcePartsGaps(provisions: any[], notCarried: any[], snaps: Snap[], home: string): string[] {
+  const by = new Map<string, { clause: any; used: Set<string> }>();
+  const use = (clause: any, part: string) => { const e = by.get(clause.id) ?? { clause, used: new Set<string>() }; e.used.add(part); by.set(clause.id, e); };
+  for (const p of provisions) if (p.part) use(chooseClause(p.match, snaps, home).clause, p.part);
+  const errs: string[] = [];
+  for (const nc of notCarried) {
+    const { clause } = chooseClause(nc.match, snaps, home);
+    if (["limits", "construction"].includes(nc.effect)) errs.push(`${partLabel(clause, nc.part)} ${nc.effect === "construction" ? "is a construction clause" : "limits the permission"} and is left out with no setting`);
+    use(clause, nc.part);
+  }
+  for (const { clause, used } of by.values()) for (const x of topParts(clause.text)) if (!used.has(x)) errs.push(`${partLabel(clause, x)} is left out with no logged setting`);
+  return errs;
+}
+
+/** Omitted-part rows: a provision a setting turns off, its list items a setting drops, and the parts listed as not carried. */
+export function omittedRow(p: any, clause: any, part: string, setting: string | null): Omitted {
+  return { provision: p.id ?? `not_carried_${part}`, clause: clause.id, source: partLabel(clause, part), part, effect: p.effect ?? "core", setting, note: p.note ?? "" };
 }
 
 // --------------------------------------------------------------------------- adaptation rules (§4b.2)
@@ -200,10 +238,10 @@ function entitled(snaps: Snap[]): string {
   throw new Error("the Municipalities Planning Code's title was not found in the snapshot's bills");
 }
 
-export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, number | boolean>>, snaps: Snap[]): StarterBill {
+export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, number | boolean>>, snaps: Snap[], templates: any = TEMPLATES): StarterBill {
   const home = snaps[0]!;
   if (home.jurisdiction.abbr !== "PA") throw new Error("starter bills are built for Pennsylvania only (L4)");
-  const t = TEMPLATES.bills[kind];
+  const t = templates.bills[kind];
   if (!t) throw new Error(`unknown bill kind ${kind}`);
   const settings = { ...t.defaults, ...settingsIn } as Record<string, any>;
   for (const k of Object.keys(settingsIn)) if (!(k in t.defaults)) throw new Error(`unknown setting ${k}`);
@@ -214,17 +252,21 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
     if (typeof v === "number" && (v < lo || v > hi)) throw new Error(`setting ${k} must be between ${lo} and ${hi}`);
   }
   if (kind === "missing_middle" && ![2, 3, 4].includes(settings.max_units)) throw new Error("max_units must be 2, 3 or 4");
-  const act = TEMPLATES.act;
+  const act = templates.act;
+  const gaps = sourcePartsGaps(t.sections.flatMap((x: any) => x.provisions), t.not_carried ?? [], snaps, home.jurisdiction.abbr);
+  if (gaps.length) throw new Error(`source parts: ${gaps.join("; ")}`);
   const parts: Part[] = [];
   const prov: ProvRow[] = [];
+  const omitted: Omitted[] = [];
   let secNo = 0;
   for (const sec of t.sections) {
     const paras: Para[] = [];
     let heading: string | null = sec.heading_text ? sec.heading_text.replace("{types_heading}", typesHeading(settings.max_units)) : null;
     let letter = 0;
     for (const p of sec.provisions) {
-      if (p.include_if && !settings[p.include_if]) continue;
+      if (p.include_if && !settings[p.include_if]) { omitted.push(omittedRow(p, chooseClause(p.match, snaps, home.jurisdiction.abbr).clause, p.part ?? "", p.include_if)); continue; }
       const { clause, tier } = chooseClause(p.match, snaps, home.jurisdiction.abbr);
+      for (const [n, spec] of Object.entries((p.items ?? {}) as Record<string, any>)) if (spec.include_if && !settings[spec.include_if]) omitted.push({ ...omittedRow(p, clause, `${p.part}(${n})`, spec.include_if), provision: `${p.id}_item_${n}` });
       const log: Adaptation[] = []; const fills: Fill[] = [];
       let text = clause.text as string;
       if (sec.heading_from_clause && heading === null) { const m = new RegExp(sec.heading_from_clause).exec(norm(text)); if (!m) throw new Error(`heading not found for ${sec.id}`); heading = m[0]; }
@@ -258,6 +300,7 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
     schema_version: 1, kind: "glassbox.starter_bill", law_package_version: PACKAGE_VERSION, bill: kind, name: t.name, jurisdiction: home.jurisdiction,
     snapshot_date: home.snapshot_date, settings, title, parts, provenance: prov, lever_settings: leverSettings(kind, settings, home, prov.map((r) => r.provision)), ai_use: AI_USE,
     edited: false, header_footer: HEADER_FOOTER,
+    omitted: [...omitted, ...(t.not_carried ?? []).map((nc: any) => omittedRow(nc, chooseClause(nc.match, snaps, home.jurisdiction.abbr).clause, nc.part, null))],
   };
   return bill;
 }
@@ -341,6 +384,18 @@ export function applyEdits(bill: StarterBill, edits: { part: string; find: strin
 
 export interface Check { check: string; status: "pass" | "flag" | "fail" | "pending"; detail: string }
 
+/** Source parts not carried (§4b.5): each listed with its effect and the setting that would carry it. Fails when a part
+ *  that limits the permission, or a construction clause, is left out with no setting; flags a construction clause a
+ *  setting turned off (rules of general application kept in force by the source are no longer said to be). */
+export function omittedCheck(bill: StarterBill): Check {
+  const o = bill.omitted ?? [];
+  const bad = o.filter((x) => ["limits", "construction"].includes(x.effect) && !x.setting);
+  const off = o.filter((x) => x.effect === "construction" && x.setting);
+  return { check: "source parts carried, or left out with their effect and setting logged", status: bad.length ? "fail" : off.length ? "flag" : "pass",
+    detail: (o.length ? `Not carried: ${o.map((x) => `${x.source} (${x.effect}; ${x.setting ? `setting ${x.setting} off` : "no setting"})`).join("; ")}.` : "Every part of the source clauses is carried.")
+      + (bad.length ? ` Left out with no setting: ${bad.map((x) => x.source).join(", ")}.` : "") + (off.length ? ` Construction clause turned off: ${off.map((x) => x.source).join(", ")} (rules of general application are no longer said to stay in force).` : "") };
+}
+
 export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
   const out: Check[] = [];
   const secs = new Map((home.records["statute_section"] ?? []).filter((s) => s.code === "MPC").map((s) => [`MPC ${s.section}`, s]));
@@ -364,6 +419,7 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
   const hasSev = /severab/i.test(bill.parts.map((p) => p.lead + p.paras.map((x) => x.text).join(" ")).join(" "));
   out.push({ check: "effective date present; severability per convention", status: eff && sev && !hasSev ? "pass" : "fail",
     detail: `${eff?.lead ?? "no effective-date section"} Severability: ${sev ? `no clause, by convention ${sev.id} (1 Pa.C.S. § 1925 default)` : "no convention recorded"}.` });
+  out.push(omittedCheck(bill));
   const lv = checkLeverSettings(bill.lever_settings);
   const mapped = new Set(bill.lever_settings.provisions.map((p) => p.id));
   for (const r of bill.provenance) if (!mapped.has(r.provision)) lv.push(`provision ${r.provision} has no lever mapping`);

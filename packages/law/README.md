@@ -84,7 +84,7 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 | Bill | Amends (sections in the snapshot) | Adds | Main source clauses (preference tier) |
 | ---- | -------------------------------- | ---- | ------------------------------------- |
 | ADU | MPC § 107 (definitions), § 603 (subsection (m)) | MPC § 603.2 | SB 1346 PN 1747 (same state, introduced bill: no enacted Pennsylvania ADU language exists) |
-| Missing middle | MPC § 107 (definitions) | MPC § 603.3 | HB 2185 PN 2841 (same state, introduced bill) |
+| Missing middle | MPC § 107 (definitions) | MPC § 603.3 | Selected provisions of HB 2185 PN 2841 (same state, introduced bill) |
 
 - **Assembly (§4b):** each provision takes the best clause by preference (same state enacted, same state introduced,
   other states enacted); only listed rule-based adaptations are applied (PDF hyphen joins, margin marks, 'this
@@ -92,6 +92,15 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   each shown before and after in the file; settings fill the clause slots (days, square feet, feet, percent,
   housing types). Title, amending lines and the effective-date section follow the conventions observed in enacted
   acts; no severability clause (1 Pa.C.S. § 1925 default). Template fill only: no AI wording.
+- **Selected provisions, every omission logged (D-200):** the missing-middle bills carry selected provisions of
+  HB 2185. Every part of a source section is carried, turned off by a named setting, or listed as not carried; each
+  part not carried is logged in the provenance ("Source parts not carried") with whether it limits or expands the
+  permission. By default § 602(b) and (c) (planning-agency review, proof of concurrency: limit) and § 603(b), (c), (d)
+  and (f) (permitting parity, reasonable accommodations, administrative approval, prohibited exactions: expand) are
+  off, each with its setting; § 603(g), the construction clause that keeps generally applicable sewer and water,
+  building-code, storm-water and historic-preservation rules in force, is carried (`include_construction_clause`,
+  on by default). A build fails if a part that limits the permission, or a construction clause, is left out with no
+  setting.
 - **Linked settings (§4c):** the same settings write the lever-settings document; the default ADU bill gives
   SB 1346's model command. Edits are tracked (highlighted) and add the disclaimer.
 - **Checks (§4e):** cited sections exist (new ones do not); defined terms once and used; effective date and
@@ -175,7 +184,7 @@ The same contracts as L2-L6, for New Hampshire (D-197).
   - The ADU bill amends RSA 674:72, IV (parking sentences removed; current law kept verbatim) and VI (owner
     occupancy: Maine LD 1829's enacted clause). It inserts XIII, built from items of Montana's enacted ADU section: parking,
     impact fees and covenants.
-  - The missing-middle bill adds RSA 674:85-86, taking Pennsylvania HB 2185's text. It is the lowest tier, because
+  - The missing-middle bill adds RSA 674:85-86, taking selected provisions of Pennsylvania HB 2185. It is the lowest tier, because
     no New Hampshire text exists and the enacted texts elsewhere are tied to their own states' city sizes.
   - Both pass every §4e check. Each has one model run (`--state 33`) for the impact appendix. The ADU run reports
     only what removing New Hampshire's current-law owner-occupancy and parking options adds.

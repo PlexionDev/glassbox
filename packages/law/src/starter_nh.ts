@@ -19,8 +19,8 @@
 import { readFileSync } from "node:fs";
 import { checkLeverSettings, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import { textFailures } from "../tools/rules.ts";
-import { AI_USE, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, RANGES, rule, sourceText, TIER, typesHeading, typesSlot, typesTitle,
-  type Adaptation, type Check, type Fill, type Kind, type Para, type Part, type ProvRow, type Snap, type StarterBill } from "./starter.ts";
+import { AI_USE, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, TIER, typesHeading, typesSlot, typesTitle,
+  type Adaptation, type Check, type Fill, type Kind, type Omitted, type Para, type Part, type ProvRow, type Snap, type StarterBill } from "./starter.ts";
 
 export const NH_TEMPLATES = JSON.parse(readFileSync(new URL("../data/nh_starter.json", import.meta.url), "utf8"));
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -43,12 +43,13 @@ export function paragraphOf(sectionText: string, label: string): string | null {
 
 /** Lettered items '(a) ...; (b) ...; or (i) ....' of a clause: keep those whose setting is on, reletter (a), (b), ...,
  *  rejoin with '; ' and '; or' before the last, and point a reference to an item's old place at its new one. */
-function letterItems(text: string, keep: Record<string, string>, settings: Record<string, any>, log: Adaptation[], refFrom: string): string {
+function letterItems(text: string, keep: Record<string, string>, settings: Record<string, any>, log: Adaptation[], refFrom: string, dropped: { l: string; setting: string | null }[] = []): string {
   const ms = [...text.matchAll(/(?:(?<=:\s)|(?<=;\s)|(?<=;\sor\s))\(([a-z])\)\s/g)];
   if (ms.length < 2) throw new Error("the clause has no lettered items to keep");
   const head = text.slice(0, ms[0]!.index);
   const its = ms.map((m, i) => ({ l: m[1]!, body: text.slice(m.index! + m[0].length, i + 1 < ms.length ? ms[i + 1]!.index : text.length).trim() }));
   const kept = its.filter((it) => keep[it.l] && settings[keep[it.l]!]);
+  for (const it of its) if (!kept.includes(it)) dropped.push({ l: it.l, setting: keep[it.l] ?? null });
   if (!kept.length) return "";
   const strip = (b: string) => b.replace(/(;\s*or|;\s*and|;)$/, "").trim();
   const out = kept.map((it, i) => {
@@ -89,10 +90,10 @@ export function defaultSettingsNH(kind: Kind): Record<string, number | boolean> 
   return { ...NH_TEMPLATES.bills[kind].defaults };
 }
 
-export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string, number | boolean>>, snaps: Snap[]): StarterBill {
+export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string, number | boolean>>, snaps: Snap[], templates: any = NH_TEMPLATES): StarterBill {
   const home = snaps[0]!;
   if (home.jurisdiction.abbr !== "NH") throw new Error("buildNHStarterBill needs the New Hampshire snapshot first");
-  const t = NH_TEMPLATES.bills[kind];
+  const t = templates.bills[kind];
   if (!t) throw new Error(`unknown bill kind ${kind}`);
   const settings = { ...t.defaults, ...settingsIn } as Record<string, any>;
   for (const k of Object.keys(settingsIn)) if (!(k in t.defaults)) throw new Error(`unknown setting ${k}`);
@@ -103,13 +104,17 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
     if (typeof v === "number" && (v < lo || v > hi)) throw new Error(`setting ${k} must be between ${lo} and ${hi}`);
   }
   const fmt = (s: string) => s.replace("{types_heading}", typesHeading(settings.max_units)).replace("{types_title}", typesTitle(settings.max_units));
+  const all = t.sections.flatMap((x: any) => x.provision ? [x.provision] : (x.new_sections ?? []).flatMap((n: any) => n.provisions));
+  const gaps = sourcePartsGaps(all, t.not_carried ?? [], snaps, home.jurisdiction.abbr);
+  if (gaps.length) throw new Error(`source parts: ${gaps.join("; ")}`);
   const parts: Part[] = [];
   const prov: ProvRow[] = [];
+  const omitted: Omitted[] = [];
   const row = (p: any, clause: any, tier: number, log: Adaptation[], fills: Fill[], part?: string) => prov.push({ provision: p.id, clause: clause.id, source: clause.source,
     ...(clause.source_version ? { source_version: clause.source_version } : {}), state: clause.jurisdiction, year: clause.year, enacted: clause.enacted, tier: TIER[tier] ?? "other state, introduced bill", ...(part ? { part } : {}), adaptations: log, fills });
   let n = 0;
   for (const sec of t.sections) {
-    if (sec.include_if && !settings[sec.include_if]) continue;
+    if (sec.include_if && !settings[sec.include_if]) { if (sec.provision) omitted.push(omittedRow({ effect: "expands", ...sec.provision }, chooseClause(sec.provision.match, snaps, home.jurisdiction.abbr).clause, "", sec.include_if)); continue; }
     const paras: Para[] = [];
     let lead: string;
     if (sec.kind === "amend_paragraph" || sec.kind === "insert_paragraph") {
@@ -148,7 +153,10 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
         const before = text;
         text = text.replace(new RegExp(`^${esc(p.label)}\\s`), `${sec.paragraph}. `);
         log.push({ rule: "nh_paragraph_label", before: before.slice(0, 40), after: text.slice(0, 40) });
-        text = letterItems(text, p.letter_items, settings, log, p.label);
+        const dropped: { l: string; setting: string | null }[] = [];
+        text = letterItems(text, p.letter_items, settings, log, p.label, dropped);
+        // Items of a 'may not' list left out widen what towns may still require: logged as parts that expand.
+        for (const d of dropped) omitted.push({ ...omittedRow({ effect: "expands", note: "an item of the source's list of prohibited requirements" }, clause, `${p.label}(${d.l})`, d.setting), provision: `${p.id}_item_${d.l}`, source: `${partLabel(clause, "")}(${d.l})` });
         if (!text) continue;
         paras.push({ text, clause: clause.id, new: true });
         lead = `${sec.heading} Amend RSA ${sec.target} by inserting after paragraph ${sec.after} the following new paragraph:`;
@@ -166,8 +174,9 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
       const nsParas: Para[] = [];
       let k = 0;
       for (const p of ns.provisions) {
-        if (p.include_if && !settings[p.include_if]) continue;
+        if (p.include_if && !settings[p.include_if]) { omitted.push(omittedRow(p, chooseClause(p.match, snaps, home.jurisdiction.abbr).clause, p.part ?? "", p.include_if)); continue; }
         const { clause, tier } = chooseClause(p.match, snaps, home.jurisdiction.abbr);
+        for (const [n, spec] of Object.entries((p.items ?? {}) as Record<string, any>)) if (spec.include_if && !settings[spec.include_if]) omitted.push({ ...omittedRow(p, clause, `${p.part}(${n})`, spec.include_if), provision: `${p.id}_item_${n}` });
         const log: Adaptation[] = []; const fills: Fill[] = [];
         let text = norm(clause.text);
         if (p.definitions) {
@@ -181,7 +190,7 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
           text = rule(text, "reference_to_new_section", /\bthis chapter\b/g, "this section", log);
           text = fill(text, p.slots, settings, fills);
           k += 1;
-          text = nhSubparagraphs(nhParagraph(text, k, log), log);
+          text = nhSubparagraphs(norm(nhParagraph(text, k, log)), log);
           nsParas.push({ text, clause: clause.id, new: true });
         }
         row(p, clause, tier, log, fills, p.part);
@@ -197,7 +206,8 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
   parts.push({ id: "effective", label: `${n}`, kind: "effective", target: "", lead: `Effective Date. This act shall take effect ${settings.effective_days} days after its passage.`, paras: [] });
   return { schema_version: 1, kind: "glassbox.starter_bill", law_package_version: PACKAGE_VERSION, bill: kind, name: t.name, jurisdiction: home.jurisdiction,
     snapshot_date: home.snapshot_date, settings, title: fmt(t.title), parts, provenance: prov,
-    lever_settings: leverSettingsNH(kind, settings, home, prov.map((r) => r.provision)), ai_use: AI_USE, edited: false, header_footer: HEADER_FOOTER };
+    lever_settings: leverSettingsNH(kind, settings, home, prov.map((r) => r.provision)), ai_use: AI_USE, edited: false, header_footer: HEADER_FOOTER,
+    omitted: [...omitted, ...(t.not_carried ?? []).map((nc: any) => omittedRow(nc, chooseClause(nc.match, snaps, home.jurisdiction.abbr).clause, nc.part, null))] };
 }
 
 // --------------------------------------------------------------------------- settings -> lever-settings (§4c)
@@ -292,6 +302,7 @@ export function checkNHStarterBill(bill: StarterBill, home: Snap): Check[] {
   const hasSev = /severab/i.test(bill.parts.map((p) => p.lead + p.paras.map((x) => x.text).join(" ")).join(" "));
   out.push({ check: "effective date present; severability per convention", status: eff && sev && !hasSev ? "pass" : "fail",
     detail: `${eff?.lead ?? "no effective-date section"} Severability: ${sev ? `no clause, by convention ${sev.id} (observed in ${sev.observed_in.length} enacted bills)` : "no convention recorded"}.` });
+  out.push(omittedCheck(bill));
   const lv = checkLeverSettings(bill.lever_settings);
   const mapped = new Set(bill.lever_settings.provisions.map((p) => p.id));
   for (const r of bill.provenance) if (!mapped.has(r.provision)) lv.push(`provision ${r.provision} has no lever mapping`);

@@ -87,7 +87,14 @@
     "include_owner_residency_ban": true,
     "include_no_parking_minimums": true,
     "decision_days": 60,
-    "effective_days": 60
+    "effective_days": 60,
+    "include_planning_agency_review": false,
+    "include_proof_of_concurrency": false,
+    "include_permitting_parity": false,
+    "include_reasonable_accommodations": false,
+    "include_administrative_approval": false,
+    "include_prohibited_exactions": false,
+    "include_construction_clause": true
    },
    "sections": [
     {
@@ -134,7 +141,31 @@
           "text": "^§ 602\\. Duplex"
          },
          "part": "a",
-         "types_slot": true
+         "types_slot": true,
+         "effect": "core"
+        },
+        {
+         "id": "planning_agency_review",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 602\\. Duplex"
+         },
+         "part": "b",
+         "include_if": "include_planning_agency_review",
+         "effect": "limits",
+         "note": "lets a municipality send a project to the county or regional planning agency, which may require infrastructure improvements"
+        },
+        {
+         "id": "proof_of_concurrency",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 602\\. Duplex"
+         },
+         "part": "c",
+         "include_if": "include_proof_of_concurrency",
+         "types_slot": true,
+         "effect": "limits",
+         "note": "lets a municipality require proof of infrastructure capacity before a permit"
         },
         {
          "id": "population_thresholds",
@@ -144,7 +175,9 @@
          },
          "part": "d",
          "include_if": "include_population_thresholds",
-         "types_items": true
+         "types_items": true,
+         "effect": "limits",
+         "note": "applies the permission only above population or density thresholds"
         },
         {
          "id": "prohibited_regulations",
@@ -170,7 +203,44 @@
           "7": {
            "include_if": "include_no_parking_minimums"
           }
-         }
+         },
+         "effect": "expands"
+        },
+        {
+         "id": "permitting_parity",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "b",
+         "include_if": "include_permitting_parity",
+         "types_slot": true,
+         "effect": "expands",
+         "note": "permitting and licensing no more restrictive than for a single-family residence"
+        },
+        {
+         "id": "reasonable_accommodations",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "c",
+         "include_if": "include_reasonable_accommodations",
+         "types_slot": true,
+         "effect": "expands",
+         "note": "reasonable accommodations in rules and practices"
+        },
+        {
+         "id": "administrative_approval",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "d",
+         "include_if": "include_administrative_approval",
+         "types_slot": true,
+         "effect": "expands",
+         "note": "administrative approval of a complying application; no added meeting or board approval"
         },
         {
          "id": "decision_deadline",
@@ -186,7 +256,30 @@
            "key": "decision_days",
            "fmt": "within {v} days"
           }
-         ]
+         ],
+         "effect": "expands"
+        },
+        {
+         "id": "prohibited_exactions",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "f",
+         "include_if": "include_prohibited_exactions",
+         "effect": "expands",
+         "note": "no park land, park fees, transportation studies or disproportionate impact fees"
+        },
+        {
+         "id": "construction",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "g",
+         "include_if": "include_construction_clause",
+         "effect": "construction",
+         "note": "keeps generally applicable sewer and water, building-code, storm-water and historic-preservation rules in force"
         }
        ]
       }

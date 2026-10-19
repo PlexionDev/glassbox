@@ -52,6 +52,9 @@ export function billBlocks(bill: StarterBill, checks: Check[], impactNote: strin
   p("Provenance", "heading");
   B.push({ kind: "table", head: ["Provision", "Clause", "Source", "State", "Year", "Enacted", "Preference tier"],
     rows: bill.provenance.map((r) => [r.provision, r.clause, r.source + (r.part ? ` (${r.part})` : ""), r.state, String(r.year), r.enacted ? "yes" : "no", r.tier]) });
+  p("Source parts not carried", "heading");
+  B.push({ kind: "table", head: ["Source part", "Effect on the permission", "Setting that carries it", "Note"],
+    rows: (bill.omitted ?? []).length ? bill.omitted.map((o) => [o.source, o.effect, o.setting ? `${o.setting} (off)` : "none", o.note]) : [["none: every part of the source clauses is carried", "", "", ""]] });
   p("Adaptations and filled settings", "heading");
   const ad = bill.provenance.flatMap((r) => [...r.adaptations.map((a) => [r.provision, a.rule, a.before, a.after]), ...r.fills.map((f) => [r.provision, `setting ${f.key}`, f.before, f.after])]);
   B.push({ kind: "table", head: ["Provision", "Rule or setting", "Before", "After"], rows: ad.length ? ad : [["none", "", "", ""]] });

@@ -149,3 +149,32 @@ test("impact appendix: every number is an anchor into the run file", () => {
   assert.ok(!/\d/.test(visible), `bare digit in: ${visible.match(/.{0,30}\d.{0,30}/)?.[0]}`);
   assert.ok(html.includes('data-path="/run_id"') && html.includes('data-path="/law/as_of"'));
 });
+
+test("missing middle: § 603(g) carried by default; every omitted source part logged with its effect and setting (D-200)", () => {
+  const b = buildStarterBill("missing_middle", {}, SNAPS);
+  const text = b.parts.flatMap((p) => p.paras.map((x) => x.text)).join(" ");
+  assert.match(text, /Construction\.--Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable/);
+  assert.match(text, /sewer and water access, building codes, storm water mitigation or historic preservation/);
+  assert.deepEqual(b.omitted.map((o) => [o.source, o.effect, o.setting]), [
+    ["HB 2185 PN 2841 § 602(b)", "limits", "include_planning_agency_review"], ["HB 2185 PN 2841 § 602(c)", "limits", "include_proof_of_concurrency"],
+    ["HB 2185 PN 2841 § 603(b)", "expands", "include_permitting_parity"], ["HB 2185 PN 2841 § 603(c)", "expands", "include_reasonable_accommodations"],
+    ["HB 2185 PN 2841 § 603(d)", "expands", "include_administrative_approval"], ["HB 2185 PN 2841 § 603(f)", "expands", "include_prohibited_exactions"]]);
+  const off = buildStarterBill("missing_middle", { include_construction_clause: false }, SNAPS);
+  assert.equal(checkStarterBill(off, SNAPS[0]).find((c) => c.check.startsWith("source parts"))!.status, "flag", "a construction clause turned off is flagged");
+  const on = buildStarterBill("missing_middle", { include_planning_agency_review: true, include_proof_of_concurrency: true }, SNAPS);
+  assert.ok(!on.omitted.some((o) => o.effect === "limits"));
+});
+
+test("a limiting or construction clause left out with no logged setting fails the build (D-200)", () => {
+  const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
+  const drop = (id: string) => { const t = structuredClone(T); t.bills.missing_middle.sections[1].provisions = t.bills.missing_middle.sections[1].provisions.filter((p: any) => p.id !== id); return t; };
+  assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, drop("construction")), /§ 603\(g\) is left out with no logged setting/);
+  assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, drop("planning_agency_review")), /§ 602\(b\) is left out with no logged setting/);
+  const listed = structuredClone(T);
+  listed.bills.missing_middle.sections[1].provisions = listed.bills.missing_middle.sections[1].provisions.filter((p: any) => p.id !== "construction");
+  listed.bills.missing_middle.not_carried = [{ match: { reform_type: "missing_middle", text: "^§ 603\\. Limitations" }, part: "g", effect: "construction", note: "x" }];
+  assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, listed), /construction clause and is left out with no setting/);
+  const expands = structuredClone(T);
+  expands.bills.missing_middle.sections[1].provisions = expands.bills.missing_middle.sections[1].provisions.filter((p: any) => p.id !== "permitting_parity");
+  assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, expands), /§ 603\(b\) is left out with no logged setting/, "an expanding part also needs a setting or a not-carried entry");
+});
