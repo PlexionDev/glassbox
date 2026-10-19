@@ -842,3 +842,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-160 (D-214) fitted origin-safe and scored once: targets met, two no-worse checks failed; rejected, production unchanged | make test; make golden and golden-ci; make rules-check; no-inspection scan; code review |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-160 review fixes: errata (annual-median trace of later outcomes, snapped size, theta row skip, U3 pooling and insensitivity, I1 set checked by hand, design note); D-214 wording softened | make rules-check; code review |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | stageG/g3d: merged the latest integration branch (D-216 work kept) | make test; make rules-check |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | DECISIONS rows put in number order after the merge | make rules-check |
