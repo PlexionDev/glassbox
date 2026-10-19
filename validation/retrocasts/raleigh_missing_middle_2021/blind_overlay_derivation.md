@@ -24,7 +24,7 @@
    - Gives the case summary and the Planning Commission date.
    - It holds no outcome data.
 4. **City adopted-text-changes list:** used only to confirm 263-TC-451, adopted 2021-07-06 and effective 2021-08-05 (search-result text only).
-5. **2030 Comprehensive Plan, Section 3 Land Use** (2019): https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR22/CPUSection03Land%20Use.pdf
+5. **2030 Comprehensive Plan, Section 3 Land Use** (no printed edition date; PDF created 2019-03-11, maps dated 2018-02-26, so taken as the 2019 update; only its 2014 and 2016 figures were used, as context): https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR22/CPUSection03Land%20Use.pdf
    - Table LU-1 (2016): single-family residential parcels and acres.
    - Share of residential land zoned single-family only (2014).
    - Share of land under conditional-use zoning.
@@ -37,24 +37,24 @@
 | R-2 | conservation developments only; 2 units/acre | permitted on any lot meeting detached-house minimums (20,000 sq ft) or a lot of record | units-per-acre cap removed; townhouses in conservation developments only |
 | R-4 | conservation developments only; 4 units/acre | permitted on 10,000 sq ft or a lot of record | cap removed; townhouses in compact or conservation developments |
 | R-6 | permitted, but 6 units/acre needed about 14,500 sq ft | permitted on 6,000 sq ft or a lot of record | cap removed; **townhouses by right** (4,500 sq ft per unit); apartments in conservation only |
-| R-10 | permitted, but 10 units/acre needed about 8,700 sq ft | permitted on 4,000 sq ft or a lot of record | cap removed; townhouses 3,000 sq ft per unit; **apartments on 7,500 sq ft, 80 ft wide, 2,500 sq ft per unit** (was 15,000 sq ft, 100 ft) |
+| R-10 | permitted, but 10 units/acre needed about 8,700 sq ft (the old intent statement said 6,000 sq ft, the old table 4,000) | permitted on 4,000 sq ft or a lot of record (the 6,000 sq ft clause is struck) | cap removed; townhouses 3,000 sq ft per unit; **apartments on 7,500 sq ft, 80 ft wide, 2,500 sq ft per unit** (was 15,000 sq ft, 100 ft) |
 | mixed-use (RX, OX, NX, CX) | attached house on 6,000 sq ft | 4,000 sq ft | apartment minimum lot 10,000 down to 7,500 sq ft |
 
 Changes that are not mainly about two-unit homes:
 - **ADUs:** one per lot, allowed since TC-16-19 (effective 2020-07-22). TC-5-20 only exempts them from lot area per unit.
 - **Parking:** minimums are unchanged. Article 7.1 is not amended.
-- **Not enacted by TC-5-20:** cottage courts, tiny houses and conversions of existing houses.
+- **Not enacted by TC-5-20:** cottage courts (the term predates TC-5-20 in the key and intent statements; no cottage-court standard is added or changed, checked on the rendered redline), tiny houses and conversions of existing houses.
 - **Lots of record:** Sec. 10.3.5 lets a two-unit house go on a lawful lot of record that is short of the minimums.
 - **Compact and conservation developments:** minimum site sizes are replaced by open-space thresholds.
 - **Ground-floor-elevation minimums:** repealed.
 
-## Factors (all judged except the parcel base)
-- **Base (measured):** single-family residential parcels, Comprehensive Plan Table LU-1 (2016).
+## Factors (all judged)
+- **Context only:** single-family residential parcels, Comprehensive Plan Table LU-1 (2016); the count frames the factors but does not enter the product.
 - **F1:** share of single-family lots zoned R-2, R-4, R-6 or R-10 (not R-1, planned or mixed-use): 0.75-0.92, mode 0.85.
 - **F2:** share not blocked by conditional-use zoning conditions, which still bind: 0.65-0.92, mode 0.80.
 - **F3:** share meeting the dimensional standards or a lot of record: 0.85-0.99, mode 0.95.
 - **F4:** share not already able to hold two units: 0.92-0.98, mode 0.95.
-- **Product:** about 0.60 at the modes. The reviewer gave P10 0.40 and P90 0.80. The overlay fits a triangular distribution with min 0.35, mode 0.60 and max 0.85.
+- **Product:** about 0.60 at the modes. The reviewer gave P10 0.40 and P90 0.80. The overlay fits a triangular distribution to those quantiles: min 0.24, mode 0.60, max 0.96 (P10 0.40, P50 0.60, P90 0.80). The fitted bounds lie outside the factor-product range (0.38-0.82); that is the cost of matching the 80% range with a triangle.
 
 ## Maximum units in one new building on a typical lot
 - R-2, R-4 and R-6: 2. R-6 townhouses are Census 1-unit buildings.

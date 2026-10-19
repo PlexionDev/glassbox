@@ -207,6 +207,15 @@ def _tables_digest(tables: dict) -> str:
     return hashlib.sha256(json.dumps({k: v["sha256"] for k, v in sorted(tables.items())}, sort_keys=True).encode()).hexdigest()
 
 
+def _overlay_status(case_id: str) -> str | None:
+    """The overlay's `status` (None once approved: the field is removed on approval); a malformed overlay counts as unapproved."""
+    import yaml
+    ov = yaml.safe_load((R.CASE_OUT / case_id / "overlay.yaml").read_text())
+    if not isinstance(ov, dict):
+        return "malformed overlay"
+    return str(ov["status"]) if "status" in ov else None
+
+
 def _overlay_sha(case_id: str) -> str | None:
     p = R.CASE_OUT / case_id / "overlay.yaml"
     return sha256_file(p) if p.exists() else None
@@ -425,10 +434,9 @@ def gate_case(case_id: str) -> dict:
                       "\"decision\": <a D- number whose docs/DECISIONS.md row names this case id>}")
     if not (R.CASE_OUT / case_id / "overlay.yaml").exists():
         raise Refused(f"{case_id}: no overlay.yaml (judgment values derived blind from pre-cutoff text, as D-088)")
-    import yaml
-    ov = yaml.safe_load((R.CASE_OUT / case_id / "overlay.yaml").read_text()) or {}
-    if str(ov.get("status", "")).startswith("proposed"):
-        raise Refused(f"{case_id}: overlay.yaml status {ov['status']!r}: the overlay must be approved (status removed) first")
+    ov = _overlay_status(case_id)
+    if ov is not None:
+        raise Refused(f"{case_id}: overlay.yaml status {ov!r}: the overlay must be approved (status removed) first")
     case = R.load_case(case_id)
     if case["label"] != "fresh":
         raise Refused(f"{case_id}: label {case['label']!r}, expected fresh")
@@ -657,6 +665,9 @@ def status() -> list[dict]:
         def overlay() -> str:
             if not (R.CASE_OUT / case_id / "overlay.yaml").exists():
                 raise Refused("no overlay.yaml (judgment values derived blind from pre-cutoff text, as D-088)")
+            st = _overlay_status(case_id)
+            if st is not None:
+                raise Refused(f"overlay present, not approved: {st[:60]}")
             return "ok"
 
         def refit() -> str:

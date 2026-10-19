@@ -429,16 +429,18 @@ def test_refit_replacement_needs_a_ruling_and_keeps_its_hashes(syn, monkeypatch,
 def test_refuses_a_proposed_overlay(syn):
     repo = syn()
     p = repo / f"validation/retrocasts/{F.CASE_IDS[0]}/overlay.yaml"
-    p.write_text(p.read_text() + 'status: "proposed, awaiting Paul"\n')
+    p.write_text(p.read_text() + 'status: "Draft"\n')  # any status field blocks, whatever its wording
     _refused(repo, "overlay must be approved", _commit_and_tag(repo))
+    with F.bound_to(repo):
+        assert any(r["what"].endswith("refit overlay present") and not r["ready"] for r in F.status())
 
 
-def test_raleigh_overlay_is_valid_proposed_and_changes_only_the_share():
+def test_raleigh_overlay_differs_from_grand_rapids_only_in_the_share():
     import yaml
     d = R.CASE_OUT / F.CASE_IDS[0]
     ra = yaml.safe_load((d / "overlay.yaml").read_text())
     gr = yaml.safe_load((R.CASE_OUT / F.CASE_IDS[1] / "overlay.yaml").read_text())
-    assert ra["version"] == f"retrocast-refit-{F.CASE_IDS[0]}" and ra["status"].startswith("proposed")
+    assert ra["version"] == f"retrocast-refit-{F.CASE_IDS[0]}"
     a, b = {p["id"]: p for p in ra["parameters"]}, {p["id"]: p for p in gr["parameters"]}
     assert a.keys() == b.keys()
     assert all(a[k] == b[k] for k in a if k != "place_sf_only_share")  # carried unchanged from Grand Rapids
