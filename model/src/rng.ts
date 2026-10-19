@@ -13,7 +13,9 @@ export type Distribution =
   | { type: "fixed" }
   | { type: "uniform"; min: number; max: number }
   | { type: "triangular"; min: number; mode: number; max: number }
-  | { type: "normal"; mean: number; sd: number };
+  | { type: "normal"; mean: number; sd: number }
+  /** D-224 (E-166): median × exp(sdlog × z), z standard normal (Box–Muller, as normal: two uniforms per draw). */
+  | { type: "lognormal"; median: number; sdlog: number };
 
 export type Rng = () => number; // uniform on [0, 1)
 
@@ -52,6 +54,11 @@ export function sample(dist: Distribution, value: number, rng: Rng): number {
       const u1 = 1 - rng(); // (0, 1]
       const u2 = rng();
       return dist.mean + dist.sd * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    }
+    case "lognormal": {
+      const u1 = 1 - rng(); // (0, 1]
+      const u2 = rng();
+      return dist.median * Math.exp(dist.sdlog * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2));
     }
   }
 }

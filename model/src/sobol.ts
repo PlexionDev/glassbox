@@ -43,6 +43,10 @@ export function inverseCdf(dist: Distribution, value: number, u: number): number
       if (!(dist.sd > 0) || !Number.isFinite(dist.mean)) throw new Error("inverseCdf: a normal input needs a finite mean and sd > 0");
       return dist.mean + dist.sd * normalInv(u > 0 ? u : 2 ** -33);
     }
+    case "lognormal": {
+      if (!(dist.sdlog > 0) || !(dist.median > 0)) throw new Error("inverseCdf: a lognormal input needs median > 0 and sdlog > 0");
+      return dist.median * Math.exp(dist.sdlog * normalInv(u > 0 ? u : 2 ** -33));
+    }
   }
 }
 

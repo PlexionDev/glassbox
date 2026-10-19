@@ -61,6 +61,7 @@ export function spansZeroWidely(dist: Distribution, value: number, limit: number
   const [lo, hi] = dist.type === "fixed" ? [value, value]
     : dist.type === "uniform" ? [dist.min, dist.max]
     : dist.type === "triangular" ? [dist.min, dist.max]
+    : dist.type === "lognormal" ? [dist.median * Math.exp(-1.2816 * dist.sdlog), dist.median * Math.exp(1.2816 * dist.sdlog)] // its 80% range (always > 0)
     : [dist.mean - 1.2816 * dist.sd, dist.mean + 1.2816 * dist.sd]; // normal: its 80% range
   if (lo >= 0) return true;
   return hi > limit * Math.abs(lo);
