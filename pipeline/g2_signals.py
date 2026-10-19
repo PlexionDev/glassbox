@@ -40,7 +40,10 @@ E137 = ROOT / "validation/experiments/e137"
 RAW = ROOT / "data/raw_asof/g2"
 FIRST, H = 1990, 5
 ORIGINS = list(range(2005, 2021))
-EP = "data/asof/ca_adu_2017/permits_county_annual.parquet"
+EP = "data/asof/ca_adu_2017/permits_county_annual.parquet"  # 1990s county files (sealed rules start 2018: none apply)
+def check_ep_sealed() -> None:  # sealed at the read: refuse if any sealed county-year is in the early file (D-087)
+    import polars as pl
+    from pipeline.sealed import assert_no_sealed; assert_no_sealed(pl.read_parquet(ROOT / EP, columns=["geoid", "year"]), "G2 early permits")
 CAL = "validation/baseline_backtest.json"
 
 SIGNALS = {
@@ -202,6 +205,7 @@ def cmd_fit(sig: str) -> None:
 
 
 def backtest(name: str, drift: Path | None) -> None:
+    check_ep_sealed()  # the back-test also drops sealed county-years itself (settings.sealed_excluded)
     od = out_dir(name)
     od.mkdir(parents=True, exist_ok=True)
     base = ["node", "cli/baseline-backtest.ts", "--early-permits", EP, "--calibrate-from", CAL]

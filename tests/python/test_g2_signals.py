@@ -29,3 +29,12 @@ def test_F_is_the_five_year_factor():
     assert S.F(0.0) == 0.0
     g = 0.05
     assert abs(S.F(g) - math.log(sum(math.exp(g * h) for h in range(1, 6)) / 5)) < 1e-12
+
+
+def test_backtests_seal_the_early_permit_file_and_report_the_drop():
+    S.check_ep_sealed()  # refuses a sealed county-year in the 1990s file
+    import json
+    for n in ("champion", "claims"):
+        f = S.out_dir(n) / "rows.json"
+        if f.exists():  # outputs are not committed; when present, the back-test's own drop is recorded
+            assert json.loads(f.read_text())["settings"]["sealed_excluded"]["county_years_dropped"] > 0
