@@ -14,7 +14,7 @@ Build spec for Claude Code. Functional only; no visual design.
    - `law → model`: a **lever-settings document** (JSON, schema-validated) produced from a bill's provisions.
    - `model → law`: a **run bundle reference** (run ID, model version, results) used for the impact appendix.
    - Neither package imports the other's internals. A contract test fails if they do.
-4. **Independent freezing:** the model can be frozen (blind tests) while the law system keeps changing. The law system pins the model version it was tested against.
+4. **Independent freezing:** the model can be frozen (blind tests) while the law system keeps changing. The law system pins the model version it was tested against. The pin travels with `packages/law/model-limits.json` (D-222): the model limits the impact appendix states, by starter-bill kind, kept in step with the model's limits text by a repository test; the law package reads no model internals.
 5. **No effect on model outputs:** golden outputs must be byte-identical with the law package added, removed or changed.
 
 ## 2. Contest-rule compliance (applies to everything here)

@@ -1,7 +1,7 @@
 {
   "note": "The forecasting-model version this package was last tested against (LAW-MOTOR-BUILD.md §1.4; re-pinned D-201; D-204 (text-only model change); cli/run.ts re-pinned D-205, D-206 and D-222 (report-only W6 lever entries)). model_code_sha256 is the run file's reproduce.model_code_sha256 (SHA-256 of model/src/*.ts, first 16 hex); cli_run_sha256 the same of cli/run.ts; assumptions_versions the 'version:' of each assumptions/*.yaml, as a run file lists them. A run from another version still loads; its impact section says what differs. `node packages/law/src/cli.ts status` prints each part and whether it matches.",
   "model_code_sha256": "c29ee32d93ddef66",
-  "cli_run_sha256": "d1942d2e995bf2c8",
+  "cli_run_sha256": "dc54d41d66c236cd",
   "assumptions_versions": [
     "baseline-v1",
     "benchmarks-v0",

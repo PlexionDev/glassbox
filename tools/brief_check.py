@@ -64,9 +64,10 @@ LITERALS: dict[str, object] = {
     # Decision, experiment, weakness and limit references; statute sections.
     "ref": {"E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32", "D-093", "D-175", "53 Pa.C.S. § 2962", "§ 18", "§ 107",
             # D-222: the missing-middle limits (Model and Assumptions limits 3, 4, 5, 13, 33; D-099; E-107, E-108c)
-            "limit 3", "limit 4", "limit 5", "limit 13", "limit 33", "D-099", "E-107", "E-108c"},
-    # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings").
-    "lim": {"3–6"},
+            "limit 3", "limit 4", "limit 5", "limit 13", "limit 33", "D-099", "E-107", "E-108c", "E-074", "D-113"},
+    # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
+    # and the scored measure's building size ("2–4 unit buildings").
+    "lim": {"3–6", "2–4"},
 }
 
 # Text fields whose quoted strings may contain digits (identifiers, vintages, and the run's own labels, notes and

@@ -23,6 +23,10 @@ def test_law_appendix_limits_match_the_model_limits_text():
         if bias is not None:
             assert found.startswith(bias), (n, bias, found)
         assert f"limit {n}" in entry["text"], n
+    # Every "(limit N, ... bias X)" stated in the text matches the map, so the prose cannot drift from it.
+    import re
+    for n, bias in re.findall(r"limit (\d+), (?:likely )?bias (\w+)", entry["text"]):
+        assert entry["limits"][n] == bias, (n, bias)
 
 
 def test_brief_limit_reader_quotes_the_titles():

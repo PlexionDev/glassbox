@@ -32,6 +32,7 @@ import copy
 import glob
 import hashlib
 import html
+import functools
 import json
 import math
 import os
@@ -750,6 +751,11 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         out.append([c.text("bill", "/bill"), " amends the Municipalities Planning Code: ", c.text("dur", sb1346_reading(c, "dur")), "."])
     if spec.scenario == "missing_middle_benchmark":
         out.extend(mm_limits_note(c, full))
+    elif spec.kind == "state":
+        # The current-law briefs list every benchmark, missing middle included: the pointer form (its full limits are in
+        # the missing-middle brief; the card and power sources are not loaded here).
+        out.append(["Missing-middle results likely run high (Model and Assumptions ", Lit("ref", "limit 13"), ", ",
+                    Lit("ref", "limit 33"), "); the missing-middle brief lists the limits."])
     if spec.bill == "hb2185":
         out.append(["The bill's population and density thresholds have no model parameter, so the run applies the bill in every "
                     "municipality and overstates it in small, sparse ones."])
@@ -801,9 +807,20 @@ def bias_figures(c: Ctx) -> list[Seg]:
             *lean(c, BIAS_FULL), " (validation/baseline_cycle_bias.json, ", Lit("ref", "E-108b"), ")"]
 
 
+@functools.lru_cache(maxsize=1)
+def ma_limits_section() -> str:
+    """The numbered limits list of docs/MODEL_AND_ASSUMPTIONS.md (up to the next numbered list's section)."""
+    text = MA_DOC.read_text()
+    start = text.find("1. **Undevelopable land is not removed.**")
+    if start < 0:
+        raise BriefError("Model and Assumptions: limits list not found")
+    end = text.find("\n## ", start)
+    return text[start:end if end > 0 else len(text)]
+
+
 def ma_limit(n: int) -> tuple[str, str]:
     """(bold title, likely-bias words) of limit n in docs/MODEL_AND_ASSUMPTIONS.md, so the briefs quote the limits text."""
-    m = re.search(rf"^\s*{n}\. \*\*(.+?)\*\*(.*)$", MA_DOC.read_text(), re.M)
+    m = re.search(rf"^\s*{n}\. \*\*(.+?)\*\*(.*)$", ma_limits_section(), re.M)
     if not m:
         raise BriefError(f"Model and Assumptions limit {n} not found")
     b = re.search(r"\*Likely bias: ([^*]+)\*( for [^.;]+)?", m.group(2))
@@ -835,24 +852,30 @@ def mm_power_row(c: Ctx) -> int:
     return hits[0]
 
 
+def mm_lever_bias() -> str:
+    """The missing-middle lever's bias direction from the lever library (levers/missing_middle.yaml)."""
+    return yaml.safe_load((ROOT / "levers/missing_middle.yaml").read_text())["bias"]["direction"]
+
+
 def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
     """D-222: the missing-middle limits wherever its results are shown (full brief, Policy Scenario Comparison); the
     one-page brief carries a one-line pointer (R16)."""
-    t13, b13 = ma_limit(13)
     if not full:
         return [["Missing-middle results likely run high (Model and Assumptions ", Lit("ref", "limit 13"), ", ",
                  Lit("ref", "limit 33"), "); the full brief lists the limits."]]
+    t13, b13 = ma_limit(13)
     t33, _ = ma_limit(33)
     lims = [ma_limit(k) for k in (3, 4, 5)]
     j, k = mm_portland_row(c), mm_power_row(c)
     pc, pw = f"/retrocasts/{j}", f"/rows/{k}"
     return [
-        ["Missing-middle results likely run high (lever bias: over; Model and Assumptions ", Lit("ref", "limit 13"), "): ", t13,
+        [f"Missing-middle results likely run high (lever bias: {mm_lever_bias()}; Model and Assumptions ", Lit("ref", "limit 13"), "): ", t13,
          f" (likely bias: {b13}). In the city retrocasts Portland's outcome, ", c.n("card", pc + "/actual", "int"),
-         " homes, fell below its ", Lit("interval", "80%"), " range (central ", c.n("card", pc + "/forecast_80pct/p50", "int"),
-         "; ", Lit("ref", "D-099"), ")."],
+         " units in ", Lit("lim", "2–4"), " unit buildings, fell below its ", Lit("interval", "80%"), " range (central ",
+         c.n("card", pc + "/forecast_80pct/p50", "int"), "; ", Lit("ref", "D-099"), "); part of the gap is measurement, since that count "
+         "misses much of what the model counts as middle housing (", Lit("ref", "E-074"), ", ", Lit("ref", "D-113"), ")."],
         [t33, " (", Lit("ref", "limit 33"), "; ", Lit("ref", "E-107"), ", ", Lit("ref", "E-108c"), "): measured change ",
-         c.n("power", pw + "/effect_share", "dp2"), " of the pre-period level; expected effect over the minimum detectable effect ",
+         c.n("power", pw + "/effect_share", "dp2"), " of the pre-period level of permits for ", Lit("lim", "2–4"), " unit buildings; expected effect over the minimum detectable effect ",
          c.n("power", pw + "/expected_over_mde_placebo", "dp2"), " on the placebo-distribution measure, which governs, and ",
          c.n("power", pw + "/expected_over_mde", "dp2"), " on the diagnostic measure."],
         ["Also simplified (Model and Assumptions ", Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), "): ",

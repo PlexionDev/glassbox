@@ -103,9 +103,9 @@ lever_evidence:
   min_lot_size_scenario:
     status: not_estimated
     reason: >-
-      No evidence mapping is reviewed for minimum lot-size reform: the per-stock elasticities were measured on new
-      conventional homes and apartment buildings, and no study in K12 estimates rent or price effects of smaller-lot
-      subdivisions, so no effect is reported.
+      No evidence mapping is reviewed for minimum lot-size reform: no study in K12 estimates rent or price effects of
+      smaller-lot subdivisions, and the homes they add are not mapped to the per-stock elasticities, so no effect is
+      reported.
   commercial_by_right_scenario:
     status: not_estimated
     reason: >-
@@ -120,8 +120,9 @@ lever_evidence:
   approval_clock_scenario:
     status: not_estimated
     reason: >-
-      An approval clock changes how fast and how surely projects are approved, not the kind of home built; no study
-      in K12 links approval time to rents or prices through added homes, so no effect is reported.
+      No evidence mapping is reviewed for approval clocks: no study in K12 estimates rent or price effects of faster
+      or more certain approvals, and the homes they add are not mapped to the per-stock elasticities, so no effect is
+      reported.
   single_stair_scenario:
     status: not_estimated
     reason: >-

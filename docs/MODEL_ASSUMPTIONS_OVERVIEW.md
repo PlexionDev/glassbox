@@ -251,10 +251,10 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 | **Transit-oriented density has no back-test of its own**; its rate comes from one city's upzoning and a judgment market factor | unknown | limit 14; D-050, D-053 |
 | **Undevelopable land is not removed** (steep, wet or flood-prone lots) | over | limit 1 |
 | **Land prices are held fixed after upzoning** | over | limit 2 |
-| **No conversion or lot-split path for middle housing** (teardown only) | under | limit 5 |
 | **No cost step for 3–6 home buildings** (one Portland cost range covers townhomes to large apartment buildings) | unknown | limit 3 |
 | **Homes per project do not depend on lot size** (over on small lots, under on large ones) | unknown | limit 4 |
-| **Portland (Multnomah): negative measured change, inconclusive under the placebo-based test.** Measured change <span class="n" data-src="power" data-path="/rows/3/effect_share" data-rule="dp2">-0.62</span> of the pre-period level of 2–4 unit permits; expected effect over the minimum detectable effect <span class="n" data-src="power" data-path="/rows/3/expected_over_mde_placebo" data-rule="dp2">0.54</span> on the placebo-distribution measure (governs) and <span class="n" data-src="power" data-path="/rows/3/expected_over_mde" data-rule="dp2">2.95</span> on the diagnostic measure; linked to the E-074 hold | over | limit 33; E-107, E-108c |
+| **No conversion or lot-split path for middle housing** (teardown only) | under | limit 5 |
+| **Portland (Multnomah): negative measured change, inconclusive under the placebo-based test.** Measured change <span class="n" data-src="power" data-path="/rows/3/effect_share" data-rule="dp2">−0.62</span> of the pre-period level of 2–4 unit permits; expected effect over the minimum detectable effect <span class="n" data-src="power" data-path="/rows/3/expected_over_mde_placebo" data-rule="dp2">0.54</span> on the placebo-distribution measure (governs) and <span class="n" data-src="power" data-path="/rows/3/expected_over_mde" data-rule="dp2">2.95</span> on the diagnostic measure; linked to the E-074 hold | over | limit 33; E-107, E-108c |
 | **No reallocation**: homes are counted where built; building moved from places outside a reform is not subtracted | over (reforming area) | limit 6 |
 | **Review procedure is not a setting**: a bill that keeps hearings and one that removes them run the same | unknown | limit 12 |
 | **Fee levels rest on 34 rows from two states**; only 5 Pennsylvania rows are complete | unknown | limit 30; E-101 |

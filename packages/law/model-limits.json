@@ -1,7 +1,13 @@
 {
  "about": "Model limits the impact appendix states, by starter-bill kind (D-222). Pinned with the model version (model-pin.json) as part of the documented interface; wording from the model's Model and Assumptions limits (docs/MODEL_AND_ASSUMPTIONS.md, limits 3, 4, 5, 13 and 33). A repository test checks each cited limit and its bias against that file.",
  "missing_middle": {
-  "text": "Missing-middle results likely run high: the model borrows the rate of Portland's whole reform package (Model and Assumptions limit 13, likely bias over for narrower bills), and in the city retrocasts Portland's outcome fell below its forecast range (D-099); Portland's measured change was negative but inconclusive under the placebo-based test (limit 33). Also simplified: no cost step for buildings of three or more homes (limit 3, bias unknown), homes per project that do not depend on lot size (limit 4, bias unknown), and no conversion or lot-split path (limit 5, bias under).",
-  "limits": {"3": "unknown", "4": "unknown", "5": "under", "13": "over", "33": null}
+  "text": "Missing-middle results likely run high: the model borrows the rate of Portland's whole reform package (Model and Assumptions limit 13, likely bias over for narrower bills), and in the city retrocasts Portland's outcome fell below its forecast range, with the forecast median about eight times the outcome (D-099; part of the gap is measurement, as the scored count covers only small multi-unit buildings); Portland's measured change was negative but inconclusive under the placebo-based test (limit 33). Also simplified: no cost step for small multi-unit buildings (limit 3, bias unknown), homes per project that do not depend on lot size (limit 4, bias unknown), and no conversion or lot-split path (limit 5, bias under).",
+  "limits": {
+   "3": "unknown",
+   "4": "unknown",
+   "5": "under",
+   "13": "over",
+   "33": null
+  }
  }
 }

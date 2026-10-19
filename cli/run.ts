@@ -20,7 +20,6 @@
  *         [--place <7-digit place> --place-county <5-digit county>] — built and driven by `python -m pipeline.retrocast`.
  */
 
-import { leverRentPrice, type LeverEvidence } from "./rent-price-levers.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
@@ -187,6 +186,7 @@ import {
   type FeeClass,
   type FeePool,
 } from "../model/index.ts";
+import { leverRentPrice, leversInRun as leversInRunOf, type LeverEvidence } from "./rent-price-levers.ts";
 
 const { values } = parseArgs({ options: {
   state: { type: "string", default: "42" },
@@ -1823,9 +1823,8 @@ async function main(): Promise<void> {
   // draws use their own seeded streams (drawParameters: seed XOR hash of each id), so no other draw changes.
   const rentPriceOut = asOf ? { status: "not run as of a past date (reporting block; rents, values and elasticities are today's)" } : await (async () => {
     const rpFile = parseYaml(readFileSync(RP_PARAMS, "utf8")) as AssumptionFile & { scenario_evidence: Record<string, ScenarioEvidence>; lever_evidence?: Record<string, LeverEvidence> };
-    const leversInRun = ([["min_lot_size_scenario", values["lot-size"]], ["commercial_by_right_scenario", CBR], ["lot_size_cap_scenario", LSC],
-      ["approval_clock_scenario", ACL], ["single_stair_scenario", SST], ["manufactured_housing_scenario", MHL], ["office_conversion_scenario", OCV]] as const)
-      .filter(([, on]) => Boolean(on)).map(([b]) => b);
+    const leversInRun = leversInRunOf({ min_lot_size_scenario: values["lot-size"], commercial_by_right_scenario: CBR, lot_size_cap_scenario: LSC,
+      approval_clock_scenario: ACL, single_stair_scenario: SST, manufactured_housing_scenario: MHL, office_conversion_scenario: OCV });
     const rpErrors = validateAssumptions(rpFile, RP_PARAMS);
     if (rpErrors.length) throw new Error(rpErrors.join("\n"));
     const rpIds = ["rp_rent_elasticity_per_stock", "rp_price_elasticity_per_stock"];
