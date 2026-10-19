@@ -1,12 +1,12 @@
 {
  "id": "raleigh_missing_middle_2021",
  "label": "fresh",
- "status": "proposed, awaiting Paul: the as-of date is ruled (2020-12-31, Paul 2026-10-19, D-203); the scored quantity and window, the scenario mapping, the unit cap, the Durham share and the judgment overlay are not yet approved. make prereg-fresh refuses while this field is present.",
+ "status": "proposed, awaiting Paul: the as-of date is ruled (2020-12-31, Paul 2026-10-19, D-203); the scored quantity and window, the scenario mapping, the unit cap (proposed 2), the Durham share and the judgment overlay (drafted blind, proposed) are not yet approved. make prereg-fresh refuses while this field is present.",
  "open_before_prereg": [
   "as-of date: ruled 2020-12-31 (Paul, 2026-10-19, D-203: 'Raleigh as-of 2020-12-31'), the last day of the year before adoption; forecast 2021-2025, scorable before the submission; real-time vintages: BPS through 2019, ACS 2015-2019 (released 2020-12-10).",
-  "unit cap per lot (pins.middle_max_units): TC-5-20 allows two-unit homes and townhouses in R-6; Missing Middle 2.0 (TC-20-21, 2022-08-08) adds more; not set in this draft (the benchmark's default applies).",
+  "unit cap per lot: proposed pins.middle_max_units = 2 (blind derivation: two-unit homes are the main channel in R-2 to R-10; R-6 townhouses are Census 1-unit; the R-10 3-4 unit apartment channel, about 1.5% of lots, is left out, so the model runs low on it); awaiting Paul.",
   "scenario mapping: missing middle plus the parking benchmark, which rests on TC-11-21 (effective 2022-05-14) removing residential parking minimums; fresh_cases.json records that repeal as probable (strike-through not confirmed in the extracted text): confirm it from the ordinance before the parking component is approved. The frequent-transit development option (TC-20-21) and transit overlays (TC-17A-20) are not modelled at city level.",
-  "judgment overlay (validation/retrocasts/raleigh_missing_middle_2021/overlay.yaml: uptake rate, penciling anchor, ramp, single-family-only share): to be derived blind from pre-cutoff zoning text, as D-088 did for Grand Rapids; none exists.",
+  "judgment overlay: drafted blind (validation/retrocasts/raleigh_missing_middle_2021/overlay.yaml, blind_overlay_derivation.md; status proposed, awaiting Paul); the lever mapping and bias directions are in approval_summary.md.",
   "D-107: check whether an openly licensed City of Raleigh permit source can separate the bundle's units; otherwise state outcome.permit_truth_waiver.",
   "Durham share (deviation from fresh_cases.json open item 1, which names 2020 Census place-by-county counts): those counts were released 2021-08-12, after the draft as-of date, so the draft uses the as-of ACS 2015-2019 (primary_county_share_source). Paul to accept this source or choose another.",
   "approval: make prereg-fresh needs an \"approved\" record (by Paul, a date, and a D- number logged in docs/DECISIONS.md) and the status field removed."
@@ -47,5 +47,8 @@
   "source": "Census BPS annual place files (South region), downloaded only after pre-registration"
  },
  "scoring_rule": "Proposed (awaiting Paul): units in 2-4 unit buildings permitted in the City of Raleigh, 2021-2025 (Census BPS annual place files), against the pre-registered with-reform forecast; pass or fail under the four-condition rule in fresh_cases.json (D-083); headline log error. What the measure can see: new 2-4 unit buildings (two-unit homes and small multi-unit buildings). It cannot see accessory dwellings or units created inside existing structures (BPS counts new buildings only), and townhouses are counted as 1-unit buildings.",
- "scenario_mapping": "Proposed (awaiting Paul): missing-middle benchmark plus the parking benchmark's uplift on 2-4 unit buildings, as in the Minneapolis case; the city's own BPS 2-4 unit series as baseline; the primary county's (Wake) increment scaled to the city (D-102 primary-county form, Durham part disclosed)."
+ "scenario_mapping": "Proposed (awaiting Paul): missing-middle benchmark plus the parking benchmark's uplift on 2-4 unit buildings, as in the Minneapolis case; the city's own BPS 2-4 unit series as baseline; the primary county's (Wake) increment scaled to the city (D-102 primary-county form, Durham part disclosed).",
+ "pins": {
+  "middle_max_units": 2
+ }
 }
