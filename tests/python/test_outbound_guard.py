@@ -52,6 +52,12 @@ THIRD_PARTY = {
                                       "public calendars with User-Agent 'OpenTimestamps-Client/0.7.2' (stamp, upgrade); verify reads a "
                                       "local Bitcoin node if any; no email, no file content",
 }
+# git commands that reach a remote, by file: (file, git subcommand) -> what goes where. Only the project's own private
+# remote (origin); git objects only, no other data.
+GIT_REMOTE_ALLOW = {
+    ("pipeline/prereg_fresh.py", "push"): "pushes the fresh cases' pre-registration commit and its timestamp-proof commit to origin "
+                                          "(the private repository), as `pipeline.retrocast timestamp` pushes its tag (D-083)",
+}
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
     "pipeline/e074_mm_retune.py": "cmd = node cli/run.ts with as-of flags (offline model run)",
@@ -233,7 +239,7 @@ def _py_findings(rel: str, src: str) -> list[str]:
                         found.append(f"{rel}:{n.lineno}: {name} with a command that is not a literal (list it in VARIABLE_CMD with a reason)")
                 elif prog in NET_CLIS and (rel, prog) not in THIRD_PARTY:
                     found.append(f"{rel}:{n.lineno}: runs {prog} (outbound calls go through {HELPER}, or list a third-party client)")
-                elif prog == "git" and len(words) > 1 and words[1] in GIT_NET:
+                elif prog == "git" and len(words) > 1 and words[1] in GIT_NET and (rel, words[1]) not in GIT_REMOTE_ALLOW:
                     found.append(f"{rel}:{n.lineno}: runs git {words[1]}")
                 elif prog in ("python", "python3") and "-c" in words and rel not in VARIABLE_CMD:
                     found.append(f"{rel}:{n.lineno}: runs python -c (inline code the scan cannot see)")
