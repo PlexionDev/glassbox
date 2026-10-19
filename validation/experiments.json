@@ -5751,7 +5751,10 @@
    "rule": "Fixed before any fit or score. D-211 (fixed margins plus a 2-SE guard), D-191 verdict (worse by at most 1 SE) reported beside each. ADOPT only if every gate passes. Targets: T1 county five-year WIS (pooled 2005-2020) falls by more than 1 SE; T2 state five-year WIS falls by more than 1 SE. No-worse: C1 humming criterion 1 gating rows (origin-safe, county and state 80%) keep or improve their status; C2 every group (size, county type, phase: bust 2005-2009 / expansion 2010-2019 / 2020; horizon on annual values), 80% and 50%: inside the band stays inside, outside the distance to the band grows by at most 0.02 (county) and by at most 2 SEs; W county WIS by group within 1% (2-SE guard); B |median log error| by county type and by phase within 0.02 (2-SE guard); S skill: county mean absolute log error within 1% and state within 3% (2-SE guard), with skill against last3 (county) and last1 (state) reported; N state WIS within 3%, state 80% and 50% |coverage - nominal| within 0.03 (2-SE guard); R retrocasts (six tuning cases, drift fitted on rows before each case's last permit year, signal used only if public by the case's as-of date): mean interval score over actual within 5% and no case leaves its 80% range; G goldens field diff after adoption (masked states pass/fail only).",
    "expected": "Negative beta (more claims, fewer permits); gains concentrated in bust start years; small or no change in expansion years.",
    "registered": "2026-10-19",
-   "decisions": "D-215"
+   "decisions": "D-215",
+   "decision": "reject",
+   "closed": "2026-10-19",
+   "note": "REJECTED as registered (validation/experiments/e160/result.json): county five-year WIS worse by 0.0242 (SE 0.0016), state WIS worse by 0.0336 (SE 0.0023). The loss is start year 2020: 2020 claims rose about 1.4 log points and the fitted negative beta turns that into a steep downturn drift that 2021-2025 permits did not follow (2020 county 80% coverage 0.794 -> 0.305). Bust start years: no change (fitted betas near zero before 2009); expansion start years: WIS 0.4242 -> 0.4206. Champion unchanged; G2(b) is tested against the same champion."
   }
  ]
 }
