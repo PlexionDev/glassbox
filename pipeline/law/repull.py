@@ -200,7 +200,7 @@ def policy_check(src: dict, gate: access.Gate, record: bool, fetch=None) -> tupl
         except PermissionError as exc:  # fail closed (D-201): the policy links cannot be re-checked
             msg = str(exc)
             # A reviewed exception excuses only a robots refusal, never an AI signal or a redirect (D-201 review).
-            if host in exceptions and "AI-agent rule" not in msg and "redirected" not in msg:
+            if host in exceptions and "disallowed by robots.txt" in msg:
                 notes.append(f"{host}: home page not scanned ({msg[:120]}); reviewed exception: {exceptions[host]}")
                 continue
             if "AI-agent rule" in msg:
