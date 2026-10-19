@@ -834,7 +834,9 @@ async function main(): Promise<void> {
     return { k: pf.k, bands: pf.share_bands, share: new Map(Object.entries(pf.share_errors).map(([b, e]) => [Number(b), Float64Array.from(e)])) };
   })() : undefined;
   if (split && (values["baseline-metro"] || values["baseline-cycle-drift"])) throw new Error("--baseline-split is a separate candidate (E-152); not combined");
-  const large5 = new Map(mine.map((r) => [`${r.geoid}|${r.year}`, num(r.units_5p) ?? 0]));
+  const large5 = new Map(split ? mine.map((r) => [`${r.geoid}|${r.year}`, num(r.units_5p) ?? 0]) : []);
+  // --baseline-split applies to the county panel only: a --place run keeps production's city series (the run ID still
+  // names the pools); no warning is printed here, because nothing may print before the no-inspection guard (D-157).
   if (values["baseline-metro"] && values["baseline-cycle-drift"]) throw new Error("--baseline-metro and --baseline-cycle-drift are separate candidates (E-120, E-121); not combined");
   const runBase = (inp: BaselineInput, D: number, p: Draws, over: Over = {}) => {
     const fit = over.fit ?? fit0;

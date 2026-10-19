@@ -507,7 +507,8 @@ async function main(): Promise<void> {
 
   // E-152 (D-200) split-5plus candidate: k and the 5+ share-allocation errors out of sample for every scored state and
   // origin (rows of the pool origins whose windows do not overlap it, OTHER states only), as E-120's shares.
-  type SPCfg = { pool_origins: number[]; k_grid: number[]; share_bands: number[]; fixed_k?: number };
+  // share_noise false: a reported-only diagnostic switch (post-result, E-152 review): no share-allocation noise.
+  type SPCfg = { pool_origins: number[]; k_grid: number[]; share_bands: number[]; fixed_k?: number; share_noise?: boolean };
   const SPC = values["split-5plus"] ? JSON.parse(readFileSync(values["split-5plus"], "utf8")) as SPCfg : undefined;
   if (SPC && (values["metro-first"] || values["cycle-drift"])) throw new Error("--split-5plus is a separate candidate (E-152); not combined");
   if (SPC && values.geography !== "county") throw new Error("--split-5plus: county geography only");
@@ -572,7 +573,7 @@ async function main(): Promise<void> {
         const f = sp.fold(origin, st);
         const rho = estimatePersistence(input, W).rho;
         res = runSplitFirst(input, largeOf, settingsFor(origin, rho, rangeErrors), { groupOf: () => `S|${st}`, poolingK: f.k,
-          shareErrors: (_g, n) => { const e = f.share.get(band(n, SPC!.share_bands)); if (!e) sp!.fallbacks.share++; return e; } });
+          shareErrors: SPC!.share_noise === false ? undefined : (_g, n) => { const e = f.share.get(band(n, SPC!.share_bands)); if (!e) sp!.fallbacks.share++; return e; } });
       } else if (mf) {
         const f = mf.fold(origin, st);
         const gr = buildGroups(input, mf.groupOf(origin, st));

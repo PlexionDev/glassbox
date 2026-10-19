@@ -150,7 +150,6 @@ HEAD_STATES = ["42", "33"]
 
 def _bt(origins: list[int], out: str, hr: str, extra: list[str], rows: bool) -> None:
     cmd = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, origins)), "--early-permits", E.EP,  # the CLI drops sealed county-years at load (D-087)
-          
            "--calibrate-from", E.CAL, "--loo", "--out", out, "--humming-rows", hr]
     cmd += ["--rows", "yes", "--annual-rows", "--statewide-pairs", "--row-decimals", "3"] if rows else ["--rows", "no"]
     p = subprocess.run(cmd + extra, cwd=ROOT, capture_output=True, text=True)
@@ -276,6 +275,8 @@ def cmd_gates() -> None:
     cols = ["o", "s", "a", "p10", "m", "p90"]
     sp = {(r[0], r[1]): dict(zip(cols, r)) for r in hp["state_rows"] if r[0] in E058}
     sc = {(r[0], r[1]): dict(zip(cols, r)) for r in hc["state_rows"] if r[0] in E058}
+    if set(sp) != set(sc) or any(sp[k]["a"] != sc[k]["a"] for k in sp):
+        raise SystemExit("statewide rows differ between production and candidate")
     sk = sorted(sp)
     dd = [abs(E.le(sc[k]["a"], sc[k]["m"])) - abs(E.le(sp[k]["a"], sp[k]["m"])) for k in sk]
     m_, se_ = _cr1(dd, [k[1] for k in sk])
@@ -356,9 +357,33 @@ def cmd_humming() -> None:
         print(k, doc["before"][k]["status"], "->", doc["after"][k]["status"], "|", str(doc["after"][k]["summary"])[:200])
 
 
+def cmd_noise_off() -> None:
+    """POST-RESULT diagnostic (E-152 review; reported only, verdict unchanged): the candidate re-run on the E-058 start
+    years with the 5+ share-allocation noise switched off (config share_noise false), to test whether the noise,
+    renormalised within the state, moved 5+ units away from large-share (urban) counties."""
+    cfg = json.loads(CONFIG.read_text()) | {"share_noise": False}
+    p = OUT / "config_noise_off.json"
+    p.write_text(json.dumps(cfg))
+    _bt(E058, "outputs/e152/bt_noise_off.json", "outputs/e152/hr_noise_off.json", ["--split-5plus", str(p.relative_to(ROOT))], True)
+    key = lambda r: (r["o"], r["g"])
+    P = {key(r): r for r in json.loads((OUT / "bt_prod.json").read_text())["rows"] if r["o"] in E058}
+    C = {key(r): r for r in json.loads((OUT / f"bt_{NAME}.json").read_text())["rows"] if r["o"] in E058}
+    N = {key(r): r for r in json.loads((OUT / "bt_noise_off.json").read_text())["rows"]}
+    out = {"label": "POST-RESULT diagnostic, reported only (E-152 verdict unchanged)", "rows": "E-058 start years", "by_type": {}}
+    for t in ["overall", *TYPES]:
+        ks = [k for k in P if t == "overall" or P[k]["t"] == t]
+        b = lambda X: round(st.median(E.le(X[k]["a"], X[k]["m"]) for k in ks), 4)
+        sh = lambda X: round(st.median(math.log((X[k]["m"] + 1) / (P[k]["m"] + 1)) for k in ks), 4)
+        out["by_type"][t] = {"bias_production": b(P), "bias_candidate": b(C), "bias_candidate_share_noise_off": b(N),
+                             "median_log_shift_vs_production_candidate": sh(C), "median_log_shift_vs_production_noise_off": sh(N)}
+    (VAL / "post_result_share_noise_off.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    cmds = {"diagnose": cmd_diagnose, "score": cmd_score, "retro": cmd_retro, "headlines": cmd_headlines, "gates": cmd_gates, "humming": cmd_humming}
+    cmds = {"diagnose": cmd_diagnose, "score": cmd_score, "retro": cmd_retro, "headlines": cmd_headlines, "gates": cmd_gates, "humming": cmd_humming,
+            "noise-off": cmd_noise_off}
     ap.add_argument("cmd", choices=list(cmds))
     cmds[ap.parse_args().cmd]()
     return 0

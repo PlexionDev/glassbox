@@ -4,7 +4,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runBaseline, runSplitFirst, splitPanels, type BaselineInput, type BaselineSettings } from "../../model/index.ts";
+import { estimatePersistence, runBaseline, runSplitFirst, splitPanels, type BaselineInput, type BaselineSettings } from "../../model/index.ts";
 
 const years = Array.from({ length: 16 }, (_, i) => 2010 + i);
 const wob = (b: number, g: number, ph = 0) => years.map((_, i) => Math.round(b * (1 + g) ** i * (1 + 0.15 * Math.sin(i * 1.3 + ph))));
@@ -16,16 +16,19 @@ const s: BaselineSettings = { horizonYears: 5, fitWindowYears: 15, startLevelYea
   shockCapLog: 0.8, draws: 800, seed: 7, persistence: { value: 0.5, distribution: { type: "uniform", min: 0.3, max: 0.7 } } };
 
 test("no 5+ units: the split path equals the production county path", () => {
-  const p = runBaseline(input, { ...s, persistence: { value: 0.5, distribution: { type: "uniform", min: 0.3, max: 0.7 } } }, { keepCountyYearDraws: true });
-  const q = runSplitFirst(input, () => 0, s, { groupOf: () => "S|99", poolingK: 0 });
-  // persistence is re-estimated on the (identical) small panel in the split path, so compare with that setting
+  // the split path re-estimates persistence on the small panel (identical here): give production the same setting
+  const rho = estimatePersistence(input, 15).rho;
+  const sp: BaselineSettings = { ...s, persistence: { value: rho, distribution: { type: "uniform", min: Math.max(0, rho - 0.2), max: Math.min(1, rho + 0.2) } } };
+  const p = runBaseline(input, sp, { keepCountyYearDraws: true });
+  const q = runSplitFirst(input, () => 0, sp, { groupOf: () => "S|99", poolingK: 0 });
   const { small } = splitPanels(input, () => 0);
   assert.deepEqual(small.counties.map((c) => c.units), input.counties.map((c) => c.units));
-  q.counties.forEach((c, i) => assert.ok(Math.abs(c.total.p50 - p.counties[i]!.total.p50) / Math.max(1, p.counties[i]!.total.p50) < 0.25));
+  q.counties.forEach((c, i) => assert.ok(Math.abs(c.total.p50 - p.counties[i]!.total.p50) <= 1e-9 * Math.max(1, p.counties[i]!.total.p50)));
 });
 
-test("counties add up to the state in every draw; the 5+ part is never negative", () => {
+test("counties add up to the state in every draw; county totals are never negative; the 5+ part is capped at the total", () => {
   const q = runSplitFirst(input, lumpy, s, { groupOf: () => "S|99", poolingK: 10 });
+  for (const c of q.countyTotalDraws!) assert.ok(Math.min(...c) >= 0);
   for (let d = 0; d < 50; d++) {
     const sum = q.countyTotalDraws!.reduce((a, c) => a + c[d]!, 0);
     assert.ok(Math.abs(sum - q.stateTotalDraws[d]!) < 1e-6 * Math.max(1, sum));
