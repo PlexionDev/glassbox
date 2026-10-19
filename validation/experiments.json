@@ -5919,6 +5919,24 @@
    "closed": "2026-10-19",
    "note": "Scored once (validation/experiments/e166/result.json, headlines.json). T1 passes: the K1 long-run band moves from 0.494-2.08 to 0.597-3.93 (central 1.54), covering the median 3.85 (the comparison still deviates on its central value). N1 retrocasts identical (overlays set sigma), N2 humming unchanged, N3 California fit unchanged, N5 release rows unchanged, N6 all runs complete. N4 (E-037 basis) FAILS as registered: the lognormal's 90th percentile 1.15 is below the bootstrap 90th percentile 2.0 (the champion triangle's 1.51 is too, its maximum being 2.0; relative to it the upper side narrows). Because the draws' median sigma falls from about 0.89 to 0.57, scenario medians move. PA: fees +55%, documented fees +53%, parking +50%, single stair +53%, lot-size cap +53%, approval clock +49% (WY HB 2) and +23% (SB 1346's 14-day clause), manufactured +42%; ADU -22%, ADU all types -15% (HB 2186, SB 1346), missing middle -25% (HB 2185 -21%), TOD -39%, commercial land -16%; baseline -0.7%. NH: fees +55%, parking +55%, single stair (SB 282) +60%, missing middle -31%, TOD -45%, ADU -4.5%; baseline -0.7%. Not adopted under the rule; production unchanged; the trade-off goes to Paul.",
    "amendment_after_scoring": "Erratum (review): the triangle's quantiles in shape_change_disclosed (0.40 / 0.47 / 0.89 / 1.56 / 1.71) were approximate values, in error; computed values are 0.445 / 0.509 / 0.894 / 1.506 / 1.650 (result.json). The rule, gates and verdict are unchanged. HB 2185's block was left out of headlines.json by the first report and is now included; minimum lot size was not run (case-only)."
+  },
+  {
+   "id": "E-167",
+   "date": "2026-10-19",
+   "stage": "Freeze candidate disclosure (D-226; Paul 2026-10-19)",
+   "role": "validation",
+   "title": "Output-only: sigma's distribution shape as a sensitivity dimension (production triangle vs the E-166 lognormal) in the tornado and Sobol panels; no model value changes",
+   "hypothesis": "Paul (2026-10-19): 'E-166 shows that sigma's distribution shape (not just its center) moves scenario medians by roughly +-15-55%. Add this as a named limit and as a decisive-assumption entry ... Make sure the sensitivity panel reflects sigma-shape uncertainty.' Reporting only.",
+   "change": "cli/run.ts: the sensitivity tornado gains a 'yield_dispersion_shape' bar for every scenario that reads sigma (the scenario's statewide median with sigma's stream drawn from the production triangle vs the E-166 lognormal); the Sobol panel's structural configuration (B) gains a two-way discrete 'yield_dispersion_shape' input (on rows that pick the alternative, sigma's own uniform goes through the lognormal). The panel cache key carries the change.",
+   "commands": [
+    "make golden ACCEPT=E-167",
+    "make golden-ci ACCEPT=E-167",
+    "make sensitivity-sobol"
+   ],
+   "expected": "Golden field diff: only leaves under /sensitivity change (a new tornado bar per sigma-reading scenario and the reordering it causes); every other leaf byte-identical; masked states pass/fail only.",
+   "rule": "KEEP only if the golden field diff shows changes under /sensitivity only (both modes).",
+   "registered": "2026-10-19",
+   "decisions": "D-226"
   }
  ]
 }

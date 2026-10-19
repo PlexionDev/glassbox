@@ -1,0 +1,42 @@
+{
+ "experiment": "E-167",
+ "decision": "D-226",
+ "state_fips": "42",
+ "mode": "live",
+ "run_id": "aec2c773c48c",
+ "method": "statewide five-year median at the sensitivity draws, all other parameters as drawn; sigma's draws paired by quantile across the two shapes",
+ "rows": [
+  {
+   "scenario": "adu",
+   "p50_production_triangle": 3389,
+   "p50_e166_lognormal": 2436,
+   "change_pct": -28.1
+  },
+  {
+   "scenario": "middle",
+   "p50_production_triangle": 5607,
+   "p50_e166_lognormal": 4214,
+   "change_pct": -24.9
+  },
+  {
+   "scenario": "parking",
+   "p50_production_triangle": 2372,
+   "p50_e166_lognormal": 4176,
+   "change_pct": 76.1
+  },
+  {
+   "scenario": "tod",
+   "p50_production_triangle": 13203,
+   "p50_e166_lognormal": 7579,
+   "change_pct": -42.6
+  },
+  {
+   "scenario": "fees",
+   "p50_production_triangle": 7929,
+   "p50_e166_lognormal": 12543,
+   "change_pct": 58.2
+  }
+ ],
+ "min_change_pct": -42.6,
+ "max_change_pct": 76.1
+}

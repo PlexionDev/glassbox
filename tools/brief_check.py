@@ -43,11 +43,13 @@ from pathlib import Path
 GENERATED = "docs/generated"
 SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/experiments/", "validation/baseline_cycle_bias.json",
                    "validation/calibration_card.json",  # D-222: the Portland retrocast in the missing-middle limits
-                   "validation/evidence/k01_output_response.json")  # D-224: the long-run literature note beside fee and parking results
+                   "validation/evidence/k01_output_response.json",  # D-224: the long-run literature note beside fee and parking results
+                   "validation/experiments/e166/headlines.json")  # D-226: the σ-shape sensitivity (also under validation/experiments/; kept explicit)
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.
 CHECKED_DOCS = ("docs/POLICY_SCENARIO_COMPARISON.md",)
+RECORD_DOCS = ("docs/DECISIONS.md",)  # D-226: the decision record anchors its σ-shape figures; not a bias-disclosure document
 ANCHORED_DOCS = ("docs/MODEL_ASSUMPTIONS_OVERVIEW.md", "docs/MODEL_AND_ASSUMPTIONS.md", "docs/EXTERNAL-BENCHMARKS.md", "docs/TUNING-PROGRAM.md", "docs/G3-DESIGN.md")  # TUNING-PROGRAM: D-207; G3-DESIGN: D-212
 # Bias disclosure (Paul, 2026-10-19): wherever the baseline bias is disclosed, both the expansion-period figure and the
 # full-cycle figure, anchored to the cycle file so they follow it when it is regenerated. BIAS_DOCS must cite both;
@@ -64,7 +66,7 @@ LITERALS: dict[str, object] = {
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
     "def": {"600 sq ft", "2–6", "3 stories", "$50,000", "50%", "10-year"},
     # Decision, experiment, weakness and limit references; statute sections.
-    "ref": {"K7", "E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32", "D-093", "D-175", "53 Pa.C.S. § 2962", "§ 18", "§ 107",
+    "ref": {"K7", "E-166", "limit 43", "E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32", "D-093", "D-175", "53 Pa.C.S. § 2962", "§ 18", "§ 107",
             # D-222: the missing-middle limits (Model and Assumptions limits 3, 4, 5, 13, 33; D-099; E-107, E-108c)
             "limit 3", "limit 4", "limit 5", "limit 13", "limit 33", "D-099", "E-107", "E-108c", "E-074", "D-113"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
@@ -432,12 +434,12 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems: list[str] = []
     stats = {"files": 0, "numbers": 0, "pdfs": 0}
     cache: dict = {}
-    for rel in CHECKED_DOCS + ANCHORED_DOCS:
+    for rel in CHECKED_DOCS + ANCHORED_DOCS + RECORD_DOCS:
         path = root / rel
         if not path.is_file():  # a test tree without the deliverables; the repository's own are checked by tests
             continue
         cited: set = set()
-        p, n, _vis = check_text_file(root, path, cache, anchors_only=rel in ANCHORED_DOCS, cited=cited)
+        p, n, _vis = check_text_file(root, path, cache, anchors_only=rel in ANCHORED_DOCS + RECORD_DOCS, cited=cited)
         problems += p + bias_problems(rel, cited, rel in BIAS_DOCS)
         stats["files"] += 1
         stats["numbers"] += n

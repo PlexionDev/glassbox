@@ -61,6 +61,42 @@ DUR = f"{RUNS}/pa_durability.json"
 # Baseline bias (Paul, 2026-10-19): both the expansion-period figure (E-058 start years, the figure E-117 adopted; humming
 # criterion 4) and the full-cycle figure (start years 2005-2020), each with its start years, from the regenerated cycle file.
 CYCLE = "validation/baseline_cycle_bias.json"
+E166 = "validation/experiments/e166/headlines.json"  # D-226: sigma-shape sensitivity (E-166 alternative, not adopted)
+# Brief -> the (run, scenario) rows of E-166's headline table it reports (Pennsylvania first, New Hampshire where it was run).
+SIGMA_SHAPE_ROWS = {
+    "pa-adu": [("pa", "adu_benchmark"), ("nh", "adu_benchmark")], "pa-fee": [("pa", "fee_benchmark"), ("nh", "fee_benchmark")],
+    "pa-parking": [("pa", "parking_benchmark"), ("nh", "parking_benchmark")], "pa-missing-middle": [("pa", "missing_middle_benchmark"), ("nh", "missing_middle_benchmark")],
+    "pa-tod": [("pa", "tod_benchmark"), ("nh", "tod_benchmark")], "pa-hb2186": [("pa_hb2186", "adu_all_types_scenario")],
+    "pa-sb1346": [("pa_sb1346", "adu_all_types_scenario"), ("pa_sb1346", "approval_clock_scenario")], "pa-hb2185": [("pa_hb2185", "missing_middle_benchmark")],
+    "pa-lever-commercial-by-right": [("pa_levers", "commercial_by_right_scenario")], "pa-lever-lot-size-cap": [("pa_levers", "lot_size_cap_scenario")],
+    "pa-lever-manufactured-housing": [("pa_levers", "manufactured_housing_scenario")],
+    "pa-lever-single-stair": [("pa_levers", "single_stair_scenario"), ("nh_sb282", "single_stair_scenario")],
+    "pa-lever-approval-clock": [("pa_clock", "approval_clock_scenario")],
+}
+SHAPE_WHAT = {"adu_benchmark": "detached ADUs", "fee_benchmark": "the fee cut", "parking_benchmark": "parking reform", "missing_middle_benchmark": "missing middle",
+              "tod_benchmark": "transit-oriented density", "adu_all_types_scenario": "all ADU types", "approval_clock_scenario": "the deemed-approval clause",
+              "commercial_by_right_scenario": "housing on commercial land", "lot_size_cap_scenario": "the lot-size cap", "manufactured_housing_scenario": "manufactured housing",
+              "single_stair_scenario": "the single-stair rule", "fee_companion_documented_fees": "the documented-fee cut"}
+STATE_OF_RUN = lambda run: "New Hampshire" if run.startswith("nh") else "Pennsylvania"
+
+
+def shape_change(c: Ctx, run: str, scenario: str) -> list[Seg]:
+    rows = c.s["e166"].v("/rows")
+    i = next(j for j, x in enumerate(rows) if x["run"] == run and x["scenario"] == scenario)
+    v = rows[i]["p50_change_pct"]
+    return (["+"] if v > 0 else []) + [c.n("e166", f"/rows/{i}/p50_change_pct", "dp1"), "%"]
+
+
+def sigma_shape_note(c: Ctx, brief_id: str) -> list[Seg]:
+    """D-226 (Paul, 2026-10-19): sigma's shape, not only its centre, moves the medians; E-166's alternative as a sensitivity."""
+    parts: list[Seg] = []
+    for k, (run, scen) in enumerate(SIGMA_SHAPE_ROWS[brief_id]):
+        parts += ([", " if k else ""] + shape_change(c, run, scen) + [" (", SHAPE_WHAT[scen], ", ", STATE_OF_RUN(run), ")"])
+    return ["Sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). The shape of σ's range, not only its centre, moves "
+            "this result: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " (same centre as production) instead of the production "
+            "triangle, the statewide median moves by ", *parts, ". A sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."]
+
+
 K1 = "validation/evidence/k01_output_response.json"  # D-224: the long-run literature note beside fee and parking results
 # D-222 (freeze audit item 7): the missing-middle limits, from the Model and Assumptions limits text, with the Portland
 # retrocast (calibration card) and the E-108c power figures anchored to their files.
@@ -731,6 +767,8 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
             out.append(k1_note(c))
         elif spec.scenario in ("parking_benchmark", "fee_benchmark"):  # one-page fee and parking briefs: a pointer (R16 checked on the PDFs)
             out.append(["Long-run studies put the response higher; see the full brief."])
+    if full and spec.id in SIGMA_SHAPE_ROWS:
+        out.append(sigma_shape_note(c, spec.id))
     if spec.headline_block == "adu_all_types_scenario":
         # Where those lots are most common depends on the bill's reach: SB 1346's Planning Code leaves out both cities.
         where = (" where such lots are common" if spec.bill == "sb1346" else ", most of all in Philadelphia and Pittsburgh, where such lots are most common")
@@ -1534,7 +1572,7 @@ PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
             "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
-            "card": CARD, "power": POWER, "k1": K1}
+            "card": CARD, "power": POWER, "k1": K1, "e166": E166}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -1631,6 +1669,13 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         + " Confidence follows the app's published label rules: the lowest of range width, data quality and checks against past reforms."])
     doc.add("p", ["Note on the parking and fee results. ", *understatement_note(c)])
     doc.add("p", k1_note(c))
+    shp: list[Seg] = []
+    for k, (run, scen) in enumerate([("pa", "fee_benchmark"), ("pa", "parking_benchmark"), ("pa", "adu_benchmark"), ("pa_hb2186", "adu_all_types_scenario"),
+                                     ("pa", "missing_middle_benchmark"), ("pa_hb2185", "missing_middle_benchmark"), ("pa", "tod_benchmark")]):
+        shp += [", " if k else "", SHAPE_WHAT[scen] if run not in ("pa_hb2185", "pa_hb2186") else c.text(f"bill_{run[3:]}", "/bill"), " "] + shape_change(c, run, scen)
+    doc.add("p", ["Decisive assumption, sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). The shape of σ's range, not only its "
+                  "centre, moves the medians: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " instead of the production triangle, "
+                  "Pennsylvania's medians move by ", *shp, ". A sensitivity result, not a forecast."])
     doc.add("h3", ["Pennsylvania bills"])
     adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
     mm = ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
@@ -1719,6 +1764,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
     if spec.kind == "state" or spec.scenario in ("parking_benchmark", "fee_benchmark"):
         rels["cycle"] = CYCLE
         rels["k1"] = K1
+    if spec.id in SIGMA_SHAPE_ROWS:
+        rels["e166"] = E166
     if spec.scenario == "missing_middle_benchmark":
         rels["card"] = CARD
         rels["power"] = POWER
