@@ -443,6 +443,8 @@ def test_raleigh_overlay_differs_from_grand_rapids_only_in_the_share():
     assert ra["version"] == f"retrocast-refit-{F.CASE_IDS[0]}"
     a, b = {p["id"]: p for p in ra["parameters"]}, {p["id"]: p for p in gr["parameters"]}
     assert a.keys() == b.keys()
-    assert all(a[k] == b[k] for k in a if k != "place_sf_only_share")  # carried unchanged from Grand Rapids
+    own = {"place_sf_only_share", "parking_spaces_required_per_unit"}  # each case's own lot share and pre-reform parking (D-210)
+    assert all(a[k] == b[k] for k in a if k not in own)  # the 11 general values carried unchanged from Grand Rapids
+    assert a["parking_spaces_required_per_unit"]["value"] == 2 and b["parking_spaces_required_per_unit"]["value"] == 2
     q = a["place_sf_only_share"]["distribution"]
     assert q["min"] < q["mode"] < q["max"] and a["place_sf_only_share"]["evidence"] == "judgment"

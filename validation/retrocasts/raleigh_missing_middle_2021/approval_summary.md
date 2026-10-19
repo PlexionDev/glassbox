@@ -1,4 +1,7 @@
-# Raleigh fresh case: what Paul is asked to approve (proposed 2026-10-19)
+# Raleigh fresh case: approval record
+
+**Approved by Paul, 2026-10-19 (D-210), as recommended:** the definition and the blind lot share; the 11 general values kept (including the scaled hard cost); Raleigh's pre-reform 2 spaces per home (`parking_spaces_required_per_unit`, from the pre-2021 UDO text); the parking scenario kept, with TC-11-21 confirmed from the adopted ordinance body (`tc_11_21_reading.md`). For parity, Grand Rapids's pre-reform parking minimum was corrected before pre-registration from the 1.5 default to 2 spaces per two-family home from its own pre-reform ordinance (`../grand_rapids_housing_now_2018/parking_minimum_reading.md`). The text below is the summary Paul approved from.
+
 
 ## 1. The case definition (case file `validation/retrocasts/cases/raleigh_missing_middle_2021.json`)
 - **Reform:** City of Raleigh TC-5-20, Missing Middle Housing. Adopted 2021-07-06, effective 2021-08-05. It is scored as a bundle with the 2021-2022 parking and transit changes.

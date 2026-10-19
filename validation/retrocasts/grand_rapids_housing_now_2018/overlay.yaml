@@ -134,6 +134,27 @@ parameters:
       standards) are judged; no pre-cutoff parcel counts were found.
     evidence: judgment
     last_reviewed: 2026-10-16
+  - id: parking_spaces_required_per_unit
+    label: Parking spaces Grand Rapids's zoning required per two-family home before Housing NOW! (pre-reform ordinance)
+    value: 2
+    distribution: { type: fixed }
+    units: spaces per home
+    source: >-
+      Chapter 61 Zoning Ordinance, Table 5.10.04.C, edition "Last Amended October 23, 2018" (city PDF created
+      2018-11-16, before the 2018-12-17 as-of date): two-family dwelling 2.0 spaces per unit in districts outside
+      the TN-TCC, TN-TOD, TN-MDR, TN-TBA, MCN-TOD and MON-TOD columns, which covers the LDR corner lots that carry
+      almost all of the case's lot share; the same 2.0 as in the 12-15-15 edition (Table 5.10.04.E). TN-MDR
+      lots (about half a point of the share) required 1.5 per two-family and 1.25 per multiple-family home; not
+      weighted in (judgment, small).
+    citation: >-
+      http://web.archive.org/web/20190217211511/https://www.grandrapidsmi.gov/files/assets/public/departments/development-center/files/starting-and-running-a-business/zoning-ordinance.pdf ;
+      http://web.archive.org/web/20160910043150/http://grcity.us:80/design-and-development-services/Planning-Department/Documents/ZONING_ORDINANCE_Last_Amended_12-15-15_WEB_LINKS.pdf
+    rationale: >-
+      Correction before pre-registration (Paul, 2026-10-19, D-210): the case used the production default (1.5,
+      uniform 1.0-2.0, set for Pennsylvania); Grand Rapids's own pre-reform requirement replaces it, as for Raleigh.
+      Read by a blind reviewer from the city's archived ordinance only. An input, not an outcome.
+    evidence: rule
+    last_reviewed: 2026-10-19
   - id: adu_prior_mature_rate_urban
     label: ADU permits per single-family home per year at maturity after by-right reform, urban California counties (pre-2017 evidence)
     value: 0.00187

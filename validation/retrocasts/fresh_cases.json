@@ -24,7 +24,7 @@
     },
     {
      "case": "TC-11-21",
-     "what": "Parking minimums removed for residential uses (probable; strike-through not confirmed in the extracted text)",
+     "what": "Vehicle parking minimums repealed for all uses citywide (confirmed 2026-10-19 from the adopted ordinance 352-TC-464, Sec. 7.1.1.B.1: \"No parking is required for vehicles\"; D-210). Earlier text: 'Parking minimums removed for residential uses (probable; strike-through not confirmed in the extracted text)'",
      "effective": "2022-05-14"
     },
     {
@@ -145,6 +145,13 @@
     "ots_proof": "prereg.json.ots",
     "status": "not yet created: made by `uv run python -m pipeline.retrocast timestamp <case>` after the pre-registration is committed and pushed; the prereg's external_timestamp field names the tag and the proof",
     "folder": "validation/retrocasts/raleigh_missing_middle_2021/"
+   },
+   "definition_approval": {
+    "status": "approved",
+    "by": "Paul",
+    "on": "2026-10-19",
+    "decision": "D-210",
+    "what": "case definition, blind lot share and overlay approved as recommended; 11 general values kept; pre-reform parking 2 spaces per home"
    }
   },
   {

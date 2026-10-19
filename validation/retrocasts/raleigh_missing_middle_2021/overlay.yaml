@@ -1,5 +1,6 @@
-# Pre-reform refit for the Raleigh missing-middle fresh case (as of 2020-12-31; D-203). PROPOSED, AWAITING PAUL: not
-# approved; make prereg-fresh refuses while `status` below starts with "proposed".
+# Pre-reform refit for the Raleigh missing-middle fresh case (as of 2020-12-31; D-203). Approved by Paul 2026-10-19 (D-210):
+# the blind lot share and the 11 general values carried from Grand Rapids, plus Raleigh's pre-reform parking minimum
+# (parking_spaces_required_per_unit = 2, from the pre-2021 UDO text).
 # Raleigh-specific value: place_sf_only_share, from a blind derivation of the TC-5-20 ordinance text and the city's
 # adoption record (validation/retrocasts/raleigh_missing_middle_2021/blind_overlay_derivation.md). Every other value is
 # carried unchanged from the approved Grand Rapids overlay, whose sources all predate 2018-12-17 and so also predate this
@@ -10,7 +11,6 @@
 # overlay; here the ADU priors do not enter the scored quantity (2-4 unit buildings), and the values are kept unchanged.
 # Mapping of TC-5-20's provisions to the model and the bias direction of each unmodelled one: approval_summary.md.
 version: retrocast-refit-raleigh_missing_middle_2021
-status: "proposed, awaiting Paul (2026-10-19)"
 parameters:
   - id: mm_portland_rate_per_1000
     label: Middle homes per 1,000 single-family-only lots per year at maturity (pre-2020 evidence, widened)
@@ -148,6 +148,25 @@ parameters:
       Private covenants are not zoning and are not counted (would lower the share). No pre-2021 count of lots by
       zoning district was found, so the range is wide.
     evidence: judgment
+    last_reviewed: 2026-10-19
+  - id: parking_spaces_required_per_unit
+    label: Parking spaces Raleigh's zoning required per home before TC-11-21 (single- and two-unit living)
+    value: 2
+    distribution: { type: fixed }
+    units: spaces per home
+    source: >-
+      Raleigh UDO Sec. 7.1.2.C, 6th supplement (effective 2018-09-01): "Single-unit living (all parking on lot)
+      2 spaces per unit", and two-unit living the same. Unchanged on 2020-12-31: TC-1(A)-20 (ordinance
+      2020-119-TC-434, effective 2020-07-12) changed only multi-unit rows, and TC-11-21 (2022) strikes the same
+      "2 spaces per unit" as the existing text.
+    citation: >-
+      http://web.archive.org/web/20190217000652/https://www.raleighnc.gov/content/extra/Books/PlanDev/UnifiedDevelopmentOrdinance/188/index.html ;
+      https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR22/TC-01A-20-ORD.pdf ;
+      https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR22/TC-11-21-ORD.pdf
+    rationale: >-
+      Paul, 2026-10-19 (D-210): Raleigh's own pre-reform requirement replaces the production default (1.5, set for
+      Pennsylvania). A rule read from the ordinance, so fixed. Read by a blind reviewer from official texts only.
+    evidence: rule
     last_reviewed: 2026-10-19
   - id: adu_prior_mature_rate_urban
     label: ADU permits per single-family home per year at maturity after by-right reform, urban California counties (pre-2017 evidence)
