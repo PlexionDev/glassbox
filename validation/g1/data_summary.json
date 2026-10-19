@@ -30,12 +30,12 @@
  ],
  "national": {
   "composition": "sum of 47 states (50 states and DC minus the 4 holding a sealed county in any year), fixed over time",
-  "quarters": 150,
+  "quarters": 154,
   "first": "1988Q1",
   "last": "2026Q2"
  },
  "state": {
-  "state_quarters": 7668,
+  "state_quarters": 7770,
   "states": 51,
   "first_year": 1988,
   "last_year": 2026,
@@ -48,7 +48,7 @@
   },
   "real_time": "current-month files are first releases (not revised below the region level); posting times date the release from 2016-10 on, earlier files were re-posted in bulk on 2016-09-30",
   "median_imputed_share_2022_on_unmasked": 0.2283,
-  "first_available": "1988-05-01",
+  "first_available": "1988-06-01",
   "last_available": "2026-07-24"
  },
  "county_quarterly": {

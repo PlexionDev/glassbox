@@ -385,6 +385,15 @@ county type are no-worse checks (N0, N2), under D-211's 0.02 log-point margin an
 
 ## 11. Pre-registration plan (registered after G0, before any fit)
 
+**Registered 2026-10-19 as `validation/g1/e155_prereg.json`.** That file is binding where it differs from this
+section. It differs in four places:
+
+- N4 (retrocasts) and N6 (scenario coverage) are not run in the first scoring, and both are required before any
+  adoption.
+- Bust targets T4–T5 are reported separately.
+- Coverage and WIS are gated on the origin-safe origins 2016, 2018 and 2019.
+- The defaults (γ = 0, L = 2, no width factor) and the start-level choices are fixed.
+
 **Gate rule.** D-211 (Paul, 2026-10-19; commit 25985b9) applies to experiments registered from now on, so it
 governs G1:
 

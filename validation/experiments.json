@@ -5616,17 +5616,18 @@
    "hypothesis": "A hierarchical national -> state (quarterly) -> county (annual shares) transition model with current signals damped over the horizon (w(h) = phi^h, rates by multi-step loss), partially pooled county responses (D-136), common-random-number simulation and within-draw aggregation may reduce the baseline's expansion and pooled bias and beat last1/last3 without the pooled and rural bias shifts that stopped E-141/E-143 (D-184). Nothing fitted or scored at this stage.",
    "change": "docs/G1-DESIGN.md (design); pipeline/g1_data.py (BPS state monthly 1988-, county monthly 2000-, annual files; sealed county-years and state-years dropped at parse; imputation and coverage flags; outputs/g1/*.parquet, validation/g1/provenance.json, validation/g1/data_summary.json); cli/g1-sim.ts and cli/g1-feasibility.ts (simulator prototype outside model/src, synthetic data only; validation/g1/feasibility.json); tests/model/g1-sim.test.ts. No production code or value changes; goldens byte-identical.",
    "commands": [
-    "uv run python -m pipeline.g1_data fetch",
-    "uv run python -m pipeline.g1_data build",
-    "node cli/g1-feasibility.ts --write",
-    "make test",
-    "make golden",
-    "make golden-ci",
-    "make rules-check"
+    "uv run --frozen python -m pipeline.g1_data build && uv run --frozen python -m pipeline.g1_data export",
+    "champion: node cli/baseline-backtest.ts (flags above; outputs/g1/champ_*.json)",
+    "node cli/g1-backtest.ts --geometry champion --champion-state outputs/g1/champ_cycle_state.json --out outputs/g1/g1_champion.json",
+    "node cli/g1-backtest.ts --geometry production --origins 2005,...,2019 --champion-state outputs/g1/champ_prod_state.json --out outputs/g1/g1_production.json",
+    "uv run --frozen python -m pipeline.g1_score   # validation/g1/e155_result.json"
    ],
    "decision": "pending",
-   "note": "design stage; pre-registration (expected result and gate, docs/G1-DESIGN.md section 11) to be committed after G0 reports and before any fit",
-   "decisions": "D-209"
+   "note": "pre-registered 2026-10-19 (validation/g1/e155_prereg.json); design stage and data in the earlier commits",
+   "decisions": "D-209",
+   "expected": "Uncertain. The bridge year's published quarter should help year 1 at state level (T3, N8 is the check that the gain is not only the bridge year). T1 (the expansion-period low bias) is unlikely to improve much: G1 holds the recent level like the champion and draws shocks from both phases. Prior probability of passing every gate below one half.",
+   "rule": "Registered in validation/g1/e155_prereg.json (fixed before any G1 row was generated or scored). Targets T1 |pooled bias| E-058, T2 county MAE, T3 state MAE: each improves by more than one state-block bootstrap SE. Bust targets T4 bust |bias|, T5 bust-start county coverage and WIS: reported separately (Paul 2026-10-19), not in the adoption rule. No-worse (D-211 margins + 2-SE guard; D-191 value beside): N0 full-cycle and bust |bias|; N1 coverage (county/state five-year total, origin-safe origins; county by D-207 groups); N2 bias by type; N3 WIS; N4 retrocasts and N6 scenario coverage not run here and required before adoption; N5 downturn guard; N7 release rows; N8 production geometry. ADOPT only if all targets and run checks pass and then N4 and N6 pass.",
+   "registered": "2026-10-19"
   },
   {
    "id": "E-156",
