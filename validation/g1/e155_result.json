@@ -917,5 +917,15 @@
   "state_production_geometry": 681
  },
  "masked_states": "absent (D-157)",
- "release_rows_file": "validation/release_validation_states.json"
+ "release_rows_file": "validation/release_validation_states.json",
+ "review": {
+  "reviewer": "independent code-reviewer, 2026-10-19",
+  "verdict": "APPROVE (not adopted stands; no finding can turn T1 and T2 into passes)",
+  "fix_before_any_rerun": [
+   "state score rows still include locked-family counties (county rows are locked-free); drop them from both arms' state sums",
+   "residual pools centred on a mean that includes the bridge quarters; centre the 4 x years pool itself",
+   "the bridge year's share of G1's change (G1-DESIGN section 11) was not reported; add the year-1 vs years-2-5 split"
+  ],
+  "minor": "sealed guard keyed on origin not target years (harmless here); 19-quantile WIS and placebo values not reported; N7 hard-coded; unpaired state rows not counted (up to 12 of 376 E-058 rows); --bridge-years side outputs (trend10, drift, settings) not shifted (unused); robustness and test gaps"
+ }
 }
