@@ -161,6 +161,13 @@ ${table("lower", "State House districts")}
 ${table("upper", "State Senate districts")}`;
 }
 
+/** D-223: the caution beside the headline for this kind of bill (model-limits.json headline_caution), references as literals. */
+function headlineCaution(kind: string): string {
+  const e = MODEL_LIMITS[kind] as { headline_caution?: string } | string | undefined;
+  if (!e || typeof e === "string" || !e.headline_caution) return "";
+  return ` <strong>${h(e.headline_caution).replace(/D-\d{3}|E-\d{3}c?/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</strong>`;
+}
+
 /** D-222: the model's own limits for this kind of bill (model-limits.json), with limit, decision and experiment references as literals. */
 function modelLimit(kind: string): string {
   const e = MODEL_LIMITS[kind];
@@ -179,7 +186,7 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachL
 <p>One model run through the documented interface (lever-settings document to the model's command line; run file back as a run-bundle reference). Run ${s(run, "/run_id")}, model code ${s(run, "/reproduce/model_code_sha256")}, law snapshot ${s(run, "/law/as_of")}.</p>
 <h2>Statewide</h2>
 <ul><li>Homes likely to be permitted over five years under current law (baseline): ${rng(run, "/baseline/five_year_total")}.</li>
-<li>With the starter bill's provisions, relative to current law: ${rng(run, sc.headline)} more homes.</li>${clock}</ul>
+<li>With the starter bill's provisions, relative to current law: ${rng(run, sc.headline)} more homes.${headlineCaution(bill.bill)}</li>${clock}</ul>
 <p>Confidence: the <span class="k" data-lit="interval">80%</span> range is the statement of confidence; the middle value is not a point forecast.</p>
 ${context(run, bill)}
 <h2>Districts</h2>

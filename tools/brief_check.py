@@ -21,7 +21,8 @@ Anchor markup (the same inline HTML in Markdown and HTML files):
          odds_q (shown "a in b" = 1 − NN/100 for a pointer ending in pNN) | odds_qle (shown "a in b" = NN/100) |
          pct_under_log (a median signed log error v, actual over estimate, shown as the share the estimate runs under:
          100 × (1 − e^−v), whole percent) | pct_over_log (the same v shown as the share the estimate runs over:
-         100 × (e^−v − 1), whole percent)
+         100 × (e^−v − 1), whole percent) | ratio_exp_neg (D-223: a log error v shown as a whole-number ratio,
+         e^−v to the nearest whole number)
   <span class="k" data-lit="interval">80%</span>   literal kinds: see LITERALS below
 Sources: HTML <meta name="glassbox-sources" content='{"run": "docs/generated/runs/pa.json", ...}'>;
          Markdown first line <!-- glassbox-sources: {...} -->.
@@ -180,6 +181,11 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
             pass
         elif t.endswith(("%", "×")) or "$" in t:
             return f"text {text!r}: unit signs belong outside a {rule} anchor"
+        if rule == "ratio_exp_neg":
+            # D-223: a log error shown as a whole-number ratio, exp(-value) to the nearest whole number.
+            v = need_number(value)
+            want = math.exp(-v)
+            return None if "." not in t and abs(d - want) <= 0.5 + 1e-9 else f"text {text!r} is not exp(-{v!r}) = {want:.3g} to the nearest whole number"
         if rule == "exact":
             v = need_number(value)
             return None if d == v else f"text {text!r} != value {v!r}"
