@@ -40,6 +40,8 @@ license_aliases:
 max_file_bytes: 5000000
 fixture_dir: data/sample
 max_fixture_bytes: 1000000
+# D-218: frozen inputs (no permitted re-download), each listed with its SHA-256 in data/frozen/manifest.json.
+frozen_dir: data/frozen
 data_extensions: [".parquet", ".csv", ".geojson", ".shp", ".gpkg", ".tif", ".tiff", ".zip", ".xlsx", ".dat", ".feather", ".arrow"]
 
 # R5 — personal data. Column names that must never appear in fixtures.

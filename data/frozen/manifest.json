@@ -1,0 +1,171 @@
+{
+ "decision": "D-218",
+ "description": "Frozen BLS inputs (Paul, 2026-10-19: LAUS and PPI frozen at their current vintages; committed with checksums so the one-command setup reproduces them exactly). make data-live (live mode) copies each file into data/processed after checking its SHA-256 and never downloads LAUS or PPI from BLS (D-217 refuses those URLs). The tables are the processed outputs of the last fetches (adapters.national.bls_laus and bls_ppi); the raw files' URLs and SHA-256s are listed for provenance.",
+ "files": [
+  {
+   "source_id": "bls_laus_county",
+   "table": "laus_county_annual",
+   "file": "data/frozen/bls_laus/laus_county_annual.parquet",
+   "bytes": 1124631,
+   "sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8",
+   "fetched_at": "2026-10-16T12:31:02+00:00",
+   "version": "Annual averages 2000\u20132025 as published in the May 2026 release (2025 = 11-month average)",
+   "fetched_from": [
+    "https://www.bls.gov/lau/laucnty00.xlsx",
+    "https://www.bls.gov/lau/laucnty01.xlsx",
+    "https://www.bls.gov/lau/laucnty02.xlsx",
+    "https://www.bls.gov/lau/laucnty03.xlsx",
+    "https://www.bls.gov/lau/laucnty04.xlsx",
+    "https://www.bls.gov/lau/laucnty05.xlsx",
+    "https://www.bls.gov/lau/laucnty06.xlsx",
+    "https://www.bls.gov/lau/laucnty07.xlsx",
+    "https://www.bls.gov/lau/laucnty08.xlsx",
+    "https://www.bls.gov/lau/laucnty09.xlsx",
+    "https://www.bls.gov/lau/laucnty10.xlsx",
+    "https://www.bls.gov/lau/laucnty11.xlsx",
+    "https://www.bls.gov/lau/laucnty12.xlsx",
+    "https://www.bls.gov/lau/laucnty13.xlsx",
+    "https://www.bls.gov/lau/laucnty14.xlsx",
+    "https://www.bls.gov/lau/laucnty15.xlsx",
+    "https://www.bls.gov/lau/laucnty16.xlsx",
+    "https://www.bls.gov/lau/laucnty17.xlsx",
+    "https://www.bls.gov/lau/laucnty18.xlsx",
+    "https://www.bls.gov/lau/laucnty19.xlsx",
+    "https://www.bls.gov/lau/laucnty20.xlsx",
+    "https://www.bls.gov/lau/laucnty21.xlsx",
+    "https://www.bls.gov/lau/laucnty22.xlsx",
+    "https://www.bls.gov/lau/laucnty23.xlsx",
+    "https://www.bls.gov/lau/laucnty24.xlsx",
+    "https://www.bls.gov/lau/laucnty25.xlsx"
+   ],
+   "raw_files": [
+    {
+     "url": "https://www.bls.gov/lau/laucnty00.xlsx",
+     "sha256": "91c89f7f2b2400d67cc5dcb9910f242d77a25fc79b7eee28da344e5b599be670"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty01.xlsx",
+     "sha256": "8041446b75c5dd7a9443f04e96341b3f8565a217cd923c0172295ea403e3f4b7"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty02.xlsx",
+     "sha256": "ca89d09aae32771a009835450bde072ccff444eadcd97209a5c3514ee583f5b6"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty03.xlsx",
+     "sha256": "1580f9c25398f78241781cd1c79c11e864fd17b135f873958ca9fe1d132e2e58"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty04.xlsx",
+     "sha256": "b9657677acb37b284e15a379e35935758ba0f1f92b5b75e04c56cb6fe7e533b6"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty05.xlsx",
+     "sha256": "469a6d765314a824001d3335d4839d792f2d24a3dd8c26479d7cee4bf33c3c6b"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty06.xlsx",
+     "sha256": "890603a5b4cda4511a4dec45a14a15ad4b038373c7ed6c21163bd7d7e44ce777"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty07.xlsx",
+     "sha256": "84d270794ccea6db74d59d83e16a702875280c10b410bdd32ad1112dabece036"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty08.xlsx",
+     "sha256": "2603e8bc27e188f583a7678cd5a81ac6adf6aab99c08f72194fe49717b5d7f3e"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty09.xlsx",
+     "sha256": "93149a375e4cfcc64b134d6774a584fbc1797d9c9f0ee57be48154014e0c91fd"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty10.xlsx",
+     "sha256": "37708f73d6cc6b0c60abfaa016abf2a733dae3f1e35873129fe4ab3c656db27c"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty11.xlsx",
+     "sha256": "e0d753c03fed62fbd3b64215b9ec466f67cfdbdd8e6a0cb59eb3a4045e5f4a34"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty12.xlsx",
+     "sha256": "3751a42b4a3a85fad214a1a4829bac06ee9401f58b7e625199d6ecb590f09043"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty13.xlsx",
+     "sha256": "9425c033000696fcb9ee5572d76a4b181cdba32a4951611f5e9fb006aef811cf"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty14.xlsx",
+     "sha256": "1c44e4dea9068a332846d2b4781e21e3b471d1aa3648ca5fa4970600aca2c9d0"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty15.xlsx",
+     "sha256": "664648657cb762c3d08000d9c7751601f7a63aade2bdd38e6578da2f06b0a85c"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty16.xlsx",
+     "sha256": "c0b092ce596f41cb8a08eabacdd842b183bb54b2d730a96b9912e8632bdf324a"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty17.xlsx",
+     "sha256": "9d322016847535cd6a0bf5cb451b2767f2ce04b2cb99da8793341ee2663a17d6"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty18.xlsx",
+     "sha256": "d354bb58f8726aca7d065922b8595edf0ad4c264c0dff61450f89bbcb22fadc5"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty19.xlsx",
+     "sha256": "f732ffd9a8a842b42eb52f5c025e39811fc9836ce3d4057bdee016593ecccea4"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty20.xlsx",
+     "sha256": "e7d35d1336a0b1f1eaa160c6b617ed8a8ea649928cd11cdf8bc65b1f91aca362"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty21.xlsx",
+     "sha256": "fc1dc4416442acb985ed3972d512f240b3742834ef420b6f2afba14062c0ce3b"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty22.xlsx",
+     "sha256": "d293e7b7193c23154c7e4a5b5fdfc6ea34e4ae1255e3871463343b5379ca0763"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty23.xlsx",
+     "sha256": "d5d7b3a80c941f96f1a38a76ac088532eb7f1c7fd0c28cf7718519a194f807be"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty24.xlsx",
+     "sha256": "fe330b9f9c96a2338d125b9b0729132a5be7ffbe392a94385f135416eb3e889e"
+    },
+    {
+     "url": "https://www.bls.gov/lau/laucnty25.xlsx",
+     "sha256": "8b7d01a87807bbeb13cf18db9ee1cb393273803a5384f4f48262048fb37b1505"
+    }
+   ]
+  },
+  {
+   "source_id": "bls_ppi_residential_inputs",
+   "table": "ppi_residential_inputs_annual",
+   "file": "data/frozen/bls_ppi/ppi_residential_inputs_annual.parquet",
+   "bytes": 2571,
+   "sha256": "5c645684feda0e3190e78ad4fb976af742dc3f4eaf732f180cfd03044bfa16d1",
+   "fetched_at": "2026-10-15T14:00:37+00:00",
+   "version": "Monthly from December 2014 (= 100); averaged to years; partial years flagged",
+   "fetched_from": [
+    "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+   ],
+   "raw_files": [
+    {
+     "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+     "sha256": "4f423146d127f90f22dc44f3f6163eb457a59c7de298f0386745b9b85ba30ebd"
+    },
+    {
+     "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+     "sha256": "0f3474c79dc67fd0e94242cab9e583a4936b14ee92fbf3db4217917e02328fa6"
+    }
+   ]
+  }
+ ]
+}

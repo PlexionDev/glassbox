@@ -39,6 +39,9 @@ def load_sources(path: Path = SOURCES, retrocast: bool = False) -> list[dict]:
             if not x.get("districts_only") and not x.get("city_permits_only") and (retrocast or not x.get("retrocast_only"))]
 
 
+from pipeline.source_access import AccessRefused  # noqa: E402
+
+
 def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
     """Put the source's raw files in raw_dir; return one record per file."""
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -68,6 +71,34 @@ def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
     return records
 
 
+FROZEN_MANIFEST = ROOT / "data/frozen/manifest.json"
+
+
+def use_frozen(source: dict, out_dir: Path) -> dict:
+    """Copy a frozen table (D-218) into data/processed after checking its SHA-256 against data/frozen/manifest.json."""
+    entry = next((e for e in json.loads(FROZEN_MANIFEST.read_text())["files"] if e["source_id"] == source["id"]), None)
+    if entry is None or entry["file"] != source["frozen"]:
+        raise SystemExit(f"{source['id']}: {source['frozen']} is not listed in {FROZEN_MANIFEST.relative_to(ROOT)}")
+    src = ROOT / entry["file"]
+    if sha256_of(src) != entry["sha256"]:
+        raise SystemExit(f"{source['id']}: {entry['file']} does not match its SHA-256 in the frozen manifest (D-218)")
+    out = out_dir / f"{entry['table']}.parquet"
+    shutil.copyfile(src, out)
+    if sha256_of(out) != entry["sha256"]:
+        raise SystemExit(f"{source['id']}: copy of {entry['file']} is not byte-identical")
+    print(f"  frozen (D-218): {entry['file']} -> {out.name} (SHA-256 {entry['sha256'][:12]})", flush=True)
+    return {"id": source["id"], "name": source["name"], "publisher": source["publisher"], "license": source["license"], "version": entry["version"],
+            "status": "frozen (D-218)", "frozen_file": entry["file"], "fetched_at": entry["fetched_at"], "fetched_from": entry["fetched_from"],
+            "files": entry["raw_files"], "table": entry["table"], "output_sha256": entry["sha256"]}
+
+
+def _previous_record(out_dir: Path, source_id: str) -> dict | None:
+    p = out_dir / "provenance.json"
+    if not p.exists():
+        return None
+    return next((x for x in json.loads(p.read_text()).get("sources", []) if x.get("id") == source_id), None)
+
+
 def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
     raw_root, out_dir = data_dir / "raw", data_dir / "processed"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -82,8 +113,18 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
         print(f"[{source['id']}] {source['name']}", flush=True)
         adapter = importlib.import_module(source["adapter"])
         raw_dir = raw_root / source["id"]
-        with bandwidth.source(source["id"]):  # the run's bandwidth report counts bytes per source id (D-190)
-            files = acquire(source, adapter, raw_dir, fixtures)
+        if source.get("frozen") and not fixtures:  # D-218: a frozen input is copied, checksum-verified, never downloaded
+            provenance["sources"].append(use_frozen(source, out_dir))
+            continue
+        try:
+            with bandwidth.source(source["id"]):  # the run's bandwidth report counts bytes per source id (D-190)
+                files = acquire(source, adapter, raw_dir, fixtures)
+        except AccessRefused as exc:  # D-217: a definitive refusal; the source is limited and its committed table kept
+            print(f"  limited (D-217): {exc}; the committed table is kept", flush=True)
+            prev = _previous_record(out_dir, source["id"])  # the kept table keeps its provenance record
+            provenance["sources"].append({**(prev or {"id": source["id"], "name": source["name"]}), "status": "limited (D-217)", "reason": str(exc),
+                                          "limited_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+            continue
         table = drop_pii_columns(adapter.clean(raw_dir, source))
         table_name = source.get("table", adapter.TABLE)  # one adapter can serve several vintages
         out = out_dir / f"{table_name}.parquet"

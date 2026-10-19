@@ -295,3 +295,16 @@ def test_r19_prediction_interval_allowed_only_in_technical_text():
     assert r19_copy_violations("docs/POLICY_SCENARIO_COMPARISON.md", txt)
     # Only the statistical term is allowed; other forms stay banned in technical text.
     assert r19_copy_violations("docs/EVIDENCE-BASE.md", "The model predicts 5% more homes.")
+
+
+def test_r4_admits_only_listed_frozen_files_with_matching_sha():
+    """D-218: data/frozen files pass R4 only when the manifest lists them with their SHA-256."""
+    rules_check._FROZEN = None
+    listed = rules_check.frozen_manifest()
+    assert "data/frozen/bls_laus/laus_county_annual.parquet" in listed and "data/frozen/bls_ppi/ppi_residential_inputs_annual.parquet" in listed
+    r = rules_check.r4_data(sorted(listed) + ["data/frozen/manifest.json"])
+    assert r.status == "PASS", r.details
+    rules_check._FROZEN = {}  # nothing listed (e.g. a changed file): the same files fail
+    r = rules_check.r4_data(sorted(listed))
+    assert r.status == "FAIL" and len(r.details) == 2 and all("not listed" in f for f in r.details)
+    rules_check._FROZEN = None
