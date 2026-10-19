@@ -1,0 +1,55 @@
+{
+ "decision": "D-207",
+ "ruled_by": "Paul, 2026-10-19",
+ "instruction": "Evaluation reporting: add weighted interval scores and coverage by horizon, county size, type and cycle phase. Propose (don't apply retroactively) a prospective version of the 'no worse' rule with practical margins fixed in advance, reported beside the current rule. Report each step against the humming table, with coverage shown as an exact figure next to its 80% target.",
+ "status": "fixed before any breakdown was computed and before the side-by-side table was computed; reporting only: no model output, golden output, gate or past decision changes",
+ "wis": {
+  "citation": "Bracher J, Ray EL, Gneiting T, Reich NG (2021). Evaluating epidemic forecasts in an interval format. PLoS Computational Biology 17(2): e1008618. https://doi.org/10.1371/journal.pcbi.1008618 (correction: PLoS Comput Biol 18(10): e1010592). Checked against arXiv:2005.12881v3 (2021-01-08), section 2.2, equations (1), (2) and (4).",
+  "interval_score": "IS_alpha(F, y) = (u - l) + (2 / alpha) (l - y) 1(y < l) + (2 / alpha) (y - u) 1(y > u), for the central (1 - alpha) range [l, u]",
+  "definition": "WIS(F, y) = 1 / (K + 1/2) x ( w_0 |y - m| + sum_{k=1..K} w_k IS_{alpha_k}(F, y) ), w_0 = 1/2, w_k = alpha_k / 2 (equations 1 and 2); equal to 1 / (2K + 1) x sum over the 2K + 1 quantiles of 2 (1(y <= q_tau) - tau)(q_tau - y) (equation 4), which the unit test checks",
+  "quantiles_used": "the median and the 80% and 50% central ranges the back-test saves for every row (p10, p25, p50, p75, p90): K = 2, alpha = 0.2 and 0.5; the same set for horizon years and five-year totals so every breakdown is on one footing",
+  "scale": "log(units + 1), as the existing 80% interval score (validation/baseline_benchmarks.json definitions); lower is better",
+  "aggregate": "mean over rows; SE and 95% interval by the state-cluster bootstrap of pipeline/humming.py (2,000 replicates, seed 143)"
+ },
+ "rows": {
+  "horizon_size_type": "E-058 held-out back-test rows (start years 2010-2014, 2016, 2018, 2019; leave-one-origin-out production ranges; the humming criterion 1 basis): the benchmark-table command of cli/baseline-backtest.ts plus --rows yes --row-decimals 6 --row-quantiles --short-rows --short-years 5 (reporting flags only); horizon rows are the county x start-year rows scored as five-year totals",
+  "cycle_phase": "the E-108b full-cycle back-test rows (start years 2005-2020; the pipeline/cycle_bias.py command plus --row-quantiles)",
+  "checks": "the script refuses to write unless the regenerated rows reproduce the committed figures: E-058 county 80% and 50% coverage, total and each horizon year (validation/baseline_humming_rows.json cells), and the cycle file's median signed log error for the full cycle, bust and expansion (validation/baseline_cycle_bias.json)"
+ },
+ "breakdowns": {
+  "horizon": "forecast years 1, 2, 3, 4, 5 (each year's own draws)",
+  "county_size": {
+   "measure": "permits in the five years before the start year (the avg5 benchmark point: last-5-year average x 5), known when the forecast is made; never the outcome",
+   "bins": ["under 20", "20 to 100", "over 100 to 1,000", "over 1,000"],
+   "edges": "x < 20; 20 <= x <= 100; 100 < x <= 1000; x > 1000 (the back-test's existing size-band edges 20 and 100, plus 1,000 for the largest counties)"
+  },
+  "county_type": ["rural", "suburban", "urban"],
+  "cycle_phase": {
+   "bust": "start years 2005-2009",
+   "expansion": "start years 2010-2019",
+   "other": "start year 2020 (in the full cycle only, as validation/baseline_cycle_bias.json)"
+  },
+  "levels": "county five-year totals unless stated; horizon rows are county annual values"
+ },
+ "reported_per_bin": "coverage of the 80% (p10-p90) and 50% (p25-p75) ranges with state-cluster 95% intervals; mean WIS with its state-cluster SE and 95% interval; rows; independent cases (states); state x start-year folds",
+ "exclusions": {
+  "no_inspection": "Washington (53), North Carolina (37), Michigan (26) and Montana (30) are dropped from every new breakdown before any figure is computed (D-157; validation/no_inspection.json)",
+  "sealed": "sealed county-years are dropped by the back-test at load (D-087, D-151)",
+  "locked": "the locked test set lists no baseline-permit family (validation/locked_test_set.json families: eligible_lots, lot_room, sibling_zoning, fees, adu_uptake, demand), so no locked unit is in these rows"
+ },
+ "gating": "none: reporting rows in humming criterion 1 and the scorecard; no existing criterion or status changes",
+ "proposed_no_worse_rule": {
+  "status": "PROPOSED, not in force; not applied retroactively",
+  "rule": "a 'no worse' check passes when the candidate's change in the worse direction is at most the practical margin fixed below (point estimate); the state-clustered SE of the paired change is reported beside it, and a pass is marked 'clear' when the change plus one SE is also within the margin. Target gates, count floors (2% or 2 homes) and the humming targets are unchanged.",
+  "margins": {
+   "bias": {"metric": "|median signed log error|, pooled, each county type and each cycle phase", "margin": 0.02, "unit": "log points (about 2% of permits)"},
+   "coverage_county": {"metric": "|coverage - nominal| of county 80% and 50% ranges", "margin": 0.02, "unit": "share (2 points)"},
+   "coverage_state": {"metric": "|coverage - nominal| of state 80% and 50% ranges", "margin": 0.03, "unit": "share (3 points)"},
+   "score_county": {"metric": "county WIS, 80% interval score or mean absolute log error", "margin": 0.01, "unit": "relative increase (1%)"},
+   "score_state": {"metric": "state WIS or mean absolute log error", "margin": 0.03, "unit": "relative increase (3%)"},
+   "score_retrocasts": {"metric": "mean interval score / actual over the six tuning retrocasts", "margin": 0.05, "unit": "relative increase (5%)"}
+  },
+  "noise_basis": "validation/noise_tolerances.json (no-signal placebo SEs of paired changes): each margin is at least about one placebo SE of its metric, so noise alone rarely fails it",
+  "side_by_side": "computed after this file is committed, from the six experiments registered under D-191 (E-146, E-147, E-148, E-149, E-150, E-152), reading their committed result files only; nothing re-run. The result files were opened to list their metrics before the margins were set; the margins come from the noise file and the practical scales above, not from those results."
+ }
+}
