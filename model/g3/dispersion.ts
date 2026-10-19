@@ -104,7 +104,8 @@ export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], 
   if (p.shape === "log" && !((p.sigmaUp ?? 0) >= 0 && (p.sigmaDown ?? 0) >= 0)) throw new Error("sigmaUp and sigmaDown must be >= 0");
   if (p.shape === "nb" && !((p.size ?? NaN) > 0)) throw new Error("nb shape needs size > 0");
   const kappa = p.downturnStress ?? 1;
-  if (!(kappa >= 1)) throw new Error("downturnStress must be >= 1 (a widening)");
+  if (!(Number.isFinite(kappa) && kappa >= 1)) throw new Error("downturnStress must be finite and >= 1 (a widening)");
+  if (kappa !== 1 && p.shape !== "log") throw new Error("downturnStress applies to the log shape only (small-count counties keep their fitted shape)");
   const H = yearDraws.length;
   const theta = p.theta;
   if (theta && theta.length !== H) throw new Error(`theta has ${theta.length} years, draws have ${H}`);

@@ -130,4 +130,6 @@ test("downturn stress (scenario only): widens the downside only, median held, 1 
   const M = quantile(s0, 0.5);
   assert.ok(Math.abs(Math.log(M / quantile(s1, 0.1)) / Math.log(M / quantile(s0, 0.1)) - 1.25) < 0.01);
   assert.throws(() => applyDispersion(draws(400, 0.4, 1).total, draws(400, 0.4, 1).years, { ...prm, downturnStress: 0.8 }));
+  assert.throws(() => applyDispersion(draws(400, 0.4, 1).total, draws(400, 0.4, 1).years, { ...prm, downturnStress: Infinity }));
+  assert.throws(() => applyDispersion(draws(8, 0.4, 1).total, draws(8, 0.4, 1).years, { shape: "nb", size: 2, downturnStress: 1.25 }));
 });
