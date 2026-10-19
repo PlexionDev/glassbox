@@ -1,6 +1,7 @@
 {
  "description": "Model-freeze criteria (docs/TUNING-PROGRAM.md, 'Freeze criteria updated (Paul, approved)', 2026-10-17), one entry per item, so `make prereg-fresh` can check that items 5-9 are done before Raleigh and Grand Rapids are pre-registered (item 10). Status 'done' needs evidence (decisions, experiments or commits). Change a status only with Paul's sign-off, in the same commit as the evidence; the freeze tag is cut after it.",
  "source": "docs/TUNING-PROGRAM.md",
+ "signing": "not required (Paul, 2026-10-19, D-203: 'no signing, OpenTimestamps plus pushed hash'): make prereg-fresh never needs a signing key; prereg/<case> tags are unsigned annotated tags, recorded as unsigned; the timestamp is the OpenTimestamps proof plus the pushed commit hash",
  "items": [
   {"item": 1, "text": "Stage D's open items are closed", "status": "done", "evidence": "TUNING-PROGRAM.md marks it done: E-055, E-048, E-069, bias disclosed; E-105 diagnosed, not adopted (D-142)"},
   {"item": 2, "text": "E-056 is decided", "status": "done", "evidence": "TUNING-PROGRAM.md marks it done"},
@@ -11,7 +12,7 @@
   {"item": 7, "text": "The missing-middle re-tune on the scored tuning cases is run and decided (adopted only if it beats the current model leave-one-case-out; includes the Austin SF-3 double count)", "status": "open", "evidence": ""},
   {"item": 8, "text": "The model-changing weakness fixes are done: W1 evidence base, W2 permit-level truth, W4 Pennsylvania implementation tracker, W6 rent and price module or an explicit 'not estimated'", "status": "open", "evidence": ""},
   {"item": 9, "text": "Golden tests are re-run on the freeze candidate (masked states by hash only, D-157)", "status": "open", "evidence": ""},
-  {"item": 10, "text": "Raleigh and Grand Rapids are pre-registered from the freeze candidate, after items 5-9 (make prereg-fresh MODEL=<model-freeze-* tag>)", "status": "open", "evidence": ""},
+  {"item": 10, "text": "Raleigh and Grand Rapids are pre-registered from the freeze candidate, after items 5-9 (make prereg-fresh MODEL=<model-freeze-* tag>); no signing key needed (D-203)", "status": "open", "evidence": ""},
   {"item": 11, "text": "The locked test set is scored once", "status": "open", "evidence": ""}
  ]
 }

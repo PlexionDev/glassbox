@@ -1,14 +1,14 @@
 {
  "id": "raleigh_missing_middle_2021",
  "label": "fresh",
- "status": "proposed, awaiting Paul (2026-10-19): drafted only so the as-of inputs can be built and archived; the as-of date, the scored quantity and window, the scenario mapping, the unit cap, the Durham share and the judgment overlay are not approved. make prereg-fresh refuses while this field is present.",
+ "status": "proposed, awaiting Paul: the as-of date is ruled (2020-12-31, Paul 2026-10-19, D-203); the scored quantity and window, the scenario mapping, the unit cap, the Durham share and the judgment overlay are not yet approved. make prereg-fresh refuses while this field is present.",
  "open_before_prereg": [
-  "as-of date: fresh_cases.json gives 'e.g. 2021-07-01'; with it the first forecast year is 2022 (the harness starts the forecast after the as-of year) and the five-year window 2022-2026 cannot be scored before the 2026-12-15 submission (BPS 2026 place files come out about May 2027), and the harness refuses a fresh case scored on a sub-window. This draft uses 2020-12-31 (forecast 2021-2025; BPS through 2019, ACS 2014-2018), the last day of the year before adoption. Paul to choose.",
+  "as-of date: ruled 2020-12-31 (Paul, 2026-10-19, D-203: 'Raleigh as-of 2020-12-31'), the last day of the year before adoption; forecast 2021-2025, scorable before the submission; real-time vintages: BPS through 2019, ACS 2015-2019 (released 2020-12-10).",
   "unit cap per lot (pins.middle_max_units): TC-5-20 allows two-unit homes and townhouses in R-6; Missing Middle 2.0 (TC-20-21, 2022-08-08) adds more; not set in this draft (the benchmark's default applies).",
   "scenario mapping: missing middle plus the parking benchmark, which rests on TC-11-21 (effective 2022-05-14) removing residential parking minimums; fresh_cases.json records that repeal as probable (strike-through not confirmed in the extracted text): confirm it from the ordinance before the parking component is approved. The frequent-transit development option (TC-20-21) and transit overlays (TC-17A-20) are not modelled at city level.",
   "judgment overlay (validation/retrocasts/raleigh_missing_middle_2021/overlay.yaml: uptake rate, penciling anchor, ramp, single-family-only share): to be derived blind from pre-cutoff zoning text, as D-088 did for Grand Rapids; none exists.",
   "D-107: check whether an openly licensed City of Raleigh permit source can separate the bundle's units; otherwise state outcome.permit_truth_waiver.",
-  "Durham share (deviation from fresh_cases.json open item 1, which names 2020 Census place-by-county counts): those counts were released 2021-08-12, after the draft as-of date, so the draft uses the as-of ACS (primary_county_share_source). Paul to accept this source or choose another.",
+  "Durham share (deviation from fresh_cases.json open item 1, which names 2020 Census place-by-county counts): those counts were released 2021-08-12, after the draft as-of date, so the draft uses the as-of ACS 2015-2019 (primary_county_share_source). Paul to accept this source or choose another.",
   "approval: make prereg-fresh needs an \"approved\" record (by Paul, a date, and a D- number logged in docs/DECISIONS.md) and the status field removed."
  ],
  "disclosure": "FRESH CASE, DISCLOSURES: as listed in validation/retrocasts/fresh_cases.json for this case (exposure table, the D-118 literature sighting and the E-105 national totals). The national county permit table (data/processed) holds Wake and Durham counties' later years, processed in bulk and cut at the as-of year by the build; their sealed years are dropped from every fit (D-087). TC-2-23 (TOD revisions, effective 2023-11-02, content unverified) falls inside the 2021-2025 scoring window but outside the bundle.",
@@ -25,8 +25,8 @@
   "other_counties": [
    "37063"
   ],
-  "primary_county_home_share": 0.9958,
-  "primary_county_share_source": "ACS 2014-2018 5-year, B25001 housing units, summary level 155 (Raleigh city within Wake and within Durham): the latest release the harness treats as public on 2020-12-31 (pipeline/retrocast.py ACS_RELEASES, conservative rule: the 2015-2019 release, out about 2020-12-10, is not listed, so it counts as public only from 2021-01-01); uv run python -m pipeline.prereg_fresh share raleigh_missing_middle_2021",
+  "primary_county_home_share": 0.995,
+  "primary_county_share_source": "ACS 2015-2019 5-year (released 2020-12-10, the release public on the as-of date), B25001 housing units, summary level 155 (Raleigh city within Wake and within Durham): uv run python -m pipeline.prereg_fresh share raleigh_missing_middle_2021",
   "structure": "2-4",
   "components": [
    "missing_middle",

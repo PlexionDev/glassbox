@@ -385,3 +385,14 @@ def test_run_ts_reference_states_are_covered_by_the_seal_check():
     # every filter of the permit table keys on its own state or one of these constants
     for line in re.findall(r"permits\.filter\(\(r\) => ([^)]*)\)", src):
         assert "stateFips" in line or any(k in line for k in consts), line
+
+
+def test_d203_raleigh_uses_the_acs_release_public_on_its_as_of_date_and_signing_is_not_required(syn):
+    import datetime as dt
+    assert R.acs_vintage(dt.date(2020, 12, 31)) == 2019  # ACS 2015-2019 came out 2020-12-10
+    assert R.acs_vintage(dt.date(2020, 12, 10)) == 2018  # release day itself: not yet
+    assert json.loads((R.CASES / f"{F.CASE_IDS[0]}.json").read_text())["as_of_date"] == "2020-12-31"
+    repo = syn()
+    with F.bound_to(repo):
+        row = next(r for r in F.status() if r["what"].startswith("signing key"))
+    assert row["ready"] and "not required" in row["what"]
