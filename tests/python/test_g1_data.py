@@ -72,6 +72,7 @@ def test_availability_dates():
     assert G.monthly_available(2010, 12, None) == "2011-03-01"
     assert G.monthly_available(2020, 3, "2020-04-29 08:00") == "2020-04-29"
     assert G.annual_available(2019) == "2020-06-01"
+    assert G.monthly_available(2006, 9, "2018-05-23 15:24") == "2006-12-01"  # a late re-post is not the first release
 
 
 def test_ytd_quarter_difference_never_crosses_a_gap():

@@ -266,9 +266,12 @@ def monthly_available(year: int, month: int, posted: str | None) -> str:
     bulk re-post), else the first day of the third month after the reference month. Conservative: of the 402 dated
     monthly files (October 2016 on), 364 were posted in the next month, 23 in the second month after the reference
     month and 13 later (the 2018-19 and 2025 federal shutdowns); G0 (2026-10-19): April year-to-date public by 1 June."""
-    if posted and not posted.startswith("2016-09-30"):
-        return posted[:10]
     m = month + 3
+    late = dt.date(year + (month + 6 - 1) // 12, (month + 6 - 1) % 12 + 1, 1).isoformat()
+    # A posting more than six months after the reference month is a re-post (st0609c/y, 2018-05-23), not the first
+    # release: treated like the 2016-09-30 bulk re-post (E-155 registration amendment 1, before scoring).
+    if posted and not posted.startswith("2016-09-30") and posted[:10] < late:
+        return posted[:10]
     return dt.date(year + (m - 1) // 12, (m - 1) % 12 + 1, 1).isoformat()
 
 
