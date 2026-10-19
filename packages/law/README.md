@@ -14,7 +14,7 @@ runs without the model: impact sections then read "impact not computed".
 | Own package | Code here (TypeScript, no dependencies); acquisition in `pipeline/law/` (Python, through `pipeline.http`); own tests, rules check, version and changelog |
 | Standalone | `tests/standalone.test.ts` runs a copy of this folder with no model beside it |
 | One coupling | `law → model`: lever-settings document; `model → law`: run-bundle reference. `tests/contract.test.ts` fails on any import across the boundary, either way |
-| Independent freezing | `model-pin.json` records the model code hash the package was tested against; a run from another model version still loads and says so |
+| Independent freezing | `model-pin.json` records what the package was tested against: the model code hash (model/src), the hash of cli/run.ts and the assumption versions (D-200); `cli.ts status` prints each and whether it matches, a test fails when one changes, and a run from another version still loads and says what differs |
 | No effect on model outputs | No model, CLI or assumption file is changed; golden outputs are checked byte-identical in both modes |
 
 ## Interfaces

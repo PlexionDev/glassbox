@@ -171,3 +171,15 @@ test("masked-state list matches validation/no_inspection.json", { skip: !existsS
 test("standalone: no run means 'impact not computed'", () => {
   assert.deepEqual(impactSection(null), [`Impact: ${IMPACT_NOT_COMPUTED}.`]);
 });
+
+test("model pin (D-200): model/src, cli/run.ts and the assumption versions match the model in the repo; status prints each", { skip: !MODEL_PRESENT && "model not present" }, async () => {
+  const { MODEL_PIN } = await import("../src/contract.ts");
+  const { assumptionVersions, cliRunHash, modelCodeHash, pinStatus } = await import("../src/cli.ts");
+  assert.equal(modelCodeHash(ROOT), MODEL_PIN.model_code_sha256, "model/src changed: re-run the law tests against it and re-pin");
+  assert.equal(cliRunHash(ROOT), MODEL_PIN.cli_run_sha256, "cli/run.ts changed: re-run the law tests against it and re-pin");
+  assert.deepEqual(assumptionVersions(ROOT), MODEL_PIN.assumptions_versions, "an assumption version changed: re-pin");
+  assert.ok(pinStatus(ROOT).every((p) => p.match));
+  const run = JSON.parse(readFileSync(join(PKG, "fixtures/run-bundle/synthetic_run_42.json"), "utf8"));
+  const other = { ...run, reproduce: { ...run.reproduce, model_code_sha256: MODEL_PIN.model_code_sha256, assumptions_versions: ["baseline-v9"] } };
+  assert.match(impactSection(runBundleFromRunFile(other)).join("\n"), /assumption versions differ from those this package was tested against/);
+});

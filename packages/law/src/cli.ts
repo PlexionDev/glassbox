@@ -50,6 +50,30 @@ import { checkLeverSettings, impactSection, MODEL_PIN, PACKAGE_VERSION, runBundl
 
 const readJson = (p: string): unknown => JSON.parse(readFileSync(p, "utf8"));
 
+/** SHA-256 (first 16 hex) of <root>/cli/run.ts, the model's command line (D-200 pin); null if absent. */
+export function cliRunHash(root: string): string | null {
+  const f = join(root, "cli", "run.ts");
+  return existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 16) : null;
+}
+
+/** The assumption file versions ('version:' of <root>/assumptions/*.yaml, sorted by file), as a run file lists them in
+ *  reproduce.assumptions_versions; null if absent. */
+export function assumptionVersions(root: string): string[] | null {
+  const dir = join(root, "assumptions");
+  if (!existsSync(dir)) return null;
+  return readdirSync(dir).filter((n) => n.endsWith(".yaml")).sort().map((n) => /^version:\s*(\S+)/m.exec(readFileSync(join(dir, n), "utf8"))?.[1]).filter((v): v is string => !!v);
+}
+
+/** What the model in <root> is, against the pin: each part's value and whether it matches (D-200). */
+export function pinStatus(root: string): { part: string; pinned: string; found: string | null; match: boolean }[] {
+  const av = assumptionVersions(root);
+  return [
+    { part: "model code (model/src)", pinned: MODEL_PIN.model_code_sha256, found: modelCodeHash(root) },
+    { part: "command line (cli/run.ts)", pinned: MODEL_PIN.cli_run_sha256, found: cliRunHash(root) },
+    { part: "assumption versions", pinned: MODEL_PIN.assumptions_versions.join(", "), found: av ? av.join(", ") : null },
+  ].map((x) => ({ ...x, match: x.found === x.pinned }));
+}
+
 /** SHA-256 (first 16 hex) of <root>/model/src/*.ts, the way a run file's model_code_sha256 is made; null if absent. */
 export function modelCodeHash(root: string): string | null {
   const dir = join(root, "model", "src");
@@ -114,9 +138,10 @@ export function main(argv: string[]): number {
   if (cmd === "status") {
     const root = resolve(values.root ?? fileURLToPath(new URL("../../../", import.meta.url)));
     const found = modelCodeHash(root);
-    console.log(`law package ${PACKAGE_VERSION}; tested against model code ${MODEL_PIN.model_code_sha256} (commit ${MODEL_PIN.integration_commit}, ${MODEL_PIN.tested})`);
-    console.log(found === null ? "model: not present (law package runs standalone; impact not computed)"
-      : found === MODEL_PIN.model_code_sha256 ? `model: present, code ${found} (matches the pin)` : `model: present, code ${found} (differs from the pin)`);
+    console.log(`law package ${PACKAGE_VERSION}; tested against the model at commit ${MODEL_PIN.integration_commit} (${MODEL_PIN.tested}):`);
+    console.log(`  model code ${MODEL_PIN.model_code_sha256}; cli/run.ts ${MODEL_PIN.cli_run_sha256}; assumptions ${MODEL_PIN.assumptions_versions.join(", ")}`);
+    if (found === null) { console.log("model: not present (law package runs standalone; impact not computed)"); return 0; }
+    for (const p of pinStatus(root)) console.log(`model: ${p.part}: ${p.found ?? "absent"} (${p.match ? "matches the pin" : "differs from the pin"})`);
     return 0;
   }
   console.error(USAGE);
