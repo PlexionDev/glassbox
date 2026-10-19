@@ -5586,6 +5586,22 @@
    "rule": "KEEP only if: the golden field diff shows no existing leaf changed or removed and every added leaf under district_increments (both modes; masked states pass/fail only); districts sum to the state increment per draw for every scenario and chamber; in the SB 1346 run no district wholly inside Philadelphia or Pittsburgh shows a range for the ADU scenarios.",
    "registered": "2026-10-19",
    "decisions": "D-205"
+  },
+  {
+   "id": "E-154",
+   "date": "2026-10-19",
+   "stage": "G0 measurement audit (D-206; Paul 2026-10-19 model plan, item 2)",
+   "role": "tuning",
+   "title": "SLOOS definitional break (October 2013 survey: CRE questions split; construction and land development series from 2013:Q4): fit the credit channel with the break explicit",
+   "hypothesis": "The credit channel (E-044) regresses county permit growth on lagged national net tightening from a series spliced at 2013:Q4 (combined CRE before, construction and land development after; Board notice of 2014-02-21). The two questions differ, so one coefficient across the splice can be biased. Net tightening is a flow (share of banks tightening), never a level: it enters the growth regression, and the stress path sums its growth effects.",
+   "change": "pipeline/baseline_channels.py: separate tightening coefficients before and after the break (lag year <= 2012 old series; lag year >= 2014 new series); lag year 2013 (three old quarters, one new) dropped from the fit; adapters/national/fed_sloos.py records the break. No baseline forecast reads the channel (stress tests and what-ifs only).",
+   "commands": [
+    "uv run python -m pipeline.baseline_channels"
+   ],
+   "expected": "Held-out (leave-one-block-out 2006-2019) and final (2020-2024) mean absolute errors about unchanged; the post-break coefficient possibly different in size.",
+   "rule": "D-191: ADOPT the break-explicit fit if its paired held-out error (block CV) is no worse than the current fit's by more than one state-clustered SE of the paired change, and the final 2020-2024 check is no worse by one SE; else keep the current fit and report. Baseline forecasts are unaffected either way (the channel acts only in stress tests and what-ifs); any change to stress outputs is reported.",
+   "registered": "2026-10-19",
+   "decisions": "D-206"
   }
  ]
 }
