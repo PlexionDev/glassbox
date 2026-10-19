@@ -60,9 +60,9 @@ test("horizon tilt: totals unchanged, year 1 narrower and year 5 wider, years st
   assert.equal(range(b.total).p50, range(a.total).p50);
   assert.ok(logWidth(b.years[0]!, 0.1, 0.9) < logWidth(a.years[0]!, 0.1, 0.9) - 0.05);
   assert.ok(logWidth(b.years[4]!, 0.1, 0.9) > logWidth(a.years[4]!, 0.1, 0.9) + 0.05);
-  // width grows with horizon under the tilt
-  const w = b.years.map((y) => logWidth(y, 0.1, 0.9));
-  for (let h = 1; h < H; h++) assert.ok(w[h]! > w[h - 1]!);
+  // the tilt itself adds growth: each year-on-year width step is larger than without it
+  const wa = a.years.map((y) => logWidth(y, 0.1, 0.9)), wb = b.years.map((y) => logWidth(y, 0.1, 0.9));
+  for (let h = 1; h < H; h++) assert.ok(wb[h]! - wb[h - 1]! > wa[h]! - wa[h - 1]!, `year ${h + 1}`);
   for (let d = 0; d < D; d++) assert.ok(Math.abs(b.years.reduce((s, y) => s + y[d]!, 0) - b.total[d]!) <= 1e-9 * Math.max(1, b.total[d]!));
 });
 
@@ -90,11 +90,18 @@ test("negative binomial small-count shape: median held, zero mass as the count m
   }
 });
 
-test("a county with a zero median keeps it; deterministic", () => {
-  const total = new Float64Array(D), years = Array.from({ length: H }, () => new Float64Array(D));
-  for (let d = 0; d < D; d++) if (d % 3 === 0) { total[d] = 2; years[0]![d] = 2; }
-  applyDispersion(total, years, { shape: "nb", size: 1 });
-  assert.equal(range(total).p50, 0);
+test("a county with a median below 0.5 is left unchanged (upper tail kept); deterministic", () => {
+  for (const shape of ["nb", "log"] as const) {
+    const total = new Float64Array(D), years = Array.from({ length: H }, () => new Float64Array(D));
+    for (let d = 0; d < D; d++) if (d % 3 === 0) { total[d] = 2 + (d % 7); years[0]![d] = total[d]!; }
+    const before = Float64Array.from(total), beforeYears = years.map((y) => Float64Array.from(y));
+    const res = applyDispersion(total, years, { shape, size: 1, sigmaUp: 1, sigmaDown: 1 });
+    assert.equal(res.changed, false);
+    assert.deepEqual(Array.from(total), Array.from(before));
+    assert.deepEqual(years.map((y) => Array.from(y)), beforeYears.map((y) => Array.from(y)));
+    assert.ok(range(total).p90 > 0);
+  }
+  assert.throws(() => nbMeanForMedian(0.3, 2));
   const a = draws(200, 0.5, 5), b = draws(200, 0.5, 5);
   applyDispersion(a.total, a.years, { shape: "log", sigmaUp: 0.6, sigmaDown: 0.3, theta: [-0.2, -0.1, 0, 0.1, 0.2] });
   applyDispersion(b.total, b.years, { shape: "log", sigmaUp: 0.6, sigmaDown: 0.3, theta: [-0.2, -0.1, 0, 0.1, 0.2] });

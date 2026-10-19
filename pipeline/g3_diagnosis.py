@@ -219,6 +219,11 @@ def main() -> int:
         "reporting_source": {"file": "outputs/g3/bps_county_reporting.parquet (copied from G0's pipeline.g0_bps_reporting output, D-206, unmerged branch stageG/g0 at e0c5602)",
                              "sha256": rep_sha} if rep else "placeholder: G0 reporting output not available",
         "excluded": "Washington, North Carolina, Michigan and Montana (D-157); sealed county-years (D-087, D-151); outcomes after 2019 (held back from design)",
+        "width_reference_caveat": ("The rows' own outcomes end by 2019, but production's reference widths (p10-p90, p25-p75) come from the "
+                                   "back-test's leave-one-origin-out pools (E-058 pool origins 2010-2014, 2016, 2018, 2019, non-overlapping "
+                                   "windows), so those widths draw on outcomes through 2024: widths for 2005-2009 rows on later origins, for "
+                                   "2010-2014 rows on origins 2016, 2018 and 2019. Every coverage, production-width and ratio figure carries "
+                                   "that; the error spreads and the |e| regression use only the rows' own actuals and medians."),
         "definitions": {"e": "log((actual + 1) / (median + 1)), + = model too low", "production_log_width": "log((p90 + 1) / (p10 + 1)) (80%), log((p75 + 1) / (p25 + 1)) (50%)",
                         "error_spread": "q90 - q10 (80%) and q75 - q25 (50%) of e in the bin: the log width a range centred on the median would need",
                         "spread_over_width": "error_spread / median production log width (> 1: ranges too narrow there)"},

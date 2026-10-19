@@ -12,6 +12,8 @@
  *                        continuous median equals M; for small counts, with an explicit mass at zero
  *                        (u ≤ P(N = 0) maps to exactly 0). Continuous version: N − 0.5 + U on N ≥ 1 (mid-point
  *                        spreading inside each integer), so the quantile function is continuous above zero.
+ *         A county whose median is below 0.5 homes is left unchanged (no scale to widen around).
+ *         The tilt is multiplicative, so a year that is 0 in a draw stays 0.
  *         Targets are clipped at the middle draws so the order of the draws (their ranks) never changes. Each draw's
  *         years are first scaled by the same factor (production's year profile kept, as calibrateDraws does), then
  *         tilted by horizon: year h of a draw with normal score z = Φ⁻¹(u) gets weight ∝ exp(θ_h · z), renormalised so
@@ -50,24 +52,32 @@ function nbPmf(mu: number, r: number, kmax: number): Float64Array {
   return out;
 }
 
-/** Continuous NB quantile: 0 on u ≤ P(0); else k − 0.5 + (u − F(k − 1)) / P(k) inside count k ≥ 1. */
-export function nbQuantile(u: number, mu: number, r: number): number {
-  if (mu <= 0) return 0;
+/** Continuous NB quantile function for mean mu and size r, built once (the pmf and CDF tabulated):
+ *  0 on u ≤ P(0); else k − 0.5 + (u − F(k − 1)) / P(k) inside count k ≥ 1. */
+export function nbQuantileFn(mu: number, r: number): (u: number) => number {
+  if (mu <= 0) return () => 0;
   const kmax = Math.max(50, Math.ceil(mu + 40 * Math.sqrt(mu + (mu * mu) / r)));
   const pmf = nbPmf(mu, r, kmax);
-  let F = pmf[0]!;
-  if (u <= F) return 0;
-  for (let k = 1; k <= kmax; k++) {
-    const Fk = F + pmf[k]!;
-    if (u <= Fk || k === kmax) return k - 0.5 + Math.min(1, (u - F) / pmf[k]!);
-    F = Fk;
-  }
-  return kmax;
+  const cdf = new Float64Array(kmax + 1);
+  let F = 0;
+  for (let k = 0; k <= kmax; k++) { F += pmf[k]!; cdf[k] = F; }
+  return (u) => {
+    if (u <= cdf[0]!) return 0;
+    let lo = 1, hi = kmax; // first k with u <= cdf[k]
+    while (lo < hi) { const m = (lo + hi) >> 1; if (u <= cdf[m]!) hi = m; else lo = m + 1; }
+    return lo - 0.5 + Math.min(1, (u - cdf[lo - 1]!) / pmf[lo]!);
+  };
 }
 
-/** The NB mean whose continuous median equals m (bisection on μ; the median rises with μ). */
+export function nbQuantile(u: number, mu: number, r: number): number {
+  return nbQuantileFn(mu, r)(u);
+}
+
+/** The NB mean whose continuous median equals m (bisection on μ; the median rises with μ). The continuous quantile
+ *  jumps from 0 to 0.5 at P(0), so medians in (0, 0.5) cannot be matched: m must be 0 or at least 0.5. */
 export function nbMeanForMedian(m: number, r: number): number {
   if (m <= 0) return 0;
+  if (m < 0.5) throw new Error(`nbMeanForMedian: a continuous NB median lies at 0 or at least 0.5 (got ${m})`);
   let lo = 0, hi = Math.max(1, 4 * m + 10);
   while (nbQuantile(0.5, hi, r) < m) hi *= 2;
   for (let i = 0; i < 200; i++) {
@@ -78,7 +88,7 @@ export function nbMeanForMedian(m: number, r: number): number {
 }
 
 /** Reshape in place; returns the indices of the two middle draws (left unchanged). */
-export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], p: DispersionParams): { iLo: number; iHi: number } {
+export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], p: DispersionParams): { iLo: number; iHi: number; changed: boolean } {
   const D = total.length;
   if (D < 3) throw new Error("applyDispersion needs at least 3 draws");
   const order = Array.from({ length: D }, (_, i) => i).sort((a, b) => total[a]! - total[b]! || a - b);
@@ -86,6 +96,9 @@ export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], 
   const M = quantile(sorted, 0.5);
   const kLo = Math.floor((D - 1) / 2), kHi = Math.floor(D / 2);
   const lowMid = sorted[kLo]!, highMid = sorted[kHi]!;
+  // Left unchanged (stated rule): a county whose median is below 0.5 homes. A zero (or sub-unit) median gives no
+  // scale to widen around: every target would collapse onto it and erase the upper tail the champion has.
+  if (M < 0.5) return { iLo: order[kLo]!, iHi: order[kHi]!, changed: false };
   const z = p.z ?? normalInv;
   let target: (u: number) => number;
   if (p.shape === "log") {
@@ -95,8 +108,7 @@ export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], 
   } else {
     const r = p.size ?? NaN;
     if (!(r > 0)) throw new Error("nb shape needs size > 0");
-    const mu = nbMeanForMedian(M, r);
-    target = (u) => nbQuantile(u, mu, r);
+    target = nbQuantileFn(nbMeanForMedian(M, r), r);
   }
   const H = yearDraws.length;
   const theta = p.theta;
@@ -126,5 +138,5 @@ export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], 
       if (s > 0) for (let h = 0; h < H; h++) yearDraws[h]![d] = (t * w[h]!) / s;
     }
   }
-  return { iLo: order[kLo]!, iHi: order[kHi]! };
+  return { iLo: order[kLo]!, iHi: order[kHi]!, changed: true };
 }
