@@ -5756,6 +5756,28 @@
    "closed": "2026-10-19",
    "note": "REJECTED as registered (validation/experiments/e160/result.json): county five-year WIS worse by 0.0242 (SE 0.0016), state WIS worse by 0.0336 (SE 0.0023). The loss is start year 2020: 2020 claims rose about 1.8 log points (median over states) and the fitted negative beta turns that into a steep downturn drift that 2021-2025 permits did not follow (2020 county 80% coverage 0.794 -> 0.305). Bust start years: no change (the drift was near zero: mean over states within 0.007 for 2005-2008, and beta was about 0 in the 2009 fold, the year claims spiked); expansion start years: WIS 0.4242 -> 0.4206. Champion unchanged; G2(b) is tested against the same champion.",
    "amendment": "2026-10-19 (review): the publication-lag rule is 15 February of the next year (the code; the registration said 'early February'); the state skill against last1 is reported beside the county skill against last3; C1 applied as registered (status kept or improved). The champion and retro steps (pipeline.g2_signals champion run; claims retro) run before gates."
+  },
+  {
+   "id": "E-161",
+   "date": "2026-10-19",
+   "stage": "G2 long-history signals, one at a time (D-215); G2(b) QCEW on hold (BLS robots disallow every path; decision with Paul)",
+   "role": "tuning",
+   "title": "G2(c): FDIC bank construction and land development lending by state as a state drift on the champion's county paths, tested alone",
+   "hypothesis": "Growth in banks' construction and land development loans in a state's last permit year leads permits: a state drift fitted on earlier outcomes should lower county and state five-year interval scores (most in bust start years, when lending contracted) without worsening coverage or bias.",
+   "source": "FDIC BankFind Suite API, Financials (https://api.fdic.gov/banks/financials; Call Report and TFR data since 1984): LNRECONS, construction and land development loans, summed over FDIC-insured institutions by headquarters state (STALP) at each 31 December (agg_by=STALP, agg_sum_fields=LNRECONS). Keyless: 'Users are currently not required to register and obtain a unique key' (api.fdic.gov/banks/docs, checked 2026-10-19). Robots: api.fdic.gov serves no robots file (404); www.fdic.gov/robots.txt disallows only site-administration paths (Crawl-delay: 1). Terms: FDIC 'makes all non-sensitive agency information available to the public' (fdic.gov/policies, updated 2026-05-12); government work (17 U.S.C. 105). Vintages: the API serves current (amended) values only; none published as first filed. Disclosed; the publication lag is used: 31 December Call Reports are due in late January and published by March, before the back-test's information date (1 June of the next year); retrocasts use the signal only if the case's as-of date is on or after 1 April of the next year.",
+   "change": "pipeline/g2_signals.py: signal 'fdic' (fetch: one aggregated request per year 1984-2024, stored under data/raw_asof/g2/ with SHA-256); x(s, o) = log(CLD(s, o) / CLD(s, o - 1)), CLD(s, t) = the 31 December sum for state s (missing if either is 0). Mechanism, fit, centring, grid tie rule and common random numbers as E-160 (shared drift path; origin-safe rolling-origin, leave-state-out fit on other states' E-137 rows of start years 1990 .. o - 5; xbar = mean over fit rows; intercept discarded), with beta on a grid -0.50 .. +1.00 step 0.005. Limits disclosed: headquarters state, not where loans are made (large multistate banks); nominal dollars (centring removes average growth); mergers move balances between states.",
+   "commands": [
+    "uv run --frozen python -m pipeline.g2_signals fdic fetch",
+    "uv run --frozen python -m pipeline.g2_signals fdic fit",
+    "uv run --frozen python -m pipeline.g2_signals fdic score",
+    "uv run --frozen python -m pipeline.g2_signals fdic retro",
+    "uv run --frozen python -m pipeline.g2_signals fdic gates"
+   ],
+   "scoring": "As E-160: the same champion back-tests (outputs/g2/champion, unchanged since E-160 was rejected), the candidate adding --cycle-drift outputs/g2/fdic/drift.json; start years 2005-2020; the four no-inspection states (D-157) left out of every figure except the humming gating check; sealed county-years dropped (the early permit file is sealed at the read).",
+   "rule": "Fixed before any fetch, fit or score; identical to E-160's rule (pipeline/g2_score.py): D-211 fixed margins plus a 2-SE guard, D-191 beside. ADOPT only if every gate passes: T1 county five-year WIS falls by more than 1 SE; T2 state five-year WIS falls by more than 1 SE; C1 humming criterion 1 gating rows (origin-safe) keep or improve their status; C2 group coverage (inside stays inside; outside, distance grows by at most 0.02 and 2 SEs); W county group WIS within 1%; B |median log error| by type and phase within 0.02; S county MAE within 1%, state within 3%; N state WIS within 3%, state |coverage - nominal| within 0.03; R retrocasts within 5% and no case leaves its 80% range; G goldens field diff after adoption.",
+   "expected": "Positive beta; gains in bust start years (2007-2009 lending fell sharply); little change in expansion years.",
+   "registered": "2026-10-19",
+   "decisions": "D-215"
   }
  ]
 }

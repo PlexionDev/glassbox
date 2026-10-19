@@ -216,6 +216,10 @@ Model inputs are unchanged by these rules: a skipped download is the same bytes,
 - **Vintages move.** Live downloads change when publishers revise data; each run's table checksums show whether a rerun used the same files.
 - **Gaps by state.** What each state has, and what the tool uses, is in the State Data Availability Ledger (`data-catalog/ledger.md`); thin-data states run on the national sources and borrow from similar places.
 
+## Fetched before the robots check, not used (G2, D-215)
+
+- **data.bls.gov, 2026-10-19 18:16 UTC:** 8 requests, 1.2 MiB (`data/bandwidth/runs/20261019T181642Z-14233.json`): QCEW annual industry slices `cew/data/api/{1990,2000,2013,2024}/a/industry/{2361,238}.csv` (six returned 404; the two 2024 files were read in memory, never saved). They were fetched while probing G2(b) before data.bls.gov/robots.txt was read; that file disallows every path (`User-agent: *`, `Disallow: /`). Nothing from them was stored or used. G2(b) is on hold for Paul's decision on BLS access; no further BLS request is made.
+
 # Restricted, Sensitive, or Personal Data
 
 None. Every dataset used is published aggregate statistics (county, state, region or agency level), count-only queries of parcel services, permit files read without personal fields, or official legislative text; none describes individuals, households or addresses, and no personal data is stored. The pipeline drops any owner-name or mailing-address column from every table (`pipeline/pii.py`, tested), because some parcel sources (e.g. Connecticut CAMA) publish them, and the Rules Gate (R5) scans committed fixtures for personal data. Census microdata (PUMS) are used only to write state aggregates. Restricted sources (the National Zoning Atlas, Mercatus data files, S&P, Moody's, ICE, NAHB, Google Maps, Mapbox GL v2 or later, and an AGPL-licensed tax-benefit package) are never used (Rules Gate R12).
