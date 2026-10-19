@@ -298,3 +298,13 @@ def test_district_section_quotes_the_runs_not_split_reason():
     c = briefs.Ctx({"run": briefs.Src("run", "docs/generated/runs/x.json", run)})
     html = "\n".join(briefs.blocks_html(briefs.districts_blocks(c, "run", "office_conversion_scenario"), "test"))
     assert "/district_increments/not_split/office_conversion_scenario" in html and "two downtown office markets" in html
+
+
+def test_ratio_exp_neg_rule():
+    """D-223: a log error shown as a whole-number ratio (the Portland retrocast's about 8x)."""
+    spec = importlib.util.spec_from_file_location("brief_check", Path(__file__).resolve().parents[2] / "tools/brief_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.check_rule("ratio_exp_neg", "8", -2.0719) is None
+    for bad in ("7", "9", "8.0", "8×"):
+        assert mod.check_rule("ratio_exp_neg", bad, -2.0719) is not None, bad

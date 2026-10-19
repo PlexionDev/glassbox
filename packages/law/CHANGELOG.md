@@ -13,6 +13,8 @@ The law package has its own version, independent of the forecasting model (LAW-M
 
 ## Unreleased
 
+- Headline caution (D-223): the missing-middle starter bill's appendix headline carries the "likely high" caution with
+  the Portland retrocast in words, from `model-limits.json` (`headline_caution`).
 - Model limits in the impact appendix (D-222, freeze audit item 7): the missing-middle starter bill's appendix states
   the model's missing-middle limits (likely runs high; Portland retrocast; limits 3, 4, 5, 13 and 33), read from
   `model-limits.json`, which is pinned with the model version beside `model-pin.json`. `cli/run.ts` re-pinned (D-222:

@@ -336,10 +336,12 @@ test("impact appendix (D-222): the missing-middle starter bill states the model'
     baseline: { five_year_total: r.range }, scenarios: [{ scenario: "adu_benchmark", increment_vs_baseline: { five_year_total: r.range } }, { scenario: "missing_middle_benchmark", increment_vs_baseline: { five_year_total: r.range } }] };
   const mm = appendixHtml(buildStarterBill("missing_middle", {}, SNAPS), run, "docs/generated/runs/x.json").html;
   assert.match(mm, /Missing-middle results likely run high/);
+  // D-223: the caution sits in the headline item itself.
+  assert.match(mm, /more homes\. <strong>Likely high: in the Portland retrocast the central estimate was about eight times/);
   assert.match(mm, /inconclusive under the placebo-based test/);
   for (const ref of ["limit 13", "limit 33", "limit 3", "limit 4", "limit 5", "D-099"]) assert.ok(mm.includes(`data-lit="ref">${ref}</span>`), ref);
   const visible = mm.replace(/<span class="[nk]"[^>]*>[^<]*<\/span>/g, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
   assert.ok(!/\d/.test(visible));
   const adu = appendixHtml(buildStarterBill("adu", {}, SNAPS), { ...run, adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r.range } } }, "docs/generated/runs/x.json").html;
-  assert.ok(!adu.includes("Missing-middle results likely run high"));
+  assert.ok(!adu.includes("Missing-middle results likely run high") && !adu.includes("Likely high:"));
 });

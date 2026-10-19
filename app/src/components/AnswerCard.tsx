@@ -46,6 +46,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
       <h2 id="answer-title">{answers.state}: {choice.label}{choice.stand_in && <> <span className="badge badge-stand-in">{choice.stand_in}</span></>}</h2>
       <div aria-live="polite">
         <p className="answer-sentence"><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
+        {choice.headline_caution && <p className="answer-line answer-caution">{choice.headline_caution}</p>}
         {o && <p className="answer-line">{o.any}</p>}
         {o && <p className="answer-line">{o.meaningful}</p>}
         <p className="answer-line">{confidenceSentence(answers, choice, economy)} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
