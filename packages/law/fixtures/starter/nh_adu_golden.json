@@ -2,7 +2,7 @@
  "bill": {
   "schema_version": 1,
   "kind": "glassbox.starter_bill",
-  "law_package_version": "0.9.0",
+  "law_package_version": "0.10.0",
   "bill": "adu",
   "name": "Accessory dwelling units",
   "jurisdiction": {
@@ -28,6 +28,7 @@
      {
       "text": "IV. Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district.",
       "clause": "NH:RSA:674:72:RSA 674:72 IV",
+      "provision": "no_added_parking",
       "new": true,
       "marks": [
        {
@@ -60,6 +61,7 @@
      {
       "text": "VI. A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot.",
       "clause": "ME:2025:LD1829:Sec. 17",
+      "provision": "owner_occupancy_ban",
       "new": true,
       "marks": [
        {
@@ -88,6 +90,7 @@
      {
       "text": "XIII. A municipality may not: (a) require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking; (b) assess impact fees on the construction of an accessory dwelling unit; or (c) require a restrictive covenant concerning an accessory dwelling unit on a parcel zoned for residential use by a single-family dwelling. This subparagraph (c) may not be construed to prohibit restrictive covenants concerning accessory dwelling units entered into between private parties, but the municipality may not condition a permit, license, or use of an accessory dwelling unit on the adoption or implementation of a restrictive covenant entered into between private parties.",
       "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+      "provision": "local_limits",
       "new": true
      }
     ],
@@ -119,7 +122,8 @@
       "after": "Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district."
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "IV. Any municipal regulation applicable to single-family dwellings shall also apply to the combination of a principal dwelling unit and an accessory dwelling unit, including but not limited to lot coverage standards and standards for maximum occupancy per bedroom consistent with policy adopted by the United States Department of Housing and Urban Development, provided that such municipal regulations shall not be more restrictive for accessory dwelling units than for any single-family use in the same zoning district. If a municipality has established regulations requiring parking for the principal dwelling unit, it may require up to one additional parking space for each accessory dwelling unit. Required parking spaces may be provided either on-site or at a legally dedicated off-site location, at the property owner's discretion."
    },
    {
     "provision": "owner_occupancy_ban",
@@ -128,7 +132,8 @@
     "state": "ME",
     "year": 2025,
     "enacted": true,
-    "tier": "other state, enacted",
+    "tier": "other state, enacted; transplanted from the Maine Revised Statutes (LD 1829) into RSA 674",
+    "transplant": "from the Maine Revised Statutes (LD 1829) into RSA 674",
     "adaptations": [
      {
       "rule": "source_amending_line_and_label_removed",
@@ -136,7 +141,8 @@
       "after": "A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot."
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "Sec. 17. 30-A MRSA §4364-B, sub-§4, ¶E is enacted to read: E. A municipality shall allow the construction or occupancy of an accessory dwelling unit on a lot even if the owner of the lot where the accessory dwelling unit is located does not reside in a dwelling unit on that lot."
    },
    {
     "provision": "local_limits",
@@ -145,7 +151,8 @@
     "state": "MT",
     "year": 2023,
     "enacted": true,
-    "tier": "other state, enacted",
+    "tier": "other state, enacted; transplanted from the Montana Code Annotated into RSA 674",
+    "transplant": "from the Montana Code Annotated into RSA 674",
     "adaptations": [
      {
       "rule": "nh_paragraph_label",
@@ -163,13 +170,14 @@
       "after": "XIII. A municipality may not: (a) require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking; (b) assess impact fees on the construction of an accessory dwelling unit; or (c) require a restrictive covenant concerning an accessory dwelling unit on a parcel zoned for residential use by a single-family dwelling. This subparagraph (c) may not be construed to prohibit restrictive covenants concerning accessory dwelling units entered into between private parties, but the municipality may not condition a permit, license, or use of an accessory dwelling unit on the adoption or implementation of a restrictive covenant entered into between private parties."
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "(2) A municipality may not: (a) require that a lot or parcel have additional parking to accommodate an accessory dwelling unit or require fees in lieu of additional parking; (b) require that an accessory dwelling unit match the exterior design, roof pitch, or finishing materials of the single-family dwelling; (c) require that the single-family dwelling or the accessory dwelling unit be occupied by the owner; (d) require a familial, marital, or employment relationship between the occupants of the single-family dwelling and the occupants of the accessory dwelling unit; (e) assess impact fees on the construction of an accessory dwelling unit; (f) require improvements to public streets as a condition of permitting an accessory dwelling unit, except as necessary to reconstruct or repair a public street that is disturbed as a result of the construction of the accessory dwelling unit; (g) set maximum building heights, minimum setback requirements, minimum lot sizes, maximum lot coverages, or minimum building frontages for accessory dwelling units that are more restrictive than those for the single-family dwelling on the lot; (h) impose more onerous development standards on an accessory dwelling unit beyond those set forth in this section; or (i) require a restrictive covenant concerning an accessory dwelling unit on a parcel zoned for residential use by a single-family dwelling. This subsection (2)(i) may not be construed to prohibit restrictive covenants concerning accessory dwelling units entered into between private parties, but the municipality may not condition a permit, license, or use of an accessory dwelling unit on the adoption or implementation of a restrictive covenant entered into between private parties."
    }
   ],
   "lever_settings": {
    "schema_version": 1,
    "kind": "glassbox.lever_settings",
-   "law_package_version": "0.9.0",
+   "law_package_version": "0.10.0",
    "jurisdiction": {
     "state_fips": "33",
     "name": "New Hampshire"
@@ -209,6 +217,60 @@
      "lever": "adu_by_right",
      "mapping": "structural",
      "description": "The planning and zoning title reaches every municipality: no place is excluded from the run."
+    },
+    {
+     "id": "local_limits_item_b",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (design matching): local design rules are not model inputs, so the estimate overstates.",
+     "included": false,
+     "category": "design_size"
+    },
+    {
+     "id": "local_limits_item_c",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (owner occupancy, in this list): towns' owner-occupancy rules are not a model input, so the estimate overstates.",
+     "included": false,
+     "category": "owner_occupancy"
+    },
+    {
+     "id": "local_limits_item_d",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (relationship of the occupants): an occupancy rule, not a model input, so the estimate overstates.",
+     "included": false,
+     "category": "owner_occupancy"
+    },
+    {
+     "id": "local_limits_item_f",
+     "lever": "impact_fees",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (street improvements): an exaction above typical costs is not priced, so the estimate overstates.",
+     "included": false,
+     "category": "fees"
+    },
+    {
+     "id": "local_limits_item_g",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (height, setback, lot size and coverage parity): local rules are not model inputs, so the estimate overstates.",
+     "included": false,
+     "category": "design_size"
+    },
+    {
+     "id": "local_limits_item_h",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out (other development standards): local rules are not model inputs, so the estimate overstates.",
+     "included": false,
+     "category": "design_size"
     }
    ],
    "model_inputs": {
@@ -218,13 +280,163 @@
     }
    },
    "model_pin": {
-    "model_code_sha256": "99eac08e40e383d7",
-    "integration_commit": "85ee157"
-   }
+    "model_code_sha256": "60599379e2235721",
+    "integration_commit": "5af74ae"
+   },
+   "law_inputs": [
+    {
+     "jurisdiction": "NH",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "bbbeae9139d965ecd14b0342391b37f210bc7b63008d57b65d141461ed56c0d8"
+    },
+    {
+     "jurisdiction": "PA",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "39624a3388cbcd27454761dbfd60814da83e52b688db5a9ea5dd1eb4b88948bc"
+    },
+    {
+     "jurisdiction": "ME",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "a0861e7a5628548f5fee2abd582a0b4eac5309868539a7c4fffc04d354ede71f"
+    },
+    {
+     "jurisdiction": "MT",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "3bc9f56a248f10518a5978db9c27b041b1d14fc3742afb266137445f04e84bc6"
+    },
+    {
+     "jurisdiction": "OR",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "d2313c64ef66a74f722ab38bc51dad24d08ca6271f729992caea65518f1d7ed3"
+    },
+    {
+     "jurisdiction": "TX",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "affd97a6aad0ba5296e715dcc2f9302010912db738f53c2c7bb2730a371ddd81"
+    },
+    {
+     "jurisdiction": "WA",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "45b8331fb2204d5c61790e9bf56d968b9a70a3b13b1871a4a6bdbae10dcca890"
+    }
+   ]
   },
   "ai_use": "Template fill only: no AI adapted any wording. Every operative provision is official text of a library clause; the only changes are the listed rule-based adaptations and the filled settings.",
   "edited": false,
-  "header_footer": "Starter draft generated by Glassbox. Not legal advice. Requires review by legislative counsel / the state's bill-drafting office before introduction."
+  "header_footer": "Starter draft generated by Glassbox. Not legal advice. Requires review by legislative counsel / the state's bill-drafting office before introduction.",
+  "law_inputs": [
+   {
+    "jurisdiction": "NH",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "bbbeae9139d965ecd14b0342391b37f210bc7b63008d57b65d141461ed56c0d8"
+   },
+   {
+    "jurisdiction": "PA",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "39624a3388cbcd27454761dbfd60814da83e52b688db5a9ea5dd1eb4b88948bc"
+   },
+   {
+    "jurisdiction": "ME",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "a0861e7a5628548f5fee2abd582a0b4eac5309868539a7c4fffc04d354ede71f"
+   },
+   {
+    "jurisdiction": "MT",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "3bc9f56a248f10518a5978db9c27b041b1d14fc3742afb266137445f04e84bc6"
+   },
+   {
+    "jurisdiction": "OR",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "d2313c64ef66a74f722ab38bc51dad24d08ca6271f729992caea65518f1d7ed3"
+   },
+   {
+    "jurisdiction": "TX",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "affd97a6aad0ba5296e715dcc2f9302010912db738f53c2c7bb2730a371ddd81"
+   },
+   {
+    "jurisdiction": "WA",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "45b8331fb2204d5c61790e9bf56d968b9a70a3b13b1871a4a6bdbae10dcca890"
+   }
+  ],
+  "omitted": [
+   {
+    "provision": "local_limits_item_b",
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "source": "MCA 76-2-345 (2)(b)",
+    "part": "(2)(b)",
+    "effect": "expands",
+    "setting": null,
+    "note": "an item of the source's list of prohibited requirements"
+   },
+   {
+    "provision": "local_limits_item_c",
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "source": "MCA 76-2-345 (2)(c)",
+    "part": "(2)(c)",
+    "effect": "expands",
+    "setting": null,
+    "note": "an item of the source's list of prohibited requirements"
+   },
+   {
+    "provision": "local_limits_item_d",
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "source": "MCA 76-2-345 (2)(d)",
+    "part": "(2)(d)",
+    "effect": "expands",
+    "setting": null,
+    "note": "an item of the source's list of prohibited requirements"
+   },
+   {
+    "provision": "local_limits_item_f",
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "source": "MCA 76-2-345 (2)(f)",
+    "part": "(2)(f)",
+    "effect": "expands",
+    "setting": null,
+    "note": "an item of the source's list of prohibited requirements"
+   },
+   {
+    "provision": "local_limits_item_g",
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "source": "MCA 76-2-345 (2)(g)",
+    "part": "(2)(g)",
+    "effect": "expands",
+    "setting": null,
+    "note": "an item of the source's list of prohibited requirements"
+   },
+   {
+    "provision": "local_limits_item_h",
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "source": "MCA 76-2-345 (2)(h)",
+    "part": "(2)(h)",
+    "effect": "expands",
+    "setting": null,
+    "note": "an item of the source's list of prohibited requirements"
+   }
+  ],
+  "transplants": [
+   {
+    "from_act": "the Maine Revised Statutes (LD 1829)",
+    "to_act": "RSA 674",
+    "source_definitions": null,
+    "terms": []
+   },
+   {
+    "from_act": "the Montana Code Annotated",
+    "to_act": "RSA 674",
+    "source_definitions": null,
+    "terms": []
+   }
+  ],
+  "source_definitions": [
+   {
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
+    "terms": []
+   }
+  ]
  },
  "checks": [
   {
@@ -243,9 +455,39 @@
    "detail": "Effective Date. This act shall take effect 60 days after its passage. Severability: no clause, by convention NH:nh_no_severability (observed in 1 enacted bills)."
   },
   {
+   "check": "source parts carried, or left out with their effect and setting logged",
+   "status": "pass",
+   "detail": "Not carried: MCA 76-2-345 (2)(b) (expands; no setting); MCA 76-2-345 (2)(c) (expands; no setting); MCA 76-2-345 (2)(d) (expands; no setting); MCA 76-2-345 (2)(f) (expands; no setting); MCA 76-2-345 (2)(g) (expands; no setting); MCA 76-2-345 (2)(h) (expands; no setting)."
+  },
+  {
+   "check": "cross-act transplants: definitions and scope",
+   "status": "flag",
+   "detail": "Transplanted from the Maine Revised Statutes (LD 1829) into RSA 674; from the Montana Code Annotated into RSA 674. Flags: the definitions of the Maine Revised Statutes (LD 1829) are not in the clause library: its terms are not checked; the definitions of the Montana Code Annotated are not in the clause library: its terms are not checked."
+  },
+  {
+   "check": "terms used are defined (in the bill, the target act or a logged mapping)",
+   "status": "pass",
+   "detail": "0 source-defined terms used, each defined or mapped."
+  },
+  {
+   "check": "reverse cross-references to the amended sections",
+   "status": "flag",
+   "detail": "RSA 674:73 cites RSA 674:72, IV through IX: confirm each still reads correctly with the bill."
+  },
+  {
+   "check": "conforming amendment to RSA 674:73",
+   "status": "flag",
+   "detail": "RSA 674:73 applies RSA 674:72, IV through IX to detached ADUs; the bill changes or adds XIII, outside that range, with no conforming amendment to RSA 674:73: detached ADUs would not get it."
+  },
+  {
+   "check": "conflict treatment or adoption default for each mandate",
+   "status": "flag",
+   "detail": "Mandates (owner_occupancy_ban) with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default (what applies where a town does not act): question for counsel. No enacted clause in the library fits this bill; none is offered."
+  },
+  {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "5 provisions; not modeled: local_limits (bias under)"
+   "detail": "11 rows (6 for provisions left out); not modeled: local_limits (bias under), local_limits_item_b (bias over), local_limits_item_c (bias over), local_limits_item_d (bias over), local_limits_item_f (bias over), local_limits_item_g (bias over), local_limits_item_h (bias over)"
   },
   {
    "check": "reach check run",
@@ -263,6 +505,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "7ee566be49962a1ae7f74482a39f61e06968e12345ee6b928db5a26d0f524170",
- "html_sha256": "4e7b6e16ff5cb084e44941b57841a5f13dd7af00ff6774583a767287c61afcff"
+ "docx_sha256": "b24b56fd5e3a3b5ba08124ee00e107c79607f7802e6e818a63bc1e70e9c19890",
+ "html_sha256": "f151d0e1e34ec9ec2b330dc9c2491e446d76fffdcdce7e67ff9def6a20f07d3a"
 }

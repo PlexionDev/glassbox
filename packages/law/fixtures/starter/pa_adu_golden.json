@@ -2,7 +2,7 @@
  "bill": {
   "schema_version": 1,
   "kind": "glassbox.starter_bill",
-  "law_package_version": "0.9.0",
+  "law_package_version": "0.10.0",
   "bill": "adu",
   "name": "Accessory dwelling units",
   "jurisdiction": {
@@ -20,7 +20,9 @@
    "include_owner_occupancy_ban": true,
    "include_no_added_parking": true,
    "include_utility_fee_relief": true,
-   "effective_days": 60
+   "effective_days": 60,
+   "include_adoption_default": false,
+   "adoption_deadline_year": 2028
   },
   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), entitled \"An act to empower cities of the second class A, and third class, boroughs, incorporated towns, townships of the first and second classes including those within a county of the second class and counties of the second through eighth classes, individually or jointly, to plan their development and to govern the same by zoning, subdivision and land development ordinances, planned residential development and other ordinances, by official maps, by the reservation of certain land for future public purpose and by the acquisition of such land; to promote the conservation of energy through the use of planning practices and to promote the effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in general provisions, further providing for definitions; and, in zoning, further providing for ordinance provisions and providing for accessory dwelling units.",
   "parts": [
@@ -39,6 +41,7 @@
      {
       "text": "\"Accessory dwelling unit,\" a residential living unit on the same parcel or lot on which a single-family dwelling is present or may be constructed that provides complete independent living facilities for one or more persons and may take various forms, including an attached or detached unit, a unit that is part of an accessory structure, including a detached garage, or a unit that is part of an expanded or remodeled dwelling. The term does not include a recreational vehicle.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+      "provision": "definitions",
       "new": true
      },
      {
@@ -49,6 +52,7 @@
      {
       "text": "\"Dwelling unit,\" a residential living unit that provides complete independent living facilities for one or more persons and includes permanent provisions for living, sleeping, eating, cooking and sanitation.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+      "provision": "definitions",
       "new": true
      },
      {
@@ -59,6 +63,7 @@
      {
       "text": "\"Recreational vehicle,\" a vehicle such as a bus, motor home or pickup truck with an attached camper.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+      "provision": "definitions",
       "new": true
      },
      {
@@ -83,6 +88,7 @@
      {
       "text": "(m) Accessory dwelling units under section 603.2 shall be a permitted use by right in all zoning districts in every municipality where single-family detached dwelling units are permitted uses, except that the permission may not supersede any deed restriction, covenant or agreement restricting the use of land or any master deed, bylaw or other document applicable to a planned community.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603",
+      "provision": "by_right_use",
       "new": true
      },
      {
@@ -107,76 +113,91 @@
      {
       "text": "(a) A municipality shall adopt an ordinance to permit the development of at least one accessory dwelling unit for each single-family detached dwelling unit, subject to reasonable regulation.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "ordinance_required",
       "new": true
      },
      {
       "text": "(b) A permit application for an accessory dwelling unit shall be considered and approved ministerially without discretionary review or a hearing. The municipality shall approve or deny an application to create or serve an accessory dwelling unit within 14 days from the date the municipality receives a completed application if there is an existing single-family detached dwelling unit on the lot. If the permit application to create or serve an accessory dwelling unit is submitted with a permit application to create or serve a new single-family dwelling unit on the lot, the municipality may delay approving or denying the permit application for the accessory dwelling unit until the municipality approves or denies the permit application to create or serve the new single-family dwelling unit. If the applicant requests a delay, the 14-day time period shall be tolled for the period of the delay. If the municipality has not approved or denied the completed application within 14 days, the application shall be deemed approved. A municipality may charge a fee to reimburse it for costs incurred to review the permit application for the creation or service of an accessory dwelling unit. No renewals of a permit shall be required.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "ministerial_deadline",
       "new": true
      },
      {
       "text": "(c) If a municipality denies an application for an accessory dwelling unit, the municipality shall return in writing a full set of comments to the applicant with a list of items that are defective or deficient and a description of how the application can be remedied by the applicant.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "written_denial",
       "new": true
      },
      {
       "text": "(d) Accessory dwelling units may be either attached to or located within the proposed or existing single-family detached dwelling unit or detached from the proposed or existing single-family detached dwelling unit and located on the same lot as such dwelling.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "attached_or_detached",
       "new": true
      },
      {
       "text": "(e) A municipality may not establish a minimum net floor area for an accessory dwelling unit of more than 150 square feet.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "minimum_floor_area",
       "new": true
      },
      {
       "text": "(f) A municipality may establish a maximum net floor area for an accessory dwelling unit of not less than 50% of the net floor area of the single-family detached dwelling unit or 1,250 square feet, whichever is less.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "maximum_floor_area",
       "new": true
      },
      {
       "text": "(g) A municipality may establish a height limitation for an accessory dwelling unit of no less than 25 feet or the height of the single-family detached dwelling unit, whichever is less.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "height",
       "new": true
      },
      {
       "text": "(h) No setback shall be required for an existing living area or accessory structure or for a structure constructed in the same location and to the same dimensions as an existing structure that is converted to an accessory dwelling unit or for a portion of an accessory dwelling unit. A setback of no more than four feet from the side and rear lot lines may be required for an accessory dwelling unit that is not converted from an existing structure or a new structure constructed in the same location and to the same dimensions as an existing structure.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "setbacks",
       "new": true
      },
      {
       "text": "(i) A municipality may not require a passageway between an accessory dwelling unit and a single-family detached dwelling unit, except as required by the applicable building or fire code.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "passageway",
       "new": true
      },
      {
       "text": "(j) A municipality shall not condition the approval of an accessory dwelling unit on the correction of a nonconforming use, structure or lot or require the installation of fire sprinklers in an accessory dwelling unit if such sprinklers are not required for the single-family detached dwelling unit located on the same lot.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "nonconformity_sprinklers",
       "new": true
      },
      {
       "text": "(k) A municipality, municipal authority or public utility may not consider an accessory dwelling unit to be a new residential use for the purposes of calculating connection fees or capacity charges for utilities, including water and sewer service, unless such accessory dwelling unit was constructed with a new single-family dwelling unit on the same lot, nor shall it be required to install a new or separate utility connection directly to an accessory dwelling unit or impose a related connection fee or capacity charge.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "utility_fee_relief",
       "new": true
      },
      {
       "text": "(l) A municipality may not require owner-occupancy requirements of either the single-family detached dwelling unit or the accessory dwelling unit.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "owner_occupancy_ban",
       "new": true
      },
      {
       "text": "(m) An accessory dwelling unit may be rented separate from the single-family detached dwelling unit but may not be sold or otherwise conveyed separate from the single-family detached dwelling unit.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "rental_and_conveyance",
       "new": true
      },
      {
       "text": "(n) No additional off-street parking shall be required for the construction of an accessory dwelling unit. If a garage, carport or covered parking structure is demolished in conjunction with the construction of an accessory dwelling unit or converted to an accessory dwelling unit, a municipality may not require those off-street parking spaces to be replaced.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "no_added_parking",
       "new": true
      },
      {
       "text": "(o) An accessory dwelling unit that conforms to this section shall be deemed to be an accessory use or an accessory building and shall not be considered to exceed the allowable density for the lot upon which it is located and shall be deemed to be a residential use that is consistent with the existing general plan and zoning designations for the lot.",
       "clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+      "provision": "conformity",
       "new": true
      }
     ]
@@ -207,7 +228,8 @@
       "after": "complete"
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "\"Accessory dwelling unit,\" a residential living unit on the same parcel or lot on which a single-family dwelling is present or may be constructed that provides complete independent living facilities for one or more persons and may take various forms, including an attached or detached unit, a unit that is part of an accessory structure, including a detached garage, or a unit that is part of an expanded or remodeled dwelling. The term does not include a recreational vehicle. \"Dwelling unit,\" a residential living unit that provides complete independent living facilities for one or more persons and includes permanent provisions for living, sleeping, eating, cooking and sanitation. \"Recreational vehicle,\" a vehicle such as a bus, motor home or pickup truck with an attached camper."
    },
    {
     "provision": "by_right_use",
@@ -226,7 +248,8 @@
       "after": "e-"
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "(m) Accessory dwelling units under section 603.2 shall be a permitted use by right in all zoning districts in every municipality where single- family detached dwelling units are permitted uses, except that the permission may not supersede any deed restriction, covenant or agreement restricting the use of land or any master deed, bylaw or other document applicable to a planned community."
    },
    {
     "provision": "ordinance_required",
@@ -239,7 +262,8 @@
     "tier": "same state, introduced bill",
     "part": "a",
     "adaptations": [],
-    "fills": []
+    "fills": [],
+    "source_extract": "(a) A municipality shall adopt an ordinance to permit the development of at least one accessory dwelling unit for each single-family detached dwelling unit, subject to reasonable regulation."
    },
    {
     "provision": "ministerial_deadline",
@@ -281,7 +305,8 @@
       "before": "14-day",
       "after": "14-day"
      }
-    ]
+    ],
+    "source_extract": "(b) A permit application for an accessory dwelling unit shall be considered and approved ministerially without discretionary review or a hearing. The municipality shall approve or deny an application to create or serve an accessory dwelling unit within 14 days from the date the municipality receives a completed application if there is an existing single- family detached dwelling unit on the lot. If the permit application to create or serve an accessory dwelling unit is submitted with a permit application to create or serve a new single-family dwelling unit on the lot, the municipality may delay approving or denying the permit application for the accessory dwelling unit until the municipality approves or denies the permit application to create or serve the new single- family dwelling unit. If the applicant requests a delay, the 14- day time period shall be tolled for the period of the delay. If the municipality has not approved or denied the completed application within 14 days, the application shall be deemed approved. A municipality may charge a fee to reimburse it for costs incurred to review the permit application for the creation or service of an accessory dwelling unit. No renewals of a permit shall be required."
    },
    {
     "provision": "written_denial",
@@ -294,7 +319,8 @@
     "tier": "same state, introduced bill",
     "part": "c",
     "adaptations": [],
-    "fills": []
+    "fills": [],
+    "source_extract": "(c) If a municipality denies an application for an accessory dwelling unit, the municipality shall return in writing a full set of comments to the applicant with a list of items that are defective or deficient and a description of how the application can be remedied by the applicant."
    },
    {
     "provision": "attached_or_detached",
@@ -313,7 +339,8 @@
       "after": "e-"
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "(d) Accessory dwelling units may be either attached to or located within the proposed or existing single-family detached dwelling unit or detached from the proposed or existing single- family detached dwelling unit and located on the same lot as such dwelling."
    },
    {
     "provision": "minimum_floor_area",
@@ -333,7 +360,8 @@
       "before": "150 square feet",
       "after": "150 square feet"
      }
-    ]
+    ],
+    "source_extract": "(e) A municipality may not establish a minimum net floor area for an accessory dwelling unit of more than 150 square feet."
    },
    {
     "provision": "maximum_floor_area",
@@ -365,7 +393,8 @@
       "before": "1,250 square feet",
       "after": "1,250 square feet"
      }
-    ]
+    ],
+    "source_extract": "(f) A municipality may establish a maximum net floor area for an accessory dwelling unit of not less than 50% of the net floor area of the single- family detached dwelling unit or 1,250 square feet, whichever is less."
    },
    {
     "provision": "height",
@@ -385,7 +414,8 @@
       "before": "25 feet",
       "after": "25 feet"
      }
-    ]
+    ],
+    "source_extract": "(g) A municipality may establish a height limitation for an accessory dwelling unit of no less than 25 feet or the height of the single-family detached dwelling unit, whichever is less."
    },
    {
     "provision": "setbacks",
@@ -398,7 +428,8 @@
     "tier": "same state, introduced bill",
     "part": "h",
     "adaptations": [],
-    "fills": []
+    "fills": [],
+    "source_extract": "(h) No setback shall be required for an existing living area or accessory structure or for a structure constructed in the same location and to the same dimensions as an existing structure that is converted to an accessory dwelling unit or for a portion of an accessory dwelling unit. A setback of no more than four feet from the side and rear lot lines may be required for an accessory dwelling unit that is not converted from an existing structure or a new structure constructed in the same location and to the same dimensions as an existing structure."
    },
    {
     "provision": "passageway",
@@ -411,7 +442,8 @@
     "tier": "same state, introduced bill",
     "part": "i",
     "adaptations": [],
-    "fills": []
+    "fills": [],
+    "source_extract": "(i) A municipality may not require a passageway between an accessory dwelling unit and a single-family detached dwelling unit, except as required by the applicable building or fire code."
    },
    {
     "provision": "nonconformity_sprinklers",
@@ -424,7 +456,8 @@
     "tier": "same state, introduced bill",
     "part": "j",
     "adaptations": [],
-    "fills": []
+    "fills": [],
+    "source_extract": "(j) A municipality shall not condition the approval of an accessory dwelling unit on the correction of a nonconforming use, structure or lot or require the installation of fire sprinklers in an accessory dwelling unit if such sprinklers are not required for the single-family detached dwelling unit located on the same lot."
    },
    {
     "provision": "utility_fee_relief",
@@ -437,7 +470,8 @@
     "tier": "same state, introduced bill",
     "part": "k",
     "adaptations": [],
-    "fills": []
+    "fills": [],
+    "source_extract": "(k) A municipality, municipal authority or public utility may not consider an accessory dwelling unit to be a new residential use for the purposes of calculating connection fees or capacity charges for utilities, including water and sewer service, unless such accessory dwelling unit was constructed with a new single-family dwelling unit on the same lot, nor shall it be required to install a new or separate utility connection directly to an accessory dwelling unit or impose a related connection fee or capacity charge."
    },
    {
     "provision": "owner_occupancy_ban",
@@ -456,7 +490,8 @@
       "after": "e-"
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "(l) A municipality may not require owner-occupancy requirements of either the single- family detached dwelling unit or the accessory dwelling unit."
    },
    {
     "provision": "rental_and_conveyance",
@@ -469,7 +504,8 @@
     "tier": "same state, introduced bill",
     "part": "m",
     "adaptations": [],
-    "fills": []
+    "fills": [],
+    "source_extract": "(m) An accessory dwelling unit may be rented separate from the single-family detached dwelling unit but may not be sold or otherwise conveyed separate from the single-family detached dwelling unit."
    },
    {
     "provision": "no_added_parking",
@@ -488,7 +524,8 @@
       "after": "f-"
      }
     ],
-    "fills": []
+    "fills": [],
+    "source_extract": "(n) No additional off-street parking shall be required for the construction of an accessory dwelling unit. If a garage, carport or covered parking structure is demolished in conjunction with the construction of an accessory dwelling unit or converted to an accessory dwelling unit, a municipality may not require those off- street parking spaces to be replaced."
    },
    {
     "provision": "conformity",
@@ -501,13 +538,14 @@
     "tier": "same state, introduced bill",
     "part": "o",
     "adaptations": [],
-    "fills": []
+    "fills": [],
+    "source_extract": "(o) An accessory dwelling unit that conforms to this section shall be deemed to be an accessory use or an accessory building and shall not be considered to exceed the allowable density for the lot upon which it is located and shall be deemed to be a residential use that is consistent with the existing general plan and zoning designations for the lot."
    }
   ],
   "lever_settings": {
    "schema_version": 1,
    "kind": "glassbox.lever_settings",
-   "law_package_version": "0.9.0",
+   "law_package_version": "0.10.0",
    "jurisdiction": {
     "state_fips": "42",
     "name": "Pennsylvania"
@@ -530,23 +568,67 @@
      "description": "Permitted use by right: the ADU run (--adu-headline all_types)."
     },
     {
+     "id": "covenant_carve_out",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "The permission may not supersede a deed restriction, covenant or planned-community document: recorded restrictions are not model inputs, so where they bar ADUs the estimate overstates.",
+     "category": "str_deed"
+    },
+    {
      "id": "ordinance_required",
      "lever": "adu_by_right",
      "mapping": "option",
      "description": "One ADU per single-family detached home: the ADU run's eligible lots."
     },
     {
+     "id": "reasonable_regulation",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "'Subject to reasonable regulation': local rules within that limit are not model inputs, so where towns use them the estimate overstates.",
+     "category": "reasonable_regulation"
+    },
+    {
      "id": "ministerial_deadline",
      "lever": "permit_shot_clocks",
      "mapping": "option",
-     "description": "14-day deemed approval: --approval-clock pa_sb1346 (E-080), reported separately."
+     "description": "14-day decision deadline: --approval-clock pa_sb1346 (E-080), reported separately."
+    },
+    {
+     "id": "no_hearing",
+     "lever": "permit_shot_clocks",
+     "mapping": "not_modeled",
+     "bias": "under",
+     "reason": "Ministerial review with no hearing is not modeled beyond the deemed-approval clock: approvals it speeds are not counted."
+    },
+    {
+     "id": "deemed_approval",
+     "lever": "permit_shot_clocks",
+     "mapping": "option",
+     "description": "14-day deemed approval: the approval clock's own increment (--approval-clock pa_sb1346), reported separately."
+    },
+    {
+     "id": "review_fee",
+     "lever": "impact_fees",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "A fee to reimburse review costs is allowed: fees above typical levels are not priced, so where towns set them high the estimate overstates.",
+     "category": "fees"
+    },
+    {
+     "id": "no_permit_renewals",
+     "lever": "permit_shot_clocks",
+     "mapping": "not_modeled",
+     "bias": "unknown",
+     "reason": "No permit renewals: not a model input; its effect on approvals is not estimated."
     },
     {
      "id": "written_denial",
      "lever": "permit_shot_clocks",
      "mapping": "not_modeled",
      "bias": "unknown",
-     "reason": "Written reasons for denial are not a model input."
+     "reason": "Written reasons for denial are not a model input; their effect on approvals is not estimated."
     },
     {
      "id": "attached_or_detached",
@@ -564,49 +646,59 @@
      "id": "maximum_floor_area",
      "lever": "adu_by_right",
      "mapping": "default",
-     "description": "The 600 sq ft benchmark unit fits the maximum-size floor; the half-the-house part is not applied (house sizes are not in the model)."
+     "description": "The 600 sq ft benchmark unit fits the maximum-size floor."
+    },
+    {
+     "id": "half_house_cap",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "The half-the-house cap is not applied (house sizes are not in the model): on small houses the estimate overstates.",
+     "category": "design_size"
     },
     {
      "id": "height",
      "lever": "adu_by_right",
      "mapping": "not_modeled",
-     "bias": "unknown",
-     "reason": "Height limits are not a model input."
+     "bias": "over",
+     "reason": "A town may still set a height limit within the floor: height limits are not a model input, so where they bind the estimate overstates.",
+     "category": "design_size"
     },
     {
      "id": "setbacks",
      "lever": "adu_by_right",
      "mapping": "not_modeled",
-     "bias": "unknown",
-     "reason": "Setbacks are not a model input; lots with room are counted from parcel data."
+     "bias": "over",
+     "reason": "A town may still require a setback of up to four feet: setbacks are not a model input (lots are counted from parcel data), so where they bind the estimate overstates.",
+     "category": "design_size"
     },
     {
      "id": "passageway",
      "lever": "adu_by_right",
      "mapping": "not_modeled",
-     "bias": "unknown",
-     "reason": "Passageway rules are not a model input."
+     "bias": "over",
+     "reason": "Passageways required by the building or fire code stay: not a model input, so where they bind the estimate overstates.",
+     "category": "design_size"
     },
     {
      "id": "nonconformity_sprinklers",
      "lever": "adu_by_right",
      "mapping": "not_modeled",
      "bias": "under",
-     "reason": "Sprinkler and nonconformity costs avoided are not in the ADU cost."
+     "reason": "Sprinkler and nonconformity costs the bill removes are not taken off the ADU cost: the estimate understates."
     },
     {
      "id": "utility_fee_relief",
      "lever": "impact_fees",
      "mapping": "not_modeled",
      "bias": "under",
-     "reason": "Connection-fee relief for ADUs is not a model input; the ADU cost is all-in."
+     "reason": "Connection-fee relief for ADUs is not a model input; the ADU cost is all-in with typical fees, so the relief is not credited."
     },
     {
      "id": "owner_occupancy_ban",
      "lever": "adu_by_right",
-     "mapping": "not_modeled",
-     "bias": "unknown",
-     "reason": "Owner-occupancy rules are not a model input."
+     "mapping": "default",
+     "description": "The run assumes no owner-occupancy rule, as the bill requires."
     },
     {
      "id": "rental_and_conveyance",
@@ -618,7 +710,7 @@
      "id": "no_added_parking",
      "lever": "parking_minimums",
      "mapping": "default",
-     "description": "The ADU benchmark prices no added parking."
+     "description": "The ADU benchmark prices no added parking, as the bill requires."
     },
     {
      "id": "conformity",
@@ -630,7 +722,24 @@
      "id": "mpc_reach",
      "lever": "adu_by_right",
      "mapping": "option",
-     "description": "An MPC amendment does not reach cities of the first and second class: --exclude-places (D-093)."
+     "description": "In the project reading (D-093), not a court decision, an MPC amendment does not reach cities of the first and second class: --exclude-places."
+    },
+    {
+     "id": "adoption_default",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out: no adoption default or conflict rule, so a town that never adopts an ordinance leaves the permission unapplied; the run applies it everywhere at once, so the estimate overstates.",
+     "included": false,
+     "setting": "include_adoption_default",
+     "category": "non_adoption"
+    },
+    {
+     "id": "not_carried_l",
+     "lever": "adu_by_right",
+     "mapping": "structural",
+     "description": "MPC section 603(l) as in force (no-impact home-based businesses), reprinted by SB 1346; unchanged by the bill.",
+     "included": false
     }
    ],
    "model_inputs": {
@@ -642,13 +751,118 @@
     }
    },
    "model_pin": {
-    "model_code_sha256": "99eac08e40e383d7",
-    "integration_commit": "85ee157"
-   }
+    "model_code_sha256": "60599379e2235721",
+    "integration_commit": "5af74ae"
+   },
+   "law_inputs": [
+    {
+     "jurisdiction": "PA",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "39624a3388cbcd27454761dbfd60814da83e52b688db5a9ea5dd1eb4b88948bc"
+    },
+    {
+     "jurisdiction": "NH",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "bbbeae9139d965ecd14b0342391b37f210bc7b63008d57b65d141461ed56c0d8"
+    },
+    {
+     "jurisdiction": "ME",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "a0861e7a5628548f5fee2abd582a0b4eac5309868539a7c4fffc04d354ede71f"
+    },
+    {
+     "jurisdiction": "MT",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "3bc9f56a248f10518a5978db9c27b041b1d14fc3742afb266137445f04e84bc6"
+    },
+    {
+     "jurisdiction": "OR",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "d2313c64ef66a74f722ab38bc51dad24d08ca6271f729992caea65518f1d7ed3"
+    },
+    {
+     "jurisdiction": "TX",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "affd97a6aad0ba5296e715dcc2f9302010912db738f53c2c7bb2730a371ddd81"
+    },
+    {
+     "jurisdiction": "WA",
+     "snapshot_date": "2026-10-18",
+     "snapshot_sha256": "45b8331fb2204d5c61790e9bf56d968b9a70a3b13b1871a4a6bdbae10dcca890"
+    }
+   ]
   },
   "ai_use": "Template fill only: no AI adapted any wording. Every operative provision is official text of a library clause; the only changes are the listed rule-based adaptations and the filled settings.",
   "edited": false,
-  "header_footer": "Starter draft generated by Glassbox. Not legal advice. Requires review by legislative counsel / the state's bill-drafting office before introduction."
+  "header_footer": "Starter draft generated by Glassbox. Not legal advice. Requires review by legislative counsel / the state's bill-drafting office before introduction.",
+  "law_inputs": [
+   {
+    "jurisdiction": "PA",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "39624a3388cbcd27454761dbfd60814da83e52b688db5a9ea5dd1eb4b88948bc"
+   },
+   {
+    "jurisdiction": "NH",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "bbbeae9139d965ecd14b0342391b37f210bc7b63008d57b65d141461ed56c0d8"
+   },
+   {
+    "jurisdiction": "ME",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "a0861e7a5628548f5fee2abd582a0b4eac5309868539a7c4fffc04d354ede71f"
+   },
+   {
+    "jurisdiction": "MT",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "3bc9f56a248f10518a5978db9c27b041b1d14fc3742afb266137445f04e84bc6"
+   },
+   {
+    "jurisdiction": "OR",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "d2313c64ef66a74f722ab38bc51dad24d08ca6271f729992caea65518f1d7ed3"
+   },
+   {
+    "jurisdiction": "TX",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "affd97a6aad0ba5296e715dcc2f9302010912db738f53c2c7bb2730a371ddd81"
+   },
+   {
+    "jurisdiction": "WA",
+    "snapshot_date": "2026-10-18",
+    "snapshot_sha256": "45b8331fb2204d5c61790e9bf56d968b9a70a3b13b1871a4a6bdbae10dcca890"
+   }
+  ],
+  "omitted": [
+   {
+    "provision": "adoption_default",
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (5)",
+    "source": "MCA 76-2-345 (5)",
+    "part": "",
+    "effect": "expands",
+    "setting": "include_adoption_default",
+    "note": "an adoption default and conflict rule (Montana's enacted MCA 76-2-345(5)): a town that has not adopted rules by the date reviews under the section, and rules that do not comply are void"
+   },
+   {
+    "provision": "not_carried_l",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 603",
+    "source": "SB 1346 PN 1747 Section 603(l)",
+    "part": "l",
+    "effect": "current law",
+    "setting": null,
+    "note": "MPC section 603(l) as in force (no-impact home-based businesses), printed in SB 1346 as context; the bill does not change it"
+   }
+  ],
+  "transplants": [],
+  "source_definitions": [
+   {
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+    "terms": [
+     "Accessory dwelling unit",
+     "Dwelling unit",
+     "Recreational vehicle"
+    ]
+   }
+  ]
  },
  "checks": [
   {
@@ -667,14 +881,44 @@
    "detail": "This act shall take effect in 60 days. Severability: no clause, by convention PA:pa_severability_practice (1 Pa.C.S. § 1925 default)."
   },
   {
+   "check": "source parts carried, or left out with their effect and setting logged",
+   "status": "pass",
+   "detail": "Not carried: MCA 76-2-345 (5) (expands; setting include_adoption_default off); SB 1346 PN 1747 Section 603(l) (current law; no setting)."
+  },
+  {
+   "check": "cross-act transplants: definitions and scope",
+   "status": "pass",
+   "detail": "No provision is transplanted from another act."
+  },
+  {
+   "check": "added subsections are free in the amended section",
+   "status": "flag",
+   "detail": "MPC 603(l), the subsection before the new (m), is not in the snapshot's text of MPC 603 (it may hold an extract): confirm (m) is the next letter"
+  },
+  {
+   "check": "terms used are defined (in the bill, the target act or a logged mapping)",
+   "status": "pass",
+   "detail": "2 source-defined terms used, each defined or mapped."
+  },
+  {
+   "check": "conflict treatment or adoption default for each mandate",
+   "status": "flag",
+   "detail": "Mandates (by_right_use, ordinance_required, ministerial_deadline) with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default (what applies where a town does not act): question for counsel. Setting include_adoption_default carries one from enacted text."
+  },
+  {
+   "check": "reverse cross-references to the amended sections",
+   "status": "flag",
+   "detail": "MPC 503 cites section 107: confirm each still reads correctly with the bill."
+  },
+  {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "18 provisions; not modeled: written_denial (bias unknown), height (bias unknown), setbacks (bias unknown), passageway (bias unknown), nonconformity_sprinklers (bias under), utility_fee_relief (bias under), owner_occupancy_ban (bias unknown)"
+   "detail": "27 rows (2 for provisions left out); not modeled: covenant_carve_out (bias over), reasonable_regulation (bias over), no_hearing (bias under), review_fee (bias over), no_permit_renewals (bias unknown), written_denial (bias unknown), half_house_cap (bias over), height (bias over), setbacks (bias over), passageway (bias over), nonconformity_sprinklers (bias under), utility_fee_relief (bias under), adoption_default (bias over)"
   },
   {
    "check": "reach check run",
    "status": "flag",
-   "detail": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: city of the first class (Philadelphia); city of the second class (Pittsburgh); county of the first class (Philadelphia County (coterminous with the city)). Home-rule question for counsel: Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The bill layer reads it as not covered (D-092, D-093)."
+   "detail": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading."
   },
   {
    "check": "banned words and neutrality (generated wording)",
@@ -687,6 +931,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "83f6befb3e8cfbd34146565fd1358b8384700b6964b2acc1b8c91cc5fadc8827",
- "html_sha256": "bc2683213560a0da2b06b15be9b57f5e6885bf6b7ef130c52f0a996aaad7f751"
+ "docx_sha256": "1c0944cae4a2a8b989950a4170b85cb5e45b4f10edbedab612e2e5b4c4354231",
+ "html_sha256": "813a13cd8846a5d964aadaf3e600425e739c2d26a60b22a69bf51198a7a200bf"
 }

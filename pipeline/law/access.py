@@ -15,6 +15,7 @@ Inputs: one source entry of sources.json. Output: dicts recorded in the snapshot
 from __future__ import annotations
 
 import datetime as dt
+import email.utils
 import hashlib
 import html
 import re
@@ -88,6 +89,59 @@ class TermsChanged(RuntimeError):
     pass
 
 
+class TermsUnreadable(TermsChanged):
+    """The terms page could not be read (an HTTP error, an empty page, or the reviewed passage gone): the source is
+    then limited, as for changed terms (D-201), not merely failed; a network fault (no response) stays a failure."""
+
+
+# AI signals outside robots.txt (D-201): a response header or a page's robots meta tag that reserves the content from
+# AI or text-and-data mining refuses the download under the AI-agent rule.
+AI_HEADER_NO = re.compile(r"\b(noai|noimageai)\b", re.I)
+AI_META_NO = re.compile(r"<meta\b(?=[^>]*\bname=[\"'](?:robots|[a-z-]*bot)[\"'])(?=[^>]*\bcontent=[\"'][^\"']*\b(noai|noimageai)\b)[^>]*>", re.I)
+
+
+def ai_signals(headers, body: bytes) -> list[str]:
+    """AI or text-and-data-mining reservations in a response (empty = none): X-Robots-Tag noai/noimageai, a TDMRep
+    'tdm-reservation: 1' header, or a robots meta tag with noai in an HTML page."""
+    out = []
+    tags = (headers.get_all("X-Robots-Tag") if headers is not None and hasattr(headers, "get_all") else [headers.get("X-Robots-Tag")] if headers else []) or []
+    tag = ", ".join(t for t in tags if t)
+    if AI_HEADER_NO.search(tag):
+        out.append(f"X-Robots-Tag '{tag[:80]}'")
+    if headers and (headers.get("tdm-reservation") or "").strip() == "1":
+        out.append("TDMRep header tdm-reservation: 1")
+    head = body[:20000].decode("utf-8", "replace")
+    if (m := AI_META_NO.search(head)):
+        out.append(f"robots meta tag '{m.group(0)[:80]}'")
+    return out
+
+
+RETRY_AFTER_MAX_S = 300  # the longest Retry-After the pipeline waits out; a longer one gives up on the request
+
+
+class RetryTooLong(RuntimeError):
+    pass
+
+
+def retry_after(headers, default: float) -> float:
+    """Seconds to wait before a retry: the server's Retry-After (seconds, or an HTTP date) when it gives one, else the
+    default backoff. A Retry-After beyond RETRY_AFTER_MAX_S raises RetryTooLong: the request is given up, not retried
+    early."""
+    v = (headers.get("Retry-After") if headers else None) or ""
+    v = v.strip()
+    secs = None
+    if v.isdigit():
+        secs = float(v)
+    else:
+        try:
+            secs = max(0.0, (email.utils.parsedate_to_datetime(v) - dt.datetime.now(dt.timezone.utc)).total_seconds())
+        except (TypeError, ValueError):
+            return default
+    if secs > RETRY_AFTER_MAX_S:
+        raise RetryTooLong(f"the server asks to wait {secs:.0f} s (Retry-After), more than {RETRY_AFTER_MAX_S} s; request given up")
+    return secs
+
+
 MIN_INTERVAL_S = 1.0  # between any two requests to one host (robots, terms, pages, files)
 
 
@@ -101,6 +155,9 @@ class Gate:
         self.robots_text: dict[str, str] = {}  # the rules as read, by host (quoted in provenance)
         self.cleared: dict[str, dict] = {}
         self._last: dict[str, float] = {}
+        # The robots and terms files as read, byte for byte, for the snapshot's raw/ folder (D-201): name -> bytes.
+        self.access_files: dict[str, bytes] = {}
+        self.last_headers = None  # headers of the last response (AI signals, Retry-After)
 
     def _wait(self, url: str) -> None:
         host = urlparse(url).netloc
@@ -113,10 +170,24 @@ class Gate:
 
     def _get(self, url: str, fetch) -> bytes:
         self._wait(url)
+        self.last_headers = None
         if fetch is not None:
             return fetch(url)
         with http.open_url(url, timeout=120, follow_redirects=False) as r:
+            self.last_headers = r.headers
             return r.read()
+
+    def archive(self, raw: Path, src: dict) -> list[dict]:
+        """Write one source's robots and terms files, as read in this run, into raw/_access/ byte for byte (D-201);
+        their entries for the provenance file."""
+        out = []
+        mine = {f"_access/{h}_robots.txt" for h in src["hosts"]} | {f"_access/{src['id']}_terms.html"}
+        for name, body in sorted((k, v) for k, v in self.access_files.items() if k in mine):
+            dest = raw / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(body)
+            out.append({"path": name, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()})
+        return out
 
     def read_robots(self, host: str, fetch=None) -> str:
         """A host's robots.txt text ('' for a 404). One redirect is followed only to the same https host (some
@@ -124,7 +195,9 @@ class Gate:
         url = f"https://{host}/robots.txt"
         for hop in range(2):
             try:
-                txt = self._get(url, fetch).decode("utf-8", "replace")
+                raw = self._get(url, fetch)
+                self.access_files[f"_access/{host}_robots.txt"] = raw
+                txt = raw.decode("utf-8", "replace")
                 break
             except urllib.error.HTTPError as exc:
                 loc = exc.headers.get("Location") if exc.headers else None
@@ -155,19 +228,32 @@ class Gate:
             self.robots_text[host] = robots_txt
             self.robots[host] = parse_robots(robots_txt)
             robots_sha[host] = sha256_text(robots_txt)
+        whole = None
         if src["terms_url"] == "none":  # no terms page exists; the review is recorded in sources.json
             got = None
         else:
-            page = self._get(src["terms_url"], fetch).decode("utf-8", "replace")
-            excerpt = terms_excerpt(page, src["terms_anchor"], src["terms_end"])
+            try:
+                body = self._get(src["terms_url"], fetch)
+            except urllib.error.HTTPError as exc:  # the server answered, but not with the terms: unreadable
+                raise TermsUnreadable(f"{src['id']}: terms at {src['terms_url']} unreadable (HTTP {exc.code}); the source is limited until they are re-read") from exc
+            self.access_files[f"_access/{src['id']}_terms.html"] = body
+            page = body.decode("utf-8", "replace")
+            try:
+                excerpt = terms_excerpt(page, src["terms_anchor"], src["terms_end"])
+            except ValueError as exc:
+                raise TermsUnreadable(f"{src['id']}: terms at {src['terms_url']} unreadable ({exc}); the source is limited until they are re-read") from exc
+            if not excerpt:
+                raise TermsUnreadable(f"{src['id']}: terms at {src['terms_url']} unreadable (no text); the source is limited until they are re-read")
             got = sha256_text(excerpt)
+            whole = sha256_text(visible_text(page))
             if got != src["terms_page_sha256"]:
                 raise TermsChanged(f"{src['id']}: terms at {src['terms_url']} changed since review on {src['terms_checked']} "
                                    f"(excerpt SHA-256 {got[:12]} vs {src['terms_page_sha256'][:12]}); re-read them and update pipeline/law/sources.json")
         entry = {"id": src["id"], "access": "automated", "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                  "robots_url": src["robots_url"], "robots_sha256": robots_sha[urlparse(src["robots_url"]).netloc], "robots_sha256_by_host": robots_sha,
                  "robots_result": src["robots_result"], "terms_url": src["terms_url"], "terms_checked": src["terms_checked"],
-                 "terms_page_sha256": got, "terms_unchanged": "no_terms_page" if got is None else got == src.get("terms_page_sha256")}
+                 "terms_page_sha256": got, "terms_unchanged": "no_terms_page" if got is None else got == src.get("terms_page_sha256"),
+                 **({"terms_whole_page_sha256": whole} if whole else {})}
         self.cleared[src["id"]] = {"src": src, "entry": entry}
         return entry
 
@@ -196,18 +282,26 @@ class Gate:
         return {"source_id": src_id, "url": url, "path": dest.name, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
                 "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
 
-    def fetch(self, src_id: str, url: str, retries: int = 3) -> bytes:
+    def fetch(self, src_id: str, url: str, retries: int = 3, getter=None) -> bytes:
         self.allowed(src_id, url)
         for attempt in range(retries + 1):
+            wait = 2 ** attempt * 2
             try:
-                return self._get(url, None)
+                body = self._get(url, getter)
+                if sig := ai_signals(self.last_headers, body):  # AI signals beyond robots.txt (D-201)
+                    raise PermissionError(f"{url}: AI-agent rule: {'; '.join(sig)}")
+                return body
             except urllib.error.HTTPError as exc:
                 if exc.code in (301, 302, 303, 307, 308):
                     raise PermissionError(f"{url}: redirected to {exc.headers.get('Location')}; not followed") from exc
                 if exc.code not in (429, 500, 502, 503, 504) or attempt == retries:
                     raise RuntimeError(f"{url}: HTTP {exc.code}") from exc
+                try:
+                    wait = retry_after(exc.headers, wait)  # the server's Retry-After, when it gives one (D-201)
+                except RetryTooLong as too_long:
+                    raise RuntimeError(f"{url}: HTTP {exc.code}; {too_long}") from exc
             except (urllib.error.URLError, TimeoutError, ConnectionResetError) as exc:
                 if attempt == retries:
                     raise RuntimeError(f"{url}: {exc}") from exc
-            time.sleep(2 ** attempt * 2)
+            time.sleep(wait)
         raise AssertionError("unreachable")

@@ -149,3 +149,173 @@ test("impact appendix: every number is an anchor into the run file", () => {
   assert.ok(!/\d/.test(visible), `bare digit in: ${visible.match(/.{0,30}\d.{0,30}/)?.[0]}`);
   assert.ok(html.includes('data-path="/run_id"') && html.includes('data-path="/law/as_of"'));
 });
+
+test("missing middle: § 603(g) carried by default; every omitted source part logged with its effect and setting (D-201)", () => {
+  const b = buildStarterBill("missing_middle", {}, SNAPS);
+  const text = b.parts.flatMap((p) => p.paras.map((x) => x.text)).join(" ");
+  assert.match(text, /Construction\.--Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable/);
+  assert.match(text, /sewer and water access, building codes, storm water mitigation or historic preservation/);
+  assert.deepEqual(b.omitted.map((o) => [o.source, o.effect, o.setting]), [
+    ["HB 2185 PN 2841 § 602(b)", "limits", "include_planning_agency_review"], ["HB 2185 PN 2841 § 602(c)", "limits", "include_proof_of_concurrency"],
+    ["HB 2185 PN 2841 § 603(b)", "expands", "include_permitting_parity"], ["HB 2185 PN 2841 § 603(c)", "expands", "include_reasonable_accommodations"],
+    ["HB 2185 PN 2841 § 603(d)", "expands", "include_administrative_approval"], ["HB 2185 PN 2841 § 603(f)", "expands", "include_prohibited_exactions"]]);
+  const off = buildStarterBill("missing_middle", { include_construction_clause: false }, SNAPS);
+  assert.equal(checkStarterBill(off, SNAPS[0]).find((c) => c.check.startsWith("source parts"))!.status, "flag", "a construction clause turned off is flagged");
+  const on = buildStarterBill("missing_middle", { include_planning_agency_review: true, include_proof_of_concurrency: true }, SNAPS);
+  assert.ok(!on.omitted.some((o) => o.effect === "limits"));
+});
+
+test("a limiting or construction clause left out with no logged setting fails the build (D-201)", () => {
+  const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
+  const drop = (id: string) => { const t = structuredClone(T); t.bills.missing_middle.sections[1].provisions = t.bills.missing_middle.sections[1].provisions.filter((p: any) => p.id !== id); return t; };
+  assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, drop("construction")), /§ 603\(g\) is left out with no logged setting/);
+  assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, drop("planning_agency_review")), /§ 602\(b\) is left out with no logged setting/);
+  const listed = structuredClone(T);
+  listed.bills.missing_middle.sections[1].provisions = listed.bills.missing_middle.sections[1].provisions.filter((p: any) => p.id !== "construction");
+  listed.bills.missing_middle.not_carried = [{ match: { reform_type: "missing_middle", text: "^§ 603\\. Limitations" }, part: "g", effect: "construction", note: "x" }];
+  assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, listed), /construction clause and is left out with no setting/);
+  const expands = structuredClone(T);
+  expands.bills.missing_middle.sections[1].provisions = expands.bills.missing_middle.sections[1].provisions.filter((p: any) => p.id !== "permitting_parity");
+  assert.throws(() => buildStarterBill("missing_middle", {}, SNAPS, expands), /§ 603\(b\) is left out with no logged setting/, "an expanding part also needs a setting or a not-carried entry");
+});
+
+test("cross-act transplant: provenance tier, definition diff and scope check (D-201)", () => {
+  const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
+  const b = buildStarterBill("missing_middle", {}, SNAPS);
+  const row = b.provenance.find((r) => r.provision === "by_right_use")!;
+  assert.equal(row.tier, "same state, introduced bill; transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC");
+  assert.match(row.source_extract!, /^\(a\) Permitted use by right\.--A zoning ordinance of a municipality shall allow/);
+  assert.ok(!buildStarterBill("adu", {}, SNAPS).provenance.some((r) => r.transplant), "SB 1346 amends the MPC itself: no transplant");
+  assert.deepEqual(b.transplants![0]!.terms.map((t) => [t.term, t.status, t.to ?? ""]), [["Application", "mapped", "Application for development"], ["Duplex housing", "carried", ""],
+    ["Dwelling unit", "carried", ""], ["Municipality", "mapped", "Municipality"], ["Quadplex housing", "carried", ""], ["Single-family residence", "carried", ""], ["Triplex housing", "carried", ""]]);
+  const c = checkStarterBill(b, SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!;
+  assert.equal(c.status, "flag");
+  assert.match(c.detail, /construction: "this section" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602/);
+  // A used term neither carried nor mapped fails; a mapping to a term the snapshot lacks fails.
+  const noMap = structuredClone(T); delete noMap.bills.missing_middle.term_map.Municipality;
+  assert.match(checkStarterBill(buildStarterBill("missing_middle", {}, SNAPS, noMap), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.detail, /"Municipality" \(defined in 53 Pa\.C\.S\. Chapter 6[^)]*\) is used but neither carried over nor mapped/);
+  const bad = structuredClone(T); bad.bills.missing_middle.term_map.Application.to = "Application for zoning relief";
+  assert.equal(checkStarterBill(buildStarterBill("missing_middle", {}, SNAPS, bad), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.status, "fail");
+  // References re-pointed at the new place; a reference left on the source's numbering fails.
+  const on = buildStarterBill("missing_middle", { include_planning_agency_review: true, include_proof_of_concurrency: true }, SNAPS);
+  const text = on.parts.flatMap((p) => p.paras.map((x) => x.text)).join(" ");
+  assert.match(text, /"Concurrency," the capacity of a municipality's infrastructure to accommodate a proposed development permitted under section 603\.3\(a\)\./);
+  assert.ok(!/section 602/.test(text));
+  const noX = structuredClone(T); delete noX.bills.missing_middle.sections[0].provisions[0].xrefs;
+  assert.match(checkStarterBill(buildStarterBill("missing_middle", { include_proof_of_concurrency: true }, SNAPS, noX), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.detail, /"section 602" points at the source act's numbering/);
+  const noSub = structuredClone(T); delete noSub.bills.missing_middle.sections[1].provisions[1].xrefs;
+  assert.match(checkStarterBill(buildStarterBill("missing_middle", { include_planning_agency_review: true }, SNAPS, noSub), SNAPS[0]).find((x) => x.check.startsWith("cross-act"))!.detail, /planning_agency_review: "subsection \(a\)" was not re-pointed/);
+});
+
+test("every template provision has a lever row with a bias: toggles left out, items split, biases as loopholes.json (D-201)", async () => {
+  const { CATEGORY_BIAS } = await import("../src/lever_map.ts");
+  const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
+  for (const kind of ["adu", "missing_middle"] as Kind[]) {
+    const b = buildStarterBill(kind, {}, SNAPS);
+    const rows = new Map(b.lever_settings.provisions.map((p) => [p.id, p]));
+    const all = T.bills[kind].sections.flatMap((s: any) => s.provisions.map((p: any) => p.id));
+    for (const id of all) assert.ok(rows.has(id) || [...rows.keys()].some((r) => r.startsWith(`${id}_item_`)), `${kind}: ${id} has no row`);
+    for (const p of b.lever_settings.provisions) {
+      const cat = (p as any).category;
+      if (cat && p.mapping === "not_modeled" && CATEGORY_BIAS[cat]) assert.equal(p.bias, CATEGORY_BIAS[cat], `${p.id} vs ${cat}`);
+    }
+  }
+  const mm = buildStarterBill("missing_middle", {}, SNAPS);
+  const r = (id: string) => mm.lever_settings.provisions.find((p) => p.id === id)!;
+  for (const id of ["objective_standards", "parity_with_single_family", "deemed_approval", "building_code_threshold", ...[1, 2, 3, 4, 5, 6, 7].map((n) => `prohibited_regulations_item_${n}`)]) assert.ok(r(id), id);
+  assert.equal(r("deemed_approval").bias, "under", "a deemed approval the model does not run is biased under");
+  assert.deepEqual([(r("prohibited_exactions") as any).included, r("prohibited_exactions").bias, (r("prohibited_exactions") as any).category], [false, "over", "fees"]);
+  const adu = buildStarterBill("adu", {}, SNAPS);
+  const a = (id: string) => adu.lever_settings.provisions.find((p) => p.id === id)!;
+  assert.equal(a("half_house_cap").bias, "over"); assert.equal(a("covenant_carve_out").bias, "over"); assert.equal(a("no_hearing").bias, "under");
+  const slow = buildStarterBill("adu", { deadline_days: 30, include_owner_occupancy_ban: false }, SNAPS);
+  const z = (id: string) => slow.lever_settings.provisions.find((p) => p.id === id)!;
+  assert.deepEqual([z("deemed_approval").mapping, z("deemed_approval").bias], ["not_modeled", "under"]);
+  assert.deepEqual([(z("owner_occupancy_ban") as any).included, z("owner_occupancy_ban").bias], [false, "over"]);
+  // §4e fails on a missing row, and on a bias that differs from the row's loophole category.
+  const gap = structuredClone(mm); gap.lever_settings.provisions = gap.lever_settings.provisions.filter((p) => p.id !== "objective_standards");
+  assert.match(checkStarterBill(gap, SNAPS[0]).find((c) => c.check.startsWith("each provision"))!.detail, /objective_standards has no lever row/);
+  const off = structuredClone(mm); off.lever_settings.provisions = off.lever_settings.provisions.filter((p) => p.id !== "planning_agency_review");
+  assert.equal(checkStarterBill(off, SNAPS[0]).find((c) => c.check.startsWith("each provision"))!.status, "fail", "a toggle left out still needs its row");
+  const wrong = structuredClone(mm); wrong.lever_settings.provisions.find((p) => p.id === "objective_standards")!.bias = "unknown";
+  assert.match(checkStarterBill(wrong, SNAPS[0]).find((c) => c.check.startsWith("each provision"))!.detail, /bias unknown, but loophole category design_size gives over/);
+  // The model command is unchanged by the added rows.
+  assert.equal(toModelCommand(adu.lever_settings), "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types");
+});
+
+test("impact appendix prints each not-modeled row with its own bias and limit (D-201)", () => {
+  const b = buildStarterBill("missing_middle", {}, SNAPS);
+  const r = { p10: 1, p50: 2, p90: 3 };
+  const counts = { central: { lower_districts: { short_term_shortage: 1, areas: 2 }, upper_districts: { short_term_shortage: 1, areas: 2 }, counties: { short_term_shortage: 1, areas: 2 } } };
+  const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
+    scenarios: [{ scenario: "adu_benchmark" }, { scenario: "missing_middle_benchmark", increment_vs_baseline: { five_year_total: r } }], long_range_context: { counts: { baseline: counts, missing_middle_benchmark: counts } } };
+  const { html } = appendixHtml(b, run, "docs/generated/runs/x.json");
+  assert.match(html, /<li>prohibited exactions \(left out of this bill\): bias over\. Left out: towns may require park land/);
+  assert.match(html, /<li>building code threshold: bias over\. Buildings of three or more homes fall under the commercial building code/);
+});
+
+test("impact appendix: district effects not computed (interim, D-201): no with/without-bill district table", () => {
+  const b = buildStarterBill("adu", {}, SNAPS);
+  const r = { p10: 1, p50: 2, p90: 3 };
+  const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
+    adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r } }, scenarios: [{ scenario: "adu_benchmark" }] };
+  const { html } = appendixHtml(b, run, "docs/generated/runs/x.json");
+  assert.match(html, /District effects not computed\./);
+  assert.ok(!/long_range_context/.test(html) && !/Short of homes, with/.test(html), "no district table read from the run's balance");
+});
+
+
+test("§4e (D-201): added subsection free, used-but-undefined terms, reverse cross-references", () => {
+  const b = buildStarterBill("adu", {}, SNAPS);
+  const c = (snap: any, bill = b) => (name: RegExp) => checkStarterBill(bill, snap).find((x) => name.test(x.check))!;
+  assert.equal(c(SNAPS[0])(/added subsections/).status, "flag", "the fixture's MPC 603 is an extract without (l)");
+  const full = structuredClone(SNAPS[0]); const s603 = full.records.statute_section.find((x: any) => x.code === "MPC" && x.section === "603");
+  s603.text += " (l) Zoning ordinances shall permit no-impact home-based businesses.";
+  assert.equal(c(full)(/added subsections/).status, "pass");
+  s603.text += " (m) Something already here.";
+  assert.equal(c(full)(/added subsections/).status, "fail");
+  assert.match(c(SNAPS[0])(/reverse cross-references/).detail, /MPC 503 cites section 107/);
+  const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
+  T.bills.missing_middle.sections[0].provisions[0].definitions = T.bills.missing_middle.sections[0].provisions[0].definitions.filter((d: string) => d !== "Dwelling unit");
+  const mm = buildStarterBill("missing_middle", {}, SNAPS, T);
+  assert.match(c(SNAPS[0], mm)(/terms used are defined/).detail, /Used but not defined: Dwelling unit/);
+  assert.equal(c(SNAPS[0], buildStarterBill("missing_middle", {}, SNAPS))(/terms used are defined/).status, "pass");
+});
+
+
+test("§4e (D-201): a mandate with no conflict treatment or adoption default is flagged; the optional slot carries Montana's enacted default", () => {
+  const c = (b: any) => checkStarterBill(b, SNAPS[0]).find((x) => /conflict treatment/.test(x.check))!;
+  const off = buildStarterBill("adu", {}, SNAPS);
+  assert.equal(c(off).status, "flag");
+  assert.match(c(off).detail, /Setting include_adoption_default carries one from enacted text/);
+  assert.equal(c(buildStarterBill("missing_middle", {}, SNAPS)).status, "flag");
+  const on = buildStarterBill("adu", { include_adoption_default: true, adoption_deadline_year: 2029 }, SNAPS);
+  assert.equal(c(on).status, "pass");
+  const p = on.parts.find((x) => x.id === "adu_section")!.paras.at(-1)!;
+  assert.match(p.text, /^\(p\) A municipality that has not adopted or amended regulations pursuant to this section by January 1, 2029, shall review and permit accessory dwelling units/);
+  assert.match(p.text, /do not comply with this section are void\.$/);
+  const row = on.provenance.find((r) => r.provision === "adoption_default")!;
+  assert.equal(row.clause, "MT:MCA:76-2-345:MCA 76-2-345 (5)");
+  assert.match(row.tier, /^other state, enacted; transplanted from the Montana Code Annotated into the MPC$/);
+  assert.ok(checkStarterBill(on, SNAPS[0]).every((x) => x.status !== "fail"));
+  assert.equal(on.lever_settings.provisions.find((x) => x.id === "adoption_default")!.mapping, "default");
+  assert.deepEqual([off.lever_settings.provisions.find((x) => x.id === "adoption_default")!.bias, (off.lever_settings.provisions.find((x) => x.id === "adoption_default") as any).included], ["over", false]);
+  assert.throws(() => buildStarterBill("adu", { adoption_deadline_year: 1999 }, SNAPS), /between/);
+});
+
+test("impact appendix (D-201): years, economy, decisive-assumption swing, local standards left in force, fiscal and affordability lines", () => {
+  const b = buildStarterBill("adu", {}, SNAPS);
+  const r = { p10: 1, p50: 2, p90: 3 };
+  const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
+    adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r } }, forecast_years: [2027, 2028, 2029, 2030, 2031], treasury_10y_used: { year: 2025, pct: 4.293 }, conditions: { cost_to_value_drift_pct: 0 },
+    scenarios: [{ scenario: "adu_benchmark", decisive_assumption: { assumption: "adu_transfer_factor_outside_ca: uptake relative to California", five_year_total_p50_at: { "factor_1": 4680, "factor_0.3": 1648, "factor_0.65": 3222 } } }] };
+  const { html } = appendixHtml(b, run, "docs/generated/runs/x.json");
+  assert.match(html, /data-path="\/forecast_years\/0" data-rule="exact">2027<\/span> to <span[^>]*data-path="\/forecast_years\/4"/);
+  assert.match(html, /data-path="\/treasury_10y_used\/pct" data-rule="dp1">4\.3<\/span>%/);
+  assert.match(html, /five_year_total_p50_at\/factor_0\.3" data-rule="int">1,648<\/span> to <span[^>]*factor_1" data-rule="int">4,680/);
+  assert.match(html, /Local standards the bill leaves in force \(not modeled; each pushes the estimate high\): covenant carve out;/);
+  assert.match(html, /Fiscal effects \(local tax revenue, service and infrastructure costs\) are not estimated\./);
+  assert.match(html, /Supply alone is not an affordability policy/);
+  const visible = html.replace(/<span class="[nk]"[^>]*>[^<]*<\/span>/g, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
+  assert.ok(!/\d/.test(visible), `bare digit in: ${visible.match(/.{0,30}\d.{0,30}/)?.[0]}`);
+});

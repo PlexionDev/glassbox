@@ -101,5 +101,12 @@
    "statute_scan": "impact fees?"
   }
  ],
- "mpc_scope_note": "These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply."
+ "mpc_scope_note": "These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply.",
+ "zoning_outside_snapshot": {
+  "classes": [
+   "city of the first class",
+   "city of the second class"
+  ],
+  "note": "not checked: these cities zone under statutes not in the snapshot (the conflict rules and the search cover the MPC and 53 Pa.C.S. only)"
+ }
 }

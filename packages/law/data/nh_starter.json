@@ -8,6 +8,13 @@
   "appendix_reach_limit": "No municipality is excluded: the planning and zoning title reaches every city, town, village district and county with unincorporated places, and home rule charters do not take a municipality out of it (reach check); a town that has adopted no zoning ordinance has no local rule for the bill to change.",
   "appendix_notes": {
    "adu": "New Hampshire already allows one accessory dwelling unit by right; the run reports only the homes added by removing towns' options to require owner occupancy and an added parking space (the model's current-law adjustment for New Hampshire)."
+  },
+  "to_act": "RSA 674",
+  "source_acts": {
+   "HB2185": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "ME": "the Maine Revised Statutes (LD 1829)",
+   "MT": "the Montana Code Annotated",
+   "NH": "RSA 674"
   }
  },
  "bills": {
@@ -79,6 +86,18 @@
   },
   "missing_middle": {
    "name": "Duplex, triplex and quadplex housing",
+   "source_definitions": {
+    "reform_type": "missing_middle",
+    "function": "define",
+    "text": "^§ 601\\. Definitions"
+   },
+   "term_map": {
+    "Municipality": {
+     "to": "Municipality",
+     "section": "672:10",
+     "note": "RSA 672:10's definition applies in place of the source's (Pennsylvania classes); it reaches cities, towns, village districts and counties with unincorporated places"
+    }
+   },
    "title": "relative to {types_title}.",
    "defaults": {
     "max_units": 4,
@@ -87,7 +106,14 @@
     "include_owner_residency_ban": true,
     "include_no_parking_minimums": true,
     "decision_days": 60,
-    "effective_days": 60
+    "effective_days": 60,
+    "include_planning_agency_review": false,
+    "include_proof_of_concurrency": false,
+    "include_permitting_parity": false,
+    "include_reasonable_accommodations": false,
+    "include_administrative_approval": false,
+    "include_prohibited_exactions": false,
+    "include_construction_clause": true
    },
    "sections": [
     {
@@ -111,7 +137,10 @@
           "text": "^§ 601\\. Definitions"
          },
          "definitions": [
+          "Application",
+          "Concurrency",
           "Duplex housing",
+          "Dwelling unit",
           "Triplex housing",
           "Quadplex housing",
           "Single-family residence"
@@ -119,7 +148,24 @@
          "max_units_terms": {
           "Triplex housing": 3,
           "Quadplex housing": 4
-         }
+         },
+         "definitions_if": {
+          "Concurrency": "include_proof_of_concurrency"
+         },
+         "xrefs": [
+          {
+           "find": "section 602(a)",
+           "match": {
+            "reform_type": "missing_middle",
+            "text": "^§ 602\\. Duplex"
+           },
+           "part": "a"
+          },
+          {
+           "find": "under this chapter",
+           "to": "under this subdivision"
+          }
+         ]
         }
        ]
       },
@@ -134,7 +180,37 @@
           "text": "^§ 602\\. Duplex"
          },
          "part": "a",
-         "types_slot": true
+         "types_slot": true,
+         "effect": "core"
+        },
+        {
+         "id": "planning_agency_review",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 602\\. Duplex"
+         },
+         "part": "b",
+         "include_if": "include_planning_agency_review",
+         "effect": "limits",
+         "note": "lets a municipality send a project to the county or regional planning agency, which may require infrastructure improvements",
+         "xrefs": [
+          {
+           "find": "subsection (a)",
+           "part": "a"
+          }
+         ]
+        },
+        {
+         "id": "proof_of_concurrency",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 602\\. Duplex"
+         },
+         "part": "c",
+         "include_if": "include_proof_of_concurrency",
+         "types_slot": true,
+         "effect": "limits",
+         "note": "lets a municipality require proof of infrastructure capacity before a permit"
         },
         {
          "id": "population_thresholds",
@@ -144,7 +220,9 @@
          },
          "part": "d",
          "include_if": "include_population_thresholds",
-         "types_items": true
+         "types_items": true,
+         "effect": "limits",
+         "note": "applies the permission only above population or density thresholds"
         },
         {
          "id": "prohibited_regulations",
@@ -170,7 +248,44 @@
           "7": {
            "include_if": "include_no_parking_minimums"
           }
-         }
+         },
+         "effect": "expands"
+        },
+        {
+         "id": "permitting_parity",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "b",
+         "include_if": "include_permitting_parity",
+         "types_slot": true,
+         "effect": "expands",
+         "note": "permitting and licensing no more restrictive than for a single-family residence"
+        },
+        {
+         "id": "reasonable_accommodations",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "c",
+         "include_if": "include_reasonable_accommodations",
+         "types_slot": true,
+         "effect": "expands",
+         "note": "reasonable accommodations in rules and practices"
+        },
+        {
+         "id": "administrative_approval",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "d",
+         "include_if": "include_administrative_approval",
+         "types_slot": true,
+         "effect": "expands",
+         "note": "administrative approval of a complying application; no added meeting or board approval"
         },
         {
          "id": "decision_deadline",
@@ -186,7 +301,30 @@
            "key": "decision_days",
            "fmt": "within {v} days"
           }
-         ]
+         ],
+         "effect": "expands"
+        },
+        {
+         "id": "prohibited_exactions",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "f",
+         "include_if": "include_prohibited_exactions",
+         "effect": "expands",
+         "note": "no park land, park fees, transportation studies or disproportionate impact fees"
+        },
+        {
+         "id": "construction",
+         "match": {
+          "reform_type": "missing_middle",
+          "text": "^§ 603\\. Limitations"
+         },
+         "part": "g",
+         "include_if": "include_construction_clause",
+         "effect": "construction",
+         "note": "keeps generally applicable sewer and water, building-code, storm-water and historic-preservation rules in force"
         }
        ]
       }

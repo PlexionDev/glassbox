@@ -22,7 +22,7 @@ const readJson = (rel: string): unknown => JSON.parse(readFileSync(new URL(rel, 
 export const LEVER_SETTINGS_SCHEMA = readJson("schemas/lever-settings.schema.json") as Schema;
 export const RUN_BUNDLE_SCHEMA = readJson("schemas/run-bundle-ref.schema.json") as Schema;
 export const PACKAGE_VERSION = (readJson("package.json") as { version: string }).version;
-export const MODEL_PIN = readJson("model-pin.json") as { model_code_sha256: string; integration_commit: string; tested: string; model_package_version: string };
+export const MODEL_PIN = readJson("model-pin.json") as { model_code_sha256: string; cli_run_sha256: string; assumptions_versions: string[]; integration_commit: string; tested: string; model_package_version: string };
 /** Pinned copy of validation/no_inspection.json's state list (D-157); the contract test keeps the two equal. */
 export const MASKED_STATES = (readJson("masked-states.json") as { states: { fips: string }[] }).states.map((s) => s.fips);
 export const IMPACT_NOT_COMPUTED = "impact not computed";
@@ -41,6 +41,7 @@ export interface LeverSettings {
   provisions: { id: string; lever: string; mapping: "set" | "option" | "default" | "structural" | "not_modeled"; description?: string; bias?: "over" | "under" | "unknown"; reason?: string; citation?: string }[];
   model_inputs: { set: { id: string; value: number | string }[]; options: Record<string, string> };
   model_pin?: { model_code_sha256: string; integration_commit?: string };
+  law_inputs?: LawInput[];
 }
 
 export interface Range { p10: number; p50: number; p90: number }
@@ -84,6 +85,20 @@ export function toModelArgs(doc: LeverSettings): string[] {
 }
 
 export const toModelCommand = (doc: LeverSettings): string => ["node", "cli/run.ts", ...toModelArgs(doc)].join(" ");
+
+/** The law snapshots an output was built from (D-201): each loaded snapshot's jurisdiction, date and the SHA-256 of
+ *  its canonical JSON, stamped on every output so a reader can tell which corpus produced it. */
+export interface LawInput { jurisdiction: string; snapshot_date: string; snapshot_sha256: string }
+const inputsCache = new WeakMap<object, LawInput>();
+export function lawInputs(snaps: { jurisdiction: { abbr: string }; snapshot_date: string }[]): LawInput[] {
+  return snaps.map((s) => {
+    let v = inputsCache.get(s);
+    if (!v) { v = { jurisdiction: s.jurisdiction.abbr, snapshot_date: s.snapshot_date, snapshot_sha256: canonicalSha256(s) }; inputsCache.set(s, v); }
+    return v;
+  });
+}
+/** One line naming the law inputs, for an HTML or Word output. */
+export const lawInputsLine = (li: LawInput[]) => `Law inputs: ${li.map((x) => `${x.jurisdiction} ${x.snapshot_date} (${x.snapshot_sha256.slice(0, 12)})`).join("; ")}.`;
 
 /** SHA-256 of a document's canonical JSON (keys sorted), to link a run bundle to the settings that produced it. */
 export function canonicalSha256(doc: unknown): string {
@@ -149,8 +164,11 @@ export function impactSection(bundle: RunBundleRef | null | undefined): string[]
   const errs = validate(RUN_BUNDLE_SCHEMA, bundle);
   if (errs.length) throw new Error(`run-bundle reference invalid:\n  ${errs.join("\n  ")}`);
   assertMaskRespected(bundle);
-  const head = `Run ${bundle.run_id}, model code ${bundle.model_version.model_code_sha256}`
-    + (bundle.model_version.model_code_sha256 === MODEL_PIN.model_code_sha256 ? "" : ` (differs from the model version this package was tested against, ${MODEL_PIN.model_code_sha256})`);
+  // A run may list more assumption files (a flag adds its own); every pinned version must be among them.
+  const sameAssumptions = MODEL_PIN.assumptions_versions.every((v) => bundle.model_version.assumptions_versions.includes(v));
+  const head = `Run ${bundle.run_id}, model code ${bundle.model_version.model_code_sha256}, assumptions ${bundle.model_version.assumptions_versions.join(", ") || "not listed"}`
+    + (bundle.model_version.model_code_sha256 === MODEL_PIN.model_code_sha256 ? "" : ` (model code differs from the version this package was tested against, ${MODEL_PIN.model_code_sha256})`)
+    + (sameAssumptions ? "" : ` (assumption versions differ from those this package was tested against: ${MODEL_PIN.assumptions_versions.join(", ")})`);
   if (bundle.results.masked) return [head, "Impact: withheld under the no-inspection rule (D-157); results hash " + bundle.results.results_sha256.slice(0, 12) + "."];
   const r = bundle.results;
   return [head,

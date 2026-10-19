@@ -35,7 +35,9 @@ for (const kind of ["adu", "missing_middle"] as Kind[]) {
     const golden = join(PKG, "fixtures/starter", `nh_${kind}_golden.json`);
     if (accept) writeFileSync(golden, JSON.stringify(now, null, 1) + "\n");
     assert.deepEqual(now, JSON.parse(readFileSync(golden, "utf8")), "rerun with GLASSBOX_LAW_ACCEPT_GOLDEN=1 only for an intended change");
-    assert.ok(checks.every((c) => c.status === "pass" || (c.status === "pending" && /number validator/.test(c.check))), JSON.stringify(checks));
+    // A cross-act transplant is a question for counsel (D-201): flagged, never failed.
+    // Questions for counsel (D-201) are flagged, never failed: cross-act transplants, reverse cross-references, RSA 674:73.
+    assert.ok(checks.every((c) => c.status === "pass" || (c.status === "pending" && /number validator/.test(c.check)) || (c.status === "flag" && /cross-act|reverse cross-references|674:73|conflict treatment/.test(c.check))), JSON.stringify(checks));
   });
 }
 
@@ -65,7 +67,7 @@ test("amended paragraphs keep current law verbatim, mark removed words, and add 
   assert.equal(norm(vi.marks!.find((m) => m.mark === "removed")!.text), norm(paragraphOf(sec.text, "VI")!.replace(/^VI\. /, "")));
   const lib = new Map(SNAPS.flatMap((s: any) => s.records.clause).map((c: any) => [c.id, norm(c.text)]));
   assert.ok(lib.get(b.provenance[1]!.clause)!.includes(norm(vi.marks!.find((m) => m.mark === "added")!.text)), "the added words are the clause's");
-  assert.deepEqual(b.provenance.map((r) => [r.provision, r.state, r.tier]), [["no_added_parking", "NH", "same state, enacted"], ["owner_occupancy_ban", "ME", "other state, enacted"], ["local_limits", "MT", "other state, enacted"]]);
+  assert.deepEqual(b.provenance.map((r) => [r.provision, r.state, r.tier]), [["no_added_parking", "NH", "same state, enacted"], ["owner_occupancy_ban", "ME", "other state, enacted; transplanted from the Maine Revised Statutes (LD 1829) into RSA 674"], ["local_limits", "MT", "other state, enacted; transplanted from the Montana Code Annotated into RSA 674"]]);
   const xiii = b.parts[2]!.paras[0]!.text;
   assert.match(xiii, /^XIII\. A municipality may not: \(a\) require that a lot .*; \(b\) assess impact fees .*; or \(c\) require a restrictive covenant .* This subparagraph \(c\) may not be construed/);
   for (const r of b.provenance) for (const a of r.adaptations) assert.ok(a.rule && typeof a.before === "string" && typeof a.after === "string");
@@ -115,8 +117,12 @@ test("durability scan of the NH starter bills: open, partly open and closed, cit
   const lib = library(SNAPS);
   const t = nhTargets(SNAPS, lib);
   const st = (k: number) => Object.fromEntries(t[k]!.findings.map((f) => [f.category, f.status]));
-  assert.deepEqual(st(0), { fees: "closed", design_size: "partly open", owner_occupancy: "closed", parking: "closed", slow_review: "open", utility: "open", str_deed: "closed", coverage: "closed" });
-  assert.deepEqual(st(1), { fees: "open", design_size: "open", owner_occupancy: "closed", parking: "closed", slow_review: "closed", utility: "open", str_deed: "open", coverage: "closed" });
+  assert.deepEqual(st(0), { fees: "closed", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "open", decision_deadline: "open", utility: "open", str_deed: "closed",
+    reclassification: "open", non_adoption: "open", reasonable_regulation: "closed", coverage: "closed" });
+  assert.deepEqual(st(1), { fees: "open", design_size: "closed", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "partly open", utility: "open", str_deed: "open",
+    reclassification: "open", non_adoption: "partly open", reasonable_regulation: "closed", coverage: "closed" });
+  assert.match(t[1]!.notAssessed!, /^Not assessed for middle housing/);
+  assert.match(t[1]!.findings.find((x) => x.category === "decision_deadline")!.detail, /Site plan review \(RSA 674:43\)/);
   const f = (k: number, c: string) => t[k]!.findings.find((x) => x.category === c)!;
   assert.equal(f(0, "fees").section, "RSA 674:72, XIII(b)");
   assert.equal(f(0, "str_deed").section, "RSA 674:72, XIII(c)");
@@ -125,7 +131,7 @@ test("durability scan of the NH starter bills: open, partly open and closed, cit
   assert.match(f(0, "coverage").detail, /No class of local government is outside the zoning title/);
 });
 
-test("NH estimate: slow review from the one run's clock increment, biased low pending rerun; R14 anchors only", () => {
+test("NH estimate: slow review from the one run's clock increment, pending rerun, both bias directions; R14 anchors only", () => {
   const lib = library(SNAPS);
   const t = nhTargets(SNAPS, lib);
   const ls = starterRunSettings(t[0]!.bill);
@@ -134,7 +140,7 @@ test("NH estimate: slow review from the one run's clock increment, biased low pe
     adu_all_types_scenario: { increment_vs_baseline: { five_year_total: { p10: 30, p50: 50, p90: 90 } }, limits: "rowhouse lots not counted" },
     approval_clock_scenario: { target: "detached ADUs", increment_vs_baseline: { five_year_total: { p10: 2, p50: 9, p90: 24 } } } };
   const ests = starterEstimates(t, run, lib);
-  assert.deepEqual(ests.map((e) => [e.bill, e.category, e.p50, e.status]), [["Starter bill: Accessory dwelling units", "slow_review", 9, "biased low, pending rerun"]]);
+  assert.deepEqual(ests.map((e) => [e.bill, e.category, e.p50, e.pending, e.direction]), [["Starter bill: Accessory dwelling units", "decision_deadline", 9, true, "direction uncertain"]]);
   const ext = starterEstimatesExtract(ests, { nh_adu: run }, NH.snapshot_date);
   assert.deepEqual(verifyStarterExtract(ext, { nh_adu: run }), []);
   assert.ok(verifyStarterExtract({ ...ext, estimates: [{ ...ext.estimates[0], p50: 10 }] }, { nh_adu: run }).length > 0);
@@ -157,4 +163,46 @@ test("NH reach and conflict check: every class reached, home rule procedural; co
   const golden = join(PKG, "fixtures/reach/nh_starters_reach_golden.json");
   if (accept) writeFileSync(golden, JSON.stringify([adu, mm], null, 1) + "\n");
   assert.deepEqual(JSON.parse(JSON.stringify([adu, mm])), JSON.parse(readFileSync(golden, "utf8")));
+});
+
+test("New Hampshire missing middle: § 603(g) carried by default; omitted parts logged; a dropped construction clause fails (D-201)", async () => {
+  const { buildNHStarterBill, NH_TEMPLATES } = await import("../src/starter_nh.ts");
+  const { loadSnapshots } = await import("../src/cli.ts");
+  const S = loadSnapshots(true, "NH");
+  const b = buildNHStarterBill("missing_middle", {}, S);
+  assert.ok(b.parts.flatMap((p) => p.paras.map((x) => x.text)).some((t) => /^[IVX]+\. Nothing in this section shall be construed to affect a municipality's authority/.test(t)));
+  assert.deepEqual(b.omitted.filter((o) => o.effect === "limits").map((o) => o.source), ["HB 2185 PN 2841 § 602(b)", "HB 2185 PN 2841 § 602(c)", "HB 2185 PN 2841 § 602(d)"]);
+  const t = structuredClone(NH_TEMPLATES);
+  const ns = t.bills.missing_middle.sections[0].new_sections[1];
+  ns.provisions = ns.provisions.filter((p: any) => p.id !== "construction");
+  assert.throws(() => buildNHStarterBill("missing_middle", {}, S, t), /§ 603\(g\) is left out with no logged setting/);
+  const adu = buildNHStarterBill("adu", {}, S);
+  assert.deepEqual(adu.omitted.map((o) => o.source), ["b", "c", "d", "f", "g", "h"].map((l) => `MCA 76-2-345 (2)(${l})`));
+});
+
+test("New Hampshire transplant: terms carried or mapped to RSA 672:10, references re-pointed to paragraphs (D-201)", async () => {
+  const { buildNHStarterBill, checkNHStarterBill } = await import("../src/starter_nh.ts");
+  const { loadSnapshots } = await import("../src/cli.ts");
+  const S = loadSnapshots(true, "NH");
+  const b = buildNHStarterBill("missing_middle", { include_planning_agency_review: true, include_proof_of_concurrency: true }, S);
+  const text = b.parts.flatMap((p) => p.paras.map((x) => x.text)).join(" ");
+  assert.match(text, /permitted under RSA 674:86, I\. /);
+  assert.match(text, /a proposed development permitted under paragraph I and the impact/);
+  assert.match(text, /"Application" means a proposed subdivision application[^.]*under this subdivision\./);
+  assert.ok(!/this chapter|section 602|subsection \(a\)/.test(text));
+  const c = checkNHStarterBill(b, S[0]).find((x) => x.check.startsWith("cross-act"))!;
+  assert.equal(c.status, "flag");
+  assert.match(c.detail, /"Municipality" mapped to RSA 672:10 "Municipality"/);
+});
+
+
+test("NH §4e (D-201): RSA 674:73 conforming amendment flagged; reverse cross-references listed", () => {
+  const b = buildNHStarterBill("adu", {}, SNAPS);
+  const checks = checkNHStarterBill(b, NH);
+  const c = checks.find((x) => /674:73/.test(x.check))!;
+  assert.equal(c.status, "flag");
+  assert.match(c.detail, /applies RSA 674:72, IV through IX to detached ADUs; the bill changes or adds XIII/);
+  assert.match(checks.find((x) => /reverse cross-references/.test(x.check))!.detail, /RSA 674:73 cites RSA 674:72, IV through IX/);
+  const none = buildNHStarterBill("adu", { include_no_added_parking: false, include_impact_fee_ban: false, include_covenant_ban: false }, SNAPS);
+  assert.equal(checkNHStarterBill(none, NH).find((x) => /674:73/.test(x.check))!.status, "pass", "only VI changed: inside IV through IX");
 });

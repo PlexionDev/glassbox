@@ -14,7 +14,7 @@ Why:    The New Hampshire corpus for the law package (L2-L6 applied to NH). Offi
         texts from the General Court; no annotations, headnotes or advocacy text.
 Inputs: pipeline/law/sources.json (terms), pipeline/law/nh_curated.json (scope, reach map, drafting conventions).
 Output: one snapshot in the law package's schema (packages/law/schemas/law-snapshot.schema.json).
-Usage:  uv run python -m pipeline.law.nh acquire [--date YYYY-MM-DD] [--resume] | build --date YYYY-MM-DD | fixture
+Usage:  uv run python -m pipeline.law.nh acquire [--label YYYY-MM-DD] [--resume] | build --label YYYY-MM-DD | fixture
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 from pipeline.law import access, clauses, guard
-from pipeline.law.pa import ROOT, SOURCES, coverage_tier, drafting_core_missing, dumps, law_version, provenance, sha
+from pipeline.law.pa import ROOT, SOURCES, coverage_tier, drafting_core_missing, dumps, law_version, provenance, refuse_existing, sha, write_dated
 
 HERE = Path(__file__).resolve().parent
 CURATED = HERE / "nh_curated.json"
@@ -259,7 +259,7 @@ def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sour
     return {"schema_version": 1, "kind": "glassbox.law_snapshot", "jurisdiction": curated["jurisdiction"], "snapshot_date": date,
             "law_package_version": law_version(), **({"fixture": True, "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus."} if fixture else {}),
             "sources": srcs, "records": {"statute_section": sections, "bill": bill_recs, "clause": cls, "drafting_rule": rules, "reach": reach, "loophole": []},
-            "coverage": {"tier": coverage_tier(items), "items": items, "ruling": curated["coverage_ruling"]}}
+            "coverage": {"tier": coverage_tier(items), "items": items, "reading": curated["coverage_reading"]}}
 
 
 def cited(c: dict, sections: list[dict], bills: list[dict]) -> tuple[str, str | None]:
@@ -400,10 +400,12 @@ def cmd_acquire(date: str, resume: bool = False) -> int:
     curated = json.loads(CURATED.read_text())
     out = OUT / date
     raw = out / "raw"
+    refuse_existing(out)
     raw.mkdir(parents=True, exist_ok=True)
     gate = access.Gate()
     src = next(s for s in sources_doc["sources"] if s["id"] == SRC)
     prov = {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "sources": [gate.check(src)], "downloads": []}  # terms and robots first
+    prov["access_files"] = gate.archive(raw, src)  # the robots and terms files as read, byte for byte (D-201)
     reuse = {d["path"]: d for d in json.loads((out / "provenance.json").read_text())["downloads"]} if resume and (out / "provenance.json").exists() else {}
     prov["_path"] = str(out / "provenance.json")
     dl = lambda url, dest: _dl(gate, url, dest, prov, reuse)  # noqa: E731
@@ -470,7 +472,7 @@ def cmd_build(date: str) -> int:
     snap = build_snapshot(date, statutes, bills, sources_doc, curated)
     body = dumps(snap)
     out = OUT / date
-    (out / "snapshot.json").write_text(body)
+    write_dated(out, body)
     (OUT / "latest.json").write_text(dumps({"snapshot_date": date, "snapshot": f"{date}/snapshot.json", "snapshot_sha256": sha(body)}))
     print(f"wrote {out.relative_to(ROOT)}/snapshot.json ({len(body):,} bytes); {len(snap['records']['clause'])} clauses; coverage tier: {snap['coverage']['tier']}")
     return 0
@@ -497,7 +499,8 @@ def cmd_fixture() -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("command", choices=["acquire", "build", "fixture"])
-    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--label", "--date", dest="date", default=dt.date.today().isoformat(),
+                    help="the snapshot's label, a date YYYY-MM-DD (--date is the former name)")
     ap.add_argument("--resume", action="store_true", help="acquire: reuse files this date's acquisition already downloaded (checksums checked)")
     a = ap.parse_args(argv)
     if a.command == "acquire":

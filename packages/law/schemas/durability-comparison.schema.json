@@ -14,7 +14,8 @@
     "bills",
     "rows",
     "differences",
-    "estimates"
+    "estimates",
+    "too_high"
   ],
   "properties": {
     "schema_version": {
@@ -48,7 +49,8 @@
           "id",
           "label",
           "hb2186",
-          "sb1346"
+          "sb1346",
+          "grade"
         ],
         "properties": {
           "id": {
@@ -62,6 +64,10 @@
           },
           "sb1346": {
             "$ref": "#/$defs/cell"
+          },
+          "grade": {
+            "type": "string",
+            "description": "The category's evidence grade (enacted prohibitions in other states: legislatures acted, frequency of local use not measured), or 'no documented case' (D-201)."
           }
         }
       }
@@ -140,12 +146,14 @@
           "bill",
           "label",
           "status",
+          "pending",
+          "direction",
+          "biases",
           "p10",
           "p50",
           "p90",
           "runs",
-          "interval",
-          "reason"
+          "interval"
         ],
         "properties": {
           "bill": {
@@ -155,10 +163,8 @@
             "type": "string"
           },
           "status": {
-            "enum": [
-              "biased low, pending rerun",
-              "current"
-            ]
+            "type": "string",
+            "description": "The estimate's direction, with '; pending rerun' while an input it needs has not landed (D-201)."
           },
           "p10": {
             "type": "number"
@@ -191,9 +197,109 @@
               "approximate"
             ]
           },
-          "reason": {
-            "type": "string"
+          "pending": {
+            "type": "boolean"
+          },
+          "direction": {
+            "enum": [
+              "biased low",
+              "biased high",
+              "direction uncertain",
+              "no known bias"
+            ]
+          },
+          "biases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "direction",
+                "reason"
+              ],
+              "properties": {
+                "direction": {
+                  "enum": [
+                    "low",
+                    "high"
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
           }
+        }
+      }
+    },
+    "too_high": {
+      "type": "array",
+      "description": "Per bill, the loopholes it leaves open that the model does not price: each pushes its estimates too high (D-201).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bill",
+          "label",
+          "status"
+        ],
+        "properties": {
+          "bill": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "partly open"
+            ]
+          }
+        }
+      }
+    },
+    "law_inputs": {
+      "description": "Every law snapshot the document was built from (D-201).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "jurisdiction",
+          "snapshot_date",
+          "snapshot_sha256"
+        ],
+        "properties": {
+          "jurisdiction": {
+            "type": "string"
+          },
+          "snapshot_date": {
+            "type": "string"
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "coverage_pairing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "checked"
+      ],
+      "description": "The coverage-gap pair check (D-201): SB 1346's run without the clock and what it shows.",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{12}$"
+        },
+        "checked": {
+          "type": "string"
         }
       }
     }

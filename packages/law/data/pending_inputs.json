@@ -1,9 +1,9 @@
 {
  "note": "Model inputs that two L5 estimates wait on (Paul, 2026-10-18). While an input has not landed, each estimate that needs it is marked 'biased low, pending rerun' in the loophole outputs and the briefs. Set landed to true only when the input is merged, then rerun make law-loopholes and the durability export. Queue: docs/TUNING-PROGRAM.md, next to the rowhouse and attached-lot item.",
  "inputs": {
-  "clock_all_adu_types": {"landed": false, "needed_by": ["slow_review"],
-   "what": "The approval clock (deemed approval) applied to every ADU type and to the HB 2186 reach. The all-types headline is merged (D-175), but the model applies the pa_sb1346 clock to detached ADUs only and only with the MPC exclusions, so the slow-review estimate cannot use the all-types runs yet."},
-  "rowhouse_attached_lots": {"landed": false, "needed_by": ["coverage", "slow_review"],
+  "clock_all_adu_types": {"landed": false, "needed_by": ["decision_deadline"],
+   "what": "The approval clock (deemed approval) applied to every ADU type and to the HB 2186 reach. The all-types headline is merged (D-175), but the model applies the pa_sb1346 clock to detached ADUs only and only with the MPC exclusions, so the decision-deadline (slow review) estimate cannot use the all-types runs yet."},
+  "rowhouse_attached_lots": {"landed": false, "needed_by": ["coverage", "decision_deadline"],
    "what": "Rowhouse and attached single-family lots as eligible ADU lots (queued, not built; D-175). Most of Philadelphia's lots are of this kind, so both estimates understate there."}
  }
 }

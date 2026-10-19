@@ -7,7 +7,7 @@
   "name": "Pennsylvania"
  },
  "snapshot_date": "2026-10-18",
- "law_package_version": "0.9.0",
+ "law_package_version": "0.10.0",
  "fixture": true,
  "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus.",
  "sources": [
@@ -26,7 +26,7 @@
    "terms_checked": "2026-10-18",
    "terms_page_sha256": null,
    "robots_result": "Re-checked 2026-10-18 against the Title 101 paths: the last group is 'User-agent: *' / 'Disallow: /' (no Allow, no Crawl-delay), and the file also has 'User-agent: HeadlessChrome' / 'Disallow: /' and 'User-agent: ChatGPT-User' / 'Disallow: /Display/' (an AI agent browsing on a user's behalf is barred from the code pages). urllib.robotparser for the project User-Agent: /Display/pacode?file=/secure/pacode/data/101/101toc.html, /Display/pacode?file=/secure/pacode/data/101/chapter13/chap13toc.html and /secure/pacode/data/101/101toc.html are all disallowed.",
-   "reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /') and bars AI agents browsing for a user from /Display/ ('User-agent: ChatGPT-User' / 'Disallow: /Display/'), so 101 Pa. Code Subparts B, C and D were not read by any automated or agent means; the terms bar reproduction for profit. Pennsylvania's drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (Paul, 2026-10-18). Note: the robots file and the terms page (/Home/Disclaimer, itself under 'Disallow: /') were fetched to review them, in L2 and again in L3 as instructed; no Title 101 page was requested."
+   "reason": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /') and bars AI agents browsing for a user from /Display/ ('User-agent: ChatGPT-User' / 'Disallow: /Display/'), so 101 Pa. Code Subparts B, C and D were not read by any automated or agent means; the terms bar reproduction for profit. Pennsylvania's drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (D-186). Note: the robots file and the terms page (/Home/Disclaimer, itself under 'Disallow: /') were fetched to review them, in L2 and again in L3 as instructed; no Title 101 page was requested."
   },
   {
    "id": "openstates_bulk",
@@ -342,8 +342,8 @@
     "chapter": "I",
     "section": "107",
     "heading": "Definitions",
-    "text": "Section 107. Definitions.--(a) The following words and phrases when used in this act shall have the meanings given to them in this section unless the context clearly indicates otherwise:\n\"Municipality,\" any city of the second class A or third\nclass, borough, incorporated town, township of the first or\nsecond class, county of the second class through eighth class,\nhome rule municipality, or any similar general purpose unit of\ngovernment which shall hereafter be created by the General\nAssembly. (Def. amended Dec. 14, 1992, P.L.815, No.131)\n\"Land development,\" any of the following activities:\n(1) The improvement of one lot or two or more contiguous\nlots, tracts or parcels of land for any purpose involving:\n(i) a group of two or more residential or\nnonresidential buildings, whether proposed initially or\ncumulatively, or a single nonresidential building on a\nlot or lots regardless of the number of occupants or\ntenure; or\n(ii) the division or allocation of land or space,\nwhether initially or cumulatively, between or among two\nor more existing or prospective occupants by means of,\nor for the purpose of streets, common areas, leaseholds,\ncondominiums, building groups or other features.\n(2) A subdivision of land.\n(3) Development in accordance with section 503(1.1).",
-    "text_sha256": "c99b5e94551c98959a848656be933d0a858f33910e9b7c98488185267cc1acb1",
+    "text": "Section 107. Definitions.--(a) The following words and phrases when used in this act shall have the meanings given to them in this section unless the context clearly indicates otherwise:\n\"Application for development,\" every application, whether\npreliminary, tentative or final, required to be filed and\napproved prior to start of construction or development including\nbut not limited to an application for a building permit, for\nthe approval of a subdivision plat or plan or for the approval\nof a development plan.\n\"Municipality,\" any city of the second class A or third\nclass, borough, incorporated town, township of the first or\nsecond class, county of the second class through eighth class,\nhome rule municipality, or any similar general purpose unit of\ngovernment which shall hereafter be created by the General\nAssembly. (Def. amended Dec. 14, 1992, P.L.815, No.131)\n\"Land development,\" any of the following activities:\n(1) The improvement of one lot or two or more contiguous\nlots, tracts or parcels of land for any purpose involving:\n(i) a group of two or more residential or\nnonresidential buildings, whether proposed initially or\ncumulatively, or a single nonresidential building on a\nlot or lots regardless of the number of occupants or\ntenure; or\n(ii) the division or allocation of land or space,\nwhether initially or cumulatively, between or among two\nor more existing or prospective occupants by means of,\nor for the purpose of streets, common areas, leaseholds,\ncondominiums, building groups or other features.\n(2) A subdivision of land.\n(3) Development in accordance with section 503(1.1).",
+    "text_sha256": "fc159da2c516f6e3c1fe84fe64a269dcd1294bf6654f880819c1392dc9eae777",
     "effective": null,
     "provenance": {
      "snapshot_date": "2026-10-18",
@@ -1659,7 +1659,7 @@
     "id": "PA:pa_lrb_drafting_manual",
     "jurisdiction": "PA",
     "rule_type": "other",
-    "value": "Not acquired: 101 Pa. Code Subparts B (Legislative Procedure Manual), C (Legislative Drafting Manual) and D (Consolidated Statutes Style Manual) are published on pacodeandbulletin.gov, whose robots.txt reads 'User-agent: *' / 'Disallow: /' (re-checked 2026-10-18 against the Title 101 paths). Drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (Paul, 2026-10-18); see pipeline/law/sources.json#lrb_drafting_manual.",
+    "value": "Not acquired: 101 Pa. Code Subparts B (Legislative Procedure Manual), C (Legislative Drafting Manual) and D (Consolidated Statutes Style Manual) are published on pacodeandbulletin.gov, whose robots.txt reads 'User-agent: *' / 'Disallow: /' (re-checked 2026-10-18 against the Title 101 paths). Drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (D-186); see pipeline/law/sources.json#lrb_drafting_manual.",
     "status": "limited",
     "provenance": {
      "snapshot_date": "2026-10-18",
@@ -1667,7 +1667,7 @@
      "source_url": "https://www.pacodeandbulletin.gov/Home/Disclaimer",
      "terms_ref": "pipeline/law/sources.json#lrb_drafting_manual",
      "confidence": "judgment",
-     "confidence_note": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /') and bars AI agents browsing for a user from /Display/ ('User-agent: ChatGPT-User' / 'Disallow: /Display/'), so 101 Pa. Code Subparts B, C and D were not read by any automated or agent means; the terms bar reproduction for profit. Pennsylvania's drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (Paul, 2026-10-18). Note: the robots file and the terms page (/Home/Disclaimer, itself under 'Disallow: /') were fetched to review them, in L2 and again in L3 as instructed; no Title 101 page was requested."
+     "confidence_note": "robots.txt disallows every path for all other agents ('User-agent: *' / 'Disallow: /') and bars AI agents browsing for a user from /Display/ ('User-agent: ChatGPT-User' / 'Disallow: /Display/'), so 101 Pa. Code Subparts B, C and D were not read by any automated or agent means; the terms bar reproduction for profit. Pennsylvania's drafting rules use the approved fallback: 1 Pa.C.S. plus conventions observed in official enacted acts (D-186). Note: the robots file and the terms page (/Home/Disclaimer, itself under 'Disallow: /') were fetched to review them, in L2 and again in L3 as instructed; no Title 101 page was requested."
     }
    },
    {
@@ -1691,7 +1691,7 @@
      "terms_ref": "pipeline/law/sources.json#palegis",
      "confidence": "derived_from_official_text",
      "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
-     "confidence_note": "convention observed in 1 official enacted act(s); Paul's ruling 2026-10-18"
+     "confidence_note": "convention observed in 1 official enacted act(s); project decision D-186"
     }
    },
    {
@@ -1715,7 +1715,7 @@
      "terms_ref": "pipeline/law/sources.json#palegis",
      "confidence": "derived_from_official_text",
      "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
-     "confidence_note": "convention observed in 1 official enacted act(s); Paul's ruling 2026-10-18"
+     "confidence_note": "convention observed in 1 official enacted act(s); project decision D-186"
     }
    },
    {
@@ -1739,7 +1739,7 @@
      "terms_ref": "pipeline/law/sources.json#palegis",
      "confidence": "derived_from_official_text",
      "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
-     "confidence_note": "convention observed in 1 official enacted act(s); Paul's ruling 2026-10-18"
+     "confidence_note": "convention observed in 1 official enacted act(s); project decision D-186"
     }
    },
    {
@@ -1763,7 +1763,7 @@
      "terms_ref": "pipeline/law/sources.json#palegis",
      "confidence": "derived_from_official_text",
      "document_sha256": "58eb49ae62f2ad018e5c6bb8a38c257c38fd11704e14249e2ec720387581afec",
-     "confidence_note": "convention observed in 1 official enacted act(s); Paul's ruling 2026-10-18"
+     "confidence_note": "convention observed in 1 official enacted act(s); project decision D-186"
     }
    },
    {
@@ -1788,7 +1788,7 @@
      "terms_ref": "pipeline/law/sources.json#palegis",
      "confidence": "derived_from_official_text",
      "document_sha256": "68fb858d8eecc9f7bbc49a682ec19659fe4a662870c98f3783f31922f738d867",
-     "confidence_note": "convention observed in 1 official enacted act(s); cited to the statute that sets the default; Paul's ruling 2026-10-18"
+     "confidence_note": "convention observed in 1 official enacted act(s); cited to the statute that sets the default; project decision D-186"
     }
    }
   ],
@@ -1798,7 +1798,7 @@
     "jurisdiction": "PA",
     "local_government_class": "city of the first class",
     "statute": "MPC (Act 247 of 1968)",
-    "covered": "n",
+    "covered": "uncertain",
     "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no first-class city is named, so the MPC does not govern zoning in Philadelphia.",
     "citation": {
      "code": "MPC",
@@ -1808,21 +1808,22 @@
     "examples": [
      "Philadelphia"
     ],
-    "home_rule_caveat": "Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The bill layer reads it as not covered (D-092, D-093).",
+    "home_rule_caveat": "Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
     "caveat_citation": {
      "code": "MPC",
      "section": "107",
      "quote": "home rule municipality, or any similar general purpose unit"
     },
     "decision": "D-093",
+    "modeled_reading": "n",
     "provenance": {
      "snapshot_date": "2026-10-18",
      "source_id": "palegis",
      "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
      "terms_ref": "pipeline/law/sources.json#palegis",
-     "confidence": "derived_from_official_text",
+     "confidence": "project_reading",
      "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
-     "confidence_note": "reach read from the cited definition"
+     "confidence_note": "reach uncertain on the cited definition; the model runs the project reading (D-093), not a court decision"
     }
    },
    {
@@ -1830,7 +1831,7 @@
     "jurisdiction": "PA",
     "local_government_class": "city of the second class",
     "statute": "MPC (Act 247 of 1968)",
-    "covered": "n",
+    "covered": "uncertain",
     "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no second-class city is named, so the MPC does not govern zoning in Pittsburgh.",
     "citation": {
      "code": "MPC",
@@ -1840,21 +1841,22 @@
     "examples": [
      "Pittsburgh"
     ],
-    "home_rule_caveat": "Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The bill layer reads it as not covered (D-092, D-093).",
+    "home_rule_caveat": "Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
     "caveat_citation": {
      "code": "MPC",
      "section": "107",
      "quote": "home rule municipality, or any similar general purpose unit"
     },
     "decision": "D-093",
+    "modeled_reading": "n",
     "provenance": {
      "snapshot_date": "2026-10-18",
      "source_id": "palegis",
      "source_url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1968&ActNum=0247.&SessInd=0",
      "terms_ref": "pipeline/law/sources.json#palegis",
-     "confidence": "derived_from_official_text",
+     "confidence": "project_reading",
      "document_sha256": "2d704661e1c9cc598e9156005c00f760791123f7fa1f5279b02548039a8ecbdc",
-     "confidence_note": "reach read from the cited definition"
+     "confidence_note": "reach uncertain on the cited definition; the model runs the project reading (D-093), not a court decision"
     }
    },
    {
@@ -2022,7 +2024,7 @@
     "jurisdiction": "PA",
     "local_government_class": "city of the first class",
     "statute": "MPC as amended by SB 1346 PN 1747",
-    "covered": "n",
+    "covered": "uncertain",
     "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
     "citation": {
      "code": "bill",
@@ -2038,15 +2040,16 @@
      "section": "107",
      "quote": "home rule municipality, or any similar general purpose unit"
     },
-    "decision": "D-093; Paul, 2026-10-18",
+    "decision": "D-093",
+    "modeled_reading": "n",
     "provenance": {
      "snapshot_date": "2026-10-18",
      "source_id": "palegis",
      "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
      "terms_ref": "pipeline/law/sources.json#palegis",
-     "confidence": "ruling",
+     "confidence": "project_reading",
      "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
-     "confidence_note": "reach read from the cited definition; Paul's ruling recorded in decision"
+     "confidence_note": "reach uncertain on the cited definition; the model runs the project reading (D-093), not a court decision"
     }
    },
    {
@@ -2054,7 +2057,7 @@
     "jurisdiction": "PA",
     "local_government_class": "city of the second class",
     "statute": "MPC as amended by SB 1346 PN 1747",
-    "covered": "n",
+    "covered": "uncertain",
     "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
     "citation": {
      "code": "bill",
@@ -2070,15 +2073,16 @@
      "section": "107",
      "quote": "home rule municipality, or any similar general purpose unit"
     },
-    "decision": "D-093; Paul, 2026-10-18",
+    "decision": "D-093",
+    "modeled_reading": "n",
     "provenance": {
      "snapshot_date": "2026-10-18",
      "source_id": "palegis",
      "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
      "terms_ref": "pipeline/law/sources.json#palegis",
-     "confidence": "ruling",
+     "confidence": "project_reading",
      "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
-     "confidence_note": "reach read from the cited definition; Paul's ruling recorded in decision"
+     "confidence_note": "reach uncertain on the cited definition; the model runs the project reading (D-093), not a court decision"
     }
    },
    {
@@ -2086,7 +2090,7 @@
     "jurisdiction": "PA",
     "local_government_class": "city of the first class",
     "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
-    "covered": "y",
+    "covered": "uncertain",
     "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
     "citation": {
      "code": "bill",
@@ -2102,15 +2106,16 @@
      "section": "18",
      "quote": "(b) Applicable in every part of the Commonwealth."
     },
-    "decision": "D-175; Paul, 2026-10-18",
+    "decision": "D-175",
+    "modeled_reading": "y",
     "provenance": {
      "snapshot_date": "2026-10-18",
      "source_id": "palegis",
      "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
      "terms_ref": "pipeline/law/sources.json#palegis",
-     "confidence": "ruling",
+     "confidence": "project_reading",
      "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
-     "confidence_note": "reach read from the cited definition; Paul's ruling recorded in decision"
+     "confidence_note": "reach uncertain on the cited definition; the model runs the project reading (D-175), not a court decision"
     }
    },
    {
@@ -2118,7 +2123,7 @@
     "jurisdiction": "PA",
     "local_government_class": "city of the second class",
     "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
-    "covered": "y",
+    "covered": "uncertain",
     "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
     "citation": {
      "code": "bill",
@@ -2134,15 +2139,16 @@
      "section": "2962",
      "quote": "applicable in every part of this Commonwealth"
     },
-    "decision": "D-175; Paul, 2026-10-18",
+    "decision": "D-175",
+    "modeled_reading": "y",
     "provenance": {
      "snapshot_date": "2026-10-18",
      "source_id": "palegis",
      "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
      "terms_ref": "pipeline/law/sources.json#palegis",
-     "confidence": "ruling",
+     "confidence": "project_reading",
      "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
-     "confidence_note": "reach read from the cited definition; Paul's ruling recorded in decision"
+     "confidence_note": "reach uncertain on the cited definition; the model runs the project reading (D-175), not a court decision"
     }
    },
    {
@@ -2188,6 +2194,74 @@
      "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
      "confidence_note": "reach read from the cited definition"
     }
+   },
+   {
+    "id": "PA:hb2186_no_zoning",
+    "jurisdiction": "PA",
+    "local_government_class": "municipality without a zoning ordinance",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "n",
+    "basis": "Section 6302 makes the unit a permitted use 'in every municipality with zoning'; a municipality with no zoning ordinance has no zoning rule for the bill to change.",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "permitted use by right in every municipality with zoning"
+    },
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:hb2186_where_residential_permitted",
+    "jurisdiction": "PA",
+    "local_government_class": "municipality with zoning",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "y",
+    "basis": "Section 6302 reaches every municipality with zoning, but only where a residential building is a permitted use.",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "municipality with zoning in which a residential building is a"
+    },
+    "conditional": "only on a lot or parcel where a residential building is a permitted use (section 6302)",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition"
+    }
+   },
+   {
+    "id": "PA:hb2186_optional_plan_charter",
+    "jurisdiction": "PA",
+    "local_government_class": "optional plan municipality; optional charter municipality",
+    "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+    "covered": "y",
+    "basis": "Listed in HB 2186's \"Municipality\"; these classes exist only where a municipality has adopted an optional plan or charter.",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2186 PN 3373",
+     "quote": "home rule municipality, optional plan municipality or"
+    },
+    "optional": true,
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN3373",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "derived_from_official_text",
+     "document_sha256": "d883a1cced9a58176ac4ed0bf92ad6d1592d8eefed338e646cd1371c91bdab6a",
+     "confidence_note": "reach read from the cited definition"
+    }
    }
   ],
   "loophole": []
@@ -2213,9 +2287,9 @@
    },
    "reach_map": {
     "status": "present",
-    "note": "15 rows: MPC, SB 1346 and HB 2186 by local government class, first- and second-class cities included"
+    "note": "18 rows: MPC, SB 1346 and HB 2186 by local government class, first- and second-class cities included"
    }
   },
-  "ruling": "Paul, 2026-10-18 (D-186): Pennsylvania counts as Full once L3 adds its enacted reforms, with drafting rules from 1 Pa.C.S. plus conventions observed in official enacted bills, and the LRB drafting manual disclosed as limited (robots file blocks automated access). Paul, 2026-10-18: use 101 Pa. Code Subparts C and D (B as reference) from pacodeandbulletin.gov if its robots and terms allow, else this fallback; re-checked 2026-10-18: robots disallows all agents, so the fallback applies."
+  "reading": "D-186: Pennsylvania counts as Full once L3 adds its enacted reforms, with drafting rules from 1 Pa.C.S. plus conventions observed in official enacted bills, and the LRB drafting manual disclosed as limited (robots file blocks automated access). D-186: use 101 Pa. Code Subparts C and D (B as reference) from pacodeandbulletin.gov if its robots and terms allow, else this fallback; re-checked 2026-10-18: robots disallows all agents, so the fallback applies."
  }
 }

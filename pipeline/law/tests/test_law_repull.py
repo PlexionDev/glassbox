@@ -63,15 +63,23 @@ def test_history_keeps_every_dated_snapshot(tmp_path, monkeypatch):
 
 
 class _Gate:
-    def __init__(self, robots: dict, terms_changed: bool = False):
-        self.robots_text, self._robots, self._terms = {}, robots, terms_changed
+    def __init__(self, robots: dict, terms_changed: bool = False, home: str = '<a href="/terms">Terms of use</a>'):
+        self.robots_text, self._robots, self._terms, self.home = {}, robots, terms_changed, home
 
     def check(self, src):
         if self._terms:
-            raise access.TermsChanged(f"{src['id']}: terms changed")
+            raise self._terms if isinstance(self._terms, Exception) else access.TermsChanged(f"{src['id']}: terms changed")
         for h in src["hosts"]:
             self.robots_text[h] = self._robots.get(h, "")
         return {}
+
+    def fetch(self, src_id, url, retries=1, getter=None):
+        return self.home.encode()
+
+
+@pytest.fixture(autouse=True)
+def _policy_store(tmp_path, monkeypatch):
+    monkeypatch.setattr(repull, "POLICY_LINKS", tmp_path / "policy_links.json")
 
 
 def test_recheck_demotes_on_changed_robots_terms_or_ai_rule():
@@ -161,3 +169,68 @@ def test_trailing_heading_keeps_closing_cross_references():
 def test_recheck_with_no_source_fails():
     with pytest.raises(repull.RecheckFailed):
         repull.recheck({"abbr": "ZZ", "adapter": "generic", "source": "none"}, {"sources": []}, _Gate({}), [])
+
+
+def test_recheck_scans_the_home_page_policy_links_and_demotes_on_change():
+    """D-201: the first pass records each host's policy links; a link added or removed later demotes."""
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
+    j, doc = {"abbr": "NH", "adapter": "nh"}, {"sources": [src]}
+    notes: list[str] = []
+    assert repull.recheck(j, doc, _Gate({}), [], record=True, notes=notes) == [] and "recorded (first scan)" in notes[0]
+    assert repull.recheck(j, doc, _Gate({}), [], record=True) == []
+    moved = _Gate({}, home='<a href="/legal/terms-2027">Terms of use</a> <a href="/privacy">Privacy policy</a>')
+    r = repull.recheck(j, doc, moved, [], record=True)
+    assert r and "policy links on https://gc.nh.gov/ changed" in r[0] and "Privacy policy -> https://gc.nh.gov/privacy" in r[0]
+    assert repull.policy_links('<a href="/about">About</a><a href="https://x.gov/copyright">Copyright</a>', "https://x.gov/") == ["Copyright -> https://x.gov/copyright"]
+
+
+def test_unreadable_terms_demote_the_source():
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
+    r = repull.recheck({"abbr": "NH", "adapter": "nh"}, {"sources": [src]}, _Gate({}, terms_changed=access.TermsUnreadable("nh_gc: terms unreadable (HTTP 404)")), [])
+    assert r and r[0].startswith("terms unreadable")
+
+
+def test_policy_scan_fails_closed_on_redirects_robots_and_ai_signals():
+    """D-201 review: a home page that cannot be scanned never lets the re-pull through silently."""
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
+    j, doc = {"abbr": "NH", "adapter": "nh"}, {"sources": [src]}
+
+    class G(_Gate):
+        def __init__(self, answers):
+            super().__init__({})
+            self.answers = answers
+
+        def fetch(self, src_id, url, retries=1, getter=None):
+            a = self.answers[url]
+            if isinstance(a, Exception):
+                raise a
+            return a.encode()
+    same = G({"https://gc.nh.gov/": PermissionError("https://gc.nh.gov/: redirected to /home; not followed"), "https://gc.nh.gov/home": '<a href="/terms">Terms</a>'})
+    assert repull.recheck(j, doc, same, [], record=True) == [], "one same-host redirect is followed"
+    off = G({"https://gc.nh.gov/": PermissionError("https://gc.nh.gov/: redirected to https://other.gov/; not followed")})
+    with pytest.raises(repull.RecheckFailed):
+        repull.recheck(j, doc, off, [], record=True)
+    ai = G({"https://gc.nh.gov/": PermissionError("https://gc.nh.gov/: AI-agent rule: robots meta tag 'noai'")})
+    assert any("AI or text-and-data-mining reservation" in r for r in repull.recheck(j, doc, ai, [], record=True))
+    robots = G({"https://gc.nh.gov/": PermissionError("https://gc.nh.gov/: disallowed by robots.txt for the project User-Agent")})
+    assert any("home page not scannable" in r for r in repull.recheck(j, doc, robots, [], record=True))
+    excused = {**src, "policy_scan_exceptions": [{"host": "gc.nh.gov", "reason": "reviewed 2026-10-19: policy pages linked from the terms page"}]}
+    assert repull.recheck(j, {"sources": [excused]}, robots, [], record=True) == []
+
+
+def test_a_dated_folder_with_a_snapshot_is_never_re_acquired(tmp_path):
+    from pipeline.law.pa import refuse_existing
+    refuse_existing(tmp_path)
+    (tmp_path / "snapshot.json").write_text("{}")
+    with pytest.raises(FileExistsError, match="never re-acquired in place"):
+        refuse_existing(tmp_path)
+
+
+def test_a_policy_scan_exception_excuses_only_a_robots_refusal():
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}],
+           "policy_scan_exceptions": [{"host": "gc.nh.gov", "reason": "reviewed"}]}
+
+    class G(_Gate):
+        def fetch(self, src_id, url, retries=1, getter=None):
+            raise PermissionError(f"{url}: AI-agent rule: X-Robots-Tag 'noai'")
+    assert any("AI or text-and-data-mining reservation" in r for r in repull.recheck({"abbr": "NH", "adapter": "nh"}, {"sources": [src]}, G({}), [], record=True))

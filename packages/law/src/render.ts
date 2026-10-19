@@ -6,7 +6,7 @@
  *         billHtml()     the same as HTML for printing, with the §4d header and footer on every page (the header and
  *                        footer rows of a page-wide table, which Chromium repeats on each printed page) and the
  *                        impact appendix;
- *         appendixHtml() the impact appendix from ONE model run: statewide range, district table, chamber summary,
+ *         appendixHtml() the impact appendix from ONE model run: statewide range, "district effects not computed" (interim, D-201),
  *                        limits, run ID and snapshot date. Every number is an anchor (Rules Gate R14 markup) that names
  *                        its JSON Pointer in the run file, so tools/brief_check.py re-checks it against the run.
  * Why:    Word for counsel; a PDF whose numbers are machine-checked against the run.
@@ -14,7 +14,7 @@
 
 import type { Block, Run } from "./docx.ts";
 import type { Check, StarterBill } from "./starter.ts";
-import { IMPACT_NOT_COMPUTED, MODEL_PIN } from "./contract.ts";
+import { IMPACT_NOT_COMPUTED, lawInputsLine, MODEL_PIN } from "./contract.ts";
 
 const NH_ENACTING = "Be it Enacted by the Senate and House of Representatives in General Court convened:";
 
@@ -25,6 +25,7 @@ export function billBlocks(bill: StarterBill, checks: Check[], impactNote: strin
   const p = (runs: Run[] | string, style?: "title" | "heading" | "small" | "center"): void => { B.push({ kind: "p", runs: typeof runs === "string" ? [{ text: runs }] : runs, ...(style ? { style } : {}) }); };
   p(`${bill.jurisdiction.name} starter bill: ${bill.name}`, "title");
   p(`Law snapshot ${bill.snapshot_date}. Glassbox law package ${bill.law_package_version}.`, "small");
+  p(lawInputsLine(bill.law_inputs ?? []), "small");
   if (bill.disclaimer) p([{ text: bill.disclaimer, bold: true }]);
   p("AN ACT", "center");
   p(bill.title);
@@ -52,6 +53,9 @@ export function billBlocks(bill: StarterBill, checks: Check[], impactNote: strin
   p("Provenance", "heading");
   B.push({ kind: "table", head: ["Provision", "Clause", "Source", "State", "Year", "Enacted", "Preference tier"],
     rows: bill.provenance.map((r) => [r.provision, r.clause, r.source + (r.part ? ` (${r.part})` : ""), r.state, String(r.year), r.enacted ? "yes" : "no", r.tier]) });
+  p("Source parts not carried", "heading");
+  B.push({ kind: "table", head: ["Source part", "Effect on the permission", "Setting that carries it", "Note"],
+    rows: (bill.omitted ?? []).length ? bill.omitted.map((o) => [o.source, o.effect, o.setting ? `${o.setting} (off)` : "none", o.note]) : [["none: every part of the source clauses is carried", "", "", ""]] });
   p("Adaptations and filled settings", "heading");
   const ad = bill.provenance.flatMap((r) => [...r.adaptations.map((a) => [r.provision, a.rule, a.before, a.after]), ...r.fills.map((f) => [r.provision, `setting ${f.key}`, f.before, f.after])]);
   B.push({ kind: "table", head: ["Provision", "Rule or setting", "Before", "After"], rows: ad.length ? ad : [["none", "", "", ""]] });
@@ -92,21 +96,50 @@ const n = (run: any, ptr: string) => { const v = get(run, ptr); if (typeof v !==
 const s = (run: any, ptr: string) => { const v = get(run, ptr); if (typeof v !== "string") throw new Error(`run file: ${ptr} is not a string`); return `<span class="n" data-src="run" data-path="${ptr}" data-rule="str">${h(v)}</span>`; };
 const rng = (run: any, base: string) => `${n(run, base + "/p50")} (<span class="k" data-lit="interval">80%</span> range ${n(run, base + "/p10")} to ${n(run, base + "/p90")})`;
 
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+/** A lever row's name for the appendix, digit-free ('prohibited regulations item six'). */
+export const leverLabel = (p: { id: string }) => p.id.replace(/_/g, " ").replace(/\d/g, (d) => WORDS[Number(d)]!);
+/** The benchmark size in a limit is an R14 definition literal; no other digit may appear outside an anchor. */
+const digitsAsLiterals = (t: string) => t.replace(/600 sq ft/g, '<span class="k" data-lit="def">600 sq ft</span>');
+
+const x = (run: any, ptr: string) => { const v = get(run, ptr); if (v === undefined) throw new Error(`run file: ${ptr} missing`); return `<span class="n" data-src="run" data-path="${ptr}" data-rule="exact">${h(String(v))}</span>`; };
+const dp1 = (run: any, ptr: string) => `<span class="n" data-src="run" data-path="${ptr}" data-rule="dp1">${(get(run, ptr) as number).toFixed(1)}</span>`;
+
+/** The run's years, economy and decisive assumption, each only when the run file holds it (D-201). */
+function context(run: any, bill: StarterBill): string {
+  const items: string[] = [];
+  const fy = get(run, "/forecast_years");
+  if (Array.isArray(fy) && fy.length) items.push(`<li>Years: ${x(run, "/forecast_years/0")} to ${x(run, `/forecast_years/${fy.length - 1}`)}.</li>`);
+  if (typeof get(run, "/treasury_10y_used/pct") === "number" && typeof get(run, "/conditions/cost_to_value_drift_pct") === "number")
+    items.push(`<li>Economy: the <span class="k" data-lit="def">10-year</span> Treasury is held at ${dp1(run, "/treasury_10y_used/pct")}% (its ${x(run, "/treasury_10y_used/year")} average), and construction costs grow at the pace of home values plus ${x(run, "/conditions/cost_to_value_drift_pct")}% a year. The figures compare policies under one economy; they do not forecast the cycle.</li>`);
+  const i = bill.bill === "missing_middle" ? 1 : 0;
+  const at = get(run, `/scenarios/${i}/decisive_assumption/five_year_total_p50_at`);
+  if (at && typeof at === "object" && Object.keys(at).length >= 2 && typeof get(run, `/scenarios/${i}/decisive_assumption/assumption`) === "string") {
+    const keys = Object.keys(at).sort((a, b) => Number(a.replace(/^\D+/, "")) - Number(b.replace(/^\D+/, "")));
+    const ptr = (k: string) => `/scenarios/${i}/decisive_assumption/five_year_total_p50_at/${k.replace(/~/g, "~0").replace(/\//g, "~1")}`;
+    items.push(`<li>Decisive assumption${bill.bill === "adu" ? " (detached ADUs)" : ""}: ${s(run, `/scenarios/${i}/decisive_assumption/assumption`)}. Across its tested values the central estimate moves from ${n(run, ptr(keys[0]!))} to ${n(run, ptr(keys.at(-1)!))}.</li>`);
+  }
+  return items.length ? `<h2>Years, economy and the decisive assumption</h2>\n<ul>${items.join("\n")}</ul>` : "";
+}
+
+/** Local standards the bill leaves in force (not-modeled rows on practices it leaves open): each pushes the estimate high. */
+function localStandards(bill: StarterBill): string {
+  const left = bill.lever_settings.provisions.filter((p) => p.mapping === "not_modeled" && p.bias === "over" && (p as any).category && (p as any).included !== false);
+  return left.length ? `<li>Local standards the bill leaves in force (not modeled; each pushes the estimate high): ${left.map((p) => h(leverLabel(p))).join("; ")}.</li>` : "";
+}
+
 /** Headline scenario and the benchmark whose district balance the run reports, per bill kind. */
 export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/increment_vs_baseline/five_year_total", counts: "adu_benchmark", countsLabel: "the detached ADU benchmark" },
   missing_middle: { headline: "/scenarios/1/increment_vs_baseline/five_year_total", counts: "missing_middle_benchmark", countsLabel: "the missing-middle benchmark" } } as const;
 
 /** The appendix page (its own HTML document, checked by R14) and its body (inserted into the bill's PDF). */
-const PA_REACH_LIMIT = "Philadelphia and Pittsburgh are excluded: an amendment of the Municipalities Planning Code does not reach cities of the first and second class (reach check; home-rule question for counsel).";
+const PA_REACH_LIMIT = "In the project reading (D-093), not a court decision, Philadelphia and Pittsburgh are excluded: an amendment of the Municipalities Planning Code does not reach cities of the first and second class (reach check; whether their home rule charters bring them under it is a question for counsel).";
 
 /** `reachLimit`: the appendix's reach line (the state's template); Pennsylvania's MPC line by default. */
 export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachLimit: string = PA_REACH_LIMIT, notes: string[] = []): { html: string; body: string } {
   const sc = APPENDIX_SCENARIO[bill.bill];
   if (bill.bill === "missing_middle" && run.scenarios?.[1]?.scenario !== "missing_middle_benchmark") throw new Error("run file: scenarios/1 is not the missing-middle benchmark");
   const title = `Impact appendix: ${bill.name} starter bill (${bill.jurisdiction.name})`;
-  const c = (scen: string, key: string, f: string) => n(run, `/long_range_context/counts/${scen}/central/${key}/${f}`);
-  const rows = [["State House districts", "lower_districts"], ["State Senate districts", "upper_districts"], ["Counties", "counties"]]
-    .map(([label, key]) => `<tr><td>${label}</td><td>${c("baseline", key!, "short_term_shortage")} of ${c("baseline", key!, "areas")}</td><td>${c(sc.counts, key!, "short_term_shortage")} of ${c(sc.counts, key!, "areas")}</td></tr>`).join("");
   const clock = run.approval_clock_scenario?.increment_vs_baseline?.five_year_total
     ? `<li>The deemed-approval clause, reported separately: ${rng(run, "/approval_clock_scenario/increment_vs_baseline/five_year_total")} more homes.</li>` : "";
   const nm = bill.lever_settings.provisions.filter((p) => p.mapping === "not_modeled");
@@ -116,17 +149,20 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachL
 <ul><li>Homes likely to be permitted over five years under current law (baseline): ${rng(run, "/baseline/five_year_total")}.</li>
 <li>With the starter bill's provisions, relative to current law: ${rng(run, sc.headline)} more homes.</li>${clock}</ul>
 <p>Confidence: the <span class="k" data-lit="interval">80%</span> range is the statement of confidence; the middle value is not a point forecast.</p>
+${context(run, bill)}
 <h2>Districts and chamber summary</h2>
-<table><thead><tr><th>Area</th><th>Short of homes, current law</th><th>Short of homes, with ${h(sc.countsLabel)}</th></tr></thead><tbody>${rows}</tbody></table>
-<p>Chamber summary: State House, ${c("baseline", "lower_districts", "short_term_shortage")} of ${c("baseline", "lower_districts", "areas")} districts short of homes under current law and ${c(sc.counts, "lower_districts", "short_term_shortage")} with ${h(sc.countsLabel)}; State Senate, ${c("baseline", "upper_districts", "short_term_shortage")} of ${c("baseline", "upper_districts", "areas")} and ${c(sc.counts, "upper_districts", "short_term_shortage")}. A district is short of homes when its net household growth over the five years exceeds new homes plus vacant homes returned to use (central release speed; county balances shared out to districts by population).</p>
+<p>District effects not computed. The run file holds no per-district increments, and the district balance it does hold is the same with and without the bill, so it cannot show the bill's effect by district. Computing per-district increments would change the model's output, which waits on a project decision (interim wording).</p>
 <h2>Limits</h2>
-<ul><li>Per-district increments are not in the run file: the district table uses the run's district balance for ${h(sc.countsLabel)}.</li>
-<li>${h(reachLimit)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
-<li>Provisions not modeled, with the direction of the bias that leaves: ${nm.map((p) => `${h(p.id.replace(/_/g, " "))} (${p.bias})`).join("; ") || "none"}.</li>
+<ul><li>District effects are not computed (see above).</li>
+<li>${h(reachLimit).replace(/D-\d{3}/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
+${localStandards(bill)}
+<li>Fiscal effects (local tax revenue, service and infrastructure costs) are not estimated.</li>
+<li>Supply alone is not an affordability policy: the figures count homes likely to be permitted, not who can afford them.</li>
+<li>Provisions not modeled, each with the direction of the bias it leaves and its limit${nm.length ? ":" : ": none."}${nm.length ? `<ul>${nm.map((p) => `<li>${h(leverLabel(p))}${(p as any).included === false ? " (left out of this bill)" : ""}: bias ${p.bias}. ${digitsAsLiterals(h(p.reason ?? ""))}</li>`).join("")}</ul>` : ""}</li>
 ${run.reproduce?.model_code_sha256 !== MODEL_PIN.model_code_sha256 ? "<li>The run's model code differs from the model version this law package was tested against.</li>" : ""}
 <li>${h(bill.edited ? "Impact figures reflect the provisions as generated; edited language has not been re-analyzed." : "The figures reflect the provisions as generated.")}</li></ul>
 <p>Reproduce: ${s(run, "/reproduce/command")}</p>`;
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ run: runRel })}'><title>${h(title)}</title></head><body>
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ run: runRel })}'><meta name="glassbox-law-inputs" content='${h(JSON.stringify(bill.law_inputs ?? []))}'><title>${h(title)}</title></head><body>
 ${body}
 </body></html>
 `;

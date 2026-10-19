@@ -727,8 +727,19 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         if full:
             out.append(["The decisive-assumption panel and the district results are the detached ADUs' (no panel or district split "
                         "is computed for the all-types total)."])
+    if spec.bill in ("hb2186", "sb1346"):
+        # The loopholes the bill leaves open that the model does not price push the estimate too high (D-201).
+        own = dur_bill(spec)[0]
+        hi = [j for j, x in enumerate(c.s["dur"].v("/too_high")) if x["bill"] == own]
+        if hi and full:
+            out.append(["Not priced by the model, so the estimate is likely too high where towns use them (loopholes the bill leaves open, from the "
+                        "durability scan): ", *join([c.text("dur", f"/too_high/{j}/label") for j in hi], "; "), "."])
+        # The one-page brief is at its page limit (R16): the list is in the full brief's limits only.
     if spec.bill == "hb2186":
-        out.append([c.text("bill", "/bill"), " covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"), " reading): its definition of a municipality names every city and every home rule municipality."])
+        out.append([c.text("bill", "/bill"), " covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"), " reading; project reading ", Lit("ref", "D-175"),
+                    ", not a court decision): its definition of a municipality names every city and every home rule municipality; whether the "
+                    "cities' charters yield to it (", Lit("ref", "53 Pa.C.S. § 2962"), "; First Class City Home Rule Act ", Lit("ref", "§ 18"),
+                    ") is a question for counsel."])
     if spec.bill == "sb1346":
         out.append([c.text("bill", "/bill"), " amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh, so the "
                     "estimate excludes both cities (the standard reading of the Planning Code, confirmed against the official text)."])
@@ -1049,7 +1060,8 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
                           " reading); its own bill run, on the same all-types measure: ", *c.rng("compare", other), " (central ",
                           c.n("compare", other + "/p50"), ")."])
         else:
-            doc.add("p", ["The Senate version, ", c.text("bill2", "/bill"), ", amends the Municipalities Planning Code, which leaves out "
+            doc.add("p", ["The Senate version, ", c.text("bill2", "/bill"), ", amends the Municipalities Planning Code, which in the project reading (",
+                          Lit("ref", "D-093"), "), not a court decision, leaves out "
                           "Philadelphia and Pittsburgh; its own bill run, on the same all-types measure: ", *c.rng("compare", other),
                           " (central ", c.n("compare", other + "/p50"), "), plus its deemed-approval clause on a separate line."])
     if spec.bill in ("hb2186", "sb1346"):
@@ -1108,18 +1120,23 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
             if "section" in r[k]:
                 cell += [" (", c.text("dur", f"/rows/{j}/{k}/section"), ")"]
             cells.append(cell)
-        rows.append([[c.text("dur", f"/rows/{j}/label")], *cells])
-    heads = [["Loophole"], [c.text("dur", "/bills/0/bill"), " ", c.text("dur", "/bills/0/version")], [c.text("dur", "/bills/1/bill"), " ", c.text("dur", "/bills/1/version")]]
+        rows.append([[c.text("dur", f"/rows/{j}/label")], *cells, [c.text("dur", f"/rows/{j}/grade")]])
+    heads = [["Loophole"], [c.text("dur", "/bills/0/bill"), " ", c.text("dur", "/bills/0/version")], [c.text("dur", "/bills/1/bill"), " ", c.text("dur", "/bills/1/version")], ["Evidence grade"]]
     est = []
     for j, e in enumerate(c.s["dur"].v("/estimates")):
         b = f"/estimates/{j}"
-        label = [Lit("interval", "80%"), " range "] if e["interval"] == "eighty_percent" else ["approximate range (difference of the two runs' percentiles) "]
+        label = [Lit("interval", "80%"), " range "] if e["interval"] == "eighty_percent" else ["approximate range with no stated coverage level (difference of the two runs' percentiles) "]
+        # Both directions of bias (D-201): each reason, low or high; conflicting reasons make the direction uncertain.
+        why: list[Seg] = []
+        for k, x in enumerate(e["biases"]):
+            why += (["; "] if why else []) + [f"{x['direction']}: ", c.text("dur", f"{b}/biases/{k}/reason")]
         est.append([c.text("dur", b + "/bill"), ", ", c.text("dur", b + "/label"), ": ", c.n("dur", b + "/p50"), " homes at stake over five years (",
-                    *label, c.n("dur", b + "/p10"), "–", c.n("dur", b + "/p90"), "); ", c.text("dur", b + "/status"), " (", c.text("dur", b + "/reason"), ")",
+                    *label, c.n("dur", b + "/p10"), "–", c.n("dur", b + "/p90"), "); ", c.text("dur", b + "/status"), " (pushes it ", *why, ")",
                     "; run ", *join([c.text("dur", f"{b}/runs/{k}/run_id") for k in range(len(e["runs"]))], " and "), "."])
-    return [("p", ["Each bill's text was scanned for the loophole types in the law package's library: ways local rules have limited state "
-                   "ADU laws elsewhere (snapshot ", c.text("dur", "/as_of"), "). A loophole is closed or partly open where the bill's own text "
-                   "addresses it; the section is shown. This describes effects and tradeoffs; it is not legal advice."]),
+    return [("p", ["Each bill's text was scanned for the loophole types in the law package's library: practices other states' legislatures "
+                   "have since prohibited (snapshot ", c.text("dur", "/as_of"), "). The evidence grade is shown for each: an enacted prohibition "
+                   "shows that a legislature acted against a practice, not how often towns used it. A loophole is closed or partly open where the "
+                   "bill's own text addresses it; the section is shown. This describes effects and tradeoffs; it is not legal advice."]),
             ("table", heads, rows, set()),
             ("p", ["Homes at stake where a loophole stays open (model estimates from the bills' own runs):"]),
             ("ul", est)]

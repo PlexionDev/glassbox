@@ -11,7 +11,7 @@ Why:    The corpus is acquired at run time with checksums and snapshot dates; on
         Official legislative text only (no annotations or headnotes).
 Inputs: pipeline/law/sources.json (terms), pipeline/law/pa_curated.json (scope, reach map, drafting rules).
 Output: one snapshot in the law package's schema (packages/law/schemas/law-snapshot.schema.json).
-Usage:  uv run python -m pipeline.law.pa acquire [--date YYYY-MM-DD] | fixture
+Usage:  uv run python -m pipeline.law.pa acquire [--label YYYY-MM-DD] | fixture
 """
 
 from __future__ import annotations
@@ -111,9 +111,9 @@ def cited_source(c: dict, sections: list[dict], bills: list[dict]) -> tuple[str,
 
 
 CORE_DRAFTING = ("effective_date", "severability", "definitions", "amendment_marking", "title", "format")
-RULING = ("Paul, 2026-10-18 (D-186): Pennsylvania counts as Full once L3 adds its enacted reforms, with drafting rules from "
+RULING = ("D-186: Pennsylvania counts as Full once L3 adds its enacted reforms, with drafting rules from "
           "1 Pa.C.S. plus conventions observed in official enacted bills, and the LRB drafting manual disclosed as limited "
-          "(robots file blocks automated access). Paul, 2026-10-18: use 101 Pa. Code Subparts C and D (B as reference) from "
+          "(robots file blocks automated access). D-186: use 101 Pa. Code Subparts C and D (B as reference) from "
           "pacodeandbulletin.gov if its robots and terms allow, else this fallback; re-checked 2026-10-18: robots disallows all agents, so the fallback applies.")
 
 
@@ -222,9 +222,9 @@ def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sour
         rules.append(rec)
     for r in curated.get("drafting_rules_entered_by_paul", {}).get("rules", []):  # hook: Paul's own reading of 101 Pa. Code
         rules.append({"id": f"{jur}:{r['id']}", "jurisdiction": jur, "rule_type": r["rule_type"], "value": r["value"], "status": "present",
-                      "citation": {"code": "101 Pa. Code", "section": r["section"]}, "entered_by": "Paul from personal reading",
+                      "citation": {"code": "101 Pa. Code", "section": r["section"]}, "entered_by": "the project lead from personal reading",
                       "provenance": provenance(date, lrb["terms_url"], None, None, "judgment",
-                                               "entered by Paul from personal reading of 101 Pa. Code; no text of the manual is stored, so the citation is not checked against a snapshot",
+                                               "entered by the project lead from personal reading of 101 Pa. Code; no text of the manual is stored, so the citation is not checked against a snapshot",
                                                source_id="lrb_drafting_manual")})
     for rec in conventions(jur, act_recs, curated.get("drafting_conventions", []), date):
         via_act = rec.pop("_cites_act")
@@ -233,17 +233,19 @@ def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sour
         else:
             src_url, src_sha = lrb["terms_url"], None
         rec["provenance"] = provenance(date, src_url, src_sha, None, "derived_from_official_text",
-                                       f"convention observed in {len(rec['observed_in'])} official enacted act(s)" + ("" if via_act else "; cited to the statute that sets the default") + "; Paul's ruling 2026-10-18")
+                                       f"convention observed in {len(rec['observed_in'])} official enacted act(s)" + ("" if via_act else "; cited to the statute that sets the default") + "; project decision D-186")
         rules.append(rec)
     reach = []
     for r in curated["reach"]:
         rec = {"id": f"{jur}:{r['id']}", "jurisdiction": jur, **{k: r[k] for k in ("local_government_class", "statute", "covered", "basis", "citation") if k in r}}
-        for k in ("examples", "home_rule_caveat", "caveat_citation", "decision"):
+        for k in ("examples", "home_rule_caveat", "caveat_citation", "decision", "modeled_reading", "conditional", "optional"):
             if k in r:
                 rec[k] = r[k]
         src_url, src_sha = cited_source(r["citation"], sections, bill_recs)
-        rec["provenance"] = provenance(date, src_url, src_sha, None, "ruling" if r.get("decision", "").find("Paul") >= 0 else "derived_from_official_text",
-                                       "reach read from the cited definition; Paul's ruling recorded in decision" if "Paul" in r.get("decision", "") else "reach read from the cited definition")
+        uncertain = r["covered"] == "uncertain"
+        rec["provenance"] = provenance(date, src_url, src_sha, None, "project_reading" if uncertain else "derived_from_official_text",
+                                       f"reach uncertain on the cited definition; the model runs the project reading ({r.get('decision', 'no decision recorded')}), not a court decision"
+                                       if uncertain else "reach read from the cited definition")
         reach.append(rec)
     srcs = [{"id": s["id"], "access": s["access"], "terms_url": s["terms_url"], "terms_checked": s["terms_checked"],
              "terms_page_sha256": s.get("terms_page_sha256"), "robots_result": s["robots_result"],
@@ -253,7 +255,7 @@ def build_snapshot(date: str, statutes: dict[str, dict], bills: list[dict], sour
     return {"schema_version": 1, "kind": "glassbox.law_snapshot", "jurisdiction": curated["jurisdiction"], "snapshot_date": date,
             "law_package_version": law_version(), **({"fixture": True, "note": "FIXTURE: built from tiny extracts of the official texts; not the corpus."} if fixture else {}),
             "sources": srcs, "records": {"statute_section": sections, "bill": bill_recs, "clause": cls, "drafting_rule": rules, "reach": reach, "loophole": []},
-            "coverage": {"tier": coverage_tier(items), "items": items, "ruling": RULING}}
+            "coverage": {"tier": coverage_tier(items), "items": items, "reading": RULING}}
 
 
 def pa_clauses(sections: list[dict], bills: list[dict], curated: dict) -> list[dict]:
@@ -322,7 +324,7 @@ def drafting_item(rules: list[dict], lrb_robots: str = "") -> dict:
     absent = sum(1 for r in present if r.get("observed_absent"))
     paul = sum(1 for r in present if r.get("entered_by"))
     return {"status": status, "note": f"{stat} rules from 1 Pa.C.S., {obs} conventions observed in official enacted acts, {absent} practice observed by absence"
-            + (f", {paul} entered by Paul from personal reading of 101 Pa. Code" if paul else "")
+            + (f", {paul} entered by the project lead from personal reading of 101 Pa. Code" if paul else "")
             + (f"; missing {', '.join(missing)}" if missing else "")
             + "; 101 Pa. Code Subparts B, C and D (the LRB's procedure, drafting and style manuals) are limited, robots: " + (lrb_robots or "disallowed")}
 
@@ -359,11 +361,31 @@ def dumps(o) -> str:
 # --------------------------------------------------------------------------- commands
 
 
+def write_dated(out: Path, body: str) -> None:
+    """Write a dated snapshot.json. One that exists for the same date is never overwritten with other content (D-201):
+    a dated snapshot is history. Rewriting identical bytes is allowed; to rebuild after a code change, build into
+    another folder (make law-replicate) or under a new label."""
+    f = out / "snapshot.json"
+    if f.exists() and f.read_text() != body:
+        raise FileExistsError(f"{f} exists for this date and differs: a dated snapshot is never overwritten "
+                              "(re-pull under a new --label, or build into another folder with make law-replicate)")
+    out.mkdir(parents=True, exist_ok=True)
+    f.write_text(body)
+
+
+def refuse_existing(out: Path) -> None:
+    """Before an acquisition writes anything (raw files, provenance): a dated folder that already holds a snapshot is
+    history and is not re-acquired into (D-201); use a new --label."""
+    if (out / "snapshot.json").exists():
+        raise FileExistsError(f"{out}/snapshot.json exists: a dated snapshot is never re-acquired in place (use a new --label)")
+
+
 def cmd_acquire(date: str) -> int:
     sources_doc = json.loads(SOURCES.read_text())
     curated = json.loads(CURATED.read_text())
     out = OUT / date
     raw = out / "raw"
+    refuse_existing(out)
     raw.mkdir(parents=True, exist_ok=True)
     gate = access.Gate()
     prov = {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "sources": [], "downloads": []}
@@ -374,6 +396,8 @@ def cmd_acquire(date: str) -> int:
             prov["sources"].append(gate.check(src))
         else:
             prov["sources"].append({"id": src["id"], "access": src["access"], "reason": src["limited_reason"], "downloaded": False})
+    # The robots and terms files as read, byte for byte (D-201).
+    prov["access_files"] = [x for src in sources_doc["sources"] if src["id"] in PA_SOURCES and src["access"] == "automated" for x in gate.archive(raw, src)]
     statutes = {}
     for st in curated["statutes"]:
         dest = raw / (re.sub(r"[^A-Za-z0-9]+", "_", st["code"]).strip("_") + ".pdf")
@@ -410,7 +434,7 @@ def cmd_acquire(date: str) -> int:
         print(f"Act {a['year']}-{a['act']}: {d['bytes']:,} bytes")
     snap = build_snapshot(date, statutes, bills, sources_doc, curated, acts=acts)
     body = dumps(snap)
-    (out / "snapshot.json").write_text(body)
+    write_dated(out, body)
     prov["snapshot_sha256"] = sha(body)
     (out / "provenance.json").write_text(dumps(prov))
     (OUT / "latest.json").write_text(dumps({"snapshot_date": date, "snapshot": f"{date}/snapshot.json", "snapshot_sha256": sha(body)}))
@@ -453,7 +477,8 @@ def cmd_fixture() -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("command", choices=["acquire", "fixture"])
-    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--label", "--date", dest="date", default=dt.date.today().isoformat(),
+                    help="the snapshot's label, a date YYYY-MM-DD (--date is the former name)")
     a = ap.parse_args(argv)
     return main_acquire(a.date) if a.command == "acquire" else cmd_fixture()
 

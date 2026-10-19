@@ -39,16 +39,40 @@ import { docx } from "./docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "./render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, type Kind, type StarterBill } from "./starter.ts";
 import { buildNHStarterBill, checkNHStarterBill, NH_TEMPLATES } from "./starter_nh.ts";
-import { estimates, library, loopholeRecords, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, type BillNo, type Finding } from "./loopholes.ts";
+import { clockIndependence, estimates, library, loopholeRecords, MIDDLE_NOT_ASSESSED, prevalencePA, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, statusText, type BillNo, type Finding } from "./loopholes.ts";
 import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, starterEstimatesExtract, starterEstimatesHtml, starterReportHtml, verifyExtract, verifyStarterExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
 import { checkTarget, reachHtml, type CheckResult } from "./reach.ts";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
-import { checkLeverSettings, impactSection, MODEL_PIN, PACKAGE_VERSION, runBundleFromRunFile, toModelArgs, toModelCommand, type LeverSettings, type RunBundleRef } from "./contract.ts";
+import { checkLeverSettings, impactSection, lawInputs, lawInputsLine, MODEL_PIN, PACKAGE_VERSION, runBundleFromRunFile, toModelArgs, toModelCommand, type LeverSettings, type RunBundleRef } from "./contract.ts";
 
 const readJson = (p: string): unknown => JSON.parse(readFileSync(p, "utf8"));
+
+/** SHA-256 (first 16 hex) of <root>/cli/run.ts, the model's command line (D-201 pin); null if absent. */
+export function cliRunHash(root: string): string | null {
+  const f = join(root, "cli", "run.ts");
+  return existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 16) : null;
+}
+
+/** The assumption file versions ('version:' of <root>/assumptions/*.yaml, sorted by file), as a run file lists them in
+ *  reproduce.assumptions_versions; null if absent. */
+export function assumptionVersions(root: string): string[] | null {
+  const dir = join(root, "assumptions");
+  if (!existsSync(dir)) return null;
+  return readdirSync(dir).filter((n) => n.endsWith(".yaml")).sort().map((n) => /^version:\s*(\S+)/m.exec(readFileSync(join(dir, n), "utf8"))?.[1]).filter((v): v is string => !!v);
+}
+
+/** What the model in <root> is, against the pin: each part's value and whether it matches (D-201). */
+export function pinStatus(root: string): { part: string; pinned: string; found: string | null; match: boolean }[] {
+  const av = assumptionVersions(root);
+  return [
+    { part: "model code (model/src)", pinned: MODEL_PIN.model_code_sha256, found: modelCodeHash(root) },
+    { part: "command line (cli/run.ts)", pinned: MODEL_PIN.cli_run_sha256, found: cliRunHash(root) },
+    { part: "assumption versions", pinned: MODEL_PIN.assumptions_versions.join(", "), found: av ? av.join(", ") : null },
+  ].map((x) => ({ ...x, match: x.found === x.pinned }));
+}
 
 /** SHA-256 (first 16 hex) of <root>/model/src/*.ts, the way a run file's model_code_sha256 is made; null if absent. */
 export function modelCodeHash(root: string): string | null {
@@ -63,10 +87,10 @@ export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
   const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { levers: { type: "string" }, out: { type: "string" }, root: { type: "string" },
     settings: { type: "string" }, edits: { type: "string" }, fixture: { type: "boolean", default: false }, run: { type: "string" },
-    "run-hb": { type: "string" }, "run-sb": { type: "string" }, "export-durability": { type: "boolean", default: false }, state: { type: "string", default: "pa" } } });
+    "run-hb": { type: "string" }, "run-sb": { type: "string" }, "run-sb-noclock": { type: "string" }, "export-durability": { type: "boolean", default: false }, state: { type: "string", default: "pa" } } });
   const USAGE = "usage: node packages/law/src/cli.ts levers <doc.json> | bundle <run.json> [--levers <doc.json>] [--out <file>] | impact [<bundle.json>] | status [--root <repo>] | snapshot [<snapshot.json>] | starter <adu|missing_middle> [...] | pdf <dir>";
   if ((cmd === "levers" || cmd === "bundle") && !positionals[0]) { console.error(USAGE); return 2; }
-  for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run, values["run-hb"], values["run-sb"]]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
+  for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run, values["run-hb"], values["run-sb"], values["run-sb-noclock"]]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
   if (cmd === "levers") {
     const doc = readJson(positionals[0]!);
     const errs = checkLeverSettings(doc);
@@ -114,9 +138,10 @@ export function main(argv: string[]): number {
   if (cmd === "status") {
     const root = resolve(values.root ?? fileURLToPath(new URL("../../../", import.meta.url)));
     const found = modelCodeHash(root);
-    console.log(`law package ${PACKAGE_VERSION}; tested against model code ${MODEL_PIN.model_code_sha256} (commit ${MODEL_PIN.integration_commit}, ${MODEL_PIN.tested})`);
-    console.log(found === null ? "model: not present (law package runs standalone; impact not computed)"
-      : found === MODEL_PIN.model_code_sha256 ? `model: present, code ${found} (matches the pin)` : `model: present, code ${found} (differs from the pin)`);
+    console.log(`law package ${PACKAGE_VERSION}; tested against the model at commit ${MODEL_PIN.integration_commit} (${MODEL_PIN.tested}):`);
+    console.log(`  model code ${MODEL_PIN.model_code_sha256}; cli/run.ts ${MODEL_PIN.cli_run_sha256}; assumptions ${MODEL_PIN.assumptions_versions.join(", ")}`);
+    if (found === null) { console.log("model: not present (law package runs standalone; impact not computed)"); return 0; }
+    for (const p of pinStatus(root)) console.log(`model: ${p.part}: ${p.found ?? "absent"} (${p.match ? "matches the pin" : "differs from the pin"})`);
     return 0;
   }
   console.error(USAGE);
@@ -136,6 +161,20 @@ const states = (): string[] => [...new Set(["pa", "nh", ...jurisdictions().map((
 export const HOMES = ["PA", "NH"] as const;
 export type Home = typeof HOMES[number];
 
+/** A stored snapshot made before D-201, read with today's wording: no personal name, and a project decision never
+ *  called a ruling (confidence "ruling" read as "project_reading", coverage "ruling" as "reading"). Its records and
+ *  their hashes are otherwise untouched; the next re-pull replaces it. */
+export function normalizeLegacy(snap: any): any {
+  const strip = (t: string) => t.replace(/\s*\(Paul, \d{4}-\d{2}-\d{2}\)/g, " (D-186)").replace(/;\s*Paul, \d{4}-\d{2}-\d{2}/g, "").replace(/Paul, \d{4}-\d{2}-\d{2}(?: \((D-\d+)\))?:\s*/g, (_m, d) => (d ? `${d}: ` : ""))
+    .replace(/;?\s*Paul's ruling (?:recorded in decision|\d{4}-\d{2}-\d{2})/g, "; project decision recorded").replace(/\bthe fallback Paul approved\b/g, "the fallback approved")
+    .replace(/\bPaul from personal reading\b/g, "the project lead from personal reading").replace(/\bPaul\b/g, "the project lead").replace(/\bruling\b/g, "reading");
+  // Official text (statute and bill text, quotes, titles, status entries) is never touched.
+  const OFFICIAL = new Set(["text", "lines", "quote", "title", "heading", "citation", "caption", "status_history", "sponsors", "versions_text"]);
+  const walk = (x: any): any => Array.isArray(x) ? x.map(walk) : x && typeof x === "object"
+    ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k === "ruling" ? "reading" : k, OFFICIAL.has(k) ? v : k === "confidence" && v === "ruling" ? "project_reading" : walk(v)])) : typeof x === "string" ? strip(x) : x;
+  return JSON.stringify(snap).match(/Paul|ruling/) ? walk(snap) : snap;
+}
+
 /** The home state's snapshot first, then the others: the acquired snapshots (data/law/<st>/latest.json), or with
  *  --fixture the committed fixture snapshots (Pennsylvania, New Hampshire, the reference states). */
 export function loadSnapshots(fixture: boolean, home: Home = "PA"): any[] {
@@ -147,7 +186,7 @@ export function loadSnapshots(fixture: boolean, home: Home = "PA"): any[] {
   } else {
     for (const st of states()) {
       const latest = join(REPO, "data/law", st, "latest.json");
-      if (existsSync(latest)) out.push(readJson(join(REPO, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot)));
+      if (existsSync(latest)) out.push(normalizeLegacy(readJson(join(REPO, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot))));
     }
   }
   const i = out.findIndex((s) => s.jurisdiction.abbr === home);
@@ -296,7 +335,7 @@ export function nhTargets(snaps: any[], lib: ReturnType<typeof library>) {
   return (["adu", "missing_middle"] as Kind[]).map((kind) => {
     const bill = buildNHStarterBill(kind, {}, snaps);
     return { kind, bill, name: `Starter bill: ${bill.name}`, findings: scanStarter(bill, snaps, lib, NH_TEMPLATES.act.reach_statute),
-      ...(kind === "missing_middle" ? { notModeled: { slow_review: "the model's approval clock covers ADU pro formas only, not middle housing." } } : {}) };
+      ...(kind === "missing_middle" ? { notModeled: { decision_deadline: "the model's approval clock covers ADU pro formas only, not middle housing." }, notAssessed: MIDDLE_NOT_ASSESSED } : {}) };
   });
 }
 
@@ -326,19 +365,19 @@ function loopholesNH(v: Record<string, any>): number {
     mkdirSync(join(r14, "runs"), { recursive: true }); mkdirSync(join(r14, "nh-loopholes"), { recursive: true });
     writeFileSync(join(r14, "runs/nh_loopholes.json"), JSON.stringify(ext, null, 1) + "\n");
     const page = starterEstimatesHtml(ext, lib, "docs/generated/runs/nh_loopholes.json", "New Hampshire",
-      "Slow review: the ADU starter bill sets no decision deadline. Its estimate is the homes the model's ADU deemed-approval clock adds in the run shown below; the clock is the variant named in the run's command (a Pennsylvania Senate bill's clause), which the model applies statewide in New Hampshire as a what-if and to detached ADUs only, so the estimate is biased low. The missing-middle starter bill has a deemed-approval deadline, and the clock covers ADU pro formas only, so middle housing has no modeled loophole.");
-    writeFileSync(join(r14, "nh-loopholes/estimates.html"), page.html);
+      "Decision deadline (slow review): the ADU starter bill sets no decision deadline. Its estimate is the homes the model's ADU deemed-approval clock adds in the run shown below; the clock is the variant named in the run's command (a Pennsylvania Senate bill's clause), which the model applies statewide in New Hampshire as a what-if and to detached ADUs only, so the estimate is biased low. The missing-middle starter bill has a deemed-approval deadline, and the clock covers ADU pro formas only, so middle housing has no modeled loophole.");
+    writeFileSync(join(r14, "nh-loopholes/estimates.html"), withInputs(page.html, snaps));
     body = page.body;
   }
   const html = starterReportHtml(lib, targets, body, ests, home.snapshot_date, "New Hampshire",
-    `Scanned: the two New Hampshire starter bills (default settings). New Hampshire ADU bills in bills/definitions: none.`);
+    `Scanned: the two New Hampshire starter bills (default settings). New Hampshire ADU bills in bills/definitions: none. ${lawInputsLine(lawInputs(snaps))}`);
   const words = textFailures(html.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " "), "durability report", true);
   if (words.length) throw new Error(words.join("; "));
   writeFileSync(join(out, "report.html"), html);
-  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: home.snapshot_date, library: lib,
+  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: home.snapshot_date, law_inputs: lawInputs(snaps), library: lib,
     targets: targets.map((t) => ({ name: t.name, findings: t.findings })), bill_definitions: defs, estimates: ests }, null, 1) + "\n");
   for (const t of targets) console.log(`${t.name}: ${t.findings.map((f) => `${f.category} ${f.status}`).join("; ")}`);
-  console.log(ests.length ? ests.map((e) => `${e.bill} ${e.category}: ${e.p50} (${e.p10} to ${e.p90}) homes at stake; ${e.status}`).join("\n") : "homes at stake: no run loaded (impact not computed)");
+  console.log(ests.length ? ests.map((e) => `${e.bill} ${e.category}: ${e.p50} (${e.p10} to ${e.p90}) homes at stake; ${statusText(e)}`).join("\n") : "homes at stake: no run loaded (impact not computed)");
   return 0;
 }
 
@@ -346,13 +385,17 @@ function loopholes(v: Record<string, any>): number {
   if (homeOf(v) === "NH") return loopholesNH(v);
   const snaps = loadSnapshots(!!v.fixture);
   const pa = snaps[0];
-  const lib = library(snaps);
+  // Pennsylvania prevalence from the local implementation tracker, when it is beside the package (D-201).
+  const tracker = join(REPO, "assumptions/local_implementation/42.json");
+  const prev = prevalencePA(existsSync(tracker) ? readJson(tracker) : null);
+  const lib = library(snaps).map((e) => (prev[e.id] ? { ...e, prevalence_pa: prev[e.id] } : e));
   const findings = { "HB 2186": scan("HB 2186", snaps, lib), "SB 1346": scan("SB 1346", snaps, lib) } as Record<BillNo, Finding[]>;
   const out = v.out ?? join(REPO, "outputs/law/loopholes");
-  const docs = runSettings(pa);
+  const docs = runSettings(pa, snaps);
   for (const [k, doc] of Object.entries(docs)) { mkdirSync(join(out, k), { recursive: true }); writeFileSync(join(out, k, "lever_settings.json"), JSON.stringify(doc, null, 1) + "\n"); }
   let ests: ReturnType<typeof estimates> = [];
   let body: string | null = null;
+  let pairing: { run_id: string; checked: string } | null = null;
   if (v["run-hb"] || v["run-sb"]) {
     if (!(v["run-hb"] && v["run-sb"])) throw new Error("both --run-hb and --run-sb are needed");
     const runs = { hb2186: readJson(v["run-hb"]) as any, sb1346: readJson(v["run-sb"]) as any };
@@ -361,6 +404,14 @@ function loopholes(v: Record<string, any>): number {
       if (`node cli/run.ts ${String(runs[k].reproduce?.command ?? "").split("node cli/run.ts ").pop()}` !== want) throw new Error(`${k}: run file was not made by ${want}`);
       if (MASKED.includes(String(runs[k].state_fips))) throw new Error("masked state (D-157)");
     }
+    // The coverage-gap pair (D-201): SB 1346's run without the clock must give the same all-types block.
+    if (v["run-sb-noclock"]) {
+      const nc = readJson(v["run-sb-noclock"]) as any;
+      if (`node cli/run.ts ${String(nc.reproduce?.command ?? "").split("node cli/run.ts ").pop()}` !== toModelCommand(docs.sb1346_noclock)) throw new Error(`sb1346_noclock: run file was not made by ${toModelCommand(docs.sb1346_noclock)}`);
+      const bad = clockIndependence(runs.sb1346, nc);
+      if (bad.length) throw new Error(`coverage-gap pair: ${bad.join("; ")}`);
+      pairing = { run_id: String(nc.run_id), checked: "SB 1346's all-types block is the same with and without --approval-clock pa_sb1346, so the coverage-gap pair differs, for that block, only by --exclude-places" };
+    } else if (v["export-durability"]) throw new Error("--export-durability needs --run-sb-noclock (the coverage-gap pair check)");
     ests = estimates(findings, runs, lib);
     const ext = estimatesExtract(ests, runs, pa.snapshot_date);
     const bad = verifyExtract(ext, runs);
@@ -369,23 +420,23 @@ function loopholes(v: Record<string, any>): number {
     mkdirSync(join(r14, "runs"), { recursive: true }); mkdirSync(join(r14, "pa-loopholes"), { recursive: true });
     writeFileSync(join(r14, "runs/pa_loopholes.json"), JSON.stringify(ext, null, 1) + "\n");
     const page = estimatesHtml(ext, lib, "docs/generated/runs/pa_loopholes.json");
-    writeFileSync(join(r14, "pa-loopholes/estimates.html"), page.html);
+    writeFileSync(join(r14, "pa-loopholes/estimates.html"), withInputs(page.html, snaps));
     body = page.body;
   }
-  const html = reportHtml(lib, findings, body, ests, pa.snapshot_date);
+  const html = reportHtml(lib, findings, body, ests, pa.snapshot_date, lawInputsLine(lawInputs(snaps)));
   const generated = html.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " ");  // quoted official text aside
   const words = textFailures(generated, "durability report", true);
   if (words.length) throw new Error(words.join("; "));
   writeFileSync(join(out, "report.html"), html);
   if (v["export-durability"]) {
     if (!ests.length) throw new Error("--export-durability needs both runs");
-    const doc = durabilityDocument(lib, findings, ests, pa.snapshot_date, PACKAGE_VERSION);
+    const doc = { ...durabilityDocument(lib, findings, ests, pa.snapshot_date, PACKAGE_VERSION), law_inputs: lawInputs(snaps), ...(pairing ? { coverage_pairing: pairing } : {}) };
     const errs = validate(readJson(join(PKG_ROOT, "schemas/durability-comparison.schema.json")) as never, doc);
     if (errs.length) throw new Error(errs.join("; "));
     writeFileSync(join(REPO, "docs/generated/runs/pa_durability.json"), JSON.stringify(doc, null, 1) + "\n");
     console.log("wrote docs/generated/runs/pa_durability.json");
   }
-  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: pa.snapshot_date, library: lib,
+  writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: pa.snapshot_date, law_inputs: lawInputs(snaps), library: lib,
     records: loopholeRecords(lib, pa.snapshot_date), findings, estimates: ests }, null, 1) + "\n");
   for (const b of Object.keys(findings) as BillNo[]) console.log(`${b}: ${findings[b].map((f) => `${f.category} ${f.status}`).join("; ")}`);
   console.log(ests.length ? ests.map((e) => `${e.bill} ${e.category}: ${e.p50} (${e.p10} to ${e.p90}) homes at stake`).join("\n") : "homes at stake: no runs loaded (impact not computed)");
@@ -393,6 +444,8 @@ function loopholes(v: Record<string, any>): number {
 }
 
 const MASKED = ["53", "37", "26", "30"];
+/** An R14 page with its law inputs in the head (not visible text, so no digit outside an anchor; D-201). */
+const withInputs = (html: string, snaps: any[]) => html.replace("<head>", `<head><meta name="glassbox-law-inputs" content='${JSON.stringify(lawInputs(snaps)).replace(/'/g, "&#39;")}'>`);
 
 /** Reach and conflict results for the two bills and the two starter bills (default settings). */
 export function reachResults(snaps: any[]): CheckResult[] {
@@ -409,14 +462,14 @@ function reach(v: Record<string, any>): number {
   const home = homeOf(v);
   const snaps = loadSnapshots(!!v.fixture, home);
   const results = home === "NH" ? reachResultsNH(snaps) : reachResults(snaps);
-  const html = reachHtml(results, snaps[0].snapshot_date, snaps[0].jurisdiction.name);
+  const html = reachHtml(results, snaps[0].snapshot_date, snaps[0].jurisdiction.name, lawInputsLine(lawInputs(snaps)));
   // Generated wording only: every field except the official-text quotes.
   const generated = JSON.stringify(results, (k, v) => (k === "quote" || k === "qualifier" ? undefined : v));
   const words = textFailures(generated, "reach report", true);
   if (words.length) throw new Error(words.join("; "));
   const out = v.out ?? join(REPO, "outputs/law/reach", ...(home === "PA" ? [] : [home.toLowerCase()]));
   mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, "reach.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: snaps[0].snapshot_date, results }, null, 1) + "\n");
+  writeFileSync(join(out, "reach.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: snaps[0].snapshot_date, law_inputs: lawInputs(snaps), results }, null, 1) + "\n");
   writeFileSync(join(out, "reach.html"), html);
   for (const r of results) console.log(`${r.target}: reach ${r.reach.status} (not reached: ${r.reach.excluded.join("; ") || "none"}); conflicts ${r.conflicts.map((c) => `${c.id} ${c.status} (${c.confidence})`).join(", ") || "none"}; preemption ${r.preemption.status}`);
   return 0;

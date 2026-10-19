@@ -11,7 +11,7 @@ What:   acquire  for each state in pipeline/law/reference_curated.json whose sou
                  packages/law/fixtures/reference/snapshot_<st>_fixture.json.
 Why:    Clauses from enacted reforms in other states are the second and third choice of the starter-bill generator
         (§4b); every clause keeps state, year, document and section.
-Usage:  uv run python -m pipeline.law.states acquire [--date YYYY-MM-DD] [--only WA,OR] | fixture
+Usage:  uv run python -m pipeline.law.states acquire [--label YYYY-MM-DD] [--only WA,OR] | fixture
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from pathlib import Path
 
 from pipeline.law import access, clauses, guard
 from pipeline.law.text import running_text as pdf_running_text, strip_line_numbers  # noqa: F401 (re-exported for tests)
-from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, sha
+from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, refuse_existing, sha, write_dated
 
 HERE = Path(__file__).resolve().parent
 CURATED = HERE / "reference_curated.json"
@@ -130,11 +130,13 @@ def cmd_acquire(date: str, only: set[str] | None) -> int:
         src = next(s for s in sources_doc["sources"] if s["id"] == state["source"])
         out = ROOT / "data" / "law" / state["abbr"].lower() / date
         raw = out / "raw"
+        refuse_existing(out)
         raw.mkdir(parents=True, exist_ok=True)
         prov = {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "sources": [], "downloads": []}
         fetched: dict[str, dict] = {}
         if src["access"] == "automated":
             prov["sources"].append(gate.check(src))  # terms and robots first
+            prov["access_files"] = gate.archive(raw, src)  # the robots and terms files as read, byte for byte (D-201)
             for d in state["docs"]:
                 ext = ".pdf" if d["kind"] == "session_law" else ".html"
                 dl = gate.download(src["id"], d["url"], raw / f"{d['id']}{ext}")
@@ -149,7 +151,7 @@ def cmd_acquire(date: str, only: set[str] | None) -> int:
             prov["sources"].append({"id": src["id"], "access": src["access"], "reason": src["limited_reason"], "downloaded": False})
         snap = build_state(state, fetched, sources_doc, date)
         body = dumps(snap)
-        (out / "snapshot.json").write_text(body)
+        write_dated(out, body)
         prov["snapshot_sha256"] = sha(body)
         (out / "provenance.json").write_text(dumps(prov))
         (out.parent / "latest.json").write_text(dumps({"snapshot_date": date, "snapshot": f"{date}/snapshot.json", "snapshot_sha256": sha(body)}))
@@ -176,7 +178,8 @@ def cmd_fixture() -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("command", choices=["acquire", "fixture"])
-    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--label", "--date", dest="date", default=dt.date.today().isoformat(),
+                    help="the snapshot's label, a date YYYY-MM-DD (--date is the former name)")
     ap.add_argument("--only")
     a = ap.parse_args(argv)
     return cmd_acquire(a.date, set(a.only.split(",")) if a.only else None) if a.command == "acquire" else cmd_fixture()

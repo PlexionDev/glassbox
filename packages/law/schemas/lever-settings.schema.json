@@ -47,7 +47,10 @@
           "description": {"type": "string"},
           "bias": {"enum": ["over", "under", "unknown"]},
           "reason": {"type": "string"},
-          "citation": {"type": "string"}
+          "citation": {"type": "string"},
+          "included": {"const": false, "description": "The provision is in the template but a setting turns it off, or its source part is not carried (D-201); the bias is that of leaving it out."},
+          "setting": {"type": "string", "description": "The setting that turns the provision on."},
+          "category": {"type": "string", "pattern": "^[a-z_]+$", "description": "The loophole category (packages/law/data/loopholes.json) of a practice the bill leaves open; the bias must be the category's."}
         }
       }
     },
@@ -84,6 +87,20 @@
             "manufactured": {"type": "string", "pattern": "^[a-z0-9_]+$"},
             "commercial-by-right": {"enum": ["tx", "fl", "sb6"]}
           }
+        }
+      }
+    },
+    "law_inputs": {
+      "description": "Every law snapshot the document was built from (D-201): jurisdiction, date and SHA-256 of its canonical JSON.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["jurisdiction", "snapshot_date", "snapshot_sha256"],
+        "properties": {
+          "jurisdiction": {"type": "string", "pattern": "^[A-Z]{2}$"},
+          "snapshot_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
         }
       }
     },

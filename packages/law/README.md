@@ -14,7 +14,7 @@ runs without the model: impact sections then read "impact not computed".
 | Own package | Code here (TypeScript, no dependencies); acquisition in `pipeline/law/` (Python, through `pipeline.http`); own tests, rules check, version and changelog |
 | Standalone | `tests/standalone.test.ts` runs a copy of this folder with no model beside it |
 | One coupling | `law → model`: lever-settings document; `model → law`: run-bundle reference. `tests/contract.test.ts` fails on any import across the boundary, either way |
-| Independent freezing | `model-pin.json` records the model code hash the package was tested against; a run from another model version still loads and says so |
+| Independent freezing | `model-pin.json` records what the package was tested against: the model code hash (model/src), the hash of cli/run.ts and the assumption versions (D-201); `cli.ts status` prints each and whether it matches, a test fails when one changes, and a run from another version still loads and says what differs |
 | No effect on model outputs | No model, CLI or assumption file is changed; golden outputs are checked byte-identical in both modes |
 
 ## Interfaces
@@ -84,7 +84,7 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 | Bill | Amends (sections in the snapshot) | Adds | Main source clauses (preference tier) |
 | ---- | -------------------------------- | ---- | ------------------------------------- |
 | ADU | MPC § 107 (definitions), § 603 (subsection (m)) | MPC § 603.2 | SB 1346 PN 1747 (same state, introduced bill: no enacted Pennsylvania ADU language exists) |
-| Missing middle | MPC § 107 (definitions) | MPC § 603.3 | HB 2185 PN 2841 (same state, introduced bill) |
+| Missing middle | MPC § 107 (definitions) | MPC § 603.3 | Selected provisions of HB 2185 PN 2841 (same state, introduced bill) |
 
 - **Assembly (§4b):** each provision takes the best clause by preference (same state enacted, same state introduced,
   other states enacted); only listed rule-based adaptations are applied (PDF hyphen joins, margin marks, 'this
@@ -92,6 +92,76 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   each shown before and after in the file; settings fill the clause slots (days, square feet, feet, percent,
   housing types). Title, amending lines and the effective-date section follow the conventions observed in enacted
   acts; no severability clause (1 Pa.C.S. § 1925 default). Template fill only: no AI wording.
+- **Selected provisions, every omission logged (D-201):** the missing-middle bills carry selected provisions of
+  HB 2185. Every part of a source section is carried, turned off by a named setting, or listed as not carried; each
+  part not carried is logged in the provenance ("Source parts not carried") with whether it limits or expands the
+  permission. By default § 602(b) and (c) (planning-agency review, proof of concurrency: limit) and § 603(b), (c), (d)
+  and (f) (permitting parity, reasonable accommodations, administrative approval, prohibited exactions: expand) are
+  off, each with its setting; § 603(g), the construction clause that keeps generally applicable sewer and water,
+  building-code, storm-water and historic-preservation rules in force, is carried (`include_construction_clause`,
+  on by default). A build fails if a part that limits the permission, or a construction clause, is left out with no
+  setting.
+- **Lever map (D-201, `src/lever_map.ts`):** every template provision has a lever row, carried or turned off by a
+  setting (`included: false`, with the setting), and compound provisions are split one row per item (by-right use,
+  objective standards and parity; each item of the prohibited-regulations list; deadline, written deficiency list and
+  deemed approval; ministerial review, no hearing, review fee, no renewals; the half-the-house cap; the covenant
+  carve-out; reasonable regulation; the commercial building code for three or more homes). A not-modeled row on a
+  practice the bill leaves open names its loophole category and carries that category's bias (`data/loopholes.json`);
+  a deemed approval the model does not run is biased under. §4e fails on any missing row or a bias that differs from
+  its category. The impact appendix lists each not-modeled row with its own bias and limit. The model command is
+  unchanged.
+- **Coverage-gap pair (D-201):** the coverage gap subtracts SB 1346's run (which also carries the deemed-approval
+  clock) from HB 2186's. `make law-loopholes` adds SB 1346's run without the clock, and the export fails unless the
+  all-types block is the same with and without it, so for that block the pair differs only by `--exclude-places`. The
+  range is a difference of percentiles, with no stated coverage level.
+- **Owner occupancy and parking (D-201):** not priced. The model's D-052 options are New Hampshire's current-law
+  shares only, and setting one to zero changes the baseline rather than pricing a bill that leaves the other rule open,
+  so both categories stay not modeled with their bias.
+- **Two-sided bias on estimates (D-201):** each homes-at-stake estimate carries a `pending` flag (an input it needs has
+  not landed) and a bias list: "low" reasons (limits of the runs, such as the clock applied to detached ADUs only, or
+  rowhouse lots not counted) and "high" reasons (each loophole the bill leaves open that the model does not price).
+  The status prints the direction ("biased low", "biased high", or "direction uncertain" when they conflict) and
+  "pending rerun"; it is never a one-sided label by default. The durability document lists, per bill, the open
+  loopholes that push its estimates too high, and the full bill briefs print them among their limits (the one-page
+  briefs are at their page limit, R16).
+- **Slow review split (D-201):** the loophole library has nine categories: "slow review" is now review type
+  (discretionary steps and hearings; a use permitted by right is only partly addressed) and decision deadline (the
+  approval clock's category). A deadline that applies only on a condition (SB 1346 § 603.2(b): only with an existing
+  house) is partly open, and either category is partly open while the reach check flags a land-development,
+  site-plan or subdivision conflict the bill does not address.
+- **Reach coverage (D-201):** the coverage finding names every class a bill does not reach (HB 2186: counties and
+  municipalities without a zoning ordinance), conditional reach rows (HB 2186 reaches only where a residential
+  building is a permitted use) and the optional plan and charter classes. Where a bill reaches Philadelphia and
+  Pittsburgh (as modeled), the conflict check says "not checked: these cities zone under statutes not in the
+  snapshot" instead of "searched".
+- **More §4e checks (D-201):** a subsection the bill adds is free in the amended section (and the one before it is
+  there; an extract that lacks it is flagged); every term the bill uses that its source clauses define is defined in
+  the bill, in the target act's definitions or by a logged mapping (else flagged); a reverse cross-reference scan
+  lists other sections that cite an amended section; for New Hampshire, a bill that changes RSA 674:72 outside the
+  range RSA 674:73 applies to detached ADUs (IV through IX) without a conforming amendment is flagged. The goldens
+  carry fuller extracts: each provision's verbatim source text (`source_extract`), the parts not carried, and the
+  source definition clauses with their terms.
+- **Conflict treatment (D-201):** a bill that mandates something of municipalities ("shall allow", "shall adopt")
+  with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default is
+  flagged before export. The Pennsylvania ADU template has an optional slot, off by default
+  (`include_adoption_default`, `adoption_deadline_year`), filled with the enacted MCA 76-2-345(5) (a town that
+  has not adopted rules by the date reviews under the section; non-complying rules are void). No enacted clause in
+  the library fits the missing-middle bills or New Hampshire's ADU bill, so they stay flagged.
+- **Loophole library additions (D-201):** twelve categories: reclassification (rezoning land out of the districts
+  the permission reaches), non-adoption (no ordinance and no default; closed by an adoption default or a 'void' or
+  'supersedes' rule; partly by a permission stated directly), and open-ended "reasonable regulation" (open when the
+  text leaves the permission subject to it). Parity rules ("no more restrictive than ... single-family") now close
+  design rules. Middle-housing scans say which loopholes are not assessed for middle housing. Where
+  `assumptions/local_implementation/42.json` is beside the package, the report gives Pennsylvania prevalence per
+  category (of the 73 tracked municipalities whose rule is known, how many have the practice).
+- **Cross-act transplants (D-201):** a clause written for another act (HB 2185's Title 53 chapter into the MPC or
+  RSA 674; Maine's and Montana's statutes into RSA 674) keeps its preference tier and is marked "transplanted from
+  ... into ..." in the provenance. A §4e check runs a definition diff: each term the source act defined and the bill
+  uses ("Application", "Dwelling unit", "Municipality", ...) is carried over, or mapped to a target-act term with a
+  logged note (the check confirms the snapshot defines it), or the check fails. References to another part are
+  re-pointed at its new place ("section 602(a)" becomes "section 603.3(a)" or "RSA 674:86, I") and logged; a
+  reference left on the source's numbering, or a 'this chapter' left in, fails. Where parts of different source
+  sections are merged into one new section, a source 'this section' that now covers more is flagged for counsel.
 - **Linked settings (§4c):** the same settings write the lever-settings document; the default ADU bill gives
   SB 1346's model command. Edits are tracked (highlighted) and add the disclaimer.
 - **Checks (§4e):** cited sections exist (new ones do not); defined terms once and used; effective date and
@@ -99,16 +169,19 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   does not reach Philadelphia or Pittsburgh: flagged, home-rule question for counsel); banned words; appendix numbers
   (R14, at export).
 - **Exports (§4d):** Word (`pa_<kind>_starter.docx`) and PDF (`pa_<kind>_starter.pdf`) with the header and footer on
-  every page; the PDF ends with the impact appendix from one model run (statewide range, district table, chamber
-  summary, limits, run ID, snapshot date), whose numbers the Rules Gate's R14 validator checks against the run file.
+  every page; the PDF ends with the impact appendix from one model run (statewide range; "district effects not
+  computed" in place of the district table and chamber summary, an interim change, D-201; limits; run ID; snapshot
+  date), whose numbers the Rules Gate's R14 validator checks against the run file.
 - Golden bills (`fixtures/starter/`) are rebuilt by the tests from the fixture snapshot and must match byte for byte.
 
 ## Loophole finder (L5: Pennsylvania)
 
 `make law-loopholes` writes the durability report for HB 2186 and SB 1346 to `outputs/law/loopholes/` (git-ignored).
 
-- **Library (§5a, `data/loopholes.json`):** eight categories (fees, design and size, owner occupancy, parking, slow
-  review, utility hookups, deed restrictions, coverage gaps). Each case cites an official record held in the
+- **Library (§5a, `data/loopholes.json`):** nine categories (fees, design and size, owner occupancy, parking, review
+  type, decision deadline, utility hookups, deed restrictions, coverage gaps). The cases are practices other states'
+  legislatures have since prohibited, not documented uses by towns: the §5a bar of documented cases is not met
+  (D-194, D-201), and reports and briefs show the evidence grade. Each case cites an official record held in the
   snapshots and found verbatim (enacted prohibitions in other states; the MPC's own definition for the coverage gap);
   closing clauses are official enacted text from the clause library. Grade: limited throughout (a legislature acted against the
   practice, frequency of local use not measured; the coverage gap rests on D-093's reading of the MPC). Each case says
@@ -175,7 +248,7 @@ The same contracts as L2-L6, for New Hampshire (D-197).
   - The ADU bill amends RSA 674:72, IV (parking sentences removed; current law kept verbatim) and VI (owner
     occupancy: Maine LD 1829's enacted clause). It inserts XIII, built from items of Montana's enacted ADU section: parking,
     impact fees and covenants.
-  - The missing-middle bill adds RSA 674:85-86, taking Pennsylvania HB 2185's text. It is the lowest tier, because
+  - The missing-middle bill adds RSA 674:85-86, taking selected provisions of Pennsylvania HB 2185. It is the lowest tier, because
     no New Hampshire text exists and the enacted texts elsewhere are tied to their own states' city sizes.
   - Both pass every §4e check. Each has one model run (`--state 33`) for the impact appendix. The ADU run reports
     only what removing New Hampshire's current-law owner-occupancy and parking options adds.
@@ -191,6 +264,15 @@ The same contracts as L2-L6, for New Hampshire (D-197).
   against each statute's reach records, in Pennsylvania and New Hampshire alike. It covers the reach check, the bill
   briefs, the starter-bill flags and appendix, and the durability report. Wording that says an MPC amendment
   "extends" to or "covers" first- or second-class cities fails.
+- **Uncertain reach, project readings (D-201):** the six first- and second-class city rows (the MPC's, SB 1346's and
+  HB 2186's) are `covered: "uncertain"` with a `modeled_reading` (the reading the model runs) and their decision
+  (D-093, D-175). Generated text prints a project decision as "project reading (D-...), not a court decision", never
+  as a ruling, and carries no personal names (a test scans the fixtures, goldens and generated reports). The guard
+  requires a hedge ("reading", "uncertain", "question for counsel", "whether", "not a court decision" or the
+  D-number) in a sentence that states an uncertain row's reach, and still fails a sentence that contradicts the
+  modeled reading. The starter-bill reach check lists every caveat. Two SB 1346 brief sentences that come from the
+  bill layer are held for Paul and listed in the test; the HB 2186 brief adds the 53 Pa.C.S. § 2962 / FCCHRA § 18
+  question for counsel. Stored data snapshots made before D-201 keep their old wording until their next re-pull.
 
 ## All 51 jurisdictions (L8)
 
@@ -216,6 +298,23 @@ The commands:
 Generic jurisdictions are **Partial**: only their main zoning-enabling chapter is collected in L8. Drafting rules,
 introduced bills and the reach map wait for a later step, and nothing more is claimed.
 
+## Replication (D-201)
+
+From a clean checkout, offline unless stated:
+
+1. `make test-law` rebuilds every golden from the committed fixture snapshots and compares byte for byte
+   (starter bills, reach checks, the loophole scan); `uv run python -m pipeline.law.pa fixture` (also `nh`,
+   `states`) rebuilds the fixture snapshots from the small committed extracts.
+2. `make law-data` (network, through the access gate) acquires the corpus into `data/law/`; `make law-replicate`
+   then checks it against the committed text-hash manifests (`packages/law/manifests/`): raw files against their
+   recorded checksums, stored texts against the manifests, and the generic adapters' snapshots rebuilt from `raw/`.
+   A re-acquisition on another day differs where the publishers changed their texts; the re-pull's diff reports say
+   where. Limit: Pennsylvania and New Hampshire have no offline rebuild, so for them the check covers the raw
+   checksums and the stored snapshot (text hashes and its whole SHA-256), not text reproduced from `raw/`.
+3. `make law-starter`, `make law-loopholes` and `make law-reach` (model runs through the documented command line)
+   rebuild the exports; every output names its law inputs (`law_inputs`: each snapshot's date and SHA-256) and the
+   model version it was tested against (`model-pin.json`), and the R14 validator checks every number against its run.
+
 ## Keeping current (L9)
 
 `make law-repull` runs one pass and exits; the repository runs no daemon. It is configured in
@@ -228,14 +327,31 @@ introduced bills and the reach map wait for a later step, and nothing more is cl
   - the terms excerpt;
   - the AI-agent rule, against every URL the last acquisition fetched.
 
-  If a robots or terms file changed, or the AI-agent rule blocks, the jurisdiction is **demoted**. Its snapshot for
-  the day has tier `limited` and the reason, nothing is downloaded, and `make law-health` lists it as DEMOTED until
-  someone re-reviews the source.
+  - the policy links on each host's home page (terms, policy, privacy, disclaimer, copyright, licence links): the
+    first pass records them in `data/law/_review/policy_links.json`, and a link added or removed later demotes (D-201).
+
+  If a robots or terms file changed, the terms cannot be read, a home page's policy links changed, or the AI-agent
+  rule blocks, the jurisdiction is **demoted**. Its snapshot for the day has tier `limited` and the reason, nothing
+  is downloaded, and `make law-health` lists it as DEMOTED until someone re-reviews the source. Unreadable terms
+  (an HTTP error, no text, or the reviewed passage gone) limit the source at an acquisition too (D-201).
 - **Re-acquires** what passed under the day's date. The previous snapshots stay in `data/law/<st>/<date>/`, indexed
   in `data/law/<st>/history.json`.
 - **Writes a diff report** to `data/law/<st>/diffs/<old>_<new>.json` and `.md`: sections added, removed and
   changed, bills added and removed, versions and status entries added, and the tier.
   `make law-diff` writes the latest diff for every jurisdiction.
+
+**Access and replication (D-201).** Each acquisition archives the robots and terms files as read, byte for byte, in
+the snapshot's `raw/_access/`, and records the whole terms page's hash beside the reviewed excerpt's. A download is
+also refused under the AI-agent rule when a response reserves the content from AI or text-and-data mining
+(`X-Robots-Tag: noai`, a TDMRep `tdm-reservation: 1` header, or a robots meta tag with `noai`), including on a
+second-level followed page; a server's `Retry-After` is honoured (capped at five minutes). A dated snapshot is never
+overwritten with other content (`--label`, formerly `--date`, names it). Text-hash manifests of every jurisdiction's
+latest snapshot are committed in `packages/law/manifests/` (refreshed by a re-pull), and `make law-replicate` checks,
+offline, that the raw files match their recorded checksums, the stored texts match the manifests, and the generic
+adapters' snapshots rebuilt from `raw/` into a scratch folder match too. Every output (starter bills and their lever
+settings, the reach check, the durability reports and comparison) carries `law_inputs`: each loaded snapshot's date
+and SHA-256. The law rows of `docs/DATA_PROVENANCE.md` are generated from `pipeline/law/sources.json`
+(`python -m pipeline.law.provenance`; a test fails when they differ).
 
 Every request goes through `pipeline.http`, so the schedule window, monthly budget and caps in
 `pipeline/bandwidth.yaml` apply. A pass started outside the window does nothing. A pass that hits a limit stops and

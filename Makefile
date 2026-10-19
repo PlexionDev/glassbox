@@ -16,6 +16,7 @@
 #   make law-loopholes-nh  New Hampshire durability report for the two starter bills, homes at stake from one run (D-197)
 #   make law-repull   one re-pull pass of the law corpus: re-check, re-acquire what is due, diffs, history (D-199)
 #   make law-health   all 51 jurisdictions: adapter, last snapshot, counts, tier, limit reasons; offline (D-198)
+#   make law-replicate  the stored law corpus against its committed text-hash manifests and raw files; offline (D-201)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
@@ -41,7 +42,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-repull law-diff app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -107,11 +108,20 @@ law-starter-nh:
 
 # Pennsylvania durability report (packages/law, L5; D-194): loophole library, scan of HB 2186 and SB 1346, two model runs
 # through the documented interface (about 1 min each), homes at stake checked by the R14 validator -> outputs/law/loopholes/.
+# The stored law corpus reproduces its committed text-hash manifests (packages/law/manifests/): raw files against
+# their recorded SHA-256, stored texts against the manifests, and generic adapters rebuilt from raw/ into a scratch
+# folder (D-201). Offline; never overwrites a stored snapshot.
+law-replicate:
+	uv run --frozen python -m pipeline.law.replicate check
+	uv run --frozen python -m pipeline.law.provenance --check
+
 law-loopholes:
 	node packages/law/src/cli.ts loopholes
 	node packages/law/src/cli.ts run-model outputs/law/loopholes/hb2186
 	node packages/law/src/cli.ts run-model outputs/law/loopholes/sb1346
-	node packages/law/src/cli.ts loopholes --run-hb outputs/law/loopholes/hb2186/run/run_42.json --run-sb outputs/law/loopholes/sb1346/run/run_42.json --export-durability
+	node packages/law/src/cli.ts run-model outputs/law/loopholes/sb1346_noclock
+	node packages/law/src/cli.ts loopholes --run-hb outputs/law/loopholes/hb2186/run/run_42.json --run-sb outputs/law/loopholes/sb1346/run/run_42.json \
+	  --run-sb-noclock outputs/law/loopholes/sb1346_noclock/run/run_42.json --export-durability
 	uv run --frozen python tools/brief_check.py --root outputs/law/loopholes/r14
 
 # New Hampshire durability report (packages/law, L7; D-197): scan of the two starter bills, one model run (the ADU starter

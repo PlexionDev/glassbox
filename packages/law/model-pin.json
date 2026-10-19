@@ -1,7 +1,17 @@
 {
-  "note": "The forecasting-model version this package was last tested against (LAW-MOTOR-BUILD.md §1.4). model_code_sha256 is the run file's reproduce.model_code_sha256 (SHA-256 of model/src/*.ts, first 16 hex). A run from another model version still loads; its impact section says so.",
-  "model_code_sha256": "99eac08e40e383d7",
+  "note": "The forecasting-model version this package was last tested against (LAW-MOTOR-BUILD.md §1.4; re-pinned D-201). model_code_sha256 is the run file's reproduce.model_code_sha256 (SHA-256 of model/src/*.ts, first 16 hex); cli_run_sha256 the same of cli/run.ts; assumptions_versions the 'version:' of each assumptions/*.yaml, as a run file lists them. A run from another version still loads; its impact section says what differs. `node packages/law/src/cli.ts status` prints each part and whether it matches.",
+  "model_code_sha256": "60599379e2235721",
+  "cli_run_sha256": "17ea3e598db3cd6f",
+  "assumptions_versions": [
+    "baseline-v1",
+    "benchmarks-v0",
+    "demographics-v2",
+    "eligibility-v3",
+    "hazards-v1",
+    "scenarios-v1",
+    "value-gap-v1"
+  ],
   "model_package_version": "0.1.0",
-  "integration_commit": "85ee157",
-  "tested": "2026-10-18"
+  "integration_commit": "5af74ae",
+  "tested": "2026-10-19"
 }
