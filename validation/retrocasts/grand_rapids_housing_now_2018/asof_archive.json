@@ -3,7 +3,7 @@
  "case_id": "grand_rapids_housing_now_2018",
  "as_of_date": "2018-12-17",
  "built_on": "2026-10-19",
- "build_code_commit": "faf482f26fad7a14108cb65a53dfcf35fbf210e7",
+ "build_code_commit": "9ebd622d51e038f874b0c90b0a0eea858764d92c",
  "build_command": "GLASSBOX_ASOF_DIR=outputs/asof uv run python -m pipeline.retrocast build grand_rapids_housing_now_2018",
  "acs_vintage": 2016,
  "last_year": {
@@ -507,8 +507,8 @@
  ],
  "archive": {
   "file": "grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz",
-  "sha256": "8ddfa9e1f34c6a8f6c25fb4e73f2ce624cde3c86adb5d8f1e3a2940a060f7571",
-  "bytes": 6261776,
+  "sha256": "f98621b9477f12c01571b900dd648a189078ea4740e59d2da0a9e0cb7194b981",
+  "bytes": 6261780,
   "location": "outputs/asof_archive/grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz"
  },
  "checks": {
@@ -558,7 +558,7 @@
    "place_2_4_range_errors.json": "matches committed"
   },
   "ok": false,
-  "code_commit": "faf482f26fad7a14108cb65a53dfcf35fbf210e7",
+  "code_commit": "9ebd622d51e038f874b0c90b0a0eea858764d92c",
   "code_paths": [
    "cli",
    "model",
