@@ -160,10 +160,10 @@ test("every surface that states SB 1346's reach passes the guard (D-204): compar
   for (const f of ["bills/definitions/sb1346.json", "bills/definitions/adu_hb2186_vs_sb1346.json", "app/bundles.config.json", "app/public/bundles/pa/answers.json", "app/public/bundles/pa/districts/manifest.json"])
     if (existsSync(join(ROOT, f))) files.push([f, strings(JSON.parse(readFileSync(join(ROOT, f), "utf8"))).join("\n")]);
   // D-204 review: the lever notes, bill rules, HB 2186 definition, loophole data and goldens (string values), and the model's reason strings and comments.
-  const { parse: parseYaml } = await import("yaml");
+  // The law package has no dependencies, so YAML is read as text: folded continuation lines are joined to their value.
   const { readdirSync } = await import("node:fs");
   for (const dir of ["levers", "bills/rules"]) for (const f of readdirSync(join(ROOT, dir)).filter((x) => x.endsWith(".yaml")).sort())
-    files.push([`${dir}/${f}`, strings(parseYaml(readFileSync(join(ROOT, dir, f), "utf8"))).join("\n")]);
+    files.push([`${dir}/${f}`, readFileSync(join(ROOT, dir, f), "utf8").replace(/:\s*[>|][-+]?\s*\n/g, ": ").replace(/\n[ \t]+(?![ \t]|[\w-]+:(?:\s|$)|- |#)/g, " ").replace(/\\"/g, "\"")]);
   for (const f of ["bills/definitions/hb2186.json", "packages/law/data/loopholes.json", ...readdirSync(join(ROOT, "packages/law/fixtures/loopholes")).filter((x) => x.endsWith(".json")).map((x) => `packages/law/fixtures/loopholes/${x}`)])
     files.push([f, strings(JSON.parse(readFileSync(join(ROOT, f), "utf8"))).join("\n")]);
   // Block comments are hard-wrapped: join " * " continuation lines; string literals are unescaped.
