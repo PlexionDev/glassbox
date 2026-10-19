@@ -83,8 +83,8 @@ Definitions:
 
 Notes on rows:
 
-- state, all: rests on three start years (2016, 2018, 2019) whose errors are clustered by year, so the effective sample is small (Paul, 2026-10-19; D-220); no state-width test was run (D-219: changing cross-county dependence can only widen state ranges)
-- state, start years 2010-2020 (for information, not gating): for information, not gating (Paul, 2026-10-19; D-220)
+- state, all: gating row (origin-safe widths): rests on three start years (2016, 2018, 2019) whose errors are clustered by year, so the effective sample is small (Paul, 2026-10-19; D-220); no state-width test was run (D-219: changing cross-county dependence can only widen state ranges)
+- state, start years 2010-2020 (for information, not gating): E-159 champion rows (validation/experiments/e159/result.json); --loo widths, which use later outcomes for some start years, so this is not an origin-safe figure; masked states left out (D-157); status shown for reference only: for information, not gating (Paul, 2026-10-19; D-220)
 - city, 2-4 unit permits, hide-one-city (32 Midwest cities, production pooled ranges): cases = cities; shared origins 2008-2013 make the figure somewhat optimistic (E-056); 50% from the rows' saved quantiles (E-108, D-146: same pooled errors and median as the 80% range), reported, not gating; cluster interval by state (5 states)
 - county, eligible lots, hide-one-county: range = production's state-pooled range (E-119): partially pooled state shift + between-state normal term + within-state errors of the same density class, every part refitted without the held-out unit (the state's other counties as evidence); independent cases = states; relative width = exp(hi) - exp(lo)
 - county, lot room, hide-one-county (share points): range = 10th-90th (25th-75th) percentile of the other counties' errors in the same density class, the distribution the model draws from; independent cases = states; width in share points

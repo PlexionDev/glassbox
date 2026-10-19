@@ -322,7 +322,7 @@ def backtest_rows(hr: dict, src: str = SRC_OLD, gate: bool = True) -> tuple[list
 
 
 E159 = "validation/experiments/e159/result.json"
-STATE_NOTE = ("rests on three start years (2016, 2018, 2019) whose errors are clustered by year, so the effective sample is small "
+STATE_NOTE = ("gating row (origin-safe widths): rests on three start years (2016, 2018, 2019) whose errors are clustered by year, so the effective sample is small "
               "(Paul, 2026-10-19; D-220); no state-width test was run (D-219: changing cross-county dependence can only widen state ranges)")
 
 
@@ -333,14 +333,14 @@ def state_row_context(bt_rows: list[dict]) -> list[dict]:
     if len(gate) != 1:
         raise SystemExit("D-220: expected one gating state five-year row")
     gate[0]["note"] = STATE_NOTE if not gate[0].get("note") else f"{gate[0]['note']}; {STATE_NOTE}"
-    e = _load(E159)
-    if not e:
-        return []
+    e = _load(E159)  # raises if missing (fail loud)
     ov = e["state_level_reported"]["overall"]  # [champion, candidate, rows]
     return [_row("state", "five-year total", "start years 2010-2020 (for information, not gating)",
                  f"{E159} state_level_reported (E-159 champion rows: start years 2010-2020; --loo widths, which use later outcomes for some start years)",
                  ov["80"][2], None, ov["80"][0], ov["50"][0], gating=False,
-                 note="for information, not gating (Paul, 2026-10-19; D-220)")]
+                 note=("E-159 champion rows (validation/experiments/e159/result.json); --loo widths, which use later outcomes for some "
+                       "start years, so this is not an origin-safe figure; masked states left out (D-157); status shown for reference only: "
+                       "for information, not gating (Paul, 2026-10-19; D-220)"))]
 
 
 def loo_rows(lots: dict) -> list[dict]:
