@@ -899,3 +899,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged origin/phase3/cross-validation (D-223, D-225) into stageG/k1; bundles and briefs rebuilt together with D-223's caution; brief_check 0 problems | full make test |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-224: one-line pointer to the literature note on the one-page fee and parking briefs (R16 checked on printed PDFs: 33 PDFs, 0 problems); E-166 result records why the medians move; erratum wording | full make test; briefs-pdf |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-224: K1 listed on the post-freeze list in TUNING-PROGRAM (E-166 rejected; disclosed through the literature note) | brief_check |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the E-166 rejection record and the K1 literature note (re-review APPROVE). | Branch reviewed; tests and golden green on the merge |
