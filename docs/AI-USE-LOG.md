@@ -843,3 +843,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-160 review fixes: errata (annual-median trace of later outcomes, snapped size, theta row skip, U3 pooling and insensitivity, I1 set checked by hand, design note); D-214 wording softened | make rules-check; code review |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | stageG/g3d: merged the latest integration branch (D-216 work kept) | make test; make rules-check |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | DECISIONS rows put in number order after the merge | make rules-check |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | E-160 re-review nits: I1 state-row gap added to the errata; note points to the errata | make rules-check; code re-review APPROVE |
