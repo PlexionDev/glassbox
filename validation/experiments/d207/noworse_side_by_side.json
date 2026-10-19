@@ -1,0 +1,1473 @@
+{
+ "description": "D-207: proposed prospective 'no worse' rule beside the current D-191 rule on the six experiments registered under D-191. PROPOSED, not in force; NOT APPLIED RETROACTIVELY: every recorded decision stands.",
+ "decision": "D-207",
+ "status": "PROPOSED, not in force; not applied retroactively",
+ "spec": "validation/experiments/d207/spec.json",
+ "spec_sha256": "47db39f0a1a39a97bbe038bb14457e4b0961ab2f36a9cea80ac130b5a67a0345",
+ "rule_proposed": "a 'no worse' check passes when the candidate's change in the worse direction is at most the practical margin fixed below (point estimate); the state-clustered SE of the paired change is reported beside it, and a pass is marked 'clear' when the change plus one SE is also within the margin. Target gates, count floors (2% or 2 homes) and the humming targets are unchanged.",
+ "margins": {
+  "bias": {
+   "metric": "|median signed log error|, pooled, each county type and each cycle phase",
+   "margin": 0.02,
+   "unit": "log points (about 2% of permits)"
+  },
+  "coverage_county": {
+   "metric": "|coverage - nominal| of county 80% and 50% ranges",
+   "margin": 0.02,
+   "unit": "share (2 points)"
+  },
+  "coverage_state": {
+   "metric": "|coverage - nominal| of state 80% and 50% ranges",
+   "margin": 0.03,
+   "unit": "share (3 points)"
+  },
+  "score_county": {
+   "metric": "county WIS, 80% interval score or mean absolute log error",
+   "margin": 0.01,
+   "unit": "relative increase (1%)"
+  },
+  "score_state": {
+   "metric": "state WIS or mean absolute log error",
+   "margin": 0.03,
+   "unit": "relative increase (3%)"
+  },
+  "score_retrocasts": {
+   "metric": "mean interval score / actual over the six tuning retrocasts",
+   "margin": 0.05,
+   "unit": "relative increase (5%)"
+  }
+ },
+ "rule_d191": "change in the worse direction at most one state-clustered SE of the candidate's own paired change (D-191), verdicts as recorded in each result file's gates",
+ "noise_basis": {
+  "file": "validation/noise_tolerances.json",
+  "placebo_se": {
+   "county": {
+    "bias_pooled": 0.007,
+    "bias_bust_2005_2009": 0.0095,
+    "bias_expansion_2010_2019": 0.0078,
+    "bias_type_rural": 0.0073,
+    "bias_type_suburban": 0.008,
+    "bias_type_urban": 0.0178,
+    "mae": 0.0046,
+    "downturn_mae": 0.0084,
+    "coverage_80": 0.0037,
+    "coverage_50": 0.0037
+   },
+   "state": {
+    "mae": 0.0057,
+    "bias_pooled": 0.0109,
+    "coverage_80": 0.0144,
+    "coverage_50": 0.016
+   },
+   "retrocasts_is_over_actual": 0.4303
+  }
+ },
+ "masked_states": "the result files' figures are pooled over all states as registered; no per-state figure is read or written (D-157)",
+ "experiments": [
+  {
+   "experiment": "E-146",
+   "file": "validation/sentiment/E146_result.json",
+   "targets": {
+    "T1 state annual mean absolute log error, years 1-2, falls by more than one SE": true
+   },
+   "items": [
+    {
+     "gate": "N1",
+     "item": "county annual mean absolute log error",
+     "kind": "score",
+     "production": 0.41961,
+     "candidate": 0.42305,
+     "change": 0.00344,
+     "se_paired": 0.00079,
+     "d191_gate": "fail",
+     "level": 0.41961,
+     "level_source": "the result file",
+     "worse_change": 0.0082,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.01,
+     "proposed": "pass",
+     "clear": false
+    },
+    {
+     "gate": "N2",
+     "item": "pooled |bias|, county annual",
+     "kind": "bias",
+     "production": 0.01504,
+     "candidate": 0.00151,
+     "change": -0.01353,
+     "se_paired": 0.00607,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.01353,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, rural",
+     "kind": "bias",
+     "production": 0.00174,
+     "candidate": 0.0,
+     "change": -0.00174,
+     "se_paired": 0.00992,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00174,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, suburban",
+     "kind": "bias",
+     "production": 0.05471,
+     "candidate": 0.04502,
+     "change": -0.00969,
+     "se_paired": 0.00487,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00969,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, urban",
+     "kind": "bias",
+     "production": 0.16736,
+     "candidate": 0.15678,
+     "change": -0.01058,
+     "se_paired": 0.01251,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.01058,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 80%",
+     "kind": "coverage",
+     "production": 0.06712,
+     "candidate": 0.06231,
+     "change": -0.00481,
+     "se_paired": 0.00123,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00481,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 50%",
+     "kind": "coverage",
+     "production": 0.13488,
+     "candidate": 0.13197,
+     "change": -0.00291,
+     "se_paired": 0.00207,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00291,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 80%",
+     "kind": "coverage",
+     "production": 0.17398,
+     "candidate": 0.15366,
+     "change": -0.02033,
+     "se_paired": 0.02489,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.02033,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 50%",
+     "kind": "coverage",
+     "production": 0.20325,
+     "candidate": 0.12195,
+     "change": -0.0813,
+     "se_paired": 0.02637,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.0813,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N5",
+     "item": "six retrocasts, mean interval score / actual",
+     "kind": "score",
+     "production": 13.11395,
+     "candidate": 13.21257,
+     "change": 0.09862,
+     "se_paired": 0.0721,
+     "d191_gate": "fail",
+     "level": 13.11395,
+     "level_source": "the result file",
+     "worse_change": 0.00752,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.05,
+     "proposed": "pass",
+     "clear": true
+    }
+   ],
+   "d191_decision": "REJECT: production unchanged",
+   "gates": {
+    "N1": {
+     "d191": "fail",
+     "proposed": "pass",
+     "items": [
+      "county annual mean absolute log error"
+     ]
+    },
+    "N2": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "pooled |bias|, county annual"
+     ]
+    },
+    "N3": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "|bias|, rural",
+      "|bias|, suburban",
+      "|bias|, urban"
+     ]
+    },
+    "N4": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "|coverage - nominal|, county 80%",
+      "|coverage - nominal|, county 50%",
+      "|coverage - nominal|, state 80%",
+      "|coverage - nominal|, state 50%"
+     ]
+    },
+    "N5": {
+     "d191": "fail",
+     "proposed": "pass",
+     "items": [
+      "six retrocasts, mean interval score / actual"
+     ]
+    }
+   },
+   "targets_pass": true,
+   "d191_no_worse_pass": false,
+   "proposed_no_worse_pass": true,
+   "outcome_d191": "reject",
+   "outcome_if_proposed_rule": "adopt"
+  },
+  {
+   "experiment": "E-147",
+   "file": "validation/sentiment/E147_result.json",
+   "targets": {
+    "T1 state annual mean absolute log error, years 1-2, falls by more than one SE": true
+   },
+   "items": [
+    {
+     "gate": "N1",
+     "item": "county annual mean absolute log error",
+     "kind": "score",
+     "production": 0.4211,
+     "candidate": 0.42167,
+     "change": 0.00058,
+     "se_paired": 0.00105,
+     "d191_gate": "pass",
+     "level": 0.4211,
+     "level_source": "the result file",
+     "worse_change": 0.00138,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.01,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N2",
+     "item": "pooled |bias|, county annual",
+     "kind": "bias",
+     "production": 0.002,
+     "candidate": 0.00997,
+     "change": 0.00797,
+     "se_paired": 0.01455,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00797,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": false
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, rural",
+     "kind": "bias",
+     "production": 0.0,
+     "candidate": 0.02437,
+     "change": 0.02437,
+     "se_paired": 0.01236,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.02437,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "fail",
+     "clear": false
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, suburban",
+     "kind": "bias",
+     "production": 0.03869,
+     "candidate": 0.01925,
+     "change": -0.01944,
+     "se_paired": 0.00605,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.01944,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, urban",
+     "kind": "bias",
+     "production": 0.10894,
+     "candidate": 0.09902,
+     "change": -0.00992,
+     "se_paired": 0.01123,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00992,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 80%",
+     "kind": "coverage",
+     "production": 0.06755,
+     "candidate": 0.0662,
+     "change": -0.00135,
+     "se_paired": 0.00107,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00135,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 50%",
+     "kind": "coverage",
+     "production": 0.1359,
+     "candidate": 0.1359,
+     "change": 0.0,
+     "se_paired": 0.00168,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.0,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 80%",
+     "kind": "coverage",
+     "production": 0.10925,
+     "candidate": 0.05723,
+     "change": -0.05202,
+     "se_paired": 0.01983,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.05202,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 50%",
+     "kind": "coverage",
+     "production": 0.13006,
+     "candidate": 0.06069,
+     "change": -0.06936,
+     "se_paired": 0.02272,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.06936,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N5",
+     "item": "six retrocasts, mean interval score / actual",
+     "kind": "score",
+     "production": 13.11395,
+     "candidate": 13.10672,
+     "change": -0.00723,
+     "se_paired": 0.00529,
+     "d191_gate": "pass",
+     "level": 13.11395,
+     "level_source": "the result file",
+     "worse_change": -0.00055,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.05,
+     "proposed": "pass",
+     "clear": true
+    }
+   ],
+   "d191_decision": "REJECT: production unchanged",
+   "gates": {
+    "N1": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "county annual mean absolute log error"
+     ]
+    },
+    "N2": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "pooled |bias|, county annual"
+     ]
+    },
+    "N3": {
+     "d191": "fail",
+     "proposed": "fail",
+     "items": [
+      "|bias|, rural",
+      "|bias|, suburban",
+      "|bias|, urban"
+     ]
+    },
+    "N4": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "|coverage - nominal|, county 80%",
+      "|coverage - nominal|, county 50%",
+      "|coverage - nominal|, state 80%",
+      "|coverage - nominal|, state 50%"
+     ]
+    },
+    "N5": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "six retrocasts, mean interval score / actual"
+     ]
+    }
+   },
+   "targets_pass": true,
+   "d191_no_worse_pass": false,
+   "proposed_no_worse_pass": false,
+   "outcome_d191": "reject",
+   "outcome_if_proposed_rule": "reject"
+  },
+  {
+   "experiment": "E-148",
+   "file": "validation/sentiment/E148_result.json",
+   "targets": {
+    "T1 state annual mean absolute log error, years 1-2, falls by more than one SE": false
+   },
+   "items": [
+    {
+     "gate": "N1",
+     "item": "county annual mean absolute log error",
+     "kind": "score",
+     "production": 0.43631,
+     "candidate": 0.44231,
+     "change": 0.006,
+     "se_paired": 0.0006,
+     "d191_gate": "fail",
+     "level": 0.43631,
+     "level_source": "the result file",
+     "worse_change": 0.01375,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.01,
+     "proposed": "fail",
+     "clear": false
+    },
+    {
+     "gate": "N2",
+     "item": "pooled |bias|, county annual",
+     "kind": "bias",
+     "production": 0.05984,
+     "candidate": 0.0702,
+     "change": 0.01036,
+     "se_paired": 0.00104,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.01036,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, rural",
+     "kind": "bias",
+     "production": 0.05664,
+     "candidate": 0.06602,
+     "change": 0.00938,
+     "se_paired": 0.00114,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00938,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, suburban",
+     "kind": "bias",
+     "production": 0.0768,
+     "candidate": 0.09007,
+     "change": 0.01327,
+     "se_paired": 0.00211,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.01327,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, urban",
+     "kind": "bias",
+     "production": 0.00738,
+     "candidate": 0.01369,
+     "change": 0.00631,
+     "se_paired": 0.01036,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00631,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 80%",
+     "kind": "coverage",
+     "production": 0.06179,
+     "candidate": 0.05929,
+     "change": -0.00249,
+     "se_paired": 0.00046,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00249,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 50%",
+     "kind": "coverage",
+     "production": 0.12506,
+     "candidate": 0.11563,
+     "change": -0.00942,
+     "se_paired": 0.00084,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00942,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 80%",
+     "kind": "coverage",
+     "production": 0.06681,
+     "candidate": 0.05518,
+     "change": -0.01163,
+     "se_paired": 0.0053,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.01163,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 50%",
+     "kind": "coverage",
+     "production": 0.11839,
+     "candidate": 0.09725,
+     "change": -0.02114,
+     "se_paired": 0.01021,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.02114,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N5",
+     "item": "six retrocasts, mean interval score / actual",
+     "kind": "score",
+     "production": 13.11395,
+     "candidate": 13.01325,
+     "change": -0.1007,
+     "se_paired": 0.05136,
+     "d191_gate": "pass",
+     "level": 13.11395,
+     "level_source": "the result file",
+     "worse_change": -0.00768,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.05,
+     "proposed": "pass",
+     "clear": true
+    }
+   ],
+   "d191_decision": "REJECT: production unchanged",
+   "gates": {
+    "N1": {
+     "d191": "fail",
+     "proposed": "fail",
+     "items": [
+      "county annual mean absolute log error"
+     ]
+    },
+    "N2": {
+     "d191": "fail",
+     "proposed": "pass",
+     "items": [
+      "pooled |bias|, county annual"
+     ]
+    },
+    "N3": {
+     "d191": "fail",
+     "proposed": "pass",
+     "items": [
+      "|bias|, rural",
+      "|bias|, suburban",
+      "|bias|, urban"
+     ]
+    },
+    "N4": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "|coverage - nominal|, county 80%",
+      "|coverage - nominal|, county 50%",
+      "|coverage - nominal|, state 80%",
+      "|coverage - nominal|, state 50%"
+     ]
+    },
+    "N5": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "six retrocasts, mean interval score / actual"
+     ]
+    }
+   },
+   "targets_pass": false,
+   "d191_no_worse_pass": false,
+   "proposed_no_worse_pass": false,
+   "outcome_d191": "reject",
+   "outcome_if_proposed_rule": "reject"
+  },
+  {
+   "experiment": "E-149",
+   "file": "validation/sentiment/E149_result.json",
+   "targets": {
+    "T1 state annual mean absolute log error, years 1-2, falls by more than one SE": false
+   },
+   "items": [
+    {
+     "gate": "N1",
+     "item": "county annual mean absolute log error",
+     "kind": "score",
+     "production": 0.43141,
+     "candidate": 0.43302,
+     "change": 0.0016,
+     "se_paired": 0.00022,
+     "d191_gate": "fail",
+     "level": 0.43141,
+     "level_source": "the result file",
+     "worse_change": 0.00371,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.01,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N2",
+     "item": "pooled |bias|, county annual",
+     "kind": "bias",
+     "production": 0.04875,
+     "candidate": 0.05084,
+     "change": 0.00209,
+     "se_paired": 0.00084,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00209,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, rural",
+     "kind": "bias",
+     "production": 0.05218,
+     "candidate": 0.05405,
+     "change": 0.00187,
+     "se_paired": 0.0009,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00187,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, suburban",
+     "kind": "bias",
+     "production": 0.04534,
+     "candidate": 0.04767,
+     "change": 0.00233,
+     "se_paired": 0.00158,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00233,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, urban",
+     "kind": "bias",
+     "production": 0.02391,
+     "candidate": 0.02194,
+     "change": -0.00197,
+     "se_paired": 0.00571,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00197,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 80%",
+     "kind": "coverage",
+     "production": 0.06579,
+     "candidate": 0.06502,
+     "change": -0.00077,
+     "se_paired": 0.00028,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00077,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 50%",
+     "kind": "coverage",
+     "production": 0.12785,
+     "candidate": 0.12594,
+     "change": -0.00191,
+     "se_paired": 0.00072,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00191,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 80%",
+     "kind": "coverage",
+     "production": 0.02353,
+     "candidate": 0.01734,
+     "change": -0.00619,
+     "se_paired": 0.00653,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00619,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 50%",
+     "kind": "coverage",
+     "production": 0.05263,
+     "candidate": 0.05418,
+     "change": 0.00155,
+     "se_paired": 0.00736,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00155,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N5",
+     "item": "six retrocasts, mean interval score / actual",
+     "kind": "score",
+     "production": 13.11395,
+     "candidate": 13.09587,
+     "change": -0.01808,
+     "se_paired": 0.01322,
+     "d191_gate": "pass",
+     "level": 13.11395,
+     "level_source": "the result file",
+     "worse_change": -0.00138,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.05,
+     "proposed": "pass",
+     "clear": true
+    }
+   ],
+   "d191_decision": "REJECT: production unchanged",
+   "gates": {
+    "N1": {
+     "d191": "fail",
+     "proposed": "pass",
+     "items": [
+      "county annual mean absolute log error"
+     ]
+    },
+    "N2": {
+     "d191": "fail",
+     "proposed": "pass",
+     "items": [
+      "pooled |bias|, county annual"
+     ]
+    },
+    "N3": {
+     "d191": "fail",
+     "proposed": "pass",
+     "items": [
+      "|bias|, rural",
+      "|bias|, suburban",
+      "|bias|, urban"
+     ]
+    },
+    "N4": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "|coverage - nominal|, county 80%",
+      "|coverage - nominal|, county 50%",
+      "|coverage - nominal|, state 80%",
+      "|coverage - nominal|, state 50%"
+     ]
+    },
+    "N5": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "six retrocasts, mean interval score / actual"
+     ]
+    }
+   },
+   "targets_pass": false,
+   "d191_no_worse_pass": false,
+   "proposed_no_worse_pass": true,
+   "outcome_d191": "reject",
+   "outcome_if_proposed_rule": "reject"
+  },
+  {
+   "experiment": "E-150",
+   "file": "validation/sentiment/E150_result.json",
+   "targets": {
+    "T1 state annual mean absolute log error, years 1-2, falls by more than one SE": false
+   },
+   "items": [
+    {
+     "gate": "N1",
+     "item": "county annual mean absolute log error",
+     "kind": "score",
+     "production": 0.43141,
+     "candidate": 0.43128,
+     "change": -0.00013,
+     "se_paired": 0.00018,
+     "d191_gate": "pass",
+     "level": 0.43141,
+     "level_source": "the result file",
+     "worse_change": -0.0003,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.01,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N2",
+     "item": "pooled |bias|, county annual",
+     "kind": "bias",
+     "production": 0.04875,
+     "candidate": 0.04857,
+     "change": -0.00018,
+     "se_paired": 0.00078,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00018,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, rural",
+     "kind": "bias",
+     "production": 0.05218,
+     "candidate": 0.05231,
+     "change": 0.00013,
+     "se_paired": 0.00079,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00013,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, suburban",
+     "kind": "bias",
+     "production": 0.04534,
+     "candidate": 0.0449,
+     "change": -0.00044,
+     "se_paired": 0.0015,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00044,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N3",
+     "item": "|bias|, urban",
+     "kind": "bias",
+     "production": 0.02391,
+     "candidate": 0.0236,
+     "change": -0.00031,
+     "se_paired": 0.00524,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.00031,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 80%",
+     "kind": "coverage",
+     "production": 0.06579,
+     "candidate": 0.0661,
+     "change": 0.00031,
+     "se_paired": 0.00033,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00031,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, county 50%",
+     "kind": "coverage",
+     "production": 0.12785,
+     "candidate": 0.12801,
+     "change": 0.00015,
+     "se_paired": 0.00059,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00015,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 80%",
+     "kind": "coverage",
+     "production": 0.02353,
+     "candidate": 0.02508,
+     "change": 0.00155,
+     "se_paired": 0.00198,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.00155,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N4",
+     "item": "|coverage - nominal|, state 50%",
+     "kind": "coverage",
+     "production": 0.05263,
+     "candidate": 0.05263,
+     "change": 0.0,
+     "se_paired": 0.00309,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.0,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "N5",
+     "item": "six retrocasts, mean interval score / actual",
+     "kind": "score",
+     "production": 13.11395,
+     "candidate": 13.08837,
+     "change": -0.02558,
+     "se_paired": 0.03163,
+     "d191_gate": "pass",
+     "level": 13.11395,
+     "level_source": "the result file",
+     "worse_change": -0.00195,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.05,
+     "proposed": "pass",
+     "clear": true
+    }
+   ],
+   "d191_decision": "REJECT: production unchanged",
+   "gates": {
+    "N1": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "county annual mean absolute log error"
+     ]
+    },
+    "N2": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "pooled |bias|, county annual"
+     ]
+    },
+    "N3": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "|bias|, rural",
+      "|bias|, suburban",
+      "|bias|, urban"
+     ]
+    },
+    "N4": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "|coverage - nominal|, county 80%",
+      "|coverage - nominal|, county 50%",
+      "|coverage - nominal|, state 80%",
+      "|coverage - nominal|, state 50%"
+     ]
+    },
+    "N5": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "six retrocasts, mean interval score / actual"
+     ]
+    }
+   },
+   "targets_pass": false,
+   "d191_no_worse_pass": true,
+   "proposed_no_worse_pass": true,
+   "outcome_d191": "reject",
+   "outcome_if_proposed_rule": "reject"
+  },
+  {
+   "experiment": "E-152",
+   "file": "validation/experiments/e152/result.json",
+   "targets": {
+    "T1_overall_bias_reduced_by_1se": false,
+    "T2_suburban_bias_reduced_by_1se": false,
+    "T3_urban_bias_reduced_by_1se": false
+   },
+   "items": [
+    {
+     "gate": "NW1",
+     "item": "county mean absolute log error",
+     "kind": "score",
+     "production": null,
+     "candidate": null,
+     "change": -0.0026,
+     "se_paired": 0.0009,
+     "d191_gate": "pass",
+     "level": 0.533,
+     "level_source": "validation/baseline_benchmarks.json all/forecasters/model (E-058 rows)",
+     "worse_change": -0.00488,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.01,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "NW2",
+     "item": "state mean absolute log error",
+     "kind": "score",
+     "production": null,
+     "candidate": null,
+     "change": 0.0174,
+     "se_paired": 0.004,
+     "d191_gate": "fail",
+     "level": 0.2115,
+     "level_source": "validation/humming.json criterion 3, state level model (E-058 rows)",
+     "worse_change": 0.08227,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.03,
+     "proposed": "fail",
+     "clear": false
+    },
+    {
+     "gate": "NW3",
+     "item": "|coverage - nominal|, county 80%",
+     "kind": "coverage",
+     "production": 0.727,
+     "candidate": 0.7261,
+     "change": 0.0009,
+     "se_paired": 0.0012,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.0009,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "NW3",
+     "item": "|coverage - nominal|, county 50%",
+     "kind": "coverage",
+     "production": 0.4171,
+     "candidate": 0.4189,
+     "change": -0.0018,
+     "se_paired": 0.0018,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.0018,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "NW3",
+     "item": "|coverage - nominal|, state 80%",
+     "kind": "coverage",
+     "production": 0.7494,
+     "candidate": 0.7241,
+     "change": 0.0253,
+     "se_paired": 0.0162,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.0253,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "pass",
+     "clear": false
+    },
+    {
+     "gate": "NW3",
+     "item": "|coverage - nominal|, state 50%",
+     "kind": "coverage",
+     "production": 0.4076,
+     "candidate": 0.3772,
+     "change": 0.0304,
+     "se_paired": 0.0216,
+     "d191_gate": "fail",
+     "level": null,
+     "level_source": null,
+     "worse_change": 0.0304,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.03,
+     "proposed": "fail",
+     "clear": false
+    },
+    {
+     "gate": "NW4",
+     "item": "county 80% interval score",
+     "kind": "score",
+     "production": null,
+     "candidate": null,
+     "change": -0.0055,
+     "se_paired": 0.0043,
+     "d191_gate": "pass",
+     "level": 2.903,
+     "level_source": "validation/baseline_benchmarks.json all/forecasters/model (E-058 rows)",
+     "worse_change": -0.00189,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.01,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "NW5",
+     "item": "|bias|, rural",
+     "kind": "bias",
+     "production": 0.1541,
+     "candidate": 0.1507,
+     "change": -0.0034,
+     "se_paired": 0.0022,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.0034,
+     "worse_change_units": "absolute",
+     "proposed_margin": 0.02,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "NW6",
+     "item": "six retrocasts, mean interval score / actual",
+     "kind": "score",
+     "production": null,
+     "candidate": null,
+     "change": -0.0011,
+     "se_paired": 0.0011,
+     "d191_gate": "pass",
+     "level": 13.11395,
+     "level_source": "mean of the file's C0 cases",
+     "worse_change": -8e-05,
+     "worse_change_units": "relative to production's level",
+     "proposed_margin": 0.05,
+     "proposed": "pass",
+     "clear": true
+    },
+    {
+     "gate": "NW7",
+     "item": "downturn (2005-2009 starts) county mean absolute log error",
+     "kind": "score",
+     "production": null,
+     "candidate": null,
+     "change": -0.0056,
+     "se_paired": 0.0013,
+     "d191_gate": "pass",
+     "level": null,
+     "level_source": null,
+     "worse_change": -0.0056,
+     "worse_change_units": "absolute (an improvement; production's level not in the file)",
+     "proposed_margin": 0.01,
+     "proposed": "pass",
+     "clear": true
+    }
+   ],
+   "d191_decision": "REJECT: production unchanged",
+   "not_compared": {
+    "NW8 release rows unchanged": "a sameness check, not a tolerance; unchanged under either rule"
+   },
+   "gates": {
+    "NW1": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "county mean absolute log error"
+     ]
+    },
+    "NW2": {
+     "d191": "fail",
+     "proposed": "fail",
+     "items": [
+      "state mean absolute log error"
+     ]
+    },
+    "NW3": {
+     "d191": "fail",
+     "proposed": "fail",
+     "items": [
+      "|coverage - nominal|, county 80%",
+      "|coverage - nominal|, county 50%",
+      "|coverage - nominal|, state 80%",
+      "|coverage - nominal|, state 50%"
+     ]
+    },
+    "NW4": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "county 80% interval score"
+     ]
+    },
+    "NW5": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "|bias|, rural"
+     ]
+    },
+    "NW6": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "six retrocasts, mean interval score / actual"
+     ]
+    },
+    "NW7": {
+     "d191": "pass",
+     "proposed": "pass",
+     "items": [
+      "downturn (2005-2009 starts) county mean absolute log error"
+     ]
+    }
+   },
+   "targets_pass": false,
+   "d191_no_worse_pass": false,
+   "proposed_no_worse_pass": false,
+   "outcome_d191": "reject",
+   "outcome_if_proposed_rule": "reject"
+  }
+ ],
+ "summary": {
+  "E-146": {
+   "d191": "reject",
+   "proposed": "adopt"
+  },
+  "E-147": {
+   "d191": "reject",
+   "proposed": "reject"
+  },
+  "E-148": {
+   "d191": "reject",
+   "proposed": "reject"
+  },
+  "E-149": {
+   "d191": "reject",
+   "proposed": "reject"
+  },
+  "E-150": {
+   "d191": "reject",
+   "proposed": "reject"
+  },
+  "E-152": {
+   "d191": "reject",
+   "proposed": "reject"
+  }
+ }
+}

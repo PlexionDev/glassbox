@@ -1,0 +1,445 @@
+{
+ "description": "D-207 evaluation breakdowns (reporting only, not gating): coverage of the 80% and 50% ranges and the weighted interval score by horizon, county size, county type and cycle phase, on held-out back-test rows.",
+ "decision": "D-207",
+ "spec": "validation/experiments/d207/spec.json",
+ "spec_sha256": "47db39f0a1a39a97bbe038bb14457e4b0961ab2f36a9cea80ac130b5a67a0345",
+ "wis_definition": "Bracher, Ray, Gneiting and Reich (2021), PLoS Comput Biol 17(2): e1008618, eq. (1)-(2): WIS = 1/(K + 1/2) x (1/2 |y - m| + sum_k (alpha_k/2) IS_alpha_k); K = 2 (alpha 0.2 and 0.5: the 80% and 50% ranges), m = p50; on log(units + 1); mean over rows; lower is better",
+ "ci": "state-cluster bootstrap as pipeline/humming.py (2,000 replicates, seed 143); WIS SE = SD of the bootstrap means",
+ "rows": {
+  "horizon": "E-058 held-out rows (start years 2010-2014, 2016, 2018, 2019), county annual values of the county x start-year rows scored as five-year totals",
+  "county_size": "E-058 held-out rows, county five-year totals; size = permits in the five years before the start year (avg5 point): x < 20; 20 <= x <= 100; 100 < x <= 1000; x > 1000",
+  "county_type": "E-058 held-out rows, county five-year totals",
+  "cycle_phase": "E-108b full-cycle rows (start years 2005-2020), county five-year totals; phases as validation/baseline_cycle_bias.json"
+ },
+ "excluded_states": [
+  "26",
+  "30",
+  "37",
+  "53"
+ ],
+ "excluded_rule": "D-157: Washington, North Carolina, Michigan and Montana dropped before any figure is computed; sealed county-years dropped at load (D-087, D-151); no locked baseline unit exists (validation/locked_test_set.json)",
+ "commands": {
+  "e058": "node cli/baseline-backtest.ts --origins 2010,2011,2012,2013,2014,2016,2018,2019 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --calibrate-from validation/baseline_backtest.json --loo --rows yes --row-decimals 6 --row-quantiles --exclude-sealed --short-years 5 --short-rows <short rows> --out <rows>",
+  "cycle": "node cli/baseline-backtest.ts --origins 2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --calibrate-from validation/baseline_backtest.json --loo --rows yes --row-decimals 6 --row-quantiles --out <rows>"
+ },
+ "checks": "rows reproduce the committed E-058 county coverage (80% and 50%; five-year total and years 1-5) and the cycle file's bust, expansion and full-cycle medians: passed",
+ "gating": false,
+ "reference_all_bins": {
+  "five_year_total_e058": {
+   "n_obs": 21640,
+   "n_independent_cases_states": 46,
+   "n_folds": 364,
+   "coverage_80": 0.723,
+   "ci95_80": [
+    0.689,
+    0.76
+   ],
+   "coverage_50": 0.417,
+   "ci95_50": [
+    0.383,
+    0.455
+   ],
+   "wis": {
+    "mean": 0.4065,
+    "se": 0.0212,
+    "ci95": [
+     0.3637,
+     0.4468
+    ]
+   }
+  },
+  "five_year_total_cycle": {
+   "n_obs": 43256,
+   "n_independent_cases_states": 46,
+   "n_folds": 727,
+   "coverage_80": 0.682,
+   "ci95_80": [
+    0.654,
+    0.714
+   ],
+   "coverage_50": 0.366,
+   "ci95_50": [
+    0.342,
+    0.392
+   ],
+   "wis": {
+    "mean": 0.4471,
+    "se": 0.0174,
+    "ci95": [
+     0.4117,
+     0.4793
+    ]
+   }
+  }
+ },
+ "breakdowns": {
+  "horizon": [
+   {
+    "bin": "year 1",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.852,
+    "ci95_80": [
+     0.832,
+     0.873
+    ],
+    "coverage_50": 0.612,
+    "ci95_50": [
+     0.588,
+     0.637
+    ],
+    "wis": {
+     "mean": 0.328,
+     "se": 0.0107,
+     "ci95": [
+      0.3067,
+      0.3483
+     ]
+    }
+   },
+   {
+    "bin": "year 2",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.795,
+    "ci95_80": [
+     0.773,
+     0.819
+    ],
+    "coverage_50": 0.517,
+    "ci95_50": [
+     0.493,
+     0.541
+    ],
+    "wis": {
+     "mean": 0.3717,
+     "se": 0.0135,
+     "ci95": [
+      0.3445,
+      0.397
+     ]
+    }
+   },
+   {
+    "bin": "year 3",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.754,
+    "ci95_80": [
+     0.728,
+     0.78
+    ],
+    "coverage_50": 0.465,
+    "ci95_50": [
+     0.438,
+     0.492
+    ],
+    "wis": {
+     "mean": 0.4092,
+     "se": 0.015,
+     "ci95": [
+      0.379,
+      0.4371
+     ]
+    }
+   },
+   {
+    "bin": "year 4",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.727,
+    "ci95_80": [
+     0.698,
+     0.756
+    ],
+    "coverage_50": 0.44,
+    "ci95_50": [
+     0.412,
+     0.466
+    ],
+    "wis": {
+     "mean": 0.4389,
+     "se": 0.0163,
+     "ci95": [
+      0.4061,
+      0.4698
+     ]
+    }
+   },
+   {
+    "bin": "year 5",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.712,
+    "ci95_80": [
+     0.683,
+     0.742
+    ],
+    "coverage_50": 0.433,
+    "ci95_50": [
+     0.407,
+     0.46
+    ],
+    "wis": {
+     "mean": 0.4716,
+     "se": 0.0174,
+     "ci95": [
+      0.4376,
+      0.5041
+     ]
+    }
+   }
+  ],
+  "county_size": [
+   {
+    "bin": "under 20",
+    "n_obs": 3398,
+    "n_independent_cases_states": 32,
+    "n_folds": 230,
+    "coverage_80": 0.397,
+    "ci95_80": [
+     0.369,
+     0.428
+    ],
+    "coverage_50": 0.21,
+    "ci95_50": [
+     0.187,
+     0.238
+    ],
+    "wis": {
+     "mean": 0.7317,
+     "se": 0.0371,
+     "ci95": [
+      0.6615,
+      0.8055
+     ]
+    }
+   },
+   {
+    "bin": "20 to 100",
+    "n_obs": 4595,
+    "n_independent_cases_states": 37,
+    "n_folds": 286,
+    "coverage_80": 0.723,
+    "ci95_80": [
+     0.685,
+     0.763
+    ],
+    "coverage_50": 0.383,
+    "ci95_50": [
+     0.349,
+     0.418
+    ],
+    "wis": {
+     "mean": 0.4713,
+     "se": 0.0265,
+     "ci95": [
+      0.42,
+      0.522
+     ]
+    }
+   },
+   {
+    "bin": "over 100 to 1,000",
+    "n_obs": 8707,
+    "n_independent_cases_states": 45,
+    "n_folds": 350,
+    "coverage_80": 0.835,
+    "ci95_80": [
+     0.804,
+     0.864
+    ],
+    "coverage_50": 0.499,
+    "ci95_50": [
+     0.456,
+     0.541
+    ],
+    "wis": {
+     "mean": 0.3196,
+     "se": 0.0149,
+     "ci95": [
+      0.2934,
+      0.3504
+     ]
+    }
+   },
+   {
+    "bin": "over 1,000",
+    "n_obs": 4940,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.75,
+    "ci95_80": [
+     0.703,
+     0.789
+    ],
+    "coverage_50": 0.447,
+    "ci95_50": [
+     0.406,
+     0.487
+    ],
+    "wis": {
+     "mean": 0.2757,
+     "se": 0.0136,
+     "ci95": [
+      0.2506,
+      0.3031
+     ]
+    }
+   }
+  ],
+  "county_type": [
+   {
+    "bin": "rural",
+    "n_obs": 17212,
+    "n_independent_cases_states": 43,
+    "n_folds": 340,
+    "coverage_80": 0.74,
+    "ci95_80": [
+     0.695,
+     0.788
+    ],
+    "coverage_50": 0.425,
+    "ci95_50": [
+     0.385,
+     0.47
+    ],
+    "wis": {
+     "mean": 0.4321,
+     "se": 0.025,
+     "ci95": [
+      0.3828,
+      0.4805
+     ]
+    }
+   },
+   {
+    "bin": "suburban",
+    "n_obs": 3822,
+    "n_independent_cases_states": 43,
+    "n_folds": 340,
+    "coverage_80": 0.665,
+    "ci95_80": [
+     0.61,
+     0.72
+    ],
+    "coverage_50": 0.395,
+    "ci95_50": [
+     0.347,
+     0.446
+    ],
+    "wis": {
+     "mean": 0.2914,
+     "se": 0.0202,
+     "ci95": [
+      0.2526,
+      0.3324
+     ]
+    }
+   },
+   {
+    "bin": "urban",
+    "n_obs": 606,
+    "n_independent_cases_states": 23,
+    "n_folds": 180,
+    "coverage_80": 0.614,
+    "ci95_80": [
+     0.578,
+     0.653
+    ],
+    "coverage_50": 0.335,
+    "ci95_50": [
+     0.303,
+     0.39
+    ],
+    "wis": {
+     "mean": 0.4041,
+     "se": 0.0399,
+     "ci95": [
+      0.3223,
+      0.4636
+     ]
+    }
+   }
+  ],
+  "cycle_phase": [
+   {
+    "bin": "bust (start years 2005-2009)",
+    "n_obs": 13483,
+    "n_independent_cases_states": 45,
+    "n_folds": 225,
+    "coverage_80": 0.563,
+    "ci95_80": [
+     0.521,
+     0.602
+    ],
+    "coverage_50": 0.224,
+    "ci95_50": [
+     0.197,
+     0.251
+    ],
+    "wis": {
+     "mean": 0.5452,
+     "se": 0.0204,
+     "ci95": [
+      0.5071,
+      0.5864
+     ]
+    }
+   },
+   {
+    "bin": "expansion (start years 2010-2019)",
+    "n_obs": 27048,
+    "n_independent_cases_states": 46,
+    "n_folds": 456,
+    "coverage_80": 0.729,
+    "ci95_80": [
+     0.695,
+     0.769
+    ],
+    "coverage_50": 0.422,
+    "ci95_50": [
+     0.388,
+     0.46
+    ],
+    "wis": {
+     "mean": 0.4051,
+     "se": 0.0218,
+     "ci95": [
+      0.3612,
+      0.4467
+     ]
+    }
+   },
+   {
+    "bin": "other (start year 2020)",
+    "n_obs": 2725,
+    "n_independent_cases_states": 46,
+    "n_folds": 46,
+    "coverage_80": 0.794,
+    "ci95_80": [
+     0.761,
+     0.828
+    ],
+    "coverage_50": 0.509,
+    "ci95_50": [
+     0.472,
+     0.55
+    ],
+    "wis": {
+     "mean": 0.3779,
+     "se": 0.0194,
+     "ci95": [
+      0.3377,
+      0.4137
+     ]
+    }
+   }
+  ]
+ }
+}

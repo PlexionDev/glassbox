@@ -17,6 +17,8 @@ Inputs: validation/baseline_humming_rows.json (calibration cells and state rows 
         validation/retrocasts/<case>/effect_estimation.json, validation/experiments/e107/results.json (E-107 pooled
         placebo separation, D-147: criterion 7's placebo part and criterion 5's conclusive-estimate count),
         validation/baseline_cycle_bias.json (E-108b, criterion 4 over the cycle), validation/retrocasts/fresh_cases.json (status text only),
+        validation/experiments/d207/eval_breakdowns.json (D-207: coverage and weighted interval score by horizon, county
+        size, county type and cycle phase; reporting rows, not gating; written by pipeline/eval_breakdowns.py),
         validation/sensitivity_sobol.json, validation/stress_tests.json, validation/locked_test_set.json (the list of
         locked units only; no outcome is read), levers/*.yaml.
         Sealed county-years (D-087) were dropped by the back-test at load; no Raleigh, Grand Rapids, Spokane or Montana
@@ -36,6 +38,8 @@ Method: Central L% range = the draws' quantiles (1 - L)/2 and (1 + L)/2 (as p10/
         target stays as published, D-110): in the state-level set, and at county level in place of last3 if it scores
         better there.
         City and tuning-retrocast 50% coverage (E-108, D-146) are reported and do not gate (as before).
+        Every coverage figure in HUMMING.md is printed beside its target and band, e.g. "0.749 vs 80% target (band
+        70–90%)" (D-207, Paul 2026-10-19).
 Usage:  uv run python -m pipeline.humming [--out-dir DIR]
 """
 
@@ -76,7 +80,9 @@ INPUTS = [
     "validation/stress_tests.json", "validation/locked_test_set.json", "validation/experiments/e107/results.json",
     "validation/e056_city_quantiles.json", "validation/baseline_cycle_bias.json",
     "validation/experiments/e108c/power.json", "validation/experiments/e107/diagnosis.json",
+    "validation/experiments/d207/eval_breakdowns.json",
 ]
+EVAL = "validation/experiments/d207/eval_breakdowns.json"  # D-207: coverage and WIS by horizon, size, type and phase (reporting only)
 COUNTY_BENCHMARK = "last3"  # D-146: the 3-year average at county level (Paul, 2026-10-17)
 STATE_RULING = "last1"  # D-146: "last year at state level" (Paul's ruling names it; the best by data is checked against it)
 STATE_BENCHMARKS = ["avg5", "last3", "last1", "drift", "trend10"]  # D-146: the best of these by data at state level (today last1)
@@ -199,6 +205,12 @@ def _q(sorted_xs: list[float], p: float) -> float:
     k = (len(sorted_xs) - 1) * p
     lo, hi = math.floor(k), math.ceil(k)
     return sorted_xs[lo] + (sorted_xs[hi] - sorted_xs[lo]) * (k - lo)
+
+
+def cov_txt(v, k: str) -> str:
+    """D-207 (Paul, 2026-10-19): a coverage figure printed exactly beside its target, e.g. '0.749 vs 80% target (band 70–90%)'."""
+    lo, hi = BAND[k]
+    return "-" if v is None else f"{v:.3f} vs {k}% target (band {round(lo * 100)}–{round(hi * 100)}%)"
 
 
 def band_status(value, lo, hi) -> tuple[str, float | None]:
@@ -508,7 +520,16 @@ def retro_rows(card: dict) -> tuple[list[dict], list[dict]]:
     return rows, cases
 
 
-def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq) -> dict:
+def eval_rows(ev: dict) -> list[dict]:
+    """D-207 reporting rows (not gating): coverage and WIS by horizon, county size, county type and cycle phase, from
+    validation/experiments/d207/eval_breakdowns.json (Washington, North Carolina, Michigan and Montana excluded, D-157)."""
+    names = {"horizon": "horizon", "county_size": "county size (permits in the five years before the start year)",
+             "county_type": "county type", "cycle_phase": "cycle phase"}
+    return [{"breakdown": names[d], "bin": r["bin"], **{k: v for k, v in r.items() if k != "bin"}, "status": REPORTED}
+            for d, rows in ev["breakdowns"].items() for r in rows]
+
+
+def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
     bt_rows, plot = backtest_rows(hr)
     retro, cases = retro_rows(card)
     fresh_ids = [c["id"] for c in fresh["cases"]]
@@ -525,9 +546,10 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq) -> dict:
     misses = [f"{r['level']} {r['breakdown']}: {k} {r['coverage_' + k]} (gap {r['gap_' + k]:+})" for r in rows for k in ("80", "50")
               if gates(r, k) and r["status_" + k] == NOT_MET]
     unmeasured = sorted({f"{r['level']} {r['breakdown']} {k}%" for r in rows for k in ("80", "50") if gates(r, k) and r["status_" + k] == NYM})
+    head = "; ".join(f"{r['level']} five-year 80%: {cov_txt(r['coverage_80'], '80')}" for r in bt_rows if r["gating"])
     return {
         "id": 1, "name": "Calibration", "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
-        "status": st, "summary": "; ".join(misses) if misses else "all gating rows inside their bands",
+        "status": st, "summary": head + "; " + ("; ".join(misses) if misses else "all gating rows inside their bands"),
         "not_yet_measurable": unmeasured,
         "definitions": {
             "central_range": "L% range = draws' quantiles (1 - L)/2 and (1 + L)/2; 80% = p10-p90 as published, 50% = p25-p75 from the same draws",
@@ -539,6 +561,8 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq) -> dict:
             "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
         },
         "rows": rows, "retrocast_cases": cases, "plot": plot,
+        "eval_breakdowns": {"decision": "D-207", "gating": False, "source": EVAL, "wis_definition": ev["wis_definition"], "rows_basis": ev["rows"],
+                            "excluded": ev["excluded_rule"], "ci": ev["ci"], "rows": eval_rows(ev)},
     }
 
 
@@ -972,12 +996,21 @@ def markdown(doc: dict) -> str:
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in c1["rows"]:
         tag = (" (gating)" if r["gating_50"] else " (gating: 80% only)") if r["gating"] else ""
-        o.append(f"| {r['level']} | {r['horizon']} | {r['breakdown']}{tag} | {fmt(r['coverage_80'])} | {fmt(r['ci95_80'])} | {fmt(r['coverage_50'])} | "
+        o.append(f"| {r['level']} | {r['horizon']} | {r['breakdown']}{tag} | {cov_txt(r['coverage_80'], '80')} | {fmt(r['ci95_80'])} | {cov_txt(r['coverage_50'], '50')} | "
                  f"{fmt(r['ci95_50'])} | {fmt(r['median_width_abs'])} | {fmt(r['median_width_rel'])} | {fmt(r['n_obs'])} | "
                  f"{fmt(r['n_independent_cases'])} | {r['status_80']} / {r['status_50']} |")
     o += ["", "Notes on rows:", ""]
     o += [f"- {r['level']}, {r['breakdown']}: {r['note']}" for r in c1["rows"] if r["note"]]
     o += ["", "Not yet measurable: " + "; ".join(c1["not_yet_measurable"]) + ".", ""]
+    ev = c1["eval_breakdowns"]
+    o += ["### Coverage and weighted interval score by horizon, county size, county type and cycle phase (D-207; reported, not gating)", "",
+          f"WIS: {ev['wis_definition']}. Intervals: {ev['ci']}. Excluded: {ev['excluded']}.", ""]
+    o += [f"- {k.replace('_', ' ')}: {v}." for k, v in ev["rows_basis"].items()]
+    o += ["", "| Breakdown | Bin | 80% | 95% CI | 50% | 95% CI | WIS (SE) | WIS 95% CI | n obs | n cases (states) | Folds |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    o += [f"| {r['breakdown']} | {r['bin']} | {cov_txt(r['coverage_80'], '80')} | {fmt(r['ci95_80'])} | {cov_txt(r['coverage_50'], '50')} | {fmt(r['ci95_50'])} | "
+          f"{r['wis']['mean']:.4f} ({r['wis']['se']:.4f}) | {r['wis']['ci95'][0]:.4f} to {r['wis']['ci95'][1]:.4f} | {fmt(r['n_obs'])} | "
+          f"{r['n_independent_cases_states']} | {fmt(r['n_folds'])} |" for r in ev["rows"]]
+    o += [""]
     for x in c[1:]:
         o += [f"## {x['id']}. {x['name']}", "", f"Target: {x['target']}. Status: **{x['status']}**.", ""]
         for p in x.get("parts", []):
@@ -1084,7 +1117,7 @@ def build() -> dict:
     fresh = _load("validation/retrocasts/fresh_cases.json")
     crits = [
         criterion_1(hr, lots, _load("validation/release_validation_states.json"), _load("validation/e056_city_range_bins.json"), card, fresh,
-                    _load("validation/locked_test_set.json"), _load("validation/e056_city_quantiles.json")),
+                    _load("validation/locked_test_set.json"), _load("validation/e056_city_quantiles.json"), _load(EVAL)),
         criterion_2(bb, hr, card), criterion_3(bb, hr), criterion_4(bb, lots, _load("validation/sigma_calibration.json"), _load("validation/baseline_cycle_bias.json")),
         criterion_5(card, _load("validation/experiments/e107/results.json")), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json"), _load("validation/experiments/e107/results.json"),
                     _load("validation/experiments/e108c/power.json")),

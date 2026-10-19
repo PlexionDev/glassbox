@@ -10,6 +10,9 @@ Why:    Tuning needs one place that shows every number against its aim, includin
 Inputs: validation/*.json (written by the validation scripts), outputs/run_<fips>.json and
         outputs/profile_<fips>.json (from `make app` or `node cli/run.ts`), validation/golden/status.json
         (from `make golden`), validation/calibration_card.json (scored retrocasts).
+        validation/experiments/d207/eval_breakdowns.json (D-207 reporting rows: coverage and weighted interval
+        score by horizon, county size, county type and cycle phase; not gating). Every coverage value is printed
+        beside its target and band, e.g. "0.749 vs 80% target (band 70–90%)" (D-207).
 Output: validation/scorecard.json and validation/scorecard.md; with --label X, also
         validation/scorecards/<X>.md (the per-stage record the program asks for).
 Method: coverage of a leave-one-out error = share of held-out units whose error lies inside the
@@ -78,6 +81,12 @@ def ranges_coverage(rows: list[dict], by: str = "class") -> dict:
 def bias_by_class(rows: list[dict], key: str = "error", by: str = "class") -> dict:
     return {cls: {"n": len(v), "median_signed": round(median(v), 3)}
             for cls in sorted({r[by] for r in rows}) for v in [[r[key] for r in rows if r[by] == cls and r.get(key) is not None]] if v}
+
+
+def cov_txt(v: float, level: int) -> str:
+    """D-207 (Paul, 2026-10-19): a coverage figure printed exactly beside its target and band."""
+    band = {80: "70–90%", 50: "40–60%"}[level]
+    return f"{v:.3f} vs {level}% target (band {band})"
 
 
 def status(value, lo=None, hi=None) -> str:
@@ -149,6 +158,18 @@ def build() -> dict:
         add("Range honesty", "Baseline: held-out years inside the 80% range (back-test)", "70–90%", None, "not yet measured", "cli/baseline-backtest.ts")
     add("Range honesty", "ADU uptake: held-out counties inside the 80% range", "70–90%", None, "not yet measured",
         "Stage A item 1 (uptake ranges per county)")
+    # D-207 (Paul, 2026-10-19): coverage and weighted interval score by horizon, county size, county type and cycle phase;
+    # reporting rows (not gating), Washington, North Carolina, Michigan and Montana excluded (D-157).
+    ev = _load(V / "experiments/d207/eval_breakdowns.json")
+    if ev:
+        names = {"horizon": "forecast horizon", "county_size": "county size (permits in the five years before the start year)",
+                 "county_type": "county type", "cycle_phase": "cycle phase"}
+        for dim, bins in ev["breakdowns"].items():
+            for b in bins:
+                add("Range honesty (D-207 breakdowns)", f"Baseline back-test, {names[dim]}: {b['bin']} (80% and 50% coverage, weighted interval score; "
+                    f"WA, NC, MI, MT excluded; {b['n_obs']:,} rows, {b['n_independent_cases_states']} states)", "70–90% (reported, not gating)",
+                    f"{cov_txt(b['coverage_80'], 80)}; 50%: {cov_txt(b['coverage_50'], 50)}; WIS {b['wis']['mean']:.3f} (SE {b['wis']['se']:.3f})",
+                    "reported", "validation/experiments/d207/eval_breakdowns.json", b)
 
     # --- Bias by county type
     if lots:
@@ -208,7 +229,7 @@ def build() -> dict:
     # --- Retrocasts and placebos
     if retro:
         inside = [r["inside_80pct"] for r in retro]
-        add("Retrocasts", "Actual inside the 80% range (cases)", "most cases; direction right in all",
+        add("Retrocasts", f"Actual inside the 80% range (cases; share {cov_txt(sum(inside) / len(inside), 80)})", "most cases; direction right in all",
             f"{sum(inside)}/{len(inside)}", "reported", "validation/calibration_card.json",
             [{"case": r["case"], "label": r["label"], "inside_80pct": r["inside_80pct"], "log_error": r["log_error"]} for r in retro])
     else:
@@ -302,6 +323,8 @@ def render(card: dict, label: str | None) -> str:
            "| Area | Metric | Target | Value | Status | Source |", "|---|---|---|---|---|---|"]
     for r in card["rows"]:
         v = r["value"]
+        if r["target"] == "70–90%" and isinstance(v, float):
+            v = cov_txt(v, 80)  # D-207: every coverage figure beside its target
         v = "—" if v is None else (f"{v:.3f}".rstrip("0").rstrip(".") if isinstance(v, float) else v)
         out.append(f"| {r['area']} | {r['metric']} | {r['target']} | {v} | {r['status']} | {r['source']} |")
     counts = {s: sum(r["status"] == s for r in card["rows"]) for s in ("meets", "misses", "reported", "not yet measured")}
