@@ -161,6 +161,20 @@ const states = (): string[] => [...new Set(["pa", "nh", ...jurisdictions().map((
 export const HOMES = ["PA", "NH"] as const;
 export type Home = typeof HOMES[number];
 
+/** A stored snapshot made before D-200, read with today's wording: no personal name, and a project decision never
+ *  called a ruling (confidence "ruling" read as "project_reading", coverage "ruling" as "reading"). Its records and
+ *  their hashes are otherwise untouched; the next re-pull replaces it. */
+export function normalizeLegacy(snap: any): any {
+  const strip = (t: string) => t.replace(/\s*\(Paul, \d{4}-\d{2}-\d{2}\)/g, " (D-186)").replace(/;\s*Paul, \d{4}-\d{2}-\d{2}/g, "").replace(/Paul, \d{4}-\d{2}-\d{2}(?: \((D-\d+)\))?:\s*/g, (_m, d) => (d ? `${d}: ` : ""))
+    .replace(/;?\s*Paul's ruling (?:recorded in decision|\d{4}-\d{2}-\d{2})/g, "; project decision recorded").replace(/\bthe fallback Paul approved\b/g, "the fallback approved")
+    .replace(/\bPaul from personal reading\b/g, "the project lead from personal reading").replace(/\bPaul\b/g, "the project lead").replace(/\bruling\b/g, "reading");
+  // Official text (statute and bill text, quotes, titles, status entries) is never touched.
+  const OFFICIAL = new Set(["text", "lines", "quote", "title", "status_history", "sponsors", "versions_text"]);
+  const walk = (x: any): any => Array.isArray(x) ? x.map(walk) : x && typeof x === "object"
+    ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k === "ruling" ? "reading" : k, OFFICIAL.has(k) ? v : k === "confidence" && v === "ruling" ? "project_reading" : walk(v)])) : typeof x === "string" ? strip(x) : x;
+  return JSON.stringify(snap).match(/Paul|ruling/) ? walk(snap) : snap;
+}
+
 /** The home state's snapshot first, then the others: the acquired snapshots (data/law/<st>/latest.json), or with
  *  --fixture the committed fixture snapshots (Pennsylvania, New Hampshire, the reference states). */
 export function loadSnapshots(fixture: boolean, home: Home = "PA"): any[] {
@@ -172,7 +186,7 @@ export function loadSnapshots(fixture: boolean, home: Home = "PA"): any[] {
   } else {
     for (const st of states()) {
       const latest = join(REPO, "data/law", st, "latest.json");
-      if (existsSync(latest)) out.push(readJson(join(REPO, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot)));
+      if (existsSync(latest)) out.push(normalizeLegacy(readJson(join(REPO, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot))));
     }
   }
   const i = out.findIndex((s) => s.jurisdiction.abbr === home);

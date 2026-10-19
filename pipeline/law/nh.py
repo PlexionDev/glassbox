@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 from pipeline.law import access, clauses, guard
-from pipeline.law.pa import ROOT, SOURCES, coverage_tier, drafting_core_missing, dumps, law_version, provenance, sha, write_dated
+from pipeline.law.pa import ROOT, SOURCES, coverage_tier, drafting_core_missing, dumps, law_version, provenance, refuse_existing, sha, write_dated
 
 HERE = Path(__file__).resolve().parent
 CURATED = HERE / "nh_curated.json"
@@ -400,6 +400,7 @@ def cmd_acquire(date: str, resume: bool = False) -> int:
     curated = json.loads(CURATED.read_text())
     out = OUT / date
     raw = out / "raw"
+    refuse_existing(out)
     raw.mkdir(parents=True, exist_ok=True)
     gate = access.Gate()
     src = next(s for s in sources_doc["sources"] if s["id"] == SRC)

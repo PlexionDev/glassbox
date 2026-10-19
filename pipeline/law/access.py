@@ -97,14 +97,15 @@ class TermsUnreadable(TermsChanged):
 # AI signals outside robots.txt (D-200): a response header or a page's robots meta tag that reserves the content from
 # AI or text-and-data mining refuses the download under the AI-agent rule.
 AI_HEADER_NO = re.compile(r"\b(noai|noimageai)\b", re.I)
-AI_META_NO = re.compile(r"<meta[^>]+name=[\"'](?:robots|[a-z-]*bot)[\"'][^>]+content=[\"'][^\"']*\b(noai|noimageai)\b", re.I)
+AI_META_NO = re.compile(r"<meta\b(?=[^>]*\bname=[\"'](?:robots|[a-z-]*bot)[\"'])(?=[^>]*\bcontent=[\"'][^\"']*\b(noai|noimageai)\b)[^>]*>", re.I)
 
 
 def ai_signals(headers, body: bytes) -> list[str]:
     """AI or text-and-data-mining reservations in a response (empty = none): X-Robots-Tag noai/noimageai, a TDMRep
     'tdm-reservation: 1' header, or a robots meta tag with noai in an HTML page."""
     out = []
-    tag = (headers.get("X-Robots-Tag") if headers else None) or ""
+    tags = (headers.get_all("X-Robots-Tag") if headers is not None and hasattr(headers, "get_all") else [headers.get("X-Robots-Tag")] if headers else []) or []
+    tag = ", ".join(t for t in tags if t)
     if AI_HEADER_NO.search(tag):
         out.append(f"X-Robots-Tag '{tag[:80]}'")
     if headers and (headers.get("tdm-reservation") or "").strip() == "1":
@@ -115,21 +116,30 @@ def ai_signals(headers, body: bytes) -> list[str]:
     return out
 
 
-RETRY_AFTER_MAX_S = 300  # the longest Retry-After the pipeline waits out before giving up on a request
+RETRY_AFTER_MAX_S = 300  # the longest Retry-After the pipeline waits out; a longer one gives up on the request
+
+
+class RetryTooLong(RuntimeError):
+    pass
 
 
 def retry_after(headers, default: float) -> float:
-    """Seconds to wait before a retry: the server's Retry-After (seconds, or an HTTP date) when it gives one, capped;
-    else the default backoff."""
+    """Seconds to wait before a retry: the server's Retry-After (seconds, or an HTTP date) when it gives one, else the
+    default backoff. A Retry-After beyond RETRY_AFTER_MAX_S raises RetryTooLong: the request is given up, not retried
+    early."""
     v = (headers.get("Retry-After") if headers else None) or ""
     v = v.strip()
+    secs = None
     if v.isdigit():
-        return min(float(v), RETRY_AFTER_MAX_S)
-    try:
-        when = email.utils.parsedate_to_datetime(v)
-        return max(0.0, min((when - dt.datetime.now(dt.timezone.utc)).total_seconds(), RETRY_AFTER_MAX_S))
-    except (TypeError, ValueError):
-        return default
+        secs = float(v)
+    else:
+        try:
+            secs = max(0.0, (email.utils.parsedate_to_datetime(v) - dt.datetime.now(dt.timezone.utc)).total_seconds())
+        except (TypeError, ValueError):
+            return default
+    if secs > RETRY_AFTER_MAX_S:
+        raise RetryTooLong(f"the server asks to wait {secs:.0f} s (Retry-After), more than {RETRY_AFTER_MAX_S} s; request given up")
+    return secs
 
 
 MIN_INTERVAL_S = 1.0  # between any two requests to one host (robots, terms, pages, files)
@@ -286,7 +296,10 @@ class Gate:
                     raise PermissionError(f"{url}: redirected to {exc.headers.get('Location')}; not followed") from exc
                 if exc.code not in (429, 500, 502, 503, 504) or attempt == retries:
                     raise RuntimeError(f"{url}: HTTP {exc.code}") from exc
-                wait = retry_after(exc.headers, wait)  # the server's Retry-After, when it gives one (D-200)
+                try:
+                    wait = retry_after(exc.headers, wait)  # the server's Retry-After, when it gives one (D-200)
+                except RetryTooLong as too_long:
+                    raise RuntimeError(f"{url}: HTTP {exc.code}; {too_long}") from exc
             except (urllib.error.URLError, TimeoutError, ConnectionResetError) as exc:
                 if attempt == retries:
                     raise RuntimeError(f"{url}: {exc}") from exc

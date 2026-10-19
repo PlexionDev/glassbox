@@ -51,7 +51,7 @@ function carried(state: string, kind: string, id: string, s: Record<string, any>
       by_right_use: [row(id, "adu_by_right", "option", "Permitted use by right: the ADU run (--adu-headline all_types)."),
         nm("covenant_carve_out", "adu_by_right", "over", "The permission may not supersede a deed restriction, covenant or planned-community document: recorded restrictions are not model inputs, so where they bar ADUs the estimate overstates.", "str_deed")],
       ordinance_required: [row(id, "adu_by_right", "option", "One ADU per single-family detached home: the ADU run's eligible lots."),
-        nm("reasonable_regulation", "adu_by_right", "over", "'Subject to reasonable regulation': local rules within that limit are not model inputs, so where towns use them the estimate overstates.", "design_size")],
+        nm("reasonable_regulation", "adu_by_right", "over", "'Subject to reasonable regulation': local rules within that limit are not model inputs, so where towns use them the estimate overstates.", "reasonable_regulation")],
       ministerial_deadline: clock
         ? [row(id, "permit_shot_clocks", "option", "14-day decision deadline: --approval-clock pa_sb1346 (E-080), reported separately."),
           nm("no_hearing", "permit_shot_clocks", "under", "Ministerial review with no hearing is not modeled beyond the deemed-approval clock: approvals it speeds are not counted."),
@@ -132,7 +132,7 @@ function omittedRow(kind: string, id: string, setting: string | null): LeverRow 
     owner_occupancy_ban: nm(id, "adu_by_right", "over", "Left out: towns may keep owner-occupancy rules, which are not a model input, so the estimate overstates.", "owner_occupancy"),
     no_added_parking: nm(id, "parking_minimums", "over", "Left out: towns may require an added space; the ADU benchmark prices none, so the estimate overstates.", "parking"),
     not_carried_l: row(id, "adu_by_right", "structural", "MPC section 603(l) as in force (no-impact home-based businesses), reprinted by SB 1346; unchanged by the bill."),
-    adoption_default: nm(id, "adu_by_right", "over", "Left out: no adoption default or conflict rule, so a town that never adopts an ordinance leaves the permission unapplied; the run applies it everywhere at once, so the estimate overstates."),
+    adoption_default: nm(id, "adu_by_right", "over", "Left out: no adoption default or conflict rule, so a town that never adopts an ordinance leaves the permission unapplied; the run applies it everywhere at once, so the estimate overstates.", "non_adoption"),
     // Missing middle
     planning_agency_review: row(id, "infrastructure_funds", "default", "Left out: the bill has no planning-agency review, as the run assumes."),
     proof_of_concurrency: row(id, "infrastructure_funds", "default", "Left out: the bill has no proof-of-concurrency step, as the run assumes."),
@@ -176,7 +176,7 @@ export function leverGaps(kind: string, carriedIds: string[], omitted: { provisi
   for (const r of rows) {
     const cat = r.category ? CATEGORY_BIAS[r.category] : undefined;
     if (r.category && r.mapping === "not_modeled" && cat && r.bias !== cat) errs.push(`${r.id}: bias ${r.bias}, but loophole category ${r.category} gives ${cat}`);
-    if (r.mapping === "not_modeled" && /No mapping recorded/.test((r as any).reason ?? "")) errs.push(`${r.id}: no mapping recorded`);
+    if (r.mapping === "not_modeled" && /no mapping recorded/i.test((r as any).reason ?? "")) errs.push(`${r.id}: no mapping recorded`);
   }
   return errs;
 }

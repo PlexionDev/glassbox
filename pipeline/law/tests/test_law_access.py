@@ -213,7 +213,10 @@ def test_ai_signals_beyond_robots_refuse_a_download_and_retry_after_is_honoured(
     with pytest.raises(PermissionError, match="AI-agent rule: robots meta tag"):
         g.fetch("s", "https://x.gov/a", getter=lambda u: b'<meta name="robots" content="noai">')
     assert g.fetch("s", "https://x.gov/a", getter=lambda u: b"<p>ok</p>") == b"<p>ok</p>"
-    assert access.retry_after({"Retry-After": "30"}, 2) == 30 and access.retry_after({"Retry-After": "9999"}, 2) == access.RETRY_AFTER_MAX_S
+    assert access.retry_after({"Retry-After": "30"}, 2) == 30
+    with pytest.raises(access.RetryTooLong):
+        access.retry_after({"Retry-After": "9999"}, 2)
+    assert access.ai_signals({}, b'<meta content="noai" name="robots">'), "attribute order does not matter"
     assert access.retry_after({}, 4) == 4
 
 

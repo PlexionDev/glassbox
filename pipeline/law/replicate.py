@@ -7,7 +7,9 @@ What:   manifest   writes packages/law/manifests/<st>.json for each jurisdiction
                      1. each raw file named in provenance.json still has its recorded SHA-256;
                      2. the stored snapshot's text hashes equal the committed manifest;
                      3. generic adapters only: the snapshot rebuilt from raw/ into a scratch folder (the stored one is
-                        never overwritten) has the same text hashes.
+                        never overwritten) has the same text hashes. Pennsylvania and New Hampshire have no offline
+                        rebuild: for them the check covers raw checksums and the stored snapshot against the manifest
+                        (text hashes and the whole snapshot's SHA-256), not text reproduced from raw/.
                    Exits 1 on any difference, naming it.
 Why:    A law snapshot is evidence: its text must be reproducible from the files it was read from, and its hashes
         public, without committing the data itself (data/law is git-ignored).
@@ -97,8 +99,13 @@ def check_one(j: dict) -> list[str]:
         return errs
     want = json.loads(mpath.read_text())
     have = manifest_of(st)
+    lt = json.loads((LAW / st / "latest.json").read_text())
+    if lt.get("snapshot_sha256") and lt["snapshot_sha256"] != have["snapshot_sha256"]:
+        errs.append(f"{j['abbr']}: the stored snapshot differs from the SHA-256 latest.json records")
     if want["snapshot_date"] != date:
         errs.append(f"{j['abbr']}: stored snapshot {date}, manifest {want['snapshot_date']} (re-run the manifest after a re-pull)")
+    elif have["snapshot_sha256"] != want["snapshot_sha256"] and have["text_sha256"] == want["text_sha256"]:
+        errs.append(f"{j['abbr']}: the stored snapshot's records other than text (reach, coverage, rules) differ from the manifest's snapshot SHA-256")
     elif have["text_sha256"] != want["text_sha256"]:
         diff = []
         for kind, a in have["text_sha256"].items():

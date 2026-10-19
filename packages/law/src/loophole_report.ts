@@ -186,6 +186,6 @@ export function durabilityDocument(lib: LibraryEntry[], findings: Record<BillNo,
       interval: e.kind === "clock_increment" ? "eighty_percent" : "approximate", biases: e.biases,
       p10: e.p10, p50: e.p50, p90: e.p90, runs: e.run_ids.map((id) => ({ run_id: id })) })),
     // Per bill, the open loopholes the model does not price: each pushes the bill's estimates too high (D-200).
-    too_high: (Object.keys(findings) as BillNo[]).flatMap((b) => highBiases(findings[b], lib).map((x) => ({ bill: b, label: x.reason.replace(/ \((open|partly open)\): not priced by the model$/, ""),
+    too_high: (Object.keys(findings) as BillNo[]).flatMap((b) => highBiases(findings[b], lib).map((x) => ({ bill: b, label: x.reason.replace(/ \((open|partly open)\): a bill-level loophole not priced by the model$/, ""),
       status: /\(partly open\)/.test(x.reason) ? "partly open" : "open" }))) };
 }

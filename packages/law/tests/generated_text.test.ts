@@ -4,7 +4,7 @@
  */
 
 import { strict as assert } from "node:assert";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -34,4 +34,27 @@ test("generated reach checks, bills and durability reports carry no personal nam
   const findings = { "HB 2186": scan("HB 2186", PA, lib), "SB 1346": scan("SB 1346", PA, lib) } as Record<BillNo, ReturnType<typeof scan>>;
   texts.push(reportHtml(lib, findings, null, [], PA[0].snapshot_date));
   for (const t of texts) assert.ok(!NAMES.test(t), t.match(/.{0,60}(Paul|ruling).{0,60}/i)?.[0] ?? "");
+});
+
+test("outputs built from the stored corpus carry no personal name and no 'ruling' (D-200 review)", { skip: !existsSync(join(PKG, "../../data/law/pa/latest.json")) && "corpus not acquired" }, () => {
+  const PA = loadSnapshots(false, "PA"), NH = loadSnapshots(false, "NH");
+  const texts = [reachHtml(reachResults(PA), PA[0].snapshot_date), reachHtml(reachResultsNH(NH), NH[0].snapshot_date, "New Hampshire"), JSON.stringify(reachResults(PA))];
+  for (const [home, snaps] of [["PA", PA], ["NH", NH]] as const) for (const kind of ["adu", "missing_middle"] as const) {
+    const { bill, checks } = starterFor(home, kind, {}, snaps);
+    texts.push(billHtml(bill, checks, "", null), JSON.stringify(checks));
+  }
+  const lib = library(PA);
+  texts.push(reportHtml(lib, { "HB 2186": scan("HB 2186", PA, lib), "SB 1346": scan("SB 1346", PA, lib) } as Record<BillNo, ReturnType<typeof scan>>, null, [], PA[0].snapshot_date));
+  for (const t of texts) assert.ok(!NAMES.test(t), t.match(/.{0,60}(Paul|ruling).{0,60}/i)?.[0] ?? "");
+});
+
+test("a stored pre-D-200 snapshot is read with today's wording, its official text untouched", async () => {
+  const { normalizeLegacy } = await import("../src/cli.ts");
+  const old = { coverage: { tier: "full", ruling: "Paul, 2026-10-18 (D-186): counts as Full" }, records: { statute_section: [{ id: "x", text: "a court ruling under Paul's estate" }],
+    reach: [{ decision: "D-175; Paul, 2026-10-18", provenance: { confidence: "ruling", confidence_note: "reach read from the cited definition; Paul's ruling recorded in decision" } }] } };
+  const n = normalizeLegacy(old);
+  assert.equal(n.coverage.reading, "D-186: counts as Full"); assert.equal(n.coverage.ruling, undefined);
+  assert.equal(n.records.reach[0].decision, "D-175"); assert.equal(n.records.reach[0].provenance.confidence, "project_reading");
+  assert.ok(!/Paul|ruling/.test(n.records.reach[0].provenance.confidence_note));
+  assert.equal(n.records.statute_section[0].text, "a court ruling under Paul's estate", "official text is never changed");
 });

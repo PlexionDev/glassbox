@@ -97,7 +97,9 @@ export function partLabel(clause: any, part: string): string {
 
 /** Top-level lettered parts '(a) ...' of a clause's text, in order (not roman items such as '(i) is ...'). */
 export function topParts(text: string): string[] {
-  return [...new Set([...norm(text).matchAll(/(?:^|(?<=[.:;]\s)|(?<=--)|(?<=\* \* \*\s))\(([a-z])\)\s(?=[A-Z])/g)].map((m) => m[1]!))];
+  // A part may start lower case ('(a) a municipality ...'); a lower-case roman item ('(i) is ...') is not a part.
+  return [...new Set([...norm(text).matchAll(/(?:^|(?<=[.:;]\s)|(?<=--)|(?<=\* \* \*\s))\(([a-z])\)\s(?=[A-Z]|[a-z])/g)]
+    .filter((m) => /[A-Z]/.test(norm(text)[m.index! + m[0].length]!) || !["i", "v", "x"].includes(m[1]!)).map((m) => m[1]!))];
 }
 
 /** Every top-level part of each source clause a template excerpts is carried, toggled by a setting, or listed as not

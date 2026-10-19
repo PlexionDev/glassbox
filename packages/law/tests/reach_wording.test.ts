@@ -76,8 +76,8 @@ test("uncertain reach rows (D-200): a statement of reach needs a hedge; the mode
 /** SB 1346 brief sentences that state the MPC's exclusion with no hedge. They come from the bill layer
  *  (bills/definitions/sb1346.json, bills/rules/sb1346.yaml) and pipeline/briefs.py's SB 1346 text, and changing them
  *  waits on Paul (D-200: the one-page brief's exclusion sentence is held); any other unhedged sentence fails. */
-const HELD_SB1346 = [/SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern/,
-  /It excludes Philadelphia \(a city of the first class\) and Pittsburgh \(a city of the second class\), which the Planning Code does not govern/];
+const HELD_SB1346 = [/: "How the run reads it: SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh, which the Municipalities Planning Code does not govern \(--exclude-places\): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh \(ACS B25024\)\."$/,
+  /: "It excludes Philadelphia \(a city of the first class\) and Pittsburgh \(a city of the second class\), which the Planning Code does not govern\."$/];
 
 test("PA bill briefs: every reach sentence agrees with the bill's reach record", { skip: !existsSync(join(ROOT, "docs/generated/pa-hb2186/brief.html")) && "no docs/generated beside the package" }, () => {
   for (const [bill, fb] of [["hb2186", T53], ["sb1346", MPC]] as const) for (const f of ["brief.html", "full.html"]) {

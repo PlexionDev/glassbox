@@ -587,7 +587,7 @@
      "mapping": "not_modeled",
      "bias": "over",
      "reason": "'Subject to reasonable regulation': local rules within that limit are not model inputs, so where towns use them the estimate overstates.",
-     "category": "design_size"
+     "category": "reasonable_regulation"
     },
     {
      "id": "ministerial_deadline",
@@ -731,7 +731,8 @@
      "bias": "over",
      "reason": "Left out: no adoption default or conflict rule, so a town that never adopts an ordinance leaves the permission unapplied; the run applies it everywhere at once, so the estimate overstates.",
      "included": false,
-     "setting": "include_adoption_default"
+     "setting": "include_adoption_default",
+     "category": "non_adoption"
     },
     {
      "id": "not_carried_l",

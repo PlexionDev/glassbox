@@ -76,14 +76,17 @@ export function subjects(snap: Snap): Subject[] {
   });
 }
 
-const REACH_VERB = /\b(extends?|extending|extended|covers?|covering|covered|reach(?:es)?|reaching|applies to|apply to|governs?|includes?)\b/gi;
-const EXCLUDE = /\b(excludes?|excluded|excluding|omits?|omitted|leaves? out|left out|leaves?(?= [^,;.]{1,60} outside)|does not (?:reach|govern|cover|apply to)|do not (?:reach|govern|cover|apply to)|not reached|outside)\b/gi;
+const REACH_VERB = /\b(extends?|extending|extended|covers?|covering|covered|reach(?:es)?|reaching|applies (?:to|in)|apply (?:to|in)|governs?|includes?)\b/gi;
+const EXCLUDE = /\b(excludes?|excluded|excluding|omits?|omitted|leaves? out|left out|leaves?(?= [^,;.]{1,60} outside)|does not (?:reach|govern|cover|apply (?:to|in))|do not (?:reach|govern|cover|apply (?:to|in))|not reached|outside)\b/gi;
 const NEGATION = /\b(not|no|never|neither|nor|without)\b|n't\b/i;
 // A clause that excludes, or that asks (a home-rule question for counsel is a question, not a statement of reach).
 const EXCLUDED_NEAR = /\b(not|no|never|neither|nor|without|excludes?|excluded|excluding|leaves? out|left out|outside|other than|except|drops? out|dropped|whether|question)\b|n't\b/i;
 const BREAK = /[;:]|, (?:which|where|so|but)\b/;
 // Words that mark a statement about an uncertain reach as a reading, not a settled fact (D-200).
-const HEDGE = /\b(reading|uncertain|question|whether|counsel|not a court decision|D-\d{3})\b/i;
+// Specific phrases only (D-200 review): "reading" alone or any D-number is not a hedge; the row's own decision is.
+const HEDGE = /\bproject reading\b|\bnot a court decision\b|\bquestion for counsel\b|\bfor counsel\b|\bwhether\b|\buncertain\b|\b(?:Title 53|standard|MPC|Planning Code) reading\b/i;
+/** A place named before a passive reach phrase ("Philadelphia is not governed by the MPC", "falls outside SB 1346"). */
+const PASSIVE = /\b(?:are|is)(?: not)? (?:governed|covered|reached) by\b|\bfalls? outside\b/gi;
 
 /** Sentences of a text: block elements (cells, list items, paragraphs, headings) and line breaks end a sentence. */
 export function sentences(text: string): string[] {
@@ -137,9 +140,20 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
     // A place whose reach record is uncertain, named as the object of a reach verb or exclusion phrase tied to its
     // statute: the sentence needs a hedge (D-200). Names the statute settles (reached or not, e.g. a county named
     // after the city) are masked first.
-    if (!HEDGE.test(s)) for (const v of [...s.matchAll(REACH_VERB), ...s.matchAll(EXCLUDE)]) {
+    const hedged = (sub: Subject) => HEDGE.test(s) || sub.uncertain.some((u) => u.decision && u.decision.split(/;\s*/).some((d) => d && s.includes(d)));
+    // The place as the subject: the statute is named after the phrase.
+    for (const v of s.matchAll(PASSIVE)) {
+      const sub = mentions.filter((m) => m.at > v.index!).sort((a, b) => a.at - b.at)[0]?.sub ?? subs.find((x) => x.id === fallback);
+      if (!sub?.uncertain.length || hedged(sub)) continue;
+      const head = s.slice(0, v.index!);
+      const cut = Math.max(...[...head.matchAll(new RegExp(BREAK.source, "g"))].map((m) => m.index! + m[0].length), 0);
+      const clause = head.slice(cut);
+      for (const u of sub.uncertain) if (new RegExp(u.rx.source, u.rx.flags.replace("g", "")).test(clause))
+        add(`${where}: states the reach of ${sub.id} for ${u.label} with no hedge (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
+    }
+    for (const v of [...s.matchAll(REACH_VERB), ...s.matchAll(EXCLUDE)]) {
       const sub = subjectAt(v.index!);
-      if (!sub?.uncertain.length) continue;
+      if (!sub?.uncertain.length || hedged(sub)) continue;
       const settled = [...sub.reached, ...sub.notReached].filter((r) => !sub.uncertain.some((x) => x.label === r.label));
       const obj = settled.reduce((x, r) => x.replace(new RegExp(r.rx.source, "gi"), (q) => "\u2063".repeat(q.length)), object(v.index!, v[0].length));
       for (const u of sub.uncertain) if (new RegExp(u.rx.source, u.rx.flags.replace("g", "")).test(obj))

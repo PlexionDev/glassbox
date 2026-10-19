@@ -39,7 +39,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 from pipeline.law import access, guard, states, text as ptext
-from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, sha, write_dated
+from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, refuse_existing, sha, write_dated
 
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "jurisdictions.json"
@@ -391,6 +391,7 @@ def acquire_one(j: dict, sources_doc: dict, gate: access.Gate, date: str) -> dic
     jur = j["abbr"].lower()
     out = ROOT / "data" / "law" / jur / date
     raw = out / "raw"
+    refuse_existing(out)
     raw.mkdir(parents=True, exist_ok=True)
     prov: dict = {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "jurisdiction": j["abbr"], "adapter": j["adapter"], "sources": [], "downloads": []}
     if j["adapter"] == "limited":

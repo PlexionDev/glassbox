@@ -188,3 +188,39 @@ def test_unreadable_terms_demote_the_source():
     src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
     r = repull.recheck({"abbr": "NH", "adapter": "nh"}, {"sources": [src]}, _Gate({}, terms_changed=access.TermsUnreadable("nh_gc: terms unreadable (HTTP 404)")), [])
     assert r and r[0].startswith("terms unreadable")
+
+
+def test_policy_scan_fails_closed_on_redirects_robots_and_ai_signals():
+    """D-200 review: a home page that cannot be scanned never lets the re-pull through silently."""
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}]}
+    j, doc = {"abbr": "NH", "adapter": "nh"}, {"sources": [src]}
+
+    class G(_Gate):
+        def __init__(self, answers):
+            super().__init__({})
+            self.answers = answers
+
+        def fetch(self, src_id, url, retries=1, getter=None):
+            a = self.answers[url]
+            if isinstance(a, Exception):
+                raise a
+            return a.encode()
+    same = G({"https://gc.nh.gov/": PermissionError("https://gc.nh.gov/: redirected to /home; not followed"), "https://gc.nh.gov/home": '<a href="/terms">Terms</a>'})
+    assert repull.recheck(j, doc, same, [], record=True) == [], "one same-host redirect is followed"
+    off = G({"https://gc.nh.gov/": PermissionError("https://gc.nh.gov/: redirected to https://other.gov/; not followed")})
+    with pytest.raises(repull.RecheckFailed):
+        repull.recheck(j, doc, off, [], record=True)
+    ai = G({"https://gc.nh.gov/": PermissionError("https://gc.nh.gov/: AI-agent rule: robots meta tag 'noai'")})
+    assert any("AI or text-and-data-mining reservation" in r for r in repull.recheck(j, doc, ai, [], record=True))
+    robots = G({"https://gc.nh.gov/": PermissionError("https://gc.nh.gov/: disallowed by robots.txt for the project User-Agent")})
+    assert any("home page not scannable" in r for r in repull.recheck(j, doc, robots, [], record=True))
+    excused = {**src, "policy_scan_exceptions": [{"host": "gc.nh.gov", "reason": "reviewed 2026-10-19: policy pages linked from the terms page"}]}
+    assert repull.recheck(j, {"sources": [excused]}, robots, [], record=True) == []
+
+
+def test_a_dated_folder_with_a_snapshot_is_never_re_acquired(tmp_path):
+    from pipeline.law.pa import refuse_existing
+    refuse_existing(tmp_path)
+    (tmp_path / "snapshot.json").write_text("{}")
+    with pytest.raises(FileExistsError, match="never re-acquired in place"):
+        refuse_existing(tmp_path)

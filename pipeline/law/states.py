@@ -25,7 +25,7 @@ from pathlib import Path
 
 from pipeline.law import access, clauses, guard
 from pipeline.law.text import running_text as pdf_running_text, strip_line_numbers  # noqa: F401 (re-exported for tests)
-from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, sha, write_dated
+from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, refuse_existing, sha, write_dated
 
 HERE = Path(__file__).resolve().parent
 CURATED = HERE / "reference_curated.json"
@@ -130,6 +130,7 @@ def cmd_acquire(date: str, only: set[str] | None) -> int:
         src = next(s for s in sources_doc["sources"] if s["id"] == state["source"])
         out = ROOT / "data" / "law" / state["abbr"].lower() / date
         raw = out / "raw"
+        refuse_existing(out)
         raw.mkdir(parents=True, exist_ok=True)
         prov = {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "sources": [], "downloads": []}
         fetched: dict[str, dict] = {}

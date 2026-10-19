@@ -260,7 +260,8 @@ const LOW_REASON: Record<string, string> = {
 export function highBiases(findings: Finding[], lib: LibraryEntry[]): Bias[] {
   return findings.filter((f) => f.status !== "closed").flatMap((f) => {
     const e = lib.find((x) => x.id === f.category)!;
-    return !e.model && e.bias === "over" ? [{ direction: "high" as const, reason: `${e.label} (${f.status}): not priced by the model` }] : [];
+    // Bill-level: each open loophole the model does not price can push any of the bill's estimates high (D-200).
+    return !e.model && e.bias === "over" ? [{ direction: "high" as const, reason: `${e.label} (${f.status}): a bill-level loophole not priced by the model` }] : [];
   });
 }
 const biasesFor = (pendingInputs: string[], findings: Finding[], lib: LibraryEntry[]): { pending: boolean; pending_inputs: string[]; biases: Bias[]; direction: Direction } => {

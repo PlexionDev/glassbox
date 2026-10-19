@@ -183,12 +183,31 @@ def policy_check(src: dict, gate: access.Gate, record: bool, fetch=None) -> tupl
     rules or the AI-agent rule refuse is not fetched and is noted. Returns (reasons, notes)."""
     known = json.loads(POLICY_LINKS.read_text()) if POLICY_LINKS.exists() else {}
     reasons, notes = [], []
+    exceptions = {e["host"]: e["reason"] for e in src.get("policy_scan_exceptions") or []}
     for host in src["hosts"]:
         url = f"https://{host}/"
         try:
-            page = gate.fetch(src["id"], url, retries=1, getter=fetch).decode("utf-8", "replace")
-        except PermissionError as exc:
-            notes.append(f"{host}: home page not scanned ({exc})")
+            try:
+                page = gate.fetch(src["id"], url, retries=1, getter=fetch).decode("utf-8", "replace")
+            except PermissionError as exc:
+                # One redirect is followed, within the same https host only (many sites send / to /home).
+                m = re.search(r"redirected to (\S+?); not followed", str(exc))
+                nxt = urljoin(url, m.group(1)) if m else None
+                if not nxt or urlparse(nxt).scheme != "https" or urlparse(nxt).netloc != host:
+                    raise
+                url = nxt
+                page = gate.fetch(src["id"], url, retries=1, getter=fetch).decode("utf-8", "replace")
+        except PermissionError as exc:  # fail closed (D-200): the policy links cannot be re-checked
+            msg = str(exc)
+            if host in exceptions:
+                notes.append(f"{host}: home page not scanned ({msg[:120]}); reviewed exception: {exceptions[host]}")
+                continue
+            if "AI-agent rule" in msg:
+                reasons.append(f"{host}: the home page signals an AI or text-and-data-mining reservation ({msg[:160]})")
+            elif "redirected" in msg:
+                raise RecheckFailed(f"{host}: home page redirects off the host or more than once ({msg[:160]}); policy links not re-checked") from exc
+            else:
+                reasons.append(f"{host}: home page not scannable ({msg[:160]}); policy links cannot be re-checked: review the host and record an exception in sources.json (policy_scan_exceptions) if it is acceptable")
             continue
         links = policy_links(page, url)
         digest = hashlib.sha256("\n".join(links).encode("utf-8")).hexdigest()

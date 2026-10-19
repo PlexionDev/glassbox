@@ -2,7 +2,7 @@
  "schema_version": 1,
  "kind": "glassbox.durability_comparison",
  "law_package_version": "0.10.0",
- "as_of": "2026-10-18",
+ "as_of": "2026-10-19",
  "note": "Written by the law package (loophole finder, D-194, D-196). Statuses come from the scan of each bill's own text; closing clauses are the other bill's sections. Homes at stake are model estimates from the bills' own runs, marked while they wait on pending inputs.",
  "bills": [
   {
@@ -249,31 +249,31 @@
     },
     {
      "direction": "high",
-     "reason": "Fees set high enough to stop projects (open): not priced by the model"
+     "reason": "Fees set high enough to stop projects (open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Design, size, setback or lot-coverage rules that negate the permission (partly open): not priced by the model"
+     "reason": "Design, size, setback or lot-coverage rules that negate the permission (partly open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Discretionary review or hearings (partly open): not priced by the model"
+     "reason": "Discretionary review or hearings (partly open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Utility hookup charges or infrastructure moratoria (open): not priced by the model"
+     "reason": "Utility hookup charges or infrastructure moratoria (open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Short-term-rental or deed-restriction workarounds (open): not priced by the model"
+     "reason": "Short-term-rental or deed-restriction workarounds (open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Reclassification (zoning land out of the districts the permission reaches) (open): not priced by the model"
+     "reason": "Reclassification (zoning land out of the districts the permission reaches) (open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Non-adoption (no ordinance, no default) (partly open): not priced by the model"
+     "reason": "Non-adoption (no ordinance, no default) (partly open): a bill-level loophole not priced by the model"
     }
    ],
    "p10": 20,
@@ -299,35 +299,35 @@
     },
     {
      "direction": "high",
-     "reason": "Fees set high enough to stop projects (partly open): not priced by the model"
+     "reason": "Fees set high enough to stop projects (partly open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Design, size, setback or lot-coverage rules that negate the permission (partly open): not priced by the model"
+     "reason": "Design, size, setback or lot-coverage rules that negate the permission (partly open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Discretionary review or hearings (partly open): not priced by the model"
+     "reason": "Discretionary review or hearings (partly open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Utility hookup charges or infrastructure moratoria (partly open): not priced by the model"
+     "reason": "Utility hookup charges or infrastructure moratoria (partly open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Short-term-rental or deed-restriction workarounds (open): not priced by the model"
+     "reason": "Short-term-rental or deed-restriction workarounds (open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Reclassification (zoning land out of the districts the permission reaches) (open): not priced by the model"
+     "reason": "Reclassification (zoning land out of the districts the permission reaches) (open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Non-adoption (no ordinance, no default) (partly open): not priced by the model"
+     "reason": "Non-adoption (no ordinance, no default) (partly open): a bill-level loophole not priced by the model"
     },
     {
      "direction": "high",
-     "reason": "Open-ended 'reasonable regulation' (open): not priced by the model"
+     "reason": "Open-ended 'reasonable regulation' (open): a bill-level loophole not priced by the model"
     }
    ],
    "p10": 102,
@@ -423,13 +423,13 @@
  "law_inputs": [
   {
    "jurisdiction": "PA",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "22218551f744868c0c7d589d84970442a262d4bff0fe34dbdd908c785d72e7c8"
+   "snapshot_date": "2026-10-19",
+   "snapshot_sha256": "444918bef927d11dfce3f873b29d6d1c7eed85d7f42f202a2175300a38af5526"
   },
   {
    "jurisdiction": "NH",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "f7d7ba1b974b0da89f035e89d0fdb06c994d2cc962ae0188eb48277262fbf917"
+   "snapshot_date": "2026-10-19",
+   "snapshot_sha256": "66430265d6d61a85a952b4ab3fa0a2c103bee7a68f106dd934415e7ce73352d9"
   },
   {
    "jurisdiction": "AL",

@@ -373,11 +373,19 @@ def write_dated(out: Path, body: str) -> None:
     f.write_text(body)
 
 
+def refuse_existing(out: Path) -> None:
+    """Before an acquisition writes anything (raw files, provenance): a dated folder that already holds a snapshot is
+    history and is not re-acquired into (D-200); use a new --label."""
+    if (out / "snapshot.json").exists():
+        raise FileExistsError(f"{out}/snapshot.json exists: a dated snapshot is never re-acquired in place (use a new --label)")
+
+
 def cmd_acquire(date: str) -> int:
     sources_doc = json.loads(SOURCES.read_text())
     curated = json.loads(CURATED.read_text())
     out = OUT / date
     raw = out / "raw"
+    refuse_existing(out)
     raw.mkdir(parents=True, exist_ok=True)
     gate = access.Gate()
     prov = {"snapshot_date": date, "user_agent": access.http.USER_AGENT, "sources": [], "downloads": []}

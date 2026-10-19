@@ -302,7 +302,8 @@ From a clean checkout, offline unless stated:
    then checks it against the committed text-hash manifests (`packages/law/manifests/`): raw files against their
    recorded checksums, stored texts against the manifests, and the generic adapters' snapshots rebuilt from `raw/`.
    A re-acquisition on another day differs where the publishers changed their texts; the re-pull's diff reports say
-   where.
+   where. Limit: Pennsylvania and New Hampshire have no offline rebuild, so for them the check covers the raw
+   checksums and the stored snapshot (text hashes and its whole SHA-256), not text reproduced from `raw/`.
 3. `make law-starter`, `make law-loopholes` and `make law-reach` (model runs through the documented command line)
    rebuild the exports; every output names its law inputs (`law_inputs`: each snapshot's date and SHA-256) and the
    model version it was tested against (`model-pin.json`), and the R14 validator checks every number against its run.
