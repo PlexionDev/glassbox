@@ -1,0 +1,45 @@
+{
+ "status": "DRAFT: not registered. Final registration waits for G1's verdict; the champion is whatever stands after G1 (D-208). Nothing fitted or scored on held-out data.",
+ "decision": "D-212",
+ "experiment": "to be numbered at registration",
+ "design": "docs/G3-DESIGN.md",
+ "diagnosis": "validation/experiments/g3/diagnosis.json (training start years 2005-2014, outcomes through 2019)",
+ "hypothesis": "Conditioning county range width on permit scale, recent volatility, zero-year share, 5+ unit share and lumpiness, reporting quality, horizon and an origin-known downturn indicator, with partial pooling and the median held exactly, lowers county weighted interval scores without failing calibration in any D-207 group.",
+ "change": "model/g3/dispersion.ts applyDispersion on the champion's final county draws (log shape; negative binomial shape for counties under 20 homes in the five years before the start year; horizon tilt), parameters from the origin-safe partially pooled fit in docs/G3-DESIGN.md section 2; behind an off-by-default flag until adopted.",
+ "rows": "held-out back-test county rows, start years 2010-2020 for every gate (origin-safe five-year parameters exist only from 2010; 2005-2009 reported only, G3 off there), five-year totals (19 quantiles) and annual values (years 1-5); champion and candidate on the same draws; WA, NC, MI, MT excluded (D-157); sealed county-years dropped (D-087, D-151); later subset start years 2015-2020 reported separately (their rows' outcomes were not read by the diagnosis, but shaped the reference widths it read)",
+ "wis": "Bracher, Ray, Gneiting and Reich (2021), PLoS Comput Biol 17(2): e1008618, eq. (1)-(2), K = 9 plus the median (the 19 saved quantiles), on log(units + 1)",
+ "se": "state-clustered: SD of the paired change (candidate minus champion, paired by row) over 2,000 state-block bootstrap resamples, seed fixed at registration",
+ "targets": {
+  "T1": "county WIS of five-year totals falls by more than one SE, pooled and on the later subset (start years 2015-2020)",
+  "T2": "county WIS of annual values (years 1-5 pooled) falls by more than one SE"
+ },
+ "calibration": {
+  "C1": "every humming criterion 1 gating row's status unchanged or better",
+  "C2": "in each D-207 group, for 80% and 50% (size: under 20, 20 to 100, over 100 to 1,000, over 1,000; type rural, suburban, urban; phase expansion 2010-2019 and other 2020, on five-year totals; horizon years 1-5 on annual values; bust reported only): inside the band stays inside; outside, the distance to the band grows by no more than the D-211 coverage margin (0.02 county, 0.03 state) and by no more than 2 SEs"
+ },
+ "group_wis": {
+  "W1": "size groups: WIS no worse than the champion's within 1% and not worse by more than 2 SEs (D-211)",
+  "W2": "horizon groups: the same",
+  "W3": "type groups: the same",
+  "W4": "phase groups: the same",
+  "reported_targets": "small counts (size under 20; zero-year share over 20%), horizon (year 1 narrower, year 5 wider), urban and 5+ share over 30%, downturn-indicator start years"
+ },
+ "no_worse_D211": {
+  "rule": "D-211: fixed margins plus a 2-SE guard; D-191 values (one SE of the candidate's own paired change) reported beside, not gating",
+  "N1": "county five-year-total bias pooled, by type and by phase: identical (median held; an identity check)",
+  "N2": "state five-year |bias| within 0.02 log points and state mean absolute log error within 3%, each with the 2-SE guard",
+  "N2b": "state five-year WIS and state 80% interval score within 3%, 2-SE guard",
+  "N3": "state 80% and 50% |coverage - nominal| within 0.03, 2-SE guard",
+  "N4": "six tuning retrocasts: mean interval score / actual within 5%, at most 1.05 x the champion, no case leaving its 80% range",
+  "N5": "county 80% interval score within 1%, 2-SE guard",
+  "N6": "year medians: median over counties of |log change| in each year's median within 0.02, and annual county |bias| within 0.02 log points, 2-SE guard",
+  "N7": "goldens: every county five-year median field byte-identical (field diff); only ranges change; the release module's inputs and rows untouched"
+ },
+ "decision_rule": "ADOPT only if T1, T2, C1, C2, W1-W4 and N1-N7 (with N2b) all hold; otherwise REJECT, production unchanged",
+ "champion_widths": "the champion is scored exactly as the humming report scores it after G1 (today: leave-one-origin-out widths with non-overlapping windows, pools including later outcomes; G0's rolling-width subset beside if merged); G3 parameters are origin-safe, so any asymmetry favours the champion",
+ "origin_safety": "parameters for start year o fitted only on rows with outcomes ending by o (five-year: o'+5 <= o; annual: o'+h <= o); no later fold borrowed; downturn term gamma fitted on rows available by each origin (often none: gamma = 0, stated); the downturn widening cannot be tested out of sample on these data",
+ "open_for_paul": [
+  "scoring window: 2010-2020 as drafted, or 2005-2009 too with a stated non-fitted prior",
+  "keep a downturn term that cannot be tested out of sample here?"
+ ]
+}
