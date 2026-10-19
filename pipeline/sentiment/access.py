@@ -97,6 +97,8 @@ class Gate:
         for u in [src["robots_url"]] + ([src["terms_url"]] if src["terms_url"] != "none" else []):
             if urlparse(u).scheme != "https" or urlparse(u).netloc not in src["hosts"]:
                 raise PermissionError(f"{src['id']}: {u} is not on the source's hosts {src['hosts']}")
+        from pipeline import source_access
+        source_access.register_gated(src["hosts"], f"{src['id']} (sentiment gate: terms excerpt and robots checked by its own gate)")
         robots_sha = {}
         for host in src["hosts"]:  # every host the source is reached on has its own robots rules
             url = f"https://{host}/robots.txt"

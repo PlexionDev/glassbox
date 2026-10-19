@@ -5781,6 +5781,28 @@
    "decision": "reject",
    "closed": "2026-10-19",
    "note": "REJECTED as registered (validation/experiments/e161/result.json): county five-year WIS 0.4693 -> 0.4695 (+0.00019, SE 0.00018; T1 needs a fall beyond 1 SE); state WIS 0.3117 -> 0.3098 (-0.00193, SE 0.00063; T2 passes). Fails also C2 (type rural 50%; phase bust (start years 2005-2009) 80%; phase bust (start years 2005-2009) 50%), W (size 20 to 100; size over 100 to 1,000; type rural; phase bust (start years 2005-2009); horizon year 1; horizon year 2) and B (type rural; phase bust (start years 2005-2009)). The fitted betas are near zero or slightly negative (production setting -0.035), so the drift is small everywhere (mean over states within 0.015 a year); bust start years slightly worse. Champion unchanged."
+  },
+  {
+   "id": "E-162",
+   "date": "2026-10-19",
+   "stage": "G2 long-history signals, one at a time (D-215); G2(b) after Paul's BLS ruling (D-217)",
+   "role": "tuning",
+   "title": "G2(b): QCEW construction employment (NAICS 2361 residential building construction plus 238 specialty trade contractors, private, by state), lagged one year, as a state drift on the champion's county paths, tested alone",
+   "hypothesis": "Growth in builders' and specialty trades' employment signals construction capacity and demand ahead of permits; a state drift fitted on earlier outcomes should lower county and state five-year interval scores without worsening coverage or bias.",
+   "source": "BLS Quarterly Census of Employment and Wages, documented open-data products only (D-217): annual zip files https://data.bls.gov/cew/data/files/<year>/csv/<year>_annual_singlefile.zip for 1990-2013 and CSV slices https://data.bls.gov/cew/data/api/<year>/a/industry/<2361|238>.csv for 2014-2024; state rows (area code SS000), private ownership (own_code 5), annual average employment. Public domain (U.S. Government work); keyless; project User-Agent, no contact needed. data.bls.gov/robots.txt disallows every path; BLS's open-data page invites programs to retrieve these files (both recorded, docs/DATA_PROVENANCE.md). Vintages: none published; annual averages appear about September of the next year, after the back-test's information date (1 June), so the signal is lagged one year.",
+   "change": "pipeline/g2_signals.py: signal 'qcew'; E(s, t) = annual average private employment in NAICS 2361 plus 238 (missing if either is suppressed or zero); x(s, o) = log(E(s, o - 1) / E(s, o - 2)) (both public by 1 June o + 1; retrocasts use it if the case's as-of date is on or after 1 October o, when year o - 1's averages are out). Mechanism, origin-safe fit, centring, tie rule and common random numbers as E-160 and E-161; beta grid -0.50 .. +1.00 step 0.005.",
+   "commands": [
+    "uv run --frozen python -m pipeline.g2_signals qcew fetch",
+    "uv run --frozen python -m pipeline.g2_signals qcew fit",
+    "uv run --frozen python -m pipeline.g2_signals qcew score",
+    "uv run --frozen python -m pipeline.g2_signals qcew retro",
+    "uv run --frozen python -m pipeline.g2_signals qcew gates"
+   ],
+   "scoring": "As E-160 and E-161: the same champion back-tests (outputs/g2/champion; champion unchanged), the candidate adding --cycle-drift outputs/g2/qcew/drift.json; start years 2005-2020; the four no-inspection states left out of every figure except the humming gating check; sealed county-years dropped (early permit file sealed at the read).",
+   "rule": "Fixed before any fetch, fit or score; identical to E-160's rule (pipeline/g2_score.py): D-211 fixed margins plus a 2-SE guard, D-191 beside. ADOPT only if every gate passes: T1 county five-year WIS falls by more than 1 SE; T2 state five-year WIS falls by more than 1 SE; C1 humming criterion 1 gating rows keep or improve their status; C2 group coverage; W county group WIS within 1%; B |median log error| by type and phase within 0.02; S county MAE within 1%, state within 3%; N state WIS within 3%, state |coverage - nominal| within 0.03; R retrocasts within 5% and no case leaves its 80% range; G goldens field diff after adoption.",
+   "expected": "Positive beta; the one-year lag weakens it at turning points.",
+   "registered": "2026-10-19",
+   "decisions": "D-215, D-217"
   }
  ]
 }

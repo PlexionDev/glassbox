@@ -216,9 +216,15 @@ Model inputs are unchanged by these rules: a skipped download is the same bytes,
 - **Vintages move.** Live downloads change when publishers revise data; each run's table checksums show whether a rerun used the same files.
 - **Gaps by state.** What each state has, and what the tool uses, is in the State Data Availability Ledger (`data-catalog/ledger.md`); thin-data states run on the national sources and borrow from similar places.
 
-## Fetched before the robots check, not used (G2, D-215)
+## BLS: documented data products only (D-217, Paul 2026-10-19)
 
-- **data.bls.gov, 2026-10-19 18:16 UTC:** 8 requests, 1.2 MiB (`data/bandwidth/runs/20261019T181642Z-14233.json`): QCEW annual industry slices `cew/data/api/{1990,2000,2013,2024}/a/industry/{2361,238}.csv` (six returned 404; the two 2024 files were read in memory, never saved). They were fetched while probing G2(b) before data.bls.gov/robots.txt was read; that file disallows every path (`User-agent: *`, `Disallow: /`). Nothing from them was stored or used. G2(b) is on hold for Paul's decision on BLS access; no further BLS request is made.
+- **Robots (read 2026-10-19):** `https://data.bls.gov/robots.txt` and `https://api.bls.gov/robots.txt` both read `User-agent: *` / `Disallow: /`; `www.bls.gov` and `download.bls.gov` answer non-browser clients with an "Access Denied" HTML page.
+- **Open-data invitation (read 2026-10-19; page last modified 2026-01-14):** BLS's QCEW open-data page (https://www.bls.gov/cew/additional-resources/open-data/) says the CSV files are "designed to allow third party programmers, developers, and organizations to retrieve published QCEW data"; it serves "the most recent 5 years" as slices and points to the zipped annual files for all years.
+- **Ruling (D-217):** fetching a documented data product that BLS invites programs to retrieve is not crawling. `pipeline/source_access.py` allows on bls.gov only the QCEW open-data CSV slices (`data.bls.gov/cew/data/api/<year>/<a|1-4>/<industry|area|size>/<code>.csv`) and the QCEW annual and quarterly zip files (`data.bls.gov/cew/data/files/<year>/csv/<year>_<annual|qtrly>_<singlefile|by_industry|by_area|by_size>.zip`); every other bls.gov URL and every HTML page is refused, with the project User-Agent (no email, no key) and the usual rate and bandwidth limits. LAUS stays limited: the county file page (https://www.bls.gov/lau/tables.htm, read 2026-10-19) lists plain download links and documents no programmatic access. The PPI series (Public Data API, api.bls.gov) is not a listed product either and is refused from now on; the committed tables are kept.
+
+## Fetched before the robots check (G2, D-215)
+
+- **data.bls.gov, 2026-10-19 18:16 UTC:** 8 requests, 1.2 MiB (`data/bandwidth/runs/20261019T181642Z-14233.json`): QCEW annual industry slices `cew/data/api/{1990,2000,2013,2024}/a/industry/{2361,238}.csv` (six returned 404; the two 2024 files were read in memory, never saved), while probing G2(b) before data.bls.gov/robots.txt was read. They fall within the D-217 list, but nothing was kept, so G2(b) re-fetches through the allowed path; nothing from the probe is used.
 
 # Restricted, Sensitive, or Personal Data
 

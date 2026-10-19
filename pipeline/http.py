@@ -22,6 +22,8 @@ Method: identifies itself, waits >= 1 s between requests to the same host,
         announced size and while reading, and bytes counted per source and host. download() adds conditional GET
         (ETag / Last-Modified, SHA-256 fallback) and resumable .part files (Range + If-Range, size and checksum
         checked on completion).
+        Terms and robots (D-217, pipeline/source_access.py): open_url refuses any URL whose host has no recorded terms
+        basis, any bls.gov URL that is not a documented BLS data product, and any URL the host's robots.txt disallows.
 """
 
 from __future__ import annotations
@@ -84,6 +86,9 @@ def open_url(url: str, *, timeout: float, extra_headers: dict[str, str] | None =
     """Open `url` with the project headers; returns the response (use as a context manager). With
     follow_redirects=False a redirect raises urllib.error.HTTPError, whose headers carry its Location.
     Bandwidth protection applies to every call (module docstring); a refusal raises bandwidth.BandwidthStop."""
+    if not urlparse(url).path.endswith("/robots.txt"):
+        from pipeline import source_access
+        source_access.check(url)  # terms basis, BLS documented products only, robots (D-217): every fetch, no bypass
     req = request(url, extra_headers=extra_headers, data=data)
     if not follow_redirects and context is not None:
         raise ValueError("open_url: context is only supported with follow_redirects=True")
