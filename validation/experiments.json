@@ -5653,6 +5653,23 @@
    "rule": "Reporting and guard fix: KEEP if goldens are unchanged and the tests pass; the leak-free coverage is reported beside the current all-origin coverage, and if it moves criterion 1's status the coordinator decides which is the headline.",
    "registered": "2026-10-19",
    "decisions": "D-206"
+  },
+  {
+   "id": "E-158",
+   "date": "2026-10-19",
+   "stage": "G0 measurement audit (D-206; Paul 2026-10-19 model plan, item 6)",
+   "role": "validation",
+   "title": "Common random numbers: key the remaining index-based random streams (eligible lots, zoning shares, the lot state shift) by module and county id, so adding, dropping or reordering a county, or adding a module, leaves every other stream's draws unchanged",
+   "hypothesis": "Parameters, baseline shocks, ADU noise, releases, placements and LIHTC already draw from module-keyed streams. Eligible lots (seed + 7919(i+1)) and zoning shares (seed + 104729(i+1)) are seeded by the county's position in the run, and the lot state shift (seed + 104729) collides with county 0's zoning stream. Keying them by module|geoid makes paired comparisons across model versions use common random numbers. It changes these draws (statistically equivalent), so outputs move within Monte Carlo noise.",
+   "change": "cli/run.ts: eligibility, zoning and lot-state-shift seeds via streamSeed(seed, '<module>|<geoid>'); tests/model/g0-crn.test.ts: keyed seeds are order-independent and distinct across modules; a paired-noise check compares a version pair under common vs independent streams.",
+   "commands": [
+    "make golden ACCEPT=E-158",
+    "make golden-ci ACCEPT=E-158"
+   ],
+   "expected": "Golden field diff: only leaves downstream of eligible lots and zoning shares change (lot counts, the lot-based scenarios, their increments and districts); the baseline and its back-test are unchanged; the size of the changes is within Monte Carlo noise (reported: median absolute change in scenario p50 as a share of the 80% range width).",
+   "rule": "KEEP if the baseline, back-test and humming are unchanged, the changed leaves are only those downstream of the re-keyed streams, and the median scenario p50 change is under 5% of its 80% range width; else bring to the coordinator.",
+   "registered": "2026-10-19",
+   "decisions": "D-206"
   }
  ]
 }
