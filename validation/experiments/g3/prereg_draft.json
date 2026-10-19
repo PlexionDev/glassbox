@@ -1,12 +1,12 @@
 {
- "status": "DRAFT: not registered. Final registration waits for G1's verdict; the champion is whatever stands after G1 (D-208). Nothing fitted or scored on held-out data.",
+ "status": "DRAFT: not registered. Held until G1's verdict sets the champion (Paul, 2026-10-19). Nothing fitted or scored on held-out data.",
  "decision": "D-212",
  "experiment": "to be numbered at registration",
  "design": "docs/G3-DESIGN.md",
  "diagnosis": "validation/experiments/g3/diagnosis.json (training start years 2005-2014, outcomes through 2019)",
  "hypothesis": "Conditioning county range width on permit scale, recent volatility, zero-year share, 5+ unit share and lumpiness, reporting quality, horizon and an origin-known downturn indicator, with partial pooling and the median held exactly, lowers county weighted interval scores without failing calibration in any D-207 group.",
- "change": "model/g3/dispersion.ts applyDispersion on the champion's final county draws (log shape; negative binomial shape for counties under 20 homes in the five years before the start year; horizon tilt), parameters from the origin-safe partially pooled fit in docs/G3-DESIGN.md section 2; behind an off-by-default flag until adopted.",
- "rows": "held-out back-test county rows, start years 2010-2020 for every gate (origin-safe five-year parameters exist only from 2010; 2005-2009 reported only, G3 off there), five-year totals (19 quantiles) and annual values (years 1-5); champion and candidate on the same draws; WA, NC, MI, MT excluded (D-157); sealed county-years dropped (D-087, D-151); later subset start years 2015-2020 reported separately (their rows' outcomes were not read by the diagnosis, but shaped the reference widths it read)",
+ "change": "model/g3/dispersion.ts applyDispersion on the champion's final county draws (log shape; negative binomial shape for counties under 20 homes in the five years before the start year; horizon tilt; no fitted downturn term), parameters from the origin-safe partially pooled fit in docs/G3-DESIGN.md section 2; behind an off-by-default flag until adopted.",
+ "rows": "held-out back-test county rows, origin-safe start years 2010-2020 only for every gate; five-year totals (19 quantiles) and annual values (years 1-5); champion and candidate on the same draws; WA, NC, MI, MT excluded (D-157); sealed county-years dropped (D-087, D-151); later subset start years 2015-2020 reported separately (their rows' outcomes were not read by the diagnosis, but shaped the reference widths it read)",
  "wis": "Bracher, Ray, Gneiting and Reich (2021), PLoS Comput Biol 17(2): e1008618, eq. (1)-(2), K = 9 plus the median (the 19 saved quantiles), on log(units + 1)",
  "se": "state-clustered: SD of the paired change (candidate minus champion, paired by row) over 2,000 state-block bootstrap resamples, seed fixed at registration",
  "targets": {
@@ -22,7 +22,7 @@
   "W2": "horizon groups: the same",
   "W3": "type groups: the same",
   "W4": "phase groups: the same",
-  "reported_targets": "small counts (size under 20; zero-year share over 20%), horizon (year 1 narrower, year 5 wider), urban and 5+ share over 30%, downturn-indicator start years"
+  "reported_targets": "small counts (size under 20; zero-year share over 20%), horizon (year 1 narrower, year 5 wider), urban and 5+ share over 30%; bust start years for information only (a G1 target)"
  },
  "no_worse_D211": {
   "rule": "D-211: fixed margins plus a 2-SE guard; D-191 values (one SE of the candidate's own paired change) reported beside, not gating",
@@ -37,9 +37,11 @@
  },
  "decision_rule": "ADOPT only if T1, T2, C1, C2, W1-W4 and N1-N7 (with N2b) all hold; otherwise REJECT, production unchanged",
  "champion_widths": "the champion is scored exactly as the humming report scores it after G1 (today: leave-one-origin-out widths with non-overlapping windows, pools including later outcomes; G0's rolling-width subset beside if merged); G3 parameters are origin-safe, so any asymmetry favours the champion",
- "origin_safety": "parameters for start year o fitted only on rows with outcomes ending by o (five-year: o'+5 <= o; annual: o'+h <= o); no later fold borrowed; downturn term gamma fitted on rows available by each origin (often none: gamma = 0, stated); the downturn widening cannot be tested out of sample on these data",
- "open_for_paul": [
-  "scoring window: 2010-2020 as drafted, or 2005-2009 too with a stated non-fitted prior",
-  "keep a downturn term that cannot be tested out of sample here?"
- ]
+ "origin_safety": "parameters for start year o fitted only on rows with outcomes ending by o (five-year: o'+5 <= o; annual: o'+h <= o); no later fold borrowed; no downturn term in the fitted model",
+ "bust_start_years": "Bust start years cannot be scored origin-safely: the back-test starts at 2005, so no start year from 2005 to 2009 has an earlier five-year outcome to fit on. Start years 2005-2009 are reported for information only, with G3 off there; bust performance (an off-centre median, limit 42) is a G1 target.",
+ "downturn_widening": "In the downturn economy scenario only (E-134), a stress assumption, not a fitted relationship (labelled like E-043): the downside log width times a fixed stress factor (draft 1.25, model/g3/dispersion.ts downturnStress). Not fitted, not gated; the typical economy and every scored run use 1 (Paul, 2026-10-19).",
+ "ruled_by_paul": {
+  "date": "2026-10-19",
+  "ruling": "Yes to both: score G3 on origin-safe start years 2010–2020 and state plainly that bust starts can't be scored; put downturn widening in the downturn scenario only, labeled as an assumption like E-043, not fitted or gated. Since the diagnosis shows bust-year misses are mainly an off-center median, note that in the limits and keep bust performance as a G1 target. Finalize G3's pre-registration once G1's verdict sets the champion."
+ }
 }
