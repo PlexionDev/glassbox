@@ -126,13 +126,22 @@
      },
      {
       "fitted_value": "none: blind overlay derivation (place_sf_only_share), search-result snippets",
-      "experiment": "Raleigh overlay draft, 2026-10-19 (proposed, awaiting Paul)",
+      "experiment": "Raleigh overlay draft, 2026-10-19 (proposed, awaiting Paul) (approved D-210)",
       "seen": "2026-10-19, the separate blind reviewer of the TC-5-20 text, in web search results it did not open: a city-linked page with recent ADU permit and completion totals, a third-party zoning-map site with current district acreage, and news, advocacy and city page titles about Missing Middle (their visible text was about policy and lawsuits, with no 2-4 unit construction counts)",
       "permit_rows": "recent citywide ADU totals (ADUs are outside the scored 2-4 unit measure); no 2-4 unit count seen",
       "verdict": "disclosed; not used in any value; the share rests on the ordinance text and pre-2021 city documents",
       "used_in_as_of_run": "no",
       "wake_durham_rows_after_reform": "none read",
       "ruling": "pending Paul (with the overlay approval)"
+     },
+     {
+      "fitted_value": "none: search summary",
+      "experiment": "D-210 parking readings, 2026-10-19",
+      "seen": "the blind reviewer of TC-11-21 and the pre-2021 UDO saw one web-search summary drawn from the TC-11-21 staff report and staff presentation (policy text and a Planning Commission vote); not opened",
+      "permit_rows": "none",
+      "verdict": "disclosed; no outcome figure seen; not used",
+      "used_in_as_of_run": "no",
+      "wake_durham_rows_after_reform": "none read"
      }
     ],
     "not_exposed": "effect estimation (D-080) leaves Wake and Durham out; city back-test pools leave sealed cities out; no fitted value reads Raleigh city rows",
@@ -303,6 +312,15 @@
       "used_in_as_of_run": "no",
       "kent_rows_after_reform": "from 2018 (2018-2025) inside national totals",
       "ruling": "Paul, 2026-10-17: Grand Rapids and Raleigh stay fresh cases, with the national-totals exposure disclosed"
+     },
+     {
+      "fitted_value": "none: search summary",
+      "experiment": "D-210 parking reading, 2026-10-19",
+      "seen": "the blind reviewer of Chapter 61's pre-reform parking table saw a web-search summary mentioning post-2018 Grand Rapids parking-policy changes, and titles of a 2018 and a 2019 city planning document and a TV-news topic page; none opened",
+      "permit_rows": "none",
+      "verdict": "disclosed; no outcome figure seen; not used",
+      "used_in_as_of_run": "no",
+      "kent_rows_after_reform": "none read"
      }
     ],
     "not_exposed": "effect estimation (D-080) leaves Michigan out; city back-test pools leave sealed cities out; the case's own range widths come from its as-of refit (origins 2007-2012)",

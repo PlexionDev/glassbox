@@ -165,7 +165,9 @@ parameters:
       https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR22/TC-11-21-ORD.pdf
     rationale: >-
       Paul, 2026-10-19 (D-210): Raleigh's own pre-reform requirement replaces the production default (1.5, set for
-      Pennsylvania). A rule read from the ordinance, so fixed. Read by a blind reviewer from official texts only.
+      Pennsylvania). A rule read from the ordinance, so fixed (spaces actually provided can differ; left out,
+      small). The parking scenario also prices 3-4 unit buildings, whose 2020 rows were 1-3 per home by bedrooms plus
+      visitor spaces, so 2 makes its saving slightly high there. Read by a blind reviewer from official texts only.
     evidence: rule
     last_reviewed: 2026-10-19
   - id: adu_prior_mature_rate_urban

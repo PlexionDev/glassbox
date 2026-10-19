@@ -12,6 +12,7 @@
 **Why 2.0:**
 - The case's lot share comes almost entirely from LDR corner lots, which fall under "all other districts".
 - TN-MDR lots carry about half a point of the share. They required 1.5 per two-family home and 1.25 per multiple-family home, but they are not weighted in (judgment, small).
+- **Building size (flagged for Paul):** the model prices mostly 3-4 unit buildings in this case (cap 4). The ordinance classes those as multiple-family: 1.5 per home plus 0.25 per bedroom above 2, in all other districts. 2.0 follows the two-family channel that carries the lot share; 1.5-2.0 is the alternative.
 
 **Blindness:** a blind reviewer read only Wayback index listings and the two archived city ordinance PDFs. It opened no news, reports or permit data.
 - One search summary mentioned post-2018 parking-policy changes. Its sources were not opened.

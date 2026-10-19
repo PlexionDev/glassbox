@@ -3,11 +3,11 @@
  "label": "fresh",
  "open_before_prereg": [
   "as-of date: ruled 2020-12-31 (Paul, 2026-10-19, D-203: 'Raleigh as-of 2020-12-31'), the last day of the year before adoption; forecast 2021-2025, scorable before the submission; real-time vintages: BPS through 2019, ACS 2015-2019 (released 2020-12-10).",
-  "unit cap per lot: proposed pins.middle_max_units = 2 (blind derivation: two-unit homes are the main channel in R-2 to R-10; R-6 townhouses are Census 1-unit; the R-10 3-4 unit apartment channel, about 1.5% of lots, is left out, so the model runs low on it); awaiting Paul.",
+  "unit cap per lot (approved, D-210): pins.middle_max_units = 2 (two-unit homes are the main channel in R-2 to R-10; R-6 townhouses are Census 1-unit; the R-10 3-4 unit apartment channel, about 1.5% of lots, is left out, so the model runs low on it).",
   "scenario mapping (approved, D-210): missing middle plus the parking benchmark, which rests on TC-11-21 (ordinance 352-TC-464, adopted 2022-03-15, effective 2022-05-14), confirmed from the adopted ordinance body to repeal vehicle parking minimums for all uses; the parking scenario applies from the forecast's first year, so it runs high for 2021 to mid-2022. The frequent-transit option (TC-20-21) and transit overlays (TC-17A-20) are not modelled at city level.",
-  "judgment overlay: drafted blind (validation/retrocasts/raleigh_missing_middle_2021/overlay.yaml, blind_overlay_derivation.md; status proposed, awaiting Paul); the lever mapping and bias directions are in approval_summary.md.",
+  "judgment overlay (approved, D-210): validation/retrocasts/raleigh_missing_middle_2021/overlay.yaml (blind lot share, blind_overlay_derivation.md; 11 general values carried from Grand Rapids; pre-reform parking 2 spaces per home); lever mapping and bias directions in approval_summary.md.",
   "D-107: check whether an openly licensed City of Raleigh permit source can separate the bundle's units; otherwise state outcome.permit_truth_waiver.",
-  "Durham share (deviation from fresh_cases.json open item 1, which names 2020 Census place-by-county counts): those counts were released 2021-08-12, after the draft as-of date, so the draft uses the as-of ACS 2015-2019 (primary_county_share_source). Paul to accept this source or choose another."
+  "Durham share (approved, D-210): from the as-of ACS 2015-2019 rather than the 2020 Census counts named in fresh_cases.json open item 1 (released 2021-08-12, after the as-of date)."
  ],
  "disclosure": "FRESH CASE, DISCLOSURES: as listed in validation/retrocasts/fresh_cases.json for this case (exposure table, the D-118 literature sighting and the E-105 national totals). The national county permit table (data/processed) holds Wake and Durham counties' later years, processed in bulk and cut at the as-of year by the build; their sealed years are dropped from every fit (D-087). TC-2-23 (TOD revisions, effective 2023-11-02, content unverified) falls inside the 2021-2025 scoring window but outside the bundle.",
  "headline_score": "log error ln((actual+1)/(median+1)); 'inside the 80% range' is reported but the city range (other South-region cities' back-tests) is wide.",
@@ -44,8 +44,8 @@
   ],
   "source": "Census BPS annual place files (South region), downloaded only after pre-registration"
  },
- "scoring_rule": "Proposed (awaiting Paul): units in 2-4 unit buildings permitted in the City of Raleigh, 2021-2025 (Census BPS annual place files), against the pre-registered with-reform forecast; pass or fail under the four-condition rule in fresh_cases.json (D-083); headline log error. What the measure can see: new 2-4 unit buildings (two-unit homes and small multi-unit buildings). It cannot see accessory dwellings or units created inside existing structures (BPS counts new buildings only), and townhouses are counted as 1-unit buildings.",
- "scenario_mapping": "Proposed (awaiting Paul): missing-middle benchmark plus the parking benchmark's uplift on 2-4 unit buildings, as in the Minneapolis case; the city's own BPS 2-4 unit series as baseline; the primary county's (Wake) increment scaled to the city (D-102 primary-county form, Durham part disclosed).",
+ "scoring_rule": "Approved (Paul, 2026-10-19, D-210): units in 2-4 unit buildings permitted in the City of Raleigh, 2021-2025 (Census BPS annual place files), against the pre-registered with-reform forecast; pass or fail under the four-condition rule in fresh_cases.json (D-083); headline log error. What the measure can see: new 2-4 unit buildings (two-unit homes and small multi-unit buildings). It cannot see accessory dwellings or units created inside existing structures (BPS counts new buildings only), and townhouses are counted as 1-unit buildings.",
+ "scenario_mapping": "Approved (Paul, 2026-10-19, D-210): missing-middle benchmark plus the parking benchmark's uplift on 2-4 unit buildings, as in the Minneapolis case; the city's own BPS 2-4 unit series as baseline; the primary county's (Wake) increment scaled to the city (D-102 primary-county form, Durham part disclosed).",
  "pins": {
   "middle_max_units": 2
  },
