@@ -329,3 +329,17 @@ test("impact appendix (D-201): years, economy, decisive-assumption swing, local 
   const visible = html.replace(/<span class="[nk]"[^>]*>[^<]*<\/span>/g, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
   assert.ok(!/\d/.test(visible), `bare digit in: ${visible.match(/.{0,30}\d.{0,30}/)?.[0]}`);
 });
+
+test("impact appendix (D-222): the missing-middle starter bill states the model's missing-middle limits; the ADU one does not", () => {
+  const r = { range: { p10: 1000, p50: 2000, p90: 3000 } };
+  const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" },
+    baseline: { five_year_total: r.range }, scenarios: [{ scenario: "adu_benchmark", increment_vs_baseline: { five_year_total: r.range } }, { scenario: "missing_middle_benchmark", increment_vs_baseline: { five_year_total: r.range } }] };
+  const mm = appendixHtml(buildStarterBill("missing_middle", {}, SNAPS), run, "docs/generated/runs/x.json").html;
+  assert.match(mm, /Missing-middle results likely run high/);
+  assert.match(mm, /inconclusive under the placebo-based test/);
+  for (const ref of ["limit 13", "limit 33", "limit 3", "limit 4", "limit 5", "D-099"]) assert.ok(mm.includes(`data-lit="ref">${ref}</span>`), ref);
+  const visible = mm.replace(/<span class="[nk]"[^>]*>[^<]*<\/span>/g, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
+  assert.ok(!/\d/.test(visible));
+  const adu = appendixHtml(buildStarterBill("adu", {}, SNAPS), { ...run, adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r.range } } }, "docs/generated/runs/x.json").html;
+  assert.ok(!adu.includes("Missing-middle results likely run high"));
+});

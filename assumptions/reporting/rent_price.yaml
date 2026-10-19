@@ -96,3 +96,44 @@ scenario_evidence:
     status: estimated
     grade: limited
     coverage: All new homes made feasible by lower fees (the companion run on Pennsylvania's documented fee levels).
+
+# Optional lever scenarios (D-222, freeze audit item 8 / W6): each lever a run includes reports rent and price as
+# "not estimated" with its reason (read by cli/rent-price-levers.ts; a lever missing here stops the run).
+lever_evidence:
+  min_lot_size_scenario:
+    status: not_estimated
+    reason: >-
+      No evidence mapping is reviewed for minimum lot-size reform: the per-stock elasticities were measured on new
+      conventional homes and apartment buildings, and no study in K12 estimates rent or price effects of smaller-lot
+      subdivisions, so no effect is reported.
+  commercial_by_right_scenario:
+    status: not_estimated
+    reason: >-
+      No evidence mapping is reviewed for homes allowed by right on commercial land: no study in K12 estimates their
+      rent or price effects, and they are often larger mixed-use buildings in specific corridors, so no effect is
+      reported.
+  lot_size_cap_scenario:
+    status: not_estimated
+    reason: >-
+      No evidence mapping is reviewed for caps on minimum lot sizes: no study in K12 estimates their rent or price
+      effects, so no effect is reported.
+  approval_clock_scenario:
+    status: not_estimated
+    reason: >-
+      An approval clock changes how fast and how surely projects are approved, not the kind of home built; no study
+      in K12 links approval time to rents or prices through added homes, so no effect is reported.
+  single_stair_scenario:
+    status: not_estimated
+    reason: >-
+      No evidence mapping is reviewed for single-stair buildings: no study in K12 estimates rent or price effects of
+      the small apartment buildings the code change makes feasible, so no effect is reported.
+  manufactured_housing_scenario:
+    status: not_estimated
+    reason: >-
+      Manufactured homes placed are not building permits, and their markets (land-lease communities, chattel loans)
+      differ from the conventional homes the per-stock elasticities were measured on, so no effect is reported.
+  office_conversion_scenario:
+    status: not_estimated
+    reason: >-
+      Office-to-home conversions are estimated for two downtowns only, where any rent or price effect would be local;
+      the county-level per-stock elasticities do not apply to them, so no effect is reported.

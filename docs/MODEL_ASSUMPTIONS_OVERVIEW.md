@@ -1,4 +1,4 @@
-<!-- glassbox-sources: {"cycle": "validation/baseline_cycle_bias.json", "hb2185": "docs/generated/runs/pa_hb2185.json", "hb2186": "docs/generated/runs/pa_hb2186.json", "levers": "docs/generated/runs/pa_levers.json", "nh": "docs/generated/runs/nh.json", "run": "docs/generated/runs/pa.json", "sb1346": "docs/generated/runs/pa_sb1346.json"} -->
+<!-- glassbox-sources: {"card": "validation/calibration_card.json", "cycle": "validation/baseline_cycle_bias.json", "power": "validation/experiments/e108c/power.json", "hb2185": "docs/generated/runs/pa_hb2185.json", "hb2186": "docs/generated/runs/pa_hb2186.json", "levers": "docs/generated/runs/pa_levers.json", "nh": "docs/generated/runs/nh.json", "run": "docs/generated/runs/pa.json", "sb1346": "docs/generated/runs/pa_sb1346.json"} -->
 <!-- Numbers in <span class="n"> anchors are checked against the run file they cite by the Rules Gate (R14, tools/brief_check.py); regenerate them, never type them. -->
 
 # Glassbox: Model & Assumptions Overview
@@ -252,6 +252,9 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 | **Undevelopable land is not removed** (steep, wet or flood-prone lots) | over | limit 1 |
 | **Land prices are held fixed after upzoning** | over | limit 2 |
 | **No conversion or lot-split path for middle housing** (teardown only) | under | limit 5 |
+| **No cost step for 3–6 home buildings** (one Portland cost range covers townhomes to large apartment buildings) | unknown | limit 3 |
+| **Homes per project do not depend on lot size** (over on small lots, under on large ones) | unknown | limit 4 |
+| **Portland (Multnomah): negative measured change, inconclusive under the placebo-based test.** Measured change <span class="n" data-src="power" data-path="/rows/3/effect_share" data-rule="dp2">-0.62</span> of the pre-period level of 2–4 unit permits; expected effect over the minimum detectable effect <span class="n" data-src="power" data-path="/rows/3/expected_over_mde_placebo" data-rule="dp2">0.54</span> on the placebo-distribution measure (governs) and <span class="n" data-src="power" data-path="/rows/3/expected_over_mde" data-rule="dp2">2.95</span> on the diagnostic measure; linked to the E-074 hold | over | limit 33; E-107, E-108c |
 | **No reallocation**: homes are counted where built; building moved from places outside a reform is not subtracted | over (reforming area) | limit 6 |
 | **Review procedure is not a setting**: a bill that keeps hearings and one that removes them run the same | unknown | limit 12 |
 | **Fee levels rest on 34 rows from two states**; only 5 Pennsylvania rows are complete | unknown | limit 30; E-101 |

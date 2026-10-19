@@ -20,6 +20,7 @@
  *         [--place <7-digit place> --place-county <5-digit county>] — built and driven by `python -m pipeline.retrocast`.
  */
 
+import { leverRentPrice, type LeverEvidence } from "./rent-price-levers.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
@@ -1821,7 +1822,10 @@ async function main(): Promise<void> {
   // file or a scenario without county draws stops the run on purpose (fail loudly, never report a silent gap). Its elasticity
   // draws use their own seeded streams (drawParameters: seed XOR hash of each id), so no other draw changes.
   const rentPriceOut = asOf ? { status: "not run as of a past date (reporting block; rents, values and elasticities are today's)" } : await (async () => {
-    const rpFile = parseYaml(readFileSync(RP_PARAMS, "utf8")) as AssumptionFile & { scenario_evidence: Record<string, ScenarioEvidence> };
+    const rpFile = parseYaml(readFileSync(RP_PARAMS, "utf8")) as AssumptionFile & { scenario_evidence: Record<string, ScenarioEvidence>; lever_evidence?: Record<string, LeverEvidence> };
+    const leversInRun = ([["min_lot_size_scenario", values["lot-size"]], ["commercial_by_right_scenario", CBR], ["lot_size_cap_scenario", LSC],
+      ["approval_clock_scenario", ACL], ["single_stair_scenario", SST], ["manufactured_housing_scenario", MHL], ["office_conversion_scenario", OCV]] as const)
+      .filter(([, on]) => Boolean(on)).map(([b]) => b);
     const rpErrors = validateAssumptions(rpFile, RP_PARAMS);
     if (rpErrors.length) throw new Error(rpErrors.join("\n"));
     const rpIds = ["rp_rent_elasticity_per_stock", "rp_price_elasticity_per_stock"];
@@ -1860,7 +1864,8 @@ async function main(): Promise<void> {
       elasticities: { rent_per_1pct_stock: rpDist(rpIds[0]!), value_per_1pct_stock: rpDist(rpIds[1]!) },
       counter_evidence: "Molloy, Nathanson and Paciorek (2020) find supply constraints move prices much more than rents; Louie, Mondragon and Wieland (2025) find price growth after income growth does not differ with supply elasticity. Both are why each range reaches 0.",
       scenarios: scenariosRp,
-      ...(lotSize || commercial || lotCap || MHL ? { optional_scenarios: "optional lever scenarios in this run are not covered (no evidence mapping reviewed): not estimated" } : {}),
+      // D-222 (W6): each optional lever in this run, "not estimated" with its reason (assumptions/reporting/rent_price.yaml).
+      ...(leversInRun.length ? { optional_scenarios: leverRentPrice(leversInRun, rpFile.lever_evidence) } : {}),
       context: {
         note: "Context only; neither series enters an estimate.",
         rent_cross_check: fmr ? {
