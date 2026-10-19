@@ -20,6 +20,7 @@ NOT_A_FIT = {
     "cli/run.ts": "the production forecast for one state; sealing it moves WA, NC and MI and stops MT (D-151 trial), so it is held for a pre-registered decision (D-087 open question)",
     "cli/adu-transfer.ts": "California fit; Oregon and New Hampshire comparison (loads every state, uses those three)",
     "pipeline/retrocast.py": "as-of builds copy the table; refits call the back-test, which drops sealed rows",
+    "pipeline/prereg_fresh.py": "seal check of an as-of folder: counts sealed county-years (geoid and year only) and refuses if any is the case's own or lies in a state the as-of run reads; reads no value",
     "cli/golden.ts": "golden outputs (production runs)",
     "pipeline/e123_rental_vacancy.py": "passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads only the back-test rows (sealed county-years already dropped)",
     "pipeline/e122_migration.py": "passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads no permit value itself",

@@ -1,0 +1,51 @@
+{
+ "id": "raleigh_missing_middle_2021",
+ "label": "fresh",
+ "status": "proposed, awaiting Paul (2026-10-19): drafted only so the as-of inputs can be built and archived; the as-of date, the scored quantity and window, the scenario mapping, the unit cap, the Durham share and the judgment overlay are not approved. make prereg-fresh refuses while this field is present.",
+ "open_before_prereg": [
+  "as-of date: fresh_cases.json gives 'e.g. 2021-07-01'; with it the first forecast year is 2022 (the harness starts the forecast after the as-of year) and the five-year window 2022-2026 cannot be scored before the 2026-12-15 submission (BPS 2026 place files come out about May 2027), and the harness refuses a fresh case scored on a sub-window. This draft uses 2020-12-31 (forecast 2021-2025; BPS through 2019, ACS 2014-2018), the last day of the year before adoption. Paul to choose.",
+  "unit cap per lot (pins.middle_max_units): TC-5-20 allows two-unit homes and townhouses in R-6; Missing Middle 2.0 (TC-20-21, 2022-08-08) adds more; not set in this draft (the benchmark's default applies).",
+  "scenario mapping: missing middle plus the parking benchmark, which rests on TC-11-21 (effective 2022-05-14) removing residential parking minimums; fresh_cases.json records that repeal as probable (strike-through not confirmed in the extracted text): confirm it from the ordinance before the parking component is approved. The frequent-transit development option (TC-20-21) and transit overlays (TC-17A-20) are not modelled at city level.",
+  "judgment overlay (validation/retrocasts/raleigh_missing_middle_2021/overlay.yaml: uptake rate, penciling anchor, ramp, single-family-only share): to be derived blind from pre-cutoff zoning text, as D-088 did for Grand Rapids; none exists.",
+  "D-107: check whether an openly licensed City of Raleigh permit source can separate the bundle's units; otherwise state outcome.permit_truth_waiver.",
+  "Durham share (deviation from fresh_cases.json open item 1, which names 2020 Census place-by-county counts): those counts were released 2021-08-12, after the draft as-of date, so the draft uses the as-of ACS (primary_county_share_source). Paul to accept this source or choose another.",
+  "approval: make prereg-fresh needs an \"approved\" record (by Paul, a date, and a D- number logged in docs/DECISIONS.md) and the status field removed."
+ ],
+ "disclosure": "FRESH CASE, DISCLOSURES: as listed in validation/retrocasts/fresh_cases.json for this case (exposure table, the D-118 literature sighting and the E-105 national totals). The national county permit table (data/processed) holds Wake and Durham counties' later years, processed in bulk and cut at the as-of year by the build; their sealed years are dropped from every fit (D-087). TC-2-23 (TOD revisions, effective 2023-11-02, content unverified) falls inside the 2021-2025 scoring window but outside the bundle.",
+ "headline_score": "log error ln((actual+1)/(median+1)); 'inside the 80% range' is reported but the city range (other South-region cities' back-tests) is wide.",
+ "label_reason": "Stage E fresh case (D-074): chosen 2026-10-16 from law text only. Outcomes stay sealed until the pre-registration is committed and pushed and its timestamp proof exists (D-083 amendment); region place files holding its sealed years stay in memory only until it is scored (D-102); its county seal for fits is permanent (D-087).",
+ "reform": "Raleigh, NC: TC-5-20 Missing Middle Housing (ordinance 263-TC-451, adopted 2021-07-06, effective 2021-08-05) with the related 2021-2022 changes (TC-17A-20 transit overlays 2021-10-10, TC-11-21 residential parking minimums removed 2022-05-14 (probable; the strike-through is not confirmed in the extracted text, fresh_cases.json), TC-20-21 Missing Middle 2.0 2022-08-08), scored together as one bundle.",
+ "reform_date": "2021-08-05",
+ "as_of_date": "2020-12-31",
+ "state": "37",
+ "place": {
+  "geoid": "3755000",
+  "name": "Raleigh city",
+  "primary_county": "37183",
+  "other_counties": [
+   "37063"
+  ],
+  "primary_county_home_share": 0.9958,
+  "primary_county_share_source": "ACS 2014-2018 5-year, B25001 housing units, summary level 155 (Raleigh city within Wake and within Durham): the latest release the harness treats as public on 2020-12-31 (pipeline/retrocast.py ACS_RELEASES, conservative rule: the 2015-2019 release, out about 2020-12-10, is not listed, so it counts as public only from 2021-01-01); uv run python -m pipeline.prereg_fresh share raleigh_missing_middle_2021",
+  "structure": "2-4",
+  "components": [
+   "missing_middle",
+   "parking"
+  ]
+ },
+ "horizon_start_year": 2021,
+ "forecast": {
+  "geography": "place",
+  "measure": "with_reform_2_4"
+ },
+ "outcome": {
+  "loader": "pipeline.retrocast_outcomes:place_units_2_4",
+  "years": [
+   2021,
+   2025
+  ],
+  "source": "Census BPS annual place files (South region), downloaded only after pre-registration"
+ },
+ "scoring_rule": "Proposed (awaiting Paul): units in 2-4 unit buildings permitted in the City of Raleigh, 2021-2025 (Census BPS annual place files), against the pre-registered with-reform forecast; pass or fail under the four-condition rule in fresh_cases.json (D-083); headline log error. What the measure can see: new 2-4 unit buildings (two-unit homes and small multi-unit buildings). It cannot see accessory dwellings or units created inside existing structures (BPS counts new buildings only), and townhouses are counted as 1-unit buildings.",
+ "scenario_mapping": "Proposed (awaiting Paul): missing-middle benchmark plus the parking benchmark's uplift on 2-4 unit buildings, as in the Minneapolis case; the city's own BPS 2-4 unit series as baseline; the primary county's (Wake) increment scaled to the city (D-102 primary-county form, Durham part disclosed)."
+}

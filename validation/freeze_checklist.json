@@ -1,0 +1,17 @@
+{
+ "description": "Model-freeze criteria (docs/TUNING-PROGRAM.md, 'Freeze criteria updated (Paul, approved)', 2026-10-17), one entry per item, so `make prereg-fresh` can check that items 5-9 are done before Raleigh and Grand Rapids are pre-registered (item 10). Status 'done' needs evidence (decisions, experiments or commits). Change a status only with Paul's sign-off, in the same commit as the evidence; the freeze tag is cut after it.",
+ "source": "docs/TUNING-PROGRAM.md",
+ "items": [
+  {"item": 1, "text": "Stage D's open items are closed", "status": "done", "evidence": "TUNING-PROGRAM.md marks it done: E-055, E-048, E-069, bias disclosed; E-105 diagnosed, not adopted (D-142)"},
+  {"item": 2, "text": "E-056 is decided", "status": "done", "evidence": "TUNING-PROGRAM.md marks it done"},
+  {"item": 3, "text": "The tuning cases are scored: California, Minneapolis, New Hampshire, Houston, Portland, Austin", "status": "done", "evidence": "TUNING-PROGRAM.md marks it done; validation/calibration_card.json"},
+  {"item": 4, "text": "The County Business Patterns test is run", "status": "done", "evidence": "TUNING-PROGRAM.md marks it done: E-070 held, Stage F closed (D-097)"},
+  {"item": 5, "text": "The lever library is in place (D-103), and every D-priority lever is in the limits register with its bias direction (D-104)", "status": "done", "evidence": "TUNING-PROGRAM.md marks it done (D-103, D-104)"},
+  {"item": 6, "text": "P1 levers 1-5 implemented (commercial land, lot-size caps, shot clocks with third-party review, single-stair, manufactured/modular), each statute-verified, pre-registered, reviewed, evidence-graded, cross-checked where data allow and golden-checked", "status": "open", "evidence": ""},
+  {"item": 7, "text": "The missing-middle re-tune on the scored tuning cases is run and decided (adopted only if it beats the current model leave-one-case-out; includes the Austin SF-3 double count)", "status": "open", "evidence": ""},
+  {"item": 8, "text": "The model-changing weakness fixes are done: W1 evidence base, W2 permit-level truth, W4 Pennsylvania implementation tracker, W6 rent and price module or an explicit 'not estimated'", "status": "open", "evidence": ""},
+  {"item": 9, "text": "Golden tests are re-run on the freeze candidate (masked states by hash only, D-157)", "status": "open", "evidence": ""},
+  {"item": 10, "text": "Raleigh and Grand Rapids are pre-registered from the freeze candidate, after items 5-9 (make prereg-fresh MODEL=<model-freeze-* tag>)", "status": "open", "evidence": ""},
+  {"item": 11, "text": "The locked test set is scored once", "status": "open", "evidence": ""}
+ ]
+}
