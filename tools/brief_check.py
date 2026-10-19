@@ -26,6 +26,7 @@ Anchor markup (the same inline HTML in Markdown and HTML files):
 Sources: HTML <meta name="glassbox-sources" content='{"run": "docs/generated/runs/pa.json", ...}'>;
          Markdown first line <!-- glassbox-sources: {...} -->.
 Usage:  uv run python tools/brief_check.py [--root .]
+        ratio_exp_neg (D-223): a log error shown as a whole-number ratio, exp(-value) to the nearest whole number.
 """
 
 from __future__ import annotations

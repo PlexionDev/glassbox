@@ -337,7 +337,7 @@ test("impact appendix (D-222): the missing-middle starter bill states the model'
   const mm = appendixHtml(buildStarterBill("missing_middle", {}, SNAPS), run, "docs/generated/runs/x.json").html;
   assert.match(mm, /Missing-middle results likely run high/);
   // D-223: the caution sits in the headline item itself.
-  assert.match(mm, /more homes\. <strong>Likely high: missing-middle results likely run high\. In the Portland retrocast the central estimate was about eight times/);
+  assert.match(mm, /more homes\. <strong>Likely high: in the Portland retrocast the central estimate was about eight times/);
   assert.match(mm, /inconclusive under the placebo-based test/);
   for (const ref of ["limit 13", "limit 33", "limit 3", "limit 4", "limit 5", "D-099"]) assert.ok(mm.includes(`data-lit="ref">${ref}</span>`), ref);
   const visible = mm.replace(/<span class="[nk]"[^>]*>[^<]*<\/span>/g, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
