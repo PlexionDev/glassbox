@@ -41,6 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs/d207"
 DEST = ROOT / "validation/experiments/d207/eval_breakdowns.json"
 SPEC = "validation/experiments/d207/spec.json"
+BUILT_FROM = ["validation/baseline_humming_rows.json", "validation/baseline_benchmarks.json", "validation/baseline_cycle_bias.json", "validation/baseline_backtest.json"]
 EP = "data/asof/ca_adu_2017/permits_county_annual.parquet"
 CAL = "validation/baseline_backtest.json"
 E058 = [2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019]
@@ -114,6 +115,9 @@ def build(e058: dict, short: dict, cyc: dict) -> dict:
     cov = lambda rs, lo, hi: round(sum(r["q"][lo] <= r["a"] <= r["q"][hi] for r in rs) / len(rs), 3)
     cell = hr["cells"]["county|total|all"]["coverage"]
     _check("E-058 county five-year coverage 80 / 50", (cov(tot, "p10", "p90"), cov(tot, "p25", "p75")), (cell[I80], cell[I50]))
+    bb = json.loads((ROOT / "validation/baseline_benchmarks.json").read_text())["all"]["forecasters"]["model"]
+    is80 = sum(interval_score(math.log1p(r["a"]), math.log1p(r["q"]["p10"]), math.log1p(r["q"]["p90"]), 0.2) for r in tot) / len(tot)
+    _check("E-058 county 80% interval score (the WIS's alpha = 0.2 term)", round(is80, 3), bb["interval_score_80"])
     for h in range(1, 6):
         c = hr["cells"][f"county|h{h}|all"]
         sub = [r for r in hz if r["h"] == h]
@@ -145,7 +149,8 @@ def build(e058: dict, short: dict, cyc: dict) -> dict:
                  "cycle_phase": "E-108b full-cycle rows (start years 2005-2020), county five-year totals; phases as validation/baseline_cycle_bias.json"},
         "excluded_states": sorted(drop), "excluded_rule": "D-157: Washington, North Carolina, Michigan and Montana dropped before any figure is computed; sealed county-years dropped at load (D-087, D-151); no locked baseline unit exists (validation/locked_test_set.json)",
         "commands": {"e058": " ".join(CMD_E058) + " --short-rows <short rows> --out <rows>", "cycle": " ".join(CMD_CYCLE) + " --out <rows>"},
-        "checks": "rows reproduce the committed E-058 county coverage (80% and 50%; five-year total and years 1-5) and the cycle file's bust, expansion and full-cycle medians: passed",
+        "checks": "rows reproduce the committed E-058 county coverage (80% and 50%; five-year total and years 1-5), its 80% interval score (validation/baseline_benchmarks.json) and the cycle file's bust, expansion and full-cycle medians: passed",
+        "built_from": {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in BUILT_FROM},
         "gating": False, "reference_all_bins": ref, "breakdowns": out,
     }
 

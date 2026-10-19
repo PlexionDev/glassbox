@@ -414,7 +414,7 @@ def release_rows(rel: dict) -> list[dict]:
                 ci = cluster_ci(list(cl.values()), [1, 2], f"releases|{name}|{lab}")
                 n = len(rows)
                 w = {"50 (log width)": r3(median(r["hi50"] - r["lo50"] for r in rows)), "80 (log width)": r3(median(r["hi80"] - r["lo80"] for r in rows))}
-                b = by + (f" [{lab}]" if fr else "") + f" [80% as published (full-support range, FL, OH, MN, AZ): {co['share_of_counties_within_model_range']}]"
+                b = by + (f" [{lab}]" if fr else "") + f" [80% as published (full-support range, FL, OH, MN, AZ): {cov_txt(co['share_of_counties_within_model_range'], '80')}]"
                 out.append(_row("held-out state", "2010 to 2020", b, src + " " + blk, n, len(cl), sum(v[1] for v in cl.values()) / n,
                                 sum(v[2] for v in cl.values()) / n, ci[0], ci[1], None, w, gating=gate,
                                 note=f"range = the one production draws, per county (D-158 amendment: measurement corrected; production ranges since E-145, D-187): "
@@ -1105,8 +1105,16 @@ def with_builder(bb: dict, hr: dict) -> tuple[dict, dict]:
     return bb, {**hr, "state_columns": br["state_columns"], "state_rows": br["state_rows"]}
 
 
+def check_eval(ev: dict) -> None:
+    """D-207: the breakdowns must have been built from the committed back-test files humming reads."""
+    for rel, sha in ev["built_from"].items():
+        if _sha(rel) != sha:
+            raise SystemExit(f"{EVAL} was built from another {rel}: re-run `make eval-breakdowns` (pipeline/eval_breakdowns.py)")
+
+
 def build() -> dict:
     hr = _load(INPUTS[0])
+    check_eval(_load(EVAL))
     bb = _load("validation/baseline_benchmarks.json")
     if hr["main_output_sha256"] != _sha("validation/baseline_benchmarks.json"):
         raise SystemExit("validation/baseline_humming_rows.json was not written with the committed validation/baseline_benchmarks.json: "

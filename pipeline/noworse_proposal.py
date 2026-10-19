@@ -37,25 +37,29 @@ def _load(rel: str) -> dict:
     return json.loads((ROOT / rel).read_text())
 
 
-def judge(kind: str, change: float, se: float | None, margin: float, level: float | None = None) -> dict:
+def judge(kind: str, change: float, se: float | None, margin: float, level: float | None = None, floors_ok: bool = True) -> dict:
     """change: candidate minus production in the worse direction (> 0 = worse); for kind 'score' a rise is divided by
-    production's level (a relative change). Returns the proposed verdict."""
+    production's level (a relative change). floors_ok: the checks the proposal keeps beside the margin (retrocasts:
+    the 1.05 x C0 floor and no case leaving its 80% range). Returns the proposed verdict."""
     if kind == "score" and change > 0 and level is None:
         raise SystemExit("a worse score change needs production's level")
     rel = kind == "score" and level is not None
     worse = change / level if rel else change
     se_r = (se / level if rel else se) if se is not None else None
-    ok = worse <= margin
+    ok = worse <= margin and floors_ok
     units = "relative to production's level" if rel else ("absolute (an improvement; production's level not in the file)" if kind == "score" else "absolute")
+    mixed = kind == "score" and not rel  # log points against a relative margin: 'clear' is not defined
     return {"worse_change": round(worse, 5), "worse_change_units": units, "proposed_margin": margin, "proposed": "pass" if ok else "fail",
-            "clear": bool(ok and se_r is not None and worse + se_r <= margin)}
+            "clear": None if mixed or se_r is None else bool(ok and worse + se_r <= margin)}
 
 
 def item(gate: str, label: str, kind: str, change: float, se: float | None, d191: bool, margin: float, level: float | None = None,
-         level_source: str | None = None, prod=None, cand=None) -> dict:
+         level_source: str | None = None, prod=None, cand=None, floors_ok: bool = True) -> dict:
+    """d191_gate: the recorded verdict of the whole gate (from the file); d191_item: this item alone under the 1-SE rule
+    (change in the worse direction <= its SE), shown so an item is not read as failing because another item failed."""
     return {"gate": gate, "item": label, "kind": kind, "production": prod, "candidate": cand, "change": round(change, 5),
-            "se_paired": se, "d191_gate": "pass" if d191 else "fail", "level": level, "level_source": level_source,
-            **judge(kind, change, se, margin, level)}
+            "se_paired": se, "d191_gate": "pass" if d191 else "fail", "d191_item": None if se is None else ("pass" if change <= se else "fail"),
+            "level": level, "level_source": level_source, **judge(kind, change, se, margin, level, floors_ok)}
 
 
 def sentiment(eid: str, m: dict) -> dict:
@@ -77,7 +81,8 @@ def sentiment(eid: str, m: dict) -> dict:
                         m[f"coverage_{lvl}"]["margin"], prod=v["production"], cand=v["candidate"]))
     n5 = r["N5_retrocasts"]
     its.append(item("N5", "six retrocasts, mean interval score / actual", "score", n5["change"], n5["se_state_bootstrap"], g["N5_retrocasts"],
-                    m["score_retrocasts"]["margin"], n5["production"], "the result file", n5["production"], n5["candidate"]))
+                    m["score_retrocasts"]["margin"], n5["production"], "the result file", n5["production"], n5["candidate"],
+                    floors_ok=n5["ratio_to_C0"] <= 1.05 and not n5["left_80_range"]))
     target = {"T1 state annual mean absolute log error, years 1-2, falls by more than one SE": g["T1_target_improves_by_more_than_1se"]}
     return {"experiment": r["id"], "file": f"validation/sentiment/{eid}_result.json", "targets": target, "items": its, "d191_decision": r["decision"]}
 
@@ -88,23 +93,24 @@ def e152(m: dict) -> dict:
     bb = _load("validation/baseline_benchmarks.json")["all"]["forecasters"]["model"]
     hum = {p["benchmark_name"]: p["model"] for p in _load("validation/humming.json")["criteria"][2]["parts"]}
     its = [item("NW1", "county mean absolute log error", "score", r["county_mae"]["change"], r["county_mae"]["se_paired_state_clustered"], g["NW1_county_skill"],
-                m["score_county"]["margin"], bb["mean_abs_log_error"], "validation/baseline_benchmarks.json all/forecasters/model (E-058 rows)"),
+                m["score_county"]["margin"], bb["mean_abs_log_error"], "current production level: validation/baseline_benchmarks.json all/forecasters/model (E-058 rows)"),
            item("NW2", "state mean absolute log error", "score", r["state_mae"]["change"], r["state_mae"]["se_paired_state_clustered"], g["NW2_state_skill"],
-                m["score_state"]["margin"], hum["last1"], "validation/humming.json criterion 3, state level model (E-058 rows)")]
+                m["score_state"]["margin"], hum["last1"], "current production level: validation/humming.json criterion 3, state level model (E-058 rows)")]
     for k, v in r["coverage"].items():
         lvl, pct = k.split("_")
         nom = NOMINAL[pct]
         its.append(item("NW3", f"|coverage - nominal|, {lvl} {pct}%", "coverage", abs(v["candidate"] - nom) - abs(v["production"] - nom),
                         v["se_paired_state_clustered"], g["NW3_coverage_80_50_county_state"], m[f"coverage_{lvl}"]["margin"], prod=v["production"], cand=v["candidate"]))
     its.append(item("NW4", "county 80% interval score", "score", r["county_interval_score_80"]["change"], r["county_interval_score_80"]["se_paired_state_clustered"],
-                    g["NW4_county_interval_score_80"], m["score_county"]["margin"], bb["interval_score_80"], "validation/baseline_benchmarks.json all/forecasters/model (E-058 rows)"))
+                    g["NW4_county_interval_score_80"], m["score_county"]["margin"], bb["interval_score_80"], "current production level: validation/baseline_benchmarks.json all/forecasters/model (E-058 rows)"))
     rb = r["rural_bias"]
     its.append(item("NW5", "|bias|, rural", "bias", abs(rb["candidate"]) - abs(rb["production"]), rb["bootstrap_se"], g["NW5_rural_bias"], m["bias"]["margin"],
                     prod=rb["production"], cand=rb["candidate"]))
     rc = r["retrocasts"]
     c0 = [c["is_over_actual"] for c in rc["cases"] if c["candidate"] == "C0"]
     its.append(item("NW6", "six retrocasts, mean interval score / actual", "score", rc["mean_change_is_over_actual"], rc["se_paired_clustered_by_case_state"],
-                    g["NW6_retrocasts"], m["score_retrocasts"]["margin"], round(sum(c0) / len(c0), 5), "mean of the file's C0 cases"))
+                    g["NW6_retrocasts"], m["score_retrocasts"]["margin"], round(sum(c0) / len(c0), 5), "mean of the file's C0 cases",
+                    floors_ok=not rc["left_80_range"]))
     its.append(item("NW7", "downturn (2005-2009 starts) county mean absolute log error", "score", r["downturn"]["change"], r["downturn"]["se_paired_state_clustered"],
                     g["NW7_downturn_2005_2009_county_mae"], m["score_county"]["margin"]))
     targets = {k: v for k, v in g.items() if k.startswith("T")}

@@ -22,7 +22,13 @@
   "e058": "node cli/baseline-backtest.ts --origins 2010,2011,2012,2013,2014,2016,2018,2019 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --calibrate-from validation/baseline_backtest.json --loo --rows yes --row-decimals 6 --row-quantiles --exclude-sealed --short-years 5 --short-rows <short rows> --out <rows>",
   "cycle": "node cli/baseline-backtest.ts --origins 2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --calibrate-from validation/baseline_backtest.json --loo --rows yes --row-decimals 6 --row-quantiles --out <rows>"
  },
- "checks": "rows reproduce the committed E-058 county coverage (80% and 50%; five-year total and years 1-5) and the cycle file's bust, expansion and full-cycle medians: passed",
+ "checks": "rows reproduce the committed E-058 county coverage (80% and 50%; five-year total and years 1-5), its 80% interval score (validation/baseline_benchmarks.json) and the cycle file's bust, expansion and full-cycle medians: passed",
+ "built_from": {
+  "validation/baseline_humming_rows.json": "b1fb776c8ff32cde966cb440d7c46543a800acc963c90b22c44f24cac760fe64",
+  "validation/baseline_benchmarks.json": "0bdf22abc66e048234d256b462295f24dc87f358c335432da8ee898750c77411",
+  "validation/baseline_cycle_bias.json": "30dc3cd729515129622ad2eabb620ca407608023cebef5945f49cae2689844af",
+  "validation/baseline_backtest.json": "b22597f1bef8810689c754575b8683a9a0593f128bcc398a4766c1a69f79f2f8"
+ },
  "gating": false,
  "reference_all_bins": {
   "five_year_total_e058": {

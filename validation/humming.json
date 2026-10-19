@@ -1213,7 +1213,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 65-74 -> 75-84 [eight states pooled (D-188: sets the status)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716]",
+     "breakdown": "releases, owners 65-74 -> 75-84 [eight states pooled (D-188: sets the status)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout + holdout_fresh",
      "n_obs": 474,
      "n_independent_cases": 8,
@@ -1244,7 +1244,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 65-74 -> 75-84 [FL, OH, MN, AZ (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716]",
+     "breakdown": "releases, owners 65-74 -> 75-84 [FL, OH, MN, AZ (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout",
      "n_obs": 257,
      "n_independent_cases": 4,
@@ -1275,7 +1275,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 65-74 -> 75-84 [VT, NE, OK, NM (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716]",
+     "breakdown": "releases, owners 65-74 -> 75-84 [VT, NE, OK, NM (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout_fresh",
      "n_obs": 217,
      "n_independent_cases": 4,
@@ -1306,7 +1306,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 75-plus -> 85-plus [eight states pooled (D-188: sets the status)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996]",
+     "breakdown": "releases, owners 75-plus -> 85-plus [eight states pooled (D-188: sets the status)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout + holdout_fresh",
      "n_obs": 474,
      "n_independent_cases": 8,
@@ -1337,7 +1337,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 75-plus -> 85-plus [FL, OH, MN, AZ (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996]",
+     "breakdown": "releases, owners 75-plus -> 85-plus [FL, OH, MN, AZ (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout",
      "n_obs": 257,
      "n_independent_cases": 4,
@@ -1368,7 +1368,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 75-plus -> 85-plus [VT, NE, OK, NM (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996]",
+     "breakdown": "releases, owners 75-plus -> 85-plus [VT, NE, OK, NM (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout_fresh",
      "n_obs": 217,
      "n_independent_cases": 4,
@@ -4655,7 +4655,7 @@
   "validation/baseline_cycle_bias.json": "30dc3cd729515129622ad2eabb620ca407608023cebef5945f49cae2689844af",
   "validation/experiments/e108c/power.json": "6eaf7328430e6d4ab4afacd5e6f6d99c915d097070dd29d22aace8502f54dc90",
   "validation/experiments/e107/diagnosis.json": "0bc42f7f13252a3f64536ad3576089ff4c2385b75a9abb59deee2497fd1ee020",
-  "validation/experiments/d207/eval_breakdowns.json": "221b95d60831b6838311979900766e8b14b34308a9c93cb4445fb762d9b69032",
+  "validation/experiments/d207/eval_breakdowns.json": "4c5d559fc5b5c7085a538c225926fc6abae19175da1bd0ab60f44efe25f9cb34",
   "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
   "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
   "validation/retrocasts/nh_adu_2017/quantiles.json": "4ef15099914aeb84ab8f8a7ecda2a49fe7bc193b95ea30f5ee08e30ba54e7926",

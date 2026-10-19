@@ -85,3 +85,22 @@ def test_proposal_is_marked_and_not_applied():
     text = (ROOT / "docs/TUNING-PROGRAM.md").read_text()
     assert "PROPOSED, not in force" in text and "not applied retroactively" in text
     assert "D-191" in text and "Decision recorded (D-191)" in text
+
+
+def test_side_by_side_table_matches_the_json():
+    doc = json.loads((ROOT / "validation/experiments/d207/noworse_side_by_side.json").read_text())
+    text = (ROOT / "docs/TUNING-PROGRAM.md").read_text()
+    for x in doc["experiments"]:
+        f191 = ", ".join(g for g, v in x["gates"].items() if v["d191"] == "fail") or "none"
+        fp = ", ".join(g for g, v in x["gates"].items() if v["proposed"] == "fail") or "none"
+        row = f"| {x['experiment']} | {'pass' if x['targets_pass'] else 'fail'} | {f191} | {fp} | {x['outcome_d191']} | {x['outcome_if_proposed_rule']} (not applied) |"
+        assert row in text, row
+        assert x["outcome_d191"] == "reject" and x["d191_decision"].startswith(("REJECT", "reject"))
+
+
+def test_humming_refuses_stale_breakdowns():
+    ev = json.loads(eb.DEST.read_text())
+    humming.check_eval(ev)
+    bad = {**ev, "built_from": {**ev["built_from"], "validation/baseline_humming_rows.json": "0" * 64}}
+    with pytest.raises(SystemExit):
+        humming.check_eval(bad)

@@ -42,7 +42,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming briefs briefs-runs briefs-pdf
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -251,6 +251,14 @@ profile:
 # Humming criteria report (docs/TUNING-PROGRAM.md; D-143): reads committed validation outputs only (seconds).
 humming:
 	uv run --frozen python -m pipeline.humming $(if $(HUMMING_DIR),--out-dir $(HUMMING_DIR),)
+
+# D-207: coverage and weighted interval score by horizon, county size, county type and cycle phase (runs the back-test; reporting only),
+# and the proposed no-worse rule beside D-191 (reads committed result files only). Re-run make humming after eval-breakdowns.
+eval-breakdowns:
+	uv run --frozen python -m pipeline.eval_breakdowns
+
+noworse-proposal:
+	uv run --frozen python -m pipeline.noworse_proposal
 
 experiments:
 	uv run --frozen python -m pipeline.experiments render

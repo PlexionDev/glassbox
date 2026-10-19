@@ -100,7 +100,9 @@ def build() -> dict:
     rows: list[dict] = []
 
     def add(area: str, metric: str, target: str, value, st: str, source: str, detail=None):
-        rows.append({"area": area, "metric": metric, "target": target, "value": value, "status": st, "source": source, "detail": detail})
+        # D-207: a float value under the 70–90% target is an 80% coverage figure (rendered beside its target)
+        rows.append({"area": area, "metric": metric, "target": target, "value": value, "status": st, "source": source, "detail": detail,
+                     **({"coverage_level": 80} if target == "70–90%" and isinstance(value, float) else {})})
 
     lots = _load(V / "eligible_lots_validation.json")
     sigma = _load(V / "sigma_calibration.json")
@@ -323,8 +325,8 @@ def render(card: dict, label: str | None) -> str:
            "| Area | Metric | Target | Value | Status | Source |", "|---|---|---|---|---|---|"]
     for r in card["rows"]:
         v = r["value"]
-        if r["target"] == "70–90%" and isinstance(v, float):
-            v = cov_txt(v, 80)  # D-207: every coverage figure beside its target
+        if r.get("coverage_level") and isinstance(v, float):
+            v = cov_txt(v, r["coverage_level"])  # D-207: every coverage figure beside its target
         v = "—" if v is None else (f"{v:.3f}".rstrip("0").rstrip(".") if isinstance(v, float) else v)
         out.append(f"| {r['area']} | {r['metric']} | {r['target']} | {v} | {r['status']} | {r['source']} |")
     counts = {s: sum(r["status"] == s for r in card["rows"]) for s in ("meets", "misses", "reported", "not yet measured")}
