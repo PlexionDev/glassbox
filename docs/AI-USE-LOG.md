@@ -789,3 +789,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | As-of records refreshed for the edited case file and overlays (tables unchanged) | make asof-fresh checks |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Raleigh overlay exposure row marked approved (D-210) | reviewer LOW |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | As-of records refreshed after the fresh_cases.json edit (tables unchanged) | make asof-fresh checks |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | D-210 amendment (routine, coordinator): parking requirement by the building type the model represents; Raleigh two-unit row quoted (stays 2); Grand Rapids 2.0 corrected to 1.51 (two-family 2.0 and multiple-family 1.5, weighted by the model's building mix), pre-registration corrections | overlay validator; tests/python/test_prereg_fresh.py; no outcome read |

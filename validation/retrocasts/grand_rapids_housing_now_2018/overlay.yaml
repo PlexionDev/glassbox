@@ -135,28 +135,30 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-16
   - id: parking_spaces_required_per_unit
-    label: Parking spaces Grand Rapids's zoning required per two-family home before Housing NOW! (pre-reform ordinance)
-    value: 2
+    label: Parking spaces Grand Rapids's zoning required per home before Housing NOW!, weighted by the model's building mix (pre-reform ordinance)
+    value: 1.51
     distribution: { type: fixed }
     units: spaces per home
     source: >-
       Chapter 61 Zoning Ordinance, Table 5.10.04.C, edition "Last Amended October 23, 2018" (city PDF created
-      2018-11-16, before the 2018-12-17 as-of date): two-family dwelling 2.0 spaces per unit in districts outside
-      the TN-TCC, TN-TOD, TN-MDR, TN-TBA, MCN-TOD and MON-TOD columns, which covers the LDR corner lots that carry
-      almost all of the case's lot share; the same 2.0 as in the 12-15-15 edition (Table 5.10.04.E). TN-MDR
-      lots (about half a point of the share) required 1.5 per two-family and 1.25 per multiple-family home; not
-      weighted in (judgment, small). The model prices mostly 3-4 unit buildings here (cap 4); the ordinance's
-      multiple-family row is 1.5 per home (plus 0.25 per bedroom above 2) in all other districts; 2.0 follows the
-      two-family channel that carries the lot share (choice flagged for Paul, D-210).
+      2018-11-16, before the 2018-12-17 as-of date and before Ordinance 2018-69), "All Other Zone Districts" column
+      (the LDR lots that carry almost all of the case's lot share): two-family dwelling 2.0 per unit (2-unit
+      buildings); multiple-family dwelling 1.5 per unit (3-4 unit buildings; the extra 0.25 per bedroom above 2 is
+      left out, judgment). The 12-15-15 edition (Table 5.10.04.E) gives the same 2.0 and 1.5. Weighted by homes in
+      the model's own building mix for this case (an input): homes per project from mm_units_per_project
+      (triangular 2 / 4 / 6), rounded and held to 2-4 by the case's cap, gives 2-unit buildings with probability
+      0.03125, 3-unit 0.25 and 4-unit 0.71875; homes in 2-unit buildings are 1.7% of all homes, so
+      (0.0625 x 2.0 + 3.625 x 1.5) / 3.6875 = 1.508, rounded to 1.51. TN-MDR lots (about half a point of the
+      share; 1.5 two-family, 1.25 multiple-family) are not weighted in (judgment, small).
     citation: >-
       http://web.archive.org/web/20190217211511/https://www.grandrapidsmi.gov/files/assets/public/departments/development-center/files/starting-and-running-a-business/zoning-ordinance.pdf ;
       http://web.archive.org/web/20160910043150/http://grcity.us:80/design-and-development-services/Planning-Department/Documents/ZONING_ORDINANCE_Last_Amended_12-15-15_WEB_LINKS.pdf
     rationale: >-
-      Correction before pre-registration (Paul, 2026-10-19, D-210): the case used the production default (1.5,
-      uniform 1.0-2.0, set for Pennsylvania); Grand Rapids's own pre-reform requirement replaces it, as for Raleigh.
-      Read by a blind reviewer from the city's archived ordinance only. An input, not an outcome. Fixed because it
-      is the legal minimum; spaces actually provided can differ (adjustments, builders above the minimum), which
-      the fixed value leaves out (small).
+      Correction before pre-registration (Paul, 2026-10-19, D-210; applied per building type under Paul's rule, D-210
+      amendment): the case had used the production default (1.5, uniform 1.0-2.0, set for Pennsylvania);
+      the ordinance requirement for the building type the model represents replaces it, weighted by the model's mix.
+      Fixed because it is the legal minimum; spaces actually provided can differ (left out, small). Read by a blind
+      reviewer from the city's archived ordinance only. An input, not an outcome.
     evidence: rule
     last_reviewed: 2026-10-19
   - id: adu_prior_mature_rate_urban

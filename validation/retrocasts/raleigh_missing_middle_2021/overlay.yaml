@@ -155,8 +155,9 @@ parameters:
     distribution: { type: fixed }
     units: spaces per home
     source: >-
-      Raleigh UDO Sec. 7.1.2.C, 6th supplement (effective 2018-09-01): "Single-unit living (all parking on lot)
-      2 spaces per unit", and two-unit living the same. Unchanged on 2020-12-31: TC-1(A)-20 (ordinance
+      Raleigh UDO Sec. 7.1.2.C, 6th supplement (effective 2018-09-01), the row for the building type the model
+      represents (2-home cap): "Two-unit living (all parking on lot) 2 spaces per unit" (identical to the
+      single-unit row; no district or lot condition on that page). Unchanged on 2020-12-31: TC-1(A)-20 (ordinance
       2020-119-TC-434, effective 2020-07-12) changed only multi-unit rows, and TC-11-21 (2022) strikes the same
       "2 spaces per unit" as the existing text.
     citation: >-
