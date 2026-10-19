@@ -573,7 +573,7 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
             "independent_cases": "distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows)",
             "width": "median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50)",
             "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
-            "held_out_only": "back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; earlier note: lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
+            "held_out_only": "back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
         },
         "rows": rows, "retrocast_cases": cases, "plot": plot,
         "leak_free_origins": leak_free_coverage(),
@@ -1028,9 +1028,9 @@ def markdown(doc: dict) -> str:
     old = [r for r in c1["rows"] if r["source"] == SRC_OLD]
     if safe:
         o += ["Back-test coverage (G0, D-206): origin-safe widths (rolling-origin; origins 2016, 2018, 2019) set the status: "
-              + "; ".join(f"{r['level']} {r['coverage_80']} vs 80% target (band 70-90)" for r in safe)
-              + ". Beside it, all origins with 2010-2014 widths from later outcomes: "
-              + "; ".join(f"{r['level']} {r['coverage_80']}" for r in old) + ".", ""]
+              + "; ".join(f"{r['level']} {cov_txt(r['coverage_80'], '80')}" for r in safe)
+              + ". Beside it, all origins with 2010-2014 widths from later outcomes (does not set the status): "
+              + "; ".join(f"{r['level']} {cov_txt(r['coverage_80'], '80')}" for r in old) + ".", ""]
     o += ["Definitions:", ""]
     o += [f"- **{k.replace('_', ' ')}**: {v}." for k, v in c1["definitions"].items()]
     o += ["", "![Calibration plot](humming/calibration.svg)", "", "![PIT histogram](humming/pit.svg)", "",

@@ -19,7 +19,7 @@ Summary: 2 met, 4 not met, 2 not yet measurable.
 
 80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts.
 
-Back-test coverage (G0, D-206): origin-safe widths (rolling-origin; origins 2016, 2018, 2019) set the status: county 0.78 vs 80% target (band 70-90); state 0.94 vs 80% target (band 70-90). Beside it, all origins with 2010-2014 widths from later outcomes: county 0.727; state 0.749.
+Back-test coverage (G0, D-206): origin-safe widths (rolling-origin; origins 2016, 2018, 2019) set the status: county 0.780 vs 80% target (band 70–90%); state 0.940 vs 80% target (band 70–90%). Beside it, all origins with 2010-2014 widths from later outcomes (does not set the status): county 0.727 vs 80% target (band 70–90%); state 0.749 vs 80% target (band 70–90%).
 
 Definitions:
 
@@ -29,7 +29,7 @@ Definitions:
 - **independent cases**: distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows).
 - **width**: median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50).
 - **gating**: rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146).
-- **held out only**: back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; earlier note: lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored.
+- **held out only**: back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored.
 
 ![Calibration plot](humming/calibration.svg)
 
@@ -306,7 +306,7 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | validation/baseline_humming_rows.json | `b1fb776c8ff32cde...` |
 | validation/baseline_benchmarks.json | `0bdf22abc66e0482...` |
 | validation/baseline_benchmarks_builder.json | `dd769175ac821253...` |
-| validation/baseline_humming_rows_rolling.json | `4b7a420a64954037...` |
+| validation/baseline_humming_rows_rolling.json | `94ab2a94c9d690bb...` |
 | validation/baseline_benchmarks_rolling.json | `ad78e407f79a7d25...` |
 | validation/baseline_humming_rows_builder.json | `605dd39c76a19e08...` |
 | validation/eligible_lots_validation.json | `729be56482dfd042...` |

@@ -1,6 +1,6 @@
 # Model scorecard
 
-Generated 2026-10-19T11:53:05 by `make scorecard`. State runs: 42 19a32886c102, 33 97f48db70537. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-19T12:00:37 by `make scorecard`. State runs: 42 19a32886c102, 33 97f48db70537. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -8,7 +8,9 @@ Generated 2026-10-19T11:53:05 by `make scorecard`. State runs: 42 19a32886c102, 
 | Range honesty | Lot room: held-out counties inside their 80% range | 70–90% | 0.774 vs 80% target (band 70–90%) | meets | validation/eligible_lots_validation.json |
 | Range honesty | Releases, owners 65–74 → 75–84: held-out counties inside the 80% range production draws (eight held-out states pooled (D-188): FL, OH, MN, AZ leave-one-state-out and VT, NE, OK, NM never in the fit) | 70–90% | 0.774 vs 80% target (band 70–90%) | meets | validation/release_validation_states.json |
 | Range honesty | Releases, owners 75+ → 85+: held-out counties inside the 80% range production draws (eight held-out states pooled (D-188): FL, OH, MN, AZ leave-one-state-out and VT, NE, OK, NM never in the fit) | 70–90% | 0.838 vs 80% target (band 70–90%) | meets | validation/release_validation_states.json |
-| Range honesty | Baseline: actual five-year county permits inside the 80% range (production ranges fitted without the scored origin or any overlapping one; origins 2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019) | 70–90% | 0.727 vs 80% target (band 70–90%) | meets | validation/baseline_benchmarks.json |
+| Range honesty | Baseline: actual five-year county permits inside the 80% range, origin-safe widths (rolling-origin pools; origins 2016, 2018, 2019) | 70–90% | 0.780 vs 80% target (band 70–90%) | meets | validation/baseline_benchmarks_rolling.json |
+| Range honesty | Baseline: actual five-year state permits inside the 80% range, origin-safe widths (rolling-origin pools) | 70–90% | 0.940 vs 80% target (band 70–90%) | misses | validation/baseline_benchmarks_rolling.json |
+| Range honesty | Baseline, all origins (shown beside; widths of origins 2010-2014 use LATER outcomes): actual five-year county permits inside the 80% range (origins 2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019) | 70–90% | 0.727 vs 80% target (band 70–90%) | reported | validation/baseline_benchmarks.json |
 | Range honesty | ADU uptake: held-out counties inside the 80% range | 70–90% | — | not yet measured | Stage A item 1 (uptake ranges per county) |
 | Range honesty (D-207 breakdowns) | Baseline back-test, forecast horizon: year 1 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 21,640 rows, 46 states) | 70–90% (reported, not gating) | 0.852 vs 80% target (band 70–90%); 50%: 0.612 vs 50% target (band 40–60%); WIS 0.328 (SE 0.011) | reported | validation/experiments/d207/eval_breakdowns.json |
 | Range honesty (D-207 breakdowns) | Baseline back-test, forecast horizon: year 2 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 21,640 rows, 46 states) | 70–90% (reported, not gating) | 0.795 vs 80% target (band 70–90%); 50%: 0.517 vs 50% target (band 40–60%); WIS 0.372 (SE 0.013) | reported | validation/experiments/d207/eval_breakdowns.json |
@@ -47,4 +49,4 @@ Generated 2026-10-19T11:53:05 by `make scorecard`. State runs: 42 19a32886c102, 
 | Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 
-Summary: 16 meets, 2 misses, 20 reported, 4 not yet measured.
+Summary: 16 meets, 3 misses, 21 reported, 4 not yet measured.

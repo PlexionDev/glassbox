@@ -803,7 +803,7 @@ async function main(): Promise<void> {
     const r3h = (x: number) => Math.round(x * 1000) / 1000;
     const medOf = (xs: number[]) => r3h(quantile(Float64Array.from(xs).sort(), 0.5));
     const doc = {
-      description: "Baseline back-test calibration cells for the humming report (D-143), from the production draws of the benchmark-table run (leave-one-origin-out ranges, sealed county-years dropped). Coverage of central ranges at 10-90%, mid-rank PIT histogram (10 bins), median widths (absolute units; relative = width / max(1, p50)), observations, folds (distinct state x start-year) and per-state counts [n, hits at each level, PIT bins] for cluster bootstraps; and state-origin rows with the benchmark points.",
+      description: `Baseline back-test calibration cells for the humming report (D-143), from the production draws of the benchmark-table run (${values["loo-rolling"] ? "rolling-origin ranges: only outcomes observed by each origin, D-206" : "leave-one-origin-out ranges"}, sealed county-years dropped). Coverage of central ranges at 10-90%, mid-rank PIT histogram (10 bins), median widths (absolute units; relative = width / max(1, p50)), observations, folds (distinct state x start-year) and per-state counts [n, hits at each level, PIT bins] for cluster bootstraps; and state-origin rows with the benchmark points.`,
       settings, main_output: values.out, main_output_sha256: sha256(values.out!), levels: LEVELS,
       cells: Object.fromEntries([...cells].sort((a, b) => a[0].localeCompare(b[0])).map(([k, c]) => [k, {
         n: c.n, folds: c.folds.size, coverage: c.hits.map((h) => r3h(h / c.n)), pit_hist: c.hist,
