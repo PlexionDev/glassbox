@@ -1,0 +1,32 @@
+{
+ "description": "E-152 split-5plus candidate (cli/baseline-backtest.ts --split-5plus): pools as E-120 (pool origins, other states, non-overlapping windows), 5+ aggregated by state (diagnosis rule)",
+ "pool_origins": [
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2016,
+  2018,
+  2019
+ ],
+ "k_grid": [
+  0,
+  1,
+  2,
+  5,
+  10,
+  20,
+  50,
+  100,
+  200,
+  500,
+  1000,
+  2000,
+  5000
+ ],
+ "share_bands": [
+  30,
+  300
+ ]
+}
