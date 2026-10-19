@@ -890,3 +890,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-223: missing-middle 'likely high' caution beside every missing-middle headline (briefs, PSC, app, starter appendix); ratio_exp_neg R14 rule; caution test | make briefs-pdf (R14, R16 pass); make test; law tests; goldens; code-reviewer |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-223 review fixes: appendix ratio tied to the card by test; bundles' embedded display rules carry the field; spec list from the specs; ratio_exp_neg documented and unit-tested; D-223 wording | code-reviewer |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | brief_check docstring: ratio_exp_neg listed with the rules (D-223) | tests/python/test_briefs.py |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the missing-middle headline caution (review APPROVE). | Branch reviewed; tests and golden green on the merge |
