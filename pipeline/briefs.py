@@ -728,7 +728,7 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
             out.append(["The decisive-assumption panel and the district results are the detached ADUs' (no panel or district split "
                         "is computed for the all-types total)."])
     if spec.bill in ("hb2186", "sb1346"):
-        # The loopholes the bill leaves open that the model does not price push the estimate too high (D-200).
+        # The loopholes the bill leaves open that the model does not price push the estimate too high (D-201).
         own = dur_bill(spec)[0]
         hi = [j for j, x in enumerate(c.s["dur"].v("/too_high")) if x["bill"] == own]
         if hi and full:
@@ -1125,8 +1125,8 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
     est = []
     for j, e in enumerate(c.s["dur"].v("/estimates")):
         b = f"/estimates/{j}"
-        label = [Lit("interval", "80%"), " range "] if e["interval"] == "eighty_percent" else ["approximate range (difference of the two runs' percentiles) "]
-        # Both directions of bias (D-200): each reason, low or high; conflicting reasons make the direction uncertain.
+        label = [Lit("interval", "80%"), " range "] if e["interval"] == "eighty_percent" else ["approximate range with no stated coverage level (difference of the two runs' percentiles) "]
+        # Both directions of bias (D-201): each reason, low or high; conflicting reasons make the direction uncertain.
         why: list[Seg] = []
         for k, x in enumerate(e["biases"]):
             why += (["; "] if why else []) + [f"{x['direction']}: ", c.text("dur", f"{b}/biases/{k}/reason")]

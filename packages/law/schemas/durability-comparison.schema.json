@@ -284,6 +284,24 @@
           }
         }
       }
+    },
+    "coverage_pairing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "checked"
+      ],
+      "description": "The coverage-gap pair check (D-201): SB 1346's run without the clock and what it shows.",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{12}$"
+        },
+        "checked": {
+          "type": "string"
+        }
+      }
     }
   },
   "$defs": {

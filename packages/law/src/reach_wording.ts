@@ -77,16 +77,16 @@ export function subjects(snap: Snap): Subject[] {
 }
 
 const REACH_VERB = /\b(extends?|extending|extended|covers?|covering|covered|reach(?:es)?|reaching|applies (?:to|in)|apply (?:to|in)|governs?|includes?)\b/gi;
-const EXCLUDE = /\b(excludes?|excluded|excluding|omits?|omitted|leaves? out|left out|leaves?(?= [^,;.]{1,60} outside)|does not (?:reach|govern|cover|apply (?:to|in))|do not (?:reach|govern|cover|apply (?:to|in))|not reached|outside)\b/gi;
+const EXCLUDE = /\b(excludes?|excluded|excluding|omits?|omitted|leaves? out|left out|leaves?(?= [^,;.]{1,60} outside)|does not (?:reach|govern|cover|apply (?:to|in))|do not (?:reach|govern|cover|apply (?:to|in))|(?:was|is|has been) (?:not|never) applied (?:to|in)|not reached|outside)\b/gi;
 const NEGATION = /\b(not|no|never|neither|nor|without)\b|n't\b/i;
 // A clause that excludes, or that asks (a home-rule question for counsel is a question, not a statement of reach).
 const EXCLUDED_NEAR = /\b(not|no|never|neither|nor|without|excludes?|excluded|excluding|leaves? out|left out|outside|other than|except|drops? out|dropped|whether|question)\b|n't\b/i;
 const BREAK = /[;:]|, (?:which|where|so|but)\b/;
 // Words that mark a statement about an uncertain reach as a reading, not a settled fact (D-201).
 // Specific phrases only (D-201 review): "reading" alone or any D-number is not a hedge; the row's own decision is.
-const HEDGE = /\bproject reading\b|\bnot a court decision\b|\bquestion for counsel\b|\bfor counsel\b|\bwhether\b|\buncertain\b|\b(?:Title 53|standard|MPC|Planning Code) reading\b/i;
+const HEDGE = /\bproject reading\b|\bnot a court decision\b|\bquestion for counsel\b|\bfor counsel\b|\bwhether\b[^.;]{0,80}\b(?:reach|govern|charter|cover|appl)|\buncertain\b|\b(?:Title 53|standard|MPC|Planning Code) reading\b/i;
 /** A place named before a passive reach phrase ("Philadelphia is not governed by the MPC", "falls outside SB 1346"). */
-const PASSIVE = /\b(?:are|is)(?: not)? (?:governed|covered|reached) by\b|\bfalls? outside\b/gi;
+const PASSIVE = /\b(?:are|is)(?: not)? (?:governed|covered|reached) by\b|\b(?:falls?|lies?) outside\b|\b(?:are|is) not subject to\b/gi;
 
 /** Sentences of a text: block elements (cells, list items, paragraphs, headings) and line breaks end a sentence. */
 export function sentences(text: string): string[] {

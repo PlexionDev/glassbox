@@ -39,7 +39,7 @@ import { docx } from "./docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "./render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, type Kind, type StarterBill } from "./starter.ts";
 import { buildNHStarterBill, checkNHStarterBill, NH_TEMPLATES } from "./starter_nh.ts";
-import { estimates, library, loopholeRecords, MIDDLE_NOT_ASSESSED, prevalencePA, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, statusText, type BillNo, type Finding } from "./loopholes.ts";
+import { clockIndependence, estimates, library, loopholeRecords, MIDDLE_NOT_ASSESSED, prevalencePA, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, statusText, type BillNo, type Finding } from "./loopholes.ts";
 import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, starterEstimatesExtract, starterEstimatesHtml, starterReportHtml, verifyExtract, verifyStarterExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
 import { checkTarget, reachHtml, type CheckResult } from "./reach.ts";
@@ -87,10 +87,10 @@ export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
   const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { levers: { type: "string" }, out: { type: "string" }, root: { type: "string" },
     settings: { type: "string" }, edits: { type: "string" }, fixture: { type: "boolean", default: false }, run: { type: "string" },
-    "run-hb": { type: "string" }, "run-sb": { type: "string" }, "export-durability": { type: "boolean", default: false }, state: { type: "string", default: "pa" } } });
+    "run-hb": { type: "string" }, "run-sb": { type: "string" }, "run-sb-noclock": { type: "string" }, "export-durability": { type: "boolean", default: false }, state: { type: "string", default: "pa" } } });
   const USAGE = "usage: node packages/law/src/cli.ts levers <doc.json> | bundle <run.json> [--levers <doc.json>] [--out <file>] | impact [<bundle.json>] | status [--root <repo>] | snapshot [<snapshot.json>] | starter <adu|missing_middle> [...] | pdf <dir>";
   if ((cmd === "levers" || cmd === "bundle") && !positionals[0]) { console.error(USAGE); return 2; }
-  for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run, values["run-hb"], values["run-sb"]]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
+  for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run, values["run-hb"], values["run-sb"], values["run-sb-noclock"]]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
   if (cmd === "levers") {
     const doc = readJson(positionals[0]!);
     const errs = checkLeverSettings(doc);
@@ -169,7 +169,7 @@ export function normalizeLegacy(snap: any): any {
     .replace(/;?\s*Paul's ruling (?:recorded in decision|\d{4}-\d{2}-\d{2})/g, "; project decision recorded").replace(/\bthe fallback Paul approved\b/g, "the fallback approved")
     .replace(/\bPaul from personal reading\b/g, "the project lead from personal reading").replace(/\bPaul\b/g, "the project lead").replace(/\bruling\b/g, "reading");
   // Official text (statute and bill text, quotes, titles, status entries) is never touched.
-  const OFFICIAL = new Set(["text", "lines", "quote", "title", "status_history", "sponsors", "versions_text"]);
+  const OFFICIAL = new Set(["text", "lines", "quote", "title", "heading", "citation", "caption", "status_history", "sponsors", "versions_text"]);
   const walk = (x: any): any => Array.isArray(x) ? x.map(walk) : x && typeof x === "object"
     ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k === "ruling" ? "reading" : k, OFFICIAL.has(k) ? v : k === "confidence" && v === "ruling" ? "project_reading" : walk(v)])) : typeof x === "string" ? strip(x) : x;
   return JSON.stringify(snap).match(/Paul|ruling/) ? walk(snap) : snap;
@@ -395,6 +395,7 @@ function loopholes(v: Record<string, any>): number {
   for (const [k, doc] of Object.entries(docs)) { mkdirSync(join(out, k), { recursive: true }); writeFileSync(join(out, k, "lever_settings.json"), JSON.stringify(doc, null, 1) + "\n"); }
   let ests: ReturnType<typeof estimates> = [];
   let body: string | null = null;
+  let pairing: { run_id: string; checked: string } | null = null;
   if (v["run-hb"] || v["run-sb"]) {
     if (!(v["run-hb"] && v["run-sb"])) throw new Error("both --run-hb and --run-sb are needed");
     const runs = { hb2186: readJson(v["run-hb"]) as any, sb1346: readJson(v["run-sb"]) as any };
@@ -403,6 +404,14 @@ function loopholes(v: Record<string, any>): number {
       if (`node cli/run.ts ${String(runs[k].reproduce?.command ?? "").split("node cli/run.ts ").pop()}` !== want) throw new Error(`${k}: run file was not made by ${want}`);
       if (MASKED.includes(String(runs[k].state_fips))) throw new Error("masked state (D-157)");
     }
+    // The coverage-gap pair (D-201): SB 1346's run without the clock must give the same all-types block.
+    if (v["run-sb-noclock"]) {
+      const nc = readJson(v["run-sb-noclock"]) as any;
+      if (`node cli/run.ts ${String(nc.reproduce?.command ?? "").split("node cli/run.ts ").pop()}` !== toModelCommand(docs.sb1346_noclock)) throw new Error(`sb1346_noclock: run file was not made by ${toModelCommand(docs.sb1346_noclock)}`);
+      const bad = clockIndependence(runs.sb1346, nc);
+      if (bad.length) throw new Error(`coverage-gap pair: ${bad.join("; ")}`);
+      pairing = { run_id: String(nc.run_id), checked: "SB 1346's all-types block is the same with and without --approval-clock pa_sb1346, so the coverage-gap pair differs, for that block, only by --exclude-places" };
+    } else if (v["export-durability"]) throw new Error("--export-durability needs --run-sb-noclock (the coverage-gap pair check)");
     ests = estimates(findings, runs, lib);
     const ext = estimatesExtract(ests, runs, pa.snapshot_date);
     const bad = verifyExtract(ext, runs);
@@ -421,7 +430,7 @@ function loopholes(v: Record<string, any>): number {
   writeFileSync(join(out, "report.html"), html);
   if (v["export-durability"]) {
     if (!ests.length) throw new Error("--export-durability needs both runs");
-    const doc = { ...durabilityDocument(lib, findings, ests, pa.snapshot_date, PACKAGE_VERSION), law_inputs: lawInputs(snaps) };
+    const doc = { ...durabilityDocument(lib, findings, ests, pa.snapshot_date, PACKAGE_VERSION), law_inputs: lawInputs(snaps), ...(pairing ? { coverage_pairing: pairing } : {}) };
     const errs = validate(readJson(join(PKG_ROOT, "schemas/durability-comparison.schema.json")) as never, doc);
     if (errs.length) throw new Error(errs.join("; "));
     writeFileSync(join(REPO, "docs/generated/runs/pa_durability.json"), JSON.stringify(doc, null, 1) + "\n");

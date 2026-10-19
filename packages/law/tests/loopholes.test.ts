@@ -176,3 +176,17 @@ test("Pennsylvania prevalence from the local implementation tracker (D-201), whe
   const html = reportHtml(LIB.map((e) => (prev[e.id] ? { ...e, prevalence_pa: prev[e.id] } : e)), FIND, null, [], "2026-10-18");
   assert.match(html, /Pennsylvania prevalence: \d+ of \d+ tracked municipalities whose rule is known require owner occupancy or limit occupants to family/);
 });
+
+test("coverage-gap pair (D-201): SB 1346's clock must not change the all-types block the gap reads", async () => {
+  const { clockIndependence } = await import("../src/loopholes.ts");
+  const docs = runSettings(SNAPS[0]);
+  assert.equal(toModelCommand(docs.sb1346_noclock), "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --adu-headline all_types");
+  const noclock = { ...RUNS.sb1346, run_id: "cccccccccccc", reproduce: { ...RUNS.sb1346.reproduce, command: "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --adu-headline all_types" } };
+  assert.deepEqual(clockIndependence(RUNS.sb1346, noclock), []);
+  const moved = structuredClone(noclock) as any; moved.adu_all_types_scenario.increment_vs_baseline.five_year_total.p50 += 1;
+  assert.match(clockIndependence(RUNS.sb1346, moved).join(";"), /all-types p50/);
+  const other = { ...noclock, reproduce: { ...noclock.reproduce, command: "node cli/run.ts --state 42 --adu-headline all_types" } };
+  assert.match(clockIndependence(RUNS.sb1346, other).join(";"), /differ by more than --approval-clock/);
+  const committed = join(PKG, "../../docs/generated/runs/pa_durability.json");
+  if (existsSync(committed)) assert.match(JSON.parse(readFileSync(committed, "utf8")).coverage_pairing.checked, /only by --exclude-places/);
+});

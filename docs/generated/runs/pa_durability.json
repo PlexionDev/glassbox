@@ -673,8 +673,12 @@
   },
   {
    "jurisdiction": "WY",
-   "snapshot_date": "2099-01-01",
-   "snapshot_sha256": "03790043a11d0cdff053d11b32a68784fbe812fa97a4e92efd0a4002cc140b76"
+   "snapshot_date": "2026-10-18",
+   "snapshot_sha256": "7cac43eaaf87a2b0d57c2da08e267eaa84aeb7d7a8162abd117399f6535d5aa1"
   }
- ]
+ ],
+ "coverage_pairing": {
+  "run_id": "050559ecbed5",
+  "checked": "SB 1346's all-types block is the same with and without --approval-clock pa_sb1346, so the coverage-gap pair differs, for that block, only by --exclude-places"
+ }
 }

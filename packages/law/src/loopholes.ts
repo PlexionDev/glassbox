@@ -216,7 +216,7 @@ const EXCLUDE = "4260000:42101,4261000:42003";
  *  (every municipality reached) and SB 1346 as written (the MPC's exclusions, with its 14-day deemed approval reported
  *  as a separate increment). The model applies the 14-day clock only with the MPC's exclusions (its pa_sb1346 variant
  *  is the SB 1346 clause), so the slow-review estimate for HB 2186 comes from the SB 1346 run: biased low. */
-export function runSettings(pa: Snap, snaps: Snap[] = [pa]): Record<"hb2186" | "sb1346", LeverSettings> {
+export function runSettings(pa: Snap, snaps: Snap[] = [pa]): Record<"hb2186" | "sb1346" | "sb1346_noclock", LeverSettings> {
   const base = (opts: Record<string, string>, provisions: LeverSettings["provisions"]): LeverSettings => ({
     schema_version: 1, kind: "glassbox.lever_settings", law_package_version: PACKAGE_VERSION,
     jurisdiction: { state_fips: pa.jurisdiction.state_fips, name: pa.jurisdiction.name }, source: { kind: "manual", snapshot_date: pa.snapshot_date },
@@ -228,10 +228,29 @@ export function runSettings(pa: Snap, snaps: Snap[] = [pa]): Record<"hb2186" | "
     hb2186: base({ "adu-headline": "all_types" }, [adu]),
     sb1346: base({ "exclude-places": EXCLUDE, "approval-clock": "pa_sb1346", "adu-headline": "all_types" },
       [adu, clock, { id: "coverage_gap_used", lever: "adu_by_right", mapping: "option", description: "Coverage gap as written: in the project reading (D-093), not a court decision, the MPC does not reach Philadelphia or Pittsburgh (--exclude-places)." }]),
+    // The coverage-gap pair check (D-201): SB 1346's run without the clock, to show the all-types block the gap reads
+    // does not depend on --approval-clock, so the two runs differ, for that block, only by --exclude-places.
+    sb1346_noclock: base({ "exclude-places": EXCLUDE, "adu-headline": "all_types" },
+      [adu, { id: "coverage_gap_used", lever: "adu_by_right", mapping: "option", description: "SB 1346's run without the deemed-approval clock, to check the coverage-gap pair (D-201)." }]),
   };
 }
 
 export const ALL_TYPES = "/adu_all_types_scenario/increment_vs_baseline/five_year_total";
+
+/** The coverage gap subtracts HB 2186's run from SB 1346's, which also carries --approval-clock. Errors unless SB 1346's
+ *  run without the clock (its command otherwise the same) has the same all-types block: then the pair differs, for the
+ *  block the gap reads, only by --exclude-places (D-201). Quantiles both runs hold are compared too. */
+export function clockIndependence(withClock: any, withoutClock: any): string[] {
+  const errs: string[] = [];
+  const cmd = (r: any) => String(r?.reproduce?.command ?? "").split("node cli/run.ts ").pop()!.trim();
+  if (cmd(withClock).replace(/\s*--approval-clock \S+/, "") !== cmd(withoutClock) || !/--approval-clock /.test(cmd(withClock)))
+    errs.push(`the runs' commands differ by more than --approval-clock: "${cmd(withClock)}" and "${cmd(withoutClock)}"`);
+  const a = get(withClock, ALL_TYPES), b = get(withoutClock, ALL_TYPES);
+  if (!a || !b) return [...errs, "a run has no all-types block"];
+  for (const q of ["p10", "p50", "p90"]) if (a[q] !== b[q]) errs.push(`all-types ${q}: ${a[q]} with the clock, ${b[q]} without`);
+  for (const k of Object.keys(a.quantiles ?? {})) if (k in (b.quantiles ?? {}) && a.quantiles[k] !== b.quantiles[k]) errs.push(`all-types ${k}: differs with the clock`);
+  return errs;
+}
 export const CLOCK = "/approval_clock_scenario/increment_vs_baseline/five_year_total";
 const get = (o: any, ptr: string) => ptr.split("/").slice(1).reduce((a, k) => (a == null ? undefined : a[k]), o);
 
@@ -316,7 +335,7 @@ export function estimates(findings: Record<BillNo, Finding[]>, runs: { hb2186: a
       if (m.kind === "exclusion") {
         const a = get(runs.hb2186, ALL_TYPES), b = get(runs.sb1346, ALL_TYPES);
         out.push({ bill, category: f.category, kind: "difference_of_runs", run_ids: [runs.hb2186.run_id, runs.sb1346.run_id], p10: a.p10 - b.p10, p50: a.p50 - b.p50, p90: a.p90 - b.p90,
-          note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded (project readings D-175 and D-093, not court decisions). The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, which pushes the figure low, most in Philadelphia.",
+          note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded (project readings D-175 and D-093, not court decisions; the pair differs, for this block, only by the exclusion: SB 1346's clock does not change it). The range has no stated coverage level. The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, which pushes the figure low, most in Philadelphia.",
           ...tag(f.category, pending, runs, findings[bill], lib) });
       }
     }

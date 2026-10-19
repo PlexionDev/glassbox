@@ -66,7 +66,9 @@ test("uncertain reach rows (D-201): a statement of reach needs a hedge; the mode
   assert.deepEqual(mpc.uncertain.filter((u) => /Philadelphia|Pittsburgh/.test(u.label)).map((u) => [u.label, u.decision]), [["Philadelphia", "D-093"], ["Pittsburgh", "D-093"]]);
   assert.deepEqual(t53.uncertain.filter((u) => /Philadelphia|Pittsburgh/.test(u.label)).map((u) => u.decision), ["D-175", "D-175"]);
   for (const b of ["SB 1346 amends the Municipalities Planning Code, which does not govern Philadelphia or Pittsburgh.", "HB 2186 covers Philadelphia and Pittsburgh.",
-    "The Senate version, SB 1346, amends the Municipalities Planning Code, which leaves out Philadelphia and Pittsburgh."]) {
+    "The Senate version, SB 1346, amends the Municipalities Planning Code, which leaves out Philadelphia and Pittsburgh.",
+    "HB 2186 covers Philadelphia, whether or not towns object.", "Philadelphia lies outside the Municipalities Planning Code.", "Pittsburgh is not subject to SB 1346.",
+    "The MPC was never applied to Philadelphia.", "Philadelphia and Pittsburgh are not governed by the Municipalities Planning Code.", "SB 1346 does not apply in Philadelphia or Pittsburgh."]) {
     assert.ok(wordingErrors(b, SUBS_PA, null).some((e) => /with no hedge/.test(e)), `no hedge not caught: ${b}`);
   }
   assert.ok(wordingErrors("SB 1346 covers Philadelphia (project reading).", SUBS_PA, null).length > 0, "a hedge does not excuse contradicting the modeled reading");

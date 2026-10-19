@@ -110,6 +110,13 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   a deemed approval the model does not run is biased under. §4e fails on any missing row or a bias that differs from
   its category. The impact appendix lists each not-modeled row with its own bias and limit. The model command is
   unchanged.
+- **Coverage-gap pair (D-201):** the coverage gap subtracts SB 1346's run (which also carries the deemed-approval
+  clock) from HB 2186's. `make law-loopholes` adds SB 1346's run without the clock, and the export fails unless the
+  all-types block is the same with and without it, so for that block the pair differs only by `--exclude-places`. The
+  range is a difference of percentiles, with no stated coverage level.
+- **Owner occupancy and parking (D-201):** not priced. The model's D-052 options are New Hampshire's current-law
+  shares only, and setting one to zero changes the baseline rather than pricing a bill that leaves the other rule open,
+  so both categories stay not modeled with their bias.
 - **Two-sided bias on estimates (D-201):** each homes-at-stake estimate carries a `pending` flag (an input it needs has
   not landed) and a bias list: "low" reasons (limits of the runs, such as the clock applied to detached ADUs only, or
   rowhouse lots not counted) and "high" reasons (each loophole the bill leaves open that the model does not price).

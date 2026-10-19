@@ -224,3 +224,13 @@ def test_a_dated_folder_with_a_snapshot_is_never_re_acquired(tmp_path):
     (tmp_path / "snapshot.json").write_text("{}")
     with pytest.raises(FileExistsError, match="never re-acquired in place"):
         refuse_existing(tmp_path)
+
+
+def test_a_policy_scan_exception_excuses_only_a_robots_refusal():
+    src = {"id": "nh_gc", "hosts": ["gc.nh.gov"], "robots_reviewed": [{"host": "gc.nh.gov", "sha256": access.sha256_text("")}],
+           "policy_scan_exceptions": [{"host": "gc.nh.gov", "reason": "reviewed"}]}
+
+    class G(_Gate):
+        def fetch(self, src_id, url, retries=1, getter=None):
+            raise PermissionError(f"{url}: AI-agent rule: X-Robots-Tag 'noai'")
+    assert any("AI or text-and-data-mining reservation" in r for r in repull.recheck({"abbr": "NH", "adapter": "nh"}, {"sources": [src]}, G({}), [], record=True))

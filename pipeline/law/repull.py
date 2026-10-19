@@ -199,7 +199,8 @@ def policy_check(src: dict, gate: access.Gate, record: bool, fetch=None) -> tupl
                 page = gate.fetch(src["id"], url, retries=1, getter=fetch).decode("utf-8", "replace")
         except PermissionError as exc:  # fail closed (D-201): the policy links cannot be re-checked
             msg = str(exc)
-            if host in exceptions:
+            # A reviewed exception excuses only a robots refusal, never an AI signal or a redirect (D-201 review).
+            if host in exceptions and "AI-agent rule" not in msg and "redirected" not in msg:
                 notes.append(f"{host}: home page not scanned ({msg[:120]}); reviewed exception: {exceptions[host]}")
                 continue
             if "AI-agent rule" in msg:
