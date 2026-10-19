@@ -188,10 +188,10 @@ def seal_and_vintage_check(case: dict, folder: Path) -> dict:
     place_file = folder / "permits_place_annual.parquet"
     if place_file.exists():
         first = _place_first_sealed(case["id"])
-        pf = pl.read_parquet(place_file)
+        geo = [c for c in ("geoid", "fips_place") if c in pl.read_parquet_schema(place_file)]
+        pf = pl.read_parquet(place_file, columns=[*geo[:1], "year"])  # identifiers and years only, never a value
         years = pf["year"]
-        geo = [c for c in ("geoid", "fips_place") if c in pf.columns]
-        own_place = (not geo) or set(pf[geo[0]].cast(pl.Utf8).unique().to_list()) <= {case["place"]["geoid"], case["place"]["geoid"][2:]}
+        own_place = bool(geo) and set(pf[geo[0]].cast(pl.Utf8).unique().to_list()) <= {case["place"]["geoid"], case["place"]["geoid"][2:]}
         out["place_last_year"], out["place_first_sealed_year"], out["place_rows_only_the_case_place"] = int(years.max()), first, own_place
         ok = ok and first is not None and int(years.max()) < first and own_place
     out["ok"] = ok
@@ -396,9 +396,9 @@ def gate_case(case_id: str) -> dict:
     appr = raw.get("approved") or {}
     dec = str(appr.get("decision", ""))
     decisions = (_root() / "docs/DECISIONS.md").read_text() if (_root() / "docs/DECISIONS.md").exists() else ""
-    if appr.get("by") != "Paul" or not str(appr.get("on", "")).strip() or not re.fullmatch(r"D-\d{3}", dec) or f"| {dec} |" not in decisions:
+    if appr.get("by") != "Paul" or not str(appr.get("on", "")).strip() or not re.fullmatch(r"D-\d{3}", dec) or not any(ln.startswith(f"| {dec} |") and case_id in ln for ln in decisions.splitlines()):
         raise Refused(f"{case_id}: no approval record: the case file needs \"approved\": {{\"by\": \"Paul\", \"on\": <date>, "
-                      "\"decision\": <a D- number logged in docs/DECISIONS.md>}")
+                      "\"decision\": <a D- number whose docs/DECISIONS.md row names this case id>}")
     if not (R.CASE_OUT / case_id / "overlay.yaml").exists():
         raise Refused(f"{case_id}: no overlay.yaml (judgment values derived blind from pre-cutoff text, as D-088)")
     case = R.load_case(case_id)
@@ -569,7 +569,7 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
     _ai_log_row(day, f"Pre-registered {', '.join(CASE_IDS)} from {model} with `make prereg-fresh`", "freeze gates passed; prereg.json fresh fields checked")
     commit = _commit([r["path"] for r in regs] + ["docs/AI-USE-LOG.md"],
                      f"Pre-register the fresh cases Raleigh and Grand Rapids from {model} (D-078, D-083)", trailer)
-    push = subprocess.run(["git", "push", REMOTE, f"HEAD:refs/heads/{branch}", f"refs/tags/{model}"], cwd=_root(), capture_output=True, text=True)
+    push = subprocess.run(["git", "push", "--atomic", REMOTE, f"HEAD:refs/heads/{branch}", f"refs/tags/{model}"], cwd=_root(), capture_output=True, text=True)
     if push.returncode != 0:
         raise Refused(f"push failed (pre-registration committed locally as {commit[:8]}): {push.stderr.strip()}")
     pushed_at = now().isoformat(timespec="seconds")
@@ -665,7 +665,7 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
     (repo / ".gitignore").write_text("outputs/\n")
     (repo / "docs").mkdir()
     (repo / "docs/AI-USE-LOG.md").write_text("| date | tool | what | check |\n|---|---|---|---|\n")
-    (repo / "docs/DECISIONS.md").write_text("| D-900 | 2026-11-30 | synthetic approval of both case definitions | x | x |\n")
+    (repo / "docs/DECISIONS.md").write_text(f"| D-900 | 2026-11-30 | synthetic approval of {CASE_IDS[0]} and {CASE_IDS[1]} | x | x |\n")
     v = repo / "validation"
     (v / "retrocasts/cases").mkdir(parents=True)
     (v / "sealed_county_years.json").write_text(json.dumps({"counties": [
