@@ -834,3 +834,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-213: G1 bust-period design listed as a post-freeze candidate | make rules-check |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | E-159 review fixes: base merged (D-213 kept); diagnosis corrected (left-skewed ranges, not comonotone draws); errata recorded (state coverage premise, theta leakage, NB grid floor, vintage, commit scope); D-212 headline | make test; make rules-check; code review |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the G3 rejection record; goldens match with the switch off. | Branch reviewed; tests and golden green on the merge |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | G2(a) (D-215): pre-registered E-160 (state UI initial claims, DOL ETA 539, as a state drift) before any fetch, fit or score | none (registration only) |
