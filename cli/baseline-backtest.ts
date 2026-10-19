@@ -58,6 +58,9 @@
  *                            The rule file has factors for start years 1964-2019 only (MIRS ends in 2019): a later
  *                            origin, or a pool row from one, stops the run with an error rather than guessing a factor.
  *         E-108 (D-146): --row-quantiles adds each written row's five-year-total draw quantiles p05-p95 (q); reporting only.
+ *         G3 (E-159, D-212): --g3-params <file> reshapes each county's final draws with model/g3/dispersion.ts using that
+ *                            origin's fitted parameters (pipeline/g3_fit.py, fitted only on earlier outcomes); the five-year
+ *                            median is held exactly; a county or origin without parameters is left as is. Off by default.
  *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
  *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.
  */
@@ -70,6 +73,7 @@ import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
 import { calibrationPoolKeeps } from "./calibration-pool.ts";
+import { applyDispersion, type DispersionParams } from "../model/g3/dispersion.ts";
 import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
@@ -164,6 +168,9 @@ const { values } = parseArgs({ options: {
   // G1 (D-209, E-155): also write each state-origin row's five-year-total draw quantiles p05-p95 and the counties summed
   // (those with all five actual years), so a candidate can be paired on the same county set. Reporting only.
   "state-quantile-rows": { type: "string" },
+  // G3 (E-159, D-212): per-origin, per-county dispersion parameters (pipeline/g3_fit.py); off by default, so every
+  // existing output is unchanged without it.
+  "g3-params": { type: "string" },
   // G1 (D-209): production geometry, one unreported bridge year (as cli/run.ts, D-019): targets are origin+2..origin+6.
   // Default 0 (targets origin+1..origin+5, every output as before).
   "bridge-years": { type: "string", default: "0" },
@@ -372,6 +379,9 @@ async function main(): Promise<void> {
   const stateRows: { origin: number; state: string; actual: number; model: number; p10: number; p90: number; pt: Record<F, number> }[] = [];
   // D-143 humming cells: coverage at central range levels 10–90%, mid-rank PIT and widths, accumulated per cell and per state.
   const HUMMING = values["humming-rows"];
+  const G3P: { by_origin: Record<string, Record<string, DispersionParams>> } | undefined = values["g3-params"] ? JSON.parse(readFileSync(values["g3-params"], "utf8")) : undefined;
+  if (G3P && (values["split-5plus"] || values["metro-first"])) throw new Error("--g3-params applies to the production county path only");
+  let g3Applied = 0;
   const SHORT = values["short-rows"];
   const SHORT_K = Number(values["short-years"]);
   if (SHORT && !(Number.isInteger(SHORT_K) && SHORT_K >= 1 && SHORT_K <= H)) throw new Error("--short-years must be an integer 1..5");
@@ -607,7 +617,18 @@ async function main(): Promise<void> {
         res = allocateToCounties(input, gr, run, gs, { poolingK: f.k, shareErrors: (_g, n) => { const e = f.share.get(band(n, MFC!.share_bands)); if (!e) m.fallbacks.share++; return e; } });
       } else {
         const rho = estimatePersistence(input, W).rho;
-        res = runBaseline(input, settingsFor(origin, rho, rangeErrors), { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) || Boolean(SHORT) });
+        res = runBaseline(input, settingsFor(origin, rho, rangeErrors), { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) || Boolean(SHORT) || Boolean(G3P) });
+        const g3o = G3P?.by_origin[String(origin)];
+        if (g3o) for (const [i, c] of res.counties.entries()) {
+          const p = g3o[c.geoid];
+          if (!p) continue;
+          const pre = c.total.p50;
+          applyDispersion(res.countyTotalDraws![i]!, res.countyYearDraws![i]!, p);
+          c.total = range(res.countyTotalDraws![i]!);
+          if (c.total.p50 !== pre) throw new Error(`--g3-params: median moved for ${c.geoid} at ${origin}`);
+          c.byYear = res.countyYearDraws![i]!.map((y) => range(y));
+          g3Applied++;
+        }
       }
       if (SHORT) {
         const r3s = (x: number) => Math.round(x * 1000) / 1000;
@@ -801,6 +822,7 @@ async function main(): Promise<void> {
     ...(mf ? { metro_first: { ...mf.meta, band_fallbacks_without_pool_errors: mf.fallbacks, k_by_fold_counts: Object.fromEntries([...Map.groupBy([...mf.folds.values()], (x) => x.k)].sort((a, b) => a[0] - b[0]).map(([k, xs]) => [k, xs.length])), k_by_origin: Object.fromEntries(ORIGINS.map((o) => [o, Object.fromEntries([...Map.groupBy([...mf!.folds].filter(([key]) => key.startsWith(`${o}|`)).map(([, x]) => x), (x) => x.k)].map(([k, xs]) => [k, xs.length]))])) } } : {}),
     early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,
     states_skipped_without_full_fit_window: skippedStates, statewide_states_summed_over_counties_with_outcomes: statewidePartial, bootstrap_reps: REPS,
+    ...(G3P ? { g3: { params_file: values["g3-params"], params_sha256: sha256(values["g3-params"]!), county_origins_reshaped: g3Applied } } : {}),
   };
   // Rows one per line (the file stays small enough to commit as a calibration input).
   const head = JSON.stringify({ settings, ...out }, null, 1);
