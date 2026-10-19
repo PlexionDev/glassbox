@@ -253,3 +253,13 @@ test("impact appendix prints each not-modeled row with its own bias and limit (D
   assert.match(html, /<li>prohibited exactions \(left out of this bill\): bias over\. Left out: towns may require park land/);
   assert.match(html, /<li>building code threshold: bias over\. Buildings of three or more homes fall under the commercial building code/);
 });
+
+test("impact appendix: district effects not computed (interim, D-200): no with/without-bill district table", () => {
+  const b = buildStarterBill("adu", {}, SNAPS);
+  const r = { p10: 1, p50: 2, p90: 3 };
+  const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
+    adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r } }, scenarios: [{ scenario: "adu_benchmark" }] };
+  const { html } = appendixHtml(b, run, "docs/generated/runs/x.json");
+  assert.match(html, /District effects not computed\./);
+  assert.ok(!/long_range_context/.test(html) && !/Short of homes, with/.test(html), "no district table read from the run's balance");
+});
