@@ -77,6 +77,7 @@ function carried(state: string, kind: string, id: string, s: Record<string, any>
       rental_and_conveyance: [row(id, "adu_by_right", "default", "Rental allowed: the ADU is valued on rent.")],
       no_added_parking: [row(id, "parking_minimums", "default", "The ADU benchmark prices no added parking, as the bill requires.")],
       conformity: [row(id, "adu_by_right", "structural", "The ADU does not count against density: eligibility is by lot, not density.")],
+      adoption_default: [row(id, "adu_by_right", "default", "Towns that have not adopted rules by the date review under the section, and non-complying rules are void: the run applies the permission everywhere, as the default makes it apply.")],
       mpc_reach: [row(id, "adu_by_right", "option", "In the project reading (D-093), not a court decision, an MPC amendment does not reach cities of the first and second class: --exclude-places.")],
     };
     return m[id] ?? [nm(id, "adu_by_right", "unknown", "No mapping recorded.")];
@@ -131,6 +132,7 @@ function omittedRow(kind: string, id: string, setting: string | null): LeverRow 
     owner_occupancy_ban: nm(id, "adu_by_right", "over", "Left out: towns may keep owner-occupancy rules, which are not a model input, so the estimate overstates.", "owner_occupancy"),
     no_added_parking: nm(id, "parking_minimums", "over", "Left out: towns may require an added space; the ADU benchmark prices none, so the estimate overstates.", "parking"),
     not_carried_l: row(id, "adu_by_right", "structural", "MPC section 603(l) as in force (no-impact home-based businesses), reprinted by SB 1346; unchanged by the bill."),
+    adoption_default: nm(id, "adu_by_right", "over", "Left out: no adoption default or conflict rule, so a town that never adopts an ordinance leaves the permission unapplied; the run applies it everywhere at once, so the estimate overstates."),
     // Missing middle
     planning_agency_review: row(id, "infrastructure_funds", "default", "Left out: the bill has no planning-agency review, as the run assumes."),
     proof_of_concurrency: row(id, "infrastructure_funds", "default", "Left out: the bill has no proof-of-concurrency step, as the run assumes."),

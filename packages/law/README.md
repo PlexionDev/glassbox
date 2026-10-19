@@ -134,6 +134,12 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   range RSA 674:73 applies to detached ADUs (IV through IX) without a conforming amendment is flagged. The goldens
   carry fuller extracts: each provision's verbatim source text (`source_extract`), the parts not carried, and the
   source definition clauses with their terms.
+- **Conflict treatment (D-200):** a bill that mandates something of municipalities ("shall allow", "shall adopt")
+  with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default is
+  flagged before export. The Pennsylvania ADU template has an optional slot, off by default
+  (`include_adoption_default`, `adoption_deadline_year`), filled with the enacted MCA 76-2-345(5) (a town that
+  has not adopted rules by the date reviews under the section; non-complying rules are void). No enacted clause in
+  the library fits the missing-middle bills or New Hampshire's ADU bill, so they stay flagged.
 - **Cross-act transplants (D-200):** a clause written for another act (HB 2185's Title 53 chapter into the MPC or
   RSA 674; Maine's and Montana's statutes into RSA 674) keeps its preference tier and is marked "transplanted from
   ... into ..." in the provenance. A §4e check runs a definition diff: each term the source act defined and the bill

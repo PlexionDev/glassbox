@@ -277,12 +277,12 @@ function reletter(text: string, to: string, log: Adaptation[]): string {
   return rule(text, "reletter_after_omitted_part", /^\(([a-z])\)/, () => `(${to})`, log);
 }
 
-export function fill(text: string, slots: { find: string; key: string; fmt: string }[] | undefined, settings: Record<string, any>, fills: Fill[]): string {
+export function fill(text: string, slots: { find: string; key: string; fmt: string; raw?: boolean }[] | undefined, settings: Record<string, any>, fills: Fill[]): string {
   let t = text;
   for (const s of slots ?? []) {
     if (!t.includes(s.find)) throw new Error(`slot text "${s.find}" not found in the clause`);
     const v = settings[s.key];
-    const after = s.fmt.replace("{v}", typeof v === "number" ? v.toLocaleString("en-US") : String(v));
+    const after = s.fmt.replace("{v}", typeof v === "number" && !s.raw ? v.toLocaleString("en-US") : String(v));  // raw: a year, not a quantity
     t = t.split(s.find).join(after);
     fills.push({ key: s.key, value: v, before: s.find, after });
   }
@@ -354,6 +354,7 @@ export function sourceText(snaps: Snap[], clause: any): string {
 export const RANGES: Record<string, [number, number]> = {
   deadline_days: [1, 365], min_floor_area_cap_sqft: [1, 2000], max_floor_area_floor_sqft: [200, 5000], max_floor_area_share_pct: [1, 100],
   height_floor_ft: [8, 100], effective_days: [1, 365], max_units: [2, 4], min_unit_floor_area_sqft: [100, 2000], decision_days: [1, 365],
+  adoption_deadline_year: [2026, 2100],
 };
 
 export function defaultSettings(kind: Kind): Record<string, number | boolean> {
@@ -426,7 +427,12 @@ export function buildStarterBill(kind: Kind, settingsIn: Partial<Record<string, 
           paras.push({ text: d, clause: clause.id, provision: p.id, new: true }, { text: "* * *", clause: null, new: false });
         }
       } else {
-        if (sec.kind === "add") { const want = String.fromCharCode(97 + letter); if (p.part && p.part !== want) text = reletter(text, want, log); letter += 1; }
+        if (sec.kind === "add") {
+          const want = String.fromCharCode(97 + letter);
+          if (p.part && p.part !== want) text = reletter(text, want, log);
+          else if (p.relabel) text = rule(text, "relabel_to_new_place", /^\((\w+)\)/, () => `(${want})`, log);  // another act's numbering ('(5)')
+          letter += 1;
+        }
         if (p.types_slot) text = typesSlot(text, settings.max_units, fills);
         if (p.types_items) text = items(text, {}, (n) => n <= settings.max_units - 1, settings, fills, log);
         if (p.items) text = items(text, p.items, () => true, settings, fills, log);
@@ -551,6 +557,23 @@ export function reverseXrefCheck(bill: StarterBill, home: Snap, code: string, ci
     detail: hits.length ? `${hits.join("; ")}: confirm each still reads correctly with the bill.` : `No other section in the ${home.snapshot_date} snapshot cites ${targets.join(", ")}.` };
 }
 
+const MANDATE = /\b(?:shall|must) (?:allow|permit|adopt|be a permitted use|make|approve)\b|\bshall be a permitted use\b/i;
+const CONFLICT = /\b(?:are|is|shall be) void\b|\bsupersede[sd]?\b[^.]{0,60}\b(?:local|ordinances?|regulations?)\b|\bpreempt|\binvalidat/i;
+const DEFAULT = /\b(?:has not adopted|does not adopt|fails to adopt)\b[^.]{0,200}\b(?:shall|until)\b/i;
+
+/** §4e (D-200): a bill that mandates something of municipalities ('shall allow', 'shall adopt') needs a conflict-
+ *  treatment clause (non-complying local rules void or superseded) or an adoption default (what applies where a town
+ *  does not act); without either it is flagged, naming the optional slot that carries one from enacted text. */
+export function conflictTreatmentCheck(bill: StarterBill, slot?: string): Check {
+  const paras = bill.parts.flatMap((p) => p.paras.filter((x) => x.clause).map((x) => ({ text: x.text, provision: x.provision })));
+  const mandates = [...new Set(paras.filter((x) => MANDATE.test(x.text)).map((x) => x.provision ?? "?"))];
+  const treat = paras.filter((x) => CONFLICT.test(x.text.replace(/may not supersede any deed restriction[^.]*/gi, "")) || DEFAULT.test(x.text)).map((x) => x.provision ?? "?");
+  if (!mandates.length) return { check: "conflict treatment or adoption default for each mandate", status: "pass", detail: "The bill sets no mandate on municipalities." };
+  return { check: "conflict treatment or adoption default for each mandate", status: treat.length ? "pass" : "flag",
+    detail: treat.length ? `Mandates (${mandates.join(", ")}) carry ${[...new Set(treat)].join(", ")}.`
+      : `Mandates (${mandates.join(", ")}) with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default (what applies where a town does not act): question for counsel.${slot ? ` Setting ${slot} carries one from enacted text.` : " No enacted clause in the library fits this bill; none is offered."}` };
+}
+
 /** §4e: every template provision, carried or left out, has a lever row, split one row per item; a not-modeled row on
  *  a practice the bill leaves open has its loophole category's bias (src/lever_map.ts; D-200). Any gap fails. */
 export function leverCheck(bill: StarterBill): Check {
@@ -601,6 +624,7 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
   out.push(subsectionCheck(bill, home, "MPC"));
   const mpc107 = (home.records["statute_section"] ?? []).find((s) => s.code === "MPC" && s.section === "107");
   out.push(undefinedTermsCheck(bill, mpc107 ? definedTerms(mpc107.text) : []));
+  out.push(conflictTreatmentCheck(bill, bill.bill === "adu" ? "include_adoption_default" : undefined));
   out.push(reverseXrefCheck(bill, home, "MPC", (t) => new RegExp(`\\bsection ${esc(t)}(?![.\\d])(?:\\([a-z0-9]+\\))*`, "i")));
   out.push(leverCheck(bill));
   const reach = (home.records["reach"] ?? []).filter((r) => r.statute === "MPC (Act 247 of 1968)");

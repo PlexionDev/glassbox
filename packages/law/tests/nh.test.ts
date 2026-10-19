@@ -37,7 +37,7 @@ for (const kind of ["adu", "missing_middle"] as Kind[]) {
     assert.deepEqual(now, JSON.parse(readFileSync(golden, "utf8")), "rerun with GLASSBOX_LAW_ACCEPT_GOLDEN=1 only for an intended change");
     // A cross-act transplant is a question for counsel (D-200): flagged, never failed.
     // Questions for counsel (D-200) are flagged, never failed: cross-act transplants, reverse cross-references, RSA 674:73.
-    assert.ok(checks.every((c) => c.status === "pass" || (c.status === "pending" && /number validator/.test(c.check)) || (c.status === "flag" && /cross-act|reverse cross-references|674:73/.test(c.check))), JSON.stringify(checks));
+    assert.ok(checks.every((c) => c.status === "pass" || (c.status === "pending" && /number validator/.test(c.check)) || (c.status === "flag" && /cross-act|reverse cross-references|674:73|conflict treatment/.test(c.check))), JSON.stringify(checks));
   });
 }
 

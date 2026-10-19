@@ -281,3 +281,24 @@ test("§4e (D-200): added subsection free, used-but-undefined terms, reverse cro
   assert.match(c(SNAPS[0], mm)(/terms used are defined/).detail, /Used but not defined: Dwelling unit/);
   assert.equal(c(SNAPS[0], buildStarterBill("missing_middle", {}, SNAPS))(/terms used are defined/).status, "pass");
 });
+
+
+test("§4e (D-200): a mandate with no conflict treatment or adoption default is flagged; the optional slot carries Montana's enacted default", () => {
+  const c = (b: any) => checkStarterBill(b, SNAPS[0]).find((x) => /conflict treatment/.test(x.check))!;
+  const off = buildStarterBill("adu", {}, SNAPS);
+  assert.equal(c(off).status, "flag");
+  assert.match(c(off).detail, /Setting include_adoption_default carries one from enacted text/);
+  assert.equal(c(buildStarterBill("missing_middle", {}, SNAPS)).status, "flag");
+  const on = buildStarterBill("adu", { include_adoption_default: true, adoption_deadline_year: 2029 }, SNAPS);
+  assert.equal(c(on).status, "pass");
+  const p = on.parts.find((x) => x.id === "adu_section")!.paras.at(-1)!;
+  assert.match(p.text, /^\(p\) A municipality that has not adopted or amended regulations pursuant to this section by January 1, 2029, shall review and permit accessory dwelling units/);
+  assert.match(p.text, /do not comply with this section are void\.$/);
+  const row = on.provenance.find((r) => r.provision === "adoption_default")!;
+  assert.equal(row.clause, "MT:MCA:76-2-345:MCA 76-2-345 (5)");
+  assert.match(row.tier, /^other state, enacted; transplanted from the Montana Code Annotated into the MPC$/);
+  assert.ok(checkStarterBill(on, SNAPS[0]).every((x) => x.status !== "fail"));
+  assert.equal(on.lever_settings.provisions.find((x) => x.id === "adoption_default")!.mapping, "default");
+  assert.deepEqual([off.lever_settings.provisions.find((x) => x.id === "adoption_default")!.bias, (off.lever_settings.provisions.find((x) => x.id === "adoption_default") as any).included], ["over", false]);
+  assert.throws(() => buildStarterBill("adu", { adoption_deadline_year: 1999 }, SNAPS), /between/);
+});

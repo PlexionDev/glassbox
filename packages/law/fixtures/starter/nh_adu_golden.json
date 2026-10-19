@@ -480,6 +480,11 @@
    "detail": "RSA 674:73 applies RSA 674:72, IV through IX to detached ADUs; the bill changes or adds XIII, outside that range, with no conforming amendment to RSA 674:73: detached ADUs would not get it."
   },
   {
+   "check": "conflict treatment or adoption default for each mandate",
+   "status": "flag",
+   "detail": "Mandates (owner_occupancy_ban) with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default (what applies where a town does not act): question for counsel. No enacted clause in the library fits this bill; none is offered."
+  },
+  {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
    "detail": "11 rows (6 for provisions left out); not modeled: local_limits (bias under), local_limits_item_b (bias over), local_limits_item_c (bias over), local_limits_item_d (bias over), local_limits_item_f (bias over), local_limits_item_g (bias over), local_limits_item_h (bias over)"
@@ -500,6 +505,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "2e9b3729eb1579c2fd79f635101b3b1a470ef70f7350c63ddd721c288e02692a",
- "html_sha256": "805af9e17028eb654b4757464c7790f6e0e148e94f6ab52e89585798102ce947"
+ "docx_sha256": "491528dd5ecde79942257660ca4f1b58db0aba04e4a82c53d20567fb93b62221",
+ "html_sha256": "a1805d1018b29d69e788f1701dc005eb0b0816c23766643b2cc13af840d074a4"
 }

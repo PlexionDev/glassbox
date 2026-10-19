@@ -1,14 +1,15 @@
 {
  "note": "Pennsylvania starter-bill templates (LAW-MOTOR-BUILD.md §4; D-192). Template wording here is limited to the act's own framing (amending lines, section headings taken from the source clauses' bills, the effective-date section), each following a convention observed in official enacted acts (drafting rules PA:pa_title_form, PA:pa_section_structure, PA:pa_effective_date_phrase). Every operative provision is official text of a clause in the snapshot's clause library, chosen by the preference order of §4b, with only the listed adaptations and slot fills applied.",
  "act": {"citation": "the act of July 31, 1968 (P.L.805, No.247)", "known_as": "known as the Pennsylvania Municipalities Planning Code", "code": "MPC", "to_act": "the MPC",
-         "source_acts": {"SB1346": "the MPC", "HB2185": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841"},
+         "source_acts": {"SB1346": "the MPC", "HB2185": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841", "MT": "the Montana Code Annotated"},
          "entitled_from": {"bill": "SB 1346", "start": "entitled \"", "end": ",\" in"}},
  "bills": {
   "adu": {
    "name": "Accessory dwelling units",
    "title_tail": "in general provisions, further providing for definitions; and, in zoning, further providing for ordinance provisions and providing for accessory dwelling units.",
    "defaults": {"deadline_days": 14, "min_floor_area_cap_sqft": 150, "max_floor_area_floor_sqft": 1250, "max_floor_area_share_pct": 50, "height_floor_ft": 25,
-                "include_owner_occupancy_ban": true, "include_no_added_parking": true, "include_utility_fee_relief": true, "effective_days": 60},
+                "include_owner_occupancy_ban": true, "include_no_added_parking": true, "include_utility_fee_relief": true, "effective_days": 60,
+                "include_adoption_default": false, "adoption_deadline_year": 2028},
    "sections": [
     {"id": "defs", "kind": "amend", "target": "107", "lead": "Section 107(a) of {act}, {known_as}, is amended by adding definitions to read:",
      "heading_text": "Section 107. Definitions.--(a) * * *",
@@ -38,7 +39,11 @@
       {"id": "owner_occupancy_ban", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "l", "include_if": "include_owner_occupancy_ban", "effect": "expands"},
       {"id": "rental_and_conveyance", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "m"},
       {"id": "no_added_parking", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "n", "include_if": "include_no_added_parking", "effect": "expands"},
-      {"id": "conformity", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "o"}]}
+      {"id": "conformity", "match": {"reform_type": "adu", "text": "^Section 603\\.2\\."}, "part": "o"},
+      {"id": "adoption_default", "match": {"reform_type": "adu", "text": "^\\(5\\) A municipality that has not adopted or amended regulations pursuant to this section"},
+       "include_if": "include_adoption_default", "effect": "expands", "relabel": true,
+       "note": "an adoption default and conflict rule (Montana's enacted MCA 76-2-345(5)): a town that has not adopted rules by the date reviews under the section, and rules that do not comply are void",
+       "slots": [{"find": "January 1, 2024", "key": "adoption_deadline_year", "fmt": "January 1, {v}", "raw": true}]}]}
    ],
    "not_carried": [{"match": {"reform_type": "adu", "text": "^Section 603\\. Ordinance Provisions"}, "part": "l", "effect": "current law",
                     "note": "MPC section 603(l) as in force (no-impact home-based businesses), printed in SB 1346 as context; the bill does not change it"}]

@@ -20,7 +20,9 @@
    "include_owner_occupancy_ban": true,
    "include_no_added_parking": true,
    "include_utility_fee_relief": true,
-   "effective_days": 60
+   "effective_days": 60,
+   "include_adoption_default": false,
+   "adoption_deadline_year": 2028
   },
   "title": "An Act amending the act of July 31, 1968 (P.L.805, No.247), entitled \"An act to empower cities of the second class A, and third class, boroughs, incorporated towns, townships of the first and second classes including those within a county of the second class and counties of the second through eighth classes, individually or jointly, to plan their development and to govern the same by zoning, subdivision and land development ordinances, planned residential development and other ordinances, by official maps, by the reservation of certain land for future public purpose and by the acquisition of such land; to promote the conservation of energy through the use of planning practices and to promote the effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in general provisions, further providing for definitions; and, in zoning, further providing for ordinance provisions and providing for accessory dwelling units.",
   "parts": [
@@ -723,6 +725,15 @@
      "description": "In the project reading (D-093), not a court decision, an MPC amendment does not reach cities of the first and second class: --exclude-places."
     },
     {
+     "id": "adoption_default",
+     "lever": "adu_by_right",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out: no adoption default or conflict rule, so a town that never adopts an ordinance leaves the permission unapplied; the run applies it everywhere at once, so the estimate overstates.",
+     "included": false,
+     "setting": "include_adoption_default"
+    },
+    {
      "id": "not_carried_l",
      "lever": "adu_by_right",
      "mapping": "structural",
@@ -822,6 +833,15 @@
   ],
   "omitted": [
    {
+    "provision": "adoption_default",
+    "clause": "MT:MCA:76-2-345:MCA 76-2-345 (5)",
+    "source": "MCA 76-2-345 (5)",
+    "part": "",
+    "effect": "expands",
+    "setting": "include_adoption_default",
+    "note": "an adoption default and conflict rule (Montana's enacted MCA 76-2-345(5)): a town that has not adopted rules by the date reviews under the section, and rules that do not comply are void"
+   },
+   {
     "provision": "not_carried_l",
     "clause": "PA:2025-2026:SB1346:PN 1747 Section 603",
     "source": "SB 1346 PN 1747 Section 603(l)",
@@ -862,7 +882,7 @@
   {
    "check": "source parts carried, or left out with their effect and setting logged",
    "status": "pass",
-   "detail": "Not carried: SB 1346 PN 1747 Section 603(l) (current law; no setting)."
+   "detail": "Not carried: MCA 76-2-345 (5) (expands; setting include_adoption_default off); SB 1346 PN 1747 Section 603(l) (current law; no setting)."
   },
   {
    "check": "cross-act transplants: definitions and scope",
@@ -880,6 +900,11 @@
    "detail": "2 source-defined terms used, each defined or mapped."
   },
   {
+   "check": "conflict treatment or adoption default for each mandate",
+   "status": "flag",
+   "detail": "Mandates (by_right_use, ordinance_required, ministerial_deadline) with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default (what applies where a town does not act): question for counsel. Setting include_adoption_default carries one from enacted text."
+  },
+  {
    "check": "reverse cross-references to the amended sections",
    "status": "flag",
    "detail": "MPC 503 cites section 107: confirm each still reads correctly with the bill."
@@ -887,7 +912,7 @@
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "26 rows (1 for provisions left out); not modeled: covenant_carve_out (bias over), reasonable_regulation (bias over), no_hearing (bias under), review_fee (bias over), no_permit_renewals (bias unknown), written_denial (bias unknown), half_house_cap (bias over), height (bias over), setbacks (bias over), passageway (bias over), nonconformity_sprinklers (bias under), utility_fee_relief (bias under)"
+   "detail": "27 rows (2 for provisions left out); not modeled: covenant_carve_out (bias over), reasonable_regulation (bias over), no_hearing (bias under), review_fee (bias over), no_permit_renewals (bias unknown), written_denial (bias unknown), half_house_cap (bias over), height (bias over), setbacks (bias over), passageway (bias over), nonconformity_sprinklers (bias under), utility_fee_relief (bias under), adoption_default (bias over)"
   },
   {
    "check": "reach check run",
@@ -905,6 +930,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "1f7c92c49c0d1aa580eec7f120fc0fc97e7485671bc5e70f835a6a2a5ab2fc7b",
- "html_sha256": "20c038361f66bd8ab2c282830a6cfb50b778cd1a155a1a5907ae6b2dbd99924d"
+ "docx_sha256": "0384dd9add3ca23d6b119bd6b1ac7818b14031c1b326ecc5619c10487f882bd6",
+ "html_sha256": "782a5b525ea0edaf06dce5df20ac68d89c2c6eba38861b9d3e3875bda41d2069"
 }

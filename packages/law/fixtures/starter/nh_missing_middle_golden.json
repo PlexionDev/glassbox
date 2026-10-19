@@ -764,6 +764,11 @@
    "detail": "The bill does not change RSA 674:72."
   },
   {
+   "check": "conflict treatment or adoption default for each mandate",
+   "status": "flag",
+   "detail": "Mandates (by_right_use, decision_deadline) with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default (what applies where a town does not act): question for counsel. No enacted clause in the library fits this bill; none is offered."
+  },
+  {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
    "detail": "24 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias under), written_deficiency_list (bias unknown), deemed_approval (bias under), permitting_parity (bias over), reasonable_accommodations (bias over), prohibited_exactions (bias over), building_code_threshold (bias over)"
@@ -784,6 +789,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "34c3414cc6e37f356d018421cd298e784cd83dcbbb8c389c434fbaa0d67baa93",
- "html_sha256": "e8c3bf667e37a242f7009a9bed650c851b21e52dd6a3c179d83a7e0a4a0ea73c"
+ "docx_sha256": "345309bb14fc48acb438540bb564a8322a9a6513874924de2869f70c1acfccad",
+ "html_sha256": "21975a55496faa5bd1d7a7a10ba421ab86c4cb65c445c42a5fc1f6fe4c589487"
 }

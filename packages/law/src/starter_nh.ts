@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { checkLeverSettings, lawInputs, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import { textFailures } from "../tools/rules.ts";
 import { leverRows } from "./lever_map.ts";
-import { AI_USE, applyXrefs, definedTerms, leverCheck, reverseXrefCheck, sourceDefinitions, toProvision, undefinedTermsCheck, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, tierLabel, transplantCheck, transplantsOf, typesHeading, typesSlot, typesTitle,
+import { AI_USE, applyXrefs, conflictTreatmentCheck, definedTerms, leverCheck, reverseXrefCheck, sourceDefinitions, toProvision, undefinedTermsCheck, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, tierLabel, transplantCheck, transplantsOf, typesHeading, typesSlot, typesTitle,
   type Adaptation, type Check, type Fill, type Kind, type Omitted, type Para, type Part, type ProvRow, type Snap, type StarterBill } from "./starter.ts";
 
 export const NH_TEMPLATES = JSON.parse(readFileSync(new URL("../data/nh_starter.json", import.meta.url), "utf8"));
@@ -314,6 +314,7 @@ export function checkNHStarterBill(bill: StarterBill, home: Snap): Check[] {
   out.push(undefinedTermsCheck(bill, rsaDefs));
   out.push(reverseXrefCheck(bill, home, "RSA", (t) => new RegExp(`\\bRSA ${esc(t)}(?![:\\d-])(?:, [IVXL]+(?: through [IVXL]+)?)?`)));
   out.push(conformingCheck(bill, home));
+  out.push(conflictTreatmentCheck(bill));
   out.push(leverCheck(bill));
   const reach = (home.records["reach"] ?? []).filter((r) => r.statute === NH_TEMPLATES.act.reach_statute);
   const excl = reach.filter((r) => r.covered !== "y");

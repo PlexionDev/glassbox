@@ -752,6 +752,11 @@
    "detail": "7 source-defined terms used, each defined or mapped."
   },
   {
+   "check": "conflict treatment or adoption default for each mandate",
+   "status": "flag",
+   "detail": "Mandates (by_right_use, decision_deadline) with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default (what applies where a town does not act): question for counsel. No enacted clause in the library fits this bill; none is offered."
+  },
+  {
    "check": "reverse cross-references to the amended sections",
    "status": "flag",
    "detail": "MPC 503 cites section 107: confirm each still reads correctly with the bill."
@@ -777,6 +782,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "6060332b4ecb6e94de6ed1da01c54840a6deee1381b022d0f83b11cb5a9bbfc9",
- "html_sha256": "592a2f67e1e21b4aa806168ee5172d3f1de7c2996a32b0d91863782f0092b88b"
+ "docx_sha256": "a03aa8cc1c6c7049edc81d69b8d13906e104be338c2e97f997b3596269cd5935",
+ "html_sha256": "8ecc42a99f72b8e52a3677c11aa8dbd4eed11014979b8a7cb22cce8ddf039543"
 }
