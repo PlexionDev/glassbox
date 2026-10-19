@@ -3,7 +3,7 @@
 
 # Pennsylvania: Parking benchmark, homes likely to be permitted relative to current law, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">431cb6e38fa7</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span>
+Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">431cb6e38fa7</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
 
 ## Bottom line
 

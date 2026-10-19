@@ -58,11 +58,11 @@
  "paired_year_clustered_reported_only": {
   "block_cv": {
    "mean_abs_improvement": -0.0289,
-   "se_state_clustered": 0.0207
+   "se_year_clustered": 0.0207
   },
   "final_2020_2024": {
    "mean_abs_improvement": 0.0305,
-   "se_state_clustered": 0.0189
+   "se_year_clustered": 0.0189
   }
  },
  "gate_D191": {

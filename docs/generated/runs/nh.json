@@ -91,7 +91,7 @@
  "napkin_check": {
   "ratio_to_recent_pace": 1.1
  },
- "outcome": "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
+ "outcome": "housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not",
  "persistence": {
   "counties_used": 10,
   "rho_estimate": 0.272
@@ -303,8 +303,8 @@
    "increment_vs_baseline": {
     "five_year_total": {
      "p10": 319,
-     "p50": 721,
-     "p90": 1351
+     "p50": 719,
+     "p90": 1360
     }
    },
    "scenario": "missing_middle_benchmark"
@@ -419,8 +419,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 4738478,
-  "full_run_sha256": "4afb99f38dfe1ef8606af998e4d8801c26055ed01cff1bbd8ecea0c346ec8d6b",
+  "full_run_bytes": 4738674,
+  "full_run_sha256": "1340bc2f245ed91e822c22801374e1370d727f597deb4575b4da455a074fccbc",
   "remake": "make briefs-runs"
  }
 }

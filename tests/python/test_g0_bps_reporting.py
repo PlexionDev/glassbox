@@ -29,3 +29,16 @@ def test_stable_rule_as_registered():
     meta[("42001", 2013)] = (100, 90, 0.1)  # 10% imputed
     assert G.stable(meta, "42001", 2010, zero_years_ok=True) is False
     assert G.stable(meta, "42099", 2010) is None  # no metadata: neither group
+
+
+def test_parse_drops_a_sealed_county_year_outside_the_masked_states(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "is_sealed", lambda geoid, year: geoid == "42003" and year >= 2023)
+    f = tmp_path / "co2023a.txt"
+    f.write_text("h1\nh2\n \n" + "\n".join([_row(2023, "42", "001", 100, 90), _row(2023, "42", "003", 50, 50)]) + "\n")
+    assert [r["geoid"] for r in G.parse(f)] == ["42001"]
+
+
+def test_anchor_only_rule_ignores_outcome_years():
+    meta = {("42001", y): (100, 100, 0.0) for y in range(2008, 2011)}
+    assert G.stable(meta, "42001", 2010, anchor_only=True) is True
+    assert G.stable(meta, "42001", 2010) is None  # outcome years missing

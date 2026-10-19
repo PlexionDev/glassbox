@@ -10994,17 +10994,17 @@
    {
     "variant": "me_ld1829",
     "five_year_total": {
-     "p10": 331,
-     "p50": 1129,
-     "p90": 5760
+     "p10": 332,
+     "p50": 1131,
+     "p90": 5758
     }
    },
    {
     "variant": "ks_sb418",
     "five_year_total": {
-     "p10": 443,
-     "p50": 1478,
-     "p90": 8408
+     "p10": 442,
+     "p50": 1472,
+     "p90": 8400
     }
    },
    {
@@ -11824,7 +11824,7 @@
    "p90": 46960
   }
  },
- "outcome": "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
+ "outcome": "housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not",
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
   "model_code_sha256": "c29ee32d93ddef66",
@@ -12759,8 +12759,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9714534,
-  "full_run_sha256": "e87fa6223b9dc12d6de197ee56a902bfcc1e251d44ee26c1ba63c4b3bd263ebd",
+  "full_run_bytes": 9714712,
+  "full_run_sha256": "68e5e628e276d60d4b4a553629de7f4e36be98579e0ca2239895099b43fc7d0f",
   "remake": "make briefs-runs"
  }
 }

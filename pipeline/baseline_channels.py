@@ -205,8 +205,9 @@ def main_break() -> int:
                               "identification": "tl_new rests on 5 national values (lag years 2014-2018): weakly identified; its sign is not established",
                               "rows_left_out_mixed_2013": sum(r["mixed"] for r in train), "mae_block_cv": mae(e_brk), "mae_2020_2024": mae(f_brk)},
            "paired_block_cv": cv, "paired_2020_2024": final,
-           "paired_year_clustered_reported_only": {"block_cv": paired([r | {"state": str(r["year"])} for r in rows_cv], e_cur, e_brk),
-                                                   "final_2020_2024": paired([r | {"state": str(r["year"])} for r in test], f_cur, f_brk)},
+           "paired_year_clustered_reported_only": {k: {"mean_abs_improvement": x["mean_abs_improvement"], "se_year_clustered": x["se_state_clustered"]}
+                                                   for k, x in (("block_cv", paired([r | {"state": str(r["year"])} for r in rows_cv], e_cur, e_brk)),
+                                                                ("final_2020_2024", paired([r | {"state": str(r["year"])} for r in test], f_cur, f_brk)))},
            "gate_D191": {"block_cv_no_worse": no_worse(cv), "final_no_worse": no_worse(final)}}
     out["verdict"] = "ADOPT" if all(out["gate_D191"].values()) else "KEEP CURRENT"
     (ROOT / "validation/g0").mkdir(exist_ok=True)

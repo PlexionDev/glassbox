@@ -599,5 +599,98 @@
    }
   }
  },
- "finding_sensitivity": "Stable low-imputation counties minus the others, mean absolute log error by size band: under_10_a_year: -0.057 (-1.04 SE); 10_to_100: +0.0417 (1.08 SE); 100_to_1000: +0.0112 (0.41 SE); 1000_plus: +0.0771 (2.31 SE). Lower by more than one SE in under_10_a_year (E-155's G1 flag applies there); not lower in 10_to_100, 100_to_1000, 1000_plus."
+ "finding_sensitivity": "Stable low-imputation counties minus the others, mean absolute log error by size band: under_10_a_year: -0.057 (-1.04 SE); 10_to_100: +0.0417 (1.08 SE); 100_to_1000: +0.0112 (0.41 SE); 1000_plus: +0.0771 (2.31 SE). Lower by more than one SE in under_10_a_year (E-155's G1 flag applies there); not lower in 10_to_100, 100_to_1000, 1000_plus.",
+ "sensitivity_anchor_window_only": {
+  "rule": "as registered, applied to origin-2 .. origin only (no outcome-year condition)",
+  "by_size_band_difference": {
+   "under_10_a_year": {
+    "mae_stable_minus_other": -0.2126,
+    "se": 0.0483,
+    "in_se": -4.41,
+    "median_log_error_stable": 0.1744,
+    "median_log_error_other": 0.2444,
+    "coverage_80_stable": 0.7035,
+    "coverage_80_other": 0.5636,
+    "g1_flag": true
+   },
+   "10_to_100": {
+    "mae_stable_minus_other": 0.0068,
+    "se": 0.0358,
+    "in_se": 0.19,
+    "median_log_error_stable": 0.1246,
+    "median_log_error_other": 0.1249,
+    "coverage_80_stable": 0.8076,
+    "coverage_80_other": 0.8303,
+    "g1_flag": false
+   },
+   "100_to_1000": {
+    "mae_stable_minus_other": 0.0161,
+    "se": 0.0276,
+    "in_se": 0.58,
+    "median_log_error_stable": 0.2243,
+    "median_log_error_other": 0.1902,
+    "coverage_80_stable": 0.767,
+    "coverage_80_other": 0.7998,
+    "g1_flag": false
+   },
+   "1000_plus": {
+    "mae_stable_minus_other": 0.0909,
+    "se": 0.0305,
+    "in_se": 2.98,
+    "median_log_error_stable": 0.2782,
+    "median_log_error_other": 0.1992,
+    "coverage_80_stable": 0.6882,
+    "coverage_80_other": 0.8195,
+    "g1_flag": false
+   }
+  }
+ },
+ "finding_anchor_window_only": "Stable low-imputation counties minus the others, mean absolute log error by size band: under_10_a_year: -0.2126 (-4.41 SE); 10_to_100: +0.0068 (0.19 SE); 100_to_1000: +0.0161 (0.58 SE); 1000_plus: +0.0909 (2.98 SE). Lower by more than one SE in under_10_a_year (E-155's G1 flag applies there); not lower in 10_to_100, 100_to_1000, 1000_plus.",
+ "sensitivity_imputation_only": {
+  "rule": "anchor window only and zero-permit years allowed: the split rests on imputed share alone",
+  "by_size_band_difference": {
+   "under_10_a_year": {
+    "mae_stable_minus_other": 0.1348,
+    "se": 0.0499,
+    "in_se": 2.7,
+    "median_log_error_stable": 0.2336,
+    "median_log_error_other": 0.2025,
+    "coverage_80_stable": 0.5794,
+    "coverage_80_other": 0.655,
+    "g1_flag": false
+   },
+   "10_to_100": {
+    "mae_stable_minus_other": 0.0405,
+    "se": 0.0378,
+    "in_se": 1.07,
+    "median_log_error_stable": 0.1184,
+    "median_log_error_other": 0.1296,
+    "coverage_80_stable": 0.7991,
+    "coverage_80_other": 0.8384,
+    "g1_flag": false
+   },
+   "100_to_1000": {
+    "mae_stable_minus_other": 0.0161,
+    "se": 0.0276,
+    "in_se": 0.58,
+    "median_log_error_stable": 0.2243,
+    "median_log_error_other": 0.1902,
+    "coverage_80_stable": 0.767,
+    "coverage_80_other": 0.7998,
+    "g1_flag": false
+   },
+   "1000_plus": {
+    "mae_stable_minus_other": 0.0909,
+    "se": 0.0305,
+    "in_se": 2.98,
+    "median_log_error_stable": 0.2782,
+    "median_log_error_other": 0.1992,
+    "coverage_80_stable": 0.6882,
+    "coverage_80_other": 0.8195,
+    "g1_flag": false
+   }
+  }
+ },
+ "finding_imputation_only": "Stable low-imputation counties minus the others, mean absolute log error by size band: under_10_a_year: +0.1348 (2.7 SE); 10_to_100: +0.0405 (1.07 SE); 100_to_1000: +0.0161 (0.58 SE); 1000_plus: +0.0909 (2.98 SE). Not lower by more than one SE in any band; not lower in under_10_a_year, 10_to_100, 100_to_1000, 1000_plus.",
+ "selection_note": "The registered rule conditions on the outcome window: reported units > 0 in origin+1 .. origin+5 forces actual > 0 and drops the zero-outcome counties, whose log errors are largest, so its small-county gap is selection on the outcome, not attributable to imputation; requiring permits in every anchor year also selects on activity. The imputation-only split (anchor window, zero-permit years allowed) is the one that bears on imputation."
 }

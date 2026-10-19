@@ -188,6 +188,8 @@ def _retro_one(case_id: str, label: str) -> dict:
 
 
 def cmd_retro() -> None:
+    # D-206 (G0 item 4, E-157): refuse before any leg starts (the candidate leg used all-origin split pools as-of).
+    raise SystemExit("e152 retro leg: blocked by D-206 (all-origin split pools in as-of runs read post-cutoff outcomes); E-152 stays rejected")
     with ThreadPoolExecutor(4) as ex:
         res = list(ex.map(lambda j: _retro_one(*j), [(c, n) for n in ["C0", NAME] for c in E.CASES]))
     (OUT / "retro.json").write_text(json.dumps(res, indent=1))

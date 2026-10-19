@@ -75,10 +75,10 @@ def reporting_table() -> pl.DataFrame:
     return pl.DataFrame(rows)
 
 
-def stable(meta: dict[tuple[str, int], tuple[int, int, float]], g: str, origin: int, zero_years_ok: bool = False) -> bool | None:
+def stable(meta: dict[tuple[str, int], tuple[int, int, float]], g: str, origin: int, zero_years_ok: bool = False, anchor_only: bool = False) -> bool | None:
     """True: stable and low-imputation in every year origin-2 .. origin+5 (as registered: imputed share <= 5% and
     reported units > 0 every year); False: not; None: no reporting metadata (Connecticut, missing years)."""
-    window = [meta.get((g, y)) for y in range(origin - 2, origin + 6)]
+    window = [meta.get((g, y)) for y in range(origin - 2, origin + (1 if anchor_only else 6))]
     if any(m is None for m in window):
         return None
     return all(sh <= LOW_IMPUTATION and (rep > 0 or (zero_years_ok and est == 0)) for est, rep, sh in window)
@@ -127,7 +127,8 @@ def decompose(rows: list[dict]) -> dict:
 
 def band_differences(bands: dict) -> dict:
     """Stable minus other mean absolute log error per size band, SE = sqrt(se1^2 + se2^2) (independent groups of counties,
-    each state-clustered); flag = stable lower by more than one SE (E-155's G1 rule)."""
+    each state-clustered); flag = stable lower by more than one SE (E-155's G1 rule). The groups share states, so the
+    covariance is likely positive and this SE likely overstated: conservative for the flag."""
     out = {}
     for b, v in bands.items():
         s_, o = v["stable"], v["other"]
@@ -200,6 +201,24 @@ def main() -> int:
         "by_size_band_difference": band_differences({band: {"stable": decompose([r for r in keep2 if size_band(r) == band]), "other": decompose([r for r in rest2 if size_band(r) == band])}
                                                     for band in ("under_10_a_year", "10_to_100", "100_to_1000", "1000_plus")})}
     out["finding_sensitivity"] = finding(out["sensitivity_zero_permit_years_allowed"]["by_size_band_difference"])
+    # Sensitivity (not registered): the registered rule reads the outcome years too (reported units > 0 there forces
+    # actual > 0), so it selects on the outcome. Applying it to the anchor window (origin-2 .. origin) only does not.
+    keep3 = [r for r in rows if stable(meta, r["g"], r["o"], anchor_only=True) is True]
+    rest3 = [r for r in rows if stable(meta, r["g"], r["o"], anchor_only=True) is False]
+    out["sensitivity_anchor_window_only"] = {"rule": "as registered, applied to origin-2 .. origin only (no outcome-year condition)",
+        "by_size_band_difference": band_differences({band: {"stable": decompose([r for r in keep3 if size_band(r) == band]), "other": decompose([r for r in rest3 if size_band(r) == band])}
+                                                    for band in ("under_10_a_year", "10_to_100", "100_to_1000", "1000_plus")})}
+    out["finding_anchor_window_only"] = finding(out["sensitivity_anchor_window_only"]["by_size_band_difference"])
+    keep4 = [r for r in rows if stable(meta, r["g"], r["o"], zero_years_ok=True, anchor_only=True) is True]
+    rest4 = [r for r in rows if stable(meta, r["g"], r["o"], zero_years_ok=True, anchor_only=True) is False]
+    out["sensitivity_imputation_only"] = {"rule": "anchor window only and zero-permit years allowed: the split rests on imputed share alone",
+        "by_size_band_difference": band_differences({band: {"stable": decompose([r for r in keep4 if size_band(r) == band]), "other": decompose([r for r in rest4 if size_band(r) == band])}
+                                                    for band in ("under_10_a_year", "10_to_100", "100_to_1000", "1000_plus")})}
+    out["finding_imputation_only"] = finding(out["sensitivity_imputation_only"]["by_size_band_difference"])
+    out["selection_note"] = ("The registered rule conditions on the outcome window: reported units > 0 in origin+1 .. origin+5 forces actual > 0 and "
+                             "drops the zero-outcome counties, whose log errors are largest, so its small-county gap is selection on the outcome, "
+                             "not attributable to imputation; requiring permits in every anchor year also selects on activity. The imputation-only split "
+                             "(anchor window, zero-permit years allowed) is the one that bears on imputation.")
     out["finding"] = finding(out["by_size_band_difference"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1) + "\n")
