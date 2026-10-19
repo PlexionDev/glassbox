@@ -81,7 +81,8 @@ class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, hdrs, newurl):
         from pipeline import source_access
-        if not source_access.is_robots_fetch(newurl):
+        same_host_robots = source_access.is_robots_fetch(newurl) and urlparse(newurl).hostname == urlparse(req.full_url).hostname
+        if not same_host_robots:
             source_access.check(newurl)
         return super().redirect_request(req, fp, code, msg, hdrs, newurl)
 

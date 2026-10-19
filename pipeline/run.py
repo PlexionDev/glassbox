@@ -71,6 +71,13 @@ def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
     return records
 
 
+def _previous_record(out_dir: Path, source_id: str) -> dict | None:
+    p = out_dir / "provenance.json"
+    if not p.exists():
+        return None
+    return next((x for x in json.loads(p.read_text()).get("sources", []) if x.get("id") == source_id), None)
+
+
 def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
     raw_root, out_dir = data_dir / "raw", data_dir / "processed"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -88,9 +95,11 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
         try:
             with bandwidth.source(source["id"]):  # the run's bandwidth report counts bytes per source id (D-190)
                 files = acquire(source, adapter, raw_dir, fixtures)
-        except AccessRefused as exc:  # D-217: a source the guard refuses is limited; its committed table is kept
+        except AccessRefused as exc:  # D-217: a definitive refusal; the source is limited and its committed table kept
             print(f"  limited (D-217): {exc}; the committed table is kept", flush=True)
-            provenance["sources"].append({"id": source["id"], "name": source["name"], "status": "limited (D-217)", "reason": str(exc)})
+            prev = _previous_record(out_dir, source["id"])  # the kept table keeps its provenance record
+            provenance["sources"].append({**(prev or {"id": source["id"], "name": source["name"]}), "status": "limited (D-217)", "reason": str(exc),
+                                          "limited_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
             continue
         table = drop_pii_columns(adapter.clean(raw_dir, source))
         table_name = source.get("table", adapter.TABLE)  # one adapter can serve several vintages

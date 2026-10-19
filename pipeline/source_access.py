@@ -38,7 +38,13 @@ BLS_ALLOWED = [
 
 
 class AccessRefused(RuntimeError):
-    pass
+    """A definitive refusal: no terms basis, the BLS rule, a robots disallow, or robots rules that are not rules
+    (an HTML page, an HTTP 4xx other than 404). make data marks such a source limited and keeps its table."""
+
+
+class RobotsUnavailable(RuntimeError):
+    """A transient failure reading robots.txt (network error, HTTP 5xx): not cached, never a 'limited' source; the
+    run fails, so a later run can read the rules."""
 
 
 def is_bls(host: str) -> bool:
@@ -65,7 +71,7 @@ def registry() -> dict[str, list[str]]:
             out.setdefault(h, []).append(basis)
     for s in yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())["sources"]:
         if s.get("license_status") in ("ok", "conditional-documented") and s.get("license"):
-            hosts = {h for h in _hosts_in(s) if not is_bls(h)}  # every URL in the entry; BLS only through rule 2
+            hosts = {h for h in _hosts_in({k: s.get(k) for k in ("url", "files", "fetch", "terms_url")}) if not is_bls(h)}  # BLS only through rule 2
             add(hosts, f"sources.yaml:{s['id']} ({s['license']}; {s['license_status']}; terms {s.get('terms_url', 'license')})")
     for e in yaml.safe_load((ROOT / "pipeline/access_extra.yaml").read_text())["hosts"]:
         add([e["host"]], f"access_extra.yaml:{e['used_by']} ({e['terms_basis']})")
@@ -99,9 +105,14 @@ def _robots_text(robots_url: str) -> str | None:
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
+        if e.code >= 500:
+            raise RobotsUnavailable(f"{robots_url}: robots unavailable (HTTP {e.code}); try again later") from e
         raise AccessRefused(f"{robots_url}: robots unreadable (HTTP {e.code})") from e
-    except Exception as e:  # network failure: unreadable, stop
-        raise AccessRefused(f"{robots_url}: robots unreadable ({type(e).__name__})") from e
+    except Exception as e:  # a bandwidth stop or a network failure: not a refusal; never cached, the run fails
+        from pipeline import bandwidth
+        if isinstance(e, bandwidth.BandwidthStop):
+            raise
+        raise RobotsUnavailable(f"{robots_url}: robots unavailable ({type(e).__name__}); try again later") from e
     text = body.decode("utf-8", errors="replace")
     if re.search(r"(?i)<html|<!doctype", text[:500]):
         raise AccessRefused(f"{robots_url}: robots unreadable (an HTML page)")
@@ -124,6 +135,9 @@ def robots_allows(url: str) -> bool:
             _ROBOTS[key] = rp
         except AccessRefused as e:
             _ROBOTS[key] = e
+        except BaseException:  # transient (RobotsUnavailable, a bandwidth stop): not cached
+            _ROBOTS.pop(key, None)
+            raise
     rp = _ROBOTS[key]
     if isinstance(rp, Exception):
         raise AccessRefused(str(rp))

@@ -106,3 +106,29 @@ def test_every_planned_url_of_every_data_source_passes_or_is_a_named_refusal(mon
                     A.check(u)
             else:
                 assert A.check(u), (s["id"], u)
+
+
+def test_a_bandwidth_stop_or_network_failure_is_not_a_refusal(monkeypatch):
+    from pipeline import bandwidth
+
+    def stop(url, timeout=30):
+        raise bandwidth.BandwidthStop("per-run cap")
+    monkeypatch.setattr("pipeline.http.fetch_bytes", stop)
+    with pytest.raises(bandwidth.BandwidthStop):
+        A.check("https://www2.census.gov/econ/bps/County/co2020a.txt")
+    assert not A._ROBOTS  # not cached
+
+    def down(url, timeout=30):
+        raise OSError("connection reset")
+    monkeypatch.setattr("pipeline.http.fetch_bytes", down)
+    with pytest.raises(A.RobotsUnavailable):
+        A.check("https://www2.census.gov/econ/bps/County/co2020a.txt")
+    assert not A._ROBOTS
+
+
+def test_a_limited_source_keeps_its_previous_provenance_record(tmp_path):
+    import json
+    from pipeline import run as R
+    (tmp_path / "provenance.json").write_text(json.dumps({"sources": [{"id": "bls_laus_county", "files": [{"sha256": "x"}], "output_sha256": "y"}]}))
+    assert R._previous_record(tmp_path, "bls_laus_county")["output_sha256"] == "y"
+    assert R._previous_record(tmp_path, "other") is None
