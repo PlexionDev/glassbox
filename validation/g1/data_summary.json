@@ -1,0 +1,93 @@
+{
+ "description": "G1 transition dataset summary (pipeline/g1_data.py build; D-209, E-155). Design and data only: nothing was fitted or scored. Masked states (D-157) appear as pass/fail only; sealed county-years (D-087) and sealed state-years (D-151) were dropped at parse without reading their values.",
+ "built": "2026-10-19",
+ "breaks": [
+  {
+   "id": "universe_2004",
+   "from": "2004-01",
+   "what": "2004 universe, about 19,300 permit-issuing places (to 2013-12)"
+  },
+  {
+   "id": "universe_2014",
+   "from": "2014-01",
+   "what": "2014 universe, about 20,100 places (to 2022-12)"
+  },
+  {
+   "id": "monthly_census_2022",
+   "from": "2022-01",
+   "what": "monthly estimates tabulated from the whole universe with imputation; before, a probability sample (state and above) and a tally of monthly reporters (county and below)"
+  },
+  {
+   "id": "universe_annual_2023",
+   "from": "2023-01",
+   "what": "universe updated annually each January"
+  },
+  {
+   "id": "imputation_division_2025",
+   "from": "2025-01",
+   "what": "imputation factors by division and three large states (CA, FL, TX), inside/outside CBSA; before, by region"
+  }
+ ],
+ "national": {
+  "composition": "sum of 47 states (50 states and DC minus the 4 holding a sealed county in any year), fixed over time",
+  "quarters": 150,
+  "first": "1988Q1",
+  "last": "2026Q2"
+ },
+ "state": {
+  "state_quarters": 7668,
+  "states": 51,
+  "first_year": 1988,
+  "last_year": 2026,
+  "sealed_state_years_dropped": "yes (state holds a sealed county that year); count withheld for masked states",
+  "masked_state_series_present": {
+   "26": "pass",
+   "30": "pass",
+   "37": "pass",
+   "53": "pass"
+  },
+  "real_time": "current-month files are first releases (not revised below the region level); posting times date the release from 2016-10 on, earlier files were re-posted in bulk on 2016-09-30",
+  "median_imputed_share_2022_on_unmasked": 0.2283,
+  "first_available": "1988-05-01",
+  "last_available": "2026-07-24"
+ },
+ "county_quarterly": {
+  "county_quarters": 127651,
+  "counties": 3059,
+  "first_year": 2000,
+  "last_year": 2026,
+  "pre_2022_rows_tally_of_monthly_reporters": 70798,
+  "rows_2022_on_complete": 56853,
+  "median_imputed_share_2022_on_unmasked": 0.4578
+ },
+ "county_annual": {
+  "county_years": 108823,
+  "counties": 3105,
+  "first_year": 1990,
+  "last_year": 2025,
+  "monthly_presence_by_period_unmasked": [
+   {
+    "r": "2000-2021",
+    "county_years": 60541,
+    "share_with_monthly_rows": 0.256,
+    "unit_weighted_monthly_coverage": 0.7073,
+    "coverage_p10_where_present": 0.9759,
+    "coverage_p90_where_present": 1.0227,
+    "mean_annual_imputed_share": 0.154
+   },
+   {
+    "r": "2022 on",
+    "county_years": 11043,
+    "share_with_monthly_rows": 0.9119,
+    "unit_weighted_monthly_coverage": 0.9856,
+    "coverage_p10_where_present": 0.625,
+    "coverage_p90_where_present": 1.2469,
+    "mean_annual_imputed_share": 0.1739
+   }
+  ],
+  "counties_in_a_locked_family": 543,
+  "unmasked_county_years": 98997
+ },
+ "g0_metadata": "not yet available (stageG/g0 had reported E-154 only on 2026-10-19); G1 reads G0's reporting metadata when it lands (docs/G1-DESIGN.md section 12)",
+ "locked_set": "no locked family is a BPS series; county rows of counties listed in a county-keyed family are flagged in_locked_family and kept (question for Paul)"
+}

@@ -5586,6 +5586,27 @@
    "rule": "KEEP only if: the golden field diff shows no existing leaf changed or removed and every added leaf under district_increments (both modes; masked states pass/fail only); districts sum to the state increment per draw for every scenario and chamber; in the SB 1346 run no district wholly inside Philadelphia or Pittsburgh shows a range for the ADU scenarios.",
    "registered": "2026-10-19",
    "decisions": "D-205"
+  },
+  {
+   "id": "E-155",
+   "date": "2026-10-19",
+   "stage": "G1 design and data (D-208, D-209; Paul 2026-10-19: short-horizon dynamic baseline). E-154 is G0's (stageG/g0).",
+   "role": "tuning",
+   "title": "G1 short-horizon dynamic baseline: design, transition dataset and synthetic feasibility only; not yet pre-registered (waits for G0)",
+   "hypothesis": "A hierarchical national -> state (quarterly) -> county (annual shares) transition model with current signals damped over the horizon (w(h) = phi^h, rates by multi-step loss), partially pooled county responses (D-136), common-random-number simulation and within-draw aggregation may reduce the baseline's expansion and pooled bias and beat last1/last3 without the pooled and rural bias shifts that stopped E-141/E-143 (D-184). Nothing fitted or scored at this stage.",
+   "change": "docs/G1-DESIGN.md (design); pipeline/g1_data.py (BPS state monthly 1988-, county monthly 2000-, annual files; sealed county-years and state-years dropped at parse; imputation and coverage flags; outputs/g1/*.parquet, validation/g1/provenance.json, validation/g1/data_summary.json); cli/g1-sim.ts and cli/g1-feasibility.ts (simulator prototype outside model/src, synthetic data only; validation/g1/feasibility.json); tests/model/g1-sim.test.ts. No production code or value changes; goldens byte-identical.",
+   "commands": [
+    "uv run python -m pipeline.g1_data fetch",
+    "uv run python -m pipeline.g1_data build",
+    "node cli/g1-feasibility.ts --write",
+    "make test",
+    "make golden",
+    "make golden-ci",
+    "make rules-check"
+   ],
+   "decision": "pending",
+   "note": "design stage; pre-registration (expected result and gate, docs/G1-DESIGN.md section 11) to be committed after G0 reports and before any fit",
+   "decisions": "D-209"
   }
  ]
 }

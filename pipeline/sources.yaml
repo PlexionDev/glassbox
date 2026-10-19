@@ -1229,6 +1229,32 @@ sources:
       the 2025 April file was posted 25 June 2025 and is not used for the 2024 start year. Monthly year-to-date figures
       are preliminary and differ from the annual totals.
 
+  - id: census_bps_g1
+    name: Building Permits Survey — state monthly files 1988 on, county monthly files 2000 on, state and county annual files, and the BPS methodology and ASCII documentation, for G1
+    publisher: U.S. Census Bureau
+    adapter: pipeline.g1_data
+    retrocast_only: true
+    url: https://www2.census.gov/econ/bps/
+    files: "State/st{yymm}c.txt and st{yymm}y.txt (1988-01 on); State/st{YYYY}a.txt (1980 on); County/co{yymm}c.txt (2000-01 on); County/co{yymm}y.txt for March, June, September and December; County/co{YYYY}a.txt (1990 on); Documentation/cntyasc.pdf, stateasc.pdf; https://www.census.gov/construction/bps/methodology.html"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Files as posted on www2.census.gov on 2026-10-19; posting times from the directory listings and SHA-256 per file in validation/g1/provenance.json"
+    access_date: 2026-10-19
+    access_method: http_download
+    cleaning: >-
+      Units = 1 + 2 + 3–4 + 5+ unit structures, imputed block and reported-only block kept separately (the files carry
+      both). Sealed county-years (validation/sealed_county_years.json) are dropped at parse before any value is read;
+      a state-year holding a sealed county is dropped (D-151); the national series sums the 47 states that hold no
+      sealed county in any year. Quarters from current-month files and from quarter-end year-to-date differences.
+      Fetched by `python -m pipeline.g1_data fetch` into data/raw_asof/g1/; tables in outputs/g1/ (git-ignored), never
+      data/processed. Design and data only (D-209); nothing is fitted.
+    limitations: >-
+      Before January 2022 county monthly totals are tallies of monthly reporters (incomplete where a county has
+      annual-only places) and state monthly totals are probability-sample estimates; files posted before October 2016
+      were re-posted in bulk on 2016-09-30, so their first release date is not on the listing (content is the first
+      release: monthly data are not revised below the region level); annual files carry only their current vintage.
+
   - id: fhfa_hpi_state_e137
     name: FHFA House Price Index — states, quarterly, all-transactions (current vintage), for E-121 and E-137
     publisher: Federal Housing Finance Agency
