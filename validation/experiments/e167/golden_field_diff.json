@@ -1,0 +1,60 @@
+{
+ "experiment": "E-167",
+ "decision": "D-226",
+ "rule": "only leaves under /sensitivity change (run_id and reproduce excluded)",
+ "modes": {
+  "live": {
+   "06": {
+    "pass": true,
+    "changed_or_added": 707,
+    "outside_sensitivity": 0
+   },
+   "12": {
+    "pass": true,
+    "changed_or_added": 679,
+    "outside_sensitivity": 0
+   },
+   "33": {
+    "pass": true,
+    "changed_or_added": 591,
+    "outside_sensitivity": 0
+   },
+   "39": {
+    "pass": true,
+    "changed_or_added": 694,
+    "outside_sensitivity": 0
+   },
+   "42": {
+    "pass": true,
+    "changed_or_added": 687,
+    "outside_sensitivity": 0
+   },
+   "48": {
+    "pass": true,
+    "changed_or_added": 686,
+    "outside_sensitivity": 0
+   },
+   "53": {
+    "pass": true
+   }
+  },
+  "fixtures": {
+   "33": {
+    "pass": true,
+    "changed_or_added": 605,
+    "outside_sensitivity": 0
+   },
+   "42": {
+    "pass": true,
+    "changed_or_added": 725,
+    "outside_sensitivity": 0
+   },
+   "44": {
+    "pass": true,
+    "changed_or_added": 481,
+    "outside_sensitivity": 0
+   }
+  }
+ },
+ "pass": true
+}
