@@ -226,7 +226,7 @@ Model inputs are unchanged by these rules: a skipped download is the same bytes,
 
 - `data/frozen/bls_laus/laus_county_annual.parquet` (1,124,631 bytes, SHA-256 dc13d4e2e328f667...): LAUS county annual averages 2000-2025 (May 2026 release), processed by `adapters.national.bls_laus` from `https://www.bls.gov/lau/laucnty00.xlsx` ... `laucnty25.xlsx`, fetched 2026-10-16 (plain downloads).
 - `data/frozen/bls_ppi/ppi_residential_inputs_annual.parquet` (2,571 bytes, SHA-256 5c645684feda0e31...): PPI net inputs to new residential construction (WPUIP231100, WPUIP231110, WPUIP231120), from `https://api.bls.gov/publicAPI/v1/timeseries/data/` (keyless v1), fetched 2026-10-15.
-- Frozen at those vintages and committed with a SHA-256 manifest (`data/frozen/manifest.json`, with each raw file's URL and SHA-256); `make data` copies them checksum-verified and never downloads LAUS or PPI (D-217). Fixture mode keeps the small `data/sample/` extracts as test fixtures.
+- Frozen at those vintages and committed with a SHA-256 manifest (`data/frozen/manifest.json`, with each raw file's URL and SHA-256); `make data-live` (live mode, FIXTURES=0) copies them checksum-verified and never downloads LAUS or PPI (D-217); the default `make data` (fixture mode) builds them from the small data/sample extracts. Fixture mode keeps the small `data/sample/` extracts as test fixtures.
 
 ## Fetched before the robots check (G2, D-215)
 

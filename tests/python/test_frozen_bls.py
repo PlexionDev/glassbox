@@ -32,7 +32,7 @@ def test_make_data_reproduces_the_frozen_tables_offline(tmp_path, monkeypatch):
 
 
 def test_a_changed_frozen_file_is_refused(tmp_path, monkeypatch):
-    e = MANIFEST["files"][1]
+    e = next(x for x in MANIFEST["files"] if x["source_id"] == "bls_ppi_residential_inputs")
     bad = tmp_path / "bad.parquet"
     shutil.copyfile(ROOT / e["file"], bad)
     bad.write_bytes(bad.read_bytes() + b"x")

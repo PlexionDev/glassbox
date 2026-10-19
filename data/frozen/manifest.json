@@ -1,6 +1,6 @@
 {
  "decision": "D-218",
- "description": "Frozen BLS inputs (Paul, 2026-10-19: LAUS and PPI frozen at their current vintages; committed with checksums so the one-command setup reproduces them exactly). make data copies each file into data/processed after checking its SHA-256 and never downloads LAUS or PPI from BLS (D-217 refuses those URLs). The tables are the processed outputs of the last fetches (adapters.national.bls_laus and bls_ppi); the raw files' URLs and SHA-256s are listed for provenance.",
+ "description": "Frozen BLS inputs (Paul, 2026-10-19: LAUS and PPI frozen at their current vintages; committed with checksums so the one-command setup reproduces them exactly). make data-live (live mode) copies each file into data/processed after checking its SHA-256 and never downloads LAUS or PPI from BLS (D-217 refuses those URLs). The tables are the processed outputs of the last fetches (adapters.national.bls_laus and bls_ppi); the raw files' URLs and SHA-256s are listed for provenance.",
  "files": [
   {
    "source_id": "bls_laus_county",

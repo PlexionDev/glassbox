@@ -360,16 +360,27 @@ def r3_own_license() -> Result:
 
 
 def frozen_manifest() -> dict[str, str]:
-    """D-218: frozen file path -> SHA-256 recorded in the manifest; a listed file whose bytes differ is not listed."""
+    """D-218: frozen file path -> SHA-256 recorded in the manifest, for files whose bytes (the staged blob in --staged
+    mode) match it. Paths are repo-relative; computed once per run."""
     import hashlib
-    p = Path(CONFIG["frozen_dir"]) / "manifest.json"
-    if not p.exists():
-        return {}
-    out = {}
-    for e in json.loads(p.read_text())["files"]:
-        if Path(e["file"]).exists() and hashlib.sha256(Path(e["file"]).read_bytes()).hexdigest() == e["sha256"]:
-            out[e["file"]] = e["sha256"]
-    return out
+    global _FROZEN
+    if _FROZEN is None:
+        man = CONFIG["frozen_dir"].rstrip("/") + "/manifest.json"
+        _FROZEN = {}
+        try:
+            entries = json.loads(file_bytes(man))["files"]
+        except Exception:
+            entries = []
+        for e in entries:
+            try:
+                if hashlib.sha256(file_bytes(e["file"])).hexdigest() == e["sha256"]:
+                    _FROZEN[e["file"]] = e["sha256"]
+            except Exception:
+                continue
+    return _FROZEN
+
+
+_FROZEN: dict[str, str] | None = None
 
 
 def r4_data(files: list[str]) -> Result:
@@ -387,7 +398,7 @@ def r4_data(files: list[str]) -> Result:
             if size > CONFIG["max_fixture_bytes"]:
                 r.fail(f"{f}: fixture {size:,} bytes > {CONFIG['max_fixture_bytes']:,}")
         elif CONFIG.get("frozen_dir") and f.startswith(CONFIG["frozen_dir"].rstrip("/") + "/"):
-            if not f.endswith("manifest.json") and f not in frozen_manifest():
+            if f != CONFIG["frozen_dir"].rstrip("/") + "/manifest.json" and f not in frozen_manifest():
                 r.fail(f"{f}: frozen file not listed with its SHA-256 in {CONFIG['frozen_dir']}/manifest.json (D-218)")
         elif suffix(f) in data_ext:
             r.fail(f"{f}: data file outside {fixture_dir}")
