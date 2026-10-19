@@ -39,7 +39,7 @@ import { docx } from "./docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "./render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, type Kind, type StarterBill } from "./starter.ts";
 import { buildNHStarterBill, checkNHStarterBill, NH_TEMPLATES } from "./starter_nh.ts";
-import { estimates, library, loopholeRecords, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, type BillNo, type Finding } from "./loopholes.ts";
+import { estimates, library, loopholeRecords, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, statusText, type BillNo, type Finding } from "./loopholes.ts";
 import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, starterEstimatesExtract, starterEstimatesHtml, starterReportHtml, verifyExtract, verifyStarterExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
 import { checkTarget, reachHtml, type CheckResult } from "./reach.ts";
@@ -338,7 +338,7 @@ function loopholesNH(v: Record<string, any>): number {
   writeFileSync(join(out, "loopholes.json"), JSON.stringify({ law_package_version: PACKAGE_VERSION, snapshot_date: home.snapshot_date, library: lib,
     targets: targets.map((t) => ({ name: t.name, findings: t.findings })), bill_definitions: defs, estimates: ests }, null, 1) + "\n");
   for (const t of targets) console.log(`${t.name}: ${t.findings.map((f) => `${f.category} ${f.status}`).join("; ")}`);
-  console.log(ests.length ? ests.map((e) => `${e.bill} ${e.category}: ${e.p50} (${e.p10} to ${e.p90}) homes at stake; ${e.status}`).join("\n") : "homes at stake: no run loaded (impact not computed)");
+  console.log(ests.length ? ests.map((e) => `${e.bill} ${e.category}: ${e.p50} (${e.p10} to ${e.p90}) homes at stake; ${statusText(e)}`).join("\n") : "homes at stake: no run loaded (impact not computed)");
   return 0;
 }
 

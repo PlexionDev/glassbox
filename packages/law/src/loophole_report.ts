@@ -10,7 +10,7 @@
  */
 
 import type { Estimate, Finding, LibraryEntry, BillNo } from "./loopholes.ts";
-import { ALL_TYPES, CLOCK } from "./loopholes.ts";
+import { ALL_TYPES, CLOCK, highBiases, statusText } from "./loopholes.ts";
 
 const h = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const get = (o: any, ptr: string) => ptr.split("/").slice(1).reduce((a, k) => (a == null ? undefined : a[k]), o);
@@ -24,8 +24,14 @@ export function estimatesExtract(ests: Estimate[], runs: { hb2186: any; sb1346: 
   const run = (r: any, bill: string) => ({ bill, run_id: r.run_id, command: r.reproduce.command, model_code_sha256: r.reproduce.model_code_sha256,
     all_types: { ...pick(get(r, ALL_TYPES)) }, ...(get(r, CLOCK) ? { clock: pick(get(r, CLOCK)) } : {}) });
   return { as_of: asOf, runs: { hb2186: run(runs.hb2186, "HB 2186"), sb1346: run(runs.sb1346, "SB 1346") },
-    estimates: ests.map((e) => ({ bill: e.bill, label: e.category, status: e.status, runs: e.run_ids.map((id) => ({ run_id: id })), p10: e.p10, p50: e.p50, p90: e.p90 })) };
+    estimates: ests.map(extractEstimate) };
 }
+/** An estimate as the numbers files hold it: its status text, pending flag and bias list (D-200), runs and range. */
+const extractEstimate = (e: Estimate) => ({ bill: e.bill, label: e.category, status: statusText(e), pending: e.pending, direction: e.direction,
+  biases: e.biases, runs: e.run_ids.map((id) => ({ run_id: id })), p10: e.p10, p50: e.p50, p90: e.p90 });
+/** The estimates' biases under the table: each estimate's reasons, low and high. */
+const biasList = (ext: any) => `<ul>${ext.estimates.map((e: any, i: number) => `<li>${s("est", `/estimates/${i}/bill`, e.bill)}, ${h(e.label.replace(/_/g, " "))}: ${s("est", `/estimates/${i}/direction`, e.direction)}. ${e.biases.map((b: any, j: number) =>
+  `Pushes it ${b.direction}: ${s("est", `/estimates/${i}/biases/${j}/reason`, b.reason)}.`).join(" ")}</li>`).join("")}</ul>`;
 const pick = (r: any) => ({ p10: r.p10, p50: r.p50, p90: r.p90 });
 
 /** Errors if the extract's numbers do not follow from the run files (same run IDs; clock copied; differences exact). */
@@ -59,7 +65,8 @@ export function estimatesHtml(ext: any, lib: LibraryEntry[], extRel: string): { 
   const body = ref(`<h1>${h(title)}</h1>
 <p>${h(DISCLAIMER)} Law snapshot ${s("est", "/as_of", ext.as_of)}.</p>
 <table><thead><tr><th>Bill</th><th>Loophole</th><th>Homes at stake over five years</th><th>Status</th><th>Runs</th></tr></thead><tbody>${rows}</tbody></table>
-<p>Slow review: ${s("est", "/runs/hb2186/bill", ext.runs.hb2186.bill)} has no deemed-approval clause, so its estimate borrows the homes that ${s("est", "/runs/sb1346/bill", ext.runs.sb1346.bill)}'s deemed-approval clause adds in its own run. That run follows the Municipalities Planning Code's reach, which in the project reading (D-093), not a court decision, leaves out Philadelphia and Pittsburgh, and the clause applies to detached ADUs only; that is why the estimate is biased low. Coverage gap: the all-types increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded (project readings D-175 and D-093, not court decisions); the middle value is the difference of the two medians and the range the difference of the matching percentiles of two runs that share their draws (an approximation: the run files hold percentiles, not draws). The model counts single-family detached lots only, so rowhouse and twin lots, most of Philadelphia's, are not counted: the coverage figure understates.</p>
+<p>Known biases of each estimate (both directions; where they conflict the direction is uncertain):</p>${biasList(ext)}
+<p>Slow review: ${s("est", "/runs/hb2186/bill", ext.runs.hb2186.bill)} has no deemed-approval clause, so its estimate borrows the homes that ${s("est", "/runs/sb1346/bill", ext.runs.sb1346.bill)}'s deemed-approval clause adds in its own run. That run follows the Municipalities Planning Code's reach, which in the project reading (D-093), not a court decision, leaves out Philadelphia and Pittsburgh, and the clause applies to detached ADUs only: both push the estimate low. Coverage gap: the all-types increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded (project readings D-175 and D-093, not court decisions); the middle value is the difference of the two medians and the range the difference of the matching percentiles of two runs that share their draws (an approximation: the run files hold percentiles, not draws). The model counts single-family detached lots only, so rowhouse and twin lots, most of Philadelphia's, are not counted, which pushes the coverage figure low. The loopholes each bill leaves open that the model does not price push both figures high.</p>
 <ul>${runLine("hb2186", "as written: every municipality reached (project reading D-175, not a court decision)")}${runLine("sb1346", "as written: Philadelphia and Pittsburgh excluded (project reading D-093, not a court decision), deemed-approval clause reported separately")}</ul>`);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ est: extRel })}'><title>${h(title)}</title></head><body>
 ${body}
@@ -117,7 +124,7 @@ ${targets.map((t) => `<h2>${h(t.name)}</h2>\n${t.findings.map((f) => findingHtml
 export function starterEstimatesExtract(ests: Estimate[], runs: Record<string, any>, asOf: string): any {
   return { as_of: asOf, runs: Object.fromEntries(Object.entries(runs).map(([k, r]) => [k, { run_id: r.run_id, command: r.reproduce.command, model_code_sha256: r.reproduce.model_code_sha256,
     all_types: pick(get(r, ALL_TYPES)), ...(get(r, CLOCK) ? { clock: pick(get(r, CLOCK)) } : {}) }])),
-    estimates: ests.map((e) => ({ bill: e.bill, label: e.category, status: e.status, runs: e.run_ids.map((id) => ({ run_id: id })), p10: e.p10, p50: e.p50, p90: e.p90 })) };
+    estimates: ests.map(extractEstimate) };
 }
 
 /** Errors if a starter extract's numbers do not follow from its runs (clock increments copied exactly). */
@@ -143,6 +150,7 @@ export function starterEstimatesHtml(ext: any, lib: LibraryEntry[], extRel: stri
   const body = `<h1>${h(title)}</h1>
 <p>${h(DISCLAIMER)} Law snapshot ${s("est", "/as_of", ext.as_of)}.</p>
 <table><thead><tr><th>Bill</th><th>Loophole</th><th>Homes at stake over five years</th><th>Status</th><th>Runs</th></tr></thead><tbody>${rows}</tbody></table>
+<p>Known biases of each estimate (both directions; where they conflict the direction is uncertain):</p>${biasList(ext)}
 <p>${h(explain)}</p>
 <ul>${runs}</ul>`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="glassbox-sources" content='${JSON.stringify({ est: extRel })}'><title>${h(title)}</title></head><body>
@@ -172,8 +180,10 @@ export function durabilityDocument(lib: LibraryEntry[], findings: Record<BillNo,
   return { schema_version: 1, kind: "glassbox.durability_comparison", law_package_version: version, as_of: asOf,
     note: "Written by the law package (loophole finder, D-194, D-196). Statuses come from the scan of each bill's own text; closing clauses are the other bill's sections. Homes at stake are model estimates from the bills' own runs, marked while they wait on pending inputs.",
     bills: [{ bill: "HB 2186", version: V["HB 2186"] }, { bill: "SB 1346", version: V["SB 1346"] }], rows, differences: diffs,
-    estimates: ests.map((e) => ({ bill: e.bill, label: lib.find((x) => x.id === e.category)!.label, status: e.status,
-      interval: e.kind === "clock_increment" ? "eighty_percent" : "approximate", reason: e.kind === "clock_increment"
-        ? "the deemed-approval clock is modeled only under the MPC's reach and for detached ADUs" : "rowhouse and attached lots are not eligible ADU lots in the model",
-      p10: e.p10, p50: e.p50, p90: e.p90, runs: e.run_ids.map((id) => ({ run_id: id })) })) };
+    estimates: ests.map((e) => ({ bill: e.bill, label: lib.find((x) => x.id === e.category)!.label, status: statusText(e), pending: e.pending, direction: e.direction,
+      interval: e.kind === "clock_increment" ? "eighty_percent" : "approximate", biases: e.biases,
+      p10: e.p10, p50: e.p50, p90: e.p90, runs: e.run_ids.map((id) => ({ run_id: id })) })),
+    // Per bill, the open loopholes the model does not price: each pushes the bill's estimates too high (D-200).
+    too_high: (Object.keys(findings) as BillNo[]).flatMap((b) => highBiases(findings[b], lib).map((x) => ({ bill: b, label: x.reason.replace(/ \((open|partly open)\): not priced by the model$/, ""),
+      status: /\(partly open\)/.test(x.reason) ? "partly open" : "open" }))) };
 }

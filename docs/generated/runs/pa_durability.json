@@ -165,9 +165,36 @@
   {
    "bill": "HB 2186",
    "label": "Discretionary or slow review (no deadline)",
-   "status": "biased low, pending rerun",
+   "status": "direction uncertain; pending rerun",
+   "pending": true,
+   "direction": "direction uncertain",
    "interval": "eighty_percent",
-   "reason": "the deemed-approval clock is modeled only under the MPC's reach and for detached ADUs",
+   "biases": [
+    {
+     "direction": "low",
+     "reason": "the deemed-approval clock is applied only to detached ADUs and only where the Planning Code reaches"
+    },
+    {
+     "direction": "low",
+     "reason": "rowhouse and attached single-family lots are not eligible ADU lots in the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Fees set high enough to stop projects (open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Design, size, setback or lot-coverage rules that negate the permission (partly open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Utility hookup charges or infrastructure moratoria (open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Short-term-rental or deed-restriction workarounds (open): not priced by the model"
+    }
+   ],
    "p10": 20,
    "p50": 82,
    "p90": 214,
@@ -180,9 +207,32 @@
   {
    "bill": "SB 1346",
    "label": "Partial-coverage gaps (classes of municipalities not reached)",
-   "status": "biased low, pending rerun",
+   "status": "direction uncertain; pending rerun",
+   "pending": true,
+   "direction": "direction uncertain",
    "interval": "approximate",
-   "reason": "rowhouse and attached lots are not eligible ADU lots in the model",
+   "biases": [
+    {
+     "direction": "low",
+     "reason": "rowhouse and attached single-family lots are not eligible ADU lots in the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Fees set high enough to stop projects (partly open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Design, size, setback or lot-coverage rules that negate the permission (partly open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Utility hookup charges or infrastructure moratoria (partly open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Short-term-rental or deed-restriction workarounds (open): not priced by the model"
+    }
+   ],
    "p10": 102,
    "p50": 157,
    "p90": 263,
@@ -194,6 +244,48 @@
      "run_id": "77606d47eecf"
     }
    ]
+  }
+ ],
+ "too_high": [
+  {
+   "bill": "HB 2186",
+   "label": "Fees set high enough to stop projects",
+   "status": "open"
+  },
+  {
+   "bill": "HB 2186",
+   "label": "Design, size, setback or lot-coverage rules that negate the permission",
+   "status": "partly open"
+  },
+  {
+   "bill": "HB 2186",
+   "label": "Utility hookup charges or infrastructure moratoria",
+   "status": "open"
+  },
+  {
+   "bill": "HB 2186",
+   "label": "Short-term-rental or deed-restriction workarounds",
+   "status": "open"
+  },
+  {
+   "bill": "SB 1346",
+   "label": "Fees set high enough to stop projects",
+   "status": "partly open"
+  },
+  {
+   "bill": "SB 1346",
+   "label": "Design, size, setback or lot-coverage rules that negate the permission",
+   "status": "partly open"
+  },
+  {
+   "bill": "SB 1346",
+   "label": "Utility hookup charges or infrastructure moratoria",
+   "status": "partly open"
+  },
+  {
+   "bill": "SB 1346",
+   "label": "Short-term-rental or deed-restriction workarounds",
+   "status": "open"
   }
  ]
 }

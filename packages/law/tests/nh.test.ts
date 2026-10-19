@@ -126,7 +126,7 @@ test("durability scan of the NH starter bills: open, partly open and closed, cit
   assert.match(f(0, "coverage").detail, /No class of local government is outside the zoning title/);
 });
 
-test("NH estimate: slow review from the one run's clock increment, biased low pending rerun; R14 anchors only", () => {
+test("NH estimate: slow review from the one run's clock increment, pending rerun, both bias directions; R14 anchors only", () => {
   const lib = library(SNAPS);
   const t = nhTargets(SNAPS, lib);
   const ls = starterRunSettings(t[0]!.bill);
@@ -135,7 +135,7 @@ test("NH estimate: slow review from the one run's clock increment, biased low pe
     adu_all_types_scenario: { increment_vs_baseline: { five_year_total: { p10: 30, p50: 50, p90: 90 } }, limits: "rowhouse lots not counted" },
     approval_clock_scenario: { target: "detached ADUs", increment_vs_baseline: { five_year_total: { p10: 2, p50: 9, p90: 24 } } } };
   const ests = starterEstimates(t, run, lib);
-  assert.deepEqual(ests.map((e) => [e.bill, e.category, e.p50, e.status]), [["Starter bill: Accessory dwelling units", "slow_review", 9, "biased low, pending rerun"]]);
+  assert.deepEqual(ests.map((e) => [e.bill, e.category, e.p50, e.pending, e.direction]), [["Starter bill: Accessory dwelling units", "slow_review", 9, true, "direction uncertain"]]);
   const ext = starterEstimatesExtract(ests, { nh_adu: run }, NH.snapshot_date);
   assert.deepEqual(verifyStarterExtract(ext, { nh_adu: run }), []);
   assert.ok(verifyStarterExtract({ ...ext, estimates: [{ ...ext.estimates[0], p50: 10 }] }, { nh_adu: run }).length > 0);

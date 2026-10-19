@@ -14,7 +14,8 @@
     "bills",
     "rows",
     "differences",
-    "estimates"
+    "estimates",
+    "too_high"
   ],
   "properties": {
     "schema_version": {
@@ -140,12 +141,14 @@
           "bill",
           "label",
           "status",
+          "pending",
+          "direction",
+          "biases",
           "p10",
           "p50",
           "p90",
           "runs",
-          "interval",
-          "reason"
+          "interval"
         ],
         "properties": {
           "bill": {
@@ -155,10 +158,8 @@
             "type": "string"
           },
           "status": {
-            "enum": [
-              "biased low, pending rerun",
-              "current"
-            ]
+            "type": "string",
+            "description": "The estimate's direction, with '; pending rerun' while an input it needs has not landed (D-200)."
           },
           "p10": {
             "type": "number"
@@ -191,8 +192,65 @@
               "approximate"
             ]
           },
-          "reason": {
+          "pending": {
+            "type": "boolean"
+          },
+          "direction": {
+            "enum": [
+              "biased low",
+              "biased high",
+              "direction uncertain",
+              "no known bias"
+            ]
+          },
+          "biases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "direction",
+                "reason"
+              ],
+              "properties": {
+                "direction": {
+                  "enum": [
+                    "low",
+                    "high"
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "too_high": {
+      "type": "array",
+      "description": "Per bill, the loopholes it leaves open that the model does not price: each pushes its estimates too high (D-200).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bill",
+          "label",
+          "status"
+        ],
+        "properties": {
+          "bill": {
             "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "partly open"
+            ]
           }
         }
       }

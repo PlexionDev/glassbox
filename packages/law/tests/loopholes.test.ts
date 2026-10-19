@@ -116,18 +116,28 @@ test("masked states (D-157) and runs from another command are refused", () => {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test("both estimates stay 'biased low, pending rerun' until their inputs land (data/pending_inputs.json)", () => {
+test("estimates carry a pending flag and a two-sided bias list; conflicting biases read 'direction uncertain' (D-200)", async () => {
+  const { statusText } = await import("../src/loopholes.ts");
   const ests = estimates(FIND, RUNS, LIB);
-  assert.ok(ests.length === 2 && ests.every((e) => e.status === "biased low, pending rerun" && e.pending.length > 0));
+  assert.ok(ests.length === 2 && ests.every((e) => e.pending && e.pending_inputs.length > 0));
+  for (const e of ests) {
+    assert.ok(e.biases.some((b) => b.direction === "low") && e.biases.some((b) => b.direction === "high"), JSON.stringify(e.biases));
+    assert.equal(e.direction, "direction uncertain");
+    assert.equal(statusText(e), "direction uncertain; pending rerun");
+  }
+  // The high side lists the open loopholes the model does not price for that bill.
+  const hb = ests.find((e) => e.bill === "HB 2186")!;
+  assert.ok(hb.biases.some((b) => b.direction === "high" && /^Fees set high enough to stop projects \(open\)/.test(b.reason)));
   assert.ok(!PENDING.inputs.rowhouse_attached_lots.landed && !PENDING.inputs.clock_all_adu_types.landed, "flip these only when the inputs are merged");
   const landed = structuredClone(PENDING); for (const v of Object.values(landed.inputs) as any[]) v.landed = true;
   // A flag alone never relabels a number: the runs must show the inputs.
   const today = structuredClone(RUNS) as any;
   today.sb1346.approval_clock_scenario.target = "ADU benchmark (detached ADUs)"; today.hb2186.adu_all_types_scenario.limits = "rowhouse lots are not eligible";
-  assert.ok(estimates(FIND, today, LIB, landed).every((e) => e.status === "biased low, pending rerun"));
+  assert.ok(estimates(FIND, today, LIB, landed).every((e) => e.pending));
   const rerun = structuredClone(RUNS) as any;
   rerun.hb2186.approval_clock_scenario = { target: "every ADU type", increment_vs_baseline: { five_year_total: { p10: 30, p50: 120, p90: 300 } } };
-  assert.ok(estimates(FIND, rerun, LIB, landed).every((e) => e.status === "current"));
+  // With the inputs in, the low side is gone; the open loopholes still push high.
+  assert.ok(estimates(FIND, rerun, LIB, landed).every((e) => !e.pending && e.direction === "biased high"));
 });
 
 test("durability document for the briefs: schema-valid; the committed copy matches the schema", () => {
@@ -137,6 +147,8 @@ test("durability document for the briefs: schema-valid; the committed copy match
   assert.deepEqual(doc.differences.map((d: any) => [d.label.split(" ")[0], d.wider.bill, d.wider.status, d.narrower_status]),
     [["Fees", "HB 2186", "open", "partly open"], ["Discretionary", "HB 2186", "open", "closed"], ["Utility", "HB 2186", "open", "partly open"], ["Partial-coverage", "SB 1346", "open", "partly open"]]);
   assert.equal(doc.differences.find((d: any) => d.label.startsWith("Partial")).caveat, "home-rule question for counsel");
+  assert.ok(doc.estimates.every((e: any) => e.direction === "direction uncertain" && e.pending === true && e.biases.length > 1));
+  assert.ok(doc.too_high.some((x: any) => x.bill === "HB 2186" && /^Fees set high/.test(x.label)));
   const committed = join(PKG, "../../docs/generated/runs/pa_durability.json");
   if (existsSync(committed)) assert.deepEqual(validate(schema, JSON.parse(readFileSync(committed, "utf8"))), []);
 });

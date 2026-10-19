@@ -726,6 +726,14 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         if full:
             out.append(["The decisive-assumption panel and the district results are the detached ADUs' (no panel or district split "
                         "is computed for the all-types total)."])
+    if spec.bill in ("hb2186", "sb1346"):
+        # The loopholes the bill leaves open that the model does not price push the estimate too high (D-200).
+        own = dur_bill(spec)[0]
+        hi = [j for j, x in enumerate(c.s["dur"].v("/too_high")) if x["bill"] == own]
+        if hi and full:
+            out.append(["Not priced by the model, so the estimate is likely too high where towns use them (loopholes the bill leaves open, from the "
+                        "durability scan): ", *join([c.text("dur", f"/too_high/{j}/label") for j in hi], "; "), "."])
+        # The one-page brief is at its page limit (R16): the list is in the full brief's limits only.
     if spec.bill == "hb2186":
         out.append([c.text("bill", "/bill"), " covers Philadelphia and Pittsburgh (", Lit("ref", "Title 53"), " reading; project reading ", Lit("ref", "D-175"),
                     ", not a court decision): its definition of a municipality names every city and every home rule municipality; whether the "
@@ -1071,8 +1079,12 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
     for j, e in enumerate(c.s["dur"].v("/estimates")):
         b = f"/estimates/{j}"
         label = [Lit("interval", "80%"), " range "] if e["interval"] == "eighty_percent" else ["approximate range (difference of the two runs' percentiles) "]
+        # Both directions of bias (D-200): each reason, low or high; conflicting reasons make the direction uncertain.
+        why: list[Seg] = []
+        for k, x in enumerate(e["biases"]):
+            why += (["; "] if why else []) + [f"{x['direction']}: ", c.text("dur", f"{b}/biases/{k}/reason")]
         est.append([c.text("dur", b + "/bill"), ", ", c.text("dur", b + "/label"), ": ", c.n("dur", b + "/p50"), " homes at stake over five years (",
-                    *label, c.n("dur", b + "/p10"), "–", c.n("dur", b + "/p90"), "); ", c.text("dur", b + "/status"), " (", c.text("dur", b + "/reason"), ")",
+                    *label, c.n("dur", b + "/p10"), "–", c.n("dur", b + "/p90"), "); ", c.text("dur", b + "/status"), " (pushes it ", *why, ")",
                     "; run ", *join([c.text("dur", f"{b}/runs/{k}/run_id") for k in range(len(e["runs"]))], " and "), "."])
     return [("p", ["Each bill's text was scanned for the loophole types in the law package's library: ways local rules have limited state "
                    "ADU laws elsewhere (snapshot ", c.text("dur", "/as_of"), "). A loophole is closed or partly open where the bill's own text "

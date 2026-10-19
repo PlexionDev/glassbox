@@ -110,6 +110,13 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   a deemed approval the model does not run is biased under. §4e fails on any missing row or a bias that differs from
   its category. The impact appendix lists each not-modeled row with its own bias and limit. The model command is
   unchanged.
+- **Two-sided bias on estimates (D-200):** each homes-at-stake estimate carries a `pending` flag (an input it needs has
+  not landed) and a bias list: "low" reasons (limits of the runs, such as the clock applied to detached ADUs only, or
+  rowhouse lots not counted) and "high" reasons (each loophole the bill leaves open that the model does not price).
+  The status prints the direction ("biased low", "biased high", or "direction uncertain" when they conflict) and
+  "pending rerun"; it is never a one-sided label by default. The durability document lists, per bill, the open
+  loopholes that push its estimates too high, and the full bill briefs print them among their limits (the one-page
+  briefs are at their page limit, R16).
 - **Cross-act transplants (D-200):** a clause written for another act (HB 2185's Title 53 chapter into the MPC or
   RSA 674; Maine's and Montana's statutes into RSA 674) keeps its preference tier and is marked "transplanted from
   ... into ..." in the provenance. A §4e check runs a definition diff: each term the source act defined and the bill

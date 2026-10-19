@@ -184,11 +184,42 @@ export const ALL_TYPES = "/adu_all_types_scenario/increment_vs_baseline/five_yea
 export const CLOCK = "/approval_clock_scenario/increment_vs_baseline/five_year_total";
 const get = (o: any, ptr: string) => ptr.split("/").slice(1).reduce((a, k) => (a == null ? undefined : a[k]), o);
 
+/** One known bias of an estimate (D-200): "low" (a limit of the runs that leaves homes out) or "high" (a loophole the
+ *  bill leaves open that the model does not price, so homes counted may not be built). */
+export interface Bias { direction: "low" | "high"; reason: string }
+export type Direction = "biased low" | "biased high" | "direction uncertain" | "no known bias";
 export interface Estimate { bill: string; category: string; kind: "clock_increment" | "difference_of_runs"; run_ids: string[]; p10: number; p50: number; p90: number; note: string;
-  status: "biased low, pending rerun" | "current"; pending: string[] }
+  pending: boolean; pending_inputs: string[]; biases: Bias[]; direction: Direction }
+
+/** The net direction of a list of biases: both ways is "direction uncertain", never a one-sided label. */
+export function directionOf(b: Bias[]): Direction {
+  const lo = b.some((x) => x.direction === "low"), hi = b.some((x) => x.direction === "high");
+  return lo && hi ? "direction uncertain" : lo ? "biased low" : hi ? "biased high" : "no known bias";
+}
+/** How an estimate's status is printed: its direction, and "pending rerun" while an input it needs has not landed. */
+export const statusText = (e: { direction: Direction; pending: boolean }) => `${e.direction}${e.pending ? "; pending rerun" : ""}`;
+
+/** Why a pending input biases an estimate low (data/pending_inputs.json keys). */
+const LOW_REASON: Record<string, string> = {
+  clock_all_adu_types: "the deemed-approval clock is applied only to detached ADUs and only where the Planning Code reaches",
+  rowhouse_attached_lots: "rowhouse and attached single-family lots are not eligible ADU lots in the model",
+};
+/** Loopholes the bill leaves open (open or partly open) whose library bias is "over" and that the model does not
+ *  price: each pushes the estimate too high. */
+export function highBiases(findings: Finding[], lib: LibraryEntry[]): Bias[] {
+  return findings.filter((f) => f.status !== "closed").flatMap((f) => {
+    const e = lib.find((x) => x.id === f.category)!;
+    return !e.model && e.bias === "over" ? [{ direction: "high" as const, reason: `${e.label} (${f.status}): not priced by the model` }] : [];
+  });
+}
+const biasesFor = (pendingInputs: string[], findings: Finding[], lib: LibraryEntry[]): { pending: boolean; pending_inputs: string[]; biases: Bias[]; direction: Direction } => {
+  const lows = [...new Set(pendingInputs.map((p) => p.split(" ")[0]!))].map((k) => ({ direction: "low" as const, reason: LOW_REASON[k] ?? k }));
+  const biases = [...lows, ...highBiases(findings, lib)];
+  return { pending: pendingInputs.length > 0, pending_inputs: pendingInputs, biases, direction: directionOf(biases) };
+};
 
 /** Inputs an estimate still waits on (data/pending_inputs.json): while any has not landed, the estimate is marked
- *  "biased low, pending rerun". */
+ *  "pending rerun", with each input listed as a low bias. */
 export function pendingFor(category: string, pending = PENDING): string[] {
   return Object.entries(pending.inputs as Record<string, { landed: boolean; needed_by: string[] }>).filter(([, v]) => !v.landed && v.needed_by.includes(category)).map(([k]) => k);
 }
@@ -206,10 +237,10 @@ export function runsShowInputs(category: string, runs: { hb2186: any; sb1346: an
     missing.push("rowhouse_attached_lots (the all-types runs still list rowhouse and attached lots as not counted)");
   return missing;
 }
-const tag = (category: string, pending: any, runs: { hb2186: any; sb1346: any }) => {
+const tag = (category: string, pending: any, runs: { hb2186: any; sb1346: any }, findings: Finding[], lib: LibraryEntry[]) => {
   const flagged = pendingFor(category, pending);
   const p = flagged.length ? flagged : runsShowInputs(category, runs);  // inputs marked landed must also show in the runs
-  return { status: (p.length ? "biased low, pending rerun" : "current") as Estimate["status"], pending: p };
+  return biasesFor(p, findings, lib);
 };
 
 /** Homes at stake for the open, modeled loopholes; checks that each run file is the one its lever settings describe. */
@@ -227,14 +258,14 @@ export function estimates(findings: Record<BillNo, Finding[]>, runs: { hb2186: a
         const r = get(src, CLOCK);
         if (!r) throw new Error("run file has no approval_clock_scenario");
         out.push({ bill, category: f.category, kind: "clock_increment", run_ids: [src.run_id], p10: r.p10, p50: r.p50, p90: r.p90,
-          note: "Homes a 14-day deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. Biased low for HB 2186 on two counts: the model applies the clock only where the MPC reaches (Philadelphia and Pittsburgh left out in the project reading D-093, not a court decision), and only to detached ADUs (the benchmark), not the other ADU types.",
-          ...tag(f.category, pending, runs) });
+          note: "Homes a 14-day deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. Two limits push it low for HB 2186: the model applies the clock only where the MPC reaches (Philadelphia and Pittsburgh left out in the project reading D-093, not a court decision), and only to detached ADUs (the benchmark), not the other ADU types.",
+          ...tag(f.category, pending, runs, findings[bill], lib) });
       }
       if (m.kind === "exclusion") {
         const a = get(runs.hb2186, ALL_TYPES), b = get(runs.sb1346, ALL_TYPES);
         out.push({ bill, category: f.category, kind: "difference_of_runs", run_ids: [runs.hb2186.run_id, runs.sb1346.run_id], p10: a.p10 - b.p10, p50: a.p50 - b.p50, p90: a.p90 - b.p90,
-          note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded (project readings D-175 and D-093, not court decisions). The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, so the figure understates, most in Philadelphia.",
-          ...tag(f.category, pending, runs) });
+          note: "All-types ADU increment with every municipality reached minus the same with Philadelphia and Pittsburgh excluded (project readings D-175 and D-093, not court decisions). The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, which pushes the figure low, most in Philadelphia.",
+          ...tag(f.category, pending, runs, findings[bill], lib) });
       }
     }
   }
@@ -279,8 +310,8 @@ export function starterEstimates(targets: { name: string; kind: "adu" | "missing
       if (!r) throw new Error("run file has no approval_clock_scenario");
       const p = starterPending(f.category, run, pending);
       out.push({ bill: t.name, category: f.category, kind: "clock_increment", run_ids: [run.run_id], p10: r.p10, p50: r.p50, p90: r.p90,
-        note: "Homes a deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. The model's only ADU clock is Pennsylvania SB 1346's clause, applied statewide as a what-if, to detached ADUs only: biased low.",
-        status: p.length ? "biased low, pending rerun" : "current", pending: p });
+        note: "Homes a deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. The model's only ADU clock is Pennsylvania SB 1346's clause, applied statewide as a what-if, to detached ADUs only.",
+        ...biasesFor(p, t.findings, lib) });
     }
   }
   return out;
