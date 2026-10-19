@@ -289,7 +289,7 @@ None of the four bills has a municipal opt-out, exemption or sunset clause; the 
 
 ### SB 1346: which places it reaches
 
-SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented here as **leaving out Philadelphia and Pittsburgh**, the reading the tool uses (D-204): the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel. The caveat and the Planning Code text it rests on are recorded in bills/definitions/sb1346.json (MPC §107, hashed excerpt bills/sources/MPC_ACT247_P6.txt). The SB 1346 run removes both cities (`--exclude-places`, D-093): all of Philadelphia County and Pittsburgh's share of Allegheny County's homes (ACS 2020–24 B25024).
+SB 1346 amends the Pennsylvania Municipalities Planning Code. It is presented here as **leaving out Philadelphia and Pittsburgh**, the reading the tool uses (D-204): the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel. The caveat and the Planning Code text it rests on are recorded in bills/definitions/sb1346.json (MPC §107, hashed excerpt bills/sources/MPC_ACT247_P6.txt). On that reading (a question for counsel, as above), the SB 1346 run removes both cities (`--exclude-places`, D-093): all of Philadelphia County and Pittsburgh's share of Allegheny County's homes (ACS 2020–24 B25024).
 
 ### HB 2186 and SB 1346: how they differ
 

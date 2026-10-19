@@ -70,6 +70,10 @@ test("uncertain reach rows (D-201): a statement of reach needs a hedge; the mode
     assert.ok(wordingErrors(b, SUBS_PA, null).some((e) => /with no (hedge|caveat)/.test(e)), `no hedge not caught: ${b}`);
   }
   assert.ok(wordingErrors("SB 1346 covers Philadelphia (project reading).", SUBS_PA, null).length > 0, "a hedge does not excuse contradicting the modeled reading");
+  // D-204 review: "confirmed" fails an SB 1346 reach sentence even when the counsel caveat is there.
+  for (const b of ["SB 1346 amends the Municipalities Planning Code: confirmed, the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel.",
+    "Philadelphia and Pittsburgh are confirmed outside the MPC; whether \"home rule municipality\" brings them in is a question for counsel."])
+    assert.ok(wordingErrors(b, SUBS_PA, null).some((e) => /never "confirmed"/.test(e)), `"confirmed" not caught: ${b}`);
   assert.deepEqual(wordingErrors("Attached lots, which the bill also covers (the model counts detached lots only), so the estimate is likely low, most in Philadelphia.", SUBS_PA, T53), [], "a place named outside a reach claim needs no hedge");
 });
 
@@ -155,6 +159,16 @@ test("every surface that states SB 1346's reach passes the guard (D-204): compar
     "docs/EXTERNAL-BENCHMARKS.md", "bills/README.md", "packages/law/README.md"]) if (existsSync(join(ROOT, f))) files.push([f, readFileSync(join(ROOT, f), "utf8")]);
   for (const f of ["bills/definitions/sb1346.json", "bills/definitions/adu_hb2186_vs_sb1346.json", "app/bundles.config.json", "app/public/bundles/pa/answers.json", "app/public/bundles/pa/districts/manifest.json"])
     if (existsSync(join(ROOT, f))) files.push([f, strings(JSON.parse(readFileSync(join(ROOT, f), "utf8"))).join("\n")]);
+  // D-204 review: the lever notes, bill rules, HB 2186 definition, loophole data and goldens (string values), and the model's reason strings and comments.
+  const { parse: parseYaml } = await import("yaml");
+  const { readdirSync } = await import("node:fs");
+  for (const dir of ["levers", "bills/rules"]) for (const f of readdirSync(join(ROOT, dir)).filter((x) => x.endsWith(".yaml")).sort())
+    files.push([`${dir}/${f}`, strings(parseYaml(readFileSync(join(ROOT, dir, f), "utf8"))).join("\n")]);
+  for (const f of ["bills/definitions/hb2186.json", "packages/law/data/loopholes.json", ...readdirSync(join(ROOT, "packages/law/fixtures/loopholes")).filter((x) => x.endsWith(".json")).map((x) => `packages/law/fixtures/loopholes/${x}`)])
+    files.push([f, strings(JSON.parse(readFileSync(join(ROOT, f), "utf8"))).join("\n")]);
+  // Block comments are hard-wrapped: join " * " continuation lines; string literals are unescaped.
+  for (const f of ["model/src/approvalClock.ts", "model/src/exclusions.ts"])
+    files.push([f, readFileSync(join(ROOT, f), "utf8").replace(/\n\s*\*(?!\/)\s?(?=\S)/g, " ").replace(/\\"/g, "\"")]);
   // Markdown paragraphs are hard-wrapped: join continuation lines so a sentence is checked whole.
   const unwrap = (t: string) => t.replace(/\n(?!\s*[-|#*>]|\s*\n|\s*\d+\.)\s*/g, " ");
   const caveatErrs = (t: string, f: string) => wordingErrors(t, SUBS_PA, null, f).filter((e) => /SB 1346 \/ the MPC/.test(e) && /with no (caveat|hedge)/.test(e));

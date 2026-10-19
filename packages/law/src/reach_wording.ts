@@ -141,7 +141,8 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
     // statute: the sentence needs a hedge (D-201). Names the statute settles (reached or not, e.g. a county named
     // after the city) are masked first.
     // A statute with a required caveat (SB 1346 / the MPC, D-204) needs that caveat itself; others a hedge.
-    const hedged = (sub: Subject) => sub.requiredCaveat ? s.includes(sub.requiredCaveat)
+    // "confirmed" never goes with a statement of an uncertain reach (D-204): such a sentence fails even with the caveat.
+    const hedged = (sub: Subject) => sub.requiredCaveat ? s.includes(sub.requiredCaveat) && !/\bconfirm(?:ed|s|ing)?\b/i.test(s)
       : HEDGE.test(s) || sub.uncertain.some((u) => u.decision && u.decision.split(/;\s*/).some((d) => d && s.includes(d)));
     // The place as the subject: the statute is named after the phrase.
     for (const v of s.matchAll(PASSIVE)) {
@@ -153,7 +154,7 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
       const cut = Math.max(...[...head.matchAll(new RegExp(BREAK.source, "g"))].map((m) => m.index! + m[0].length), 0);
       const clause = head.slice(cut);
       for (const u of sub.uncertain) if (new RegExp(u.rx.source, u.rx.flags.replace("g", "")).test(clause))
-        add(`${where}: states the reach of ${sub.id} for ${u.label} with no ${sub.requiredCaveat ? `caveat ('${sub.requiredCaveat}')` : "hedge"} (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
+        add(`${where}: states the reach of ${sub.id} for ${u.label} with no ${sub.requiredCaveat ? `caveat ('${sub.requiredCaveat}', and never "confirmed")` : "hedge"} (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
     }
     for (const v of [...s.matchAll(REACH_VERB), ...s.matchAll(EXCLUDE)]) {
       const sub = subjectAt(v.index!);
@@ -165,8 +166,13 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
       const back = /^(?:excluded|left out|not reached)$/i.test(v[0]) ? s.slice(Math.max(0, ...[...s.slice(0, v.index!).matchAll(/[;:(]|, (?:which|where|so|but)\b/g)].map((m) => m.index! + m[0].length)), v.index!) : "";
       const obj = settled.reduce((x, r) => x.replace(new RegExp(`\\b${esc(r.label)}\\b`, "gi"), (q) => "\u2063".repeat(q.length)), `${back} ${object(v.index!, v[0].length)}`);
       for (const u of sub.uncertain) if (new RegExp(u.rx.source, u.rx.flags.replace("g", "")).test(obj))
-        add(`${where}: states the reach of ${sub.id} for ${u.label} with no ${sub.requiredCaveat ? `caveat ('${sub.requiredCaveat}')` : "hedge"} (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
+        add(`${where}: states the reach of ${sub.id} for ${u.label} with no ${sub.requiredCaveat ? `caveat ('${sub.requiredCaveat}', and never "confirmed")` : "hedge"} (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
     }
+    // "confirmed" in any sentence that names a required-caveat statute (or is about it) and one of its uncertain places
+    // fails outright (D-204 review), whatever the sentence's verb: the reach is a question for counsel.
+    if (/\bconfirm(?:ed|s|ing)?\b/i.test(s)) for (const sub of subs.filter((x) => x.requiredCaveat && x.uncertain.length && (mentions.some((m) => m.sub === x) || x.id === fallback)))
+      for (const u of sub.uncertain) if (new RegExp(u.rx.source, u.rx.flags.replace("g", "")).test(s))
+        add(`${where}: states the reach of ${sub.id} for ${u.label} with no caveat ('${sub.requiredCaveat}', and never "confirmed") (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
     // A place the statute does not reach, named in a clause with no exclusion word (only in a sentence that states
     // something: a table cell or a list of names is not checked by this rule). A colon or semicolon list inherits its
     // head's wording ("Not reached: A; B").
