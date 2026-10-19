@@ -101,5 +101,6 @@
  },
  "adopt": false,
  "decision_outcome": "NOT ADOPTED under the registered rule: N4 (E-037 basis) fails, as registered; production unchanged pending Paul",
- "goldens": "make golden and make golden-ci after the type was added (assumption unchanged): every state matches; only the law starter fixtures' model_code_sha256 changed"
+ "goldens": "make golden and make golden-ci after the type was added (assumption unchanged): every state matches; only the law starter fixtures' model_code_sha256 changed",
+ "median_shift_note": "The scenario medians move (PA fees +55%, parking +50%, TOD -39%, missing middle -25%, ADU -22%; validation/experiments/e166/headlines.json) although the central implied response stays at 1.54: the lognormal is not neutral for scenario medians, because each draw's pencil-test share depends on that draw's sigma, so the medians follow the whole sigma distribution (its draw median falls from about 0.89 to 0.57), not only its centre."
 }

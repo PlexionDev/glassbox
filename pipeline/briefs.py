@@ -727,8 +727,10 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
                     Lit("ref", "E-065"), ") was adopted after seeing results, so its scores are exploratory, not confirmatory."])
     if spec.scenario in ("parking_benchmark", "fee_benchmark") or spec.kind == "state":
         out.append(understatement_note(c))
-        if full:  # the one-page brief is at its page limit (R16); its limits point to the full brief
+        if full:
             out.append(k1_note(c))
+        elif spec.scenario in ("parking_benchmark", "fee_benchmark"):  # one-page fee and parking briefs: a pointer (R16 checked on the PDFs)
+            out.append(["Long-run studies put the response higher; see the full brief."])
     if spec.headline_block == "adu_all_types_scenario":
         # Where those lots are most common depends on the bill's reach: SB 1346's Planning Code leaves out both cities.
         where = (" where such lots are common" if spec.bill == "sb1346" else ", most of all in Philadelphia and Pittsburgh, where such lots are most common")
