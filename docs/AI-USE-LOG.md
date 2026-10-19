@@ -757,3 +757,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-203 review fixes: --replace-refit needs --refit, named cases and a --ruling whose DECISIONS row names each case; ruled replacement hashes carried forward by later refits; D-203 text gives the exact command, both SHA-256s and the archive note | tests/python/test_prereg_fresh.py |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | As-of records refreshed on the final D-203 code (tables digests unchanged; refits match; Grand Rapids replacement hashes carried forward) | checks ok |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged Paul's fresh-case rulings (D-203); no outcomes read. | Branch reviewed; tests and golden green on the merge |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | CLAUDE.md SB 1346 row: reach stated as the tool's reading with the counsel caveat (D-204) | make rules-check |
