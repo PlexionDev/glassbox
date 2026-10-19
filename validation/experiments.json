@@ -5619,6 +5619,23 @@
    "rule": "Diagnostic: reported as measured, no adopt/reject. If the stable subset's error is lower by more than one state-clustered SE, G1 is told to weight or flag high-imputation county-years.",
    "registered": "2026-10-19",
    "decisions": "D-206"
+  },
+  {
+   "id": "E-156",
+   "date": "2026-10-19",
+   "stage": "G0 measurement audit (D-206; Paul 2026-10-19 model plan, item 1)",
+   "role": "validation",
+   "title": "Measurement map: every run output tied to its definition and validation source (validation/g0/measurement_map.json, tested); two output labels corrected to match what is counted (text only)",
+   "hypothesis": "The audit found no output scored against a source that excludes it, and no project counted twice in any scored source; but two run labels overstate what is counted: the run's outcome line says every scenario is in BPS units, while the all-ADU-types figures include conversions and junior ADUs that BPS does not count; and net homes says 'net of demolitions', while only losses among long-term vacant homes are modeled.",
+   "change": "cli/run.ts: outcome and value_gap.net_homes_five_year.definition strings corrected; validation/g0/measurement_map.json (new) and tests/python/test_g0_measurement_map.py (new) pin each output's definition and source and fail if a non-BPS output is scored against BPS.",
+   "commands": [
+    "make golden ACCEPT=E-156",
+    "make golden-ci ACCEPT=E-156"
+   ],
+   "expected": "Golden field diff: exactly two existing leaves changed (outcome, value_gap/net_homes_five_year/definition) in every run, no numbers changed, nothing added or removed; error and coverage unchanged (text only).",
+   "rule": "KEEP only if the golden field diff shows only those two text leaves changed (both modes; masked states pass/fail only).",
+   "registered": "2026-10-19",
+   "decisions": "D-206"
   }
  ]
 }
