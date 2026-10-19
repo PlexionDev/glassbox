@@ -11,8 +11,8 @@
    "id": 1,
    "name": "Calibration",
    "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
-   "status": "not yet measurable",
-   "summary": "all gating rows inside their bands",
+   "status": "not met",
+   "summary": "county five-year 80%: 0.780 vs 80% target (band 70–90%); state five-year 80%: 0.940 vs 80% target (band 70–90%); state all: 80 0.94 (gap +0.04); state all: 50 0.617 (gap +0.017)",
    "not_yet_measurable": [
     "locked test set locked test set: not yet scored (D-057, D-082) 50%",
     "locked test set locked test set: not yet scored (D-057, D-082) 80%",
@@ -26,34 +26,34 @@
     "independent_cases": "distinct states (back-test and lot checks; the bootstrap clusters), distinct cities (city back-test) or distinct cases (retrocasts); back-test rows also give the state x start-year folds, which are not independent (origins 2010-2014 have overlapping five-year windows)",
     "width": "median of p90 - p10 (80%) and p75 - p25 (50%) in units; relative = width / max(1, p50)",
     "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
-    "held_out_only": "back-test origins scored with ranges fitted only on origins whose outcome windows do not overlap; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored"
+    "held_out_only": "back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; earlier note: lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored"
    },
    "rows": [
     {
      "level": "county",
      "horizon": "five-year total",
      "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 23732,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 8900,
      "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.727,
+     "n_folds": 149,
+     "coverage_80": 0.78,
      "ci95_80": [
-      0.695,
-      0.762
+      0.747,
+      0.817
      ],
-     "coverage_50": 0.417,
+     "coverage_50": 0.469,
      "ci95_50": [
-      0.386,
-      0.451
+      0.433,
+      0.512
      ],
      "median_width_abs": {
-      "50": 139.841,
-      "80": 356.91
+      "50": 171.01,
+      "80": 425.564
      },
      "median_width_rel": {
-      "50": 0.675,
-      "80": 1.763
+      "50": 0.742,
+      "80": 1.842
      },
      "gating": true,
      "gating_50": true,
@@ -66,178 +66,8 @@
     {
      "level": "county",
      "horizon": "five-year total",
-     "breakdown": "origin: 2010",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 2966,
-     "n_independent_cases": 49,
-     "n_folds": 49,
-     "coverage_80": 0.735,
-     "ci95_80": [
-      0.703,
-      0.771
-     ],
-     "coverage_50": 0.423,
-     "ci95_50": [
-      0.392,
-      0.458
-     ],
-     "median_width_abs": {
-      "50": 146.788,
-      "80": 379.908
-     },
-     "median_width_rel": {
-      "50": 0.668,
-      "80": 1.727
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0
-    },
-    {
-     "level": "county",
-     "horizon": "five-year total",
-     "breakdown": "origin: 2011",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 2966,
-     "n_independent_cases": 49,
-     "n_folds": 49,
-     "coverage_80": 0.707,
-     "ci95_80": [
-      0.674,
-      0.741
-     ],
-     "coverage_50": 0.408,
-     "ci95_50": [
-      0.375,
-      0.444
-     ],
-     "median_width_abs": {
-      "50": 122.566,
-      "80": 319.634
-     },
-     "median_width_rel": {
-      "50": 0.668,
-      "80": 1.725
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0
-    },
-    {
-     "level": "county",
-     "horizon": "five-year total",
-     "breakdown": "origin: 2012",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 2965,
-     "n_independent_cases": 49,
-     "n_folds": 49,
-     "coverage_80": 0.668,
-     "ci95_80": [
-      0.63,
-      0.707
-     ],
-     "coverage_50": 0.363,
-     "ci95_50": [
-      0.328,
-      0.397
-     ],
-     "median_width_abs": {
-      "50": 116.798,
-      "80": 304.306
-     },
-     "median_width_rel": {
-      "50": 0.653,
-      "80": 1.728
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "not met",
-     "gap_80": -0.032,
-     "status_50": "not met",
-     "gap_50": -0.037
-    },
-    {
-     "level": "county",
-     "horizon": "five-year total",
-     "breakdown": "origin: 2013",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 2964,
-     "n_independent_cases": 49,
-     "n_folds": 49,
-     "coverage_80": 0.675,
-     "ci95_80": [
-      0.639,
-      0.711
-     ],
-     "coverage_50": 0.357,
-     "ci95_50": [
-      0.322,
-      0.392
-     ],
-     "median_width_abs": {
-      "50": 117.54,
-      "80": 305.194
-     },
-     "median_width_rel": {
-      "50": 0.652,
-      "80": 1.727
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "not met",
-     "gap_80": -0.025,
-     "status_50": "not met",
-     "gap_50": -0.043
-    },
-    {
-     "level": "county",
-     "horizon": "five-year total",
-     "breakdown": "origin: 2014",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 2971,
-     "n_independent_cases": 50,
-     "n_folds": 50,
-     "coverage_80": 0.691,
-     "ci95_80": [
-      0.648,
-      0.734
-     ],
-     "coverage_50": 0.377,
-     "ci95_50": [
-      0.337,
-      0.42
-     ],
-     "median_width_abs": {
-      "50": 124.618,
-      "80": 315.388
-     },
-     "median_width_rel": {
-      "50": 0.656,
-      "80": 1.719
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "not met",
-     "gap_80": -0.009,
-     "status_50": "not met",
-     "gap_50": -0.023
-    },
-    {
-     "level": "county",
-     "horizon": "five-year total",
      "breakdown": "origin: 2016",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
      "n_obs": 2967,
      "n_independent_cases": 50,
      "n_folds": 50,
@@ -271,7 +101,7 @@
      "level": "county",
      "horizon": "five-year total",
      "breakdown": "origin: 2018",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
      "n_obs": 2989,
      "n_independent_cases": 50,
      "n_folds": 50,
@@ -305,7 +135,7 @@
      "level": "county",
      "horizon": "five-year total",
      "breakdown": "origin: 2019",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
      "n_obs": 2944,
      "n_independent_cases": 49,
      "n_folds": 49,
@@ -339,27 +169,27 @@
      "level": "county",
      "horizon": "five-year total",
      "breakdown": "type: rural",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 18781,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 7037,
      "n_independent_cases": 47,
-     "n_folds": 371,
-     "coverage_80": 0.747,
+     "n_folds": 140,
+     "coverage_80": 0.763,
      "ci95_80": [
-      0.702,
-      0.794
+      0.719,
+      0.809
      ],
-     "coverage_50": 0.427,
+     "coverage_50": 0.449,
      "ci95_50": [
-      0.39,
-      0.471
+      0.41,
+      0.496
      ],
      "median_width_abs": {
-      "50": 85.098,
-      "80": 218.188
+      "50": 96.865,
+      "80": 244.933
      },
      "median_width_rel": {
-      "50": 0.695,
-      "80": 1.814
+      "50": 0.757,
+      "80": 1.892
      },
      "gating": false,
      "gating_50": false,
@@ -373,95 +203,95 @@
      "level": "county",
      "horizon": "five-year total",
      "breakdown": "type: suburban",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 4321,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 1624,
      "n_independent_cases": 46,
-     "n_folds": 364,
-     "coverage_80": 0.658,
+     "n_folds": 138,
+     "coverage_80": 0.844,
      "ci95_80": [
-      0.608,
-      0.707
+      0.8,
+      0.888
      ],
-     "coverage_50": 0.384,
+     "coverage_50": 0.544,
      "ci95_50": [
-      0.34,
-      0.433
+      0.481,
+      0.612
      ],
      "median_width_abs": {
-      "50": 1153.694,
-      "80": 2421.414
+      "50": 1880.714,
+      "80": 3847.262
      },
      "median_width_rel": {
-      "50": 0.422,
-      "80": 0.893
+      "50": 0.571,
+      "80": 1.167
      },
      "gating": false,
      "gating_50": false,
      "note": null,
-     "status_80": "not met",
-     "gap_80": -0.042,
-     "status_50": "not met",
-     "gap_50": -0.016
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "county",
      "horizon": "five-year total",
      "breakdown": "type: urban",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 630,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 239,
      "n_independent_cases": 25,
-     "n_folds": 196,
-     "coverage_80": 0.613,
+     "n_folds": 75,
+     "coverage_80": 0.849,
      "ci95_80": [
-      0.58,
-      0.649
+      0.77,
+      0.947
      ],
-     "coverage_50": 0.337,
+     "coverage_50": 0.552,
      "ci95_50": [
-      0.306,
-      0.391
+      0.439,
+      0.705
      ],
      "median_width_abs": {
-      "50": 2973.116,
-      "80": 6282.413
+      "50": 5607.275,
+      "80": 11581.902
      },
      "median_width_rel": {
-      "50": 0.544,
-      "80": 1.207
+      "50": 0.609,
+      "80": 1.363
      },
      "gating": false,
      "gating_50": false,
      "note": null,
-     "status_80": "not met",
-     "gap_80": -0.087,
-     "status_50": "not met",
-     "gap_50": -0.063
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "county",
      "horizon": "year 1",
      "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 23732,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 8900,
      "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.855,
+     "n_folds": 149,
+     "coverage_80": 0.886,
      "ci95_80": [
-      0.836,
-      0.877
+      0.865,
+      0.908
      ],
-     "coverage_50": 0.615,
+     "coverage_50": 0.683,
      "ci95_50": [
-      0.591,
-      0.64
+      0.653,
+      0.714
      ],
      "median_width_abs": {
-      "50": 36.789,
-      "80": 85.002
+      "50": 43.349,
+      "80": 101.045
      },
      "median_width_rel": {
-      "50": 0.896,
-      "80": 2.089
+      "50": 0.941,
+      "80": 2.187
      },
      "gating": false,
      "gating_50": false,
@@ -469,33 +299,33 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": 0.015
+     "gap_50": 0.083
     },
     {
      "level": "county",
      "horizon": "year 2",
      "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 23732,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 8900,
      "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.798,
+     "n_folds": 149,
+     "coverage_80": 0.837,
      "ci95_80": [
-      0.776,
-      0.819
+      0.815,
+      0.859
      ],
-     "coverage_50": 0.517,
+     "coverage_50": 0.56,
      "ci95_50": [
-      0.495,
-      0.54
+      0.533,
+      0.587
      ],
      "median_width_abs": {
-      "50": 33.765,
-      "80": 79.037
+      "50": 40.064,
+      "80": 93.963
      },
      "median_width_rel": {
-      "50": 0.851,
-      "80": 2.007
+      "50": 0.891,
+      "80": 2.102
      },
      "gating": false,
      "gating_50": false,
@@ -509,27 +339,27 @@
      "level": "county",
      "horizon": "year 3",
      "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 23732,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 8900,
      "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.755,
+     "n_folds": 149,
+     "coverage_80": 0.798,
      "ci95_80": [
-      0.731,
-      0.78
+      0.774,
+      0.824
      ],
-     "coverage_50": 0.465,
+     "coverage_50": 0.505,
      "ci95_50": [
-      0.441,
-      0.491
+      0.474,
+      0.538
      ],
      "median_width_abs": {
-      "50": 32.696,
-      "80": 76.486
+      "50": 38.71,
+      "80": 91.229
      },
      "median_width_rel": {
-      "50": 0.842,
-      "80": 1.99
+      "50": 0.883,
+      "80": 2.081
      },
      "gating": false,
      "gating_50": false,
@@ -543,27 +373,27 @@
      "level": "county",
      "horizon": "year 4",
      "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 23732,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 8900,
      "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.727,
+     "n_folds": 149,
+     "coverage_80": 0.778,
      "ci95_80": [
-      0.702,
-      0.755
+      0.752,
+      0.806
      ],
-     "coverage_50": 0.438,
+     "coverage_50": 0.481,
      "ci95_50": [
-      0.414,
-      0.463
+      0.45,
+      0.515
      ],
      "median_width_abs": {
-      "50": 33.051,
-      "80": 76.545
+      "50": 38.775,
+      "80": 90.459
      },
      "median_width_rel": {
-      "50": 0.858,
-      "80": 2.012
+      "50": 0.9,
+      "80": 2.107
      },
      "gating": false,
      "gating_50": false,
@@ -577,27 +407,27 @@
      "level": "county",
      "horizon": "year 5",
      "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 23732,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 8900,
      "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.711,
+     "n_folds": 149,
+     "coverage_80": 0.756,
      "ci95_80": [
-      0.685,
-      0.738
+      0.729,
+      0.785
      ],
-     "coverage_50": 0.429,
+     "coverage_50": 0.465,
      "ci95_50": [
-      0.405,
-      0.454
+      0.436,
+      0.495
      ],
      "median_width_abs": {
-      "50": 35.196,
-      "80": 80.566
+      "50": 41.428,
+      "80": 94.648
      },
      "median_width_rel": {
-      "50": 0.917,
-      "80": 2.112
+      "50": 0.967,
+      "80": 2.218
      },
      "gating": false,
      "gating_50": false,
@@ -611,211 +441,41 @@
      "level": "state",
      "horizon": "five-year total",
      "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 395,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 149,
      "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.749,
+     "n_folds": 149,
+     "coverage_80": 0.94,
      "ci95_80": [
-      0.684,
-      0.812
+      0.885,
+      0.987
      ],
-     "coverage_50": 0.408,
+     "coverage_50": 0.617,
      "ci95_50": [
-      0.343,
-      0.479
+      0.527,
+      0.713
      ],
      "median_width_abs": {
-      "50": 15139.012,
-      "80": 35005.962
+      "50": 22901.566,
+      "80": 49368.049
      },
      "median_width_rel": {
-      "50": 0.242,
-      "80": 0.55
+      "50": 0.284,
+      "80": 0.606
      },
      "gating": true,
      "gating_50": true,
      "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0
-    },
-    {
-     "level": "state",
-     "horizon": "five-year total",
-     "breakdown": "origin: 2010",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 49,
-     "n_independent_cases": 49,
-     "n_folds": 49,
-     "coverage_80": 0.755,
-     "ci95_80": [
-      0.633,
-      0.858
-     ],
-     "coverage_50": 0.388,
-     "ci95_50": [
-      0.265,
-      0.531
-     ],
-     "median_width_abs": {
-      "50": 13379.06,
-      "80": 31156.263
-     },
-     "median_width_rel": {
-      "50": 0.216,
-      "80": 0.518
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
-     "status_50": "not met",
-     "gap_50": -0.012
-    },
-    {
-     "level": "state",
-     "horizon": "five-year total",
-     "breakdown": "origin: 2011",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 49,
-     "n_independent_cases": 49,
-     "n_folds": 49,
-     "coverage_80": 0.469,
-     "ci95_80": [
-      0.327,
-      0.612
-     ],
-     "coverage_50": 0.224,
-     "ci95_50": [
-      0.122,
-      0.347
-     ],
-     "median_width_abs": {
-      "50": 11968.959,
-      "80": 26649.865
-     },
-     "median_width_rel": {
-      "50": 0.227,
-      "80": 0.528
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
      "status_80": "not met",
-     "gap_80": -0.231,
+     "gap_80": 0.04,
      "status_50": "not met",
-     "gap_50": -0.176
-    },
-    {
-     "level": "state",
-     "horizon": "five-year total",
-     "breakdown": "origin: 2012",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 49,
-     "n_independent_cases": 49,
-     "n_folds": 49,
-     "coverage_80": 0.531,
-     "ci95_80": [
-      0.388,
-      0.673
-     ],
-     "coverage_50": 0.224,
-     "ci95_50": [
-      0.122,
-      0.347
-     ],
-     "median_width_abs": {
-      "50": 13056.005,
-      "80": 30243.353
-     },
-     "median_width_rel": {
-      "50": 0.225,
-      "80": 0.549
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "not met",
-     "gap_80": -0.169,
-     "status_50": "not met",
-     "gap_50": -0.176
-    },
-    {
-     "level": "state",
-     "horizon": "five-year total",
-     "breakdown": "origin: 2013",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 49,
-     "n_independent_cases": 49,
-     "n_folds": 49,
-     "coverage_80": 0.592,
-     "ci95_80": [
-      0.449,
-      0.735
-     ],
-     "coverage_50": 0.286,
-     "ci95_50": [
-      0.163,
-      0.408
-     ],
-     "median_width_abs": {
-      "50": 14925.801,
-      "80": 34571.265
-     },
-     "median_width_rel": {
-      "50": 0.231,
-      "80": 0.536
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "not met",
-     "gap_80": -0.108,
-     "status_50": "not met",
-     "gap_50": -0.114
-    },
-    {
-     "level": "state",
-     "horizon": "five-year total",
-     "breakdown": "origin: 2014",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 50,
-     "n_independent_cases": 50,
-     "n_folds": 50,
-     "coverage_80": 0.82,
-     "ci95_80": [
-      0.7,
-      0.92
-     ],
-     "coverage_50": 0.28,
-     "ci95_50": [
-      0.16,
-      0.4
-     ],
-     "median_width_abs": {
-      "50": 16550.864,
-      "80": 39585.783
-     },
-     "median_width_rel": {
-      "50": 0.223,
-      "80": 0.54
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
-     "status_50": "not met",
-     "gap_50": -0.12
+     "gap_50": 0.017
     },
     {
      "level": "state",
      "horizon": "five-year total",
      "breakdown": "origin: 2016",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
      "n_obs": 50,
      "n_independent_cases": 50,
      "n_folds": 50,
@@ -849,7 +509,7 @@
      "level": "state",
      "horizon": "five-year total",
      "breakdown": "origin: 2018",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
      "n_obs": 50,
      "n_independent_cases": 50,
      "n_folds": 50,
@@ -883,7 +543,7 @@
      "level": "state",
      "horizon": "five-year total",
      "breakdown": "origin: 2019",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
      "n_obs": 49,
      "n_independent_cases": 49,
      "n_folds": 49,
@@ -917,171 +577,239 @@
      "level": "state",
      "horizon": "year 1",
      "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 395,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 149,
      "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.909,
+     "n_folds": 149,
+     "coverage_80": 0.973,
      "ci95_80": [
-      0.881,
-      0.934
+      0.94,
+      1.0
      ],
-     "coverage_50": 0.63,
+     "coverage_50": 0.718,
      "ci95_50": [
-      0.588,
-      0.67
+      0.642,
+      0.792
      ],
      "median_width_abs": {
-      "50": 4895.782,
-      "80": 10223.159
+      "50": 7189.367,
+      "80": 15093.078
      },
      "median_width_rel": {
-      "50": 0.374,
-      "80": 0.777
+      "50": 0.401,
+      "80": 0.822
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": 0.009,
+     "gap_80": 0.073,
      "status_50": "not met",
-     "gap_50": 0.03
+     "gap_50": 0.118
     },
     {
      "level": "state",
      "horizon": "year 2",
      "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 395,
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 149,
      "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.871,
+     "n_folds": 149,
+     "coverage_80": 0.98,
      "ci95_80": [
-      0.827,
-      0.909
+      0.953,
+      1.0
      ],
-     "coverage_50": 0.552,
+     "coverage_50": 0.725,
      "ci95_50": [
-      0.496,
-      0.604
+      0.653,
+      0.792
      ],
      "median_width_abs": {
-      "50": 4383.576,
-      "80": 9400.177
+      "50": 6294.067,
+      "80": 12981.687
      },
      "median_width_rel": {
-      "50": 0.343,
-      "80": 0.719
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0
-    },
-    {
-     "level": "state",
-     "horizon": "year 3",
-     "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 395,
-     "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.77,
-     "ci95_80": [
-      0.701,
-      0.833
-     ],
-     "coverage_50": 0.471,
-     "ci95_50": [
-      0.396,
-      0.543
-     ],
-     "median_width_abs": {
-      "50": 4196.261,
-      "80": 8934.112
-     },
-     "median_width_rel": {
-      "50": 0.329,
-      "80": 0.699
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0
-    },
-    {
-     "level": "state",
-     "horizon": "year 4",
-     "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 395,
-     "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.734,
-     "ci95_80": [
-      0.669,
-      0.798
-     ],
-     "coverage_50": 0.438,
-     "ci95_50": [
-      0.372,
-      0.506
-     ],
-     "median_width_abs": {
-      "50": 4311.818,
-      "80": 9054.173
-     },
-     "median_width_rel": {
-      "50": 0.342,
-      "80": 0.715
-     },
-     "gating": false,
-     "gating_50": false,
-     "note": null,
-     "status_80": "met",
-     "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0
-    },
-    {
-     "level": "state",
-     "horizon": "year 5",
-     "breakdown": "all",
-     "source": "baseline back-test, leave-one-origin-out production ranges (validation/baseline_humming_rows.json)",
-     "n_obs": 395,
-     "n_independent_cases": 50,
-     "n_folds": 395,
-     "coverage_80": 0.686,
-     "ci95_80": [
-      0.62,
-      0.754
-     ],
-     "coverage_50": 0.385,
-     "ci95_50": [
-      0.322,
-      0.449
-     ],
-     "median_width_abs": {
-      "50": 4811.792,
-      "80": 10021.543
-     },
-     "median_width_rel": {
-      "50": 0.38,
-      "80": 0.798
+      "50": 0.37,
+      "80": 0.759
      },
      "gating": false,
      "gating_50": false,
      "note": null,
      "status_80": "not met",
-     "gap_80": -0.014,
+     "gap_80": 0.08,
      "status_50": "not met",
-     "gap_50": -0.015
+     "gap_50": 0.125
+    },
+    {
+     "level": "state",
+     "horizon": "year 3",
+     "breakdown": "all",
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 149,
+     "n_independent_cases": 50,
+     "n_folds": 149,
+     "coverage_80": 0.946,
+     "ci95_80": [
+      0.893,
+      0.987
+     ],
+     "coverage_50": 0.664,
+     "ci95_50": [
+      0.584,
+      0.742
+     ],
+     "median_width_abs": {
+      "50": 5956.916,
+      "80": 12055.64
+     },
+     "median_width_rel": {
+      "50": 0.358,
+      "80": 0.742
+     },
+     "gating": false,
+     "gating_50": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": 0.046,
+     "status_50": "not met",
+     "gap_50": 0.064
+    },
+    {
+     "level": "state",
+     "horizon": "year 4",
+     "breakdown": "all",
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 149,
+     "n_independent_cases": 50,
+     "n_folds": 149,
+     "coverage_80": 0.933,
+     "ci95_80": [
+      0.886,
+      0.973
+     ],
+     "coverage_50": 0.638,
+     "ci95_50": [
+      0.558,
+      0.723
+     ],
+     "median_width_abs": {
+      "50": 6031.148,
+      "80": 12174.066
+     },
+     "median_width_rel": {
+      "50": 0.373,
+      "80": 0.76
+     },
+     "gating": false,
+     "gating_50": false,
+     "note": null,
+     "status_80": "not met",
+     "gap_80": 0.033,
+     "status_50": "not met",
+     "gap_50": 0.038
+    },
+    {
+     "level": "state",
+     "horizon": "year 5",
+     "breakdown": "all",
+     "source": "baseline back-test, origin-safe widths: rolling-origin pools, only outcomes observed by each origin; origins 2016, 2018, 2019 (the others have no earlier calibration rows; validation/baseline_humming_rows_rolling.json; G0, D-206, E-157)",
+     "n_obs": 149,
+     "n_independent_cases": 50,
+     "n_folds": 149,
+     "coverage_80": 0.893,
+     "ci95_80": [
+      0.847,
+      0.933
+     ],
+     "coverage_50": 0.57,
+     "ci95_50": [
+      0.493,
+      0.647
+     ],
+     "median_width_abs": {
+      "50": 6698.804,
+      "80": 13498.119
+     },
+     "median_width_rel": {
+      "50": 0.408,
+      "80": 0.824
+     },
+     "gating": false,
+     "gating_50": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "county",
+     "horizon": "five-year total",
+     "breakdown": "all",
+     "source": "baseline back-test, all origins 2010-2019; widths of origins 2010-2014 use LATER outcomes (non-overlapping leave-one-origin-out pools; validation/baseline_humming_rows.json); shown beside, does not set the status",
+     "n_obs": 23732,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.727,
+     "ci95_80": [
+      0.695,
+      0.762
+     ],
+     "coverage_50": 0.417,
+     "ci95_50": [
+      0.386,
+      0.451
+     ],
+     "median_width_abs": {
+      "50": 139.841,
+      "80": 356.91
+     },
+     "median_width_rel": {
+      "50": 0.675,
+      "80": 1.763
+     },
+     "gating": false,
+     "gating_50": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
+    },
+    {
+     "level": "state",
+     "horizon": "five-year total",
+     "breakdown": "all",
+     "source": "baseline back-test, all origins 2010-2019; widths of origins 2010-2014 use LATER outcomes (non-overlapping leave-one-origin-out pools; validation/baseline_humming_rows.json); shown beside, does not set the status",
+     "n_obs": 395,
+     "n_independent_cases": 50,
+     "n_folds": 395,
+     "coverage_80": 0.749,
+     "ci95_80": [
+      0.684,
+      0.812
+     ],
+     "coverage_50": 0.408,
+     "ci95_50": [
+      0.343,
+      0.479
+     ],
+     "median_width_abs": {
+      "50": 15139.012,
+      "80": 35005.962
+     },
+     "median_width_rel": {
+      "50": 0.242,
+      "80": 0.55
+     },
+     "gating": false,
+     "gating_50": false,
+     "note": null,
+     "status_80": "met",
+     "gap_80": 0.0,
+     "status_50": "met",
+     "gap_50": 0.0
     },
     {
      "level": "city",
@@ -1213,7 +941,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 65-74 -> 75-84 [eight states pooled (D-188: sets the status)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716]",
+     "breakdown": "releases, owners 65-74 -> 75-84 [eight states pooled (D-188: sets the status)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout + holdout_fresh",
      "n_obs": 474,
      "n_independent_cases": 8,
@@ -1244,7 +972,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 65-74 -> 75-84 [FL, OH, MN, AZ (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716]",
+     "breakdown": "releases, owners 65-74 -> 75-84 [FL, OH, MN, AZ (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout",
      "n_obs": 257,
      "n_independent_cases": 4,
@@ -1275,7 +1003,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 65-74 -> 75-84 [VT, NE, OK, NM (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716]",
+     "breakdown": "releases, owners 65-74 -> 75-84 [VT, NE, OK, NM (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.716 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout_fresh",
      "n_obs": 217,
      "n_independent_cases": 4,
@@ -1306,7 +1034,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 75-plus -> 85-plus [eight states pooled (D-188: sets the status)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996]",
+     "breakdown": "releases, owners 75-plus -> 85-plus [eight states pooled (D-188: sets the status)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout + holdout_fresh",
      "n_obs": 474,
      "n_independent_cases": 8,
@@ -1337,7 +1065,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 75-plus -> 85-plus [FL, OH, MN, AZ (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996]",
+     "breakdown": "releases, owners 75-plus -> 85-plus [FL, OH, MN, AZ (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout",
      "n_obs": 257,
      "n_independent_cases": 4,
@@ -1368,7 +1096,7 @@
     {
      "level": "held-out state",
      "horizon": "2010 to 2020",
-     "breakdown": "releases, owners 75-plus -> 85-plus [VT, NE, OK, NM (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996]",
+     "breakdown": "releases, owners 75-plus -> 85-plus [VT, NE, OK, NM (shown separately, D-188)] [80% as published (full-support range, FL, OH, MN, AZ): 0.996 vs 80% target (band 70–90%)]",
      "source": "validation/release_validation_states.json (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit) holdout_fresh",
      "n_obs": 217,
      "n_independent_cases": 4,
@@ -1915,224 +1643,630 @@
     "target": "80% (band 70-90)",
     "note": "the other origins take widths from later origins' errors (non-overlapping pools) and cannot be scored leak-free; the gap mixes origin effects with that, so it is not an error removed; central settings were tuned with every origin in view"
    },
+   "eval_breakdowns": {
+    "decision": "D-207",
+    "gating": false,
+    "source": "validation/experiments/d207/eval_breakdowns.json",
+    "wis_definition": "Bracher, Ray, Gneiting and Reich (2021), PLoS Comput Biol 17(2): e1008618, eq. (1)-(2): WIS = 1/(K + 1/2) x (1/2 |y - m| + sum_k (alpha_k/2) IS_alpha_k); K = 2 (alpha 0.2 and 0.5: the 80% and 50% ranges), m = p50; on log(units + 1); mean over rows; lower is better",
+    "rows_basis": {
+     "horizon": "E-058 held-out rows (start years 2010-2014, 2016, 2018, 2019), county annual values of the county x start-year rows scored as five-year totals",
+     "county_size": "E-058 held-out rows, county five-year totals; size = permits in the five years before the start year (avg5 point): x < 20; 20 <= x <= 100; 100 < x <= 1000; x > 1000",
+     "county_type": "E-058 held-out rows, county five-year totals",
+     "cycle_phase": "E-108b full-cycle rows (start years 2005-2020), county five-year totals; phases as validation/baseline_cycle_bias.json"
+    },
+    "excluded": "D-157: Washington, North Carolina, Michigan and Montana dropped before any figure is computed; sealed county-years dropped at load (D-087, D-151); no locked baseline unit exists (validation/locked_test_set.json)",
+    "ci": "state-cluster bootstrap as pipeline/humming.py (2,000 replicates, seed 143); WIS SE = SD of the bootstrap means",
+    "rows": [
+     {
+      "breakdown": "horizon",
+      "bin": "year 1",
+      "n_obs": 21640,
+      "n_independent_cases_states": 46,
+      "n_folds": 364,
+      "coverage_80": 0.852,
+      "ci95_80": [
+       0.832,
+       0.873
+      ],
+      "coverage_50": 0.612,
+      "ci95_50": [
+       0.588,
+       0.637
+      ],
+      "wis": {
+       "mean": 0.328,
+       "se": 0.0107,
+       "ci95": [
+        0.3067,
+        0.3483
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "horizon",
+      "bin": "year 2",
+      "n_obs": 21640,
+      "n_independent_cases_states": 46,
+      "n_folds": 364,
+      "coverage_80": 0.795,
+      "ci95_80": [
+       0.773,
+       0.819
+      ],
+      "coverage_50": 0.517,
+      "ci95_50": [
+       0.493,
+       0.541
+      ],
+      "wis": {
+       "mean": 0.3717,
+       "se": 0.0135,
+       "ci95": [
+        0.3445,
+        0.397
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "horizon",
+      "bin": "year 3",
+      "n_obs": 21640,
+      "n_independent_cases_states": 46,
+      "n_folds": 364,
+      "coverage_80": 0.754,
+      "ci95_80": [
+       0.728,
+       0.78
+      ],
+      "coverage_50": 0.465,
+      "ci95_50": [
+       0.438,
+       0.492
+      ],
+      "wis": {
+       "mean": 0.4092,
+       "se": 0.015,
+       "ci95": [
+        0.379,
+        0.4371
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "horizon",
+      "bin": "year 4",
+      "n_obs": 21640,
+      "n_independent_cases_states": 46,
+      "n_folds": 364,
+      "coverage_80": 0.727,
+      "ci95_80": [
+       0.698,
+       0.756
+      ],
+      "coverage_50": 0.44,
+      "ci95_50": [
+       0.412,
+       0.466
+      ],
+      "wis": {
+       "mean": 0.4389,
+       "se": 0.0163,
+       "ci95": [
+        0.4061,
+        0.4698
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "horizon",
+      "bin": "year 5",
+      "n_obs": 21640,
+      "n_independent_cases_states": 46,
+      "n_folds": 364,
+      "coverage_80": 0.712,
+      "ci95_80": [
+       0.683,
+       0.742
+      ],
+      "coverage_50": 0.433,
+      "ci95_50": [
+       0.407,
+       0.46
+      ],
+      "wis": {
+       "mean": 0.4716,
+       "se": 0.0174,
+       "ci95": [
+        0.4376,
+        0.5041
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "county size (permits in the five years before the start year)",
+      "bin": "under 20",
+      "n_obs": 3398,
+      "n_independent_cases_states": 32,
+      "n_folds": 230,
+      "coverage_80": 0.397,
+      "ci95_80": [
+       0.369,
+       0.428
+      ],
+      "coverage_50": 0.21,
+      "ci95_50": [
+       0.187,
+       0.238
+      ],
+      "wis": {
+       "mean": 0.7317,
+       "se": 0.0371,
+       "ci95": [
+        0.6615,
+        0.8055
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "county size (permits in the five years before the start year)",
+      "bin": "20 to 100",
+      "n_obs": 4595,
+      "n_independent_cases_states": 37,
+      "n_folds": 286,
+      "coverage_80": 0.723,
+      "ci95_80": [
+       0.685,
+       0.763
+      ],
+      "coverage_50": 0.383,
+      "ci95_50": [
+       0.349,
+       0.418
+      ],
+      "wis": {
+       "mean": 0.4713,
+       "se": 0.0265,
+       "ci95": [
+        0.42,
+        0.522
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "county size (permits in the five years before the start year)",
+      "bin": "over 100 to 1,000",
+      "n_obs": 8707,
+      "n_independent_cases_states": 45,
+      "n_folds": 350,
+      "coverage_80": 0.835,
+      "ci95_80": [
+       0.804,
+       0.864
+      ],
+      "coverage_50": 0.499,
+      "ci95_50": [
+       0.456,
+       0.541
+      ],
+      "wis": {
+       "mean": 0.3196,
+       "se": 0.0149,
+       "ci95": [
+        0.2934,
+        0.3504
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "county size (permits in the five years before the start year)",
+      "bin": "over 1,000",
+      "n_obs": 4940,
+      "n_independent_cases_states": 46,
+      "n_folds": 364,
+      "coverage_80": 0.75,
+      "ci95_80": [
+       0.703,
+       0.789
+      ],
+      "coverage_50": 0.447,
+      "ci95_50": [
+       0.406,
+       0.487
+      ],
+      "wis": {
+       "mean": 0.2757,
+       "se": 0.0136,
+       "ci95": [
+        0.2506,
+        0.3031
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "county type",
+      "bin": "rural",
+      "n_obs": 17212,
+      "n_independent_cases_states": 43,
+      "n_folds": 340,
+      "coverage_80": 0.74,
+      "ci95_80": [
+       0.695,
+       0.788
+      ],
+      "coverage_50": 0.425,
+      "ci95_50": [
+       0.385,
+       0.47
+      ],
+      "wis": {
+       "mean": 0.4321,
+       "se": 0.025,
+       "ci95": [
+        0.3828,
+        0.4805
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "county type",
+      "bin": "suburban",
+      "n_obs": 3822,
+      "n_independent_cases_states": 43,
+      "n_folds": 340,
+      "coverage_80": 0.665,
+      "ci95_80": [
+       0.61,
+       0.72
+      ],
+      "coverage_50": 0.395,
+      "ci95_50": [
+       0.347,
+       0.446
+      ],
+      "wis": {
+       "mean": 0.2914,
+       "se": 0.0202,
+       "ci95": [
+        0.2526,
+        0.3324
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "county type",
+      "bin": "urban",
+      "n_obs": 606,
+      "n_independent_cases_states": 23,
+      "n_folds": 180,
+      "coverage_80": 0.614,
+      "ci95_80": [
+       0.578,
+       0.653
+      ],
+      "coverage_50": 0.335,
+      "ci95_50": [
+       0.303,
+       0.39
+      ],
+      "wis": {
+       "mean": 0.4041,
+       "se": 0.0399,
+       "ci95": [
+        0.3223,
+        0.4636
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "cycle phase",
+      "bin": "bust (start years 2005-2009)",
+      "n_obs": 13483,
+      "n_independent_cases_states": 45,
+      "n_folds": 225,
+      "coverage_80": 0.563,
+      "ci95_80": [
+       0.521,
+       0.602
+      ],
+      "coverage_50": 0.224,
+      "ci95_50": [
+       0.197,
+       0.251
+      ],
+      "wis": {
+       "mean": 0.5452,
+       "se": 0.0204,
+       "ci95": [
+        0.5071,
+        0.5864
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "cycle phase",
+      "bin": "expansion (start years 2010-2019)",
+      "n_obs": 27048,
+      "n_independent_cases_states": 46,
+      "n_folds": 456,
+      "coverage_80": 0.729,
+      "ci95_80": [
+       0.695,
+       0.769
+      ],
+      "coverage_50": 0.422,
+      "ci95_50": [
+       0.388,
+       0.46
+      ],
+      "wis": {
+       "mean": 0.4051,
+       "se": 0.0218,
+       "ci95": [
+        0.3612,
+        0.4467
+       ]
+      },
+      "status": "reported"
+     },
+     {
+      "breakdown": "cycle phase",
+      "bin": "other (start year 2020)",
+      "n_obs": 2725,
+      "n_independent_cases_states": 46,
+      "n_folds": 46,
+      "coverage_80": 0.794,
+      "ci95_80": [
+       0.761,
+       0.828
+      ],
+      "coverage_50": 0.509,
+      "ci95_50": [
+       0.472,
+       0.55
+      ],
+      "wis": {
+       "mean": 0.3779,
+       "se": 0.0194,
+       "ci95": [
+        0.3377,
+        0.4137
+       ]
+      },
+      "status": "reported"
+     }
+    ]
+   },
    "plot_files": [
     "docs/humming/calibration.svg",
     "docs/humming/pit.svg"
    ],
    "plot_data": {
     "county": {
-     "n": 23732,
-     "folds": 395,
+     "n": 8900,
+     "folds": 149,
      "states": 50,
      "coverage": [
-      0.086,
-      0.167,
-      0.252,
-      0.329,
-      0.417,
-      0.517,
-      0.617,
-      0.727,
-      0.838
+      0.099,
+      0.184,
+      0.278,
+      0.375,
+      0.469,
+      0.577,
+      0.679,
+      0.78,
+      0.871
      ],
      "ci95": [
       [
-       0.078,
-       0.095
+       0.087,
+       0.111
       ],
       [
-       0.152,
-       0.183
+       0.163,
+       0.206
       ],
       [
-       0.23,
-       0.275
+       0.25,
+       0.309
       ],
       [
-       0.302,
-       0.358
+       0.34,
+       0.414
       ],
       [
-       0.385,
-       0.45
+       0.431,
+       0.511
       ],
       [
-       0.481,
-       0.553
+       0.534,
+       0.621
       ],
       [
-       0.581,
-       0.655
+       0.637,
+       0.722
       ],
       [
-       0.694,
-       0.762
+       0.744,
+       0.817
       ],
       [
-       0.813,
-       0.865
+       0.843,
+       0.899
       ]
      ],
      "pit_hist": [
-      2283,
-      1552,
-      1384,
-      1412,
-      1726,
-      2231,
-      2446,
-      3058,
-      3456,
-      4184
+      659,
+      415,
+      443,
+      603,
+      640,
+      997,
+      1098,
+      1346,
+      1401,
+      1298
      ],
      "pit_ci95": [
       [
-       0.076,
-       0.116
+       0.055,
+       0.095
       ],
       [
-       0.058,
-       0.073
+       0.038,
+       0.056
       ],
       [
-       0.053,
-       0.065
+       0.041,
+       0.059
       ],
       [
-       0.053,
-       0.066
+       0.059,
+       0.077
       ],
       [
-       0.066,
-       0.081
+       0.063,
+       0.082
       ],
       [
-       0.085,
-       0.103
+       0.099,
+       0.126
       ],
       [
-       0.094,
-       0.113
+       0.111,
+       0.137
       ],
       [
-       0.12,
-       0.139
+       0.135,
+       0.168
       ],
       [
-       0.133,
-       0.158
+       0.138,
+       0.177
       ],
       [
-       0.153,
-       0.197
+       0.121,
+       0.167
       ]
      ]
     },
     "state": {
-     "n": 395,
-     "folds": 395,
+     "n": 149,
+     "folds": 149,
      "states": 50,
      "coverage": [
-      0.099,
-      0.162,
-      0.228,
-      0.309,
-      0.408,
-      0.522,
-      0.623,
-      0.749,
-      0.901
+      0.161,
+      0.268,
+      0.383,
+      0.477,
+      0.617,
+      0.779,
+      0.866,
+      0.94,
+      0.973
      ],
      "ci95": [
       [
-       0.072,
-       0.128
+       0.107,
+       0.223
       ],
       [
-       0.12,
-       0.21
+       0.188,
+       0.358
       ],
       [
-       0.177,
-       0.285
+       0.295,
+       0.48
       ],
       [
-       0.256,
-       0.37
+       0.383,
+       0.574
       ],
       [
-       0.342,
-       0.478
+       0.527,
+       0.709
       ],
       [
-       0.453,
-       0.596
+       0.703,
+       0.852
       ],
       [
-       0.553,
-       0.694
+       0.8,
+       0.926
       ],
       [
-       0.685,
-       0.813
+       0.886,
+       0.986
       ],
       [
-       0.853,
-       0.943
+       0.939,
+       1.0
       ]
      ],
      "pit_hist": [
+      6,
+      11,
+      22,
+      11,
       18,
-      17,
-      30,
       21,
-      28,
-      35,
-      38,
-      53,
-      74,
-      81
+      21,
+      23,
+      13,
+      3
      ],
      "pit_ci95": [
       [
-       0.02,
-       0.083
-      ],
-      [
-       0.023,
-       0.066
-      ],
-      [
-       0.044,
-       0.11
-      ],
-      [
-       0.028,
+       0.013,
        0.08
       ],
       [
-       0.048,
-       0.096
+       0.027,
+       0.128
       ],
       [
-       0.06,
+       0.081,
+       0.227
+      ],
+      [
+       0.034,
        0.12
       ],
       [
-       0.066,
-       0.129
+       0.073,
+       0.174
       ],
       [
-       0.093,
-       0.182
+       0.087,
+       0.203
       ],
       [
-       0.148,
-       0.228
+       0.076,
+       0.208
       ],
       [
-       0.144,
-       0.268
+       0.087,
+       0.227
+      ],
+      [
+       0.04,
+       0.142
+      ],
+      [
+       0.0,
+       0.061
       ]
      ]
     }
@@ -4239,13 +4373,15 @@
  ],
  "summary": {
   "met": 2,
-  "not met": 3,
-  "not yet measurable": 3
+  "not met": 4,
+  "not yet measurable": 2
  },
  "inputs": {
   "validation/baseline_humming_rows.json": "b1fb776c8ff32cde966cb440d7c46543a800acc963c90b22c44f24cac760fe64",
   "validation/baseline_benchmarks.json": "0bdf22abc66e048234d256b462295f24dc87f358c335432da8ee898750c77411",
   "validation/baseline_benchmarks_builder.json": "dd769175ac8212539149010ce3a981948eeedbd929edb3c0698951be7569ebbd",
+  "validation/baseline_humming_rows_rolling.json": "4b7a420a64954037e06f70ca9515a3f8a753da08c0442a84c0d98c5cceba88a7",
+  "validation/baseline_benchmarks_rolling.json": "ad78e407f79a7d25ad613081843e78e3a49b2a07a7f517d790ea9ce60c7ccffd",
   "validation/baseline_humming_rows_builder.json": "605dd39c76a19e081417638c70e2f8f2a3e8cc3f5c1a1e1a0de02bfa863a1403",
   "validation/eligible_lots_validation.json": "729be56482dfd04258fd782d02459547cd20f22c84794c3d93a5e34e6bc6c3ea",
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
@@ -4261,6 +4397,7 @@
   "validation/baseline_cycle_bias.json": "30dc3cd729515129622ad2eabb620ca407608023cebef5945f49cae2689844af",
   "validation/experiments/e108c/power.json": "6eaf7328430e6d4ab4afacd5e6f6d99c915d097070dd29d22aace8502f54dc90",
   "validation/experiments/e107/diagnosis.json": "0bc42f7f13252a3f64536ad3576089ff4c2385b75a9abb59deee2497fd1ee020",
+  "validation/experiments/d207/eval_breakdowns.json": "4c5d559fc5b5c7085a538c225926fc6abae19175da1bd0ab60f44efe25f9cb34",
   "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
   "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
   "validation/retrocasts/nh_adu_2017/quantiles.json": "4ef15099914aeb84ab8f8a7ecda2a49fe7bc193b95ea30f5ee08e30ba54e7926",

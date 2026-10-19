@@ -5602,7 +5602,10 @@
    "rule": "D-191: ADOPT the break-explicit fit if its paired held-out error (block CV) is no worse than the current fit's by more than one state-clustered SE of the paired change, and the final 2020-2024 check is no worse by one SE; else keep the current fit and report. Baseline forecasts are unaffected either way (the channel acts only in stress tests and what-ifs); any change to stress outputs is reported.",
    "registered": "2026-10-19",
    "decisions": "D-206",
-   "amendment": "Amended 2026-10-19 after scoring (review): the command is `uv run python -m pipeline.baseline_channels --e154`; the adapter note was not made (the break is recorded in pipeline/baseline_channels.py and the result file); year-clustered SEs are reported beside the registered state-clustered ones (tl_new rests on 5 national values). The verdict uses the registered state-clustered gate."
+   "amendment": "Amended 2026-10-19 after scoring (review): the command is `uv run python -m pipeline.baseline_channels --e154`; the adapter note was not made (the break is recorded in pipeline/baseline_channels.py and the result file); year-clustered SEs are reported beside the registered state-clustered ones (tl_new rests on 5 national values). The verdict uses the registered state-clustered gate.",
+   "decision": "reject",
+   "closed": "2026-10-19",
+   "note": "REJECTED as registered (coordinator 2026-10-19, under the rule; no decision needed from Paul): the break-explicit fit is worse on the 2006-2019 held-out blocks by 0.030 (state-clustered SE 0.0013), failing the D-191 gate, though better on 2020-2024 by 0.027 (SE 0.0036); year-clustered, neither direction is distinguishable. The production channel stays as fitted across the break (limit 41); a break-explicit refit is a post-freeze candidate. Registered under D-191 before D-211."
   },
   {
    "id": "E-155",

@@ -16,7 +16,7 @@
    "official_check": "Federal Reserve SLOOS data page notice of 2014-02-21 (federalreserve.gov/feeds/sloos.html, checked 2026-10-19): 'the domestic commercial real estate questions on standards and demand have been split into three major categories', from the October 2013 survey",
    "finding": "Premise confirmed. The model splices the combined CRE series (to 2013:Q3) with the construction and land development series (from 2013:Q4) with no bridge (no overlap exists). Net tightening is used as a flow regressor of permit growth, never as a level; the stress path sums its growth effects. The channel acts only in stress tests and what-ifs, never in the baseline.",
    "fix": "E-154: break-explicit fit (separate pre/post coefficients, mixed 2013 left out of the fit)",
-   "error_removed": "baseline: none (the channel is stress-only). Channel fit, state-clustered as registered: block CV worse by 0.030 (SE 0.0013) -> D-191 gate fails; 2020-2024 better by 0.027 (SE 0.0036). Year-clustered (5 national post-break values): block CV -0.029 (SE 0.021), 2020-2024 +0.031 (SE 0.019): neither distinguishable. Post-break coefficient +0.20 (year-clustered SE 0.22): weakly identified, sign not established. Not adopted; raised to the coordinator.",
+   "error_removed": "baseline: none (the channel is stress-only). Channel fit, state-clustered as registered: block CV worse by 0.030 (SE 0.0013) -> D-191 gate fails; 2020-2024 better by 0.027 (SE 0.0036). Year-clustered (5 national post-break values): block CV -0.029 (SE 0.021), 2020-2024 +0.031 (SE 0.019): neither distinguishable. Post-break coefficient +0.20 (year-clustered SE 0.22): weakly identified, sign not established. Rejected under the registered rule (coordinator, 2026-10-19); limit 41; post-freeze candidate.",
    "files": [
     "validation/g0/e154_sloos_break.json"
    ]
@@ -33,8 +33,8 @@
   "4_training_outcomes_observed": {
    "official_check": "n/a (code audit)",
    "finding": "Central forecasts: no post-origin outcome in any fit (as-of builds cut tables at the last published year; back-test inputs end at the origin). Widths: E-058 --loo pools let origins 2010-2014 take widths from later origins. Pooled fits: --baseline-metro / --baseline-split pools (all origins) had no as-of guard (rejected candidates). Disclosed: adu_place_noise_sd (fitted 2022-23) used as-is in the 2017 ADU retrocasts; E-121 fit sets are non-overlapping, not rolling.",
-   "fix": "E-157: --loo-rolling option and test; as-of guard and test; humming reports leak-free coverage",
-   "error_removed": "central error unchanged. Coverage on the origins whose width pools hold only earlier outcomes (2016, 2018, 2019): 0.78 vs 80% target (band 70-90), beside 0.727 on all origins; the gap mixes origin effects and is not an error removed (2010-2014 cannot be scored leak-free; central settings were tuned with every origin in view). E-120 and E-152 retro legs blocked (all-origin pools as-of); both stay rejected.",
+   "fix": "E-157: --loo-rolling option and test; as-of guard and test; humming's calibration uses origin-safe (rolling-origin) widths as the primary figure",
+   "error_removed": "central error unchanged (measurement correction). Calibration, origin-safe widths (origins 2016, 2018, 2019): county 0.78, state 0.94 vs 80% target (band 70-90) -> criterion 1 not met (state above the band); beside it, all origins with 2010-2014 widths from later outcomes: county 0.727, state 0.749. E-120 and E-152 retro legs blocked; both stay rejected.",
    "files": [
     "cli/calibration-pool.ts",
     "tests/model/g0-leakage.test.ts"

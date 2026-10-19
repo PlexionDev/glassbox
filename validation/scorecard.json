@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-18T13:26:51",
+ "generated": "2026-10-19T11:53:05",
  "run_ids": {
   "42": "19a32886c102",
   "42_counties": 67,
@@ -31,7 +31,8 @@
      "n": 193,
      "coverage": 0.793
     }
-   }
+   },
+   "coverage_level": 80
   },
   {
    "area": "Range honesty",
@@ -57,7 +58,8 @@
      "n": 199,
      "coverage": 0.774
     }
-   }
+   },
+   "coverage_level": 80
   },
   {
    "area": "Range honesty",
@@ -79,7 +81,8 @@
      "40": 0.727,
      "50": 1.0
     }
-   }
+   },
+   "coverage_level": 80
   },
   {
    "area": "Range honesty",
@@ -101,7 +104,8 @@
      "40": 0.753,
      "50": 0.857
     }
-   }
+   },
+   "coverage_level": 80
   },
   {
    "area": "Range honesty",
@@ -143,7 +147,8 @@
      "2018": 0.94,
      "2019": 0.939
     }
-   }
+   },
+   "coverage_level": 80
   },
   {
    "area": "Range honesty",
@@ -153,6 +158,486 @@
    "status": "not yet measured",
    "source": "Stage A item 1 (uptake ranges per county)",
    "detail": null
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, forecast horizon: year 1 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 21,640 rows, 46 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.852 vs 80% target (band 70–90%); 50%: 0.612 vs 50% target (band 40–60%); WIS 0.328 (SE 0.011)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "year 1",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.852,
+    "ci95_80": [
+     0.832,
+     0.873
+    ],
+    "coverage_50": 0.612,
+    "ci95_50": [
+     0.588,
+     0.637
+    ],
+    "wis": {
+     "mean": 0.328,
+     "se": 0.0107,
+     "ci95": [
+      0.3067,
+      0.3483
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, forecast horizon: year 2 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 21,640 rows, 46 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.795 vs 80% target (band 70–90%); 50%: 0.517 vs 50% target (band 40–60%); WIS 0.372 (SE 0.013)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "year 2",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.795,
+    "ci95_80": [
+     0.773,
+     0.819
+    ],
+    "coverage_50": 0.517,
+    "ci95_50": [
+     0.493,
+     0.541
+    ],
+    "wis": {
+     "mean": 0.3717,
+     "se": 0.0135,
+     "ci95": [
+      0.3445,
+      0.397
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, forecast horizon: year 3 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 21,640 rows, 46 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.754 vs 80% target (band 70–90%); 50%: 0.465 vs 50% target (band 40–60%); WIS 0.409 (SE 0.015)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "year 3",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.754,
+    "ci95_80": [
+     0.728,
+     0.78
+    ],
+    "coverage_50": 0.465,
+    "ci95_50": [
+     0.438,
+     0.492
+    ],
+    "wis": {
+     "mean": 0.4092,
+     "se": 0.015,
+     "ci95": [
+      0.379,
+      0.4371
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, forecast horizon: year 4 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 21,640 rows, 46 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.727 vs 80% target (band 70–90%); 50%: 0.440 vs 50% target (band 40–60%); WIS 0.439 (SE 0.016)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "year 4",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.727,
+    "ci95_80": [
+     0.698,
+     0.756
+    ],
+    "coverage_50": 0.44,
+    "ci95_50": [
+     0.412,
+     0.466
+    ],
+    "wis": {
+     "mean": 0.4389,
+     "se": 0.0163,
+     "ci95": [
+      0.4061,
+      0.4698
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, forecast horizon: year 5 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 21,640 rows, 46 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.712 vs 80% target (band 70–90%); 50%: 0.433 vs 50% target (band 40–60%); WIS 0.472 (SE 0.017)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "year 5",
+    "n_obs": 21640,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.712,
+    "ci95_80": [
+     0.683,
+     0.742
+    ],
+    "coverage_50": 0.433,
+    "ci95_50": [
+     0.407,
+     0.46
+    ],
+    "wis": {
+     "mean": 0.4716,
+     "se": 0.0174,
+     "ci95": [
+      0.4376,
+      0.5041
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, county size (permits in the five years before the start year): under 20 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 3,398 rows, 32 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.397 vs 80% target (band 70–90%); 50%: 0.210 vs 50% target (band 40–60%); WIS 0.732 (SE 0.037)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "under 20",
+    "n_obs": 3398,
+    "n_independent_cases_states": 32,
+    "n_folds": 230,
+    "coverage_80": 0.397,
+    "ci95_80": [
+     0.369,
+     0.428
+    ],
+    "coverage_50": 0.21,
+    "ci95_50": [
+     0.187,
+     0.238
+    ],
+    "wis": {
+     "mean": 0.7317,
+     "se": 0.0371,
+     "ci95": [
+      0.6615,
+      0.8055
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, county size (permits in the five years before the start year): 20 to 100 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 4,595 rows, 37 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.723 vs 80% target (band 70–90%); 50%: 0.383 vs 50% target (band 40–60%); WIS 0.471 (SE 0.026)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "20 to 100",
+    "n_obs": 4595,
+    "n_independent_cases_states": 37,
+    "n_folds": 286,
+    "coverage_80": 0.723,
+    "ci95_80": [
+     0.685,
+     0.763
+    ],
+    "coverage_50": 0.383,
+    "ci95_50": [
+     0.349,
+     0.418
+    ],
+    "wis": {
+     "mean": 0.4713,
+     "se": 0.0265,
+     "ci95": [
+      0.42,
+      0.522
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, county size (permits in the five years before the start year): over 100 to 1,000 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 8,707 rows, 45 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.835 vs 80% target (band 70–90%); 50%: 0.499 vs 50% target (band 40–60%); WIS 0.320 (SE 0.015)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "over 100 to 1,000",
+    "n_obs": 8707,
+    "n_independent_cases_states": 45,
+    "n_folds": 350,
+    "coverage_80": 0.835,
+    "ci95_80": [
+     0.804,
+     0.864
+    ],
+    "coverage_50": 0.499,
+    "ci95_50": [
+     0.456,
+     0.541
+    ],
+    "wis": {
+     "mean": 0.3196,
+     "se": 0.0149,
+     "ci95": [
+      0.2934,
+      0.3504
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, county size (permits in the five years before the start year): over 1,000 (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 4,940 rows, 46 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.750 vs 80% target (band 70–90%); 50%: 0.447 vs 50% target (band 40–60%); WIS 0.276 (SE 0.014)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "over 1,000",
+    "n_obs": 4940,
+    "n_independent_cases_states": 46,
+    "n_folds": 364,
+    "coverage_80": 0.75,
+    "ci95_80": [
+     0.703,
+     0.789
+    ],
+    "coverage_50": 0.447,
+    "ci95_50": [
+     0.406,
+     0.487
+    ],
+    "wis": {
+     "mean": 0.2757,
+     "se": 0.0136,
+     "ci95": [
+      0.2506,
+      0.3031
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, county type: rural (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 17,212 rows, 43 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.740 vs 80% target (band 70–90%); 50%: 0.425 vs 50% target (band 40–60%); WIS 0.432 (SE 0.025)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "rural",
+    "n_obs": 17212,
+    "n_independent_cases_states": 43,
+    "n_folds": 340,
+    "coverage_80": 0.74,
+    "ci95_80": [
+     0.695,
+     0.788
+    ],
+    "coverage_50": 0.425,
+    "ci95_50": [
+     0.385,
+     0.47
+    ],
+    "wis": {
+     "mean": 0.4321,
+     "se": 0.025,
+     "ci95": [
+      0.3828,
+      0.4805
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, county type: suburban (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 3,822 rows, 43 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.665 vs 80% target (band 70–90%); 50%: 0.395 vs 50% target (band 40–60%); WIS 0.291 (SE 0.020)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "suburban",
+    "n_obs": 3822,
+    "n_independent_cases_states": 43,
+    "n_folds": 340,
+    "coverage_80": 0.665,
+    "ci95_80": [
+     0.61,
+     0.72
+    ],
+    "coverage_50": 0.395,
+    "ci95_50": [
+     0.347,
+     0.446
+    ],
+    "wis": {
+     "mean": 0.2914,
+     "se": 0.0202,
+     "ci95": [
+      0.2526,
+      0.3324
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, county type: urban (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 606 rows, 23 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.614 vs 80% target (band 70–90%); 50%: 0.335 vs 50% target (band 40–60%); WIS 0.404 (SE 0.040)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "urban",
+    "n_obs": 606,
+    "n_independent_cases_states": 23,
+    "n_folds": 180,
+    "coverage_80": 0.614,
+    "ci95_80": [
+     0.578,
+     0.653
+    ],
+    "coverage_50": 0.335,
+    "ci95_50": [
+     0.303,
+     0.39
+    ],
+    "wis": {
+     "mean": 0.4041,
+     "se": 0.0399,
+     "ci95": [
+      0.3223,
+      0.4636
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, cycle phase: bust (start years 2005-2009) (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 13,483 rows, 45 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.563 vs 80% target (band 70–90%); 50%: 0.224 vs 50% target (band 40–60%); WIS 0.545 (SE 0.020)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "bust (start years 2005-2009)",
+    "n_obs": 13483,
+    "n_independent_cases_states": 45,
+    "n_folds": 225,
+    "coverage_80": 0.563,
+    "ci95_80": [
+     0.521,
+     0.602
+    ],
+    "coverage_50": 0.224,
+    "ci95_50": [
+     0.197,
+     0.251
+    ],
+    "wis": {
+     "mean": 0.5452,
+     "se": 0.0204,
+     "ci95": [
+      0.5071,
+      0.5864
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, cycle phase: expansion (start years 2010-2019) (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 27,048 rows, 46 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.729 vs 80% target (band 70–90%); 50%: 0.422 vs 50% target (band 40–60%); WIS 0.405 (SE 0.022)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "expansion (start years 2010-2019)",
+    "n_obs": 27048,
+    "n_independent_cases_states": 46,
+    "n_folds": 456,
+    "coverage_80": 0.729,
+    "ci95_80": [
+     0.695,
+     0.769
+    ],
+    "coverage_50": 0.422,
+    "ci95_50": [
+     0.388,
+     0.46
+    ],
+    "wis": {
+     "mean": 0.4051,
+     "se": 0.0218,
+     "ci95": [
+      0.3612,
+      0.4467
+     ]
+    }
+   }
+  },
+  {
+   "area": "Range honesty (D-207 breakdowns)",
+   "metric": "Baseline back-test, cycle phase: other (start year 2020) (80% and 50% coverage, weighted interval score; WA, NC, MI, MT excluded; 2,725 rows, 46 states)",
+   "target": "70–90% (reported, not gating)",
+   "value": "0.794 vs 80% target (band 70–90%); 50%: 0.509 vs 50% target (band 40–60%); WIS 0.378 (SE 0.019)",
+   "status": "reported",
+   "source": "validation/experiments/d207/eval_breakdowns.json",
+   "detail": {
+    "bin": "other (start year 2020)",
+    "n_obs": 2725,
+    "n_independent_cases_states": 46,
+    "n_folds": 46,
+    "coverage_80": 0.794,
+    "ci95_80": [
+     0.761,
+     0.828
+    ],
+    "coverage_50": 0.509,
+    "ci95_50": [
+     0.472,
+     0.55
+    ],
+    "wis": {
+     "mean": 0.3779,
+     "se": 0.0194,
+     "ci95": [
+      0.3377,
+      0.4137
+     ]
+    }
+   }
   },
   {
    "area": "Bias",
@@ -472,7 +957,7 @@
   },
   {
    "area": "Retrocasts",
-   "metric": "Actual inside the 80% range (cases)",
+   "metric": "Actual inside the 80% range (cases; share 0.833 vs 80% target (band 70–90%))",
    "target": "most cases; direction right in all",
    "value": "5/6",
    "status": "reported",
