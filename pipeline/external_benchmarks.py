@@ -130,6 +130,11 @@ LIMIT23_INCREMENT = (
 )
 
 
+
+# SB 1346's row label states its reach with the reading the law package uses (D-204); a test checks the committed
+# outputs carry this exact text, so a full regeneration reproduces it.
+SB1346_LABEL = "SB 1346 (ADU by right; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel)"
+
 def _p(r: dict) -> dict:
     return {"p10": r["p10"], "p50": r["p50"], "p90": r["p90"]}
 
@@ -221,7 +226,7 @@ def build() -> dict:
                              "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."}))
     bills = [
         ("HB 2186", "adu_benchmark", pa, "HB 2186 (ADU by right, all municipalities): detached ADUs only (its headline counts all ADU types, D-175)", False),
-        ("SB 1346", "adu_benchmark", runs["SB 1346"], "SB 1346 (ADU by right; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel)", False),
+        ("SB 1346", "adu_benchmark", runs["SB 1346"], SB1346_LABEL, False),
         ("HB 2185", "missing_middle_benchmark", runs["HB 2185"], "HB 2185 (duplex to quadplex by right, no parking minimums for them)", False),
         ("HB 2155", "parking_benchmark", pa, "HB 2155 (no municipal parking minimums): parking benchmark unchanged", True),
     ]

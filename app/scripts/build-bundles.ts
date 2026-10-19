@@ -448,6 +448,14 @@ export function shareGap(lr: Record<"upper" | "lower", RunDistrict[]>, cw: Recor
 
 export const SHARE_GAP_LIMIT = 0.05;
 
+/** The district view's note for a bill that excludes places (its reach reading, D-204, stated with the exclusion). */
+export function exclusionNote(sd: { bill: string; reach_reading?: string }, places: string[], counties: Record<string, AnyRec>, names: Record<string, string>): string {
+  const nm = (code: string): string => names[code.split(":")[0]!] ?? code;
+  const partial = Object.entries(counties).filter(([, v]) => v.homes_reached > 0 && v.homes_reached < 1).map(([g]) => g);
+  const none = Object.entries(counties).filter(([, v]) => v.homes_reached === 0).map(([g]) => g);
+  return `${sd.bill} does not reach ${places.length} municipalities (${places.map(nm).join(", ")})${sd.reach_reading ? `: ${sd.reach_reading}` : ""}.${none.length ? ` Counties it does not reach at all (${none.map(nm).join(", ")}) show zero.` : ""}${partial.length ? ` In counties it reaches only in part (${partial.map(nm).join(", ")}), the county's ${sd.bill} figure, which already leaves the excluded municipality out, is spread over all of that county's districts by population, so districts inside the excluded municipality show homes the bill does not allow there and the county's other districts are understated.` : ""}`;
+}
+
 export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null) {
   const d = s.districts!;
   const geo = runs[d.run]!.run as AnyRec & RunWithLongRange;
@@ -475,10 +483,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     const ch = answers.choices.find((c) => c.id === sd.choice)!;
     const ex = runs[ch.run]!.run.excluded_places as AnyRec | undefined;
     if (!ex?.counties) return "";
-    const nm = (code: string): string => d.names?.[code.split(":")[0]!] ?? code;
-    const partial = Object.entries(ex.counties as Record<string, AnyRec>).filter(([, v]) => v.homes_reached > 0 && v.homes_reached < 1).map(([g]) => g);
-    const none = Object.entries(ex.counties as Record<string, AnyRec>).filter(([, v]) => v.homes_reached === 0).map(([g]) => g);
-    return `${sd.bill} does not reach ${(ex.places as string[]).length} municipalities (${(ex.places as string[]).map(nm).join(", ")})${sd.reach_reading ? `: ${sd.reach_reading}` : ""}.${none.length ? ` Counties it does not reach at all (${none.map(nm).join(", ")}) show zero.` : ""}${partial.length ? ` In counties it reaches only in part (${partial.map(nm).join(", ")}), the county's ${sd.bill} figure, which already leaves the excluded municipality out, is spread over all of that county's districts by population, so districts inside the excluded municipality show homes the bill does not allow there and the county's other districts are understated.` : ""}`;
+    return exclusionNote(sd, ex.places as string[], ex.counties as Record<string, AnyRec>, d.names ?? {});
   }).filter(Boolean).join(" ");
   const ref = answers.runs[d.run]!;
   const gap = shapes ? shareGap(lr, shapes.countyShares) : null;

@@ -349,3 +349,13 @@ def test_results_check_is_exact_on_command_and_parts():
     stale["runs"]["SB 1346"]["parts"].pop("attached_addition")
     with pytest.raises(ValueError, match="parts differ"):
         reader.check_results(stale, defs)
+
+
+def test_external_benchmark_label_is_the_generators():
+    """D-204: the hand-patched external-benchmark outputs carry the generator's SB 1346 label exactly."""
+    from pipeline import external_benchmarks as eb
+    assert "is a question for counsel" in eb.SB1346_LABEL and "confirmed" not in eb.SB1346_LABEL
+    def strings(x):
+        return [x] if isinstance(x, str) else [s for v in (x.values() if isinstance(x, dict) else x if isinstance(x, list) else []) for s in strings(v)]
+    assert any(eb.SB1346_LABEL in t for t in strings(json.loads(Path("validation/external_benchmarks.json").read_text())))
+    assert eb.SB1346_LABEL in Path("docs/EXTERNAL-BENCHMARKS.md").read_text()

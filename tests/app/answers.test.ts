@@ -121,3 +121,21 @@ test("literature-based figures carry the literature benchmark label", () => {
     for (const c of a.choices) if (c.literature) assert.equal(c.literature.label, "literature benchmark");
   }
 });
+
+
+test("hand-patched bundle text is what the generator renders (D-204): choice descriptions and the district exclusion note", async () => {
+  const { exclusionNote } = await import("../../app/scripts/build-bundles.ts");
+  const cfg = JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "app", "bundles.config.json"), "utf8"));
+  const a = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, "pa", "answers.json"), "utf8"))) as AnswersFile;
+  const pa = cfg.states.find((s: { abbr: string }) => s.abbr === "PA");
+  const configured = [...cfg.default_choices, ...(pa.choices ?? []), ...(pa.extra_choices ?? [])];
+  for (const ch of a.choices) {
+    const c = configured.find((x: { id: string }) => x.id === ch.id);
+    if (c) assert.equal(ch.description, c.description, `${ch.id}: the bundle's description is the config's, as build-bundles copies it`);
+  }
+  const sd = pa.districts.scenarios.find((x: { choice: string }) => x.choice === "sb1346");
+  const note = exclusionNote(sd, ["4260000:42101", "4261000:42003"], { "42101": { homes_reached: 0 }, "42003": { homes_reached: 0.8 } }, pa.districts.names);
+  const manifest = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "manifest.json"), "utf8")) as { note: string };
+  assert.ok(manifest.note.startsWith(note), "the committed district note is what exclusionNote renders from the config");
+  assert.match(note, /whether "home rule municipality" brings them in is a question for counsel/);
+});

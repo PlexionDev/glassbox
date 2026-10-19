@@ -638,7 +638,7 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
   out.push({ check: "reach check run", status: !reach.length ? "fail" : excl.length || unc.length ? "flag" : "pass",
     detail: `An MPC amendment reaches ${reach.filter((r) => r.covered === "y").map((r) => r.local_government_class).join("; ")}.`
       + (excl.length ? ` Not reached: ${excl.map(nm2).join("; ")}.` : "")
-      + (unc.length ? ` Uncertain: ${unc.map((r) => `${nm2(r)}, modeled as ${r.modeled_reading === "y" ? "reached" : "not reached"} (project reading (${r.decision}), not a court decision)`).join("; ")}.` : "")
+      + (unc.length ? ` Uncertain: ${unc.map((r) => `${nm2(r)}, modeled as ${r.modeled_reading === "y" ? "reached" : "not reached"} (project reading (${r.decision}), not a court decision${r.caveat_citation && r.modeled_reading === "n" ? `; whether "${String(r.caveat_citation.quote).split(",")[0]}" brings them in is a question for counsel` : ""})`).join("; ")}.` : "")
       + ` Questions for counsel: ${caveats.length ? caveats.map((c, i) => `(${i + 1}) ${c}`).join(" ") : "none recorded"}` });
   const gen = [bill.title, ...bill.parts.flatMap((p) => [p.lead, ...p.paras.filter((x) => x.clause === null || x.edited).map((x) => x.text)]), bill.ai_use, HEADER_FOOTER, bill.disclaimer ?? ""].join("\n");
   const words = textFailures(gen, "generated text", true);

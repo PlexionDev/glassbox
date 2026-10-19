@@ -722,7 +722,7 @@
      "id": "mpc_reach",
      "lever": "adu_by_right",
      "mapping": "option",
-     "description": "In the project reading (D-093), not a court decision, an MPC amendment does not reach cities of the first and second class: --exclude-places."
+     "description": "An MPC amendment: the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (D-093): --exclude-places."
     },
     {
      "id": "adoption_default",
@@ -751,7 +751,7 @@
     }
    },
    "model_pin": {
-    "model_code_sha256": "60599379e2235721",
+    "model_code_sha256": "c29ee32d93ddef66",
     "integration_commit": "5af74ae"
    },
    "law_inputs": [
@@ -918,7 +918,7 @@
   {
    "check": "reach check run",
    "status": "flag",
-   "detail": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading."
+   "detail": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading."
   },
   {
    "check": "banned words and neutrality (generated wording)",
@@ -931,6 +931,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "1c0944cae4a2a8b989950a4170b85cb5e45b4f10edbedab612e2e5b4c4354231",
- "html_sha256": "813a13cd8846a5d964aadaf3e600425e739c2d26a60b22a69bf51198a7a200bf"
+ "docx_sha256": "42ebf17eeb3cecd49fe7b7deb70b3becae0c9879ab54c566b9aafbced11eb5c1",
+ "html_sha256": "7c22adccc74350c83569556d74124502235b014d81c11a6b04db17c1418eff7d"
 }

@@ -161,7 +161,9 @@ export function wordingErrors(text: string, subs: Subject[], fallback: string | 
       // Mask settled names by their full label only (D-204 review): a short form of a settled class ("first class" of
       // "county of the first class") must not hide an uncertain city class.
       const settled = [...sub.reached, ...sub.notReached].filter((r) => !sub.uncertain.some((x) => x.label === r.label));
-      const obj = settled.reduce((x, r) => x.replace(new RegExp(`\\b${esc(r.label)}\\b`, "gi"), (q) => "\u2063".repeat(q.length)), object(v.index!, v[0].length));
+      // A postpositive participle ("Philadelphia and Pittsburgh excluded", "... left out") reads back over its clause.
+      const back = /^(?:excluded|left out|not reached)$/i.test(v[0]) ? s.slice(Math.max(0, ...[...s.slice(0, v.index!).matchAll(/[;:(]|, (?:which|where|so|but)\b/g)].map((m) => m.index! + m[0].length)), v.index!) : "";
+      const obj = settled.reduce((x, r) => x.replace(new RegExp(`\\b${esc(r.label)}\\b`, "gi"), (q) => "\u2063".repeat(q.length)), `${back} ${object(v.index!, v[0].length)}`);
       for (const u of sub.uncertain) if (new RegExp(u.rx.source, u.rx.flags.replace("g", "")).test(obj))
         add(`${where}: states the reach of ${sub.id} for ${u.label} with no ${sub.requiredCaveat ? `caveat ('${sub.requiredCaveat}')` : "hedge"} (its reach record is uncertain; the model runs the project reading ${u.decision}, not a court decision): "${raw}"`);
     }
