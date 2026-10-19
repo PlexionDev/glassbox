@@ -126,7 +126,7 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline: actual five-year state permits inside the 80% range, origin-safe widths (rolling-origin pools)",
+   "metric": "Baseline: actual five-year state permits inside the 80% range, origin-safe widths (rolling-origin pools; rests on three start years, 2016, 2018 and 2019, whose errors are clustered by year, so the effective sample is small; D-220)",
    "target": "70–90%",
    "value": 0.94,
    "status": "misses",
@@ -137,6 +137,18 @@
      "2018": 0.94,
      "2019": 0.939
     }
+   },
+   "coverage_level": 80
+  },
+  {
+   "area": "Range honesty",
+   "metric": "Baseline: actual five-year state permits inside the 80% range, start years 2010-2020 (E-159 champion rows; --loo widths), for information, not gating (D-220)",
+   "target": "70–90%",
+   "value": 0.793,
+   "status": "reported",
+   "source": "validation/experiments/e159/result.json",
+   "detail": {
+    "rows": 502
    },
    "coverage_level": 80
   },

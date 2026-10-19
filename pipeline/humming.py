@@ -321,6 +321,28 @@ def backtest_rows(hr: dict, src: str = SRC_OLD, gate: bool = True) -> tuple[list
     return rows, plot
 
 
+E159 = "validation/experiments/e159/result.json"
+STATE_NOTE = ("gating row (origin-safe widths): rests on three start years (2016, 2018, 2019) whose errors are clustered by year, so the effective sample is small "
+              "(Paul, 2026-10-19; D-220); no state-width test was run (D-219: changing cross-county dependence can only widen state ranges)")
+
+
+def state_row_context(bt_rows: list[dict]) -> list[dict]:
+    """D-220 (Paul, 2026-10-19): the gating state row stays as scored, with a note on its three clustered start years; the
+    2010-2020 state coverage of the E-159 champion rows is shown beside it, for information, not gating."""
+    gate = [r for r in bt_rows if r["level"] == "state" and r["horizon"] == "five-year total" and r["breakdown"] == "all" and r["gating"]]
+    if len(gate) != 1:
+        raise SystemExit("D-220: expected one gating state five-year row")
+    gate[0]["note"] = STATE_NOTE if not gate[0].get("note") else f"{gate[0]['note']}; {STATE_NOTE}"
+    e = _load(E159)  # raises if missing (fail loud)
+    ov = e["state_level_reported"]["overall"]  # [champion, candidate, rows]
+    return [_row("state", "five-year total", "start years 2010-2020 (for information, not gating)",
+                 f"{E159} state_level_reported (E-159 champion rows: start years 2010-2020; --loo widths, which use later outcomes for some start years)",
+                 ov["80"][2], None, ov["80"][0], ov["50"][0], gating=False,
+                 note=("E-159 champion rows (validation/experiments/e159/result.json); --loo widths, which use later outcomes for some "
+                       "start years, so this is not an origin-safe figure; masked states left out (D-157); status shown for reference only: "
+                       "for information, not gating (Paul, 2026-10-19; D-220)"))]
+
+
 def loo_rows(lots: dict) -> list[dict]:
     """Eligible lots and lot room: coverage of each held-out unit's error by the other units' error range (same class)."""
     out = []
@@ -546,6 +568,7 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
     bt_rows, plot = backtest_rows(hr_roll, SRC_ROLLING, gate=True)
     old_rows, _ = backtest_rows(hr, SRC_OLD, gate=False)
     bt_rows = bt_rows + [r for r in old_rows if r["horizon"] == "five-year total" and r["breakdown"] == "all"]
+    bt_rows = bt_rows + state_row_context(bt_rows)
     retro, cases = retro_rows(card)
     fresh_ids = [c["id"] for c in fresh["cases"]]
     scored = [i for i in fresh_ids if (V / f"retrocasts/{i}/score.json").exists()]

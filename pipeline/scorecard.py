@@ -157,8 +157,16 @@ def build() -> dict:
             f"{', '.join(map(str, rb['settings']['origins']))})", "70–90%", c, status(c, 0.70, 0.90), "validation/baseline_benchmarks_rolling.json",
             {"se_by_state": m["coverage_80_se_by_state"], "by_origin": {o: x["forecasters"]["model"]["coverage_80"] for o, x in rb["by_origin"].items()}}, coverage_level=80)
         c = rb["statewide"]["coverage_80"]
-        add("Range honesty", "Baseline: actual five-year state permits inside the 80% range, origin-safe widths (rolling-origin pools)", "70–90%", c,
+        add("Range honesty", "Baseline: actual five-year state permits inside the 80% range, origin-safe widths (rolling-origin pools; rests on three "
+            "start years, 2016, 2018 and 2019, whose errors are clustered by year, so the effective sample is small; D-220)", "70–90%", c,
             status(c, 0.70, 0.90), "validation/baseline_benchmarks_rolling.json", {"by_origin": rb["statewide"]["coverage_80_by_origin"]}, coverage_level=80)
+        e159 = _load(V / "experiments/e159/result.json")
+        if e159 is None:
+            raise SystemExit("D-220: validation/experiments/e159/result.json is missing (the 2010-2020 state row reads it)")
+        if e159:
+            ov = e159["state_level_reported"]["overall"]["80"]
+            add("Range honesty", "Baseline: actual five-year state permits inside the 80% range, start years 2010-2020 (E-159 champion rows; --loo widths), "
+                "for information, not gating (D-220)", "70–90%", ov[0], "reported", "validation/experiments/e159/result.json", {"rows": ov[2]}, coverage_level=80)
     if bb:
         m = bb["all"]["forecasters"]["model"]
         c = m["coverage_80"]
