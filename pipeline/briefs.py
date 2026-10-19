@@ -32,6 +32,7 @@ import copy
 import glob
 import hashlib
 import html
+import functools
 import json
 import math
 import os
@@ -60,6 +61,11 @@ DUR = f"{RUNS}/pa_durability.json"
 # Baseline bias (Paul, 2026-10-19): both the expansion-period figure (E-058 start years, the figure E-117 adopted; humming
 # criterion 4) and the full-cycle figure (start years 2005-2020), each with its start years, from the regenerated cycle file.
 CYCLE = "validation/baseline_cycle_bias.json"
+# D-222 (freeze audit item 7): the missing-middle limits, from the Model and Assumptions limits text, with the Portland
+# retrocast (calibration card) and the E-108c power figures anchored to their files.
+CARD = "validation/calibration_card.json"
+POWER = "validation/experiments/e108c/power.json"
+MA_DOC = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
 BIAS_EXP, BIAS_FULL, BIAS_BUST = "/windows/e058_existing", "/windows/full_cycle", "/windows/bust"
 BIAS_V = "/overall/median_signed_log_error"
 PDF_SOURCES = f"{GEN}/pdf_sources.json"
@@ -743,6 +749,13 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
     if spec.bill == "sb1346":
         # The reading the tool uses, from the law package's reach rows (D-204; Paul, 2026-10-19), never "confirmed".
         out.append([c.text("bill", "/bill"), " amends the Municipalities Planning Code: ", c.text("dur", sb1346_reading(c, "dur")), "."])
+    if spec.scenario == "missing_middle_benchmark":
+        out.extend(mm_limits_note(c, full))
+    elif spec.kind == "state":
+        # The current-law briefs list every benchmark, missing middle included: the pointer form (its full limits are in
+        # the missing-middle brief; the card and power sources are not loaded here).
+        out.append(["Missing-middle results likely run high (Model and Assumptions ", Lit("ref", "limit 13"), ", ",
+                    Lit("ref", "limit 33"), "); the missing-middle brief lists the limits."])
     if spec.bill == "hb2185":
         out.append(["The bill's population and density thresholds have no model parameter, so the run applies the bill in every "
                     "municipality and overstates it in small, sparse ones."])
@@ -792,6 +805,82 @@ def bias_figures(c: Ctx) -> list[Seg]:
             *lean(c, BIAS_EXP), " after the centring correction (", Lit("ref", "E-117"), "); over the full housing cycle (start years ",
             *start_years(c, BIAS_FULL), "), which includes the ", *start_years(c, BIAS_BUST), " bust when it ran high, it ran ",
             *lean(c, BIAS_FULL), " (validation/baseline_cycle_bias.json, ", Lit("ref", "E-108b"), ")"]
+
+
+@functools.lru_cache(maxsize=1)
+def ma_limits_section() -> str:
+    """The numbered limits list of docs/MODEL_AND_ASSUMPTIONS.md (up to the next numbered list's section)."""
+    text = MA_DOC.read_text()
+    start = text.find("1. **Undevelopable land is not removed.**")
+    if start < 0:
+        raise BriefError("Model and Assumptions: limits list not found")
+    end = text.find("\n## ", start)
+    return text[start:end if end > 0 else len(text)]
+
+
+def ma_limit(n: int) -> tuple[str, str]:
+    """(bold title, likely-bias words) of limit n in docs/MODEL_AND_ASSUMPTIONS.md, so the briefs quote the limits text."""
+    m = re.search(rf"^\s*{n}\. \*\*(.+?)\*\*(.*)$", ma_limits_section(), re.M)
+    if not m:
+        raise BriefError(f"Model and Assumptions limit {n} not found")
+    b = re.search(r"\*Likely bias: ([^*]+)\*( for [^.;]+)?", m.group(2))
+    return m.group(1).strip().rstrip("."), ((b.group(1).strip().rstrip(".") + (b.group(2) or "")) if b else "")
+
+
+def title_segs(title: str) -> list[Seg]:
+    """A limit title with its digit runs as literals (limit 3's '3–6')."""
+    out: list[Seg] = []
+    for part in re.split(r"(\d+–\d+)", title):
+        if part:
+            out.append(Lit("lim", part) if re.fullmatch(r"\d+–\d+", part) else part)
+    return out
+
+
+def mm_portland_row(c: Ctx) -> int:
+    rows = c.s["card"].v("/retrocasts")
+    hits = [j for j, r in enumerate(rows) if r.get("case") == "portland_rip_2020"]
+    if len(hits) != 1:
+        raise BriefError("calibration card: one Portland retrocast expected")
+    return hits[0]
+
+
+def mm_power_row(c: Ctx) -> int:
+    rows = c.s["power"].v("/rows")
+    hits = [j for j, r in enumerate(rows) if r.get("row") == "portland_rip_2020"]
+    if len(hits) != 1:
+        raise BriefError("E-108c power: one Portland row expected")
+    return hits[0]
+
+
+def mm_lever_bias() -> str:
+    """The missing-middle lever's bias direction from the lever library (levers/missing_middle.yaml)."""
+    return yaml.safe_load((ROOT / "levers/missing_middle.yaml").read_text())["bias"]["direction"]
+
+
+def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
+    """D-222: the missing-middle limits wherever its results are shown (full brief, Policy Scenario Comparison); the
+    one-page brief carries a one-line pointer (R16)."""
+    if not full:
+        return [["Missing-middle results likely run high (Model and Assumptions ", Lit("ref", "limit 13"), ", ",
+                 Lit("ref", "limit 33"), "); the full brief lists the limits."]]
+    t13, b13 = ma_limit(13)
+    t33, _ = ma_limit(33)
+    lims = [ma_limit(k) for k in (3, 4, 5)]
+    j, k = mm_portland_row(c), mm_power_row(c)
+    pc, pw = f"/retrocasts/{j}", f"/rows/{k}"
+    return [
+        [f"Missing-middle results likely run high (lever bias: {mm_lever_bias()}; Model and Assumptions ", Lit("ref", "limit 13"), "): ", t13,
+         f" (likely bias: {b13}). In the city retrocasts Portland's outcome, ", c.n("card", pc + "/actual", "int"),
+         " units in ", Lit("lim", "2–4"), " unit buildings, fell below its ", Lit("interval", "80%"), " range (central ",
+         c.n("card", pc + "/forecast_80pct/p50", "int"), "; ", Lit("ref", "D-099"), "); part of the gap is measurement, since that count "
+         "misses much of what the model counts as middle housing (", Lit("ref", "E-074"), ", ", Lit("ref", "D-113"), ")."],
+        [t33, " (", Lit("ref", "limit 33"), "; ", Lit("ref", "E-107"), ", ", Lit("ref", "E-108c"), "): measured change ",
+         c.n("power", pw + "/effect_share", "dp2"), " of the pre-period level of permits for ", Lit("lim", "2–4"), " unit buildings; expected effect over the minimum detectable effect ",
+         c.n("power", pw + "/expected_over_mde_placebo", "dp2"), " on the placebo-distribution measure, which governs, and ",
+         c.n("power", pw + "/expected_over_mde", "dp2"), " on the diagnostic measure."],
+        ["Also simplified (Model and Assumptions ", Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), "): ",
+         *[seg for i, (t, b) in enumerate(lims) for seg in ([*title_segs(t[0].lower() + t[1:]), f" (likely bias: {b})"] + (["; "] if i < 2 else ["."]))]],
+    ]
 
 
 def understatement_note(c: Ctx) -> list[Seg]:
@@ -1400,7 +1489,8 @@ PSC_MD = "docs/POLICY_SCENARIO_COMPARISON.md"
 PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
-            "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR}
+            "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
+            "card": CARD, "power": POWER}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -1555,6 +1645,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         ["Where homes move from: building is counted where it happens and is not netted against places that do not reform; "
          "fiscal effects, displacement and who lives in the new homes are not estimated."],
         ["The economy ahead: Glassbox compares policies under a chosen economy; it does not forecast the housing cycle."],
+        *mm_limits_note(c, True),
         ["Votes or legislators: results describe places, never a member's position or record. Permits are not completions."],
     ])
     doc.add("p", ["Every figure here is an anchor to a committed run, bill or validation file, checked by the Rules Gate. Reproduce: ",
@@ -1582,6 +1673,9 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["pins"] = f"{RUNS}/{PINS}.json"
     if spec.kind == "state" or spec.scenario in ("parking_benchmark", "fee_benchmark"):
         rels["cycle"] = CYCLE
+    if spec.scenario == "missing_middle_benchmark":
+        rels["card"] = CARD
+        rels["power"] = POWER
     return rels
 
 

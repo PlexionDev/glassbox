@@ -13,6 +13,10 @@ The law package has its own version, independent of the forecasting model (LAW-M
 
 ## Unreleased
 
+- Model limits in the impact appendix (D-222, freeze audit item 7): the missing-middle starter bill's appendix states
+  the model's missing-middle limits (likely runs high; Portland retrocast; limits 3, 4, 5, 13 and 33), read from
+  `model-limits.json`, which is pinned with the model version beside `model-pin.json`. `cli/run.ts` re-pinned (D-222:
+  report-only rent-and-price entries for the lever scenarios).
 - Per-district increments in the impact appendix (D-205, Paul 2026-10-19): the run-bundle reference gains optional
   `results.districts` (each scenario's per-district homes added and balance, with the run-file pointer of each row);
   the appendix's interim "district effects not computed" line is replaced by a table per chamber (top ten by central

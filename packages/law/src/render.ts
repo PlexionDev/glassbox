@@ -15,7 +15,7 @@
 
 import type { Block, Run } from "./docx.ts";
 import type { Check, StarterBill } from "./starter.ts";
-import { IMPACT_NOT_COMPUTED, lawInputsLine, MODEL_PIN, type RunBundleRef } from "./contract.ts";
+import { IMPACT_NOT_COMPUTED, lawInputsLine, MODEL_LIMITS, MODEL_PIN, type RunBundleRef } from "./contract.ts";
 
 const NH_ENACTING = "Be it Enacted by the Senate and House of Representatives in General Court convened:";
 
@@ -161,6 +161,13 @@ ${table("lower", "State House districts")}
 ${table("upper", "State Senate districts")}`;
 }
 
+/** D-222: the model's own limits for this kind of bill (model-limits.json), with limit, decision and experiment references as literals. */
+function modelLimit(kind: string): string {
+  const e = MODEL_LIMITS[kind];
+  if (!e || typeof e === "string") return "";
+  return `<li>${h(e.text).replace(/limit \d+|D-\d{3}|E-\d{3}c?/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>`;
+}
+
 export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachLimit: string = PA_REACH_LIMIT, notes: string[] = [], bundle?: RunBundleRef): { html: string; body: string } {
   const sc = APPENDIX_SCENARIO[bill.bill];
   if (bill.bill === "missing_middle" && run.scenarios?.[1]?.scenario !== "missing_middle_benchmark") throw new Error("run file: scenarios/1 is not the missing-middle benchmark");
@@ -181,6 +188,7 @@ ${districtSection(run, bundle, bill)}
 <ul><li>District figures are county figures shared out by population, not placed where lots or transit are; district medians do not add to the state median, though each draw does.</li>
 <li>${h(reachLimit).replace(/D-\d{3}|§ 107/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
 ${localStandards(bill)}
+${modelLimit(bill.bill)}
 <li>Fiscal effects (local tax revenue, service and infrastructure costs) are not estimated.</li>
 <li>Supply alone is not an affordability policy: the figures count homes likely to be permitted, not who can afford them.</li>
 <li>Provisions not modeled, each with the direction of the bias it leaves and its limit${nm.length ? ":" : ": none."}${nm.length ? `<ul>${nm.map((p) => `<li>${h(leverLabel(p))}${(p as any).included === false ? " (left out of this bill)" : ""}: bias ${p.bias}. ${digitsAsLiterals(h(p.reason ?? ""))}</li>`).join("")}</ul>` : ""}</li>
