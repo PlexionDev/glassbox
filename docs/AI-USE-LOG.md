@@ -847,3 +847,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-217 final LOW: a refusal raised inside the robots fetch stays a refusal | full make test |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-217 close-out: redirect targets pass the bandwidth gate; full run() test for a limited source's provenance | full make test |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | G2(d) (D-215): pre-registered E-163 (Census regional starts relative to completions; no authorizations) before any fetch, fit or score | full make test |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | G2(d) E-163 (D-215): Census regional starts and completions fetched (keyless, robots allow), fitted origin-safe, scored once: REJECTED (county and state WIS worse); G2 closed | full make test |

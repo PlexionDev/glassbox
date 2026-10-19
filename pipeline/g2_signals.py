@@ -51,6 +51,8 @@ SIGNALS = {
                "url": "https://oui.doleta.gov/unemploy/csv/ar539.csv", "file": "ar539.csv", "public": (1, 2, 15)},
     "qcew": {"experiment": "E-162", "grid": (-0.5, 1.0, 0.005), "seed": 162, "file": "qcew_state_2361_238.json", "public": (0, 10, 1),
              "url": "https://data.bls.gov/cew/data/files/{y}/csv/{y}_annual_singlefile.zip | https://data.bls.gov/cew/data/api/{y}/a/industry/{n}.csv"},
+    "nrc": {"experiment": "E-163", "grid": (-0.5, 1.0, 0.005), "seed": 163, "file": "nrc_region_starts_comps.json", "public": (1, 4, 1),
+            "url": "https://www.census.gov/construction/nrc/xls/{n}"},
     "fdic": {"experiment": "E-161", "grid": (-0.5, 1.0, 0.005), "seed": 161, "file": "fdic_cld_by_state.json", "public": (1, 4, 1),
              "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:{y}1231&agg_by=STALP&agg_sum_fields=LNRECONS&agg_limit=100&limit=1&format=json"},
 }
@@ -78,6 +80,8 @@ def fetch(sig: str) -> None:
         return fetch_fdic()
     if sig == "qcew":
         return fetch_qcew()
+    if sig == "nrc":
+        return fetch_nrc()
     RAW.mkdir(parents=True, exist_ok=True)
     from pipeline.http import fetch_bytes  # project User-Agent, no personal data in headers
     body = fetch_bytes(s["url"], timeout=180)
@@ -170,6 +174,57 @@ def qcew_by_year() -> dict[str, dict[int, float]]:
     return out
 
 
+REGION_COL = {"Northeast": 5, "Midwest": 7, "South": 9, "West": 11}  # 'Total' columns of the not seasonally adjusted sheet
+REGION_OF = {**{s: "Northeast" for s in ("09", "23", "25", "33", "34", "36", "42", "44", "50")},
+             **{s: "Midwest" for s in ("17", "18", "19", "20", "26", "27", "29", "31", "38", "39", "46", "55")},
+             **{s: "South" for s in ("01", "05", "10", "11", "12", "13", "21", "22", "24", "28", "37", "40", "45", "47", "48", "51", "54")},
+             **{s: "West" for s in ("02", "04", "06", "08", "15", "16", "30", "32", "35", "41", "49", "53", "56")}}
+
+
+def fetch_nrc() -> None:
+    """Census NRC starts and completions (Survey of Construction), monthly, not seasonally adjusted, by Census Region:
+    calendar-year sums (a year with a missing month is left out)."""
+    import io
+    import warnings
+    import openpyxl
+    from pipeline.http import fetch_bytes
+    s = SIGNALS["nrc"]
+    RAW.mkdir(parents=True, exist_ok=True)
+    out, shas = {}, {}
+    for key, n in (("starts", "starts_cust.xlsx"), ("comps", "comps_cust.xlsx")):
+        body = fetch_bytes(s["url"].format(n=n), timeout=120)
+        shas[n] = hashlib.sha256(body).hexdigest()
+        (RAW / n).write_bytes(body)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            ws = openpyxl.load_workbook(io.BytesIO(body), read_only=True)["Not Seasonally Adjusted"]
+        months: dict[tuple[str, int], list[float]] = defaultdict(list)
+        for row in ws.iter_rows(min_row=7, values_only=True):
+            if not isinstance(row[0], dt.datetime):
+                continue
+            for reg, col in REGION_COL.items():
+                if isinstance(row[col], (int, float)):
+                    months[(reg, row[0].year)].append(float(row[col]))
+        out[key] = {reg: {str(y): round(sum(v), 3) for (r, y), v in months.items() if r == reg and len(v) == 12} for reg in REGION_COL}
+    txt = json.dumps(out, sort_keys=True)
+    (RAW / s["file"]).write_text(txt)
+    meta = {"fetched": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "sha256": hashlib.sha256(txt.encode()).hexdigest(), "response_sha256": shas}
+    (RAW / f"{s['file']}.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+    print({k: meta[k] for k in ("fetched", "sha256")})
+
+
+def nrc_x() -> dict[tuple[int, str], float]:
+    raw = json.loads((RAW / SIGNALS["nrc"]["file"]).read_text())
+    out = {}
+    for s, reg in REGION_OF.items():
+        st_, co = raw["starts"][reg], raw["comps"][reg]
+        for y, v in st_.items():
+            c = co.get(y)
+            if c and v > 0:
+                out[(int(y), s)] = math.log(v / c)
+    return out
+
+
 def fdic_by_year() -> dict[str, dict[int, float]]:
     raw = json.loads((RAW / SIGNALS["fdic"]["file"]).read_text())
     out: dict[str, dict[int, float]] = defaultdict(dict)
@@ -211,6 +266,8 @@ def x_table(sig: str) -> dict[tuple[int, str], float]:
         elif sig == "qcew":
             c = qcew_by_year()  # x(o) = log(E(o - 1) / E(o - 2)): year o's averages are not public by 1 June o + 1
             _X[sig] = {(y + 1, s): math.log(v / c[s][y - 1]) for s, ys in c.items() for y, v in ys.items() if c[s].get(y - 1, 0) > 0 and v > 0}
+        elif sig == "nrc":
+            _X[sig] = nrc_x()  # x(o) = log(starts / completions) in year o, the state's Census Region (no authorizations)
         elif sig == "fdic":
             c = fdic_by_year()
             _X[sig] = {(y, s): math.log(v / c[s][y - 1]) for s, ys in c.items() for y, v in ys.items() if c[s].get(y - 1, 0) > 0 and v > 0}
