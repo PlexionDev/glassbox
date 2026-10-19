@@ -886,12 +886,9 @@ def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
     ]
 
 
-def k1_note(c: Ctx, short: bool = False) -> list[Seg]:
+def k1_note(c: Ctx) -> list[Seg]:
     """Paul's note beside the fee and parking results (D-224): the long-run literature (K1) puts the response higher."""
     g = "/syntheses/0"
-    if short:
-        return ["Long-run studies put the response to cost higher than the model's central value (median ", c.n("k1", g + "/result/median", "dp2"),
-                " against ", c.n("k1", g + "/glassbox_range/central", "dp2"), "; caveats in the full brief)."]
     return ["The long-run literature (", c.n("k1", g + "/result/n", "int"), " US studies) puts the response of construction higher than the "
             "model's central value: a median of ", c.n("k1", g + "/result/median", "dp2"), " percent more homes for each percent of cost "
             "removed, against the model's ", c.n("k1", g + "/glassbox_range/central", "dp2"), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),

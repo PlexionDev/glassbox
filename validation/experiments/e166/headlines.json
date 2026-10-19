@@ -260,6 +260,22 @@
    "p50_change_pct": 23.2
   },
   {
+   "run": "pa_hb2185",
+   "state": "42",
+   "scenario": "missing_middle_benchmark",
+   "before": {
+    "p10": 3432,
+    "p50": 6197,
+    "p90": 10192
+   },
+   "after": {
+    "p10": 2223,
+    "p50": 4917,
+    "p90": 8743
+   },
+   "p50_change_pct": -20.7
+  },
+  {
    "run": "pa_levers",
    "state": "42",
    "scenario": "commercial_by_right_scenario",

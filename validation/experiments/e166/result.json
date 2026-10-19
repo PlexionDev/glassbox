@@ -96,9 +96,10 @@
   },
   "N6_scenarios": {
    "pass": true,
-   "note": "every run completed; headlines and ranges in headlines.json (report-and-disclose)"
+   "note": "every run completed; headlines and ranges in headlines.json (report-and-disclose), including HB 2185 (missing middle with its own settings). Minimum lot size (--lot-size) was not run: it is case-only and needs a refit overlay, so it has no production headline to compare."
   }
  },
  "adopt": false,
- "decision_outcome": "NOT ADOPTED under the registered rule: N4 (E-037 basis) fails, as registered; production unchanged pending Paul"
+ "decision_outcome": "NOT ADOPTED under the registered rule: N4 (E-037 basis) fails, as registered; production unchanged pending Paul",
+ "goldens": "make golden and make golden-ci after the type was added (assumption unchanged): every state matches; only the law starter fixtures' model_code_sha256 changed"
 }

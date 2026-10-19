@@ -85,8 +85,9 @@ def report() -> None:
         b = blocks(json.loads((OUT / "before" / key / f"run_{st}.json").read_text()))
         a = blocks(json.loads((OUT / "after" / key / f"run_{st}.json").read_text()))
         for name in sorted(set(b) | set(a)):
-            if key not in ("pa", "nh") and name in ("baseline", "adu_benchmark", "missing_middle_benchmark", "parking_benchmark", "tod_benchmark",
-                                                  "fee_benchmark", "fee_companion_documented_fees"):
+            own = {"pa_hb2185": "missing_middle_benchmark"}.get(key)  # HB 2185 runs as the missing-middle block with its own settings
+            if key not in ("pa", "nh") and name != own and name in ("baseline", "adu_benchmark", "missing_middle_benchmark", "parking_benchmark",
+                                                                   "tod_benchmark", "fee_benchmark", "fee_companion_documented_fees"):
                 continue  # each default scenario is reported once, from the default run
             x, y = b.get(name), a.get(name)
             r = lambda q: {k: round(q[k]) for k in ("p10", "p50", "p90")} if q else None

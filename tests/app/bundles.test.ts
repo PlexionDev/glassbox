@@ -137,7 +137,10 @@ test("D-224: the long-run literature note sits beside the fee and parking result
   assert.match(t, /median of 3\.85 percent more homes/);
   assert.match(t, /against the model's 1\.54/);
   assert.ok(K1_SCENARIOS.has("fee_benchmark") && K1_SCENARIOS.has("parking_benchmark"));
-  const pa = JSON.parse(readFileSync(join(ROOT, "app", "public", "bundles", "pa", "answers.json"), "utf8"));
-  for (const c of pa.choices.filter((x: { scenario?: string; id: string }) => ["fees", "parking", "fees_documented", "hb2155"].includes(x.id)))
-    assert.ok(c.limits.some((l: string) => l.startsWith("The long-run literature")), c.id);
+  for (const [st, n] of [["pa", 3], ["nh", 2]] as const) {
+    const a = JSON.parse(readFileSync(join(ROOT, "app", "public", "bundles", st, "answers.json"), "utf8"));
+    const withNote = a.choices.filter((c: { limits: string[] }) => c.limits.some((l) => l.startsWith("The long-run literature")));
+    assert.equal(withNote.length, n, st);
+    assert.ok(withNote.every((c: { scenario: string }) => K1_SCENARIOS.has(c.scenario)), st);
+  }
 });
