@@ -149,7 +149,8 @@ HEAD_STATES = ["42", "33"]
 
 
 def _bt(origins: list[int], out: str, hr: str, extra: list[str], rows: bool) -> None:
-    cmd = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, origins)), "--early-permits", "data/asof/ca_adu_2017/permits_county_annual.parquet",
+    cmd = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, origins)), "--early-permits", E.EP,  # the CLI drops sealed county-years at load (D-087)
+          
            "--calibrate-from", E.CAL, "--loo", "--out", out, "--humming-rows", hr]
     cmd += ["--rows", "yes", "--annual-rows", "--statewide-pairs", "--row-decimals", "3"] if rows else ["--rows", "no"]
     p = subprocess.run(cmd + extra, cwd=ROOT, capture_output=True, text=True)
