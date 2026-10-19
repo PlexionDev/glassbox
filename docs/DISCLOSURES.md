@@ -4,7 +4,7 @@ AI-assisted development is welcome. This document exists so reviewers can
 confirm that the tool's code, models, services, and dependencies are compatible
 with the challenge's open-source and downstream-use requirements.
 
-> **Status:** Foundation-phase stub — kept current as the build proceeds; finalized before submission.
+> **Status:** final draft for submission, 2026-10-19; re-checked in the release audit before the repository goes public (dependency table against the SBOM, AI terms, services list).
 
 # AI-Assisted Code Generation
 
@@ -14,7 +14,7 @@ with the challenge's open-source and downstream-use requirements.
 
 Anthropic's commercial terms assign rights in generated output to the user, which permits releasing it under Apache-2.0. *(To confirm against the current terms before submission.)*
 
-Commits containing AI-generated code carry the trailer `AI-Assisted: yes`; the Rules Gate (R11) rejects such a commit unless it also updates the AI-use log.
+Commits containing AI-generated code or text carry the trailer `AI-Assisted: yes` or an AI `Co-Authored-By` line; the Rules Gate (R11) rejects such a commit unless it also updates the AI-use log. Development used Claude Code agents for drafting, testing and independent review passes (a separate reviewer agent reads each change before it is merged); no AI output computes a number in a result (CLAUDE.md §2, "AI never computes").
 
 # Pretrained Models, Weights, and Embeddings
 
@@ -26,7 +26,13 @@ None. The tool does not use any pretrained model. (An optional, off-by-default a
 
 # External APIs and Hosted Services
 
-The tool needs no API key and no hosted service to run. `make data` downloads public files from the publishers listed in [DATA_PROVENANCE.md](DATA_PROVENANCE.md) (U.S. Census Bureau, FHFA, Federal Reserve Board, U.S. DOT). The model and the app run entirely on the user's machine.
+The tool needs no API key, account or hosted service to run. The model and the app run entirely on the user's machine. Data acquisition downloads public files, keylessly, from the publishers listed in [DATA_PROVENANCE.md](DATA_PROVENANCE.md), each with its terms recorded:
+
+- **Model and validation data** (`make data`, `pipeline/sources.yaml`): U.S. Census Bureau, FHFA, Federal Reserve Board, U.S. Treasury, BLS, U.S. DOT (FTA, BTS), FEMA, USGS, USDA Forest Service, HUD, NCHS, PNNL, California HCD (data.ca.gov), and city and state open-data and parcel services (count or aggregate queries only).
+- **Market context only** (D-193): New York Fed Survey of Consumer Expectations, the Wikimedia Analytics API, Indeed Hiring Lab's public GitHub repository and Census Household Pulse tables. Shown as context; never in an estimate.
+- **Law corpus of the separate legal package** (D-186): official legislature and code websites. Because the corpus is gathered by an AI-directed pipeline, a site whose robots rules bar any named AI agent or crawler, or signal `ai-train=no` or `ai-input=no`, is not downloaded (the AI-agent rule; DATA_PROVENANCE.md, "Law corpus").
+
+Every download goes through one opener with bandwidth limits (D-190) and a project User-Agent with no email address.
 
 # External Timestamping Tool (pre-registration only)
 
@@ -66,7 +72,7 @@ While checking the terms of Freddie Mac's Primary Mortgage Market Survey as a po
 
 # Dependency Licenses
 
-All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push.
+All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push. The table below lists the main direct dependencies only; the SBOM lists every package with its license.
 
 | Dependency | License | Runtime or dev-only | Notes |
 | ---------- | ------- | ------------------- | ----- |
