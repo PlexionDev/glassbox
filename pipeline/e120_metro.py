@@ -396,6 +396,10 @@ def _retro_one(case_id: str, name: str) -> dict:
 
 
 def cmd_retro() -> None:
+    # D-206 (G0 item 4, E-157): the metro pools hold every back-test origin 2010-2019 (outcomes to 2024), so this as-of
+    # leg read outcomes after each case's cutoff. cli/run.ts now refuses --baseline-metro with --as-of. E-120 was
+    # rejected, so the leak favoured the candidate and the rejection stands; the committed retro.json is kept as scored.
+    raise SystemExit("e120 retro leg: blocked by D-206 (all-origin metro pools in as-of runs read post-cutoff outcomes); E-120 stays rejected")
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(4) as ex:
         res = list(ex.map(lambda j: _retro_one(*j), [(c, n) for n in ["C0", NAME] for c in CASES]))

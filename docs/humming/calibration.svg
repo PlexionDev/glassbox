@@ -15,46 +15,46 @@
 <line x1="460.0" y1="370" x2="460.0" y2="30" stroke="#eee"/><text x="460.0" y="384" text-anchor="middle">100%</text>
 <line x1="60" y1="30.0" x2="460" y2="30.0" stroke="#eee"/><text x="54" y="34.0" text-anchor="end">100%</text>
 <line x1="60" y1="370" x2="460" y2="30" stroke="#555" stroke-dasharray="4 3"/>
-<line x1="98.0" y1="343.5" x2="98.0" y2="337.7" stroke="#1f6f8b"/>
-<circle cx="98.0" cy="340.8" r="3" fill="#1f6f8b"/>
-<line x1="138.0" y1="318.3" x2="138.0" y2="307.8" stroke="#1f6f8b"/>
-<circle cx="138.0" cy="313.2" r="3" fill="#1f6f8b"/>
-<line x1="178.0" y1="291.8" x2="178.0" y2="276.5" stroke="#1f6f8b"/>
-<circle cx="178.0" cy="284.3" r="3" fill="#1f6f8b"/>
-<line x1="218.0" y1="267.3" x2="218.0" y2="248.3" stroke="#1f6f8b"/>
-<circle cx="218.0" cy="258.1" r="3" fill="#1f6f8b"/>
-<line x1="258.0" y1="239.1" x2="258.0" y2="217.0" stroke="#1f6f8b"/>
-<circle cx="258.0" cy="228.2" r="3" fill="#1f6f8b"/>
-<line x1="298.0" y1="206.5" x2="298.0" y2="182.0" stroke="#1f6f8b"/>
-<circle cx="298.0" cy="194.2" r="3" fill="#1f6f8b"/>
-<line x1="338.0" y1="172.5" x2="338.0" y2="147.3" stroke="#1f6f8b"/>
-<circle cx="338.0" cy="160.2" r="3" fill="#1f6f8b"/>
-<line x1="378.0" y1="134.0" x2="378.0" y2="110.9" stroke="#1f6f8b"/>
-<circle cx="378.0" cy="122.8" r="3" fill="#1f6f8b"/>
-<line x1="418.0" y1="93.6" x2="418.0" y2="75.9" stroke="#1f6f8b"/>
-<circle cx="418.0" cy="85.1" r="3" fill="#1f6f8b"/>
-<polyline points="98.0,340.8 138.0,313.2 178.0,284.3 218.0,258.1 258.0,228.2 298.0,194.2 338.0,160.2 378.0,122.8 418.0,85.1" fill="none" stroke="#1f6f8b"/>
-<text x="76.0" y="47.0" fill="#1f6f8b">county: n 23,732, 50 states, 395 state x start-year folds</text>
-<line x1="102.0" y1="345.5" x2="102.0" y2="326.5" stroke="#c0612b"/>
-<circle cx="102.0" cy="336.3" r="3" fill="#c0612b"/>
-<line x1="142.0" y1="329.2" x2="142.0" y2="298.6" stroke="#c0612b"/>
-<circle cx="142.0" cy="314.9" r="3" fill="#c0612b"/>
-<line x1="182.0" y1="309.8" x2="182.0" y2="273.1" stroke="#c0612b"/>
-<circle cx="182.0" cy="292.5" r="3" fill="#c0612b"/>
-<line x1="222.0" y1="283.0" x2="222.0" y2="244.2" stroke="#c0612b"/>
-<circle cx="222.0" cy="264.9" r="3" fill="#c0612b"/>
-<line x1="262.0" y1="253.7" x2="262.0" y2="207.5" stroke="#c0612b"/>
-<circle cx="262.0" cy="231.3" r="3" fill="#c0612b"/>
-<line x1="302.0" y1="216.0" x2="302.0" y2="167.4" stroke="#c0612b"/>
-<circle cx="302.0" cy="192.5" r="3" fill="#c0612b"/>
-<line x1="342.0" y1="182.0" x2="342.0" y2="134.0" stroke="#c0612b"/>
-<circle cx="342.0" cy="158.2" r="3" fill="#c0612b"/>
-<line x1="382.0" y1="137.1" x2="382.0" y2="93.6" stroke="#c0612b"/>
-<circle cx="382.0" cy="115.3" r="3" fill="#c0612b"/>
-<line x1="422.0" y1="80.0" x2="422.0" y2="49.4" stroke="#c0612b"/>
-<circle cx="422.0" cy="63.7" r="3" fill="#c0612b"/>
-<polyline points="102.0,336.3 142.0,314.9 182.0,292.5 222.0,264.9 262.0,231.3 302.0,192.5 342.0,158.2 382.0,115.3 422.0,63.7" fill="none" stroke="#c0612b"/>
-<text x="76.0" y="63.0" fill="#c0612b">state: n 395, 50 states, 395 state x start-year folds</text>
+<line x1="98.0" y1="340.4" x2="98.0" y2="332.3" stroke="#1f6f8b"/>
+<circle cx="98.0" cy="336.3" r="3" fill="#1f6f8b"/>
+<line x1="138.0" y1="314.6" x2="138.0" y2="300.0" stroke="#1f6f8b"/>
+<circle cx="138.0" cy="307.4" r="3" fill="#1f6f8b"/>
+<line x1="178.0" y1="285.0" x2="178.0" y2="264.9" stroke="#1f6f8b"/>
+<circle cx="178.0" cy="275.5" r="3" fill="#1f6f8b"/>
+<line x1="218.0" y1="254.4" x2="218.0" y2="229.2" stroke="#1f6f8b"/>
+<circle cx="218.0" cy="242.5" r="3" fill="#1f6f8b"/>
+<line x1="258.0" y1="223.5" x2="258.0" y2="196.3" stroke="#1f6f8b"/>
+<circle cx="258.0" cy="210.5" r="3" fill="#1f6f8b"/>
+<line x1="298.0" y1="188.4" x2="298.0" y2="158.9" stroke="#1f6f8b"/>
+<circle cx="298.0" cy="173.8" r="3" fill="#1f6f8b"/>
+<line x1="338.0" y1="153.4" x2="338.0" y2="124.5" stroke="#1f6f8b"/>
+<circle cx="338.0" cy="139.1" r="3" fill="#1f6f8b"/>
+<line x1="378.0" y1="117.0" x2="378.0" y2="92.2" stroke="#1f6f8b"/>
+<circle cx="378.0" cy="104.8" r="3" fill="#1f6f8b"/>
+<line x1="418.0" y1="83.4" x2="418.0" y2="64.3" stroke="#1f6f8b"/>
+<circle cx="418.0" cy="73.9" r="3" fill="#1f6f8b"/>
+<polyline points="98.0,336.3 138.0,307.4 178.0,275.5 218.0,242.5 258.0,210.5 298.0,173.8 338.0,139.1 378.0,104.8 418.0,73.9" fill="none" stroke="#1f6f8b"/>
+<text x="76.0" y="47.0" fill="#1f6f8b">county: n 8,900, 50 states, 149 state x start-year folds</text>
+<line x1="102.0" y1="333.6" x2="102.0" y2="294.2" stroke="#c0612b"/>
+<circle cx="102.0" cy="315.3" r="3" fill="#c0612b"/>
+<line x1="142.0" y1="306.1" x2="142.0" y2="248.3" stroke="#c0612b"/>
+<circle cx="142.0" cy="278.9" r="3" fill="#c0612b"/>
+<line x1="182.0" y1="269.7" x2="182.0" y2="206.8" stroke="#c0612b"/>
+<circle cx="182.0" cy="239.8" r="3" fill="#c0612b"/>
+<line x1="222.0" y1="239.8" x2="222.0" y2="174.8" stroke="#c0612b"/>
+<circle cx="222.0" cy="207.8" r="3" fill="#c0612b"/>
+<line x1="262.0" y1="190.8" x2="262.0" y2="128.9" stroke="#c0612b"/>
+<circle cx="262.0" cy="160.2" r="3" fill="#c0612b"/>
+<line x1="302.0" y1="131.0" x2="302.0" y2="80.3" stroke="#c0612b"/>
+<circle cx="302.0" cy="105.1" r="3" fill="#c0612b"/>
+<line x1="342.0" y1="98.0" x2="342.0" y2="55.2" stroke="#c0612b"/>
+<circle cx="342.0" cy="75.6" r="3" fill="#c0612b"/>
+<line x1="382.0" y1="68.8" x2="382.0" y2="34.8" stroke="#c0612b"/>
+<circle cx="382.0" cy="50.4" r="3" fill="#c0612b"/>
+<line x1="422.0" y1="50.7" x2="422.0" y2="30.0" stroke="#c0612b"/>
+<circle cx="422.0" cy="39.2" r="3" fill="#c0612b"/>
+<polyline points="102.0,315.3 142.0,278.9 182.0,239.8 222.0,207.8 262.0,160.2 302.0,105.1 342.0,75.6 382.0,50.4 422.0,39.2" fill="none" stroke="#c0612b"/>
+<text x="76.0" y="63.0" fill="#c0612b">state: n 149, 50 states, 149 state x start-year folds</text>
 <text x="260.0" y="432" text-anchor="middle">stated coverage of the central range</text>
 <text x="14" y="200.0" text-anchor="middle" transform="rotate(-90 14 200.0)">observed coverage</text>
 <text x="260.0" y="16" text-anchor="middle">Bars: 95% state-cluster bootstrap (2000 replicates). Dashed: perfect calibration.</text>

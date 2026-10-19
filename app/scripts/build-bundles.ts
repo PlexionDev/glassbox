@@ -10,10 +10,9 @@
  *       (D-094, PRIVACY RULES §00). Adding a state is a configuration change (Paul, 2026-10-18).
  * No-inspection rule (D-157): a state listed in validation/no_inspection.json is refused before any of its runs is
  *       read, and the Vite build check (no-inspection-check.ts) refuses any bundle that names one.
- * District allocation: a district's P10 / P50 / P90 = Σ over its counties of (district's share of the county's
- *       people, ACS, from the run's long_range_context) × the county's P10 / P50 / P90. Exact for the median and the
- *       range only if counties move together; it overstates range width otherwise. The bundle is summaries-only, so
- *       the draw-by-draw sum check does not run, and the screens say so.
+ * District allocation (D-205): each district's P10 / P50 / P90 are the run's own district_increments percentiles,
+ *       computed from the district's draws (county draws × the district's population share, summed draw by draw);
+ *       never sums of county percentiles. The run checks that districts add to the state in every draw.
  * Labels (D-174): the odds and confidence rules in app/display_rules.json are copied into every bundle; each choice's
  *       data-tier grade (ledger tier, eligible-lot confidence) and validation grade (humming report) are worked out here.
  * Shapes: where configured and built (districts.app_shapes), the simplified TIGER boundaries and district table are

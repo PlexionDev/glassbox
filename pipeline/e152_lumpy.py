@@ -175,7 +175,9 @@ def _retro_one(case_id: str, label: str) -> dict:
     run_dir.mkdir(parents=True, exist_ok=True)
     cmd = run_command(case, ROOT / f"data/asof/{case_id}", run_dir, ROOT / f"validation/retrocasts/{case_id}")
     if label != "C0":
-        cmd += ["--baseline-split", "outputs/e152/pools.json"]
+        # D-206 (G0 item 4, E-157): outputs/e152/pools.json holds every origin 2010-2019 (outcomes to 2024); cli/run.ts now
+        # refuses --baseline-split with --as-of. E-152 was rejected, so the leak favoured the candidate and the rejection stands.
+        raise SystemExit("e152 retro leg: blocked by D-206 (all-origin split pools in as-of runs read post-cutoff outcomes); E-152 stays rejected")
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if p.returncode not in (0, 2):
         raise SystemExit(f"{case_id} {label}: run failed\n{(p.stderr or p.stdout)[-2000:]}")
@@ -186,6 +188,8 @@ def _retro_one(case_id: str, label: str) -> dict:
 
 
 def cmd_retro() -> None:
+    # D-206 (G0 item 4, E-157): refuse before any leg starts (the candidate leg used all-origin split pools as-of).
+    raise SystemExit("e152 retro leg: blocked by D-206 (all-origin split pools in as-of runs read post-cutoff outcomes); E-152 stays rejected")
     with ThreadPoolExecutor(4) as ex:
         res = list(ex.map(lambda j: _retro_one(*j), [(c, n) for n in ["C0", NAME] for c in E.CASES]))
     (OUT / "retro.json").write_text(json.dumps(res, indent=1))

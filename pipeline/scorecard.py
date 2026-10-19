@@ -147,11 +147,23 @@ def build() -> dict:
     # Baseline: one benchmark table for the production model (E-058), so every baseline row reads the same file.
     bb = _load(V / "baseline_benchmarks.json")
     BB = "validation/baseline_benchmarks.json"
+    # G0 (D-206, E-157): the primary figure uses origin-safe widths (rolling-origin pools: only outcomes observed by each
+    # origin; origins 2016, 2018, 2019); the all-origin figure below uses later outcomes for the 2010-2014 widths.
+    rb = _load(V / "baseline_benchmarks_rolling.json")
+    if rb:
+        m = rb["all"]["forecasters"]["model"]
+        c = m["coverage_80"]
+        add("Range honesty", f"Baseline: actual five-year county permits inside the 80% range, origin-safe widths (rolling-origin pools; origins "
+            f"{', '.join(map(str, rb['settings']['origins']))})", "70–90%", c, status(c, 0.70, 0.90), "validation/baseline_benchmarks_rolling.json",
+            {"se_by_state": m["coverage_80_se_by_state"], "by_origin": {o: x["forecasters"]["model"]["coverage_80"] for o, x in rb["by_origin"].items()}}, coverage_level=80)
+        c = rb["statewide"]["coverage_80"]
+        add("Range honesty", "Baseline: actual five-year state permits inside the 80% range, origin-safe widths (rolling-origin pools)", "70–90%", c,
+            status(c, 0.70, 0.90), "validation/baseline_benchmarks_rolling.json", {"by_origin": rb["statewide"]["coverage_80_by_origin"]}, coverage_level=80)
     if bb:
         m = bb["all"]["forecasters"]["model"]
         c = m["coverage_80"]
-        add("Range honesty", f"Baseline: actual five-year county permits inside the 80% range (production ranges fitted without the scored origin "
-            f"or any overlapping one; origins {', '.join(map(str, bb['settings']['origins']))})", "70–90%", c, status(c, 0.70, 0.90), BB,
+        add("Range honesty", f"Baseline, all origins (shown beside; widths of origins 2010-2014 use LATER outcomes): actual five-year county permits inside the 80% range "
+            f"(origins {', '.join(map(str, bb['settings']['origins']))})", "70–90%", c, "reported", BB,
             {"se_by_state": m["coverage_80_se_by_state"], "by_origin": {o: s["forecasters"]["model"]["coverage_80"] for o, s in bb["by_origin"].items()},
              "by_type": {k: v["forecasters"]["model"]["coverage_80"] for k, v in bb["by_type"].items()},
              "by_size_band": {k: v["forecasters"]["model"]["coverage_80"] for k, v in bb["by_size_band"].items()},

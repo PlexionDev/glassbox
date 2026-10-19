@@ -5588,6 +5588,26 @@
    "decisions": "D-205"
   },
   {
+   "id": "E-154",
+   "date": "2026-10-19",
+   "stage": "G0 measurement audit (D-206; Paul 2026-10-19 model plan, item 2)",
+   "role": "tuning",
+   "title": "SLOOS definitional break (October 2013 survey: CRE questions split; construction and land development series from 2013:Q4): fit the credit channel with the break explicit",
+   "hypothesis": "The credit channel (E-044) regresses county permit growth on lagged national net tightening from a series spliced at 2013:Q4 (combined CRE before, construction and land development after; Board notice of 2014-02-21). The two questions differ, so one coefficient across the splice can be biased. Net tightening is a flow (share of banks tightening), never a level: it enters the growth regression, and the stress path sums its growth effects.",
+   "change": "pipeline/baseline_channels.py: separate tightening coefficients before and after the break (lag year <= 2012 old series; lag year >= 2014 new series); lag year 2013 (three old quarters, one new) dropped from the fit; adapters/national/fed_sloos.py records the break. No baseline forecast reads the channel (stress tests and what-ifs only).",
+   "commands": [
+    "uv run python -m pipeline.baseline_channels"
+   ],
+   "expected": "Held-out (leave-one-block-out 2006-2019) and final (2020-2024) mean absolute errors about unchanged; the post-break coefficient possibly different in size.",
+   "rule": "D-191: ADOPT the break-explicit fit if its paired held-out error (block CV) is no worse than the current fit's by more than one state-clustered SE of the paired change, and the final 2020-2024 check is no worse by one SE; else keep the current fit and report. Baseline forecasts are unaffected either way (the channel acts only in stress tests and what-ifs); any change to stress outputs is reported.",
+   "registered": "2026-10-19",
+   "decisions": "D-206",
+   "amendment": "Amended 2026-10-19 after scoring (review): the command is `uv run python -m pipeline.baseline_channels --e154`; the adapter note was not made (the break is recorded in pipeline/baseline_channels.py and the result file); year-clustered SEs are reported beside the registered state-clustered ones (tl_new rests on 5 national values). The verdict uses the registered state-clustered gate.",
+   "decision": "reject",
+   "closed": "2026-10-19",
+   "note": "REJECTED as registered (coordinator 2026-10-19, under the rule; no decision needed from Paul): the break-explicit fit is worse on the 2006-2019 held-out blocks by 0.030 (state-clustered SE 0.0013), failing the D-191 gate, though better on 2020-2024 by 0.027 (SE 0.0036); year-clustered, neither direction is distinguishable. The production channel stays as fitted across the break (limit 41); a break-explicit refit is a post-freeze candidate. Registered under D-191 before D-211."
+  },
+  {
    "id": "E-155",
    "date": "2026-10-19",
    "stage": "G1 design and data (D-208, D-209; Paul 2026-10-19: short-horizon dynamic baseline). E-154 is G0's (stageG/g0).",
@@ -5607,6 +5627,59 @@
    "decision": "pending",
    "note": "design stage; pre-registration (expected result and gate, docs/G1-DESIGN.md section 11) to be committed after G0 reports and before any fit",
    "decisions": "D-209"
+  },
+  {
+   "id": "E-156",
+   "date": "2026-10-19",
+   "stage": "G0 measurement audit (D-206; Paul 2026-10-19 model plan, item 1)",
+   "role": "validation",
+   "title": "Measurement map: every run output tied to its definition and validation source (validation/g0/measurement_map.json, tested); two output labels corrected to match what is counted (text only)",
+   "hypothesis": "The audit found no output scored against a source that excludes it, and no project counted twice in any scored source; but two run labels overstate what is counted: the run's outcome line says every scenario is in BPS units, while the all-ADU-types figures include conversions and junior ADUs that BPS does not count; and net homes says 'net of demolitions', while only losses among long-term vacant homes are modeled.",
+   "change": "cli/run.ts: outcome and value_gap.net_homes_five_year.definition strings corrected; validation/g0/measurement_map.json (new) and tests/python/test_g0_measurement_map.py (new) pin each output's definition and source and fail if a non-BPS output is scored against BPS.",
+   "commands": [
+    "make golden ACCEPT=E-156",
+    "make golden-ci ACCEPT=E-156"
+   ],
+   "expected": "Golden field diff: exactly two existing leaves changed (outcome, value_gap/net_homes_five_year/definition) in every run, no numbers changed, nothing added or removed; error and coverage unchanged (text only).",
+   "rule": "KEEP only if the golden field diff shows only those two text leaves changed (both modes; masked states pass/fail only).",
+   "registered": "2026-10-19",
+   "decisions": "D-206"
+  },
+  {
+   "id": "E-157",
+   "date": "2026-10-19",
+   "stage": "G0 measurement audit (D-206; Paul 2026-10-19 model plan, item 4)",
+   "role": "validation",
+   "title": "Training outcomes observed by each origin: rolling-origin calibration pool for back-test range widths (--loo-rolling), coverage reported on leak-free origins; --as-of refuses all-origin metro and split pools",
+   "hypothesis": "The audit found no post-origin outcome in any fit of the central forecast (as-of builds cut every table at the last published year; back-test inputs end at the origin). Two leaks touch widths and pooled fits: (1) --loo pools for back-test range widths exclude only overlapping windows, so origins 2010-2014 take widths from later origins (2016-2019) whose outcomes run to 2024; (2) --baseline-metro and --baseline-split accept all-origin pools in as-of runs with no guard (both candidates were rejected, but the path is live). Also disclosed, not changed: adu_place_noise_sd is fitted on 2022-2023 county-years and used as-is in the 2017 ADU retrocasts.",
+   "change": "cli/baseline-backtest.ts: --loo-rolling (pool rows whose outcome window ended by the scored origin, o + H <= origin; refuses an origin with no such rows); cli/run.ts: --as-of refuses --baseline-metro and --baseline-split; tests for both; pipeline/humming.py reports criterion 1 coverage on the leak-free origins (2016, 2018, 2019, whose --loo pools already hold only earlier origins) beside the all-origin figure.",
+   "commands": [
+    "node cli/baseline-backtest.ts (benchmark-table command, --rows yes) --out outputs/g0/bt_rows.json",
+    "make humming"
+   ],
+   "expected": "Production central forecasts unchanged (goldens unchanged). Coverage on leak-free origins differs from the all-origin figure; reported exactly beside the 80% target.",
+   "rule": "Reporting and guard fix: KEEP if goldens are unchanged and the tests pass; the leak-free coverage is reported beside the current all-origin coverage, and if it moves criterion 1's status the coordinator decides which is the headline.",
+   "registered": "2026-10-19",
+   "decisions": "D-206",
+   "amendment": "Amended 2026-10-19 (review): the coverage on origins whose pools hold only earlier outcomes is reported beside the all-origin figure, not as error removed; origins 2010-2014 cannot be scored leak-free. The E-120 and E-152 retro legs are blocked (they used all-origin pools as-of)."
+  },
+  {
+   "id": "E-158",
+   "date": "2026-10-19",
+   "stage": "G0 measurement audit (D-206; Paul 2026-10-19 model plan, item 6)",
+   "role": "validation",
+   "title": "Common random numbers: key the remaining index-based random streams (eligible lots, zoning shares, the lot state shift) by module and county id, so adding, dropping or reordering a county, or adding a module, leaves every other stream's draws unchanged",
+   "hypothesis": "Parameters, baseline shocks, ADU noise, releases, placements and LIHTC already draw from module-keyed streams. Eligible lots (seed + 7919(i+1)) and zoning shares (seed + 104729(i+1)) are seeded by the county's position in the run, and the lot state shift (seed + 104729) collides with county 0's zoning stream. Keying them by module|geoid makes paired comparisons across model versions use common random numbers. It changes these draws (statistically equivalent), so outputs move within Monte Carlo noise.",
+   "change": "cli/run.ts: eligibility, zoning and lot-state-shift seeds via streamSeed(seed, '<module>|<geoid>'); tests/model/g0-crn.test.ts: keyed seeds are order-independent and distinct across modules; a paired-noise check compares a version pair under common vs independent streams.",
+   "commands": [
+    "make golden ACCEPT=E-158",
+    "make golden-ci ACCEPT=E-158"
+   ],
+   "expected": "Golden field diff: only leaves downstream of eligible lots and zoning shares change (lot counts, the lot-based scenarios, their increments and districts); the baseline and its back-test are unchanged; the size of the changes is within Monte Carlo noise (reported: median absolute change in scenario p50 as a share of the 80% range width).",
+   "rule": "KEEP if the baseline, back-test and humming are unchanged, the changed leaves are only those downstream of the re-keyed streams, and the median scenario p50 change is under 5% of its 80% range width; else bring to the coordinator.",
+   "registered": "2026-10-19",
+   "decisions": "D-206",
+   "amendment": "Amended 2026-10-19 (review): the paired-noise check is the measurement in validation/g0/e158_crn.json (not a test); the gate is read on the affected scenarios (ADU, ADU all types, missing middle) against independent-seed spread at the goldens' 300 draws."
   }
  ]
 }

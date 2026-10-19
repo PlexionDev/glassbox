@@ -3,7 +3,7 @@
 
 # Pennsylvania: Single-stair apartment buildings, estimated effect relative to current law, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span>
+Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
 
 ## Bottom line
 

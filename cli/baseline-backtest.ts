@@ -69,6 +69,7 @@ import { resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
+import { calibrationPoolKeeps } from "./calibration-pool.ts";
 import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
@@ -91,6 +92,8 @@ const { values } = parseArgs({ options: {
   "calibrate-origins": { type: "string" },
   // E-058: leave-one-origin-out: each scored origin's widths from rows of origins whose outcome windows do not overlap it.
   loo: { type: "boolean", default: false },
+  // G0 (D-206, E-157): rolling-origin pool, only rows whose outcome window ended by the scored origin
+  "loo-rolling": { type: "boolean", default: false },
   // Default: range_independence from assumptions/baseline.yaml (production).
   independence: { type: "string" },
   // Writes the centred, sorted log errors by county type from this run (production ranges, E-036).
@@ -296,11 +299,15 @@ async function main(): Promise<void> {
     calRows = calFile.rows.filter((r) => !keep || keep.has(r.o));
     const unchanged = committedUnchanged(f);
     if (!unchanged) console.error(`warning: ${f} is not committed unchanged; commit it so the output's SHA-256 names a reproducible input`);
-    calibration = { file: f, sha256: sha256(f), committed_unchanged: unchanged, origins_in_pool: [...new Set(calRows.map((r) => r.o))].sort(), mode: values.loo ? "leave-one-origin-out (outcome windows not overlapping the scored origin)" : "all pool rows for every origin" };
-  } else if (values.loo) throw new Error("--loo needs --calibrate-from");
+    calibration = { file: f, sha256: sha256(f), committed_unchanged: unchanged, origins_in_pool: [...new Set(calRows.map((r) => r.o))].sort(), mode: values["loo-rolling"] ? "rolling origin (only rows whose outcome window ended by the scored origin, D-206)" : values.loo ? "leave-one-origin-out (outcome windows not overlapping the scored origin)" : "all pool rows for every origin" };
+  } else if (values.loo || values["loo-rolling"]) throw new Error("--loo and --loo-rolling need --calibrate-from");
   const independence = values.independence !== undefined ? Number(values.independence) : v("range_independence");
   /** Pool of calibration rows for a scored origin. */
-  const poolFor = (origin: number) => calRows?.filter((r) => !values.loo || (r.o !== origin && Math.abs(r.o - origin) >= H));
+  const poolFor = (origin: number) => {
+    const pool = calRows?.filter((r) => calibrationPoolKeeps(r.o, origin, H, values["loo-rolling"] ? "rolling" : values.loo ? "non-overlapping" : "all"));
+    if (values["loo-rolling"] && pool && !pool.length) throw new Error(`--loo-rolling: no calibration rows end by origin ${origin} (outcome windows o + ${H} <= ${origin})`);
+    return pool;
+  };
   /** Centred, sorted errors by county type for a forecaster from a pool. */
   const widths = (pool: CalRow[], f: F) => {
     const out = new Map<string, Float64Array>();
@@ -796,7 +803,7 @@ async function main(): Promise<void> {
     const r3h = (x: number) => Math.round(x * 1000) / 1000;
     const medOf = (xs: number[]) => r3h(quantile(Float64Array.from(xs).sort(), 0.5));
     const doc = {
-      description: "Baseline back-test calibration cells for the humming report (D-143), from the production draws of the benchmark-table run (leave-one-origin-out ranges, sealed county-years dropped). Coverage of central ranges at 10-90%, mid-rank PIT histogram (10 bins), median widths (absolute units; relative = width / max(1, p50)), observations, folds (distinct state x start-year) and per-state counts [n, hits at each level, PIT bins] for cluster bootstraps; and state-origin rows with the benchmark points.",
+      description: `Baseline back-test calibration cells for the humming report (D-143), from the production draws of the benchmark-table run (${values["loo-rolling"] ? "rolling-origin ranges: only outcomes observed by each origin, D-206" : "leave-one-origin-out ranges"}, sealed county-years dropped). Coverage of central ranges at 10-90%, mid-rank PIT histogram (10 bins), median widths (absolute units; relative = width / max(1, p50)), observations, folds (distinct state x start-year) and per-state counts [n, hits at each level, PIT bins] for cluster bootstraps; and state-origin rows with the benchmark points.`,
       settings, main_output: values.out, main_output_sha256: sha256(values.out!), levels: LEVELS,
       cells: Object.fromEntries([...cells].sort((a, b) => a[0].localeCompare(b[0])).map(([k, c]) => [k, {
         n: c.n, folds: c.folds.size, coverage: c.hits.map((h) => r3h(h / c.n)), pit_hist: c.hist,

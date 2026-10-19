@@ -36,6 +36,7 @@ import {
   BASELINE_METHOD,
   countyFlags,
   drawParameters,
+  streamSeed,
   napkinCheck,
   param,
   absorptionDraws,
@@ -435,6 +436,9 @@ const SENS_MODE = values.live && values.sensitivity === "auto" ? "cache-only" : 
 if (!["auto", "compute", "cache-only", "skip"].includes(SENS_MODE)) throw new Error(`--sensitivity ${SENS_MODE}: use auto, compute, cache-only or skip`);
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
 const DATA = values["data-dir"]!;
+// G0 (D-206, E-157): the metro and split pools are built from every back-test origin 2010-2019 (outcomes to 2024), so an
+// as-of run would read outcomes after its cutoff.
+if (values["as-of"] && (values["baseline-metro"] || values["baseline-split"])) throw new Error("--as-of: --baseline-metro and --baseline-split pools are fitted on outcomes to 2024 (after any as-of cutoff); not allowed (D-206)");
 /** State ADU laws already in force, by state FIPS → their parameters in scenarios.yaml (D-052). */
 const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string; inForceFrom: string }> = {
   "33": { label: "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025)", ownerOccupancyShare: "nh_adu_owner_occupancy_share", parkingShare: "nh_adu_parking_required_share", inForceFrom: "2017-06-01" },
@@ -1005,7 +1009,7 @@ async function main(): Promise<void> {
     if (!sp) throw new Error("validation/eligible_lots_validation.json has no lot_count.state_pooling — run `make validate`");
     const own = Object.values(sp.states).find((x) => x.fips === stateFips);
     // One state-shift draw per draw index, shared by all the state's counties (E-119 amendment, D-153).
-    const zRng = makeRng((seed + 104729) >>> 0);
+    const zRng = makeRng(streamSeed(seed, "eligible_lot_state_shift")); // keyed stream (G0 item 6, D-206, E-158)
     const z = new Float64Array(draws);
     for (let d = 0; d < draws; d++) z[d] = sample({ type: "normal", mean: 0, sd: 1 }, 0, zRng);
     return { shift: own?.shift ?? 0, variance: own?.variance ?? sp.between_state_variance, withinErrorsByClass: byClass(sp.within_errors), z };
@@ -1045,7 +1049,7 @@ async function main(): Promise<void> {
   const mmRefRoom = refRoom(MM_REFERENCE_GEOID, land.get(MM_REFERENCE_GEOID) ?? 0);
   const eligibility = contexts.map((c, i) => {
     const pr = profile(c.geoid, land.get(c.geoid) ?? 0);
-    const e = eligibleLots({ ...pr, parcelCount: usableTruth.get(c.geoid), parcelRoomShare: usableRoom.get(c.geoid) }, eligSettings, draws, (seed + 7919 * (i + 1)) >>> 0);
+    const e = eligibleLots({ ...pr, parcelCount: usableTruth.get(c.geoid), parcelRoomShare: usableRoom.get(c.geoid) }, eligSettings, draws, streamSeed(seed, `eligible_lots|${c.geoid}`));
     c.eligibleLotsDraws = e.draws;
     c.roomShareDraws = e.roomShare;
     c.densityClass = e.densityClass;
@@ -1149,7 +1153,7 @@ async function main(): Promise<void> {
       return { geoid: c.geoid, basis: "refit overlay: the place's single-family-only share (pre-cutoff evidence)", share: roundTo3(range(c.sfOnlyShareDraws)) };
     }
     if (siblingRows.length === 0) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
-    const z = zoningShare(c.geoid, siblingRows, draws, (seed + 104729 * (i + 1)) >>> 0, zoningBorrowErrors);
+    const z = zoningShare(c.geoid, siblingRows, draws, streamSeed(seed, `zoning_share|${c.geoid}`), zoningBorrowErrors);
     c.sfOnlyShareDraws = z.draws;
     // City retrocasts (D-072): a refit overlay may give the place's single-family-only share (pre-cutoff evidence),
     // used for the place's county, whose increment is scaled to the place.
@@ -2868,7 +2872,7 @@ async function main(): Promise<void> {
       method: "E-087 (off by default; levers/manufactured_housing.yaml, levers/modular_building_code.yaml). Parity (va_hb655, id_h800): M2 — per county, a manufactured home of the same floor area costs the value-gap lens's structure price × (Census price-per-sq-ft ratio + site work [+ Idaho placement standards]); lot, fees and carry unchanged; value × (1 − discount); pencil ratio R = (1 − discount) × floor ÷ manufactured floor shifts share_penciling_now (σ), uplift = P(R) ÷ P − 1; M1 — on baseline 1-unit permits × share of single-family lots that bar manufactured homes today (density class) × (1 − historic districts) × take-up share (density class), ramped over mh_ramp_years, × demand absorption. Chassis (road301): cost ratio = home price ÷ (home price − saving) on the state's manufactured-home placements per year (the placements line's draws: 2021–2025 mean shipments × the region's placements ÷ shipments; E-090) split by each county's share of mobile homes (ACS), × the share of shipments that take the chassis-free option (mh_chassis_adoption_share) × the buyer-response factor (mh_buyer_response_factor; E-089), starting after HUD's standards (mh_chassis_delay_years), ramped, × absorption. Modular (ut_sb168): structure saving × structure ÷ floor on baseline 1-unit permits × the modular share of new single-family homes (Census CHARS, Northeast or other), ramped, × absorption.",
       limits: "Not modeled: current state manufactured-home law in the run's state (PA MPC 604(4) and NH RSA 674:32 are in the statute register but not encoded: neither bounds the share of single-family lots that bar manufactured homes, so the barred share carries them); restrictive covenants and HOA rules (both laws keep them); manufactured-home communities and land-lease placements (parity covers individual lots); Idaho's lower minimum sizes (400 / 800 sq ft) and multisection homes in multifamily zones; Virginia's 5-year-age and real-property conditions beyond the foundation in site work; chassis-free homes' effect on financing, titling or appraisal; Sec. 302 (Modular Housing Production Act, not reviewed); a switch from site-built to modular under Utah's code; substitution of manufactured homes for site-built homes that already pencil (they would lower permit counts); a response conditioned on the value gap (deferred); predevelopment carry that would fall with the cheaper structure (held fixed: a small bias under). The chassis channel borrows the builders' pencil distribution (share_penciling_now, σ) as a stand-in for how manufactured-home buyers respond to price, scaled by a judgment buyer-response factor (0.25–1), and applies the saving only to an adopting share of shipments (judgment 0.05–0.6, anchored on MHS foundation and titling shares; E-089); its base is the placements line's per-year draws (E-090; it was shipments, which run above current-survey placements), so it carries that line's ratio range and state-split error. The barred and take-up shares, site work, value discount, chassis saving and its timing, and the modular saving are judgment." } } : {}),
     ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
-    outcome: "housing units authorized by building permits (Census BPS); scenarios are relative to current law",
+    outcome: "housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not",
     history_years: [input.years[0], lastYear],
     forecast_years: baseline.years,
     bridge_years_simulated_not_reported: baseline.bridgeYears,
@@ -2953,7 +2957,7 @@ async function main(): Promise<void> {
         insurance_trend: insTrend ? { from_year: insTrend.from_year, to_year: insTrend.to_year, state: stateTrend(insTrend, stateFips), national: insTrend.national, growth: roundTo3(range(insGrowth)) }
           : "not applied as of a past date (Treasury's 2022 premiums are a post-cutoff stand-in)",
       },
-      net_homes_five_year: { definition: "net additions to homes in use: new homes permitted + long-term vacant homes returned to use, net of homes newly going vacant and of demolitions (observed ACS change 2017–21 → 2020–24, continued at its recent pace)", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned_net: roundRange(range(rehabStateDraws)),
+      net_homes_five_year: { definition: "net additions to homes in use: new homes permitted + long-term vacant homes returned to use, net of homes newly going vacant and of long-term vacant homes lost from the stock; other demolitions are not modeled (observed ACS change 2017–21 → 2020–24, continued at its recent pace)", total: roundRange(range(netHomesDraws)), new_permitted: roundRange(baseline.state.total), vacant_returned_net: roundRange(range(rehabStateDraws)),
         // E-088 (D-124): manufactured homes placed, a separate labelled line; "total" and "new_permitted" above never include them.
         ...(placed ? {
           manufactured_homes_placed_not_in_permit_counts: {
