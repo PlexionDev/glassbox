@@ -45,7 +45,7 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.
 CHECKED_DOCS = ("docs/POLICY_SCENARIO_COMPARISON.md",)
-ANCHORED_DOCS = ("docs/MODEL_ASSUMPTIONS_OVERVIEW.md", "docs/MODEL_AND_ASSUMPTIONS.md", "docs/EXTERNAL-BENCHMARKS.md", "docs/TUNING-PROGRAM.md")  # TUNING-PROGRAM: D-207
+ANCHORED_DOCS = ("docs/MODEL_ASSUMPTIONS_OVERVIEW.md", "docs/MODEL_AND_ASSUMPTIONS.md", "docs/EXTERNAL-BENCHMARKS.md", "docs/TUNING-PROGRAM.md", "docs/G3-DESIGN.md")  # TUNING-PROGRAM: D-207; G3-DESIGN: D-212
 # Bias disclosure (Paul, 2026-10-19): wherever the baseline bias is disclosed, both the expansion-period figure and the
 # full-cycle figure, anchored to the cycle file so they follow it when it is regenerated. BIAS_DOCS must cite both;
 # any other checked file that cites one must cite the other.

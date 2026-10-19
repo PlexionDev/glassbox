@@ -1,0 +1,130 @@
+/**
+ * G3 dispersion-only range shaping (D-212; docs/G3-DESIGN.md). NOT WIRED INTO ANY RUN: prepared for the G3
+ * pre-registration; production output is unchanged.
+ *
+ * What:   Reshapes one county's simulated draws (five-year totals and the years inside them) around a median that is
+ *         held exactly: the two middle order statistics of the totals are left untouched, so the type-7 p50 (as
+ *         stats.range reports it) and the upper-middle draw (as calibrateDraws uses) are bit-for-bit unchanged. Every
+ *         other draw, at total rank u = (k + 0.5) / D, moves to a target quantile:
+ *           "log" shape  M · exp(σ± · z(u)),   z the standard-normal quantile (or a supplied standardised error
+ *                        quantile with z(0.5) = 0), σ+ above the median and σ− below it (asymmetric widths allowed);
+ *           "nb" shape   the quantile of a negative binomial count (size r) whose mean μ is solved so that its
+ *                        continuous median equals M; for small counts, with an explicit mass at zero
+ *                        (u ≤ P(N = 0) maps to exactly 0). Continuous version: N − 0.5 + U on N ≥ 1 (mid-point
+ *                        spreading inside each integer), so the quantile function is continuous above zero.
+ *         Targets are clipped at the middle draws so the order of the draws (their ranks) never changes. Each draw's
+ *         years are first scaled by the same factor (production's year profile kept, as calibrateDraws does), then
+ *         tilted by horizon: year h of a draw with normal score z = Φ⁻¹(u) gets weight ∝ exp(θ_h · z), renormalised so
+ *         the draw's total is unchanged. With θ increasing in h, early years move less with the total (narrower) and
+ *         late years more (wider); totals, and so the five-year median, are not touched by the tilt.
+ * Why:    Paul (2026-10-19), G3: "hold the median fixed and condition county range width on permit scale, recent
+ *         volatility, zero-year frequency, multifamily (5+ unit) share and reporting quality, with partial pooling";
+ *         a range shape suited to small counts, width that starts narrower and grows with horizon, lumpiness-driven
+ *         width, wider ranges under downturn conditions. The parameters (σ±, r, θ) come from the partially pooled fit
+ *         in docs/G3-DESIGN.md; this module only applies them.
+ * Random: none. The transform is deterministic given the champion's draws, so candidate and champion share every
+ *         draw (common random numbers by construction).
+ */
+import { normalInv } from "./normal.ts";
+import { quantile } from "./stats.ts";
+
+export interface DispersionParams {
+  shape: "log" | "nb";
+  /** "log": log-scale width above and below the median (per unit of z). */
+  sigmaUp?: number;
+  sigmaDown?: number;
+  /** "log": standardised error quantile, z(0.5) = 0 (default: the standard normal quantile). */
+  z?: (u: number) => number;
+  /** "nb": negative binomial size (dispersion; smaller = wider). */
+  size?: number;
+  /** Horizon tilt per forecast year (log weight per unit of normal score); absent = no tilt. */
+  theta?: number[];
+}
+
+/** Negative binomial P(N = k) for mean mu and size r, k = 0..kmax. */
+function nbPmf(mu: number, r: number, kmax: number): Float64Array {
+  const p = r / (r + mu);
+  const out = new Float64Array(kmax + 1);
+  out[0] = Math.exp(r * Math.log(p));
+  for (let k = 1; k <= kmax; k++) out[k] = out[k - 1]! * ((k - 1 + r) / k) * (1 - p);
+  return out;
+}
+
+/** Continuous NB quantile: 0 on u ≤ P(0); else k − 0.5 + (u − F(k − 1)) / P(k) inside count k ≥ 1. */
+export function nbQuantile(u: number, mu: number, r: number): number {
+  if (mu <= 0) return 0;
+  const kmax = Math.max(50, Math.ceil(mu + 40 * Math.sqrt(mu + (mu * mu) / r)));
+  const pmf = nbPmf(mu, r, kmax);
+  let F = pmf[0]!;
+  if (u <= F) return 0;
+  for (let k = 1; k <= kmax; k++) {
+    const Fk = F + pmf[k]!;
+    if (u <= Fk || k === kmax) return k - 0.5 + Math.min(1, (u - F) / pmf[k]!);
+    F = Fk;
+  }
+  return kmax;
+}
+
+/** The NB mean whose continuous median equals m (bisection on μ; the median rises with μ). */
+export function nbMeanForMedian(m: number, r: number): number {
+  if (m <= 0) return 0;
+  let lo = 0, hi = Math.max(1, 4 * m + 10);
+  while (nbQuantile(0.5, hi, r) < m) hi *= 2;
+  for (let i = 0; i < 200; i++) {
+    const mid = (lo + hi) / 2;
+    if (nbQuantile(0.5, mid, r) < m) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+/** Reshape in place; returns the indices of the two middle draws (left unchanged). */
+export function applyDispersion(total: Float64Array, yearDraws: Float64Array[], p: DispersionParams): { iLo: number; iHi: number } {
+  const D = total.length;
+  if (D < 3) throw new Error("applyDispersion needs at least 3 draws");
+  const order = Array.from({ length: D }, (_, i) => i).sort((a, b) => total[a]! - total[b]! || a - b);
+  const sorted = Float64Array.from(order, (i) => total[i]!);
+  const M = quantile(sorted, 0.5);
+  const kLo = Math.floor((D - 1) / 2), kHi = Math.floor(D / 2);
+  const lowMid = sorted[kLo]!, highMid = sorted[kHi]!;
+  const z = p.z ?? normalInv;
+  let target: (u: number) => number;
+  if (p.shape === "log") {
+    const up = p.sigmaUp ?? 0, down = p.sigmaDown ?? 0;
+    if (!(up >= 0 && down >= 0)) throw new Error("sigmaUp and sigmaDown must be >= 0");
+    target = (u) => { const q = z(u); return M * Math.exp((q >= 0 ? up : down) * q); };
+  } else {
+    const r = p.size ?? NaN;
+    if (!(r > 0)) throw new Error("nb shape needs size > 0");
+    const mu = nbMeanForMedian(M, r);
+    target = (u) => nbQuantile(u, mu, r);
+  }
+  const H = yearDraws.length;
+  const theta = p.theta;
+  if (theta && theta.length !== H) throw new Error(`theta has ${theta.length} years, draws have ${H}`);
+  for (let k = 0; k < D; k++) {
+    const d = order[k]!;
+    const u = (k + 0.5) / D;
+    let t = total[d]!;
+    if (k < kLo) t = Math.min(target(u), lowMid);
+    else if (k > kHi) t = Math.max(target(u), highMid);
+    // scale the draw's years to the new total (production's year profile kept)
+    if (t !== total[d]!) {
+      if (total[d]! > 0) {
+        const f = t / total[d]!;
+        for (const yd of yearDraws) yd[d]! *= f;
+      } else {
+        for (const yd of yearDraws) yd[d] = t / H;
+      }
+      total[d] = t;
+    }
+    // horizon tilt: shares ∝ year value × exp(θ_h · z(u)), total unchanged
+    if (theta && t > 0) {
+      const zz = normalInv(u);
+      let s = 0;
+      const w = new Float64Array(H);
+      for (let h = 0; h < H; h++) { w[h] = yearDraws[h]![d]! * Math.exp(theta[h]! * zz); s += w[h]!; }
+      if (s > 0) for (let h = 0; h < H; h++) yearDraws[h]![d] = (t * w[h]!) / s;
+    }
+  }
+  return { iLo: order[kLo]!, iHi: order[kHi]! };
+}
