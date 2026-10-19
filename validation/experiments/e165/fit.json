@@ -1,0 +1,273 @@
+{
+ "experiment": "E-165",
+ "decision": "D-221",
+ "description": "G3 small-county retry holding every year's median: origin-safe fit per scored start year (centred residuals; small counties only); coefficients only.",
+ "inputs_sha256": {
+  "rows_champ.json": "e41a7e64c45cec1a7510dc796888cc1ccf7eeb70d278a2db210d3c2cbaa4c813",
+  "short_champ.json": "643e20f32e5fdd1a75a12b01b43574b8051e9b3a934f23366b16369c56e52e86"
+ },
+ "params_sha256": "063929e840bc889a893168bc3cc7902df000c2cb65cbabd210deedc1c5aa5311",
+ "grids": {
+  "a": [
+   -3.0,
+   3.0,
+   0.25
+  ],
+  "b": [
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0
+  ],
+  "c": [
+   -0.5,
+   0.5,
+   0.1
+  ]
+ },
+ "folds": {
+  "2010": {
+   "training_start_years": [
+    2005
+   ],
+   "training_rows": 257,
+   "training_year_cells": 1034,
+   "a": -1.25,
+   "b": 0.5,
+   "c": -0.1,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.735034,
+   "counties_parameterised": 308
+  },
+  "2011": {
+   "training_start_years": [
+    2005,
+    2006
+   ],
+   "training_rows": 511,
+   "training_year_cells": 2062,
+   "a": -1.25,
+   "b": 0.5,
+   "c": -0.1,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.784813,
+   "counties_parameterised": 325
+  },
+  "2012": {
+   "training_start_years": [
+    2005,
+    2006,
+    2007
+   ],
+   "training_rows": 757,
+   "training_year_cells": 2990,
+   "a": 0.25,
+   "b": 0.0,
+   "c": -0.2,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.689363,
+   "counties_parameterised": 357
+  },
+  "2013": {
+   "training_start_years": [
+    2005,
+    2006,
+    2007,
+    2008
+   ],
+   "training_rows": 1011,
+   "training_year_cells": 3947,
+   "a": 0.25,
+   "b": 0.0,
+   "c": -0.2,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.679651,
+   "counties_parameterised": 363
+  },
+  "2014": {
+   "training_start_years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009
+   ],
+   "training_rows": 1280,
+   "training_year_cells": 4933,
+   "a": 0.25,
+   "b": 0.0,
+   "c": -0.1,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.694766,
+   "counties_parameterised": 350
+  },
+  "2015": {
+   "training_start_years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010
+   ],
+   "training_rows": 1569,
+   "training_year_cells": 5950,
+   "a": -1.25,
+   "b": 0.5,
+   "c": -0.1,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.814112,
+   "counties_parameterised": 353
+  },
+  "2016": {
+   "training_start_years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "training_rows": 1872,
+   "training_year_cells": 7069,
+   "a": -1.25,
+   "b": 0.5,
+   "c": -0.1,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.828132,
+   "counties_parameterised": 345
+  },
+  "2017": {
+   "training_start_years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012
+   ],
+   "training_rows": 2210,
+   "training_year_cells": 8331,
+   "a": -1.25,
+   "b": 0.5,
+   "c": -0.2,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.819179,
+   "counties_parameterised": 322
+  },
+  "2018": {
+   "training_start_years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013
+   ],
+   "training_rows": 2554,
+   "training_year_cells": 9602,
+   "a": 0.0,
+   "b": 0.0,
+   "c": -0.2,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.861851,
+   "counties_parameterised": 327
+  },
+  "2019": {
+   "training_start_years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014
+   ],
+   "training_rows": 2885,
+   "training_year_cells": 10866,
+   "a": 0.0,
+   "b": 0.0,
+   "c": -0.2,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.897171,
+   "counties_parameterised": 304
+  },
+  "2020": {
+   "training_start_years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015
+   ],
+   "training_rows": 3220,
+   "training_year_cells": 12146,
+   "a": 0.0,
+   "b": 0.0,
+   "c": -0.2,
+   "on_grid_edge": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "mean_loss": 8.813726,
+   "counties_parameterised": 300
+  }
+ }
+}

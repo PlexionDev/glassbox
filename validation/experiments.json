@@ -5845,7 +5845,24 @@
    "expected": "Under-20 coverage rises toward its band and WIS falls (as in E-164), now with every year's median unchanged; year-1 50% coverage not pushed further from its band.",
    "rule": "Fixed before any fit or score. DISCLOSURE: this is the third look at these held-out rows; it follows E-159 (rejected) and E-164 (rejected: the small counties' annual medians moved and year-1 50% coverage moved further from its band) and was designed after seeing both results; its evidence is weaker than a first look. Champion: production as it stands, scored as the humming report scores it. Rows: back-test county rows, origin-safe start years 2010-2020; 2005-2009 reported only (no parameters). Masked states (D-157) out of every figure except the humming gating-row check; sealed county-years dropped. WIS: Bracher et al. 2021 eq. 1-2 on log(units + 1); five-year K = 9, annual K = 2. SE: state-block bootstrap of the paired change, 2,000 resamples, seeds from 165. TARGETS (counties under 20 homes, five-year totals): T1 WIS falls by more than 1 SE; T2 the distance of 80% coverage from its band (70-90%) falls by more than 1 SE. NO WORSE (D-211: fixed margin plus 2-SE guard; D-191 verdict, within 1 SE, beside each): U1 under-20 annual WIS within 1%; U2 under-20 50% coverage distance to its band grows by at most 0.02; U3 IDENTITY: every parameterised county's annual medians (as saved) and five-year median equal to the champion's, plus annual |bias| within 0.02; Y1 horizon year 1 50% coverage (all counties): inside the band stays inside, outside the distance grows by at most 0.02 and 2 SEs; I1 every county not parameterised: five-year quantiles and annual p10-p90 byte-identical (all rows); I2 every county five-year median identical; G every other D-207 group (size bins 20+, type, phase on five-year totals; horizon on annual values): WIS within 1% and 80%/50% coverage (inside stays inside; outside, distance grows by at most 0.02 and 2 SEs); S state rows (within-draw sums): |bias| within 0.02, mean absolute log error, WIS and 80% interval score within 3%, 80% and 50% |coverage - nominal| within 0.03; C1 humming criterion 1 gating rows keep or improve status. ADOPT only if every check holds; otherwise REJECT, production unchanged, and the line is listed post-freeze in TUNING-PROGRAM (Paul, 2026-10-19). If adopted: goldens accepted after a field diff (masked states pass/fail only); dependent files rebuilt. Scored once.",
    "registered": "2026-10-19",
-   "decisions": "D-221"
+   "decisions": "D-221",
+   "before": {
+    "under20_wis": 0.7523,
+    "under20_cov80": "0.399 vs 80% target (band 70-90%)",
+    "county_cov80_2010_2020": "0.735 vs 80% target (band 70-90%)",
+    "state_cov80_2010_2020": "0.793 vs 80% target (band 70-90%)",
+    "year1_cov50_all_counties": 0.6235
+   },
+   "after": {
+    "under20_wis": 0.7448,
+    "under20_cov80": "0.445 vs 80% target (band 70-90%)",
+    "county_cov80_2010_2020": "0.743 vs 80% target (band 70-90%)",
+    "state_cov80_2010_2020": "0.793 vs 80% target (band 70-90%)",
+    "year1_cov50_all_counties": 0.6402
+   },
+   "decision": "reject",
+   "note": "REJECT: production unchanged; listed post-freeze (Paul, 2026-10-19). Scored once (validation/experiments/e165/result.json; masked states out of every figure except the humming gating-row check). Both targets met: under-20 five-year WIS 0.752 -> 0.745 (change -0.008, SE 0.001); under-20 80% coverage 0.399 -> 0.445 (distance to band 0.301 -> 0.255, SE 0.005). Every year's median and every five-year median identical (U3, I2), every other county identical (I1, all rows), state rows within every margin (state 80% coverage 0.793 unchanged), humming gating rows keep their status. One registered check fails: Y1, horizon year 1 50% coverage over all counties, already above its band at 0.624, moved further out to 0.640 (within 0.02, beyond the 2-SE guard; SE 0.003): wider annual ranges for small counties raise year-1 coverage that already runs high. Third look at these rows (disclosed). D-211 gates with D-191 beside.",
+   "closed": "2026-10-19"
   }
  ]
 }
