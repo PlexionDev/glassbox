@@ -254,6 +254,7 @@ sources:
   - id: bls_ppi_residential_inputs
     name: Producer Price Index — net inputs to new residential construction (all, single-family, multifamily)
     publisher: U.S. Bureau of Labor Statistics
+    frozen: data/frozen/bls_ppi/ppi_residential_inputs_annual.parquet  # D-218: frozen at this vintage; make data copies it (SHA-256 checked), never downloads (D-217)
     adapter: adapters.national.bls_ppi
     url: https://api.bls.gov/publicAPI/v1/timeseries/data/
     files: "bls_ppi_{start}_{end}.json per 10-year window (series WPUIP231100, WPUIP231110, WPUIP231120)"
@@ -933,6 +934,7 @@ sources:
   - id: bls_laus_county
     name: Local Area Unemployment Statistics — county labor force, annual averages
     publisher: U.S. Bureau of Labor Statistics
+    frozen: data/frozen/bls_laus/laus_county_annual.parquet  # D-218: frozen at this vintage; make data copies it (SHA-256 checked), never downloads (D-217)
     adapter: adapters.national.bls_laus
     url: https://www.bls.gov/lau/tables.htm
     files: "laucnty<yy>.xlsx — Labor Force Data by County, Annual Averages, one workbook per year in fetch.years (https://www.bls.gov/lau/laucnty<yy>.xlsx)"

@@ -359,6 +359,30 @@ def r3_own_license() -> Result:
 # --------------------------------------------------------------------------- R4
 
 
+def frozen_manifest() -> dict[str, str]:
+    """D-218: frozen file path -> SHA-256 recorded in the manifest, for files whose bytes (the staged blob in --staged
+    mode) match it. Paths are repo-relative; computed once per run."""
+    import hashlib
+    global _FROZEN
+    if _FROZEN is None:
+        man = CONFIG["frozen_dir"].rstrip("/") + "/manifest.json"
+        _FROZEN = {}
+        try:
+            entries = json.loads(file_bytes(man))["files"]
+        except Exception:
+            entries = []
+        for e in entries:
+            try:
+                if hashlib.sha256(file_bytes(e["file"])).hexdigest() == e["sha256"]:
+                    _FROZEN[e["file"]] = e["sha256"]
+            except Exception:
+                continue
+    return _FROZEN
+
+
+_FROZEN: dict[str, str] | None = None
+
+
 def r4_data(files: list[str]) -> Result:
     r = Result("R4", "No large or raw data in repo")
     fixture_dir = CONFIG["fixture_dir"].rstrip("/") + "/"
@@ -373,6 +397,9 @@ def r4_data(files: list[str]) -> Result:
         if f.startswith(fixture_dir):
             if size > CONFIG["max_fixture_bytes"]:
                 r.fail(f"{f}: fixture {size:,} bytes > {CONFIG['max_fixture_bytes']:,}")
+        elif CONFIG.get("frozen_dir") and f.startswith(CONFIG["frozen_dir"].rstrip("/") + "/"):
+            if f != CONFIG["frozen_dir"].rstrip("/") + "/manifest.json" and f not in frozen_manifest():
+                r.fail(f"{f}: frozen file not listed with its SHA-256 in {CONFIG['frozen_dir']}/manifest.json (D-218)")
         elif suffix(f) in data_ext:
             r.fail(f"{f}: data file outside {fixture_dir}")
     return r
