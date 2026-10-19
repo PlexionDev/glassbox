@@ -302,3 +302,20 @@ test("§4e (D-200): a mandate with no conflict treatment or adoption default is 
   assert.deepEqual([off.lever_settings.provisions.find((x) => x.id === "adoption_default")!.bias, (off.lever_settings.provisions.find((x) => x.id === "adoption_default") as any).included], ["over", false]);
   assert.throws(() => buildStarterBill("adu", { adoption_deadline_year: 1999 }, SNAPS), /between/);
 });
+
+test("impact appendix (D-200): years, economy, decisive-assumption swing, local standards left in force, fiscal and affordability lines", () => {
+  const b = buildStarterBill("adu", {}, SNAPS);
+  const r = { p10: 1, p50: 2, p90: 3 };
+  const run = { run_id: "abcdefabcdef", reproduce: { model_code_sha256: "0123456789abcdef", command: "node cli/run.ts --state 42" }, law: { as_of: "2026-10-18" }, baseline: { five_year_total: r },
+    adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r } }, forecast_years: [2027, 2028, 2029, 2030, 2031], treasury_10y_used: { year: 2025, pct: 4.293 }, conditions: { cost_to_value_drift_pct: 0 },
+    scenarios: [{ scenario: "adu_benchmark", decisive_assumption: { assumption: "adu_transfer_factor_outside_ca: uptake relative to California", five_year_total_p50_at: { "factor_1": 4680, "factor_0.3": 1648, "factor_0.65": 3222 } } }] };
+  const { html } = appendixHtml(b, run, "docs/generated/runs/x.json");
+  assert.match(html, /data-path="\/forecast_years\/0" data-rule="exact">2027<\/span> to <span[^>]*data-path="\/forecast_years\/4"/);
+  assert.match(html, /data-path="\/treasury_10y_used\/pct" data-rule="dp1">4\.3<\/span>%/);
+  assert.match(html, /five_year_total_p50_at\/factor_0\.3" data-rule="int">1,648<\/span> to <span[^>]*factor_1" data-rule="int">4,680/);
+  assert.match(html, /Local standards the bill leaves in force \(not modeled; each pushes the estimate high\): covenant carve out;/);
+  assert.match(html, /Fiscal effects \(local tax revenue, service and infrastructure costs\) are not estimated\./);
+  assert.match(html, /Supply alone is not an affordability policy/);
+  const visible = html.replace(/<span class="[nk]"[^>]*>[^<]*<\/span>/g, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
+  assert.ok(!/\d/.test(visible), `bare digit in: ${visible.match(/.{0,30}\d.{0,30}/)?.[0]}`);
+});

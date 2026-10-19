@@ -1,7 +1,7 @@
 /**
  * Loophole finder (durability report; LAW-MOTOR-BUILD.md §5; L5; D-194). Pennsylvania ADU bills for now.
  *
- * What:   library()    the nine-category library (data/loopholes.json) resolved against the law snapshots: every case
+ * What:   library()    the twelve-category library (data/loopholes.json) resolved against the law snapshots: every case
  *                      and closing clause must exist and contain its quote; output in the §3c loophole record shape;
  *         scan()       for one bill version, each category open, partly open or closed, by the category's written
  *                      pattern on the bill's own clauses (or, for coverage, the snapshot's reach map), citing the
@@ -28,7 +28,31 @@ const norm = (s: string) => s.replace(/^p\d+ l\d+: /gm, "").replace(/(\w)- (?=[a
 
 export interface Ref { state: string; year: number; source: string; quote: string; enacted: boolean; kind: "clause" | "statute"; note?: string }
 export interface LibraryEntry { id: string; label: string; tactic: string; mechanism: string; levers: string[]; grade: string | null; grade_reason: string;
-  cases: Ref[]; closing: Ref[]; no_case?: string; no_closing?: string; model: any; bias?: string; bias_reason?: string }
+  cases: Ref[]; closing: Ref[]; no_case?: string; no_closing?: string; model: any; bias?: string; bias_reason?: string; prevalence_pa?: Prevalence }
+/** How common a practice is in Pennsylvania's tracked municipalities (assumptions/local_implementation/42.json,
+ *  D-109; D-200): of those whose rule is known, how many have it. */
+export interface Prevalence { with: number; known: number; tracked: number; what: string; source: string }
+export const MIDDLE_NOT_ASSESSED: string = LIB.middle_housing_not_assessed;
+
+/** Pennsylvania prevalence per category from the local implementation tracker, when the file is beside the package
+ *  (the package runs without it; nothing is added then). */
+export function prevalencePA(tracker: any | null): Record<string, Prevalence> {
+  if (!tracker?.municipalities) return {};
+  const M = tracker.municipalities as any[];
+  const src = "assumptions/local_implementation/42.json (local implementation tracker, D-109)";
+  const P = (with_: number, known: number, what: string): Prevalence => ({ with: with_, known, tracked: M.length, what, source: src });
+  const occ = M.map((m) => m.adu?.occupancy).filter((v) => v && v !== "unknown");
+  const park = M.map((m) => m.adu?.parking_spaces_required).filter((v) => v !== null && v !== undefined);
+  const appr = M.map((m) => m.adu?.approval).filter((v) => ["by_right", "special_exception", "conditional_use"].includes(v));
+  const stat = M.map((m) => m.adu?.status).filter((v) => v && v !== "unknown");
+  return {
+    owner_occupancy: P(occ.filter((v) => v === "owner_required" || v === "family_only").length, occ.length, "require owner occupancy or limit occupants to family"),
+    parking: P(park.filter((v) => Number(v) >= 1).length, park.length, "require at least one added parking space"),
+    review_type: P(appr.filter((v) => v !== "by_right").length, appr.length, "require a special exception or conditional use (a hearing)"),
+    non_adoption: P(stat.filter((v) => v === "not_adopted").length, stat.length, "allow no ADU in the single-family districts"),
+    design_size: P(M.filter((m) => m.adu?.max_size_sqft).length, M.length, "set a maximum ADU size (others unknown or none)"),
+  };
+}
 
 function resolveRef(r: any, snaps: Snap[]): Ref {
   if (r.quote.trim().split(/\s+/).length >= 15) throw new Error(`quote has 15 words or more: ${r.quote}`);
@@ -160,6 +184,11 @@ function scanOne(t: ScanTarget, e: LibraryEntry): Finding {
           : `Reaches every city class${reading(rows) || " (reach map)"}${counsel}`)
           + (other.length ? ` Not reached: ${other.map((r) => r.local_government_class).join("; ")}.` : "")
           + (all.some((r) => r.conditional) ? ` Reached only on a condition: ${all.filter((r) => r.conditional).map((r) => `${r.local_government_class}, ${r.conditional}`).join("; ")}.` : "") };
+    }
+    if (spec.open_if) {  // a phrase whose presence leaves the category open (an allowance the text does not bound)
+      const hit = clauses.find((c) => new RegExp(spec.open_if, "i").test(norm(c.text)));
+      if (hit) { const sec0 = hit.section.replace(/^PN \d+ /, ""); return { category: e.id, status: "open", bill_clause: hit.id, section: sec0, detail: `Open: ${spec.open_note} (${hit.section}).` }; }
+      return { category: e.id, status: "closed", bill_clause: null, detail: `Closed: ${spec.closed_note}.` };
     }
     const where = (c: any, rx: string) => { const t = norm(c.text); const i = t.search(new RegExp(rx, "i")); const sub = [...t.slice(0, i).matchAll(/(?:^|[.:;-]\s|;\s(?:or|and)\s|--)\(([a-z0-9]+)\)\s/g)].pop(); return `${c.section}${sub && !c.section.endsWith(`(${sub[1]})`) ? `(${sub[1]})` : ""}`; };
     // A prohibited practice named as an item of a 'may not:' list closes the category like a sentence would.

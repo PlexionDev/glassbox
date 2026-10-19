@@ -397,6 +397,75 @@
    "bias_reason": "Recorded restrictions are not model inputs; where towns require them, the estimate overstates."
   },
   {
+   "id": "reclassification",
+   "label": "Reclassification (zoning land out of the districts the permission reaches)",
+   "tactic": "A town rezones land out of the districts where single-family homes are allowed, or reclassifies lots, so the permission no longer applies to them.",
+   "mechanism": "Removes eligible lots (mechanism M1).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "grade": null,
+   "grade_reason": "",
+   "cases": [],
+   "closing": [],
+   "no_case": "No documented case found in the collected official texts: none of the enacted reforms collected bars a town from rezoning or reclassifying land to avoid the permission.",
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Zoning-map changes are not model inputs; lots a town moves out of single-family districts are still counted, so the estimate overstates where towns do this."
+  },
+  {
+   "id": "non_adoption",
+   "label": "Non-adoption (no ordinance, no default)",
+   "tactic": "A town does not adopt the ordinance the law requires, or keeps a conflicting one, and the law says nothing about what applies meanwhile.",
+   "mechanism": "Delays or removes the permission (mechanisms M1 and M4).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (5)",
+     "quote": "A municipality that has not adopted or amended regulations",
+     "enacted": true,
+     "kind": "clause",
+     "note": "an adoption default: until the town adopts rules, it reviews and permits ADUs under the statute; non-complying rules are void"
+    }
+   ],
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (5)",
+     "quote": "A municipality that has not adopted or amended regulations",
+     "enacted": true,
+     "kind": "clause"
+    }
+   ],
+   "model": null,
+   "bias": "over",
+   "bias_reason": "The run applies the permission everywhere at once; where towns do not adopt or keep conflicting rules, the estimate overstates."
+  },
+  {
+   "id": "reasonable_regulation",
+   "label": "Open-ended 'reasonable regulation'",
+   "tactic": "The law leaves the permission 'subject to reasonable regulation', and a town uses that allowance to add rules the law does not list.",
+   "mechanism": "Adds rules that remove lots or raise costs (mechanisms M1 and M2).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "grade": null,
+   "grade_reason": "",
+   "cases": [],
+   "closing": [],
+   "no_case": "No documented case found in the collected official texts: none of the enacted reforms collected limits a 'reasonable regulation' allowance by name.",
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Rules adopted under an open allowance are not model inputs; where towns use it, the estimate overstates."
+  },
+  {
    "id": "coverage",
    "label": "Partial-coverage gaps (classes of municipalities not reached)",
    "tactic": "The amended statute does not govern some classes of municipality, so the permission never reaches them.",
@@ -480,6 +549,25 @@
     "detail": "Not addressed in the bill's text. The bill keeps private deed restrictions and covenants in force (the permission may not supersede them)."
    },
    {
+    "category": "reclassification",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "non_adoption",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6302",
+    "section": "§ 6302",
+    "detail": "Partly addressed by PN 3373 § 6302: the permission is stated directly (a permitted use by right), but nothing says what becomes of a local rule that conflicts or of a town that does not act."
+   },
+   {
+    "category": "reasonable_regulation",
+    "status": "closed",
+    "bill_clause": null,
+    "detail": "Closed: no open-ended allowance for local regulation in the text."
+   },
+   {
     "category": "coverage",
     "status": "partly open",
     "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6301",
@@ -542,6 +630,26 @@
     "status": "open",
     "bill_clause": null,
     "detail": "Not addressed in the bill's text. The bill keeps private deed restrictions and covenants in force (the permission may not supersede them)."
+   },
+   {
+    "category": "reclassification",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "non_adoption",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603",
+    "section": "Section 603(m)",
+    "detail": "Partly addressed by PN 1747 Section 603(m): the permission is stated directly (a permitted use by right), but nothing says what becomes of a local rule that conflicts or of a town that does not act."
+   },
+   {
+    "category": "reasonable_regulation",
+    "status": "open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2",
+    "detail": "Open: the permission is subject to reasonable regulation, an allowance the text does not bound (PN 1747 Section 603.2)."
    },
    {
     "category": "coverage",
@@ -767,6 +875,32 @@
    "mechanism": "Lowers value and uptake (mechanisms M3 and M5).",
    "closing_clauses": [
     "MT:MCA:76-2-345:MCA 76-2-345 (2)"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-18",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:non_adoption",
+   "tactic": "Non-adoption (no ordinance, no default): A town does not adopt the ordinance the law requires, or keeps a conflicting one, and the law says nothing about what applies meanwhile.",
+   "evidence": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (5)"
+    }
+   ],
+   "levers": [
+    "adu_by_right"
+   ],
+   "mechanism": "Delays or removes the permission (mechanisms M1 and M4).",
+   "closing_clauses": [
+    "MT:MCA:76-2-345:MCA 76-2-345 (5)"
    ],
    "provenance": {
     "snapshot_date": "2026-10-18",

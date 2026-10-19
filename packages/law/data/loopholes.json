@@ -1,5 +1,5 @@
 {
- "note": "Loophole library (LAW-MOTOR-BUILD.md §5a; D-194). Nine categories. Each case cites an official record held in the law snapshots (an enacted prohibition in another state, or a Pennsylvania statute): practices other states' legislatures have since prohibited, not documented uses by towns, so the §5a bar of documented cases is not met (D-194, D-200), located by a short quote (under 15 words) that the library check finds in the cited clause or section. Closing clauses are official enacted text from the clause library. Nothing is copied from annotations, headnotes, research summaries or advocacy text. A category without a documented case says so. Evidence grades: strong = the official text itself establishes the gap; limited = an enacted prohibition shows a legislature acted against the practice, but not how often towns used it. A scan's closed_item_if matches an item of a list headed by a prohibition ('A municipality may not: (a) ...'), which closes the category as a prohibiting sentence would. The former 'slow review' category is two (D-200): review type (discretionary steps and hearings) and decision deadline; a scan marks either partly open while a land-development, site-plan or subdivision conflict the reach check flags is not addressed in the bill, and a deadline that applies only on a condition (an existing house) is partly open.",
+ "note": "Loophole library (LAW-MOTOR-BUILD.md §5a; D-194). Twelve categories. Each case cites an official record held in the law snapshots (an enacted prohibition in another state, or a Pennsylvania statute): practices other states' legislatures have since prohibited, not documented uses by towns, so the §5a bar of documented cases is not met (D-194, D-200), located by a short quote (under 15 words) that the library check finds in the cited clause or section. Closing clauses are official enacted text from the clause library. Nothing is copied from annotations, headnotes, research summaries or advocacy text. A category without a documented case says so. Evidence grades: strong = the official text itself establishes the gap; limited = an enacted prohibition shows a legislature acted against the practice, but not how often towns used it. A scan's closed_item_if matches an item of a list headed by a prohibition ('A municipality may not: (a) ...'), which closes the category as a prohibiting sentence would. The former 'slow review' category is two (D-200): review type (discretionary steps and hearings) and decision deadline; a scan marks either partly open while a land-development, site-plan or subdivision conflict the reach check flags is not addressed in the bill, and a deadline that applies only on a condition (an existing house) is partly open.",
  "categories": [
   {
    "id": "fees",
@@ -11,7 +11,7 @@
    ],
    "scan": {
     "closed_if": "(may not|shall not)[^.]{0,80}(assess|impose|charge|levy)[^.]{0,40}impact fees?",
-    "partly_if": "connection fees?|capacity charges?|fee to reimburse",
+    "partly_if": "connection fees?|capacity charges?|fee to reimburse|would not also be required of an applicant",
     "partly_note": "connection fees or review-fee limits addressed; impact fees not capped",
     "closed_item_if": "impact fees?"
    },
@@ -52,7 +52,7 @@
     "adu_by_right"
    ],
    "scan": {
-    "closed_if": "(may not|shall not)[^.]{0,120}(architectural design|aesthetic|design review)",
+    "closed_if": "(may not|shall not)[^.]{0,120}(architectural design|aesthetic|design review)|(may not|shall not)[^.]{0,160}more restrictive than[^.]{0,120}(single-family|principal|residential building|similarly sized structure)",
     "partly_if": "net floor area|height limitation|setback",
     "partly_overrides": true,
     "partly_note": "size, height and setback caps are allowed within the bill's limits",
@@ -284,6 +284,77 @@
    "grade": "limited"
   },
   {
+   "id": "reclassification",
+   "label": "Reclassification (zoning land out of the districts the permission reaches)",
+   "tactic": "A town rezones land out of the districts where single-family homes are allowed, or reclassifies lots, so the permission no longer applies to them.",
+   "mechanism": "Removes eligible lots (mechanism M1).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "scan": {
+    "closed_if": "(may not|shall not)[^.]{0,120}(rezon|reclassif|down-?zon)"
+   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Zoning-map changes are not model inputs; lots a town moves out of single-family districts are still counted, so the estimate overstates where towns do this.",
+   "cases": [],
+   "no_case": "No documented case found in the collected official texts: none of the enacted reforms collected bars a town from rezoning or reclassifying land to avoid the permission."
+  },
+  {
+   "id": "non_adoption",
+   "label": "Non-adoption (no ordinance, no default)",
+   "tactic": "A town does not adopt the ordinance the law requires, or keeps a conflicting one, and the law says nothing about what applies meanwhile.",
+   "mechanism": "Delays or removes the permission (mechanisms M1 and M4).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "scan": {
+    "closed_if": "has not adopted[^.]{0,200}\\b(shall|until)\\b|\\b(are|is|shall be) void\\b|supersede[sd]?\\b[^.]{0,60}\\b(local|ordinances?|regulations?)\\b|preempt",
+    "partly_if": "shall be a permitted use by right|as a permitted use by right",
+    "partly_note": "the permission is stated directly (a permitted use by right), but nothing says what becomes of a local rule that conflicts or of a town that does not act"
+   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "The run applies the permission everywhere at once; where towns do not adopt or keep conflicting rules, the estimate overstates.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (5)",
+     "quote": "A municipality that has not adopted or amended regulations",
+     "note": "an adoption default: until the town adopts rules, it reviews and permits ADUs under the statute; non-complying rules are void"
+    }
+   ],
+   "grade": "limited",
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "clause": "MT:MCA:76-2-345:MCA 76-2-345 (5)",
+     "quote": "A municipality that has not adopted or amended regulations"
+    }
+   ]
+  },
+  {
+   "id": "reasonable_regulation",
+   "label": "Open-ended 'reasonable regulation'",
+   "tactic": "The law leaves the permission 'subject to reasonable regulation', and a town uses that allowance to add rules the law does not list.",
+   "mechanism": "Adds rules that remove lots or raise costs (mechanisms M1 and M2).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "scan": {
+    "open_if": "subject to reasonable (regulation|rules|standards)|reasonable (regulations|rules|standards) (may|as)",
+    "open_note": "the permission is subject to reasonable regulation, an allowance the text does not bound",
+    "closed_note": "no open-ended allowance for local regulation in the text"
+   },
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Rules adopted under an open allowance are not model inputs; where towns use it, the estimate overstates.",
+   "cases": [],
+   "no_case": "No documented case found in the collected official texts: none of the enacted reforms collected limits a 'reasonable regulation' allowance by name."
+  },
+  {
    "id": "coverage",
    "label": "Partial-coverage gaps (classes of municipalities not reached)",
    "tactic": "The amended statute does not govern some classes of municipality, so the permission never reaches them.",
@@ -315,5 +386,6 @@
    "grade_reason": "The MPC's definition names no city of the first or second class, but it also lists 'home rule municipality' and both cities have home rule charters; the exclusion is the reading recorded in D-093, with the home-rule question for counsel.",
    "no_closing": "No enacted closing clause in the collected texts. HB 2186 (introduced, not enacted) reaches every city through a Title 53 definition (D-175)."
   }
- ]
+ ],
+ "middle_housing_not_assessed": "Not assessed for middle housing: loopholes specific to buildings of two to four homes (density or lot-size limits per unit, unit-size minimums, parity tests for multi-unit buildings, site-plan triggers) have no category; the library's cases are ADU laws, so a middle-housing scan reports the general categories only."
 }

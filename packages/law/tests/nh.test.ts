@@ -117,8 +117,11 @@ test("durability scan of the NH starter bills: open, partly open and closed, cit
   const lib = library(SNAPS);
   const t = nhTargets(SNAPS, lib);
   const st = (k: number) => Object.fromEntries(t[k]!.findings.map((f) => [f.category, f.status]));
-  assert.deepEqual(st(0), { fees: "closed", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "open", decision_deadline: "open", utility: "open", str_deed: "closed", coverage: "closed" });
-  assert.deepEqual(st(1), { fees: "open", design_size: "open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "partly open", utility: "open", str_deed: "open", coverage: "closed" });
+  assert.deepEqual(st(0), { fees: "closed", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "open", decision_deadline: "open", utility: "open", str_deed: "closed",
+    reclassification: "open", non_adoption: "open", reasonable_regulation: "closed", coverage: "closed" });
+  assert.deepEqual(st(1), { fees: "open", design_size: "closed", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "partly open", utility: "open", str_deed: "open",
+    reclassification: "open", non_adoption: "partly open", reasonable_regulation: "closed", coverage: "closed" });
+  assert.match(t[1]!.notAssessed!, /^Not assessed for middle housing/);
   assert.match(t[1]!.findings.find((x) => x.category === "decision_deadline")!.detail, /Site plan review \(RSA 674:43\)/);
   const f = (k: number, c: string) => t[k]!.findings.find((x) => x.category === c)!;
   assert.equal(f(0, "fees").section, "RSA 674:72, XIII(b)");

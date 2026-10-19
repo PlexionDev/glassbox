@@ -32,8 +32,8 @@ const RUNS = {
     adu_all_types_scenario: { increment_vs_baseline: { five_year_total: range(3900, 6800, 10700) } }, approval_clock_scenario: { increment_vs_baseline: { five_year_total: range(20, 80, 210) } } },
 };
 
-test("library: nine categories (slow review split in two, D-200), each case and closing clause verbatim in official enacted text, honest grades", () => {
-  assert.equal(LIB.length, 9);
+test("library: twelve categories (slow review split in two; reclassification, non-adoption, reasonable regulation; D-200), each case and closing clause verbatim in official enacted text, honest grades", () => {
+  assert.equal(LIB.length, 12);
   for (const e of LIB) {
     if (!e.cases.length) { assert.match(e.no_case!, /No documented case found/); assert.equal(e.grade, null); continue; }
     assert.ok(["strong", "limited"].includes(e.grade!), e.id);
@@ -50,9 +50,10 @@ test("a case whose quote is not in the cited clause is refused", () => {
   assert.throws(() => library(broken), /quote not in/);
 });
 
-test("scan: HB 2186 and SB 1346 provisions against the nine categories", () => {
-  assert.deepEqual(status("HB 2186"), { fees: "open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "open", utility: "open", str_deed: "open", coverage: "partly open" });
-  assert.deepEqual(status("SB 1346"), { fees: "partly open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "partly open", utility: "partly open", str_deed: "open", coverage: "open" });
+test("scan: HB 2186 and SB 1346 provisions against the twelve categories", () => {
+  assert.deepEqual(status("HB 2186"), { fees: "open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "open", utility: "open", str_deed: "open", reclassification: "open", non_adoption: "partly open", reasonable_regulation: "closed", coverage: "partly open" });
+  assert.deepEqual(status("SB 1346"), { fees: "partly open", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "partly open", utility: "partly open", str_deed: "open", reclassification: "open", non_adoption: "partly open", reasonable_regulation: "open", coverage: "open" });
+  assert.match(FIND["SB 1346"].find((f) => f.category === "reasonable_regulation")!.detail, /subject to reasonable regulation/);
   // Slow review split (D-200): SB 1346's deadline applies only with an existing house, and the land-development
   // conflict the reach check flags keeps both review findings partly open.
   const dl = FIND["SB 1346"].find((f) => f.category === "decision_deadline")!;
@@ -149,7 +150,7 @@ test("durability document for the briefs: schema-valid; the committed copy match
   const doc = durabilityDocument(LIB, FIND, estimates(FIND, RUNS, LIB), "2026-10-18", "0.0.0");
   assert.deepEqual(validate(schema, doc), []);
   assert.deepEqual(doc.differences.map((d: any) => [d.label.split(" ")[0], d.wider.bill, d.wider.status, d.narrower_status]),
-    [["Fees", "HB 2186", "open", "partly open"], ["No", "HB 2186", "open", "partly open"], ["Utility", "HB 2186", "open", "partly open"], ["Partial-coverage", "SB 1346", "open", "partly open"]]);
+    [["Fees", "HB 2186", "open", "partly open"], ["No", "HB 2186", "open", "partly open"], ["Utility", "HB 2186", "open", "partly open"], ["Open-ended", "SB 1346", "open", "closed"], ["Partial-coverage", "SB 1346", "open", "partly open"]]);
   assert.equal(doc.differences.find((d: any) => d.label.startsWith("Partial")).caveat, "home-rule question for counsel");
   assert.ok(doc.estimates.every((e: any) => e.direction === "direction uncertain" && e.pending === true && e.biases.length > 1));
   assert.ok(doc.too_high.some((x: any) => x.bill === "HB 2186" && /^Fees set high/.test(x.label)));
@@ -164,4 +165,14 @@ test("evidence wording (D-200): cases are practices other states' legislatures h
   const html = reportHtml(LIB, FIND, null, [], "2026-10-18");
   assert.match(html, /Official records \(practices other states' legislatures have since prohibited\):/);
   assert.match(html, /Evidence grade: limited\./);
+});
+
+
+test("Pennsylvania prevalence from the local implementation tracker (D-200), when the file is present", { skip: !existsSync(join(PKG, "../../assumptions/local_implementation/42.json")) && "tracker not beside the package" }, async () => {
+  const { prevalencePA } = await import("../src/loopholes.ts");
+  const prev = prevalencePA(JSON.parse(readFileSync(join(PKG, "../../assumptions/local_implementation/42.json"), "utf8")));
+  for (const k of ["owner_occupancy", "parking", "review_type", "non_adoption", "design_size"]) assert.ok(prev[k]!.known <= prev[k]!.tracked && prev[k]!.with <= prev[k]!.known, k);
+  assert.deepEqual(prevalencePA(null), {});
+  const html = reportHtml(LIB.map((e) => (prev[e.id] ? { ...e, prevalence_pa: prev[e.id] } : e)), FIND, null, [], "2026-10-18");
+  assert.match(html, /Pennsylvania prevalence: \d+ of \d+ tracked municipalities whose rule is known require owner occupancy or limit occupants to family/);
 });

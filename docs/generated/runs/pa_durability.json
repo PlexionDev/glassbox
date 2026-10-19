@@ -115,6 +115,42 @@
    }
   },
   {
+   "id": "reclassification",
+   "label": "Reclassification (zoning land out of the districts the permission reaches)",
+   "grade": "no documented case",
+   "hb2186": {
+    "status": "open"
+   },
+   "sb1346": {
+    "status": "open"
+   }
+  },
+  {
+   "id": "non_adoption",
+   "label": "Non-adoption (no ordinance, no default)",
+   "grade": "limited",
+   "hb2186": {
+    "status": "partly open",
+    "section": "§ 6302"
+   },
+   "sb1346": {
+    "status": "partly open",
+    "section": "Section 603(m)"
+   }
+  },
+  {
+   "id": "reasonable_regulation",
+   "label": "Open-ended 'reasonable regulation'",
+   "grade": "no documented case",
+   "hb2186": {
+    "status": "closed"
+   },
+   "sb1346": {
+    "status": "open",
+    "section": "Section 603.2"
+   }
+  },
+  {
    "id": "coverage",
    "label": "Partial-coverage gaps (classes of municipalities not reached)",
    "grade": "limited",
@@ -168,6 +204,18 @@
    }
   },
   {
+   "label": "Open-ended 'reasonable regulation'",
+   "wider": {
+    "bill": "SB 1346",
+    "status": "open"
+   },
+   "narrower_status": "closed",
+   "closing": {
+    "bill": "HB 2186",
+    "version": "PN 3373"
+   }
+  },
+  {
    "label": "Partial-coverage gaps (classes of municipalities not reached)",
    "wider": {
     "bill": "SB 1346",
@@ -218,6 +266,14 @@
     {
      "direction": "high",
      "reason": "Short-term-rental or deed-restriction workarounds (open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Reclassification (zoning land out of the districts the permission reaches) (open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Non-adoption (no ordinance, no default) (partly open): not priced by the model"
     }
    ],
    "p10": 20,
@@ -260,6 +316,18 @@
     {
      "direction": "high",
      "reason": "Short-term-rental or deed-restriction workarounds (open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Reclassification (zoning land out of the districts the permission reaches) (open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Non-adoption (no ordinance, no default) (partly open): not priced by the model"
+    },
+    {
+     "direction": "high",
+     "reason": "Open-ended 'reasonable regulation' (open): not priced by the model"
     }
    ],
    "p10": 102,
@@ -302,6 +370,16 @@
    "status": "open"
   },
   {
+   "bill": "HB 2186",
+   "label": "Reclassification (zoning land out of the districts the permission reaches)",
+   "status": "open"
+  },
+  {
+   "bill": "HB 2186",
+   "label": "Non-adoption (no ordinance, no default)",
+   "status": "partly open"
+  },
+  {
    "bill": "SB 1346",
    "label": "Fees set high enough to stop projects",
    "status": "partly open"
@@ -324,6 +402,21 @@
   {
    "bill": "SB 1346",
    "label": "Short-term-rental or deed-restriction workarounds",
+   "status": "open"
+  },
+  {
+   "bill": "SB 1346",
+   "label": "Reclassification (zoning land out of the districts the permission reaches)",
+   "status": "open"
+  },
+  {
+   "bill": "SB 1346",
+   "label": "Non-adoption (no ordinance, no default)",
+   "status": "partly open"
+  },
+  {
+   "bill": "SB 1346",
+   "label": "Open-ended 'reasonable regulation'",
    "status": "open"
   }
  ],

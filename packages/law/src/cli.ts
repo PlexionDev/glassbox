@@ -39,7 +39,7 @@ import { docx } from "./docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "./render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, type Kind, type StarterBill } from "./starter.ts";
 import { buildNHStarterBill, checkNHStarterBill, NH_TEMPLATES } from "./starter_nh.ts";
-import { estimates, library, loopholeRecords, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, statusText, type BillNo, type Finding } from "./loopholes.ts";
+import { estimates, library, loopholeRecords, MIDDLE_NOT_ASSESSED, prevalencePA, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, statusText, type BillNo, type Finding } from "./loopholes.ts";
 import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, starterEstimatesExtract, starterEstimatesHtml, starterReportHtml, verifyExtract, verifyStarterExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
 import { checkTarget, reachHtml, type CheckResult } from "./reach.ts";
@@ -321,7 +321,7 @@ export function nhTargets(snaps: any[], lib: ReturnType<typeof library>) {
   return (["adu", "missing_middle"] as Kind[]).map((kind) => {
     const bill = buildNHStarterBill(kind, {}, snaps);
     return { kind, bill, name: `Starter bill: ${bill.name}`, findings: scanStarter(bill, snaps, lib, NH_TEMPLATES.act.reach_statute),
-      ...(kind === "missing_middle" ? { notModeled: { decision_deadline: "the model's approval clock covers ADU pro formas only, not middle housing." } } : {}) };
+      ...(kind === "missing_middle" ? { notModeled: { decision_deadline: "the model's approval clock covers ADU pro formas only, not middle housing." }, notAssessed: MIDDLE_NOT_ASSESSED } : {}) };
   });
 }
 
@@ -371,7 +371,10 @@ function loopholes(v: Record<string, any>): number {
   if (homeOf(v) === "NH") return loopholesNH(v);
   const snaps = loadSnapshots(!!v.fixture);
   const pa = snaps[0];
-  const lib = library(snaps);
+  // Pennsylvania prevalence from the local implementation tracker, when it is beside the package (D-200).
+  const tracker = join(REPO, "assumptions/local_implementation/42.json");
+  const prev = prevalencePA(existsSync(tracker) ? readJson(tracker) : null);
+  const lib = library(snaps).map((e) => (prev[e.id] ? { ...e, prevalence_pa: prev[e.id] } : e));
   const findings = { "HB 2186": scan("HB 2186", snaps, lib), "SB 1346": scan("SB 1346", snaps, lib) } as Record<BillNo, Finding[]>;
   const out = v.out ?? join(REPO, "outputs/law/loopholes");
   const docs = runSettings(pa, snaps);

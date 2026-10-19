@@ -140,6 +140,13 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   (`include_adoption_default`, `adoption_deadline_year`), filled with the enacted MCA 76-2-345(5) (a town that
   has not adopted rules by the date reviews under the section; non-complying rules are void). No enacted clause in
   the library fits the missing-middle bills or New Hampshire's ADU bill, so they stay flagged.
+- **Loophole library additions (D-200):** twelve categories: reclassification (rezoning land out of the districts
+  the permission reaches), non-adoption (no ordinance and no default; closed by an adoption default or a 'void' or
+  'supersedes' rule; partly by a permission stated directly), and open-ended "reasonable regulation" (open when the
+  text leaves the permission subject to it). Parity rules ("no more restrictive than ... single-family") now close
+  design rules. Middle-housing scans say which loopholes are not assessed for middle housing. Where
+  `assumptions/local_implementation/42.json` is beside the package, the report gives Pennsylvania prevalence per
+  category (of the 73 tracked municipalities whose rule is known, how many have the practice).
 - **Cross-act transplants (D-200):** a clause written for another act (HB 2185's Title 53 chapter into the MPC or
   RSA 674; Maine's and Montana's statutes into RSA 674) keeps its preference tier and is marked "transplanted from
   ... into ..." in the provenance. A §4e check runs a definition diff: each term the source act defined and the bill
@@ -283,6 +290,22 @@ The commands:
 
 Generic jurisdictions are **Partial**: only their main zoning-enabling chapter is collected in L8. Drafting rules,
 introduced bills and the reach map wait for a later step, and nothing more is claimed.
+
+## Replication (D-200)
+
+From a clean checkout, offline unless stated:
+
+1. `make test-law` rebuilds every golden from the committed fixture snapshots and compares byte for byte
+   (starter bills, reach checks, the loophole scan); `uv run python -m pipeline.law.pa fixture` (also `nh`,
+   `states`) rebuilds the fixture snapshots from the small committed extracts.
+2. `make law-data` (network, through the access gate) acquires the corpus into `data/law/`; `make law-replicate`
+   then checks it against the committed text-hash manifests (`packages/law/manifests/`): raw files against their
+   recorded checksums, stored texts against the manifests, and the generic adapters' snapshots rebuilt from `raw/`.
+   A re-acquisition on another day differs where the publishers changed their texts; the re-pull's diff reports say
+   where.
+3. `make law-starter`, `make law-loopholes` and `make law-reach` (model runs through the documented command line)
+   rebuild the exports; every output names its law inputs (`law_inputs`: each snapshot's date and SHA-256) and the
+   model version it was tested against (`model-pin.json`), and the R14 validator checks every number against its run.
 
 ## Keeping current (L9)
 

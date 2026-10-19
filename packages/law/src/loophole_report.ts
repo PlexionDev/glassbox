@@ -84,7 +84,8 @@ function findingHtml(lib: LibraryEntry[], f: Finding, est: Estimate | undefined,
   const ev = e.cases.length ? `<ul>${e.cases.map((c) => `<li>${h(c.state)}, ${c.year}: ${h(c.source)}, "${h(c.quote)}"${c.note ? ` (${h(c.note)})` : ""}</li>`).join("")}</ul><p>Evidence grade: ${h(e.grade ?? "")}. ${h(e.grade_reason)}</p>`
     : `<p>${h(e.no_case ?? "No documented case found.")}</p>`;
   const cl = e.closing.length ? `<ul>${e.closing.map((c) => `<li>${h(c.state)} ${c.year} (enacted): ${h(c.source)}, "${h(c.quote)}"</li>`).join("")}</ul>` : `<p>${h(e.no_closing ?? "No enacted closing clause in the collected texts.")}</p>`;
-  return `<h3>${h(e.label)}: ${h(f.status)}</h3><p>${h(f.detail)}</p><p>How it can be used: ${h(e.tactic)} ${h(e.mechanism)}</p><p>${impact}</p><p>Official records (practices other states' legislatures have since prohibited):</p>${ev}<p>Closing clauses (official enacted text, clause library):</p>${cl}`;
+  const prev = e.prevalence_pa ? `<p>Pennsylvania prevalence: ${e.prevalence_pa.with} of ${e.prevalence_pa.known} tracked municipalities whose rule is known ${h(e.prevalence_pa.what)} (${e.prevalence_pa.tracked} tracked; ${h(e.prevalence_pa.source)}).</p>` : "";
+  return `<h3>${h(e.label)}: ${h(f.status)}</h3><p>${h(f.detail)}</p><p>How it can be used: ${h(e.tactic)} ${h(e.mechanism)}</p><p>${impact}</p>${prev}<p>Official records (practices other states' legislatures have since prohibited):</p>${ev}<p>Closing clauses (official enacted text, clause library):</p>${cl}`;
 }
 
 const STYLE = "<style>body{font:11pt/1.45 Georgia,serif;max-width:46em;margin:2em auto;color:#111;background:#fff}table{border-collapse:collapse;font-size:9pt}td,th{border:1px solid #999;padding:2pt 4pt}</style>";
@@ -107,7 +108,7 @@ ${per("SB 1346")}
 
 /** The durability report for starter bills (New Hampshire, L7): one section per target, each finding as above. A
  *  modeled loophole the model cannot estimate for the target's housing type says so (`notModeled`). */
-export function starterReportHtml(lib: LibraryEntry[], targets: { name: string; findings: Finding[]; notModeled?: Record<string, string> }[], estimatesBody: string | null,
+export function starterReportHtml(lib: LibraryEntry[], targets: { name: string; findings: Finding[]; notModeled?: Record<string, string>; notAssessed?: string }[], estimatesBody: string | null,
   ests: Estimate[], asOf: string, state: string, note: string): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${h(`Durability report: ${state} starter bills`)}</title>
 ${STYLE}</head><body>
@@ -115,7 +116,7 @@ ${STYLE}</head><body>
 <p>${h(DISCLAIMER)} Law snapshot ${h(asOf)}.</p>
 <p>${h(note)}</p>
 ${estimatesBody ? `<section>${estimatesBody}</section>` : "<p>Homes at stake: impact not computed (no model run loaded).</p>"}
-${targets.map((t) => `<h2>${h(t.name)}</h2>\n${t.findings.map((f) => findingHtml(lib, f, ests.find((x) => x.bill === t.name && x.category === f.category), t.notModeled?.[f.category])).join("\n")}`).join("\n")}
+${targets.map((t) => `<h2>${h(t.name)}</h2>\n${t.notAssessed ? `<p>${h(t.notAssessed)}</p>\n` : ""}${t.findings.map((f) => findingHtml(lib, f, ests.find((x) => x.bill === t.name && x.category === f.category), t.notModeled?.[f.category])).join("\n")}`).join("\n")}
 </body></html>
 `;
 }

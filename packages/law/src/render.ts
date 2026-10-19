@@ -102,6 +102,32 @@ export const leverLabel = (p: { id: string }) => p.id.replace(/_/g, " ").replace
 /** The benchmark size in a limit is an R14 definition literal; no other digit may appear outside an anchor. */
 const digitsAsLiterals = (t: string) => t.replace(/600 sq ft/g, '<span class="k" data-lit="def">600 sq ft</span>');
 
+const x = (run: any, ptr: string) => { const v = get(run, ptr); if (v === undefined) throw new Error(`run file: ${ptr} missing`); return `<span class="n" data-src="run" data-path="${ptr}" data-rule="exact">${h(String(v))}</span>`; };
+const dp1 = (run: any, ptr: string) => `<span class="n" data-src="run" data-path="${ptr}" data-rule="dp1">${(get(run, ptr) as number).toFixed(1)}</span>`;
+
+/** The run's years, economy and decisive assumption, each only when the run file holds it (D-200). */
+function context(run: any, bill: StarterBill): string {
+  const items: string[] = [];
+  const fy = get(run, "/forecast_years");
+  if (Array.isArray(fy) && fy.length) items.push(`<li>Years: ${x(run, "/forecast_years/0")} to ${x(run, `/forecast_years/${fy.length - 1}`)}.</li>`);
+  if (typeof get(run, "/treasury_10y_used/pct") === "number" && typeof get(run, "/conditions/cost_to_value_drift_pct") === "number")
+    items.push(`<li>Economy: the <span class="k" data-lit="def">10-year</span> Treasury is held at ${dp1(run, "/treasury_10y_used/pct")}% (its ${x(run, "/treasury_10y_used/year")} average), and construction costs grow at the pace of home values plus ${x(run, "/conditions/cost_to_value_drift_pct")}% a year. The figures compare policies under one economy; they do not forecast the cycle.</li>`);
+  const i = bill.bill === "missing_middle" ? 1 : 0;
+  const at = get(run, `/scenarios/${i}/decisive_assumption/five_year_total_p50_at`);
+  if (at && typeof at === "object" && Object.keys(at).length >= 2 && typeof get(run, `/scenarios/${i}/decisive_assumption/assumption`) === "string") {
+    const keys = Object.keys(at).sort((a, b) => Number(a.replace(/^\D+/, "")) - Number(b.replace(/^\D+/, "")));
+    const ptr = (k: string) => `/scenarios/${i}/decisive_assumption/five_year_total_p50_at/${k.replace(/~/g, "~0").replace(/\//g, "~1")}`;
+    items.push(`<li>Decisive assumption${bill.bill === "adu" ? " (detached ADUs)" : ""}: ${s(run, `/scenarios/${i}/decisive_assumption/assumption`)}. Across its tested values the central estimate moves from ${n(run, ptr(keys[0]!))} to ${n(run, ptr(keys.at(-1)!))}.</li>`);
+  }
+  return items.length ? `<h2>Years, economy and the decisive assumption</h2>\n<ul>${items.join("\n")}</ul>` : "";
+}
+
+/** Local standards the bill leaves in force (not-modeled rows on practices it leaves open): each pushes the estimate high. */
+function localStandards(bill: StarterBill): string {
+  const left = bill.lever_settings.provisions.filter((p) => p.mapping === "not_modeled" && p.bias === "over" && (p as any).category && (p as any).included !== false);
+  return left.length ? `<li>Local standards the bill leaves in force (not modeled; each pushes the estimate high): ${left.map((p) => h(leverLabel(p))).join("; ")}.</li>` : "";
+}
+
 /** Headline scenario and the benchmark whose district balance the run reports, per bill kind. */
 export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/increment_vs_baseline/five_year_total", counts: "adu_benchmark", countsLabel: "the detached ADU benchmark" },
   missing_middle: { headline: "/scenarios/1/increment_vs_baseline/five_year_total", counts: "missing_middle_benchmark", countsLabel: "the missing-middle benchmark" } } as const;
@@ -123,11 +149,15 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachL
 <ul><li>Homes likely to be permitted over five years under current law (baseline): ${rng(run, "/baseline/five_year_total")}.</li>
 <li>With the starter bill's provisions, relative to current law: ${rng(run, sc.headline)} more homes.</li>${clock}</ul>
 <p>Confidence: the <span class="k" data-lit="interval">80%</span> range is the statement of confidence; the middle value is not a point forecast.</p>
+${context(run, bill)}
 <h2>Districts and chamber summary</h2>
 <p>District effects not computed. The run file holds no per-district increments, and the district balance it does hold is the same with and without the bill, so it cannot show the bill's effect by district. Computing per-district increments would change the model's output, which waits on a project decision (interim wording).</p>
 <h2>Limits</h2>
 <ul><li>District effects are not computed (see above).</li>
 <li>${h(reachLimit).replace(/D-\d{3}/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
+${localStandards(bill)}
+<li>Fiscal effects (local tax revenue, service and infrastructure costs) are not estimated.</li>
+<li>Supply alone is not an affordability policy: the figures count homes likely to be permitted, not who can afford them.</li>
 <li>Provisions not modeled, each with the direction of the bias it leaves and its limit${nm.length ? ":" : ": none."}${nm.length ? `<ul>${nm.map((p) => `<li>${h(leverLabel(p))}${(p as any).included === false ? " (left out of this bill)" : ""}: bias ${p.bias}. ${digitsAsLiterals(h(p.reason ?? ""))}</li>`).join("")}</ul>` : ""}</li>
 ${run.reproduce?.model_code_sha256 !== MODEL_PIN.model_code_sha256 ? "<li>The run's model code differs from the model version this law package was tested against.</li>" : ""}
 <li>${h(bill.edited ? "Impact figures reflect the provisions as generated; edited language has not been re-analyzed." : "The figures reflect the provisions as generated.")}</li></ul>
