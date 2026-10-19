@@ -861,3 +861,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged frozen BLS snapshots and source ratification after re-review APPROVE. | Branch reviewed; tests and golden green on the merge |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-219: state-width diagnosis on training rows (pipeline/d219_diagnose.py, validation/d219/diagnosis.json); design held for Paul | critic review; make test; rules-check |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-219 critic fixes (production's own coverage reported, options incl. state-level recalibration, pool labels, size-weighted common part, input SHA-256s) | critic re-review APPROVE |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the state-width diagnosis (critic APPROVE). | Branch reviewed; tests and golden green on the merge |
