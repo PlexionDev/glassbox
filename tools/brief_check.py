@@ -71,6 +71,7 @@ QUOTE_FIELDS = {
     "run_id", "model_code_sha256", "command", "source", "version", "assumptions_versions", "note",
     "bill", "title", "prime_sponsor", "session", "as_of", "last_action", "section", "reading",
     "label", "variant", "what_if", "limits", "method", "measure", "not_additive", "why_decisive", "assumption",
+    "district",  # D-205: legislative district identifiers ("001"), quoted as identifiers, not numbers
 }
 PREFIX_FIELDS = {"model_code_sha256", "table_sha256", "fetched_at"}
 
@@ -141,6 +142,8 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
         if rule == "str":
             if not (isinstance(value, str) and text == value):
                 return f"text {text!r} != value {value!r}"
+            if field == "district" and not (re.fullmatch(r"/district_increments/(lower|upper)/\d+/district", pointer) and re.fullmatch(r"[0-9]{1,3}[A-Z]?", text)):
+                return f"district identifier {text!r} at {pointer!r}: only /district_increments/<chamber>/<i>/district ids are quoted"
             if re.search(r"\d", text) and field not in QUOTE_FIELDS:
                 return f"string field {field!r} carries digits but is not a listed quote field"
             return None

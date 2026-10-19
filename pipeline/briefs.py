@@ -833,24 +833,65 @@ def tornado_table(c: Ctx, r: str, sens: str, n: int = 5) -> tuple[list, list]:
     return [["Assumption"], ["Evidence"], ["Low setting → homes"], ["High setting → homes"]], rows
 
 
-def districts_blocks(c: Ctx, r: str, scenario: str | None) -> list[tuple]:
+DISTRICT_TOP = 10  # rows per chamber in the full brief's district table (largest central increments); every district is in the run file and the app
+
+
+def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = False) -> list[tuple]:
     lr = "/long_range_context/counts"
-    if scenario is not None and not c.s[r].has(f"{lr}/{escape_token(scenario)}"):
-        return [("p", ["District results are not available for this lever: the run's district balance covers the benchmark "
-                       "scenarios only. Per-district increments are not in this run's output file."])]
+    di = "/district_increments"
+    out: list[tuple] = []
+    have_inc = scenario is not None and c.s[r].has(f"{di}/scenarios") and scenario in c.s[r].v(f"{di}/scenarios")
+    if scenario is not None and not have_inc and not c.s[r].has(f"{lr}/{escape_token(scenario)}"):
+        return [("p", ["District results are not available for this lever: the run's district results cover the benchmark "
+                       "scenarios, the ADU bills and the levers the run splits by district (district_increments)."])]
+    if have_inc:
+        scen_ids = c.s[r].v(f"{di}/scenarios")
+        main = "adu_all_types" if all_types and "adu_all_types" in scen_ids else scenario
+        det = all_types and main == "adu_all_types"
+        out.append(("p", ["Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared "
+                          "out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, "
+                          "only the population outside that place), so each range is the district's own. Balance = net household growth "
+                          "against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with "
+                          "the reform. The districts with the largest central figures are shown; every district is in the run file and the app. "
+                          "Districts the reform does not reach show no range."]))
+        for label, ch in (("State House districts", "lower"), ("State Senate districts", "upper")):
+            n = len(pointer_get(c.s[r].data, f"{di}/{ch}"))
+            # every pointer the ranking reads is recorded (c.s[r].v), so the pruned extract ranks the same way
+            hp = lambda i: f"{di}/{ch}/{i}/homes_added_five_year/{escape_token(main)}"
+            reached = [i for i in range(n) if c.s[r].has(hp(i) + "/reached") and c.s[r].v(hp(i) + "/reached") is True]
+            p50 = lambda i: c.s[r].v(hp(i) + "/homes_added_five_year/p50")
+            top = sorted(reached, key=lambda i: (-p50(i), i))[:DISTRICT_TOP]
+            if not top:
+                continue
+            rows = []
+            for i in top:
+                b = f"{di}/{ch}/{i}"
+                inc = f"{b}/homes_added_five_year/{escape_token(main)}/homes_added_five_year"
+                row = [[c.text(r, b + "/district")], [*c.rng(r, inc), " (central ", c.n(r, inc + "/p50"), ")"]]
+                if det:
+                    d2 = f"{b}/homes_added_five_year/adu_benchmark/homes_added_five_year"
+                    row.append([*c.rng(r, d2)] if c.s[r].has(d2) and c.s[r].v(d2) else ["—"])
+                bal = lambda k: [c.n(r, f"{b}/balance_2027_2031/{k}/p50")] if c.s[r].has(f"{b}/balance_2027_2031/{k}") else ["—"]
+                row += [bal("current_law"), bal(escape_token(main))]
+                rows.append(row)
+            heads = [[label[:-1].replace("districts", "district")], ["Homes added, ", Lit("interval", "80%"), " range"]] + ([["Detached ADUs alone"]] if det else []) + \
+                    [["Balance, current law (central)"], ["Balance, with this reform (central)"]]
+            out.append(("table", heads, rows, set(range(1, len(heads)))))
     rows = []
     for label, key in (("State House districts", "lower_districts"), ("State Senate districts", "upper_districts"), ("Counties", "counties")):
         base_b = f"{lr}/baseline/central/{key}"
         row = [[label], [c.n(r, base_b + "/short_term_shortage", "int"), " of ", c.n(r, base_b + "/areas", "int")]]
-        if scenario:
+        if scenario and c.s[r].has(f"{lr}/{escape_token(scenario)}"):
             base_s = f"{lr}/{escape_token(scenario)}/central/{key}"
             row.append([c.n(r, base_s + "/short_term_shortage", "int"), " of ", c.n(r, base_s + "/areas", "int")])
         rows.append(row)
-    heads = [["Area"], ["Short of homes, current law"]] + ([["Short of homes, with this reform"]] if scenario else [])
-    return [("p", ["Districts and counties where net household growth over the five years exceeds new homes plus vacant homes "
-                   "returned to use (long-range context block, central release speed; each county's balance is shared out to "
-                   "districts by population). Per-district increments are not in this run's output file."]),
+    heads = [["Area"], ["Short of homes, current law"]] + ([["Short of homes, with this reform"]] if scenario and c.s[r].has(f"{lr}/{escape_token(scenario)}") else [])
+    split_note = (" These counts share each county's figure over all its districts by population, including places the bill does not "
+                  "reach; the district table above does not." if have_inc and c.s[r].has("/excluded_places/places") and c.s[r].v("/excluded_places/places") else "")
+    out += [("p", ["Count of districts and counties short of homes over the five years (central release speed); a reform adds few homes "
+                   "next to household growth in most districts, so these counts can be the same with and without it." + split_note]),
             ("table", heads, rows, {1, 2})]
+    return out
 
 
 def net_homes_blocks(c: Ctx, r: str, with_mh_lever: bool = False) -> list[tuple]:
@@ -994,7 +1035,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
         for b in durability_blocks(c, spec):
             full.add(*b)
     full.add("h2", ["District results"])
-    for b in districts_blocks(c, r, spec.scenario if spec.kind != "lever" else spec.block):
+    for b in districts_blocks(c, r, spec.scenario if spec.kind != "lever" else spec.block, all_types=spec.bill in ("hb2186", "sb1346")):
         full.add(*b)
     full.add("h2", ["Limits and disclosures"])
     full.add("ul", limits_for(c, spec, r, True) + lever_limits(c, spec))

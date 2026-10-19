@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { SHARE_GAP_LIMIT, allocate, economyLimits, economyResults, missingRunFlags, planStates, shareGap, type BundlesConfig } from "../../app/scripts/build-bundles.ts";
+import { SHARE_GAP_LIMIT, districtFigures, economyLimits, economyResults, missingRunFlags, planStates, shareGap, type BundlesConfig } from "../../app/scripts/build-bundles.ts";
 import { loadBundle } from "../../app/lib/loader.ts";
 import { loadMaskedStates } from "../../app/scripts/no-inspection-check.ts";
 
@@ -71,10 +71,25 @@ test("share gap between the run's district shares and the block crosswalk", () =
   assert.deepEqual(shareGap(lr, { senate: { "001": { "42001": 0.52, "42003": 0.01 } }, house: {} }), { max: 0.020000000000000018, pairs: 2, at: "senate 001, county 42001" });
 });
 
-test("district allocation weights county ranges by population share", () => {
-  const counties = new Map([["42001", { p10: 10, p50: 20, p90: 40 }], ["42003", { p10: 100, p50: 200, p90: 400 }]]);
-  assert.deepEqual(allocate([{ geoid: "42001", share_of_county: 1 }, { geoid: "42003", share_of_county: 0.25 }], counties), { p10: 35, p50: 70, p90: 140 });
-  assert.throws(() => allocate([{ geoid: "42005", share_of_county: 1 }], counties), /no result/);
+test("district figures (D-205) come from the run's district_increments: own percentiles, detached line, balance, pointer, not-reached", () => {
+  const r = (a: number, b: number, c: number) => ({ p10: a, p50: b, p90: c });
+  const row = (d: string, all: ReturnType<typeof r> | null, det: ReturnType<typeof r> | null) => ({ district: d,
+    homes_added_five_year: { adu_all_types: { reached: !!all, homes_added_five_year: all }, adu_benchmark: { reached: !!det, homes_added_five_year: det } },
+    balance_2027_2031: { current_law: r(-9, -5, -1), adu_all_types: r(-8, -4, 0) } });
+  const run = { run_id: "x", district_increments: { decision: "D-205", scenarios: ["adu_benchmark", "adu_all_types"], limits: [],
+    checks: { districts_sum_to_state_per_draw: { "lower:adu_all_types": true, "upper:adu_all_types": true }, districts_not_reached: {} },
+    lower: [row("001", r(4, 6, 9), r(1, 2, 3)), row("181", null, null)], upper: [row("01", r(7, 8, 12), r(2, 3, 4))] } };
+  const f = districtFigures(run, "adu_all_types");
+  assert.deepEqual(f.districts.house["001"], r(4, 6, 9));
+  assert.deepEqual(f.districts.house["181"], r(0, 0, 0));
+  assert.equal(f.detail.house["181"]!.reached, false);
+  assert.deepEqual(f.detail.house["001"]!.detached, r(1, 2, 3));
+  assert.deepEqual(f.detail.senate["01"]!.balance_with, r(-8, -4, 0));
+  assert.equal(f.detail.house["001"]!.source, "/district_increments/lower/0/homes_added_five_year/adu_all_types");
+  assert.equal(f.perDraw, true);
+  assert.equal(districtFigures(run, "adu_benchmark").perDraw, false, "a scenario the run did not check is not marked checked");
+  assert.throws(() => districtFigures({ run_id: "y" }, "adu_all_types"), /no district_increments/);
+  assert.throws(() => districtFigures(run, "tod_benchmark"), /has no tod_benchmark/);
 });
 
 test("run-flag check compares flag/value pairs, not substrings", () => {

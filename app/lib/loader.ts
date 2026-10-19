@@ -86,7 +86,7 @@ export function parseManifest(raw: unknown): Manifest {
   const scenarios: ScenarioDef[] = (raw.scenarios as unknown[]).map((s, i) => {
     if (!isObj(s)) return fail(`scenarios[${i}] is not an object`);
     for (const k of ["id", "bill", "label", "measure", "unit"] as const) if (!isStr(s[k])) fail(`scenarios[${i}].${k} missing`);
-    if (!CHAMBERS.includes(s.chamber_of_origin as Chamber)) fail(`scenarios[${i}].chamber_of_origin must be house or senate`);
+    if (s.chamber_of_origin !== undefined && !CHAMBERS.includes(s.chamber_of_origin as Chamber)) fail(`scenarios[${i}].chamber_of_origin must be house or senate`);
     if (ids.has(s.id as string)) fail(`duplicate scenario id "${String(s.id)}"`);
     ids.add(s.id as string);
     return s as unknown as ScenarioDef;
@@ -97,11 +97,11 @@ export function parseManifest(raw: unknown): Manifest {
   return { ...(raw as unknown as Manifest), scenarios, draws: draws as number | null };
 }
 
-function checkSummary(s: unknown, where: string): Summary {
+function checkSummary(s: unknown, where: string, signed = false): Summary {
   if (!isObj(s) || !isNum(s.p10) || !isNum(s.p50) || !isNum(s.p90)) {
     throw new BundleError("draws_invalid", `${where}: needs numeric p10, p50, p90`);
   }
-  if (s.p10 < 0) throw new BundleError("draws_invalid", `${where}: negative value`);
+  if (!signed && s.p10 < 0) throw new BundleError("draws_invalid", `${where}: negative value`);
   if (!(s.p10 <= s.p50 && s.p50 <= s.p90)) throw new BundleError("draws_invalid", `${where}: p10 <= p50 <= p90 violated`);
   return s as unknown as Summary;
 }
@@ -150,7 +150,19 @@ export function validateDraws(m: Manifest, raw: unknown): { draws: DrawsFile | S
       if (!isObj(raw.state_total) || raw.state_total[sid] === undefined) throw new BundleError("missing_series", `state_total/${sid}: missing summary`);
       checkSummary(raw.state_total[sid], `state_total/${sid}`);
     }
-    warnings.push("summaries only: district totals cannot be checked against the state total draw by draw");
+    const pd = raw.per_draw_check as { passed?: unknown } | undefined;
+    if (pd !== undefined && (!isObj(pd) || typeof pd.passed !== "boolean")) return bad("per_draw_check must be an object with a boolean passed");
+    if (pd?.passed === false) return bad("per_draw_check failed: the run's districts do not add to the state total draw by draw");
+    if (raw.detail !== undefined) {
+      if (!isObj(raw.detail)) return bad("detail must be an object");
+      for (const [ch, byD] of Object.entries(raw.detail)) for (const [d, per] of Object.entries(isObj(byD) ? byD : {})) for (const [sid, x] of Object.entries(isObj(per) ? per : {})) {
+        if (!isObj(x) || typeof x.reached !== "boolean" || typeof x.source !== "string") return bad(`detail.${ch}.${d}.${sid} needs reached and source`);
+        for (const k of ["detached", "balance_current_law", "balance_with"]) if (x[k] !== undefined && x[k] !== null) checkSummary(x[k], `detail/${ch}/${d}/${sid}/${k}`, k.startsWith("balance"));
+      }
+    }
+    warnings.push(pd?.passed
+      ? "summaries of the run's own district draws: the run checked that districts add to the state total in every draw"
+      : "summaries only: district totals cannot be checked against the state total draw by draw");
     return { draws: raw as unknown as SummariesFile, warnings };
   }
 

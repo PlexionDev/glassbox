@@ -25,8 +25,8 @@ export interface ScenarioDef {
   id: string;
   /** Official bill label, e.g. "HB 2186". */
   bill: string;
-  /** Chamber the bill was introduced in. */
-  chamber_of_origin: Chamber;
+  /** Chamber the bill was introduced in (absent for a generic reform benchmark, which no chamber introduced). */
+  chamber_of_origin?: Chamber;
   label: string;
   /** When the figures are another scenario's, the label saying so (e.g. HB 2186 shown with the ADU benchmark). */
   stand_in?: string;
@@ -92,10 +92,27 @@ export interface DrawsFile {
   districts: Partial<Record<Chamber, DistrictDraws>>;
 }
 
+/** D-205: one district's figures for one scenario beyond its range, read from the run file's district_increments. */
+export interface DistrictDetail {
+  /** False where the bill reaches no home in the district (e.g. SB 1346 in Philadelphia): no range is shown. */
+  reached: boolean;
+  /** For an all-ADU-types headline: the detached ADUs alone, as their own line. */
+  detached?: Summary | null;
+  /** The district's shortage balance 2027–2031 (negative = short of homes), under current law and with the bill. */
+  balance_current_law?: Summary | null;
+  balance_with?: Summary | null;
+  /** JSON Pointer into the run file holding this district's row (the source of every figure here). */
+  source: string;
+}
+
 export interface SummariesFile {
   mode: "summaries";
   state_total?: Record<string, Summary>;
   districts: Partial<Record<Chamber, DistrictSummaries>>;
+  /** D-205: the run's own per-draw check that each chamber's districts add to the state total (district_increments). */
+  per_draw_check?: { run_id: string; passed: boolean; source: string };
+  /** D-205: chamber -> district -> scenario -> detail. */
+  detail?: Partial<Record<Chamber, Record<string, Record<string, DistrictDetail>>>>;
 }
 
 export interface DistrictRow {

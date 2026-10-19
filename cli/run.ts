@@ -28,6 +28,7 @@ import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "h
 import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
+import { districtIncrements, outsidePlaceShares } from "./district-increments.ts";
 import { noticeFor, suppressTerminal } from "./no-inspection.ts";
 import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
 import {
@@ -2362,6 +2363,8 @@ async function main(): Promise<void> {
   // report-only block: it reads the demographic projection, the baseline and scenario permits and the net vacant returns
   // above, feeds nothing back, and draws its own parameters on their own seeded streams (seed XOR hash of each id).
   // Not run as of a past date (the demographic inputs postdate any cutoff, D-072).
+  // D-205: the long-range block's current-law district balance draws for 2027–2031 (central speed), for the district increments.
+  let districtBaselineBalance2031: Record<"upper" | "lower", Map<string, Float64Array>> | undefined;
   const longRangeOut = asOf ? { status: "not run as of a past date (reporting block; the demographic projection inputs postdate the cutoff)", label: LONG_RANGE_LABEL }
     : demo.counties.length === 0 ? { status: "not run: no county demographics for this state", label: LONG_RANGE_LABEL } : await (async () => {
     const lrFile = parseYaml(readFileSync(LR_PARAMS, "utf8")) as AssumptionFile;
@@ -2447,6 +2450,7 @@ async function main(): Promise<void> {
             for (const p of x.parts) if (!comp.has(p.county) && p.share > 0) missingParts.add(`${ch} ${x.district}: ${p.county}`);
             const b = weightedSum(x.parts.filter((p) => comp.has(p.county)).map((p) => ({ x: comp.get(p.county)!.balance, w: p.share })), n, draws);
             const last = b[n - 1]!; for (let d = 0; d < draws; d++) sumDist[d]! += last[d]!;
+            if (v.id === "baseline" && sp === "central") ((districtBaselineBalance2031 ??= { upper: new Map(), lower: new Map() })[ch]).set(x.district, b[at(SHORT_TERM_LAST_YEAR)]!);
             const f = flagOf(b, threshold), o = districtOut[ch][di]!;
             if (sp === "central") { o.variants[v.id] = { ...f, ...bal(b) }; if (v.id === "baseline") o.panel_note = panelNote(f, threshold); }
             else o.release_speed[sp][v.id] = f;
@@ -2629,6 +2633,33 @@ async function main(): Promise<void> {
   if (REFIT && values["place-structure"] === "1" && existsSync(`${REFIT}/place_1_range_errors.json`)) runId.update(readFileSync(`${REFIT}/place_1_range_errors.json`));
   const id = runId.digest("hex").slice(0, 12);
 
+  // D-205: per-district increments for every scenario of this run (state House = lower, state Senate = upper).
+  const districtIncrementsOut = asOf ? undefined : await (async () => {
+    const shares = await districtCountyShares(DATA, stateFips);
+    if (!shares.upper.length && !shares.lower.length) return undefined;
+    const outside = await outsidePlaceShares(DATA, EXCLUDE);
+    // Exclusion scope: --exclude-places scales every lot- or home-based county increment (c.reformReach: benchmarks,
+    // lot size, lot-size cap, commercial land, approval clock, single stair, manufactured housing); the TOD station
+    // areas are not split by place (exclusionOut.not_applied).
+    const notReachedByExclusion = new Set(["tod_benchmark"]);
+    type Res = { scenario: string; counties: { geoid: string }[]; countyYearDraws?: Float64Array[][] };
+    const named: [string, Res | undefined][] = [
+      ...[adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : []), ...(aduAll ? [aduAll] : [])].map((r): [string, Res] => [r.scenario, r]),
+      ["min_lot_size_scenario", lotSize], ["commercial_by_right_scenario", commercial], ["lot_size_cap_scenario", lotCap],
+      ["approval_clock_scenario", clock], ["single_stair_scenario", stair?.costChannel], ["manufactured_housing_scenario", mfd as Res | undefined],
+    ];
+    const notSplit: Record<string, string> = {};
+    if (officeConv) notSplit.office_conversion_scenario = "estimated for two downtown office markets, not county by county";
+    const scen = named.filter(([, r]) => r).flatMap(([id, r]) => {
+      if (!r!.countyYearDraws) { notSplit[id] = "the scenario keeps no county-year draws"; return []; }
+      return [{ id, counties: r!.counties, countyYearDraws: r!.countyYearDraws, exclusionApplies: !notReachedByExclusion.has(id) }];
+    });
+    const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031 });
+    // An accounting identity, not a test of the model: districts must add to the state draw by draw.
+    const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k);
+    if (failed.length) throw new Error(`district increments do not add to the state total draw by draw: ${failed.join(", ")}`);
+    return { ...out, ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) };
+  })();
   const out = {
     run_id: id,
     reproduce: {
@@ -2898,6 +2929,7 @@ async function main(): Promise<void> {
     ],
     rent_price_effects: rentPriceOut,
     long_range_context: longRangeOut,
+    ...(districtIncrementsOut ? { district_increments: districtIncrementsOut } : {}),
     ...(economyOut ? { economy_conditions: economyOut } : {}),
     ...(SLK ? { stress_scenario: {
       id: "high_lockin", label: "stress scenario, not a forecast", fitted: false, setting: SLK.level, decision: "D-165",

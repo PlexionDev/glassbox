@@ -3,7 +3,7 @@
 
 # Pennsylvania: Office-to-residential conversion with a capped gap grant, estimated effect relative to no conversion programme, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">6d5bff191751</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span>
+Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">8d818f4b7a3d</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span>
 
 ## Bottom line
 
@@ -80,7 +80,7 @@ The lever input that moves the high end of the range most when pinned at its low
 
 ## District results
 
-District results are not available for this lever: the run's district balance covers the benchmark scenarios only. Per-district increments are not in this run's output file.
+District results are not available for this lever: the run's district results cover the benchmark scenarios, the ADU bills and the levers the run splits by district (district_increments).
 
 ## Limits and disclosures
 
@@ -135,7 +135,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">6d5bff191751</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">99eac08e40e383d7</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>.
+Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">8d818f4b7a3d</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">60599379e2235721</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

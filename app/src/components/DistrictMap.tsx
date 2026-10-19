@@ -6,11 +6,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MlMap, GeoJSONSource, MapMouseEvent } from "maplibre-gl";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
-import { MAP_MEASURES, chambersPresent, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
+import { MAP_MEASURES, chambersPresent, detailFor, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { mapColors } from "../theme/map-colors.ts";
 import { MarketContext, MarketContextError, hasMarketContext, usePulse } from "./MarketContext.tsx";
 import { Tabs } from "./Tabs.tsx";
+import { DistrictDetailLines, RangeText } from "./DistrictFigure.tsx";
 
 function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -161,7 +162,19 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
             const estimate = (
             <div aria-live="polite">
               {detail.map(({ s, st }) => (
-                <p key={s.id}><strong>{s.bill}</strong>{s.stand_in && <> <span className="badge badge-stand-in">{s.stand_in}</span></>}: likely to be permitted, 80% range {formatCount(st.p10)} to {formatCount(st.p90)} added {s.unit}, median {formatCount(st.p50)}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
+                <div key={s.id}>
+                  {(() => {
+                    const dt = detailFor(bundle, chamber, selected, s.id);
+                    const head = <><strong>{s.bill}</strong>{s.stand_in && <> <span className="badge badge-stand-in">{s.stand_in}</span></>}</>;
+                    if (dt && !dt.reached) return <p>{head}: does not reach this district (no homes added; no range).</p>;
+                    return (
+                      <>
+                        <p>{head}: likely to be permitted over five years, 80% range {dt ? <RangeText s={st} path={`${dt.source}/homes_added_five_year`} run={s.run_id} /> : <>{formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)})</>} added {s.unit}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
+                        {dt && <DistrictDetailLines d={dt} runId={s.run_id} />}
+                      </>
+                    );
+                  })()}
+                </div>
               ))}
               {lr?.note && (
                 <div className="long-range" role="note" aria-label="Long-range context">

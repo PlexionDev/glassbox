@@ -54,7 +54,11 @@ test("PA SB 1346 keeps its 14-day clause on a separate line and flags its sensit
   assert.match(clock.steps[0]!.source!, /approval_clock_scenario/);
   assert.equal(clock.in_headline, undefined); // the 14-day clause is never inside the headline
   const manifest = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "manifest.json"), "utf8")) as { note: string };
-  assert.match(manifest.note, /SB 1346 does not reach 2 municipalities/);
+  assert.match(manifest.note, /SB 1346 does not reach Philadelphia or Pittsburgh: districts wholly inside them show no range/);
+  const draws = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "draws.json"), "utf8"));
+  assert.equal(draws.per_draw_check.passed, true);
+  assert.equal(draws.detail.house["181"].sb1346.reached, false, "a Philadelphia House district: SB 1346 shows no range (D-205)");
+  assert.equal(draws.detail.house["181"].hb2186.reached, true);
 });
 
 test("PA ADU bills (D-175; Paul, 2026-10-18): headline on all ADU types, detached and each other type as lines inside it", () => {

@@ -98,7 +98,7 @@
  },
  "reproduce": {
   "command": "make setup && make data && node cli/run.ts --state 33",
-  "model_code_sha256": "99eac08e40e383d7",
+  "model_code_sha256": "60599379e2235721",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -287,7 +287,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "97f48db70537",
+ "run_id": "bd7d7b0d042c",
  "scenarios": [
   {
    "increment_vs_baseline": {
@@ -419,8 +419,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 4369144,
-  "full_run_sha256": "2dacb6cdc4c3373a4285f2528dab97fbc07bb3b6e937ceda2753a5954028aa19",
+  "full_run_bytes": 4737682,
+  "full_run_sha256": "e05cf5c3cb63f0b2c97eea37001538b7882815da8f5a324b374b51f84721c290",
   "remake": "make briefs-runs"
  }
 }

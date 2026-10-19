@@ -1,0 +1,165 @@
+/**
+ * Per-district increments (D-205, Paul 2026-10-19: "each bill's estimated homes added per legislative district ... is
+ * required now"): for every scenario in a run, the homes it adds over the five years in each state House (lower) and
+ * state Senate (upper) district, with p10 / p50 / p90, and each district's shortage balance 2027–2031 without and with it.
+ *
+ * Allocation: each county's five-year increment, draw by draw, times the district's share of the county, summed over the
+ * district's county parts, so the percentiles are true district percentiles and districts add to the state draw by draw.
+ *   shares   the ones the district shortage balance already uses (long-range block): the district part's share of the
+ *            county's ACS 2020–2024 population (B01001 county parts, summary levels 612 / 622);
+ *   except   in a county holding a place a bill excludes (--exclude-places, e.g. SB 1346: Philadelphia, Pittsburgh), whose
+ *            county increment already leaves that place out: the district part's share of the county's 2020 census
+ *            population OUTSIDE the excluded places (2020 blocks, sld_block_assignment, D-081), so a district wholly
+ *            inside an excluded place gets exactly 0 and no range; a district partly inside gets only its outside share.
+ * Balance:  each district's 2027–2031 balance under current law (the long-range block's district balance, central release
+ *           speed) and with each scenario = that draw + the district's increment draw (the balance's reform term over
+ *           2027–2031 is the scenario's increment), so with- and without-bill columns differ by exactly the increment.
+ * Limits:   districts get county figures shared out by population: a county's homes are spread evenly over its people, not
+ *           located where lots or transit are (no sub-county model); ACS and 2020 block shares differ slightly; districts
+ *           are the current plans (TIGER 2026, D-081); city (--place) results are not split by district.
+ */
+
+import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
+import { range } from "../model/index.ts";
+
+export type Chamber = "upper" | "lower";
+export type Shares = Record<Chamber, { district: string; parts: { county: string; share: number }[] }[]>;
+type R = { p10: number; p50: number; p90: number };
+
+const r0 = (x: R): R => ({ p10: Math.round(x.p10), p50: Math.round(x.p50), p90: Math.round(x.p90) });
+
+/** Per county (with an excluded place) and chamber: district -> share of the county's 2020 population outside the excluded places. */
+export async function outsidePlaceShares(dir: string, exclude: { place: string; county: string }[]): Promise<Record<Chamber, Map<string, Map<string, number>>>> {
+  const out: Record<Chamber, Map<string, Map<string, number>>> = { upper: new Map(), lower: new Map() };
+  if (!exclude.length) return out;
+  const counties = [...new Set(exclude.map((e) => e.county))].sort();
+  const places = new Set(exclude.map((e) => e.place));
+  const file = await asyncBufferFromFile(`${dir}/districts/sld_block_assignment.parquet`);
+  const meta = await parquetMetadataAsync(file);
+  const bi = meta.schema.slice(1).findIndex((s) => s.name === "block");
+  const cols = ["block", "county", "place", "pop", "sldu_district", "sldl_district"];
+  type Row = { block: string; county: string; place: string | null; pop: number | bigint; sldu_district: string | null; sldl_district: string | null };
+  const rows: Row[] = [];
+  let start = 0;
+  for (const g of meta.row_groups) {
+    const n = Number(g.num_rows);
+    const s = bi >= 0 ? g.columns[bi]?.meta_data?.statistics : undefined;
+    const min = s?.min_value ?? s?.min, max = s?.max_value ?? s?.max;
+    const hit = min === undefined || max === undefined || counties.some((c) => String(max) >= c && String(min) <= `${c}~`);
+    if (hit) for (const r of (await parquetReadObjects({ file, columns: cols, rowStart: start, rowEnd: start + n })) as unknown as Row[]) if (counties.includes(r.county)) rows.push(r);
+    start += n;
+  }
+  for (const c of counties) {
+    const inside = rows.filter((r) => r.county === c && !places.has(String(r.place ?? "")));
+    const tot = inside.reduce((a, r) => a + Number(r.pop), 0);
+    for (const [ch, col] of [["upper", "sldu_district"], ["lower", "sldl_district"]] as const) {
+      const m = new Map<string, number>();
+      for (const r of inside) { const d = r[col]; if (d && d !== "ZZZ") m.set(d, (m.get(d) ?? 0) + Number(r.pop)); }
+      for (const [d, p] of m) m.set(d, tot > 0 ? p / tot : 0);
+      out[ch].set(c, m);
+    }
+  }
+  return out;
+}
+
+/** `exclusionApplies`: the run's --exclude-places reach this scenario's county increment (all but TOD, D-093). */
+export interface ScenarioDraws { id: string; counties: { geoid: string }[]; countyYearDraws: Float64Array[][]; exclusionApplies: boolean }
+
+export function districtIncrements(a: {
+  shares: Shares; outside: Record<Chamber, Map<string, Map<string, number>>>; exclude: { place: string; county: string }[];
+  scenarios: ScenarioDraws[]; draws: number; baselineBalance2031?: Record<Chamber, Map<string, Float64Array>>;
+}): Record<string, unknown> {
+  const excludedCounties = new Set(a.exclude.map((e) => e.county));
+  const checks: Record<string, unknown> = { districts_sum_to_state_per_draw: {} as Record<string, boolean>, districts_not_reached: {} as Record<string, string[]>,
+    share_of_districts_with_relative_range_at_least_0_9_of_state: {} as Record<string, number>,
+    median_district_relative_width_over_state: {} as Record<string, number>,
+    district_ranges_not_narrower_than_state: {} as Record<string, boolean> };
+  const RW_FLOOR = 0.9; // a district's relative range should be about as wide as the state's or wider (D-205)
+  const unrounded = new Map<string, R>(); // `${ch}:${scenario}:${district}` -> unrounded range, for the width checks
+  // county five-year totals by draw, per scenario
+  const totals = a.scenarios.map((s) => {
+    const m = new Map<string, Float64Array>();
+    s.counties.forEach((c, i) => {
+      const t = new Float64Array(a.draws);
+      for (const yd of s.countyYearDraws[i]!) for (let d = 0; d < a.draws; d++) t[d]! += yd[d]!;
+      m.set(c.geoid, t);
+    });
+    return m;
+  });
+  const out: Record<Chamber, unknown[]> = { upper: [], lower: [] };
+  for (const ch of ["lower", "upper"] as const) {
+    // parts per district: ACS shares, replaced in counties with an excluded place by the outside-place 2020 shares
+    const partsOf = (dIdx: number, applies: boolean) => {
+      const x = a.shares[ch][dIdx]!;
+      if (!applies) return x.parts;
+      const ps = x.parts.filter((p) => !excludedCounties.has(p.county));
+      for (const c of excludedCounties) {
+        const w = a.outside[ch].get(c)?.get(x.district);
+        if (w !== undefined && w > 0) ps.push({ county: c, share: w });
+      }
+      return ps;
+    };
+    // a district in an excluded county with no outside share is still listed (share 0) if the ACS shares named it
+    const stateSum = a.scenarios.map(() => new Float64Array(a.draws));
+    const relWidth = (r: R) => (r.p90 - r.p10) / Math.max(1, Math.abs(r.p50));
+    const rows = a.shares[ch].map((x, di) => {
+      const psOf = (k: number) => partsOf(di, a.scenarios[k]!.exclusionApplies);
+      const ps = partsOf(di, true);
+      const sc: Record<string, unknown> = {};
+      const bal: Record<string, unknown> = {};
+      const base = a.baselineBalance2031?.[ch].get(x.district);
+      if (base) bal.current_law = r0(range(base));
+      a.scenarios.forEach((s, k) => {
+        const v = new Float64Array(a.draws);
+        const ps = psOf(k);
+        for (const p of ps) { const t = totals[k]!.get(p.county); if (t) for (let d = 0; d < a.draws; d++) v[d]! += p.share * t[d]!; }
+        for (let d = 0; d < a.draws; d++) stateSum[k]![d]! += v[d]!;
+        const reached = ps.some((p) => p.share > 0 && totals[k]!.has(p.county) && totals[k]!.get(p.county)!.some((y) => y !== 0));
+        if (!reached) {
+          ((checks.districts_not_reached as Record<string, string[]>)[`${ch}:${s.id}`] ??= []).push(x.district);
+          sc[s.id] = { reached: false, homes_added_five_year: null };
+        } else { const rv = range(v); unrounded.set(`${ch}:${s.id}:${x.district}`, rv); sc[s.id] = { reached: true, homes_added_five_year: r0(rv) }; }
+        // Draw d of the balance and draw d of the increment share the baseline draw (both index baseline.countyYearDraws).
+        if (base) bal[s.id] = r0(range(Float64Array.from(base, (b, d) => b + v[d]!)));
+      });
+      return { district: x.district, parts: ps.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)), basis: excludedCounties.has(p.county) ? "2020 blocks outside excluded places" : "ACS 2020-2024 population" })),
+        ...(excludedCounties.size ? { parts_for_scenarios_the_exclusions_do_not_reach: x.parts.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)) })) } : {}),
+        homes_added_five_year: sc, ...(base ? { balance_2027_2031: bal } : {}) };
+    });
+    a.scenarios.forEach((s, k) => {
+      const st = new Float64Array(a.draws);
+      for (const t of totals[k]!.values()) for (let d = 0; d < a.draws; d++) st[d]! += t[d]!;
+      let ok = true;
+      for (let d = 0; d < a.draws; d++) if (Math.abs(stateSum[k]![d]! - st[d]!) > 1e-6 * Math.max(1, Math.abs(st[d]!))) ok = false;
+      (checks.districts_sum_to_state_per_draw as Record<string, boolean>)[`${ch}:${s.id}`] = ok;
+      const sr = range(st);
+      // widths from the unrounded district draws (rounding distorts districts of a few homes)
+      const reached = rows.map((r) => unrounded.get(`${ch}:${s.id}:${r.district}`)).filter((x): x is R => !!x && x.p50 >= 1);
+      const key = `${ch}:${s.id}`;
+      const ratio = reached.map((x) => relWidth(x) / Math.max(1e-12, relWidth(sr))).sort((p, q) => p - q);
+      (checks.share_of_districts_with_relative_range_at_least_0_9_of_state as Record<string, number>)[key] =
+        ratio.length ? Number((ratio.filter((x) => x >= RW_FLOOR).length / ratio.length).toFixed(3)) : 0;
+      const med = ratio.length && relWidth(sr) > 0 ? Number(ratio[Math.floor(ratio.length / 2)]!.toFixed(3)) : 0;
+      (checks.median_district_relative_width_over_state as Record<string, number>)[key] = med;
+      (checks.district_ranges_not_narrower_than_state as Record<string, boolean>)[key] = !ratio.length || med >= RW_FLOOR;
+    });
+    out[ch] = rows;
+  }
+  return {
+    decision: "D-205",
+    method: "Each county's five-year increment (net of substitution), draw by draw, times the district's share of the county, summed over the district's county parts; "
+      + "shares = the district shortage balance's (ACS 2020-2024 population of the district's part of the county, B01001 summary levels 612/622), except in counties holding a place the run excludes "
+      + "(--exclude-places) and for scenarios the exclusions reach (all but TOD, D-093), where the share is the part's 2020 census population outside the excluded places (2020 blocks, D-081), so districts wholly inside an excluded place get 0 and no range. "
+      + "Percentiles are of the district's own draws. Balance 2027-2031: the district's current-law balance draw (long-range block, central release speed) plus the district's increment draw.",
+    limits: [
+      "County figures shared out by population: homes are spread over a county's people, not placed where lots, transit or demand are (no sub-county model), so a district's figure is its population share of its counties' homes.",
+      "Shares come from ACS 2020-2024 county parts (and 2020 blocks in counties with an excluded place); the two bases differ slightly. In a county with an excluded place, the county figure is scaled by the housing stock outside the place (ACS B25024) and shared out by population outside it (2020 blocks).",
+      "Districts are the current plans (Census TIGER 2026, D-081); a district's p10 and p90 are its own (not a sum of county percentiles); district medians do not add to the state median, but each draw adds to the state draw.",
+      "City (--place) results are not split by district.",
+    ],
+    checks_note: "relative width = (p90 - p10) / max(1, p50) from the unrounded district draws, districts with a median of at least 1 home; "
+      + "district_ranges_not_narrower_than_state = the median district's relative width is at least 0.9 times the state's. Where a scenario's spread comes mostly from statewide parameters shared by every district (single stair, TOD), district relative widths come out close to the state's while each district's absolute width is far smaller; "
+      + "districts not reached = every county part's increment is zero in every draw (no lots, stops or places the scenario reaches), shown without a range",
+    scenarios: a.scenarios.map((s) => s.id), excluded_places: a.exclude.map((e) => `${e.place}:${e.county}`), checks, lower: out.lower, upper: out.upper,
+  };
+}

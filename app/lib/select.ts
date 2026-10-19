@@ -1,5 +1,5 @@
 /** Selectors: turn a validated bundle into the rows the pages show. */
-import { CHAMBERS, type Bundle, type Chamber, type DistrictScenarioStat, type LongRangeDistrict, type Summary } from "./contract.ts";
+import { CHAMBERS, type Bundle, type Chamber, type DistrictDetail, type DistrictScenarioStat, type LongRangeDistrict, type Summary } from "./contract.ts";
 import { summarize } from "./stats.ts";
 
 export function districtIds(b: Bundle, chamber: Chamber): string[] {
@@ -42,4 +42,9 @@ export function measureValue(s: Summary, m: MapMeasure): number {
 /** A district's long-range result (E-094), or null when the bundle has none for it. */
 export function longRangeFor(b: Bundle, chamber: Chamber, id: string): LongRangeDistrict | null {
   return b.longRange?.districts[chamber]?.[id] ?? null;
+}
+
+/** D-205: a district's detail for one scenario (reached, detached line, balance, run-file pointer), or null when the bundle has none. */
+export function detailFor(b: Bundle, chamber: Chamber, id: string, scenario: string): DistrictDetail | null {
+  return b.draws.mode === "summaries" ? b.draws.detail?.[chamber]?.[id]?.[scenario] ?? null : null;
 }

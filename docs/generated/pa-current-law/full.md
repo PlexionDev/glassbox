@@ -3,7 +3,7 @@
 
 # Pennsylvania: homes likely to be permitted under current law and five benchmark reforms, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-State brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">19a32886c102</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span>
+State brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">95d299a942a2</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits (Census BPS); scenarios are relative to current law</span>
 
 ## Bottom line
 
@@ -62,7 +62,7 @@ Current-law homes over five years when one setting changes, others varying. The 
 
 ## District results
 
-Districts and counties where net household growth over the five years exceeds new homes plus vacant homes returned to use (long-range context block, central release speed; each county's balance is shared out to districts by population). Per-district increments are not in this run's output file.
+Count of districts and counties short of homes over the five years (central release speed); a reform adds few homes next to household growth in most districts, so these counts can be the same with and without it.
 
 | Area | Short of homes, current law |
 | --- | ---: |
@@ -123,7 +123,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">19a32886c102</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">99eac08e40e383d7</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42</span></code>.
+Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">95d299a942a2</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">60599379e2235721</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

@@ -4,7 +4,7 @@
  */
 import { Fragment, useMemo, useState } from "react";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
-import { chambersPresent, districtIds, districtName, statFor } from "../../lib/select.ts";
+import { chambersPresent, detailFor, districtIds, districtName, statFor } from "../../lib/select.ts";
 import { formatCount, summarize } from "../../lib/stats.ts";
 import { RangeBar } from "./RangeBar.tsx";
 
@@ -38,7 +38,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
   return (
     <>
       <p>
-        Each cell gives the 80% range (the 10th to the 90th percentile of the simulated futures) and the median, in {scenarios[0]?.unit ?? "homes"}. Measure: {scenarios[0]?.measure}. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
+        Each cell gives the 80% range (the 10th to the 90th percentile of the simulated futures) and the median, in {scenarios[0]?.unit ?? "homes"}. Measure: {scenarios[0]?.measure}. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : bundle.draws.per_draw_check?.passed ? "Each district's range is its own (from the run's district draws); districts in a chamber add up to the state total in every draw (checked in the run)." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
       </p>
 
       <section aria-label="State totals" className="grid-auto">
@@ -96,10 +96,13 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                 <th scope="row">{r.name}</th>
                 {scenarios.map((s) => {
                   const st = r.stats[s.id]!;
+                  const dt = detailFor(bundle, chamber, r.id, s.id);
+                  if (dt && !dt.reached) return <td colSpan={3} key={s.id} className="text-small">Not reached by the bill (no range)</td>;
+                  const p = dt ? `${dt.source}/homes_added_five_year` : undefined;
                   return (
                     <Fragment key={s.id}>
-                      <td className="num">{formatCount(st.p10)} to {formatCount(st.p90)}</td>
-                      <td className="num">{formatCount(st.p50)}</td>
+                      <td className="num"><span data-path={p && `${p}/p10`} data-run={s.run_id}>{formatCount(st.p10)}</span> to <span data-path={p && `${p}/p90`} data-run={s.run_id}>{formatCount(st.p90)}</span></td>
+                      <td className="num"><span data-path={p && `${p}/p50`} data-run={s.run_id}>{formatCount(st.p50)}</span></td>
                       <td><RangeBar lo={st.p10} mid={st.p50} hi={st.p90} max={max} /></td>
                     </Fragment>
                   );
@@ -114,7 +117,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
         </table>
       </div>
       {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
-      <p className="text-note">Medians of different districts do not add to the state median. Benefit is shown by district, not by party or vote.</p>
+      <p className="text-note">Medians of different districts do not add to the state median. Select a district on the map page for the detached ADUs alone and its shortage balance without and with the bill. Benefit is shown by district, not by party or vote.</p>
     </>
   );
 }

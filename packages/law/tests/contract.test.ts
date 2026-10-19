@@ -183,3 +183,18 @@ test("model pin (D-201): model/src, cli/run.ts and the assumption versions match
   const other = { ...run, reproduce: { ...run.reproduce, model_code_sha256: MODEL_PIN.model_code_sha256, assumptions_versions: ["baseline-v9"] } };
   assert.match(impactSection(runBundleFromRunFile(other)).join("\n"), /assumption versions differ from those this package was tested against/);
 });
+
+test("run bundle (D-205): per-district increments carried with their run-file pointers; schema-valid; masked states carry none", () => {
+  const run = JSON.parse(readFileSync(join(PKG, "fixtures/run-bundle/synthetic_run_42.json"), "utf8"));
+  const r = { p10: 1, p50: 2, p90: 3 };
+  run.district_increments = { scenarios: ["adu_benchmark"], lower: [{ district: "001", homes_added_five_year: { adu_benchmark: { reached: true, homes_added_five_year: r } }, balance_2027_2031: { current_law: r, adu_benchmark: r } }],
+    upper: [{ district: "01", homes_added_five_year: { adu_benchmark: { reached: false, homes_added_five_year: null } } }] };
+  const ref = runBundleFromRunFile(run);
+  assert.equal(validate(RUN_BUNDLE_SCHEMA, ref).length, 0, JSON.stringify(validate(RUN_BUNDLE_SCHEMA, ref)));
+  const d = (ref.results as any).districts[0];
+  assert.equal(d.scenario, "adu_benchmark");
+  assert.deepEqual(d.rows.map((x: any) => [x.chamber, x.district, x.reached, x.pointer]), [["lower", "001", true, "/district_increments/lower/0"], ["upper", "01", false, "/district_increments/upper/0"]]);
+  assert.equal(d.rows[1].homes_added_five_year, null);
+  const masked = runBundleFromRunFile({ ...run, state_fips: "53", reproduce: { ...run.reproduce, command: run.reproduce.command.replace("--state 42", "--state 53") } });
+  assert.ok(masked.results.masked && !("districts" in masked.results));
+});

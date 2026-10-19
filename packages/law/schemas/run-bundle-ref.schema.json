@@ -43,7 +43,36 @@
                 }
               }
             },
-            "excluded_places": {"type": "array", "items": {"type": "string"}}
+            "excluded_places": {"type": "array", "items": {"type": "string"}},
+            "districts": {
+              "description": "D-205: per-district five-year increments of each scenario (state House = lower, state Senate = upper), each district's 2027-2031 balance under current law and with the scenario, and the JSON Pointer into the run file that holds them",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["scenario", "rows"],
+                "properties": {
+                  "scenario": {"type": "string", "minLength": 1},
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["chamber", "district", "reached", "homes_added_five_year", "balance_current_law", "balance_with", "pointer"],
+                      "properties": {
+                        "chamber": {"enum": ["lower", "upper"]},
+                        "district": {"type": "string"},
+                        "reached": {"type": "boolean"},
+                        "homes_added_five_year": {"oneOf": [{"$ref": "#/$defs/range"}, {"type": "null"}]},
+                        "balance_current_law": {"oneOf": [{"$ref": "#/$defs/range"}, {"type": "null"}]},
+                        "balance_with": {"oneOf": [{"$ref": "#/$defs/range"}, {"type": "null"}]},
+                        "pointer": {"type": "string", "pattern": "^/district_increments/(lower|upper)/[0-9]+$"}
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         {
