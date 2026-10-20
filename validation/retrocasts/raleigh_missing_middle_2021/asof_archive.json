@@ -3,7 +3,7 @@
  "case_id": "raleigh_missing_middle_2021",
  "as_of_date": "2020-12-31",
  "built_on": "2026-10-20",
- "build_code_commit": "40081e61ec5c8be6a44b2d54e202007d47c867f8",
+ "build_code_commit": "9b724d335ce584fa26ccbc70b16dd8ef1ca182ef",
  "build_command": "GLASSBOX_ASOF_DIR=outputs/asof uv run python -m pipeline.retrocast build raleigh_missing_middle_2021",
  "acs_vintage": 2019,
  "last_year": {
@@ -515,7 +515,7 @@
  ],
  "archive": {
   "file": "raleigh_missing_middle_2021_asof_2020-12-31.tar.gz",
-  "sha256": "f0cf762d64677c7429ed721447affda6ce59e82efa90c45b0787224a4ea14a81",
+  "sha256": "d30aad567efa785cbc87b21540cb113b90f8b65425fd4997265d4d282e4a0ab0",
   "bytes": 6493817,
   "location": "outputs/asof_archive/raleigh_missing_middle_2021_asof_2020-12-31.tar.gz"
  },
@@ -567,7 +567,7 @@
    "place_2_4_range_errors.json": "matches committed"
   },
   "ok": true,
-  "code_commit": "40081e61ec5c8be6a44b2d54e202007d47c867f8",
+  "code_commit": "9b724d335ce584fa26ccbc70b16dd8ef1ca182ef",
   "code_paths": [
    "cli",
    "model",
