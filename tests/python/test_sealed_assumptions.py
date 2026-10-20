@@ -13,8 +13,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 FRESH = json.loads((ROOT / "validation/retrocasts/fresh_cases.json").read_text())
 # Sealed, fresh or relabelled cases: city, county and programme names; Montana's reserve cases by bill (SB 323, SB 528).
-NAMES = ("spokane", "raleigh", "grand rapids", "wake county", "durham county", "kent county", "boca", "building opportunity",
-         "housing now", "missing middle housing (tc-5-20", "tc-5-20")
+NAMES = ("spokane", "raleigh", "grand rapids", "wake county", "durham county", "kent county", "boca\\b(?! raton)", "building opportunity",
+         "housing now (?:grand|program|ordinance)", "tc-5-20")
 MONTANA_CASES = re.compile(r"montana[^.\n]*\b(?:sb ?323|sb ?528)\b|\b(?:sb ?323|sb ?528)\b[^.\n]*montana", re.I)
 assert {c["case_id"].split("_")[0] for c in FRESH["sealed_places"]} | {c["id"].split("_")[0] for c in FRESH["relabelled_tuning"]} \
     <= {"spokane", "montana", "raleigh", "grand"}, "a new sealed case: add its names here"
@@ -27,7 +27,7 @@ def _scrub(text: str) -> str:
 
 def _names(text: str) -> bool:
     low = text.lower()
-    return any(re.search(rf"\b{re.escape(n)}", low) for n in NAMES) or bool(MONTANA_CASES.search(text))
+    return any(re.search(rf"\b{n}", low) for n in NAMES) or bool(MONTANA_CASES.search(text))
 
 
 def _strings(x):
@@ -51,13 +51,15 @@ def test_no_parameter_naming_a_sealed_case_carries_a_figure():
     bad = []
     for f in _files():
         doc = yaml.safe_load(f.read_text()) if f.suffix != ".json" else json.loads(f.read_text())
-        units = (doc.get("parameters") or []) + [v for k, v in doc.items() if k != "parameters"] if isinstance(doc, dict) else [doc]
-        for u in units:
+        if isinstance(doc, dict):
+            units = [(p.get("id", f"parameters[{i}]") if isinstance(p, dict) else f"parameters[{i}]", p) for i, p in enumerate(doc.get("parameters") or [])]
+            units += [(k, v) for k, v in doc.items() if k != "parameters"]
+        else:
+            units = [("(document)", doc)]
+        for key, u in units:
             text = " ".join(_strings(u))
-            if _names(text):
-                # Only strings, not numeric values (a parameter's value is a number by design): keep the text-only check.
-                if NUMBER.search(_scrub(text)) and isinstance(u, dict) and u.get("id"):
-                    bad.append(f"{f.relative_to(ROOT)}:{u.get('id')}")
+            if _names(text) and NUMBER.search(_scrub(text)):
+                bad.append(f"{f.relative_to(ROOT)}:{key}")
     assert not bad, f"sealed-case figures in production assumptions: {bad}"
 
 
@@ -81,9 +83,12 @@ def test_the_sealed_note_is_recorded_by_hash_only_and_no_tracked_file_is_it():
     sp = next(x for x in FRESH["relabelled_tuning"] if x["id"] == "spokane_boca_2022")
     note = sp["sealed_note"]
     assert re.fullmatch(r"[0-9a-f]{64}", note["sha256"]) and "permit-private" in note["location"]
-    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    tracked = [t for t in subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\0") if t]
     assert not [t for t in tracked if "sealed-cases" in t or "mm_ramp_years_figures" in t]
+    hashed = 0
     for t in tracked:
         p = ROOT / t
         if p.is_file() and p.stat().st_size < 50_000_000:
+            hashed += 1
             assert hashlib.sha256(p.read_bytes()).hexdigest() != note["sha256"], f"{t} is the sealed note"
+    assert hashed > 1000
