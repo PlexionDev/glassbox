@@ -54,6 +54,9 @@ def main(run=subprocess.run) -> int:
         "adu_uptake": adu,
         "demand": "no observable truth yet (D-057)",
     }
+    n_missing = len(adu.get("test_set", {}).get("not_scored", []))
+    if n_missing:
+        print(f"ADU final test: {n_missing} county-year(s) of the D-082 set could not be scored (listed with reasons in the file)")
     crossval.final(results)
     print(f"Written: {crossval.FINAL.name}")
     return 0

@@ -92,8 +92,11 @@ def main(run=subprocess.run) -> int:
     commit = run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     for d in STALE:
         shutil.rmtree(ROOT / d, ignore_errors=True)
-    before = sorted(str(f.relative_to(ROOT)) for d in PUBLISHED for f in (ROOT / d).rglob("*.json"))
-    shutil.rmtree(PREVIOUS, ignore_errors=True)
+    # The published files as committed at the tag (not the folders, which an interrupted attempt may have half-remade).
+    before = sorted(x for x in run(["git", "ls-files", "--", *PUBLISHED], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+                    if x.endswith(".json"))
+    if PREVIOUS.exists():
+        raise SystemExit(f"{PREVIOUS.relative_to(ROOT)} exists from an earlier attempt: compare or move it aside by hand, then rerun")
     for d in PUBLISHED:  # moved aside: every published file must be remade at the tag
         if (ROOT / d).exists():
             (PREVIOUS / d).parent.mkdir(parents=True, exist_ok=True)
