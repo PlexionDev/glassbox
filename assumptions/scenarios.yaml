@@ -482,11 +482,11 @@ parameters:
     value: 3
     distribution: { type: uniform, min: 2, max: 5 }
     units: years
-    source: Modeling judgment informed by Spokane and Oregon
+    source: Modeling judgment informed by a sealed tuning case (Spokane, D-077) and Oregon; figures held in the sealed note
     citation: >-
-      Spokane middle-housing share of permits 3–4% (2020–22) → 8% (2023) → 10%
-      (2024) → 17% (2025) after July 2022 interim rules (Spokane Journal of Business)
-    rationale: Uptake was still climbing three years after Spokane's reform; Portland's figures cover the first three years.
+      Informed by a sealed tuning case (Spokane, D-077) and Oregon; figures held in the sealed note (outside the
+      repository with the sealed-case material; SHA-256 in validation/retrocasts/fresh_cases.json, D-232)
+    rationale: Middle-housing uptake can keep rising for several years after a reform; Portland's figures cover the first three years.
     evidence: judgment
     last_reviewed: 2026-10-14
 
