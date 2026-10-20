@@ -2624,6 +2624,9 @@ async function main(): Promise<void> {
   if (MHL) { runId.update(readFileSync(MHL_PARAMS)); runId.update(readFileSync(MH_SHIPMENTS)); } // E-087: likewise, with its shipments file
   if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); runId.update(readFileSync(OC_RENTS)); } // E-091/E-092: likewise, with its query and rent files
   if (insTrend) runId.update(readFileSync(INSURANCE_TREND)); // E-136: the insurance trend (not read as of a past date)
+  // D-229: the district allocation's basis places come from bills/definitions; they enter the run id and reproduce.
+  const DISTRICT_BASIS = basisPlaces(stateFips);
+  if (DISTRICT_BASIS.length) runId.update(`district-basis|${JSON.stringify(DISTRICT_BASIS)}`);
   const codeHash = createHash("sha256");
   for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) {
     const src = readFileSync(`model/src/${f}`);
@@ -2675,10 +2678,13 @@ async function main(): Promise<void> {
     const shares = await districtCountyShares(DATA, stateFips);
     if (!shares.upper.length && !shares.lower.length) return undefined;
     // D-229: one allocation basis for every run of the state: the places any bill run excludes (bills/definitions).
-    const basis = basisPlaces(stateFips);
+    const basis = DISTRICT_BASIS;
     const excludedKeys = new Set(EXCLUDE.map((e) => `${e.place}:${e.county}`));
     // Fixture data directories carry no 2020 block assignment; there the basis cannot be applied and the run says so.
     const haveBlocks = existsSync(`${DATA}/districts/sld_block_assignment.parquet`);
+    for (const b of basis) if (EXCLUDE.some((e) => e.county === b.county) && !excludedKeys.has(`${b.place}:${b.county}`))
+      throw new Error(`district allocation: county ${b.county} has a basis place this run excludes and one it reaches (${b.place}); not supported (D-229)`);
+    const basisInRun = basis.filter((b) => contexts.some((c) => c.geoid === b.county) && !excludedKeys.has(`${b.place}:${b.county}`));
     const reached = !haveBlocks ? [] : basis.filter((b) => !excludedKeys.has(`${b.place}:${b.county}`) && !EXCLUDE.some((e) => e.county === b.county) && contexts.some((c) => c.geoid === b.county));
     const { outside, inside } = await placeSplitShares(DATA, [...EXCLUDE, ...reached]);
     const split = reached.length ? await (async () => {
@@ -2703,7 +2709,7 @@ async function main(): Promise<void> {
       return [{ id, counties: r!.counties, countyYearDraws: r!.countyYearDraws, exclusionApplies: !notReachedByExclusion.has(id) }];
     });
     const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}) });
-    if (!haveBlocks && basis.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
+    if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
     const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k);
     if (failed.length) throw new Error(`district increments do not add to the state total draw by draw: ${failed.join(", ")}`);
@@ -2714,6 +2720,7 @@ async function main(): Promise<void> {
     reproduce: {
       command,
       model_code_sha256: codeHash.digest("hex").slice(0, 16),
+      ...(DISTRICT_BASIS.length ? { district_basis_places: DISTRICT_BASIS.map((b) => `${b.place}:${b.county}`) } : {}),
       assumptions_versions: [...files.map((f) => f.version), ...(cbrFile ? [cbrFile.version] : []), ...(lscFile ? [lscFile.version] : [])],
       data_mode: provenance.mode,
       data_versions: provenance.sources.map((s) => ({ source: s.id, version: s.version, fetched_at: s.fetched_at, table_sha256: s.output_sha256 })),

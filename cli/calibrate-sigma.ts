@@ -53,6 +53,8 @@ const { values: cliOpts } = parseArgs({ options: { "final-test": { type: "string
 async function main(): Promise<void> {
   const FINAL_OUT = cliOpts["final-test"];
   const freezeTag = FINAL_OUT ? requireFreezeTag("calibrate-sigma --final-test (the locked ADU set, D-082)") : undefined; // before any data is read
+  if (FINAL_OUT && (process.env.GLASSBOX_SIGMA_EXPOSURE || process.env.GLASSBOX_SIGMA_LEVEL || process.env.GLASSBOX_UPTAKE_COVARIATES))
+    throw new Error("--final-test scores the adopted method only: unset GLASSBOX_SIGMA_EXPOSURE, GLASSBOX_SIGMA_LEVEL and GLASSBOX_UPTAKE_COVARIATES");
   if (FINAL_OUT && existsSync(FINAL_OUT)) throw new Error(`${FINAL_OUT} exists: the locked ADU set is scored once (D-057, D-082)`);
   const scen = parseYaml(readFileSync("assumptions/scenarios.yaml", "utf8")) as AssumptionFile;
   const bench = parseYaml(readFileSync("assumptions/benchmarks.yaml", "utf8")) as AssumptionFile;
@@ -255,14 +257,21 @@ async function main(): Promise<void> {
       return { county, class: rs[0]!.class, county_years: rs.length, actual: a, estimated: Math.round(e), log_error: Number(Math.log((a + 0.5) / (e + 0.5)).toFixed(3)) };
     });
     const med = (xs: number[]) => { const v = [...xs].sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)]! : null; };
-    const expected = new Set<string>();
-    for (const cn of new Set(all.map((o) => o.county))) for (const y of new Set(all.map((o) => o.year))) if ((spec.counties.includes(cn) && spec.years.includes(y)) || spec.allCountiesYears.includes(y)) expected.add(`${cn}|${y}`);
+    // Coverage from the raw HCD rows (not the filtered ones): every final-test county-year in the table is scored or
+    // listed with the reason it could not be.
     const scored = new Set(rowsOut.map((r) => `${r.county}|${r.year}`));
+    const rawFinal = aduFinalTestRows(adu.map((r) => ({ ...r, county_name: String(r.county_name).replace(/ County$/, ""), year: Number(r.year) })), spec);
+    const dropped = rawFinal.filter((r) => !scored.has(`${r.county_name}|${r.year}`)).map((r) => {
+      const k = byName.get(r.county_name), a = k ? acs.get(k.geoid) : undefined;
+      return { county: r.county_name, year: r.year, reason: !k ? "no county permit valuation (cost scaler)" : !a?.units_1_detached ? "no ACS single-family detached count" : "no ACS median gross rent" };
+    });
+    const yearsPresent = [...new Set(rawFinal.map((r) => r.year))].sort();
     writeFileSync(FINAL_OUT, JSON.stringify({
       decision: "D-229 (item 11; the D-082 set)", freeze_tag: freezeTag, rule,
       method: "the adopted ADU uptake method (σ from the single-level fit, uptake level per county type, home-value β; E-015, D-051, D-057) fitted on every tuning row, then estimated for each final-test county-year; nothing is refitted on the test rows",
       test_set: { counties: spec.counties, years: spec.years, all_counties_years: spec.allCountiesYears, county_years_scored: rowsOut.length,
-        every_test_county_year_in_the_data_scored: [...expected].every((k) => scored.has(k)) },
+        county_years_in_the_table: rawFinal.length, years_in_the_table: yearsPresent, not_scored: dropped,
+        every_test_county_year_in_the_data_scored: dropped.length === 0 },
       sigma: Number(sigmaHat.toFixed(2)), beta: Number(b.toFixed(1)),
       pooled: { actual: obs, estimated: Math.round(estT), observed_over_estimated: Number(ratio.toFixed(3)) },
       pass: Number.isFinite(ratio) && ratio >= rule.band[0] && ratio <= rule.band[1],

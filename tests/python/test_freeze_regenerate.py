@@ -23,6 +23,7 @@ def test_steps_remake_runs_briefs_and_bundles():
     flat = [" ".join(c[1:]) for c in G.STEPS]
     assert any("pipeline.brief_runs" in c for c in flat) and any("pipeline.briefs --extract" in c for c in flat)
     assert any("build-bundles.ts --run" in c for c in flat) and any("brief_check" in c for c in flat)
+    assert any("law-loopholes" in c for c in flat) and any("GLASSBOX_REQUIRE_BILL_RUNS=1" in c for c in flat)
     assert set(G.PUBLISHED) == {"docs/generated/runs", "app/public/bundles"}
 
 
@@ -43,3 +44,15 @@ def test_verify_flags_a_pre_tag_hash(tmp_path):
     r = G.verify("aaaa", tmp_path)
     assert not r["pass"] and r["mismatched"] == ["docs/generated/runs/nh.json#/reproduce/model_code_sha256"]
     assert not G.verify("aaaa", tmp_path / "empty")["pass"]
+
+
+def test_verify_flags_stale_untagged_and_missing_files(tmp_path):
+    b = tmp_path / "app/public/bundles/pa"
+    b.mkdir(parents=True); (tmp_path / "docs/generated/runs").mkdir(parents=True)
+    (b / "answers.json").write_text(json.dumps({"reproduce": {"model_code_sha256": "aaaa"}}))
+    (b / "manifest.json").write_text(json.dumps({"model_version": "aaaa", "freeze_tag": "not frozen"}))
+    r = G.verify("aaaa", tmp_path, tag="model-freeze-1", before=["docs/generated/runs/pa_durability.json"])
+    assert not r["pass"] and r["not_tagged"] == ["app/public/bundles/pa/manifest.json"]
+    assert r["not_regenerated"] == ["docs/generated/runs/pa_durability.json"]
+    (b / "manifest.json").write_text(json.dumps({"model_version": "aaaa", "freeze_tag": "model-freeze-1"}))
+    assert G.verify("aaaa", tmp_path, tag="model-freeze-1", before=[])["pass"]

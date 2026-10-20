@@ -28,9 +28,18 @@ def freeze_tag_at_head(root: Path | None = None) -> str | None:
     return None
 
 
+def tree_clean(root: Path | None = None) -> bool:
+    """No tracked file differs from HEAD (untracked files are ignored)."""
+    return subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root or ROOT, capture_output=True,
+                          text=True, check=True).stdout.strip() == ""
+
+
 def require_freeze_tag(what: str, root: Path | None = None) -> str:
+    """The freeze tag, only when HEAD carries it and no tracked file differs from it (a dirty tree is not the frozen model)."""
     tag = freeze_tag_at_head(root)
     if not tag:
         raise SystemExit(f"{what}: refused until the freeze tag exists (an annotated model-freeze-<n> tag on HEAD; "
                          "candidate tags do not count; D-229)")
+    if not tree_clean(root):
+        raise SystemExit(f"{what}: refused: tracked files differ from the freeze commit {tag} (commit or discard them; D-229)")
     return tag

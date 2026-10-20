@@ -17,8 +17,11 @@
  *              reach share (the county's single-family detached homes outside the places for lot-based scenarios, all
  *              homes for parking, fees, the approval clock, single stair and manufactured housing; ACS B25024), the
  *              outside part shared out exactly as above and the inside part by 2020 population inside the places.
- *            So with the same parameters a bill reaching a superset of places never shows fewer homes in a district
- *            (tests/model/district-increments.test.ts); where it does, its parameters differ (e.g. SB 1346's clock).
+ *            So where a county's increment is proportional to its reach share, a bill reaching a superset of places
+ *            never shows fewer homes in a district (tests/model/district-increments.test.ts). Exceptions: parameters
+ *            that differ between the bills (e.g. SB 1346's clock), and the ADU scenarios, whose local-law town mix is
+ *            renormalised over the reached towns (cli/run.ts), so their increment is not exactly proportional; the
+ *            real bill runs are checked instead (the same test file; required by make freeze-regenerate).
  * Balance:  each district's 2027–2031 balance under current law (the long-range block's district balance, central release
  *           speed) and with each scenario = that draw + the district's increment draw (the balance's reform term over
  *           2027–2031 is the scenario's increment), so with- and without-bill columns differ by exactly the increment.
@@ -27,7 +30,7 @@
  *           are the current plans (TIGER 2026, D-081); city (--place) results are not split by district.
  */
 
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { range } from "../model/index.ts";
 
@@ -42,6 +45,7 @@ export type PlaceShares = Record<Chamber, Map<string, Map<string, number>>>;
 /** D-229: the basis places for a state's district allocation, every place any bill run for the state excludes
  *  (the --exclude-places of each command in bills/definitions/*.json naming --state <fips>). */
 export function basisPlaces(stateFips: string, defsDir = "bills/definitions"): { place: string; county: string }[] {
+  if (!existsSync(defsDir)) return []; // a package without bill definitions (replication bundles): no basis places
   const seen = new Map<string, { place: string; county: string }>();
   const walk = (x: unknown): void => {
     if (typeof x === "string") {
@@ -181,7 +185,8 @@ export function districtIncrements(a: {
         if (base) bal[s.id] = r0(range(Float64Array.from(base, (b, d) => b + v[d]!)));
       });
       return { district: x.district, parts: ps.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)), basis: excludedCounties.has(p.county) ? "2020 blocks outside excluded places" : splitCounties.has(p.county) ? "2020 blocks, outside and inside the basis places by the reach share (homes for this listing)" : "ACS 2020-2024 population" })),
-        ...(excludedCounties.size || splitCounties.size ? { parts_for_scenarios_the_exclusions_do_not_reach: x.parts.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)) })) } : {}),
+        ...(excludedCounties.size ? { parts_for_scenarios_the_exclusions_do_not_reach: x.parts.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)) })) } : {}),
+        ...(splitCounties.size ? { parts_for_scenarios_not_split_by_place: x.parts.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)) })) } : {}),
         homes_added_five_year: sc, ...(base ? { balance_2027_2031: bal } : {}) };
     });
     a.scenarios.forEach((s, k) => {
@@ -208,7 +213,7 @@ export function districtIncrements(a: {
     method: "Each county's five-year increment (net of substitution), draw by draw, times the district's share of the county, summed over the district's county parts; "
       + "shares = the district shortage balance's (ACS 2020-2024 population of the district's part of the county, B01001 summary levels 612/622), except in counties holding a place the run excludes "
       + "(--exclude-places) and for scenarios the exclusions reach (all but TOD, D-093), where the share is the part's 2020 census population outside the excluded places (2020 blocks, D-081), so districts wholly inside an excluded place get 0 and no range. "
-      + "One basis for every run (D-229): in a county holding a place any bill run for the state excludes, a run that reaches the place splits the county's increment by the excluding run's reach share (single-family detached homes outside the places for lot-based scenarios, all homes otherwise; ACS B25024), sharing the outside part by 2020 population outside the places and the inside part by 2020 population inside them, so a bill reaching a superset of places shows no fewer homes in any district unless its parameters differ. "
+      + "One basis for every run (D-229): in a county holding a place any bill run for the state excludes, a run that reaches the place splits the county's increment by the excluding run's reach share (single-family detached homes outside the places for lot-based scenarios, all homes otherwise; ACS B25024), sharing the outside part by 2020 population outside the places and the inside part by 2020 population inside them, so where increments are proportional to reach a bill reaching a superset of places shows no fewer homes in any district (ADU scenarios, whose local-law mix is renormalised over the reached towns, are checked on the real bill runs). "
       + "Percentiles are of the district's own draws. Balance 2027-2031: the district's current-law balance draw (long-range block, central release speed) plus the district's increment draw.",
     limits: [
       "County figures shared out by population: homes are spread over a county's people, not placed where lots, transit or demand are (no sub-county model), so a district's figure is its population share of its counties' homes.",

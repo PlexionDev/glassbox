@@ -22,8 +22,17 @@ def test_refuses_before_the_freeze_tag(monkeypatch, tmp_path):
     assert not (tmp_path / "final_accuracy.json").exists()
 
 
+def test_refuses_a_dirty_tree_at_the_tag(monkeypatch, tmp_path):
+    monkeypatch.setattr(F, "freeze_tag_at_head", lambda root=None: "model-freeze-1")
+    monkeypatch.setattr(F, "tree_clean", lambda root=None: False)
+    monkeypatch.setattr(crossval, "FINAL", tmp_path / "final_accuracy.json")
+    with pytest.raises(SystemExit, match="tracked files differ"):
+        final_accuracy.main(run=_no_run)
+
+
 def test_scores_the_locked_adu_set_after_the_tag(monkeypatch, tmp_path):
     monkeypatch.setattr(F, "freeze_tag_at_head", lambda root=None: "model-freeze-1")
+    monkeypatch.setattr(F, "tree_clean", lambda root=None: True)
     monkeypatch.setattr(crossval, "FINAL", tmp_path / "final_accuracy.json")
     from pipeline import eligible_lots, fee_validation, zoning_siblings
     monkeypatch.setattr(eligible_lots, "validate", lambda *a, **k: {"lot_count": {"test": {}}, "lot_room": {"test": {}}})
@@ -54,4 +63,7 @@ def test_freeze_tag_rules(tmp_path):
     git("tag", "-a", "model-freeze-candidate-1", "-m", "c"); git("tag", "model-freeze-2")
     assert F.freeze_tag_at_head(tmp_path) is None
     git("tag", "-a", "model-freeze-3", "-m", "f")
-    assert F.freeze_tag_at_head(tmp_path) == "model-freeze-3"
+    assert F.freeze_tag_at_head(tmp_path) == "model-freeze-3" and F.require_freeze_tag("t", tmp_path) == "model-freeze-3"
+    (tmp_path / "f").write_text("changed")
+    with pytest.raises(SystemExit, match="tracked files differ"):
+        F.require_freeze_tag("t", tmp_path)

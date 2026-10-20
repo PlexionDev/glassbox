@@ -1187,10 +1187,14 @@ def timestamp_check(case_id: str, prereg_commit: str, required: bool) -> dict | 
         if ots["status"] in ("missing", "mismatch"):
             raise SystemExit(f"{case_id}: fresh case needs {proof.name} committing to prereg.json's SHA-256 (status: {ots['status']})")
         committed = ots_state(p)  # the proof as committed, without a temporary upgrade (D-229)
+        if committed["status"] == "client_unavailable":
+            raise SystemExit(f"{case_id}: the OpenTimestamps client could not check {proof.name}; install or reach it and retry (nothing was scored)")
         if committed["status"] not in UPGRADED_OTS:
             raise SystemExit(f"{case_id}: {proof.name} is {committed['status']} as committed: run `uv run python -m pipeline.retrocast "
                              f"timestamp-verify {case_id}`, commit and push the upgraded proof, then score (D-229: a pending proof is not final)")
         ots["committed_status"] = committed["status"]
+        ots["committed_status_note"] = ("a Bitcoin block attests the proof, checked against a Bitcoin node" if committed["status"] == "verified" else
+                                        "the committed proof carries a Bitcoin block attestation; no Bitcoin node was reachable to check it (accepted, D-229)")
         if not _committed_unchanged(proof):
             raise SystemExit(f"{case_id}: commit {proof.relative_to(ROOT)} (unchanged since) before scoring")
         pc = _git("log", "-1", "--format=%H", "--", str(proof.relative_to(ROOT)))

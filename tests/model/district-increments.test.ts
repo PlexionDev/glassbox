@@ -54,7 +54,7 @@ test("outside-place shares: Philadelphia leaves no district outside; Allegheny's
 // D-229: one allocation basis for nested reach. County B holds basis place P. Lower districts: 2 wholly inside P,
 // 3 wholly outside, 4 straddles. The subset bill excludes P; the superset bill reaches it with the same parameters, so its
 // county increment is the subset's divided by the reach share.
-test("nested reach: with the same parameters a bill reaching a superset of places never shows fewer homes in a district", () => {
+test("nested reach: with increments proportional to reach, a bill reaching a superset of places never shows fewer homes in a district", () => {
   const sh: Shares = { lower: [{ district: "1", parts: [{ county: "A", share: 1 }] }, { district: "2", parts: [{ county: "B", share: 0.5 }] },
     { district: "3", parts: [{ county: "B", share: 0.3 }] }, { district: "4", parts: [{ county: "B", share: 0.2 }] }], upper: [] };
   const out = { lower: new Map([["B", new Map([["3", 0.7], ["4", 0.3]])]]), upper: new Map([["B", new Map()]]) };
@@ -92,7 +92,8 @@ const FULL = (k: string) => `outputs/briefs/runs/${k}/run_42.json`;
 const fullRun = (k: string) => (existsSync(FULL(k)) ? JSON.parse(readFileSync(FULL(k), "utf8")) : undefined);
 const hb = fullRun("pa_hb2186"), sb = fullRun("pa_sb1346");
 test("real runs: SB 1346 never shows more ADU homes than HB 2186 in a district (D-229)",
-  { skip: !(hb?.district_increments?.allocation_basis && sb?.district_increments?.allocation_basis) && "full bill runs with the D-229 basis not present" }, () => {
+  { skip: !process.env.GLASSBOX_REQUIRE_BILL_RUNS && !(hb?.district_increments?.allocation_basis && sb?.district_increments?.allocation_basis) && "full bill runs with the D-229 basis not present" }, () => {
+  assert.ok(hb?.district_increments?.allocation_basis && sb?.district_increments?.allocation_basis, "GLASSBOX_REQUIRE_BILL_RUNS: the remade bill runs with the D-229 basis are required");
   const DOCUMENTED: string[] = [];
   for (const ch of ["lower", "upper"] as const) {
     const H = new Map(hb.district_increments[ch].map((r: any) => [r.district, r]));

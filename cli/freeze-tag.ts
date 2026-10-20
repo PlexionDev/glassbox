@@ -22,8 +22,18 @@ export function freezeTagAtHead(cwd = "."): string | null {
   return null;
 }
 
+/** Code and inputs that make the published numbers: the freeze regeneration rewrites published outputs, never these. */
+export const CODE_PATHS = ["model", "cli", "assumptions", "bills", "levers", "pipeline", "packages", "app/scripts", "app/lib", "app/src"];
+
+/** No tracked file differs from HEAD (untracked files are ignored); with `paths`, only under those paths. */
+export function treeClean(cwd = ".", paths: string[] = []): boolean {
+  return execFileSync("git", ["status", "--porcelain", "--untracked-files=no", "--", ...paths], { cwd, encoding: "utf8" }).trim() === "";
+}
+
+/** The freeze tag, only when HEAD carries it and no tracked file differs from it (a dirty tree is not the frozen model). */
 export function requireFreezeTag(what: string, cwd = "."): string {
   const t = freezeTagAtHead(cwd);
   if (!t) throw new Error(`${what}: refused until the freeze tag exists (an annotated model-freeze-<n> tag on HEAD; candidate tags do not count; D-229)`);
+  if (!treeClean(cwd)) throw new Error(`${what}: refused: tracked files differ from the freeze commit ${t} (commit or discard them; D-229)`);
   return t;
 }

@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { aduFinalTestRows, loadAduFinalTest } from "../../cli/adu-lock.ts";
-import { FREEZE_TAG, freezeTagAtHead } from "../../cli/freeze-tag.ts";
+import { FREEZE_TAG, freezeTagAtHead, requireFreezeTag } from "../../cli/freeze-tag.ts";
 
 const spec = loadAduFinalTest();
 
@@ -33,6 +33,9 @@ test("freeze tag: only an annotated model-freeze-<n> on HEAD counts (not a candi
   assert.equal(freezeTagAtHead(dir), null);
   git("tag", "-a", "model-freeze-3", "-m", "freeze");
   assert.equal(freezeTagAtHead(dir), "model-freeze-3");
+  assert.equal(requireFreezeTag("t", dir), "model-freeze-3");
+  writeFileSync(join(dir, "f"), "changed");
+  assert.throws(() => requireFreezeTag("t", dir), /tracked files differ/);
 });
 
 test("the one-time ADU scorer refuses before the freeze tag and writes nothing", { skip: freezeTagAtHead() !== null && "HEAD carries a freeze tag" }, () => {
