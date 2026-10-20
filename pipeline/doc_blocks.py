@@ -8,6 +8,7 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
           overview_read      the "how to read the ranges" sentence's coverage figure;
           overview_sobol     the parking and fee Sobol table (validation/sensitivity_sobol.json), naming its
                              configuration and flagging a panel whose total-order index exceeds 1 (not converged);
+          overview_run_id_*  each run ID the Overview quotes (pa, nh, the three bills, levers), from its run file (D-234);
           ma_retrocasts      the retrocast summary (validation/calibration_card.json): every scored case, inside or
                              outside its 80% range, and the ratio of the central estimate to the outcome.
 Why:    Red-team triage of freeze candidate 1: typed figures in these documents had gone stale. Generated text cannot.
@@ -29,7 +30,10 @@ from pipeline.briefs import Ctx, Lit, Src, inline_md
 ROOT = Path(__file__).resolve().parent.parent
 OVERVIEW = ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md"
 MA = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
-SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_card.json", "sobol": "validation/sensitivity_sobol.json"}
+SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_card.json", "sobol": "validation/sensitivity_sobol.json",
+           # D-234: the published runs whose IDs the Overview quotes (remade by make freeze-regenerate)
+           "run": "docs/generated/runs/pa.json", "nh": "docs/generated/runs/nh.json", "hb2186": "docs/generated/runs/pa_hb2186.json",
+           "sb1346": "docs/generated/runs/pa_sb1346.json", "hb2185": "docs/generated/runs/pa_hb2185.json", "levers": "docs/generated/runs/pa_levers.json"}
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -167,11 +171,23 @@ def ma_retrocasts(c: Ctx) -> str:
 ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"]
 
 
+# D-234: each run ID the Overview quotes is generated from its run file (typed IDs went stale at the freeze). One block
+# per ID, so the bill names around them stay in the hand-written text.
+RUN_ID_BLOCKS = {"overview_run_id_pa": "run", "overview_run_id_nh": "nh", "overview_run_id_hb2186": "hb2186",
+                 "overview_run_id_sb1346": "sb1346", "overview_run_id_hb2185": "hb2185", "overview_run_id_levers": "levers"}
+
+
+def run_id_block(src: str):
+    def block(c: Ctx) -> str:
+        return md([c.n(src, "/run_id", "str", code=True)])
+    return block
+
+
 def _w(n: int) -> str:
     return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] if n <= 10 else str(n)
 
 
-BLOCKS = {OVERVIEW: {"overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
+BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
                      "overview_sobol": overview_sobol},
           MA: {"ma_retrocasts": ma_retrocasts}}
 

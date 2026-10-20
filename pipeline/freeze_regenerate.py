@@ -6,7 +6,8 @@ What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag o
              the old full runs so none survives from an earlier commit, and the HB 2185 reach-uncertain file
              (pipeline.reach_uncertain --reuse; D-234: it was missing, so the published copy could not be remade);
           2. the durability report the briefs read (make law-loopholes -> docs/generated/runs/pa_durability.json);
-          3. the published run extracts and the briefs with their PDFs (pipeline.briefs --extract), checked by R14/R16
+          3. the published run extracts and the briefs with their PDFs (pipeline.briefs --extract), the generated blocks of
+             the hand-written documents, run IDs included (pipeline.doc_blocks; D-234), all checked by R14/R16
              (tools/brief_check.py), and the nested-reach test on the remade bill runs (it may not be skipped);
           4. the app bundles (app/scripts/build-bundles.ts --run), after removing the old app runs.
         The published folders (docs/generated/runs, app/public/bundles) are moved aside first, so every published file
@@ -44,6 +45,7 @@ STEPS = (
     [sys.executable, "-m", "pipeline.reach_uncertain", "--reuse", "--committed", "outputs/freeze_regenerate/previous/docs/generated/runs/pa_hb2185.json"],
     ["make", "law-loopholes"],
     [sys.executable, "-m", "pipeline.briefs", "--extract"],
+    [sys.executable, "-m", "pipeline.doc_blocks"],  # D-234: the hand-written documents' generated blocks, run IDs included
     [sys.executable, "tools/brief_check.py"],
     ["env", "GLASSBOX_REQUIRE_BILL_RUNS=1", "node", "--test", "tests/model/district-increments.test.ts"],
     ["node", "app/scripts/build-bundles.ts", "--run"],
