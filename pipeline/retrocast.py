@@ -40,8 +40,10 @@ What:   One case = validation/retrocasts/cases/<id>.json (reform and its date, a
                          fresh_cases.json, both simple benchmarks, the exposure table and an external-timestamp field,
                          and its code commit must be the commit of an annotated model-freeze-* tag (prereg and score
                          both refuse otherwise); the tag prereg/<case> must name the prereg commit and prereg.json.ots
-                         must exist and commit to the file's SHA-256 (a pending proof and an unsigned tag are allowed
-                         and recorded); the score applies the rule (four conditions) and records pass or fail.
+                         must exist and commit to the file's SHA-256; the proof is recorded as pending when made and the
+                         committed, pushed proof must have been UPGRADED (timestamp-verify) to a Bitcoin attestation before
+                         scoring (D-229: a pending proof is refused; an unsigned tag is allowed and recorded); the score
+                         applies the rule (four conditions) and records pass or fail.
 Why:    A retrocast is only a test if the forecast is fixed before the outcome is seen (program §0.2). This is a
         procedural guard, not a vault: today's national tables in data/processed already hold every county's later
         years (processed in bulk, cut by `build`); `may_load_outcomes` is the gate every outcome loader calls, and the
@@ -115,6 +117,8 @@ FREEZE_TAG_PREFIX = "model-freeze-"
 # prereg commit (signed when a key is configured) and an OpenTimestamps proof prereg.json.ots of the file's SHA-256.
 PREREG_TAG_PREFIX = "prereg/"
 OTS_SUFFIX = ".ots"
+# D-229: proof states that count as upgraded (a Bitcoin attestation is in the committed proof); pending never does.
+UPGRADED_OTS = ("verified", "bitcoin_attested_unchecked")
 TIMESTAMP_RECORD = "prereg_timestamp.json"
 # The OpenTimestamps client (opentimestamps-client on PyPI, LGPL-3.0) runs as a separate program through uvx, like
 # git or gpg: it is not imported, not in pyproject.toml or uv.lock, and not shipped. Pinned for reproducibility.
@@ -1153,12 +1157,23 @@ def timestamp_verify(case_id: str) -> None:
     if bak.exists() and not had_bak and ots_digest(proof) == ots_digest(bak):
         bak.unlink()  # the client's backup of the pre-upgrade proof; the old version stays in git history
     print((u.stderr + u.stdout).strip())
-    print(json.dumps({"tag": tag_state(PREREG_TAG_PREFIX + case_id), "ots": ots_state(p)}, indent=1))
+    st = ots_state(p)
+    rec_path = p.with_name(TIMESTAMP_RECORD)
+    if rec_path.exists():  # D-229: the upgrade step is recorded beside the creation-time 'pending'
+        rec = json.loads(rec_path.read_text())
+        rec.setdefault("ots", {})["upgrade"] = {"status": st["status"], "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+        rec_path.write_text(json.dumps(rec, indent=1) + "\n")
+    print(json.dumps({"tag": tag_state(PREREG_TAG_PREFIX + case_id), "ots": st}, indent=1))
+    if st["status"] in UPGRADED_OTS:
+        print(f"commit and push {proof.name} and {TIMESTAMP_RECORD} before scoring")
+    else:
+        print(f"still {st['status']}: scoring refuses until the upgraded proof is committed and pushed (retry later)")
 
 
 def timestamp_check(case_id: str, prereg_commit: str, required: bool) -> dict | None:
     """Recorded in score.json. For a fresh case (required) the tag must name the pre-registration commit and the
-    proof must exist and commit to prereg.json's digest; a pending proof and an unsigned tag are allowed and recorded."""
+    proof must exist, commit to prereg.json's digest, and have been upgraded to a Bitcoin attestation (D-229: the
+    committed proof itself, not a temporary upgrade; a pending proof is refused); an unsigned tag is allowed and recorded."""
     p = CASE_OUT / case_id / "prereg.json"
     proof = p.with_name(p.name + OTS_SUFFIX)
     tag = PREREG_TAG_PREFIX + case_id
@@ -1171,6 +1186,15 @@ def timestamp_check(case_id: str, prereg_commit: str, required: bool) -> dict | 
                              f"(run `uv run python -m pipeline.retrocast timestamp {case_id}`)")
         if ots["status"] in ("missing", "mismatch"):
             raise SystemExit(f"{case_id}: fresh case needs {proof.name} committing to prereg.json's SHA-256 (status: {ots['status']})")
+        committed = ots_state(p)  # the proof as committed, without a temporary upgrade (D-229)
+        if committed["status"] == "client_unavailable":
+            raise SystemExit(f"{case_id}: the OpenTimestamps client could not check {proof.name}; install or reach it and retry (nothing was scored)")
+        if committed["status"] not in UPGRADED_OTS:
+            raise SystemExit(f"{case_id}: {proof.name} is {committed['status']} as committed: run `uv run python -m pipeline.retrocast "
+                             f"timestamp-verify {case_id}`, commit and push the upgraded proof, then score (D-229: a pending proof is not final)")
+        ots["committed_status"] = committed["status"]
+        ots["committed_status_note"] = ("a Bitcoin block attests the proof, checked against a Bitcoin node" if committed["status"] == "verified" else
+                                        "the committed proof carries a Bitcoin block attestation; no Bitcoin node was reachable to check it (accepted, D-229)")
         if not _committed_unchanged(proof):
             raise SystemExit(f"{case_id}: commit {proof.relative_to(ROOT)} (unchanged since) before scoring")
         pc = _git("log", "-1", "--format=%H", "--", str(proof.relative_to(ROOT)))

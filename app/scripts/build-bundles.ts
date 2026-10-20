@@ -29,6 +29,7 @@ import type { Chamber, DistrictDetail, ScenarioDef, Summary } from "../lib/contr
 import { ECONOMIES, dataGrade, validationGrade, type AnswersFile, type AssumptionRow, type Choice, type DisplayRules, type Economy, type LeverRow, type MathStep, type Quant, type RetrocastRow, type RunRef, type SeparateLine, type StateIndex } from "../lib/answers.ts";
 import { longRangeFromRun, type RunDistrict, type RunWithLongRange } from "./long-range-lib.ts";
 import { loadMaskedStates } from "./no-inspection-check.ts";
+import { CODE_PATHS, freezeTagAtHead, treeClean } from "../../cli/freeze-tag.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -534,7 +535,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (ACS, by legislative district) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
     : "District shapes are not in this bundle (make districts, then uv run python -m districts.app_shapes, builds them).";
   const manifest = {
-    schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: "not frozen (development run before the model freeze)",
+    schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: (treeClean(ROOT, CODE_PATHS) ? freezeTagAtHead(ROOT) : null) ?? "not frozen (development run before the model freeze)", // D-229: the tag once frozen, code unchanged from it
     created, state: s.name, state_fips: s.fips, draws: null, scenarios,
     files: { draws: "draws.json", long_range: "long-range.json", ...(shapes ? { geometry: "shapes.json", districts: "districts.json" } : {}) },
     note: (overlayNote ? overlayNote + " " : "") + "District figures (D-205): each county's added homes, draw by draw, shared out to its districts by population (ACS), so each range is the district's own and districts add to the state total in every draw; district medians do not add to the state median. Homes are spread over a county's people, not placed where lots or transit are. " + shapeNote,

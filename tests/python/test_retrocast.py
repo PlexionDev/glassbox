@@ -633,8 +633,11 @@ def test_score_timestamp_check_for_fresh_cases(tmp_path, monkeypatch):
         R.timestamp_check("c", commit, required=True)  # committed, not pushed
     git("push", "-q", "origin", "HEAD:refs/heads/main")
     git("fetch", "-q", "origin")
+    with pytest.raises(SystemExit, match="pending as committed"):
+        R.timestamp_check("c", commit, required=True)  # D-229: a pending proof is not final; the upgrade step comes first
+    monkeypatch.setattr(R, "_ots", _fake_ots([], verify="attested"))  # the committed proof now carries a Bitcoin attestation
     ext = R.timestamp_check("c", commit, required=True)
-    assert ext["ots"]["status"] == "pending" and ext["tag"]["signature"] == "unsigned"  # pending and unsigned: allowed, recorded
+    assert ext["ots"]["committed_status"] == "bitcoin_attested_unchecked" and ext["tag"]["signature"] == "unsigned"  # unsigned: allowed, recorded
     git("tag", "-d", "prereg/c")
     git("tag", "-a", "-m", "x", "prereg/c", git("commit", "--allow-empty", "-qm", "later") or git("rev-parse", "HEAD"))
     with pytest.raises(SystemExit, match="prereg/c"):
@@ -697,3 +700,19 @@ def test_nh_town_loader_gated_and_totals_only(monkeypatch, tmp_path):
     (tmp_path / "nh_towns_se.csv").write_text("\n".join(rows[:-3]) + "\n")  # B 2019 missing: no imputation
     with pytest.raises(SystemExit, match="missing"):
         O.nh_adu_town_permits(case)
+
+
+def test_timestamp_verify_records_the_upgrade_step(tmp_path, monkeypatch):
+    """D-229: the record keeps 'pending' from creation and gains the upgrade step's status; scoring reads the proof."""
+    case = tmp_path / "c"
+    case.mkdir()
+    p = case / "prereg.json"
+    p.write_text("{}")
+    _fake_proof(p)
+    (case / R.TIMESTAMP_RECORD).write_text(json.dumps({"ots": {"status_at_creation": "pending"}}))
+    monkeypatch.setattr(R, "CASE_OUT", tmp_path)
+    monkeypatch.setattr(R, "tag_state", lambda *a, **k: {"exists": False})
+    monkeypatch.setattr(R, "_ots", _fake_ots([], verify="attested"))
+    R.timestamp_verify("c")
+    rec = json.loads((case / R.TIMESTAMP_RECORD).read_text())
+    assert rec["ots"]["status_at_creation"] == "pending" and rec["ots"]["upgrade"]["status"] == "bitcoin_attested_unchecked"

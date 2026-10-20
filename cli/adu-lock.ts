@@ -33,3 +33,23 @@ export function assertAduTuningRows<T extends { county_name: string; year: numbe
   if (bad.length) throw new Error(`${where}: locked ADU county-years reached a fit (D-051, D-082): ${[...new Set(bad)].slice(0, 5).join(", ")}`);
   return rows;
 }
+
+/** D-229: the ADU final test set itself (D-082): the 21 hold-out counties in `years` and every county in
+ *  `allCountiesYears`; the retired 2018–2019 rows and every tuning row are outside it. */
+export type AduFinalTest = { counties: string[]; years: number[]; allCountiesYears: number[] };
+
+export function loadAduFinalTest(path = "validation/locked_test_set.json"): AduFinalTest {
+  const t = (JSON.parse(readFileSync(path, "utf8")) as { adu_uptake_final_test?: { counties: string[]; years: number[]; all_counties_years: number[] } }).adu_uptake_final_test;
+  if (!t) throw new Error(`${path}: no adu_uptake_final_test entry (D-082)`);
+  return { counties: t.counties, years: t.years, allCountiesYears: t.all_counties_years };
+}
+
+export function inAduFinalTest(county: string, year: number, t: AduFinalTest): boolean {
+  const c = String(county).replace(/ County$/, "");
+  return t.allCountiesYears.includes(year) || (t.counties.includes(c) && t.years.includes(year));
+}
+
+/** The rows of the final test set, for the one-time score only (cli/calibrate-sigma.ts --final-test, after the freeze tag). */
+export function aduFinalTestRows<T extends { county_name: string; year: number | string }>(rows: T[], t: AduFinalTest = loadAduFinalTest()): T[] {
+  return rows.filter((r) => inAduFinalTest(r.county_name, Number(r.year), t));
+}

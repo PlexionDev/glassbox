@@ -1,0 +1,117 @@
+"""Freeze-time regeneration (D-229): every published run, brief and bundle remade at the freeze tag, and checked.
+
+What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag on HEAD) and the working tree is clean.
+        Then remakes, from that commit only:
+          1. the brief runs (pipeline.brief_runs: every run the briefs cite, and the lever pin panel), after removing
+             the old full runs so none survives from an earlier commit;
+          2. the durability report the briefs read (make law-loopholes -> docs/generated/runs/pa_durability.json);
+          3. the published run extracts and the briefs with their PDFs (pipeline.briefs --extract), checked by R14/R16
+             (tools/brief_check.py), and the nested-reach test on the remade bill runs (it may not be skipped);
+          4. the app bundles (app/scripts/build-bundles.ts --run), after removing the old app runs.
+        The published folders (docs/generated/runs, app/public/bundles) are moved aside first, so every published file
+        must be remade at the tag: one that is not fails the step (it would be a stale file). Then every
+        model_code_sha256 in them must equal the hash of model/src at the tag (the same hash cli/run.ts writes) and
+        every bundle must carry the freeze tag. Writes validation/freeze_regeneration.json (tag, commit, expected
+        hash, files checked, pass). Nothing is committed; the regenerated files are reviewed and committed on the
+        freeze branch. The moved-aside folders stay in outputs/freeze_regenerate/previous for comparison.
+Why:    Published files made before the tag carry a pre-tag code hash (red-team H6), so nobody could tell from them
+        which model produced the numbers.
+Usage:  make freeze-regenerate   (only at the freeze; about an hour)
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from pipeline.freeze_tag import require_freeze_tag
+
+ROOT = Path(__file__).resolve().parent.parent
+RECORD = ROOT / "validation/freeze_regeneration.json"
+PUBLISHED = ("docs/generated/runs", "app/public/bundles")
+STALE = ("outputs/briefs/runs", "outputs/app-runs")
+PREVIOUS = ROOT / "outputs/freeze_regenerate/previous"
+STEPS = (
+    [sys.executable, "-m", "pipeline.brief_runs"],
+    ["make", "law-loopholes"],
+    [sys.executable, "-m", "pipeline.briefs", "--extract"],
+    [sys.executable, "tools/brief_check.py"],
+    ["env", "GLASSBOX_REQUIRE_BILL_RUNS=1", "node", "--test", "tests/model/district-increments.test.ts"],
+    ["node", "app/scripts/build-bundles.ts", "--run"],
+)
+
+
+def model_code_hash(root: Path = ROOT) -> str:
+    """sha256 over model/src/*.ts in name order, first 16 hex digits: what cli/run.ts writes as model_code_sha256."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in (root / "model/src").iterdir() if p.name.endswith(".ts")):
+        h.update(f.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def _hashes(x, path=""):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k in ("model_code_sha256", "model_version") and isinstance(v, str):
+                yield f"{path}/{k}", v
+            else:
+                yield from _hashes(v, f"{path}/{k}")
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from _hashes(v, f"{path}/{i}")
+
+
+def verify(expected: str, root: Path = ROOT, dirs=PUBLISHED, tag: str | None = None, before: list[str] | None = None) -> dict:
+    """Every code hash in the published runs and bundles equals `expected` (a published set with no hash at all fails);
+    every bundle answers file carries `tag`; every file published before (`before`) was remade."""
+    checked, bad, untagged = 0, [], []
+    now = []
+    for d in dirs:
+        for f in sorted((root / d).rglob("*.json")):
+            now.append(str(f.relative_to(root)))
+            doc = json.loads(f.read_text())
+            for ptr, v in _hashes(doc):
+                checked += 1
+                if v != expected:
+                    bad.append(f"{f.relative_to(root)}#{ptr}")
+            if tag is not None and f.name == "answers.json" and doc.get("freeze_tag", (doc.get("manifest") or {}).get("freeze_tag")) not in (tag, None):
+                untagged.append(str(f.relative_to(root)))
+            if tag is not None and f.name == "manifest.json" and doc.get("freeze_tag") != tag:
+                untagged.append(str(f.relative_to(root)))
+    missing = sorted(set(before or []) - set(now))
+    return {"expected_model_code_sha256": expected, "hashes_checked": checked, "mismatched": bad, "not_tagged": untagged,
+            "not_regenerated": missing, "pass": checked > 0 and not bad and not untagged and not missing}
+
+
+def main(run=subprocess.run) -> int:
+    tag = require_freeze_tag("make freeze-regenerate")
+    commit = run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    for d in STALE:
+        shutil.rmtree(ROOT / d, ignore_errors=True)
+    # The published files as committed at the tag (not the folders, which an interrupted attempt may have half-remade).
+    before = sorted(x for x in run(["git", "ls-files", "--", *PUBLISHED], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+                    if x.endswith(".json"))
+    if PREVIOUS.exists():
+        raise SystemExit(f"{PREVIOUS.relative_to(ROOT)} exists from an earlier attempt: compare or move it aside by hand, then rerun")
+    for d in PUBLISHED:  # moved aside: every published file must be remade at the tag
+        if (ROOT / d).exists():
+            (PREVIOUS / d).parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(ROOT / d), str(PREVIOUS / d))
+        (ROOT / d).mkdir(parents=True, exist_ok=True)
+    for cmd in STEPS:
+        run(cmd, cwd=ROOT, check=True)
+    res = {"decision": "D-229", "freeze_tag": tag, "commit": commit, **verify(model_code_hash(), tag=tag, before=before)}
+    RECORD.write_text(json.dumps(res, indent=1) + "\n")
+    if not res["pass"]:
+        raise SystemExit(f"freeze regeneration: {len(res['mismatched'])} published code hashes differ from the tag's model "
+                         f"({res['expected_model_code_sha256']}); see {RECORD.relative_to(ROOT)}")
+    print(f"freeze regeneration at {tag}: {res['hashes_checked']} code hashes match {res['expected_model_code_sha256']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
