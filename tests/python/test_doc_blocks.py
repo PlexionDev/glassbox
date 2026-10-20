@@ -14,4 +14,7 @@ def test_retrocast_block_names_every_case_and_portland_outside():
     block = text[text.index("<!-- gen:ma_retrocasts start -->"):text.index("<!-- gen:ma_retrocasts end -->")]
     for name in doc_blocks.CASE_NAMES.values():
         assert name in block, name
-    assert "Portland Residential Infill Project: central estimate" in block and "outside its range" in block
+    for name in doc_blocks.CASE_NAMES.values():
+        entry = block[block.index(name + ": central estimate"):]
+        entry = entry[:entry.index("range)") + len("range)")]
+        assert ("outside its range" in entry) == (name == "Portland Residential Infill Project"), entry

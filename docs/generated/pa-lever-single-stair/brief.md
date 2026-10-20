@@ -13,7 +13,7 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Dropping the second stair in small apartment buildings saves part of construction cost, which raises the share of those projects that pay off (cost channel only).
 
-How tested: not back-tested; no past reform isolates this lever. Its only check is the lever library's out-of-sample comparison (humming criterion eight).
+How tested: not back-tested; no past reform isolates this lever. Its one outcome check, a pre-registered sign check, was not confirmed (humming criterion eight, validation/humming.json).
 
 ## Limits next to the number
 

@@ -772,7 +772,7 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
                     "twenty homes permitted in the five years before the start and ", c.n("hum", f"/criteria/0/eval_breakdowns/rows/{urban}/coverage_80", "pct", dp=1),
                     " in urban counties (Model and Assumptions limit forty-five)."])
     if full and (spec.scenario in COST_CHANGE or spec.block in COST_CHANGE):
-        out.append(statewide_share_note())
+        out.append(statewide_share_note(spec.block or spec.scenario))
     if spec.scenario == "adu_benchmark":
         out.append(["County and place ADU ranges are still too narrow on the low side; the county-to-county variation term (",
                     Lit("ref", "E-065"), ") was adopted after seeing results, so its scores are exploratory, not confirmatory."])
@@ -948,7 +948,7 @@ def mm_alternative(c: Ctx) -> list[Seg]:
     p = "/production_what_if_missing_middle_p10_p50_p90/PA_a1"
     return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): with the missing-middle rate re-tuned to the "
             "measured city outcomes, the missing-middle benchmark's central estimate for Pennsylvania would be about ",
-            c.n("e074", p + "/1", "sig3"), " homes. No odds are shown for missing-middle results."]
+            c.n("e074", p + "/1", "sig3"), " homes. It was run on the benchmark, not on any bill; beside a bill it is context, not that bill's own figure. No odds are shown for missing-middle results."]
 
 
 E074_STATE = {"42": ("PA_a1", "Pennsylvania"), "33": ("NH_a1", "New Hampshire")}
@@ -959,8 +959,8 @@ def mm_alternative_plain(posthoc: dict, fips: str) -> str:
     key, name = E074_STATE[fips]
     v = posthoc["production_what_if_missing_middle_p10_p50_p90"][key][1]
     return (f"Alternative estimate (E-074, held, not adopted): with the missing-middle rate re-tuned to the measured city outcomes, "
-            f"the missing-middle benchmark's central estimate for {name} would be about {fmt_sig(v, 3)} homes. No odds are shown "
-            f"for missing-middle results.")
+            f"the missing-middle benchmark's central estimate for {name} would be about {fmt_sig(v, 3)} homes. It was run on the benchmark, not "
+            f"on any bill; beside a bill it is context, not that bill's own figure. No odds are shown for missing-middle results.")
 
 
 def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
@@ -1014,11 +1014,18 @@ def over_side_note(fee: bool) -> list[Seg]:
     return out + ["."]
 
 
-def statewide_share_note() -> list[Seg]:
-    """D-228 (red-team H3): the cost-change levers' statewide share of projects that pay today."""
-    return ["The cost change acts through one statewide judgment share of projects that pay today and the spread of project "
-            "returns (σ), applied to each county's current-law homes, not through each county's own values against its costs "
-            "(Model and Assumptions limit seven)."]
+def statewide_share_note(key: str) -> list[Seg]:
+    """D-228 (red-team H3): the cost-change levers' statewide share of projects that pay today. Manufactured housing and
+    the lot-size cap's split channel size the cost change from each county's own costs; the starting share is still one."""
+    base = ("The cost change acts on one statewide judgment share of projects that pay today, through the spread of project "
+            "returns (σ), applied to each county's current-law homes; each county's own values against its costs do not set "
+            "that starting share (Model and Assumptions limit seven).")
+    if key == "manufactured_housing_scenario":
+        return [base + " The size of the cost change is computed from each county's own cost floor and structure price."]
+    if key == "lot_size_cap_scenario":
+        return [base + " This applies to the new-subdivision channel; the split channel sizes its change from each county's "
+                "own split pro forma against Houston's."]
+    return [base]
 
 
 def fee_basis(c: Ctx, r: str) -> list[Seg]:
@@ -1162,6 +1169,28 @@ RETRO_NAMES = {"ca_adu_2017": "California's ADU laws", "nh_adu_2017": "New Hamps
                "austin_home_2023": "Austin's HOME rules", "houston_lot_size_2013": "Houston's minimum lot size"}
 
 
+LEVER_FILES = {"commercial_by_right_scenario": "levers/commercial_land_by_right.yaml", "lot_size_cap_scenario": "levers/min_lot_size_caps.yaml",
+               "approval_clock_scenario": "levers/permit_shot_clocks.yaml", "single_stair_scenario": "levers/single_stair.yaml",
+               "manufactured_housing_scenario": "levers/manufactured_housing.yaml", "office_conversion_scenario": "levers/adaptive_reuse.yaml"}
+LEVER_CHECK_WORDS = {
+    "none": "The lever library records no outcome check for it; humming criterion eight is met by grading its evidence limited "
+            "with a stated bias direction, not by a test (validation/humming.json).",
+    "not confirmed": "Its one outcome check, a pre-registered sign check, was not confirmed (humming criterion eight, validation/humming.json).",
+    "within-pool leave-one-out (not out-of-sample)": "Its lot-split rate passes a leave-one-out check within the places it is pooled from, "
+            "which is not out of sample; the split channel shares the mechanism scored on Houston's minimum lot size, a case used "
+            "in tuning, and the new-subdivision channel has no check (humming criterion eight, validation/humming.json).",
+}
+
+
+def lever_check(block: str) -> str:
+    """D-228 review: a lever's outcome check in words, from its row in humming criterion eight (out_of_sample)."""
+    rows = next(cr for cr in load_json(ROOT / HUMMING)["criteria"] if cr["id"] == 8)["levers"]
+    oos = next(r["out_of_sample"] for r in rows if r["file"] == LEVER_FILES[block])
+    if oos not in LEVER_CHECK_WORDS:
+        raise SystemExit(f"humming criterion eight: no wording for out_of_sample {oos!r} ({block})")
+    return LEVER_CHECK_WORDS[oos]
+
+
 def tested_how(spec: Spec) -> list[Seg]:
     """D-228: how this scenario's method was tested, from the records: the retrocasts the app's display rules map to its
     mechanism (app/display_rules.json, the calibration card's cases), or a plain "not back-tested"."""
@@ -1173,17 +1202,12 @@ def tested_how(spec: Spec) -> list[Seg]:
     key = spec.scenario if spec.kind != "lever" else spec.block
     mech = rules["scenario_mechanism"].get(key)
     cases = rules["mechanisms"].get(mech, {}).get("retrocasts", []) if mech else []
-    if spec.block == "lot_size_cap_scenario":
-        return ["How tested: the lot-split channel is the method run as of Houston's minimum lot size and scored on what "
-                "followed, a case used in tuning, so not an independent test (calibration card); the new-subdivision channel is "
-                "not back-tested."]
     if cases:
         names = [RETRO_NAMES[k] for k in cases]
         return ["How tested: run as of past reforms and scored on what followed (", ", ".join(names),
                 "); every one was used in tuning, so none is an independent test (calibration card)."]
     if spec.kind == "lever":
-        return ["How tested: not back-tested; no past reform isolates this lever. Its only check is the lever library's out-of-sample "
-                "comparison (humming criterion eight)."]
+        return ["How tested: not back-tested; no past reform isolates this lever. ", lever_check(spec.block)]
     return ["How tested: not back-tested; no past reform has been scored for this scenario."]
 
 

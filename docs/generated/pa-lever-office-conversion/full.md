@@ -95,7 +95,7 @@ Conversion costs vary widely by building, and the programme pays exactly each re
 
 ## How the method was tested
 
-How tested: not back-tested; no past reform isolates this lever. Its only check is the lever library's out-of-sample comparison (humming criterion eight).
+How tested: not back-tested; no past reform isolates this lever. The lever library records no outcome check for it; humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
 
 Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 

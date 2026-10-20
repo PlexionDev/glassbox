@@ -34,7 +34,10 @@ for (const st of ["pa", "nh"]) {
       assert.match(o.meaningful, /^Chance it clears the meaningful threshold: (about|over|under) \d+%\. The threshold is at least [\d,]+ more homes over \d{4}–\d{4} than under current law, which is 1% of the [\d,]+ homes likely to be permitted under current law, or about 5% of one average year's permits\.$/);
       assert.match(confidenceSentence(a, c, "typical")!, /^Confidence: (high|medium|low), the lowest of three grades/);
       assert.equal(confidenceLabel(a, c, "typical")!.inputs.length, 3);
-      assert.equal(derivedSteps(a, c, "typical").length, 7);
+      // D-228 (Paul, C1): missing-middle choices carry the held alternative estimate and no odds steps in Show the math.
+      const steps = derivedSteps(a, c, "typical");
+      assert.equal(steps.length, c.alternative_estimate ? 4 : 7);
+      if (c.alternative_estimate) assert.ok(!steps.some((x) => /chance|threshold/i.test(x.label)));
       for (const e of ["expansion", "downturn"] as const) if (c.conditions[e]) assert.ok(oddsSentences(a, c, e)!.meaningful.includes(`in ${e === "expansion" ? "an" : "a"} ${e} economy`));
       assert.match(a.runs[c.run]!.command, /node cli\/run\.ts --state \d\d/);
       assert.match(a.runs[c.run]!.run_id, /^[0-9a-f]{12}$/);

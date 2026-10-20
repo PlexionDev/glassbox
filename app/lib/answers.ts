@@ -411,10 +411,14 @@ export function derivedSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] 
   const src = e === "typical" || c.conditions[e]?.same_as_typical ? "increment_vs_baseline.five_year_total.quantiles" : `economy_conditions.conditions.${e}.increments_five_year.${c.scenario}`;
   const read = (ch: ReturnType<typeof chanceAbove>) => `${formatChance(ch)}, read from ${grid} with straight-line steps between grid points${ch.bound === "exact" ? "" : "; beyond the grid only a bound is given"}`;
   const rg = rangeGrade(rules, r.five_year);
-  return [
+  // D-228 (Paul, C1): no odds for missing-middle results; the held alternative estimate is shown instead.
+  const oddsSteps: MathStep[] = c.alternative_estimate ? [] : [
     { label: `${rules.odds.any.label} (display rule: the chance the result is above zero)`, value: read(o.any), source: src },
     { label: `Meaningful threshold (display rule: ${Math.round(share * 1000) / 10}% of the current-law median over the five years)`, value: `${Math.round(share * 1000) / 10}% × ${formatCount(o.baseline_median)} = ${formatCount(o.threshold)}`, source: e === "typical" ? "baseline.five_year_total.p50" : `economy_conditions.conditions.${e}.baseline_five_year.p50` },
     { label: rules.odds.meaningful.label, value: read(o.meaningful), source: src },
+  ];
+  return [
+    ...oddsSteps,
     { label: `Confidence, range width (high end ÷ low end of the 80% range; up to ${rules.confidence.range.high_max_ratio} high, up to ${rules.confidence.range.medium_max_ratio} medium, above that or a low end at or below zero low)`, value: rg.ratio === null ? `low (${rg.reason})` : `${formatCount(r.five_year.p90)} ÷ ${formatCount(r.five_year.p10)} = ${rg.ratio.toFixed(2)} → ${rg.grade}` },
     { label: "Confidence, data tier", value: `${c.confidence_inputs.data.grade}: ${c.confidence_inputs.data.reason}`, source: `${rules.confidence.data.ledger_file}; run JSON eligible_lots.counties[].confidence` },
     { label: "Confidence, checks against past reforms", value: `${c.confidence_inputs.validation.grade}: ${c.confidence_inputs.validation.reason}`, source: rules.confidence.validation.file },

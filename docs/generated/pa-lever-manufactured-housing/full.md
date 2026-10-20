@@ -122,7 +122,7 @@ Count of districts and counties short of homes over the five years (central rele
 ## Limits and disclosures
 
 - Manufactured homes placed are a separate line: they are not building permits and are never added to permit counts.
-- The cost change acts through one statewide judgment share of projects that pay today and the spread of project returns (σ), applied to each county's current-law homes, not through each county's own values against its costs (Model and Assumptions limit seven).
+- The cost change acts on one statewide judgment share of projects that pay today, through the spread of project returns (σ), applied to each county's current-law homes; each county's own values against its costs do not set that starting share (Model and Assumptions limit seven). The size of the cost change is computed from each county's own cost floor and structure price.
 - Sensitivity: alternative σ shape (<span class="k" data-lit="ref">E-166</span>, not adopted). The shape of σ's range, not only its centre, moves this result: with σ drawn from the lognormal tested in <span class="k" data-lit="ref">E-166</span> (same centre as production) instead of the production triangle, the statewide median moves by +<span class="n" data-src="e166" data-path="/rows/19/p50_change_pct" data-rule="dp1">41.7</span>% (manufactured housing, Pennsylvania). A sensitivity result, not a forecast (Model and Assumptions <span class="k" data-lit="ref">limit 43</span>).
 - Scope: <span class="n" data-src="run" data-path="/manufactured_housing_scenario/what_if" data-rule="str">federal law in force in every state (Pub. L. 119-101 Sec. 301); chassis-free homes wait for HUD standards</span>.
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them.
@@ -134,7 +134,7 @@ Chassis-free homes need new HUD standards first, and financing, titling and appr
 
 ## How the method was tested
 
-How tested: not back-tested; no past reform isolates this lever. Its only check is the lever library's out-of-sample comparison (humming criterion eight).
+How tested: not back-tested; no past reform isolates this lever. The lever library records no outcome check for it; humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
 
 Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 

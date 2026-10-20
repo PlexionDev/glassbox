@@ -120,7 +120,7 @@ Count of districts and counties short of homes over the five years (central rele
 ## Limits and disclosures
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
-- The cost change acts through one statewide judgment share of projects that pay today and the spread of project returns (σ), applied to each county's current-law homes, not through each county's own values against its costs (Model and Assumptions limit seven).
+- The cost change acts on one statewide judgment share of projects that pay today, through the spread of project returns (σ), applied to each county's current-law homes; each county's own values against its costs do not set that starting share (Model and Assumptions limit seven). This applies to the new-subdivision channel; the split channel sizes its change from each county's own split pro forma against Houston's.
 - Sensitivity: alternative σ shape (<span class="k" data-lit="ref">E-166</span>, not adopted). The shape of σ's range, not only its centre, moves this result: with σ drawn from the lognormal tested in <span class="k" data-lit="ref">E-166</span> (same centre as production) instead of the production triangle, the statewide median moves by +<span class="n" data-src="e166" data-path="/rows/18/p50_change_pct" data-rule="dp1">53.3</span>% (the lot-size cap, Pennsylvania). A sensitivity result, not a forecast (Model and Assumptions <span class="k" data-lit="ref">limit 43</span>).
 - Scope: <span class="n" data-src="run" data-path="/lot_size_cap_scenario/what_if" data-rule="str">a what-if run: the variant's terms are applied to this state; Texas, Maine, Kansas and Idaho law is not this state's law (UT HB 184 did not pass and is not encoded)</span>.
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them.
@@ -132,7 +132,7 @@ Most evidence on smaller lots comes from Houston, which has no use zoning; place
 
 ## How the method was tested
 
-How tested: the lot-split channel is the method run as of Houston's minimum lot size and scored on what followed, a case used in tuning, so not an independent test (calibration card); the new-subdivision channel is not back-tested.
+How tested: not back-tested; no past reform isolates this lever. Its lot-split rate passes a leave-one-out check within the places it is pooled from, which is not out of sample; the split channel shares the mechanism scored on Houston's minimum lot size, a case used in tuning, and the new-subdivision channel has no check (humming criterion eight, validation/humming.json).
 
 Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 

@@ -123,7 +123,7 @@ Count of districts and counties short of homes over the five years (central rele
 ## Limits and disclosures
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
-- The cost change acts through one statewide judgment share of projects that pay today and the spread of project returns (σ), applied to each county's current-law homes, not through each county's own values against its costs (Model and Assumptions limit seven).
+- The cost change acts on one statewide judgment share of projects that pay today, through the spread of project returns (σ), applied to each county's current-law homes; each county's own values against its costs do not set that starting share (Model and Assumptions limit seven).
 - Sensitivity: alternative σ shape (<span class="k" data-lit="ref">E-166</span>, not adopted). The shape of σ's range, not only its centre, moves this result: with σ drawn from the lognormal tested in <span class="k" data-lit="ref">E-166</span> (same centre as production) instead of the production triangle, the statewide median moves by +<span class="n" data-src="e166" data-path="/rows/20/p50_change_pct" data-rule="dp1">53.4</span>% (the single-stair rule, Pennsylvania), +<span class="n" data-src="e166" data-path="/rows/22/p50_change_pct" data-rule="dp1">60.0</span>% (the single-stair rule, New Hampshire). A sensitivity result, not a forecast (Model and Assumptions <span class="k" data-lit="ref">limit 43</span>).
 - The result is the cost channel only. Site feasibility on small lots is a possible additional effect, evidence limited: <span class="n" data-src="run" data-path="/single_stair_scenario/possible_additional_effect/five_year/p10" data-rule="sig2">230</span>–<span class="n" data-src="run" data-path="/single_stair_scenario/possible_additional_effect/five_year/p90" data-rule="sig2">1,100</span> homes (central <span class="n" data-src="run" data-path="/single_stair_scenario/possible_additional_effect/five_year/p50" data-rule="sig2">550</span>). It may overlap the missing-middle and lot-size levers on the same lots and is not added to their results.
 - Scope: <span class="n" data-src="run" data-path="/single_stair_scenario/what_if" data-rule="str">a what-if run: the MT statute's terms are applied to this state; this state's own single-stair law, if any, is not applied</span>.
@@ -136,7 +136,7 @@ Fire-safety reviewers question single-stair buildings above a few stories, and t
 
 ## How the method was tested
 
-How tested: not back-tested; no past reform isolates this lever. Its only check is the lever library's out-of-sample comparison (humming criterion eight).
+How tested: not back-tested; no past reform isolates this lever. Its one outcome check, a pre-registered sign check, was not confirmed (humming criterion eight, validation/humming.json).
 
 Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 

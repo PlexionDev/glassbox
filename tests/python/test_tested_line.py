@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
-GEN = Path(__file__).resolve().parents[2] / "docs/generated"
+ROOT = Path(__file__).resolve().parents[2]
+GEN = ROOT / "docs/generated"
 NOT_BACK_TESTED = ["pa-tod", "pa-parking", "pa-fee", "pa-lever-approval-clock", "pa-lever-commercial-by-right",
                    "pa-lever-manufactured-housing", "pa-lever-office-conversion", "pa-lever-single-stair"]
 
@@ -24,10 +26,32 @@ def test_every_brief_and_full_brief_has_one_tested_line():
 
 
 def test_untested_scenarios_say_not_back_tested():
-    for b in NOT_BACK_TESTED:
-        assert "not back-tested" in line_of(b, "brief.md"), b
+    for b in NOT_BACK_TESTED + ["pa-lever-lot-size-cap"]:
+        for doc in ("brief.md", "full.md"):
+            assert "not back-tested" in line_of(b, doc), (b, doc)
 
 
-def test_lot_size_cap_names_houston_and_its_untested_channel():
+def test_retrocast_lines_name_the_display_rule_cases():
+    from pipeline.briefs import RETRO_NAMES
+    mechs = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]
+    for b, mech in (("pa-adu", "adu"), ("pa-missing-middle", "missing_middle"), ("pa-hb2185", "missing_middle")):
+        line = line_of(b, "brief.md")
+        for case in mechs[mech]["retrocasts"]:
+            assert RETRO_NAMES[case] in line, (b, case)
+
+
+def test_lever_lines_follow_humming_criterion_eight():
+    """No lever brief claims an outcome check the lever library does not record (D-228 review)."""
+    rows = next(c for c in json.loads((ROOT / "validation/humming.json").read_text())["criteria"] if c["id"] == 8)["levers"]
+    oos = {r["file"]: r["out_of_sample"] for r in rows}
+    from pipeline.briefs import LEVER_FILES
+    for block, f in LEVER_FILES.items():
+        b = "pa-lever-" + block.removesuffix("_scenario").replace("_", "-")
+        if not (GEN / b).exists():
+            continue
+        line = line_of(b, "brief.md")
+        assert "out-of-sample comparison" not in line
+        if oos[f] == "none":
+            assert "no outcome check" in line, b
     line = line_of("pa-lever-lot-size-cap", "brief.md")
-    assert "Houston" in line and "new-subdivision channel is not back-tested" in line
+    assert "Houston" in line and "not out of sample" in line and "new-subdivision channel has no check" in line
