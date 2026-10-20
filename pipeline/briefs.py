@@ -954,7 +954,7 @@ def reach_uncertain_share(c: Ctx, short: bool = False) -> list[Seg]:
                 c.n(s, "/from_uncertain/p50", "sig2"), " homes; Philadelphia and Pittsburgh, by a paired run; other unnamed classes not separated)."]
     return ["From municipalities where reach is uncertain: about ", c.n(s, "/share_of_statewide/p50", "pct", dp=1),
             " of the statewide estimate (central ", c.n(s, "/from_uncertain/p50", "sig2"), " homes; ",
-            c.n(s, "/share_range/low", "pct", dp=1), " to ", c.n(s, "/share_range/high", "pct", dp=1), " across the range), from "
+            c.n(s, "/share_range/low", "pct", dp=1), " to ", c.n(s, "/share_range/high", "pct", dp=1), " when the two runs are compared at matching percentiles, not draw by draw), from "
             "Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional plan and optional "
             "charter municipalities that are not cities or boroughs are not separated in this figure."]
 
