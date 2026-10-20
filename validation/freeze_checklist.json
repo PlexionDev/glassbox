@@ -54,8 +54,8 @@
   {
    "item": 9,
    "text": "Golden tests are re-run on the freeze candidate (masked states by hash only, D-157)",
-   "status": "done",
-   "evidence": "Golden re-run on the freeze candidate (integration head 4013799, Paul's instruction 2026-10-19 to build the candidate; D-227): fixtures 3/3 match; live 7/7 match incl. report-only blocks, WA (53) by hash and pass/fail only (D-157); make test 966 passed; rules gate passes"
+   "status": "open",
+   "evidence": "Redo on the next freeze candidate (D-235 unfreeze); previous evidence at model-freeze-candidate-1 (D-227) superseded"
   },
   {
    "item": 10,
