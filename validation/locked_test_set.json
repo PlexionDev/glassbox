@@ -694,6 +694,13 @@
   ],
   "rule": "pass if pooled observed \u00f7 estimated ADU permits over every final-test county-year lies within [0.5, 2.0], the band fixed for ADU uptake before any result (D-051, cli/adu-transfer.ts)",
   "also_reported": "by county: actual, estimated and log error; median signed and absolute log error beside the hide-one-county tuning figure (no gate)",
-  "scorer": "node cli/calibrate-sigma.ts --final-test (run only by make final-accuracy, after the model-freeze-<n> tag)"
+  "scorer": "node cli/calibrate-sigma.ts --final-test (run only by make final-accuracy, after the model-freeze-<n> tag)",
+  "approved": {
+   "by": "Paul",
+   "on": "2026-10-19",
+   "before_scoring": true,
+   "ruling": "Approve the locked ADU pass band of 0.5\u20132.0 as pre-registered.",
+   "decision": "D-232"
+  }
  }
 }

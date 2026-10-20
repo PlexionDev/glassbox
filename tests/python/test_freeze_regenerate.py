@@ -56,3 +56,8 @@ def test_verify_flags_stale_untagged_and_missing_files(tmp_path):
     assert r["not_regenerated"] == ["docs/generated/runs/pa_durability.json"]
     (b / "manifest.json").write_text(json.dumps({"model_version": "aaaa", "freeze_tag": "model-freeze-1"}))
     assert G.verify("aaaa", tmp_path, tag="model-freeze-1", before=[])["pass"]
+
+
+def test_the_sensitivity_cache_is_rebuilt_first():
+    """Live runs read the sensitivity cache only; any assumptions-text edit changes its key (D-232)."""
+    assert G.STEPS[0] == ["make", "sensitivity"]

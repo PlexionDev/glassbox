@@ -35,6 +35,9 @@ def score_adu_final(run=subprocess.run) -> dict:
 
 def main(run=subprocess.run) -> int:
     tag = require_freeze_tag("make final-accuracy (freeze checklist item 11)")
+    rule = json.loads((ROOT / "validation/locked_test_set.json").read_text()).get("adu_uptake_final_rule", {})
+    if (rule.get("approved") or {}).get("before_scoring") is not True:  # D-232: approval recorded before any scoring
+        raise SystemExit("make final-accuracy: the locked ADU pass band has no approval recorded before scoring (D-232)")
     if crossval.FINAL.exists():
         raise SystemExit(f"{crossval.FINAL.name} exists: the locked test set has already been scored once (D-057)")
     from pipeline import eligible_lots, fee_validation, zoning_siblings
