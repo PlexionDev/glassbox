@@ -1672,10 +1672,16 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                   " (New Hampshire) · outcome: ", c.text("run", "/outcome"), " · figures are replaced by the frozen model's at the "
                   "Model Freeze [updates at freeze]"], "meta")
     mh = "/reproduce/model_code_sha256"
-    if any(c.s[k].v(mh) != c.s["run"].v(mh) for k in ("hb2186", "sb1346", "hb2185")):  # D-230: disclosed until the freeze remakes every run
+    older = [k for k in ("hb2186", "sb1346", "hb2185") if c.s[k].v(mh) != c.s["run"].v(mh)]
+    if older:  # D-230: disclosed until the freeze remakes every run
+        hashes: list[Seg] = []
+        for j, k in enumerate(dict.fromkeys(older, None)):
+            if c.s[k].v(mh) not in [c.s[x].v(mh) for x in older[:older.index(k)]]:
+                hashes += ([", " if hashes else ""] + [c.n(k, mh, "str", code=True)])
         doc.add("p", ["Model versions: the Pennsylvania and New Hampshire benchmark runs carry model code ", c.n("run", mh, "str", code=True),
-                      "; the bill runs carry ", c.n("hb2186", mh, "str", code=True), ", an earlier version with the same statewide results but an older "
-                      "district allocation and sensitivity panel. Every published run is remade on one version at the Model Freeze."], "meta")
+                      "; the bill runs carry ", *hashes, ", an earlier version (older district allocation and sensitivity panel; the benchmark "
+                      "runs' statewide results did not change when they were remade; every changed figure is listed in the change record of this decision). "
+                      "Every published run is remade on one version at the Model Freeze."], "meta")
     doc.add("p", ["Relative to current law, " + name(order[0]) + " has the largest central estimate in Pennsylvania and " + name(order[-1])
                   + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect."], "headline")
 

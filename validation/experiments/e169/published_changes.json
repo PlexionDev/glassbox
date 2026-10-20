@@ -4,7 +4,7 @@
  "what": "every anchored published figure (briefs and Policy Scenario Comparison, Pennsylvania and New Hampshire) that changed between e5ef0c1 and this branch, old -> new, with its cause; masked states are not published",
  "scenario_and_baseline_headlines_changed": 0,
  "counts_by_cause": {
-  "run identity (code hash, run id, reproduce command)": 46,
+  "run identity (code hash, run id, reproduce command)": 48,
   "D-230: draw median replaces the central-input value (row no longer shown)": 6,
   "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then": 16,
   "district figures: run remade on the D-229 allocation basis (accepted under E-168)": 41,
@@ -1278,6 +1278,22 @@
    "old": "1.54",
    "new": null,
    "cause": "D-230: draw median replaces the central-input value (row no longer shown)"
+  },
+  {
+   "file": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
+   "source": "nh",
+   "pointer": "/run_id",
+   "old": "01a1172b2c6c",
+   "new": "af281a59626c",
+   "cause": "run identity (code hash, run id, reproduce command)"
   }
  ]
 }
