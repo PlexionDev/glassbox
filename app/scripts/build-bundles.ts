@@ -373,6 +373,9 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       headline_caution: (labels.rules.confidence.validation.mechanisms[mechanism] as { headline_caution?: string } | undefined)?.headline_caution ?? null,
       // D-228 (Paul, C1): the held E-074 alternative estimate for this state, shown in place of the odds lines.
       alternative_estimate: (labels.rules.confidence.validation.mechanisms[mechanism] as { alternative_estimate?: Record<string, string> } | undefined)?.alternative_estimate?.[s.fips] ?? null,
+      // D-228 (Paul, 2026-10-19): beside the HB 2185 headline, the share from municipalities where its reach is uncertain
+      // (docs/generated/runs/pa_hb2185_reach_uncertain.json, made by pipeline/reach_uncertain.py).
+      reach_note: c.bill === "hb2185" ? (JSON.parse(readFileSync(join(ROOT, "docs/generated/runs/pa_hb2185_reach_uncertain.json"), "utf8")) as { app_text: string }).app_text : null,
       conditions: economyResults(r.run, c.scenario),
       by_year: ((sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? []).map((y) => q3(y)!),
       separate_lines: separateLines(r.run, c, sc),

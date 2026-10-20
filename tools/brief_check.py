@@ -156,7 +156,7 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
         if rule == "str":
             if not (isinstance(value, str) and text == value):
                 return f"text {text!r} != value {value!r}"
-            if field == "district" and not (re.fullmatch(r"/district_increments/(lower|upper)/\d+/district", pointer) and re.fullmatch(r"[0-9]{1,3}[A-Z]?", text)):
+            if field == "district" and not (re.fullmatch(r"/district_increments/(lower|upper)/\d+/district|/districts/(lower|upper)/[0-9]{1,3}[A-Z]?/district", pointer) and re.fullmatch(r"[0-9]{1,3}[A-Z]?", text)):
                 return f"district identifier {text!r} at {pointer!r}: only /district_increments/<chamber>/<i>/district ids are quoted"
             if re.search(r"\d", text) and field not in QUOTE_FIELDS:
                 return f"string field {field!r} carries digits but is not a listed quote field"

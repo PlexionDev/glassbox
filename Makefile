@@ -275,6 +275,7 @@ briefs-pdf:
 
 briefs-runs:
 	uv run --frozen python -m pipeline.brief_runs
+	uv run --frozen python -m pipeline.reach_uncertain --reuse
 	uv run --frozen python -m pipeline.briefs --extract --no-pdf
 	uv run --frozen python tools/brief_check.py
 
