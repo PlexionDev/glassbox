@@ -26,7 +26,7 @@ def test_every_brief_and_full_brief_has_one_tested_line():
 
 
 def test_untested_scenarios_say_not_back_tested():
-    for b in NOT_BACK_TESTED + ["pa-lever-lot-size-cap"]:
+    for b in NOT_BACK_TESTED:
         for doc in ("brief.md", "full.md"):
             assert "not back-tested" in line_of(b, doc), (b, doc)
 
@@ -52,6 +52,10 @@ def test_lever_lines_follow_humming_criterion_eight():
         line = line_of(b, "brief.md")
         assert "out-of-sample comparison" not in line
         if oos[f] == "none":
-            assert "no outcome check" in line, b
+            assert "no out-of-sample check" in line, b
+    src = {r["file"]: r["out_of_sample_source"] for r in rows}
+    assert "in-sample" in src[LEVER_FILES["commercial_by_right_scenario"]]
+    assert "an in-sample Florida check exists" in line_of("pa-lever-commercial-by-right", "brief.md")
     line = line_of("pa-lever-lot-size-cap", "brief.md")
-    assert "Houston" in line and "not out of sample" in line and "new-subdivision channel has no check" in line
+    assert line.startswith("How tested: the split channel's mechanism was back-tested on Houston")
+    assert "the new-subdivision channel is not back-tested" in line and "not out of sample" in line

@@ -132,7 +132,7 @@ Most evidence on smaller lots comes from Houston, which has no use zoning; place
 
 ## How the method was tested
 
-How tested: not back-tested; no past reform isolates this lever. Its lot-split rate passes a leave-one-out check within the places it is pooled from, which is not out of sample; the split channel shares the mechanism scored on Houston's minimum lot size, a case used in tuning, and the new-subdivision channel has no check (humming criterion eight, validation/humming.json).
+How tested: the split channel's mechanism was back-tested on Houston's minimum lot size (a case used in tuning, so not an independent test; calibration card); the new-subdivision channel is not back-tested. Its pooled split rate passes a leave-one-out check within the places it is pooled from, which is not out of sample (humming criterion eight, validation/humming.json).
 
 Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 

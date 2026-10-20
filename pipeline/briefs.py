@@ -821,8 +821,10 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
     if spec.bill == "hb2185":
         # D-228 (red-team H9): the bill's reach, with the hedge the reach guard requires for the cities.
         out.append([c.text("bill", "/bill"), " amends ", Lit("ref", "Title 53"), " and defines a municipality as a city, borough, incorporated town or "
-                    "township, so in the project reading it covers Philadelphia and Pittsburgh (not a court decision); whether the cities' "
-                    "home rule charters yield to it is a question for counsel."])
+                    "township, so in the project reading (", Lit("ref", "D-228"), ", not a court decision) it covers Philadelphia and Pittsburgh; "
+                    "whether the cities' home rule charters yield to it is a question for counsel. The definition does not name home rule, "
+                    "optional plan or optional charter municipalities; the run includes those that are not cities or boroughs, and whether "
+                    "the bill reaches them is also a question for counsel."])
     if spec.bill == "hb2185":
         out.append(["The bill's population and density thresholds have no model parameter, so the run applies the bill in every "
                     "municipality and overstates it in small, sparse ones."])
@@ -942,13 +944,16 @@ def mm_caution_plain(card: dict) -> str:
             f"buildings ({fmt_int(r['actual'])}); part of the gap is measurement (E-074, D-099).")
 
 
-def mm_alternative(c: Ctx) -> list[Seg]:
-    """D-228 (Paul, 2026-10-19, C1): the held E-074 re-tune's Pennsylvania missing-middle central estimate, labelled as an
-    alternative estimate not adopted (validation/experiments/e074/posthoc.json)."""
-    p = "/production_what_if_missing_middle_p10_p50_p90/PA_a1"
+def mm_alternative(c: Ctx, with_nh: bool = False) -> list[Seg]:
+    """D-228 (Paul, 2026-10-19, C1): the held E-074 re-tune's missing-middle central estimate, labelled as an alternative
+    estimate not adopted (validation/experiments/e074/posthoc.json); Pennsylvania, and New Hampshire beside it where the
+    row shows both states. Two significant figures on every surface (briefs, app, law package)."""
+    p = "/production_what_if_missing_middle_p10_p50_p90/"
+    nh = [" (New Hampshire: about ", c.n("e074", p + "NH_a1/1", "sig2"), ")"] if with_nh else []
     return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): with the missing-middle rate re-tuned to the "
             "measured city outcomes, the missing-middle benchmark's central estimate for Pennsylvania would be about ",
-            c.n("e074", p + "/1", "sig3"), " homes. It was run on the benchmark, not on any bill; beside a bill it is context, not that bill's own figure. No odds are shown for missing-middle results."]
+            c.n("e074", p + "PA_a1/1", "sig2"), " homes", *nh, ". It was run on the benchmark, not on any bill; beside a bill it is "
+            "context, not that bill's own figure. No odds are shown for missing-middle results."]
 
 
 E074_STATE = {"42": ("PA_a1", "Pennsylvania"), "33": ("NH_a1", "New Hampshire")}
@@ -959,7 +964,7 @@ def mm_alternative_plain(posthoc: dict, fips: str) -> str:
     key, name = E074_STATE[fips]
     v = posthoc["production_what_if_missing_middle_p10_p50_p90"][key][1]
     return (f"Alternative estimate (E-074, held, not adopted): with the missing-middle rate re-tuned to the measured city outcomes, "
-            f"the missing-middle benchmark's central estimate for {name} would be about {fmt_sig(v, 3)} homes. It was run on the benchmark, not "
+            f"the missing-middle benchmark's central estimate for {name} would be about {fmt_sig(v, 2)} homes. It was run on the benchmark, not "
             f"on any bill; beside a bill it is context, not that bill's own figure. No odds are shown for missing-middle results.")
 
 
@@ -1173,13 +1178,14 @@ LEVER_FILES = {"commercial_by_right_scenario": "levers/commercial_land_by_right.
                "approval_clock_scenario": "levers/permit_shot_clocks.yaml", "single_stair_scenario": "levers/single_stair.yaml",
                "manufactured_housing_scenario": "levers/manufactured_housing.yaml", "office_conversion_scenario": "levers/adaptive_reuse.yaml"}
 LEVER_CHECK_WORDS = {
-    "none": "The lever library records no outcome check for it; humming criterion eight is met by grading its evidence limited "
-            "with a stated bias direction, not by a test (validation/humming.json).",
+    "none": "The lever library records no out-of-sample check for it{extra}; humming criterion eight is met by grading its evidence "
+            "limited with a stated bias direction, not by a test (validation/humming.json).",
     "not confirmed": "Its one outcome check, a pre-registered sign check, was not confirmed (humming criterion eight, validation/humming.json).",
-    "within-pool leave-one-out (not out-of-sample)": "Its lot-split rate passes a leave-one-out check within the places it is pooled from, "
-            "which is not out of sample; the split channel shares the mechanism scored on Houston's minimum lot size, a case used "
-            "in tuning, and the new-subdivision channel has no check (humming criterion eight, validation/humming.json).",
+    "within-pool leave-one-out (not out-of-sample)": "Its pooled split rate passes a leave-one-out check within the places it is pooled "
+            "from, which is not out of sample (humming criterion eight, validation/humming.json).",
 }
+# A check the lever library records that is not out of sample, named beside "no out-of-sample check" (out_of_sample_source).
+LEVER_EXTRA = {"commercial_by_right_scenario": " (an in-sample Florida check exists)"}
 
 
 def lever_check(block: str) -> str:
@@ -1188,7 +1194,7 @@ def lever_check(block: str) -> str:
     oos = next(r["out_of_sample"] for r in rows if r["file"] == LEVER_FILES[block])
     if oos not in LEVER_CHECK_WORDS:
         raise SystemExit(f"humming criterion eight: no wording for out_of_sample {oos!r} ({block})")
-    return LEVER_CHECK_WORDS[oos]
+    return LEVER_CHECK_WORDS[oos].replace("{extra}", LEVER_EXTRA.get(block, ""))
 
 
 def tested_how(spec: Spec) -> list[Seg]:
@@ -1206,6 +1212,9 @@ def tested_how(spec: Spec) -> list[Seg]:
         names = [RETRO_NAMES[k] for k in cases]
         return ["How tested: run as of past reforms and scored on what followed (", ", ".join(names),
                 "); every one was used in tuning, so none is an independent test (calibration card)."]
+    if spec.block == "lot_size_cap_scenario":
+        return ["How tested: the split channel's mechanism was back-tested on Houston's minimum lot size (a case used in tuning, so "
+                "not an independent test; calibration card); the new-subdivision channel is not back-tested. ", lever_check(spec.block)]
     if spec.kind == "lever":
         return ["How tested: not back-tested; no past reform isolates this lever. ", lever_check(spec.block)]
     return ["How tested: not back-tested; no past reform has been scored for this scenario."]
@@ -1802,7 +1811,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                      [*c.rng("run", inc[k]), " (", c.n("run", inc[k] + "/p50"), "; ",
                       c.n("run", inc[k] + "/p50", "pct_of", path2=b + "/p50", dp=1), " of current law)"],
                      [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"],
-                     [confidence(c, "run", inc[k], k)], [*mm_caution(c), " ", *mm_alternative(c)] if k == "missing_middle_benchmark" else
+                     [confidence(c, "run", inc[k], k)], [*mm_caution(c), " ", *mm_alternative(c, with_nh=True)] if k == "missing_middle_benchmark" else
                      [PSC_NOTES[k], " ", *fee_basis(c, "run")] if k == "fee_benchmark" else [PSC_NOTES[k]]])
     doc.add("table", [["Rank"], ["Benchmark"], ["Pennsylvania"], ["New Hampshire"], ["Confidence (Pennsylvania)"], ["Note"]], rows)
     doc.add("p", ["Ranked by the Pennsylvania central estimate. " + (

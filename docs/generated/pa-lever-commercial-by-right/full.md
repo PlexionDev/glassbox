@@ -131,7 +131,7 @@ Florida's early figures count homes under construction and come from a fast-grow
 
 ## How the method was tested
 
-How tested: not back-tested; no past reform isolates this lever. The lever library records no outcome check for it; humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
+How tested: not back-tested; no past reform isolates this lever. The lever library records no out-of-sample check for it (an in-sample Florida check exists); humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
 
 Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 

@@ -41,6 +41,8 @@ const ORD = /\b(first|second|third|fourth|fifth|sixth|seventh|eighth)\b/;
  *  class A"). A class the statute reaches matches only its own label. */
 function classPatterns(cls: string, short: boolean): RegExp {
   const parts = [`\\b${esc(cls)}\\b${/class$/.test(cls) ? "(?! A\\b)" : ""}`];
+  // D-228: a class named in the plural ("home rule municipalities") is the same class.
+  if (/y$/.test(cls)) parts.push(`\\b${esc(cls.slice(0, -1))}ies\\b`);
   const m = ORD.exec(cls);
   if (short && m && /class$/.test(cls)) {
     const o = m[1]!;

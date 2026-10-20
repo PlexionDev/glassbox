@@ -1,10 +1,11 @@
 {
- "note": "Names that refer to each amended statute (required_caveat, D-204: a statement of an uncertain place's reach under that statute must carry this caveat, taken from the reach rows, not only a hedge), for the reach wording guard (packages/law/src/reach_wording.ts; Paul, 2026-10-18; D-197). reach_statutes are the snapshot's reach-row statutes whose rows say what the statute reaches (a bill's own rows replace the base statute's, class by class). HB 2185 (Title 53, Chapter 6) is read with Title 53's reach rows, whose city rows are uncertain (D-175), so its reach statements need the same hedge (D-228). A state plugs in by adding its statutes here; its places and classes come from its reach rows.",
+ "note": "Names that refer to each amended statute (required_caveat, D-204: a statement of an uncertain place's reach under that statute must carry this caveat, taken from the reach rows, not only a hedge), for the reach wording guard (packages/law/src/reach_wording.ts; Paul, 2026-10-18; D-197). reach_statutes are the snapshot's reach-row statutes whose rows say what the statute reaches (a bill's own rows replace the base statute's, class by class). HB 2185 (Title 53, Chapter 6) has its own reach rows (D-228): its \"Municipality\" names cities, boroughs, incorporated towns and townships, so its city rows and the home rule, optional plan and optional charter rows (not named) are uncertain and need a hedge. A state plugs in by adding its statutes here; its places and classes come from its reach rows.",
  "states": {
   "PA": [
    {"id": "SB 1346 / the MPC", "reach_statutes": ["MPC (Act 247 of 1968)", "MPC as amended by SB 1346 PN 1747"], "names": "\\bMPC\\b|Municipalities Planning Code|Planning Code|\\bSB ?1346\\b",
     "required_caveat": "whether \"home rule municipality\" brings them in is a question for counsel"},
-   {"id": "HB 2186 / Title 53", "reach_statutes": ["53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373"], "names": "\\bHB ?2186\\b|\\bHB ?2185\\b|Title 53|53 Pa\\.C\\.S\\."}
+   {"id": "HB 2186 / Title 53", "reach_statutes": ["53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373"], "names": "\\bHB ?2186\\b|Title 53|53 Pa\\.C\\.S\\."},
+   {"id": "HB 2185 / Title 53 Chapter 6", "reach_statutes": ["53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841"], "names": "\\bHB ?2185\\b"}
   ],
   "NH": [
    {"id": "the New Hampshire planning and zoning title", "reach_statutes": ["RSA 672-677 (planning and zoning title)"], "names": "\\bRSA 67[2-7]\\b|zoning title"}

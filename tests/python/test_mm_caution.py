@@ -87,6 +87,20 @@ def test_missing_middle_briefs_drop_the_odds_and_show_the_alternative():
     rows = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("|")]
     for ln in [x for x in rows if ("Missing-middle benchmark" in x and "of current law" in x) or x.startswith("| HB 2185 |")]:
         assert ALT in ln
+        if "Missing-middle benchmark" in ln:  # D-228 review: the row shows both states, so both alternatives
+            assert "(New Hampshire: about " in ln, ln
+
+
+def test_alternative_estimate_uses_one_rounding_everywhere():
+    """D-228 review: two significant figures in briefs, the comparison, the app and the law package."""
+    posthoc = json.loads((ROOT / "validation/experiments/e074/posthoc.json").read_text())["production_what_if_missing_middle_p10_p50_p90"]
+    pa, nh = briefs.fmt_sig(posthoc["PA_a1"][1], 2), briefs.fmt_sig(posthoc["NH_a1"][1], 2)
+    brief = plain((ROOT / "docs/generated/pa-missing-middle/brief.md").read_text())
+    assert f"Pennsylvania would be about {pa} homes" in brief
+    psc = plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
+    assert f"Pennsylvania would be about {pa} homes (New Hampshire: about {nh})" in psc
+    alt = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]["missing_middle"]["alternative_estimate"]
+    assert f"about {pa} homes" in alt["42"] and f"about {nh} homes" in alt["33"]
 
 
 def test_alternative_estimate_follows_the_e074_record():

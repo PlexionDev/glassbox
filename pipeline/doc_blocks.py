@@ -129,11 +129,18 @@ def overview_sobol(c: Ctx) -> str:
                 if top > 1:
                     notes.append(([" and " if notes else ""] + [f"{'Pennsylvania' if st == '42' else 'New Hampshire'} {scen} configuration {cfg} (top index ",
                                   c.n("sobol", p + "/indices/0/ST", "dp2"), ")"]))
+    b = "/states/42/scenarios/parking/configurations/A/indices"
+    ix = c.s["sobol"].v(b)
+    k = next(i for i, x in enumerate(ix) if x["id"] == "parking_spaces_required_per_unit")
+    where = (["; for parking, spaces required today ranks ", ORDINALS[k], " (", c.n("sobol", f"{b}/{k}/ST", "dp2"), "), just below the inputs shown"]
+             if k >= 4 else ["; for parking, spaces required today (", c.n("sobol", f"{b}/{k}/ST", "dp2"), ")"])
+    judgment = md(["Several top inputs are judgment values (share of projects that pay today; land share of cost", *where,
+                   "), so the parking and fee results lean on judgment."])
     tail = ["Configuration C adds the baseline future, drawn across all simulated futures. "]
     if notes:
         tail += ["A total-order index above one cannot hold for a converged estimate, so these panels are not converged and are shown "
                  "for the size of the baseline future's role only: ", *[s for n_ in notes for s in n_], "."]
-    out += ["", md(tail)]
+    out += ["", md(tail), "", judgment]
     return "\n".join(out)
 
 
@@ -155,6 +162,9 @@ def ma_retrocasts(c: Ctx) -> str:
         segs += ["; ", "inside" if r.get("inside_80pct") else "outside", " its range)", "; " if j < len(cases) - 1 else ". "]
     segs += ["Fresh cases, chosen without looking at their outcomes, have not yet been scored (", Lit("ref", "D-078"), "). [pending: Stage E fresh cases]"]
     return md(segs)
+
+
+ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"]
 
 
 def _w(n: int) -> str:

@@ -286,9 +286,9 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 | Fees | spread of project returns <span class="n" data-src="sobol" data-path="/states/42/scenarios/fees/configurations/A/indices/0/ST" data-rule="dp2">0.82</span>; share of projects that pay today <span class="n" data-src="sobol" data-path="/states/42/scenarios/fees/configurations/A/indices/1/ST" data-rule="dp2">0.16</span>; land share of cost <span class="n" data-src="sobol" data-path="/states/42/scenarios/fees/configurations/A/indices/2/ST" data-rule="dp2">0.03</span> |
 
 Configuration C adds the baseline future, drawn across all simulated futures. A total-order index above one cannot hold for a converged estimate, so these panels are not converged and are shown for the size of the baseline future's role only: Pennsylvania parking configuration C (top index <span class="n" data-src="sobol" data-path="/states/42/scenarios/parking/configurations/C/indices/0/ST" data-rule="dp2">1.14</span>).
-<!-- gen:overview_sobol end -->
 
-Several top inputs are judgment values (share of projects that pay today; land share of cost; for parking, spaces required today ranks just below the inputs shown), so the parking and fee results lean on judgment.
+Several top inputs are judgment values (share of projects that pay today; land share of cost; for parking, spaces required today ranks fifth (<span class="n" data-src="sobol" data-path="/states/42/scenarios/parking/configurations/A/indices/4/ST" data-rule="dp2">0.07</span>), just below the inputs shown), so the parking and fee results lean on judgment.
+<!-- gen:overview_sobol end -->
 
 **Other scenarios** (one-at-a-time panel, D-027; records named):
 
