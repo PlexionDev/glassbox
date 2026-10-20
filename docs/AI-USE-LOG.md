@@ -931,3 +931,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-232 re-review notes: sealed-figure test reports top-level entries without an id, reads paths with git ls-files -z, tighter BOCA and Housing Now patterns; final-accuracy checks the band approval first | targeted tests; full make test |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged D-232 (review APPROVE). | Branch reviewed; tests and golden green on the merge |
 | 2026-10-20 | Claude Code / Claude Opus 5.5 | D-233: model freeze recorded; post-freeze change policy in TUNING-PROGRAM | make rules-check; make test |
+| 2026-10-20 | Claude Code / Claude Opus 5.5 | D-234 bug fix: pipeline/briefs.py comparison-run check accepts the `make data-live` reproduce prefix (D-218) as well as `make data`; freeze-regenerate failed on it at model-freeze-1 | tests/python/test_briefs.py (both prefixes) |

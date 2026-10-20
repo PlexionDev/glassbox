@@ -1489,11 +1489,24 @@ def adu_parts_line(c: Ctx, r: str, i: int) -> list[Seg]:
     return segs + [". Each part's range is its own; the parts are summed draw by draw, so the ranges do not add up."]
 
 
+# A run's reproduce command starts with the setup and data steps: `make data` (fixture runs) or `make data-live`
+# (live runs, D-218). The model command after them is what a bill's overlay.command names (D-234 bug fix).
+REPRODUCE_PREFIXES = ("make setup && make data-live && ", "make setup && make data && ")
+
+
+def run_command_body(cmd: str) -> str:
+    """The model command of a run's reproduce string, without its setup and data prefix."""
+    for p in REPRODUCE_PREFIXES:
+        if cmd.startswith(p):
+            return cmd[len(p):]
+    return cmd
+
+
 def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
     if spec.headline_block == "adu_all_types_scenario":
         doc.add("p", adu_parts_line(c, "run", scen_index(c, "run", "adu_benchmark")))
         # The other ADU bill's own run is its overlay command exactly (D-175).
-        if c.s["compare"].v("/reproduce/command").removeprefix("make setup && make data && ") != c.s["bill2"].v("/overlay/command"):
+        if run_command_body(c.s["compare"].v("/reproduce/command")) != c.s["bill2"].v("/overlay/command"):
             raise BriefError("the comparison run is not the other ADU bill's own run (bills/definitions/<bill>.json overlay.command)")
         other = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
         if spec.bill == "sb1346":

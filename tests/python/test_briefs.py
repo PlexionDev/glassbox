@@ -308,3 +308,17 @@ def test_ratio_exp_neg_rule():
     assert mod.check_rule("ratio_exp_neg", "8", -2.0719) is None
     for bad in ("7", "9", "8.0", "8×"):
         assert mod.check_rule("ratio_exp_neg", bad, -2.0719) is not None, bad
+
+
+def test_run_command_body_strips_the_fixture_data_prefix():
+    from pipeline.briefs import run_command_body
+    cmd = "node cli/run.ts --state 42 --adu-headline all_types"
+    assert run_command_body("make setup && make data && " + cmd) == cmd
+
+
+def test_run_command_body_strips_the_live_data_prefix():
+    """D-234: live runs record `make data-live` (D-218); the comparison-run check must accept it."""
+    from pipeline.briefs import run_command_body
+    cmd = "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types"
+    assert run_command_body("make setup && make data-live && " + cmd) == cmd
+    assert run_command_body(cmd) == cmd
