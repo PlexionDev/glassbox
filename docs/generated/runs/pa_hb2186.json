@@ -3844,6 +3844,7 @@
     "p90": 1021
    },
    "decisive_assumption": {
+    "assumption": "adu_transfer_factor_outside_ca: the prior of ADU uptake here relative to California's per-type levels; since E-100 each state's factor by county type is partially pooled from it and the out-of-state evidence",
     "five_year_total_p50_at": {
      "factor_0.3": 1652,
      "factor_0.65": 3229,

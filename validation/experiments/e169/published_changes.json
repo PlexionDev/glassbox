@@ -1,0 +1,1299 @@
+{
+ "experiment": "E-169",
+ "decision": "D-230",
+ "what": "every anchored published figure (briefs and Policy Scenario Comparison, Pennsylvania and New Hampshire) that changed between e5ef0c1 and this branch, old -> new, with its cause; masked states are not published",
+ "scenario_and_baseline_headlines_changed": 0,
+ "counts_by_cause": {
+  "run identity (code hash, run id, reproduce command)": 48,
+  "D-230: draw median replaces the central-input value (row no longer shown)": 6,
+  "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then": 16,
+  "district figures: run remade on the D-229 allocation basis (accepted under E-168)": 41,
+  "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)": 48
+ },
+ "draw_median_switch": [
+  {
+   "what": "fee scenario: implied output response per 1% cost cut (Pennsylvania full brief)",
+   "old_central_input": 1.6,
+   "new_draw_median": 1.0
+  },
+  {
+   "what": "K1 literature note: the model's value (fee and parking full briefs, current-law full briefs, PSC, app)",
+   "old_central_input": 1.54,
+   "new_draw_median": 0.98
+  }
+ ],
+ "changes": [
+  {
+   "file": "docs/generated/nh-current-law/brief.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "01a1172b2c6c",
+   "new": "af281a59626c",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/nh-current-law/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/nh-current-law/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 33",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 33",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/nh-current-law/full.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "01a1172b2c6c",
+   "new": "af281a59626c",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/nh-current-law/full.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/nh-current-law/full.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 33",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 33",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/nh-current-law/full.md",
+   "source": "k1",
+   "pointer": "/syntheses/0/glassbox_range/central",
+   "old": "1.54",
+   "new": null,
+   "cause": "D-230: draw median replaces the central-input value (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-adu/brief.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-adu/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-adu/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-adu/full.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-adu/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/adu/tornado/0/result_at_high",
+   "old": "4,500",
+   "new": "4,600",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-adu/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/adu/tornado/1/result_at_high",
+   "old": "4,200",
+   "new": "4,300",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-adu/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/adu/tornado/3/result_at_low",
+   "old": "3,600",
+   "new": "3,700",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-adu/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/adu/tornado/4/result_at_high",
+   "old": "3,700",
+   "new": "3,600",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-adu/full.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-adu/full.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-current-law/brief.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-current-law/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-current-law/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-current-law/full.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-current-law/full.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-current-law/full.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-current-law/full.md",
+   "source": "k1",
+   "pointer": "/syntheses/0/glassbox_range/central",
+   "old": "1.54",
+   "new": null,
+   "cause": "D-230: draw median replaces the central-input value (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/brief.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-fee/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-fee/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/4/homes_added_five_year/fee_benchmark/homes_added_five_year/p10",
+   "old": "90",
+   "new": "91",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/4/homes_added_five_year/fee_benchmark/homes_added_five_year/p90",
+   "old": "480",
+   "new": "490",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/4/homes_added_five_year/fee_benchmark/homes_added_five_year/p50",
+   "old": "200",
+   "new": "210",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/2/homes_added_five_year/fee_benchmark/homes_added_five_year/p10",
+   "old": "92",
+   "new": "90",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/2/homes_added_five_year/fee_benchmark/homes_added_five_year/p90",
+   "old": "490",
+   "new": "480",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/2/homes_added_five_year/fee_benchmark/homes_added_five_year/p50",
+   "old": "210",
+   "new": "200",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/1/homes_added_five_year/fee_benchmark/homes_added_five_year/p10",
+   "old": "87",
+   "new": "89",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/1/homes_added_five_year/fee_benchmark/homes_added_five_year/p90",
+   "old": "470",
+   "new": "480",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/6/homes_added_five_year/fee_benchmark/homes_added_five_year/p10",
+   "old": "95",
+   "new": "92",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/6/homes_added_five_year/fee_benchmark/homes_added_five_year/p90",
+   "old": "480",
+   "new": "460",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/6/homes_added_five_year/fee_benchmark/homes_added_five_year/p50",
+   "old": "210",
+   "new": "200",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/scenarios/4/implied_output_response_per_1pct_cost_cut_central",
+   "old": "1.6",
+   "new": null,
+   "cause": "D-230: draw median replaces the central-input value (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/200/district",
+   "old": "201",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/200/homes_added_five_year/fee_benchmark/homes_added_five_year/p10",
+   "old": "25",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/200/homes_added_five_year/fee_benchmark/homes_added_five_year/p90",
+   "old": "130",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/200/homes_added_five_year/fee_benchmark/homes_added_five_year/p50",
+   "old": "57",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/200/balance_2027_2031/current_law/p50",
+   "old": "1,200",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/200/balance_2027_2031/fee_benchmark/p50",
+   "old": "1,200",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/3/district",
+   "old": "004",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/3/homes_added_five_year/fee_benchmark/homes_added_five_year/p10",
+   "old": "96",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/3/homes_added_five_year/fee_benchmark/homes_added_five_year/p90",
+   "old": "420",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/3/homes_added_five_year/fee_benchmark/homes_added_five_year/p50",
+   "old": "190",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/3/balance_2027_2031/current_law/p50",
+   "old": "2,800",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/3/balance_2027_2031/fee_benchmark/p50",
+   "old": "3,000",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-fee/full.md",
+   "source": "k1",
+   "pointer": "/syntheses/0/glassbox_range/central",
+   "old": "1.54",
+   "new": null,
+   "cause": "D-230: draw median replaces the central-input value (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/brief.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/brief.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/0/result_at_low",
+   "old": "4,000",
+   "new": "4,100",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/brief.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/0/result_at_high",
+   "old": "8,400",
+   "new": "8,500",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/0/result_at_low",
+   "old": "4,000",
+   "new": "4,100",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/0/result_at_high",
+   "old": "8,400",
+   "new": "8,500",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/1/result_at_low",
+   "old": "3,800",
+   "new": "3,900",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/1/result_at_high",
+   "old": "7,700",
+   "new": "7,800",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/3/result_at_low",
+   "old": "6,600",
+   "new": "6,700",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/3/result_at_high",
+   "old": "4,800",
+   "new": "4,900",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/4/result_at_high",
+   "old": "5,300",
+   "new": "5,400",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-missing-middle/full.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-parking/brief.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-parking/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-parking/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/199/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "9",
+   "new": "8",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/199/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "88",
+   "new": "83",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/199/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "28",
+   "new": "27",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/200/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "9",
+   "new": "8",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/200/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "93",
+   "new": "84",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/200/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "30",
+   "new": "27",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/202/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "84",
+   "new": "83",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/171/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "81",
+   "new": "82",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/1/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "32",
+   "new": "33",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/1/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "320",
+   "new": "330",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/42/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "32",
+   "new": "33",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/42/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "300",
+   "new": "310",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/42/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "99",
+   "new": "100",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/41/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "32",
+   "new": "33",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/41/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "300",
+   "new": "310",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/41/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "99",
+   "new": "100",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/0/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "31",
+   "new": "32",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/0/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "310",
+   "new": "320",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/0/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "97",
+   "new": "100",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/6/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "33",
+   "new": "32",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/6/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "320",
+   "new": "310",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/6/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "100",
+   "new": "98",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/37/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "32",
+   "new": "31",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/37/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "100",
+   "new": "98",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/36/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "31",
+   "new": "30",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/36/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "300",
+   "new": "290",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/36/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "98",
+   "new": "95",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/44/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "31",
+   "new": "30",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/44/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "300",
+   "new": "290",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/upper/44/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "98",
+   "new": "95",
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/191/district",
+   "old": "192",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/191/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "8",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/191/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "84",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/191/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "27",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/191/balance_2027_2031/current_law/p50",
+   "old": "1,000",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/191/balance_2027_2031/parking_benchmark/p50",
+   "old": "1,100",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/197/district",
+   "old": "198",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/197/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "9",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/197/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "86",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/197/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "27",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/197/balance_2027_2031/current_law/p50",
+   "old": "1,100",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/197/balance_2027_2031/parking_benchmark/p50",
+   "old": "1,100",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/27/district",
+   "old": "028",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/27/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "8",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/27/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "77",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/27/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "26",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/27/balance_2027_2031/current_law/p50",
+   "old": "1,300",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/27/balance_2027_2031/parking_benchmark/p50",
+   "old": "1,300",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/43/district",
+   "old": "044",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/43/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "8",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/43/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "79",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/43/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "26",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/43/balance_2027_2031/current_law/p50",
+   "old": "1,300",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/43/balance_2027_2031/parking_benchmark/p50",
+   "old": "1,400",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/44/district",
+   "old": "045",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/44/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "8",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/44/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "78",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/44/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "26",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/44/balance_2027_2031/current_law/p50",
+   "old": "1,300",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/44/balance_2027_2031/parking_benchmark/p50",
+   "old": "1,400",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/178/district",
+   "old": "179",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/178/homes_added_five_year/parking_benchmark/homes_added_five_year/p10",
+   "old": "8",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/178/homes_added_five_year/parking_benchmark/homes_added_five_year/p90",
+   "old": "80",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/178/homes_added_five_year/parking_benchmark/homes_added_five_year/p50",
+   "old": "26",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/178/balance_2027_2031/current_law/p50",
+   "old": "990",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "run",
+   "pointer": "/district_increments/lower/178/balance_2027_2031/parking_benchmark/p50",
+   "old": "1,000",
+   "new": null,
+   "cause": "district figures: run remade on the D-229 allocation basis (accepted under E-168) (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-parking/full.md",
+   "source": "k1",
+   "pointer": "/syntheses/0/glassbox_range/central",
+   "old": "1.54",
+   "new": null,
+   "cause": "D-230: draw median replaces the central-input value (row no longer shown)"
+  },
+  {
+   "file": "docs/generated/pa-tod/brief.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-tod/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-tod/brief.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-tod/full.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-tod/full.md",
+   "source": "run",
+   "pointer": "/reproduce/model_code_sha256",
+   "old": "c29ee32d93ddef66",
+   "new": "0ee2545c9a5f54e2",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/generated/pa-tod/full.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/POLICY_SCENARIO_COMPARISON.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/POLICY_SCENARIO_COMPARISON.md",
+   "source": "nh",
+   "pointer": "/run_id",
+   "old": "01a1172b2c6c",
+   "new": "af281a59626c",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/POLICY_SCENARIO_COMPARISON.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/0/result_at_low",
+   "old": "4,000",
+   "new": "4,100",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/POLICY_SCENARIO_COMPARISON.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/middle/tornado/0/result_at_high",
+   "old": "8,400",
+   "new": "8,500",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/POLICY_SCENARIO_COMPARISON.md",
+   "source": "run",
+   "pointer": "/sensitivity/scenarios/adu/tornado/0/result_at_high",
+   "old": "4,500",
+   "new": "4,600",
+   "cause": "sensitivity panel: run remade on the code since its last build (D-206); D-207 to D-229, accepted then"
+  },
+  {
+   "file": "docs/POLICY_SCENARIO_COMPARISON.md",
+   "source": "run",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/POLICY_SCENARIO_COMPARISON.md",
+   "source": "nh",
+   "pointer": "/reproduce/command",
+   "old": "make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 33",
+   "new": "make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 33",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/POLICY_SCENARIO_COMPARISON.md",
+   "source": "k1",
+   "pointer": "/syntheses/0/glassbox_range/central",
+   "old": "1.54",
+   "new": null,
+   "cause": "D-230: draw median replaces the central-input value (row no longer shown)"
+  },
+  {
+   "file": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
+   "source": "run",
+   "pointer": "/run_id",
+   "old": "431cb6e38fa7",
+   "new": "df35faa4c7e1",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  },
+  {
+   "file": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
+   "source": "nh",
+   "pointer": "/run_id",
+   "old": "01a1172b2c6c",
+   "new": "af281a59626c",
+   "cause": "run identity (code hash, run id, reproduce command)"
+  }
+ ]
+}

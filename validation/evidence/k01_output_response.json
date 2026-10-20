@@ -663,7 +663,8 @@
     "min": 0.494019,
     "central": 1.543099,
     "max": 2.084699,
-    "how": "5th-95th percentile of phi(z)/(sigma p) over 20,000 draws of share_penciling_now and yield_dispersion from their assumption distributions (seed 20261017); central at their central values"
+    "median": 0.980684,
+    "how": "5th-95th percentile of phi(z)/(sigma p) over 20,000 draws of share_penciling_now and yield_dispersion from their assumption distributions (seed 20261017); central at their central values (the comparison rule's reference); median over the draws (the published figure, D-230)"
    },
    "comparison": {
     "deviates": true,
@@ -703,7 +704,8 @@
     "min": 0.494019,
     "central": 1.543099,
     "max": 2.084699,
-    "how": "5th-95th percentile of phi(z)/(sigma p) over 20,000 draws of share_penciling_now and yield_dispersion from their assumption distributions (seed 20261017); central at their central values"
+    "median": 0.980684,
+    "how": "5th-95th percentile of phi(z)/(sigma p) over 20,000 draws of share_penciling_now and yield_dispersion from their assumption distributions (seed 20261017); central at their central values (the comparison rule's reference); median over the draws (the published figure, D-230)"
    },
    "comparison": {
     "deviates": false,

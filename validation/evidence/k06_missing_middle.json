@@ -165,6 +165,7 @@
     "min": 1.0,
     "central": 2.0,
     "max": 4.0,
+    "median": 2.267949,
     "how": "assumptions/scenarios.yaml:mm_portland_rate_per_1000 triangular distribution"
    },
    "comparison": {

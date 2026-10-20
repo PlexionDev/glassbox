@@ -103,6 +103,7 @@
     "min": 0.8,
     "central": 1.2,
     "max": 2.5,
+    "median": 1.44881,
     "how": "assumptions/scenarios.yaml:adu_uptake_home_value_elasticity triangular distribution"
    },
    "comparison": {

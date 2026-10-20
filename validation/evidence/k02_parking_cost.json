@@ -367,6 +367,7 @@
     "min": 5000.0,
     "central": 10000.0,
     "max": 52000.0,
+    "median": 20583.443855,
     "how": "assumptions/scenarios.yaml:parking_cost_per_space triangular distribution"
    },
    "comparison": {
@@ -402,6 +403,7 @@
     "min": 2500.0,
     "central": 5000.0,
     "max": 10000.0,
+    "median": 5669.872981,
     "how": "assumptions/scenarios.yaml:adu_surface_parking_cost triangular distribution"
    },
    "comparison": {
