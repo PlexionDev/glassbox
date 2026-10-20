@@ -937,3 +937,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-20 | Claude Code / Claude Opus 5.5 | D-234: as-of records refreshed after bug fix 3 (refit range files and tables byte-identical; only code_commit and build metadata changed) | record field comparison |
 | 2026-10-20 | Claude Code / Claude Opus 5.5 | D-234 bug fix 4: candidate freeze tags no longer count as freeze tags in retrocast.freeze_tag_of and prereg-fresh | tests/python/test_prereg_fresh.py, test_retrocast.py |
 | 2026-10-20 | Claude Code / Claude Opus 5.5 | D-234: as-of records refreshed after bug fix 4 (refit range files and tables byte-identical) | record field comparison |
+| 2026-10-20 | Claude Code / Claude Opus 5.5 | D-234 bug fix 5: reach step in freeze-regenerate compares with the moved-aside HB 2185 extract (`--committed`) | tests/python/test_freeze_regenerate.py, test_reach_uncertain.py |

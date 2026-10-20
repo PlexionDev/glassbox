@@ -76,3 +76,14 @@ def test_steps_remake_everything_make_briefs_runs_writes():
     have = {c[c.index("-m") + 1] for c in FR.STEPS if "-m" in c}
     assert wanted and wanted <= have, f"missing from freeze-regenerate: {sorted(wanted - have)}"
     assert any(c[:2] == ["make", "law-loopholes"] for c in FR.STEPS)  # writes docs/generated/runs/pa_durability.json
+
+
+def test_reach_uncertain_step_checks_against_the_moved_aside_extract():
+    """D-234: the published HB 2185 extract is moved aside before the steps run and remade only after the reach file,
+    so the reach step must compare its full run with the moved-aside copy (otherwise the file it reads is missing)."""
+    from pipeline import freeze_regenerate as FR
+    step = next(c for c in FR.STEPS if "pipeline.reach_uncertain" in c)
+    path = step[step.index("--committed") + 1]
+    assert (FR.ROOT / path) == FR.PREVIOUS / "docs/generated/runs/pa_hb2185.json"
+    briefs = next(i for i, c in enumerate(FR.STEPS) if "pipeline.briefs" in c)
+    assert FR.STEPS.index(step) < briefs and FR.STEPS.index(step) > next(i for i, c in enumerate(FR.STEPS) if "pipeline.brief_runs" in c)

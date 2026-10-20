@@ -39,7 +39,9 @@ PREVIOUS = ROOT / "outputs/freeze_regenerate/previous"
 STEPS = (
     ["make", "sensitivity"],  # the production sensitivity cache for this commit's assumptions text (live runs read it only)
     [sys.executable, "-m", "pipeline.brief_runs"],
-    [sys.executable, "-m", "pipeline.reach_uncertain", "--reuse"],  # D-234: docs/generated/runs/pa_hb2185_reach_uncertain.json (as make briefs-runs)
+    # D-234: docs/generated/runs/pa_hb2185_reach_uncertain.json, as make briefs-runs; its full run is checked against the
+    # HB 2185 extract published at the tag, which main() has moved aside (the extract itself is remade by the next step).
+    [sys.executable, "-m", "pipeline.reach_uncertain", "--reuse", "--committed", "outputs/freeze_regenerate/previous/docs/generated/runs/pa_hb2185.json"],
     ["make", "law-loopholes"],
     [sys.executable, "-m", "pipeline.briefs", "--extract"],
     [sys.executable, "tools/brief_check.py"],

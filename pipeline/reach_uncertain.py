@@ -72,6 +72,8 @@ def app_text(rec: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--reuse", action="store_true", help="use runs already in outputs/briefs/runs")
+    ap.add_argument("--committed", default=str(COMMITTED.relative_to(ROOT)),
+                    help="the published HB 2185 extract the full run must reproduce (freeze-regenerate passes the copy it moved aside; D-234)")
     a = ap.parse_args()
     spec = run_specs()["pa_hb2185"]
     excl = ["--exclude-places", ",".join(f"{p['place']}:{p['county']}" for p in PLACES)]
@@ -80,7 +82,7 @@ def main() -> int:
     for k, extra in (("full", []), ("excluded", excl)):
         f = paths[k] / f"run_{spec['state']}.json"
         runs[k] = json.loads(f.read_text()) if a.reuse and f.exists() else node_run(spec["state"], spec["flags"], paths[k], extra)
-    committed = json.loads(COMMITTED.read_text())
+    committed = json.loads((ROOT / a.committed).read_text())
     j, full = headline(runs["full"])
     if full != headline(committed)[1]:
         raise SystemExit(f"the full run {full} does not reproduce the committed HB 2185 headline {headline(committed)[1]}")
