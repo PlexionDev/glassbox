@@ -116,6 +116,8 @@ export interface Choice {
   cost_only: boolean;
   /** D-223: a caution shown beside the headline (missing middle: likely runs high, with the Portland retrocast). */
   headline_caution?: string | null;
+  /** D-228 (C1): an alternative estimate not adopted, shown beside the headline; when present, no odds lines are shown. */
+  alternative_estimate?: string | null;
   /** Five-year increment over current law, per economy present in the run. same_as_typical: the increment does not
    *  move with the economy (typical's result and grid are reused); stress_label: E-135's downturn stress path, where it applies. */
   conditions: Partial<Record<Economy, { five_year: Quant; baseline_five_year: Quant; same_as_typical?: boolean; stress_label?: string }>>;

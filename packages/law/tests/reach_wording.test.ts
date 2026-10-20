@@ -78,7 +78,7 @@ test("uncertain reach rows (D-201): a statement of reach needs a hedge; the mode
 });
 
 test("PA bill briefs: every reach sentence agrees with the bill's reach record", { skip: !existsSync(join(ROOT, "docs/generated/pa-hb2186/brief.html")) && "no docs/generated beside the package" }, () => {
-  for (const [bill, fb] of [["hb2186", T53], ["sb1346", MPC]] as const) for (const f of ["brief.html", "full.html"]) {
+  for (const [bill, fb] of [["hb2186", T53], ["sb1346", MPC], ["hb2185", T53]] as const) /* D-228: every bill brief */ for (const f of ["brief.html", "full.html"]) {
     const p = join(ROOT, "docs/generated", `pa-${bill}`, f);
     // D-204 (Paul, 2026-10-19): no sentence is held any more; every SB 1346 reach statement carries the caveat.
     assert.deepEqual(wordingErrors(readFileSync(p, "utf8"), SUBS_PA, fb, `pa-${bill}/${f}`), []);

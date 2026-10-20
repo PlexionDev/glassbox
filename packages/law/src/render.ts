@@ -168,6 +168,13 @@ function headlineCaution(kind: string): string {
   return ` <strong>${h(e.headline_caution).replace(/D-\d{3}|E-\d{3}c?/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</strong>`;
 }
 
+/** D-228 (Paul, C1): the held E-074 alternative estimate for this bill kind and state (model-limits.json), in words. */
+function alternativeEstimate(kind: string, fips: string): string {
+  const e = MODEL_LIMITS[kind] as { alternative_estimate?: Record<string, string> } | string | undefined;
+  const t = e && typeof e !== "string" ? e.alternative_estimate?.[fips] : undefined;
+  return t ? ` ${h(t).replace(/D-\d{3}|E-\d{3}c?/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}` : "";
+}
+
 /** D-222: the model's own limits for this kind of bill (model-limits.json), with limit, decision and experiment references as literals. */
 function modelLimit(kind: string): string {
   const e = MODEL_LIMITS[kind];
@@ -186,7 +193,7 @@ export function appendixHtml(bill: StarterBill, run: any, runRel: string, reachL
 <p>One model run through the documented interface (lever-settings document to the model's command line; run file back as a run-bundle reference). Run ${s(run, "/run_id")}, model code ${s(run, "/reproduce/model_code_sha256")}, law snapshot ${s(run, "/law/as_of")}.</p>
 <h2>Statewide</h2>
 <ul><li>Homes likely to be permitted over five years under current law (baseline): ${rng(run, "/baseline/five_year_total")}.</li>
-<li>With the starter bill's provisions, relative to current law: ${rng(run, sc.headline)} more homes.${headlineCaution(bill.bill)}</li>${clock}</ul>
+<li>With the starter bill's provisions, relative to current law: ${rng(run, sc.headline)} more homes.${headlineCaution(bill.bill)}${alternativeEstimate(bill.bill, bill.jurisdiction.state_fips)}</li>${clock}</ul>
 <p>Confidence: the <span class="k" data-lit="interval">80%</span> range is the statement of confidence; the middle value is not a point forecast.</p>
 ${context(run, bill)}
 <h2>Districts</h2>

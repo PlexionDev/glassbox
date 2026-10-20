@@ -5,7 +5,7 @@ bill: HB 2186
 source: HB2186_PN3373
 title: "Amends Title 53 (Municipalities Generally): adds Chapter 63, Accessory Dwelling Units"
 chamber: House
-prime_sponsor: "Rep. John Inglis (D, House District 38)"
+prime_sponsor: "Rep. John Inglis (House District 38)"
 status:
   as_of: "2026-10-16"
   source_url: https://www.palegis.us/legislation/bills/2025/hb2186
@@ -113,7 +113,7 @@ clauses:
     quote: "\"Municipality.\" A city, borough, incorporated town,"
     reading: >-
       Every city (all classes, so Philadelphia and Pittsburgh), borough, incorporated town, township and
-      home rule or optional plan municipality. No municipality is excluded.
+      home rule or optional plan municipality. No class of municipality is excluded in the project reading (D-175, not a court decision); whether the cities' home rule charters yield to it is a question for counsel.
     values: {cities_of_all_classes: true, municipalities_excluded: none}
     also_cites:
       - source: T53_2962_P1_2

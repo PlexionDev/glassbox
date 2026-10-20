@@ -76,7 +76,7 @@ Why it decides the result: <span class="n" data-src="run" data-path="/scenarios/
 
 ## District results
 
-Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, only the population outside that place), so each range is the district's own. Balance = net household growth against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with the reform. The districts with the largest central figures are shown; every district is in the run file and the app. Districts the reform does not reach show no range.
+Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, only the population outside that place). Each range is therefore a county figure allocated from counties by population, not an estimate placed where eligible lots or transit stops are. Balance = net household growth against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. Districts the reform does not reach show no range.
 
 | State House district | Homes added, <span class="k" data-lit="interval">80%</span> range | Balance, current law (central) | Balance, with this reform (central) |
 | --- | ---: | ---: | ---: |
@@ -125,7 +125,9 @@ California's ADU growth followed several rounds of follow-up laws and very high 
 
 ## How the method was tested
 
-The same method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (retrocasts; docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
+How tested: run as of past reforms and scored on what followed (California's ADU laws, New Hampshire's ADU law); every one was used in tuning, so none is an independent test (calibration card).
+
+Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 
 ## Sources and vintages
 

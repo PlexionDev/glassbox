@@ -23,7 +23,7 @@ export const LEVER_SETTINGS_SCHEMA = readJson("schemas/lever-settings.schema.jso
 export const RUN_BUNDLE_SCHEMA = readJson("schemas/run-bundle-ref.schema.json") as Schema;
 export const PACKAGE_VERSION = (readJson("package.json") as { version: string }).version;
 /** D-222: model limits the impact appendix states, by starter-bill kind; pinned with the model version (model-limits.json). */
-export const MODEL_LIMITS = readJson("model-limits.json") as Record<string, { text: string; limits: Record<string, string | null>; headline_caution?: string } | string>;
+export const MODEL_LIMITS = readJson("model-limits.json") as Record<string, { text: string; limits: Record<string, string | null>; headline_caution?: string; alternative_estimate?: Record<string, string> } | string>;
 export const MODEL_PIN = readJson("model-pin.json") as { model_code_sha256: string; cli_run_sha256: string; assumptions_versions: string[]; integration_commit: string; tested: string; model_package_version: string };
 /** Pinned copy of validation/no_inspection.json's state list (D-157); the contract test keeps the two equal. */
 export const MASKED_STATES = (readJson("masked-states.json") as { states: { fips: string }[] }).states.map((s) => s.fips);

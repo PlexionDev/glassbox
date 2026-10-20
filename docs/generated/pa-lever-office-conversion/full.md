@@ -95,7 +95,9 @@ Conversion costs vary widely by building, and the programme pays exactly each re
 
 ## How the method was tested
 
-The same method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (retrocasts; docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
+How tested: not back-tested; no past reform isolates this lever. Its only check is the lever library's out-of-sample comparison (humming criterion eight).
+
+Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 
 ## Sources and vintages
 

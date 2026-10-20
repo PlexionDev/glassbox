@@ -13,6 +13,8 @@ These homes are outside the building-permit count; current-law permits over the 
 
 Why: A downtown office building converts when the value of its homes covers purchase and conversion cost; the programme's grant, capped per home, adds conversions that would not pay off without it.
 
+How tested: not back-tested; no past reform isolates this lever. Its only check is the lever library's out-of-sample comparison (humming criterion eight).
+
 Public grant per added home, in draws where the grant adds homes: $<span class="n" data-src="run" data-path="/office_conversion_scenario/programme_grant_per_added_home/p10" data-rule="sig2">28,000</span>–<span class="n" data-src="run" data-path="/office_conversion_scenario/programme_grant_per_added_home/p90" data-rule="sig2">47,000</span> (central $<span class="n" data-src="run" data-path="/office_conversion_scenario/programme_grant_per_added_home/p50" data-rule="sig2">40,000</span>).
 
 ## Limits next to the number

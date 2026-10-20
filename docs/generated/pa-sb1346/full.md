@@ -18,7 +18,7 @@ Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> 
 ## What is modelled
 
 - Bill: <span class="n" data-src="bill" data-path="/bill" data-rule="str">SB 1346</span>, <span class="n" data-src="bill" data-path="/title" data-rule="str">Amends the Pennsylvania Municipalities Planning Code (Act 247 of 1968): definitions, subdivision ordinances, zoning; adds section 603.2, Accessory Dwelling Units</span>.
-- Prime sponsor: <span class="n" data-src="bill" data-path="/prime_sponsor" data-rule="str">Sen. Greg Rothman (R, Senate District 34)</span>; printer's number <span class="n" data-src="bill" data-path="/printers_number" data-rule="exact">1,747</span>; <span class="n" data-src="bill" data-path="/session" data-rule="str">2025-2026 Regular Session</span>.
+- Prime sponsor: <span class="n" data-src="bill" data-path="/prime_sponsor" data-rule="str">Sen. Greg Rothman (Senate District 34)</span>; printer's number <span class="n" data-src="bill" data-path="/printers_number" data-rule="exact">1,747</span>; <span class="n" data-src="bill" data-path="/session" data-rule="str">2025-2026 Regular Session</span>.
 - Status as of <span class="n" data-src="bill" data-path="/status/as_of" data-rule="str">2026-10-16</span>: <span class="n" data-src="bill" data-path="/status/last_action" data-rule="str">First consideration, July 12, 2026</span> ([official bill page](https://www.palegis.us/legislation/bills/2025/sb1346)).
 - How the run reads it: <span class="n" data-src="bill" data-path="/overlay/note" data-rule="str">SB 1346 runs as the Pennsylvania ADU benchmark without Philadelphia and Pittsburgh (--exclude-places; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether "home rule municipality" brings them in is a question for counsel): Philadelphia County drops out, and Allegheny County's ADUs are scaled by its single-family detached homes outside Pittsburgh (ACS B25024). The 14-day deemed-approval clause runs as --approval-clock pa_sb1346 (E-080, a proposal: the bill is pending); it covers every ADU permit on the reached lots, current-law ADUs included (E-083), and its ADUs are reported as a separate increment (approval_clock_scenario), not inside adu_benchmark. Headline: all ADU types the bill allows on the lots it reaches (--adu-headline all_types, adu_all_types_scenario; D-175), with detached ADUs as their own line.</span>
 
@@ -91,7 +91,7 @@ Eligible lots by county, demand absorption, values, costs and every county's inc
 
 Why it decides the result: <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/why_decisive" data-rule="str">California's uptake reflects its strong ADU laws and market; tested elsewhere it ran 0.28–1.14 of California's by county type (Oregon, New Hampshire)</span>.
 
-| Assumption and setting | Central estimate, homes |
+| Assumption and setting | Central estimate, detached ADUs only, homes |
 | --- | ---: |
 | ADU uptake relative to California (transfer factor) at <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.3" data-rule="keynum">0.3</span> | <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.3" data-rule="sig2">1,600</span> |
 | ADU uptake relative to California (transfer factor) at <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.65" data-rule="keynum">0.65</span> | <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.65" data-rule="sig2">3,200</span> |
@@ -135,7 +135,7 @@ Homes at stake where a loophole stays open (model estimates from the bills' own 
 
 ## District results
 
-Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, only the population outside that place), so each range is the district's own. Balance = net household growth against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with the reform. The districts with the largest central figures are shown; every district is in the run file and the app. Districts the reform does not reach show no range.
+Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, only the population outside that place). Each range is therefore a county figure allocated from counties by population, not an estimate placed where eligible lots or transit stops are. Balance = net household growth against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. Districts the reform does not reach show no range.
 
 | State House district | Homes added, <span class="k" data-lit="interval">80%</span> range | Detached ADUs alone | Balance, current law (central) | Balance, with this reform (central) |
 | --- | ---: | ---: | ---: | ---: |
@@ -188,7 +188,9 @@ California's ADU growth followed several rounds of follow-up laws and very high 
 
 ## How the method was tested
 
-The same method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (retrocasts; docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
+How tested: run as of past reforms and scored on what followed (California's ADU laws, New Hampshire's ADU law); every one was used in tuning, so none is an independent test (calibration card).
+
+Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 
 ## Sources and vintages
 

@@ -504,8 +504,8 @@
      "id": "building_code_threshold",
      "lever": "missing_middle",
      "mapping": "not_modeled",
-     "bias": "over",
-     "reason": "Buildings of three or more homes fall under the commercial building code, not the residential code; the bill does not change that, and the model's middle-housing cost is one benchmark, so where the code step applies the estimate overstates."
+     "bias": "unknown",
+     "reason": "Buildings of three or more homes fall under the commercial building code, not the residential code; the bill does not change that, and the model's middle-housing cost is one benchmark with no separate cost step for them (Model and Assumptions, limit three), so the direction of the bias is not known."
     }
    ],
    "model_inputs": {
@@ -771,7 +771,7 @@
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "24 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias under), written_deficiency_list (bias unknown), deemed_approval (bias under), permitting_parity (bias over), reasonable_accommodations (bias over), prohibited_exactions (bias over), building_code_threshold (bias over)"
+   "detail": "24 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias under), written_deficiency_list (bias unknown), deemed_approval (bias under), permitting_parity (bias over), reasonable_accommodations (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)"
   },
   {
    "check": "reach check run",
@@ -789,6 +789,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "c79a01e7aa369541edda9f838cb438c8d815d4465e3cf445ed04c62cf48dcefa",
- "html_sha256": "313f4ef5eb0200be9c065fb93299e0e29964a3d7b736b91a4732c1563f86a50f"
+ "docx_sha256": "87e22d8bebf24fcf25b8c6d05dffcefecb6647cc2b4b1344fa7de55c0ff4c987",
+ "html_sha256": "df129207c5872b4b129aca3554ab91be9554208cf12e15424e3302f99f1a4abf"
 }

@@ -69,3 +69,39 @@ def test_starter_appendix_interface_carries_the_caution():
     words = {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
     import math
     assert f"about {words[round(math.exp(-r['log_error']))]} times" in cap
+
+
+# D-228 (Paul, 2026-10-19, C1): missing-middle headlines carry no odds line and show the held E-074 alternative estimate.
+ALT = "Alternative estimate (E-074, held, not adopted)"
+
+
+def test_missing_middle_briefs_drop_the_odds_and_show_the_alternative():
+    ids = [s.id for s in briefs.specs() if s.scenario == "missing_middle_benchmark"]
+    for spec in ids:
+        for stem in ("brief", "full"):
+            text = plain((GEN / spec / f"{stem}.md").read_text())
+            paras = [p for p in text.split("\n\n") if p.strip()]
+            head = next(i for i, p in enumerate(paras) if p.startswith("**Relative to current law"))
+            assert paras[head + 2].startswith(ALT), f"{spec}/{stem}"
+            assert "Odds:" not in text, f"{spec}/{stem} still has an odds line"
+    rows = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("|")]
+    for ln in [x for x in rows if ("Missing-middle benchmark" in x and "of current law" in x) or x.startswith("| HB 2185 |")]:
+        assert ALT in ln
+
+
+def test_alternative_estimate_follows_the_e074_record():
+    posthoc = json.loads((ROOT / "validation/experiments/e074/posthoc.json").read_text())
+    rules = json.loads((ROOT / "app/display_rules.json").read_text())
+    alt = rules["confidence"]["validation"]["mechanisms"]["missing_middle"]["alternative_estimate"]
+    for fips in ("42", "33"):
+        assert alt[fips] == briefs.mm_alternative_plain(posthoc, fips)
+    for st, fips in (("pa", "42"), ("nh", "33")):
+        answers = json.loads((ROOT / f"app/public/bundles/{st}/answers.json").read_text())
+        for c in answers["choices"]:
+            assert c.get("alternative_estimate") == (alt[fips] if c["mechanism"] == "missing_middle" else None), (st, c["id"])
+    law = json.loads((ROOT / "packages/law/model-limits.json").read_text())["missing_middle"]["alternative_estimate"]
+    words = {1700: "one thousand seven hundred", 1600: "one thousand six hundred", 1800: "one thousand eight hundred",
+             240: "two hundred and forty", 230: "two hundred and thirty", 250: "two hundred and fifty"}
+    for fips, key, step in (("42", "PA_a1", 100), ("33", "NH_a1", 10)):
+        v = posthoc["production_what_if_missing_middle_p10_p50_p90"][key][1]
+        assert f"about {words[int(round(v / step) * step)]} homes" in law[fips], fips
