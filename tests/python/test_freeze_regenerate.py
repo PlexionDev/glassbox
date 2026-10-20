@@ -61,3 +61,18 @@ def test_verify_flags_stale_untagged_and_missing_files(tmp_path):
 def test_the_sensitivity_cache_is_rebuilt_first():
     """Live runs read the sensitivity cache only; any assumptions-text edit changes its key (D-232)."""
     assert G.STEPS[0] == ["make", "sensitivity"]
+
+
+def test_steps_remake_everything_make_briefs_runs_writes():
+    """D-234: every Python step of `make briefs-runs` (which writes docs/generated/runs) is also a freeze-regenerate
+    step, so no published run file can be dropped silently at the freeze."""
+    import re
+    from pathlib import Path
+
+    from pipeline import freeze_regenerate as FR
+    make = (Path(FR.ROOT) / "Makefile").read_text()
+    block = re.search(r"^briefs-runs:\n((?:\t.*\n)+)", make, re.M).group(1)
+    wanted = {m.group(1) for m in re.finditer(r"python -m (pipeline\.[\w.]+)", block)}
+    have = {c[c.index("-m") + 1] for c in FR.STEPS if "-m" in c}
+    assert wanted and wanted <= have, f"missing from freeze-regenerate: {sorted(wanted - have)}"
+    assert any(c[:2] == ["make", "law-loopholes"] for c in FR.STEPS)  # writes docs/generated/runs/pa_durability.json

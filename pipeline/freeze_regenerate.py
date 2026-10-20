@@ -3,7 +3,8 @@
 What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag on HEAD) and the working tree is clean.
         Then remakes, from that commit only (the production sensitivity cache first: `make sensitivity`):
           1. the brief runs (pipeline.brief_runs: every run the briefs cite, and the lever pin panel), after removing
-             the old full runs so none survives from an earlier commit;
+             the old full runs so none survives from an earlier commit, and the HB 2185 reach-uncertain file
+             (pipeline.reach_uncertain --reuse; D-234: it was missing, so the published copy could not be remade);
           2. the durability report the briefs read (make law-loopholes -> docs/generated/runs/pa_durability.json);
           3. the published run extracts and the briefs with their PDFs (pipeline.briefs --extract), checked by R14/R16
              (tools/brief_check.py), and the nested-reach test on the remade bill runs (it may not be skipped);
@@ -38,6 +39,7 @@ PREVIOUS = ROOT / "outputs/freeze_regenerate/previous"
 STEPS = (
     ["make", "sensitivity"],  # the production sensitivity cache for this commit's assumptions text (live runs read it only)
     [sys.executable, "-m", "pipeline.brief_runs"],
+    [sys.executable, "-m", "pipeline.reach_uncertain", "--reuse"],  # D-234: docs/generated/runs/pa_hb2185_reach_uncertain.json (as make briefs-runs)
     ["make", "law-loopholes"],
     [sys.executable, "-m", "pipeline.briefs", "--extract"],
     [sys.executable, "tools/brief_check.py"],
