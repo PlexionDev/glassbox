@@ -47,8 +47,10 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
       <div aria-live="polite">
         <p className="answer-sentence"><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
         {choice.headline_caution && <p className="answer-line answer-caution">{choice.headline_caution}</p>}
-        {o && <p className="answer-line">{o.any}</p>}
-        {o && <p className="answer-line">{o.meaningful}</p>}
+        {choice.alternative_estimate && <p className="answer-line">{choice.alternative_estimate}</p>}
+        {choice.reach_note && <p className="answer-line">{choice.reach_note}</p>}
+        {o && !choice.alternative_estimate && <p className="answer-line">{o.any}</p>}
+        {o && !choice.alternative_estimate && <p className="answer-line">{o.meaningful}</p>}
         <p className="answer-line">{confidenceSentence(answers, choice, economy)} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
       </div>
       {r.stress_label && <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions: {r.stress_label} (E-135).</p>}

@@ -13,6 +13,8 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Commercial parcels per county, times a yearly rate of new homes per commercial parcel observed in Florida's first years under its Live Local Act, scaled by how many mid-rise projects pay off locally compared with Florida.
 
+How tested: not back-tested; no past reform isolates this lever. The lever library records no out-of-sample check for it (an in-sample Florida check exists); humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
+
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.

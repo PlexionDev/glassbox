@@ -13,6 +13,8 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: A deadline after which a permit is deemed approved shortens the slowest approvals; fewer months of carrying cost and lower approval risk raise the share of projects that pay off.
 
+How tested: not back-tested; no past reform isolates this lever. The lever library records no out-of-sample check for it; humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
+
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.

@@ -13,6 +13,8 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Homes already near major stops, times added homes from upzoning as a share of those homes, scaled by how many mid-rise projects pay off locally compared with a strong-market anchor (Montgomery County, Maryland).
 
+How tested: not back-tested; no past reform has been scored for this scenario.
+
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.

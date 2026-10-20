@@ -1,0 +1,526 @@
+{
+ "about": "HB 2185: the part of its statewide increment from Philadelphia and Pittsburgh, where its reach is uncertain (D-228; made by pipeline/reach_uncertain.py; read by pipeline/briefs.py and the app).",
+ "decision": "D-228 (Paul, 2026-10-19)",
+ "places": [
+  {
+   "place": "4260000",
+   "county": "42101",
+   "name": "Philadelphia",
+   "class": "city of the first class"
+  },
+  {
+   "place": "4261000",
+   "county": "42003",
+   "name": "Pittsburgh",
+   "class": "city of the second class"
+  }
+ ],
+ "not_separated": "Home rule, optional plan and optional charter municipalities that are not cities or boroughs are not named by HB 2185 either; --exclude-places takes Census places only (townships are county subdivisions) and the repository holds no official list of municipal forms, so they are not separated here.",
+ "scenario": "missing_middle_benchmark",
+ "headline_run_id": "c8a13c8d6af4",
+ "runs": {
+  "full": {
+   "run_id": "464f32cadf42",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market",
+   "model_code_sha256": "0ee2545c9a5f54e2",
+   "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
+  },
+  "excluded": {
+   "run_id": "17e1cba447f0",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --exclude-places 4260000:42101,4261000:42003 --middle-parking market",
+   "model_code_sha256": "0ee2545c9a5f54e2",
+   "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
+  }
+ },
+ "five_year_total": {
+  "full": {
+   "p10": 3432,
+   "p50": 6197,
+   "p90": 10192
+  },
+  "without_the_two_cities": {
+   "p10": 3322,
+   "p50": 6016,
+   "p90": 9891
+  }
+ },
+ "from_uncertain": {
+  "p10": 110,
+  "p50": 181,
+  "p90": 301
+ },
+ "share_of_statewide": {
+  "p10": 0.032051,
+  "p50": 0.029208,
+  "p90": 0.029533
+ },
+ "share_range": {
+  "low": 0.029208,
+  "high": 0.032051
+ },
+ "method": "Full run minus the paired run without the two cities (--exclude-places), same draws (baselines match; the full run reproduces the committed headline). The run files hold percentiles, not draws, so the share is taken at the 10th, 50th and 90th percentiles of the two runs; the range is the lowest and highest of the three.",
+ "district_basis": "Share of each district's 2020 census population inside Philadelphia or Pittsburgh (2020 blocks; D-081 crosswalk, the basis the district increments use for excluded places).",
+ "district_ranges": "homes_added_five_year per district is the full run's district increment (district_increments, allocated from counties by population), shown for every district with people in the two cities.",
+ "district_threshold": 0.5,
+ "districts": {
+  "lower": {
+   "010": {
+    "district": "010",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "019": {
+    "district": "019",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 22,
+     "p90": 52
+    }
+   },
+   "020": {
+    "district": "020",
+    "share_of_people_in_the_two_cities": 0.135,
+    "reach_uncertain": false,
+    "homes_added_five_year": {
+     "p10": 2,
+     "p50": 21,
+     "p90": 51
+    }
+   },
+   "021": {
+    "district": "021",
+    "share_of_people_in_the_two_cities": 0.3839,
+    "reach_uncertain": false,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 21,
+     "p90": 52
+    }
+   },
+   "023": {
+    "district": "023",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 2,
+     "p50": 21,
+     "p90": 50
+    }
+   },
+   "024": {
+    "district": "024",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 22,
+     "p90": 53
+    }
+   },
+   "027": {
+    "district": "027",
+    "share_of_people_in_the_two_cities": 0.4453,
+    "reach_uncertain": false,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 21,
+     "p90": 52
+    }
+   },
+   "034": {
+    "district": "034",
+    "share_of_people_in_the_two_cities": 0.1131,
+    "reach_uncertain": false,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 21,
+     "p90": 51
+    }
+   },
+   "036": {
+    "district": "036",
+    "share_of_people_in_the_two_cities": 0.7812,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 2,
+     "p50": 21,
+     "p90": 51
+    }
+   },
+   "038": {
+    "district": "038",
+    "share_of_people_in_the_two_cities": 0.0682,
+    "reach_uncertain": false,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 22,
+     "p90": 53
+    }
+   },
+   "170": {
+    "district": "170",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "172": {
+    "district": "172",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "173": {
+    "district": "173",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "174": {
+    "district": "174",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "175": {
+    "district": "175",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "177": {
+    "district": "177",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "179": {
+    "district": "179",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "180": {
+    "district": "180",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "181": {
+    "district": "181",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "182": {
+    "district": "182",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "184": {
+    "district": "184",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "185": {
+    "district": "185",
+    "share_of_people_in_the_two_cities": 0.8952,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 5,
+     "p90": 8
+    }
+   },
+   "186": {
+    "district": "186",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "188": {
+    "district": "188",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "190": {
+    "district": "190",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "191": {
+    "district": "191",
+    "share_of_people_in_the_two_cities": 0.6339,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 4,
+     "p50": 8,
+     "p90": 15
+    }
+   },
+   "192": {
+    "district": "192",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 7
+    }
+   },
+   "194": {
+    "district": "194",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "195": {
+    "district": "195",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "197": {
+    "district": "197",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "198": {
+    "district": "198",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 5,
+     "p90": 7
+    }
+   },
+   "200": {
+    "district": "200",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 5,
+     "p90": 7
+    }
+   },
+   "201": {
+    "district": "201",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 5,
+     "p90": 7
+    }
+   },
+   "202": {
+    "district": "202",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 6
+    }
+   },
+   "203": {
+    "district": "203",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 3,
+     "p50": 4,
+     "p90": 7
+    }
+   }
+  },
+  "upper": {
+   "001": {
+    "district": "001",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 10,
+     "p50": 16,
+     "p90": 24
+    }
+   },
+   "002": {
+    "district": "002",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 11,
+     "p50": 17,
+     "p90": 26
+    }
+   },
+   "003": {
+    "district": "003",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 12,
+     "p50": 18,
+     "p90": 27
+    }
+   },
+   "004": {
+    "district": "004",
+    "share_of_people_in_the_two_cities": 0.5359,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 69,
+     "p50": 110,
+     "p90": 168
+    }
+   },
+   "005": {
+    "district": "005",
+    "share_of_people_in_the_two_cities": 1.0,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 11,
+     "p50": 18,
+     "p90": 27
+    }
+   },
+   "007": {
+    "district": "007",
+    "share_of_people_in_the_two_cities": 0.8896,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 25,
+     "p50": 40,
+     "p90": 60
+    }
+   },
+   "008": {
+    "district": "008",
+    "share_of_people_in_the_two_cities": 0.7411,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 16,
+     "p50": 29,
+     "p90": 50
+    }
+   },
+   "038": {
+    "district": "038",
+    "share_of_people_in_the_two_cities": 0.1221,
+    "reach_uncertain": false,
+    "homes_added_five_year": {
+     "p10": 10,
+     "p50": 86,
+     "p90": 209
+    }
+   },
+   "042": {
+    "district": "042",
+    "share_of_people_in_the_two_cities": 0.4847,
+    "reach_uncertain": false,
+    "homes_added_five_year": {
+     "p10": 10,
+     "p50": 86,
+     "p90": 209
+    }
+   },
+   "043": {
+    "district": "043",
+    "share_of_people_in_the_two_cities": 0.6014,
+    "reach_uncertain": true,
+    "homes_added_five_year": {
+     "p10": 10,
+     "p50": 86,
+     "p90": 209
+    }
+   }
+  }
+ },
+ "district_counts_reach_uncertain": {
+  "lower": 30,
+  "upper": 8
+ },
+ "app_text": "From municipalities where reach is uncertain: about 2.9% of the statewide estimate (central 180 homes; 2.9% to 3.2% across the range), from Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional plan and optional charter municipalities that are not cities or boroughs are not separated in this figure."
+}

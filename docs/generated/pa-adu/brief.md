@@ -13,6 +13,8 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Single-family lots with room for a backyard home, times the share where one pays off at local rents and costs, times an uptake rate borrowed from California and scaled to evidence from Oregon and New Hampshire; ADUs that local rules already allow, and homes that would have been built anyway, are subtracted.
 
+How tested: run as of past reforms and scored on what followed (California's ADU laws, New Hampshire's ADU law); every one was used in tuning, so none is an independent test (calibration card).
+
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.

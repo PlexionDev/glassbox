@@ -13,6 +13,8 @@ These homes are outside the building-permit count; current-law permits over the 
 
 Why: Removing the federal permanent-chassis requirement lowers the cost of a HUD-code home once HUD issues standards; the result is added manufactured homes placed, which are not building permits.
 
+How tested: not back-tested; no past reform isolates this lever. The lever library records no out-of-sample check for it; humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
+
 ## Limits next to the number
 
 - Manufactured homes placed are a separate line: they are not building permits and are never added to permit counts.

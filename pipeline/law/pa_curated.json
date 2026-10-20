@@ -446,6 +446,105 @@
     "section": "HB 2186 PN 3373",
     "quote": "home rule municipality, optional plan municipality or"
    }
+  },
+  {
+   "id": "hb2185_city_first_class",
+   "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "local_government_class": "city of the first class",
+   "examples": [
+    "Philadelphia"
+   ],
+   "covered": "uncertain",
+   "basis": "HB 2185 amends Title 53, not the MPC, and its \"Municipality\" names every city (no class), borough, incorporated town and township (Title 53 reading).",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2185 PN 2841",
+    "quote": "A city, borough, incorporated town or"
+   },
+   "home_rule_caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying to every city, borough, incorporated town and township meets that test is for counsel.",
+   "caveat_citation": {
+    "code": "FCCHRA",
+    "section": "18",
+    "quote": "(b) Applicable in every part of the Commonwealth."
+   },
+   "decision": "D-228",
+   "modeled_reading": "y"
+  },
+  {
+   "id": "hb2185_city_second_class",
+   "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "local_government_class": "city of the second class",
+   "examples": [
+    "Pittsburgh"
+   ],
+   "covered": "uncertain",
+   "basis": "HB 2185 amends Title 53, not the MPC, and its \"Municipality\" names every city (no class), borough, incorporated town and township (Title 53 reading).",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2185 PN 2841",
+    "quote": "A city, borough, incorporated town or"
+   },
+   "home_rule_caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying to every city, borough, incorporated town and township meets that test is for counsel.",
+   "caveat_citation": {
+    "code": "53 Pa.C.S.",
+    "section": "2962",
+    "quote": "applicable in every part of this Commonwealth"
+   },
+   "decision": "D-228",
+   "modeled_reading": "y"
+  },
+  {
+   "id": "hb2185_named_municipalities",
+   "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "local_government_class": "cities of other classes, boroughs, incorporated towns, townships",
+   "covered": "y",
+   "basis": "Listed in HB 2185's \"Municipality\".",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2185 PN 2841",
+    "quote": "A city, borough, incorporated town or"
+   }
+  },
+  {
+   "id": "hb2185_home_rule",
+   "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "local_government_class": "home rule municipality",
+   "covered": "uncertain",
+   "basis": "Not named in HB 2185's \"Municipality\" (unlike HB 2186's); a home rule municipality that is not a city or borough is reached only if it still counts as the borough, town or township it was. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2185 PN 2841",
+    "quote": "A city, borough, incorporated town or"
+   },
+   "decision": "D-228",
+   "modeled_reading": "y"
+  },
+  {
+   "id": "hb2185_optional_plan_charter",
+   "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "local_government_class": "optional plan municipality; optional charter municipality",
+   "covered": "uncertain",
+   "optional": true,
+   "basis": "Not named in HB 2185's \"Municipality\"; one that is not a city or borough is reached only if it still counts as its former class. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2185 PN 2841",
+    "quote": "A city, borough, incorporated town or"
+   },
+   "decision": "D-228",
+   "modeled_reading": "y"
+  },
+  {
+   "id": "hb2185_counties",
+   "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "local_government_class": "county",
+   "covered": "n",
+   "basis": "HB 2185's \"Municipality\" lists no county.",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2185 PN 2841",
+    "quote": "A city, borough, incorporated town or"
+   }
   }
  ],
  "enacted_acts": {

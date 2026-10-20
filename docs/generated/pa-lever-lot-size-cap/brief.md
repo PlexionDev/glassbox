@@ -13,6 +13,8 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Lots that a smaller minimum lot size would let owners split or subdivide, times split and subdivision rates borrowed from places that allowed smaller lots, weighted by how similar they are in home values, density and land prices.
 
+How tested: the split channel's mechanism was back-tested on Houston's minimum lot size (a case used in tuning, so not an independent test; calibration card); the new-subdivision channel is not back-tested. Its pooled split rate passes a leave-one-out check within the places it is pooled from, which is not out of sample (humming criterion eight, validation/humming.json).
+
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.

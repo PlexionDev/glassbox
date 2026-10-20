@@ -14,8 +14,17 @@
  */
 
 import { readFileSync } from "node:fs";
+import { MODEL_LIMITS } from "./contract.ts";
 
 const LIB = JSON.parse(readFileSync(new URL("../data/loopholes.json", import.meta.url), "utf8"));
+/** A model limit's bias, from the pinned interface file (model-limits.json); one source with Model and Assumptions (D-228). */
+export function limitBias(kind: string, limit: string): Bias {
+  const e = MODEL_LIMITS[kind];
+  const b = e && typeof e !== "string" ? e.limits[limit] : undefined;
+  if (b !== "over" && b !== "under" && b !== "unknown") throw new Error(`model-limits.json: no bias for ${kind} limit ${limit}`);
+  return b;
+}
+
 export const CATEGORY_BIAS: Record<string, string | undefined> = Object.fromEntries(LIB.categories.map((c: any) => [c.id, c.bias]));
 
 type Mapping = "set" | "option" | "default" | "structural" | "not_modeled";
@@ -164,7 +173,8 @@ function omittedRow(kind: string, id: string, setting: string | null): LeverRow 
 export function leverRows(state: string, kind: string, carriedIds: string[], omitted: { provision: string; setting: string | null }[], s: Record<string, any>): LeverRow[] {
   const out = carriedIds.flatMap((id) => carried(state, kind, id, s));
   for (const o of omitted) out.push(omittedRow(kind, o.provision, o.setting));
-  if (kind === "missing_middle" && s.max_units >= 3) out.push(nm("building_code_threshold", "missing_middle", "over", "Buildings of three or more homes fall under the commercial building code, not the residential code; the bill does not change that, and the model's middle-housing cost is one benchmark, so where the code step applies the estimate overstates."));
+  // D-228: the bias comes from the model's own limits (model-limits.json, kept equal to Model and Assumptions limit 3 by a test).
+  if (kind === "missing_middle" && s.max_units >= 3) out.push(nm("building_code_threshold", "missing_middle", limitBias("missing_middle", "3"), "Buildings of three or more homes fall under the commercial building code, not the residential code; the bill does not change that, and the model's middle-housing cost is one benchmark with no separate cost step for them (Model and Assumptions, limit three), so the direction of the bias is not known."));
   return out;
 }
 

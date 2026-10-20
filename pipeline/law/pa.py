@@ -304,7 +304,7 @@ def coverage_items(sections, bills, rules, reach, curated, cls=()) -> dict:
                              "note": f"{len(have_bills)} of {len(want_bills)} bills, {sum(len(b['versions']) for b in bills if not b.get('enacted'))} printer's numbers"},
         "drafting_rules": drafting_item(rules, curated.get("_lrb_robots", "")),
         "reach_map": {"status": "present" if {"city of the first class", "city of the second class"} <= classes else ("partial" if reach else "not_collected"),
-                      "note": f"{len(reach)} rows: MPC, SB 1346 and HB 2186 by local government class, first- and second-class cities included"},
+                      "note": f"{len(reach)} rows: MPC, SB 1346, HB 2186 and HB 2185 by local government class, first- and second-class cities included"},
     }
 
 
