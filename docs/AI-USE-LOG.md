@@ -916,3 +916,5 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged D-228 after independent re-review APPROVE. | Branch reviewed; tests and golden green on the merge |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | D-228 follow-up: the HB 2185 share text says its range compares the two runs at matching percentiles, not draw by draw (briefs, comparison, app) | make test; make rules-check; make briefs-pdf (R16) |
 | 2026-10-19 | Claude Code / Claude Opus 5.5 | Merged the HB 2185 share wording fix. | Branch reviewed; tests and golden green on the merge |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | D-231: searched for the official PA municipal form-of-government list (DCED); terms, robots and the AI-agent rule checked; no clear reuse terms, so not downloaded; gap kept and moved post-freeze | source guard and AI-agent rule run on the candidate URLs (robots.txt only fetched); make test; make rules-check |
+| 2026-10-19 | Claude Code / Claude Opus 5.5 | D-231 review note: where the Commonwealth permission sentence sits (code review APPROVE) | make rules-check |
