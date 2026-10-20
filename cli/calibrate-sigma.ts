@@ -243,6 +243,8 @@ async function main(): Promise<void> {
     const lockDoc = JSON.parse(readFileSync("validation/locked_test_set.json", "utf8")) as { adu_uptake_final_rule?: { band: [number, number] } };
     const rule = lockDoc.adu_uptake_final_rule;
     if (!rule) throw new Error("validation/locked_test_set.json has no adu_uptake_final_rule: the pass rule is stated before scoring (D-229)");
+    if ((rule as { approved?: { before_scoring?: boolean } }).approved?.before_scoring !== true)
+      throw new Error("adu_uptake_final_rule has no approval recorded before scoring (D-232)");
     const spec = loadAduFinalTest();
     const test = aduFinalTestRows(all.map((o) => ({ ...o, county_name: o.county })), spec);
     const homeValue = typeCentered(tuning, "home_value");
