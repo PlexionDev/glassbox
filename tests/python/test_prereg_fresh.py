@@ -486,3 +486,14 @@ def test_refuses_without_a_committed_effect_estimation_spec(syn):
 def test_the_real_effect_spec_covers_both_cases_and_every_required_field():
     spec = json.loads((Path(__file__).resolve().parents[2] / F.EFFECT_SPEC).read_text())
     assert set(F.CASE_IDS) <= set(spec["cases"]) and all(k in spec["common"] for k in F.EFFECT_SPEC_KEYS)
+
+
+def test_a_candidate_tag_is_not_a_freeze_and_may_share_the_freeze_commit(syn):
+    """D-234: model-freeze-candidate-* tags do not count (D-229), so a candidate on the freeze commit does not block
+    the real tag, and a candidate alone is refused."""
+    repo = syn()
+    _git(repo, "tag", "-a", "model-freeze-candidate-3", "-m", "rehearsal")
+    _refused(repo, "candidate tags are not a freeze", "model-freeze-candidate-3")
+    summary, calls = _run(repo)  # the real tag plus a candidate on the same commit
+    assert calls.prereg == list(F.CASE_IDS)
+    assert R.freeze_tag_of(_git(repo, "rev-parse", "model-freeze-synthetic^{commit}"), repo) == "model-freeze-synthetic"

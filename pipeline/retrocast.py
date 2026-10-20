@@ -113,6 +113,7 @@ PREREG_KEYS = ("case_id", "forecast_80pct", "scoring_rule", "run_id", "code_comm
 # field for an external timestamp reference.
 FRESH_PREREG_KEYS = ("pass_fail_rule", "benchmarks", "freeze_tag", "exposure", "external_timestamp")
 FREEZE_TAG_PREFIX = "model-freeze-"
+FREEZE_CANDIDATE_PREFIX = "model-freeze-candidate-"  # not a freeze (D-229)
 # External timestamp of each pre-registration (D-083 amendment, 2026-10-16): an annotated tag prereg/<case> on the
 # prereg commit (signed when a key is configured) and an OpenTimestamps proof prereg.json.ots of the file's SHA-256.
 PREREG_TAG_PREFIX = "prereg/"
@@ -676,13 +677,14 @@ def _fresh_inputs_ok(pre: dict) -> bool:
 
 
 def freeze_tag_of(commit: str, root: Path | None = None) -> str | None:
-    """The annotated tag named model-freeze-* that points at `commit`, if any (lightweight tags do not count)."""
+    """The annotated tag named model-freeze-* that points at `commit`, if any (lightweight tags and model-freeze-candidate-*
+    tags do not count: a candidate is not a freeze, D-229; D-234 bug fix: a candidate on the same commit was picked up)."""
     out = subprocess.run(["git", "for-each-ref", f"refs/tags/{FREEZE_TAG_PREFIX}*", "--format=%(objecttype) %(*objectname) %(refname:short)"],
                          cwd=root or ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
     full = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}"], cwd=root or ROOT, capture_output=True, text=True).stdout.strip()
     for line in out:
         parts = line.split()
-        if len(parts) == 3 and parts[0] == "tag" and full and parts[1] == full:
+        if len(parts) == 3 and parts[0] == "tag" and full and parts[1] == full and not parts[2].startswith(FREEZE_CANDIDATE_PREFIX):
             return parts[2]
     return None
 

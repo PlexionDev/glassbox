@@ -381,15 +381,16 @@ def gate_model_tag(model: str | None) -> str:
     """The freeze tag: given, named model-freeze-*, annotated, on HEAD."""
     if not model or not model.strip():
         raise Refused("a freeze tag is required: make prereg-fresh MODEL=<model-freeze-* tag>")
-    if not model.startswith(R.FREEZE_TAG_PREFIX):
-        raise Refused(f"{model!r} is not a {R.FREEZE_TAG_PREFIX}* tag")
+    if not model.startswith(R.FREEZE_TAG_PREFIX) or model.startswith(R.FREEZE_CANDIDATE_PREFIX):
+        raise Refused(f"{model!r} is not a {R.FREEZE_TAG_PREFIX}* tag (candidate tags are not a freeze, D-229)")
     kind = _git("cat-file", "-t", f"refs/tags/{model}", check=False)
     if kind != "tag":
         raise Refused(f"{model}: no annotated tag of that name ({'lightweight tag' if kind else 'not found'})")
     head = _git("rev-parse", "HEAD")
     if _git("rev-parse", f"refs/tags/{model}^{{commit}}") != head:
         raise Refused(f"{model} does not point at HEAD {head[:8]}: check out the freeze commit itself")
-    on_head = [t for t in _git("tag", "--points-at", "HEAD", "--list", f"{R.FREEZE_TAG_PREFIX}*").split("\n") if t]
+    on_head = [t for t in _git("tag", "--points-at", "HEAD", "--list", f"{R.FREEZE_TAG_PREFIX}*").split("\n")
+               if t and not t.startswith(R.FREEZE_CANDIDATE_PREFIX)]  # a candidate tag on the same commit is not a second freeze
     if on_head != [model] or R.freeze_tag_of(head, _root()) != model:
         raise Refused(f"HEAD {head[:8]} must carry exactly one {R.FREEZE_TAG_PREFIX}* tag, {model}; it carries {on_head}")
     return head
@@ -674,7 +675,7 @@ def status() -> list[dict]:
 
     check("freeze checklist items 5-9 marked done, item 10 open", lambda: gate_checklist() and "ok")
     check("effect-estimation specification committed (D-229)", lambda: gate_effect_spec()["sha256"][:12])
-    tags = [t for t in _git("tag", "--list", f"{R.FREEZE_TAG_PREFIX}*").split("\n") if t]
+    tags = [t for t in _git("tag", "--list", f"{R.FREEZE_TAG_PREFIX}*").split("\n") if t and not t.startswith(R.FREEZE_CANDIDATE_PREFIX)]
     rows.append({"what": "annotated model-freeze-* tag", "ready": bool(tags), "detail": ", ".join(tags) or "none yet"})
     rows.append({"what": "signing key: not required (D-203: OpenTimestamps proof plus the pushed hash; prereg/<case> tags unsigned, recorded as such)",
                  "ready": True, "detail": "configured" if R.signing_key_configured() else "none (not required)"})
