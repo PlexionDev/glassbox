@@ -13,6 +13,8 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Commercial parcels per county, times a yearly rate of new homes per commercial parcel observed in Florida's first years under its Live Local Act, scaled by how many mid-rise projects pay off locally compared with Florida.
 
+How tested: not back-tested; no past reform isolates this lever. The lever library records no out-of-sample check for it (an in-sample Florida check exists); humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
+
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
@@ -30,7 +32,5 @@ The lever input that moves the central estimate most when pinned at its low and 
 | <span class="n" data-src="pins" data-path="/levers/commercial_by_right_scenario/pins/0/label" data-rule="str">Commercial parcels per 1,000 homes, Pennsylvania counties</span> at its low setting (<span class="n" data-src="pins" data-path="/levers/commercial_by_right_scenario/pins/0/low_value" data-rule="sig2">37</span>) | <span class="n" data-src="pins" data-path="/levers/commercial_by_right_scenario/pins/0/result_at_low" data-rule="sig2">7,500</span> |
 | <span class="n" data-src="pins" data-path="/levers/commercial_by_right_scenario/pins/0/label" data-rule="str">Commercial parcels per 1,000 homes, Pennsylvania counties</span> at its high setting (<span class="n" data-src="pins" data-path="/levers/commercial_by_right_scenario/pins/0/high_value" data-rule="sig2">76</span>) | <span class="n" data-src="pins" data-path="/levers/commercial_by_right_scenario/pins/0/result_at_high" data-rule="sig2">15,000</span> |
 | all settings varying (reference) | <span class="n" data-src="pins" data-path="/levers/commercial_by_right_scenario/reference/value" data-rule="sig2">11,000</span> |
-
-Its stated central value is <span class="n" data-src="med" data-path="/parameters/83/stated_central" data-rule="sig2">45</span>; the median of its draws is <span class="n" data-src="med" data-path="/parameters/83/draw_median" data-rule="sig2">53</span>, and the headline is the median of the simulation draws, so it reflects the whole range of this input, not its stated central value (Model and Assumptions, <span class="k" data-lit="ref">input medians</span>).
 
 Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">c29ee32d93ddef66</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>. Show the math, editable assumptions and sources: [full brief](full.md).

@@ -13,6 +13,8 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Dropping the second stair in small apartment buildings saves part of construction cost, which raises the share of those projects that pay off (cost channel only).
 
+How tested: not back-tested; no past reform isolates this lever. Its one outcome check, a pre-registered sign check, was not confirmed (humming criterion eight, validation/humming.json).
+
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
@@ -31,7 +33,5 @@ The lever input that moves the central estimate most when pinned at its low and 
 | <span class="n" data-src="pins" data-path="/levers/single_stair_scenario/pins/0/label" data-rule="str">Share of today's small-apartment flow on lots and in markets where a 4-6 story building is the form that pencils (cost channel; disjoint from the small-lot channel)</span> at its low setting (<span class="n" data-src="pins" data-path="/levers/single_stair_scenario/pins/0/low_value" data-rule="sig2">0.30</span>) | <span class="n" data-src="pins" data-path="/levers/single_stair_scenario/pins/0/result_at_low" data-rule="sig2">130</span> |
 | <span class="n" data-src="pins" data-path="/levers/single_stair_scenario/pins/0/label" data-rule="str">Share of today's small-apartment flow on lots and in markets where a 4-6 story building is the form that pencils (cost channel; disjoint from the small-lot channel)</span> at its high setting (<span class="n" data-src="pins" data-path="/levers/single_stair_scenario/pins/0/high_value" data-rule="sig2">0.58</span>) | <span class="n" data-src="pins" data-path="/levers/single_stair_scenario/pins/0/result_at_high" data-rule="sig2">250</span> |
 | all settings varying (reference) | <span class="n" data-src="pins" data-path="/levers/single_stair_scenario/reference/value" data-rule="sig2">190</span> |
-
-Its stated central value is <span class="n" data-src="med" data-path="/parameters/169/stated_central" data-rule="sig2">0.40</span>; the median of its draws is <span class="n" data-src="med" data-path="/parameters/169/draw_median" data-rule="sig2">0.43</span>, and the headline is the median of the simulation draws, so it reflects the whole range of this input, not its stated central value (Model and Assumptions, <span class="k" data-lit="ref">input medians</span>).
 
 Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">c29ee32d93ddef66</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>. Show the math, editable assumptions and sources: [full brief](full.md).

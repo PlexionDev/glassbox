@@ -13,6 +13,8 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Homes already near major stops, times added homes from upzoning as a share of those homes, scaled by how many mid-rise projects pay off locally compared with a strong-market anchor (Montgomery County, Maryland).
 
+How tested: not back-tested; no past reform has been scored for this scenario.
+
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
@@ -28,7 +30,5 @@ The assumption with the largest swing in the central estimate (one setting pinne
 | --- | ---: |
 | <span class="n" data-src="run" data-path="/sensitivity/scenarios/tod/tornado/0/label" data-rule="str">Added homes over five years from station-area upzoning, as a share of the homes already there</span> at its low setting (<span class="n" data-src="run" data-path="/sensitivity/scenarios/tod/tornado/0/low_value" data-rule="sig2">0.013</span>) | <span class="n" data-src="run" data-path="/sensitivity/scenarios/tod/tornado/0/result_at_low" data-rule="sig2">5,900</span> |
 | <span class="n" data-src="run" data-path="/sensitivity/scenarios/tod/tornado/0/label" data-rule="str">Added homes over five years from station-area upzoning, as a share of the homes already there</span> at its high setting (<span class="n" data-src="run" data-path="/sensitivity/scenarios/tod/tornado/0/high_value" data-rule="sig2">0.041</span>) | <span class="n" data-src="run" data-path="/sensitivity/scenarios/tod/tornado/0/result_at_high" data-rule="sig2">18,000</span> |
-
-Its stated central value is <span class="n" data-src="med" data-path="/parameters/229/stated_central" data-rule="sig2">0.033</span>; the median of its draws is <span class="n" data-src="med" data-path="/parameters/229/draw_median" data-rule="sig2">0.029</span>, and the headline is the median of the simulation draws, so it reflects the whole range of this input, not its stated central value (Model and Assumptions, <span class="k" data-lit="ref">input medians</span>).
 
 Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">df35faa4c7e1</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">0ee2545c9a5f54e2</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>. Show the math, editable assumptions and sources: [full brief](full.md).

@@ -12,7 +12,8 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 import { loadSnapshots } from "../src/cli.ts";
-import { checkLeverSettings, runBundleFromRunFile, toModelCommand } from "../src/contract.ts";
+import { checkLeverSettings, MODEL_LIMITS, runBundleFromRunFile, toModelCommand } from "../src/contract.ts";
+import { leverRows } from "../src/lever_map.ts";
 import { docx } from "../src/docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "../src/render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, EDIT_DISCLAIMER, HEADER_FOOTER, type Kind } from "../src/starter.ts";
@@ -251,7 +252,14 @@ test("impact appendix prints each not-modeled row with its own bias and limit (D
     scenarios: [{ scenario: "adu_benchmark" }, { scenario: "missing_middle_benchmark", increment_vs_baseline: { five_year_total: r } }], long_range_context: { counts: { baseline: counts, missing_middle_benchmark: counts } } };
   const { html } = appendixHtml(b, run, "docs/generated/runs/x.json");
   assert.match(html, /<li>prohibited exactions \(left out of this bill\): bias over\. Left out: towns may require park land/);
-  assert.match(html, /<li>building code threshold: bias over\. Buildings of three or more homes fall under the commercial building code/);
+  assert.match(html, /<li>building code threshold: bias unknown\. Buildings of three or more homes fall under the commercial building code/);
+});
+
+test("lever map (D-228): a not-modeled row that cites a model limit takes its bias from model-limits.json, the source Model and Assumptions is tested against", () => {
+  const row = leverRows("42", "missing_middle", [], [], { max_units: 4 }).find((r) => r.id === "building_code_threshold");
+  assert.ok(row);
+  const mm = MODEL_LIMITS.missing_middle as { limits: Record<string, string | null> };
+  assert.equal(row!.bias, mm.limits["3"]);
 });
 
 test("impact appendix (D-205): district table read through the run-bundle reference, R14-anchored", () => {
@@ -344,4 +352,6 @@ test("impact appendix (D-222): the missing-middle starter bill states the model'
   assert.ok(!/\d/.test(visible));
   const adu = appendixHtml(buildStarterBill("adu", {}, SNAPS), { ...run, adu_all_types_scenario: { increment_vs_baseline: { five_year_total: r.range } } }, "docs/generated/runs/x.json").html;
   assert.ok(!adu.includes("Missing-middle results likely run high") && !adu.includes("Likely high:"));
+  // D-228 (C1): the held E-074 alternative estimate sits beside the headline, labelled as not adopted.
+  assert.match(mm, /Alternative estimate \(<span class="k" data-lit="ref">E-074<\/span>, held, not adopted\)/);
 });

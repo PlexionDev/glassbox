@@ -60,7 +60,7 @@ The lever input that moves the high end of the range most when pinned at its low
 | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/label" data-rule="str">Gross square feet of converted building per home</span> at its high setting (<span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/high_value" data-rule="sig2">1,200</span>) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/result_at_high" data-rule="sig2">120</span> |
 | all settings varying (reference) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/reference/value" data-rule="sig2">580</span> |
 
-Its stated central value is <span class="n" data-src="med" data-path="/parameters/142/stated_central" data-rule="sig2">1,100</span>; the median of its draws is <span class="n" data-src="med" data-path="/parameters/142/draw_median" data-rule="sig2">1,100</span>, and the headline is the median of the simulation draws, so it reflects the whole range of this input, not its stated central value (Model and Assumptions, <span class="k" data-lit="ref">input medians</span>).
+Its stated central value is <span class="n" data-src="med" data-path="/parameters/142/stated_central" data-rule="sig2">1,100</span>; the median of its draws, which the headline reflects, is <span class="n" data-src="med" data-path="/parameters/142/draw_median" data-rule="sig2">1,100</span>.
 
 ### Largest swings among the lever's inputs (pinned reruns)
 
@@ -97,7 +97,9 @@ Conversion costs vary widely by building, and the programme pays exactly each re
 
 ## How the method was tested
 
-The same method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (retrocasts; docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
+How tested: not back-tested; no past reform isolates this lever. The lever library records no out-of-sample check for it; humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
+
+Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 
 ## Sources and vintages
 

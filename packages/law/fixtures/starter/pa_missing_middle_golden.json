@@ -502,8 +502,8 @@
      "id": "building_code_threshold",
      "lever": "missing_middle",
      "mapping": "not_modeled",
-     "bias": "over",
-     "reason": "Buildings of three or more homes fall under the commercial building code, not the residential code; the bill does not change that, and the model's middle-housing cost is one benchmark, so where the code step applies the estimate overstates."
+     "bias": "unknown",
+     "reason": "Buildings of three or more homes fall under the commercial building code, not the residential code; the bill does not change that, and the model's middle-housing cost is one benchmark with no separate cost step for them (Model and Assumptions, limit three), so the direction of the bias is not known."
     }
    ],
    "model_inputs": {
@@ -526,7 +526,7 @@
     {
      "jurisdiction": "PA",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "39624a3388cbcd27454761dbfd60814da83e52b688db5a9ea5dd1eb4b88948bc"
+     "snapshot_sha256": "8c7000f0f49171452a0bacec5b3be1850d6a98492fa4e254787d5aeb0e8e1f92"
     },
     {
      "jurisdiction": "NH",
@@ -567,7 +567,7 @@
    {
     "jurisdiction": "PA",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "39624a3388cbcd27454761dbfd60814da83e52b688db5a9ea5dd1eb4b88948bc"
+    "snapshot_sha256": "8c7000f0f49171452a0bacec5b3be1850d6a98492fa4e254787d5aeb0e8e1f92"
    },
    {
     "jurisdiction": "NH",
@@ -764,7 +764,7 @@
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "24 rows (6 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), population_thresholds (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias under), written_deficiency_list (bias unknown), deemed_approval (bias under), permitting_parity (bias over), reasonable_accommodations (bias over), prohibited_exactions (bias over), building_code_threshold (bias over)"
+   "detail": "24 rows (6 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), population_thresholds (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias under), written_deficiency_list (bias unknown), deemed_approval (bias under), permitting_parity (bias over), reasonable_accommodations (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)"
   },
   {
    "check": "reach check run",
@@ -782,6 +782,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "c06d4ea2f21acfb75b8c095959b770e239947eb82d6590185e2a9604cc491124",
- "html_sha256": "a9d1977a135fbb258ac99ddd498785bfb30ff7e11b0530a886da8c375c97abf5"
+ "docx_sha256": "aef5f63e6dfbb9f2b8753d49e2cf5442bca972d878cbee93749a76ba833e67b9",
+ "html_sha256": "41d05720ba3838c06504d5b4db60bc45a826e59fae5dd76f82c78392cba7cd34"
 }

@@ -13,6 +13,8 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Single-family lots with room for a backyard home, times the share where one pays off at local rents and costs, times an uptake rate borrowed from California and scaled to evidence from Oregon and New Hampshire; ADUs that local rules already allow, and homes that would have been built anyway, are subtracted.
 
+How tested: run as of past reforms and scored on what followed (California's ADU laws, New Hampshire's ADU law); every one was used in tuning, so none is an independent test (calibration card).
+
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
@@ -30,7 +32,5 @@ Why it decides the result: <span class="n" data-src="run" data-path="/scenarios/
 | ADU uptake relative to California (transfer factor) at <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.3" data-rule="keynum">0.3</span> | <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.3" data-rule="sig2">1,700</span> |
 | ADU uptake relative to California (transfer factor) at <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.65" data-rule="keynum">0.65</span> | <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.65" data-rule="sig2">3,200</span> |
 | ADU uptake relative to California (transfer factor) at <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_1" data-rule="keynum">1</span> | <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_1" data-rule="sig2">4,700</span> |
-
-Its stated central value is <span class="n" data-src="med" data-path="/parameters/187/stated_central" data-rule="sig2">0.65</span>; the median of its draws is <span class="n" data-src="med" data-path="/parameters/187/draw_median" data-rule="sig2">0.69</span>, and the headline is the median of the simulation draws, so it reflects the whole range of this input, not its stated central value (Model and Assumptions, <span class="k" data-lit="ref">input medians</span>).
 
 Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">df35faa4c7e1</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">0ee2545c9a5f54e2</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>. Show the math, editable assumptions and sources: [full brief](full.md).

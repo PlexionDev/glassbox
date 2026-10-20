@@ -13,6 +13,8 @@ These homes are outside the building-permit count; current-law permits over the 
 
 Why: A downtown office building converts when the value of its homes covers purchase and conversion cost; the programme's grant, capped per home, adds conversions that would not pay off without it.
 
+How tested: not back-tested; no past reform isolates this lever. The lever library records no out-of-sample check for it; humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
+
 Public grant per added home, in draws where the grant adds homes: $<span class="n" data-src="run" data-path="/office_conversion_scenario/programme_grant_per_added_home/p10" data-rule="sig2">28,000</span>–<span class="n" data-src="run" data-path="/office_conversion_scenario/programme_grant_per_added_home/p90" data-rule="sig2">47,000</span> (central $<span class="n" data-src="run" data-path="/office_conversion_scenario/programme_grant_per_added_home/p50" data-rule="sig2">40,000</span>).
 
 ## Limits next to the number
@@ -32,7 +34,5 @@ The lever input that moves the high end of the range most when pinned at its low
 | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/label" data-rule="str">Gross square feet of converted building per home</span> at its low setting (<span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/low_value" data-rule="sig2">1,000</span>) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/result_at_low" data-rule="sig2">840</span> |
 | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/label" data-rule="str">Gross square feet of converted building per home</span> at its high setting (<span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/high_value" data-rule="sig2">1,200</span>) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/result_at_high" data-rule="sig2">120</span> |
 | all settings varying (reference) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/reference/value" data-rule="sig2">580</span> |
-
-Its stated central value is <span class="n" data-src="med" data-path="/parameters/142/stated_central" data-rule="sig2">1,100</span>; the median of its draws is <span class="n" data-src="med" data-path="/parameters/142/draw_median" data-rule="sig2">1,100</span>, and the headline is the median of the simulation draws, so it reflects the whole range of this input, not its stated central value (Model and Assumptions, <span class="k" data-lit="ref">input medians</span>).
 
 Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">c29ee32d93ddef66</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>. Show the math, editable assumptions and sources: [full brief](full.md).

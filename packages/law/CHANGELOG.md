@@ -13,6 +13,11 @@ The law package has its own version, independent of the forecasting model (LAW-M
 
 ## Unreleased
 
+- Red-team fixes (D-228): the missing-middle appendix headline shows the held E-074 median beside it as an alternative
+  estimate, not adopted (Paul's ruling C1; `model-limits.json` `alternative_estimate`). The building-code-threshold
+  row takes its bias from `model-limits.json` (limit 3: unknown, was over), so the lever map and Model and Assumptions
+  share one source; a test ties them. The reach-wording guard covers HB 2185. Golden missing-middle starter bills
+  re-accepted for that row only. Model code and `cli/run.ts` unchanged.
 - Headline caution (D-223): the missing-middle starter bill's appendix headline carries the "likely high" caution with
   the Portland retrocast in words, from `model-limits.json` (`headline_caution`).
 - Model limits in the impact appendix (D-222, freeze audit item 7): the missing-middle starter bill's appendix states

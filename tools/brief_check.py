@@ -44,6 +44,7 @@ GENERATED = "docs/generated"
 SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/experiments/", "validation/baseline_cycle_bias.json",
                    "validation/calibration_card.json",  # D-222: the Portland retrocast in the missing-middle limits
                    "validation/evidence/k01_output_response.json",  # D-224: the long-run literature note beside fee and parking results
+                   "validation/humming.json", "validation/sensitivity_sobol.json",  # D-228: generated document blocks
                    "validation/experiments/e166/headlines.json",  # D-226: the σ-shape sensitivity (also under validation/experiments/; kept explicit)
                    "validation/input_medians.json")  # D-230: stated central values beside their draw medians
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
@@ -69,7 +70,9 @@ LITERALS: dict[str, object] = {
     # Decision, experiment, weakness and limit references; statute sections.
     "ref": {"K7", "E-166", "limit 43", "input medians", "E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32", "D-093", "D-175", "53 Pa.C.S. § 2962", "§ 18", "§ 107",
             # D-222: the missing-middle limits (Model and Assumptions limits 3, 4, 5, 13, 33; D-099; E-107, E-108c)
-            "limit 3", "limit 4", "limit 5", "limit 13", "limit 33", "D-099", "E-107", "E-108c", "E-074", "D-113"},
+            "limit 3", "limit 4", "limit 5", "limit 13", "limit 33", "D-099", "E-107", "E-108c", "E-074", "D-113",
+            # D-228: references in the generated document blocks
+            "D-207", "D-078", "E-061", "D-086", "D-220", "D-228", "make humming"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3–6", "2–4"},
@@ -82,6 +85,7 @@ QUOTE_FIELDS = {
     "run_id", "model_code_sha256", "command", "source", "version", "assumptions_versions", "note",
     "bill", "title", "prime_sponsor", "session", "as_of", "last_action", "section", "reading",
     "label", "variant", "what_if", "limits", "method", "measure", "not_additive", "why_decisive", "assumption",
+    "origins",  # D-228: the origin-safe start years, quoted as identifiers
     "district",  # D-205: legislative district identifiers ("001"), quoted as identifiers, not numbers
 }
 PREFIX_FIELDS = {"model_code_sha256", "table_sha256", "fetched_at"}
@@ -153,7 +157,7 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
         if rule == "str":
             if not (isinstance(value, str) and text == value):
                 return f"text {text!r} != value {value!r}"
-            if field == "district" and not (re.fullmatch(r"/district_increments/(lower|upper)/\d+/district", pointer) and re.fullmatch(r"[0-9]{1,3}[A-Z]?", text)):
+            if field == "district" and not (re.fullmatch(r"/district_increments/(lower|upper)/\d+/district|/districts/(lower|upper)/[0-9]{1,3}[A-Z]?/district", pointer) and re.fullmatch(r"[0-9]{1,3}[A-Z]?", text)):
                 return f"district identifier {text!r} at {pointer!r}: only /district_increments/<chamber>/<i>/district ids are quoted"
             if re.search(r"\d", text) and field not in QUOTE_FIELDS:
                 return f"string field {field!r} carries digits but is not a listed quote field"

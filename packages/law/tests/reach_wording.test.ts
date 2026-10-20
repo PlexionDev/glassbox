@@ -24,7 +24,7 @@ const PA = loadSnapshots(true, "PA");
 const NH = loadSnapshots(true, "NH");
 const SUBS_PA = subjects(PA[0]);
 const SUBS_NH = subjects(NH[0]);
-const MPC = "SB 1346 / the MPC", T53 = "HB 2186 / Title 53";
+const MPC = "SB 1346 / the MPC", T53 = "HB 2186 / Title 53", T53C6 = "HB 2185 / Title 53 Chapter 6";
 const fallbackFor = (subs: Subject[], name: string) => subs.find((s) => new RegExp(s.names.source).test(name))?.id ?? null;
 
 /** A run file with every field the appendix reads (numbers only matter as anchors). */
@@ -77,8 +77,19 @@ test("uncertain reach rows (D-201): a statement of reach needs a hedge; the mode
   assert.deepEqual(wordingErrors("Attached lots, which the bill also covers (the model counts detached lots only), so the estimate is likely low, most in Philadelphia.", SUBS_PA, T53), [], "a place named outside a reach claim needs no hedge");
 });
 
+test("D-228: HB 2185 has its own reach rows; its cities and the classes its definition does not name need a hedge", () => {
+  const h = SUBS_PA.find((s) => s.id === T53C6)!;
+  assert.ok(h, "HB 2185 subject");
+  for (const city of ["Philadelphia", "Pittsburgh"]) assert.ok(h.uncertain.some((u) => u.label === city), `HB 2185: ${city} uncertain`);
+  assert.ok(h.uncertain.some((u) => u.label === "home rule municipality"), "HB 2185: home rule uncertain (not named)");
+  assert.notDeepEqual(wordingErrors("HB 2185 covers home rule municipalities.", SUBS_PA, T53C6, "unhedged"), []);
+  assert.notDeepEqual(wordingErrors("HB 2185 covers Pittsburgh.", SUBS_PA, T53C6, "unhedged city"), []);
+  assert.deepEqual(wordingErrors("In the project reading HB 2185 covers home rule municipalities; whether it reaches them is a question for counsel.", SUBS_PA, T53C6, "hedged"), []);
+  assert.deepEqual(wordingErrors("HB 2185 covers boroughs and townships.", SUBS_PA, T53C6, "named classes"), []);
+});
+
 test("PA bill briefs: every reach sentence agrees with the bill's reach record", { skip: !existsSync(join(ROOT, "docs/generated/pa-hb2186/brief.html")) && "no docs/generated beside the package" }, () => {
-  for (const [bill, fb] of [["hb2186", T53], ["sb1346", MPC]] as const) for (const f of ["brief.html", "full.html"]) {
+  for (const [bill, fb] of [["hb2186", T53], ["sb1346", MPC], ["hb2185", T53C6]] as const) /* D-228: every bill brief, each against its own reach rows */ for (const f of ["brief.html", "full.html"]) {
     const p = join(ROOT, "docs/generated", `pa-${bill}`, f);
     // D-204 (Paul, 2026-10-19): no sentence is held any more; every SB 1346 reach statement carries the caveat.
     assert.deepEqual(wordingErrors(readFileSync(p, "utf8"), SUBS_PA, fb, `pa-${bill}/${f}`), []);

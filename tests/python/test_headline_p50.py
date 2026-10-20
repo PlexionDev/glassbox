@@ -74,8 +74,9 @@ def test_draw_median_matches_sampled_draws():
 
 
 def test_every_reform_brief_shows_its_decisive_input_median():
-    """Each non-state brief's decisive panel carries the stated central value and the draw median (D-230)."""
-    briefs = [f for f in sorted((ROOT / "docs/generated").glob("*/brief.md")) if "current-law" not in f.parent.name]
+    """Each reform's full brief: its decisive panel carries the stated central value and the draw median (D-230; the
+    one-page brief leaves it to the full brief to stay within one page, R16)."""
+    briefs = [f for f in sorted((ROOT / "docs/generated").glob("*/full.md")) if "current-law" not in f.parent.name]
     assert len(briefs) >= 13
     for f in briefs:
         t = f.read_text()

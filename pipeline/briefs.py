@@ -58,6 +58,7 @@ PINS = "lever_pins_42"
 # Durability comparison of the two ADU bills, written by the law package's loophole finder (D-194, D-196) as a
 # document (schema in the law package); read here as data, like a run extract.
 DUR = f"{RUNS}/pa_durability.json"
+REACH = f"{RUNS}/pa_hb2185_reach_uncertain.json"  # D-228: HB 2185 paired run (pipeline/reach_uncertain.py)
 # Baseline bias (Paul, 2026-10-19): both the expansion-period figure (E-058 start years, the figure E-117 adopted; humming
 # criterion 4) and the full-cycle figure (start years 2005-2020), each with its start years, from the regenerated cycle file.
 CYCLE = "validation/baseline_cycle_bias.json"
@@ -100,9 +101,8 @@ def sigma_shape_note(c: Ctx, brief_id: str) -> list[Seg]:
 def sigma_middle(c: Ctx) -> list[Seg]:
     """D-230: the lognormal's median is the triangle's mode, not the middle of the triangle's draws."""
     b = f"/parameters/{c.s['med'].v('/index')['yield_dispersion']}"
-    return ["The lognormal's median is ", c.n("med", b + "/stated_central", "sig2"), ", the triangle's mode, while the triangle's draws have "
-            "a median of ", c.n("med", b + "/draw_median", "sig2"), ", so much of the move comes from where the middle of σ's draws sits, not "
-            "only from the shape."]
+    return ["The lognormal's median is the triangle's mode, ", c.n("med", b + "/stated_central", "sig2"), "; the triangle's draws have a median of ",
+            c.n("med", b + "/draw_median", "sig2"), ", so much of the move is where σ's draws sit."]
 
 
 MED = "validation/input_medians.json"  # D-230: stated central values beside the medians of their draws
@@ -111,6 +111,7 @@ K1 = "validation/evidence/k01_output_response.json"  # D-224: the long-run liter
 # retrocast (calibration card) and the E-108c power figures anchored to their files.
 CARD = "validation/calibration_card.json"
 POWER = "validation/experiments/e108c/power.json"
+E074 = "validation/experiments/e074/posthoc.json"  # D-228: the held re-tune's alternative estimate
 MA_DOC = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
 BIAS_EXP, BIAS_FULL, BIAS_BUST = "/windows/e058_existing", "/windows/full_cycle", "/windows/bust"
 BIAS_V = "/overall/median_signed_log_error"
@@ -731,12 +732,11 @@ def input_median_line(c: Ctx, pid: str | None) -> list:
     if idx is None:
         return []
     b = f"/parameters/{idx}"
-    return [("p", ["Its stated central value is ", c.n("med", b + "/stated_central", "sig2"), "; the median of its draws is ",
-                   c.n("med", b + "/draw_median", "sig2"), ", and the headline is the median of the simulation draws, so it reflects the "
-                   "whole range of this input, not its stated central value (Model and Assumptions, ", Lit("ref", "input medians"), ")."])]
+    return [("p", ["Its stated central value is ", c.n("med", b + "/stated_central", "sig2"), "; the median of its draws, which the headline reflects, is ",
+                   c.n("med", b + "/draw_median", "sig2"), "."])]
 
 
-def decisive_panel(c: Ctx, spec: Spec, r: str, i: int | None) -> tuple:
+def decisive_panel(c: Ctx, spec: Spec, r: str, i: int | None, median: bool = True) -> tuple:
     if spec.kind == "state":
         base = "/sensitivity/baseline"
         rows_all = c.s[r].v("/sensitivity/baseline")
@@ -759,21 +759,24 @@ def decisive_panel(c: Ctx, spec: Spec, r: str, i: int | None) -> tuple:
                  c.n("pins", "/draws", "int"), " simulated futures each, the lever run on its own, so the reference differs slightly "
                  "from the headline; evidence: ", c.text("pins", top + "/evidence"), ")."]
         return ("panel", ["Decisive assumption"], [("p", intro), ("table", [["Assumption and setting"], [f"Homes, {what}"]], rows, {1}),
-                                                   *input_median_line(c, c.s["pins"].v(top + "/id"))])
+                                                   *(input_median_line(c, c.s["pins"].v(top + "/id")) if median else [])])
     if c.s[r].has(ptr("scenarios", i, "decisive_assumption", "five_year_total_p50_at")):
         label = ("ADU uptake relative to California (transfer factor)" if spec.scenario == "adu_benchmark"
                  else "Spread of project returns within a county (σ)")
         heads, rows = decisive_rows_pins(c, r, i, label)
+        if spec.headline_block == "adu_all_types_scenario":
+            # D-228: the pins are the detached ADU benchmark's, not the all-types headline's.
+            heads = [["Assumption and setting"], ["Central estimate, detached ADUs only, homes"]]
         why = c.text(r, ptr("scenarios", i, "decisive_assumption", "why_decisive"))
         pid = str(c.s[r].v(ptr("scenarios", i, "decisive_assumption", "assumption"))).split(":")[0].split(" ")[0]
         return ("panel", ["Decisive assumption"], [("p", ["Why it decides the result: ", why, "."]), ("table", heads, rows, {1}),
-                                                   *input_median_line(c, pid)])
+                                                   *(input_median_line(c, pid) if median else [])])
     sens = SCEN[spec.scenario]["sens"]
     heads, rows = decisive_rows_tornado(c, r, sens)
     tid = c.s[r].v(ptr("sensitivity", "scenarios", sens, "tornado") + "/0").get("id")
     return ("panel", ["Decisive assumption"], [("p", ["The assumption with the largest swing in the central estimate (",
                                                       "one setting pinned at its low and high values, others varying)."]),
-                                               ("table", heads, rows, {1}), *input_median_line(c, tid)])
+                                               ("table", heads, rows, {1}), *(input_median_line(c, tid) if median else [])])
 
 
 def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
@@ -785,11 +788,24 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         out.append(["Covers downtown Pittsburgh and Center City Philadelphia only; other downtowns are not estimated."])
     else:
         out.append(["The estimate counts homes likely to be permitted, not homes completed or capacity on paper."])
+    if full and spec.kind == "state":
+        # D-228 (red-team H5): the groups where baseline ranges cover too few outcomes (D-207 breakdowns; limit 45).
+        eb = c.s["hum"].v("/criteria/0/eval_breakdowns/rows")
+        small = next(j for j, x in enumerate(eb) if x["breakdown"].startswith("county size") and x["bin"] == "under 20")
+        urban = next(j for j, x in enumerate(eb) if x["breakdown"] == "county type" and x["bin"] == "urban")
+        out.append(["Baseline ranges cover too few outcomes in some groups: the ", Lit("interval", "80%"), " range held ",
+                    c.n("hum", f"/criteria/0/eval_breakdowns/rows/{small}/coverage_80", "pct", dp=1), " of outcomes in counties with fewer than "
+                    "twenty homes permitted in the five years before the start and ", c.n("hum", f"/criteria/0/eval_breakdowns/rows/{urban}/coverage_80", "pct", dp=1),
+                    " in urban counties (Model and Assumptions limit forty-five)."])
+    if full and (spec.scenario in COST_CHANGE or spec.block in COST_CHANGE):
+        out.append(statewide_share_note(spec.block or spec.scenario))
     if spec.scenario == "adu_benchmark":
         out.append(["County and place ADU ranges are still too narrow on the low side; the county-to-county variation term (",
                     Lit("ref", "E-065"), ") was adopted after seeing results, so its scores are exploratory, not confirmatory."])
     if spec.scenario in ("parking_benchmark", "fee_benchmark") or spec.kind == "state":
         out.append(understatement_note(c))
+        if spec.scenario in ("parking_benchmark", "fee_benchmark"):
+            out.append(over_side_note(spec.scenario == "fee_benchmark"))
         if full:
             out.append(k1_note(c))
         elif spec.scenario in ("parking_benchmark", "fee_benchmark"):  # one-page fee and parking briefs: a pointer (R16 checked on the PDFs)
@@ -828,6 +844,13 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         # the missing-middle brief; the card and power sources are not loaded here).
         out.append(["Missing-middle results likely run high (Model and Assumptions ", Lit("ref", "limit 13"), ", ",
                     Lit("ref", "limit 33"), "); the missing-middle brief lists the limits."])
+    if spec.bill == "hb2185":
+        # D-228 (red-team H9): the bill's reach, with the hedge the reach guard requires for the cities.
+        out.append([c.text("bill", "/bill"), " amends ", Lit("ref", "Title 53"), " and defines a municipality as a city, borough, incorporated town or "
+                    "township, so in the project reading (", Lit("ref", "D-228"), ", not a court decision) it covers Philadelphia and Pittsburgh; "
+                    "whether the cities' home rule charters yield to it is a question for counsel. The definition does not name home rule, "
+                    "optional plan or optional charter municipalities; the run includes those that are not cities or boroughs, and whether "
+                    "the bill reaches them is also a question for counsel."])
     if spec.bill == "hb2185":
         out.append(["The bill's population and density thresholds have no model parameter, so the run applies the bill in every "
                     "municipality and overstates it in small, sparse ones."])
@@ -947,6 +970,51 @@ def mm_caution_plain(card: dict) -> str:
             f"buildings ({fmt_int(r['actual'])}); part of the gap is measurement (E-074, D-099).")
 
 
+def reach_uncertain_share(c: Ctx, short: bool = False) -> list[Seg]:
+    """D-228 (Paul, 2026-10-19): beside every HB 2185 headline, the part of its statewide estimate from municipalities where
+    its reach is uncertain (pipeline/reach_uncertain.py: the bill run minus a paired run without Philadelphia and Pittsburgh)."""
+    s = "reach"
+    if short:  # the comparison's table cell (R16): the same figure, the method and the gap named briefly
+        return ["From municipalities where reach is uncertain: about ", c.n(s, "/share_of_statewide/p50", "pct", dp=1), " (central ",
+                c.n(s, "/from_uncertain/p50", "sig2"), " homes; Philadelphia and Pittsburgh, by a paired run; other unnamed classes not separated)."]
+    return ["From municipalities where reach is uncertain: about ", c.n(s, "/share_of_statewide/p50", "pct", dp=1),
+            " of the statewide estimate (central ", c.n(s, "/from_uncertain/p50", "sig2"), " homes; ",
+            c.n(s, "/share_range/low", "pct", dp=1), " to ", c.n(s, "/share_range/high", "pct", dp=1), " when the two runs are compared at matching percentiles, not draw by draw), from "
+            "Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional plan and optional "
+            "charter municipalities that are not cities or boroughs are not separated in this figure."]
+
+
+def mm_alternative_cell(c: Ctx) -> list[Seg]:
+    """D-228: the alternative estimate in a bill row of the comparison's table (R16): the same figure and label, fewer words."""
+    return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): about ",
+            c.n("e074", "/production_what_if_missing_middle_p10_p50_p90/PA_a1/1", "sig2"), " homes for the missing-middle benchmark in "
+            "Pennsylvania, re-tuned to measured city outcomes; not this bill's own figure. No odds are shown."]
+
+
+def mm_alternative(c: Ctx, with_nh: bool = False) -> list[Seg]:
+    """D-228 (Paul, 2026-10-19, C1): the held E-074 re-tune's missing-middle central estimate, labelled as an alternative
+    estimate not adopted (validation/experiments/e074/posthoc.json); Pennsylvania, and New Hampshire beside it where the
+    row shows both states. Two significant figures on every surface (briefs, app, law package)."""
+    p = "/production_what_if_missing_middle_p10_p50_p90/"
+    nh = [" (New Hampshire: about ", c.n("e074", p + "NH_a1/1", "sig2"), ")"] if with_nh else []
+    return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): with the missing-middle rate re-tuned to the "
+            "measured city outcomes, the missing-middle benchmark's central estimate for Pennsylvania would be about ",
+            c.n("e074", p + "PA_a1/1", "sig2"), " homes", *nh, ". It was run on the benchmark, not on any bill; beside a bill it is "
+            "context, not that bill's own figure. No odds are shown for missing-middle results."]
+
+
+E074_STATE = {"42": ("PA_a1", "Pennsylvania"), "33": ("NH_a1", "New Hampshire")}
+
+
+def mm_alternative_plain(posthoc: dict, fips: str) -> str:
+    """D-228 (C1): the alternative-estimate line as plain text for the app, per state (validation/experiments/e074/posthoc.json)."""
+    key, name = E074_STATE[fips]
+    v = posthoc["production_what_if_missing_middle_p10_p50_p90"][key][1]
+    return (f"Alternative estimate (E-074, held, not adopted): with the missing-middle rate re-tuned to the measured city outcomes, "
+            f"the missing-middle benchmark's central estimate for {name} would be about {fmt_sig(v, 2)} homes. It was run on the benchmark, not "
+            f"on any bill; beside a bill it is context, not that bill's own figure. No odds are shown for missing-middle results.")
+
+
 def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
     """D-222: the missing-middle limits wherever its results are shown (full brief, Policy Scenario Comparison); the
     one-page brief carries a one-line pointer (R16)."""
@@ -981,6 +1049,43 @@ def k1_note(c: Ctx) -> list[Seg]:
             "removed, against the model's median over its draws of ", c.n("k1", g + "/glassbox_range/median", "dp2"), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
             " estimates, with different methods and only one reporting standard errors; they measure the response to price, not to "
             "development cost; and fees partly fall back on land prices, which offsets part of the effect (", Lit("ref", "K7"), ")."]
+
+
+COST_CHANGE = ("parking_benchmark", "fee_benchmark", "approval_clock_scenario", "single_stair_scenario",
+               "manufactured_housing_scenario", "lot_size_cap_scenario")
+
+
+def over_side_note(fee: bool) -> list[Seg]:
+    """D-228 (Paul, 2026-10-19: fee limits in both directions): what could make the cost-change results run high, shown
+    beside the required understatement note."""
+    out: list[Seg] = ["They may also run high: no saving is taken up by land prices (Model and Assumptions limit forty-four)"]
+    if fee:
+        out += ["; and the fee benchmark's ", Lit("def", "$50,000"), " per home is above most documented Pennsylvania fees "
+                "(the documented-fee figure is beside the result)"]
+    return out + ["."]
+
+
+def statewide_share_note(key: str) -> list[Seg]:
+    """D-228 (red-team H3): the cost-change levers' statewide share of projects that pay today. Manufactured housing and
+    the lot-size cap's split channel size the cost change from each county's own costs; the starting share is still one."""
+    base = ("The cost change acts on one statewide judgment share of projects that pay today, through the spread of project "
+            "returns (σ), applied to each county's current-law homes; each county's own values against its costs do not set "
+            "that starting share (Model and Assumptions limit seven).")
+    if key == "manufactured_housing_scenario":
+        return [base + " The size of the cost change is computed from each county's own cost floor and structure price."]
+    if key == "lot_size_cap_scenario":
+        return [base + " This applies to the new-subdivision channel; the split channel sizes its change from each county's "
+                "own split pro forma against Houston's."]
+    return [base]
+
+
+def fee_basis(c: Ctx, r: str) -> list[Seg]:
+    """D-228 (red-team H4): the fee headline's basis beside it, with the documented-fee companion."""
+    j = scen_index(c, r, "fee_companion_documented_fees")
+    b = ptr("scenarios", j, "increment_vs_baseline", "five_year_total")
+    return ["Basis: the challenge's assumed fee of ", Lit("def", "$50,000"), " per home, cut by ", Lit("def", "50%"),
+            ". The same cut on each county's documented (or pooled) fee level adds ", *c.rng(r, b), " homes (central ",
+            c.n(r, b + "/p50"), ")."]
 
 
 def understatement_note(c: Ctx) -> list[Seg]:
@@ -1025,7 +1130,7 @@ def tornado_table(c: Ctx, r: str, sens: str, n: int = 5) -> tuple[list, list]:
 DISTRICT_TOP = 10  # rows per chamber in the full brief's district table (largest central increments); every district is in the run file and the app
 
 
-def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = False) -> list[tuple]:
+def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = False, reach: bool = False) -> list[tuple]:
     lr = "/long_range_context/counts"
     di = "/district_increments"
     out: list[tuple] = []
@@ -1041,9 +1146,11 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
         det = all_types and main == "adu_all_types"
         out.append(("p", ["Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared "
                           "out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, "
-                          "only the population outside that place), so each range is the district's own. Balance = net household growth "
+                          "only the population outside that place). Each range is therefore a county figure allocated from counties by population, not an "
+                          "estimate placed where eligible lots or transit stops are. Balance = net household growth "
                           "against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with "
-                          "the reform. The districts with the largest central figures are shown; every district is in the run file and the app. "
+                          "the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the "
+                          "largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. "
                           "Districts the reform does not reach show no range."]))
         for label, ch in (("State House districts", "lower"), ("State Senate districts", "upper")):
             n = len(pointer_get(c.s[r].data, f"{di}/{ch}"))
@@ -1064,10 +1171,14 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
                     row.append([*c.rng(r, d2)] if c.s[r].has(d2) and c.s[r].v(d2) else ["—"])
                 bal = lambda k: [c.n(r, f"{b}/balance_2027_2031/{k}/p50")] if c.s[r].has(f"{b}/balance_2027_2031/{k}") else ["—"]
                 row += [bal("current_law"), bal(escape_token(main))]
+                if reach:
+                    row.append(reach_cell(c, ch, c.s[r].v(b + "/district")))
                 rows.append(row)
             heads = [[label[:-1].replace("districts", "district")], ["Homes added, ", Lit("interval", "80%"), " range"]] + ([["Detached ADUs alone"]] if det else []) + \
-                    [["Balance, current law (central)"], ["Balance, with this reform (central)"]]
-            out.append(("table", heads, rows, set(range(1, len(heads)))))
+                    [["Balance, current law (central)"], ["Balance, with this reform (central)"]] + ([["Reach"]] if reach else [])
+            out.append(("table", heads, rows, set(range(1, len(heads) - (1 if reach else 0)))))
+        if reach:
+            out += reach_district_blocks(c)
     rows = []
     for label, key in (("State House districts", "lower_districts"), ("State Senate districts", "upper_districts"), ("Counties", "counties")):
         base_b = f"{lr}/baseline/central/{key}"
@@ -1082,6 +1193,37 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
     out += [("p", ["Count of districts and counties short of homes over the five years (central release speed); a reform adds few homes "
                    "next to household growth in most districts, so these counts can be the same with and without it." + split_note]),
             ("table", heads, rows, {1, 2})]
+    return out
+
+
+def reach_cell(c: Ctx, ch: str, district: str) -> list[Seg]:
+    """D-228: a district's reach state under HB 2185 (pipeline/reach_uncertain.py): uncertain where at least the stated
+    share of its people live in Philadelphia or Pittsburgh; its range is shown either way."""
+    p = f"/districts/{ch}/{escape_token(district)}"
+    if not c.s["reach"].has(p):
+        return ["Reached"]
+    share = [c.n("reach", p + "/share_of_people_in_the_two_cities", "pct", dp=0), " of its people in the two cities"]
+    return ["Reach uncertain (", *share, ")"] if c.s["reach"].v(p + "/reach_uncertain") else ["Reached (", *share, ")"]
+
+
+def reach_district_blocks(c: Ctx) -> list[tuple]:
+    """D-228 (Paul, 2026-10-19): every district flagged "Reach uncertain" under HB 2185, with its range (a third state, distinct
+    from "Not reached"; the flag rests on the share of the district's people in Philadelphia or Pittsburgh)."""
+    out: list[tuple] = [("p", ["Reach uncertain (a third state, distinct from not reached): districts where at least ",
+                               c.n("reach", "/district_threshold", "pct", dp=0), " of the people (latest census) live in Philadelphia or "
+                               "Pittsburgh, whose reach under the bill is uncertain (project reading; a question for counsel). Their ranges "
+                               "are the bill run's, allocated from counties by population like every district (pipeline/reach_uncertain.py); the share of each district's people in "
+                               "the two cities is in the run file. Home rule, optional plan and optional charter municipalities that are "
+                               "not cities or boroughs are not flagged here: no official list of municipal forms is in the project's data."])]
+    for label, ch in (("State House district", "lower"), ("State Senate district", "upper")):
+        flagged = sorted(d for d, v in c.s["reach"].v(f"/districts/{ch}").items() if v["reach_uncertain"])
+        rows = []
+        for d in flagged:
+            b = f"/districts/{ch}/{escape_token(d)}"
+            inc = b + "/homes_added_five_year"
+            rows.append([[c.text("reach", b + "/district")], [*c.rng("reach", inc), " (central ", c.n("reach", inc + "/p50"), ")"],
+                         [c.n("reach", b + "/share_of_people_in_the_two_cities", "pct", dp=0)], ["Reach uncertain"]])
+        out.append(("table", [[label], ["Homes added, ", Lit("interval", "80%"), " range"], ["People in the two cities"], ["Reach"]], rows, {1, 2}))
     return out
 
 
@@ -1107,9 +1249,61 @@ def sources_table(c: Ctx) -> tuple[list, list]:
     return [["Source"], ["Vintage"], ["Fetched"], ["Table checksum (first characters)"]], rows
 
 
+# D-228: digit-free names of the scored retrocasts (validation/calibration_card.json case ids).
+RETRO_NAMES = {"ca_adu_2017": "California's ADU laws", "nh_adu_2017": "New Hampshire's ADU law",
+               "mpls_2040_2019": "Minneapolis's citywide plan", "portland_rip_2020": "Portland's Residential Infill Project",
+               "austin_home_2023": "Austin's HOME rules", "houston_lot_size_2013": "Houston's minimum lot size"}
+
+
+LEVER_FILES = {"commercial_by_right_scenario": "levers/commercial_land_by_right.yaml", "lot_size_cap_scenario": "levers/min_lot_size_caps.yaml",
+               "approval_clock_scenario": "levers/permit_shot_clocks.yaml", "single_stair_scenario": "levers/single_stair.yaml",
+               "manufactured_housing_scenario": "levers/manufactured_housing.yaml", "office_conversion_scenario": "levers/adaptive_reuse.yaml"}
+LEVER_CHECK_WORDS = {
+    "none": "The lever library records no out-of-sample check for it{extra}; humming criterion eight is met by grading its evidence "
+            "limited with a stated bias direction, not by a test (validation/humming.json).",
+    "not confirmed": "Its one outcome check, a pre-registered sign check, was not confirmed (humming criterion eight, validation/humming.json).",
+    "within-pool leave-one-out (not out-of-sample)": "Its pooled split rate passes a leave-one-out check within the places it is pooled "
+            "from, which is not out of sample (humming criterion eight, validation/humming.json).",
+}
+# A check the lever library records that is not out of sample, named beside "no out-of-sample check" (out_of_sample_source).
+LEVER_EXTRA = {"commercial_by_right_scenario": " (an in-sample Florida check exists)"}
+
+
+def lever_check(block: str) -> str:
+    """D-228 review: a lever's outcome check in words, from its row in humming criterion eight (out_of_sample)."""
+    rows = next(cr for cr in load_json(ROOT / HUMMING)["criteria"] if cr["id"] == 8)["levers"]
+    oos = next(r["out_of_sample"] for r in rows if r["file"] == LEVER_FILES[block])
+    if oos not in LEVER_CHECK_WORDS:
+        raise SystemExit(f"humming criterion eight: no wording for out_of_sample {oos!r} ({block})")
+    return LEVER_CHECK_WORDS[oos].replace("{extra}", LEVER_EXTRA.get(block, ""))
+
+
+def tested_how(spec: Spec) -> list[Seg]:
+    """D-228: how this scenario's method was tested, from the records: the retrocasts the app's display rules map to its
+    mechanism (app/display_rules.json, the calibration card's cases), or a plain "not back-tested"."""
+    if spec.kind == "state":
+        return ["How tested: the current-law baseline is back-tested on past years in every state (docs/HUMMING.md). Of the five "
+                "reforms, the ADU and missing-middle methods were run as of past reforms and scored on what followed, every one "
+                "used in tuning (calibration card); the parking, transit and fee methods are not back-tested."]
+    rules = load_json(ROOT / DISPLAY_RULES)["confidence"]["validation"]
+    key = spec.scenario if spec.kind != "lever" else spec.block
+    mech = rules["scenario_mechanism"].get(key)
+    cases = rules["mechanisms"].get(mech, {}).get("retrocasts", []) if mech else []
+    if cases:
+        names = [RETRO_NAMES[k] for k in cases]
+        return ["How tested: run as of past reforms and scored on what followed (", ", ".join(names),
+                "); every one was used in tuning, so none is an independent test (calibration card)."]
+    if spec.block == "lot_size_cap_scenario":
+        return ["How tested: the split channel's mechanism was back-tested on Houston's minimum lot size (a case used in tuning, so "
+                "not an independent test; calibration card); the new-subdivision channel is not back-tested. ", lever_check(spec.block)]
+    if spec.kind == "lever":
+        return ["How tested: not back-tested; no past reform isolates this lever. ", lever_check(spec.block)]
+    return ["How tested: not back-tested; no past reform has been scored for this scenario."]
+
+
 def method_tested() -> list[tuple]:
-    return [("p", ["The same method was run as of the dates of reforms that already happened, on data before each reform, and "
-                   "scored on what followed (retrocasts; docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results "
+    return [("p", ["Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, "
+                   "on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results "
                    "against published studies are labelled literature benchmark; designers knew the published conclusion "
                    "(docs/LITERATURE-BENCHMARKS.md)."])]
 
@@ -1175,11 +1369,14 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
                 *years(c), " ", *subject, " (not building permits)."]
     else:
         head = headline(c, r, base, subject, noun, opener)
-    odds = odds_line(c, r, base, measure)
+    # D-228 (Paul, C1): missing-middle results carry no odds line (the model's percentiles overstate certainty where the
+    # results likely run high); the held E-074 median is shown beside the headline instead, as an alternative not adopted.
+    odds = mm_alternative(c) if spec.scenario == "missing_middle_benchmark" else odds_line(c, r, base, measure)
     ctx_line = baseline_context(c, r, base) if spec.kind != "lever" or spec.block not in ("manufactured_housing_scenario", "office_conversion_scenario") else \
         ["These homes are outside the building-permit count; current-law permits over the same years are ", *c.rng("run", "/baseline/five_year_total"), "."]
     meta = meta_line(c, spec)
     panel = decisive_panel(c, spec, r, i)
+    panel_brief = decisive_panel(c, spec, r, i, median=False)  # D-230: the input median is in the full brief (R16 one page)
     limits = limits_for(c, spec, r, False)
 
     brief = Doc(title, rels, "brief")
@@ -1187,14 +1384,19 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     brief.add("p", head, "headline")
     if spec.scenario == "missing_middle_benchmark":
         brief.add("p", mm_caution(c), "caution")
+    if spec.scenario == "fee_benchmark":
+        brief.add("p", fee_basis(c, r))
     brief.add("p", odds)
+    if spec.bill == "hb2185":
+        brief.add("p", reach_uncertain_share(c))
     brief.add("p", ctx_line)
     brief.add("p", ["Why: " + why])
+    brief.add("p", tested_how(spec))
     extra_brief_lines(c, spec, brief)
     brief.add("h2", ["Limits next to the number"])
     brief.add("ul", limits)
     brief.add("p", conditions_line(c))
-    brief.add(*panel)
+    brief.add(*panel_brief)
     brief.add("p", reproduce_line(c, full_href), "meta")
 
     full = Doc(title, rels, "full")
@@ -1203,7 +1405,11 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     full.add("p", head, "headline")
     if spec.scenario == "missing_middle_benchmark":
         full.add("p", mm_caution(c), "caution")
+    if spec.scenario == "fee_benchmark":
+        full.add("p", fee_basis(c, r))
     full.add("p", odds)
+    if spec.bill == "hb2185":
+        full.add("p", reach_uncertain_share(c))
     full.add("p", ctx_line)
     full.add("p", conditions_line(c))
     full.add("h2", ["What is modelled"])
@@ -1231,13 +1437,15 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
         for b in durability_blocks(c, spec):
             full.add(*b)
     full.add("h2", ["District results"])
-    for b in districts_blocks(c, r, spec.scenario if spec.kind != "lever" else spec.block, all_types=spec.bill in ("hb2186", "sb1346")):
+    for b in districts_blocks(c, r, spec.scenario if spec.kind != "lever" else spec.block, all_types=spec.bill in ("hb2186", "sb1346"),
+                              reach=spec.bill == "hb2185"):
         full.add(*b)
     full.add("h2", ["Limits and disclosures"])
     full.add("ul", limits_for(c, spec, r, True) + lever_limits(c, spec))
     full.add("h2", ["What skeptics argue"])
     full.add("p", [(SCEN[spec.scenario] if spec.kind != "lever" else LEVER[spec.block])["skeptic"]])
     full.add("h2", ["How the method was tested"])
+    full.add("p", tested_how(spec))
     for b in method_tested():
         full.add(*b)
     full.add("h2", ["Sources and vintages"])
@@ -1532,6 +1740,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     brief.add("p", odds)
     brief.add("p", ["Why: each county's recent permit level is carried forward with its own past swings, under the stated "
                     "economy; each reform adds homes from eligible sites, the share that pays off and uptake seen after real reforms."])
+    brief.add("p", tested_how(spec))
     brief.add("table", *table)
     brief.add("h2", ["Limits next to the number"])
     brief.add("ul", limits)
@@ -1579,6 +1788,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
                    "with one housing cycle in the data; the back-tests show the current-law estimate running low, and the "
                    "decisive panel shows how much the trend-persistence setting moves it."])
     full.add("h2", ["How the method was tested"])
+    full.add("p", tested_how(spec))
     for blk in method_tested():
         full.add(*blk)
     full.add("h2", ["Sources and vintages"])
@@ -1602,7 +1812,7 @@ PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
             "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
-            "card": CARD, "power": POWER, "k1": K1, "e166": E166, "med": MED}
+            "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074": E074, "reach": REACH, "med": MED}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -1668,20 +1878,16 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     head_tail = ("Every range is wide" + (", neighbouring ranges overlap" if overlap else "")
                  + (", and one assumption can reorder neighbouring reforms." if swaps else "."))
     doc = Doc(["Policy Scenario Comparison: Pennsylvania and New Hampshire, ", *years(c)], dict(PSC_RELS), "full")
-    doc.add("p", ["Glassbox · runs ", c.n("run", "/run_id", "str", code=True), " (Pennsylvania) and ", c.n("nh", "/run_id", "str", code=True),
-                  " (New Hampshire) · outcome: ", c.text("run", "/outcome"), " · figures are replaced by the frozen model's at the "
-                  "Model Freeze [updates at freeze]"], "meta")
     mh = "/reproduce/model_code_sha256"
     older = [k for k in ("hb2186", "sb1346", "hb2185") if c.s[k].v(mh) != c.s["run"].v(mh)]
-    if older:  # D-230: disclosed until the freeze remakes every run
-        hashes: list[Seg] = []
-        for j, k in enumerate(dict.fromkeys(older, None)):
-            if c.s[k].v(mh) not in [c.s[x].v(mh) for x in older[:older.index(k)]]:
-                hashes += ([", " if hashes else ""] + [c.n(k, mh, "str", code=True)])
-        doc.add("p", ["Model versions: the Pennsylvania and New Hampshire benchmark runs carry model code ", c.n("run", mh, "str", code=True),
-                      "; the bill runs carry ", *hashes, ", an earlier version (older district allocation and sensitivity panel; the benchmark "
-                      "runs' statewide results did not change when they were remade; every changed figure is listed in the change record of this decision). "
-                      "Every published run is remade on one version at the Model Freeze."], "meta")
+    hashes: list[Seg] = []
+    for k in older:  # D-230: disclosed until the freeze remakes every run on one version
+        if c.s[k].v(mh) not in [c.s[x].v(mh) for x in older[:older.index(k)]]:
+            hashes += ([", " if hashes else ""] + [c.n(k, mh, "str", code=True)])
+    doc.add("p", ["Glassbox · runs ", c.n("run", "/run_id", "str", code=True), " (Pennsylvania) and ", c.n("nh", "/run_id", "str", code=True),
+                  " (New Hampshire), model code ", c.n("run", mh, "str", code=True), *([" (bill runs: earlier code ", *hashes, ")"] if hashes else []),
+                  " · outcome: ", c.text("run", "/outcome"), " · figures are replaced by the frozen model's at the "
+                  "Model Freeze [updates at freeze]"], "meta")
     doc.add("p", ["Relative to current law, " + name(order[0]) + " has the largest central estimate in Pennsylvania and " + name(order[-1])
                   + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect."], "headline")
 
@@ -1702,13 +1908,14 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                      [*c.rng("run", inc[k]), " (", c.n("run", inc[k] + "/p50"), "; ",
                       c.n("run", inc[k] + "/p50", "pct_of", path2=b + "/p50", dp=1), " of current law)"],
                      [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"],
-                     [confidence(c, "run", inc[k], k)], mm_caution(c) if k == "missing_middle_benchmark" else [PSC_NOTES[k]]])
+                     [confidence(c, "run", inc[k], k)], [*mm_caution(c), " ", *mm_alternative(c, with_nh=True)] if k == "missing_middle_benchmark" else
+                     [PSC_NOTES[k], " ", *fee_basis(c, "run")] if k == "fee_benchmark" else [PSC_NOTES[k]]])
     doc.add("table", [["Rank"], ["Benchmark"], ["Pennsylvania"], ["New Hampshire"], ["Confidence (Pennsylvania)"], ["Note"]], rows)
     doc.add("p", ["Ranked by the Pennsylvania central estimate. " + (
         "New Hampshire's order is the same." if order_nh == order else
         "In New Hampshire the order is " + ", ".join(name(k).removeprefix("the ") for k in order_nh) + ".")
         + " Confidence follows the app's published label rules: the lowest of range width, data quality and checks against past reforms."])
-    doc.add("p", ["Note on the parking and fee results. ", *understatement_note(c)])
+    doc.add("p", ["Note on the parking and fee results. ", *understatement_note(c), " ", *over_side_note(True)])
     doc.add("p", k1_note(c))
     shp: list[Seg] = []
     for k, (run, scen) in enumerate([("pa", "fee_benchmark"), ("pa", "parking_benchmark"), ("pa", "adu_benchmark"), ("pa_hb2186", "adu_all_types_scenario"),
@@ -1716,9 +1923,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         shp += [", " if k else "", SHAPE_WHAT[scen] if run not in ("pa_hb2185", "pa_hb2186") else c.text(f"bill_{run[3:]}", "/bill"), " "] + shape_change(c, run, scen)
     doc.add("p", ["Decisive assumption, sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). Where σ's draws sit, not only its "
                   "stated centre, moves the medians: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " instead of the production triangle, "
-                  "Pennsylvania's medians move by ", *shp, ". ", *sigma_middle(c), " A sensitivity result, not a forecast. Every headline here is the "
-                  "median of the simulation draws; the decisive inputs' stated central values and draw medians are listed in Model and Assumptions ("
-                  , Lit("ref", "input medians"), ")."])
+                  "Pennsylvania's medians move by ", *shp, ". A sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."])
     doc.add("h3", ["Pennsylvania bills"])
     adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
     mm = ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
@@ -1733,7 +1938,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
          [*c.rng("sb1346", adu), " (", c.n("sb1346", adu + "/p50"), ")"]],
         [[c.text("bill_hb2185", "/bill")], ["Duplexes to quadplexes by right on single-family lots, with no parking minimums for them; "
                                              "applied in every municipality, so it overstates in small, sparse ones"],
-         [*c.rng("hb2185", mm), " (", c.n("hb2185", mm + "/p50"), "). ", *mm_caution(c)]],
+         [*c.rng("hb2185", mm), " (", c.n("hb2185", mm + "/p50"), "). ", *reach_uncertain_share(c, short=True), " ", *mm_caution(c), " ", *mm_alternative_cell(c)]],
         [[c.text("bill_hb2155", "/bill")], ["No municipal parking minimums; runs as the parking benchmark, which counts buildings of two "
                                              "or more homes only; the bill also covers houses and other uses, so the run likely understates it"],
          [*c.rng("run", inc["parking_benchmark"]), " (", c.n("run", inc["parking_benchmark"] + "/p50"), ")"]],
@@ -1772,7 +1977,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
          Lit("ref", "limit 32"), "), and the cases scored so far were used in tuning. Fresh cases are scored at the freeze [updates at freeze]."],
         ["How the literature compares, beyond a check: results against published studies are each labelled literature benchmark; "
          "designers knew the published conclusion. ", Lit("ref", "T2"), " (Chicago transit-oriented upzoning) is the transit-upzoning "
-         "scenario's first test; ", Lit("ref", "T9"), " (supply elasticities by metro) is uninformative by construction."],
+         "scenario's first test; ", Lit("ref", "T9"), " (supply elasticities by metro) is uninformative by construction: the model's supply response is nearly the same in every metro, so its flag says little about the published elasticities."],
         ["County and place detail for ADUs: those ranges are too narrow on the low side, and the county-to-county term (",
          Lit("ref", "E-065"), ") was adopted after seeing results, so its scores are exploratory, not confirmatory."],
         ["Where homes move from: building is counted where it happens and is not netted against places that do not reform; "
@@ -1802,6 +2007,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["bill2"] = "bills/definitions/sb1346.json"
     if spec.bill in ("hb2186", "sb1346"):
         rels["dur"] = DUR
+    if spec.bill == "hb2185":
+        rels["reach"] = REACH
     if spec.kind == "lever":
         rels["pins"] = f"{RUNS}/{PINS}.json"
     if spec.kind != "state":
@@ -1809,11 +2016,14 @@ def source_rels(spec: Spec) -> dict[str, str]:
     if spec.kind == "state" or spec.scenario in ("parking_benchmark", "fee_benchmark"):
         rels["cycle"] = CYCLE
         rels["k1"] = K1
+    if spec.kind == "state":
+        rels["hum"] = HUMMING
     if spec.id in SIGMA_SHAPE_ROWS:
         rels["e166"] = E166
     if spec.scenario == "missing_middle_benchmark":
         rels["card"] = CARD
         rels["power"] = POWER
+        rels["e074"] = E074
     return rels
 
 
@@ -1953,7 +2163,7 @@ def main() -> int:
     if args.extract:
         def load_full(name, rel):
             stem = Path(rel).stem
-            if rel.startswith(("bills/", "validation/")) or rel == DUR:
+            if rel.startswith(("bills/", "validation/")) or rel in (DUR, REACH):
                 return load_json(ROOT / rel)
             if stem == PINS:
                 return load_json(ROOT / FULL_RUNS / f"{PINS}.json")
@@ -1962,7 +2172,7 @@ def main() -> int:
         (ROOT / RUNS).mkdir(parents=True, exist_ok=True)
         extracts: dict[str, str] = {}
         for rel, src in used.items():
-            if rel.startswith(("bills/", "validation/")) or rel == DUR:
+            if rel.startswith(("bills/", "validation/")) or rel in (DUR, REACH):
                 continue
             stem = Path(rel).stem
             if stem == PINS:

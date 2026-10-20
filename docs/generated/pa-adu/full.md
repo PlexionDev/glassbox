@@ -64,7 +64,7 @@ Why it decides the result: <span class="n" data-src="run" data-path="/scenarios/
 | ADU uptake relative to California (transfer factor) at <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.65" data-rule="keynum">0.65</span> | <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_0.65" data-rule="sig2">3,200</span> |
 | ADU uptake relative to California (transfer factor) at <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_1" data-rule="keynum">1</span> | <span class="n" data-src="run" data-path="/scenarios/0/decisive_assumption/five_year_total_p50_at/factor_1" data-rule="sig2">4,700</span> |
 
-Its stated central value is <span class="n" data-src="med" data-path="/parameters/187/stated_central" data-rule="sig2">0.65</span>; the median of its draws is <span class="n" data-src="med" data-path="/parameters/187/draw_median" data-rule="sig2">0.69</span>, and the headline is the median of the simulation draws, so it reflects the whole range of this input, not its stated central value (Model and Assumptions, <span class="k" data-lit="ref">input medians</span>).
+Its stated central value is <span class="n" data-src="med" data-path="/parameters/187/stated_central" data-rule="sig2">0.65</span>; the median of its draws, which the headline reflects, is <span class="n" data-src="med" data-path="/parameters/187/draw_median" data-rule="sig2">0.69</span>.
 
 ### Largest swings (one setting pinned at its low and high values, others varying)
 
@@ -78,7 +78,7 @@ Its stated central value is <span class="n" data-src="med" data-path="/parameter
 
 ## District results
 
-Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, only the population outside that place), so each range is the district's own. Balance = net household growth against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with the reform. The districts with the largest central figures are shown; every district is in the run file and the app. Districts the reform does not reach show no range.
+Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, only the population outside that place). Each range is therefore a county figure allocated from counties by population, not an estimate placed where eligible lots or transit stops are. Balance = net household growth against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. Districts the reform does not reach show no range.
 
 | State House district | Homes added, <span class="k" data-lit="interval">80%</span> range | Balance, current law (central) | Balance, with this reform (central) |
 | --- | ---: | ---: | ---: |
@@ -118,7 +118,7 @@ Count of districts and counties short of homes over the five years (central rele
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
 - County and place ADU ranges are still too narrow on the low side; the county-to-county variation term (<span class="k" data-lit="ref">E-065</span>) was adopted after seeing results, so its scores are exploratory, not confirmatory.
-- Sensitivity: alternative σ shape (<span class="k" data-lit="ref">E-166</span>, not adopted). Where σ's draws sit, not only its stated centre, moves this result: with σ drawn from the lognormal tested in <span class="k" data-lit="ref">E-166</span> instead of the production triangle, the statewide median moves by <span class="n" data-src="e166" data-path="/rows/0/p50_change_pct" data-rule="dp1">−22.3</span>% (detached ADUs, Pennsylvania), <span class="n" data-src="e166" data-path="/rows/7/p50_change_pct" data-rule="dp1">−4.5</span>% (detached ADUs, New Hampshire). The lognormal's median is <span class="n" data-src="med" data-path="/parameters/197/stated_central" data-rule="sig2">0.57</span>, the triangle's mode, while the triangle's draws have a median of <span class="n" data-src="med" data-path="/parameters/197/draw_median" data-rule="sig2">0.89</span>, so much of the move comes from where the middle of σ's draws sits, not only from the shape. A sensitivity result, not a forecast (Model and Assumptions <span class="k" data-lit="ref">limit 43</span>).
+- Sensitivity: alternative σ shape (<span class="k" data-lit="ref">E-166</span>, not adopted). Where σ's draws sit, not only its stated centre, moves this result: with σ drawn from the lognormal tested in <span class="k" data-lit="ref">E-166</span> instead of the production triangle, the statewide median moves by <span class="n" data-src="e166" data-path="/rows/0/p50_change_pct" data-rule="dp1">−22.3</span>% (detached ADUs, Pennsylvania), <span class="n" data-src="e166" data-path="/rows/7/p50_change_pct" data-rule="dp1">−4.5</span>% (detached ADUs, New Hampshire). The lognormal's median is the triangle's mode, <span class="n" data-src="med" data-path="/parameters/197/stated_central" data-rule="sig2">0.57</span>; the triangle's draws have a median of <span class="n" data-src="med" data-path="/parameters/197/draw_median" data-rule="sig2">0.89</span>, so much of the move is where σ's draws sit. A sensitivity result, not a forecast (Model and Assumptions <span class="k" data-lit="ref">limit 43</span>).
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them.
 
 ## What skeptics argue
@@ -127,7 +127,9 @@ California's ADU growth followed several rounds of follow-up laws and very high 
 
 ## How the method was tested
 
-The same method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (retrocasts; docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
+How tested: run as of past reforms and scored on what followed (California's ADU laws, New Hampshire's ADU law); every one was used in tuning, so none is an independent test (calibration card).
+
+Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 
 ## Sources and vintages
 

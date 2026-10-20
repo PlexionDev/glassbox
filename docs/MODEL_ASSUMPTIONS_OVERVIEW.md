@@ -1,4 +1,4 @@
-<!-- glassbox-sources: {"card": "validation/calibration_card.json", "cycle": "validation/baseline_cycle_bias.json", "power": "validation/experiments/e108c/power.json", "hb2185": "docs/generated/runs/pa_hb2185.json", "hb2186": "docs/generated/runs/pa_hb2186.json", "levers": "docs/generated/runs/pa_levers.json", "nh": "docs/generated/runs/nh.json", "run": "docs/generated/runs/pa.json", "sb1346": "docs/generated/runs/pa_sb1346.json", "e166": "validation/experiments/e166/headlines.json", "med": "validation/input_medians.json"} -->
+<!-- glassbox-sources: {"card": "validation/calibration_card.json", "hum": "validation/humming.json", "sobol": "validation/sensitivity_sobol.json", "cycle": "validation/baseline_cycle_bias.json", "power": "validation/experiments/e108c/power.json", "hb2185": "docs/generated/runs/pa_hb2185.json", "hb2186": "docs/generated/runs/pa_hb2186.json", "levers": "docs/generated/runs/pa_levers.json", "nh": "docs/generated/runs/nh.json", "run": "docs/generated/runs/pa.json", "sb1346": "docs/generated/runs/pa_sb1346.json", "e166": "validation/experiments/e166/headlines.json", "med": "validation/input_medians.json"} -->
 <!-- Numbers in <span class="n"> anchors are checked against the run file they cite by the Rules Gate (R14, tools/brief_check.py); regenerate them, never type them. -->
 
 # Glassbox: Model & Assumptions Overview
@@ -251,6 +251,9 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 | **Transit-oriented density has no back-test of its own**; its rate comes from one city's upzoning and a judgment market factor | unknown | limit 14; D-050, D-053 |
 | **Undevelopable land is not removed** (steep, wet or flood-prone lots) | over | limit 1 |
 | **Land prices are held fixed after upzoning** | over | limit 2 |
+| **Cost-change levers use one statewide share of projects that pay today.** Fees, parking, approval clocks, single-stair, manufactured homes and lot-size caps start from one statewide judgment share and σ, not each county's values against its costs | unknown | limit 7; D-216 |
+| **Cost savings are not taken up by land prices** (every dollar saved goes to project returns) | over (cost-change levers) | limit 44 |
+| **Baseline ranges cover too few outcomes in small and urban counties**: <span class="n" data-src="hum" data-path="/criteria/0/eval_breakdowns/rows/5/coverage_80" data-rule="pct" data-dp="1">39.7%</span> in counties under 20 homes, <span class="n" data-src="hum" data-path="/criteria/0/eval_breakdowns/rows/11/coverage_80" data-rule="pct" data-dp="1">61.4%</span> in urban counties, against 80% (band 70–90%) | ranges too narrow | limit 45; D-207 |
 | **No cost step for 3–6 home buildings** (one Portland cost range covers townhomes to large apartment buildings) | unknown | limit 3 |
 | **Homes per project do not depend on lot size** (over on small lots, under on large ones) | unknown | limit 4 |
 | **No conversion or lot-split path for middle housing** (teardown only) | under | limit 5 |
@@ -274,14 +277,18 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 
 **In plain terms.** A few inputs move the results far more than the rest. Glassbox names them for each scenario so a reader can judge how much weight to put on a number.
 
-**Parking and fees (global sensitivity, Sobol indices; validation/sensitivity_sobol.json, E-061, D-086).** The total-order index is the share of a result's variance an input is involved in.
+<!-- gen:overview_sobol start -->
+**Parking and fees (global sensitivity, Sobol indices; validation/sensitivity_sobol.json, <span class="k" data-lit="ref">E-061</span>, <span class="k" data-lit="ref">D-086</span>).** The total-order index is the share of a result's variance an input is involved in. The table shows configuration A for Pennsylvania: production structural choices and the baseline future fixed at its median draw.
 
-| Scenario | Top inputs (total-order share of variance, Pennsylvania; New Hampshire the same to two decimals or within 0.01) |
+| Scenario | Top inputs (total-order share of variance, configuration A, Pennsylvania) |
 | --- | --- |
-| Parking | spread of project returns (yield_dispersion) 0.43; cost per parking space 0.40; spaces required today 0.12; share of spaces dropped 0.11 |
-| Fees | spread of project returns 0.80; share of projects that pay today 0.18; land share of cost 0.03 |
+| Parking | cost per parking space <span class="n" data-src="sobol" data-path="/states/42/scenarios/parking/configurations/A/indices/0/ST" data-rule="dp2">0.47</span>; spread of project returns <span class="n" data-src="sobol" data-path="/states/42/scenarios/parking/configurations/A/indices/1/ST" data-rule="dp2">0.41</span>; share of spaces dropped <span class="n" data-src="sobol" data-path="/states/42/scenarios/parking/configurations/A/indices/2/ST" data-rule="dp2">0.10</span>; share of projects that pay today <span class="n" data-src="sobol" data-path="/states/42/scenarios/parking/configurations/A/indices/3/ST" data-rule="dp2">0.08</span> |
+| Fees | spread of project returns <span class="n" data-src="sobol" data-path="/states/42/scenarios/fees/configurations/A/indices/0/ST" data-rule="dp2">0.82</span>; share of projects that pay today <span class="n" data-src="sobol" data-path="/states/42/scenarios/fees/configurations/A/indices/1/ST" data-rule="dp2">0.16</span>; land share of cost <span class="n" data-src="sobol" data-path="/states/42/scenarios/fees/configurations/A/indices/2/ST" data-rule="dp2">0.03</span> |
 
-The same top three inputs appeared at two seeds in all 12 state × scenario × configuration panels, in the same order in 11 (validation/sensitivity_sobol.json; docs/HUMMING.md, criterion 7). Several top inputs are judgment values (spaces required today; share of projects that pay today; land share of cost), so the parking and fee results lean on judgment.
+Configuration C adds the baseline future, drawn across all simulated futures. A total-order index above one cannot hold for a converged estimate, so these panels are not converged and are shown for the size of the baseline future's role only: Pennsylvania parking configuration C (top index <span class="n" data-src="sobol" data-path="/states/42/scenarios/parking/configurations/C/indices/0/ST" data-rule="dp2">1.14</span>).
+
+Several top inputs are judgment values (share of projects that pay today; land share of cost; for parking, spaces required today ranks fifth (<span class="n" data-src="sobol" data-path="/states/42/scenarios/parking/configurations/A/indices/4/ST" data-rule="dp2">0.07</span>), just below the inputs shown), so the parking and fee results lean on judgment.
+<!-- gen:overview_sobol end -->
 
 **Other scenarios** (one-at-a-time panel, D-027; records named):
 
@@ -305,7 +312,9 @@ The same top three inputs appeared at two seeds in all 12 state × scenario × c
 Eight start years (2010–2014, 2016, 2018, 2019), 23,732 county forecasts in 50 states, scored out of sample with errors clustered by state (E-058, D-085; validation/baseline_benchmarks.json; docs/REPLICATION.md):
 
 - **Accuracy**: the model beats the last-5-year average, last year × 5, a drift and a 10-year trend, and ties the last-3-year average × 5 (mean absolute log error 0.533 against 0.534).
-- **Range honesty**: 72.7% of county outcomes and 74.9% of statewide outcomes fell inside the 80% range (target 70–90%). Suburban (65.8%) and urban (61.3%) counties fall short (docs/HUMMING.md, criterion 1 table).
+<!-- gen:overview_range start -->
+- **Range honesty**: on the origin-safe start years (<span class="n" data-src="hum" data-path="/criteria/0/leak_free_origins/origins/0" data-rule="str">2016</span>, <span class="n" data-src="hum" data-path="/criteria/0/leak_free_origins/origins/1" data-rule="str">2018</span> and <span class="n" data-src="hum" data-path="/criteria/0/leak_free_origins/origins/2" data-rule="str">2019</span>), <span class="n" data-src="hum" data-path="/criteria/0/rows/0/coverage_80" data-rule="pct" data-dp="1">78.0%</span> of county outcomes and <span class="n" data-src="hum" data-path="/criteria/0/rows/12/coverage_80" data-rule="pct" data-dp="1">94.0%</span> of statewide outcomes fell inside the <span class="k" data-lit="interval">80%</span> range (docs/HUMMING.md). The state figure rests on three start years whose errors move together, so it is a small sample (<span class="k" data-lit="ref">D-220</span>). Some groups fall short (back-test rows by group, <span class="k" data-lit="ref">D-207</span>): counties with fewer than twenty homes permitted in the five years before the start <span class="n" data-src="hum" data-path="/criteria/0/eval_breakdowns/rows/5/coverage_80" data-rule="pct" data-dp="1">39.7%</span>, urban counties <span class="n" data-src="hum" data-path="/criteria/0/eval_breakdowns/rows/11/coverage_80" data-rule="pct" data-dp="1">61.4%</span>.
+<!-- gen:overview_range end -->
 - **Bias**: in back-tests over expansion years (start years <span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/0" data-rule="exact">2010</span>–<span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/4" data-rule="exact">2014</span>, <span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/5" data-rule="exact">2016</span> and <span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/6" data-rule="exact">2018</span>–<span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/7" data-rule="exact">2019</span>, the <span class="k" data-lit="ref">E-058</span> back-test's) the median county's five-year total ran about <span class="n" data-src="cycle" data-path="/windows/e058_existing/overall/median_signed_log_error" data-rule="pct_under_log">17%</span> under the actual after the centring correction (<span class="k" data-lit="ref">E-117</span>); over the full housing cycle (start years <span class="n" data-src="cycle" data-path="/windows/full_cycle/start_years/0" data-rule="exact">2005</span>–<span class="n" data-src="cycle" data-path="/windows/full_cycle/start_years/15" data-rule="exact">2020</span>), which includes the <span class="n" data-src="cycle" data-path="/windows/bust/start_years/0" data-rule="exact">2005</span>–<span class="n" data-src="cycle" data-path="/windows/bust/start_years/4" data-rule="exact">2009</span> bust when it ran high, it ran neither under nor over the actual: about <span class="n" data-src="cycle" data-path="/windows/full_cycle/overall/median_signed_log_error" data-rule="pct_under_log">0%</span> (validation/baseline_cycle_bias.json, <span class="k" data-lit="ref">E-108b</span>). On the log scale (+ means the model was too low): expansion years <span class="n" data-src="cycle" data-path="/windows/e058_existing/overall/median_signed_log_error" data-rule="dp2">+0.18</span> (rural <span class="n" data-src="cycle" data-path="/windows/e058_existing/rural/median_signed_log_error" data-rule="dp2">+0.15</span>, suburban <span class="n" data-src="cycle" data-path="/windows/e058_existing/suburban/median_signed_log_error" data-rule="dp2">+0.26</span>, urban <span class="n" data-src="cycle" data-path="/windows/e058_existing/urban/median_signed_log_error" data-rule="dp2">+0.32</span>), the figure that sets humming criterion 4; full cycle <span class="n" data-src="cycle" data-path="/windows/full_cycle/overall/median_signed_log_error" data-rule="dp2">+0.00</span>; bust (start years <span class="n" data-src="cycle" data-path="/windows/bust/start_years/0" data-rule="exact">2005</span>–<span class="n" data-src="cycle" data-path="/windows/bust/start_years/4" data-rule="exact">2009</span>) <span class="n" data-src="cycle" data-path="/windows/bust/overall/median_signed_log_error" data-rule="dp2">−0.58</span>, too high; all expansion start years (<span class="n" data-src="cycle" data-path="/windows/expansion/start_years/0" data-rule="exact">2010</span>–<span class="n" data-src="cycle" data-path="/windows/expansion/start_years/9" data-rule="exact">2019</span>) <span class="n" data-src="cycle" data-path="/windows/expansion/overall/median_signed_log_error" data-rule="dp2">+0.19</span> (E-108b, D-146). Five tests of cycle signals failed the same way (each fixed the expansion bias but left most of the bust bias), four related tests failed or could not be run, and the series was stopped (D-168). This is why the economy is a user-chosen setting.
 
 An outside economist can replicate this table from public data in about 4 minutes (`make replicate`; docs/REPLICATION.md).
@@ -347,18 +356,22 @@ These compare Glassbox with landmark studies. Every result is labelled **"litera
 
 ## 7.5 Humming criteria [updates at freeze]
 
-The project's eight "humming" criteria, generated by `make humming` from committed outputs (docs/HUMMING.md; validation/humming.json): **2 met, 3 not met, 3 not yet measurable.** Two scoring rules were added on 2026-10-18. The older-owner release rows of criterion 1 are scored on eight held-out states pooled (Florida, Ohio, Minnesota and Arizona plus the fresh Vermont, Nebraska, Oklahoma and New Mexico), each set of four shown beside the pooled figure (D-188). Every experiment registered from then on judges "no worse" against one state-clustered standard error of the candidate's own paired before-and-after change, with the formula fixed in the pre-registration; a placebo-based value is reported beside it for transparency and does not gate (D-191).
+<!-- gen:overview_humming start -->
+The project's eight "humming" criteria, generated by <span class="k" data-lit="ref">make humming</span> from committed outputs (docs/HUMMING.md; validation/humming.json): <span class="n" data-src="hum" data-path="/summary/met" data-rule="int">2</span> met, <span class="n" data-src="hum" data-path="/summary/not met" data-rule="int">4</span> not met, <span class="n" data-src="hum" data-path="/summary/not yet measurable" data-rule="int">2</span> not yet measurable.
 
-| # | Criterion | Status |
+| Criterion | Status | Figure |
 | --- | --- | --- |
-| 1 | Calibration (80% ranges cover 70–90% on held-out data) | not yet measurable (every gating row inside its band, including the release rows on eight held-out states pooled, D-188; the fresh retrocast and locked-test rows wait for scoring) |
-| 2 | Sharpness (beats simple benchmarks on interval score) | not met (retrocasts beat their simple benchmark in 3 of 6) |
-| 3 | Skill (beats or ties the best simple benchmark) | met |
-| 4 | Bias (within ±10% by county type) | not met (+0.184 overall) |
-| 5 | Reform effects | not yet measurable (0 conclusive estimates) |
-| 6 | Blind tests | not yet measurable (Raleigh and Grand Rapids not pre-registered or scored) |
-| 7 | Robustness | not met (placebos centred in 5 of 9; no case powered to separate from its placebos) |
-| 8 | Levers | met (9 of 9 modelled levers pass) |
+| <span class="n" data-src="hum" data-path="/criteria/0/name" data-rule="str">Calibration</span> | <span class="n" data-src="hum" data-path="/criteria/0/status" data-rule="str">not met</span> | county <span class="n" data-src="hum" data-path="/criteria/0/rows/0/coverage_80" data-rule="pct" data-dp="1">78.0%</span>, state <span class="n" data-src="hum" data-path="/criteria/0/rows/12/coverage_80" data-rule="pct" data-dp="1">94.0%</span> inside the <span class="k" data-lit="interval">80%</span> range (origin-safe start years) |
+| <span class="n" data-src="hum" data-path="/criteria/1/name" data-rule="str">Sharpness</span> | <span class="n" data-src="hum" data-path="/criteria/1/status" data-rule="str">not met</span> | see docs/HUMMING.md |
+| <span class="n" data-src="hum" data-path="/criteria/2/name" data-rule="str">Skill</span> | <span class="n" data-src="hum" data-path="/criteria/2/status" data-rule="str">met</span> | see docs/HUMMING.md |
+| <span class="n" data-src="hum" data-path="/criteria/3/name" data-rule="str">Bias</span> | <span class="n" data-src="hum" data-path="/criteria/3/status" data-rule="str">not met</span> | overall median signed log error <span class="n" data-src="hum" data-path="/criteria/3/parts/0/median_signed_log_error" data-rule="dp2">0.18</span> (+ means the model ran low) |
+| <span class="n" data-src="hum" data-path="/criteria/4/name" data-rule="str">Reform effects</span> | <span class="n" data-src="hum" data-path="/criteria/4/status" data-rule="str">not yet measurable</span> | see docs/HUMMING.md |
+| <span class="n" data-src="hum" data-path="/criteria/5/name" data-rule="str">Blind tests</span> | <span class="n" data-src="hum" data-path="/criteria/5/status" data-rule="str">not yet measurable</span> | see docs/HUMMING.md |
+| <span class="n" data-src="hum" data-path="/criteria/6/name" data-rule="str">Robustness</span> | <span class="n" data-src="hum" data-path="/criteria/6/status" data-rule="str">not met</span> | see docs/HUMMING.md |
+| <span class="n" data-src="hum" data-path="/criteria/7/name" data-rule="str">Levers</span> | <span class="n" data-src="hum" data-path="/criteria/7/status" data-rule="str">met</span> | see docs/HUMMING.md |
+<!-- gen:overview_humming end -->
+
+Two scoring rules were added on 2026-10-18. The older-owner release rows of criterion 1 are scored on eight held-out states pooled (Florida, Ohio, Minnesota and Arizona plus the fresh Vermont, Nebraska, Oklahoma and New Mexico), each set of four shown beside the pooled figure (D-188). Every experiment registered from then on judged "no worse" against one state-clustered standard error of the candidate's own paired before-and-after change (D-191); experiments registered after D-211 use fixed margins plus a two-standard-error guard.
 
 ## 7.6 Calibration card [updates at freeze]
 
@@ -383,7 +396,9 @@ The calibration card (validation/calibration_card.json) collects the retrocast t
 5. **Reading the long-range block or the lock-in stress scenario as a forecast.** Both are context, not estimates.
 6. **Reading the result as a forecast of the economy.** Glassbox compares policies under a chosen economy; it does not forecast the cycle.
 
-**How to read the ranges.** Ranges are 80% ranges. Baseline ranges come from the tool's own errors on past years (72.7% of county outcomes inside on held-out years). The track record for reforms is small and in-sample; treat reform ranges as less tested than baseline ranges.
+**How to read the ranges.** Ranges are 80% ranges. <!-- gen:overview_read start -->
+Baseline ranges come from the tool's own errors on past years (<span class="n" data-src="hum" data-path="/criteria/0/rows/0/coverage_80" data-rule="pct" data-dp="1">78.0%</span> of county outcomes inside on the origin-safe start years).
+<!-- gen:overview_read end --> The track record for reforms is small and in-sample; treat reform ranges as less tested than baseline ranges.
 
 ---
 

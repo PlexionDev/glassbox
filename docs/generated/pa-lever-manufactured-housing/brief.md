@@ -13,6 +13,8 @@ These homes are outside the building-permit count; current-law permits over the 
 
 Why: Removing the federal permanent-chassis requirement lowers the cost of a HUD-code home once HUD issues standards; the result is added manufactured homes placed, which are not building permits.
 
+How tested: not back-tested; no past reform isolates this lever. The lever library records no out-of-sample check for it; humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
+
 ## Limits next to the number
 
 - Manufactured homes placed are a separate line: they are not building permits and are never added to permit counts.
@@ -30,7 +32,5 @@ The lever input that moves the central estimate most when pinned at its low and 
 | <span class="n" data-src="pins" data-path="/levers/manufactured_housing_scenario/pins/0/label" data-rule="str">Share of manufactured-home shipments that take the chassis-free option once HUD's standards allow it (and so get the saving)</span> at its low setting (<span class="n" data-src="pins" data-path="/levers/manufactured_housing_scenario/pins/0/low_value" data-rule="sig2">0.14</span>) | <span class="n" data-src="pins" data-path="/levers/manufactured_housing_scenario/pins/0/result_at_low" data-rule="sig2">6</span> |
 | <span class="n" data-src="pins" data-path="/levers/manufactured_housing_scenario/pins/0/label" data-rule="str">Share of manufactured-home shipments that take the chassis-free option once HUD's standards allow it (and so get the saving)</span> at its high setting (<span class="n" data-src="pins" data-path="/levers/manufactured_housing_scenario/pins/0/high_value" data-rule="sig2">0.45</span>) | <span class="n" data-src="pins" data-path="/levers/manufactured_housing_scenario/pins/0/result_at_high" data-rule="sig2">21</span> |
 | all settings varying (reference) | <span class="n" data-src="pins" data-path="/levers/manufactured_housing_scenario/reference/value" data-rule="sig2">12</span> |
-
-Its stated central value is <span class="n" data-src="med" data-path="/parameters/134/stated_central" data-rule="sig2">0.20</span>; the median of its draws is <span class="n" data-src="med" data-path="/parameters/134/draw_median" data-rule="sig2">0.27</span>, and the headline is the median of the simulation draws, so it reflects the whole range of this input, not its stated central value (Model and Assumptions, <span class="k" data-lit="ref">input medians</span>).
 
 Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">c29ee32d93ddef66</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>. Show the math, editable assumptions and sources: [full brief](full.md).

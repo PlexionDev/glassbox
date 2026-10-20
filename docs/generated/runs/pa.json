@@ -10885,11 +10885,7 @@
     "five_year_total": {
      "p10": 2959,
      "p50": 5745,
-     "p90": 9720,
-     "quantiles": {
-      "p05": 2424,
-      "p95": 11208
-     }
+     "p90": 9720
     }
    },
    "scenario": "missing_middle_benchmark"
