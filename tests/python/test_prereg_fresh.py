@@ -469,3 +469,20 @@ def test_grand_rapids_parking_weight_matches_the_model_building_mix():
     import yaml as _y
     gr = {q["id"]: q for q in _y.safe_load((R.CASE_OUT / F.CASE_IDS[1] / "overlay.yaml").read_text())["parameters"]}
     assert round(w, 2) == gr["parking_spaces_required_per_unit"]["value"] == 1.51
+
+
+def test_refuses_without_a_committed_effect_estimation_spec(syn):
+    """D-229: the effect-estimation specification is committed and complete before any pre-registration."""
+    repo = syn()
+    (repo / F.EFFECT_SPEC).unlink()
+    _refused(repo, "effect-estimation specification", model=_commit_and_tag(repo))
+    repo = syn()
+    spec = json.loads((repo / F.EFFECT_SPEC).read_text())
+    del spec["cases"][F.CASE_IDS[1]]
+    (repo / F.EFFECT_SPEC).write_text(json.dumps(spec))
+    _refused(repo, "incomplete", model=_commit_and_tag(repo))
+
+
+def test_the_real_effect_spec_covers_both_cases_and_every_required_field():
+    spec = json.loads((Path(__file__).resolve().parents[2] / F.EFFECT_SPEC).read_text())
+    assert set(F.CASE_IDS) <= set(spec["cases"]) and all(k in spec["common"] for k in F.EFFECT_SPEC_KEYS)

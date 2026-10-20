@@ -410,6 +410,25 @@ def gate_checklist() -> dict:
     return items
 
 
+EFFECT_SPEC = "validation/retrocasts/fresh_effect_spec.json"
+EFFECT_SPEC_KEYS = ("estimators", "outcome_series", "pre_period", "scored_years", "base_years", "donors", "placebos", "gate", "labels", "model_comparison")
+
+
+def gate_effect_spec() -> dict:
+    """D-229: the effect-estimation specification is committed, unchanged and covers both cases before any
+    pre-registration; its SHA-256 and commit are recorded with each registration."""
+    path = _root() / EFFECT_SPEC
+    if not path.exists():
+        raise Refused(f"{EFFECT_SPEC} missing: the effect-estimation specification is registered before any pre-registration (D-229)")
+    if not _git("ls-files", EFFECT_SPEC) or _git("status", "--porcelain", "--", EFFECT_SPEC):
+        raise Refused(f"{EFFECT_SPEC}: commit it (unchanged) before pre-registering (D-229)")
+    spec = json.loads(path.read_text())
+    missing = [k for k in EFFECT_SPEC_KEYS if k not in spec.get("common", {})] + [c for c in CASE_IDS if c not in spec.get("cases", {})]
+    if missing:
+        raise Refused(f"{EFFECT_SPEC}: incomplete ({', '.join(missing)})")
+    return {"path": EFFECT_SPEC, "sha256": sha256_file(path), "commit": _git("log", "-1", "--format=%H", "--", EFFECT_SPEC)}
+
+
 def gate_clean() -> None:
     dirty = _git("status", "--porcelain")
     if dirty:
@@ -542,7 +561,8 @@ def email_text(model: str, tag_commit: str, branch: str, pushed_at: str, regs: l
     lines = [f"Subject: Glassbox fresh-case pre-registrations pushed ({model})", "",
              "Paul,", "",
              "Raleigh and Grand Rapids are pre-registered from the freeze candidate and pushed. No outcome data were loaded;",
-             "scoring waits for the timestamp proofs.", "",
+             "Scoring waits until each timestamp proof is upgraded to a Bitcoin attestation (timestamp-verify), committed",
+             "and pushed; a pending proof is refused (D-229).", "",
              f"Freeze tag: {model} (commit {tag_commit})",
              f"Branch: {branch}",
              f"Push time (UTC): {pushed_at}", ""]
@@ -552,7 +572,8 @@ def email_text(model: str, tag_commit: str, branch: str, pushed_at: str, regs: l
                   f"  Commit hash: {r['commit']}",
                   f"  Path: {r['path']}",
                   f"  P10 / P50 / P90: {q['p10']} / {q['p50']} / {q['p90']}",
-                  f"  SHA-256: {r['sha256']}", ""]
+                  f"  SHA-256: {r['sha256']}"] + ([f"  Effect-estimation spec: {r['effect_spec']['path']} (SHA-256 {r['effect_spec']['sha256']}, commit {r['effect_spec']['commit']})"]
+                                                    if r.get("effect_spec") else []) + [""]
     return "\n".join(lines)
 
 
@@ -563,6 +584,7 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
     head = gate_model_tag(model)
     gate_checklist()
     gate_clean()
+    effect_spec = gate_effect_spec()
     branch = _git("symbolic-ref", "--short", "HEAD")
     R.ASOF_ROOT = asof_root()
     cases = [gate_case(c) for c in CASE_IDS]
@@ -599,7 +621,8 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
             "case file": pre.get("case_file_sha256") == R._case_sha(case_id)}.items() if not ok]
         if problems:
             raise Refused(f"{case_id}: pre-registration check failed ({', '.join(problems)}); nothing committed")
-        regs.append({"case_id": case_id, "path": str(p.relative_to(_root())), "sha256": sha256_file(p), "forecast_80pct": pre["forecast_80pct"]})
+        regs.append({"case_id": case_id, "path": str(p.relative_to(_root())), "sha256": sha256_file(p), "forecast_80pct": pre["forecast_80pct"],
+                     "effect_spec": effect_spec})
     shutil.rmtree(hold)
     day = now().date().isoformat()
     _ai_log_row(day, f"Pre-registered {', '.join(CASE_IDS)} from {model} with `make prereg-fresh`", "freeze gates passed; prereg.json fresh fields checked")
@@ -624,7 +647,8 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
             raise Refused(f"pushing the proofs failed (committed locally as {proof_commit[:8]}): {push.stderr.strip()}")
     summary = {"model": model, "branch": branch, "prereg_commit": commit, "pushed_at": pushed_at, "proof_commit": proof_commit,
                "timestamped": stamped, "email": str(email.relative_to(_root())), "email_sha256": sha256_file(email),
-               "prereg_sha256": {r["case_id"]: r["sha256"] for r in regs}}
+               "prereg_sha256": {r["case_id"]: r["sha256"] for r in regs}, "effect_spec": regs[0]["effect_spec"] if regs else None,
+               "ots": "recorded pending; scoring requires the upgraded proof committed and pushed (timestamp-verify; D-229)"}
     print(json.dumps(summary, indent=1))
     print(f"The email text ({summary['email']}) holds the forecast ranges for Paul only; do not print it (D-157).")
     if not all(stamped.values()):
@@ -649,6 +673,7 @@ def status() -> list[dict]:
             return None
 
     check("freeze checklist items 5-9 marked done, item 10 open", lambda: gate_checklist() and "ok")
+    check("effect-estimation specification committed (D-229)", lambda: gate_effect_spec()["sha256"][:12])
     tags = [t for t in _git("tag", "--list", f"{R.FREEZE_TAG_PREFIX}*").split("\n") if t]
     rows.append({"what": "annotated model-freeze-* tag", "ready": bool(tags), "detail": ", ".join(tags) or "none yet"})
     rows.append({"what": "signing key: not required (D-203: OpenTimestamps proof plus the pushed hash; prereg/<case> tags unsigned, recorded as such)",
@@ -714,6 +739,8 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
             "interval_score_80_better_than_distribution": ["no_reform_baseline_distribution"]}
     # case id → (as-of date, reform date, place, county, first forecast year, first sealed year)
     specs = {CASE_IDS[0]: ("2020-12-31", "2021-08-05", "9900100", "99001", 2021, 2021), CASE_IDS[1]: ("2018-12-17", "2018-12-18", "9900200", "99002", 2019, 2018)}
+    (v / "retrocasts/fresh_effect_spec.json").write_text(json.dumps({"common": {k: "synthetic" for k in EFFECT_SPEC_KEYS},
+                                                                    "cases": {c: {"region": "synthetic"} for c in CASE_IDS}}, indent=1))
     (v / "retrocasts/fresh_cases.json").write_text(json.dumps({
         "cases": [{"id": c, "exposure": {"rows": [], "note": "synthetic"}} for c in CASE_IDS], "pass_fail_rule": rule,
         "sealed_places": [{"case_id": c, "geoid": s[2], "first_sealed_year": s[5]} for c, s in specs.items()]}, indent=1))

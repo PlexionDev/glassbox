@@ -1,0 +1,45 @@
+"""make freeze-regenerate (D-229): refuses before the freeze tag; remakes runs, briefs and bundles; checks code hashes."""
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from pipeline import freeze_regenerate as G
+from pipeline import freeze_tag as F
+
+
+def test_refuses_before_the_freeze_tag(monkeypatch):
+    monkeypatch.setattr(F, "freeze_tag_at_head", lambda root=None: None)
+
+    def no_run(*a, **k):
+        raise AssertionError("nothing runs before the freeze tag")
+    with pytest.raises(SystemExit, match="refused until the freeze tag exists"):
+        G.main(run=no_run)
+
+
+def test_steps_remake_runs_briefs_and_bundles():
+    flat = [" ".join(c[1:]) for c in G.STEPS]
+    assert any("pipeline.brief_runs" in c for c in flat) and any("pipeline.briefs --extract" in c for c in flat)
+    assert any("build-bundles.ts --run" in c for c in flat) and any("brief_check" in c for c in flat)
+    assert set(G.PUBLISHED) == {"docs/generated/runs", "app/public/bundles"}
+
+
+def test_the_hash_matches_what_cli_run_writes():
+    """Same recipe as cli/run.ts (sha256 over model/src/*.ts in name order, 16 hex digits)."""
+    src = (G.ROOT / "cli/run.ts").read_text()
+    assert 'readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()' in src and 'codeHash.digest("hex").slice(0, 16)' in src
+    assert len(G.model_code_hash()) == 16
+
+
+def test_verify_flags_a_pre_tag_hash(tmp_path):
+    runs, bundles = tmp_path / "docs/generated/runs", tmp_path / "app/public/bundles/pa"
+    runs.mkdir(parents=True); bundles.mkdir(parents=True)
+    (runs / "pa.json").write_text(json.dumps({"reproduce": {"model_code_sha256": "aaaa"}}))
+    (bundles / "answers.json").write_text(json.dumps({"choices": [{"reproduce": {"model_code_sha256": "aaaa"}}], "model_version": "aaaa"}))
+    assert G.verify("aaaa", tmp_path)["pass"] and G.verify("aaaa", tmp_path)["hashes_checked"] == 3
+    (runs / "nh.json").write_text(json.dumps({"reproduce": {"model_code_sha256": "bbbb"}}))
+    r = G.verify("aaaa", tmp_path)
+    assert not r["pass"] and r["mismatched"] == ["docs/generated/runs/nh.json#/reproduce/model_code_sha256"]
+    assert not G.verify("aaaa", tmp_path / "empty")["pass"]

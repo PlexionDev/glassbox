@@ -1,0 +1,56 @@
+{
+ "decision": "D-229 (2026-10-19), registered before any fresh-case pre-registration; append-only after the first pre-registration",
+ "applies_to": [
+  "raleigh_missing_middle_2021",
+  "grand_rapids_housing_now_2018"
+ ],
+ "purpose": "How each fresh case's actual effect will be estimated (Stage C second comparison, docs/TUNING-PROGRAM.md), fixed before any forecast or outcome exists. The D-083 pass/fail score does not depend on it; it decides only whether an effect is attributed and how the model's increment is compared with it.",
+ "common": {
+  "estimators": [
+   "sibling-blend synthetic control (non-negative weights summing to 1, fitted to the treated place's pre-reform series indexed to its own pre-reform mean)",
+   "Callaway–Sant'Anna difference-in-differences, one treated cohort, never-treated donors, outcome log(1 + units), ATT by event time turned into units through the treated place's own level"
+  ],
+  "code": "pipeline/effect_estimation.py at the freeze commit (run_variant, gate); no estimator, gate value or donor rule changes after pre-registration",
+  "outcome_series": "the case's scored permit series as defined in its case file (validation/retrocasts/cases/<case>.json: place, forecast.measure, outcome), annual",
+  "pre_period": "2000 through the year before the reform year, from the case's as-of build (validation/retrocasts/<case>/asof_archive.json)",
+  "scored_years": "the case file's scored years (outcome block); the effect is the sum over those years of treated minus counterfactual units",
+  "base_years": {
+   "main": "mean of the last 3 pre-reform years",
+   "anticipation_variant": "the same 3-year base moved one year earlier"
+  },
+  "donors": {
+   "pool": "cities in the treated city's Census region from the Census Building Permits Survey place files (region file, the same source as the treated series)",
+   "include": "complete annual records over the pre-period and the scored years; pre-period mean of the scored series at least 5 units a year",
+   "exclude": [
+    "every sealed place and every place in a state with a sealed, fresh or reserve case (North Carolina, Michigan, Washington, Montana)",
+    "places with their own middle-housing, ADU or lot-size reform in force during the pre-period's last 3 years or the scored years, listed from official texts before any outcome is loaded"
+   ],
+   "cap": "the 60 donors whose pre-period mean (log scale) is closest to the treated city's, ties by place code",
+   "fixed": "the donor list and its SHA-256 are written at pre-registration from pre-period data only; post-period donor rows are outcomes and are loaded only after the score gate opens"
+  },
+  "placebos": {
+   "space": "each donor treated in turn (at most 60), restricted to placebos whose pre-fit is at most 2 times the treated unit's, at least 9 eligible",
+   "time": "a fake reform 4 years before the real one, inside the pre-period",
+   "leave_one_donor_out": "every donor with positive synthetic-control weight (above 0.001), and every donor for the DiD"
+  },
+  "robustness": "count-scale line: ratio of pooled counts and the two-period Poisson DiD (small counts bend log(1 + y))",
+  "gate": "the D-084 gate (pipeline/effect_estimation.py GATE): synthetic control converged with pre-RMSPE (index scale) at most 0.10; DiD post ATTs share one sign and max |pre-trend ATT| at most 0.5 times the smallest |post ATT|; placebo rank p at most 0.10 for both estimators; the scored-years effect keeps its sign when each donor is left out; every condition in both base variants",
+  "labels": {
+   "pass": "estimated effect",
+   "fail": "inconclusive — no attribution (never 'zero effect', never 'consistent with the model')"
+  },
+  "model_comparison": "only under 'estimated effect': the model's scored-years increment (with-reform minus no-reform median, from the pre-registered run) beside the estimated effect and its placebo range; reported, not a pass/fail"
+ },
+ "cases": {
+  "raleigh_missing_middle_2021": {
+   "region": "South",
+   "reform": "the case file's reform_date (the 2021–2022 bundle the case scores)",
+   "notes": "Durham County part of the city is included as the case file's place defines it"
+  },
+  "grand_rapids_housing_now_2018": {
+   "region": "Midwest",
+   "reform": "the case file's reform_date as approved before pre-registration",
+   "notes": "Kent County only"
+  }
+ }
+}

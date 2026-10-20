@@ -685,5 +685,15 @@
   "still_excluded_from_fits": "every year of the 21 counties (locked.adu_uptake), as before",
   "guard": "pipeline.crossval.assert_adu_final_untouched / assert_adu_tuning_rows (Python) and cli/adu-lock.ts (TypeScript), called by every reader of ca_adu_county_year (tests/python/test_adu_lock.py)",
   "append_only": "entries here may be added, never removed or narrowed"
+ },
+ "adu_uptake_final_rule": {
+  "decision": "D-229 (2026-10-19), stated before the set is scored",
+  "band": [
+   0.5,
+   2.0
+  ],
+  "rule": "pass if pooled observed \u00f7 estimated ADU permits over every final-test county-year lies within [0.5, 2.0], the band fixed for ADU uptake before any result (D-051, cli/adu-transfer.ts)",
+  "also_reported": "by county: actual, estimated and log error; median signed and absolute log error beside the hide-one-county tuning figure (no gate)",
+  "scorer": "node cli/calibrate-sigma.ts --final-test (run only by make final-accuracy, after the model-freeze-<n> tag)"
  }
 }

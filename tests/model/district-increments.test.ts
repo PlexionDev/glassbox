@@ -1,6 +1,6 @@
 // D-205: per-district increments (cli/district-increments.ts).
 import { strict as assert } from "node:assert";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { districtIncrements, outsidePlaceShares, type Shares } from "../../cli/district-increments.ts";
 
@@ -48,5 +48,58 @@ test("outside-place shares: Philadelphia leaves no district outside; Allegheny's
   for (const ch of ["lower", "upper"] as const) {
     assert.equal([...(o[ch].get("42101")?.values() ?? [])].reduce((a, b) => a + b, 0), 0);
     assert.ok(Math.abs([...o[ch].get("42003")!.values()].reduce((a, b) => a + b, 0) - 1) < 1e-9);
+  }
+});
+
+// D-229: one allocation basis for nested reach. County B holds basis place P. Lower districts: 2 wholly inside P,
+// 3 wholly outside, 4 straddles. The subset bill excludes P; the superset bill reaches it with the same parameters, so its
+// county increment is the subset's divided by the reach share.
+test("nested reach: with the same parameters a bill reaching a superset of places never shows fewer homes in a district", () => {
+  const sh: Shares = { lower: [{ district: "1", parts: [{ county: "A", share: 1 }] }, { district: "2", parts: [{ county: "B", share: 0.5 }] },
+    { district: "3", parts: [{ county: "B", share: 0.3 }] }, { district: "4", parts: [{ county: "B", share: 0.2 }] }], upper: [] };
+  const out = { lower: new Map([["B", new Map([["3", 0.7], ["4", 0.3]])]]), upper: new Map([["B", new Map()]]) };
+  const ins = { lower: new Map([["B", new Map([["2", 0.9], ["4", 0.1]])]]), upper: new Map([["B", new Map()]]) };
+  for (const [basis, id] of [["lots", "adu_all_types"], ["units", "fee_benchmark"]] as const) {
+    const f = { lots: 0.62, units: 0.48 }[basis];
+    const full = [yd(10, 20, 30, 40), yd(100, 150, 220, 300)];
+    const narrow = [full[0]!, [Float64Array.from(full[1]![0]!, (x) => x * f)]];
+    const run = (exclude: { place: string; county: string }[], draws: Float64Array[][], split?: boolean) => districtIncrements({ shares: sh, outside: out, exclude,
+      scenarios: [{ id, exclusionApplies: true, counties: [{ geoid: "A" }, { geoid: "B" }], countyYearDraws: draws }], draws: D,
+      ...(split ? { split: { reach: new Map([["B", { lots: 0.62, units: 0.48 }]]), inside: ins } } : {}) }) as any;
+    const sub = run([{ place: "P", county: "B" }], narrow), sup = run([], full, true);
+    for (const o of [sub, sup]) assert.equal(o.checks.districts_sum_to_state_per_draw[`lower:${id}`], true);
+    for (const r of sup.lower) {
+      const a = r.homes_added_five_year[id].homes_added_five_year, b = sub.lower.find((x: any) => x.district === r.district).homes_added_five_year[id].homes_added_five_year;
+      for (const q of ["p10", "p50", "p90"] as const) assert.ok((a?.[q] ?? 0) >= (b?.[q] ?? 0), `${basis} district ${r.district} ${q}: ${a?.[q]} < ${b?.[q]}`);
+    }
+    // the outside part is shared exactly as the excluding run shares it: district 3 gets the same homes under both
+    assert.deepEqual(sup.lower.find((x: any) => x.district === "3").homes_added_five_year[id].homes_added_five_year,
+      sub.lower.find((x: any) => x.district === "3").homes_added_five_year[id].homes_added_five_year);
+  }
+});
+
+test("basis places: Pennsylvania's are the places any bill run excludes (Philadelphia, Pittsburgh); none elsewhere", async () => {
+  const { basisPlaces } = await import("../../cli/district-increments.ts");
+  assert.deepEqual(basisPlaces("42"), [{ place: "4260000", county: "42101" }, { place: "4261000", county: "42003" }]);
+  assert.deepEqual(basisPlaces("33"), []);
+});
+
+// D-229 on the real bill runs (full runs from `make briefs-runs` or the freeze regeneration; skipped until they carry
+// the D-229 basis). HB 2186 reaches Philadelphia and Pittsburgh, SB 1346 excludes them; the ADU all-types scenario has
+// the same parameters in both, so SB 1346 may not show more homes in any district. Documented exceptions (parameters that
+// differ between the two runs): none for this scenario; SB 1346's approval clock is its own scenario and not compared.
+const FULL = (k: string) => `outputs/briefs/runs/${k}/run_42.json`;
+const fullRun = (k: string) => (existsSync(FULL(k)) ? JSON.parse(readFileSync(FULL(k), "utf8")) : undefined);
+const hb = fullRun("pa_hb2186"), sb = fullRun("pa_sb1346");
+test("real runs: SB 1346 never shows more ADU homes than HB 2186 in a district (D-229)",
+  { skip: !(hb?.district_increments?.allocation_basis && sb?.district_increments?.allocation_basis) && "full bill runs with the D-229 basis not present" }, () => {
+  const DOCUMENTED: string[] = [];
+  for (const ch of ["lower", "upper"] as const) {
+    const H = new Map(hb.district_increments[ch].map((r: any) => [r.district, r]));
+    for (const r of sb.district_increments[ch]) {
+      if (DOCUMENTED.includes(`${ch}:${r.district}`)) continue;
+      const b = r.homes_added_five_year.adu_all_types?.homes_added_five_year, a = (H.get(r.district) as any)?.homes_added_five_year.adu_all_types?.homes_added_five_year;
+      if (b && a) assert.ok(b.p50 <= a.p50, `${ch} ${r.district}: SB 1346 ${b.p50} > HB 2186 ${a.p50}`);
+    }
   }
 });

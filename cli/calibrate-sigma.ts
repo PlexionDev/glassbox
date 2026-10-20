@@ -18,13 +18,21 @@
  * Split:  tuning = two thirds of counties (fixed by a hash of the county name,
  *         not by results) × report years 2022–2023; held out for Phase 3 =
  *         the other third of counties (all years) and every county in 2024–2025.
+ * Final:  --final-test <out.json> (D-229, freeze checklist item 11, run by `make final-accuracy` only): refuses until the
+ *         freeze tag exists (an annotated model-freeze-<n> tag on HEAD), before any data is read; then fits the adopted
+ *         method on the tuning rows exactly as above and scores it ONCE on the D-082 final test set (the 21 hold-out
+ *         counties in 2020–2023 and every California county in 2024–2025; validation/locked_test_set.json), under the
+ *         rule stated in advance there (adu_uptake_final_rule). It writes only <out.json>, never sigma_calibration.json.
  * Usage:  node cli/calibrate-sigma.ts   (after `make data`)
  */
 
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
-import { assertAduTuningRows } from "./adu-lock.ts";
+import { aduFinalTestRows, assertAduTuningRows, loadAduFinalTest } from "./adu-lock.ts";
+import { requireFreezeTag } from "./freeze-tag.ts";
+import { existsSync } from "node:fs";
+import { parseArgs } from "node:util";
 import { dropSealed } from "./sealed.ts";
 import { parse as parseYaml } from "yaml";
 import { aduPrototype, makeRng, medianHomeDensity, param, proForma, roomShareCentral, type AssumptionFile } from "../model/index.ts";
@@ -40,7 +48,12 @@ async function read<T>(table: string, columns: string[]): Promise<T[]> {
 const num = (x: unknown) => (x == null ? 0 : Number(x));
 const isTuningCounty = (name: string) => parseInt(createHash("sha1").update(name).digest("hex").slice(0, 8), 16) % 3 !== 0;
 
+const { values: cliOpts } = parseArgs({ options: { "final-test": { type: "string" } } });
+
 async function main(): Promise<void> {
+  const FINAL_OUT = cliOpts["final-test"];
+  const freezeTag = FINAL_OUT ? requireFreezeTag("calibrate-sigma --final-test (the locked ADU set, D-082)") : undefined; // before any data is read
+  if (FINAL_OUT && existsSync(FINAL_OUT)) throw new Error(`${FINAL_OUT} exists: the locked ADU set is scored once (D-057, D-082)`);
   const scen = parseYaml(readFileSync("assumptions/scenarios.yaml", "utf8")) as AssumptionFile;
   const bench = parseYaml(readFileSync("assumptions/benchmarks.yaml", "utf8")) as AssumptionFile;
   const c = (id: string) => param(scen, id).value;
@@ -223,6 +236,42 @@ async function main(): Promise<void> {
     },
     note: "Held-out counties and years were not used for fitting or scoring here; Phase 3 scores the method on them.",
   };
+  // D-229 (item 11): the one-time score on the D-082 final test set, with the adopted method fitted on every tuning row.
+  if (FINAL_OUT) {
+    const lockDoc = JSON.parse(readFileSync("validation/locked_test_set.json", "utf8")) as { adu_uptake_final_rule?: { band: [number, number] } };
+    const rule = lockDoc.adu_uptake_final_rule;
+    if (!rule) throw new Error("validation/locked_test_set.json has no adu_uptake_final_rule: the pass rule is stated before scoring (D-229)");
+    const spec = loadAduFinalTest();
+    const test = aduFinalTestRows(all.map((o) => ({ ...o, county_name: o.county })), spec);
+    const homeValue = typeCentered(tuning, "home_value");
+    const b = fitBeta(tuning, sigmaHat, homeValue);
+    const A = covLevels(tuning, sigmaHat, b, homeValue);
+    const est = (o: Obs) => A(o) * pen(o, sigmaHat) * o.sfd * Math.exp(b * homeValue(o));
+    const rowsOut = test.map((o) => ({ county: o.county, year: o.year, class: o.cls, actual: o.permits, estimated: Number(est(o).toFixed(1)) }));
+    const obs = rowsOut.reduce((a, r) => a + r.actual, 0), estT = rowsOut.reduce((a, r) => a + r.estimated, 0);
+    const ratio = estT > 0 ? obs / estT : NaN;
+    const byCounty = [...Map.groupBy(rowsOut, (r) => r.county)].map(([county, rs]) => {
+      const a = rs.reduce((x, r) => x + r.actual, 0), e = rs.reduce((x, r) => x + r.estimated, 0);
+      return { county, class: rs[0]!.class, county_years: rs.length, actual: a, estimated: Math.round(e), log_error: Number(Math.log((a + 0.5) / (e + 0.5)).toFixed(3)) };
+    });
+    const med = (xs: number[]) => { const v = [...xs].sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)]! : null; };
+    const expected = new Set<string>();
+    for (const cn of new Set(all.map((o) => o.county))) for (const y of new Set(all.map((o) => o.year))) if ((spec.counties.includes(cn) && spec.years.includes(y)) || spec.allCountiesYears.includes(y)) expected.add(`${cn}|${y}`);
+    const scored = new Set(rowsOut.map((r) => `${r.county}|${r.year}`));
+    writeFileSync(FINAL_OUT, JSON.stringify({
+      decision: "D-229 (item 11; the D-082 set)", freeze_tag: freezeTag, rule,
+      method: "the adopted ADU uptake method (σ from the single-level fit, uptake level per county type, home-value β; E-015, D-051, D-057) fitted on every tuning row, then estimated for each final-test county-year; nothing is refitted on the test rows",
+      test_set: { counties: spec.counties, years: spec.years, all_counties_years: spec.allCountiesYears, county_years_scored: rowsOut.length,
+        every_test_county_year_in_the_data_scored: [...expected].every((k) => scored.has(k)) },
+      sigma: Number(sigmaHat.toFixed(2)), beta: Number(b.toFixed(1)),
+      pooled: { actual: obs, estimated: Math.round(estT), observed_over_estimated: Number(ratio.toFixed(3)) },
+      pass: Number.isFinite(ratio) && ratio >= rule.band[0] && ratio <= rule.band[1],
+      by_county: byCounty, median_log_error: med(byCounty.map((r) => r.log_error)), median_abs_log_error: med(byCounty.map((r) => Math.abs(r.log_error))),
+      hide_one_county_typical_abs_log_error_for_comparison: absErr[Math.floor(absErr.length / 2)],
+    }, null, 1) + "\n");
+    console.log(`locked ADU set scored once: ${rowsOut.length} county-years -> ${FINAL_OUT}`);
+    return;
+  }
   // Stage A experiments (docs/TUNING-PROGRAM.md): GLASSBOX_UPTAKE_COVARIATES=rent,home_value,... tests each candidate
   // explanation alone: uptake = level(type) × P_pencil(σ) × exposure × exp(β·x), β fitted on the tuning counties
   // without the held-out one (σ as adopted). Compared with the adopted method county by county (paired), so the

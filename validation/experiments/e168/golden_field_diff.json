@@ -1,0 +1,78 @@
+{
+ "experiment": "E-168",
+ "decision": "D-229",
+ "rule": "only fields under district_increments change or are added (run_id and reproduce excluded); every statewide and county field byte-identical",
+ "modes": {
+  "live": {
+   "06": {
+    "pass": true,
+    "outside_district_increments_changed": 0,
+    "removed": 0,
+    "district_fields_changed": 1,
+    "district_fields_added": 2
+   },
+   "12": {
+    "pass": true,
+    "outside_district_increments_changed": 0,
+    "removed": 0,
+    "district_fields_changed": 1,
+    "district_fields_added": 2
+   },
+   "33": {
+    "pass": true,
+    "outside_district_increments_changed": 0,
+    "removed": 0,
+    "district_fields_changed": 1,
+    "district_fields_added": 2
+   },
+   "39": {
+    "pass": true,
+    "outside_district_increments_changed": 0,
+    "removed": 0,
+    "district_fields_changed": 1,
+    "district_fields_added": 2
+   },
+   "42": {
+    "pass": true,
+    "outside_district_increments_changed": 0,
+    "removed": 0,
+    "district_fields_changed": 1048,
+    "district_fields_added": 738
+   },
+   "48": {
+    "pass": true,
+    "outside_district_increments_changed": 0,
+    "removed": 0,
+    "district_fields_changed": 1,
+    "district_fields_added": 2
+   },
+   "53": {
+    "pass": true
+   }
+  },
+  "fixtures": {
+   "33": {
+    "pass": true,
+    "outside_district_increments_changed": 0,
+    "removed": 0,
+    "district_fields_changed": 1,
+    "district_fields_added": 2
+   },
+   "42": {
+    "pass": true,
+    "outside_district_increments_changed": 0,
+    "removed": 0,
+    "district_fields_changed": 1,
+    "district_fields_added": 3
+   },
+   "44": {
+    "pass": true,
+    "outside_district_increments_changed": 0,
+    "removed": 0,
+    "district_fields_changed": 0,
+    "district_fields_added": 0
+   }
+  }
+ },
+ "pass": true
+}

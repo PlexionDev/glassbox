@@ -28,7 +28,7 @@ import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "h
 import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
-import { districtIncrements, outsidePlaceShares } from "./district-increments.ts";
+import { basisPlaces, districtIncrements, placeSplitShares } from "./district-increments.ts";
 import { noticeFor, suppressTerminal } from "./no-inspection.ts";
 import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
 import {
@@ -2674,7 +2674,20 @@ async function main(): Promise<void> {
   const districtIncrementsOut = asOf ? undefined : await (async () => {
     const shares = await districtCountyShares(DATA, stateFips);
     if (!shares.upper.length && !shares.lower.length) return undefined;
-    const outside = await outsidePlaceShares(DATA, EXCLUDE);
+    // D-229: one allocation basis for every run of the state: the places any bill run excludes (bills/definitions).
+    const basis = basisPlaces(stateFips);
+    const excludedKeys = new Set(EXCLUDE.map((e) => `${e.place}:${e.county}`));
+    // Fixture data directories carry no 2020 block assignment; there the basis cannot be applied and the run says so.
+    const haveBlocks = existsSync(`${DATA}/districts/sld_block_assignment.parquet`);
+    const reached = !haveBlocks ? [] : basis.filter((b) => !excludedKeys.has(`${b.place}:${b.county}`) && !EXCLUDE.some((e) => e.county === b.county) && contexts.some((c) => c.geoid === b.county));
+    const { outside, inside } = await placeSplitShares(DATA, [...EXCLUDE, ...reached]);
+    const split = reached.length ? await (async () => {
+      const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total"])).map((r) => [r.geoid, r]));
+      const need = (g: string) => { const r = rows.get(g); if (r?.units_1_detached == null || r.units_in_structure_total == null) throw new Error(`district basis: ACS counts missing for ${g}`); return r; };
+      const reach = reformReach(reached.map(({ place, county }) => { const p = need(place), c = need(county);
+        return { place, county, placeSfDetached: p.units_1_detached!, countySfDetached: c.units_1_detached!, placeHousingUnits: p.units_in_structure_total!, countyHousingUnits: c.units_in_structure_total! }; }));
+      return { reach: new Map([...reach].map(([g, r]) => [g, { lots: r.lots, units: r.units }])), inside };
+    })() : undefined;
     // Exclusion scope: the same list the run's excluded_places.not_applied reports (every other increment reads c.reformReach).
     const notReachedByExclusion = new Set(Object.keys(EXCLUSION_NOT_APPLIED));
     type Res = { scenario: string; counties: { geoid: string }[]; countyYearDraws?: Float64Array[][] };
@@ -2689,7 +2702,8 @@ async function main(): Promise<void> {
       if (!r!.countyYearDraws) { notSplit[id] = "the scenario keeps no county-year draws"; return []; }
       return [{ id, counties: r!.counties, countyYearDraws: r!.countyYearDraws, exclusionApplies: !notReachedByExclusion.has(id) }];
     });
-    const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031 });
+    const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}) });
+    if (!haveBlocks && basis.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
     const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k);
     if (failed.length) throw new Error(`district increments do not add to the state total draw by draw: ${failed.join(", ")}`);

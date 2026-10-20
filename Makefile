@@ -6,7 +6,8 @@
 #   make app          run the tool for the demo states, Pennsylvania and New Hampshire (CLI until the web app)
 #   make all          setup + data + test + app
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
-#   make final-accuracy   score the locked ~20% test set once and publish the accuracy figure (D-057)
+#   make final-accuracy   score the locked ~20% test set once, the ADU set (D-082) included; refuses before the freeze tag (D-057, D-229)
+#   make freeze-regenerate  at the freeze tag only: remake every published run, brief and bundle and check their code hash (D-229)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a), the D-157 no-inspection scan of the records and the law package's rules
 #   make law-data     the Pennsylvania law corpus for the law package (official texts, about 5 MB; D-186)
 #   make law-starter  Pennsylvania ADU and missing-middle starter bills: Word, PDF with an impact appendix from one run each (D-192)
@@ -42,7 +43,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -198,6 +199,11 @@ prereg-fresh-dry-run:
 # Score the locked test set ONCE and publish the accuracy figure (D-057). Refuses if already scored.
 final-accuracy:
 	uv run --frozen python -m pipeline.final_accuracy
+
+# Freeze-time regeneration (D-229): at the model-freeze-<n> tag only, remake every published run, brief and bundle and
+# check that their code hash is the tag's (validation/freeze_regeneration.json). Refuses before the tag.
+freeze-regenerate:
+	uv run --frozen python -m pipeline.freeze_regenerate
 
 # Tuning program instrumentation (docs/TUNING-PROGRAM.md §1).
 scorecard:
