@@ -65,7 +65,7 @@ def app_text(rec: dict) -> str:
     pct = lambda v: f"{100 * v:.1f}%"
     return (f"From municipalities where reach is uncertain: about {pct(rec['share_of_statewide']['p50'])} of the statewide estimate "
             f"(central {fmt_sig(rec['from_uncertain']['p50'], 2)} homes; {pct(rec['share_range']['low'])} to {pct(rec['share_range']['high'])} "
-            "across the range), from Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional "
+            "when the two runs are compared at matching percentiles, not draw by draw), from Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional "
             "plan and optional charter municipalities that are not cities or boroughs are not separated in this figure.")
 
 
