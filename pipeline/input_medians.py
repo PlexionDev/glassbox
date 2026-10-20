@@ -57,7 +57,8 @@ def build() -> dict:
             d = p.get("distribution") or {"type": "fixed"}
             if d["type"] == "fixed" or not isinstance(p.get("value"), (int, float)):
                 continue
-            v, med = float(p["value"]), draw_median(d, float(p["value"]))
+            v = round(float(p["value"]), 9)  # the stated value, without float noise (0.013000000000000001 -> 0.013)
+            med = draw_median(d, v)
             rows.append({"id": p["id"], "file": str(f.relative_to(ROOT)), "label": p.get("label", ""), "units": p.get("units", ""),
                          "distribution": d["type"], "stated_central": v, "distribution_centre": round(dist_centre(d, v), 6),
                          "draw_median": round(med, 6), "shift_pct": (round(100 * (med / v - 1), 1) + 0.0) if v else None})

@@ -29,6 +29,7 @@ import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
 import { basisPlaces, districtIncrements, placeSplitShares } from "./district-increments.ts";
+import { impliedResponse as feeResponse } from "./fee-response.ts";
 import { noticeFor, suppressTerminal } from "./no-inspection.ts";
 import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
 import {
@@ -2536,19 +2537,13 @@ async function main(): Promise<void> {
 
   // Implied supply response to the fee cut at central values, statewide average costs (diagnostic).
   const sv = (id: string) => param(scen, id).value;
-  const costBefore = (stateValuationAll * (1 + sv("soft_cost_share")) + feeBefore) / (1 - sv("land_share_of_cost"));
-  const pctCostCut = (feeBefore * cut) / costBefore;
-  const pctMore = pencilAfterCostRatio(sv("share_penciling_now"), costBefore / (costBefore - feeBefore * cut), sv("yield_dispersion")) / sv("share_penciling_now") - 1;
-  const impliedResponse = pctMore / pctCostCut;
+  const responseAt = (soft: number, land: number, pn: number, sigma: number) =>
+    feeResponse({ valuation: stateValuationAll, feeBefore, cut, softCostShare: soft, landShare: land, sharePencilingNow: pn, sigma });
+  const impliedResponse = responseAt(sv("soft_cost_share"), sv("land_share_of_cost"), sv("share_penciling_now"), sv("yield_dispersion"));
   // D-230: the same quantity over the simulation draws (its median is what is published; the central-input value above
   // is kept only as a labelled diagnostic).
-  const drawOr = (id: string) => (params.has(id) ? get(params, id) : Float64Array.from({ length: draws }, () => sv(id)));
-  const [dSoft, dLand, dPn, dSig] = ["soft_cost_share", "land_share_of_cost", "share_penciling_now", "yield_dispersion"].map(drawOr) as [Float64Array, Float64Array, Float64Array, Float64Array];
-  const impliedDraws = Float64Array.from({ length: draws }, (_, d) => {
-    const cb = (stateValuationAll * (1 + dSoft[d]!) + feeBefore) / (1 - dLand[d]!);
-    return (pencilAfterCostRatio(dPn[d]!, cb / (cb - feeBefore * cut), dSig[d]!) / dPn[d]! - 1) / ((feeBefore * cut) / cb);
-  });
-  const impliedRange = range(impliedDraws);
+  const [dSoft, dLand, dPn, dSig] = ["soft_cost_share", "land_share_of_cost", "share_penciling_now", "yield_dispersion"].map((id) => get(params, id)) as [Float64Array, Float64Array, Float64Array, Float64Array];
+  const impliedRange = range(Float64Array.from({ length: draws }, (_, d) => responseAt(dSoft[d]!, dLand[d]!, dPn[d]!, dSig[d]!)));
 
   mark("demographics, bedroom mismatch, diagnostics");
   // --- sensitivity panel

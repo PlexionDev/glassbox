@@ -1450,7 +1450,9 @@ def method_chain(c: Ctx, spec: Spec, doc: Doc, i: int | None, why: str) -> None:
     elif spec.scenario == "fee_benchmark":
         resp = ptr("scenarios", i, "implied_output_response_per_1pct_cost_cut")
         items.append(["Median over the simulation draws: ", c.n(r, resp + "/p50", "dp1"), "% more homes per ", c.n(r, resp, "keynum"),
-                      "% cut in development cost (", Lit("interval", "80%"), " range ", c.n(r, resp + "/p10", "dp1"), "–", c.n(r, resp + "/p90", "dp1"), "%)."])
+                      "% cut in development cost (", Lit("interval", "80%"), " range ", c.n(r, resp + "/p10", "dp1"), "–", c.n(r, resp + "/p90", "dp1"),
+                      "%). The literature note's model figure differs slightly: it is the response to a very small cost change, drawn over two "
+                      "inputs (the share of projects that pay and σ), where this is the run's finite cut over all four cost inputs."])
         k = scen_index(c, r, "fee_companion_documented_fees")
         fc = ptr("scenarios", k, "increment_vs_baseline", "five_year_total")
         items.append(["Companion on each county's documented or pooled fee level (same cut, smaller saving): ", *c.rng(r, fc),
@@ -1669,6 +1671,11 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("p", ["Glassbox · runs ", c.n("run", "/run_id", "str", code=True), " (Pennsylvania) and ", c.n("nh", "/run_id", "str", code=True),
                   " (New Hampshire) · outcome: ", c.text("run", "/outcome"), " · figures are replaced by the frozen model's at the "
                   "Model Freeze [updates at freeze]"], "meta")
+    mh = "/reproduce/model_code_sha256"
+    if any(c.s[k].v(mh) != c.s["run"].v(mh) for k in ("hb2186", "sb1346", "hb2185")):  # D-230: disclosed until the freeze remakes every run
+        doc.add("p", ["Model versions: the Pennsylvania and New Hampshire benchmark runs carry model code ", c.n("run", mh, "str", code=True),
+                      "; the bill runs carry ", c.n("hb2186", mh, "str", code=True), ", an earlier version with the same statewide results but an older "
+                      "district allocation and sensitivity panel. Every published run is remade on one version at the Model Freeze."], "meta")
     doc.add("p", ["Relative to current law, " + name(order[0]) + " has the largest central estimate in Pennsylvania and " + name(order[-1])
                   + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect."], "headline")
 

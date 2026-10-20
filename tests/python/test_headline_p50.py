@@ -51,3 +51,38 @@ def test_no_published_number_is_a_central_input_value():
 def test_app_bundles_read_no_central_input_value():
     src = (ROOT / "app/scripts/build-bundles.ts").read_text()
     assert "glassbox_range.central" not in src and "_central" not in src and "central_input_diagnostics" not in src
+
+
+def test_input_medians_file_is_fresh():
+    """validation/input_medians.json matches assumptions/ (an assumptions edit must regenerate it)."""
+    import json
+    from pipeline import input_medians as M
+    assert json.loads(M.OUT.read_text()) == M.build(), "run: uv run python -m pipeline.input_medians"
+
+
+def test_draw_median_matches_sampled_draws():
+    import random
+    from pipeline import input_medians as M
+    rng = random.Random(1)
+    cases = [({"type": "triangular", "min": 0.29, "mode": 0.57, "max": 2.0}, rng.triangular, (0.29, 2.0, 0.57)),
+             ({"type": "triangular", "min": 0.0, "mode": 0.9, "max": 1.0}, rng.triangular, (0.0, 1.0, 0.9)),
+             ({"type": "uniform", "min": 2, "max": 5}, rng.uniform, (2, 5)),
+             ({"type": "normal", "mean": 1.5, "sd": 0.3}, rng.gauss, (1.5, 0.3))]
+    for d, f, a in cases:
+        xs = sorted(f(*a) for _ in range(200_000))
+        assert abs(M.draw_median(d, 0.0) - xs[len(xs) // 2]) < 0.01 * max(1.0, abs(xs[len(xs) // 2])), d
+
+
+def test_every_reform_brief_shows_its_decisive_input_median():
+    """Each non-state brief's decisive panel carries the stated central value and the draw median (D-230)."""
+    briefs = [f for f in sorted((ROOT / "docs/generated").glob("*/brief.md")) if "current-law" not in f.parent.name]
+    assert len(briefs) >= 13
+    for f in briefs:
+        t = f.read_text()
+        assert "Its stated central value is" in t and 'data-src="med"' in t, f"{f.parent.name}: no input-median line"
+
+
+def test_app_bundles_quote_the_model_median():
+    for st in ("pa", "nh"):
+        t = (ROOT / f"app/public/bundles/{st}/answers.json").read_text()
+        assert "against the model's median over its draws of" in t and "central_input_diagnostics" not in t

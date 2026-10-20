@@ -373,7 +373,7 @@
    "label": "Snow: heavy roof snow loads (HUD North roof-load zone, ≈ 40 psf design) — missing middle",
    "units": "share of hard construction cost",
    "distribution": "triangular",
-   "stated_central": 0.013000000000000001,
+   "stated_central": 0.013,
    "distribution_centre": 0.013,
    "draw_median": 0.013784,
    "shift_pct": 6.0
@@ -703,7 +703,7 @@
    "label": "Wildfire: high exposure (moderate-tier items plus under-deck enclosure, noncombustible 0–5 ft zone; IWUIC IR1) — mid-rise",
    "units": "share of hard construction cost",
    "distribution": "triangular",
-   "stated_central": 0.006999999999999999,
+   "stated_central": 0.007,
    "distribution_centre": 0.007,
    "draw_median": 0.007789,
    "shift_pct": 11.3

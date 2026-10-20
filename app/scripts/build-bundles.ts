@@ -251,7 +251,7 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
     const conf = { high: 0, medium: 0, low: 0 } as Record<string, number>;
     let sum = 0;
     for (const x of el) { conf[x.confidence] = (conf[x.confidence] ?? 0) + 1; sum += x.eligible_lots?.p50 ?? 0; }
-    steps.push({ label: "Eligible single-family lots (sum of county central values)", value: `${fmt(sum)} across ${el.length} counties; county confidence high ${conf.high}, medium ${conf.medium}, low ${conf.low}`, source: `eligible_lots: ${String(run.eligible_lots.method).slice(0, 160)}` });
+    steps.push({ label: "Eligible single-family lots (sum of county medians; not the state median)", value: `${fmt(sum)} across ${el.length} counties; county confidence high ${conf.high}, medium ${conf.medium}, low ${conf.low}`, source: `eligible_lots: ${String(run.eligible_lots.method).slice(0, 160)}` });
   }
   const da = run.demand_absorption?.counties as AnyRec[] | undefined;
   if (da?.length) {
