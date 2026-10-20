@@ -1,7 +1,7 @@
 {
-  "note": "The forecasting-model version this package was last tested against (LAW-MOTOR-BUILD.md §1.4; re-pinned D-201; D-204 (text-only model change); cli/run.ts re-pinned D-205, D-206, D-222 (report-only W6 lever entries) D-226 (report-only σ-shape sensitivity) and D-229 (district allocation basis, district outputs only)). model_code_sha256 is the run file's reproduce.model_code_sha256 (SHA-256 of model/src/*.ts, first 16 hex); cli_run_sha256 the same of cli/run.ts; assumptions_versions the 'version:' of each assumptions/*.yaml, as a run file lists them. A run from another version still loads; its impact section says what differs. `node packages/law/src/cli.ts status` prints each part and whether it matches.",
+  "note": "The forecasting-model version this package was last tested against (LAW-MOTOR-BUILD.md §1.4; re-pinned D-201; D-204 (text-only model change); cli/run.ts re-pinned D-205, D-206, D-222 (report-only W6 lever entries) D-226 (report-only σ-shape sensitivity) D-229 (district allocation basis, district outputs only) and D-230 (draw-median implied response, report only)). model_code_sha256 is the run file's reproduce.model_code_sha256 (SHA-256 of model/src/*.ts, first 16 hex); cli_run_sha256 the same of cli/run.ts; assumptions_versions the 'version:' of each assumptions/*.yaml, as a run file lists them. A run from another version still loads; its impact section says what differs. `node packages/law/src/cli.ts status` prints each part and whether it matches.",
   "model_code_sha256": "0ee2545c9a5f54e2",
-  "cli_run_sha256": "6626113f22eaf5d6",
+  "cli_run_sha256": "989e0596ef3dcfc9",
   "assumptions_versions": [
     "baseline-v1",
     "benchmarks-v0",

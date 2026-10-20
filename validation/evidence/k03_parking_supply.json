@@ -338,6 +338,7 @@
     "min": 0.21,
     "central": 0.3,
     "max": 0.4,
+    "median": 0.305,
     "how": "assumptions/scenarios.yaml:parking_share_dropped uniform distribution"
    },
    "comparison": {
@@ -373,6 +374,7 @@
     "min": 1.0,
     "central": 1.5,
     "max": 2.0,
+    "median": 1.5,
     "how": "assumptions/scenarios.yaml:parking_spaces_required_per_unit uniform distribution"
    },
    "comparison": {

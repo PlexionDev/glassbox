@@ -92,11 +92,20 @@ def sigma_shape_note(c: Ctx, brief_id: str) -> list[Seg]:
     parts: list[Seg] = []
     for k, (run, scen) in enumerate(SIGMA_SHAPE_ROWS[brief_id]):
         parts += ([", " if k else ""] + shape_change(c, run, scen) + [" (", SHAPE_WHAT[scen], ", ", STATE_OF_RUN(run), ")"])
-    return ["Sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). The shape of σ's range, not only its centre, moves "
-            "this result: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " (same centre as production) instead of the production "
-            "triangle, the statewide median moves by ", *parts, ". A sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."]
+    return ["Sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). Where σ's draws sit, not only its stated centre, moves "
+            "this result: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " instead of the production triangle, the statewide "
+            "median moves by ", *parts, ". ", *sigma_middle(c), " A sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."]
 
 
+def sigma_middle(c: Ctx) -> list[Seg]:
+    """D-230: the lognormal's median is the triangle's mode, not the middle of the triangle's draws."""
+    b = f"/parameters/{c.s['med'].v('/index')['yield_dispersion']}"
+    return ["The lognormal's median is ", c.n("med", b + "/stated_central", "sig2"), ", the triangle's mode, while the triangle's draws have "
+            "a median of ", c.n("med", b + "/draw_median", "sig2"), ", so much of the move comes from where the middle of σ's draws sits, not "
+            "only from the shape."]
+
+
+MED = "validation/input_medians.json"  # D-230: stated central values beside the medians of their draws
 K1 = "validation/evidence/k01_output_response.json"  # D-224: the long-run literature note beside fee and parking results
 # D-222 (freeze audit item 7): the missing-middle limits, from the Model and Assumptions limits text, with the Portland
 # retrocast (calibration card) and the E-108c power figures anchored to their files.
@@ -714,6 +723,19 @@ def decisive_rows_tornado(c: Ctx, r: str, sens: str, top: int = 1) -> tuple[list
     return [["Assumption and setting"], ["Central estimate, homes"]], rows
 
 
+def input_median_line(c: Ctx, pid: str | None) -> list:
+    """D-230: the decisive input's stated central value beside the median of its draws (every headline is a draw median)."""
+    if not pid or "med" not in c.s:
+        return []
+    idx = c.s["med"].v("/index").get(pid)
+    if idx is None:
+        return []
+    b = f"/parameters/{idx}"
+    return [("p", ["Its stated central value is ", c.n("med", b + "/stated_central", "sig2"), "; the median of its draws is ",
+                   c.n("med", b + "/draw_median", "sig2"), ", and the headline is the median of the simulation draws, so it reflects the "
+                   "whole range of this input, not its stated central value (Model and Assumptions, ", Lit("ref", "input medians"), ")."])]
+
+
 def decisive_panel(c: Ctx, spec: Spec, r: str, i: int | None) -> tuple:
     if spec.kind == "state":
         base = "/sensitivity/baseline"
@@ -736,17 +758,22 @@ def decisive_panel(c: Ctx, spec: Spec, r: str, i: int | None) -> tuple:
         intro = [f"The lever input that moves the {what} most when pinned at its low and high settings, others varying (pinned reruns, ",
                  c.n("pins", "/draws", "int"), " simulated futures each, the lever run on its own, so the reference differs slightly "
                  "from the headline; evidence: ", c.text("pins", top + "/evidence"), ")."]
-        return ("panel", ["Decisive assumption"], [("p", intro), ("table", [["Assumption and setting"], [f"Homes, {what}"]], rows, {1})])
+        return ("panel", ["Decisive assumption"], [("p", intro), ("table", [["Assumption and setting"], [f"Homes, {what}"]], rows, {1}),
+                                                   *input_median_line(c, c.s["pins"].v(top + "/id"))])
     if c.s[r].has(ptr("scenarios", i, "decisive_assumption", "five_year_total_p50_at")):
         label = ("ADU uptake relative to California (transfer factor)" if spec.scenario == "adu_benchmark"
                  else "Spread of project returns within a county (σ)")
         heads, rows = decisive_rows_pins(c, r, i, label)
         why = c.text(r, ptr("scenarios", i, "decisive_assumption", "why_decisive"))
-        return ("panel", ["Decisive assumption"], [("p", ["Why it decides the result: ", why, "."]), ("table", heads, rows, {1})])
-    heads, rows = decisive_rows_tornado(c, r, SCEN[spec.scenario]["sens"])
+        pid = str(c.s[r].v(ptr("scenarios", i, "decisive_assumption", "assumption"))).split(":")[0].split(" ")[0]
+        return ("panel", ["Decisive assumption"], [("p", ["Why it decides the result: ", why, "."]), ("table", heads, rows, {1}),
+                                                   *input_median_line(c, pid)])
+    sens = SCEN[spec.scenario]["sens"]
+    heads, rows = decisive_rows_tornado(c, r, sens)
+    tid = c.s[r].v(ptr("sensitivity", "scenarios", sens, "tornado") + "/0").get("id")
     return ("panel", ["Decisive assumption"], [("p", ["The assumption with the largest swing in the central estimate (",
                                                       "one setting pinned at its low and high values, others varying)."]),
-                                               ("table", heads, rows, {1})])
+                                               ("table", heads, rows, {1}), *input_median_line(c, tid)])
 
 
 def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
@@ -950,8 +977,8 @@ def k1_note(c: Ctx) -> list[Seg]:
     """Paul's note beside the fee and parking results (D-224): the long-run literature (K1) puts the response higher."""
     g = "/syntheses/0"
     return ["The long-run literature (", c.n("k1", g + "/result/n", "int"), " US studies) puts the response of construction higher than the "
-            "model's central value: a median of ", c.n("k1", g + "/result/median", "dp2"), " percent more homes for each percent of cost "
-            "removed, against the model's ", c.n("k1", g + "/glassbox_range/central", "dp2"), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
+            "model's: a median of ", c.n("k1", g + "/result/median", "dp2"), " percent more homes for each percent of cost "
+            "removed, against the model's median over its draws of ", c.n("k1", g + "/glassbox_range/median", "dp2"), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
             " estimates, with different methods and only one reporting standard errors; they measure the response to price, not to "
             "development cost; and fees partly fall back on land prices, which offsets part of the effect (", Lit("ref", "K7"), ")."]
 
@@ -1421,8 +1448,9 @@ def method_chain(c: Ctx, spec: Spec, doc: Doc, i: int | None, why: str) -> None:
         for j in range(len(c.s[r].v(sv))):
             items.append(["Variant ", c.text(r, f"{sv}/{j}/variant"), ": central ", c.n(r, f"{sv}/{j}/five_year_total_p50"), "."])
     elif spec.scenario == "fee_benchmark":
-        resp = ptr("scenarios", i, "implied_output_response_per_1pct_cost_cut_central")
-        items.append(["At central values, ", c.n(r, resp, "dp1"), "% more homes per ", c.n(r, resp, "keynum"), "% cut in development cost."])
+        resp = ptr("scenarios", i, "implied_output_response_per_1pct_cost_cut")
+        items.append(["Median over the simulation draws: ", c.n(r, resp + "/p50", "dp1"), "% more homes per ", c.n(r, resp, "keynum"),
+                      "% cut in development cost (", Lit("interval", "80%"), " range ", c.n(r, resp + "/p10", "dp1"), "–", c.n(r, resp + "/p90", "dp1"), "%)."])
         k = scen_index(c, r, "fee_companion_documented_fees")
         fc = ptr("scenarios", k, "increment_vs_baseline", "five_year_total")
         items.append(["Companion on each county's documented or pooled fee level (same cut, smaller saving): ", *c.rng(r, fc),
@@ -1572,7 +1600,7 @@ PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
             "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
-            "card": CARD, "power": POWER, "k1": K1, "e166": E166}
+            "card": CARD, "power": POWER, "k1": K1, "e166": E166, "med": MED}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -1673,9 +1701,11 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     for k, (run, scen) in enumerate([("pa", "fee_benchmark"), ("pa", "parking_benchmark"), ("pa", "adu_benchmark"), ("pa_hb2186", "adu_all_types_scenario"),
                                      ("pa", "missing_middle_benchmark"), ("pa_hb2185", "missing_middle_benchmark"), ("pa", "tod_benchmark")]):
         shp += [", " if k else "", SHAPE_WHAT[scen] if run not in ("pa_hb2185", "pa_hb2186") else c.text(f"bill_{run[3:]}", "/bill"), " "] + shape_change(c, run, scen)
-    doc.add("p", ["Decisive assumption, sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). The shape of σ's range, not only its "
-                  "centre, moves the medians: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " instead of the production triangle, "
-                  "Pennsylvania's medians move by ", *shp, ". A sensitivity result, not a forecast."])
+    doc.add("p", ["Decisive assumption, sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). Where σ's draws sit, not only its "
+                  "stated centre, moves the medians: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " instead of the production triangle, "
+                  "Pennsylvania's medians move by ", *shp, ". ", *sigma_middle(c), " A sensitivity result, not a forecast. Every headline here is the "
+                  "median of the simulation draws; the decisive inputs' stated central values and draw medians are listed in Model and Assumptions ("
+                  , Lit("ref", "input medians"), ")."])
     doc.add("h3", ["Pennsylvania bills"])
     adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
     mm = ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
@@ -1761,6 +1791,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["dur"] = DUR
     if spec.kind == "lever":
         rels["pins"] = f"{RUNS}/{PINS}.json"
+    if spec.kind != "state":
+        rels["med"] = MED
     if spec.kind == "state" or spec.scenario in ("parking_benchmark", "fee_benchmark"):
         rels["cycle"] = CYCLE
         rels["k1"] = K1

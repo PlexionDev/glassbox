@@ -201,6 +201,12 @@ def load_parameters() -> dict[str, dict]:
 
 
 def dist_range(p: dict) -> dict:
+    """min / central (the stated central value) / max, plus `median`, the median of the draws (D-230)."""
+    from pipeline.input_medians import draw_median
+    return {**_dist_range(p), "median": draw_median(p["distribution"], p["value"])}
+
+
+def _dist_range(p: dict) -> dict:
     d = p["distribution"]
     v = p["value"]
     if d["type"] == "fixed":
@@ -245,8 +251,8 @@ def derived_glassbox(name: str, params: dict[str, dict]) -> dict:
         rng = random.Random(20261017)
         xs = [implied_response(_draw(rng, pn["distribution"], pn["value"]), _draw(rng, sg["distribution"], sg["value"])) for _ in range(20000)]
         return {
-            "min": quantile(xs, 0.05), "central": implied_response(pn["value"], sg["value"]), "max": quantile(xs, 0.95),
-            "how": "5th-95th percentile of phi(z)/(sigma p) over 20,000 draws of share_penciling_now and yield_dispersion from their assumption distributions (seed 20261017); central at their central values",
+            "min": quantile(xs, 0.05), "central": implied_response(pn["value"], sg["value"]), "max": quantile(xs, 0.95), "median": quantile(xs, 0.5),
+            "how": "5th-95th percentile of phi(z)/(sigma p) over 20,000 draws of share_penciling_now and yield_dispersion from their assumption distributions (seed 20261017); central at their central values (the comparison rule's reference); median over the draws (the published figure, D-230)",
         }
     raise KeyError(name)
 
@@ -264,8 +270,9 @@ def glassbox_range(spec: dict, params: dict[str, dict]) -> dict:
         g = dist_range(p)
         g["how"] = f"{p['_file']}:{spec['id']} {p['distribution']['type']} distribution"
     mult = spec.get("multiply", 1.0)
-    for k in ("min", "central", "max"):
-        g[k] = g[k] * mult
+    for k in ("min", "central", "max", "median"):
+        if k in g:
+            g[k] = g[k] * mult
     if mult != 1.0:
         g["how"] += f", times {mult} ({spec.get('multiply_why', 'unit conversion')})"
     return g
@@ -357,7 +364,7 @@ def render_tables(evs: list[dict]) -> str:
     lines = [BEGIN, ""]
     lines.append("## Summary: literature vs Glassbox")
     lines.append("")
-    lines.append("| Key | Quantity (comparable group) | Studies included / excluded | Literature (pooled or range) | Glassbox range (central) | Verdict | Action |")
+    lines.append("| Key | Quantity (comparable group) | Studies included / excluded | Literature (pooled or range) | Glassbox range (central; draw median) | Verdict | Action |")
     lines.append("| --- | --- | --- | --- | --- | --- | --- |")
     for ev in evs:
         for syn in ev["syntheses"]:
@@ -370,7 +377,7 @@ def render_tables(evs: list[dict]) -> str:
             else:
                 lit = f"range {fmt(r['min'])}–{fmt(r['max'])}, median {fmt(r['median'])} (IQR {fmt(r['q1'])}–{fmt(r['q3'])}, n {r['n']})"
             g = syn.get("glassbox_range")
-            gtxt = f"{fmt(g['min'])}–{fmt(g['max'])} ({fmt(g['central'])})" if g else "not used by the model"
+            gtxt = (f"{fmt(g['min'])}–{fmt(g['max'])} (central {fmt(g['central'])}" + (f"; draw median {fmt(g['median'])}" if "median" in g else "") + ")") if g else "not used by the model"
             cmp_ = syn.get("comparison")
             verdict = "—" if not cmp_ else ("deviates" if cmp_["deviates"] else "consistent")
             lines.append(f"| {ev['key']} | {syn['group']} | {len(syn['studies'])} / {len(ev.get('excluded', []))} | {lit} | {gtxt} | {verdict} | {syn.get('action', '—')} |")
@@ -398,7 +405,7 @@ def render_tables(evs: list[dict]) -> str:
             if syn.get("comparison"):
                 c = syn["comparison"]
                 g = syn["glassbox_range"]
-                lines.append(f"Glassbox: {fmt(g['min'])}–{fmt(g['max'])}, central {fmt(g['central'])} ({g['how']}). " + ("Deviation: " + "; ".join(c["flags"]) + "." if c["deviates"] else "Consistent with the literature under the protocol rule."))
+                lines.append(f"Glassbox: {fmt(g['min'])}–{fmt(g['max'])}, central {fmt(g['central'])}" + (f", draw median {fmt(g['median'])}" if "median" in g else "") + f" ({g['how']}). " + ("Deviation: " + "; ".join(c["flags"]) + "." if c["deviates"] else "Consistent with the literature under the protocol rule."))
             lines.append(f"Action: {syn.get('action', '—')}. {syn.get('action_note', '')}".rstrip())
             lines.append("")
         if ev.get("excluded"):

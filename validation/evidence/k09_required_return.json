@@ -209,6 +209,7 @@
     "min": 3.0,
     "central": 3.5,
     "max": 4.0,
+    "median": 3.5,
     "how": "assumptions/scenarios.yaml:risk_premium_small_builder uniform distribution, times 100 (decimal to percentage points)"
    },
    "comparison": {

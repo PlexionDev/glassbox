@@ -2540,6 +2540,15 @@ async function main(): Promise<void> {
   const pctCostCut = (feeBefore * cut) / costBefore;
   const pctMore = pencilAfterCostRatio(sv("share_penciling_now"), costBefore / (costBefore - feeBefore * cut), sv("yield_dispersion")) / sv("share_penciling_now") - 1;
   const impliedResponse = pctMore / pctCostCut;
+  // D-230: the same quantity over the simulation draws (its median is what is published; the central-input value above
+  // is kept only as a labelled diagnostic).
+  const drawOr = (id: string) => (params.has(id) ? get(params, id) : Float64Array.from({ length: draws }, () => sv(id)));
+  const [dSoft, dLand, dPn, dSig] = ["soft_cost_share", "land_share_of_cost", "share_penciling_now", "yield_dispersion"].map(drawOr) as [Float64Array, Float64Array, Float64Array, Float64Array];
+  const impliedDraws = Float64Array.from({ length: draws }, (_, d) => {
+    const cb = (stateValuationAll * (1 + dSoft[d]!) + feeBefore) / (1 - dLand[d]!);
+    return (pencilAfterCostRatio(dPn[d]!, cb / (cb - feeBefore * cut), dSig[d]!) / dPn[d]! - 1) / ((feeBefore * cut) / cb);
+  });
+  const impliedRange = range(impliedDraws);
 
   mark("demographics, bedroom mismatch, diagnostics");
   // --- sensitivity panel
@@ -2973,7 +2982,11 @@ async function main(): Promise<void> {
           { variant: "no market-strength factor", five_year_total_p50: Math.round(main.tod(todHomes, false).state.total.p50) },
         ],
       },
-      { ...scenarioJson(fees), decisive_assumption: feeSigma, implied_output_response_per_1pct_cost_cut_central: Number(impliedResponse.toFixed(2)), saving_per_home: Math.round(feeBefore * cut) },
+      { ...scenarioJson(fees), decisive_assumption: feeSigma, implied_output_response_per_1pct_cost_cut: { p10: Number(impliedRange.p10.toFixed(2)), p50: Number(impliedRange.p50.toFixed(2)), p90: Number(impliedRange.p90.toFixed(2)),
+        what: "% more homes per 1% cut in development cost, statewide average costs, over the simulation draws (D-230: the median is the published figure)" },
+        central_input_diagnostics: { implied_output_response_per_1pct_cost_cut: Number(impliedResponse.toFixed(2)),
+          label: "diagnostic only, not a headline (D-230): the same quantity with every input at its stated central value (σ's mode 0.57, not its draw median)" },
+        saving_per_home: Math.round(feeBefore * cut) },
       ...(feesLocal ? [{
         ...scenarioJson(feesLocal),
         companion_to: "fee_benchmark",
@@ -3170,7 +3183,7 @@ async function main(): Promise<void> {
   }
   console.log(`Fee benchmark (fees cut from $${fmt(feeBefore)} to $${fmt(feeBefore * (1 - cut))} per home):`);
   console.log(`  about ${fmtRange(fees.state.total)} additional homes ${UNDER} (${pct(fees.state.total)} of baseline);`);
-  console.log(`  at central values this is ${impliedResponse.toFixed(1)}% more homes per 1% cut in development cost.`);
+  console.log(`  median over the draws: ${impliedRange.p50.toFixed(1)}% more homes per 1% cut in development cost (at central inputs, a diagnostic: ${impliedResponse.toFixed(1)}%).`);
   console.log(`  decisive assumption σ (spread of project returns; ${UNDER}): ${sigmaPins.map((v) => `σ ${v} → ${fmt(feeSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
   if (feesLocal) {
     console.log(`Fee companion (same 50% cut, on each county's documented-or-pooled fee level, E-101):`);

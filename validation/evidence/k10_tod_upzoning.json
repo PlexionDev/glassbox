@@ -397,6 +397,7 @@
     "min": 0.0,
     "central": 3.3,
     "max": 5.0,
+    "median": 2.872281,
     "how": "assumptions/scenarios.yaml:tod_five_year_share_of_stock triangular distribution, times 100 (share to percent)"
    },
    "comparison": {

@@ -1,0 +1,96 @@
+{
+ "experiment": "E-169",
+ "decision": "D-230",
+ "rule": "no existing field changes; the only field removed is scenarios[fee].implied_output_response_per_1pct_cost_cut_central, which moves unchanged into central_input_diagnostics (a labelled diagnostic); new fields are the draw-median version (p10/p50/p90) only; every range and assumption byte-identical",
+ "modes": {
+  "live": {
+   "06": {
+    "pass": true,
+    "existing_changed": 0,
+    "removed": 1,
+    "new": 6,
+    "central_value_moved_unchanged": true,
+    "fee_implied_response_central": 1.6,
+    "fee_implied_response_draw_p50": 1.01
+   },
+   "12": {
+    "pass": true,
+    "existing_changed": 0,
+    "removed": 1,
+    "new": 6,
+    "central_value_moved_unchanged": true,
+    "fee_implied_response_central": 1.59,
+    "fee_implied_response_draw_p50": 1.01
+   },
+   "33": {
+    "pass": true,
+    "existing_changed": 0,
+    "removed": 1,
+    "new": 6,
+    "central_value_moved_unchanged": true,
+    "fee_implied_response_central": 1.59,
+    "fee_implied_response_draw_p50": 1.01
+   },
+   "39": {
+    "pass": true,
+    "existing_changed": 0,
+    "removed": 1,
+    "new": 6,
+    "central_value_moved_unchanged": true,
+    "fee_implied_response_central": 1.6,
+    "fee_implied_response_draw_p50": 1.01
+   },
+   "42": {
+    "pass": true,
+    "existing_changed": 0,
+    "removed": 1,
+    "new": 6,
+    "central_value_moved_unchanged": true,
+    "fee_implied_response_central": 1.6,
+    "fee_implied_response_draw_p50": 1.01
+   },
+   "48": {
+    "pass": true,
+    "existing_changed": 0,
+    "removed": 1,
+    "new": 6,
+    "central_value_moved_unchanged": true,
+    "fee_implied_response_central": 1.6,
+    "fee_implied_response_draw_p50": 1.01
+   },
+   "53": {
+    "pass": true
+   }
+  },
+  "fixtures": {
+   "33": {
+    "pass": true,
+    "existing_changed": 0,
+    "removed": 1,
+    "new": 6,
+    "central_value_moved_unchanged": true,
+    "fee_implied_response_central": 1.59,
+    "fee_implied_response_draw_p50": 1.01
+   },
+   "42": {
+    "pass": true,
+    "existing_changed": 0,
+    "removed": 1,
+    "new": 6,
+    "central_value_moved_unchanged": true,
+    "fee_implied_response_central": 1.6,
+    "fee_implied_response_draw_p50": 1.01
+   },
+   "44": {
+    "pass": true,
+    "existing_changed": 0,
+    "removed": 1,
+    "new": 6,
+    "central_value_moved_unchanged": true,
+    "fee_implied_response_central": 1.6,
+    "fee_implied_response_draw_p50": 1.01
+   }
+  }
+ },
+ "pass": true
+}

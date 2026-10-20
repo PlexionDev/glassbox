@@ -329,8 +329,8 @@ function literatureFor(run: AnyRec, scenario: string): Choice["literature"] {
 export const K1_SCENARIOS = new Set(["fee_benchmark", "fee_companion_documented_fees", "parking_benchmark"]);
 export function k1Note(): string {
   const g = (JSON.parse(readFileSync(join(ROOT, "validation/evidence/k01_output_response.json"), "utf8")) as { syntheses: AnyRec[] }).syntheses[0]!;
-  const n = g.result.n as number, med = (g.result.median as number).toFixed(2), cen = (g.glassbox_range.central as number).toFixed(2);
-  return `The long-run literature (${n} US studies) puts the response of construction higher than the model's central value: a median of ${med} percent more homes for each percent of cost removed, against the model's ${cen}. Caveats: only ${n} estimates, with different methods and only one reporting standard errors; they measure the response to price, not to development cost; and fees partly fall back on land prices, which offsets part of the effect (K7).`;
+  const n = g.result.n as number, med = (g.result.median as number).toFixed(2), cen = (g.glassbox_range.median as number).toFixed(2);
+  return `The long-run literature (${n} US studies) puts the response of construction higher than the model's: a median of ${med} percent more homes for each percent of cost removed, against the model's median over its draws of ${cen}. Caveats: only ${n} estimates, with different methods and only one reporting standard errors; they measure the response to price, not to development cost; and fees partly fall back on land prices, which offsets part of the effect (K7).`;
 }
 
 function limitsFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): string[] {

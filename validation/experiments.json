@@ -5955,6 +5955,27 @@
    "rule": "KEEP only if the field diff shows changes under district_increments only (both modes) and the nested-reach test passes.",
    "registered": "2026-10-19",
    "decisions": "D-229"
+  },
+  {
+   "id": "E-169",
+   "date": "2026-10-19",
+   "stage": "Headlines as draw medians (D-230; Paul 2026-10-19)",
+   "role": "validation",
+   "title": "Output-only: every published headline is the median (P50) of the simulation draws; the one central-input figure moves to a labelled diagnostic; input draw medians shown beside stated central values",
+   "hypothesis": "Paul (2026-10-19): 'make every published headline the median of the simulation draws (P50), not the output at a central input value; this is a reporting fix, with assumptions and ranges unchanged. Show the input medians beside their stated central values, and list re-centering the input distributions as post-freeze. Report every headline that changes.'",
+   "change": "cli/run.ts: the fee scenario's implied output response per 1% cost cut is reported over the draws (p10/p50/p90; the P50 is published); the central-input value moves to central_input_diagnostics with a label. pipeline/evidence.py: every Glassbox range gains its draw median; the K1 note quotes it. pipeline/input_medians.py writes validation/input_medians.json (stated central value and exact draw median of every distributed input), cited in Model and Assumptions, the Overview, the Policy Scenario Comparison and the briefs' decisive-assumption panels.",
+   "commands": [
+    "make golden ACCEPT=E-169",
+    "make golden-ci ACCEPT=E-169",
+    "uv run python -m pipeline.input_medians",
+    "uv run python -m pipeline.evidence",
+    "uv run python -m pipeline.brief_runs --only pa,nh --skip-pins",
+    "uv run python -m pipeline.briefs --extract"
+   ],
+   "expected": "Golden field diff: no existing field changes; one field moves unchanged into central_input_diagnostics; the new fields are the draw-median version only; masked states pass/fail only.",
+   "rule": "KEEP only if no range or assumption changes (field diff) and the headline-P50 tests pass.",
+   "registered": "2026-10-19",
+   "decisions": "D-230"
   }
  ]
 }
