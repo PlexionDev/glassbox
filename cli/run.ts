@@ -690,7 +690,6 @@ async function main(): Promise<void> {
   // the challenge's scenario definitions and the start year) is an override, allowed only with --override-settings.
   const pinnedOverrides = REFIT ? overridingPins([...pinsAll.keys()], new Set(bench.parameters.map((q) => q.id)), new Set(files.flatMap((f) => f.parameters.map((q) => q.id)))) : [];
   SETTINGS = settingsFor(OVERLAY_IDS || pinnedOverrides.length ? { replaced: OVERLAY_IDS?.replaced ?? [], added: OVERLAY_IDS?.added ?? [], pinned: pinnedOverrides } : undefined, values["override-settings"], REFIT ? `--refit ${REFIT}` : "this run");
-  if (SETTINGS.status !== "production") console.error(`OVERRIDE SETTINGS (D-252): ${SETTINGS.status}; reason: ${SETTINGS.reason}`);
   const damping = param(base, "trend_damping");
   const productionDraws = v(base, "draws");
   const draws = values.draws ? Number(values.draws) : values.live ? LIVE_DRAWS : productionDraws;
