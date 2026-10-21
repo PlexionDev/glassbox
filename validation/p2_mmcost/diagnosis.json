@@ -2,7 +2,7 @@
  "experiment": "not registered (P2 item 7 diagnosis; next free number E-179)",
  "what": "Production missing-middle hard-cost scaler: county 1-unit BPS valuation ÷ Multnomah 1-unit (now) vs county 2-4 unit valuation per home shrunk toward the state ÷ Multnomah's on the same basis (proposed). Inputs only; no forecast run, no outcome read.",
  "development_data": {
-  "release": "data/processed/permits_county_annual.parquet (current release)",
+  "release": "data/processed county permit table (current release)",
   "masked_states_dropped_on_identifiers": [
    "53",
    "37",

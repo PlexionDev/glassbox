@@ -83,7 +83,7 @@ const { rows: unsealed, dropped } = dropSealed(all);
 const dev = unsealed.filter((r) => !LOCKED.has(r.geoid) && !SCORED.some((s) => r.geoid === s.prefix && r.year >= s.from && r.year <= s.to));
 const last = Math.max(...dev.map((r) => r.year));
 // Reference from the Portland as-of folder (pre-reform; the current release's Multnomah window is a scored window).
-const pdx = await load("data/asof/portland_rip_2020/permits_county_annual.parquet", (s) => s === "41");
+const pdx = dropSealed(await load("data/asof/portland_rip_2020/permits_county_annual.parquet", (s) => s === "41")).rows;
 const pdxLast = Math.max(...pdx.map((r) => r.year));
 const w = window(dev, last);
 const counties = [...new Set(w.map((r) => r.geoid))].filter((g) => /^\d{5}$/.test(g) && !g.endsWith("000"));
@@ -100,7 +100,7 @@ const cases = [
 ];
 const retro = [];
 for (const c of cases) {
-  const rows = await load(`${c.folder}/permits_county_annual.parquet`, (s) => s === c.state || s === "41");
+  const rows = dropSealed(await load(`${c.folder}/permits_county_annual.parquet`, (s) => s === c.state || s === "41")).rows;
   const L = Math.max(...rows.map((r) => r.year));
   retro.push({ case_id: c.case_id, county: c.county, ...scalers(rows, L, c.county, rows, L) });
 }
@@ -108,7 +108,7 @@ for (const c of cases) {
 const out = {
   experiment: "not registered (P2 item 7 diagnosis; next free number E-179)",
   what: "Production missing-middle hard-cost scaler: county 1-unit BPS valuation ÷ Multnomah 1-unit (now) vs county 2-4 unit valuation per home shrunk toward the state ÷ Multnomah's on the same basis (proposed). Inputs only; no forecast run, no outcome read.",
-  development_data: { release: "data/processed/permits_county_annual.parquet (current release)", masked_states_dropped_on_identifiers: MASKED, sealed_county_years_dropped_rows: dropped,
+  development_data: { release: "data/processed county permit table (current release)", masked_states_dropped_on_identifiers: MASKED, sealed_county_years_dropped_rows: dropped, // dropSealed above
     locked_counties_dropped: LOCKED.size, scored_window_county_years_dropped: SCORED, reference: `Multnomah 41051 from data/asof/portland_rip_2020 (${pdxLast - COST_YEARS + 1}-${pdxLast}; pre-reform)`, cost_window: `${last - COST_YEARS + 1}-${last}`, shrink_units: W },
   current_release: {
     counties: per_county.length,
