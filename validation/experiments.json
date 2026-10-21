@@ -6040,6 +6040,24 @@
    "decision": "keep",
    "note": "",
    "closed": "2026-10-20"
+  },
+  {
+   "id": "E-174",
+   "date": "2026-10-21",
+   "stage": "Turbocharger T3 validation (D-240; coordinator 2026-10-21; national scope approved by Paul 2026-10-21)",
+   "role": "validation",
+   "title": "Turbocharger layer back-tested nationally: building-type mix, pass-through, levels rate response, 2021→2023 rate check, no-apartments check and four tuning retrocasts (renumbered from E-172, held by D-241)",
+   "hypothesis": "The option-economics layer (T1) with Paul's zoning categories and the nested choice (T2), anchored to each county's own pre-origin building-type mix, forecasts the 1, 2 and 3-4 unit mix and level no worse than persistence, and its response to the realized Treasury path improves on the current model's levels and on the builder rule.",
+   "change": "None to production. validation/turbo/t3_prereg.json, cli/turbo-t3.ts, turbo/src/t3.ts, tools/turbo_t3_acs.py (ACS 2011 and 2013-2020 county releases through the checked pipeline, not committed), tools/turbo_t3_stable.py. Origins 2012 and 2014-2021, 45 states (masked states never run; Connecticut not scored; Louisiana and Wisconsin missing at three origins, declared).",
+   "expected": "Registered in validation/turbo/t3_prereg.json (pushed 62cdee79, 2026-10-21T10:11Z, before any score).",
+   "rule": "Adopt only if the primary D-211 gates against persistence pass at county and state level, the rate check passes, the no-apartments checks pass, and Paul approves; pass-through centre by §9.4a.",
+   "registered": "2026-10-21",
+   "before": {},
+   "after": {},
+   "decision": "reject",
+   "note": "Not adopted. Primary gates fail: county 80% interval score 4.39 vs persistence 3.07, bias -0.155 vs 0.097, coverage 61% vs 85% (3-4 units worst: coverage 31%); state level fails on interval score (1.99 vs 1.89) though the missing-middle state rows pass. Pass-through: neither end beats 0.75 (k 1.0 better by 0.7%, inside the 1% margin), centre stays 0.75. Levels rate response vs the current model fails (interval score 3.13 vs 3.04, bias 0.265 vs 0.214). Rate check fails: inside the layer's range in 30 of 42 states (71%) but interval score 1.45 vs the builder rule's 0.87 (layer median change -0.33 vs observed -0.22). No-apartments: pass (no 5+ on single-family lots). Retrocasts (tuning, informational): layer closer than the current model for Portland (log error -1.34 vs -2.07) and California ADUs (-0.82 vs +0.77), further for Minneapolis (-2.23 vs -0.35) and Austin (-3.16 vs -0.84). validation/turbo/t3_results.json.",
+   "decisions": "D-240",
+   "closed": "2026-10-21"
   }
  ]
 }
