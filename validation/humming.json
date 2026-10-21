@@ -28,7 +28,7 @@
     "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
     "held_out_only": "back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored"
    },
-   "standards": "D-243: both standards beside the status as scored (unchanged). D-211: inside the band (80% 70-90%, 50% 40-60%), or outside it by no more than the D-211 coverage margin (2 points county and city, 3 points state) AND by no more than 2 SEs, SE = width of the 95% state-cluster interval / 3.92. Protocol v2 (P7): 80% ranges cover 75-85%, judged here on the point estimate; P7's evidence-sufficiency rule is not yet declared; v2 sets no 50% target.",
+   "standards": "D-243: both standards beside the status as scored (unchanged). D-211: inside the band (80% 70-90%, 50% 40-60%), or outside it by no more than the D-211 coverage margin (2 points county, 3 points state and held-out state; D-211 sets none for other levels) AND by no more than 2 SEs, SE = width of the 95% state-cluster interval / 3.92. Protocol v2 (P7): 80% ranges cover 75-85%, judged here on the point estimate; P7's evidence-sufficiency rule is not yet declared; v2 sets no 50% target.",
    "rows": [
     {
      "level": "county",
@@ -3214,7 +3214,12 @@
        "se": 0.0072
       }
      },
-     "gap": null
+     "gap": null,
+     "standards": {
+      "as_scored": "met: better than the benchmark by more than one SE (D-146)",
+      "D-211": "no D-211 margin for mean absolute log error (D-211 sets bias, coverage and interval-score margins)",
+      "protocol_v2": "v2: margin not declared (registered before D-243)"
+     }
     },
     {
      "part": "county level, model minus last3 (mean absolute log error)",

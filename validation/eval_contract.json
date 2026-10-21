@@ -11,7 +11,7 @@
   "D-211": "coverage: inside the band (80% 70-90%, 50% 40-60%), or outside by no more than the coverage margin (2 points county, 3 state) AND by no more than 2 SEs; non-inferiority: fixed margins (bias 0.02, coverage 2/3 points, interval score 1%/3%/5%) plus the 2-SE guard; the verdicts of every experiment registered before D-243 are D-211's (or D-191's) and stand",
   "protocol_v2": "coverage: 80% ranges cover 75-85% (judged here on the point estimate; P7's evidence-sufficiency rule is not yet declared; no 50% target); non-inferiority: upper confidence bound on deterioration below a margin declared before scoring",
   "v2_margin_not_declared": "v2: margin not declared (registered before D-243)",
-  "how_shown": "make eval-recompute prints both beside each tagged number (field `standard`); docs/HUMMING.md shows both beside every coverage row"
+  "how_shown": "make eval-recompute prints both beside each tagged number (field `standard`); scorecard coverage numbers read the readings stored in validation/humming.json (docs/HUMMING.md shows both beside every coverage row and the criterion 3 comparisons). Not tagged: the per-level coverage lists of the humming cells (each level is a scorecard row with its own readings) and the E-058 benchmark comparisons (beats/ties/loses verdicts, which are neither D-211 nor protocol v2 tests). T3/T3b coverage gates carry their D-211 verdict as registered, and the layer's own 80% coverage its v2 reading."
  },
  "kinds": "number and block: equal to the stored value; subset: equal on every key the recompute rebuilds; committed: not a forecast score, rebuilt from its committed evidence and counted apart",
  "pointer_syntax": "a number's pointer is a list of keys into its file; a key that is an object selects the one list item whose fields equal it",
@@ -441,7 +441,18 @@
      "scorecard": "county five-year 80%: 0.780",
      "standard": {
       "type": "coverage_80",
-      "level": "county"
+      "level": "county",
+      "row": [
+       "criteria",
+       0,
+       "rows",
+       {
+        "level": "county",
+        "horizon": "five-year total",
+        "breakdown": "all",
+        "gating": true
+       }
+      ]
      }
     },
     {
@@ -463,7 +474,18 @@
      "provenance": "backtest_rolling",
      "standard": {
       "type": "coverage_50",
-      "level": "county"
+      "level": "county",
+      "row": [
+       "criteria",
+       0,
+       "rows",
+       {
+        "level": "county",
+        "horizon": "five-year total",
+        "breakdown": "all",
+        "gating": true
+       }
+      ]
      }
     },
     {
@@ -486,7 +508,18 @@
      "scorecard": "state five-year 80%: 0.940",
      "standard": {
       "type": "coverage_80",
-      "level": "state"
+      "level": "state",
+      "row": [
+       "criteria",
+       0,
+       "rows",
+       {
+        "level": "state",
+        "horizon": "five-year total",
+        "breakdown": "all",
+        "gating": true
+       }
+      ]
      }
     },
     {
@@ -509,7 +542,18 @@
      "scorecard": "state all: 50 0.617",
      "standard": {
       "type": "coverage_50",
-      "level": "state"
+      "level": "state",
+      "row": [
+       "criteria",
+       0,
+       "rows",
+       {
+        "level": "state",
+        "horizon": "five-year total",
+        "breakdown": "all",
+        "gating": true
+       }
+      ]
      }
     },
     {
@@ -532,7 +576,18 @@
      "scorecard": "beside: county 0.727 (all origins)",
      "standard": {
       "type": "coverage_80",
-      "level": "county"
+      "level": "county",
+      "row": [
+       "criteria",
+       0,
+       "rows",
+       {
+        "level": "county",
+        "horizon": "five-year total",
+        "breakdown": "all",
+        "gating": false
+       }
+      ]
      }
     },
     {
@@ -555,7 +610,18 @@
      "scorecard": "beside: state 0.749 (all origins)",
      "standard": {
       "type": "coverage_80",
-      "level": "state"
+      "level": "state",
+      "row": [
+       "criteria",
+       0,
+       "rows",
+       {
+        "level": "state",
+        "horizon": "five-year total",
+        "breakdown": "all",
+        "gating": false
+       }
+      ]
      }
     },
     {
@@ -574,7 +640,15 @@
      "provenance": "committed saved quantiles: validation/e056_city_quantiles.json (gating row)",
      "standard": {
       "type": "coverage_80",
-      "level": "city"
+      "level": "city",
+      "row": [
+       "criteria",
+       0,
+       "rows",
+       {
+        "level": "city"
+       }
+      ]
      }
     },
     {
@@ -722,7 +796,12 @@
       0
      ],
      "provenance": "backtest_loo (state rows)",
-     "scorecard": "state: model - last1 = -0.0356 (SE 0.0073)"
+     "scorecard": "state: model - last1 = -0.0356 (SE 0.0073)",
+     "standard": {
+      "type": "comparison",
+      "as_scored": "better than last1 by more than one SE (D-146)",
+      "d211_note": "no D-211 margin for mean absolute log error"
+     }
     },
     {
      "id": "humming.c3.county",
@@ -737,7 +816,7 @@
      "provenance": "backtest_loo",
      "scorecard": "county: model - last3 = -0.0014 (SE 0.0008, ties)",
      "standard": {
-      "type": "noninferiority",
+      "type": "comparison",
       "as_scored": "E-058 tie band (1.96 SE; D-146)",
       "d211_note": "no D-211 margin for mean absolute log error"
      }

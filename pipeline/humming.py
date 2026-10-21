@@ -216,11 +216,11 @@ def cov_txt(v, k: str) -> str:
 
 # D-243 (Paul, 2026-10-21): "past verdicts stand, and the scorecard shows both standards going forward". Every coverage
 # and non-inferiority result is shown under both, side by side and labelled; the status columns stay as scored.
-D211_COV_MARGIN = {"county": 0.02, "city": 0.02, "state": 0.03, "held-out state": 0.03}  # D-211 coverage margins
+D211_COV_MARGIN = {"county": 0.02, "state": 0.03, "held-out state": 0.03}  # D-211 coverage margins (county, state; held-out states read as state)
 V2_TARGET_80 = (0.75, 0.85)  # protocol v2 (P7): 80% ranges cover 75-85%
 V2_NOT_DECLARED = "v2: margin not declared (registered before D-243)"
 STANDARDS_NOTE = ("D-243: both standards beside the status as scored (unchanged). D-211: inside the band (80% 70-90%, 50% 40-60%), or "
-                  "outside it by no more than the D-211 coverage margin (2 points county and city, 3 points state) AND by no more than "
+                  "outside it by no more than the D-211 coverage margin (2 points county, 3 points state and held-out state; D-211 sets none for other levels) AND by no more than "
                   "2 SEs, SE = width of the 95% state-cluster interval / 3.92. Protocol v2 (P7): 80% ranges cover 75-85%, judged here on "
                   "the point estimate; P7's evidence-sufficiency rule is not yet declared; v2 sets no 50% target.")
 
@@ -776,7 +776,10 @@ def criterion_3(bb, hr) -> dict:
              "model": round(mae["p50"], 4), "benchmark": round(mae[state_best], 4), "model_minus_benchmark": s["mean"], "se_state_bootstrap": s["se"],
              "ci95": s["ci95"], "n_state_origins": s["n"], "states": s["states"], "best_benchmark_by_data": state_best,
              "every_benchmark": {b: {"mean_abs_log_error": round(mae[b], 4), "model_minus_benchmark": vs[b]["mean"], "se": vs[b]["se"]} for b in benches},
-             "gap": None if s_status == MET else "needs the model better by more than one SE"}
+             "gap": None if s_status == MET else "needs the model better by more than one SE",
+             "standards": {"as_scored": f"{s_status}: better than the benchmark by more than one SE (D-146)",
+                           "D-211": "no D-211 margin for mean absolute log error (D-211 sets bias, coverage and interval-score margins)",
+                           "protocol_v2": V2_NOT_DECLARED}}
     return {"id": 3, "name": "Skill",
             "target": f"beat the best simple benchmark at state level ({state_best}, the best there by data) by more than one SE; "
                       + (f"at least tie the 3-year average ({named}) at county level (D-146)" if named == COUNTY_BENCHMARK
@@ -1233,8 +1236,8 @@ def with_builder(bb: dict, hr: dict) -> tuple[dict, dict]:
 
 # Why an input hash changed without a humming rerun (P0 check; hashes refreshed on 2026-10-21, contents not inspected for it).
 INPUT_NOTES = {
-    "validation/locked_test_set.json": "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)",
-    "validation/retrocasts/fresh_cases.json": "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)",
+    "validation/locked_test_set.json": ("e15eae72b651062137dcc5d8f29e4a1974ec9acf3fe4cf4e1549cedc30399238", "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)"),
+    "validation/retrocasts/fresh_cases.json": ("92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c", "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)"),
 }
 
 
@@ -1269,7 +1272,8 @@ def build() -> dict:
     return {"description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",
             "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits,
             "summary": {k: sum(c["status"] == k for c in crits) for k in (MET, NOT_MET, NYM)},
-            "inputs": {f: _sha(f) for f in files}, "inputs_notes": INPUT_NOTES}
+            "inputs": {f: _sha(f) for f in files},
+            "inputs_notes": {f: n for f, (h, n) in INPUT_NOTES.items() if _sha(f) == h}}  # only while the hash is the one the note explains
 
 
 def main() -> int:

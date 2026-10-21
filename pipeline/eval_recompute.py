@@ -188,6 +188,10 @@ def recompute_placebo() -> dict[str, dict]:
 def standards_line(std: dict, got, stored_file: dict) -> str:
     """D-243: the number under both standards, side by side and labelled (no verdict changes)."""
     v2_nd = load("validation/eval_contract.json")["standards"]["v2_margin_not_declared"]
+    if std["type"] in ("coverage_80", "coverage_50") and "row" in std:  # the scorecard's own readings (pipeline/humming.py)
+        st = at(stored_file, std["row"])["standards"]
+        k = std["type"][-2:]
+        return f"D-211: {st['D-211'][k]} | v2: {st['protocol_v2'][k].removeprefix('v2: ')}"
     if std["type"] == "coverage_50":
         return "D-211: band 40-60% | v2: no target for 50% ranges"
     if std["type"] == "coverage_80":
