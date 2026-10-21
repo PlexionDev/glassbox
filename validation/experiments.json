@@ -6205,7 +6205,38 @@
     "date": "2026-10-21",
     "why": "pre-score code review (registration vs code): the change text said a place without a start-year row keeps its permits in the county total, while the code (fit and score alike) splits only the permits of the places with a start-year population; the registration is amended to the code, which is internally consistent and does not shrink observed shares. A drafting fix made before any E-176 score was computed; disclosed here.",
     "density_class": "the density class (rural, suburban, urban) is the model's county class from ACS 2020-2024 housing units per sq mi, which overlaps the held-out years; it is a coarse stratification used alike in the fit and the score and at run time, not a starting share; disclosed before the score."
-   }
+   },
+   "before": {
+    "district_coverage_e172": 0.5822,
+    "label": "District ranges likely understate uncertainty"
+   },
+   "after": {
+    "primary_randomized_pit_80": {
+     "all": 0.7229,
+     "rural": 0.7429,
+     "suburban": 0.6886,
+     "urban": 0.6881
+    },
+    "se_state_clustered": {
+     "all": 0.0099,
+     "suburban": 0.0168,
+     "urban": 0.0395
+    },
+    "closed_interval_units_with_permits": 0.7343,
+    "zero_permit_units": {
+     "n": 2081,
+     "closed_interval_hit_rate": 0.9135,
+     "randomized_pit_hit_rate": 0.6867
+    },
+    "n_units": 9115,
+    "golden_county_and_state_fields_changed": 0,
+    "districts_sum_to_county_and_state_per_draw": "all true (masked state pass)",
+    "field_diff": "validation/experiments/e176/golden_field_diff.json",
+    "pass": true
+   },
+   "decision": "keep",
+   "note": "Adopted by its registered rule, scored once. Suburban and urban sit 1.1 and 1.2 points under 70%, inside the 2-point county margin and 2 SEs. The label is lifted for runs carrying E-176.",
+   "closed": "2026-10-21"
   }
  ]
 }

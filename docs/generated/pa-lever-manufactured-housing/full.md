@@ -3,7 +3,7 @@
 
 # Pennsylvania: The federal permanent-chassis rule removed, estimated effect relative to current law, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
+Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">3a69333ecaa5</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
 
 ## Bottom line
 
@@ -86,8 +86,6 @@ Its stated central value is <span class="n" data-src="med" data-path="/parameter
 ## District results
 
 Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, only the population outside that place). Each range is therefore a county figure allocated from counties by population, not an estimate placed where eligible lots or transit stops are. Balance = net household growth against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. Districts the reform does not reach show no homes added.
-
-District ranges likely understate uncertainty: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built, so district ranges are likely too narrow.
 
 | State House district | Homes added, <span class="k" data-lit="interval">80%</span> range | Balance, current law (central) | Balance, with this reform (central) |
 | --- | ---: | ---: | ---: |
@@ -180,7 +178,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">c29ee32d93ddef66</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>.
+Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">3a69333ecaa5</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">4ad150e3b5c8b2ef</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

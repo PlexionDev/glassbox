@@ -50,5 +50,61 @@
   "urban": 2182
  },
  "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out",
- "density_class_source": "ACS 2020-2024 county housing units per sq mi (the model's county classes); a stratification used alike in the fit and the score, not a starting share"
+ "density_class_source": "ACS 2020-2024 county housing units per sq mi (the model's county classes); a stratification used alike in the fit and the score, not a starting share",
+ "score": {
+  "window": [
+   2020,
+   2024
+  ],
+  "sims_per_county": 2000,
+  "seed": 176,
+  "units": "places wholly inside one state House district (2020 blocks) with a 2020 start-year population",
+  "primary_randomized_pit": {
+   "all": {
+    "n": 9115,
+    "coverage_80": 0.7229,
+    "se_state_clustered": 0.0099,
+    "distance_outside_70_90": 0.0,
+    "within_margin": true,
+    "within_2se": true
+   },
+   "rural": {
+    "n": 5757,
+    "coverage_80": 0.7429,
+    "se_state_clustered": 0.0103,
+    "distance_outside_70_90": 0.0,
+    "within_margin": true,
+    "within_2se": true
+   },
+   "suburban": {
+    "n": 2595,
+    "coverage_80": 0.6886,
+    "se_state_clustered": 0.0168,
+    "distance_outside_70_90": 0.0114,
+    "within_margin": true,
+    "within_2se": true
+   },
+   "urban": {
+    "n": 763,
+    "coverage_80": 0.6881,
+    "se_state_clustered": 0.0395,
+    "distance_outside_70_90": 0.0119,
+    "within_margin": true,
+    "within_2se": true
+   }
+  },
+  "reported_not_gated": {
+   "closed_interval_80_units_with_permits": {
+    "n": 7034,
+    "coverage_80": 0.7343
+   },
+   "zero_permit_units": {
+    "n": 2081,
+    "closed_interval_hit_rate": 0.9135,
+    "randomized_pit_hit_rate": 0.6867
+   }
+  },
+  "rule": "pooled and each class: inside 70-90% or outside by no more than 2 points (D-211 county margin) AND by no more than 2 state-clustered SEs",
+  "pass": true
+ }
 }

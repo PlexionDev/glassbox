@@ -26,12 +26,15 @@
   ]
  },
  "district_increments": {
+  "allocation_uncertainty": {
+   "experiment": "E-176"
+  },
   "lower": [
    {
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 10
+       "p50": 7
       },
       "reached": true
      }
@@ -41,7 +44,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 10
+       "p50": 7
       },
       "reached": true
      }
@@ -51,7 +54,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 10
+       "p50": 7
       },
       "reached": true
      }
@@ -61,27 +64,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 10
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 29
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 22
+       "p50": 7
       },
       "reached": true
      }
@@ -101,7 +84,77 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 20
+       "p50": 21
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 15
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 12
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 0
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 18
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 19
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 32
       },
       "reached": true
      }
@@ -121,7 +174,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 14
       },
       "reached": true
      }
@@ -131,37 +184,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 23
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 60
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 16
+       "p50": 12
       },
       "reached": true
      }
@@ -181,7 +204,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 15
+       "p50": 41
       },
       "reached": true
      }
@@ -191,28 +214,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "current_law": {
-      "p50": 480
-     },
-     "missing_middle_benchmark": {
-      "p50": 547
-     }
-    },
-    "district": "018",
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p10": 39,
-       "p50": 64,
-       "p90": 99
+       "p50": 11
       },
       "reached": true
      }
@@ -222,7 +224,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 22
+       "p50": 8
       },
       "reached": true
      }
@@ -232,7 +234,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 21
+       "p50": 8
       },
       "reached": true
      }
@@ -242,7 +244,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 21
+       "p50": 20
       },
       "reached": true
      }
@@ -252,7 +254,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 34
+       "p50": 12
       },
       "reached": true
      }
@@ -262,7 +264,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 21
+       "p50": 12
       },
       "reached": true
      }
@@ -272,7 +274,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 22
+       "p50": 9
       },
       "reached": true
      }
@@ -282,7 +284,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 22
+       "p50": 31
       },
       "reached": true
      }
@@ -292,7 +294,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 61
+       "p50": 8
       },
       "reached": true
      }
@@ -302,17 +304,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 22
+       "p50": 10
       },
       "reached": true
      }
@@ -331,9 +323,9 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 40,
-       "p50": 66,
-       "p90": 102
+       "p10": 3,
+       "p50": 43,
+       "p90": 178
       },
       "reached": true
      }
@@ -343,7 +335,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 21
+       "p50": 9
       },
       "reached": true
      }
@@ -355,16 +347,16 @@
       "p50": 505
      },
      "missing_middle_benchmark": {
-      "p50": 575
+      "p50": 568
      }
     },
     "district": "031",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 41,
-       "p50": 68,
-       "p90": 104
+       "p10": 2,
+       "p50": 42,
+       "p90": 170
       },
       "reached": true
      }
@@ -374,7 +366,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 22
+       "p50": 10
       },
       "reached": true
      }
@@ -384,7 +376,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 21
+       "p50": 9
       },
       "reached": true
      }
@@ -394,7 +386,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 21
+       "p50": 8
       },
       "reached": true
      }
@@ -404,7 +396,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 22
+       "p50": 10
       },
       "reached": true
      }
@@ -414,137 +406,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 37
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 36
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 36
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 23
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 23
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 40
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 19
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 35
+       "p50": 10
       },
       "reached": true
      }
@@ -564,7 +426,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 20
+       "p50": 9
       },
       "reached": true
      }
@@ -574,7 +436,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 20
+       "p50": 11
       },
       "reached": true
      }
@@ -584,7 +446,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 53
+       "p50": 12
       },
       "reached": true
      }
@@ -594,77 +456,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 51
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 14
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 16
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 51
+       "p50": 17
       },
       "reached": true
      }
@@ -685,76 +477,6 @@
      "missing_middle_benchmark": {
       "homes_added_five_year": {
        "p50": 19
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 19
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 43
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 31
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 34
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 26
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 54
       },
       "reached": true
      }
@@ -784,127 +506,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 18
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 61
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 33
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 18
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 18
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 26
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 35
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
        "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 17
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 21
       },
       "reached": true
      }
@@ -924,7 +526,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 56
+       "p50": 16
       },
       "reached": true
      }
@@ -934,7 +536,901 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 56
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 18
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 28
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 25
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 9
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 13
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 25
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 9
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 18
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 18
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "current_law": {
+      "p50": 1213
+     },
+     "missing_middle_benchmark": {
+      "p50": 1262
+     }
+    },
+    "district": "065",
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p10": 14,
+       "p50": 42,
+       "p90": 87
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 31
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 34
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 26
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 14
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 29
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 9
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 9
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 16
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 31
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 19
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 21
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 30
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 21
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 16
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 16
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 24
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 31
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 13
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 15
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "current_law": {
+      "p50": -895
+     },
+     "missing_middle_benchmark": {
+      "p50": -833
+     }
+    },
+    "district": "087",
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p10": 0,
+       "p50": 42,
+       "p90": 138
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 39
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 27
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 27
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 31
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 22
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 22
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 21
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 23
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 18
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 23
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 16
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 38
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 36
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 35
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 34
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 33
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 36
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 14
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 27
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 25
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 35
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "current_law": {
+      "p50": 545
+     },
+     "missing_middle_benchmark": {
+      "p50": 603
+     }
+    },
+    "district": "115",
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p10": 0,
+       "p50": 43,
+       "p90": 128
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 16
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 16
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 13
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 16
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "current_law": {
+      "p50": 1258
+     },
+     "missing_middle_benchmark": {
+      "p50": 1302
+     }
+    },
+    "district": "122",
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p10": 17,
+       "p50": 43,
+       "p90": 79
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 34
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 14
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 22
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 23
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 23
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 22
       },
       "reached": true
      }
@@ -964,7 +1460,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 31
+       "p50": 33
       },
       "reached": true
      }
@@ -974,57 +1470,28 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 42
+       "p50": 33
       },
       "reached": true
      }
     }
    },
    {
-    "homes_added_five_year": {
+    "balance_2027_2031": {
+     "current_law": {
+      "p50": -41
+     },
      "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 41
-      },
-      "reached": true
+      "p50": 33
      }
-    }
-   },
-   {
+    },
+    "district": "139",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 40
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 41
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 36
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 37
+       "p10": 13,
+       "p50": 63,
+       "p90": 150
       },
       "reached": true
      }
@@ -1044,7 +1511,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 33
+       "p50": 38
       },
       "reached": true
      }
@@ -1054,7 +1521,28 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 36
+       "p50": 40
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "current_law": {
+      "p50": 501
+     },
+     "missing_middle_benchmark": {
+      "p50": 569
+     }
+    },
+    "district": "143",
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p10": 2,
+       "p50": 42,
+       "p90": 173
       },
       "reached": true
      }
@@ -1064,7 +1552,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 43
+       "p50": 41
       },
       "reached": true
      }
@@ -1074,7 +1562,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 43
+       "p50": 38
       },
       "reached": true
      }
@@ -1084,7 +1572,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 48
+       "p50": 28
       },
       "reached": true
      }
@@ -1094,7 +1582,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 49
+       "p50": 28
       },
       "reached": true
      }
@@ -1104,37 +1592,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 50
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 52
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 17
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 18
+       "p50": 25
       },
       "reached": true
      }
@@ -1145,6 +1603,216 @@
      "missing_middle_benchmark": {
       "homes_added_five_year": {
        "p50": 27
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 27
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 24
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 24
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 25
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 27
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 31
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 32
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 29
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 28
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 14
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 31
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 24
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 0
       },
       "reached": true
      }
@@ -1164,7 +1832,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 37
+       "p50": 0
       },
       "reached": true
      }
@@ -1174,7 +1842,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 12
+       "p50": 0
       },
       "reached": true
      }
@@ -1184,7 +1852,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 12
+       "p50": 0
       },
       "reached": true
      }
@@ -1194,613 +1862,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 13
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 52
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 25
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 25
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 25
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 25
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 25
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 43
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 19
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 25
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 49
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 29
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 27
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 29
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 29
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 29
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 43
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 36
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 36
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 35
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 49
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 47
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 49
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 48
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "current_law": {
-      "p50": -41
-     },
-     "missing_middle_benchmark": {
-      "p50": 33
-     }
-    },
-    "district": "139",
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p10": 17,
-       "p50": 65,
-       "p90": 142
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 63
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "current_law": {
-      "p50": 483
-     },
-     "missing_middle_benchmark": {
-      "p50": 550
-     }
-    },
-    "district": "141",
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p10": 39,
-       "p50": 65,
-       "p90": 100
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "current_law": {
-      "p50": 484
-     },
-     "missing_middle_benchmark": {
-      "p50": 551
-     }
-    },
-    "district": "142",
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p10": 40,
-       "p50": 65,
-       "p90": 100
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "current_law": {
-      "p50": 501
-     },
-     "missing_middle_benchmark": {
-      "p50": 570
-     }
-    },
-    "district": "143",
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p10": 41,
-       "p50": 67,
-       "p90": 104
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "current_law": {
-      "p50": 495
-     },
-     "missing_middle_benchmark": {
-      "p50": 564
-     }
-    },
-    "district": "144",
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p10": 40,
-       "p50": 66,
-       "p90": 102
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 63
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 52
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 53
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 51
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 52
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 51
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 50
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 49
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 50
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 51
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 61
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "current_law": {
-      "p50": -332
-     },
-     "missing_middle_benchmark": {
-      "p50": -266
-     }
-    },
-    "district": "156",
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p10": 8,
-       "p50": 64,
-       "p90": 126
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 58
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 60
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 31
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 16
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 16
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 16
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 15
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 61
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 16
+       "p50": 0
       },
       "reached": true
      }
@@ -1820,77 +1882,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 29
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 4
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 4
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 4
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 4
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 52
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -1902,16 +1894,16 @@
       "p50": 493
      },
      "missing_middle_benchmark": {
-      "p50": 562
+      "p50": 559
      }
     },
     "district": "178",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 40,
-       "p50": 66,
-       "p90": 102
+       "p10": 2,
+       "p50": 42,
+       "p90": 176
       },
       "reached": true
      }
@@ -1921,7 +1913,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -1931,7 +1923,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -1941,7 +1933,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -1951,7 +1943,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -1961,7 +1953,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 43
+       "p50": 28
       },
       "reached": true
      }
@@ -1971,7 +1963,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -1981,7 +1973,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 5
+       "p50": 0
       },
       "reached": true
      }
@@ -1991,7 +1983,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -2001,7 +1993,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 36
+       "p50": 23
       },
       "reached": true
      }
@@ -2011,7 +2003,28 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "current_law": {
+      "p50": 167
+     },
+     "missing_middle_benchmark": {
+      "p50": 233
+     }
+    },
+    "district": "189",
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p10": 10,
+       "p50": 51,
+       "p90": 135
       },
       "reached": true
      }
@@ -2021,7 +2034,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 58
+       "p50": 0
       },
       "reached": true
      }
@@ -2031,7 +2044,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 2
       },
       "reached": true
      }
@@ -2041,7 +2054,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 8
+       "p50": 0
       },
       "reached": true
      }
@@ -2051,7 +2064,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 29
       },
       "reached": true
      }
@@ -2061,7 +2074,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 38
+       "p50": 0
       },
       "reached": true
      }
@@ -2071,7 +2084,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -2081,7 +2094,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 22
       },
       "reached": true
      }
@@ -2091,7 +2104,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 41
+       "p50": 0
       },
       "reached": true
      }
@@ -2101,7 +2114,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -2111,7 +2124,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 5
+       "p50": 39
       },
       "reached": true
      }
@@ -2121,7 +2134,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 54
+       "p50": 0
       },
       "reached": true
      }
@@ -2131,7 +2144,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 5
+       "p50": 0
       },
       "reached": true
      }
@@ -2141,7 +2154,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 5
+       "p50": 0
       },
       "reached": true
      }
@@ -2151,17 +2164,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 4
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 4
+       "p50": 0
       },
       "reached": true
      }
@@ -2181,47 +2184,47 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
+       "p50": 14
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 15
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 15
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p50": 83
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
        "p50": 16
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 17
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 18
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 110
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 18
       },
       "reached": true
      }
@@ -2233,16 +2236,16 @@
       "p50": 2031
      },
      "missing_middle_benchmark": {
-      "p50": 2312
+      "p50": 2316
      }
     },
     "district": "006",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 166,
-       "p50": 272,
-       "p90": 420
+       "p10": 100,
+       "p50": 256,
+       "p90": 514
       },
       "reached": true
      }
@@ -2252,7 +2255,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 40
+       "p50": 25
       },
       "reached": true
      }
@@ -2262,7 +2265,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 29
+       "p50": 22
       },
       "reached": true
      }
@@ -2272,7 +2275,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 117
+       "p50": 94
       },
       "reached": true
      }
@@ -2284,16 +2287,16 @@
       "p50": 2034
      },
      "missing_middle_benchmark": {
-      "p50": 2316
+      "p50": 2321
      }
     },
     "district": "010",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 166,
-       "p50": 272,
-       "p90": 420
+       "p10": 101,
+       "p50": 255,
+       "p90": 508
       },
       "reached": true
      }
@@ -2303,7 +2306,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 118
+       "p50": 111
       },
       "reached": true
      }
@@ -2315,16 +2318,16 @@
       "p50": 606
      },
      "missing_middle_benchmark": {
-      "p50": 830
+      "p50": 826
      }
     },
     "district": "012",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 131,
-       "p50": 212,
-       "p90": 325
+       "p10": 65,
+       "p50": 195,
+       "p90": 421
       },
       "reached": true
      }
@@ -2334,7 +2337,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 144
+       "p50": 124
       },
       "reached": true
      }
@@ -2344,7 +2347,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 154
+       "p50": 147
       },
       "reached": true
      }
@@ -2356,16 +2359,16 @@
       "p50": 2516
      },
      "missing_middle_benchmark": {
-      "p50": 2724
+      "p50": 2720
      }
     },
     "district": "015",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 22,
-       "p50": 200,
-       "p90": 403
+       "p10": 21,
+       "p50": 197,
+       "p90": 408
       },
       "reached": true
      }
@@ -2377,16 +2380,16 @@
       "p50": 85
      },
      "missing_middle_benchmark": {
-      "p50": 294
+      "p50": 291
      }
     },
     "district": "016",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 101,
-       "p50": 190,
-       "p90": 330
+       "p10": 55,
+       "p50": 174,
+       "p90": 388
       },
       "reached": true
      }
@@ -2396,7 +2399,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 163
+       "p50": 141
       },
       "reached": true
      }
@@ -2408,16 +2411,16 @@
       "p50": -1147
      },
      "missing_middle_benchmark": {
-      "p50": -948
+      "p50": -953
      }
     },
     "district": "018",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 31,
-       "p50": 191,
-       "p90": 370
+       "p10": 24,
+       "p50": 183,
+       "p90": 385
       },
       "reached": true
      }
@@ -2429,16 +2432,37 @@
       "p50": -1248
      },
      "missing_middle_benchmark": {
-      "p50": -1000
+      "p50": -988
      }
     },
     "district": "019",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 29,
-       "p50": 240,
-       "p90": 472
+       "p10": 25,
+       "p50": 211,
+       "p90": 526
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "current_law": {
+      "p50": 1028
+     },
+     "missing_middle_benchmark": {
+      "p50": 1226
+     }
+    },
+    "district": "020",
+    "homes_added_five_year": {
+     "missing_middle_benchmark": {
+      "homes_added_five_year": {
+       "p10": 63,
+       "p50": 173,
+       "p90": 359
       },
       "reached": true
      }
@@ -2448,7 +2472,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 175
+       "p50": 106
       },
       "reached": true
      }
@@ -2458,17 +2482,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 108
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "missing_middle_benchmark": {
-      "homes_added_five_year": {
-       "p50": 75
+       "p50": 71
       },
       "reached": true
      }
@@ -2485,21 +2499,10 @@
     }
    },
    {
-    "balance_2027_2031": {
-     "current_law": {
-      "p50": 136
-     },
-     "missing_middle_benchmark": {
-      "p50": 340
-     }
-    },
-    "district": "024",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 119,
-       "p50": 194,
-       "p90": 305
+       "p50": 173
       },
       "reached": true
      }
@@ -2509,7 +2512,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 140
+       "p50": 139
       },
       "reached": true
      }
@@ -2519,7 +2522,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 62
+       "p50": 61
       },
       "reached": true
      }
@@ -2529,7 +2532,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 92
+       "p50": 89
       },
       "reached": true
      }
@@ -2539,7 +2542,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 164
+       "p50": 148
       },
       "reached": true
      }
@@ -2549,7 +2552,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 111
+       "p50": 109
       },
       "reached": true
      }
@@ -2569,7 +2572,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 167
+       "p50": 154
       },
       "reached": true
      }
@@ -2601,16 +2604,16 @@
       "p50": -1798
      },
      "missing_middle_benchmark": {
-      "p50": -1590
+      "p50": -1584
      }
     },
     "district": "034",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 53,
-       "p50": 197,
-       "p90": 383
+       "p10": 43,
+       "p50": 184,
+       "p90": 403
       },
       "reached": true
      }
@@ -2630,7 +2633,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 151
+       "p50": 133
       },
       "reached": true
      }
@@ -2640,7 +2643,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 85
+       "p50": 77
       },
       "reached": true
      }
@@ -2650,7 +2653,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 86
+       "p50": 70
       },
       "reached": true
      }
@@ -2660,7 +2663,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 60
+       "p50": 58
       },
       "reached": true
      }
@@ -2670,7 +2673,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 170
+       "p50": 169
       },
       "reached": true
      }
@@ -2680,7 +2683,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 66
+       "p50": 64
       },
       "reached": true
      }
@@ -2690,7 +2693,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 86
+       "p50": 64
       },
       "reached": true
      }
@@ -2700,7 +2703,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 86
+       "p50": 62
       },
       "reached": true
      }
@@ -2712,16 +2715,16 @@
       "p50": -869
      },
      "missing_middle_benchmark": {
-      "p50": -612
+      "p50": -627
      }
     },
     "district": "044",
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p10": 70,
-       "p50": 234,
-       "p90": 441
+       "p10": 43,
+       "p50": 201,
+       "p90": 500
       },
       "reached": true
      }
@@ -2731,7 +2734,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 85
+       "p50": 76
       },
       "reached": true
      }
@@ -2751,7 +2754,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 74
+       "p50": 72
       },
       "reached": true
      }
@@ -2761,7 +2764,7 @@
     "homes_added_five_year": {
      "missing_middle_benchmark": {
       "homes_added_five_year": {
-       "p50": 151
+       "p50": 146
       },
       "reached": true
      }
@@ -2834,8 +2837,12 @@
  },
  "outcome": "housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not",
  "reproduce": {
-  "command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market",
-  "model_code_sha256": "c29ee32d93ddef66",
+  "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market",
+  "model_code_sha256": "4ad150e3b5c8b2ef",
+  "district_basis_places": [
+   "4260000:42101",
+   "4261000:42003"
+  ],
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -3024,7 +3031,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "c8a13c8d6af4",
+ "run_id": "db0c580346f6",
  "scenarios": [
   {
    "scenario": "adu_benchmark"
@@ -3682,9 +3689,9 @@
       "evidence": "sourced",
       "low_value": 1.5482514617360645,
       "high_value": 3.2280576956740594,
-      "result_at_low": 4335,
-      "result_at_high": 9034,
-      "swing": 4699
+      "result_at_low": 4398,
+      "result_at_high": 9167,
+      "swing": 4769
      },
      {
       "id": "yield_dispersion",
@@ -3692,9 +3699,9 @@
       "evidence": "derived",
       "low_value": 0.5046280612662988,
       "high_value": 1.4966991727168157,
-      "result_at_low": 4512,
-      "result_at_high": 8014,
-      "swing": 3503
+      "result_at_low": 4542,
+      "result_at_high": 8142,
+      "swing": 3599
      },
      {
       "id": "mm_ramp_years",
@@ -3702,9 +3709,9 @@
       "evidence": "judgment",
       "low_value": 2.316579610807821,
       "high_value": 4.7006630533142015,
-      "result_at_low": 7199,
-      "result_at_high": 5243,
-      "swing": 1956
+      "result_at_low": 7196,
+      "result_at_high": 5240,
+      "swing": 1955
      },
      {
       "id": "parking_cost_per_space",
@@ -3712,9 +3719,9 @@
       "evidence": "derived",
       "low_value": 9883.940221986677,
       "high_value": 37458.26223800013,
-      "result_at_low": 6977,
-      "result_at_high": 5464,
-      "swing": 1512
+      "result_at_low": 6939,
+      "result_at_high": 5456,
+      "swing": 1483
      },
      {
       "id": "mm_land_to_median_value",
@@ -3722,9 +3729,9 @@
       "evidence": "judgment",
       "low_value": 0.6394507651776076,
       "high_value": 0.9631206831056625,
-      "result_at_low": 5863,
-      "result_at_high": 6616,
-      "swing": 752
+      "result_at_low": 5914,
+      "result_at_high": 6650,
+      "swing": 735
      },
      {
       "id": "mm_share_penciling_portland",
@@ -3732,9 +3739,9 @@
       "evidence": "judgment",
       "low_value": 0.02722815595753491,
       "high_value": 0.09250734623707832,
-      "result_at_low": 5876,
-      "result_at_high": 6578,
-      "swing": 702
+      "result_at_low": 5898,
+      "result_at_high": 6624,
+      "swing": 726
      },
      {
       "id": "parking_spaces_required_per_unit",
@@ -3742,9 +3749,9 @@
       "evidence": "judgment",
       "low_value": 1.1062709849560632,
       "high_value": 1.8978394045028835,
-      "result_at_low": 6632,
-      "result_at_high": 5964,
-      "swing": 668
+      "result_at_low": 6596,
+      "result_at_high": 5873,
+      "swing": 724
      },
      {
       "id": "fees_per_unit_portland",
@@ -3752,9 +3759,9 @@
       "evidence": "sourced",
       "low_value": 17049.81143041514,
       "high_value": 31360.705937398598,
-      "result_at_low": 5987,
-      "result_at_high": 6592,
-      "swing": 605
+      "result_at_low": 5998,
+      "result_at_high": 6559,
+      "swing": 561
      },
      {
       "id": "fees_pool_z_suburban",
@@ -3763,8 +3770,8 @@
       "low_value": -1.4046262702851442,
       "high_value": 1.1619257410464006,
       "result_at_low": 6498,
-      "result_at_high": 5935,
-      "swing": 563
+      "result_at_high": 5970,
+      "swing": 528
      },
      {
       "id": "mm_substitution_share",
@@ -3772,9 +3779,9 @@
       "evidence": "judgment",
       "low_value": 0.011061114964541048,
       "high_value": 0.08920474737184124,
-      "result_at_low": 6471,
-      "result_at_high": 5960,
-      "swing": 511
+      "result_at_low": 6515,
+      "result_at_high": 6000,
+      "swing": 515
      },
      {
       "id": "mm_hard_cost_per_unit_portland",
@@ -3782,19 +3789,9 @@
       "evidence": "sourced",
       "low_value": 193996.5703542286,
       "high_value": 268462.5917088997,
-      "result_at_low": 6472,
-      "result_at_high": 6072,
-      "swing": 400
-     },
-     {
-      "id": "parking_share_dropped",
-      "label": "Share of required spaces developers stop building when minimums are removed",
-      "evidence": "sourced",
-      "low_value": 0.22921883422601969,
-      "high_value": 0.3818687918342184,
-      "result_at_low": 6143,
-      "result_at_high": 6380,
-      "swing": 237
+      "result_at_low": 6450,
+      "result_at_high": 6076,
+      "swing": 375
      },
      {
       "id": "mm_units_per_project",
@@ -3802,9 +3799,19 @@
       "evidence": "judgment",
       "low_value": 2.9547814348611627,
       "high_value": 5.064261301633466,
-      "result_at_low": 6101,
-      "result_at_high": 6305,
-      "swing": 204
+      "result_at_low": 6071,
+      "result_at_high": 6328,
+      "swing": 257
+     },
+     {
+      "id": "parking_share_dropped",
+      "label": "Share of required spaces developers stop building when minimums are removed",
+      "evidence": "sourced",
+      "low_value": 0.22921883422601969,
+      "high_value": 0.3818687918342184,
+      "result_at_low": 6139,
+      "result_at_high": 6365,
+      "swing": 227
      },
      {
       "id": "fees_pool_z_rural",
@@ -3812,29 +3819,9 @@
       "evidence": "derived",
       "low_value": -1.2556185171495606,
       "high_value": 1.2162790085278439,
-      "result_at_low": 6296,
-      "result_at_high": 6174,
-      "swing": 121
-     },
-     {
-      "id": "ins_per_unit_2_4",
-      "label": "Property insurance per home per year, 2–4 unit rentals (national median)",
-      "evidence": "sourced",
-      "low_value": 609.6196819019069,
-      "high_value": 1037.448828611842,
-      "result_at_low": 6193,
-      "result_at_high": 6296,
-      "swing": 103
-     },
-     {
-      "id": "risk_premium_small_builder",
-      "label": "Return a small builder or homeowner needs above the 10-year Treasury",
-      "evidence": "judgment",
-      "low_value": 0.03091361971083097,
-      "high_value": 0.038813888689037415,
-      "result_at_low": 6196,
-      "result_at_high": 6292,
-      "swing": 97
+      "result_at_low": 6302,
+      "result_at_high": 6214,
+      "swing": 88
      },
      {
       "id": "hz_seismic_d_middle",
@@ -3842,19 +3829,29 @@
       "evidence": "sourced",
       "low_value": 0.008624220929776648,
       "high_value": 0.01987555120692173,
-      "result_at_low": 6230,
-      "result_at_high": 6302,
-      "swing": 72
+      "result_at_low": 6228,
+      "result_at_high": 6311,
+      "swing": 83
      },
      {
-      "id": "soft_cost_share",
-      "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
-      "evidence": "derived",
-      "low_value": 0.20315645234938712,
-      "high_value": 0.22698188207135536,
-      "result_at_low": 6267,
-      "result_at_high": 6222,
-      "swing": 45
+      "id": "risk_premium_small_builder",
+      "label": "Return a small builder or homeowner needs above the 10-year Treasury",
+      "evidence": "judgment",
+      "low_value": 0.03091361971083097,
+      "high_value": 0.038813888689037415,
+      "result_at_low": 6223,
+      "result_at_high": 6290,
+      "swing": 66
+     },
+     {
+      "id": "ins_per_unit_2_4",
+      "label": "Property insurance per home per year, 2–4 unit rentals (national median)",
+      "evidence": "sourced",
+      "low_value": 609.6196819019069,
+      "high_value": 1037.448828611842,
+      "result_at_low": 6228,
+      "result_at_high": 6294,
+      "swing": 66
      },
      {
       "id": "hz_cost_in_valuation_share",
@@ -3863,8 +3860,18 @@
       "low_value": 0.2981965804938227,
       "high_value": 0.7006560558453202,
       "result_at_low": 6278,
-      "result_at_high": 6236,
-      "swing": 43
+      "result_at_high": 6242,
+      "swing": 36
+     },
+     {
+      "id": "soft_cost_share",
+      "label": "Soft costs (design, permits, insurance, overhead) as a share of construction cost",
+      "evidence": "derived",
+      "low_value": 0.20315645234938712,
+      "high_value": 0.22698188207135536,
+      "result_at_low": 6291,
+      "result_at_high": 6257,
+      "swing": 34
      },
      {
       "id": "fees_pool_z_urban",
@@ -3872,19 +3879,9 @@
       "evidence": "derived",
       "low_value": -1.2255658006793497,
       "high_value": 1.3471083260175503,
-      "result_at_low": 6256,
-      "result_at_high": 6216,
-      "swing": 39
-     },
-     {
-      "id": "mm_rent_to_median_ratio",
-      "label": "A new middle-housing home's rent relative to the county median gross rent",
-      "evidence": "judgment",
-      "low_value": 1.0238045043614692,
-      "high_value": 1.2707284848811107,
-      "result_at_low": 6247,
-      "result_at_high": 6214,
-      "swing": 33
+      "result_at_low": 6281,
+      "result_at_high": 6251,
+      "swing": 30
      },
      {
       "id": "opex_vacancy_share",
@@ -3892,9 +3889,19 @@
       "evidence": "judgment",
       "low_value": 0.2656680017488543,
       "high_value": 0.38668706885306164,
-      "result_at_low": 6221,
-      "result_at_high": 6253,
-      "swing": 32
+      "result_at_low": 6261,
+      "result_at_high": 6288,
+      "swing": 27
+     },
+     {
+      "id": "mm_rent_to_median_ratio",
+      "label": "A new middle-housing home's rent relative to the county median gross rent",
+      "evidence": "judgment",
+      "low_value": 1.0238045043614692,
+      "high_value": 1.2707284848811107,
+      "result_at_low": 6287,
+      "result_at_high": 6260,
+      "swing": 27
      },
      {
       "id": "mm_construction_months",
@@ -3902,9 +3909,9 @@
       "evidence": "judgment",
       "low_value": 12.56741942530498,
       "high_value": 17.333984380122274,
-      "result_at_low": 6254,
-      "result_at_high": 6230,
-      "swing": 24
+      "result_at_low": 6278,
+      "result_at_high": 6260,
+      "swing": 18
      },
      {
       "id": "construction_rate_spread",
@@ -3912,29 +3919,9 @@
       "evidence": "judgment",
       "low_value": 0.021692230564076456,
       "high_value": 0.03809074067883193,
-      "result_at_low": 6254,
-      "result_at_high": 6237,
-      "swing": 16
-     },
-     {
-      "id": "hz_flood_new_building_share",
-      "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
-      "evidence": "judgment",
-      "low_value": 0.3659942632913589,
-      "high_value": 0.9228922014869748,
-      "result_at_low": 6248,
-      "result_at_high": 6236,
-      "swing": 12
-     },
-     {
-      "id": "ins_trend_z",
-      "label": "Standard normal draw of the sourced 2022→2024 homeowners-premium trend (shared by every state in a draw; E-136)",
-      "evidence": "derived",
-      "low_value": -1.2651101313653497,
-      "high_value": 1.312716628662791,
-      "result_at_low": 6242,
-      "result_at_high": 6248,
-      "swing": 7
+      "result_at_low": 6273,
+      "result_at_high": 6258,
+      "swing": 15
      },
      {
       "id": "hz_cold_cz5_middle",
@@ -3942,8 +3929,28 @@
       "evidence": "derived",
       "low_value": 0.0031472257126856753,
       "high_value": 0.00639924528628698,
-      "result_at_low": 6246,
-      "result_at_high": 6240,
+      "result_at_low": 6269,
+      "result_at_high": 6261,
+      "swing": 8
+     },
+     {
+      "id": "hz_flood_new_building_share",
+      "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+      "evidence": "judgment",
+      "low_value": 0.3659942632913589,
+      "high_value": 0.9228922014869748,
+      "result_at_low": 6274,
+      "result_at_high": 6266,
+      "swing": 8
+     },
+     {
+      "id": "ins_trend_z",
+      "label": "Standard normal draw of the sourced 2022→2024 homeowners-premium trend (shared by every state in a draw; E-136)",
+      "evidence": "derived",
+      "low_value": -1.2651101313653497,
+      "high_value": 1.312716628662791,
+      "result_at_low": 6266,
+      "result_at_high": 6272,
       "swing": 6
      },
      {
@@ -3952,8 +3959,8 @@
       "evidence": "derived",
       "low_value": 0.0035707727845946994,
       "high_value": 0.014657782601613814,
-      "result_at_low": 6242,
-      "result_at_high": 6242,
+      "result_at_low": 6269,
+      "result_at_high": 6268,
       "swing": 1
      },
      {
@@ -3962,8 +3969,8 @@
       "evidence": "derived",
       "low_value": 0.0276471851208067,
       "high_value": 0.04669526070805944,
-      "result_at_low": 6242,
-      "result_at_high": 6242,
+      "result_at_low": 6269,
+      "result_at_high": 6269,
       "swing": 0
      },
      {
@@ -3972,8 +3979,8 @@
       "evidence": "judgment",
       "low_value": 0.07369110460207752,
       "high_value": 0.1376798273787096,
-      "result_at_low": 6242,
-      "result_at_high": 6242,
+      "result_at_low": 6269,
+      "result_at_high": 6269,
       "swing": 0
      },
      {
@@ -3982,8 +3989,8 @@
       "evidence": "derived",
       "low_value": 1.2433226888909612,
       "high_value": 1.3572960299603607,
-      "result_at_low": 6242,
-      "result_at_high": 6242,
+      "result_at_low": 6269,
+      "result_at_high": 6269,
       "swing": 0
      }
     ]
@@ -3997,8 +4004,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9023251,
-  "full_run_sha256": "3d362ceeab50745810a3f24916a8326976f10ab1da3ea59c8514f7803caf4940",
+  "full_run_bytes": 9088212,
+  "full_run_sha256": "9da02ed3307441eb1cd3265b6d1dddc99e702b11561de03ec01e47a9881fb84e",
   "remake": "make briefs-runs"
  }
 }

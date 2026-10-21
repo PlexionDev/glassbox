@@ -59,13 +59,15 @@ test("nested reach: with increments proportional to reach, a bill reaching a sup
     { district: "3", parts: [{ county: "B", share: 0.3 }] }, { district: "4", parts: [{ county: "B", share: 0.2 }] }], upper: [] };
   const out = { lower: new Map([["B", new Map([["3", 0.7], ["4", 0.3]])]]), upper: new Map([["B", new Map()]]) };
   const ins = { lower: new Map([["B", new Map([["2", 0.9], ["4", 0.1]])]]), upper: new Map([["B", new Map()]]) };
+  // E-176: the same holds with the hurdle split (common random numbers; outside and inside components split separately)
+  for (const alloc of [undefined, { seed: 3, kappa: () => 3, zeroLogit: () => [0.4, -0.8] as [number, number], experiment: "E-176" }])
   for (const [basis, id] of [["lots", "adu_all_types"], ["units", "fee_benchmark"]] as const) {
     const f = { lots: 0.62, units: 0.48 }[basis];
     const full = [yd(10, 20, 30, 40), yd(100, 150, 220, 300)];
     const narrow = [full[0]!, [Float64Array.from(full[1]![0]!, (x) => x * f)]];
     const run = (exclude: { place: string; county: string }[], draws: Float64Array[][], split?: boolean) => districtIncrements({ shares: sh, outside: out, exclude,
       scenarios: [{ id, exclusionApplies: true, counties: [{ geoid: "A" }, { geoid: "B" }], countyYearDraws: draws }], draws: D,
-      ...(split ? { split: { reach: new Map([["B", { lots: 0.62, units: 0.48 }]]), inside: ins } } : {}) }) as any;
+      ...(split ? { split: { reach: new Map([["B", { lots: 0.62, units: 0.48 }]]), inside: ins } } : {}), ...(alloc ? { allocation: alloc } : {}) }) as any;
     const sub = run([{ place: "P", county: "B" }], narrow), sup = run([], full, true);
     for (const o of [sub, sup]) assert.equal(o.checks.districts_sum_to_state_per_draw[`lower:${id}`], true);
     for (const r of sup.lower) {

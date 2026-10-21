@@ -705,12 +705,15 @@
   ]
  },
  "district_increments": {
+  "allocation_uncertainty": {
+   "experiment": "E-176"
+  },
   "lower": [
    {
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 5
       },
       "reached": true
      }
@@ -720,7 +723,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 5
       },
       "reached": true
      }
@@ -730,7 +733,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 5
       },
       "reached": true
      }
@@ -740,7 +743,74 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 5
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 21
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 19
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 7
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 28
       },
       "reached": true
      }
@@ -751,6 +821,241 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p50": 28
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": -199
+     },
+     "current_law": {
+      "p50": -314
+     }
+    },
+    "district": "013",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 5,
+       "p50": 63,
+       "p90": 311
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 2,
+       "p50": 33,
+       "p90": 165
+      }
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 13
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 16
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 52
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 8
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 3
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 22
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 12
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": -206
+     },
+     "current_law": {
+      "p50": -315
+     }
+    },
+    "district": "026",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 5,
+       "p50": 61,
+       "p90": 294
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 1,
+       "p50": 32,
+       "p90": 157
+      }
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 1
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 12
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": 583
+     },
+     "current_law": {
+      "p50": 495
+     }
+    },
+    "district": "029",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 3,
+       "p50": 57,
+       "p90": 286
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 1,
+       "p50": 27,
+       "p90": 138
+      }
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 12
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 55
       },
       "reached": true
      }
@@ -780,74 +1085,9 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 23
+       "p50": 8
       },
       "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 7
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 30
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 31
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": -194
-     },
-     "current_law": {
-      "p50": -314
-     }
-    },
-    "district": "013",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 35,
-       "p50": 90,
-       "p90": 238
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 18,
-       "p50": 47,
-       "p90": 128
-      }
      }
     }
    },
@@ -856,6 +1096,106 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p50": 12
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 0
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 22
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 13
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 14
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 12
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 14
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 13
       },
       "reached": true
      }
@@ -875,43 +1215,6 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 11
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 20
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 85
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
        "p50": 18
       },
       "reached": true
@@ -922,215 +1225,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 13
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 28
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": -195
-     },
-     "current_law": {
-      "p50": -315
-     }
-    },
-    "district": "026",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 35,
-       "p50": 90,
-       "p90": 239
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 18,
-       "p50": 48,
-       "p90": 128
-      }
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 11
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": 604
-     },
-     "current_law": {
-      "p50": 495
-     }
-    },
-    "district": "029",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 35,
-       "p50": 88,
-       "p90": 220
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 16,
-       "p50": 42,
-       "p90": 107
-      }
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": 616
-     },
-     "current_law": {
-      "p50": 505
-     }
-    },
-    "district": "031",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 36,
-       "p50": 90,
-       "p90": 225
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 17,
-       "p50": 43,
-       "p90": 109
-      }
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 18
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 5
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 32
+       "p50": 19
       },
       "reached": true
      }
@@ -1150,117 +1245,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 23
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 23
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 31
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 21
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 30
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 22
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 27
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 20
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 30
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 15
+       "p50": 13
       },
       "reached": true
      }
@@ -1271,126 +1256,6 @@
      "adu_all_types": {
       "homes_added_five_year": {
        "p50": 9
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 9
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 74
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 71
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 13
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 13
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 13
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 12
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 13
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 12
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 72
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 7
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 11
       },
       "reached": true
      }
@@ -1410,135 +1275,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 14
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 11
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 11
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 18
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 9
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 76
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 6
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 5
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 8
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": -196
-     },
-     "current_law": {
-      "p50": -317
-     }
-    },
-    "district": "074",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 35,
-       "p50": 91,
-       "p90": 240
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 18,
-       "p50": 48,
-       "p90": 129
-      }
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 10
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 15
+       "p50": 38
       },
       "reached": true
      }
@@ -1558,7 +1295,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 16
+       "p50": 10
       },
       "reached": true
      }
@@ -1568,7 +1305,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 12
+       "p50": 10
       },
       "reached": true
      }
@@ -1578,7 +1315,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 12
+       "p50": 10
       },
       "reached": true
      }
@@ -1588,7 +1325,27 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 22
+       "p50": 9
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 10
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 9
       },
       "reached": true
      }
@@ -1608,7 +1365,175 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 14
+       "p50": 6
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 7
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 13
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 9
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 40
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 5
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 4
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 7
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": -206
+     },
+     "current_law": {
+      "p50": -317
+     }
+    },
+    "district": "074",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 5,
+       "p50": 64,
+       "p90": 296
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 2,
+       "p50": 33,
+       "p90": 156
+      }
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 9
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 15
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 30
       },
       "reached": true
      }
@@ -1628,7 +1553,67 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 18
+       "p50": 11
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 12
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 19
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 31
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 13
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 15
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 17
       },
       "reached": true
      }
@@ -1648,157 +1633,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 44
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 44
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 27
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 27
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 25
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 28
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 27
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 27
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 28
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 30
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 31
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 33
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 31
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 30
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 29
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 29
+       "p50": 40
       },
       "reached": true
      }
@@ -1818,7 +1653,127 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 28
+       "p50": 26
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 26
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 26
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 19
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 19
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 21
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 19
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 21
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 22
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 18
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 27
       },
       "reached": true
      }
@@ -1838,7 +1793,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 30
+       "p50": 29
       },
       "reached": true
      }
@@ -1848,7 +1803,37 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 10
+       "p50": 24
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 23
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 25
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 9
       },
       "reached": true
      }
@@ -1898,7 +1883,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 9
+       "p50": 8
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 7
       },
       "reached": true
      }
@@ -1918,6 +1913,16 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
+       "p50": 39
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
        "p50": 9
       },
       "reached": true
@@ -1928,7 +1933,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 41
+       "p50": 10
       },
       "reached": true
      }
@@ -1938,7 +1943,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 13
+       "p50": 8
       },
       "reached": true
      }
@@ -1948,7 +1953,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 13
+       "p50": 11
       },
       "reached": true
      }
@@ -1958,7 +1963,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 12
+       "p50": 11
       },
       "reached": true
      }
@@ -1968,27 +1973,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 13
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 13
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 13
+       "p50": 10
       },
       "reached": true
      }
@@ -2018,6 +2003,26 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
+       "p50": 13
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 24
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
        "p50": 20
       },
       "reached": true
@@ -2028,7 +2033,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 28
+       "p50": 18
       },
       "reached": true
      }
@@ -2038,7 +2043,47 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 27
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 26
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 24
       },
       "reached": true
      }
@@ -2058,7 +2103,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 27
+       "p50": 23
       },
       "reached": true
      }
@@ -2068,7 +2113,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 27
+       "p50": 38
       },
       "reached": true
      }
@@ -2078,9 +2123,509 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 28
+       "p50": 37
       },
       "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 38
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 39
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": 21
+     },
+     "current_law": {
+      "p50": -41
+     }
+    },
+    "district": "139",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 22,
+       "p50": 58,
+       "p90": 137
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 8,
+       "p50": 27,
+       "p90": 69
+      }
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 49
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 50
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 50
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 56
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 52
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 48
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 37
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 38
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 34
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 36
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 37
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 33
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 31
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 34
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 36
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": -206
+     },
+     "current_law": {
+      "p50": -319
+     }
+    },
+    "district": "155",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 5,
+       "p50": 61,
+       "p90": 299
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 2,
+       "p50": 32,
+       "p90": 160
+      }
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": -215
+     },
+     "current_law": {
+      "p50": -332
+     }
+    },
+    "district": "156",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 6,
+       "p50": 64,
+       "p90": 314
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 2,
+       "p50": 33,
+       "p90": 165
+      }
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": -201
+     },
+     "current_law": {
+      "p50": -304
+     }
+    },
+    "district": "157",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 4,
+       "p50": 59,
+       "p90": 279
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 2,
+       "p50": 31,
+       "p90": 149
+      }
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": -201
+     },
+     "current_law": {
+      "p50": -310
+     }
+    },
+    "district": "158",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 4,
+       "p50": 58,
+       "p90": 294
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 1,
+       "p50": 30,
+       "p90": 156
+      }
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 26
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 18
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 18
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 18
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "balance_2027_2031": {
+     "adu_all_types": {
+      "p50": -207
+     },
+     "current_law": {
+      "p50": -316
+     }
+    },
+    "district": "167",
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p10": 5,
+       "p50": 61,
+       "p90": 301
+      },
+      "reached": true
+     },
+     "adu_benchmark": {
+      "homes_added_five_year": {
+       "p10": 2,
+       "p50": 32,
+       "p90": 160
+      }
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 17
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 21
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 19
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 38
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
      }
     }
    },
@@ -2097,8 +2642,36 @@
    {
     "homes_added_five_year": {
      "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 30
+       "p50": 31
       },
       "reached": true
      }
@@ -2107,8 +2680,15 @@
    {
     "homes_added_five_year": {
      "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 30
+       "p50": 0
       },
       "reached": true
      }
@@ -2117,10 +2697,24 @@
    {
     "homes_added_five_year": {
      "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 30
+       "p50": 24
       },
       "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
      }
     }
    },
@@ -2137,436 +2731,6 @@
    {
     "homes_added_five_year": {
      "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 45
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 47
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 47
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 60
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 84
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 86
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 86
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": 611
-     },
-     "current_law": {
-      "p50": 501
-     }
-    },
-    "district": "143",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 36,
-       "p50": 89,
-       "p90": 223
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 17,
-       "p50": 43,
-       "p90": 108
-      }
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 88
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 84
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 73
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 75
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 72
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 74
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 72
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 70
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 69
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 70
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 72
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": -197
-     },
-     "current_law": {
-      "p50": -319
-     }
-    },
-    "district": "155",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 36,
-       "p50": 91,
-       "p90": 241
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 18,
-       "p50": 48,
-       "p90": 130
-      }
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": -205
-     },
-     "current_law": {
-      "p50": -332
-     }
-    },
-    "district": "156",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 37,
-       "p50": 95,
-       "p90": 251
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 19,
-       "p50": 50,
-       "p90": 135
-      }
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 87
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": -192
-     },
-     "current_law": {
-      "p50": -310
-     }
-    },
-    "district": "158",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 35,
-       "p50": 89,
-       "p90": 235
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 18,
-       "p50": 47,
-       "p90": 126
-      }
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 23
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 51
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 24
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 24
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 24
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 23
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 23
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 24
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "balance_2027_2031": {
-     "adu_all_types": {
-      "p50": -195
-     },
-     "current_law": {
-      "p50": -316
-     }
-    },
-    "district": "167",
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p10": 35,
-       "p50": 90,
-       "p90": 239
-      },
-      "reached": true
-     },
-     "adu_benchmark": {
-      "homes_added_five_year": {
-       "p10": 18,
-       "p50": 48,
-       "p90": 129
-      }
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 24
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 28
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
       "reached": false
      }
     }
@@ -2575,194 +2739,9 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 24
+       "p50": 1
       },
       "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 41
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 88
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 44
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 2
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 30
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 51
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 9
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 35
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "reached": false
      }
     }
    },
@@ -2801,7 +2780,31 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 43
+       "p50": 20
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "reached": false
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 37
       },
       "reached": true
      }
@@ -2872,7 +2875,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 140
+       "p50": 101
       },
       "reached": true
      }
@@ -2888,7 +2891,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": 2478
+      "p50": 2465
      },
      "current_law": {
       "p50": 2031
@@ -2898,17 +2901,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 144,
-       "p50": 361,
-       "p90": 905
+       "p10": 103,
+       "p50": 338,
+       "p90": 984
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 67,
-       "p50": 173,
-       "p90": 439
+       "p10": 46,
+       "p50": 159,
+       "p90": 478
       }
      }
     }
@@ -2917,7 +2920,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 33
+       "p50": 4
       },
       "reached": true
      }
@@ -2927,7 +2930,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 25
+       "p50": 15
       },
       "reached": true
      }
@@ -2936,7 +2939,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": -296
+      "p50": -300
      },
      "current_law": {
       "p50": -533
@@ -2946,17 +2949,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 92,
-       "p50": 196,
-       "p90": 425
+       "p10": 45,
+       "p50": 167,
+       "p90": 485
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 41,
-       "p50": 93,
-       "p90": 209
+       "p10": 17,
+       "p50": 76,
+       "p90": 241
       }
      }
     }
@@ -2964,7 +2967,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": 2482
+      "p50": 2466
      },
      "current_law": {
       "p50": 2034
@@ -2974,17 +2977,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 144,
-       "p50": 362,
-       "p90": 906
+       "p10": 100,
+       "p50": 347,
+       "p90": 949
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 67,
-       "p50": 173,
-       "p90": 440
+       "p10": 45,
+       "p50": 167,
+       "p90": 455
       }
      }
     }
@@ -3002,7 +3005,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": 973
+      "p50": 970
      },
      "current_law": {
       "p50": 606
@@ -3012,17 +3015,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 120,
-       "p50": 297,
-       "p90": 728
+       "p10": 69,
+       "p50": 265,
+       "p90": 823
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 55,
-       "p50": 140,
-       "p90": 358
+       "p10": 31,
+       "p50": 127,
+       "p90": 403
       }
      }
     }
@@ -3031,7 +3034,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 125
+       "p50": 116
       },
       "reached": true
      }
@@ -3041,7 +3044,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 152
+       "p50": 144
       },
       "reached": true
      }
@@ -3060,7 +3063,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": 366
+      "p50": 372
      },
      "current_law": {
       "p50": 85
@@ -3070,17 +3073,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 112,
-       "p50": 239,
-       "p90": 502
+       "p10": 65,
+       "p50": 205,
+       "p90": 579
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 50,
-       "p50": 112,
-       "p90": 242
+       "p10": 27,
+       "p50": 95,
+       "p90": 279
       }
      }
     }
@@ -3088,7 +3091,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": 620
+      "p50": 625
      },
      "current_law": {
       "p50": 345
@@ -3098,17 +3101,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 106,
-       "p50": 237,
-       "p90": 543
+       "p10": 52,
+       "p50": 199,
+       "p90": 625
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 46,
-       "p50": 109,
-       "p90": 262
+       "p10": 21,
+       "p50": 92,
+       "p90": 301
       }
      }
     }
@@ -3116,7 +3119,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": -916
+      "p50": -915
      },
      "current_law": {
       "p50": -1147
@@ -3126,17 +3129,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 78,
-       "p50": 186,
-       "p90": 445
+       "p10": 68,
+       "p50": 183,
+       "p90": 452
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 34,
-       "p50": 84,
-       "p90": 210
+       "p10": 28,
+       "p50": 83,
+       "p90": 213
       }
      }
     }
@@ -3144,7 +3147,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": -771
+      "p50": -773
      },
      "current_law": {
       "p50": -1248
@@ -3154,17 +3157,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 139,
-       "p50": 356,
-       "p90": 944
+       "p10": 110,
+       "p50": 336,
+       "p90": 990
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 72,
-       "p50": 188,
-       "p90": 508
+       "p10": 55,
+       "p50": 178,
+       "p90": 529
       }
      }
     }
@@ -3183,7 +3186,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 83
+       "p50": 80
       },
       "reached": true
      }
@@ -3193,7 +3196,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 45
+       "p50": 44
       },
       "reached": true
      }
@@ -3212,7 +3215,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": 454
+      "p50": 449
      },
      "current_law": {
       "p50": 136
@@ -3222,17 +3225,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 117,
-       "p50": 267,
-       "p90": 621
+       "p10": 62,
+       "p50": 230,
+       "p90": 703
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 53,
-       "p50": 126,
-       "p90": 304
+       "p10": 26,
+       "p50": 109,
+       "p90": 342
       }
      }
     }
@@ -3241,7 +3244,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 97
+       "p50": 95
       },
       "reached": true
      }
@@ -3261,7 +3264,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 69
+       "p50": 67
       },
       "reached": true
      }
@@ -3271,7 +3274,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 110
+       "p50": 106
+      },
+      "reached": true
+     }
+    }
+   },
+   {
+    "homes_added_five_year": {
+     "adu_all_types": {
+      "homes_added_five_year": {
+       "p50": 59
       },
       "reached": true
      }
@@ -3291,17 +3304,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 61
-      },
-      "reached": true
-     }
-    }
-   },
-   {
-    "homes_added_five_year": {
-     "adu_all_types": {
-      "homes_added_five_year": {
-       "p50": 136
+       "p50": 128
       },
       "reached": true
      }
@@ -3331,7 +3334,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 166
+       "p50": 164
       },
       "reached": true
      }
@@ -3341,7 +3344,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 53
+       "p50": 49
       },
       "reached": true
      }
@@ -3351,7 +3354,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 128
+       "p50": 122
       },
       "reached": true
      }
@@ -3361,7 +3364,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 83
+       "p50": 77
       },
       "reached": true
      }
@@ -3371,7 +3374,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 74
+       "p50": 65
       },
       "reached": true
      }
@@ -3381,7 +3384,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 52
+       "p50": 51
       },
       "reached": true
      }
@@ -3401,7 +3404,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 45
+       "p50": 42
       },
       "reached": true
      }
@@ -3411,7 +3414,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 43
+       "p50": 32
       },
       "reached": true
      }
@@ -3421,7 +3424,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 34
+       "p50": 21
       },
       "reached": true
      }
@@ -3430,7 +3433,7 @@
    {
     "balance_2027_2031": {
      "adu_all_types": {
-      "p50": -424
+      "p50": -441
      },
      "current_law": {
       "p50": -869
@@ -3440,17 +3443,17 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p10": 165,
-       "p50": 367,
-       "p90": 862
+       "p10": 111,
+       "p50": 336,
+       "p90": 960
       },
       "reached": true
      },
      "adu_benchmark": {
       "homes_added_five_year": {
-       "p10": 83,
-       "p50": 189,
-       "p90": 458
+       "p10": 54,
+       "p50": 172,
+       "p90": 496
       }
      }
     }
@@ -3459,7 +3462,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 84
+       "p50": 76
       },
       "reached": true
      }
@@ -3479,7 +3482,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 75
+       "p50": 73
       },
       "reached": true
      }
@@ -3489,7 +3492,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 133
+       "p50": 124
       },
       "reached": true
      }
@@ -3568,8 +3571,12 @@
  },
  "outcome": "housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not",
  "reproduce": {
-  "command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
-  "model_code_sha256": "c29ee32d93ddef66",
+  "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+  "model_code_sha256": "4ad150e3b5c8b2ef",
+  "district_basis_places": [
+   "4260000:42101",
+   "4261000:42003"
+  ],
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -3758,7 +3765,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "21a94fc142c8",
+ "run_id": "aa8552065e95",
  "scenarios": [
   {
    "current_law_alone_five_year": {
@@ -3822,9 +3829,9 @@
       "evidence": "derived",
       "low_value": 0.45225658642468236,
       "high_value": 0.957448820246833,
-      "result_at_low": 2355,
-      "result_at_high": 4512,
-      "swing": 2157
+      "result_at_low": 2399,
+      "result_at_high": 4588,
+      "swing": 2189
      },
      {
       "id": "yield_dispersion",
@@ -3832,9 +3839,9 @@
       "evidence": "derived",
       "low_value": 0.5046280612662988,
       "high_value": 1.4966991727168157,
-      "result_at_low": 2403,
-      "result_at_high": 4175,
-      "swing": 1773
+      "result_at_low": 2418,
+      "result_at_high": 4251,
+      "swing": 1833
      },
      {
       "id": "adu_ramp_years",
@@ -3842,9 +3849,9 @@
       "evidence": "derived",
       "low_value": 2.418629761878401,
       "high_value": 5.590620043501258,
-      "result_at_low": 4204,
-      "result_at_high": 2662,
-      "swing": 1542
+      "result_at_low": 4221,
+      "result_at_high": 2673,
+      "swing": 1548
      },
      {
       "id": "local_adu_unknown_in_force",
@@ -3852,9 +3859,9 @@
       "evidence": "judgment",
       "low_value": 0.016909494896903843,
       "high_value": 0.2033860380239134,
-      "result_at_low": 3635,
-      "result_at_high": 3021,
-      "swing": 613
+      "result_at_low": 3675,
+      "result_at_high": 3050,
+      "swing": 626
      },
      {
       "id": "adu_uptake_home_value_elasticity",
@@ -3862,9 +3869,9 @@
       "evidence": "derived",
       "low_value": 1.0738779137720769,
       "high_value": 2.0209281505042824,
-      "result_at_low": 3094,
-      "result_at_high": 3669,
-      "swing": 575
+      "result_at_low": 3131,
+      "result_at_high": 3647,
+      "swing": 516
      },
      {
       "id": "adu_types_share_garage",
@@ -3872,8 +3879,8 @@
       "evidence": "derived",
       "low_value": 0.17427009502043067,
       "high_value": 0.32602468300277726,
-      "result_at_low": 3592,
-      "result_at_high": 3091,
+      "result_at_low": 3622,
+      "result_at_high": 3121,
       "swing": 501
      },
      {
@@ -3882,9 +3889,9 @@
       "evidence": "derived",
       "low_value": 0.4621763808913514,
       "high_value": 0.5991802498078499,
-      "result_at_low": 3122,
-      "result_at_high": 3526,
-      "swing": 404
+      "result_at_low": 3156,
+      "result_at_high": 3586,
+      "swing": 430
      },
      {
       "id": "adu_rent_to_median_ratio",
@@ -3892,9 +3899,9 @@
       "evidence": "judgment",
       "low_value": 0.7750206462224014,
       "high_value": 0.976267813029699,
-      "result_at_low": 3176,
-      "result_at_high": 3473,
-      "swing": 297
+      "result_at_low": 3192,
+      "result_at_high": 3502,
+      "swing": 311
      },
      {
       "id": "adu_types_share_attached",
@@ -3902,19 +3909,9 @@
       "evidence": "derived",
       "low_value": 0.09888297345643947,
       "high_value": 0.17147162540574382,
-      "result_at_low": 3435,
-      "result_at_high": 3199,
-      "swing": 236
-     },
-     {
-      "id": "adu_all_in_cost_per_sqft_ca",
-      "label": "All-in cost to build a detached ADU, per square foot (California reference)",
-      "evidence": "sourced",
-      "low_value": 270.3411368192629,
-      "high_value": 316.66427081638255,
-      "result_at_low": 3453,
-      "result_at_high": 3235,
-      "swing": 218
+      "result_at_low": 3457,
+      "result_at_high": 3225,
+      "swing": 232
      },
      {
       "id": "opex_vacancy_share",
@@ -3922,9 +3919,19 @@
       "evidence": "judgment",
       "low_value": 0.2656680017488543,
       "high_value": 0.38668706885306164,
-      "result_at_low": 3409,
-      "result_at_high": 3221,
-      "swing": 188
+      "result_at_low": 3455,
+      "result_at_high": 3252,
+      "swing": 203
+     },
+     {
+      "id": "adu_all_in_cost_per_sqft_ca",
+      "label": "All-in cost to build a detached ADU, per square foot (California reference)",
+      "evidence": "sourced",
+      "low_value": 270.3411368192629,
+      "high_value": 316.66427081638255,
+      "result_at_low": 3485,
+      "result_at_high": 3283,
+      "swing": 202
      },
      {
       "id": "adu_types_share_interior",
@@ -3932,9 +3939,9 @@
       "evidence": "derived",
       "low_value": 0.0704744000983028,
       "high_value": 0.12448051118854135,
-      "result_at_low": 3419,
-      "result_at_high": 3240,
-      "swing": 178
+      "result_at_low": 3434,
+      "result_at_high": 3252,
+      "swing": 181
      },
      {
       "id": "local_adu_partial_credit",
@@ -3942,9 +3949,9 @@
       "evidence": "judgment",
       "low_value": 0.14440491964342073,
       "high_value": 0.5495104748522862,
-      "result_at_low": 3401,
-      "result_at_high": 3254,
-      "swing": 147
+      "result_at_low": 3424,
+      "result_at_high": 3289,
+      "swing": 135
      },
      {
       "id": "ins_per_unit_1unit",
@@ -3952,8 +3959,8 @@
       "evidence": "sourced",
       "low_value": 1032.9875716945767,
       "high_value": 1856.82053107397,
-      "result_at_low": 3285,
-      "result_at_high": 3362,
+      "result_at_low": 3318,
+      "result_at_high": 3396,
       "swing": 78
      },
      {
@@ -3962,9 +3969,9 @@
       "evidence": "judgment",
       "low_value": 0.03091361971083097,
       "high_value": 0.038813888689037415,
-      "result_at_low": 3342,
-      "result_at_high": 3292,
-      "swing": 50
+      "result_at_low": 3372,
+      "result_at_high": 3335,
+      "swing": 36
      },
      {
       "id": "ins_adu_incremental_share",
@@ -3972,19 +3979,9 @@
       "evidence": "judgment",
       "low_value": 0.4028832360799351,
       "high_value": 0.5358511519421384,
-      "result_at_low": 3304,
-      "result_at_high": 3346,
-      "swing": 42
-     },
-     {
-      "id": "adu_construction_months",
-      "label": "Months to build a detached ADU",
-      "evidence": "judgment",
-      "low_value": 6.591539938934147,
-      "high_value": 11.389344507968053,
-      "result_at_low": 3329,
-      "result_at_high": 3300,
-      "swing": 29
+      "result_at_low": 3334,
+      "result_at_high": 3370,
+      "swing": 36
      },
      {
       "id": "adu_substitution_share",
@@ -3992,8 +3989,8 @@
       "evidence": "derived",
       "low_value": 0.04109923300566152,
       "high_value": 0.048844834867166356,
-      "result_at_low": 3334,
-      "result_at_high": 3307,
+      "result_at_low": 3362,
+      "result_at_high": 3335,
       "swing": 27
      },
      {
@@ -4002,29 +3999,19 @@
       "evidence": "judgment",
       "low_value": 0.2981965804938227,
       "high_value": 0.7006560558453202,
-      "result_at_low": 3336,
-      "result_at_high": 3311,
-      "swing": 24
+      "result_at_low": 3360,
+      "result_at_high": 3342,
+      "swing": 19
      },
      {
-      "id": "construction_rate_spread",
-      "label": "Construction-loan rate above the 10-year Treasury",
+      "id": "adu_construction_months",
+      "label": "Months to build a detached ADU",
       "evidence": "judgment",
-      "low_value": 0.021692230564076456,
-      "high_value": 0.03809074067883193,
-      "result_at_low": 3327,
-      "result_at_high": 3313,
-      "swing": 14
-     },
-     {
-      "id": "hz_seismic_d_adu",
-      "label": "Seismic: Seismic Design Category D0–D2 (shear walls, hold-downs) — ADU",
-      "evidence": "sourced",
-      "low_value": 0.007715566567358712,
-      "high_value": 0.01573500622181345,
-      "result_at_low": 3315,
-      "result_at_high": 3328,
-      "swing": 13
+      "low_value": 6.591539938934147,
+      "high_value": 11.389344507968053,
+      "result_at_low": 3357,
+      "result_at_high": 3341,
+      "swing": 16
      },
      {
       "id": "hz_flood_new_building_share",
@@ -4032,9 +4019,9 @@
       "evidence": "judgment",
       "low_value": 0.3659942632913589,
       "high_value": 0.9228922014869748,
-      "result_at_low": 3326,
-      "result_at_high": 3315,
-      "swing": 12
+      "result_at_low": 3357,
+      "result_at_high": 3348,
+      "swing": 9
      },
      {
       "id": "hz_seismic_e_adu",
@@ -4042,19 +4029,19 @@
       "evidence": "judgment",
       "low_value": 0.02010000234267592,
       "high_value": 0.03362859588731666,
-      "result_at_low": 3316,
-      "result_at_high": 3324,
-      "swing": 8
+      "result_at_low": 3347,
+      "result_at_high": 3353,
+      "swing": 6
      },
      {
-      "id": "adu_surface_parking_cost",
-      "label": "Cost of one surface parking space for an ADU",
-      "evidence": "derived",
-      "low_value": 3827.6788544394612,
-      "high_value": 8041.046241208226,
-      "result_at_low": 3316,
-      "result_at_high": 3323,
-      "swing": 7
+      "id": "hz_seismic_d_adu",
+      "label": "Seismic: Seismic Design Category D0–D2 (shear walls, hold-downs) — ADU",
+      "evidence": "sourced",
+      "low_value": 0.007715566567358712,
+      "high_value": 0.01573500622181345,
+      "result_at_low": 3350,
+      "result_at_high": 3356,
+      "swing": 6
      },
      {
       "id": "ins_flood_adu_incremental_share",
@@ -4062,19 +4049,19 @@
       "evidence": "judgment",
       "low_value": 0.6885751087969242,
       "high_value": 0.9192712829712072,
-      "result_at_low": 3323,
-      "result_at_high": 3319,
-      "swing": 4
+      "result_at_low": 3355,
+      "result_at_high": 3350,
+      "swing": 5
      },
      {
-      "id": "hz_wildfire_high_adu",
-      "label": "Wildfire: high exposure (moderate-tier items plus under-deck enclosure, noncombustible 0–5 ft zone; IWUIC IR1) — ADU",
-      "evidence": "derived",
-      "low_value": 0.012858258916684236,
-      "high_value": 0.038736133742047235,
-      "result_at_low": 3320,
-      "result_at_high": 3323,
-      "swing": 3
+      "id": "construction_rate_spread",
+      "label": "Construction-loan rate above the 10-year Treasury",
+      "evidence": "judgment",
+      "low_value": 0.021692230564076456,
+      "high_value": 0.03809074067883193,
+      "result_at_low": 3352,
+      "result_at_high": 3347,
+      "swing": 5
      },
      {
       "id": "adu_owner_rule_blocks_share",
@@ -4082,9 +4069,19 @@
       "evidence": "judgment",
       "low_value": 0.5530087775783613,
       "high_value": 0.9503494529286399,
-      "result_at_low": 3319,
-      "result_at_high": 3321,
+      "result_at_low": 3349,
+      "result_at_high": 3352,
       "swing": 3
+     },
+     {
+      "id": "adu_surface_parking_cost",
+      "label": "Cost of one surface parking space for an ADU",
+      "evidence": "derived",
+      "low_value": 3827.6788544394612,
+      "high_value": 8041.046241208226,
+      "result_at_low": 3349,
+      "result_at_high": 3352,
+      "swing": 2
      },
      {
       "id": "hz_cold_cz5_adu",
@@ -4092,9 +4089,9 @@
       "evidence": "derived",
       "low_value": 0.004475908334275987,
       "high_value": 0.008283014109871636,
-      "result_at_low": 3322,
-      "result_at_high": 3319,
-      "swing": 3
+      "result_at_low": 3352,
+      "result_at_high": 3350,
+      "swing": 2
      },
      {
       "id": "ins_trend_z",
@@ -4102,8 +4099,18 @@
       "evidence": "derived",
       "low_value": -1.2651101313653497,
       "high_value": 1.312716628662791,
-      "result_at_low": 3322,
-      "result_at_high": 3320,
+      "result_at_low": 3352,
+      "result_at_high": 3350,
+      "swing": 2
+     },
+     {
+      "id": "hz_wildfire_high_adu",
+      "label": "Wildfire: high exposure (moderate-tier items plus under-deck enclosure, noncombustible 0–5 ft zone; IWUIC IR1) — ADU",
+      "evidence": "derived",
+      "low_value": 0.012858258916684236,
+      "high_value": 0.038736133742047235,
+      "result_at_low": 3349,
+      "result_at_high": 3351,
       "swing": 2
      },
      {
@@ -4112,8 +4119,8 @@
       "evidence": "derived",
       "low_value": 0.0341771974047769,
       "high_value": 0.05977912684982121,
-      "result_at_low": 3320,
-      "result_at_high": 3321,
+      "result_at_low": 3350,
+      "result_at_high": 3351,
       "swing": 1
      },
      {
@@ -4122,8 +4129,8 @@
       "evidence": "judgment",
       "low_value": 0.08985293463441069,
       "high_value": 0.1661553769461694,
-      "result_at_low": 3320,
-      "result_at_high": 3321,
+      "result_at_low": 3350,
+      "result_at_high": 3350,
       "swing": 0
      },
      {
@@ -4132,8 +4139,8 @@
       "evidence": "derived",
       "low_value": 0.004662072842112604,
       "high_value": 0.01866644305418798,
-      "result_at_low": 3321,
-      "result_at_high": 3321,
+      "result_at_low": 3350,
+      "result_at_high": 3350,
       "swing": 0
      },
      {
@@ -4142,8 +4149,8 @@
       "evidence": "derived",
       "low_value": 0.014289871152667095,
       "high_value": 0.03632212637740592,
-      "result_at_low": 3321,
-      "result_at_high": 3321,
+      "result_at_low": 3350,
+      "result_at_high": 3350,
       "swing": 0
      }
     ]
@@ -4157,8 +4164,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9250873,
-  "full_run_sha256": "74b45a10a490eedc9622b09201a47d2376d6314c538ea4b7bfe0c4c132b93cab",
+  "full_run_bytes": 9284263,
+  "full_run_sha256": "ca27da31e986265cc56f98af4600bc4843e6270564fed932bbfc7627dcc3b05a",
   "remake": "make briefs-runs"
  }
 }

@@ -543,6 +543,9 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: (treeClean(ROOT, CODE_PATHS) ? freezeTagAtHead(ROOT) : null) ?? "not frozen (development run before the model freeze)", // D-229: the tag once frozen, code unchanged from it
     created, state: s.name, state_fips: s.fips, draws: null, scenarios,
     files: { draws: "draws.json", long_range: "long-range.json", ...(shapes ? { geometry: "shapes.json", districts: "districts.json" } : {}) },
+    // D-241: the district split every run behind the bundle carries (all the same, or none)
+    ...(() => { const ids = new Set(d.scenarios.map((sd) => ((runs[answers.choices.find((c) => c.id === sd.choice)!.run]!.run.district_increments as AnyRec | undefined)?.allocation_uncertainty as AnyRec | undefined)?.experiment as string | undefined));
+      return ids.size === 1 && [...ids][0] ? { allocation_experiment: [...ids][0] } : {}; })(),
     note: (overlayNote ? overlayNote + " " : "") + "District figures (D-205): each county's added homes, draw by draw, shared out to its districts by population (ACS), so each range is the district's own and districts add to the state total in every draw; district medians do not add to the state median. Homes are spread over a county's people, not placed where lots or transit are. " + shapeNote,
   };
   return { manifest, draws: { mode: "summaries", state_total, districts, detail, per_draw_check: { run_id: [...runIds].join(", "), passed: perDraw, source: "/district_increments/checks/districts_sum_to_state_per_draw" } }, longRange: longRangeFromRun(geo, null, `${s.abbr} run ${d.run}`) };

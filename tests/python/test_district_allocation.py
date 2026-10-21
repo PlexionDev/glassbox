@@ -40,13 +40,18 @@ def test_county_and_state_rows_unchanged(tmp_path):
     # (a 0 means no district keeps a median of at least 1 home once split: the skewed split's medians fall below 1)
     assert all(w_on[k] >= w_off[k] - 1e-9 or w_on[k] == 0 for k in w_off)
     assert sum(w_on[k] > w_off[k] for k in w_off) >= len(w_off) / 2
-    # the gate: by default the split applies only after a passing score (E-172 failed), so default = off
+    # the gate: by default a split applies only after its passing score (E-172 failed; E-176 passed and is adopted)
     rep = json.loads((ROOT / "validation/district_allocation.json").read_text())
+    e176p = ROOT / "validation/district_allocation_e176.json"
+    e176 = json.loads(e176p.read_text()) if e176p.exists() else {}
     default = runs["default"]
-    if rep.get("score", {}).get("pass") is True:
+    if e176.get("score", {}).get("pass") is True and not e176.get("score_void"):
+        assert default["district_increments"]["allocation_uncertainty"]["experiment"] == "E-176"
+    elif rep.get("score", {}).get("pass") is True:
         assert "allocation_uncertainty" in default["district_increments"]
     else:
         assert json.dumps(default["district_increments"], sort_keys=True) == json.dumps(off["district_increments"], sort_keys=True)
+    assert json.dumps(strip(default), sort_keys=True) == json.dumps(strip(off), sort_keys=True)
 
 
 

@@ -20,6 +20,7 @@ def test_label_tied_only_to_the_adopted_experiment():
     """E-176 rule: the label lifts only for the adopted experiment id, which must be a passed, non-void score."""
     ad = _adopted()
     assert f'ADOPTED_DISTRICT_SPLIT: string = "{ad}"' in (ROOT / "packages/law/src/render.ts").read_text()
+    assert f'ADOPTED_DISTRICT_SPLIT: string = "{ad}"' in (ROOT / "app/lib/select.ts").read_text()
     assert 'c.s[r].v(f"{di}/allocation_uncertainty/experiment") == ADOPTED_DISTRICT_SPLIT' in (ROOT / "pipeline/briefs.py").read_text()
     if ad:
         f = {"E-176": "validation/district_allocation_e176.json"}[ad]

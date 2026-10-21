@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MlMap, GeoJSONSource, MapMouseEvent } from "maplibre-gl";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
-import { DISTRICT_CAVEAT, MAP_MEASURES, chambersPresent, detailFor, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
+import { DISTRICT_CAVEAT, showDistrictCaveat, MAP_MEASURES, chambersPresent, detailFor, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { mapColors } from "../theme/map-colors.ts";
 import { MarketContext, MarketContextError, hasMarketContext, usePulse } from "./MarketContext.tsx";
@@ -166,7 +166,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
               <span className="text-small"> {unit}, {measureLabel.toLowerCase()}</span>
               {notReached.size > 0 && <><span className="map-not-reached" /><span className="text-small">0 homes (not reached by the bill)</span></>}
             </div>
-            <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built.</p>
+            {showDistrictCaveat(bundle.manifest) && <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built.</p>}
           </div>
         ) : (
           <p className="notice">District shapes are not in this bundle (they come from the districts build, <code>make districts</code>, which has not run here), so the map is not drawn. The table below holds every district; select one to see its range and long-range note.</p>
@@ -184,7 +184,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
                     return (
                       <>
                         <p>{head}: likely to be permitted over five years, 80% range {dt ? <RangeText s={st} path={`${dt.source}/homes_added_five_year`} run={s.run_id} /> : <>{formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)})</>} added {s.unit}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
-                        {dt && <DistrictDetailLines d={dt} runId={s.run_id} />}
+                        {dt && <DistrictDetailLines d={dt} runId={s.run_id} caveat={showDistrictCaveat(bundle.manifest)} />}
                       </>
                     );
                   })()}

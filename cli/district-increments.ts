@@ -218,35 +218,71 @@ export function districtIncrements(a: {
       a.shares[ch].forEach((_, di) => {
         for (const p of partsOf(di, s.exclusionApplies, s.id)) if (p.share > 0) (byCounty.get(p.county) ?? byCounty.set(p.county, []).get(p.county)!).push({ di, share: p.share });
       });
-      for (const [county, parts] of byCounty) {
-        const kappa = a.allocation.kappa(county);
-        if (parts.length < 2 || !(kappa > 0) || !totals[k]!.has(county)) continue;
+      const diOf = new Map(a.shares[ch].map((x, di) => [x.district, di]));
+      // One random split of a group of parts (shares sum S) of a county's draw; lamScale(d) = the group's homes in draw d.
+      // E-176: common random numbers - each part's draw d uses its own stream keyed by chamber, county, component,
+      // district and draw (not the scenario), so runs over nested sets of places (D-229) draw the same randomness.
+      const splitGroup = (county: string, comp: string, parts: { di: number; share: number }[], lamScale: (d: number) => number) => {
+        const kappa = a.allocation!.kappa(county);
         const S = parts.reduce((t, p) => t + p.share, 0);
-        const rng = makeRng(streamSeed(a.allocation.seed, `alloc:${ch}:${s.id}:${county}`));
         const ws = parts.map(() => new Float64Array(a.draws));
+        if (parts.length < 2 || !(kappa > 0)) { parts.forEach((p, j) => ws[j]!.fill(p.share)); return ws; }
+        const zl = a.allocation!.zeroLogit?.(county);
+        const rng = makeRng(streamSeed(a.allocation!.seed, `alloc:${ch}:${s.id}:${county}:${comp}`));
+        const partRng = (di: number, d: number) => makeRng(streamSeed(a.allocation!.seed, `alloc176:${ch}:${county}:${comp}:${a.shares[ch][di]!.district}:${d}`));
         const g = new Float64Array(parts.length);
-        const zl = a.allocation.zeroLogit?.(county);
-        const tot = totals[k]!.get(county)!;
         const on = new Uint8Array(parts.length);
         for (let d = 0; d < a.draws; d++) {
           let sum = 0, sPos = S, nOn = parts.length;
+          const prs = zl ? parts.map((p) => partRng(p.di, d)) : null;
           if (zl) {
             sPos = 0; nOn = 0;
             for (let j = 0; j < parts.length; j++) {
-              const lam = Math.max(parts[j]!.share * Math.max(tot[d]!, 0), 1e-6);
-              on[j] = rng() >= 1 / (1 + Math.exp(-(zl[0] + zl[1] * Math.log(lam)))) ? 1 : 0;
+              const lam = Math.max(((parts[j]!.share / S) * Math.max(lamScale(d), 0)), 1e-6);
+              on[j] = prs![j]!() >= 1 / (1 + Math.exp(-(zl[0] + zl[1] * Math.log(lam)))) ? 1 : 0;
               if (on[j]) { sPos += parts[j]!.share; nOn++; }
             }
           } else on.fill(1);
           if (nOn === 0) { for (let j = 0; j < parts.length; j++) ws[j]![d] = parts[j]!.share; continue; } // all zero: fixed shares (E-176)
-          for (let j = 0; j < parts.length; j++) { g[j] = on[j] ? gammaDraw((kappa * parts[j]!.share) / sPos, rng) : 0; sum += g[j]!; }
+          for (let j = 0; j < parts.length; j++) { g[j] = on[j] ? gammaDraw((kappa * parts[j]!.share) / sPos, prs ? prs[j]! : rng) : 0; sum += g[j]!; }
           for (let j = 0; j < parts.length; j++) ws[j]![d] = sum > 0 ? (S * g[j]!) / sum : parts[j]!.share;
+        }
+        return ws;
+      };
+      const fromMap = (mp: Map<string, number> | undefined) =>
+        [...(mp ?? new Map()).entries()].filter(([dist, w]) => w > 0 && diOf.has(dist)).map(([dist, w]) => ({ di: diOf.get(dist)!, share: w }));
+      for (const [county, parts] of byCounty) {
+        if (!totals[k]!.has(county)) continue;
+        const tot = totals[k]!.get(county)!;
+        const S = parts.reduce((t, p) => t + p.share, 0);
+        const weights = new Map<number, Float64Array>();
+        const add = (di: number, w: Float64Array, f: number) => {
+          const cur = weights.get(di) ?? new Float64Array(a.draws);
+          for (let d = 0; d < a.draws; d++) cur[d]! += f * w[d]!;
+          weights.set(di, cur);
+        };
+        if (s.exclusionApplies && excludedCounties.has(county)) {
+          // the run leaves the places out: split over the outside component only
+          const op = fromMap(a.outside[ch].get(county));
+          splitGroup(county, "out", op, (d) => tot[d]!).forEach((w, j) => add(op[j]!.di, w, 1));
+        } else if (s.exclusionApplies && splitCounties.has(county)) {
+          // D-229 basis: outside and inside components split separately, then combined by the reach share, so a run that
+          // excludes the places (outside component alone) never shows more homes in a district than one that reaches them
+          const o = a.outside[ch].get(county), i = a.split!.inside[ch].get(county);
+          const basis = REACH_BASIS[s.id] ?? "units";
+          const f = !o?.size ? 0 : !i?.size ? 1 : a.split!.reach.get(county)![basis];
+          const op = fromMap(o), ip = fromMap(i);
+          if (f > 0) splitGroup(county, "out", op, (d) => f * tot[d]!).forEach((w, j) => add(op[j]!.di, w, f / Math.max(1e-300, op.reduce((t, p) => t + p.share, 0))));
+          if (f < 1) splitGroup(county, "in", ip, (d) => (1 - f) * tot[d]!).forEach((w, j) => add(ip[j]!.di, w, (1 - f) / Math.max(1e-300, ip.reduce((t, p) => t + p.share, 0))));
+        } else {
+          splitGroup(county, "all", parts, (d) => S * tot[d]!).forEach((w, j) => add(parts[j]!.di, w, 1));
         }
         // every draw: the county's parts add to the fixed-share total (so districts add to the county draw by draw)
         let okCounty = true;
-        for (let d = 0; d < a.draws; d++) { let t = 0; for (let j = 0; j < parts.length; j++) t += ws[j]![d]!; if (Math.abs(t - S) > 1e-9 * Math.max(1, S)) okCounty = false; }
+        const ws = [...weights.values()];
+        for (let d = 0; d < a.draws; d++) { let t = 0; for (const w of ws) t += w[d]!; if (Math.abs(t - S) > 1e-9 * Math.max(1, S)) okCounty = false; }
         countySumOk[`${ch}:${s.id}`] = (countySumOk[`${ch}:${s.id}`] ?? true) && okCounty;
-        parts.forEach((p, j) => m.set(`${p.di}|${county}`, ws[j]!));
+        for (const [di, w] of weights) m.set(`${di}|${county}`, w);
       }
       return m;
     });

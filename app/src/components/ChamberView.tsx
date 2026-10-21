@@ -4,7 +4,7 @@
  */
 import { Fragment, useMemo, useState } from "react";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
-import { DISTRICT_CAVEAT, chambersPresent, detailFor, districtIds, districtName, statFor } from "../../lib/select.ts";
+import { DISTRICT_CAVEAT, showDistrictCaveat, chambersPresent, detailFor, districtIds, districtName, statFor } from "../../lib/select.ts";
 import { formatCount, summarize } from "../../lib/stats.ts";
 import { RangeBar } from "./RangeBar.tsx";
 
@@ -74,7 +74,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
       </div>
 
       <div className="table-wrap">
-        <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built.</p>
+        {showDistrictCaveat(bundle.manifest) && <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built.</p>}
         <table className="data-table">
           <caption>{CHAMBER_LABEL[chamber]} districts: 80% range and median by bill</caption>
           <thead>
