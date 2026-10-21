@@ -30,6 +30,8 @@ export interface Check {
   plausible_range: { green?: [number, number]; red?: [number, number]; alternative?: string }; review: string;
   basis: { needs_turbo: boolean; interim_input: string | null; no_input: string | null; interim_view?: "likely_understated" };
   published_in?: ("full_run" | "state_extract")[]; ties?: Tie[]; required_from_turbo?: string;
+  /** Known biases, disclosed beside the check in the full brief (D-246). */
+  disclosure?: string;
 }
 export interface Lens { id: string; name: string; order: number; question: string; checks: Check[] }
 export interface Parameter { id: string; label: string; value: number; plausible_range: [number, number]; source: Source; evidence_grade: string; review: string; ties?: Tie[] }
@@ -98,7 +100,7 @@ export function present(doc: unknown, path: string[]): boolean {
   return Object.hasOwn(o, seg) && present(o[seg], rest);
 }
 
-const INPUT_DOCS: Record<string, string | null> = { run: "run", law_reach: "lawReach", law_loopholes: "lawLoopholes", law_durability: "lawDurability", lever_library: null, turbo: null };
+const INPUT_DOCS: Record<string, string | null> = { run: "run", law_reach: "lawReach", law_loopholes: "lawLoopholes", law_durability: "lawDurability", market_stock: "marketStock", lever_library: null, turbo: null };
 
 /** Every problem with the register; empty = complete and consistent. */
 export function registerErrors(reg: Register, schemas: Record<string, Schema>): string[] {
@@ -269,6 +271,7 @@ export function registerMarkdown(reg: Register): string {
       if (c.published_in) L.push(`- **Carried by:** ${c.published_in.includes("state_extract") ? "full run files and the state extracts (docs/generated/runs/pa.json, nh.json)" : "full run files only (not the docs/generated/runs extracts)"}`);
       if (c.source.guide_checks) L.push(`- **Guide check:** ${c.source.guide_checks.map((g) => `\`${g}\``).join(", ")} in validation/citation_checks.json`);
       if (c.required_from_turbo) L.push(`- **Required from the turbocharger:** ${md(c.required_from_turbo)}`);
+      if (c.disclosure) L.push(`- **Known biases:** ${md(c.disclosure)}`);
       for (const t of c.ties ?? []) L.push(`- **Tied to:** the ${t.boundary} line equals ${t.parameter ? `parameter \`${t.parameter}\`` : `the model's \`${t.id}\` (${t.file}${t.scale && t.scale !== 1 ? `, × ${t.scale}` : ""})`}; a test fails if they differ`);
       L.push(`- **Turbocharger:** ${c.basis.needs_turbo ? `needed; meanwhile ${md(c.basis.interim_input ?? "not assessed")}${c.basis.interim_view ? ' (shown as "interim, likely understated", no color)' : ""}` : "not needed"}${c.basis.no_input ? `. No input: ${md(c.basis.no_input)}` : ""}`, "");
     }

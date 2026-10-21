@@ -98,10 +98,14 @@ function countyValue(c: Check, run: Doc, block: Block, prod: Product, geoid: str
     case "market.absorption": return p50(da?.absorption);
     case "market.vacancy": return num(da?.available_vacancy);
     case "market.five_year_balance": {
-      const b = lr?.[block.block]?.balance_2027_2031; const lo = num(b?.p10), hi = num(b?.p90);
-      if (lo === null || hi === null) return null;
+      // Option D (D-246): the flow balance less the headship gap; P10 less the upper (2000-rate) gap, P90 less the lower.
+      const b = lr?.[block.block]?.balance_2027_2031, st = idx["st"]!.get(geoid);
+      const lo0 = num(b?.p10), hi0 = num(b?.p90), dl = num(st?.d_low), dh = num(st?.d_high);
+      if (lo0 === null || hi0 === null || dl === null || dh === null) return null;
+      const lo = lo0 - dh, hi = hi0 - dl;
       return hi < 0 ? "shortage across the range" : lo >= 0 ? "surplus across the range" : "either way";
     }
+    case "market.vacancy_gap": { const st = idx["st"]!.get(geoid); const g = num(st?.gap_a), u = num(st?.housing_units); return g !== null && u ? g / u : null; }
     case "market.long_range": { const f = lr?.[block.block]?.likely_tips_into_surplus_2030s; return typeof f === "boolean" ? String(f) : null; }
     case "money.dscr": {
       if (noi === null || cost === null || value === null || t === null) return null;
@@ -239,13 +243,14 @@ const applies = (c: Check, kinds: string[]) => c.applies_to.some((k) => kinds.in
 const unassessed = (c: Check) => c.rule.kind === "not_assessed" || c.inputs.every((i) => i.startsWith("turbo:"));
 
 /** Every result for one block: the state, each county, each district (lower and upper chambers). */
-export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block, products: Record<string, Product>, subsidies: Subsidy[] = []): Result[] {
+export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block, products: Record<string, Product>, subsidies: Subsidy[] = [], stock: Doc | null = null): Result[] {
   const P = params(reg);
   const prod = products[block.product];
   if (!prod) throw new Error(`${block.id}: unknown product ${block.product}`);
   const idx: Record<string, Map<string, any>> = {
     vg: byGeoid(run["value_gap"]?.counties), da: byGeoid(run["demand_absorption"]?.counties), el: byGeoid(run["eligible_lots"]?.counties),
     hz: byGeoid(run["hazards"]?.counties), rent: byGeoid(run["rent_price_effects"]?.context?.rent_cross_check?.counties), lr: byGeoid(run["long_range_context"]?.counties),
+    st: byGeoid(stock?.["counties"]),
   };
   const counties = ((blockData(run, block)?.counties as any[] | undefined) ?? []).map((x) => ({ geoid: String(x.geoid), name: String(x.name ?? ""), homes: Math.max(0, p50(x.five_year_total) ?? 0) }));
   const fips = String(run["state_fips"]);

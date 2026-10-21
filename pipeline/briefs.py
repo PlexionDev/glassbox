@@ -2138,6 +2138,10 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
                      ", red ", c.n("lens", b + "/homes_share/red", "pct"), "; mixed)" if x["mixed"] else ")"]
         rows.append([[c.text("lens", b + "/label")], [c.text("lens", b + "/outcome")], value, mean, [c.text("lens", b + "/source_kind")]])
     out.append(("table", [["Check"], ["Outcome"], ["Value"], ["What it means"], ["Source type"]], rows, {2}))
+    for j, x in enumerate(c.s["lens"].v(f"/results/{i}/checks")):
+        if x.get("disclosure"):
+            b = f"/results/{i}/checks/{j}"
+            out.append(("p", [c.text("lens", b + "/label"), ": ", c.text("lens", b + "/disclosure")]))
     if unread:
         out.append(("p", ["Not assessed or no input yet: ", *join_groups(unread, "; "), ". Each check's source and formula are in the threshold register."]))
     b = f"/results/{i}/bottleneck"

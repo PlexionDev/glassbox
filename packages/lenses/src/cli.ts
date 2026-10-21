@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFi
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { validate } from "./jsonschema.ts";
 import { loadInputs, MASKED_STATES, PACKAGE_VERSION, SCHEMAS, STATE_ABBR } from "./inputs.ts";
 import { loadRegister, registerErrors, registerMarkdown, type Register } from "./thresholds.ts";
 import { INTERIM_LABEL, INTERIM_UNCOLORED, reviewLenses, type Block, type Product, type Result, type Subsidy } from "./lenses.ts";
@@ -81,7 +82,7 @@ export function publishDoc(fips: string, reg: Register, runs: Record<string, str
       checks: r.lenses.flatMap((l) => l.checks.filter((e) => e.view !== "not_applicable").map((e) => {
         const c = checks.get(e.id)!;
         return { lens: l.id, id: e.id, label: c.label, outcome: e.view === "colored" ? e.color : OUTCOME[e.view], value: typeof e.value === "number" ? e.value : null, units: c.units,
-          lens_band: e.view === "colored" && e.color ? c.bands[e.color] : null, source: c.source.citation, source_kind: c.source.type.replace(/_/g, " "),
+          lens_band: e.view === "colored" && e.color ? c.bands[e.color] : null, source: c.source.citation, source_kind: c.source.type.replace(/_/g, " "), ...(c.disclosure ? { disclosure: c.disclosure } : {}),
           ...(e.rollup && e.view === "colored" ? { homes_share: e.rollup.shares, mixed: e.rollup.mixed } : {}) };
       })),
       options_review: changesReview.startsWith("approved") ? "project mapping" : `project mapping, ${changesReview}`, options: r.bottleneck.options.map((o) => ({ lever: o.lever, label: o.name, status: o.status.replace(/_/g, " "),
@@ -106,9 +107,10 @@ export const BENCHMARK_BLOCKS: Omit<Block, "id" | "run">[] = [
  * with each lens's coverage (its basis and how many applicable checks had an input). A no-inspection state (D-157) is
  * withheld before its path is even formed: nothing is read, nothing computed.
  */
-export function allStates(root: string, runsDir: string, cfg: { products: Record<string, Product>; states: Record<string, { law: Record<string, string | null> }> }) {
+export function allStates(root: string, runsDir: string, cfg: { products: Record<string, Product>; market_stock?: string; states: Record<string, { law: Record<string, string | null> }> }) {
   const reg = loadRegister();
   const subsidies = leverSubsidies(root);
+  const stock = loadMarketStock(root, cfg.market_stock);
   return Object.keys(STATE_ABBR).sort().map((fips) => {
     const abbr = STATE_ABBR[fips]!;
     if (MASKED_STATES.includes(fips)) return { state_fips: fips, abbr, status: "withheld until the no-inspection rule lifts (D-157)" as const };
@@ -121,7 +123,7 @@ export function allStates(root: string, runsDir: string, cfg: { products: Record
     const blocks = BENCHMARK_BLOCKS.map((b) => ({ ...b, id: `${abbr.toLowerCase()}.${b.block}`, run: abbr.toLowerCase() }));
     return { state_fips: fips, abbr, status: "computed" as const, run_id: inp.record.run_id ?? null,
       results: blocks.map((b) => {
-        const s = reviewLenses(inp.run!, inp.law, reg, b, cfg.products, subsidies)[0]!;
+        const s = reviewLenses(inp.run!, inp.law, reg, b, cfg.products, subsidies, stock?.doc ?? null)[0]!;
         return { id: s.id, label: s.label, strip: s.lenses.map((l) => ({ lens: l.id, status: l.status, basis: l.basis,
           coverage: { with_input: l.checks.filter((c) => !["no_input", "not_assessed", "not_applicable"].includes(c.view)).length, applicable: l.checks.filter((c) => c.view !== "not_applicable").length } })),
           bottleneck: findBottleneck(s).lens };
@@ -129,9 +131,19 @@ export function allStates(root: string, runsDir: string, cfg: { products: Record
   });
 }
 
+/** The published market stock measures (D-246), validated against their schema; null when absent. */
+export function loadMarketStock(root: string, rel: string | undefined): { doc: Record<string, any>; source: { path: string; sha256: string } } | null {
+  if (!rel || !existsSync(join(root, rel))) return null;
+  const bytes = readFileSync(join(root, rel));
+  const doc = JSON.parse(bytes.toString("utf8"));
+  const errs = validate(SCHEMAS.marketStock, doc);
+  if (errs.length) throw new Error(`${rel}: ${errs.slice(0, 3).join("; ")}`);
+  return { doc, source: { path: rel, sha256: createHash("sha256").update(bytes).digest("hex") } };
+}
+
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" }, state: { type: "string" }, "out-dir": { type: "string" }, results: { type: "string" }, publish: { type: "boolean" }, "runs-dir": { type: "string" } } });
+  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" }, state: { type: "string" }, "out-dir": { type: "string" }, results: { type: "string" }, publish: { type: "boolean" }, "runs-dir": { type: "string" }, "run-market-rule": { type: "boolean" } } });
   const root = resolve(values.root ?? ROOT);
   if (cmd === "inputs") {
     if (!values.run) { console.error("inputs: --run <run file> is required"); return 2; }
@@ -152,9 +164,10 @@ export function main(argv: string[]): number {
     return 0;
   }
   if (cmd === "compute") {
-    const cfg = JSON.parse(readFileSync(resolve(values.results ?? join(PKG, "results.json")), "utf8")) as { products: Record<string, Product>; states: Record<string, { abbr: string; law: Record<string, string | null>; runs: Record<string, string>; blocks: Block[] }> };
+    const cfg = JSON.parse(readFileSync(resolve(values.results ?? join(PKG, "results.json")), "utf8")) as { products: Record<string, Product>; market_stock?: string; states: Record<string, { abbr: string; law: Record<string, string | null>; runs: Record<string, string>; blocks: Block[] }> };
     const reg = loadRegister();
     const subsidies = leverSubsidies(root);
+    const stock = loadMarketStock(root, cfg.market_stock);
     const levers = leverLibrary(root);
     const changes = JSON.parse(readFileSync(join(PKG, "changes.json"), "utf8")) as ChangesMap;
     const outDir = resolve(values["out-dir"] ?? join(root, "outputs/lenses"));
@@ -174,7 +187,7 @@ export function main(argv: string[]): number {
         console.log(`${st.abbr}: no-inspection state (D-157): withheld until the no-inspection rule lifts (D-157) -> ${out}`);
         continue;
       }
-      const reviewAll = (r: Register) => st.blocks.flatMap((b) => reviewLenses(loaded[b.run]!.run!, loaded[b.run]!.law, r, b, cfg.products, subsidies));
+      const reviewAll = (r: Register) => st.blocks.flatMap((b) => reviewLenses(loaded[b.run]!.run!, loaded[b.run]!.law, r, b, cfg.products, subsidies, stock?.doc ?? null));
       // Approved rule (D-244): a colored lens is fragile when it changes anywhere within the approved ranges.
       const fr = fragility(reg, reviewAll);
       const reviewed = reviewAll(reg).map((r) => ({ ...r, lenses: r.lenses.map((l) => (fr.get(r.id)?.[l.id] ? { ...l, fragile: fr.get(r.id)![l.id]! } : l)) }));
@@ -187,7 +200,7 @@ export function main(argv: string[]): number {
       const problems = validateNumbers(results.map((r) => ("impact" in r ? r.impact : null)), Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.run!])));
       if (problems.length) { for (const p of problems) console.error(`FAIL ${p}`); return 1; }
       const doc = { kind: "glassbox.lens_results", lenses_package_version: PACKAGE_VERSION, register: reg.version, state_fips: fips,
-        inputs: Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record])), results };
+        inputs: Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record])), market_stock: stock?.source ?? null, results };
       const out = join(outDir, `${st.abbr.toLowerCase()}.json`);
       writeFileSync(out, JSON.stringify(doc) + "\n");
       if (values.publish) {
@@ -206,9 +219,10 @@ export function main(argv: string[]): number {
   if (cmd === "validate") {
     // V7: consistency, recompute equality, sanity cases, threshold sensitivity and the usability material, for the
     // unmasked states in results.json, plus the sanity runs in outputs/lenses/sanity when present (tuning cases, not blind).
-    const cfg = JSON.parse(readFileSync(resolve(values.results ?? join(PKG, "results.json")), "utf8")) as { products: Record<string, Product>; states: Record<string, { abbr: string; law: Record<string, string | null>; runs: Record<string, string>; blocks: Block[] }> };
+    const cfg = JSON.parse(readFileSync(resolve(values.results ?? join(PKG, "results.json")), "utf8")) as { products: Record<string, Product>; market_stock?: string; states: Record<string, { abbr: string; law: Record<string, string | null>; runs: Record<string, string>; blocks: Block[] }> };
     const reg = loadRegister();
     const subsidies = leverSubsidies(root);
+    const stock = loadMarketStock(root, cfg.market_stock);
     const sets: { fips: string; abbr: string; blocks: Block[]; loaded: Record<string, ReturnType<typeof loadInputs>> }[] = [];
     for (const [fips, st] of Object.entries(cfg.states)) {
       const law = (k: string) => (st.law[k] && existsSync(join(root, st.law[k]!)) ? join(root, st.law[k]!) : null);
@@ -216,7 +230,7 @@ export function main(argv: string[]): number {
       if (Object.values(loaded).some((v) => v.record.masked)) continue; // D-157: withheld, never reviewed
       sets.push({ fips, abbr: st.abbr, blocks: st.blocks, loaded });
     }
-    const review = (r: Register) => sets.flatMap((x) => x.blocks.flatMap((b) => reviewLenses(x.loaded[b.run]!.run!, x.loaded[b.run]!.law, r, b, cfg.products, subsidies)));
+    const review = (r: Register) => sets.flatMap((x) => x.blocks.flatMap((b) => reviewLenses(x.loaded[b.run]!.run!, x.loaded[b.run]!.law, r, b, cfg.products, subsidies, stock?.doc ?? null)));
     const base = review(reg);
     const h = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
     const recompute_identical = h(base) === h(review(reg));
@@ -232,7 +246,7 @@ export function main(argv: string[]): number {
     const sanity: { case: string; expected: string; result: string; outcome: "pass" | "fail" | "not assessed"; per_lens: Record<string, Out>; run_id: string | null }[] = [];
     const or = sanityRun("or", "41");
     {
-      const m = or?.run ? reviewLenses(or.run, or.law, reg, { id: "or.missing_middle_benchmark", run: "or", block: "missing_middle_benchmark", kind: "scenario", label: "Missing-middle benchmark", product: "middle" }, cfg.products, subsidies)
+      const m = or?.run ? reviewLenses(or.run, or.law, reg, { id: "or.missing_middle_benchmark", run: "or", block: "missing_middle_benchmark", kind: "scenario", label: "Missing-middle benchmark", product: "middle" }, cfg.products, subsidies, stock?.doc ?? null)
         .find((r) => r.geography.level === "county" && r.geography.id === "41051") : undefined;
       const pl = perLens(m, { money: "red", builder: "red" });
       const vals = ["money", "builder"].map((k) => pl[k]);
@@ -241,7 +255,7 @@ export function main(argv: string[]): number {
     }
     const ca = sanityRun("ca", "06");
     {
-      const s = ca?.run ? reviewLenses(ca.run, ca.law, reg, { id: "ca.adu_benchmark", run: "ca", block: "adu_benchmark", kind: "scenario", label: "ADU benchmark", product: "adu", parking_rule: (cfg.states["42"]?.blocks.find((b) => b.block === "adu_benchmark") as Block | undefined)?.parking_rule }, cfg.products, subsidies)[0] : undefined;
+      const s = ca?.run ? reviewLenses(ca.run, ca.law, reg, { id: "ca.adu_benchmark", run: "ca", block: "adu_benchmark", kind: "scenario", label: "ADU benchmark", product: "adu", parking_rule: (cfg.states["42"]?.blocks.find((b) => b.block === "adu_benchmark") as Block | undefined)?.parking_rule }, cfg.products, subsidies, stock?.doc ?? null)[0] : undefined;
       const pl = perLens(s, { rules: "green", site: "green", market: "green", money: "green", builder: "green" });
       const assessed = Object.values(pl).filter((v) => v === "pass" || v === "fail");
       const passN = assessed.filter((v) => v === "pass").length;
@@ -256,6 +270,38 @@ export function main(argv: string[]): number {
         result: `${vg.length} counties; Money and Builder ${assessed.length ? "assessed in " + assessed.length : "not assessed in any (interim basis, uncolored)"}`,
         outcome: assessed.length ? (assessed.every((pl) => pl["money"] === "pass" || pl["builder"] === "pass") ? "pass" : "fail") : "not assessed", per_lens: { money: "not assessed", builder: "not assessed" }, run_id: null });
     }
+    // D-246: the registered market-balance sanity rule, run once (validation/lenses/market_sanity_rule.json).
+    const ruleFile = join(root, "validation/lenses/market_sanity_rule.json");
+    let marketResult: Record<string, any> | null = null;
+    if (existsSync(ruleFile) && stock && values["run-market-rule"]) {
+      const rule = JSON.parse(readFileSync(ruleFile, "utf8"));
+      const floor = rule.selection.size_floor.renter_units_at_least as number;
+      const eligible = (stock.doc["counties"] as any[]).filter((c) => c.rental_vacancy_rate !== null && c.renter_units >= floor && c.geoid.slice(0, 2) !== "06" && !MASKED_STATES.includes(c.geoid.slice(0, 2)));
+      const rates = eligible.map((c) => c.rental_vacancy_rate as number).sort((a, b) => a - b);
+      const cut = rates[Math.max(0, Math.ceil(0.1 * rates.length) - 1)]!;
+      const selected = eligible.filter((c) => c.rental_vacancy_rate <= cut);
+      const runsDir = resolve(values["runs-dir"] ?? join(root, "outputs/lenses/states"));
+      const byState = new Map<string, any>();
+      const rows = selected.map((c) => {
+        const fips = c.geoid.slice(0, 2);
+        if (!byState.has(fips)) { const f = join(runsDir, fips, `run_${fips}.json`); const inp = existsSync(f) ? loadInputs({ run: f, root }) : null; byState.set(fips, inp?.record.masked ? null : inp?.run ?? null); }
+        const run = byState.get(fips);
+        const b = (run?.long_range_context?.counties as any[] | undefined)?.find((x) => String(x.geoid) === c.geoid)?.baseline?.balance_2027_2031;
+        if (!run || typeof b?.p10 !== "number" || typeof b?.p90 !== "number") return { geoid: c.geoid, rental_vacancy_rate: c.rental_vacancy_rate, result: null };
+        const lo = b.p10 - c.d_high, hi = b.p90 - c.d_low;
+        return { geoid: c.geoid, rental_vacancy_rate: c.rental_vacancy_rate, run_id: run.run_id, flow: { p10: b.p10, p90: b.p90 }, d_low: c.d_low, d_high: c.d_high, gap_a: c.gap_a,
+          range: { p10: lo, p90: hi }, shortage: hi < 0, flow_shortage: b.p90 < 0 };
+      });
+      const withResult = rows.filter((r) => r.result !== null);
+      const short = withResult.filter((r: any) => r.shortage).length, flowShort = withResult.filter((r: any) => r.flow_shortage).length;
+      const missingShare = rows.length ? (rows.length - withResult.length) / rows.length : 1;
+      const share = withResult.length ? short / withResult.length : 0;
+      const outcome = missingShare > 0.2 ? "not assessed" : share >= rule.expected.shortage_share_at_least ? "pass" : "fail";
+      marketResult = { rule: "validation/lenses/market_sanity_rule.json", run_at: new Date().toISOString(), eligible: eligible.length, rental_vacancy_cut: cut, selected: rows.length,
+        with_result: withResult.length, shortage: short, shortage_share: +share.toFixed(3), flow_only_shortage: flowShort, outcome, counties: rows,
+        text: `${outcome}: ${short} of ${withResult.length} selected counties (${(100 * share).toFixed(0)}%) show shortage across the range under option D (rule: at least ${100 * rule.expected.shortage_share_at_least}%); ${rows.length} counties selected from ${eligible.length} eligible (rental vacancy at or below ${(100 * cut).toFixed(2)}%), ${rows.length - withResult.length} without a result; the flow balance alone shows shortage in ${flowShort}.` };
+      writeFileSync(join(root, "validation/lenses/market_sanity_result.json"), JSON.stringify(marketResult, null, 1) + "\n");
+    } else if (existsSync(join(root, "validation/lenses/market_sanity_result.json"))) marketResult = JSON.parse(readFileSync(join(root, "validation/lenses/market_sanity_result.json"), "utf8"));
     const sens = sensitivity(reg, review);
     const fr = fragility(reg, review);
     const fragile = { colored: 0, fragile: 0, by_lens: {} as Record<string, number> };
@@ -265,7 +311,7 @@ export function main(argv: string[]): number {
       runs: Object.fromEntries(sets.flatMap((x) => Object.entries(x.loaded).map(([k, v]) => [k, v.record.run_id ?? null]))),
       recompute_identical, consistency: { results: cons.results, green_with_red_check: cons.green_with_red_check.length, money_green_dscr_below_1: cons.money_green_dscr_below_1, builder_green_margin_below_0: cons.builder_green_margin_below_0 },
       sanity, sensitivity: sens, usability, fragile,
-      market_rule: existsSync(join(root, "validation/lenses/market_sanity_rule.json")) ? { rule: JSON.parse(readFileSync(join(root, "validation/lenses/market_sanity_rule.json"), "utf8")), result: null } : undefined };
+      market_rule: existsSync(join(root, "validation/lenses/market_sanity_rule.json")) ? { rule: JSON.parse(readFileSync(join(root, "validation/lenses/market_sanity_rule.json"), "utf8")), result: marketResult } : undefined };
     const outDir = resolve(values["out-dir"] ?? join(root, "outputs/lenses"));
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, "validation.json"), JSON.stringify(report, null, 1) + "\n");

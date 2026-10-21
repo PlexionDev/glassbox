@@ -2,6 +2,16 @@
 
 The lenses package has its own version, independent of the forecasting model and the law package (LENSES-MOTOR-BUILD.md §4).
 
+## 0.5.0 — 2026-10-21 (D-246)
+
+- The five-year market balance is assessed again with option D, following Paul's ruling:
+  - The flow balance less the headship gap. The gap is the households a county would have at national householder rates by age, floored at zero.
+  - The range runs from the flow's P10 less the gap at Census 2000 national rates, to its P90 less the gap at current ACS 2020–2024 national rates. It is colored by P10 and P90 against zero.
+- A, the vacancy gap, is a new uncolored cross-check (`market.vacancy_gap`).
+- The stock measures are published in `validation/lenses/market_stock.json` (`tools/market-stock.ts`, `schemas/market-stock.schema.json`).
+- D's known biases are disclosed in the register and in the full brief: suppressed national rates; multigenerational and immigrant households; students; military areas.
+- The sanity rule was registered and pushed before computing (`validation/lenses/market_sanity_rule.json`). California no longer counts as independent evidence.
+
 ## 0.4.0 — 2026-10-21 (D-244)
 
 - Paul approved the three lens rules (D-244). They are recorded in the register under `lens_rules` and printed in docs/LENSES-THRESHOLDS.md.

@@ -1,7 +1,7 @@
 {
  "kind": "glassbox.lens_brief",
  "schema_version": 1,
- "lenses_package_version": "0.4.0",
+ "lenses_package_version": "0.5.0",
  "register": "lenses-thresholds-v1",
  "state_fips": "33",
  "runs": [
@@ -180,12 +180,30 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "not assessed",
+     "outcome": "yellow",
      "value": null,
      "units": "balance range",
+     "lens_band": "The range spans zero.",
+     "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
+     "source_kind": "judgment",
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
+     "homes_share": {
+      "green": 0.474,
+      "yellow": 0.526,
+      "red": 0
+     },
+     "mixed": false
+    },
+    {
+     "lens": "market",
+     "id": "market.vacancy_gap",
+     "label": "Homes short of a healthy vacancy (cross-check)",
+     "outcome": "shown for context, not colored",
+     "value": 0.027923653756158445,
+     "units": "share of homes",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
-     "source_kind": "judgment"
+     "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
+     "source_kind": "model assumption"
     },
     {
      "lens": "market",
@@ -552,12 +570,10 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "green",
+     "outcome": "yellow",
      "basis": "full",
-     "fragile": true,
-     "fragile_on": [
-      "Share of added homes the market absorbs (green line) at 0.95"
-     ]
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
@@ -697,12 +713,30 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "not assessed",
+     "outcome": "yellow",
      "value": null,
      "units": "balance range",
+     "lens_band": "The range spans zero.",
+     "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
+     "source_kind": "judgment",
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
+     "homes_share": {
+      "green": 0.482,
+      "yellow": 0.518,
+      "red": 0
+     },
+     "mixed": false
+    },
+    {
+     "lens": "market",
+     "id": "market.vacancy_gap",
+     "label": "Homes short of a healthy vacancy (cross-check)",
+     "outcome": "shown for context, not colored",
+     "value": 0.02751688175639365,
+     "units": "share of homes",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
-     "source_kind": "judgment"
+     "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
+     "source_kind": "model assumption"
     },
     {
      "lens": "market",
@@ -1207,12 +1241,10 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "green",
+     "outcome": "yellow",
      "basis": "full",
-     "fragile": true,
-     "fragile_on": [
-      "Share of added homes the market absorbs (green line) at 0.95"
-     ]
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
@@ -1350,12 +1382,30 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "not assessed",
+     "outcome": "yellow",
      "value": null,
      "units": "balance range",
+     "lens_band": "The range spans zero.",
+     "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
+     "source_kind": "judgment",
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
+     "homes_share": {
+      "green": 0.331,
+      "yellow": 0.669,
+      "red": 0
+     },
+     "mixed": false
+    },
+    {
+     "lens": "market",
+     "id": "market.vacancy_gap",
+     "label": "Homes short of a healthy vacancy (cross-check)",
+     "outcome": "shown for context, not colored",
+     "value": 0.02700511729081164,
+     "units": "share of homes",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
-     "source_kind": "judgment"
+     "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
+     "source_kind": "model assumption"
     },
     {
      "lens": "market",
@@ -1723,10 +1773,8 @@
      "label": "Market",
      "outcome": "yellow",
      "basis": "full",
-     "fragile": true,
-     "fragile_on": [
-      "Share of added homes the market absorbs (green line) at 0.9"
-     ]
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
@@ -1866,12 +1914,30 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "not assessed",
+     "outcome": "yellow",
      "value": null,
      "units": "balance range",
+     "lens_band": "The range spans zero.",
+     "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
+     "source_kind": "judgment",
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
+     "homes_share": {
+      "green": 0,
+      "yellow": 1,
+      "red": 0
+     },
+     "mixed": false
+    },
+    {
+     "lens": "market",
+     "id": "market.vacancy_gap",
+     "label": "Homes short of a healthy vacancy (cross-check)",
+     "outcome": "shown for context, not colored",
+     "value": 0.024404502121562418,
+     "units": "share of homes",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
-     "source_kind": "judgment"
+     "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
+     "source_kind": "model assumption"
     },
     {
      "lens": "market",
@@ -2378,7 +2444,7 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "green",
+     "outcome": "yellow",
      "basis": "full",
      "fragile": false,
      "fragile_on": []
@@ -2521,12 +2587,30 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "not assessed",
+     "outcome": "yellow",
      "value": null,
      "units": "balance range",
+     "lens_band": "The range spans zero.",
+     "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
+     "source_kind": "judgment",
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
+     "homes_share": {
+      "green": 0.299,
+      "yellow": 0.701,
+      "red": 0
+     },
+     "mixed": false
+    },
+    {
+     "lens": "market",
+     "id": "market.vacancy_gap",
+     "label": "Homes short of a healthy vacancy (cross-check)",
+     "outcome": "shown for context, not colored",
+     "value": 0.027353764075239262,
+     "units": "share of homes",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
-     "source_kind": "judgment"
+     "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
+     "source_kind": "model assumption"
     },
     {
      "lens": "market",

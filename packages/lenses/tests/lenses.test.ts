@@ -67,15 +67,27 @@ test("interim inputs shown uncolored: no check of an interim-basis lens has a co
   }
 });
 
-test("a not-assessed check never gets a color and never counts toward a bottleneck (five-year balance, Paul's ruling 2026-10-21)", () => {
+test("a not-assessed check never gets a color and never counts toward a bottleneck", () => {
   for (const b of [ADU, BILL, { ...ADU, id: "t.lever", kind: "lever" as const }]) for (const r of reviewLenses(RUN, LAW, reg, b, CFG.products)) {
     for (const e of r.lenses.flatMap((l) => l.checks)) if (e.view === "not_assessed") assert.ok(e.color === null && !e.rollup, `${r.id} ${e.id}`);
-    const fb = check(r, "market.five_year_balance");
-    if (fb.view !== "not_applicable") { assert.equal(fb.view, "not_assessed"); assert.match(fb.reason, /ignores the existing shortage/); }
-    // Forcing every other Market check to no input leaves the lens with no color, so it cannot be a bottleneck.
-    const only: Result = { ...r, lenses: r.lenses.map((l) => (l.id === "market" ? { ...l, status: "not_assessed" as const, checks: l.checks.map((e) => (e.id === "market.five_year_balance" ? e : { ...e, view: "no_input" as const, color: null })) } : { ...l, status: "green" as const, checks: [] })) };
+    // A lens whose only checks are not assessed has no color, so it cannot be a bottleneck.
+    const only: Result = { ...r, lenses: r.lenses.map((l) => ({ ...l, status: "not_assessed" as const, checks: l.checks.map((e) => ({ ...e, view: "not_assessed" as const, color: null })) })) };
     assert.equal(findBottleneck(only).lens, null);
   }
+});
+
+test("market balance, option D (D-246): flow P10 less the 2000-rate gap, P90 less the current-rate gap; A beside it, uncolored; no stock, no input", () => {
+  const run = structuredClone(RUN);
+  run.long_range_context.counties[0].adu_benchmark = { balance_2027_2031: { p10: 100, p50: 200, p90: 300 } };
+  const stock = (dl: number, dh: number) => ({ counties: [{ geoid: "42001", housing_units: 1000, available_vacant: 10, gap_a: 30, d_low: dl, d_high: dh, renter_units: 400, rental_vacancy_rate: 0.02 }] });
+  const at = (st: any) => check(reviewLenses(run, LAW, reg, ADU, CFG.products, [], st).find((r) => r.id === "t.adu.county.42001")!, "market.five_year_balance");
+  assert.deepEqual([at(stock(50, 80)).value, at(stock(50, 80)).color], ["surplus across the range", "red"], "100 - 80 >= 0");
+  assert.deepEqual([at(stock(200, 400)).value, at(stock(200, 400)).color], ["either way", "yellow"], "100 - 400 < 0 <= 300 - 200");
+  assert.deepEqual([at(stock(301, 500)).value, at(stock(301, 500)).color], ["shortage across the range", "green"], "300 - 301 < 0");
+  assert.equal(at(null).view, "no_input");
+  const a = check(reviewLenses(run, LAW, reg, ADU, CFG.products, [], stock(1, 2)).find((r) => r.id === "t.adu.county.42001")!, "market.vacancy_gap");
+  assert.deepEqual([a.view, a.color, a.value], ["not_colored", null, 0.03]);
+  assert.match(reg.lenses[2]!.checks.find((c) => c.id === "market.five_year_balance")!.disclosure!, /multigenerational and immigrant households.*students.*military/s);
 });
 
 test("ruling 5 and turbo-only checks: thin comps, versus single-family and approval time are not assessed", () => {
