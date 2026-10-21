@@ -214,6 +214,57 @@ def cov_txt(v, k: str) -> str:
     return "-" if v is None else f"{v:.3f} vs {k}% target (band {round(lo * 100)}–{round(hi * 100)}%)"
 
 
+# D-243 (Paul, 2026-10-21): "past verdicts stand, and the scorecard shows both standards going forward". Every coverage
+# and non-inferiority result is shown under both, side by side and labelled; the status columns stay as scored.
+D211_COV_MARGIN = {"county": 0.02, "city": 0.02, "state": 0.03, "held-out state": 0.03}  # D-211 coverage margins
+V2_TARGET_80 = (0.75, 0.85)  # protocol v2 (P7): 80% ranges cover 75-85%
+V2_NOT_DECLARED = "v2: margin not declared (registered before D-243)"
+STANDARDS_NOTE = ("D-243: both standards beside the status as scored (unchanged). D-211: inside the band (80% 70-90%, 50% 40-60%), or "
+                  "outside it by no more than the D-211 coverage margin (2 points county and city, 3 points state) AND by no more than "
+                  "2 SEs, SE = width of the 95% state-cluster interval / 3.92. Protocol v2 (P7): 80% ranges cover 75-85%, judged here on "
+                  "the point estimate; P7's evidence-sufficiency rule is not yet declared; v2 sets no 50% target.")
+
+
+def coverage_standards(level: str, cov: dict, ci: dict) -> dict:
+    """D-243: one coverage row under D-211 and protocol v2 (cov, ci keyed '80' and '50'); no verdict changes."""
+    out = {"D-211": {}, "protocol_v2": {}}
+    for k in ("80", "50"):
+        v = cov.get(k)
+        if v is None:
+            out["D-211"][k] = out["protocol_v2"][k] = None
+            continue
+        lo, hi = BAND[k]
+        dist = max(0.0, lo - v, v - hi)
+        m = D211_COV_MARGIN.get(level)
+        c = ci.get(k)
+        se = (c[1] - c[0]) / 3.92 if c and None not in c else None
+        if dist == 0:
+            d = "pass: inside the band"
+        elif m is None:
+            d = "fail: outside the band (no D-211 coverage margin for this level)"
+        elif se is None:
+            d = "fail: outside the band (2-SE guard not checkable: no interval)"
+        elif dist <= m + 1e-12 and dist <= 2 * se + 1e-12:
+            d = f"pass: outside the band by {dist:.3f}, within the {round(m * 100)}-point margin and 2 SEs ({2 * se:.3f})"
+        else:
+            d = f"fail: outside the band by {dist:.3f} (margin {m:.2f}, 2 SEs {2 * se:.3f})"
+        out["D-211"][k] = d
+        if k == "80":
+            out["protocol_v2"][k] = ("pass: inside the 75-85% target" if V2_TARGET_80[0] <= v <= V2_TARGET_80[1] else
+                                     f"fail: outside the 75-85% target by {max(V2_TARGET_80[0] - v, v - V2_TARGET_80[1]):.3f}") + " (point estimate)"
+        else:
+            out["protocol_v2"][k] = "v2: no target for 50% ranges"
+    return out
+
+
+def std_short(st: dict, k: str = "80") -> str:
+    """'D-211 pass / v2 fail' for one coverage level."""
+    d, v = st["D-211"].get(k), st["protocol_v2"].get(k)
+    if d is None:
+        return "-"
+    return f"D-211 {d.split(':')[0]} / v2 {v.split(':')[0] if v and v.startswith(('pass', 'fail')) else 'no target'}"
+
+
 def band_status(value, lo, hi) -> tuple[str, float | None]:
     """Met if inside [lo, hi]; else not met with the signed gap to the nearest edge."""
     if value is None:
@@ -555,7 +606,8 @@ def eval_rows(ev: dict) -> list[dict]:
     validation/experiments/d207/eval_breakdowns.json (Washington, North Carolina, Michigan and Montana excluded, D-157)."""
     names = {"horizon": "horizon", "county_size": "county size (permits in the five years before the start year)",
              "county_type": "county type", "cycle_phase": "cycle phase"}
-    return [{"breakdown": names[d], "bin": r["bin"], **{k: v for k, v in r.items() if k != "bin"}, "status": REPORTED}
+    return [{"breakdown": names[d], "bin": r["bin"], **{k: v for k, v in r.items() if k != "bin"}, "status": REPORTED,
+             "standards": coverage_standards("county", {"80": r["coverage_80"], "50": r["coverage_50"]}, {"80": r["ci95_80"], "50": r["ci95_50"]})}
             for d, rows in ev["breakdowns"].items() for r in rows]
 
 
@@ -579,12 +631,15 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
                       None, None, gating=True, status80=NYM, status50=NYM,
                       note=f"{sum(len(v) for v in locked['locked'].values())} locked units listed; outcomes never read; scored once by make final-accuracy")
     rows = bt_rows + [city_backtest_row(e056, cq)] + loo_rows(lots) + release_rows(rel) + retro + [fresh_row, locked_row]
+    for r in rows:  # D-243: both standards beside the status as scored
+        if r["coverage_80"] is not None or r["coverage_50"] is not None:
+            r["standards"] = coverage_standards(r["level"], {"80": r["coverage_80"], "50": r["coverage_50"]}, {"80": r["ci95_80"], "50": r["ci95_50"]})
     gates = lambda r, k: r["gating"] if k == "80" else r["gating_50"]
     st = roll_up([r["status_" + k] for r in rows for k in ("80", "50") if gates(r, k)])
     misses = [f"{r['level']} {r['breakdown']}: {k} {r['coverage_' + k]} (gap {r['gap_' + k]:+})" for r in rows for k in ("80", "50")
               if gates(r, k) and r["status_" + k] == NOT_MET]
     unmeasured = sorted({f"{r['level']} {r['breakdown']} {k}%" for r in rows for k in ("80", "50") if gates(r, k) and r["status_" + k] == NYM})
-    head = "; ".join(f"{r['level']} five-year 80%: {cov_txt(r['coverage_80'], '80')}" for r in bt_rows if r["gating"])
+    head = "; ".join(f"{r['level']} five-year 80%: {cov_txt(r['coverage_80'], '80')} [{std_short(r['standards'])}]" for r in bt_rows if r["gating"])
     return {
         "id": 1, "name": "Calibration", "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
         "status": st, "summary": head + "; " + ("; ".join(misses) if misses else "all gating rows inside their bands"),
@@ -598,6 +653,7 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
             "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
             "held_out_only": "back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored",
         },
+        "standards": STANDARDS_NOTE,
         "rows": rows, "retrocast_cases": cases, "plot": plot,
         "leak_free_origins": leak_free_coverage(),
         "eval_breakdowns": {"decision": "D-207", "gating": False, "source": EVAL, "wis_definition": ev["wis_definition"], "rows_basis": ev["rows"],
@@ -698,7 +754,10 @@ def criterion_3(bb, hr) -> dict:
                                    "model_minus_benchmark": round(-bb["all"]["vs_model"][BUILDER]["mean_abs_log_error"]["benchmark_minus_model"], 4),
                                    "se_clustered_by_state": bb["all"]["vs_model"][BUILDER]["mean_abs_log_error"]["se_clustered_by_state"],
                                    "verdict_E058": bb["all"]["vs_model"][BUILDER]["mean_abs_log_error"]["verdict"]}} if BUILDER in fc else {}),
-              "gap": None if c_status == MET else f"model worse by {round(diff / se, 1)} SE; needs at most a tie (|difference| within 1.96 SE)"}
+              "gap": None if c_status == MET else f"model worse by {round(diff / se, 1)} SE; needs at most a tie (|difference| within 1.96 SE)",
+              "standards": {"as_scored": f"{c_status}: not worse beyond the E-058 tie band (1.96 SE; D-146)",
+                            "D-211": "no D-211 margin for mean absolute log error (D-211 sets bias, coverage and interval-score margins)",
+                            "protocol_v2": V2_NOT_DECLARED}}
     S = [dict(zip(hr["state_columns"], r)) for r in hr["state_rows"]]
     le = lambda a, e: abs(math.log((a + 1) / (e + 1)))
     groups = [r["s"] for r in S]
@@ -725,7 +784,7 @@ def criterion_3(bb, hr) -> dict:
             "status": roll_up([county["status"], state["status"]]), "best_benchmark": {"state": state_best, "county": named}, "parts": [state, county],
             "summary": f"state: model - {state_best} = {s['mean']:+.4f} (SE {s['se']})"
                        + (f" [best by data differs from the ruling's {STATE_RULING}: review]" if state_best != STATE_RULING else "")
-                       + f"; county: model - {named} = {diff:+.4f} (SE {se}, {x['verdict']})"}
+                       + f"; county: model - {named} = {diff:+.4f} (SE {se}, {x['verdict']}) [D-211: no margin for this score; {V2_NOT_DECLARED}]"}
 
 
 def cycle_rows(cyc: dict) -> list[dict]:
@@ -1057,13 +1116,15 @@ def markdown(doc: dict) -> str:
     o += ["Definitions:", ""]
     o += [f"- **{k.replace('_', ' ')}**: {v}." for k, v in c1["definitions"].items()]
     o += ["", "![Calibration plot](humming/calibration.svg)", "", "![PIT histogram](humming/pit.svg)", "",
-          "| Level | Horizon | Breakdown | 80% | 95% CI | 50% | 95% CI | Median width (units) | Median width (relative) | n obs | n cases | Status 80 / 50 |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          f"Standards (D-243): {c1['standards']}", "",
+          "| Level | Horizon | Breakdown | 80% | 95% CI | 50% | 95% CI | Median width (units) | Median width (relative) | n obs | n cases | Status 80 / 50 (as scored) | 80%: D-211 / v2 | 50%: D-211 / v2 |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in c1["rows"]:
         tag = (" (gating)" if r["gating_50"] else " (gating: 80% only)") if r["gating"] else ""
         o.append(f"| {r['level']} | {r['horizon']} | {r['breakdown']}{tag} | {cov_txt(r['coverage_80'], '80')} | {fmt(r['ci95_80'])} | {cov_txt(r['coverage_50'], '50')} | "
                  f"{fmt(r['ci95_50'])} | {fmt(r['median_width_abs'])} | {fmt(r['median_width_rel'])} | {fmt(r['n_obs'])} | "
-                 f"{fmt(r['n_independent_cases'])} | {r['status_80']} / {r['status_50']} |")
+                 f"{fmt(r['n_independent_cases'])} | {r['status_80']} / {r['status_50']} | "
+                 f"{std_short(r['standards'], '80') if r.get('standards') else '-'} | {std_short(r['standards'], '50') if r.get('standards') else '-'} |")
     o += ["", "Notes on rows:", ""]
     o += [f"- {r['level']}, {r['breakdown']}: {r['note']}" for r in c1["rows"] if r["note"]]
     o += ["", "Not yet measurable: " + "; ".join(c1["not_yet_measurable"]) + ".", ""]
@@ -1071,10 +1132,10 @@ def markdown(doc: dict) -> str:
     o += ["### Coverage and weighted interval score by horizon, county size, county type and cycle phase (D-207; reported, not gating)", "",
           f"WIS: {ev['wis_definition']}. Intervals: {ev['ci']}. Excluded: {ev['excluded']}.", ""]
     o += [f"- {k.replace('_', ' ')}: {v}." for k, v in ev["rows_basis"].items()]
-    o += ["", "| Breakdown | Bin | 80% | 95% CI | 50% | 95% CI | WIS (SE) | WIS 95% CI | n obs | n cases (states) | Folds |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    o += ["", "| Breakdown | Bin | 80% | 95% CI | 50% | 95% CI | WIS (SE) | WIS 95% CI | n obs | n cases (states) | Folds | 80%: D-211 / v2 | 50%: D-211 / v2 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     o += [f"| {r['breakdown']} | {r['bin']} | {cov_txt(r['coverage_80'], '80')} | {fmt(r['ci95_80'])} | {cov_txt(r['coverage_50'], '50')} | {fmt(r['ci95_50'])} | "
           f"{r['wis']['mean']:.4f} ({r['wis']['se']:.4f}) | {r['wis']['ci95'][0]:.4f} to {r['wis']['ci95'][1]:.4f} | {fmt(r['n_obs'])} | "
-          f"{r['n_independent_cases_states']} | {fmt(r['n_folds'])} |" for r in ev["rows"]]
+          f"{r['n_independent_cases_states']} | {fmt(r['n_folds'])} | {std_short(r['standards'], '80')} | {std_short(r['standards'], '50')} |" for r in ev["rows"]]
     o += [""]
     for x in c[1:]:
         o += [f"## {x['id']}. {x['name']}", "", f"Target: {x['target']}. Status: **{x['status']}**.", ""]
@@ -1170,6 +1231,13 @@ def with_builder(bb: dict, hr: dict) -> tuple[dict, dict]:
     return bb, {**hr, "state_columns": br["state_columns"], "state_rows": br["state_rows"]}
 
 
+# Why an input hash changed without a humming rerun (P0 check; hashes refreshed on 2026-10-21, contents not inspected for it).
+INPUT_NOTES = {
+    "validation/locked_test_set.json": "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)",
+    "validation/retrocasts/fresh_cases.json": "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)",
+}
+
+
 def check_eval(ev: dict) -> None:
     """D-207: the breakdowns must have been built from the committed back-test files humming reads."""
     for rel, sha in ev["built_from"].items():
@@ -1201,7 +1269,7 @@ def build() -> dict:
     return {"description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",
             "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits,
             "summary": {k: sum(c["status"] == k for c in crits) for k in (MET, NOT_MET, NYM)},
-            "inputs": {f: _sha(f) for f in files}}
+            "inputs": {f: _sha(f) for f in files}, "inputs_notes": INPUT_NOTES}
 
 
 def main() -> int:

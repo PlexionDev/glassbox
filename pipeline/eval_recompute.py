@@ -9,7 +9,9 @@ What:   Reads validation/eval_contract.json and validation/eval_forecasts_manife
                                           their recomputation (the rest of its inputs as committed);
           retrocasts                      the card's interval scores from the committed saved quantiles;
           t3_e174, t3b_e178               cli/eval-recompute-turbo.ts;
-          e177                            pipeline/eval_forecasts.py e177_summary and the D-229 comparison.
+          e177                            pipeline/eval_forecasts.py e177_summary and the D-229 comparison;
+          e107_placebos                   pipeline/e108c_placebo_power.build from the saved placebo effects.
+        D-243: numbers tagged `standard` also print their D-211 and protocol v2 readings side by side (no verdict changes).
         Each listed number is compared with the stored value at its pointer: "number" and "block" must be equal,
         "subset" must equal on every key the recompute rebuilds (keys it does not rebuild are diagnostics, listed),
         "committed" is a number that is not a forecast score (placebo summaries, lever files, check records): it is
@@ -174,6 +176,33 @@ def recompute_humming(replaced: dict[str, dict]) -> dict[str, dict]:
     return {"validation/humming.json": json.loads(json.dumps(doc, ensure_ascii=False))}
 
 
+def recompute_placebo() -> dict[str, dict]:
+    """E-108c rebuilt from the saved E-107 placebo effects (pipeline/e108c_placebo_power.build; its pool draws are
+    rebuilt with E-107's seed and checked against the stored E-107 p and band)."""
+    from pipeline import e108c_placebo_power as pw
+    saved = gunzip_json(fpath("e107_placebos"))
+    captured = {tuple(k.split("|", 1)): v for k, v in saved.items()}
+    return {"validation/experiments/e108c/power.json": pw.build(captured)}
+
+
+def standards_line(std: dict, got, stored_file: dict) -> str:
+    """D-243: the number under both standards, side by side and labelled (no verdict changes)."""
+    v2_nd = load("validation/eval_contract.json")["standards"]["v2_margin_not_declared"]
+    if std["type"] == "coverage_50":
+        return "D-211: band 40-60% | v2: no target for 50% ranges"
+    if std["type"] == "coverage_80":
+        if "d211" in std:
+            x = at(stored_file, std["d211"])
+            d = f"D-211: {'pass' if x['within_margin'] and x['within_2se'] else 'fail'} (as registered: 70-90% or within 2 points and 2 SEs)"
+        else:
+            d = f"D-211: {'inside' if 0.70 <= got <= 0.90 else 'outside'} the 70-90% band"
+        v = f"v2: {'inside' if 0.75 <= got <= 0.85 else 'outside'} the 75-85% target (point estimate)"
+        return f"{d} | {v}"
+    if "d211" in std:
+        return f"D-211: {'pass' if at(stored_file, std['d211']) else 'fail'} (as registered) | {v2_nd}"
+    return f"as scored: {std['as_scored']}; D-211: {std['d211_note']} | {v2_nd}"
+
+
 def recompute_retrocasts() -> dict[str, dict]:
     from pipeline.retrocast import interval_score
     card = copy.deepcopy(load("validation/calibration_card.json"))
@@ -264,6 +293,10 @@ def main() -> int:
         inputs |= m
     if "retrocasts" in tests:
         rec |= recompute_retrocasts()
+    if {"e107_placebos", "humming"} & set(tests):
+        r = recompute_placebo()
+        rec |= r
+        inputs |= r
     if "humming" in tests:
         rec |= recompute_humming(inputs)
     for t in ("t3_e174", "t3b_e178"):
@@ -300,8 +333,10 @@ def main() -> int:
                     err = "differs"
             fails += not ok
             shown = stored if n["kind"] == "number" and isinstance(stored, (int, float, str, bool)) and len(str(stored)) <= 200 else None
-            results.append({"test": tid, "id": n["id"], "kind": n["kind"], "pass": ok, "value": shown, "error": err, "note": note})
-            print(f"{'PASS' if ok else 'FAIL'}  {tid:17} {n['id']:36} {'' if shown is None else shown}{'' if ok else '  <- ' + str(err)}{'  (' + note + ')' if note else ''}")
+            std = standards_line(n["standard"], got if not isinstance(got, dict) else stored, load(n["file"])) if ok and n.get("standard") else None
+            results.append({"test": tid, "id": n["id"], "kind": n["kind"], "pass": ok, "value": shown, "error": err, "note": note, "standards": std})
+            print(f"{'PASS' if ok else 'FAIL'}  {tid:17} {n['id']:36} {'' if shown is None else shown}{'' if ok else '  <- ' + str(err)}{'  (' + note + ')' if note else ''}"
+                  + (f"\n      {std}" if std else ""))
     masked = masked_checks(rec) if any(f in rec for f, _ in BT_FILES.values()) else []
     for m in masked:
         fails += not m["pass"]
