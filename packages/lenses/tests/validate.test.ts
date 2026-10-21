@@ -8,7 +8,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { consistency, sensitivity, validationMarkdown } from "../src/validate.ts";
+import { consistency, fragility, sensitivity, validationMarkdown, variantRegisters } from "../src/validate.ts";
+import { strip } from "../src/bottleneck.ts";
 import { reviewLenses, type Block, type Product } from "../src/lenses.ts";
 import { loadRegister } from "../src/thresholds.ts";
 import { textFailures } from "../tools/rules.ts";
@@ -43,10 +44,42 @@ test("sensitivity: every numeric line and parameter moved to both ends of its ra
   assert.equal(vg.changed_lens, 0);
 });
 
-test("the report sets no fragility cut-off and passes the package's copy rules", () => {
+test("the report states the approved fragility rule and passes the package's copy rules", () => {
   const md = validationMarkdown({ lenses_package_version: "x", register: "r", runs: { t: "id" }, recompute_identical: true,
     consistency: { results: 1, green_with_red_check: 0, money_green_dscr_below_1: [], builder_green_margin_below_0: [] },
-    sanity: [{ case: "c", expected: "e", result: "r", outcome: "not assessed", per_lens: {}, run_id: null }], sensitivity: { results: 1, variants: [] }, usability: [] });
-  assert.match(md, /No cut-off for calling a threshold fragile is set/);
+    sanity: [{ case: "c", expected: "e", result: "r", outcome: "not assessed", per_lens: {}, run_id: null }], sensitivity: { results: 1, variants: [] }, usability: [], fragile: { colored: 2, fragile: 1, by_lens: { site: 1 } } });
+  assert.match(md, /Fragility \(approved rule, D-244\).*1 of 2 colored lens results are fragile \(site 1\)/);
   assert.deepEqual(textFailures(md, "report"), []);
+});
+
+test("fragility (D-244): a colored lens is fragile exactly when moving a line within its range changes it; uncolored lenses never are", () => {
+  const reg = loadRegister();
+  const review = (r: typeof reg) => reviewLenses(RUN, LAW, r, ADU, CFG.products);
+  const fr = fragility(reg, review);
+  const base = review(reg);
+  for (const r of base) for (const l of r.lenses) {
+    const f = fr.get(r.id)![l.id];
+    if (!["green", "yellow", "red"].includes(l.status)) { assert.equal(f, undefined, `${r.id} ${l.id}: uncolored lenses are never fragile`); continue; }
+    // Recompute by brute force: any variant that changes this lens's status.
+    const brute = variantRegisters(reg).filter((x) => x.reg).some((x) => review(x.reg!).find((y) => y.id === r.id)!.lenses.find((y) => y.id === l.id)!.status !== l.status);
+    assert.equal(f!.length > 0, brute, `${r.id} ${l.id}`);
+  }
+  // The approved debt-coverage range (1.15–1.25) and equity share range (10–30%) are the ones varied.
+  const dscr = reg.lenses.flatMap((l) => l.checks).find((c) => c.id === "money.dscr")!;
+  assert.deepEqual([dscr.plausible_range.green, dscr.plausible_range.red], [[1.15, 1.25], [1.15, 1.25]]);
+  assert.deepEqual(reg.parameters.find((p) => p.id === "equity_share")!.plausible_range, [0.1, 0.3]);
+  assert.deepEqual(reg.lens_rules!.rules.map((r) => [r.id, r.review]), [["options_mapping", "approved"], ["most_severe_red", "approved"], ["fragile", "approved"]]);
+});
+
+test("a lens moved across a line inside its range is flagged fragile, and its strip says so", () => {
+  const reg = structuredClone(loadRegister());
+  // Put the lot-room green line at the fixture county's own value, inside a widened approved range.
+  const rs = reviewLenses(RUN, LAW, reg, ADU, CFG.products);
+  const v = rs[0]!.lenses.flatMap((l) => l.checks).find((c) => c.id === "site.lot_fit")!.value as number;
+  const c = reg.lenses.flatMap((l) => l.checks).find((x) => x.id === "site.lot_fit")!;
+  c.plausible_range.green = [c.rule.red as number, v + 0.01];
+  const fr = fragility(reg, (r) => reviewLenses(RUN, LAW, r, ADU, CFG.products));
+  assert.ok(fr.get("t.adu")!["site"]!.some((t) => t.startsWith("site.lot_fit green line")));
+  const s = strip({ ...rs[0]!, lenses: rs[0]!.lenses.map((l) => (l.id === "site" ? { ...l, fragile: fr.get("t.adu")!["site"]! } : l)) });
+  assert.match(s, /Site \w+ \(fragile\)/);
 });

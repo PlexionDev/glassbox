@@ -1476,6 +1476,14 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     return brief, full
 
 
+def join_groups(groups: list[list[Seg]], sep: str = ", ") -> list[Seg]:
+    """Flattened groups of segments with a separator between groups."""
+    out: list[Seg] = []
+    for k, g in enumerate(groups):
+        out += ([sep] if k else []) + g
+    return out
+
+
 def join(items: list[Seg], sep: str = ", ") -> list[Seg]:
     out: list[Seg] = []
     for k, it in enumerate(items):
@@ -2059,6 +2067,8 @@ def lens_strip(c: Ctx, i: int) -> list[Seg]:
     for k in range(len(c.s["lens"].v(f"/results/{i}/strip"))):
         b = f"/results/{i}/strip/{k}"
         out += ([" · "] if k else []) + [c.text("lens", b + "/label"), " ", c.text("lens", b + "/outcome")]
+        if c.s["lens"].v(b + "/fragile"):
+            out += [" (fragile)"]
         basis = c.s["lens"].v(b + "/basis")
         if basis != "full" and not c.s["lens"].v(b + "/outcome").startswith("interim"):
             out += [" (interim)"] if basis == "interim basis" else [" (", c.text("lens", b + "/basis"), ")"]
@@ -2110,6 +2120,11 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
         return out + [("table", [["Reform"], ["Five lenses"], ["Bottleneck"]], rows, set())]
     i = idx[0]
     out += [("p", lens_strip(c, i)), ("p", lens_bottleneck(c, i))]
+    fragile = [k for k, x in enumerate(c.s["lens"].v(f"/results/{i}/strip")) if x["fragile"]]
+    if fragile:
+        out.append(("p", ["Fragile (the color changes somewhere within the approved threshold ranges): ", *join_groups([
+            [c.text("lens", f"/results/{i}/strip/{k}/label"), " (changes with ", *join([c.text("lens", f"/results/{i}/strip/{k}/fragile_on/{j}") for j in range(len(c.s["lens"].v(f"/results/{i}/strip/{k}/fragile_on")))], "; "), ")"]
+            for k in fragile], "; "), "."]))
     rows, unread = [], []
     for j, x in enumerate(c.s["lens"].v(f"/results/{i}/checks")):
         b = f"/results/{i}/checks/{j}"
@@ -2124,13 +2139,13 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
         rows.append([[c.text("lens", b + "/label")], [c.text("lens", b + "/outcome")], value, mean, [c.text("lens", b + "/source_kind")]])
     out.append(("table", [["Check"], ["Outcome"], ["Value"], ["What it means"], ["Source type"]], rows, {2}))
     if unread:
-        out.append(("p", ["Not assessed or no input yet: ", *join(unread, "; "), ". Each check's source and formula are in the threshold register."]))
+        out.append(("p", ["Not assessed or no input yet: ", *join_groups(unread, "; "), ". Each check's source and formula are in the threshold register."]))
     b = f"/results/{i}/bottleneck"
     if c.s["lens"].v(b + "/lens") is not None:
         opts = c.s["lens"].v(f"/results/{i}/options")
         with_run = [k for k, o in enumerate(opts) if o["effect"]]
         out.append(("h3", ["What would change it: levers that address ", c.text("lens", b + "/label"), " (listed, never ranked)"]))
-        out.append(("p", ["Which lever-library mechanisms address each lens is a proposed mapping awaiting review (", c.text("lens", f"/results/{i}/options_review"), ")."]))
+        out.append(("p", ["Levers are matched to the lens by their lever-library mechanisms, using the ", c.text("lens", f"/results/{i}/options_review"), "."]))
         if with_run:
             orows = []
             for k in with_run:

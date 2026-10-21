@@ -17,6 +17,24 @@ ruling: >-
   comparison required from the turbocharger before the next freeze. Paul's approval is a reviewer's sign-off on
   judgment values, not expert confirmation.
 
+# Lens rules approved by Paul (D-244, 2026-10-21): "2. Approve all three lens rules."
+lens_rules:
+  decision: D-244
+  as_of: "2026-10-21"
+  rules:
+    - id: options_mapping
+      label: "Levers that address a lens"
+      rule: "The lever-library mechanisms that address each lens are the project mapping in packages/lenses/changes.json (Rules M1, M4; Site M1; Market M7; Money M2, M3, M4; Builder M2, M3, M4, M5). Levers are listed by name, never ranked."
+      review: approved
+    - id: most_severe_red
+      label: "Bottleneck when several lenses are red"
+      rule: "The earliest red lens in the sequence Rules, Site, Market, Money, Builder; when several are red, the most severe is the one covering the largest share of the result's homes behind a red check (a result-level red check covers the whole result); ties go to the earlier lens."
+      review: approved
+    - id: fragile
+      label: "Fragile lens color"
+      rule: "A lens color is fragile when it changes anywhere within the approved threshold ranges: each threshold line and each parameter moved, one at a time, across its plausible range in this register (the equity share 10–30%, the debt-coverage lines between 1.15 and 1.25, and every other range here). Shown as \"fragile\" beside the lens, with the lines that change it."
+      review: approved
+
 inputs:
   run: "A model run file (schemas/run-file.schema.json): outputs/**/run_<fips>.json and the extracts in docs/generated/runs/."
   law_reach: "The law package's reach check (schemas/law-reach.schema.json): outputs/law/reach/reach.json, outputs/law/reach/<state>/reach.json."
@@ -498,7 +516,7 @@ lenses:
           verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
           guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
         evidence_grade: sourced
-        plausible_range: {green: [1.20, 1.35], red: [1.10, 1.20]}
+        plausible_range: {green: [1.15, 1.25], red: [1.15, 1.25]}
         review: signed_off
         basis:
           needs_turbo: true

@@ -10,7 +10,7 @@ The Five Lenses package (spec: `docs/LENSES-MOTOR-BUILD.md`, D-237) reviews each
 
 The checks are calculated from documented thresholds. They do not forecast, and they never change a model number.
 
-**Status (0.3.0):** steps V1 to V7 are done, except Paul's usability check. V8 is waiting on masking being lifted, and V9 on the developer-choice layer, which is shelved.
+**Status (0.4.0):** steps V1 to V7 are done, except Paul's usability check. V8 is waiting on masking being lifted, and V9 on the developer-choice layer, which is shelved.
 - **V1:** skeleton and contracts.
 - **V2:** the threshold register. Paul signed it off on 2026-10-20 with five changes (D-237 amendment).
 - **V3:** the five lenses, computed for PA and NH.
@@ -77,10 +77,10 @@ Each outcome comes with a one-line reason. While Money and Builder are on interi
 `src/bottleneck.ts` names a bottleneck for every result:
 
 - It is the earliest red lens in the sequence Rules, Site, Market, Money, Builder.
-- When several lenses are red, it is the most severe: the lens with the largest share of the result's homes behind a red check. A result-level red check counts as the whole result, and a tie goes to the earlier lens.
+- When several lenses are red, it is the most severe: the lens with the largest share of the result's homes behind a red check. A result-level red check counts as the whole result, and a tie goes to the earlier lens. This rule is approved by Paul (D-244).
 - When no lens is red, the result says there is no bottleneck, and names any lens still on interim basis.
 
-The levers that address the bottleneck lens come from the lever library (`levers/*.yaml`). `changes.json` lists which mechanisms address each lens. That mapping is marked "proposed, awaiting Paul".
+The levers that address the bottleneck lens come from the lever library (`levers/*.yaml`). `changes.json` lists which mechanisms address each lens. That mapping is the project mapping, approved by Paul (D-244); the briefs label it "project mapping".
 
 The levers are listed by name in library order. They are never ranked, and nothing is recommended. Each lever shows its effect from a paired model run that is already published, at the result's own geography:
 
@@ -135,7 +135,8 @@ There is no separate district report yet. District results appear as the bottlen
   - Portland missing middle (Multnomah County, from an Oregon run);
   - California ADUs (from a California run);
   - value-gap counties.
-- **Threshold sensitivity:** each numeric line and parameter is moved to both ends of its documented range. The report counts the results whose colors or bottleneck change. It sets no cut-off for "fragile": that is a threshold judgment for Paul.
+- **Threshold sensitivity:** each numeric line and parameter is moved to both ends of its documented range. The report counts the results whose colors or bottleneck change.
+- **Fragility (approved, D-244):** a lens color is fragile when it changes anywhere within the approved ranges. It is marked "(fragile)" in every strip, and the lines that change it are listed.
 - **Usability check:** one strip and sentence per state-level result, for Paul's check with a first-time reader.
 
 Nothing in the validation changes a threshold.

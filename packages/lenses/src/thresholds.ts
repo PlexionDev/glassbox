@@ -38,6 +38,7 @@ export interface Register {
   source_types: Record<string, string>; evidence_grades: Record<string, string>; review_states: Record<string, string>;
   colors: string; masked_view: string; ruling?: string; rollup: { rule: string; inputs: string[]; inputs_note: string; source: Source; alternatives: string; review: string; mixed_marker: { red_share_at_least: number }; mixed_note: string };
   parameters: Parameter[]; lenses: Lens[];
+  lens_rules?: { decision: string; as_of: string; rules: { id: string; label: string; rule: string; review: string }[] };
 }
 
 export const LENS_ORDER = ["rules", "site", "market", "money", "builder"];
@@ -225,6 +226,11 @@ export function registerMarkdown(reg: Register): string {
   L.push(`*Generated from packages/lenses/thresholds.yaml (${reg.version}, ${reg.decision}, as of ${reg.as_of}) by \`node packages/lenses/src/cli.ts thresholds-md\`; edit the YAML, not this page. Status: ${reg.status}. The lenses are computed from this register (packages/lenses/src/lenses.ts, LENSES-MOTOR-BUILD.md step V3).*`, "");
   L.push("Each check the five lenses compute (Rules, Site, Market, Money, Builder) is listed with its formula over named published fields, its green / yellow / red thresholds, the source of each threshold, its evidence grade, and the plausible range the sensitivity report will move it across. A threshold changes only through a logged decision with its source, never to make a case look better.", "");
   if (reg.ruling) L.push("## Paul's ruling", "", md(reg.ruling), "");
+  if (reg.lens_rules) {
+    L.push(`## Lens rules (approved, ${reg.lens_rules.decision}, ${reg.lens_rules.as_of})`, "");
+    for (const r of reg.lens_rules.rules) L.push(`- **${md(r.label)}** (\`${r.id}\`, ${r.review}): ${md(r.rule)}`);
+    L.push("");
+  }
   L.push("## Signed-off judgment values", "");
   L.push(`${signed.length} thresholds, ${signedParams.length} parameters and the roll-up rule are judgment values that Paul signed off on 2026-10-20: a reviewer's approval, not expert confirmation. Where a lender or agency guide bears on a value, the guide is cited and was checked on its own page.`, "");
   L.push("| Check | Threshold | What it means | Plausible range | Source |", "| --- | --- | --- | --- | --- |");

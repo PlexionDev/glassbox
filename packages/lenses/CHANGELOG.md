@@ -2,6 +2,17 @@
 
 The lenses package has its own version, independent of the forecasting model and the law package (LENSES-MOTOR-BUILD.md §4).
 
+## 0.4.0 — 2026-10-21 (D-244)
+
+- Paul approved the three lens rules (D-244). They are recorded in the register under `lens_rules` and printed in docs/LENSES-THRESHOLDS.md.
+  - Lever mapping: `changes.json` is "approved (D-244)", and the briefs call it the project mapping.
+  - Most severe red lens: the one covering the largest share of homes.
+  - Fragility: a lens color is fragile when it changes anywhere within the approved ranges.
+- The debt-coverage lines' range is 1.15–1.25, as approved.
+- `fragility()` moves each line and parameter to the ends of its range. Each fragile lens gets "(fragile)" in the strips (package, briefs, app). The full brief and the published `fragile_on` list the lines that change it. The validation report counts fragile lenses.
+- Fix: the full brief's lists of unassessed checks and fragile lines rendered empty (`join_groups`). A Python test checks them.
+- docs/LENSES-MARKET-BALANCE-OPTIONS.md proposes stock-based replacements for the five-year balance. Nothing is wired in; the check stays not assessed.
+
 ## 0.3.0 — 2026-10-21 (V4 onward)
 
 - V4: bottleneck and "what would change it" (`src/bottleneck.ts`, `changes.json`).
