@@ -6133,6 +6133,23 @@
     },
     "golden_field_diff": "validation/experiments/e173/golden_field_diff_feed_audit.json (against the E-173 goldens: only TOD fields moved; 0 unexplained)"
    }
+  },
+  {
+   "id": "E-175",
+   "date": "2026-10-21",
+   "stage": "Zero-inflated district split (D-241; Paul 2026-10-21)",
+   "role": "validation",
+   "title": "Hurdle split of each county's homes across its districts: a part gets none of the county's homes with a probability that falls with its expected count, the rest split by a Dirichlet over the parts that get some; fitted and scored as E-172",
+   "hypothesis": "Paul (2026-10-21): 'Yes, register a district-split version that allows for places with no permits.' E-172 (one Dirichlet) covered 58% of held-out units: 23% of units had no permits, which a Dirichlet with these concentrations rarely gives.",
+   "change": "pipeline/district_allocation.py fit_hurdle: on the same BPS place files and fit windows (2010-2014, 2015-2019; sealed counties and places dropped unread; no-inspection states left out), (a) zero part: logistic regression of 'the place has no permits in the window' on log(expected permits) = log(p x county permits) (p: population share), by density class; (b) positive part: Dirichlet concentration kappa_+ by method of moments on the places with permits, their shares against population shares renormalised over those places. Model (cli/district-increments.ts, only after a passing score): per county, chamber, scenario and draw, each district part is zero with that probability (expected count = share x the county's draw), and the county's draw is split by Dirichlet(kappa_+ x renormalised shares) over the others (all zero: the fixed shares), so parts still add to the county draw by draw.",
+   "commands": [
+    "uv run python -m pipeline.district_allocation fit-hurdle",
+    "uv run python -m pipeline.district_allocation score-hurdle"
+   ],
+   "expected": "Held-out window 2020-2024, the same units as E-172 (places whose 2020 blocks lie wholly inside one state House district): 80% intervals from 2,000 simulated county splits per county (the point mass at zero included) cover the place's share of its county's permits for 70-90% of places.",
+   "rule": "KEEP only if (1) the held-out 80% coverage is within 70-90% pooled and every density class within 67-93% (D-211 state margin of 3 points); (2) every county and state field of the golden runs is byte-identical in both modes (golden field diff) and a test shows it; (3) districts still add to the county and the state draw by draw. REJECT otherwise; scored once; no retuning after the score.",
+   "registered": "2026-10-21",
+   "decisions": "D-241"
   }
  ]
 }
