@@ -24,7 +24,7 @@ The run allows up to <span class="n" data-src="bill" data-path="/overlay/set/mid
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
-- Missing-middle results likely run high (Model and Assumptions <span class="k" data-lit="ref">limit 13</span>, <span class="k" data-lit="ref">limit 33</span>); the full brief lists the limits.
+- Missing-middle results likely run high (Model and Assumptions <span class="k" data-lit="ref">limit 13</span>, <span class="k" data-lit="ref">limit 33</span>, <span class="k" data-lit="ref">limit 46</span>); the full brief lists the limits.
 - <span class="n" data-src="bill" data-path="/bill" data-rule="str">HB 2185</span> amends <span class="k" data-lit="ref">Title 53</span> and defines a municipality as a city, borough, incorporated town or township, so in the project reading (<span class="k" data-lit="ref">D-228</span>, not a court decision) it covers Philadelphia and Pittsburgh; whether the cities' home rule charters yield to it is a question for counsel. The definition does not name home rule, optional plan or optional charter municipalities; the run includes those that are not cities or boroughs, and whether the bill reaches them is also a question for counsel.
 - The bill's population and density thresholds have no model parameter, so the run applies the bill in every municipality and overstates it in small, sparse ones.
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them.

@@ -22,7 +22,7 @@ Five lenses: <span class="n" data-src="lens" data-path="/results/1/strip/0/label
 ## Limits next to the number
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
-- Missing-middle results likely run high (Model and Assumptions <span class="k" data-lit="ref">limit 13</span>, <span class="k" data-lit="ref">limit 33</span>); the full brief lists the limits.
+- Missing-middle results likely run high (Model and Assumptions <span class="k" data-lit="ref">limit 13</span>, <span class="k" data-lit="ref">limit 33</span>, <span class="k" data-lit="ref">limit 46</span>); the full brief lists the limits.
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them.
 
 Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> Treasury is held at <span class="n" data-src="run" data-path="/treasury_10y_used/pct" data-rule="dp1">4.3</span>% (its <span class="n" data-src="run" data-path="/treasury_10y_used/year" data-rule="exact">2025</span> average) and construction costs grow at the pace of home values (a gap of <span class="n" data-src="run" data-path="/conditions/cost_to_value_drift_pct" data-rule="exact">0</span>% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle.
