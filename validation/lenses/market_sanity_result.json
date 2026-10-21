@@ -1,6 +1,12 @@
 {
  "rule": "validation/lenses/market_sanity_rule.json",
  "run_at": "2026-10-21T17:48:03.386Z",
+ "inputs_sha256": {
+  "rule": "c6dd245401e131f765976de0a805c1f94de90d02b3865351a69613ffb5ec5c38",
+  "market_stock": "da9a74b0009da5c912c98f90710fa6f4532946bc58dc008a9af5f027af81223f",
+  "note": "Recorded after the run (code-review finding): both files are unchanged since commit f8ffcf99, which the run used."
+ },
+ "method_notes": "Decile cut by nearest rank (ties at the cut included) on the published rental vacancy rate (rounded to four decimals). No county lacked a run, so the rule's \"reported, not counted\" exclusion had no effect.",
  "eligible": 911,
  "rental_vacancy_cut": 0.0263,
  "selected": 92,

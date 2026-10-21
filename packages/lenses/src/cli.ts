@@ -273,6 +273,9 @@ export function main(argv: string[]): number {
     // D-246: the registered market-balance sanity rule, run once (validation/lenses/market_sanity_rule.json).
     const ruleFile = join(root, "validation/lenses/market_sanity_rule.json");
     let marketResult: Record<string, any> | null = null;
+    const resultFile = join(root, "validation/lenses/market_sanity_result.json");
+    // Run once (D-246): a recorded result is never overwritten.
+    if (values["run-market-rule"] && existsSync(resultFile)) { console.error("market sanity rule: already run (validation/lenses/market_sanity_result.json); a result is never overwritten"); return 1; }
     if (existsSync(ruleFile) && stock && values["run-market-rule"]) {
       const rule = JSON.parse(readFileSync(ruleFile, "utf8"));
       const floor = rule.selection.size_floor.renter_units_at_least as number;
@@ -297,11 +300,12 @@ export function main(argv: string[]): number {
       const missingShare = rows.length ? (rows.length - withResult.length) / rows.length : 1;
       const share = withResult.length ? short / withResult.length : 0;
       const outcome = missingShare > 0.2 ? "not assessed" : share >= rule.expected.shortage_share_at_least ? "pass" : "fail";
-      marketResult = { rule: "validation/lenses/market_sanity_rule.json", run_at: new Date().toISOString(), eligible: eligible.length, rental_vacancy_cut: cut, selected: rows.length,
+      marketResult = { rule: "validation/lenses/market_sanity_rule.json", run_at: new Date().toISOString(),
+        inputs_sha256: { rule: createHash("sha256").update(readFileSync(ruleFile)).digest("hex"), market_stock: stock.source.sha256 }, eligible: eligible.length, rental_vacancy_cut: cut, selected: rows.length,
         with_result: withResult.length, shortage: short, shortage_share: +share.toFixed(3), flow_only_shortage: flowShort, outcome, counties: rows,
         text: `${outcome}: ${short} of ${withResult.length} selected counties (${(100 * share).toFixed(0)}%) show shortage across the range under option D (rule: at least ${100 * rule.expected.shortage_share_at_least}%); ${rows.length} counties selected from ${eligible.length} eligible (rental vacancy at or below ${(100 * cut).toFixed(2)}%), ${rows.length - withResult.length} without a result; the flow balance alone shows shortage in ${flowShort}.` };
-      writeFileSync(join(root, "validation/lenses/market_sanity_result.json"), JSON.stringify(marketResult, null, 1) + "\n");
-    } else if (existsSync(join(root, "validation/lenses/market_sanity_result.json"))) marketResult = JSON.parse(readFileSync(join(root, "validation/lenses/market_sanity_result.json"), "utf8"));
+      writeFileSync(resultFile, JSON.stringify(marketResult, null, 1) + "\n");
+    } else if (existsSync(resultFile)) marketResult = JSON.parse(readFileSync(resultFile, "utf8"));
     const sens = sensitivity(reg, review);
     const fr = fragility(reg, review);
     const fragile = { colored: 0, fragile: 0, by_lens: {} as Record<string, number> };

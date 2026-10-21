@@ -102,7 +102,7 @@ function countyValue(c: Check, run: Doc, block: Block, prod: Product, geoid: str
       const b = lr?.[block.block]?.balance_2027_2031, st = idx["st"]!.get(geoid);
       const lo0 = num(b?.p10), hi0 = num(b?.p90), dl = num(st?.d_low), dh = num(st?.d_high);
       if (lo0 === null || hi0 === null || dl === null || dh === null) return null;
-      const lo = lo0 - dh, hi = hi0 - dl;
+      const lo = lo0 - Math.max(dl, dh), hi = hi0 - Math.min(dl, dh); // the larger gap takes the low end
       return hi < 0 ? "shortage across the range" : lo >= 0 ? "surplus across the range" : "either way";
     }
     case "market.vacancy_gap": { const st = idx["st"]!.get(geoid); const g = num(st?.gap_a), u = num(st?.housing_units); return g !== null && u ? g / u : null; }
