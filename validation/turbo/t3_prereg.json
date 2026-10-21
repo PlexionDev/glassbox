@@ -1,7 +1,7 @@
 {
- "experiment": "E-172",
+ "experiment": "E-174",
  "decision": "D-240",
- "registered": "2026-10-21, before any T3 score was computed; code: cli/turbo-t3.ts and turbo/src/t3.ts at the commit that adds this file",
+ "registered": "drafted 2026-10-21; pushed at its final scope before any score. Code: cli/turbo-t3.ts and turbo/src/t3.ts at the pushing commit",
  "what": "Turbocharger T3 validation (docs/TURBO-BUILD.md §5; docs/TURBO-T0-DESIGN.md §9). The layer is not wired into production; it is adopted only if every registered gate passes and Paul approves.",
  "seen_before_registration": "While designing, the Portland case's committed score file was opened (its actual and the current model's registered range); no parameter, grid or rule below was set from it. No other case score, outcome or locked value was read.",
  "integrity": {
@@ -161,5 +161,6 @@
   "the 3-unit reform (Minneapolis, Austin) scales the fourplex option's units by 3/4 and keeps a 4-unit building's economics",
   "the levels arm inherits the current model's leave-one-origin-out widths (origin 2011's come from later origins) for both arms alike",
   "5+ units and the 5+ share are outside the layer"
- ]
+ ],
+ "renumbered": "E-174 (drafted as E-172, which D-241's district-allocation experiment holds; E-173 is also taken on origin)"
 }

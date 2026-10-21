@@ -1,8 +1,8 @@
 /**
- * Turbocharger T3 runner (D-240, E-172): the validation registered in validation/turbo/t3_prereg.json, in its order:
+ * Turbocharger T3 runner (D-240, E-174): the validation registered in validation/turbo/t3_prereg.json, in its order:
  * nest-scale fit (leave-one-state-out, origin-safe), the pass-through test, the primary building-type mix back-test with
  * D-211 gates against persistence, the levels rate-response arm against the current model, the 2021→2023 rate check
- * against the builder rule, the no-apartments check, and the five tuning retrocasts against the current model.
+ * against the builder rule, the no-apartments check, and four tuning retrocasts against the current model (Houston dropped: its county is locked).
  * Nothing here is read by production. Masked states are refused; sealed county-years, the locked demand counties and
  * the sealed cases are never read into a fit or score.
  * Output: validation/turbo/t3_results.json (summary, no masked state) and outputs/turbo/t3/rows.json (rows, git-ignored).
@@ -152,8 +152,13 @@ function prepCounty(U: Unit, c: Unit["T1"]["counties"][number]) {
 function calibrateWithOwner(cells: CellDraw[], targets: Alpha, owner: number, s: number, lam: NestScales, allowed: (o: OptionId) => boolean) {
   let own = owner;
   let cal = calibrate(cells, { ...targets, u1: targets.u1 - own }, allowed, s, lam);
-  const vf = unitsByType(cells, cal.alpha, allowed, s, lam).vacantFree;
-  if (vf < own) { own = vf; cal = calibrate(cells, { ...targets, u1: targets.u1 - own }, allowed, s, lam); }
+  for (let it = 0; it < 20; it++) { // fixed point: own = min(owner, vacant lots left at the fitted constants)
+    const lim = Math.min(owner, unitsByType(cells, cal.alpha, allowed, s, lam).vacantFree);
+    if (Math.abs(lim - own) <= 1e-4 * Math.max(1, own)) break;
+    own = lim;
+    cal = calibrate(cells, { ...targets, u1: targets.u1 - own }, allowed, s, lam);
+  }
+  own = Math.min(owner, unitsByType(cells, cal.alpha, allowed, s, lam).vacantFree); // counted as the horizon counts it
   return { cal, own };
 }
 
@@ -513,7 +518,7 @@ for (const R of RETRO) {
   console.log(`  retrocast ${R.id}: ${JSON.stringify(retrocasts[R.id])}`);
 }
 
-const results = { experiment: "E-172", decision: "D-240", prereg: "validation/turbo/t3_prereg.json", draws: DRAWS, seed: SEED,
+const results = { experiment: "E-174", decision: "D-240", prereg: "validation/turbo/t3_prereg.json", draws: DRAWS, seed: SEED,
   units: PRE.units.map((u) => ({ ...u, counties: all.filter((c) => c.origin === u.origin && u.states.includes(c.state)).length })),
   calibration: { county_origins: all.length, county_origins_without_anchor: skipped.length, owner_floored_draw_share: +(all.reduce((a, c) => a + c.ownerFloored, 0) / (all.length * DRAWS * GRID.length)).toFixed(4),
     not_converged_draw_share: +(all.reduce((a, c) => a + c.notConverged, 0) / (all.length * DRAWS * GRID.length)).toFixed(4) },

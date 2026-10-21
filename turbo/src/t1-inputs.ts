@@ -14,9 +14,9 @@ import { dropSealed } from "../../cli/sealed.ts";
 import { CELLS, evaluate, ownerChannelDraws, type CountyInputs, type DrawInputs } from "./options.ts";
 
 export interface T1Options { state: string; draws: number; seed: number; shift: number; dataDir: string; landFile: string;
-  /** T3 (E-172): multiplies each county's FHFA land price, to carry the 2024 cross-section back to an origin year. */
+  /** T3 (E-174): multiplies each county's FHFA land price, to carry the 2024 cross-section back to an origin year. */
   landScale?: (geoid: string) => number;
-  /** T3 (E-172): counties whose permit rows must not enter the state valuation per unit (the locked demand counties). */
+  /** T3 (E-174): counties whose permit rows must not enter the state valuation per unit (the locked demand counties). */
   excludeFromState?: Set<string> }
 
 export const num = (x: unknown) => (x == null || x === "" ? NaN : Number(x));

@@ -1,4 +1,4 @@
-"""Turbocharger T3 (E-172): stable-reporting counties for the 2021→2023 rate check, from G0's reporting metadata.
+"""Turbocharger T3 (E-174): stable-reporting counties for the 2021→2023 rate check, from G0's reporting metadata.
 
 What:   Counties whose BPS imputed share of units is at most 5% and whose reported units are positive in every year
         2019-2023 (the E-155 definition, pipeline/g0_bps_reporting.py), for the states given. Reporting metadata only:

@@ -1,4 +1,4 @@
-// D-240 / E-172 (turbocharger T3): constants reproduce a county's own mix; scores and the D-211 check follow the registration.
+// D-240 / E-174 (turbocharger T3): constants reproduce a county's own mix; scores and the D-211 check follow the registration.
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";

@@ -1,5 +1,5 @@
 /**
- * Turbocharger T3 (D-240, E-172): pure functions for the validation back-test. County option constants by BPS
+ * Turbocharger T3 (D-240, E-174): pure functions for the validation back-test. County option constants by BPS
  * structure type, fitted so the layer's current-law flows reproduce a county's own pre-origin mix (memo §8), the layer's
  * units by type at any margins, and the scores the pre-registration names (validation/turbo/t3_prereg.json). Not read by
  * production.
