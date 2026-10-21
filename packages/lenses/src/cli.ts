@@ -17,10 +17,10 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loadInputs, PACKAGE_VERSION, SCHEMAS } from "./inputs.ts";
-import { loadRegister, registerErrors, registerMarkdown } from "./thresholds.ts";
-import { reviewLenses, type Block, type Product, type Subsidy } from "./lenses.ts";
-import { reviewBottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
-import { publicImpact, validateNumbers } from "./impact.ts";
+import { loadRegister, registerErrors, registerMarkdown, type Register } from "./thresholds.ts";
+import { INTERIM_LABEL, reviewLenses, type Block, type Product, type Result, type Subsidy } from "./lenses.ts";
+import { reviewBottleneck, type Bottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
+import { publicImpact, validateNumbers, type Impact } from "./impact.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -50,9 +50,48 @@ export function leverLibrary(root: string): Lever[] {
   });
 }
 
+const OUTCOME: Record<string, string> = { interim_likely_understated: INTERIM_LABEL, not_assessed: "not assessed", not_colored: "shown for context, not colored", no_input: "no input" };
+
+/**
+ * The published lens document the briefs and the app read (V6): docs/generated/runs/<abbr>_lenses.json. State-level
+ * results only, with digit-free outcome words, the register's own band text and citation (quoted), numbers as values,
+ * the bottleneck, the options with their paired-run effects, the public impact summary, and per chamber how many
+ * districts have each lens as their bottleneck.
+ */
+export function publishDoc(fips: string, reg: Register, runs: Record<string, string>, results: (Result & { bottleneck: Bottleneck; impact?: Impact })[]) {
+  const checks = new Map(reg.lenses.flatMap((l) => l.checks.map((c) => [c.id, c] as const)));
+  const counts = (blockId: string, chamber: "lower" | "upper") => {
+    const out: Record<string, number> = { rules: 0, site: 0, market: 0, money: 0, builder: 0, none: 0 };
+    for (const r of results) if (r.geography.level === "district" && r.geography.chamber === chamber && r.id.startsWith(`${blockId}.`)) out[r.bottleneck.lens ?? "none"]! += 1;
+    return out;
+  };
+  return {
+    kind: "glassbox.lens_brief", schema_version: 1, lenses_package_version: PACKAGE_VERSION, register: reg.version, state_fips: fips,
+    runs: Object.entries(runs).map(([key, run_id]) => ({ key, run_id })),
+    note: "Calculated checks with documented thresholds over the model's and the law package's published outputs; Money and Builder on interim basis until the developer-choice layer is adopted; never a recommendation.",
+    results: results.filter((r) => r.geography.level === "state").map((r) => ({
+      id: r.id, kind: r.kind, label: r.label, block: r.block,
+      strip: r.lenses.map((l) => ({ lens: l.id, label: l.name, outcome: l.status === "interim" ? INTERIM_LABEL : l.status.replace("_", " "), basis: l.basis })),
+      bottleneck: { lens: r.bottleneck.lens, label: r.bottleneck.name, red_lenses: r.bottleneck.red_lenses.map((x) => x.id),
+        band: r.bottleneck.lens ? checks.get(r.lenses.find((l) => l.id === r.bottleneck.lens)!.checks.find((e) => e.view === "colored" && e.color === "red")!.id)!.bands.red : null,
+        check: r.bottleneck.lens ? r.lenses.find((l) => l.id === r.bottleneck.lens)!.checks.find((e) => e.view === "colored" && e.color === "red")!.id : null },
+      checks: r.lenses.flatMap((l) => l.checks.filter((e) => e.view !== "not_applicable").map((e) => {
+        const c = checks.get(e.id)!;
+        return { lens: l.id, id: e.id, label: c.label, outcome: e.view === "colored" ? e.color : OUTCOME[e.view], value: typeof e.value === "number" ? e.value : null, units: c.units,
+          band: e.view === "colored" && e.color ? c.bands[e.color] : null, source: c.source.citation, source_kind: c.source.type.replace(/_/g, " "),
+          ...(e.rollup && e.view === "colored" ? { homes_share: e.rollup.shares, mixed: e.rollup.mixed } : {}) };
+      })),
+      options: r.bottleneck.options.map((o) => ({ lever: o.lever, label: o.name, status: o.status.replace(/_/g, " "),
+        effect: o.effect?.homes ? { ...o.effect.homes, run: o.effect.run, pointer: o.effect.pointer, label: o.effect.label } : null, note: o.effect_note })),
+      district_bottlenecks: { lower: counts(r.id, "lower"), upper: counts(r.id, "upper") },
+      impact: r.impact ?? null,
+    })),
+  };
+}
+
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" }, state: { type: "string" }, "out-dir": { type: "string" }, results: { type: "string" } } });
+  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" }, state: { type: "string" }, "out-dir": { type: "string" }, results: { type: "string" }, publish: { type: "boolean" } } });
   const root = resolve(values.root ?? ROOT);
   if (cmd === "inputs") {
     if (!values.run) { console.error("inputs: --run <run file> is required"); return 2; }
@@ -108,6 +147,11 @@ export function main(argv: string[]): number {
         inputs: Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record])), results };
       const out = join(outDir, `${st.abbr.toLowerCase()}.json`);
       writeFileSync(out, JSON.stringify(doc) + "\n");
+      if (values.publish) {
+        const pub = join(root, "docs/generated/runs", `${st.abbr.toLowerCase()}_lenses.json`);
+        writeFileSync(pub, JSON.stringify(publishDoc(fips, reg, Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record.run_id ?? ""])), results), null, 1) + "\n");
+        console.log(`${st.abbr}: published ${pub}`);
+      }
       const counts = { scenario: 0, bill: 0, lever: 0, county: 0, district: 0 } as Record<string, number>;
       for (const r of results) counts[r.kind]! += 1;
       console.log(`${st.abbr}: ${results.length} results (${Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(", ")}) -> ${out}`);

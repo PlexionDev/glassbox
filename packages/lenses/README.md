@@ -10,12 +10,13 @@ The Five Lenses package (spec: `docs/LENSES-MOTOR-BUILD.md`, D-237) reviews each
 
 The checks are calculated from documented thresholds. They do not forecast, and they never change a model number.
 
-**Status (0.3.0):** steps V1 to V5 are done.
+**Status (0.3.0):** steps V1 to V6 are done.
 - **V1:** skeleton and contracts.
 - **V2:** the threshold register. Paul signed it off on 2026-10-20 with five changes (D-237 amendment).
 - **V3:** the five lenses, computed for PA and NH.
 - **V4:** the bottleneck of every result and the levers that would change it.
 - **V5:** the public impact summary on top of every state-level result.
+- **V6:** the published lens results, read by the briefs and the app.
 
 ## Separation rules (LENSES-MOTOR-BUILD.md §4)
 
@@ -98,6 +99,27 @@ Each effect carries the JSON Pointer it was read from. The effect is the lever's
 
 Every number carries its run and JSON Pointer. `compute` re-reads each one from its run (`validateNumbers`) and fails on any difference.
 
+## Briefs and app (V6)
+
+`compute --publish` (`make lenses-publish`) writes `docs/generated/runs/<abbr>_lenses.json`. The model's freeze regeneration remakes it (`pipeline/freeze_regenerate.py`). The file holds the state-level results:
+
+- the strip;
+- the bottleneck, with the register's band text;
+- every check, with its outcome word, value, band text, citation and source type;
+- the options, with their paired-run effects;
+- the public impact summary;
+- per chamber, how many districts have each lens as their bottleneck.
+
+Outcome words carry no digits. Numbers travel as values, so the briefs anchor each one (R14).
+
+The briefs (`pipeline/briefs.py`) and the app bundles (`app/scripts/build-bundles.ts`) read this file as data, as they read the law package's durability comparison. Neither names this package.
+
+- **One-page briefs:** one line with the strip and the bottleneck lens. HB 2185's page has room for the bottleneck lens only (R16 one-page limit). The ADU bills carry the line inside their durability pointer.
+- **Full briefs:** a "Five Lenses: feasibility review" section. It gives the strip, the bottleneck with its band text, and a table of every colored or interim check (outcome, value, band, homes shares, source type). Checks with no input or not yet assessed are listed by name. It then gives the levers that address the bottleneck, with paired-run effects (listed, never ranked), and the district bottleneck counts per chamber. The state briefs show the strip and bottleneck for each benchmark reform.
+- **The app:** each choice with a lens result shows the strip and the bottleneck line under the confidence line (`AnswerCard`).
+
+There is no separate district report yet. District results appear as the bottleneck counts in the full brief.
+
 ## Commands
 
 ```
@@ -105,6 +127,6 @@ node packages/lenses/src/cli.ts inputs --run <run file> [--law-reach f] [--law-l
 node packages/lenses/src/cli.ts thresholds-check
 node packages/lenses/src/cli.ts thresholds-md          # regenerates docs/LENSES-THRESHOLDS.md
 node packages/lenses/src/cli.ts status
-node packages/lenses/src/cli.ts compute [--state 42|33]  # -> outputs/lenses/<abbr>.json (make lenses)
+node packages/lenses/src/cli.ts compute [--state 42|33] [--publish]  # -> outputs/lenses/<abbr>.json (make lenses); --publish also docs/generated/runs/<abbr>_lenses.json (make lenses-publish)
 make test-lenses                                       # typecheck, tests, rules (part of make test)
 ```

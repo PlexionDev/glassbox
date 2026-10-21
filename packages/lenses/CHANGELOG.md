@@ -12,6 +12,11 @@ The lenses package has its own version, independent of the forecasting model and
   - It covers homes added against current law, districts reached and where the most homes go, public cost per added home where the run publishes public money, and the run's own limits.
   - "Who benefits" is left empty until Paul rules on its wording.
   - Every number carries its run and pointer and is re-read by the number validator in `compute`.
+- V6: briefs and app integration.
+  - `compute --publish` / `make lenses-publish` writes `docs/generated/runs/<abbr>_lenses.json`, and the freeze regeneration remakes it.
+  - Briefs: a strip line in every one-page brief (HB 2185: bottleneck lens only, for its one-page limit), and a "Five Lenses: feasibility review" section in every full brief. The brief number check gains one quote field, `band` (the register's band text, quoted verbatim).
+  - App: the strip and bottleneck line under each choice's confidence line.
+  - R14 and R16 pass on the 33 printed PDFs.
 
 ## 0.2.0 — 2026-10-20 (D-237 amendment)
 
