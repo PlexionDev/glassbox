@@ -264,7 +264,8 @@ export function main(argv: string[]): number {
     const report = { kind: "glassbox.lens_validation", lenses_package_version: PACKAGE_VERSION, register: reg.version,
       runs: Object.fromEntries(sets.flatMap((x) => Object.entries(x.loaded).map(([k, v]) => [k, v.record.run_id ?? null]))),
       recompute_identical, consistency: { results: cons.results, green_with_red_check: cons.green_with_red_check.length, money_green_dscr_below_1: cons.money_green_dscr_below_1, builder_green_margin_below_0: cons.builder_green_margin_below_0 },
-      sanity, sensitivity: sens, usability, fragile };
+      sanity, sensitivity: sens, usability, fragile,
+      market_rule: existsSync(join(root, "validation/lenses/market_sanity_rule.json")) ? { rule: JSON.parse(readFileSync(join(root, "validation/lenses/market_sanity_rule.json"), "utf8")), result: null } : undefined };
     const outDir = resolve(values["out-dir"] ?? join(root, "outputs/lenses"));
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, "validation.json"), JSON.stringify(report, null, 1) + "\n");
