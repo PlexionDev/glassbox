@@ -317,7 +317,12 @@ export function main(argv: string[]): number {
       runs: Object.fromEntries(sets.flatMap((x) => Object.entries(x.loaded).map(([k, v]) => [k, v.record.run_id ?? null]))),
       recompute_identical, consistency: { results: cons.results, green_with_red_check: cons.green_with_red_check.length, money_green_dscr_below_1: cons.money_green_dscr_below_1, builder_green_margin_below_0: cons.builder_green_margin_below_0 },
       sanity, sensitivity: sens, usability, fragile,
-      market_rule: existsSync(join(root, "validation/lenses/market_sanity_rule.json")) ? { rule: JSON.parse(readFileSync(join(root, "validation/lenses/market_sanity_rule.json"), "utf8")), result: marketResult } : undefined };
+      market_rule: existsSync(join(root, "validation/lenses/market_sanity_rule.json")) ? { rule: JSON.parse(readFileSync(join(root, "validation/lenses/market_sanity_rule.json"), "utf8")), result: marketResult,
+        diagnosis: existsSync(join(root, "validation/lenses/market_d_diagnosis.json")) ? (() => {
+          const d = JSON.parse(readFileSync(join(root, "validation/lenses/market_d_diagnosis.json"), "utf8"));
+          const p = d.proxy_deciles_2_3;
+          return `household formation in tight rental counties is not below the national rate: it is at or above it in ${Math.round(100 * p.raw_lower_gap_below_zero)}% of the ${p.counties} decile 2-3 development counties, so the headship gap is zero there, and five-year permits keep the flow balance in surplus (median P90 ${Math.round(p.median_flow_p90_per_1000_homes)} per 1,000 homes). The measure cannot see county-level shortage: a design limit, not a code defect (not the zero floor: ${Math.round(100 * p.shortage_share_if_unfloored)}% unfloored; not the household data; not the 2000 benchmark: ${Math.round(100 * p.shortage_share_if_upper_gap_used)}% if used). Scope pushed 2026-10-21T18:43:04Z before looking, the 92 held out (validation/lenses/market_d_diagnosis_dev.json; tools/market-d-diagnosis.ts; validation/lenses/market_d_diagnosis.json). The check stays not assessed through model-freeze-3; no redesign, no further attempt.`;
+        })() : null } : undefined };
     const outDir = resolve(values["out-dir"] ?? join(root, "outputs/lenses"));
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, "validation.json"), JSON.stringify(report, null, 1) + "\n");

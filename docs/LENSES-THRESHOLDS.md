@@ -297,7 +297,7 @@ Paul, 2026-10-20 (D-237 amendment): approve as proposed, with five changes, all 
 - **Plausible range:** the gap at current national rates alone (the lower end)
 - **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Known biases:** Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.
-- **Turbocharger:** not needed. No input: Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%).
+- **Turbocharger:** not needed. No input: Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%). Why: household formation in tight rental counties is not below the national rate (it is at or above it in 56% of the comparable development counties), so the measure cannot see county-level shortage (diagnosis: validation/lenses/market_d_diagnosis.json). The check stays not assessed through model-freeze-3.
 
 ### Homes short of a healthy vacancy (cross-check) (`market.vacancy_gap`)
 

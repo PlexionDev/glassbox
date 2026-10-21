@@ -418,7 +418,7 @@ lenses:
         plausible_range: {alternative: "the gap at current national rates alone (the lower end)"}
         diagnostic: true
         review: proposed
-        basis: {needs_turbo: false, interim_input: null, no_input: "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%)."}
+        basis: {needs_turbo: false, interim_input: null, no_input: "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%). Why: household formation in tight rental counties is not below the national rate (it is at or above it in 56% of the comparable development counties), so the measure cannot see county-level shortage (diagnosis: validation/lenses/market_d_diagnosis.json). The check stays not assessed through model-freeze-3."}
         published_in: [full_run]
         disclosure: >-
           Known biases of the headship gap: national householder rates are themselves held down by the national

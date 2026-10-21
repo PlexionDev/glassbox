@@ -120,7 +120,7 @@ export interface ValidationReport {
   usability: { id: string; label: string; strip: string; sentence: string }[];
   fragile?: { colored: number; fragile: number; by_lens: Record<string, number> };
   /** The registered market-balance sanity rule (validation/lenses/market_sanity_rule.json, D-246) and its result once run. */
-  market_rule?: { rule: Record<string, any>; result?: Record<string, any> | null };
+  market_rule?: { rule: Record<string, any>; result?: Record<string, any> | null; diagnosis?: string | null };
 }
 
 const pct = (n: number, d: number) => (d ? `${(100 * n / d).toFixed(1)}%` : "n/a");
@@ -155,6 +155,7 @@ export function validationMarkdown(r: ValidationReport): string {
     L.push(`- **Pass or fail:** ${m.pass_fail}`);
     L.push(`- **Result:** ${r.market_rule.result ? r.market_rule.result.text : "not run yet."}`);
     if (r.market_rule.result?.spent) L.push(`- **Consequence:** ${r.market_rule.result.consequence} Rule pushed 2026-10-21T17:35:14Z.`);
+    if (r.market_rule.diagnosis) L.push(`- **Why it failed (diagnosis on development data only):** ${r.market_rule.diagnosis}`);
     L.push("");
   }
   L.push("## 3. Threshold sensitivity", "");

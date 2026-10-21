@@ -1,0 +1,18 @@
+{
+ "kind": "glassbox.lens_diagnosis_scope",
+ "decision": "D-246 follow-up (Paul's ruling, 2026-10-21: diagnose why D missed its registered sanity rule, on development data only, no new scoring; at most one more attempt)",
+ "defined": "2026-10-21",
+ "defined_before_looking": "Committed and pushed before any diagnostic number is computed.",
+ "held_out": {
+  "counties": "The 92 counties selected by validation/lenses/market_sanity_rule.json and listed in validation/lenses/market_sanity_result.json.",
+  "use": "Nothing new is computed on them. Only what is already on record is used: 26 of 92 show shortage across the range under option D; the flow balance alone shows shortage in 10; 911 eligible counties; the rental vacancy cut at 2.63%."
+ },
+ "development_data": {
+  "counties": "Every county in validation/lenses/market_stock.json (no-inspection states already left out, D-157) that is not one of the 92, with a current-law run in outputs/lenses/states.",
+  "mechanism_proxy": "Deciles 2 and 3 of the same ranking the rule uses (ACS 2020-2024 rental vacancy rate among counties with at least 5,000 renter units, California left out): the closest tight-market counties that are not held out.",
+  "california": "California counties stay out of the proxy (no longer independent evidence for this check); they may appear in whole-sample summaries only, labelled."
+ },
+ "candidate_causes": ["(a) the zero floor", "(b) county versus national household data (small-county noise, age-band mismatch)", "(c) the 2000 benchmark", "(d) D not capturing shortage at county level (commuting-shed or metro spillover; household formation reflecting neighbours' prices)", "(e) other: a sign or units error, or the flow balance's range swamping D"],
+ "classification": "Each cause is reported as a defect (the code does not do what the formula says) or a design limit (the measure cannot see the thing).",
+ "no_scoring": "No sanity outcome is computed; no threshold, rule or measure is changed by this diagnosis."
+}
