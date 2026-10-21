@@ -89,6 +89,7 @@ QUOTE_FIELDS = {
     "origins",  # D-228: the origin-safe start years, quoted as identifiers
     "district",  # D-205: legislative district identifiers ("001"), quoted as identifiers, not numbers
     "lens_band",  # D-237 (V6): the Five Lenses threshold register's band text (docs/LENSES-THRESHOLDS.md), quoted verbatim
+    "fragile_on",  # D-244: the register line (check label) and the value it moves to, quoted
 }
 PREFIX_FIELDS = {"model_code_sha256", "table_sha256", "fetched_at"}
 

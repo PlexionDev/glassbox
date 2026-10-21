@@ -1,7 +1,7 @@
 {
  "kind": "glassbox.lens_brief",
  "schema_version": 1,
- "lenses_package_version": "0.3.0",
+ "lenses_package_version": "0.4.0",
  "register": "lenses-thresholds-v1",
  "state_fips": "42",
  "runs": [
@@ -38,31 +38,41 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -363,7 +373,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [],
    "district_bottlenecks": {
     "lower": {
@@ -539,31 +549,43 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -866,7 +888,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -1217,31 +1239,43 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Homes already empty and available (green line) at 0.03"
+     ]
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -1542,7 +1576,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [],
    "district_bottlenecks": {
     "lower": {
@@ -1717,31 +1751,45 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Homes already empty and available (green line) at 0.03"
+     ]
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -2044,7 +2092,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -2395,31 +2443,43 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -2722,7 +2782,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -3080,31 +3140,43 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -3407,7 +3479,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -3765,31 +3837,41 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "limited"
+     "basis": "limited",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -4142,7 +4224,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -4503,31 +4585,41 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "limited"
+     "basis": "limited",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -4879,7 +4971,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -5240,31 +5332,41 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "no input",
-     "basis": "limited"
+     "basis": "limited",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -5620,7 +5722,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [],
    "district_bottlenecks": {
     "lower": {
@@ -5796,31 +5898,43 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "limited"
+     "basis": "limited",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -6117,7 +6231,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -6471,31 +6585,47 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Lots with room for the building type (green line) at 0.9"
+     ]
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "limited"
+     "basis": "limited",
+     "fragile": true,
+     "fragile_on": [
+      "Homes already empty and available (green line) at 0.03"
+     ]
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -6792,7 +6922,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -7105,31 +7235,43 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "limited"
+     "basis": "limited",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -7426,7 +7568,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -7780,31 +7922,45 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "green",
-     "basis": "limited"
+     "basis": "limited",
+     "fragile": true,
+     "fragile_on": [
+      "Homes already empty and available (green line) at 0.03"
+     ]
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -8101,7 +8257,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -8454,31 +8610,43 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "green",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "no input",
-     "basis": "limited"
+     "basis": "limited",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -8745,7 +8913,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",
@@ -9058,31 +9226,43 @@
      "lens": "rules",
      "label": "Rules",
      "outcome": "red",
-     "basis": "full"
+     "basis": "full",
+     "fragile": true,
+     "fragile_on": [
+      "Parking required per home (red line) at 1.5"
+     ]
     },
     {
      "lens": "site",
      "label": "Site",
      "outcome": "yellow",
-     "basis": "full"
+     "basis": "full",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "market",
      "label": "Market",
      "outcome": "no input",
-     "basis": "limited"
+     "basis": "limited",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "money",
      "label": "Money",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     },
     {
      "lens": "builder",
      "label": "Builder",
      "outcome": "interim, uncolored",
-     "basis": "interim basis"
+     "basis": "interim basis",
+     "fragile": false,
+     "fragile_on": []
     }
    ],
    "bottleneck": {
@@ -9349,7 +9529,7 @@
      "source_kind": "judgment"
     }
    ],
-   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
+   "options_review": "project mapping",
    "options": [
     {
      "lever": "adu_by_right",

@@ -41,21 +41,10 @@ export function signature(r: Result): string {
 
 export interface Variant { what: string; id: string; boundary: "green" | "red" | "value"; from: number; to: number; changed_lens: number; changed_bottleneck: number; changed_state_level: number; skipped?: string }
 
-/** Every threshold and parameter moved to both ends of its documented range, with the results that change. */
-export function sensitivity(reg: Register, review: (reg: Register) => Result[]): { results: number; variants: Variant[] } {
-  const base = review(reg);
-  const sig = new Map(base.map((r) => [r.id, { s: signature(r), b: findBottleneck(r).lens, state: r.geography.level === "state" }]));
-  const variants: Variant[] = [];
-  const count = (rs: Result[]) => {
-    let lensN = 0, bN = 0, stN = 0;
-    for (const r of rs) {
-      const b = sig.get(r.id)!;
-      const s = signature(r);
-      if (s !== b.s) { lensN++; if (b.state) stN++; }
-      if ((findBottleneck(r).lens ?? null) !== b.b) bN++;
-    }
-    return { changed_lens: lensN, changed_bottleneck: bN, changed_state_level: stN };
-  };
+/** Every threshold line and parameter moved to each end of its range in the register, one at a time (skipping a move
+ *  that would cross the other line); categorical checks are not varied. */
+export function variantRegisters(reg: Register): { v: Omit<Variant, "changed_lens" | "changed_bottleneck" | "changed_state_level">; reg?: Register }[] {
+  const out: { v: Omit<Variant, "changed_lens" | "changed_bottleneck" | "changed_state_level">; reg?: Register }[] = [];
   for (const l of reg.lenses) for (const c of l.checks) {
     if (c.rule.kind !== "numeric") continue;
     for (const boundary of ["green", "red"] as const) {
@@ -64,14 +53,13 @@ export function sensitivity(reg: Register, review: (reg: Register) => Result[]):
       for (const to of range) {
         const from = c.rule[boundary] as number;
         if (to === from) continue;
-        const v: Variant = { what: c.label, id: c.id, boundary, from, to, changed_lens: 0, changed_bottleneck: 0, changed_state_level: 0 };
+        const v = { what: c.label, id: c.id, boundary, from, to };
         const other = c.rule[boundary === "green" ? "red" : "green"] as number;
         const g = boundary === "green" ? to : other, r = boundary === "red" ? to : other;
-        if (c.rule.direction === "higher_is_better" ? g < r : g > r) { variants.push({ ...v, skipped: "the moved line would cross the other line" }); continue; }
+        if (c.rule.direction === "higher_is_better" ? g < r : g > r) { out.push({ v: { ...v, skipped: "the moved line would cross the other line" } }); continue; }
         const reg2 = structuredClone(reg);
-        const c2 = reg2.lenses.flatMap((x) => x.checks).find((x) => x.id === c.id)!;
-        c2.rule[boundary] = to;
-        variants.push({ ...v, ...count(review(reg2)) });
+        reg2.lenses.flatMap((x) => x.checks).find((x) => x.id === c.id)!.rule[boundary] = to;
+        out.push({ v, reg: reg2 });
       }
     }
   }
@@ -79,9 +67,49 @@ export function sensitivity(reg: Register, review: (reg: Register) => Result[]):
     if (to === p.value) continue;
     const reg2 = structuredClone(reg);
     reg2.parameters.find((x) => x.id === p.id)!.value = to;
-    variants.push({ what: p.label, id: p.id, boundary: "value", from: p.value, to, ...count(review(reg2)) });
+    out.push({ v: { what: p.label, id: p.id, boundary: "value", from: p.value, to }, reg: reg2 });
+  }
+  return out;
+}
+
+/** Every threshold and parameter moved to both ends of its documented range, with the results that change. */
+export function sensitivity(reg: Register, review: (reg: Register) => Result[]): { results: number; variants: Variant[] } {
+  const base = review(reg);
+  const sig = new Map(base.map((r) => [r.id, { s: signature(r), b: findBottleneck(r).lens, state: r.geography.level === "state" }]));
+  const variants: Variant[] = [];
+  for (const { v, reg: reg2 } of variantRegisters(reg)) {
+    if (!reg2) { variants.push({ ...v, changed_lens: 0, changed_bottleneck: 0, changed_state_level: 0 }); continue; }
+    let lensN = 0, bN = 0, stN = 0;
+    for (const r of review(reg2)) {
+      const b = sig.get(r.id)!;
+      if (signature(r) !== b.s) { lensN++; if (b.state) stN++; }
+      if ((findBottleneck(r).lens ?? null) !== b.b) bN++;
+    }
+    variants.push({ ...v, changed_lens: lensN, changed_bottleneck: bN, changed_state_level: stN });
   }
   return { results: base.length, variants };
+}
+
+const COLORS = ["green", "yellow", "red"];
+/**
+ * Fragility (approved rule, D-244): a lens color is fragile when it changes anywhere within the approved ranges. Colors
+ * are monotone in each line and parameter, so moving each one to the ends of its range, one at a time, finds every
+ * change. Returns, per result and colored lens, the lines and parameters that change it (none: not fragile).
+ */
+export function fragility(reg: Register, review: (reg: Register) => Result[]): Map<string, Record<string, string[]>> {
+  const base = review(reg);
+  const out = new Map<string, Record<string, string[]>>(base.map((r) => [r.id, Object.fromEntries(r.lenses.filter((l) => COLORS.includes(l.status)).map((l) => [l.id, [] as string[]]))]));
+  const status = new Map(base.map((r) => [r.id, Object.fromEntries(r.lenses.map((l) => [l.id, l.status]))]));
+  for (const { v, reg: reg2 } of variantRegisters(reg)) {
+    if (!reg2) continue;
+    const tag = `${v.what}${v.boundary === "value" ? "" : ` (${v.boundary} line)`} at ${v.to}`;
+    for (const r of review(reg2)) {
+      const f = out.get(r.id), s0 = status.get(r.id);
+      if (!f || !s0) continue;
+      for (const l of r.lenses) if (l.id in f && l.status !== s0[l.id]) f[l.id]!.push(tag);
+    }
+  }
+  return out;
 }
 
 export interface ValidationReport {
@@ -90,6 +118,7 @@ export interface ValidationReport {
   sanity: { case: string; expected: string; result: string; outcome: "pass" | "fail" | "not assessed"; per_lens: Record<string, string>; run_id: string | null }[];
   sensitivity: { results: number; variants: Variant[] };
   usability: { id: string; label: string; strip: string; sentence: string }[];
+  fragile?: { colored: number; fragile: number; by_lens: Record<string, number> };
 }
 
 const pct = (n: number, d: number) => (d ? `${(100 * n / d).toFixed(1)}%` : "n/a");
@@ -113,9 +142,9 @@ export function validationMarkdown(r: ValidationReport): string {
   L.push("| Case | Expected | Result (per lens) | Outcome |", "| --- | --- | --- | --- |");
   for (const s of r.sanity) L.push(`| ${s.case}${s.run_id ? ` (run ${s.run_id})` : ""} | ${s.expected} | ${s.result} | ${s.outcome} |`);
   L.push("");
-  L.push("The Market lens's five-year balance (`market.five_year_balance`) is not assessed (Paul's ruling, 2026-10-21): the model's 2027–2031 balance counts new homes against household growth and ignores the existing shortage, so a tight market with slow household growth reads as a surplus. In Los Angeles County, households change by about −31,000 against about 110,000 permits, a balance of about +143,000, while absorption (0.98) and vacancy (2.5%) say the market is tight. It awaits Paul's choice of a stock-based measure.", "");
+  L.push("The Market lens's five-year balance (`market.five_year_balance`) is not assessed (Paul's ruling, 2026-10-21): the model's 2027–2031 balance counts new homes against household growth and ignores the existing shortage, so a tight market with slow household growth reads as a surplus. In Los Angeles County, households change by about −31,000 against about 110,000 permits, a balance of about +143,000, while absorption (0.98) and available vacancy (2.4%) say the market is tight. It awaits Paul's choice of a stock-based measure.", "");
   L.push("## 3. Threshold sensitivity", "");
-  L.push(`Each numeric threshold and each parameter is moved to both ends of its documented range (thresholds.yaml), one at a time; the table counts the ${r.sensitivity.results} results whose lens colors change, whose bottleneck changes, and the state-level results (benchmark scenarios, bills, levers) whose colors change. Categorical checks are not varied (each states its alternative mapping in the register). No cut-off for calling a threshold fragile is set: that is a threshold judgment awaiting Paul.`, "");
+  L.push(`Each numeric threshold and each parameter is moved to both ends of its documented range (thresholds.yaml), one at a time; the table counts the ${r.sensitivity.results} results whose lens colors change, whose bottleneck changes, and the state-level results (benchmark scenarios, bills, levers) whose colors change. Categorical checks are not varied (each states its alternative mapping in the register). Fragility (approved rule, D-244): a lens color is fragile when it changes anywhere within these ranges; ${r.fragile ? `${r.fragile.fragile} of ${r.fragile.colored} colored lens results are fragile (${Object.entries(r.fragile.by_lens).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}), and each is marked "fragile" in the strip with the lines that change it.` : "not computed."}`, "");
   L.push("| Threshold or parameter | Line | From | To | Results changing color | Bottleneck changes | State-level results changing |", "| --- | --- | ---: | ---: | ---: | ---: | ---: |");
   const sorted = [...r.sensitivity.variants].sort((a, b) => b.changed_lens - a.changed_lens || a.id.localeCompare(b.id));
   for (const v of sorted) L.push(`| ${v.what} (\`${v.id}\`) | ${v.boundary} | ${v.from} | ${v.to} | ${v.skipped ? v.skipped : `${v.changed_lens} (${pct(v.changed_lens, r.sensitivity.results)})`} | ${v.skipped ? "" : v.changed_bottleneck} | ${v.skipped ? "" : v.changed_state_level} |`);
