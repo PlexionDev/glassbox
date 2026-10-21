@@ -43,6 +43,7 @@ from pathlib import Path
 
 import yaml
 
+from pipeline.override_settings import refuse as refuse_override
 from pipeline.retrocast import extract, interval_score, load_case, place_county
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -123,6 +124,7 @@ def run_one(case_id: str, name: str, r: float | None, a: float | None, L: int, s
     if p.returncode not in (0, 2):
         raise SystemExit(f"{case_id} {name}: run failed\n{p.stderr or p.stdout}")
     run = json.loads((out_dir / f"run_{case['state']}.json").read_text())
+    refuse_override(run, "recorded as a validation result")  # D-252: production settings only
     q = extract(run, case["forecast"])
     s24 = run["place"]["structure_2_4"]
     parts = s24.get("score_years") or s24

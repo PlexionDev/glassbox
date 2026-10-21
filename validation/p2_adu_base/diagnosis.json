@@ -1,0 +1,58 @@
+{
+ "decision": "D-252",
+ "what": "ADU base mismatch diagnosis (D-252; docs/P2-CONTRACTS.md bug fix candidate). DIAGNOSIS ONLY: changes no model code,\nproduction output, golden or experiment result; writes only --out.\n\nWhat:   The ADU calibration measures California's level per single-family detached home (ACS B25024) but every county\n        applies it per eligible lot with room (lotsWithRoom = eligible lots x room share / California's room share,\n        model/src/benchmarks.ts). Two code fixes are possible; this sizes both from the production runs' eligible-lot\n        blocks (p50 values):\n          (1) calibrate on lots with room (the base the counties use): every result x S_CA, where S_CA = sum of detached\n              homes / sum of lots with room over California's tuning counties;\n          (2) apply on detached homes (the base the calibration uses): each county x detached / lots with room; a\n              state total x sum detached / sum lots with room.\n        Weights are homes only: the calibration also weights by the share that pencils and the home-value factor, which\n        the run files do not carry per county, so the sizes are approximate.",
+ "states": [
+  "04",
+  "06",
+  "12",
+  "13",
+  "17",
+  "27",
+  "33",
+  "36",
+  "39",
+  "42",
+  "48"
+ ],
+ "run_ids": {
+  "04": "06d6d09efe81",
+  "06": "ea4ff6cff202",
+  "12": "3ade1cb2cfda",
+  "13": "f285c49343c8",
+  "17": "0bb37ec5bd51",
+  "27": "468a2ca751df",
+  "33": "63881ef26389",
+  "36": "6240f40f64eb",
+  "39": "e36bffa6752b",
+  "42": "039d5fc5c5ee",
+  "48": "ed7faaa0bd22"
+ },
+ "california_calibration_counties": 37,
+ "fix1_calibrate_on_lots_with_room": {
+  "factor_on_every_result": 1.032,
+  "reading": "S_CA > 1: California's tuning counties have fewer lots with room than detached homes, so today's level is too low for the base it is applied to; every ADU result is understated by about this factor"
+ },
+ "fix2_apply_on_detached_homes": {
+  "state_total_factor": {
+   "04": 0.994,
+   "06": 1.019,
+   "12": 1.012,
+   "13": 1.005,
+   "17": 1.069,
+   "27": 1.012,
+   "33": 1.018,
+   "36": 1.116,
+   "39": 1.031,
+   "42": 1.098,
+   "48": 1.005
+  },
+  "county_factor": {
+   "n": 747,
+   "p10": 0.97,
+   "p50": 0.984,
+   "p90": 1.028
+  },
+  "reading": "above 1 where large, older or denser counties have less room than detached homes (state totals understated); the median county is slightly below 1"
+ },
+ "caveat": "homes-only weights (the calibration also weights by the share that pencils and the value factor, which leans toward dense coastal counties with less room, so S_CA is likely larger, not smaller); ratios of p50 eligible lots and room shares, not the p50 of their product; California counties with no ADU permit rows are included"
+}
