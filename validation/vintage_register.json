@@ -21,8 +21,8 @@
  },
  "summary": {
   "inputs_registered": 519,
-  "inputs_used_by_tests": 396,
-  "used_dated": 396,
+  "inputs_used_by_tests": 395,
+  "used_dated": 395,
   "used_undated": 0,
   "registered_dated": 519,
   "registered_undated": 0,
@@ -1107,9 +1107,10 @@
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
       "source:census_acs5_asof",
-      "source:census_acs5_county_2021",
       "source:census_bps_county",
+      "source:census_counties_2010",
       "source:census_gazetteer_counties",
+      "source:census_tracts_2010",
       "source:fed_sloos_credit",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -1125,8 +1126,8 @@
      "label": "revised-history diagnostic",
      "strict_eligible": false,
      "counts": {
-      "strict": 16,
-      "late": 197,
+      "strict": 18,
+      "late": 196,
       "revised_current": 4,
       "undated": 0
      },
@@ -1321,7 +1322,6 @@
       "source:bls_ppi_residential_inputs",
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
-      "source:census_acs5_county_2021",
       "source:census_gazetteer_counties",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -1541,10 +1541,11 @@
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
       "source:census_acs5_asof",
-      "source:census_acs5_county_2021",
       "source:census_bps_county",
       "source:census_bps_place",
+      "source:census_counties_2010",
       "source:census_gazetteer_counties",
+      "source:census_tracts_2010",
       "source:fed_sloos_credit",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -1560,8 +1561,8 @@
      "label": "revised-history diagnostic",
      "strict_eligible": false,
      "counts": {
-      "strict": 17,
-      "late": 196,
+      "strict": 19,
+      "late": 195,
       "revised_current": 4,
       "undated": 0
      },
@@ -1755,7 +1756,6 @@
       "source:bls_ppi_residential_inputs",
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
-      "source:census_acs5_county_2021",
       "source:census_gazetteer_counties",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -1976,9 +1976,10 @@
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
       "source:census_acs5_asof",
-      "source:census_acs5_county_2021",
       "source:census_bps_county",
+      "source:census_counties_2010",
       "source:census_gazetteer_counties",
+      "source:census_tracts_2010",
       "source:fed_sloos_credit",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -1994,8 +1995,8 @@
      "label": "revised-history diagnostic",
      "strict_eligible": false,
      "counts": {
-      "strict": 16,
-      "late": 197,
+      "strict": 18,
+      "late": 196,
       "revised_current": 4,
       "undated": 0
      },
@@ -2190,7 +2191,6 @@
       "source:bls_ppi_residential_inputs",
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
-      "source:census_acs5_county_2021",
       "source:census_gazetteer_counties",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -2410,10 +2410,11 @@
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
       "source:census_acs5_asof",
-      "source:census_acs5_county_2021",
       "source:census_bps_county",
       "source:census_bps_place",
+      "source:census_counties_2010",
       "source:census_gazetteer_counties",
+      "source:census_tracts_2010",
       "source:fed_sloos_credit",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -2429,8 +2430,8 @@
      "label": "revised-history diagnostic",
      "strict_eligible": false,
      "counts": {
-      "strict": 17,
-      "late": 196,
+      "strict": 19,
+      "late": 195,
       "revised_current": 4,
       "undated": 0
      },
@@ -2624,7 +2625,6 @@
       "source:bls_ppi_residential_inputs",
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
-      "source:census_acs5_county_2021",
       "source:census_gazetteer_counties",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -2896,10 +2896,11 @@
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
       "source:census_acs5_asof",
-      "source:census_acs5_county_2021",
       "source:census_bps_county",
       "source:census_bps_place",
+      "source:census_counties_2010",
       "source:census_gazetteer_counties",
+      "source:census_tracts_2010",
       "source:fed_sloos_credit",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -2915,8 +2916,8 @@
      "label": "revised-history diagnostic",
      "strict_eligible": false,
      "counts": {
-      "strict": 14,
-      "late": 251,
+      "strict": 16,
+      "late": 250,
       "revised_current": 4,
       "undated": 0
      },
@@ -3165,7 +3166,6 @@
       "source:bls_ppi_residential_inputs",
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
-      "source:census_acs5_county_2021",
       "source:census_gazetteer_counties",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -3385,7 +3385,6 @@
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
       "source:census_acs5_asof",
-      "source:census_acs5_county_2021",
       "source:census_bps_county",
       "source:census_bps_place",
       "source:census_counties_2010",
@@ -3407,7 +3406,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 18,
-      "late": 197,
+      "late": 196,
       "revised_current": 4,
       "undated": 0
      },
@@ -3603,7 +3602,6 @@
       "source:bls_ppi_residential_inputs",
       "source:bls_qcew_county",
       "source:bts_ntm_rail_stops",
-      "source:census_acs5_county_2021",
       "source:census_gazetteer_counties",
       "source:fema_nfhl_county",
       "source:fema_nri_county",
@@ -8772,6 +8770,10 @@
     "fitted:district_allocation_e176"
    ]
   },
+  "e107_placebos": {
+   "label": "not applicable",
+   "note": "an ex-post effect analysis on outcomes by design (E-107), not a forecast from an origin; added to the P0 contract by stageV/p0b"
+  },
   "humming": {
    "derived_from": [
     "backtest_loo",
@@ -8780,6 +8782,502 @@
     "retrocasts"
    ],
    "note": "inherits the labels of the tests it reads (validation/eval_contract.json humming.forecasts)"
+  }
+ },
+ "fresh_cases": {
+  "raleigh_missing_middle_2021": {
+   "as_of_date": "2020-12-31",
+   "state": "37",
+   "build": {
+    "archive_sha256": "fbce3a8612e4babb592e7fa02a895074113105edd2c21e39c2a61dc1732a8c6b",
+    "tables_digest": "9ab4bff22de87e1070f8c5d3677b9aa824d98c934643abb8a119db61d7525194",
+    "built_on": "2026-10-20",
+    "checks_ok": true,
+    "acs_vintage": 2019
+   },
+   "tables": [
+    {
+     "table": "acs5_housing",
+     "build_status": "real_time",
+     "source": "source:census_acs5_asof",
+     "status": "as-published",
+     "reason": "the ACS 5-year release public on the as-of date (archived build)",
+     "fix": null
+    },
+    {
+     "table": "acs5_housing_2021",
+     "build_status": "stand_in",
+     "source": "source:census_acs5_asof",
+     "status": "as-published",
+     "reason": "the ACS 5-year release public on the as-of date (archived build)",
+     "fix": null
+    },
+    {
+     "table": "ca_adu_county_year",
+     "build_status": "truncated_current",
+     "source": "source:hcd_apr_adu_county",
+     "status": "revised-history",
+     "reason": "today's file cut at the as-of date: later revisions inside",
+     "fix": "California only: the table is in the build but no North Carolina or Michigan figure reads it (no effect on these cases)"
+    },
+    {
+     "table": "climate_zone_county",
+     "build_status": "static",
+     "source": "source:pnnl_climate_zones_county",
+     "status": "revised-history",
+     "reason": "released 2022-09-30 (after the as-of date 2020-12-31)",
+     "fix": "IECC 2021 zones published 2022; use the IECC 2015 zone map for a strict build"
+    },
+    {
+     "table": "county_housing_units",
+     "build_status": "real_time",
+     "source": "source:census_acs5_asof",
+     "status": "as-published",
+     "reason": "the ACS 5-year release public on the as-of date (archived build)",
+     "fix": null
+    },
+    {
+     "table": "county_housing_units",
+     "build_status": "real_time",
+     "source": "source:census_counties_2010",
+     "status": "as-published",
+     "reason": "released 2012-12-31, before the as-of date",
+     "fix": null
+    },
+    {
+     "table": "county_land_area",
+     "build_status": "static",
+     "source": "source:census_gazetteer_counties",
+     "status": "revised-history",
+     "reason": "released 2024-01-01 (after the as-of date 2020-12-31)",
+     "fix": "use the 2010 Gazetteer (census_counties_2010, released 2012), already in the repository"
+    },
+    {
+     "table": "credit_tightening_annual",
+     "build_status": "real_time",
+     "source": "source:fed_sloos_credit",
+     "status": "as-published",
+     "reason": "survey responses, never revised; quarters through the as-of date",
+     "fix": null
+    },
+    {
+     "table": "flood_insurance_county",
+     "build_status": "stand_in",
+     "source": "source:openfema_nfip_policies",
+     "status": "revised-history",
+     "reason": "released 2026-09-09 (after the as-of date 2020-12-31)",
+     "fix": "stand-in of today's premiums; no as-of premium table in the repository"
+    },
+    {
+     "table": "hazard_flood_county",
+     "build_status": "static",
+     "source": "source:fema_nfhl_county",
+     "status": "revised-history",
+     "reason": "released 2026-10-15 (after the as-of date 2020-12-31)",
+     "fix": "no archived as-of flood layer in the repository; hazard add-ons do not enter the scored 2-4 unit quantity's baseline"
+    },
+    {
+     "table": "hazard_seismic_county",
+     "build_status": "static",
+     "source": "source:usgs_seismic_county",
+     "status": "revised-history",
+     "reason": "released 2026-10-15 (after the as-of date 2020-12-31)",
+     "fix": "design values change rarely; an as-of ASCE 7-10 query would be needed"
+    },
+    {
+     "table": "homeowners_insurance_county",
+     "build_status": "stand_in",
+     "source": "source:treasury_fio_homeowners_zip",
+     "status": "revised-history",
+     "reason": "released 2025-01-16 (after the as-of date 2020-12-31)",
+     "fix": "stand-in (2022 premiums, released 2025); no as-of table exists"
+    },
+    {
+     "table": "hud_zones_county",
+     "build_status": "static",
+     "source": "source:hud_mh_zones_county",
+     "status": "revised-history",
+     "reason": "released 2026-09-28 (after the as-of date 2020-12-31)",
+     "fix": "the rule text (24 CFR 3280.305) was the same on the as-of date; an eCFR point-in-time copy would date it"
+    },
+    {
+     "table": "laus_county_annual",
+     "build_status": "truncated_current",
+     "source": "source:bls_laus_county",
+     "status": "revised-history",
+     "reason": "today's file cut at the as-of date: later revisions inside",
+     "fix": "LAUS re-benchmarks every year; first-published annual averages would need archived releases (download needed)"
+    },
+    {
+     "table": "nri_county",
+     "build_status": "static",
+     "source": "source:fema_nri_county",
+     "status": "revised-history",
+     "reason": "released 2025-12-18 (after the as-of date 2020-12-31)",
+     "fix": "NRI v1.20 (2025); the earliest NRI release (2020) postdates any as-of date before 2020; none is in the repository"
+    },
+    {
+     "table": "permits_county_annual",
+     "build_status": "real_time",
+     "source": "source:census_bps_county",
+     "status": "as-published",
+     "reason": "annual county files, final when released; years through the last release before the as-of date",
+     "fix": null
+    },
+    {
+     "table": "permits_place_annual",
+     "build_status": "real_time",
+     "source": "source:census_bps_place",
+     "status": "as-published",
+     "reason": "annual place files, final when released; years through the last release before the as-of date",
+     "fix": null
+    },
+    {
+     "table": "ppi_residential_inputs_annual",
+     "build_status": "truncated_current",
+     "source": "source:bls_ppi_residential_inputs",
+     "status": "revised-history",
+     "reason": "today's file cut at the as-of date: later revisions inside",
+     "fix": "PPI is revised for four months after release, then fixed: years at least a year before the as-of date are already as first published after revision; a strict build would take the then-current release (download needed)"
+    },
+    {
+     "table": "qcew_county_annual",
+     "build_status": "truncated_current",
+     "source": "source:bls_qcew_county",
+     "status": "revised-history",
+     "reason": "today's file cut at the as-of date: later revisions inside",
+     "fix": "QCEW keeps annual archives by release; build the as-of table from the files public on the as-of date (download needed)"
+    },
+    {
+     "table": "rail_stops",
+     "build_status": "static",
+     "source": "source:bts_ntm_rail_stops",
+     "status": "revised-history",
+     "reason": "released 2026-03-09 (after the as-of date 2020-12-31)",
+     "fix": "drop stations opened after the as-of date (opening dates needed; TOD is not scored in either case)"
+    },
+    {
+     "table": "tract_housing",
+     "build_status": "real_time",
+     "source": "source:census_tracts_2010",
+     "status": "as-published",
+     "reason": "released 2012-12-31, before the as-of date",
+     "fix": null
+    },
+    {
+     "table": "treasury_yields_annual",
+     "build_status": "real_time",
+     "source": "source:treasury_daily_yields",
+     "status": "as-published",
+     "reason": "daily yields, never revised; years through the as-of date",
+     "fix": null
+    },
+    {
+     "table": "wildfire_county",
+     "build_status": "static",
+     "source": "source:usfs_wildfire_county",
+     "status": "revised-history",
+     "reason": "released 2024-01-01 (after the as-of date 2020-12-31)",
+     "fix": "published 2024; an earlier wildfire risk release (2020) would date it only for as-of dates after its release (download needed)"
+    }
+   ],
+   "parameters": {
+    "overlay": {
+     "n": 13,
+     "as_published": 4,
+     "revised_history": 9
+    },
+    "production_yaml_not_overlaid": {
+     "n": 172,
+     "as_published": 0,
+     "revised_history": 172
+    }
+   },
+   "fits_used_as_is": [
+    {
+     "input": "fitted:eligible_lots_validation",
+     "status": "revised-history",
+     "reason": "today's parcel counts (retrocast prereg fits_used_as_is)",
+     "fix": "rebuild from parcel and zoning layers as of the as-of date (not in the repository)"
+    },
+    {
+     "input": "fitted:eligible_lots_truth",
+     "status": "revised-history",
+     "reason": "today's parcel counts",
+     "fix": "rebuild from parcel and zoning layers as of the as-of date (not in the repository)"
+    },
+    {
+     "input": "fitted:zoning_siblings",
+     "status": "revised-history",
+     "reason": "today's zoning layers",
+     "fix": "rebuild from parcel and zoning layers as of the as-of date (not in the repository)"
+    },
+    {
+     "input": "fitted:zoning_validation",
+     "status": "revised-history",
+     "reason": "today's zoning layers",
+     "fix": "rebuild from parcel and zoning layers as of the as-of date (not in the repository)"
+    },
+    {
+     "input": "fitted:fees_pooled",
+     "status": "revised-history",
+     "reason": "E-101: fee schedules dated 2022-2026",
+     "fix": "date each fee row and keep those in force on the as-of date"
+    }
+   ],
+   "summary_table_source_rows": {
+    "as-published": 9,
+    "revised-history": 14,
+    "unknown": 0
+   },
+   "n_tables": 22
+  },
+  "grand_rapids_housing_now_2018": {
+   "as_of_date": "2018-12-17",
+   "state": "26",
+   "build": {
+    "archive_sha256": "54aaae537a3c8f55cb2274ad182a1176c1af081a015f3dc9c830eaecbee2dc8d",
+    "tables_digest": "4ecf0946f544eafe6a1ae48a58971b378cd541d2f758c52d2fb3adfd18e0cbe5",
+    "built_on": "2026-10-20",
+    "checks_ok": true,
+    "acs_vintage": 2016
+   },
+   "tables": [
+    {
+     "table": "acs5_housing",
+     "build_status": "real_time",
+     "source": "source:census_acs5_asof",
+     "status": "as-published",
+     "reason": "the ACS 5-year release public on the as-of date (archived build)",
+     "fix": null
+    },
+    {
+     "table": "acs5_housing_2021",
+     "build_status": "stand_in",
+     "source": "source:census_acs5_asof",
+     "status": "as-published",
+     "reason": "the ACS 5-year release public on the as-of date (archived build)",
+     "fix": null
+    },
+    {
+     "table": "ca_adu_county_year",
+     "build_status": "truncated_current",
+     "source": "source:hcd_apr_adu_county",
+     "status": "revised-history",
+     "reason": "today's file cut at the as-of date: later revisions inside",
+     "fix": "California only: the table is in the build but no North Carolina or Michigan figure reads it (no effect on these cases)"
+    },
+    {
+     "table": "climate_zone_county",
+     "build_status": "static",
+     "source": "source:pnnl_climate_zones_county",
+     "status": "revised-history",
+     "reason": "released 2022-09-30 (after the as-of date 2018-12-17)",
+     "fix": "IECC 2021 zones published 2022; use the IECC 2015 zone map for a strict build"
+    },
+    {
+     "table": "county_housing_units",
+     "build_status": "real_time",
+     "source": "source:census_acs5_asof",
+     "status": "as-published",
+     "reason": "the ACS 5-year release public on the as-of date (archived build)",
+     "fix": null
+    },
+    {
+     "table": "county_housing_units",
+     "build_status": "real_time",
+     "source": "source:census_counties_2010",
+     "status": "as-published",
+     "reason": "released 2012-12-31, before the as-of date",
+     "fix": null
+    },
+    {
+     "table": "county_land_area",
+     "build_status": "static",
+     "source": "source:census_gazetteer_counties",
+     "status": "revised-history",
+     "reason": "released 2024-01-01 (after the as-of date 2018-12-17)",
+     "fix": "use the 2010 Gazetteer (census_counties_2010, released 2012), already in the repository"
+    },
+    {
+     "table": "credit_tightening_annual",
+     "build_status": "real_time",
+     "source": "source:fed_sloos_credit",
+     "status": "as-published",
+     "reason": "survey responses, never revised; quarters through the as-of date",
+     "fix": null
+    },
+    {
+     "table": "flood_insurance_county",
+     "build_status": "stand_in",
+     "source": "source:openfema_nfip_policies",
+     "status": "revised-history",
+     "reason": "released 2026-09-09 (after the as-of date 2018-12-17)",
+     "fix": "stand-in of today's premiums; no as-of premium table in the repository"
+    },
+    {
+     "table": "hazard_flood_county",
+     "build_status": "static",
+     "source": "source:fema_nfhl_county",
+     "status": "revised-history",
+     "reason": "released 2026-10-15 (after the as-of date 2018-12-17)",
+     "fix": "no archived as-of flood layer in the repository; hazard add-ons do not enter the scored 2-4 unit quantity's baseline"
+    },
+    {
+     "table": "hazard_seismic_county",
+     "build_status": "static",
+     "source": "source:usgs_seismic_county",
+     "status": "revised-history",
+     "reason": "released 2026-10-15 (after the as-of date 2018-12-17)",
+     "fix": "design values change rarely; an as-of ASCE 7-10 query would be needed"
+    },
+    {
+     "table": "homeowners_insurance_county",
+     "build_status": "stand_in",
+     "source": "source:treasury_fio_homeowners_zip",
+     "status": "revised-history",
+     "reason": "released 2025-01-16 (after the as-of date 2018-12-17)",
+     "fix": "stand-in (2022 premiums, released 2025); no as-of table exists"
+    },
+    {
+     "table": "hud_zones_county",
+     "build_status": "static",
+     "source": "source:hud_mh_zones_county",
+     "status": "revised-history",
+     "reason": "released 2026-09-28 (after the as-of date 2018-12-17)",
+     "fix": "the rule text (24 CFR 3280.305) was the same on the as-of date; an eCFR point-in-time copy would date it"
+    },
+    {
+     "table": "laus_county_annual",
+     "build_status": "truncated_current",
+     "source": "source:bls_laus_county",
+     "status": "revised-history",
+     "reason": "today's file cut at the as-of date: later revisions inside",
+     "fix": "LAUS re-benchmarks every year; first-published annual averages would need archived releases (download needed)"
+    },
+    {
+     "table": "nri_county",
+     "build_status": "static",
+     "source": "source:fema_nri_county",
+     "status": "revised-history",
+     "reason": "released 2025-12-18 (after the as-of date 2018-12-17)",
+     "fix": "NRI v1.20 (2025); the earliest NRI release (2020) postdates any as-of date before 2020; none is in the repository"
+    },
+    {
+     "table": "permits_county_annual",
+     "build_status": "real_time",
+     "source": "source:census_bps_county",
+     "status": "as-published",
+     "reason": "annual county files, final when released; years through the last release before the as-of date",
+     "fix": null
+    },
+    {
+     "table": "permits_place_annual",
+     "build_status": "real_time",
+     "source": "source:census_bps_place",
+     "status": "as-published",
+     "reason": "annual place files, final when released; years through the last release before the as-of date",
+     "fix": null
+    },
+    {
+     "table": "ppi_residential_inputs_annual",
+     "build_status": "truncated_current",
+     "source": "source:bls_ppi_residential_inputs",
+     "status": "revised-history",
+     "reason": "today's file cut at the as-of date: later revisions inside",
+     "fix": "PPI is revised for four months after release, then fixed: years at least a year before the as-of date are already as first published after revision; a strict build would take the then-current release (download needed)"
+    },
+    {
+     "table": "qcew_county_annual",
+     "build_status": "truncated_current",
+     "source": "source:bls_qcew_county",
+     "status": "revised-history",
+     "reason": "today's file cut at the as-of date: later revisions inside",
+     "fix": "QCEW keeps annual archives by release; build the as-of table from the files public on the as-of date (download needed)"
+    },
+    {
+     "table": "rail_stops",
+     "build_status": "static",
+     "source": "source:bts_ntm_rail_stops",
+     "status": "revised-history",
+     "reason": "released 2026-03-09 (after the as-of date 2018-12-17)",
+     "fix": "drop stations opened after the as-of date (opening dates needed; TOD is not scored in either case)"
+    },
+    {
+     "table": "tract_housing",
+     "build_status": "real_time",
+     "source": "source:census_tracts_2010",
+     "status": "as-published",
+     "reason": "released 2012-12-31, before the as-of date",
+     "fix": null
+    },
+    {
+     "table": "treasury_yields_annual",
+     "build_status": "real_time",
+     "source": "source:treasury_daily_yields",
+     "status": "as-published",
+     "reason": "daily yields, never revised; years through the as-of date",
+     "fix": null
+    },
+    {
+     "table": "wildfire_county",
+     "build_status": "static",
+     "source": "source:usfs_wildfire_county",
+     "status": "revised-history",
+     "reason": "released 2024-01-01 (after the as-of date 2018-12-17)",
+     "fix": "published 2024; an earlier wildfire risk release (2020) would date it only for as-of dates after its release (download needed)"
+    }
+   ],
+   "parameters": {
+    "overlay": {
+     "n": 13,
+     "as_published": 2,
+     "revised_history": 11
+    },
+    "production_yaml_not_overlaid": {
+     "n": 172,
+     "as_published": 0,
+     "revised_history": 172
+    }
+   },
+   "fits_used_as_is": [
+    {
+     "input": "fitted:eligible_lots_validation",
+     "status": "revised-history",
+     "reason": "today's parcel counts (retrocast prereg fits_used_as_is)",
+     "fix": "rebuild from parcel and zoning layers as of the as-of date (not in the repository)"
+    },
+    {
+     "input": "fitted:eligible_lots_truth",
+     "status": "revised-history",
+     "reason": "today's parcel counts",
+     "fix": "rebuild from parcel and zoning layers as of the as-of date (not in the repository)"
+    },
+    {
+     "input": "fitted:zoning_siblings",
+     "status": "revised-history",
+     "reason": "today's zoning layers",
+     "fix": "rebuild from parcel and zoning layers as of the as-of date (not in the repository)"
+    },
+    {
+     "input": "fitted:zoning_validation",
+     "status": "revised-history",
+     "reason": "today's zoning layers",
+     "fix": "rebuild from parcel and zoning layers as of the as-of date (not in the repository)"
+    },
+    {
+     "input": "fitted:fees_pooled",
+     "status": "revised-history",
+     "reason": "E-101: fee schedules dated 2022-2026",
+     "fix": "date each fee row and keep those in force on the as-of date"
+    }
+   ],
+   "summary_table_source_rows": {
+    "as-published": 9,
+    "revised-history": 14,
+    "unknown": 0
+   },
+   "n_tables": 22
   }
  },
  "inputs": {

@@ -73,7 +73,7 @@ def overview_humming(c: Ctx) -> str:
             ci, si, _, _ = coverage_rows(c)
             k1 = crit(c, 1)
             fig = ["county ", *pct(c, "hum", f"{k1}/rows/{ci}/coverage_80"), ", state ", *pct(c, "hum", f"{k1}/rows/{si}/coverage_80"),
-                   " inside the ", Lit("interval", "80%"), " range (origin-safe start years)"]
+                   " inside the ", Lit("interval", "80%"), " range (origin-safe start years, revised historical data)"]
         elif cr["id"] == 4:
             k4 = crit(c, 4)
             p0 = next(i for i, x in enumerate(c.s["hum"].v(f"{k4}/parts")) if "median_signed_log_error" in x)
@@ -100,7 +100,7 @@ def overview_range(c: Ctx) -> str:
     return md(["- **Range honesty**: on the origin-safe start years (", c.n("hum", o + "/0", "str"), ", ", c.n("hum", o + "/1", "str"), " and ",
                c.n("hum", o + "/2", "str"), "), ", *pct(c, "hum", f"/criteria/0/rows/{ci}/coverage_80"), " of county outcomes and ",
                *pct(c, "hum", f"/criteria/0/rows/{si}/coverage_80"), " of statewide outcomes fell inside the ", Lit("interval", "80%"),
-               " range (docs/HUMMING.md). The state figure rests on three start years whose errors move together, so it is a small "
+               " range (docs/HUMMING.md). These are back-tested on revised historical data: some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). The state figure rests on three start years whose errors move together, so it is a small "
                "sample (", Lit("ref", "D-220"), "). Some groups fall short (back-test rows by group, ", Lit("ref", "D-207"), "): counties "
                "with fewer than twenty homes permitted in the five years before the start ", *pct(c, "hum", f"/criteria/0/eval_breakdowns/rows/{small}/coverage_80"),
                ", urban counties ", *pct(c, "hum", f"/criteria/0/eval_breakdowns/rows/{urban}/coverage_80"), "."])
@@ -109,7 +109,7 @@ def overview_range(c: Ctx) -> str:
 def overview_read(c: Ctx) -> str:
     ci, _, _, _ = coverage_rows(c)
     return md(["Baseline ranges come from the tool's own errors on past years (", *pct(c, "hum", f"/criteria/0/rows/{ci}/coverage_80"),
-               " of county outcomes inside on the origin-safe start years)."])
+               " of county outcomes inside on the origin-safe start years, back-tested on revised historical data)."])
 
 
 def overview_sobol(c: Ctx) -> str:
@@ -153,7 +153,7 @@ def ma_retrocasts(c: Ctx) -> str:
     ci, _, _, _ = coverage_rows(c)
     inside = sum(1 for r in cases if r.get("inside_80pct"))
     segs: list = ["Ranges are ", Lit("interval", "80%"), " ranges: by design, about one real outcome in five falls outside them. Baseline "
-                  "ranges are set from the tool's own errors on past years; on the origin-safe start years ",
+                  "ranges are set from the tool's own errors on past years, back-tested on revised historical data; on the origin-safe start years ",
                   *pct(c, "hum", f"/criteria/0/rows/{ci}/coverage_80"), " of county outcomes fell inside. The track record for reforms "
                   "is small: every scored past reform was used during tuning, so none is an independent test (validation/calibration_card.json). "
                   f"Of the {_w(len(cases))} scored cases, the outcome fell inside the ", Lit("interval", "80%"), f" range in {_w(inside)}. "]

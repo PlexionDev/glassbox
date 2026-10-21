@@ -189,7 +189,7 @@ Municipalities may deny or add conditions to beat a deadline, and the clock does
 
 How tested: not back-tested; no past reform isolates this lever. The lever library records no out-of-sample check for it; humming criterion eight is met by grading its evidence limited with a stated bias direction, not by a test (validation/humming.json).
 
-Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
+Where a scenario has retrocasts (line above), the method was back-tested on revised historical data at the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, <span class="k" data-lit="ref">D-245</span>). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 
 ## Sources and vintages
 

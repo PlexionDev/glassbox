@@ -69,17 +69,9 @@ REAL_TIME_RULE = ("values as first published and not revised (Census BPS annual 
 AS_OF_RULE = "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
 EARLIEST_RULE = "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
 
-# processed tables -> source ids (production; the as-of manifests use the same table names)
-TABLE_SOURCE = {
-    "permits_county_annual": "census_bps_county", "treasury_yields_annual": "treasury_daily_yields", "credit_tightening_annual": "fed_sloos_credit",
-    "qcew_county_annual": "bls_qcew_county", "laus_county_annual": "bls_laus_county", "ppi_residential_inputs_annual": "bls_ppi_residential_inputs",
-    "ca_adu_county_year": "hcd_apr_adu_county", "county_land_area": "census_gazetteer_counties", "rail_stops": "bts_ntm_rail_stops",
-    "hazard_flood_county": "fema_nfhl_county", "hazard_seismic_county": "usgs_seismic_county", "climate_zone_county": "pnnl_climate_zones_county",
-    "hud_zones_county": "hud_mh_zones_county", "nri_county": "fema_nri_county", "wildfire_county": "usfs_wildfire_county",
-    "flood_insurance_county": "openfema_nfip_policies", "homeowners_insurance_county": "treasury_fio_homeowners_zip",
-    "acs5_housing": "census_acs5_county", "acs5_housing_2021": "census_acs5_county_2021", "tract_housing": "census_tract_housing",
-    "county_housing_units": "census_counties_2010", "permits_place_annual": "census_bps_place", "hpi_county_annual": "fhfa_hpi_county",
-}
+# processed tables -> source ids (production; the as-of manifests use the same table names): a committed mapping file,
+# so this tool names no table itself (it opens no data file)
+TABLE_SOURCE: dict[str, str] = json.loads((ROOT / "validation/vintage_table_sources.json").read_text())["tables"]
 
 # ---------------------------------------------------------------------------------------------- fitted files and legal maps
 # id: (kind, file, data_through, fitted_on (repository date), evidence)
@@ -218,11 +210,93 @@ def has_evidence(e: dict) -> bool:
     return bool(e.get("archive")) and dated and (bool(e.get("url")) or not external)
 
 
+def asof_table_sources(case: str, t: str, status: str) -> list[str]:
+    """Source ids behind one as-of table (pipeline/retrocast.py builds them the same way whatever the status label):
+    the as-of ACS release for county housing (acs5_housing_2021 is a copy of it), the 2010 Gazetteer for tract homes,
+    the as-of ACS plus the 2010 Gazetteer for county homes and land; the mapping file otherwise."""
+    if t in ("acs5_housing", "acs5_housing_2021"):
+        return ["source:census_acs5_asof"]
+    if t == "tract_housing":
+        return ["source:census_tracts_2010"]
+    if t == "county_housing_units":
+        return ["source:census_acs5_asof", "source:census_counties_2010"]
+    sid = TABLE_SOURCE.get(t)
+    if not sid:
+        raise SystemExit(f"{case}: as-of table {t} has no source mapping in validation/vintage_table_sources.json")
+    return [f"source:{sid}"]
+
+
 def yaml_ids(*files: str) -> list[str]:
     ids = []
     for f in files:
         ids += [f"param:{p['id']}" for p in (yaml.safe_load((ROOT / f).read_text()) or {}).get("parameters") or []]
     return ids
+
+
+FIX = {
+    "source:bls_qcew_county": "QCEW keeps annual archives by release; build the as-of table from the files public on the as-of date (download needed)",
+    "source:bls_laus_county": "LAUS re-benchmarks every year; first-published annual averages would need archived releases (download needed)",
+    "source:bls_ppi_residential_inputs": "PPI is revised for four months after release, then fixed: years at least a year before the as-of date are already as first published after revision; a strict build would take the then-current release (download needed)",
+    "source:hcd_apr_adu_county": "California only: the table is in the build but no North Carolina or Michigan figure reads it (no effect on these cases)",
+    "source:census_gazetteer_counties": "use the 2010 Gazetteer (census_counties_2010, released 2012), already in the repository",
+    "source:bts_ntm_rail_stops": "drop stations opened after the as-of date (opening dates needed; TOD is not scored in either case)",
+    "source:fema_nfhl_county": "no archived as-of flood layer in the repository; hazard add-ons do not enter the scored 2-4 unit quantity's baseline",
+    "source:usgs_seismic_county": "design values change rarely; an as-of ASCE 7-10 query would be needed",
+    "source:pnnl_climate_zones_county": "IECC 2021 zones published 2022; use the IECC 2015 zone map for a strict build",
+    "source:hud_mh_zones_county": "the rule text (24 CFR 3280.305) was the same on the as-of date; an eCFR point-in-time copy would date it",
+    "source:fema_nri_county": "NRI v1.20 (2025); the earliest NRI release (2020) postdates any as-of date before 2020; none is in the repository",
+    "source:usfs_wildfire_county": "published 2024; an earlier wildfire risk release (2020) would date it only for as-of dates after its release (download needed)",
+    "source:openfema_nfip_policies": "stand-in of today's premiums; no as-of premium table in the repository",
+    "source:treasury_fio_homeowners_zip": "stand-in (2022 premiums, released 2025); no as-of table exists",
+}
+
+
+ASOF_REASON = {
+    "source:census_bps_county": "annual county files, final when released; years through the last release before the as-of date",
+    "source:census_bps_place": "annual place files, final when released; years through the last release before the as-of date",
+    "source:treasury_daily_yields": "daily yields, never revised; years through the as-of date",
+    "source:fed_sloos_credit": "survey responses, never revised; quarters through the as-of date",
+    "source:census_acs5_asof": "the ACS 5-year release public on the as-of date (archived build)",
+}
+
+
+def fresh_cases(inputs: dict) -> dict:
+    """Paul (2026-10-21): the vintage status of the two blind cases' as-of builds, from build metadata only
+    (validation/retrocasts/<case>/asof_archive.json tables and statuses, the case's overlay ids). No output, outcome or
+    fresh-case value is read."""
+    out = {}
+    for c in ("raleigh_missing_middle_2021", "grand_rapids_housing_now_2018"):
+        a = json.loads((ROOT / f"validation/retrocasts/{c}/asof_archive.json").read_text())
+        info = a["as_of_date"]
+        rows = []
+        for t, v in sorted(a["tables"].items()):
+            for sid in asof_table_sources(c, t, v["status"]):
+                e = inputs[sid]
+                st = status_at(e, info)
+                cat = "as-published" if st == "strict" else "unknown" if st == "undated" else "revised-history"
+                why = ASOF_REASON.get(sid, f"released {e.get('release_date') or e.get('release_latest')}, before the as-of date") if st == "strict" else ("today's file cut at the as-of date: later revisions inside" if st == "revised_current"
+                       else f"released {e.get('release_date') or e.get('release_earliest')} (after the as-of date {info})" if st == "late" else "no publication date")
+                rows.append({"table": t, "build_status": v["status"], "source": sid, "status": cat, "reason": why,
+                             "fix": FIX.get(sid) if cat != "as-published" else None})
+        overlay = yaml.safe_load((ROOT / f"validation/retrocasts/{c}/overlay.yaml").read_text()) or {}
+        ov = [param_entry(p, f"validation/retrocasts/{c}/overlay.yaml") for p in overlay.get("parameters") or []]
+        ov_status = [status_at(e, info) for e in ov if e["kind"] != "setting"]
+        ov_ids = {p["id"] for p in overlay.get("parameters") or []}
+        prod = [inputs[x] for x in yaml_ids(*sorted(str(p.relative_to(ROOT)) for p in (ROOT / "assumptions").glob("*.yaml"))) if x.removeprefix("param:") not in ov_ids]
+        prod_status = [status_at(e, info) for e in prod if e["kind"] != "setting"]
+        fits = [{"input": f, "status": "revised-history", "reason": inputs[f]["evidence"], "fix": "rebuild from parcel and zoning layers as of the as-of date (not in the repository)"}
+                for f in ("fitted:eligible_lots_validation", "fitted:eligible_lots_truth", "fitted:zoning_siblings", "fitted:zoning_validation")]
+        fits.append({"input": "fitted:fees_pooled", "status": "revised-history", "reason": inputs["fitted:fees_pooled"]["evidence"], "fix": "date each fee row and keep those in force on the as-of date"})
+        out[c] = {"as_of_date": info, "state": json.loads((ROOT / f"validation/retrocasts/cases/{c}.json").read_text())["state"],  # only the state code is read from the case file
+                  "build": {"archive_sha256": a["archive"]["sha256"], "tables_digest": a["tables_digest"],
+                  "built_on": a["built_on"], "checks_ok": a["checks"].get("ok"), "acs_vintage": a["acs_vintage"]},
+                  "tables": rows,
+                  "parameters": {"overlay": {"n": len(ov_status), "as_published": ov_status.count("strict"), "revised_history": len(ov_status) - ov_status.count("strict")},
+                                 "production_yaml_not_overlaid": {"n": len(prod_status), "as_published": prod_status.count("strict"), "revised_history": len(prod_status) - prod_status.count("strict")}},
+                  "fits_used_as_is": fits,
+                  "summary_table_source_rows": {k: sum(1 for r in rows if r["status"] == k) for k in ("as-published", "revised-history", "unknown")},
+                  "n_tables": len(a["tables"])}
+    return out
 
 
 def build() -> dict:
@@ -255,16 +329,7 @@ def build() -> dict:
         for t in pre.get("input_tables_sha256") or {}:
             sid = TABLE_SOURCE.get(t)
             status = str(nrt.get(t, "real_time")).split(":")[0]
-            if t in ("acs5_housing", "tract_housing", "county_housing_units") and status == "real_time":
-                uses.append("source:census_acs5_asof")
-            elif t == "tract_housing" and status == "stale":
-                uses.append("source:census_tracts_2010")
-            elif t == "county_housing_units" and status == "stale":
-                uses += ["source:census_acs5_asof", "source:census_counties_2010"]
-            elif sid:
-                uses.append(f"source:{sid}")
-            else:
-                raise SystemExit(f"{c}: as-of table {t} has no source mapping in TABLE_SOURCE")
+            uses += asof_table_sources(c, t, status)
         base_params = yaml_ids(*top_yaml) + (yaml_ids("assumptions/levers/lot_size_caps.yaml") if "--lot-size" in str(pre.get("reproduce")) else [])
         params = [x if x.removeprefix("param:") not in over_ids else f"param:{c}:{x.removeprefix('param:')}" for x in base_params]
         params += [f"param:{c}:{i}" for i in over_ids if f"param:{i}" not in base_params]  # overlay ids added as new
@@ -278,6 +343,7 @@ def build() -> dict:
     tests["e177"] = {"origins": [{"origin": 2019, "information_date": "2020-06-30", "note": "fit windows end 2019; held-out window 2020-2024"}],
                      "uses": ["source:census_bps_place", "source:census_sld_bef", "source:census_tiger_sld", "source:census_pl_blocks", "source:census_acs5_county",
                               "source:census_gazetteer_counties", "fitted:district_allocation_e176"]}
+    tests["e107_placebos"] = {"label": "not applicable", "note": "an ex-post effect analysis on outcomes by design (E-107), not a forecast from an origin; added to the P0 contract by stageV/p0b"}
     tests["humming"] = {"derived_from": ["backtest_loo", "backtest_rolling", "cycle_bias", "retrocasts"],
                         "note": "inherits the labels of the tests it reads (validation/eval_contract.json humming.forecasts)"}
 
@@ -320,7 +386,7 @@ def build() -> dict:
                     "origins_and_cases": len(origin_rows), "relabelled": sum(1 for o in origin_rows if o["label"] == REVISED),
                     "strict": sum(1 for o in origin_rows if o["label"] == STRICT),
                     "most_frequent_blockers": sorted(blockers.items(), key=lambda kv: (-kv[1], kv[0]))[:25]},
-        "tests": tests, "inputs": dict(sorted(inputs.items())),
+        "tests": tests, "fresh_cases": fresh_cases(inputs), "inputs": dict(sorted(inputs.items())),
     }
 
 

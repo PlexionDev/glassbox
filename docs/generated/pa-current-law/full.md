@@ -99,9 +99,9 @@ A flat recent level held through a long expansion cannot be told apart from a la
 
 ## How the method was tested
 
-How tested: the current-law baseline is back-tested on past years in every state (docs/HUMMING.md). Of the five reforms, the ADU and missing-middle methods were run as of past reforms and scored on what followed, every one used in tuning (calibration card); the parking, transit and fee methods are not back-tested.
+How tested: the current-law baseline is back-tested on revised historical data for past years in every state (docs/HUMMING.md). Of the five reforms, the ADU and missing-middle methods were back-tested the same way around past reforms and scored on what followed, every one used in tuning (calibration card); the parking, transit and fee methods are not back-tested. Revised historical data means some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, <span class="k" data-lit="ref">D-245</span>).
 
-Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
+Where a scenario has retrocasts (line above), the method was back-tested on revised historical data at the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, <span class="k" data-lit="ref">D-245</span>). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 
 ## Sources and vintages
 

@@ -1294,28 +1294,31 @@ def tested_how(spec: Spec) -> list[Seg]:
     """D-228: how this scenario's method was tested, from the records: the retrocasts the app's display rules map to its
     mechanism (app/display_rules.json, the calibration card's cases), or a plain "not back-tested"."""
     if spec.kind == "state":
-        return ["How tested: the current-law baseline is back-tested on past years in every state (docs/HUMMING.md). Of the five "
-                "reforms, the ADU and missing-middle methods were run as of past reforms and scored on what followed, every one "
-                "used in tuning (calibration card); the parking, transit and fee methods are not back-tested."]
+        return ["How tested: the current-law baseline is back-tested on revised historical data for past years in every state "
+                "(docs/HUMMING.md). Of the five reforms, the ADU and missing-middle methods were back-tested the same way around past "
+                "reforms and scored on what followed, every one used in tuning (calibration card); the parking, transit and fee methods are "
+                "not back-tested. Revised historical data means some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), ")."]
     rules = load_json(ROOT / DISPLAY_RULES)["confidence"]["validation"]
     key = spec.scenario if spec.kind != "lever" else spec.block
     mech = rules["scenario_mechanism"].get(key)
     cases = rules["mechanisms"].get(mech, {}).get("retrocasts", []) if mech else []
     if cases:
         names = [RETRO_NAMES[k] for k in cases]
-        return ["How tested: run as of past reforms and scored on what followed (", ", ".join(names),
-                "); every one was used in tuning, so none is an independent test (calibration card)."]
+        return ["How tested: back-tested on revised historical data around past reforms and scored on what followed (", ", ".join(names),
+                "); every one was used in tuning, so none is an independent test (calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), ")."]
     if spec.block == "lot_size_cap_scenario":
-        return ["How tested: the split channel's mechanism was back-tested on Houston's minimum lot size (a case used in tuning, so "
-                "not an independent test; calibration card); the new-subdivision channel is not back-tested. ", lever_check(spec.block)]
+        return ["How tested: the split channel's mechanism was back-tested on revised historical data around Houston's minimum lot size "
+                "(a case used in tuning, so not an independent test; calibration card; some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project, vintage audit, ", Lit("ref", "D-245"),
+                "); the new-subdivision channel is not back-tested. ", lever_check(spec.block)]
     if spec.kind == "lever":
         return ["How tested: not back-tested; no past reform isolates this lever. ", lever_check(spec.block)]
     return ["How tested: not back-tested; no past reform has been scored for this scenario."]
 
 
 def method_tested() -> list[tuple]:
-    return [("p", ["Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, "
-                   "on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results "
+    return [("p", ["Where a scenario has retrocasts (line above), the method was back-tested on revised historical data at the dates of reforms "
+                   "that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); "
+                   "some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). Results "
                    "against published studies are labelled literature benchmark; designers knew the published conclusion "
                    "(docs/LITERATURE-BENCHMARKS.md)."])]
 

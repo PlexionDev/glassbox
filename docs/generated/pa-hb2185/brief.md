@@ -17,7 +17,7 @@ Under current law, <span class="n" data-src="run" data-path="/baseline/five_year
 
 Why: Lots now zoned for single-family homes only, times the share where a small multi-home building pays off, times the permitting rate observed in Portland after its Residential Infill Project, less homes that would have been built anyway.
 
-How tested: run as of past reforms and scored on what followed (Minneapolis's citywide plan, Portland's Residential Infill Project, Austin's HOME rules); every one was used in tuning, so none is an independent test (calibration card).
+How tested: back-tested on revised historical data around past reforms and scored on what followed (Minneapolis's citywide plan, Portland's Residential Infill Project, Austin's HOME rules); every one was used in tuning, so none is an independent test (calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, <span class="k" data-lit="ref">D-245</span>).
 
 The run allows up to <span class="n" data-src="bill" data-path="/overlay/set/middle_max_units" data-rule="exact">4</span> homes per building and removes parking minimums for them. The missing-middle benchmark, for comparison: <span class="n" data-src="compare" data-path="/scenarios/1/increment_vs_baseline/five_year_total/p10" data-rule="sig2">3,000</span>–<span class="n" data-src="compare" data-path="/scenarios/1/increment_vs_baseline/five_year_total/p90" data-rule="sig2">9,700</span> (central <span class="n" data-src="compare" data-path="/scenarios/1/increment_vs_baseline/five_year_total/p50" data-rule="sig2">5,700</span>). Five lenses: bottleneck none; strip and checks in the full brief.
 

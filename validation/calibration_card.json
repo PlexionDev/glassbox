@@ -1,5 +1,6 @@
 {
  "description": "Calibration card source (docs/TUNING-PROGRAM.md Stage G): the retrocast table, tuning and fresh cases marked. Rows are added as cases are scored; the published card is rendered from this file at freeze.",
+ "vintage_label_retrocasts": "back-tested on revised historical data; revised-history diagnostic (P4, D-245): every retrocast row used as-of inputs that are not all real-time and parameters tuned after its as-of date (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number changes",
  "baseline_cycle_statement": {
   "text": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.000 (median log error, + = model too low; bust -0.581, expansion +0.188).",
   "plain": "In back-tests over expansion years (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's), the no-reform baseline's median county five-year total ran about 17% under the actual; over the full housing cycle (start years 2005–2020), which includes the 2005–2009 bust when it ran high, it ran neither under nor over the actual: about 0% (validation/baseline_cycle_bias.json, E-108b).",
@@ -501,7 +502,7 @@
   {
    "id": "E-058 / E-105 / E-115 / E-117",
    "label": "known weakness, disclosed (expansion-driven baseline bias)",
-   "what": "no-reform county baseline, out-of-sample back-test (eight start years 2010–2019, 23,732 county forecasts; diagnosis over 16 start years 2005–2020)",
+   "what": "no-reform county baseline, out-of-sample back-test on revised historical data (some inputs are later releases than those public at each start year; D-245) (eight start years 2010–2019, 23,732 county forecasts; diagnosis over 16 start years 2005–2020)",
    "out_of_sample": {
     "bias_median_signed": "+0.23 pooled: +0.05 centring gap (median below the recent level, every start year) + about +0.18 flat level through the expansion (log scale)",
     "downturn_2005_2009": "flat level −0.34 to −0.78 (ran high)",

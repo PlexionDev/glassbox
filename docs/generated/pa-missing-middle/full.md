@@ -180,9 +180,9 @@ Early results after Portland's and Minneapolis's reforms show small multi-home b
 
 ## How the method was tested
 
-How tested: run as of past reforms and scored on what followed (Minneapolis's citywide plan, Portland's Residential Infill Project, Austin's HOME rules); every one was used in tuning, so none is an independent test (calibration card).
+How tested: back-tested on revised historical data around past reforms and scored on what followed (Minneapolis's citywide plan, Portland's Residential Infill Project, Austin's HOME rules); every one was used in tuning, so none is an independent test (calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, <span class="k" data-lit="ref">D-245</span>).
 
-Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
+Where a scenario has retrocasts (line above), the method was back-tested on revised historical data at the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, <span class="k" data-lit="ref">D-245</span>). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 
 ## Sources and vintages
 

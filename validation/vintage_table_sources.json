@@ -1,0 +1,29 @@
+{
+ "decision": "D-245",
+ "what": "Processed table name -> pipeline/sources.yaml id, for the vintage register (tools/vintage_register.py). A mapping only: the register opens no data file.",
+ "tables": {
+  "permits_county_annual": "census_bps_county",
+  "treasury_yields_annual": "treasury_daily_yields",
+  "credit_tightening_annual": "fed_sloos_credit",
+  "qcew_county_annual": "bls_qcew_county",
+  "laus_county_annual": "bls_laus_county",
+  "ppi_residential_inputs_annual": "bls_ppi_residential_inputs",
+  "ca_adu_county_year": "hcd_apr_adu_county",
+  "county_land_area": "census_gazetteer_counties",
+  "rail_stops": "bts_ntm_rail_stops",
+  "hazard_flood_county": "fema_nfhl_county",
+  "hazard_seismic_county": "usgs_seismic_county",
+  "climate_zone_county": "pnnl_climate_zones_county",
+  "hud_zones_county": "hud_mh_zones_county",
+  "nri_county": "fema_nri_county",
+  "wildfire_county": "usfs_wildfire_county",
+  "flood_insurance_county": "openfema_nfip_policies",
+  "homeowners_insurance_county": "treasury_fio_homeowners_zip",
+  "acs5_housing": "census_acs5_county",
+  "acs5_housing_2021": "census_acs5_county_2021",
+  "tract_housing": "census_tract_housing",
+  "county_housing_units": "census_counties_2010",
+  "permits_place_annual": "census_bps_place",
+  "hpi_county_annual": "fhfa_hpi_county"
+ }
+}

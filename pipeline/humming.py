@@ -1142,6 +1142,8 @@ def markdown(doc: dict) -> str:
     o += [""]
     for x in c[1:]:
         o += [f"## {x['id']}. {x['name']}", "", f"Target: {x['target']}. Status: **{x['status']}**.", ""]
+        if x.get("vintage"):
+            o += [f"Vintage: {x['vintage']}.", ""]
         for p in x.get("parts", []):
             extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "e107", "power", "flags") and v is not None}
             o.append(f"- {p['part']}: **{p['status']}**. " + "; ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in extra.items()))
@@ -1248,6 +1250,13 @@ def check_eval(ev: dict) -> None:
             raise SystemExit(f"{EVAL} was built from another {rel}: re-run `make eval-breakdowns` (pipeline/eval_breakdowns.py)")
 
 
+VINTAGE_LABELLED = (1, 2, 3, 4)
+VINTAGE_LABEL = ("back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the {what} behind this criterion used some "
+                 "inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, "
+                 "no number or status changes")
+VINTAGE_WHAT = {1: "back-test origins and retrocasts", 2: "back-test origins and retrocasts", 3: "back-test origins", 4: "back-test origins"}
+
+
 def build() -> dict:
     hr = _load(INPUTS[0])
     check_eval(_load(EVAL))
@@ -1267,6 +1276,10 @@ def build() -> dict:
                     _load("validation/experiments/e108c/power.json")),
         criterion_8(),
     ]
+    # P4 (D-245): criteria 1-4 read back-tests and retrocasts whose origins used inputs published later (label only)
+    for c in crits:
+        if c["id"] in VINTAGE_LABELLED:
+            c["vintage"] = VINTAGE_LABEL.format(what=VINTAGE_WHAT[c["id"]])
     retro_q = [f"validation/retrocasts/{r['case']}/quantiles.json" for r in card["retrocasts"] if (V / f"retrocasts/{r['case']}/quantiles.json").exists()]
     files = INPUTS + retro_q + sorted(f"levers/{f}.yaml" for fs in P1_LEVERS.values() for f in fs)
     return {"description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",

@@ -11,7 +11,7 @@ Odds: about <span class="n" data-src="run" data-path="/baseline/five_year_total/
 
 Why: each county's recent permit level is carried forward with its own past swings, under the stated economy; each reform adds homes from eligible sites, the share that pays off and uptake seen after real reforms.
 
-How tested: the current-law baseline is back-tested on past years in every state (docs/HUMMING.md). Of the five reforms, the ADU and missing-middle methods were run as of past reforms and scored on what followed, every one used in tuning (calibration card); the parking, transit and fee methods are not back-tested.
+How tested: the current-law baseline is back-tested on revised historical data for past years in every state (docs/HUMMING.md). Of the five reforms, the ADU and missing-middle methods were back-tested the same way around past reforms and scored on what followed, every one used in tuning (calibration card); the parking, transit and fee methods are not back-tested. Revised historical data means some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, <span class="k" data-lit="ref">D-245</span>).
 
 | Reform, relative to current law | Added homes, <span class="k" data-lit="interval">80%</span> range | Central | Share of current law |
 | --- | ---: | ---: | ---: |
