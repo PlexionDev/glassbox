@@ -22,6 +22,13 @@
    "content_sha256": "cc2d9885bb91930d8fd43cc23e4333df93562f4694ae1e0aaed91f355fcfebea",
    "test": "cycle_bias"
   },
+  "e107_placebos": {
+   "path": "data/eval/e107_placebos/placebos.json.gz",
+   "sha256": "7ea1c65d760a5baac5b1094815c55751dc8a7b66610dbbf9a1af65c89d4c10c6",
+   "bytes": 39209,
+   "content_sha256": "aa463caa915b487b9ae19a94b39aebdd7c3e04a4e9c52199fbdb90d725d8acf8",
+   "test": "e107_placebos"
+  },
   "e177_d229": {
    "path": "data/eval/e177/d229_districts.json.gz",
    "sha256": "0981addff0384c7428e73929df558b5bd4236c102133484f2ad93905df3aa1f7",
@@ -92,6 +99,16 @@
    "code_commit": "f7983cbd60bc6c80cac5a2d36e235937e49d678e",
    "recorded_rows_sha256": "cc2d9885bb91930d8fd43cc23e4333df93562f4694ae1e0aaed91f355fcfebea",
    "check": "rows file SHA-256 equals validation/baseline_cycle_bias.json rows_file_sha256",
+   "reproduced_exactly": true
+  },
+  "e107_placebos": {
+   "command": "uv run --frozen python -m pipeline.eval_forecasts placebo (pipeline.e107_pooled.run, seed 107; E-108c build, seed 108)",
+   "code_commit": "0d3b73a858c6afece06d29c1ef980225ed68db3e",
+   "seed": {
+    "e107": 107,
+    "e108c": 108
+   },
+   "check": "the re-run reproduces validation/experiments/e107/results.json (cases and pools, both variants) and the E-108c document built from the saved placebos equals validation/experiments/e108c/power.json",
    "reproduced_exactly": true
   },
   "e177": {
