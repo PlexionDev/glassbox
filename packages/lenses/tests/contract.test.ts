@@ -6,7 +6,9 @@
  */
 
 import { strict as assert } from "node:assert";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -131,6 +133,22 @@ test("law -> lenses: the law package's committed reach and loophole goldens matc
   assert.ok(uncertain > 0, "the goldens carry uncertain rows, so the schema is tested on them");
   const loop = readJson(join(ROOT, "packages/law/fixtures/loopholes/pa_loopholes_golden.json"));
   for (const [bill, fs] of Object.entries(loop.findings as Record<string, unknown[]>)) for (const x of fs) assert.deepEqual(validate(item(SCHEMAS.lawLoopholes, "finding"), x), [], bill);
+});
+
+test("law -> lenses: whole law-package output files (reach and loopholes, PA and NH, from the law CLI on its fixtures) match the lenses' schemas", { skip: !LAW_PRESENT && "law package not present", timeout: 120_000 }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "glassbox-lenses-law-"));
+  try {
+    const law = (...a: string[]) => execFileSync(process.execPath, [join(ROOT, "packages/law/src/cli.ts"), ...a], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    law("reach", "--fixture", "--out", join(dir, "reach_pa"));
+    law("reach", "--fixture", "--state", "nh", "--out", join(dir, "reach_nh"));
+    law("loopholes", "--fixture", "--out", join(dir, "loop_pa"));
+    law("loopholes", "--fixture", "--state", "nh", "--out", join(dir, "loop_nh"));
+    for (const [f, s, home] of [["reach_pa/reach.json", SCHEMAS.lawReach, "PA"], ["reach_nh/reach.json", SCHEMAS.lawReach, "NH"], ["loop_pa/loopholes.json", SCHEMAS.lawLoopholes, "PA"], ["loop_nh/loopholes.json", SCHEMAS.lawLoopholes, "NH"]] as const) {
+      const doc = readJson(join(dir, f));
+      assert.deepEqual(validate(s, doc), [], f);
+      assert.equal(doc.law_inputs[0].jurisdiction, home, `${f}: home jurisdiction first`);
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test("masked-state list matches validation/no_inspection.json", { skip: !existsSync(join(ROOT, "validation/no_inspection.json")) && "model not present" }, () => {

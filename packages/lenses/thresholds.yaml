@@ -6,8 +6,16 @@
 # if the two differ. Changing a threshold needs a logged decision with its source (§7), never to make a case look better.
 version: lenses-thresholds-v1
 decision: D-237
-status: proposed
+status: approved
 as_of: "2026-10-20"
+ruling: >-
+  Paul, 2026-10-20 (D-237 amendment): approve as proposed, with five changes, all applied here: (1) interim Money and
+  Builder checks that run low on interim inputs show "interim, likely understated" with no color; (2) the builder's
+  cash equity share centered at 25% (range 10–30%); (3) the roll-up keeps the homes-weighted majority color and adds a
+  "mixed" marker when red counties hold 10% or more of the result's homes; (4) the debt-coverage, loan-to-value and
+  maximum-loan values verified against published agency guides and cited; (5) thin comps and the single-family
+  comparison required from the turbocharger before the next freeze. Paul's approval is a reviewer's sign-off on
+  judgment values, not expert confirmation.
 
 inputs:
   run: "A model run file (schemas/run-file.schema.json): outputs/**/run_<fips>.json and the extracts in docs/generated/runs/."
@@ -18,8 +26,9 @@ inputs:
   turbo: "The developer-choice layer (turbocharger): not adopted yet; no schema. Checks that need it say what they use meanwhile (interim basis)."
   published_in: >-
     Which published run files carry a check's run inputs: full_run = the full run file (outputs/**/run_<fips>.json,
-    written by node cli/run.ts); extract = also the docs/generated/runs extracts, which carry only the fields the briefs
-    read. The lenses read full run files; a test checks each claim against a fixture-mode run and the committed extracts.
+    written by node cli/run.ts); state_extract = also both state extracts (docs/generated/runs/pa.json and nh.json),
+    which carry only the fields the briefs read. Bill and lever extracts are not claimed. The lenses read full run
+    files; a test checks each claim against a fixture-mode run and the committed state extracts.
 
 pointers: >-
   An input is written doc:/path. "*" stands for every element of an array; "[scenario]" for the result's own scenario
@@ -40,7 +49,7 @@ evidence_grades:
   judgment: "Set by judgment; the plausible range is what the sensitivity report moves it across."
 
 review_states:
-  awaiting_paul: "proposed, awaiting Paul: a builder or lender threshold set by judgment; Paul reviews it before the lenses are built (V2 done-when)."
+  signed_off: "signed off by Paul (2026-10-20, D-237 amendment): a reviewer's approval of a judgment value, not expert confirmation."
   proposed: "proposed: part of this register; changes only through a logged decision."
 
 colors: >-
@@ -59,8 +68,10 @@ rollup:
   inputs: ["run:/scenarios/*/counties/*/five_year_total/p50", "run:/district_increments/lower/*/homes_added_five_year/[scenario]/homes_added_five_year/p50", "run:/district_increments/upper/*/homes_added_five_year/[scenario]/homes_added_five_year/p50"]
   inputs_note: "A scenario's per-county five_year_total is the homes it adds there (the counties sum to the scenario's increment); a district takes its rows of district_increments."
   source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+  mixed_marker: {red_share_at_least: 0.10}
+  mixed_note: "The result is also marked mixed, with the green, yellow and red shares, whenever red counties hold 10% or more of its homes (ruling 3)."
   alternatives: "Worst color in any county holding at least 10% of the homes; or the median county."
-  review: awaiting_paul
+  review: signed_off
 
 # Lens parameters: values the formulas need that are not thresholds. A parameter the model already has is taken
 # from the same assumption so the two agree.
@@ -101,28 +112,37 @@ parameters:
         loans on small rentals usually price above owner-occupied mortgages.
       verification: "The mortgage spread is the model's derived value; no lender rate sheet is cited."
     evidence_grade: judgment
-    review: awaiting_paul
+    review: signed_off
   - id: amortization_years
     label: "Loan amortization period (years)"
     value: 30
     plausible_range: [25, 30]
     source: {type: judgment, citation: "Labeled judgment: 30 years for 1–4 unit loans; 25–30 for 5+ unit loans.", verification: "No underwriting guide is cited yet."}
     evidence_grade: judgment
-    review: awaiting_paul
+    review: signed_off
   - id: equity_share
     label: "Builder's cash equity as a share of total cost"
-    value: 0.20
+    value: 0.25
     plausible_range: [0.10, 0.30]
-    source: {type: judgment, citation: "Labeled judgment.", verification: "None yet."}
+    source: {type: judgment, citation: "Labeled judgment; centered at 25% by Paul's ruling 2 (2026-10-20).", verification: "Not applicable."}
     evidence_grade: judgment
-    review: awaiting_paul
+    review: signed_off
   - id: max_ltv
     label: "Largest loan a lender makes as a share of appraised value"
     value: 0.75
     plausible_range: [0.65, 0.80]
-    source: {type: judgment, citation: "Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency multifamily and bank construction-to-permanent loan limits.", verification: "None yet."}
+    source:
+      type: judgment
+      citation: >-
+        Labeled judgment, below the agency maximums: Freddie Mac Multifamily, Optigo Conventional Forwards product
+        snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf
+        (read 2026-10-21; values stated, not quoted, as Freddie Mac's terms require); HUD Mortgagee Letter 2025-03,
+        market-rate 221(d)(4) new construction maximum loan-to-cost 87%,
+        https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21).
+      verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
+      guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
     evidence_grade: judgment
-    review: awaiting_paul
+    review: signed_off
 
 lenses:
   - id: rules
@@ -164,10 +184,12 @@ lenses:
         label: "Places the rule reaches"
         applies_to: [bill]
         level: result
-        inputs: ["law_reach:/results/*/reach/rows/*/covered", "law_reach:/results/*/reach/rows/*/modeled_reading"]
+        inputs: ["law_reach:/results/*/reach/rows/*/covered", "law_reach:/results/*/reach/rows/*/modeled_reading", "law_reach:/results/*/reach/rows/*/examples"]
         formula: >-
-          The law package's reach rows for the bill: every class of local government covered (y); some classes
-          uncertain (a question for counsel; the model runs the row's modeled reading); or some classes not reached (n).
+          The law package's reach rows for the bill that name places (examples): all covered (y); some uncertain (a
+          question for counsel; the model runs the row's modeled reading); or some not reached (n). Rows that name no
+          place (e.g. counties where municipalities zone, or municipalities with no zoning ordinance) are listed in the
+          reason but do not set the color.
         units: reach rows
         rule: {kind: categorical, green: [all reached], yellow: [some uncertain], red: [some not reached]}
         bands: {green: "Reaches every class of local government.", yellow: "Whether it reaches some places is a question for counsel.", red: "Leaves some classes of local government out."}
@@ -193,7 +215,7 @@ lenses:
         plausible_range: {green: [0, 0], red: [0.05, 0.20]}
         review: proposed
         basis: {needs_turbo: false, interim_input: null, no_input: "Loopholes without an estimate count toward yellow only; the reason says they are not estimated."}
-        published_in: [full_run, extract]
+        published_in: [full_run, state_extract]
 
       - id: rules.parking
         label: "Parking required per home"
@@ -209,7 +231,7 @@ lenses:
         plausible_range: {green: [0.25, 0.75], red: [1.0, 1.5]}
         review: proposed
         basis: {needs_turbo: false, interim_input: null, no_input: "A run without the parking scenario: not assessed."}
-        published_in: [full_run, extract]
+        published_in: [full_run]
 
       - id: rules.parking_loophole
         label: "Parking requirements left in place by the bill"
@@ -261,7 +283,7 @@ lenses:
         plausible_range: {alternative: "replaces a home shown red where the county's lot room is under half the reference"}
         review: proposed
         basis: {needs_turbo: true, interim_input: "The product implied by the scenario key (the model's prototypes); the turbocharger will report teardowns per lot choice.", no_input: null}
-        published_in: [full_run, extract]
+        published_in: [full_run, state_extract]
 
       - id: site.infrastructure
         label: "Water, sewer and utility constraints"
@@ -327,7 +349,7 @@ lenses:
         source: {type: model_assumption, citation: "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.", verification: "Same value as the model's binding-constraint rule."}
         evidence_grade: judgment
         plausible_range: {green: [0.90, 0.95], red: [0.80, 0.88]}
-        review: awaiting_paul
+        review: signed_off
         ties: [{boundary: red, file: assumptions/value_gap.yaml, id: vg_weak_demand_absorption, scale: 1}]
         basis: {needs_turbo: false, interim_input: null, no_input: null}
         published_in: [full_run]
@@ -405,7 +427,7 @@ lenses:
         plausible_range: {green: [0.15, 0.35], red: [0.40, 0.60]}
         review: proposed
         basis: {needs_turbo: true, interim_input: "current_law_alone_five_year where the run publishes it (ADU scenarios); other results not assessed until the turbocharger reports substitution.", no_input: null}
-        published_in: [full_run, extract]
+        published_in: [full_run]
 
       - id: market.price_effect
         label: "Rent and value effects"
@@ -440,9 +462,9 @@ lenses:
         source: {type: judgment, citation: "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.", verification: "None yet."}
         evidence_grade: judgment
         plausible_range: {alternative: "commercial shown green for institutional builders"}
-        review: awaiting_paul
+        review: signed_off
         basis: {needs_turbo: true, interim_input: "The model's prototype for the scenario (ADU: 1 home; missing middle: up to 4 per lot; mid-rise: 5+).", no_input: null}
-        published_in: [full_run, extract]
+        published_in: [full_run, state_extract]
 
       - id: money.dscr
         label: "Debt-service coverage at current rates"
@@ -461,10 +483,22 @@ lenses:
         units: ratio
         rule: {kind: numeric, direction: higher_is_better, green: 1.25, red: 1.10}
         bands: {green: "Income covers the payment 1.25 times or more.", yellow: "1.10–1.25.", red: "Under 1.10: rent does not cover the loan at current rates."}
-        source: {type: judgment, citation: "Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency multifamily and bank minimum coverage ratios.", verification: "None yet."}
-        evidence_grade: judgment
+        source:
+          type: lending_convention
+          citation: >-
+            Green line = the agency conventional minimum: Freddie Mac Multifamily, Optigo Conventional Forwards product
+            snapshot (09/25), minimum debt coverage 1.25x,
+            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-21; stated, not quoted, as
+            Freddie Mac's terms require). Below the lowest agency floor is red: HUD Mortgagee Letter 2025-03 (January
+            8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed,
+            quoted: "Market Rate (or LIHTC w/o Rent Advantage)",
+            https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21). The red line, 1.10,
+            is judgment below that floor.
+          verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
+          guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
+        evidence_grade: derived
         plausible_range: {green: [1.20, 1.35], red: [1.00, 1.20]}
-        review: awaiting_paul
+        review: signed_off
         basis:
           needs_turbo: true
           interim_input: >-
@@ -472,6 +506,7 @@ lenses:
             the county, not the product's prototype. New homes usually rent above the all-rentals median, so the
             interim DSCR is likely low. The turbocharger will supply the prototype's own rent, cost and loan.
           no_input: null
+          interim_view: likely_understated
         published_in: [full_run]
 
       - id: money.ltv
@@ -483,12 +518,22 @@ lenses:
         units: share of appraised value
         rule: {kind: numeric, direction: lower_is_better, green: 0.75, red: 0.80}
         bands: {green: "The appraisal supports the loan (75% or less).", yellow: "75–80%: more equity needed.", red: "Over 80%: cost runs ahead of value (thin comps or a value gap)."}
-        source: {type: judgment, citation: "Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency and bank maximum loan-to-value limits.", verification: "None yet."}
-        evidence_grade: judgment
+        source:
+          type: lending_convention
+          citation: >-
+            Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product
+            snapshot (09/25), maximum loan-to-value 80%,
+            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-21; stated, not quoted, as
+            Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter
+            2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-21). The green
+            line is max_ltv (judgment, below the maximums).
+          verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
+          guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
+        evidence_grade: derived
         plausible_range: {green: [0.70, 0.80], red: [0.80, 0.90]}
-        review: awaiting_paul
+        review: signed_off
         ties: [{boundary: green, parameter: max_ltv}]
-        basis: {needs_turbo: true, interim_input: "The county's new single-family cost floor and new-home value; the turbocharger will supply the product's own.", no_input: null}
+        basis: {needs_turbo: true, interim_input: "The county's new single-family cost floor and new-home value; the turbocharger will supply the product's own.", no_input: null, interim_view: likely_understated}
         published_in: [full_run]
 
       - id: money.thin_comps
@@ -503,7 +548,8 @@ lenses:
         source: {type: judgment, citation: "Labeled judgment; threshold to be set with its input.", verification: "Not applicable."}
         evidence_grade: judgment
         plausible_range: {alternative: "set with the input"}
-        review: awaiting_paul
+        review: signed_off
+        required_from_turbo: "before the next model freeze (model-freeze-3 or later; freeze-2 is superseded), Paul's ruling 5"
         basis: {needs_turbo: true, interim_input: null, no_input: "No open sales-by-building-type source; not assessed until the turbocharger or a vetted source supplies it."}
 
       - id: money.buyer_affordability
@@ -518,7 +564,7 @@ lenses:
         source: {type: judgment, citation: "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).", verification: "Not applicable."}
         evidence_grade: judgment
         plausible_range: {green: [0.95, 1.05], red: [0.85, 0.95]}
-        review: awaiting_paul
+        review: signed_off
         basis: {needs_turbo: false, interim_input: null, no_input: null}
         published_in: [full_run]
 
@@ -558,8 +604,8 @@ lenses:
         source: {type: judgment, citation: "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).", verification: "Not applicable."}
         evidence_grade: judgment
         plausible_range: {green: [0.5, 1.5], red: [-0.5, 0.5]}
-        review: awaiting_paul
-        basis: {needs_turbo: true, interim_input: "County rent and single-family cost floor (likely low, as in money.dscr); the turbocharger will supply the product's own yield.", no_input: null}
+        review: signed_off
+        basis: {needs_turbo: true, interim_input: "County rent and single-family cost floor (likely low, as in money.dscr); the turbocharger will supply the product's own yield.", no_input: null, interim_view: likely_understated}
         published_in: [full_run]
 
       - id: builder.value_gap
@@ -574,7 +620,7 @@ lenses:
         source: {type: judgment, citation: "Labeled judgment; the gap is the model's (D-061).", verification: "Not applicable."}
         evidence_grade: judgment
         plausible_range: {green: [-0.05, 0.02], red: [0.03, 0.10]}
-        review: awaiting_paul
+        review: signed_off
         basis: {needs_turbo: false, interim_input: null, no_input: null}
         published_in: [full_run]
 
@@ -590,7 +636,8 @@ lenses:
         source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
         evidence_grade: judgment
         plausible_range: {alternative: "no option pays shown red"}
-        review: awaiting_paul
+        review: signed_off
+        required_from_turbo: "before the next model freeze (model-freeze-3 or later; freeze-2 is superseded), Paul's ruling 5"
         basis: {needs_turbo: true, interim_input: null, no_input: "Not assessed until the turbocharger: the run's interim data (value gap, cost floor) describe single-family homes only, so a comparison built from them would compare single-family with itself."}
 
       - id: builder.approval_time
@@ -611,7 +658,7 @@ lenses:
           verification: "Cited by the model for vg_approval_months_sf (assumptions/value_gap.yaml); summary numbers read for D-061."
         evidence_grade: derived
         plausible_range: {green: [3.0, 5.0], red: [8.0, 12.0]}
-        review: awaiting_paul
+        review: signed_off
         basis: {needs_turbo: true, interim_input: null, no_input: "No published field gives approval months: the run uses vg_approval_months_sf inside its cost floor but does not publish months by county, and the law package records a deadline's status, not its length. Not assessed until the turbocharger (or the run) publishes them; the bill's deadline is covered meanwhile by rules.decision_deadline."}
 
       - id: builder.code_cost_jump
@@ -629,9 +676,9 @@ lenses:
           verification: "Standard in force in most states; section to be checked against the ICC public-access text before V3."
         evidence_grade: derived
         plausible_range: {alternative: "commercial code shown red where the model's building-code limit applies (packages/law model-limits)"}
-        review: awaiting_paul
+        review: signed_off
         basis: {needs_turbo: true, interim_input: "The model's prototype for the scenario.", no_input: null}
-        published_in: [full_run, extract]
+        published_in: [full_run, state_extract]
 
       - id: builder.capacity
         label: "Builder and labor capacity"
@@ -645,6 +692,6 @@ lenses:
         source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
         evidence_grade: judgment
         plausible_range: {green: [0.05, 0.15], red: [0.20, 0.40]}
-        review: awaiting_paul
+        review: signed_off
         basis: {needs_turbo: false, interim_input: null, no_input: null}
-        published_in: [full_run, extract]
+        published_in: [full_run, state_extract]

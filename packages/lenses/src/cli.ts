@@ -6,22 +6,37 @@
  *         node packages/lenses/src/cli.ts thresholds-check     checks thresholds.yaml (exit 1 on any problem)
  *         node packages/lenses/src/cli.ts thresholds-md [--out <file>]   writes the readable register (default docs/LENSES-THRESHOLDS.md)
  *         node packages/lenses/src/cli.ts status               package version and whether the model and law package are present
+ *         node packages/lenses/src/cli.ts compute [--state 42|33] [--out-dir outputs/lenses]
+ *           all five lenses for every result block in results.json (the state, each county and district), from the
+ *           published full runs and law outputs it names -> outputs/lenses/<abbr>.json
  * Reads only published outputs; writes nothing but the readable register.
  */
 
-import { existsSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loadInputs, PACKAGE_VERSION, SCHEMAS } from "./inputs.ts";
 import { loadRegister, registerErrors, registerMarkdown } from "./thresholds.ts";
+import { reviewLenses, type Block, type Product, type Subsidy } from "./lenses.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
 
+/** Levers in the library whose mechanisms include M3 (value and subsidy), read as text (levers/*.yaml). */
+export function leverSubsidies(root: string): Subsidy[] {
+  const dir = join(root, "levers");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith(".yaml")).sort().flatMap((f) => {
+    const t = readFileSync(join(dir, f), "utf8");
+    const id = /^id:\s*(\S+)/m.exec(t)?.[1];
+    return id && /^\s*- mechanism:\s*M3\b/m.test(t) ? [{ id, status: /^status:\s*(\S+)/m.exec(t)?.[1] ?? "unknown" }] : [];
+  });
+}
+
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" } } });
+  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" }, state: { type: "string" }, "out-dir": { type: "string" } } });
   const root = resolve(values.root ?? ROOT);
   if (cmd === "inputs") {
     if (!values.run) { console.error("inputs: --run <run file> is required"); return 2; }
@@ -39,6 +54,33 @@ export function main(argv: string[]): number {
     const out = resolve(values.out ?? join(root, "docs/LENSES-THRESHOLDS.md"));
     writeFileSync(out, registerMarkdown(loadRegister()));
     console.log(`wrote ${out}`);
+    return 0;
+  }
+  if (cmd === "compute") {
+    const cfg = JSON.parse(readFileSync(join(PKG, "results.json"), "utf8")) as { products: Record<string, Product>; states: Record<string, { abbr: string; law: Record<string, string | null>; runs: Record<string, string>; blocks: Block[] }> };
+    const reg = loadRegister();
+    const subsidies = leverSubsidies(root);
+    const outDir = resolve(values["out-dir"] ?? join(root, "outputs/lenses"));
+    mkdirSync(outDir, { recursive: true });
+    for (const [fips, st] of Object.entries(cfg.states)) {
+      if (values.state && values.state !== fips) continue;
+      const law = (k: string) => (st.law[k] && existsSync(join(root, st.law[k]!)) ? join(root, st.law[k]!) : null);
+      const loaded = Object.fromEntries(Object.entries(st.runs).map(([k, f]) => [k, loadInputs({ run: join(root, f), lawReach: law("reach"), lawLoopholes: law("loopholes"), lawDurability: law("durability"), root })]));
+      const results = st.blocks.flatMap((b) => {
+        const inp = loaded[b.run]!;
+        if (!inp.run) return []; // a masked state: pass/fail only, computed by maskedPassFail where needed
+        return reviewLenses(inp.run, inp.law, reg, b, cfg.products, subsidies);
+      });
+      const doc = { kind: "glassbox.lens_results", lenses_package_version: PACKAGE_VERSION, register: reg.version, state_fips: fips,
+        inputs: Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record])), results };
+      const out = join(outDir, `${st.abbr.toLowerCase()}.json`);
+      writeFileSync(out, JSON.stringify(doc) + "\n");
+      const counts = { scenario: 0, bill: 0, lever: 0, county: 0, district: 0 } as Record<string, number>;
+      for (const r of results) counts[r.kind]! += 1;
+      console.log(`${st.abbr}: ${results.length} results (${Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(", ")}) -> ${out}`);
+      for (const r of results.filter((x) => x.geography.level === "state"))
+        console.log(`  ${r.label}: ${r.lenses.map((l) => `${l.name} ${l.status === "interim" ? "interim, likely understated" : l.status.replace("_", " ")}`).join("; ")}`);
+    }
     return 0;
   }
   if (cmd === "status") {

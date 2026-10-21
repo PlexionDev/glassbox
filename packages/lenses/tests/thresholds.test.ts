@@ -31,14 +31,32 @@ test("five lenses in project order, each with checks; the spec's example checks 
     "money.subsidy_layers", "builder.margin", "builder.vs_single_family", "builder.approval_time", "builder.code_cost_jump", "builder.capacity"]) assert.ok(ids.includes(id), id);
 });
 
-test("builder and lender thresholds set by judgment are 'proposed, awaiting Paul' (DSCR, LTV, hurdle margin, approval-time bands, absorption)", () => {
-  for (const { lens, c } of checks) if (PAUL_LENSES.includes(lens) && c.evidence_grade === "judgment" && c.rule.kind !== "not_colored") assert.equal(c.review, "awaiting_paul", c.id);
-  for (const id of ["money.dscr", "money.ltv", "builder.margin", "builder.approval_time", "market.absorption"]) assert.equal(checks.find((x) => x.c.id === id)!.c.review, "awaiting_paul", id);
-  for (const id of ["lender_spread", "amortization_years", "max_ltv", "equity_share"]) assert.equal(reg.parameters.find((p) => p.id === id)!.review, "awaiting_paul", id);
+test("Paul's rulings (2026-10-20): judgment values signed off, interim money and builder checks uncolored, equity 25%, mixed marker, turbo-required checks", () => {
+  for (const { lens, c } of checks) if (PAUL_LENSES.includes(lens) && c.evidence_grade === "judgment" && c.rule.kind !== "not_colored") assert.equal(c.review, "signed_off", c.id);
+  assert.ok(!JSON.stringify(reg).includes("awaiting_paul"), "no item still awaits Paul");
+  for (const id of ["money.dscr", "money.ltv", "builder.margin"]) assert.equal(checks.find((x) => x.c.id === id)!.c.basis.interim_view, "likely_understated", id);
+  const eq = reg.parameters.find((p) => p.id === "equity_share")!;
+  assert.deepEqual([eq.value, eq.plausible_range], [0.25, [0.10, 0.30]]);
+  assert.equal(reg.rollup.mixed_marker.red_share_at_least, 0.10);
+  for (const id of ["money.thin_comps", "builder.vs_single_family"]) assert.match(checks.find((x) => x.c.id === id)!.c.required_from_turbo ?? "", /next model freeze/, id);
+  for (const id of ["money.dscr", "money.ltv"]) assert.equal(checks.find((x) => x.c.id === id)!.c.source.type, "lending_convention", id);
+  assert.match(reg.ruling ?? "", /reviewer's sign-off on\s+judgment values, not expert confirmation/);
   const md = registerMarkdown(reg);
-  const n = checks.filter((x) => x.c.review === "awaiting_paul").length;
-  assert.match(md, new RegExp(`${n} thresholds \\(`));
-  assert.equal((md.match(/\*\*proposed, awaiting Paul\*\*/g) ?? []).length, n + 1 + reg.parameters.filter((p) => p.review === "awaiting_paul").length + 1, "each awaiting item is marked once in its section, plus the summary line and the roll-up");
+  assert.ok(!/expert confirmation(?! )/.test(md.replace(/not expert confirmation/g, "")), "never called expert confirmation");
+  assert.match(md, /interim, likely understated/);
+});
+
+test("lending-guide citations match passing entries of the committed citation check, quotes under 15 words", { skip: !existsSync(join(ROOT, "validation/citation_checks.json")) && "model not present" }, () => {
+  const rec = JSON.parse(readFileSync(join(ROOT, "validation/citation_checks.json"), "utf8"));
+  const ok = new Map((rec.checks as { id: string; matched: boolean; url: string; quote: string | null }[]).map((c) => [c.id, c]));
+  const sources = [...checks.map((x) => x.c.source), ...reg.parameters.map((p) => p.source)].filter((s) => s.guide_checks);
+  assert.ok(sources.length >= 3);
+  for (const s of sources) for (const g of s.guide_checks!) {
+    const c = ok.get(g);
+    assert.ok(c && c.matched, `${g} not matched in validation/citation_checks.json`);
+    assert.ok(s.citation.includes(c!.url), `${g}: the citation gives the checked URL`);
+    if (c!.quote) assert.ok(c!.quote.split(/\s+/).length < 15);
+  }
 });
 
 test("checks that need the turbocharger say what they use meanwhile", () => {
@@ -48,10 +66,17 @@ test("checks that need the turbocharger say what they use meanwhile", () => {
   for (const id of ["money.dscr", "money.ltv", "builder.margin", "builder.vs_single_family", "builder.approval_time"]) assert.ok(turbo.some((x) => x.c.id === id), id);
 });
 
-test("every literature citation is complete; no threshold copies source text", () => {
+test("every literature citation is complete; only checked guide quotes are quoted", () => {
   for (const { c } of checks) {
     if (c.source.type === "literature") assert.match(c.source.citation, /\(\d{4}\).*\d+(\(\d+\))?:\s?\d+/, c.id);
-    assert.ok(!/["“”]/.test(c.source.citation), `${c.id}: citations name the source; they do not quote it`);
+    // Only a lending-guide citation may quote, and only its checked quote (under 15 words, where the guide's terms allow).
+    const quoted = [...c.source.citation.matchAll(/"([^"]+)"/g)].map((m) => m[1]!);
+    if (c.source.type !== "lending_convention") assert.equal(quoted.length + (/[“”]/.test(c.source.citation) ? 1 : 0), 0, `${c.id}: citations name the source; they do not quote it`);
+    else if (existsSync(join(ROOT, "validation/citation_checks.json"))) {
+      const rec = JSON.parse(readFileSync(join(ROOT, "validation/citation_checks.json"), "utf8")) as { checks: { id: string; quote: string | null }[] };
+      const allowed = rec.checks.filter((g) => c.source.guide_checks?.includes(g.id)).map((g) => g.quote);
+      for (const q of quoted) assert.ok(allowed.includes(q) && q.split(/\s+/).length < 15, `${c.id}: "${q}" is not a checked guide quote`);
+    }
   }
 });
 
@@ -62,7 +87,11 @@ test("the readable register is the generated copy", () => {
 test("register checks catch the mistakes they exist for", () => {
   const mutate = (f: (r: Register) => void) => { const r = structuredClone(reg); f(r); return registerErrors(r, S); };
   const dscr = (r: Register) => r.lenses[3]!.checks.find((c) => c.id === "money.dscr")!;
-  assert.ok(mutate((r) => { dscr(r).review = "proposed"; }).some((e) => /awaiting Paul/.test(e)), "lender judgment not marked for Paul");
+  const margin = (r: Register) => r.lenses[4]!.checks.find((c) => c.id === "builder.margin")!;
+  assert.ok(mutate((r) => { margin(r).review = "proposed"; }).some((e) => /sign-off/.test(e)), "builder judgment without Paul's sign-off");
+  assert.ok(mutate((r) => { dscr(r).source.citation = "Freddie Mac term sheet, 1.25x"; }).some((e) => /URL and the date/.test(e)), "lending-guide citation without URL and date");
+  assert.ok(mutate((r) => { delete dscr(r).source.guide_checks; }).some((e) => /citation_checks/.test(e)), "lending-guide citation without its check");
+  assert.ok(mutate((r) => { r.lenses[3]!.checks.find((c) => c.id === "money.buyer_affordability")!.basis.interim_view = "likely_understated"; }).some((e) => /interim_view/.test(e)), "interim view on a non-interim check");
   assert.ok(mutate((r) => { dscr(r).rule.green = 1.0; }).some((e) => /better side/.test(e)), "green worse than red");
   assert.ok(mutate((r) => { dscr(r).rule.green = 1.6; dscr(r).rule.red = 1.5; }).some((e) => /plausible range/.test(e)), "boundary outside its range");
   assert.ok(mutate((r) => { dscr(r).inputs[0] = "run:/value_gap/counties/*/rent_usd"; }).some((e) => /not a field/.test(e)), "input that is no published field");
@@ -70,7 +99,7 @@ test("register checks catch the mistakes they exist for", () => {
   assert.ok(mutate((r) => { dscr(r).basis.interim_input = null; }).some((e) => /meanwhile/.test(e)), "turbo check with no interim input");
   assert.ok(mutate((r) => { dscr(r).inputs = dscr(r).inputs.filter((i) => !i.startsWith("turbo:")); }).some((e) => /needs_turbo/.test(e)), "needs_turbo without a turbo input");
   assert.ok(mutate((r) => { dscr(r).source = { type: "literature", citation: "Someone (2020), a paper", verification: "read" }; dscr(r).evidence_grade = "sourced"; }).some((e) => /volume and pages/.test(e)), "incomplete citation");
-  assert.ok(mutate((r) => { dscr(r).evidence_grade = "sourced"; }).some((e) => /judgment source/.test(e)), "judgment source graded as sourced");
+  assert.ok(mutate((r) => { margin(r).evidence_grade = "sourced"; }).some((e) => /judgment source/.test(e)), "judgment source graded as sourced");
   assert.ok(mutate((r) => { r.lenses.reverse(); }).some((e) => /in that order/.test(e)), "lens order");
   assert.ok(mutate((r) => { r.lenses[0]!.checks[1]!.id = r.lenses[0]!.checks[0]!.id; }).some((e) => /duplicate/.test(e)), "duplicate ids");
 });
@@ -112,13 +141,13 @@ test("values taken from the model are tied to its assumptions (scaled), and para
   assert.ok(registerErrors(mutated, S).some((e) => /equal parameter max_ltv/.test(e)), "a drifted parameter tie is caught");
 });
 
-test("checks that say the run extracts carry their inputs are right about it (committed extracts)", { skip: !existsSync(join(ROOT, "docs/generated/runs/pa.json")) && "model not present" }, () => {
-  const exts = ["pa", "nh", "pa_hb2186", "pa_sb1346", "pa_levers", "pa_hb2185"].map((n) => JSON.parse(readFileSync(join(ROOT, `docs/generated/runs/${n}.json`), "utf8")));
+test("checks that say the state extracts carry their inputs are right about it (pa.json and nh.json)", { skip: !existsSync(join(ROOT, "docs/generated/runs/pa.json")) && "model not present" }, () => {
+  const exts = ["pa", "nh"].map((n) => JSON.parse(readFileSync(join(ROOT, `docs/generated/runs/${n}.json`), "utf8")));
   for (const { c } of checks) {
     if (!c.published_in) continue;
     const runIn = c.inputs.filter((i) => i.startsWith("run:")).map((i) => i.slice(4).split("/").filter(Boolean));
-    const inSome = exts.some((d) => runIn.every((seg) => present(d, seg)));
-    assert.equal(inSome, c.published_in.includes("extract"), `${c.id}: published_in says ${c.published_in.join(", ")}`);
+    const inBoth = exts.every((d) => runIn.every((seg) => present(d, seg)));
+    assert.equal(inBoth, c.published_in.includes("state_extract"), `${c.id}: published_in says ${c.published_in.join(", ")}`);
   }
 });
 

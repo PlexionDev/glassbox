@@ -84,6 +84,12 @@
            "y",
            "n"
           ]
+         },
+         "examples": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
          }
         }
        }
