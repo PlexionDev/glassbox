@@ -79,6 +79,16 @@
    "note": "annual files co1990a.txt to co2025a.txt listed (36 files); the documentation says annual from 1991, the directory also holds 1990",
    "terms_basis": "sources.yaml:census_bps_county",
    "robots": "allowed"
+  },
+  {
+   "id": "dced_planning_series_4",
+   "url": "https://dced.pa.gov/download/planning-series-04-zoning/?wpdmdl=56214",
+   "date": "2026-10-20",
+   "publisher": "Pennsylvania DCED, Governor's Center for Local Government Services, Zoning, Planning Series #4, 10th edition, April 2015 (p. 24)",
+   "quote": "a singling out of one lot or small area for different treatment",
+   "quote2": "grant of the request would result in unlawful spot zoning",
+   "terms_basis": "Commonwealth of Pennsylvania official publication",
+   "robots": "allowed (dced.pa.gov robots.txt: no disallow)"
   }
  ],
  "refused_by_the_guard": [
@@ -93,6 +103,10 @@
   {
    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/034/chapter403/s403.21.html",
    "why": "refused by the guard (robots): Pennsylvania's adoption text was not read"
+  },
+  {
+   "url": "https://www.courtlistener.com/api/rest/v4/search/?q=%22spot%20zoning%22",
+   "why": "robots unreadable (HTTP 403): Pennsylvania appellate opinions were not read; the DCED guide is the official summary cited"
   }
  ],
  "not_found": [

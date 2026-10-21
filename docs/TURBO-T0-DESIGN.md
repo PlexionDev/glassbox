@@ -30,7 +30,7 @@ How to read it:
 2. **What is decided on.** Groups of similar lots in each county (by lot size, what is on the lot now, and value band). Parcel data are used only to count lots where they exist.
 3. **Which options are physically possible** on each kind of lot. A table you check (P3).
 4. **The hurdle.** The 10-year Treasury yield as published, one for one, plus a required premium per product that you supply (P4). Approval delay and financing are counted as costs, not in the premium.
-5. **Zoning relief.** Each kind of relief (variance, special exception, rezoning) has its own odds of approval by type of place. Profitable projects apply more often; the odds themselves do not depend on profit. Odds are zero only where a statute flatly forbids the use. Apartments on single-family lots default to rezoning, with low odds.
+5. **Zoning (your rule).** Three categories: forbidden (state law, deed restrictions, floodways, no legal path: zero odds); a legal relief path exists (small odds, from evidence only); by right. Apartments (5+ units) on ordinary single-family lots are forbidden by default, because single-lot rezonings to multifamily are legally vulnerable as spot zoning. They move to the relief category only on sites with objective rezoning markers, which today means larger or assembled lots, or a commercial edge, in counties with licensed parcel data.
 6. **Ease and complexity.** Every factor is counted once: time and denial risk as cost, code steps as cost, exit difficulty in the premium.
 7. **Limits on output.** Lots available, how much the market will take up (with room for unmet demand), and how fast builders have grown output before.
 8. **How it fits in.** It replaces "does one product pencil, times an uptake rate" and keeps the tested baseline level at the start. Interest-rate changes can then move totals, which is tested against a simple rule of thumb before it is used.
@@ -38,9 +38,9 @@ How to read it:
 **Departures from your spec, for your decision.**
 - **P5.** Your formula moves the hurdle one for one with the Treasury; the current model moves it by about half. The memo follows your formula; confirm.
 - **P12.** Your spec has approval odds rise with profit. The memo makes profit drive who applies, not the odds, to avoid counting profit twice; confirm or overrule.
-- **P7** only if you think some apartment uses should be forbidden outright (odds zero) beyond statute.
+- **P7 (resolved by you, 2026-10-20).** Your three-category zoning rule replaces the memo's earlier default; 5+ units on ordinary single-family lots are forbidden by default, with relief only on sites with objective markers (§5). What remains is the size threshold for a qualifying lot or assembled site.
 
-**Your questions** (§10): P1 lot sizes and teardown proxy · P2 cost of each code step · P3 feasibility table and lot assembly · P4 required return by product · P5 one-for-one rates · P6 relief success rates · P7 unwaivable prohibitions and default zoning · P8 money at risk before a decision · P9 builder capacity by product · P10 unmet demand where vacancy is low · P11 yearly lot turnover · P12 approval odds and profit.
+**Your questions** (§10): P1 lot sizes and teardown proxy · P2 cost of each code step · P3 feasibility table and lot assembly · P4 required return by product · P5 one-for-one rates · P6 where to find recorded approval data · P7 lot or assembled-site size that qualifies 5+ for relief · P8 money at risk before a decision · P9 builder capacity by product · P10 unmet demand where vacancy is low · P11 yearly lot turnover · P12 approval odds and profit.
 
 **How it will be judged.** It is adopted only if it beats the current model on past permits by building type, out of sample, under the existing rules, and passes the retrocasts and a red-team review before the next freeze.
 
@@ -183,32 +183,42 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 
 ---
 
-## 5. Zoning: current status by county, and relief
+## 5. Zoning: three categories, and relief (Paul's rule, 2026-10-20)
 
-**Current status (by right / relief possible / forbidden) per county and product.** The §3 table cannot carry zoning, which varies by municipality. Sources, in order:
-1. Pennsylvania: the local implementation tracker's records for its large towns (assumptions/local_implementation/42.json, W4; D-109), and each bill's reform-reach data.
-2. Elsewhere: a national zoning dataset only if T1 finds one whose terms allow automated use, checked through the guard before any use. None is relied on here.
-3. Default, labeled: by county group (rural, suburban, urban; D-046 classes), single-family by right, 2–4 units by relief, 5+ units by **rezoning relief** with low, place-specific odds. Zero odds only where a statute flatly prohibits the use. Paul confirms or corrects this default (P7). Its uncertainty enters the draws.
+**Paul's rule (resolves P7):** every option on every lot type falls into one of three categories.
 
-**Relief probability.**
-- **Options:**
-  - (a) Probability rises with the project's margin.
-  - (b) Probability depends only on the board side (relief type and place group).
-  - (c) A step.
-- **Problem with (a):** the logit (§1) already decides whether a builder pursues an option, so a margin-dependent approval chance counts margin twice. It is also circular, because the denial cost sits inside the margin.
-- **Deviation to decide.** Paul's spec asks how approval odds rise with the project's margin. This memo recommends (b) instead, for the double-counting reason above; Paul decides (P12).
-- **Recommendation: (b).**
-  - P(relief) varies by relief type (variance, special exception, rezoning) and county group.
-  - It enters once, through the option's expected outcome: expected profit = P × profit − (1 − P) × money spent before the decision. The margin m uses that expected value.
-  - Paul's principle that "zoning is a ceiling, not a driver" is kept because only profitable options attract applications, through the choice rule.
-  - A margin-dependent form is the T3 alternative, solved by iterating until the approval odds and the margin agree (a fixed point), only if (b) fails its gates.
-- **Where relief is impossible** (probability zero): only flat prohibitions with no relief path, listed with their sources before T2 (P7).
-  - A floodway is **not** treated as an automatic zero. Development there is restricted (for example, no-rise requirements) rather than always prohibited, so it enters as cost and risk unless Paul's answer says otherwise.
-- **Evidence:** no published estimate of approval chances by relief type with open, automatable data was found and verified for this memo. Approval rates published by some cities' zoning boards are a T1 search item, each checked for terms before use.
+| Category | Meaning | Odds |
+|---|---|---|
+| 1. Legally forbidden | state law, a recorded deed restriction, a floodway, or no legal approval path | **zero**; no workaround |
+| 2. Not allowed today, legal relief path exists | variance, special exception or rezoning | **small, and taken from evidence, never assumed**. Until evidence is found and verified, a category-2 option is not given odds by judgment; it stays out of the choice set and the gap is reported |
+| 3. By right | allowed under current rules | 1 |
 
-**Data:** the PA tracker and reform-reach files (repository); other sources are T1 searches.
+**5+ units on ordinary single-family lots: category 1 by default.**
+- Rezoning a single lot to multifamily is legally vulnerable as spot zoning in Pennsylvania. The Commonwealth's own planning guide describes unlawful spot zoning as "a singling out of one lot or small area for different treatment" (DCED, *Zoning*, Planning Series #4, 10th edition, April 2015, p. 24, read 2026-10-20; validation/turbo/t0_sources.json). This makes such rezonings legally vulnerable; it is not an absolute bar.
+- Pennsylvania appellate opinions were not read for this memo; the DCED guide is the official summary cited.
+- Other states' doctrine varies. Each state's default is set from its own official sources before the layer runs there; until then the Pennsylvania default is used and labeled.
 
-**Labeled judgment:** relief probabilities by type and county group, the default status table, and the list of flat prohibitions (P6, P7).
+**The only route into category 2 for 5+ units on single-family lots: objective rezoning markers.**
+
+| Marker | Measurable today from permissive data? | Where it is not |
+|---|---|---|
+| Lot size or assembled site at or above a stated threshold (P7) | **yes, only in counties with usable, licensed parcel data** (parcel lot areas; D-042) | elsewhere: not measurable, so the option stays category 1 (the lot-room model gives only the share of lots of 5,000 sq ft or more, D-046) |
+| Edge of a commercial corridor (the lot adjoins a commercially used parcel) | **yes, only where those licensed parcel files carry land-use codes**; adjacency is computed from parcel geometry | elsewhere: not measurable (Glassbox's commercial-land input is a county count of commercial parcels, not adjacency), so category 1 |
+| Comprehensive-plan support for higher density | **no**: no permissive, machine-readable source of comprehensive-plan land-use designations was found | not measurable, so category 1 everywhere until a source with checked terms is found |
+
+**Current status by county for 2–4 units and other products.**
+- Pennsylvania: the local implementation tracker's records for its large towns (assumptions/local_implementation/42.json, W4; D-109), and each bill's reform-reach data.
+- Elsewhere: a national zoning dataset only if T1 finds one whose terms allow automated use, checked through the guard first. None is relied on here.
+- Where no source exists, the product's category is unknown. It is labeled and run both ways (category 2 and category 3) as a reported range, not silently assumed.
+
+**How relief odds enter (category 2).**
+- Odds depend on the kind of relief and the type of place, from evidence. They enter once, through the option's expected return (§0).
+- The decision to apply follows profit through the choice rule. Whether the odds themselves should also rise with profit is Paul's call (P12); the memo recommends not, to avoid counting profit twice. A margin-dependent form, solved by iterating until odds and margin agree (a fixed point), is the T3 alternative.
+- **Evidence:** no published approval rate by relief type with open, automatable data was found and verified for this memo. Approval rates published by some cities' zoning boards are a T1 search item, each checked for terms before use. Until such evidence exists, category-2 options have no odds (above).
+
+**Data:** licensed parcel files for lot area, assembly and land-use adjacency (D-042); the PA tracker and reform-reach files; the DCED guide for the Pennsylvania doctrine.
+
+**Labeled judgment:** only the lot-size or assembly threshold for 5+ units (P7). The categories are Paul's rule; category-2 odds come from evidence, not judgment.
 
 ---
 
@@ -312,6 +322,11 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 
    - The check scores the change in total permits and in the 5+ share from 2021 to 2023 by state, on the stable-reporter subset, because the 2022 and 2023 breaks fall inside the window.
    - **Rule:** observed change inside the layer's 80% range in at least 70% of scored states (count rule fixed now), **and** an interval score (a single number that rewards a narrow 80% range and penalises outcomes outside it) for the layer score better than the builder rule's (D-178) on the same states.
+4b. **No apartments on single-family streets (Paul's check).**
+   - **Unit test (by construction):** the layer places zero 5+ unit buildings in any category-1 cell (ordinary single-family lots without a measured marker), in every run.
+   - **Back-test against building-type history:** in counties where at least 80% of homes are in single-unit structures (ACS units in structure, B25024), the layer's current-law 5+ unit share of permits over each back-test horizon may exceed the county's observed BPS 5+ share for the same years by no more than 2 percentage points in the median county, and by no more than 5 points in 90% of those counties.
+   - **Reforms:** for every reform scenario, the 5+ units drawn from single-family-lot cells are reported separately. Any increase outside marker cells fails the run.
+   - Fixed now, before any result.
 5. **Retrocasts (tuning cases, not evidence):** Portland, Minneapolis, Austin, Houston and the California ADU case, against the current model.
    - G0's caveat applies: Portland's missing-middle uptake may include conversions while it is scored on new 2–4 unit buildings, which bears on the "about 8× high" target.
    - Raleigh and Grand Rapids: no freeze-1 pre-registration exists (D-235, b82b1b2), so both are unused and stay sealed. They are pre-registered and scored only after the red-team review and the next freeze tag (model-freeze-3 or later). The Spokane sealed note (D-232) is never read.
@@ -332,8 +347,8 @@ Answers apply to every state unless Paul gives regional values. T3 checks them b
 - **P3.** Which cells of the §3 table are wrong? How often can a builder assemble adjacent lots for 20+ units, and at what extra cost?
 - **P4.** Total required return over the 10-year Treasury, in points, **excluding approval and financing costs but including exit difficulty**, for: single-family for sale; 2–4 units; 5–19 units; 20+ units. Give a low, typical and high value for each. For reference, the evidence base shows 3.2–5.0 points with all risks included.
 - **P5.** When the 10-year Treasury rises one point, does your required return rise about one point, or less?
-- **P6.** About what share of applications succeed for a variance, a special exception and a rezoning, in rural, suburban and urban places?
-- **P7.** Which prohibitions can no board waive? And is this default right: single-family by right, 2–4 units by relief, 5+ units by rezoning relief with low odds (never zero unless a statute forbids it)?
+- **P6.** Category-2 odds must come from evidence, not judgment (your rule). Do you know of recorded approval data we could use, such as zoning hearing board decisions a county or city publishes, for variances, special exceptions and rezonings?
+- **P7.** For 5+ units on single-family lots, what lot or assembled-site size counts as an objective rezoning marker (for example, half an acre or more)? (Your three-category rule itself is recorded as decided, §5.)
 - **P8.** Money at risk before a zoning or permit decision (design, applications, legal), per project, by product: a low–high range.
 - **P9.** Does a small builder's yearly capacity differ by product, for example fourplexes vs single-family homes a year?
 - **P10.** Where vacancy is very low, how much more would the market absorb than it does today (latent demand), as a percentage range?
