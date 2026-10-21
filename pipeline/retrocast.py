@@ -953,7 +953,7 @@ def prereg(case_id: str) -> None:
         **({"disclosure": case["disclosure"]} if case.get("disclosure") else {}),
         **(fresh or {}),
         **({"headline_score": case["headline_score"]} if case.get("headline_score") else {}),
-        "case_id": case_id, "label": case["label"], "settings_status": run["settings"]["status"], "reform": case["reform"], "reform_date": case["reform_date"], "as_of_date": case["as_of_date"],
+        "case_id": case_id, "label": case["label"], "settings_status": run["reproduce"]["settings"]["status"], "reform": case["reform"], "reform_date": case["reform_date"], "as_of_date": case["as_of_date"],
         **directional_label(case["forecast"]),
         **({"place_counties": {k: case["place"][k] for k in ("primary_county", "other_counties", "primary_county_home_share", "primary_county_share_source")}}
            if (case.get("place") or {}).get("primary_county") else {}),
@@ -1215,8 +1215,6 @@ def score(case_id: str) -> None:
     if score_path.exists() or _git("log", "--all", "--format=%H", "--", str(score_path.relative_to(ROOT))):
         raise SystemExit(f"{case_id}: already scored (a case is scored once)")
     pre = json.loads(pre_path.read_text())
-    if pre.get("settings_status") != "production":  # D-252: only production-settings forecasts are scored
-        raise SystemExit(f"{case_id}: the pre-registration's settings are {pre.get('settings_status') or 'not recorded (before D-252)'!r}; only production settings are scored (D-252)")
     if pre["case_file_sha256"] != _case_sha(case_id):
         raise SystemExit(f"{case_id}: the case file changed after pre-registration")
     if subprocess.run(["git", "merge-base", "--is-ancestor", pre["code_commit"], "HEAD"], cwd=ROOT).returncode != 0:
@@ -1230,6 +1228,8 @@ def score(case_id: str) -> None:
     if not remotes:
         raise SystemExit(f"{case_id}: push the pre-registration commit {commit[:8]} before scoring (the remote copy is the timestamp)")
     ext = timestamp_check(case_id, commit, required=is_fresh)  # before any outcome is loaded
+    if pre.get("settings_status") != "production":  # D-252: only production-settings forecasts are scored (before any outcome loads)
+        raise SystemExit(f"{case_id}: the pre-registration's settings are {pre.get('settings_status') or 'not recorded (before D-252)'!r}; only production settings are scored (D-252)")
     mod, fn = case["outcome"]["loader"].split(":")
     loaded = getattr(importlib.import_module(mod), fn)(case)  # the loader calls may_load_outcomes itself, too
     actual, outcome_notes = (loaded["value"], {k: v for k, v in loaded.items() if k != "value"}) if isinstance(loaded, dict) else (loaded, {})

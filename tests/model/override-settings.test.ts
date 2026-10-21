@@ -1,7 +1,7 @@
 // D-252: a retrocast cannot silently pick up override settings (cli/override-settings.ts).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { OVERRIDE_LABEL, settingsFor } from "../../cli/override-settings.ts";
+import { OVERRIDE_LABEL, overridingPins, settingsFor } from "../../cli/override-settings.ts";
 
 test("no overlay and no flag: production settings", () => {
   assert.deepEqual(settingsFor(undefined, undefined), { status: "production" });
@@ -23,4 +23,12 @@ test("with the flag the run is stamped override, not production", () => {
 
 test("the flag with nothing to override is refused", () => {
   assert.throws(() => settingsFor(undefined, "why"), /changes no setting/);
+});
+
+test("a --set pin on an assumption is an override, except scenario definitions and the start year", () => {
+  const defs = new Set(["middle_max_units"]);
+  const all = new Set(["middle_max_units", "mm_portland_rate_per_1000", "horizon_start_year", "seed"]);
+  assert.deepEqual(overridingPins(["middle_max_units", "horizon_start_year", "not_an_assumption"], defs, all), []);
+  assert.deepEqual(overridingPins(["mm_portland_rate_per_1000", "middle_max_units"], defs, all), ["mm_portland_rate_per_1000"]);
+  assert.throws(() => settingsFor({ replaced: [], added: [], pinned: ["mm_portland_rate_per_1000"] }, undefined), /pinned with --set: mm_portland_rate_per_1000/);
 });

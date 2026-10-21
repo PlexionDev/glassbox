@@ -1,7 +1,7 @@
 """D-252 (Paul, 2026-10-21): retrocasts run on production settings only.
 
-What:   (1) refuse(run, what): a run whose settings are not "production" (cli/override-settings.ts stamps any run made
-        with --override-settings "override settings, not production"; a run file without the field predates D-252 and
+What:   (1) refuse(run, what): a run whose settings are not "production" (cli/override-settings.ts stamps reproduce.settings of any run
+        made with --override-settings "override settings, not production"; a run file without the field predates D-252 and
         is refused too) can never be pre-registered, scored, published or recorded as a validation result.
         (2) labels: the scored tuning retrocasts ran with refit overlays that replaced or added settings before this
         rule. Their verdicts stand; each is labelled, with the settings named, in
@@ -25,7 +25,7 @@ CARD = ROOT / "validation/calibration_card.json"
 
 
 def refuse(run: dict, what: str) -> None:
-    s = run.get("settings") or {}
+    s = (run.get("reproduce") or {}).get("settings") or {}
     if s.get("status") != "production":
         raise SystemExit(f"{what}: this run's settings are {s.get('status') or 'not recorded (made before D-252)'!r}; "
                          f"only a production-settings run may be {what} (D-252)")
@@ -33,7 +33,7 @@ def refuse(run: dict, what: str) -> None:
 
 def production_ids() -> set[str]:
     ids: set[str] = set()
-    for f in ROOT.glob("assumptions/**/*.yaml"):
+    for f in ROOT.glob("assumptions/*.yaml"):  # the files cli/run.ts loads (top level)
         d = yaml.safe_load(f.read_text())
         if isinstance(d, dict):
             ids |= {p["id"] for p in d.get("parameters") or []}

@@ -806,10 +806,10 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
     if spec.scenario == "adu_benchmark":
         out.append(["County and place ADU ranges are still too narrow on the low side; the county-to-county variation term (",
                     Lit("ref", "E-065"), ") was adopted after seeing results, so its scores are exploratory, not confirmatory."])
-    if full and (spec.scenario == "adu_benchmark" or spec.bill in ("hb2186", "sb1346")):
+    if full and (spec.scenario == "adu_benchmark" or spec.bill in ("hb2186", "sb1346") or spec.kind == "state"):
         # D-252: the California rate's base differs from the base the counties apply it to (limit 47).
-        out.append([ma_limit(47)[0], " (Model and Assumptions ", Lit("ref", "limit 47"), "): today's ADU results are likely a little low; "
-                    "the code fix waits for a registered experiment."])
+        out.append([ma_limit(47)[0], " (Model and Assumptions ", Lit("ref", "limit 47"), "): state totals are likely low (about three percent, up to about a tenth in "
+                    "Pennsylvania under the alternative fix), counties within about plus or minus three percent; the code fix waits for a registered experiment."])
     if spec.scenario in ("parking_benchmark", "fee_benchmark") or spec.kind == "state":
         out.append(understatement_note(c))
         if spec.scenario in ("parking_benchmark", "fee_benchmark"):

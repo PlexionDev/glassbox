@@ -29,14 +29,18 @@ ROOT = Path(__file__).resolve().parent.parent
 MASKED = {s["fips"] for s in json.loads((ROOT / "validation/no_inspection.json").read_text())["states"]}
 LOCK = json.loads((ROOT / "validation/locked_test_set.json").read_text())
 LOCKED = {g for v in LOCK["locked"].values() for g in v if isinstance(g, str)}
-HOLDOUT = set(LOCK["locked"].get("adu_uptake", []))
+HOLDOUT = set(LOCK["locked"].get("adu_uptake", []))  # county NAMES (cli/run.ts excludes them by name, D-051)
 
 
-def rows(run_path: Path) -> list[tuple[str, float, float]]:
+def rows(run_path: Path, calibration: bool = False) -> list[tuple[str, float, float]]:
+    """(geoid, detached homes, lots with room) per county. Elsewhere: counties in any locked family dropped. The
+    California calibration set: every county but the ADU hold-outs (by name, as cli/run.ts does); production also
+    needs ADU permit rows for a county, which this tool does not read (D-082), so a county with none is included."""
     e = json.loads(run_path.read_text())["eligible_lots"]
     ref = e["reference_lot_room"]["adu_reference_california"]
+    keep = (lambda c: c["name"].removesuffix(" County") not in HOLDOUT) if calibration else (lambda c: c["geoid"] not in LOCKED)
     return [(c["geoid"], c["acs_detached"], c["eligible_lots"]["p50"] * c["lot_room_share"]["p50"] / ref)
-            for c in e["counties"] if c["geoid"] not in LOCKED and c.get("acs_detached") and c.get("lot_room_share") and c.get("eligible_lots")]
+            for c in e["counties"] if keep(c) and c.get("acs_detached") and c.get("lot_room_share") and c.get("eligible_lots")]
 
 
 def main() -> None:
@@ -50,25 +54,25 @@ def main() -> None:
         raise SystemExit("masked state run given (D-157)")
     if "06" not in states:
         raise SystemExit("the California run is needed for the calibration set")
-    ca = [r for r in rows(Path(a.runs) / "run_06.json") if r[0] not in HOLDOUT]
+    ca = rows(Path(a.runs) / "run_06.json", calibration=True)
     s_ca = sum(r[1] for r in ca) / sum(r[2] for r in ca)
     by_state, ratios = {}, []
+    run_ids = {}
     for p, s in zip(runs, states):
-        if s == "06":
-            continue
+        run_ids[s] = json.loads(p.read_text())["run_id"]
         rr = rows(p)
         by_state[s] = round(sum(r[1] for r in rr) / sum(r[2] for r in rr), 3)
         ratios += [r[1] / r[2] for r in rr]
     q = sorted(ratios)
     out = {
         "decision": "D-252", "what": __doc__.split("Data:")[0].strip(),
-        "states": states, "california_tuning_counties": len(ca),
+        "states": states, "run_ids": run_ids, "california_calibration_counties": len(ca),
         "fix1_calibrate_on_lots_with_room": {"factor_on_every_result": round(s_ca, 3),
             "reading": "S_CA > 1: California's tuning counties have fewer lots with room than detached homes, so today's level is too low for the base it is applied to; every ADU result is understated by about this factor"},
         "fix2_apply_on_detached_homes": {"state_total_factor": by_state,
             "county_factor": {"n": len(q), "p10": round(q[len(q) // 10], 3), "p50": round(statistics.median(q), 3), "p90": round(q[9 * len(q) // 10], 3)},
             "reading": "above 1 where large, older or denser counties have less room than detached homes (state totals understated); the median county is slightly below 1"},
-        "caveat": "homes-only weights (the calibration also weights by the share that pencils and the value factor); p50 eligible lots and room shares",
+        "caveat": "homes-only weights (the calibration also weights by the share that pencils and the value factor, which leans toward dense coastal counties with less room, so S_CA is likely larger, not smaller); ratios of p50 eligible lots and room shares, not the p50 of their product; California counties with no ADU permit rows are included",
     }
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

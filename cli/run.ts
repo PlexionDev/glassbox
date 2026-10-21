@@ -20,7 +20,7 @@
  *         [--place <7-digit place> --place-county <5-digit county>] — built and driven by `python -m pipeline.retrocast`.
  */
 
-import { settingsFor, type Settings } from "./override-settings.ts";
+import { overridingPins, settingsFor, type Settings } from "./override-settings.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
@@ -525,7 +525,8 @@ if (values["place-structure"] === "1" && values["place-components"] !== "lot_siz
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
 if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
-let SETTINGS: Settings = { status: "production" }; // D-252: set when the assumptions load
+let SETTINGS: Settings = { status: "production" }; // D-252: set once the assumptions and pins are read
+let OVERLAY_IDS: { replaced: string[]; added: string[] } | undefined;
 const RANGE_ERRORS_PATH = REFIT ? `${REFIT}/baseline_range_errors.json` : "validation/baseline_range_errors.json";
 if (REFIT && !existsSync(RANGE_ERRORS_PATH)) throw new Error(`--refit ${REFIT}: ${RANGE_ERRORS_PATH} missing (python -m pipeline.retrocast refit <case>)`);
 // Tables that exist only in as-of builds (or only matter there) and shape the forecast: hashed into the run ID too.
@@ -617,9 +618,8 @@ function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
       else added.parameters.push(q);
     }
     if (added.parameters.length) files.push(added);
-    SETTINGS = settingsFor({ replaced: replacedIds, added: added.parameters.map((q) => q.id) }, values["override-settings"], overlayPath);
-  } else SETTINGS = settingsFor(undefined, values["override-settings"], "this run");
-  if (SETTINGS.status !== "production") console.error(`OVERRIDE SETTINGS (D-252): ${SETTINGS.status}; reason: ${SETTINGS.reason}`);
+    OVERLAY_IDS = { replaced: replacedIds, added: added.parameters.map((q) => q.id) };
+  } else if (overlayPath && values.overlay !== "overlay.yaml") throw new Error(`--overlay ${values.overlay}: not found in --refit ${REFIT}`);
   return { files, texts };
 }
 
@@ -686,6 +686,11 @@ async function main(): Promise<void> {
   // `--set` also reaches fixed baseline settings (E-032 stress tests): a pinned baseline id overrides its value.
   const pinsAll = new Map((values.set ?? []).map((s) => { const [id, x] = s.split("="); if (!id || x === undefined || !Number.isFinite(Number(x))) throw new Error(`--set ${s}: use id=number`); return [id, Number(x)] as const; }));
   const v = (f: AssumptionFile, id: string) => (pinsAll.has(id) && f.parameters.some((q) => q.id === id) ? pinsAll.get(id)! : param(f, id).value);
+  // D-252: a retrocast runs on production settings only; an overlay setting or a --set pin on an assumption (other than
+  // the challenge's scenario definitions and the start year) is an override, allowed only with --override-settings.
+  const pinnedOverrides = REFIT ? overridingPins([...pinsAll.keys()], new Set(bench.parameters.map((q) => q.id)), new Set(files.flatMap((f) => f.parameters.map((q) => q.id)))) : [];
+  SETTINGS = settingsFor(OVERLAY_IDS || pinnedOverrides.length ? { replaced: OVERLAY_IDS?.replaced ?? [], added: OVERLAY_IDS?.added ?? [], pinned: pinnedOverrides } : undefined, values["override-settings"], REFIT ? `--refit ${REFIT}` : "this run");
+  if (SETTINGS.status !== "production") console.error(`OVERRIDE SETTINGS (D-252): ${SETTINGS.status}; reason: ${SETTINGS.reason}`);
   const damping = param(base, "trend_damping");
   const productionDraws = v(base, "draws");
   const draws = values.draws ? Number(values.draws) : values.live ? LIVE_DRAWS : productionDraws;
@@ -2748,11 +2753,12 @@ async function main(): Promise<void> {
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "");
   runId.update(drawFlags);
+  const ovFlag = SETTINGS.status !== "production" ? ` --override-settings ${JSON.stringify(SETTINGS.reason)}` : ""; // D-252
   const command = asOf
-    ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
+    ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`
     : provenance.mode === "fixtures"
-    ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}`
-    : `make setup && make data-live && node cli/run.ts --state ${stateFips}${drawFlags}`;  // live runs: data-live (D-218 frozen BLS inputs)
+    ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`
+    : `make setup && make data-live && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`;  // live runs: data-live (D-218 frozen BLS inputs)
   // As of a past date the demographic tables are not built (asof_manifest.json says so).
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
@@ -2837,8 +2843,8 @@ async function main(): Promise<void> {
   })();
   const out = {
     run_id: id,
-    settings: SETTINGS,
     reproduce: {
+      settings: SETTINGS, // D-252: "production", or the override stamp
       command,
       model_code_sha256: codeHash.digest("hex").slice(0, 16),
       ...(DISTRICT_BASIS.length ? { district_basis_places: DISTRICT_BASIS.map((b) => `${b.place}:${b.county}`) } : {}),

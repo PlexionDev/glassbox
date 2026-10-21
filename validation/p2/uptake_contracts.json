@@ -148,7 +148,7 @@
      "tag": "P2 model change (registered experiment)"
     },
     {
-     "text": "Base: the calibration divides by single-family detached homes, but counties apply the level to lotsWithRoom (eligible lots x room share / California's room share). D-252: the model/src/benchmarks.ts header now says so; disclosed as Model and Assumptions limit 47 (today's results likely a little low: about 2% from the calibration base, -1% to +12% by state if applied to detached homes; validation/p2_adu_base/diagnosis.json); the code fix is a P2 experiment, to be registered when scheduled.",
+     "text": "Base: the calibration divides by single-family detached homes, but counties apply the level to lotsWithRoom (eligible lots x room share / California's room share). D-252: the model/src/benchmarks.ts header now says so; disclosed as Model and Assumptions limit 47 (state totals likely low: about 3% from the calibration base, -1% to +12% by state if applied to detached homes, counties within about 3% either way; validation/p2_adu_base/diagnosis.json); the code fix is a P2 experiment, to be registered when scheduled.",
      "tag": "P2 model change (registered experiment)"
     }
    ]
