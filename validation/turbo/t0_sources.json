@@ -1,0 +1,136 @@
+{
+ "decision": "D-238",
+ "what": "documentation pages read through pipeline.source_access (terms basis and robots) to verify the T0 memo's factual claims; quotes under 15 words; no data downloaded",
+ "read": [
+  {
+   "id": "cfr_100_201",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title24-vol1/pdf/CFR-2024-title24-vol1-sec100-201.pdf",
+   "date": "2026-10-20",
+   "publisher": "HUD regulation (24 CFR 100.201, Office of the Assistant Secretary for Fair Housing and Equal Opportunity), 2024 edition, GPO govinfo",
+   "quote": "4 or more dwelling units if such buildings have one or more elevators",
+   "terms_basis": "U.S. Government work",
+   "robots": "allowed",
+   "quote2": "ground floor dwelling units in other buildings consisting of 4 or more",
+   "note": "HUD's own regulation, read in the GPO official copy; HUD web pages tried returned 404 and eCFR redirected to a bot check"
+  },
+  {
+   "id": "cfr_100_205",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title24-vol1/pdf/CFR-2024-title24-vol1-sec100-205.pdf",
+   "date": "2026-10-20",
+   "publisher": "HUD regulation (24 CFR 100.205), 2024 edition",
+   "quote": "Covered multifamily dwellings for first occupancy after March 13, 1991",
+   "terms_basis": "U.S. Government work",
+   "robots": "allowed"
+  },
+  {
+   "id": "icc_irc",
+   "url": "https://www.iccsafe.org/products-and-services/i-codes/2021-i-codes/irc/",
+   "date": "2026-10-20",
+   "publisher": "International Code Council, IRC overview page",
+   "quote": "one- and two-family dwellings and townhouses not more than three stories above grade",
+   "quote2": "in use or adopted in 49 states",
+   "terms_basis": "public product page, read only, quoted under 15 words",
+   "robots": "allowed"
+  },
+  {
+   "id": "icc_ibc",
+   "url": "https://www.iccsafe.org/products-and-services/i-codes/2021-i-codes/ibc/",
+   "date": "2026-10-20",
+   "publisher": "International Code Council, IBC overview page",
+   "quote": "in use or adopted in 50 states",
+   "quote2": "some jurisdictions amend the code in the process",
+   "terms_basis": "public product page, read only, quoted under 15 words",
+   "robots": "allowed"
+  },
+  {
+   "id": "bps_main",
+   "url": "https://www.census.gov/construction/bps/",
+   "date": "2026-10-20",
+   "publisher": "U.S. Census Bureau, Building Permits Survey",
+   "quote": "annually at the national, state, CBSA (formerly MSA), county and place levels",
+   "terms_basis": "sources.yaml:census_bps_county",
+   "robots": "allowed"
+  },
+  {
+   "id": "bps_definitions",
+   "url": "https://www.census.gov/construction/bps/definitions.html",
+   "date": "2026-10-20",
+   "publisher": "U.S. Census Bureau, BPS definitions",
+   "quote": "tabulated for 2 units, 3 and 4 units combined, and 5 or more",
+   "quote2": "row houses, and townhouses",
+   "terms_basis": "sources.yaml:census_bps_county",
+   "robots": "allowed"
+  },
+  {
+   "id": "bps_county_layout",
+   "url": "https://www2.census.gov/econ/bps/Documentation/cntyasc.pdf",
+   "date": "2026-10-20",
+   "publisher": "U.S. Census Bureau, County ASCII documentation (dated February 9, 2022)",
+   "quote": "Annual - data tabulated for that survey year: 1991 Forward",
+   "note": "record layout: items 101, 103, 104, 105 (buildings, units, valuation), estimates with imputation and reported only",
+   "terms_basis": "sources.yaml:census_bps_county",
+   "robots": "allowed"
+  },
+  {
+   "id": "bps_county_dir",
+   "url": "https://www2.census.gov/econ/bps/County/",
+   "date": "2026-10-20",
+   "publisher": "U.S. Census Bureau, BPS county file directory",
+   "note": "annual files co1990a.txt to co2025a.txt listed (36 files); the documentation says annual from 1991, the directory also holds 1990",
+   "terms_basis": "sources.yaml:census_bps_county",
+   "robots": "allowed"
+  },
+  {
+   "id": "dced_planning_series_4",
+   "url": "https://dced.pa.gov/download/planning-series-04-zoning/?wpdmdl=56214",
+   "date": "2026-10-20",
+   "publisher": "Pennsylvania DCED, Governor's Center for Local Government Services, Zoning, Planning Series #4, 10th edition, April 2015 (p. 24)",
+   "quote": "a singling out of one lot or small area for different treatment",
+   "quote2": "grant of the request would result in unlawful spot zoning",
+   "terms_basis": "Commonwealth of Pennsylvania official publication",
+   "robots": "allowed (dced.pa.gov robots.txt: no disallow)"
+  },
+  {
+   "id": "duca_ling_wp1504",
+   "url": "https://www.dallasfed.org/-/media/documents/research/papers/2015/wp1504.pdf",
+   "date": "2026-10-20",
+   "publisher": "Federal Reserve Bank of Dallas, Working Paper 1504 (Duca and Ling), published as Journal of Banking and Finance 112:105317 (2020)",
+   "quote": "with magnitudes not far from the one-for-one theoretical effect",
+   "note": "long-run coefficient of cap rates on required returns; Treasury and premium not split",
+   "terms_basis": "Federal Reserve Bank public working paper",
+   "robots": "allowed"
+  },
+  {
+   "id": "fed_fsr_2023_10",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20231020.pdf",
+   "date": "2026-10-20",
+   "publisher": "Board of Governors of the Federal Reserve System, Financial Stability Report, October 2023",
+   "quote": "have not increased as much as real Treasury yields",
+   "note": "capitalization rates during the 2022-23 rate rise",
+   "terms_basis": "sources.yaml:fed_sloos_credit (Federal Reserve Board website policies)",
+   "robots": "allowed"
+  }
+ ],
+ "refused_by_the_guard": [
+  {
+   "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-I/subchapter-A/part-100/subpart-D/section-100.201",
+   "why": "redirected to an unregistered host (bot check); the GPO govinfo copy was read instead"
+  },
+  {
+   "url": "https://codes.iccsafe.org/content/IBC2021P2/chapter-1-scope-and-administration",
+   "why": "robots unreadable (HTTP 403): the IBC's own scope section was not read"
+  },
+  {
+   "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/034/chapter403/s403.21.html",
+   "why": "refused by the guard (robots): Pennsylvania's adoption text was not read"
+  },
+  {
+   "url": "https://www.courtlistener.com/api/rest/v4/search/?q=%22spot%20zoning%22",
+   "why": "robots unreadable (HTTP 403): Pennsylvania appellate opinions were not read; the DCED guide is the official summary cited"
+  }
+ ],
+ "not_found": [
+  "https://www.hud.gov/program_offices/fair_housing_equal_opp/disabilities/accessibilityR (404)",
+  "https://www.hud.gov/program_offices/fair_housing_equal_opp/disabilities (404)"
+ ]
+}
