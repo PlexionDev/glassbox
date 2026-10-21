@@ -1019,3 +1019,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | E-178 scored once after the pushed registration (make turbo-t3b): fails; layer shelved as a disclosed diagnostic; results, registry, D-240 and TURBO-BUILD updated | make turbo-t3b; full make test |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | E-178 results review wording (retrocasts, spread count, gate list) | full make test |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Merged reviewed T3/T3b records; coordinator verified registrations pushed before scores and unchanged after | Branch reviewed; tests and golden green on the merge |
+| 2026-10-21 | Claude Code / Claude Opus 5.5 | Lenses V4: bottleneck for every result and the levers that address it, with effects from published paired runs (packages/lenses/src/bottleneck.ts, changes.json; mapping proposed, awaiting Paul) | make test-lenses; PA and NH full runs computed |

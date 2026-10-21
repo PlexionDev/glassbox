@@ -19,6 +19,7 @@ import { parseArgs } from "node:util";
 import { loadInputs, PACKAGE_VERSION, SCHEMAS } from "./inputs.ts";
 import { loadRegister, registerErrors, registerMarkdown } from "./thresholds.ts";
 import { reviewLenses, type Block, type Product, type Subsidy } from "./lenses.ts";
+import { reviewBottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -31,6 +32,20 @@ export function leverSubsidies(root: string): Subsidy[] {
     const t = readFileSync(join(dir, f), "utf8");
     const id = /^id:\s*(\S+)/m.exec(t)?.[1];
     return id && /^\s*- mechanism:\s*M3\b/m.test(t) ? [{ id, status: /^status:\s*(\S+)/m.exec(t)?.[1] ?? "unknown" }] : [];
+  });
+}
+
+/** Every lever-library entry (levers/*.yaml) with its name, status and mechanisms, read as text, in id order. */
+export function leverLibrary(root: string): Lever[] {
+  const dir = join(root, "levers");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith(".yaml")).sort().flatMap((f) => {
+    const t = readFileSync(join(dir, f), "utf8");
+    const id = /^id:\s*(\S+)/m.exec(t)?.[1];
+    if (!id) return [];
+    const name = /^name:\s*(.+)$/m.exec(t)?.[1]?.trim().replace(/^["']|["']$/g, "") ?? id;
+    const mechanisms = [...new Set([...t.matchAll(/^\s*- mechanism:\s*(M\d)\b/gm)].map((m) => m[1]!))];
+    return [{ id, name, status: /^status:\s*(\S+)/m.exec(t)?.[1] ?? "unknown", mechanisms }];
   });
 }
 
@@ -60,6 +75,8 @@ export function main(argv: string[]): number {
     const cfg = JSON.parse(readFileSync(resolve(values.results ?? join(PKG, "results.json")), "utf8")) as { products: Record<string, Product>; states: Record<string, { abbr: string; law: Record<string, string | null>; runs: Record<string, string>; blocks: Block[] }> };
     const reg = loadRegister();
     const subsidies = leverSubsidies(root);
+    const levers = leverLibrary(root);
+    const changes = JSON.parse(readFileSync(join(PKG, "changes.json"), "utf8")) as ChangesMap;
     const outDir = resolve(values["out-dir"] ?? join(root, "outputs/lenses"));
     mkdirSync(outDir, { recursive: true });
     for (const [fips, st] of Object.entries(cfg.states)) {
@@ -77,7 +94,10 @@ export function main(argv: string[]): number {
         console.log(`${st.abbr}: no-inspection state (D-157): withheld until the no-inspection rule lifts (D-157) -> ${out}`);
         continue;
       }
-      const results = st.blocks.flatMap((b) => reviewLenses(loaded[b.run]!.run!, loaded[b.run]!.law, reg, b, cfg.products, subsidies));
+      const reviewed = st.blocks.flatMap((b) => reviewLenses(loaded[b.run]!.run!, loaded[b.run]!.law, reg, b, cfg.products, subsidies));
+      // V4: the bottleneck of every result and the levers that address it, with effects from the state's paired runs.
+      const paired = new Map(st.blocks.filter((b) => b.kind !== "bill").map((b) => [b.block, { block: b, run: loaded[b.run]!.run! }]));
+      const results = reviewed.map((r) => ({ ...r, bottleneck: reviewBottleneck(r, levers, changes, paired) }));
       const doc = { kind: "glassbox.lens_results", lenses_package_version: PACKAGE_VERSION, register: reg.version, state_fips: fips,
         inputs: Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record])), results };
       const out = join(outDir, `${st.abbr.toLowerCase()}.json`);
@@ -86,7 +106,7 @@ export function main(argv: string[]): number {
       for (const r of results) counts[r.kind]! += 1;
       console.log(`${st.abbr}: ${results.length} results (${Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(", ")}) -> ${out}`);
       for (const r of results.filter((x) => x.geography.level === "state"))
-        console.log(`  ${r.label}: ${r.lenses.map((l) => `${l.name} ${l.status === "interim" ? "interim, likely understated" : l.status.replace("_", " ")}${l.basis !== "full" ? ` (${l.basis})` : ""}`).join("; ")}`);
+        console.log(`  ${r.label}: ${r.lenses.map((l) => `${l.name} ${l.status === "interim" ? "interim, likely understated" : l.status.replace("_", " ")}${l.basis !== "full" ? ` (${l.basis})` : ""}`).join("; ")}. ${r.bottleneck.lens ? `Bottleneck: ${r.bottleneck.name}` : "No bottleneck"}`);
     }
     return 0;
   }

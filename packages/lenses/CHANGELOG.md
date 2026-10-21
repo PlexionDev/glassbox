@@ -2,6 +2,13 @@
 
 The lenses package has its own version, independent of the forecasting model and the law package (LENSES-MOTOR-BUILD.md §4).
 
+## 0.3.0 — 2026-10-21 (V4 onward)
+
+- V4: bottleneck and "what would change it" (`src/bottleneck.ts`, `changes.json`).
+  - Every result names its bottleneck: the earliest red lens, or the most severe when several are red (the largest share of homes behind a red check; ties to the earlier lens). When no lens is red, the result says so.
+  - The options are the lever-library entries whose mechanisms address the bottleneck lens. They are listed by name and never ranked. Each carries its effect from a paired run already published (state, county or district homes, with the pointer read), or "no paired run".
+  - The lens-to-mechanism mapping is proposed and awaits Paul.
+
 ## 0.2.0 — 2026-10-20 (D-237 amendment)
 
 - Paul's threshold ruling (2026-10-20) applied:

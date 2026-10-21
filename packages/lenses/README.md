@@ -10,10 +10,11 @@ The Five Lenses package (spec: `docs/LENSES-MOTOR-BUILD.md`, D-237) reviews each
 
 The checks are calculated from documented thresholds. They do not forecast, and they never change a model number.
 
-**Status (0.2.0):** steps V1, V2 and V3 are done; V4 onward come later.
+**Status (0.3.0):** steps V1 to V4 are done.
 - **V1:** skeleton and contracts.
 - **V2:** the threshold register. Paul signed it off on 2026-10-20 with five changes (D-237 amendment).
 - **V3:** the five lenses, computed for PA and NH.
+- **V4:** the bottleneck of every result and the levers that would change it.
 
 ## Separation rules (LENSES-MOTOR-BUILD.md §4)
 
@@ -65,6 +66,24 @@ A check gives one of these outcomes:
 - not applicable.
 
 Each outcome comes with a one-line reason. County checks roll up by homes, and a result is marked "mixed" when red counties hold 10% or more of its homes. A lens's status is its worst colored check. Masked states are withheld until the no-inspection rule lifts (D-157).
+
+## Bottleneck and what would change it (V4)
+
+`src/bottleneck.ts` names a bottleneck for every result:
+
+- It is the earliest red lens in the sequence Rules, Site, Market, Money, Builder.
+- When several lenses are red, it is the most severe: the lens with the largest share of the result's homes behind a red check. A result-level red check counts as the whole result, and a tie goes to the earlier lens.
+- When no lens is red, the result says there is no bottleneck, and names any lens still on interim basis.
+
+The levers that address the bottleneck lens come from the lever library (`levers/*.yaml`). `changes.json` lists which mechanisms address each lens. That mapping is marked "proposed, awaiting Paul".
+
+The levers are listed by name in library order. They are never ranked, and nothing is recommended. Each lever shows its effect from a paired model run that is already published, at the result's own geography:
+
+- the state increment;
+- the county's five-year total;
+- the district's homes.
+
+Each effect carries the JSON Pointer it was read from. The effect is the lever's own run against current law; it is not added to the result. The result under review is never offered as its own option.
 
 ## Commands
 
