@@ -272,3 +272,13 @@ parameters:
     rationale: "Symmetric range because the direction of the difference is not verified; Paul's P2 answer sets it. Shown as its own component, never applied silently."
     evidence: judgment
     last_reviewed: 2026-10-20
+  - id: t1_bps_shrink_units
+    label: "Weight, in units, that pulls a county's BPS valuation per unit toward the state value"
+    value: 30
+    distribution: { type: fixed }
+    units: units
+    source: "Modeling judgment (D-240 code review)"
+    citation: "Shrinkage so that a county with few units of a structure type (an outlier valuation) moves toward the state value: (u × county + w × state) ÷ (u + w)."
+    rationale: "Thirty units is about a year of small multifamily permits in a mid-sized county; recorded so the rule is traceable."
+    evidence: judgment
+    last_reviewed: 2026-10-20

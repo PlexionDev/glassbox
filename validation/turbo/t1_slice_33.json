@@ -49,6 +49,7 @@
   "dollar years differ by source (ACS 2020-2024, BPS last three years, FHFA 2024 pooled); not deflated to one year",
   "an occupied lot's price does not depend on its size band"
  ],
+ "quantile_methods": "R and H: interpolated p10/p50/p90; m: the value at rank floor(p × draws), so a no-margin draw can be reported as such",
  "for_sale_convention": "R = profit after every cost, construction and approval interest included, per year of the owner's holding period (approval + construction + sale); interest is the lender's cost, the annualisation is the owner's time (pending Paul's confirmation)",
  "rule": "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)",
  "by_option": {

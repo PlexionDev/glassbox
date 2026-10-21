@@ -52,7 +52,7 @@ test("a rental option's R is the model's own pro forma yield on cost; its compon
 
 test("the property-tax excess is capitalised at the option's own hurdle (no zero-premium placeholder)", () => {
   const lo = evaluate("duplex", { lot: "room", existing: "vacant" }, c, d), hi = evaluate("duplex", { lot: "room", existing: "vacant" }, c, { ...d, premium: { ...d.premium, u2_4: 0.07 } });
-  assert.notEqual(lo.R, hi.R, "a higher hurdle capitalises the tax excess differently: R depends on H, not on a placeholder");
+  assert.ok(hi.R! > lo.R!, "a higher hurdle capitalises the tax excess at a higher rate, so less tax is charged and R rises: R depends on H, not on a placeholder");
 });
 
 test("occupied lots: demolition is its own cost line, charged once and not carried through approval or marked up by assembly", () => {

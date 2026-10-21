@@ -33,7 +33,6 @@ if (isMasked(STATE)) throw new Error(`state ${STATE} is under the no-inspection 
 const DRAWS = Number(values.draws), SEED = Number(values.seed), SHIFT = Number(values["treasury-shift"]);
 const DATA = values["data-dir"]!, LAND_FILE = values["land-file"]!;
 
-const SHRINK_UNITS = 30; // BPS county valuation shrinkage weight (units), recorded in the output's sources
 const num = (x: unknown) => (x == null || x === "" ? NaN : Number(x));
 async function read<T>(dir: string, table: string): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${dir}/${table}.parquet`) })) as unknown as T[];
@@ -46,6 +45,7 @@ async function main(): Promise<void> {
   const ids = files.flatMap((f) => f.parameters.filter((p) => p.distribution?.type !== "fixed").map((p) => p.id));
   const P = drawParameters(files, ids, DRAWS, SEED);
   const fixed = (id: string) => files.flatMap((f) => f.parameters).find((p) => p.id === id)!.value;
+  const SHRINK_UNITS = fixed("t1_bps_shrink_units"); // turbo/assumptions/t1_judgment.yaml
   const g = (id: string) => (P.has(id) ? get(P, id) : Float64Array.from({ length: DRAWS }, () => fixed(id)));
 
   // --- county tables
@@ -170,6 +170,7 @@ async function main(): Promise<void> {
       "approval time by product (one permit time for every product; zoning approval time comes with T2's categories)",
       "dollar years differ by source (ACS 2020-2024, BPS last three years, FHFA 2024 pooled); not deflated to one year",
       "an occupied lot's price does not depend on its size band"],
+    quantile_methods: "R and H: interpolated p10/p50/p90; m: the value at rank floor(p × draws), so a no-margin draw can be reported as such",
     for_sale_convention: "R = profit after every cost, construction and approval interest included, per year of the owner's holding period (approval + construction + sale); interest is the lender's cost, the annualisation is the owner's time (pending Paul's confirmation)",
     rule: "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)" };
   mkdirSync("outputs/turbo", { recursive: true });
