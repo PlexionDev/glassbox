@@ -34,7 +34,7 @@ Registered 2026-10-21 and pushed before option D was computed for any county; ru
 - **Measure:** For each selected county, the current-law (baseline) five-year balance 2027-2031 under option D: the flow balance's P10 minus the upper gap and its P90 minus the lower gap (gaps floored at zero). Shortage across the range = P90 below zero.
 - **Expected:** shortage across the range in at least 50% of them. These are the tightest rental markets outside California by a rule fixed in advance. A balance that measures the existing shortage should read shortage in most of them; at least half is the plain majority bar, set before any county was computed.
 - **Pass or fail:** Pass when at least 50% of the selected counties with a result show shortage across the range (P90 < 0); fail otherwise. Not assessed when more than 20% of the selected counties have no result. The flow-only balance is reported beside it for comparison and does not enter the rule.
-- **Result:** not run yet.
+- **Result:** fail: 26 of 92 selected counties (28%) show shortage across the range under option D (rule: at least 50%); 92 counties selected from 911 eligible (rental vacancy at or below 2.63%), 0 without a result; the flow balance alone shows shortage in 10.
 
 ## 3. Threshold sensitivity
 
