@@ -1,10 +1,12 @@
 {
- "note": "Lending-guide citations checked against the publisher's own page (D-237 amendment, Paul 2026-10-20 ruling 4). Run: make citation-check. Each source's robots rules, the AI-agent rule and its terms are read through pipeline/citation_access.py's Gate (a copy of the law corpus gate's checks) and the download guard before any citation page; a not_used source is never fetched (its terms were read by hand); a terms change stops the run until someone re-reads them. Values are checked by pattern on the page text; quotes are under 15 words and only where the terms allow.",
+ "note": "Lending-guide citations checked against the publisher's own page (D-237 amendment, Paul 2026-10-20 ruling 4). Run: make citation-check. Each source's robots rules, the AI-agent rule and its terms are read through pipeline/citation_access.py's Gate (a copy of the law corpus gate's checks) and the download guard before any citation page; a not_used source (Freddie Mac, D-250: stated in our own words, not quoted, never fetched by script) is never fetched (its terms were read by hand); a terms change stops the run until someone re-reads them. Values are checked by pattern on the page text; quotes are under 15 words and only where the terms allow.",
  "sources": [
   {
    "id": "hud_hudclips",
    "publisher": "U.S. Department of Housing and Urban Development (HUD)",
-   "hosts": ["www.hud.gov"],
+   "hosts": [
+    "www.hud.gov"
+   ],
    "access": "automated",
    "robots_url": "https://www.hud.gov/robots.txt",
    "robots_result": "allowed for the project User-Agent; no AI-agent block (checked 2026-10-20)",
@@ -14,26 +16,46 @@
    "quote_allowed": true
   },
   {
+   "id": "gpo_cfr",
+   "publisher": "U.S. Government Publishing Office, govinfo (Code of Federal Regulations, 2025 annual edition)",
+   "hosts": [
+    "www.govinfo.gov"
+   ],
+   "access": "automated",
+   "robots_url": "https://www.govinfo.gov/robots.txt",
+   "robots_result": "allowed for the project User-Agent (checked 2026-10-21)",
+   "terms_url": "none",
+   "terms_checked": "2026-10-21",
+   "terms_summary": "Official U.S. Government works, not subject to copyright (17 U.S.C. 105); quoting allowed.",
+   "quote_allowed": true
+  },
+  {
    "id": "freddiemac_mf",
    "publisher": "Freddie Mac (Federal Home Loan Mortgage Corporation), Multifamily",
-   "hosts": ["mf.freddiemac.com"],
-   "terms_hosts": ["www.freddiemac.com"],
-   "access": "automated",
+   "hosts": [
+    "mf.freddiemac.com"
+   ],
+   "terms_hosts": [
+    "www.freddiemac.com"
+   ],
+   "access": "not_used",
    "robots_url": "https://mf.freddiemac.com/robots.txt",
-   "robots_result": "allowed for the project User-Agent; no AI-agent block (checked 2026-10-20)",
+   "robots_result": "not fetched by script (D-250)",
    "terms_url": "https://www.freddiemac.com/terms",
-   "terms_anchor": "Content on Freddie Mac Websites may be downloaded",
-   "terms_end": "prior written consent, unless otherwise noted.",
-   "terms_page_sha256": "1319c518be4d3fff9fabfc331aabf4aa0dee2eab092a97ce53be68b01bb5e6bb",
-   "terms_checked": "2026-10-20",
-   "terms_summary": "Content may be downloaded for internal business purposes, but no portion may be republished or displayed without written consent: the page is read in memory to check the values, which are stated as facts; nothing of it is quoted, and the repo keeps only value patterns (an acronym and a number) and the short terms passage used to detect a change.",
-   "quote_allowed": false
+   "terms_checked": "2026-10-21",
+   "terms_page_sha256": "4633dc6856ca68dbd519cfbb61383fd9ce07a405b72fd8461c15f096f0e96047",
+   "terms_summary": "Freddie Mac's website terms bar any automated means (scripts or programmatic tools) to access or extract content (read by hand 2026-10-21, D-249).",
+   "limited_reason": "Paul's ruling (D-250, 2026-10-21): Freddie Mac is stated in our own words, not quoted, and never fetched by script. A pre-ruling script read on 2026-10-20 (the citation check, D-237 amendment) is disclosed in docs/DISCLOSURES.md; the check was removed and the host is on the source guard's denylist."
   },
   {
    "id": "fanniemae_mf",
    "publisher": "Fannie Mae (Federal National Mortgage Association), Multifamily",
-   "hosts": ["multifamily.fanniemae.com"],
-   "terms_hosts": ["www.fanniemae.com"],
+   "hosts": [
+    "multifamily.fanniemae.com"
+   ],
+   "terms_hosts": [
+    "www.fanniemae.com"
+   ],
    "access": "not_used",
    "robots_url": "https://multifamily.fanniemae.com/robots.txt",
    "robots_result": "allowed for the project User-Agent; no AI-agent block (checked 2026-10-20)",
@@ -53,19 +75,36 @@
    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf",
    "document": "HUD Mortgagee Letter 2025-03, Multifamily Changes in Debt Service Coverage Ratios (DSCR) and Loan to Value/Loan to Cost Ratios (LTV/LTC), January 8, 2025",
    "format": "pdf",
-   "patterns": ["Market Rate \\(or LIHTC w/o Rent Advantage\\)\\s+221\\(d\\)\\(4\\)\\s*NC/SR\\s+85%\\s+87%\\s+1\\.176\\s+1\\.15"],
+   "patterns": [
+    "Market Rate \\(or LIHTC w/o Rent Advantage\\)\\s+221\\(d\\)\\(4\\)\\s*NC/SR\\s+85%\\s+87%\\s+1\\.176\\s+1\\.15"
+   ],
    "quote": "Market Rate (or LIHTC w/o Rent Advantage)",
    "finding": "FHA 221(d)(4) new construction, market rate: maximum loan-to-cost 87% and minimum DSCR 1.15 (previously 85% and 1.176)."
   },
   {
-   "id": "freddiemac_conventional_forwards",
-   "source": "freddiemac_mf",
-   "url": "https://mf.freddiemac.com/docs/product/conventional_forwards.pdf",
-   "document": "Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (dated 09/25)",
-   "format": "pdf",
-   "patterns": ["\\(DCR\\)\\s*1\\.25x", "\\(LTV\\)\\s*\\w+\\s*80%"],
+   "id": "cfr_12_43_17_multifamily_dscr",
+   "source": "gpo_cfr",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml",
+   "document": "12 CFR 43.17 Qualifying commercial real estate loans (credit risk retention; OCC, 2025 annual edition)",
+   "format": "html",
+   "patterns": [
+    "DSC ratio of 1\\.25 or greater, if the loan is a qualifying multi-family property loan"
+   ],
    "quote": null,
-   "finding": "Freddie Mac conventional forward commitment (new construction converting to a permanent loan): minimum debt coverage 1.25x, maximum loan-to-value 80%."
+   "finding": "Federal banking agencies' credit risk retention rule: a qualifying multifamily property loan (five or more units) must show a debt service coverage ratio of 1.25 or greater; its own loan-to-value limit for qualifying commercial real estate loans is 65%, a different test for a different purpose."
+  },
+  {
+   "id": "cfr_12_34_appA_supervisory_ltv",
+   "source": "gpo_cfr",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml",
+   "document": "12 CFR Part 34, Subpart D, Appendix A, Interagency Guidelines for Real Estate Lending Policies (OCC, 2025 annual edition)",
+   "format": "html",
+   "patterns": [
+    "Construction: Commercial, multifamily, 1 and other nonresidential 80",
+    "Improved property 85"
+   ],
+   "quote": null,
+   "finding": "Supervisory loan-to-value limits: construction of commercial, multifamily and other nonresidential property 80%; improved property 85%."
   }
  ]
 }

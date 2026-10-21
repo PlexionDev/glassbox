@@ -12,6 +12,7 @@ Build spec for Claude Code. Combines: the T3/T3b diagnosis, the T4 "fourplex nev
 - **Production stays as is** until a fix is adopted through its own experiment. Bug fixes follow the bug-fix rule (disclosed, golden diff reported).
 - **Next freeze is `model-freeze-3`** after this program; blind tests run only on that freeze.
 - **Open, keyless, as-published data; terms and robots checked;** Fannie Mae materials excluded (terms bar scripted/AI use); Freddie Mac stated, not quoted.
+- **Freddie Mac rule (D-250, Paul 2026-10-21):** stated in our own words, not quoted, and never fetched by script (its terms bar automated access; freddiemac.com is on the source guard's denylist). Each Freddie-cited figure gets an allowed second source where one exists: official, keyless and permissive U.S. Government material (HUD, FDIC, OCC, Federal Reserve, Census) or a published, citable study. Where the second source gives a different number, both are recorded and the threshold does not change. Where none exists, the record says "Freddie Mac (stated) is the sole citation; no allowed second source found" and lists what was searched. Fannie Mae and the other restricted sources stay excluded.
 
 ---
 

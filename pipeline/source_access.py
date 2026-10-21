@@ -37,6 +37,21 @@ BLS_ALLOWED = [
 ]
 
 
+# D-250 (Paul, 2026-10-21; terms read D-249): Freddie Mac is stated in our own words, not quoted, and never fetched by
+# script. Its website terms bar automated access; no script, gate or archive reads any of its hosts, robots.txt included.
+DENIED_HOST_SUFFIXES = {
+    "freddiemac.com": "Freddie Mac: terms bar automated access (www.freddiemac.com/terms, read 2026-10-21, D-249); stated, not quoted, never fetched by script (D-250)",
+}
+
+
+def denied_reason(host: str) -> str | None:
+    host = (host or "").lower()
+    for suffix, why in DENIED_HOST_SUFFIXES.items():
+        if host == suffix or host.endswith("." + suffix):
+            return why
+    return None
+
+
 class AccessRefused(RuntimeError):
     """A definitive refusal: no terms basis, the BLS rule, a robots disallow, or robots rules that are not rules
     (an HTML page, an HTTP 4xx other than 404). make data marks such a source limited and keeps its table."""
@@ -93,6 +108,8 @@ def register_gated(hosts, basis: str) -> None:
     """A gate with its own terms-and-robots check (the law corpus, the sentiment track) registers a source's hosts here
     after its check has started, so this guard knows the terms basis; robots are still checked here as well."""
     for h in hosts:
+        if why := denied_reason(h):
+            raise AccessRefused(f"{h}: denied: {why}")
         _GATED[h] = basis
     registry.cache_clear()
 
@@ -156,6 +173,8 @@ def check(url: str) -> str:
     """Refuse (AccessRefused) unless the URL may be fetched; returns the basis it was allowed on."""
     p = urlparse(url)
     host = p.hostname or ""
+    if why := denied_reason(host):
+        raise AccessRefused(f"{url}: denied: {why}")
     if host.endswith(".test") or host == "localhost":
         return "test host (RFC 2606)"
     if p.scheme != "https":
@@ -176,4 +195,6 @@ def is_robots_fetch(url: str) -> bool:
     """The only URL exempt from check(): exactly https://<host>/robots.txt with no query (reading a host's rules is how
     the check starts; a gate reads them before it registers the host). Nothing else on any host is exempt."""
     p = urlparse(url)
+    if denied_reason(p.hostname):
+        return False  # a denied host's robots.txt goes through check(), which refuses it
     return p.path == "/robots.txt" and not p.query and not p.params and not p.fragment and p.scheme == "https"

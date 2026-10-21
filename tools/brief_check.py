@@ -76,7 +76,7 @@ LITERALS: dict[str, object] = {
             "D-207", "D-078", "E-061", "D-086", "D-220", "D-228", "make humming",
             # D-245: the vintage audit (back-tested on revised historical data)
             "D-245",
-            # D-250: missing-middle cost scaling disclosed as a known limit
+            # D-251: missing-middle cost scaling disclosed as a known limit
             "limit 46"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
