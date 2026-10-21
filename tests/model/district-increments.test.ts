@@ -119,3 +119,24 @@ test("D-239: no lower chamber (DC, Nebraska) is skipped; a pseudo-county is shar
   const d1 = out.upper.find((r: any) => r.district === "1");
   assert.equal(d1.parts.find((p: any) => p.geoid === "S000").share, 0.75);
 });
+
+// E-176: with the hurdle split (and draws where every part is zero), each county's parts add to its draw in every draw,
+// so districts add to their counties; and an all-zero draw uses the fixed shares.
+test("E-176: hurdle split keeps every county's parts summing to its draw, draw by draw", () => {
+  const sh: Shares = { lower: [{ district: "1", parts: [{ county: "A", share: 0.5, pop: 50 }, { county: "B", share: 0.2, pop: 20 }] },
+    { district: "2", parts: [{ county: "A", share: 0.3, pop: 30 }, { county: "B", share: 0.8, pop: 80 }] },
+    { district: "3", parts: [{ county: "A", share: 0.2, pop: 20 }] }], upper: [] };
+  const s = { id: "adu_benchmark", exclusionApplies: true, counties: [{ geoid: "A" }, { geoid: "B" }],
+    countyYearDraws: [yd(10, 20, 30, 40), yd(4, 8, 12, 16)] };
+  for (const zl of [[0.5, -0.9], [50, 0]] as [number, number][]) { // [50, 0]: every part zero in every draw -> fixed shares
+    const out = districtIncrements({ shares: sh, outside: { lower: new Map(), upper: new Map() }, exclude: [], scenarios: [s], draws: D,
+      allocation: { seed: 7, kappa: () => 4, zeroLogit: () => zl, experiment: "E-176" } }) as any;
+    assert.equal(out.allocation_uncertainty.experiment, "E-176");
+    assert.deepEqual(out.allocation_uncertainty.districts_sum_to_county_per_draw, { "lower:adu_benchmark": true });
+    assert.equal(out.checks.districts_sum_to_state_per_draw["lower:adu_benchmark"], true);
+    if (zl[0] === 50) {
+      const fixed = districtIncrements({ shares: sh, outside: { lower: new Map(), upper: new Map() }, exclude: [], scenarios: [s], draws: D }) as any;
+      assert.deepEqual(out.lower.map((r: any) => r.homes_added_five_year), fixed.lower.map((r: any) => r.homes_added_five_year));
+    }
+  }
+});

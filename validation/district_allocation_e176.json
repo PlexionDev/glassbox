@@ -1,0 +1,54 @@
+{
+ "experiment": "E-176",
+ "decision": "D-241",
+ "fit_windows": [
+  [
+   2010,
+   2014
+  ],
+  [
+   2015,
+   2019
+  ]
+ ],
+ "starting_shares": "start-year population only",
+ "zero_logit": {
+  "all": [
+   0.5837,
+   -0.9085
+  ],
+  "rural": [
+   0.6389,
+   -0.9958
+  ],
+  "suburban": [
+   0.7488,
+   -0.9508
+  ],
+  "urban": [
+   1.1646,
+   -0.7779
+  ]
+ },
+ "zero_logit_note": "P(no permits in the window) = 1 / (1 + exp(-(a + b ln(start-year share x the county's permits))))",
+ "kappa_positive": {
+  "all": 5.196,
+  "rural": 4.573,
+  "suburban": 7.219,
+  "urban": 11.049
+ },
+ "places": {
+  "all": 32907,
+  "rural": 19183,
+  "suburban": 11202,
+  "urban": 2522
+ },
+ "places_with_permits": {
+  "all": 27424,
+  "rural": 15114,
+  "suburban": 10128,
+  "urban": 2182
+ },
+ "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out",
+ "density_class_source": "ACS 2020-2024 county housing units per sq mi (the model's county classes); a stratification used alike in the fit and the score, not a starting share"
+}

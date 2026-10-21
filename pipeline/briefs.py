@@ -1128,6 +1128,8 @@ def tornado_table(c: Ctx, r: str, sens: str, n: int = 5) -> tuple[list, list]:
 
 
 DISTRICT_CAVEAT = "District ranges likely understate uncertainty"  # D-241 (Paul 2026-10-21)
+# The experiment id of the adopted within-county district split ("" = none adopted); set only when its one score passed.
+ADOPTED_DISTRICT_SPLIT = ""
 DISTRICT_TOP = 10  # rows per chamber in the full brief's district table (largest central increments); every district is in the run file and the app
 
 
@@ -1153,7 +1155,9 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
                           "the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the "
                           "largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. "
                           "Districts the reform does not reach show no homes added."]))
-        if not c.s[r].has(f"{di}/allocation_uncertainty"):  # D-241: until a within-county district split passes its test
+        adopted = bool(ADOPTED_DISTRICT_SPLIT) and c.s[r].has(f"{di}/allocation_uncertainty/experiment") \
+            and c.s[r].v(f"{di}/allocation_uncertainty/experiment") == ADOPTED_DISTRICT_SPLIT
+        if not adopted:  # D-241: until the run carries the adopted within-county district split
             out.append(("p", [DISTRICT_CAVEAT + ": each county's homes are shared out to its districts by population, with no allowance for where "
                               "in the county they are built, so district ranges are likely too narrow."]))
         for label, ch in (("State House districts", "lower"), ("State Senate districts", "upper")):

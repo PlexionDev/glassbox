@@ -139,6 +139,8 @@ const PA_REACH_LIMIT = "The run leaves out Philadelphia and Pittsburgh: the Plan
 /** `reachLimit`: the appendix's reach line (the state's template); Pennsylvania's MPC line by default. */
 /** D-241: the label every district table carries until a within-county district split passes its test. */
 export const DISTRICT_CAVEAT = "District ranges likely understate uncertainty";
+/** D-241: the experiment id of the adopted within-county district split ("" = none); the label is lifted only for it. */
+export const ADOPTED_DISTRICT_SPLIT: string = "";
 
 /** Rows per chamber in the appendix's district table (largest central increments); every district is in the bundle and the run file. */
 export const APPENDIX_DISTRICT_TOP = 10;
@@ -160,7 +162,8 @@ function districtSection(run: any, bundle: RunBundleRef | undefined, bill: Start
       + (notReached ? "\n<p>Some districts are not reached by the bill (wholly inside a place the run leaves out, or with no lots it reaches): they show 0 homes and are listed in the run file's district checks.</p>" : "");
   };
   // D-241 (Paul 2026-10-21): until a within-county district split passes its test, every district table carries this label.
-  const caveat = run?.district_increments?.allocation_uncertainty ? "" : `<p><strong>${DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built, so district ranges are likely too narrow.</p>\n`;
+  const adopted = ADOPTED_DISTRICT_SPLIT !== "" && run?.district_increments?.allocation_uncertainty?.experiment === ADOPTED_DISTRICT_SPLIT;
+  const caveat = adopted ? "" : `<p><strong>${DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built, so district ranges are likely too narrow.</p>\n`;
   return `${caveat}<p>Homes the bill adds in each legislative district over the five years: each county's added homes, draw by draw, shared out to its districts by population (in counties with a place the bill does not reach, only the population outside that place), so each range is the district's own; districts with the largest central figures are shown, and every district is in the run file. Balance: net household growth against new homes plus vacant homes returned to use over the same five years (negative means short of homes).</p>
 ${table("lower", "State House districts")}
 ${table("upper", "State Senate districts")}`;

@@ -48,3 +48,26 @@ def test_county_and_state_rows_unchanged(tmp_path):
     else:
         assert json.dumps(default["district_increments"], sort_keys=True) == json.dumps(off["district_increments"], sort_keys=True)
 
+
+
+def test_e176_split_changes_district_rows_only(tmp_path):
+    """E-176: the hurdle split (forced on) leaves every field outside district_increments unchanged, and every county's
+    parts add to its draw in every draw (districts_sum_to_county_per_draw)."""
+    if not (ROOT / "validation/district_allocation_e176.json").exists():
+        pytest.skip("validation/district_allocation_e176.json not built (python -m pipeline.district_allocation fit-e176)")
+    data = tmp_path / "fx"
+    subprocess.run([sys.executable, "-m", "pipeline.run", "--fixtures", "--data-dir", str(data)], cwd=ROOT, check=True, capture_output=True)
+    runs = {}
+    for tag, env in (("on", {"GLASSBOX_DISTRICT_ALLOCATION": "force-e176"}), ("off", {"GLASSBOX_DISTRICT_ALLOCATION": "off"})):
+        od = tmp_path / tag
+        subprocess.run(["node", "cli/run.ts", "--state", "42", "--draws", "200", "--sensitivity", "skip", "--out-dir", str(od),
+                        "--data-dir", str(data / "processed")], cwd=ROOT, check=True, capture_output=True, text=True, env={**os.environ, **env})
+        runs[tag] = json.loads((od / "run_42.json").read_text())
+    on, off = runs["on"], runs["off"]
+    if "district_increments" not in on:
+        pytest.skip("fixture data carry no district shares")
+    strip = lambda r: {k: v for k, v in r.items() if k not in ("run_id", "reproduce", "district_increments")}  # noqa: E731
+    assert json.dumps(strip(on), sort_keys=True) == json.dumps(strip(off), sort_keys=True)
+    au = on["district_increments"]["allocation_uncertainty"]
+    assert au["experiment"] == "E-176" and au["districts_sum_to_county_per_draw"] and all(au["districts_sum_to_county_per_draw"].values())
+    assert all(on["district_increments"]["checks"]["districts_sum_to_state_per_draw"].values())

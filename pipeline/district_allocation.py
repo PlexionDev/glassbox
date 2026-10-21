@@ -18,7 +18,7 @@ score:  held-out window 2020-2024, on the district-level units (a test of the pl
 Seals:  rows of sealed counties (validation/sealed_county_years.json, every year) and sealed places
         (validation/retrocasts/fresh_cases.json sealed_places) are discarded on their identifiers before any value is
         read; no-inspection states (D-157) are left out of the fit and the score.
-Usage:  uv run python -m pipeline.district_allocation fit|score
+Usage:  uv run python -m pipeline.district_allocation fit|score|fit-e176|score-e176 (E-176: hurdle split, second look; validation/district_allocation_e176.json)
 """
 
 from __future__ import annotations
@@ -197,11 +197,175 @@ def score() -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["fit", "score"])
+    ap.add_argument("step", choices=["fit", "score", "fit-e176", "score-e176"])
     a = ap.parse_args()
+    if a.step in ("fit-e176", "score-e176"):
+        rep = fit_e176() if a.step == "fit-e176" else score_e176()
+        print(json.dumps({k: v for k, v in rep.items() if k in ("zero_logit", "kappa_positive", "places", "score")}, indent=1))
+        return 0
     rep = fit() if a.step == "fit" else score()
     print(json.dumps({k: rep[k] for k in ("kappa", "places", "counties")} | ({"score": rep["score"]} if "score" in rep else {}), indent=1))
     return 0
+
+
+
+def _logit_fit(xs: list[float], ys: list[int]) -> tuple[float, float]:
+    """Logistic regression y ~ a + b x by Newton's method (two parameters; no dependency)."""
+    a = b = 0.0
+    for _ in range(50):
+        ga = gb = haa = hab = hbb = 0.0
+        for x, y in zip(xs, ys):
+            p = 1 / (1 + math.exp(-(a + b * x)))
+            w = p * (1 - p)
+            ga += y - p
+            gb += (y - p) * x
+            haa += w
+            hab += w * x
+            hbb += w * x * x
+        det = haa * hbb - hab * hab
+        if det <= 0:
+            break
+        da, db = (hbb * ga - hab * gb) / det, (haa * gb - hab * ga) / det
+        a, b = a + da, b + db
+        if abs(da) + abs(db) < 1e-9:
+            break
+    return a, b
+
+
+def p_zero(lam: float, ab: tuple[float, float]) -> float:
+    return 1 / (1 + math.exp(-(ab[0] + ab[1] * math.log(max(lam, 1e-6)))))
+
+
+# ---------------------------------------------- E-176: hurdle split, second look (E-175 void; errata fixed)
+OUT_E176 = ROOT / "validation/district_allocation_e176.json"
+E176_SIMS = 2000  # registered (E-176)
+E176_SEED = 176
+
+
+def shares_start(df: pl.DataFrame, window: tuple[int, int]) -> pl.DataFrame:
+    """Per county: places with a population in the window's START-YEAR file (E-176: no later-year data in the starting
+    shares); s = the place's share of the permits of those places in the window, p = its start-year population share.
+    Counties with 2+ such places and 20+ of their permits."""
+    w = df.filter((pl.col("year") >= window[0]) & (pl.col("year") <= window[1]))
+    start = w.filter((pl.col("year") == window[0]) & (pl.col("pop") > 0)).group_by("county", "place").agg(pl.col("pop").first().alias("pop0"))
+    g = w.group_by("county", "place").agg(pl.col("units").sum(), pl.col("fips_place").last()).join(start, on=["county", "place"], how="inner")
+    tot = g.group_by("county").agg(pl.col("units").sum().alias("cu"), pl.col("pop0").sum().alias("cp"), pl.len().alias("n"))
+    g = g.join(tot, on="county").filter((pl.col("n") >= 2) & (pl.col("cu") >= 20))
+    return g.with_columns(s=pl.col("units") / pl.col("cu"), p=pl.col("pop0") / pl.col("cp"))
+
+
+def fit_e176() -> dict:
+    if OUT_E176.exists() and "score" in json.loads(OUT_E176.read_text()):
+        raise SystemExit("validation/district_allocation_e176.json already holds a score (E-176 rule)")
+    df = read_places(range(FIT_WINDOWS[0][0], FIT_WINDOWS[-1][1] + 1))
+    cls = county_class()
+    xs, ys = defaultdict(list), defaultdict(list)
+    num, den, n_pos = defaultdict(float), defaultdict(float), defaultdict(int)
+    for win in FIT_WINDOWS:
+        for county, g in shares_start(df, win).group_by("county"):
+            c = cls.get(county[0], "rural")
+            rows = g.to_dicts()
+            for r in rows:
+                for k in (c, "all"):
+                    xs[k].append(math.log(max(r["p"] * r["cu"], 1e-6)))
+                    ys[k].append(1 if r["units"] == 0 else 0)
+            pos = [r for r in rows if r["units"] > 0]
+            if len(pos) < 2:
+                continue
+            ppos = sum(r["p"] for r in pos)
+            spos = sum(r["s"] for r in pos)
+            for r in pos:
+                q, sq = r["p"] / ppos, r["s"] / spos
+                for k in (c, "all"):
+                    num[k] += q * (1 - q)
+                    den[k] += (sq - q) ** 2
+                    n_pos[k] += 1
+    zero = {k: _logit_fit(xs[k], ys[k]) for k in xs}
+    kappa = {k: max(0.5, num[k] / den[k] - 1) for k in num if den[k] > 0}
+    rep = {"experiment": "E-176", "decision": "D-241", "fit_windows": FIT_WINDOWS, "starting_shares": "start-year population only",
+           "zero_logit": {k: [round(v[0], 4), round(v[1], 4)] for k, v in sorted(zero.items())},
+           "zero_logit_note": "P(no permits in the window) = 1 / (1 + exp(-(a + b ln(start-year share x the county's permits))))",
+           "kappa_positive": {k: round(v, 3) for k, v in sorted(kappa.items())},
+           "places": {k: len(v) for k, v in sorted(xs.items())}, "places_with_permits": dict(sorted(n_pos.items())),
+           "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out",
+           "density_class_source": "ACS 2020-2024 county housing units per sq mi (the model's county classes); a stratification used alike in the fit and the score, not a starting share"}
+    OUT_E176.write_text(json.dumps(rep, indent=1) + "\n")
+    return rep
+
+
+def _simulate_county(rows: list[dict], ab: tuple[float, float], kap: float, rng, sims: int) -> list[list[float]]:
+    """sims x places simulated shares of the county's permits (E-176 model; all-zero draws use the fixed shares)."""
+    pz = [p_zero(r["p"] * r["cu"], ab) for r in rows]
+    out = []
+    for _ in range(sims):
+        on = [rng.random() >= pz[j] for j in range(len(rows))]
+        if not any(on):
+            out.append([r["p"] for r in rows])  # fixed shares (registered)
+            continue
+        ppos = sum(rows[j]["p"] for j in range(len(rows)) if on[j])
+        g = [rng.gammavariate(max(kap * rows[j]["p"] / ppos, 1e-9), 1.0) if on[j] else 0.0 for j in range(len(rows))]
+        tot = sum(g)
+        out.append([x / tot for x in g] if tot > 0 else [r["p"] for r in rows])
+    return out
+
+
+def score_e176() -> dict:
+    import random
+    rep = json.loads(OUT_E176.read_text())
+    if "score" in rep:
+        raise SystemExit("already scored once (E-176)")
+    df = read_places(range(SCORE_WINDOW[0], SCORE_WINDOW[1] + 1))
+    cls = county_class()
+    units = wholly_in_one_district()
+    rng = random.Random(E176_SEED)
+    rows_out = []  # (class, state, primary hit, has permits, closed-interval hit)
+    for county, g in sorted(shares_start(df, SCORE_WINDOW).group_by("county"), key=lambda x: x[0]):
+        rows = sorted(g.to_dicts(), key=lambda r: r["place"])
+        test = [i for i, r in enumerate(rows) if r["fips_place"] in units]
+        if not test:
+            continue
+        c = cls.get(county[0], "rural")
+        ab = tuple(rep["zero_logit"].get(c, rep["zero_logit"]["all"]))
+        kap = rep["kappa_positive"].get(c, rep["kappa_positive"]["all"])
+        sims = _simulate_county(rows, ab, kap, rng, E176_SIMS)
+        for i in test:
+            xs = sorted(sim[i] for sim in sims)
+            s = rows[i]["s"]
+            below = sum(1 for x in xs if x < s - 1e-12) / E176_SIMS
+            at_or_below = sum(1 for x in xs if x <= s + 1e-12) / E176_SIMS
+            u = below + rng.random() * (at_or_below - below)  # randomized PIT
+            lo, hi = xs[int(0.1 * E176_SIMS)], xs[int(0.9 * E176_SIMS) - 1]
+            rows_out.append((c, county[0][:2], 0.1 <= u <= 0.9, rows[i]["units"] > 0, lo - 1e-12 <= s <= hi + 1e-12))
+
+    def summary(sel):
+        n = len(sel)
+        if not n:
+            return None
+        cov = sum(r[2] for r in sel) / n
+        by_state = defaultdict(list)
+        for r in sel:
+            by_state[r[1]].append(r[2])
+        se = math.sqrt(sum(sum(h - cov for h in hs) ** 2 for hs in by_state.values())) / n
+        dist = max(0.0, 0.70 - cov, cov - 0.90)
+        return {"n": n, "coverage_80": round(cov, 4), "se_state_clustered": round(se, 4), "distance_outside_70_90": round(dist, 4),
+                "within_margin": dist <= 0.02 + 1e-12, "within_2se": dist <= 2 * se + 1e-12}
+
+    res = {"all": summary(rows_out)}
+    for c in ("rural", "suburban", "urban"):
+        res[c] = summary([r for r in rows_out if r[0] == c])
+    pos = [r for r in rows_out if r[3]]
+    zer = [r for r in rows_out if not r[3]]
+    passed = all(v["within_margin"] and v["within_2se"] for v in res.values() if v)
+    rep["score"] = {"window": SCORE_WINDOW, "sims_per_county": E176_SIMS, "seed": E176_SEED,
+                    "units": "places wholly inside one state House district (2020 blocks) with a 2020 start-year population",
+                    "primary_randomized_pit": res,
+                    "reported_not_gated": {"closed_interval_80_units_with_permits": {"n": len(pos), "coverage_80": round(sum(r[4] for r in pos) / len(pos), 4) if pos else None},
+                                           "zero_permit_units": {"n": len(zer), "closed_interval_hit_rate": round(sum(r[4] for r in zer) / len(zer), 4) if zer else None,
+                                                                 "randomized_pit_hit_rate": round(sum(r[2] for r in zer) / len(zer), 4) if zer else None}},
+                    "rule": "pooled and each class: inside 70-90% or outside by no more than 2 points (D-211 county margin) AND by no more than 2 state-clustered SEs",
+                    "pass": bool(passed)}
+    OUT_E176.write_text(json.dumps(rep, indent=1) + "\n")
+    return rep
 
 
 if __name__ == "__main__":
