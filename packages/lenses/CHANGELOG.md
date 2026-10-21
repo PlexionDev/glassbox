@@ -17,6 +17,11 @@ The lenses package has its own version, independent of the forecasting model and
   - Briefs: a strip line in every one-page brief (HB 2185: bottleneck lens only, for its one-page limit), and a "Five Lenses: feasibility review" section in every full brief. The brief number check gains one quote field, `band` (the register's band text, quoted verbatim).
   - App: the strip and bottleneck line under each choice's confidence line.
   - R14 and R16 pass on the 33 printed PDFs.
+- V7: validation (`src/validate.ts`, `validate` command, `make lenses-validate`, `docs/LENSES-VALIDATION.md`).
+  - Consistency: flags recompute identically, and no lens is green with a red check. The report counts green Money or Builder lenses whose interim figure says the project does not cover its loan or hurdle, which ruling 1 allows.
+  - Sanity cases (tuning cases, not blind): Portland missing middle agrees; California ADUs differs (2 of 5 lenses green); value-gap counties agree by construction.
+  - Threshold sensitivity across every documented range. No fragility cut-off is set; that awaits Paul.
+  - Usability material is ready for Paul's check.
 
 ## 0.2.0 — 2026-10-20 (D-237 amendment)
 

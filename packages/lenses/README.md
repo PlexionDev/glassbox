@@ -10,13 +10,14 @@ The Five Lenses package (spec: `docs/LENSES-MOTOR-BUILD.md`, D-237) reviews each
 
 The checks are calculated from documented thresholds. They do not forecast, and they never change a model number.
 
-**Status (0.3.0):** steps V1 to V6 are done.
+**Status (0.3.0):** steps V1 to V7 are done, except Paul's usability check. V8 is waiting on masking being lifted, and V9 on the developer-choice layer, which is shelved.
 - **V1:** skeleton and contracts.
 - **V2:** the threshold register. Paul signed it off on 2026-10-20 with five changes (D-237 amendment).
 - **V3:** the five lenses, computed for PA and NH.
 - **V4:** the bottleneck of every result and the levers that would change it.
 - **V5:** the public impact summary on top of every state-level result.
 - **V6:** the published lens results, read by the briefs and the app.
+- **V7:** validation, in `docs/LENSES-VALIDATION.md`.
 
 ## Separation rules (LENSES-MOTOR-BUILD.md §4)
 
@@ -120,6 +121,23 @@ The briefs (`pipeline/briefs.py`) and the app bundles (`app/scripts/build-bundle
 
 There is no separate district report yet. District results appear as the bottleneck counts in the full brief.
 
+## Validation (V7)
+
+`node packages/lenses/src/cli.ts validate` (`make lenses-validate`) writes `docs/LENSES-VALIDATION.md` and `outputs/lenses/validation.json`. It covers four things.
+
+- **Consistency:**
+  - flags recompute identically;
+  - no lens is green with a red check of its own;
+  - counts of Money shown green while the interim debt coverage is below 1, and of Builder shown green while the interim margin is below 0.
+- **Sanity cases:** tuning cases, not blind tests:
+  - Portland missing middle (Multnomah County, from an Oregon run);
+  - California ADUs (from a California run);
+  - value-gap counties.
+- **Threshold sensitivity:** each numeric line and parameter is moved to both ends of its documented range. The report counts the results whose colors or bottleneck change. It sets no cut-off for "fragile": that is a threshold judgment for Paul.
+- **Usability check:** one strip and sentence per state-level result, for Paul's check with a first-time reader.
+
+Nothing in the validation changes a threshold.
+
 ## Commands
 
 ```
@@ -128,5 +146,6 @@ node packages/lenses/src/cli.ts thresholds-check
 node packages/lenses/src/cli.ts thresholds-md          # regenerates docs/LENSES-THRESHOLDS.md
 node packages/lenses/src/cli.ts status
 node packages/lenses/src/cli.ts compute [--state 42|33] [--publish]  # -> outputs/lenses/<abbr>.json (make lenses); --publish also docs/generated/runs/<abbr>_lenses.json (make lenses-publish)
+node packages/lenses/src/cli.ts validate               # -> docs/LENSES-VALIDATION.md (make lenses-validate)
 make test-lenses                                       # typecheck, tests, rules (part of make test)
 ```
