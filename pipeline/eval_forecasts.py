@@ -10,6 +10,8 @@ Steps:  backtest   cli/baseline-backtest.ts --eval-forecasts on the two commands
                    committed validation files (paths in the humming rows file excepted).
         cycle      the E-108b back-test rows file (validation/baseline_cycle_bias.json records its SHA-256): re-run with
                    the recorded command and kept only if its SHA-256 equals the recorded one.
+        placebo    E-107's placebo effects (humming criterion 7 via E-108c): the seeded E-107 re-run must reproduce its
+                   results and the E-108c power document exactly.
         e177       E-177's held-out district-split forecasts (seed 177, 2,000 simulations per county, the scorer's own
                    draw order): per unit the 80% range, a 5% quantile grid, the forecast CDF just below and at the actual
                    share and the randomisation draw of the randomized PIT; plus the D-229 district ranges of the
@@ -22,7 +24,7 @@ Steps:  backtest   cli/baseline-backtest.ts --eval-forecasts on the two commands
 Seals:  No new look at sealed data: each step re-runs a score that was already taken, on the rows it was taken on; sealed
         county-years and places are dropped by the same code as before; masked states (D-157) are never run by T3/T3b
         or E-177, and their back-test rows are saved but never printed (pass/fail and hashes only).
-Usage:  uv run --frozen python -m pipeline.eval_forecasts backtest | cycle | e177 --runs-dir DIR | turbo --scratch DIR
+Usage:  uv run --frozen python -m pipeline.eval_forecasts backtest | cycle | placebo | e177 --runs-dir DIR | turbo --scratch DIR
 """
 
 from __future__ import annotations
@@ -263,6 +265,29 @@ def cmd_e177(runs_dir: str) -> None:
     print(f"e177: reproduced exactly ({len(units)} units); saved {fu.relative_to(ROOT)}, {fd.relative_to(ROOT)}")
 
 
+# --------------------------------------------------------------------------- E-107 placebos (humming criterion 7, E-108c)
+
+
+def cmd_placebo() -> None:
+    """E-107 re-run at its scored code and seed (pipeline/e108c_placebo_power.rerun_e107, which refuses unless it
+    reproduces validation/experiments/e107/results.json exactly), keeping every case's eligible placebo effects; the
+    E-108c document rebuilt from them must equal validation/experiments/e108c/power.json exactly."""
+    from pipeline import e108c_placebo_power as pw
+    repro = {"command": "uv run --frozen python -m pipeline.eval_forecasts placebo (pipeline.e107_pooled.run, seed 107; E-108c build, seed 108)",
+             "code_commit": head(), "seed": {"e107": 107, "e108c": pw.SEED},
+             "check": "the re-run reproduces validation/experiments/e107/results.json (cases and pools, both variants) and the E-108c document built from the saved placebos equals validation/experiments/e108c/power.json"}
+    captured = pw.rerun_e107()
+    if pw.build(captured) != json.loads(pw.OUT.read_text()):
+        mismatch("e107_placebos", repro, "validation/experiments/e108c/power.json differs")
+    d = EVAL / "e107_placebos"
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / "placebos.json.gz"
+    doc = {f"{c}|{v}": x for (c, v), x in sorted(captured.items())}
+    f.write_bytes(gzip.compress((json.dumps(doc) + "\n").encode(), compresslevel=9, mtime=0))
+    record("e107_placebos", {"e107_placebos": f}, {**repro, "reproduced_exactly": True})
+    print(f"e107_placebos: reproduced exactly ({len(doc)} case-variants); saved {f.relative_to(ROOT)}")
+
+
 # --------------------------------------------------------------------------- T3 and T3b (turbocharger, shelved)
 
 TURBO = {"t3": {"test": "t3_e174", "cli": "cli/turbo-t3.ts", "results": "validation/turbo/t3_results.json", "dir": "outputs/turbo/t3",
@@ -354,12 +379,12 @@ def cmd_turbo(scratch: str, only: str | None = None) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["backtest", "cycle", "e177", "turbo"])
+    ap.add_argument("step", choices=["backtest", "cycle", "e177", "placebo", "turbo"])
     ap.add_argument("--scratch", help="turbo: folder holding the t3 and t3b checkouts")
     ap.add_argument("--only", choices=list(TURBO), help="turbo: one of the two")
     ap.add_argument("--runs-dir", help="e177: the folder of the Pennsylvania bill runs E-177 was finalized on (pa_hb2186/, pa_sb1346/)")
     a = ap.parse_args()
-    {"backtest": cmd_backtest, "cycle": cmd_cycle}.get(a.step, lambda: None)()
+    {"backtest": cmd_backtest, "cycle": cmd_cycle, "placebo": cmd_placebo}.get(a.step, lambda: None)()
     if a.step == "e177":
         if not a.runs_dir:
             raise SystemExit("e177 needs --runs-dir")

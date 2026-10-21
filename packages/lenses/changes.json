@@ -1,6 +1,6 @@
 {
- "note": "What would change a bottleneck (LENSES-MOTOR-BUILD.md §3, step V4). lens_mechanisms: which lever-library mechanisms (levers/README.md, M1-M7) address each lens, read from the spec's own list of each lens's checks (§1). paired_runs: the lever-library entries that have a model run already published as a block of a run the lenses read (results.json), with the run's own flag as evidence. Levers are listed by name, never ranked or recommended; effects are each lever's own run against current law, not added to the result under review.",
- "review": "proposed, awaiting Paul",
+ "note": "What would change a bottleneck (LENSES-MOTOR-BUILD.md §3, step V4). lens_mechanisms: which lever-library mechanisms (levers/README.md, M1-M7) address each lens, read from the spec's own list of each lens's checks (§1). paired_runs: the lever-library entries that have a model run already published as a block of a run the lenses read (results.json), with the run's own flag as evidence. The project mapping, approved by Paul (D-244). Levers are listed by name, never ranked or recommended; effects are each lever's own run against current law, not added to the result under review.",
+ "review": "approved (D-244, 2026-10-21)",
  "lens_mechanisms": {
   "rules": {"mechanisms": ["M1", "M4"], "basis": "§1 Rules: by-right versus hearings and variances (M1 where you can build); approval time (M4 approval time and risk)."},
   "site": {"mechanisms": ["M1"], "basis": "§1 Site: lot size and shape versus the product's needs, water and sewer constraints (M1 eligible lots)."},

@@ -12,7 +12,7 @@
    "name": "Calibration",
    "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
    "status": "not met",
-   "summary": "county five-year 80%: 0.780 vs 80% target (band 70–90%); state five-year 80%: 0.940 vs 80% target (band 70–90%); state all: 80 0.94 (gap +0.04); state all: 50 0.617 (gap +0.017)",
+   "summary": "county five-year 80%: 0.780 vs 80% target (band 70–90%) [D-211 pass / v2 pass]; state five-year 80%: 0.940 vs 80% target (band 70–90%) [D-211 fail / v2 fail]; state all: 80 0.94 (gap +0.04); state all: 50 0.617 (gap +0.017)",
    "not_yet_measurable": [
     "locked test set locked test set: not yet scored (D-057, D-082) 50%",
     "locked test set locked test set: not yet scored (D-057, D-082) 80%",
@@ -28,6 +28,7 @@
     "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
     "held_out_only": "back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored"
    },
+   "standards": "D-243: both standards beside the status as scored (unchanged). D-211: inside the band (80% 70-90%, 50% 40-60%), or outside it by no more than the D-211 coverage margin (2 points county, 3 points state and held-out state; D-211 sets none for other levels) AND by no more than 2 SEs, SE = width of the 95% state-cluster interval / 3.92. Protocol v2 (P7): 80% ranges cover 75-85%, judged here on the point estimate; P7's evidence-sufficiency rule is not yet declared; v2 sets no 50% target.",
    "rows": [
     {
      "level": "county",
@@ -61,7 +62,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -95,7 +106,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -129,7 +150,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -163,7 +194,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -197,7 +238,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -231,7 +282,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -265,7 +326,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -299,7 +370,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": 0.083
+     "gap_50": 0.083,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "fail: outside the band by 0.083 (margin 0.02, 2 SEs 0.031)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.036 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -333,7 +414,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -367,7 +458,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -401,7 +502,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -435,7 +546,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -469,7 +590,17 @@
      "status_80": "not met",
      "gap_80": 0.04,
      "status_50": "not met",
-     "gap_50": 0.017
+     "gap_50": 0.017,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band by 0.040 (margin 0.03, 2 SEs 0.052)",
+       "50": "pass: outside the band by 0.017, within the 3-point margin and 2 SEs (0.095)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.090 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -503,7 +634,17 @@
      "status_80": "not met",
      "gap_80": 0.04,
      "status_50": "not met",
-     "gap_50": 0.04
+     "gap_50": 0.04,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band by 0.040 (margin 0.03, 2 SEs 0.071)",
+       "50": "fail: outside the band by 0.040 (margin 0.03, 2 SEs 0.143)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.090 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -537,7 +678,17 @@
      "status_80": "not met",
      "gap_80": 0.04,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band by 0.040 (margin 0.03, 2 SEs 0.071)",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.090 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -571,7 +722,17 @@
      "status_80": "not met",
      "gap_80": 0.039,
      "status_50": "not met",
-     "gap_50": 0.012
+     "gap_50": 0.012,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band by 0.039 (margin 0.03, 2 SEs 0.073)",
+       "50": "pass: outside the band by 0.012, within the 3-point margin and 2 SEs (0.136)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.089 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -605,7 +766,17 @@
      "status_80": "not met",
      "gap_80": 0.073,
      "status_50": "not met",
-     "gap_50": 0.118
+     "gap_50": 0.118,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band by 0.073 (margin 0.03, 2 SEs 0.031)",
+       "50": "fail: outside the band by 0.118 (margin 0.03, 2 SEs 0.077)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.123 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -639,7 +810,17 @@
      "status_80": "not met",
      "gap_80": 0.08,
      "status_50": "not met",
-     "gap_50": 0.125
+     "gap_50": 0.125,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band by 0.080 (margin 0.03, 2 SEs 0.024)",
+       "50": "fail: outside the band by 0.125 (margin 0.03, 2 SEs 0.071)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.130 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -673,7 +854,17 @@
      "status_80": "not met",
      "gap_80": 0.046,
      "status_50": "not met",
-     "gap_50": 0.064
+     "gap_50": 0.064,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band by 0.046 (margin 0.03, 2 SEs 0.048)",
+       "50": "fail: outside the band by 0.064 (margin 0.03, 2 SEs 0.081)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.096 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -707,7 +898,17 @@
      "status_80": "not met",
      "gap_80": 0.033,
      "status_50": "not met",
-     "gap_50": 0.038
+     "gap_50": 0.038,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band by 0.033 (margin 0.03, 2 SEs 0.044)",
+       "50": "fail: outside the band by 0.038 (margin 0.03, 2 SEs 0.084)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.083 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -741,7 +942,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.043 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -775,7 +986,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.023 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -809,7 +1030,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.001 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "state",
@@ -831,7 +1062,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "city",
@@ -865,7 +1106,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -896,7 +1147,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "county",
@@ -927,7 +1188,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "held-out state",
@@ -958,7 +1229,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "held-out state",
@@ -989,7 +1270,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "held-out state",
@@ -1020,7 +1311,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "held-out state",
@@ -1051,7 +1352,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "held-out state",
@@ -1082,7 +1393,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "held-out state",
@@ -1113,7 +1434,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": 0.015
+     "gap_50": 0.015,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: outside the band by 0.015, within the 3-point margin and 2 SEs (0.077)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.033 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "held-out state",
@@ -1144,7 +1475,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "met",
-     "gap_50": 0.0
+     "gap_50": 0.0,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "pass: inside the band"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "retrocast (tuning)",
@@ -1178,7 +1519,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": -0.233
+     "gap_50": -0.233,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "fail: outside the band (no D-211 coverage margin for this level)"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "retrocast (tuning)",
@@ -1212,7 +1563,17 @@
      "status_80": "not met",
      "gap_80": 0.1,
      "status_50": "not met",
-     "gap_50": -0.4
+     "gap_50": -0.4,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band (no D-211 coverage margin for this level)",
+       "50": "fail: outside the band (no D-211 coverage margin for this level)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.150 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "retrocast (tuning)",
@@ -1246,7 +1607,17 @@
      "status_80": "not met",
      "gap_80": 0.1,
      "status_50": "not met",
-     "gap_50": -0.4
+     "gap_50": -0.4,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band (no D-211 coverage margin for this level)",
+       "50": "fail: outside the band (no D-211 coverage margin for this level)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.150 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "retrocast (tuning)",
@@ -1280,7 +1651,17 @@
      "status_80": "not met",
      "gap_80": -0.033,
      "status_50": "not met",
-     "gap_50": -0.067
+     "gap_50": -0.067,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band (no D-211 coverage margin for this level)",
+       "50": "fail: outside the band (no D-211 coverage margin for this level)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.083 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "retrocast (tuning)",
@@ -1314,7 +1695,17 @@
      "status_80": "met",
      "gap_80": 0.0,
      "status_50": "not met",
-     "gap_50": -0.15
+     "gap_50": -0.15,
+     "standards": {
+      "D-211": {
+       "80": "pass: inside the band",
+       "50": "fail: outside the band (no D-211 coverage margin for this level)"
+      },
+      "protocol_v2": {
+       "80": "pass: inside the 75-85% target (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "retrocast (tuning)",
@@ -1348,7 +1739,17 @@
      "status_80": "not met",
      "gap_80": 0.1,
      "status_50": "not met",
-     "gap_50": -0.4
+     "gap_50": -0.4,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band (no D-211 coverage margin for this level)",
+       "50": "fail: outside the band (no D-211 coverage margin for this level)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.150 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "retrocast (tuning)",
@@ -1382,7 +1783,17 @@
      "status_80": "not met",
      "gap_80": 0.1,
      "status_50": "not met",
-     "gap_50": -0.4
+     "gap_50": -0.4,
+     "standards": {
+      "D-211": {
+       "80": "fail: outside the band (no D-211 coverage margin for this level)",
+       "50": "fail: outside the band (no D-211 coverage margin for this level)"
+      },
+      "protocol_v2": {
+       "80": "fail: outside the 75-85% target by 0.150 (point estimate)",
+       "50": "v2: no target for 50% ranges"
+      }
+     }
     },
     {
      "level": "retrocast (fresh)",
@@ -1703,7 +2114,17 @@
         0.3483
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: outside the band by 0.012, within the 2-point margin and 2 SEs (0.025)"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.002 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "horizon",
@@ -1729,7 +2150,17 @@
         0.397
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "horizon",
@@ -1755,7 +2186,17 @@
         0.4371
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "horizon",
@@ -1781,7 +2222,17 @@
         0.4698
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.023 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "horizon",
@@ -1807,7 +2258,17 @@
         0.5041
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.038 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "county size (permits in the five years before the start year)",
@@ -1833,7 +2294,17 @@
         0.8055
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "fail: outside the band by 0.303 (margin 0.02, 2 SEs 0.030)",
+        "50": "fail: outside the band by 0.190 (margin 0.02, 2 SEs 0.026)"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.353 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "county size (permits in the five years before the start year)",
@@ -1859,7 +2330,17 @@
         0.522
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: outside the band by 0.017, within the 2-point margin and 2 SEs (0.035)"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.027 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "county size (permits in the five years before the start year)",
@@ -1885,7 +2366,17 @@
         0.3504
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "county size (permits in the five years before the start year)",
@@ -1911,7 +2402,17 @@
         0.3031
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "county type",
@@ -1937,7 +2438,17 @@
         0.4805
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.010 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "county type",
@@ -1963,7 +2474,17 @@
         0.3324
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "fail: outside the band by 0.035 (margin 0.02, 2 SEs 0.056)",
+        "50": "pass: outside the band by 0.005, within the 2-point margin and 2 SEs (0.051)"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.085 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "county type",
@@ -1989,7 +2510,17 @@
         0.4636
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "fail: outside the band by 0.086 (margin 0.02, 2 SEs 0.038)",
+        "50": "fail: outside the band by 0.065 (margin 0.02, 2 SEs 0.044)"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.136 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "cycle phase",
@@ -2015,7 +2546,17 @@
         0.5864
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "fail: outside the band by 0.137 (margin 0.02, 2 SEs 0.041)",
+        "50": "fail: outside the band by 0.176 (margin 0.02, 2 SEs 0.028)"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.187 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "cycle phase",
@@ -2041,7 +2582,17 @@
         0.4467
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.021 (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      },
      {
       "breakdown": "cycle phase",
@@ -2067,7 +2618,17 @@
         0.4137
        ]
       },
-      "status": "reported"
+      "status": "reported",
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
      }
     ]
    },
@@ -2653,7 +3214,12 @@
        "se": 0.0072
       }
      },
-     "gap": null
+     "gap": null,
+     "standards": {
+      "as_scored": "met: better than the benchmark by more than one SE (D-146)",
+      "D-211": "no D-211 margin for mean absolute log error (D-211 sets bias, coverage and interval-score margins)",
+      "protocol_v2": "v2: margin not declared (registered before D-243)"
+     }
     },
     {
      "part": "county level, model minus last3 (mean absolute log error)",
@@ -2676,10 +3242,15 @@
       "se_clustered_by_state": 0.0084,
       "verdict_E058": "beats"
      },
-     "gap": null
+     "gap": null,
+     "standards": {
+      "as_scored": "met: not worse beyond the E-058 tie band (1.96 SE; D-146)",
+      "D-211": "no D-211 margin for mean absolute log error (D-211 sets bias, coverage and interval-score margins)",
+      "protocol_v2": "v2: margin not declared (registered before D-243)"
+     }
     }
    ],
-   "summary": "state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties)"
+   "summary": "state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties) [D-211: no margin for this score; v2: margin not declared (registered before D-243)]"
   },
   {
    "id": 4,
@@ -4410,10 +4981,10 @@
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
   "validation/calibration_card.json": "f5f77c17bb8d432ae23436249dc92089ae23207c853a11044c1de2cec5991955",
-  "validation/retrocasts/fresh_cases.json": "794e0fde15ba13bf727c8ce5bae37b01f5d44376110d100f447f35625435f147",
+  "validation/retrocasts/fresh_cases.json": "92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c",
   "validation/sensitivity_sobol.json": "d5ffbcfb1f4dd8d4f332be32084832f5b4670875cc415de48e2e5ec25b622e71",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
-  "validation/locked_test_set.json": "9bf9adc3abf94eccc5b0b34d9e24b3c903db0add6c207671abda994cdba01433",
+  "validation/locked_test_set.json": "e15eae72b651062137dcc5d8f29e4a1974ec9acf3fe4cf4e1549cedc30399238",
   "validation/experiments/e107/results.json": "810ef76a950d7f3d803f200796a1f6e5a73a59700a087e0fd3176bda464a5656",
   "validation/e056_city_quantiles.json": "8c939fee1b2fff81486f1d7c0eea0513e6a5ed4d1a2c90c8ef809d93643b5b8c",
   "validation/baseline_cycle_bias.json": "30dc3cd729515129622ad2eabb620ca407608023cebef5945f49cae2689844af",
@@ -4438,5 +5009,9 @@
   "levers/single_stair.yaml": "c1ad1ea0f1cf8a1848e78cff93d4a55204d06a1d73ba6a9f797c49f4f12fced1",
   "levers/tariffs_materials.yaml": "eeb4244c7ccda08205428a0828d3b1b7cef679f82c076696d729f7d49966c50a",
   "levers/third_party_review.yaml": "5ea21b23164107c90ef2d10c2d8d235489370571ff3d896ed91c15d5ce8a8872"
+ },
+ "inputs_notes": {
+  "validation/locked_test_set.json": "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)",
+  "validation/retrocasts/fresh_cases.json": "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)"
  }
 }

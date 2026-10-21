@@ -16,6 +16,7 @@ No stored score was changed. Each forecast file was saved from a **reproduction*
 |---|---|---|---|---|
 | Before P0 | 5 | 22 | 10 | 37 |
 | After P0 | 34 | 3 | 0 | 37 |
+| After P0b (placebos saved) | 36 | 1 | 0 | 37 |
 
 `make eval-recompute` checks 99 contract entries (numbers and whole blocks) against their stored values, plus one pass/fail line for each masked state. All match. Of these entries:
 
@@ -24,7 +25,7 @@ No stored score was changed. Each forecast file was saved from a **reproduction*
 
 The recomputed documents hold only the rebuilt blocks; nothing is copied from a stored file into a compared value. Humming's other inputs are read as committed and listed under each number's provenance: lots, releases, city, card, E-107/E-108c, Sobol, levers and the D-207 breakdowns.
 
-Still **partly** after P0, and why:
+Still **partly** after P0, and why (items 2 and 3 resolved in P0b, below):
 1. **Humming criterion 2, "retrocasts beat their simple benchmark in 3 of 6."** The model side recomputes from saved quantiles. The benchmark side is a stored interval score whose point comparator appears only in text (validation/calibration_card.json `no_reform_comparator`).
 2. **Humming criterion 7 (a) and (c): placebo centring and power.** These are placebo effect estimates (E-107, E-108c), not forecast scores. Only their summaries are saved (validation/experiments/e108c/power.json). Saving the placebo distributions would need an E-107 rerun with a dump.
 3. **The humming status roll-up (2 met, 4 not met, 2 not yet measurable).** It recomputes end to end, but its criterion 7 input is the placebo summary from item 2.
@@ -62,10 +63,10 @@ Paths: BT = validation/baseline_benchmarks*.json; HR = validation/baseline_hummi
 | H9 | Criterion 4: bias overall +0.184, rural +0.154, suburban +0.256, urban +0.315 | backtest_loo | partly: the E-108b rows file in another checkout's outputs/ reproduces it (hash recorded) | partly | yes | DE/backtest_loo; DE/cycle_bias |
 | H10 | Criterion 4 cycle: full +0.000, bust -0.581, expansion +0.188 | cycle_bias | partly: rows file outside the repo; SHA-256 in validation/baseline_cycle_bias.json | partly | yes | DE/cycle_bias/backtest_2005_2020.json.gz |
 | H11 | Criterion 5: directions 5 of 6; conclusive estimates 0 of 0 | humming | not a forecast score: card actuals, no-reform references (pipeline/humming.py), E-107 labels | yes | yes | committed evidence |
-| H12 | Criterion 7: (a) centred 5 of 9; (c) powered none, separating 0 | humming | not a forecast score: placebo summaries only (validation/experiments/e108c/power.json) | partly | partly | committed summaries |
+| H12 | Criterion 7: (a) centred 5 of 9; (c) powered none, separating 0 | e107_placebos | not a forecast score: placebo summaries only (validation/experiments/e108c/power.json) | partly | yes (P0b) | DE/e107_placebos/placebos.json.gz |
 | H13 | Criterion 7: seeds 12 of 12 panels | humming | not a forecast score: validation/sensitivity_sobol.json | yes | yes | committed evidence |
 | H14 | Criterion 8: 9 of 9 modeled levers pass | humming | not a forecast score: levers/*.yaml | yes | yes | committed evidence |
-| H15 | Roll-up: 2 met, 4 not met, 2 not yet measurable | humming | derived | partly | partly | (follows H1-H14) |
+| H15 | Roll-up: 2 met, 4 not met, 2 not yet measurable | humming | derived | partly | yes (P0b) | (follows H1-H14) |
 | H16 | Criterion 1 other gating rows: city 0.789; eligible lots; releases | humming | yes: validation/e056_city_quantiles.json, eligible_lots_validation.json production_ranges, release_validation_states.json holdout ranges | yes | yes | committed saved quantiles |
 | T3-1 | T3 county gates: interval score 4.3911 vs 3.0724, bias -0.1549 vs 0.0967, coverage 0.6136 vs 0.8482 | t3_e174 | partly: outputs/turbo/t3/rows.json in the stageT/t3b checkout (git-ignored, no hash) | partly | yes | DE/t3_e174/rows.json.gz |
 | T3-2 | T3 state gates (interval score 1.9917 vs 1.889) and missing-middle state rows | t3_e174 | partly: same rows.json | partly | yes | same |
@@ -110,3 +111,9 @@ Every save reran the stored score with its recorded seed and code and compared t
 5. **The T3b dump is a patch file.** The dump lines are kept in tools/eval/t3b_dump.patch and applied only in the scratch repository, so cli/turbo-t3b.ts on this branch stays as registered and its guard still passes. cli/turbo-t3.ts, which has no such guard, carries its dump lines directly, gated by `EVAL_FORECASTS_OUT`.
 6. **Saving requires a clean tracked tree, and the recompute checks each save.** The manifest's code_commit for the back-test, cycle and E-177 saves names the committed code. The recompute refuses any file whose last save was not an exact reproduction. Hashes are recorded both for each compressed file and for its content, so a different gzip build does not break the check.
 7. **The T3/T3b draws were reused, not regenerated.** They come from the stageT/t3b checkout's outputs. Their hashes are recorded in the manifest (`stored_inputs_sha256`), and the reruns' byte-identical results tie them to the stored scores.
+
+## P0b (2026-10-21)
+
+1. **Placebos.** E-107 was rerun with its scored code (pipeline/e107_pooled.py, unchanged since the E-108c score) and seed 107, through `pipeline/e108c_placebo_power.rerun_e107`. The rerun reproduced validation/experiments/e107/results.json exactly, for cases and pools in both variants. The E-108c document built from the saved placebo effects equals validation/experiments/e108c/power.json exactly, so centring and power match. The placebo effects are saved as data/eval/e107_placebos/placebos.json.gz, with their hash in the manifest. `make eval-recompute` now rebuilds criterion 7 from them (test `e107_placebos`). The scoring script was split into `rerun_e107` and `build` with no change to its computation.
+2. **Humming hashes.** The two stale input hashes in validation/humming.json are refreshed. The cause is recorded beside them in `inputs_notes`: the D-232 commits 4e40c2e4 and 8fafad87 changed both files. Neither file was inspected for this.
+3. **Both standards (D-243).** Every coverage row of criterion 1 now carries a `standards` field, as do the D-207 breakdown rows and the non-inferiority part of criterion 3. Each shows D-211 (band 70-90% with the 2-SE guard; the SE is taken from the 95% state-cluster interval) and protocol v2 (75-85% for 80% ranges, judged on the point estimate; no 50% target). docs/HUMMING.md shows both, labelled, beside the status as scored. The registry tags each coverage and non-inferiority number with its standard, and `make eval-recompute` prints both beside it. Every past result, all registered before D-243, shows "v2: margin not declared (registered before D-243)". No status or verdict changed.

@@ -22,7 +22,7 @@ import { loadRegister, registerErrors, registerMarkdown, type Register } from ".
 import { INTERIM_LABEL, INTERIM_UNCOLORED, reviewLenses, type Block, type Product, type Result, type Subsidy } from "./lenses.ts";
 import { findBottleneck, reviewBottleneck, type Bottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
 import { publicImpact, validateNumbers, type Impact } from "./impact.ts";
-import { consistency, sensitivity, validationMarkdown } from "./validate.ts";
+import { consistency, fragility, sensitivity, validationMarkdown } from "./validate.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -60,7 +60,7 @@ const OUTCOME: Record<string, string> = { interim_likely_understated: INTERIM_LA
  * the bottleneck, the options with their paired-run effects, the public impact summary, and per chamber how many
  * districts have each lens as their bottleneck.
  */
-export function publishDoc(fips: string, reg: Register, runs: Record<string, string>, results: (Result & { bottleneck: Bottleneck; impact?: Impact })[], changesReview = "proposed, awaiting Paul") {
+export function publishDoc(fips: string, reg: Register, runs: Record<string, string>, results: (Result & { bottleneck: Bottleneck; impact?: Impact })[], changesReview = "approved (D-244, 2026-10-21)") {
   const checks = new Map(reg.lenses.flatMap((l) => l.checks.map((c) => [c.id, c] as const)));
   const counts = (blockId: string, chamber: "lower" | "upper") => {
     const out: Record<string, number> = { rules: 0, site: 0, market: 0, money: 0, builder: 0, none: 0 };
@@ -73,7 +73,8 @@ export function publishDoc(fips: string, reg: Register, runs: Record<string, str
     note: "Calculated checks with documented thresholds over the model's and the law package's published outputs; Money and Builder on interim basis until the developer-choice layer is adopted; never a recommendation.",
     results: results.filter((r) => r.geography.level === "state").map((r) => ({
       id: r.id, kind: r.kind, label: r.label, block: r.block,
-      strip: r.lenses.map((l) => ({ lens: l.id, label: l.name, outcome: l.status === "interim" ? INTERIM_UNCOLORED : l.status.replace("_", " "), basis: l.basis })),
+      strip: r.lenses.map((l) => ({ lens: l.id, label: l.name, outcome: l.status === "interim" ? INTERIM_UNCOLORED : l.status.replace("_", " "), basis: l.basis,
+        fragile: (l.fragile?.length ?? 0) > 0, fragile_on: l.fragile ?? [] })),
       bottleneck: { lens: r.bottleneck.lens, label: r.bottleneck.name, red_lenses: r.bottleneck.red_lenses.map((x) => x.id),
         lens_band: r.bottleneck.lens ? checks.get(r.lenses.find((l) => l.id === r.bottleneck.lens)!.checks.find((e) => e.view === "colored" && e.color === "red")!.id)!.bands.red : null,
         check: r.bottleneck.lens ? r.lenses.find((l) => l.id === r.bottleneck.lens)!.checks.find((e) => e.view === "colored" && e.color === "red")!.id : null },
@@ -83,7 +84,7 @@ export function publishDoc(fips: string, reg: Register, runs: Record<string, str
           lens_band: e.view === "colored" && e.color ? c.bands[e.color] : null, source: c.source.citation, source_kind: c.source.type.replace(/_/g, " "),
           ...(e.rollup && e.view === "colored" ? { homes_share: e.rollup.shares, mixed: e.rollup.mixed } : {}) };
       })),
-      options_review: `lens-to-lever mapping ${changesReview}`, options: r.bottleneck.options.map((o) => ({ lever: o.lever, label: o.name, status: o.status.replace(/_/g, " "),
+      options_review: changesReview.startsWith("approved") ? "project mapping" : `project mapping, ${changesReview}`, options: r.bottleneck.options.map((o) => ({ lever: o.lever, label: o.name, status: o.status.replace(/_/g, " "),
         effect: o.effect?.homes ? { ...o.effect.homes, run: o.effect.run, pointer: o.effect.pointer, label: o.effect.label } : null, note: o.effect_note })),
       district_bottlenecks: { lower: counts(r.id, "lower"), upper: counts(r.id, "upper") },
       impact: r.impact ?? null,
@@ -173,7 +174,10 @@ export function main(argv: string[]): number {
         console.log(`${st.abbr}: no-inspection state (D-157): withheld until the no-inspection rule lifts (D-157) -> ${out}`);
         continue;
       }
-      const reviewed = st.blocks.flatMap((b) => reviewLenses(loaded[b.run]!.run!, loaded[b.run]!.law, reg, b, cfg.products, subsidies));
+      const reviewAll = (r: Register) => st.blocks.flatMap((b) => reviewLenses(loaded[b.run]!.run!, loaded[b.run]!.law, r, b, cfg.products, subsidies));
+      // Approved rule (D-244): a colored lens is fragile when it changes anywhere within the approved ranges.
+      const fr = fragility(reg, reviewAll);
+      const reviewed = reviewAll(reg).map((r) => ({ ...r, lenses: r.lenses.map((l) => (fr.get(r.id)?.[l.id] ? { ...l, fragile: fr.get(r.id)![l.id]! } : l)) }));
       // V4: the bottleneck of every result and the levers that address it, with effects from the state's paired runs.
       const paired = new Map(st.blocks.filter((b) => b.kind !== "bill").map((b) => [b.block, { block: b, run: loaded[b.run]!.run! }]));
       // V5: the public impact summary on top of every state-level result; its numbers are re-read from the runs.
@@ -253,11 +257,14 @@ export function main(argv: string[]): number {
         outcome: assessed.length ? (assessed.every((pl) => pl["money"] === "pass" || pl["builder"] === "pass") ? "pass" : "fail") : "not assessed", per_lens: { money: "not assessed", builder: "not assessed" }, run_id: null });
     }
     const sens = sensitivity(reg, review);
+    const fr = fragility(reg, review);
+    const fragile = { colored: 0, fragile: 0, by_lens: {} as Record<string, number> };
+    for (const lenses of fr.values()) for (const [id, on] of Object.entries(lenses)) { fragile.colored++; if (on.length) { fragile.fragile++; fragile.by_lens[id] = (fragile.by_lens[id] ?? 0) + 1; } }
     const usability = base.filter((r) => r.geography.level === "state").map((r) => { const b = findBottleneck(r); return { id: r.id, label: r.label, strip: b.strip, sentence: b.sentence }; });
     const report = { kind: "glassbox.lens_validation", lenses_package_version: PACKAGE_VERSION, register: reg.version,
       runs: Object.fromEntries(sets.flatMap((x) => Object.entries(x.loaded).map(([k, v]) => [k, v.record.run_id ?? null]))),
       recompute_identical, consistency: { results: cons.results, green_with_red_check: cons.green_with_red_check.length, money_green_dscr_below_1: cons.money_green_dscr_below_1, builder_green_margin_below_0: cons.builder_green_margin_below_0 },
-      sanity, sensitivity: sens, usability };
+      sanity, sensitivity: sens, usability, fragile };
     const outDir = resolve(values["out-dir"] ?? join(root, "outputs/lenses"));
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, "validation.json"), JSON.stringify(report, null, 1) + "\n");

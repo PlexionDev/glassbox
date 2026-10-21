@@ -42,7 +42,7 @@ export function severity(l: LensResult): number {
 const STATUS_WORD: Record<string, string> = { green: "green", yellow: "yellow", red: "red", interim: "interim, uncolored", no_input: "no input", not_assessed: "not assessed" };
 /** The compact five-lens strip: each lens and its status, in sequence. */
 export function strip(r: Result): string {
-  return r.lenses.map((l) => `${l.name} ${STATUS_WORD[l.status] ?? l.status}${l.basis === "full" || l.status === "interim" ? "" : ` (${l.basis})`}`).join(" · ");
+  return r.lenses.map((l) => `${l.name} ${STATUS_WORD[l.status] ?? l.status}${l.basis === "full" || l.status === "interim" ? "" : ` (${l.basis})`}${l.fragile?.length ? " (fragile)" : ""}`).join(" · ");
 }
 
 export function findBottleneck(r: Result): Omit<Bottleneck, "options" | "options_basis"> {

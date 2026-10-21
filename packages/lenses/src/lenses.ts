@@ -28,7 +28,9 @@ export interface Entry {
   id: string; view: View; color: Color | null; value: number | string | null; reason: string;
   inputs?: Record<string, unknown>; rollup?: { majority: Color | null; shares: Record<Color, number>; mixed: boolean; counties: number };
 }
-export interface LensResult { id: string; name: string; status: Color | "interim" | "no_input" | "not_assessed"; basis: string; checks: Entry[] }
+export interface LensResult { id: string; name: string; status: Color | "interim" | "no_input" | "not_assessed"; basis: string; checks: Entry[];
+  /** Approved rule (D-244): the threshold lines and parameters, within their approved ranges, that change this color; empty: not fragile. Set by compute. */
+  fragile?: string[] }
 export interface Result {
   id: string; kind: "scenario" | "bill" | "lever" | "county" | "district"; label: string; state_fips: string; block: string; product: string;
   geography: { level: "state" | "county" | "district"; id: string; name?: string; chamber?: "lower" | "upper" };
