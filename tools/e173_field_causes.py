@@ -29,10 +29,10 @@ spec.loader.exec_module(gfd)
 CELL = re.compile(r"(lower|upper)\[\d+\]\.homes_added_five_year\.[a-z_]+\.homes_added_five_year")
 
 
-def cause(k: str, bv, after: dict) -> str | None:
+def cause(k: str, bv, av, after: dict) -> str | None:
     if k == "district_increments.checks_note":
         return "text: not-reached districts shown as 0"
-    if CELL.search(k) and bv in (None, "<absent>"):
+    if CELL.search(k) and bv in (None, "<absent>") and av == 0:
         return "district not reached: null -> 0"
     m = re.match(r"(scenarios|rent_price_effects\.scenarios|rent_price_effects\.optional_scenarios)\[(\d+)\]", k)
     if m:
@@ -58,7 +58,7 @@ def run(before: Path, after: Path) -> dict:
             bv, av = b.get(k, "<absent>"), a.get(k, "<absent>")
             if bv == av:
                 continue
-            w = cause(k, bv, A)
+            w = cause(k, bv, av, A)
             c.update([w]) if w else other.append(k)
         out[f.name] = {"by_cause": dict(c), "unexplained": len(other), "ok": not other,
                        **({} if is_masked(st) else {"unexplained_examples": sorted(other)[:15]})}

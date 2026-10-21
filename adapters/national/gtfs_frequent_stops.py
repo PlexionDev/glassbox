@@ -99,7 +99,8 @@ def _norm(url: str) -> str:
 
 def provider_terms(raw_dir: Path) -> tuple[dict[str, dict], dict[str, dict]]:
     """D-241 (Paul 2026-10-21): what each provider records about access and licence, from the Mobility Database catalogue
-    (CC0): by download URL, and by host where the host serves one provider only. authentication_type 1 or 2 = an API key
+    (CC0): by download URL, and by host where the host serves one provider only (a feed on a shared host such as S3 with
+    no exact URL match gets no provider-terms check and keeps the FTA basis alone; recorded as such per feed). authentication_type 1 or 2 = an API key
     or login; a urls.license that is not an open licence = a provider licence or developer agreement."""
     import zipfile as _z
     z = _z.ZipFile(raw_dir / CATALOGUE)
@@ -150,7 +151,7 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
     runner then re-checks the weblinks file only (a conditional request)."""
     if raw_dir is None:  # planning without a raw folder (offline checks): the weblinks only, no network
         return [(u, n, None) for u, n in files(source)]
-    from pipeline import source_access
+    from pipeline import bandwidth, source_access
     from pipeline.http import download
     raw_dir.mkdir(parents=True, exist_ok=True)
     download(source["url"], raw_dir / WEBLINKS)
@@ -176,9 +177,10 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
     for host in sorted({urlparse(f["url"]).scheme + "://" + urlparse(f["url"]).netloc for f in keep}):
         try:
             source_access.robots_allows(host + "/")
+        except bandwidth.BandwidthStop:
+            raise
         except Exception:  # noqa: BLE001 — a refusal is cached and reported per feed below
             pass
-    from pipeline import bandwidth
 
     def one(f):
         try:
