@@ -98,6 +98,7 @@
  },
  "reproduce": {
   "command": "make setup && make data-live && node cli/run.ts --state 33",
+  "panel_flags": "[[\"allow-rail-only-tod\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]",
   "model_code_sha256": "4ad150e3b5c8b2ef",
   "assumptions_versions": [
    "baseline-v1",
@@ -285,6 +286,13 @@
     "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
    }
   ],
+  "optional_tables": {
+   "frequent_bus_stops": {
+    "present": true,
+    "read": true,
+    "sha256": "0632a202394f7b913cef16de21314fa7379bf93d48900212dc72b0d467bcc126"
+   }
+  },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
  "run_id": "ada3cb550aa1",
@@ -386,7 +394,9 @@
     "assumption": "as configured",
     "p50": 26633
    }
-  ]
+  ],
+  "cache": "outputs/cache/sensitivity_33_4ec5dfd68b972f6a.json",
+  "computed_for": "[[\"allow-rail-only-tod\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]"
  },
  "state_fips": "33",
  "treasury_10y_used": {
@@ -419,8 +429,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 4755633,
-  "full_run_sha256": "2f54fda216974eb45530c188af73de381ba864450b4e1dddbbb9ca04530f7a49",
+  "full_run_bytes": 4756503,
+  "full_run_sha256": "7585c8a58c318f7cea5e841e8ea33187188130a3421b3439abeae18006f2a23a",
   "remake": "make briefs-runs"
  }
 }

@@ -2383,7 +2383,10 @@ def main() -> int:
                 full_path = ROOT / FULL_RUNS / f"{PINS}.json"
             else:
                 full_path = ROOT / FULL_RUNS / stem / f"run_{run_keys[stem]['state']}.json"
-                data = prune(src.data, src.used | {"/run_id", "/state_fips", "/reproduce"})
+                keep = {"/run_id", "/state_fips", "/reproduce"}
+                # D-254: where the sensitivity panel came from (cache path and the flags of the run that built it), for R14
+                keep |= {f"/sensitivity/{k}" for k in ("cache", "computed_for") if k in (src.data.get("sensitivity") or {})}
+                data = prune(src.data, src.used | keep)
                 data["_extract"] = {
                     "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
                     "full_run_bytes": full_path.stat().st_size,

@@ -439,6 +439,29 @@ def bias_problems(rel: str, cited: set, required: bool) -> list[str]:
     return []
 
 
+def panel_problems(root: Path) -> list[str]:
+    """D-254: a published run's sensitivity panel must have been built for that run's own flags. A panel read from the
+    build-time cache carries the flags of the run that built it (sensitivity.computed_for); they must equal the run's own
+    (reproduce.panel_flags). A panel computed in the run itself has no cache path and needs no check."""
+    out = []
+    for path in sorted((root / GENERATED / "runs").glob("*.json")):
+        try:
+            d = json.loads(path.read_text())
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            continue
+        sens = d.get("sensitivity") if isinstance(d, dict) else None
+        if not isinstance(sens, dict) or "scenarios" not in sens:
+            continue
+        rel = path.relative_to(root).as_posix()
+        own = (d.get("reproduce") or {}).get("panel_flags")
+        if own is None:
+            out.append(f"{rel}: reproduce.panel_flags missing: cannot show which run built the sensitivity panel (remake the run)")
+        elif "cache" in sens and sens.get("computed_for") != own:
+            out.append(f"{rel}: sensitivity panel was built by another run ({sens.get('computed_for')!r}, not this run's {own!r}): "
+                       "delete outputs/cache and remake the run")
+    return out
+
+
 def check_tree(root: Path) -> tuple[list[str], dict]:
     gen = root / GENERATED
     problems: list[str] = []
@@ -455,6 +478,7 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
         stats["numbers"] += n
     if not gen.exists():
         return problems, stats
+    problems += panel_problems(root)
     visible: dict[str, str] = {}
     for path in sorted(gen.rglob("*")):
         if not path.is_file() or path.suffix not in (".md", ".html"):
