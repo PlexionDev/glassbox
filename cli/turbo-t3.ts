@@ -1,12 +1,15 @@
 /**
- * Turbocharger T3 runner (D-240, E-174): the validation registered in validation/turbo/t3_prereg.json, in its order:
- * nest-scale fit (leave-one-state-out, origin-safe), the pass-through test, the primary building-type mix back-test with
- * D-211 gates against persistence, the levels rate-response arm against the current model, the 2021→2023 rate check
- * against the builder rule, the no-apartments check, and four tuning retrocasts against the current model (Houston dropped: its county is locked).
- * Nothing here is read by production. Masked states are refused; sealed county-years, the locked demand counties and
- * the sealed cases are never read into a fit or score.
- * Output: validation/turbo/t3_results.json (summary, no masked state) and outputs/turbo/t3/rows.json (rows, git-ignored).
- * Usage:  node cli/turbo-t3.ts [--draws 100] [--only fit]   (needs outputs/turbo/t3/stable_2019_2023.json: tools/turbo_t3_stable.py)
+ * Turbocharger T3 runner (D-240, E-174): the validation registered in validation/turbo/t3_prereg.json, national and
+ * rolling-origin: origins 2010-2021, each with the ACS 5-year release public by then (data/t3_acs, tools/turbo_t3_acs.py).
+ * Passes, in the registered order (make turbo-t3): medians (per origin) → fit (nest scales, leave-one-state-out, training
+ * windows ending by the origin) → draws (per origin, fitted scales; k arms on the k-test origins) → ktest (§9.4a) →
+ * [draws again at a moved centre] → score: the building-type mix back-test against persistence under D-211 gates, the
+ * levels rate-response arm against the current model, the 2021→2023 rate check against the builder rule, the
+ * no-apartments check and four tuning retrocasts against the current model (Houston dropped: its county is locked).
+ * Nothing here is read by production. Masked states are never run; sealed county-years, the locked demand counties and
+ * the D-051 / D-082 ADU rows never enter a fit or score.
+ * Output: validation/turbo/t3_results.json (summary, no masked state) and outputs/turbo/t3/ (intermediate, git-ignored).
+ * Usage:  node cli/turbo-t3.ts --pass medians|fit|draws|ktest|score|dry [--origin o] [--centre c]
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -20,10 +23,10 @@ import { CHOICE_OPTIONS, capScale, growthQuantiles, type NestScales } from "../t
 import { loadT1Inputs, num, ownerHomesForCounty, ownerWantDraws, read, yamlFile } from "../turbo/src/t1-inputs.ts";
 import { SCORED_TYPES, applyLogNoise, calibrate, clusteredMean, intervalScore80, keySeed, logError, noWorse, q7, remapK, unitsByType, type Alpha, type CellDraw, type ScoredType } from "../turbo/src/t3.ts";
 
-const { values } = parseArgs({ options: { draws: { type: "string", default: "100" }, only: { type: "string" }, dry: { type: "boolean", default: false } } });
+const { values } = parseArgs({ options: { pass: { type: "string" }, origin: { type: "string" }, centre: { type: "string" } } });
 const PRE = JSON.parse(readFileSync("validation/turbo/t3_prereg.json", "utf8")) as {
-  units: { folder: string; origin: number; states: string[] }[]; seed: number; pass_through_test: { origins: number[] } };
-const DRAWS = Number(values.draws), SEED = PRE.seed, LAND_FILE = "data/frozen/fhfa_land/fhfa_land_county.parquet";
+  national: { origins: number[]; data_dir: string }; draws: number; seed: number; pass_through_test: { origins: number[] }; retrocasts_fit_keys: string[] };
+const DRAWS = PRE.draws, SEED = PRE.seed, LAND_FILE = "data/frozen/fhfa_land/fhfa_land_county.parquet";
 const S_GRID = [0.1, 0.2, 0.4], L_GRID = [0.5, 0.75, 1.0], GRID = S_GRID.flatMap((s) => L_GRID.map((l) => ({ s, l })));
 const K_ARMS = [0.5, 0.75, 1.0];
 const LAST_OUTCOME = 2025, MIN_PRIOR = 10, THIN = 20, NOISE_PICKS = 20;
@@ -35,7 +38,6 @@ const typeVal = (r: Record<string, unknown>, t: ScoredType | "t14" | "u5p") =>
   t === "t14" ? u14(r) : num(r[t === "u1" ? "units_1" : t === "u2" ? "units_2" : t === "u34" ? "units_34" : "units_5p"]) || 0;
 const median = (xs: number[]) => { const s = xs.filter(Number.isFinite).sort((a, b) => a - b); return s.length ? q7(s, 0.5) : NaN; };
 
-for (const u of PRE.units) for (const st of u.states) if (isMasked(st)) throw new Error(`unit ${u.folder}: masked state ${st} (D-157)`);
 
 // --- shared tables: outcomes (processed BPS), locked demand counties, Treasury path
 const masked = new Set(maskedStates().map((m) => m.fips));
@@ -71,11 +73,13 @@ for (let o = 2002; o + 3 <= LAST_OUTCOME; o++) {
   }
   for (const [s, v] of st) for (const [t, x] of Object.entries(v)) noiseState.push({ state: s, o, t: t as ScoredType, e: logError(x.a, x.p) });
 }
+const noiseBucket = new Map<string, NoiseRow[]>();
+for (const r of noiseCounty) { const k = `${r.t}|${r.band}`; (noiseBucket.get(k) ?? noiseBucket.set(k, []).get(k)!).push(r); }
 const centred = (xs: number[]) => { const s = xs.sort((a, b) => a - b); const m = s.length ? q7(s, 0.5) : 0; return s.map((x) => x - m); };
 const poolCache = new Map<string, number[]>();
 function countyNoise(state: string, origin: number, t: ScoredType | "t14", band: string): number[] {
   const k = `${state}|${origin}|${t}|${band}`;
-  if (!poolCache.has(k)) poolCache.set(k, centred(noiseCounty.filter((r) => r.state !== state && r.o + 3 <= origin && r.t === t && r.band === band).map((r) => r.e)));
+  if (!poolCache.has(k)) poolCache.set(k, centred((noiseBucket.get(`${t}|${band}`) ?? []).filter((r) => r.state !== state && r.o + 3 <= origin).map((r) => r.e)));
   return poolCache.get(k)!;
 }
 function stateNoise(state: string, origin: number, t: ScoredType | "t14"): number[] {
@@ -85,13 +89,6 @@ function stateNoise(state: string, origin: number, t: ScoredType | "t14"): numbe
 }
 
 // --- one unit (folder, state): inputs, lots, margins by year, per-county outputs
-interface CountyOut {
-  state: string; geoid: string; origin: number; cls: string; singleUnitShare: number; targets: Alpha; pre: Record<ScoredType | "t14", number>;
-  ownerFloored: number; notConverged: number;
-  /** [grid][year][type] → draws (types u1, u2, u34), years o+1.. */
-  grid: Float32Array[][][]; origin14: Float32Array[]; years: number[];
-  karm?: Record<string, Float32Array[][][]>; // k → [grid][year][type]
-}
 
 async function prepUnit(folder: string, state: string, origin: number) {
   const landScale = (g: string) => { const h = hpi.get(g); const a = h?.get(origin), b = h?.get(2023); return a && b ? a / b : NaN; };
@@ -163,96 +160,174 @@ function calibrateWithOwner(cells: CellDraw[], targets: Alpha, owner: number, s:
   return { cal, own };
 }
 
-async function runUnit(folder: string, state: string, origin: number, centre: number, kArms: boolean): Promise<CountyOut[]> {
-  const U = await prepUnit(folder, state, origin);
-  const T0 = U.T1.T0, base = U.T1.draws;
-  const years = range(origin + 1, Math.min(origin + 5, LAST_OUTCOME));
-  const out: CountyOut[] = [];
-  for (const c of U.T1.counties) {
-    if (locked.has(c.geoid)) continue;
-    const P = prepCounty(U, c);
-    if (!P) { skipped.push(`${c.geoid}|${origin}`); continue; }
-    const kSets: Record<string, (d: DrawInputs) => number> = { drawn: (d) => remapK(d.k, centre) };
-    if (kArms) for (const k of K_ARMS) kSets[String(k)] = () => k;
-    const res: CountyOut = { state, geoid: c.geoid, origin, cls: c.cls, singleUnitShare: P.single, targets: P.targets, pre: P.pre, ownerFloored: 0, notConverged: 0, grid: [], origin14: [], years };
-    for (const [kname, kf] of Object.entries(kSets)) {
-      const dsAt = (T: number) => base.map((d) => ({ ...d, k: kf(d), treasury: T, treasury0: T0 }));
-      const originDs = dsAt(T0);
-      const cells0 = P.cellsAt(originDs), own0 = P.ownerAt(originDs);
-      const yearCells = years.map((y) => { const ds = dsAt(treasury.get(y)!); return { cells: P.cellsAt(ds), owner: P.ownerAt(ds) }; });
-      const gridOut: Float32Array[][][] = [], o14: Float32Array[] = [];
-      for (const { s, l } of GRID) {
-        const perYear = years.map(() => SCORED_TYPES.map(() => new Float32Array(DRAWS)));
-        const orig = new Float32Array(DRAWS);
-        for (let d = 0; d < DRAWS; d++) {
-          const lam = P.lam(l, d);
-          const { cal, own } = calibrateWithOwner(cells0[d]!, P.targets, own0[d]!, s, lam, ALLOWED);
-          if (P.targets.u1 - own <= 0.05 && kname === "drawn") res.ownerFloored++;
-          if (!cal.converged && kname === "drawn") res.notConverged++;
-          const u0 = unitsByType(cells0[d]!, cal.alpha, ALLOWED, s, lam);
-          const t0 = u0.u1 + own + u0.u2 + u0.u34;
-          orig[d] = t0 * capScale(t0, P.cap(d)); // capped as the horizon years are
-          years.forEach((_, yi) => {
-            const yc = yearCells[yi]!;
-            const u = unitsByType(yc.cells[d]!, cal.alpha, ALLOWED, s, lam);
-            const v = { u1: u.u1 + Math.min(yc.owner[d]!, u.vacantFree), u2: u.u2, u34: u.u34 };
-            const k = capScale(v.u1 + v.u2 + v.u34, P.cap(d));
-            SCORED_TYPES.forEach((t, ti) => { perYear[yi]![ti]![d] = v[t] * k; });
-          });
-        }
-        gridOut.push(perYear); o14.push(orig);
-      }
-      if (kname === "drawn") { res.grid = gridOut; res.origin14 = o14; } else (res.karm ??= {})[kname] = gridOut;
-    }
-    out.push(res);
-  }
-  return out;
-}
 
-const skipped: string[] = []; // counties with no anchor (no single-family homes, or a sealed or missing origin year)
-// --- run every unit
-const t0 = Date.now();
-if (values.dry) { // code check before registration: one small unit, origin calibration only, no outcome compared
-  const rows = await runUnit("data/asof/nh_adu_2017", "33", 2015, 0.75, true);
-  console.log(JSON.stringify({ counties: rows.length, owner_floored: rows.reduce((a, c) => a + c.ownerFloored, 0), not_converged: rows.reduce((a, c) => a + c.notConverged, 0),
-    years: rows[0]?.years, origin_vs_target_first_county: rows[0] ? { origin14_median: median([...rows[0].origin14[4]!]), target14: rows[0].targets.u1 + rows[0].targets.u2 + rows[0].targets.u34 } : null }));
+// =====================================================================================================================
+// Passes (registered run order; make turbo-t3): medians (per origin, parallel) → fit → draws (per origin, parallel) →
+// ktest → [draws at the chosen centre, if it moved] → score. Intermediate files live in outputs/turbo/t3/ (git-ignored).
+// =====================================================================================================================
+const T3DIR = "outputs/turbo/t3";
+mkdirSync(T3DIR, { recursive: true });
+const ORIGINS = PRE.national.origins;
+const dirOf = (o: number) => `${PRE.national.data_dir}/origin_${o}`;
+const yearsOf = (o: number, h: number) => range(o + 1, Math.min(o + h, LAST_OUTCOME));
+async function statesOf(o: number): Promise<string[]> {
+  const a = await read<{ geoid: string }>(dirOf(o), "acs5_housing");
+  const st = [...new Set(a.map((x) => String(x.geoid)).filter((g) => g.length === 5).map((g) => g.slice(0, 2)))].filter((s) => !masked.has(s)).sort();
+  for (const s of st) if (isMasked(s)) throw new Error(`masked state ${s} (D-157)`);
+  return st;
+}
+/** Per county and draw: calibrated constants at origin, then type units for each year (owner limit, caps). */
+function runCounty(U: Unit, P: NonNullable<ReturnType<typeof prepCounty>>, c: Unit["T1"]["counties"][number], kf: (d: DrawInputs) => number, years: number[],
+                   gridPts: { s: number; l: number }[], stats: { ownerFloored: number; notConverged: number }) {
+  const T0 = U.T1.T0, base = U.T1.draws;
+  const dsAt = (T: number) => base.map((d) => ({ ...d, k: kf(d), treasury: T, treasury0: T0 }));
+  const originDs = dsAt(T0);
+  const cells0 = P.cellsAt(originDs), own0 = P.ownerAt(originDs);
+  const yearCells = years.map((y) => { const ds = dsAt(treasury.get(y)!); return { cells: P.cellsAt(ds), owner: P.ownerAt(ds) }; });
+  return gridPts.map(({ s, l }) => {
+    const perYear = years.map(() => SCORED_TYPES.map(() => new Float32Array(DRAWS)));
+    const orig = new Float32Array(DRAWS);
+    for (let d = 0; d < DRAWS; d++) {
+      const lam = P.lam(l, d);
+      const { cal, own } = calibrateWithOwner(cells0[d]!, P.targets, own0[d]!, s, lam, ALLOWED);
+      if (P.targets.u1 - own <= 0.05) stats.ownerFloored++;
+      if (!cal.converged) stats.notConverged++;
+      const u0 = unitsByType(cells0[d]!, cal.alpha, ALLOWED, s, lam);
+      const t0 = u0.u1 + own + u0.u2 + u0.u34;
+      orig[d] = t0 * capScale(t0, P.cap(d)); // capped as the horizon years are
+      years.forEach((_, yi) => {
+        const yc = yearCells[yi]!;
+        const u = unitsByType(yc.cells[d]!, cal.alpha, ALLOWED, s, lam);
+        const v = { u1: u.u1 + Math.min(yc.owner[d]!, u.vacantFree), u2: u.u2, u34: u.u34 };
+        const k = capScale(v.u1 + v.u2 + v.u34, P.cap(d));
+        SCORED_TYPES.forEach((t, ti) => { perYear[yi]![ti]![d] = v[t] * k; });
+      });
+    }
+    return { perYear, orig };
+  });
+}
+const sum3of = (perYear: Float32Array[][], ti: number) => Float32Array.from({ length: DRAWS }, (_, d) => { let s = 0; for (let yi = 0; yi < Math.min(3, perYear.length); yi++) s += perYear[yi]![ti]![d]!; return s; });
+
+const PASS = values.pass ?? "dry";
+
+// ---------- pass: dry (code check before registration; one state, origin calibration only, no outcome compared)
+if (PASS === "dry") {
+  const o = ORIGINS.at(-1)!, U = await prepUnit(dirOf(o), "33", o);
+  const stats = { ownerFloored: 0, notConverged: 0 };
+  let first: { origin14_median: number; target14: number } | null = null, n = 0;
+  for (const c of U.T1.counties) {
+    if (locked.has(c.geoid)) continue; const P = prepCounty(U, c); if (!P) continue; n++;
+    const [g] = runCounty(U, P, c, (d) => d.k, [], [{ s: 0.2, l: 0.75 }], stats);
+    first ??= { origin14_median: median([...g!.orig]), target14: P.targets.u1 + P.targets.u2 + P.targets.u34 };
+  }
+  console.log(JSON.stringify({ origin: o, counties: n, ...stats, first }));
   process.exit(0);
 }
-const kOrigins = new Set(PRE.pass_through_test.origins);
-let all: CountyOut[] = [];
-for (const u of PRE.units) for (const st of u.states) {
-  const rows = await runUnit(u.folder, st, u.origin, 0.75, kOrigins.has(u.origin));
-  all = all.concat(rows);
-  console.log(`  ${u.folder} ${st} o=${u.origin}: ${rows.length} counties (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+
+// ---------- pass: medians (origin o): the nine grid points' median three-year type sums, for the nest-scale fit
+if (PASS === "medians") {
+  const o = Number(values.origin);
+  if (!ORIGINS.includes(o)) throw new Error(`--origin must be one of ${ORIGINS.join(", ")}`);
+  const out: { state: string; geoid: string; origin: number; med: number[][] }[] = [];
+  const stats = { ownerFloored: 0, notConverged: 0 };
+  for (const st of await statesOf(o)) {
+    const U = await prepUnit(dirOf(o), st, o);
+    for (const c of U.T1.counties) {
+      if (locked.has(c.geoid)) continue; const P = prepCounty(U, c); if (!P) continue;
+      const res = runCounty(U, P, c, (d) => d.k, yearsOf(o, 3), GRID, stats);
+      out.push({ state: st, geoid: c.geoid, origin: o, med: res.map((g) => SCORED_TYPES.map((_, ti) => +median([...sum3of(g.perYear, ti)]).toFixed(4))) });
+    }
+  }
+  writeFileSync(`${T3DIR}/medians_${o}.json`, JSON.stringify({ origin: o, draws: DRAWS, ...stats, rows: out }) + "\n");
+  console.log(`  medians ${o}: ${out.length} counties`);
+  process.exit(0);
 }
 
-// --- helpers on stored draws
-const sum3 = (c: CountyOut, gi: number, ti: number, arm?: string): Float64Array => {
-  const src = arm ? c.karm![arm]![gi]! : c.grid[gi]!;
-  const n = Math.min(3, c.years.length);
-  return Float64Array.from({ length: DRAWS }, (_, d) => { let s = 0; for (let yi = 0; yi < n; yi++) s += src[yi]![ti]![d]!; return s; });
-};
-const sum14 = (c: CountyOut, gi: number, arm?: string) => { const a = sum3(c, gi, 0, arm), b = sum3(c, gi, 1, arm), e = sum3(c, gi, 2, arm); return a.map((x, i) => x + b[i]! + e[i]!); };
-const actual3 = (c: CountyOut, t: ScoredType | "t14") => (c.years.length >= 3 ? sumYears(c.geoid, c.years.slice(0, 3), t) : null);
-
-// --- 1. nest-scale fit, leave-one-state-out and origin-safe
-const fitted = new Map<string, { gi: number; s: number; l: number; training_rows: number }>();
-for (const key of new Set(all.map((c) => `${c.state}|${c.origin}`))) {
-  const [st, oS] = key.split("|"); const o = Number(oS);
-  const train = all.filter((c) => c.state !== st && c.origin + 3 <= o);
-  if (!train.length) { fitted.set(key, { gi: GRID.findIndex((x) => x.s === 0.2 && x.l === 0.75), s: 0.2, l: 0.75, training_rows: 0 }); continue; }
-  let best = { gi: -1, err: Infinity, n: 0 };
-  GRID.forEach((_, gi) => {
-    let e = 0, n = 0;
-    for (const c of train) SCORED_TYPES.forEach((t, ti) => { const y = actual3(c, t); if (y === null) return; e += Math.abs(logError(y, median([...sum3(c, gi, ti)]))); n++; });
-    if (n && e / n < best.err) best = { gi, err: e / n, n };
-  });
-  fitted.set(key, { gi: best.gi, s: GRID[best.gi]!.s, l: GRID[best.gi]!.l, training_rows: best.n });
+// ---------- pass: fit — nest scales per state and origin, leave-one-state-out, training windows ending by the origin
+const actualSum = (g: string, o: number, t: ScoredType | "t14") => sumYears(g, yearsOf(o, 3), t);
+if (PASS === "fit") {
+  const med = ORIGINS.flatMap((o) => (JSON.parse(readFileSync(`${T3DIR}/medians_${o}.json`, "utf8")) as { rows: { state: string; geoid: string; origin: number; med: number[][] }[] }).rows);
+  const withY = med.map((r) => ({ ...r, y: SCORED_TYPES.map((t) => actualSum(r.geoid, r.origin, t)) }));
+  const keys = new Set([...med.map((r) => `${r.state}|${r.origin}`), ...PRE.retrocasts_fit_keys]);
+  const fitted: Record<string, { gi: number; s: number; l: number; training_rows: number; training_mean_abs_log_error: number | null }> = {};
+  for (const key of keys) {
+    const [st, oS] = key.split("|"); const o = Number(oS);
+    const train = withY.filter((r) => r.state !== st && r.origin + 3 <= o);
+    let best = { gi: GRID.findIndex((x) => x.s === 0.2 && x.l === 0.75), err: Infinity, n: 0 };
+    if (train.length) GRID.forEach((_, gi) => {
+      let e = 0, n = 0;
+      for (const r of train) SCORED_TYPES.forEach((_, ti) => { const y = r.y[ti]; if (y === null || y === undefined) return; e += Math.abs(logError(y, r.med[gi]![ti]!)); n++; });
+      if (n && e / n < best.err) best = { gi, err: e / n, n };
+    });
+    fitted[key] = { gi: best.gi, s: GRID[best.gi]!.s, l: GRID[best.gi]!.l, training_rows: best.n, training_mean_abs_log_error: Number.isFinite(best.err) ? +best.err.toFixed(4) : null };
+  }
+  writeFileSync(`${T3DIR}/fitted.json`, JSON.stringify(fitted, null, 1) + "\n");
+  console.log(`  fit: ${Object.keys(fitted).length} state-origins`);
+  process.exit(0);
 }
-const gOf = (c: CountyOut) => fitted.get(`${c.state}|${c.origin}`)!.gi;
+const fitted = JSON.parse(readFileSync(`${T3DIR}/fitted.json`, "utf8")) as Record<string, { gi: number; s: number; l: number; training_rows: number; training_mean_abs_log_error: number | null }>;
 
-// --- forecast quantiles (registered, amended before scoring): noise defined on log(y + 1) is applied as (x + 1) e^e − 1;
-// each row draws its noise picks from its own seeded stream (common random numbers across arms)
+// ---------- pass: draws (origin o, centre c): at the fitted nest scales, every draw; k arms on the k-test origins
+// Layout per county (Float32, DRAWS each): sum3 u1, u2, u34 | per-year 1-4 totals × 5 (NaN past the data) | origin 1-4 |
+// k 0.5 sum3 × 3 | k 0.75 sum3 × 3 | k 1.0 sum3 × 3 (NaN when not run)
+const SLOTS = 3 + 5 + 1 + 9;
+const drawsFile = (o: number, c: number) => `${T3DIR}/draws_${o}_${c}`;
+if (PASS === "draws") {
+  const o = Number(values.origin), centre = Number(values.centre ?? "0.75");
+  if (!ORIGINS.includes(o)) throw new Error(`--origin must be one of ${ORIGINS.join(", ")}`);
+  const kArms = centre === 0.75 && PRE.pass_through_test.origins.includes(o);
+  const meta: { state: string; geoid: string; origin: number; cls: string; single: number; pre: Record<string, number>; years: number[] }[] = [];
+  const chunks: Float32Array[] = [];
+  const stats = { ownerFloored: 0, notConverged: 0 };
+  let skipped = 0;
+  for (const st of await statesOf(o)) {
+    const U = await prepUnit(dirOf(o), st, o);
+    const f = fitted[`${st}|${o}`]!;
+    for (const c of U.T1.counties) {
+      if (locked.has(c.geoid)) continue; const P = prepCounty(U, c); if (!P) { skipped++; continue; }
+      const years = yearsOf(o, 5);
+      const buf = new Float32Array(SLOTS * DRAWS).fill(NaN);
+      const [g] = runCounty(U, P, c, (d) => remapK(d.k, centre), years, [{ s: f.s, l: f.l }], stats);
+      SCORED_TYPES.forEach((_, ti) => buf.set(sum3of(g!.perYear, ti), ti * DRAWS));
+      years.forEach((_, yi) => buf.set(Float32Array.from({ length: DRAWS }, (_, d) => g!.perYear[yi]![0]![d]! + g!.perYear[yi]![1]![d]! + g!.perYear[yi]![2]![d]!), (3 + yi) * DRAWS));
+      buf.set(g!.orig, 8 * DRAWS);
+      if (kArms) K_ARMS.forEach((k, ai) => {
+        const [gk] = runCounty(U, P, c, () => k, yearsOf(o, 3), [{ s: f.s, l: f.l }], { ownerFloored: 0, notConverged: 0 });
+        SCORED_TYPES.forEach((_, ti) => buf.set(sum3of(gk!.perYear, ti), (9 + 3 * ai + ti) * DRAWS));
+      });
+      meta.push({ state: st, geoid: c.geoid, origin: o, cls: c.cls, single: P.single, pre: P.pre, years });
+      chunks.push(buf);
+    }
+  }
+  const all = new Float32Array(chunks.length * SLOTS * DRAWS);
+  chunks.forEach((b, i) => all.set(b, i * SLOTS * DRAWS));
+  writeFileSync(`${drawsFile(o, centre)}.bin`, Buffer.from(all.buffer));
+  writeFileSync(`${drawsFile(o, centre)}.json`, JSON.stringify({ origin: o, centre, draws: DRAWS, slots: SLOTS, k_arms: kArms, skipped_no_anchor: skipped, ...stats, counties: meta }) + "\n");
+  console.log(`  draws ${o} (centre ${centre}): ${meta.length} counties, ${skipped} without anchor`);
+  process.exit(0);
+}
+
+// ---------- shared by ktest and score: load the stored draws
+interface Stored { state: string; geoid: string; origin: number; cls: string; single: number; pre: Record<ScoredType | "t14", number>; years: number[]; buf: Float32Array }
+function loadDraws(centre: number): { rows: Stored[]; stats: { ownerFloored: number; notConverged: number; skipped: number } } {
+  const rows: Stored[] = []; const stats = { ownerFloored: 0, notConverged: 0, skipped: 0 };
+  for (const o of ORIGINS) {
+    const m = JSON.parse(readFileSync(`${drawsFile(o, centre)}.json`, "utf8")) as { draws: number; counties: Omit<Stored, "buf">[]; ownerFloored: number; notConverged: number; skipped_no_anchor: number };
+    if (m.draws !== DRAWS) throw new Error(`draws file ${o}: ${m.draws} draws, expected ${DRAWS}`);
+    const b = readFileSync(`${drawsFile(o, centre)}.bin`);
+    const all = new Float32Array(b.buffer, b.byteOffset, b.byteLength / 4);
+    m.counties.forEach((c, i) => rows.push({ ...c, buf: all.subarray(i * SLOTS * DRAWS, (i + 1) * SLOTS * DRAWS) }));
+    stats.ownerFloored += m.ownerFloored; stats.notConverged += m.notConverged; stats.skipped += m.skipped_no_anchor;
+  }
+  return { rows, stats };
+}
+const slot = (c: Stored, s: number) => c.buf.subarray(s * DRAWS, (s + 1) * DRAWS);
+const sum3 = (c: Stored, ti: number, arm?: number) => slot(c, arm === undefined ? ti : 9 + 3 * arm + ti);
+const sum14 = (c: Stored, arm?: number) => { const a = sum3(c, 0, arm), b = sum3(c, 1, arm), e = sum3(c, 2, arm); return Float64Array.from(a, (x, i) => x + b[i]! + e[i]!); };
+const actual3 = (c: Stored, t: ScoredType | "t14") => (c.years.length >= 3 ? sumYears(c.geoid, c.years.slice(0, 3), t) : null);
+
+
+// ---------- forecast quantiles (registered): noise on log(y + 1), applied as (x + 1) e^e − 1; per-row seeded streams
 type Q = { p10: number; p25: number; p50: number; p75: number; p90: number };
 const qOf = (xs: number[]): Q => { xs.sort((a, b) => a - b); return { p10: q7(xs, 0.1), p25: q7(xs, 0.25), p50: q7(xs, 0.5), p75: q7(xs, 0.75), p90: q7(xs, 0.9) }; };
 function layerQ(drawsArr: ArrayLike<number>, noise: number[], key: string): Q {
@@ -265,26 +340,24 @@ function layerQ(drawsArr: ArrayLike<number>, noise: number[], key: string): Q {
 const persistQ = (p: number, noise: number[]): Q => noise.length
   ? { p10: applyLogNoise(p, q7(noise, 0.1)), p25: applyLogNoise(p, q7(noise, 0.25)), p50: p, p75: applyLogNoise(p, q7(noise, 0.75)), p90: applyLogNoise(p, q7(noise, 0.9)) }
   : { p10: p, p25: p, p50: p, p75: p, p90: p };
-/** WIS (D-207; Bracher et al. 2021), K = 2 (80% and 50% ranges) and the median, on log(units + 1). */
-function wis(y: number, q: Q): number {
+function wis(y: number, q: Q): number { // D-207: K = 2 (80% and 50% ranges) and the median, on log(units + 1)
   const L = (x: number) => Math.log(x + 1), ly = L(y);
   const is = (lo: number, hi: number, al: number) => L(hi) - L(lo) + (ly < L(lo) ? (2 / al) * (L(lo) - ly) : 0) + (ly > L(hi) ? (2 / al) * (ly - L(hi)) : 0);
   return (0.5 * Math.abs(ly - L(q.p50)) + 0.1 * is(q.p10, q.p90, 0.2) + 0.25 * is(q.p25, q.p75, 0.5)) / 2.5;
 }
-
-type Scored = { state: string; geoid: string; origin: number; t: string; y: number; L: Q; P: Q };
-function scoreRows(cs: CountyOut[], gi: (c: CountyOut) => number, arm?: string, withTotal = false): Scored[] {
+type Scored = { state: string; geoid: string; origin: number; t: string; y: number; L: Q; P: Q; cls?: string; band?: string };
+function scoreRows(cs: Stored[], arm?: number, withTotal = false): Scored[] {
   const rows: Scored[] = [];
   for (const c of cs) {
     for (const [ti, t] of SCORED_TYPES.entries()) {
       const y = actual3(c, t); if (y === null) continue;
-      const nz = countyNoise(c.state, c.origin, t, BAND(c.pre[t] / 3));
-      rows.push({ state: c.state, geoid: c.geoid, origin: c.origin, t, y, L: layerQ(sum3(c, gi(c), ti, arm), nz, `${c.geoid}|${c.origin}|${t}`), P: persistQ(c.pre[t], nz) });
+      const band = BAND(c.pre[t] / 3), nz = countyNoise(c.state, c.origin, t, band);
+      rows.push({ state: c.state, geoid: c.geoid, origin: c.origin, t, y, cls: c.cls, band, L: layerQ(sum3(c, ti, arm), nz, `${c.geoid}|${c.origin}|${t}`), P: persistQ(c.pre[t], nz) });
     }
     if (withTotal) { // the 1-4 total (reported, not in the pooled gates)
       const y = actual3(c, "t14"); if (y === null) continue;
-      const nz = countyNoise(c.state, c.origin, "t14", BAND(c.pre.t14 / 3));
-      rows.push({ state: c.state, geoid: c.geoid, origin: c.origin, t: "t14", y, L: layerQ(sum14(c, gi(c), arm), nz, `${c.geoid}|${c.origin}|t14`), P: persistQ(c.pre.t14, nz) });
+      const band = BAND(c.pre.t14 / 3), nz = countyNoise(c.state, c.origin, "t14", band);
+      rows.push({ state: c.state, geoid: c.geoid, origin: c.origin, t: "t14", y, cls: c.cls, band, L: layerQ(sum14(c, arm), nz, `${c.geoid}|${c.origin}|t14`), P: persistQ(c.pre.t14, nz) });
     }
   }
   return rows;
@@ -297,97 +370,101 @@ function gates(rows: Scored[], margins: { is: number }, level: "county" | "state
   const cL = rows.map((r) => inside(r.y, r.L)), cP = rows.map((r) => inside(r.y, r.P));
   const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / Math.max(1, x.length);
   const isGate = noWorse(isL, isP, cl, margins.is, true);
-  // bias: |mean signed error|, paired SE from the signed errors' difference
   const biasL = Math.abs(mean(eL)), biasP = Math.abs(mean(eP));
   const bSE = noWorse(eL.map((x) => Math.sign(mean(eL)) * x), eP.map((x) => Math.sign(mean(eP)) * x), cl, 0.02, false);
   const covL = mean(cL), covP = mean(cP), cm = level === "county" ? 0.02 : 0.03;
   const covGap = Math.abs(covL - 0.8) - Math.abs(covP - 0.8);
   const covSE = noWorse(cL.map((x) => Math.sign(0.8 - covL) * -x), cP.map((x) => Math.sign(0.8 - covP) * -x), cl, cm, false).se;
   const r4 = (x: number) => +x.toFixed(4);
+  const w = rows.every((r) => Number.isFinite(r.L.p25)) ? { layer: r4(mean(rows.map((r) => wis(r.y, r.L)))), comparator: r4(mean(rows.map((r) => wis(r.y, r.P)))) } : null;
   return {
     rows: rows.length, states: new Set(cl).size,
     interval_score_80: { layer: r4(mean(isL)), comparator: r4(mean(isP)), delta: r4(isGate.delta), se: r4(isGate.se), margin: r4(isGate.limit), pass_d211: isGate.pass, pass_d191_one_se: isGate.delta <= isGate.se },
     bias_mean_log_error: { layer: r4(mean(eL)), comparator: r4(mean(eP)), abs_delta: r4(biasL - biasP), margin: 0.02, se: r4(bSE.se), pass_d211: biasL - biasP <= 0.02 && Number.isFinite(bSE.se) && !(biasL - biasP > 2 * bSE.se), pass_d191_one_se: biasL - biasP <= bSE.se },
     coverage_80: { layer: r4(covL), comparator: r4(covP), gap_delta: r4(covGap), margin: cm, se: r4(covSE), pass_d211: covGap <= cm && Number.isFinite(covSE) && !(covGap > 2 * covSE), pass_d191_one_se: covGap <= covSE },
-    wis_reported: { layer: r4(mean(rows.map((r) => wis(r.y, r.L)))), comparator: r4(mean(rows.map((r) => wis(r.y, r.P)))) },
-    clusters: isGate.clusters,
+    wis_reported: w, clusters: isGate.clusters,
   };
 }
 const allPass = (g: ReturnType<typeof gates>) => g.interval_score_80.pass_d211 && g.bias_mean_log_error.pass_d211 && g.coverage_80.pass_d211;
-function stateRows(rows: Scored[], cs: CountyOut[], gi: (c: CountyOut) => number, arm?: string): Scored[] {
+function stateRows(rows: Scored[], cs: Stored[], arm?: number): Scored[] {
+  const byKey = new Map<string, Scored[]>();
+  for (const r of rows) { const k = `${r.state}|${r.origin}|${r.t}`; (byKey.get(k) ?? byKey.set(k, []).get(k)!).push(r); }
+  const csBy = new Map(cs.map((c) => [`${c.geoid}|${c.origin}`, c]));
   const out: Scored[] = [];
-  const keys = new Set(rows.map((r) => `${r.state}|${r.origin}|${r.t}`));
-  for (const k of keys) {
+  for (const [k, rs] of byKey) {
     const [st, oS, t] = k.split("|"); const o = Number(oS); const ti = SCORED_TYPES.indexOf(t as ScoredType);
-    const rs = rows.filter((r) => r.state === st && r.origin === o && r.t === t);
-    const ids = new Set(rs.map((r) => r.geoid));
-    const members = cs.filter((c) => c.state === st && c.origin === o && ids.has(c.geoid));
     const dsum = new Float64Array(DRAWS); let p = 0;
-    for (const c of members) { const s3 = sum3(c, gi(c), ti, arm); for (let d = 0; d < DRAWS; d++) dsum[d]! += s3[d]!; p += c.pre[t as ScoredType]; }
-    const y = rs.reduce((a, r) => a + r.y, 0);
+    for (const r of rs) { const c = csBy.get(`${r.geoid}|${o}`)!; const s3 = ti >= 0 ? sum3(c, ti, arm) : sum14(c, arm); for (let d = 0; d < DRAWS; d++) dsum[d]! += s3[d]!; p += c.pre[t as ScoredType]; }
     const nz = stateNoise(st!, o, t as ScoredType);
-    out.push({ state: st!, geoid: st!, origin: o, t: t!, y, L: layerQ(dsum, nz, `S|${st}|${o}|${t}`), P: persistQ(p, nz) });
+    out.push({ state: st!, geoid: st!, origin: o, t: t!, y: rs.reduce((a, r) => a + r.y, 0), L: layerQ(dsum, nz, `S|${k}`), P: persistQ(p, nz) });
   }
   return out;
 }
 
-if (values.only === "fit") { console.log(JSON.stringify(Object.fromEntries(fitted))); process.exit(0); }
-
-// --- 2. pass-through test (origins with outcome windows ending by 2021)
-const kRowsAll = (arm: string) => scoreRows(all.filter((c) => kOrigins.has(c.origin)), gOf, arm);
-const kBase = kRowsAll("0.75");
-const kRes: Record<string, unknown> = {};
-const beats: Record<string, boolean> = {};
-for (const arm of ["0.5", "1"]) {
-  const r = kRowsAll(arm);
-  const a = r.map((x) => intervalScore80(x.y, x.L.p10, x.L.p90)), b = kBase.map((x) => intervalScore80(x.y, x.L.p10, x.L.p90));
-  const d = a.map((x, i) => x - b[i]!);
-  const { mean, se } = clusteredMean(d, r.map((x) => x.state));
-  const baseMean = b.reduce((p, q) => p + q, 0) / b.length;
-  beats[arm] = -mean > 0.01 * baseMean && -mean > 2 * se;
-  kRes[`k_${arm}`] = { interval_score_80: +(a.reduce((p, q) => p + q, 0) / a.length).toFixed(4), vs_0_75: +baseMean.toFixed(4), delta: +mean.toFixed(4), se: +se.toFixed(4), beats_0_75: beats[arm] };
-}
-const centre = beats["0.5"] && !beats["1"] ? 0.625 : beats["1"] && !beats["0.5"] ? 0.875 : 0.75;
-kRes.rows = kBase.length; kRes.chosen_centre = centre;
-console.log(`  k test: ${JSON.stringify(kRes)}`);
-if (centre !== 0.75) {
-  console.log("  centre moved: recomputing with the new centre");
-  all = [];
-  for (const u of PRE.units) for (const st of u.states) all = all.concat(await runUnit(u.folder, st, u.origin, centre, false));
+// ---------- pass: ktest — the pass-through rule (§9.4a) on origins whose outcome windows end by 2021
+if (PASS === "ktest") {
+  const { rows: cs } = loadDraws(0.75);
+  const kc = cs.filter((c) => PRE.pass_through_test.origins.includes(c.origin));
+  const base = scoreRows(kc, 1);
+  const res: Record<string, unknown> = {}; const beats: Record<string, boolean> = {};
+  for (const [arm, name] of [[0, "0.5"], [2, "1"]] as const) {
+    const r = scoreRows(kc, arm);
+    const a = r.map((x) => intervalScore80(x.y, x.L.p10, x.L.p90)), b = base.map((x) => intervalScore80(x.y, x.L.p10, x.L.p90));
+    const { mean, se } = clusteredMean(a.map((x, i) => x - b[i]!), r.map((x) => x.state));
+    const bm = b.reduce((p, q) => p + q, 0) / b.length;
+    beats[name] = -mean > 0.01 * bm && -mean > 2 * se;
+    res[`k_${name}`] = { interval_score_80: +(a.reduce((p, q) => p + q, 0) / a.length).toFixed(4), k_0_75: +bm.toFixed(4), delta: +mean.toFixed(4), se: +se.toFixed(4), beats_0_75: beats[name] };
+  }
+  const centre = beats["0.5"] && !beats["1"] ? 0.625 : beats["1"] && !beats["0.5"] ? 0.875 : 0.75;
+  writeFileSync(`${T3DIR}/centre.json`, JSON.stringify({ centre, rows: base.length, ...res }) + "\n");
+  console.log(`  k test: centre ${centre} ${JSON.stringify(res)}`);
+  process.exit(0);
 }
 
-// --- 3. primary mix back-test
-const primWithTotal = scoreRows(all, gOf, undefined, true);
+// ---------- pass: score
+if (PASS !== "score") throw new Error(`unknown --pass ${PASS}`);
+const kres = JSON.parse(readFileSync(`${T3DIR}/centre.json`, "utf8")) as { centre: number };
+const centre = kres.centre;
+const { rows: all, stats } = loadDraws(centre);
+const t0 = Date.now();
+
+// primary mix back-test
+const primWithTotal = scoreRows(all, undefined, true);
 const prim = primWithTotal.filter((r) => r.t !== "t14"), primTotal = primWithTotal.filter((r) => r.t === "t14");
-const stableRows = new Set((JSON.parse(readFileSync("outputs/turbo/t3/stable_rows.json", "utf8")) as { keys: string[] }).keys); // geoid|origin, E-155 windows o-2..o+3
-const primState = stateRows(prim, all, gOf);
+const primState = stateRows(prim, all);
+const stableRows = new Set((JSON.parse(readFileSync(`${T3DIR}/stable_rows.json`, "utf8")) as { keys: string[] }).keys);
 const mm = prim.filter((r) => r.t !== "u1"), mmState = primState.filter((r) => r.t !== "u1");
+const by = <K extends string>(rows: Scored[], f: (r: Scored) => K) => { const m: Record<string, Scored[]> = {}; for (const r of rows) (m[f(r)] ??= []).push(r); return m; };
+const gatesBy = (rows: Scored[], f: (r: Scored) => string) => Object.fromEntries(Object.entries(by(rows, f)).sort().map(([k, rs]) => [k, gates(rs, { is: 0.01 }, "county")]));
 const primary = {
   county_pooled: gates(prim, { is: 0.01 }, "county"), state_pooled: gates(primState, { is: 0.03 }, "state"),
   missing_middle_county: gates(mm, { is: 0.01 }, "county"), missing_middle_state: gates(mmState, { is: 0.03 }, "state"),
-  by_type_county: Object.fromEntries(SCORED_TYPES.map((t) => [t, gates(prim.filter((r) => r.t === t), { is: 0.01 }, "county")])),
   total_1_4_county_reported: gates(primTotal, { is: 0.01 }, "county"),
   stable_reporters_county_reported: gates(prim.filter((r) => stableRows.has(`${r.geoid}|${r.origin}`)), { is: 0.01 }, "county"),
-  by_origin_county: Object.fromEntries([...new Set(prim.map((r) => r.origin))].map((o) => [o, gates(prim.filter((r) => r.origin === o), { is: 0.01 }, "county")])),
+  by_type_county: gatesBy(prim, (r) => r.t),
+  by_county_type_county: gatesBy(prim, (r) => r.cls!),
+  by_size_band_county: gatesBy(prim, (r) => r.band!),
+  by_origin_county: gatesBy(prim, (r) => String(r.origin)),
+  by_type_state: Object.fromEntries(SCORED_TYPES.map((t) => [t, gates(primState.filter((r) => r.t === t), { is: 0.03 }, "state")])),
 };
 const primaryPass = allPass(primary.county_pooled) && allPass(primary.state_pooled);
-const shareErr = (() => { // mean absolute error of the 2 + 3-4 unit share of 1-4 units (reporting)
-  const by = new Map<string, Record<string, Scored>>();
-  for (const r of prim) { const k = `${r.geoid}|${r.origin}`; const m = by.get(k) ?? {}; m[r.t] = r; by.set(k, m); }
+const shareErr = (() => {
+  const g = new Map<string, Record<string, Scored>>();
+  for (const r of prim) { const k = `${r.geoid}|${r.origin}`; const m = g.get(k) ?? {}; m[r.t] = r; g.set(k, m); }
   let eL = 0, eP = 0, n = 0;
-  for (const m of by.values()) { if (!m.u1 || !m.u2 || !m.u34) continue; const y = m.u1.y + m.u2.y + m.u34.y; if (!(y > 0)) continue;
+  for (const m of g.values()) { if (!m.u1 || !m.u2 || !m.u34) continue; const y = m.u1.y + m.u2.y + m.u34.y; if (!(y > 0)) continue;
     const sh = (m.u2.y + m.u34.y) / y, l = m.u1.L.p50 + m.u2.L.p50 + m.u34.L.p50, p = m.u1.P.p50 + m.u2.P.p50 + m.u34.P.p50;
     eL += Math.abs((l > 0 ? (m.u2.L.p50 + m.u34.L.p50) / l : 0) - sh); eP += Math.abs((p > 0 ? (m.u2.P.p50 + m.u34.P.p50) / p : 0) - sh); n++; }
   return { county_origins: n, layer: +(eL / n).toFixed(4), persistence: +(eP / n).toFixed(4) };
 })();
 
-// --- 4. levels rate-response arm vs the current model (outputs/g0/bt_rows.json)
+// levels rate-response arm vs the current model (outputs/g0/bt_rows.json)
 const bt = (JSON.parse(readFileSync("outputs/g0/bt_rows.json", "utf8")) as { rows: { o: number; g: string; a: number; m: number; p10: number; p90: number }[] }).rows;
 const ratio = new Map<string, number>();
 for (const c of all) {
   if (c.years.length < 5) continue;
-  const gi = gOf(c), src = c.grid[gi]!, r = new Float64Array(DRAWS);
-  for (let d = 0; d < DRAWS; d++) { let s = 0; for (let yi = 0; yi < 5; yi++) for (let ti = 0; ti < 3; ti++) s += src[yi]![ti]![d]!; r[d] = c.origin14[gi]![d]! > 0 ? s / (5 * c.origin14[gi]![d]!) : 1; }
+  const o14 = slot(c, 8), r = new Float64Array(DRAWS);
+  for (let d = 0; d < DRAWS; d++) { let s = 0; for (let yi = 0; yi < 5; yi++) s += slot(c, 3 + yi)[d]!; r[d] = o14[d]! > 0 ? s / (5 * o14[d]!) : 1; }
   ratio.set(`${c.geoid}|${c.origin}`, median([...r]));
 }
 const l1rows: Scored[] = [];
@@ -395,61 +472,60 @@ for (const r of bt) {
   const g = String(r.g).padStart(5, "0"), k = `${g}|${r.o}`;
   if (!ratio.has(k) || masked.has(g.slice(0, 2)) || locked.has(g)) continue;
   const x = ratio.get(k)!;
-  l1rows.push({ state: g.slice(0, 2), geoid: g, origin: r.o, t: "total", y: r.a, L: { p10: r.p10 * x, p25: NaN, p50: r.m * x, p75: NaN, p90: r.p90 * x }, P: { p10: r.p10, p25: NaN, p50: r.m, p75: NaN, p90: r.p90 } }); // bt_rows keep p10/p50/p90 only: no WIS
+  l1rows.push({ state: g.slice(0, 2), geoid: g, origin: r.o, t: "total", y: r.a, L: { p10: r.p10 * x, p25: NaN, p50: r.m * x, p75: NaN, p90: r.p90 * x }, P: { p10: r.p10, p25: NaN, p50: r.m, p75: NaN, p90: r.p90 } });
 }
-const l1State = [...new Set(l1rows.map((r) => `${r.state}|${r.origin}`))].map((k) => {
-  const rs = l1rows.filter((r) => `${r.state}|${r.origin}` === k);
+const l1State = Object.entries(by(l1rows, (r) => `${r.state}|${r.origin}`)).map(([, rs]) => {
   const s = (f: (r: Scored) => number) => rs.reduce((a, r) => a + f(r), 0);
   return { state: rs[0]!.state, geoid: rs[0]!.state, origin: rs[0]!.origin, t: "total", y: s((r) => r.y),
     L: { p10: s((r) => r.L.p10), p25: NaN, p50: s((r) => r.L.p50), p75: NaN, p90: s((r) => r.L.p90) }, P: { p10: s((r) => r.P.p10), p25: NaN, p50: s((r) => r.P.p50), p75: NaN, p90: s((r) => r.P.p90) } };
 });
 const levels = { county: l1rows.length ? gates(l1rows, { is: 0.01 }, "county") : null, state: l1State.length ? gates(l1State, { is: 0.03 }, "state") : null,
-  note: "state level sums the county quantiles (a conservative, too-wide state range for both arms alike)", ratio_median: +median([...ratio.values()]).toFixed(4) };
+  by_origin_county: gatesBy(l1rows, (r) => String(r.origin)),
+  notes: ["state level sums the county quantiles (too wide for both arms alike)", "no WIS: the current model's rows keep p10, p50 and p90 only", "r applies to the whole total, 5+ units included"],
+  ratio_median: +median([...ratio.values()]).toFixed(4) };
 
-// --- 5. rate check 2021 → 2023 (origin 2019 unit)
-const stable = new Set((JSON.parse(readFileSync("outputs/turbo/t3/stable_2019_2023.json", "utf8")) as { geoids: string[] }).geoids);
+// rate check 2021 → 2023 (origin 2019, every scored state)
+const stable = new Set((JSON.parse(readFileSync(`${T3DIR}/stable_2019_2023.json`, "utf8")) as { geoids: string[] }).geoids);
 const builder = JSON.parse(readFileSync("validation/builder_rule.json", "utf8")) as { factor_by_start_year: Record<string, number> };
+if (builder.factor_by_start_year["2019"] === undefined) throw new Error("builder_rule.json: no factor for start year 2019");
+const stTot = new Map<string, Map<number, number>>();
+for (const r of allPermits) { const s = r.geoid.slice(0, 2); const m = stTot.get(s) ?? new Map(); m.set(r.year, (m.get(r.year) ?? 0) + u14(r)); stTot.set(s, m); }
 const rateStates: Record<string, unknown> = {};
 let insideN = 0, isLsum = 0, isBsum = 0, nStates = 0;
-for (const st of ["06", "24", "41"]) {
+for (const st of [...new Set(all.filter((c) => c.origin === 2019).map((c) => c.state))].sort()) {
   const cs = all.filter((c) => c.origin === 2019 && c.state === st && stable.has(c.geoid) && sumYears(c.geoid, [2021], "t14") !== null && sumYears(c.geoid, [2023], "t14") !== null);
   if (!cs.length) continue;
   const y21 = cs.reduce((a, c) => a + sumYears(c.geoid, [2021], "t14")!, 0), y23 = cs.reduce((a, c) => a + sumYears(c.geoid, [2023], "t14")!, 0);
   const obs = Math.log((y23 + 1) / (y21 + 1));
   const lch = new Float64Array(DRAWS);
-  for (let d = 0; d < DRAWS; d++) { let a21 = 0, a23 = 0; for (const c of cs) { const src = c.grid[gOf(c)]!; const i21 = c.years.indexOf(2021), i23 = c.years.indexOf(2023);
-    for (let ti = 0; ti < 3; ti++) { a21 += src[i21]![ti]![d]!; a23 += src[i23]![ti]![d]!; } } lch[d] = Math.log((a23 + 1) / (a21 + 1)); }
+  for (let d = 0; d < DRAWS; d++) { let a21 = 0, a23 = 0; for (const c of cs) { a21 += slot(c, 3 + c.years.indexOf(2021))[d]!; a23 += slot(c, 3 + c.years.indexOf(2023))[d]!; } lch[d] = Math.log((a23 + 1) / (a21 + 1)); }
   const nz: number[] = [];
-  { const ss = new Map<string, Map<number, number>>(); for (const r of allPermits) { if (r.geoid.slice(0, 2) === st) continue; const m = ss.get(r.geoid.slice(0, 2)) ?? new Map(); m.set(r.year, (m.get(r.year) ?? 0) + u14(r)); ss.set(r.geoid.slice(0, 2), m); }
-    for (const m of ss.values()) for (let yy = 2000; yy + 2 <= 2019; yy++) { const a0 = m.get(yy), a2 = m.get(yy + 2); if (a0 !== undefined && a2 !== undefined) nz.push(Math.log((a2 + 1) / (a0 + 1))); } }
+  for (const [s2, m] of stTot) { if (s2 === st) continue; for (let yy = 2000; yy + 2 <= 2019; yy++) { const a0 = m.get(yy), a2 = m.get(yy + 2); if (a0 !== undefined && a2 !== undefined) nz.push(Math.log((a2 + 1) / (a0 + 1))); } }
   const nzc = centred(nz);
   const rr = makeRng(keySeed(`rate|${st}`));
   const xs: number[] = []; for (let d = 0; d < DRAWS; d++) for (let j = 0; j < NOISE_PICKS; j++) xs.push(lch[d]! + nzc[Math.floor(rr() * nzc.length)]!);
   xs.sort((a, b) => a - b);
-  // amended before scoring: from origin 2019 the builder rule holds one level (last year × its factor) for every year, so
-  // its 2021→2023 change is 0; the factor for 2019 must exist
-  if (builder.factor_by_start_year["2019"] === undefined) throw new Error("builder_rule.json: no factor for start year 2019");
-  const lq = { p10: q7(xs, 0.1), p90: q7(xs, 0.9) }, bc = 0, bq = { p10: bc + q7(nzc, 0.1), p90: bc + q7(nzc, 0.9) };
+  const lq = { p10: q7(xs, 0.1), p90: q7(xs, 0.9) }, bq = { p10: q7(nzc, 0.1), p90: q7(nzc, 0.9) }; // builder rule: change 0 from origin 2019
   const isr = (x: number, q: { p10: number; p90: number }) => q.p90 - q.p10 + (x < q.p10 ? 10 * (q.p10 - x) : 0) + (x > q.p90 ? 10 * (x - q.p90) : 0);
   const ins = obs >= lq.p10 && obs <= lq.p90;
   insideN += ins ? 1 : 0; isLsum += isr(obs, lq); isBsum += isr(obs, bq); nStates++;
   rateStates[st] = { stable_counties: cs.length, observed_log_change: +obs.toFixed(4), layer_80: [+lq.p10.toFixed(4), +lq.p90.toFixed(4)], layer_median_draw: +median([...lch]).toFixed(4),
     builder_80: [+bq.p10.toFixed(4), +bq.p90.toFixed(4)], inside_layer_80: ins, interval_score_layer: +isr(obs, lq).toFixed(4), interval_score_builder: +isr(obs, bq).toFixed(4) };
 }
-const rateCheck = { states: rateStates, inside_share: +(insideN / Math.max(1, nStates)).toFixed(3), mean_is_layer: +(isLsum / Math.max(1, nStates)).toFixed(4), mean_is_builder: +(isBsum / Math.max(1, nStates)).toFixed(4),
-  pass: nStates > 0 && insideN / nStates >= 0.7 && isLsum < isBsum, five_plus_share: "not tested: outside this layer (declared deviation)" };
+const rateCheck = { states_scored: nStates, states: rateStates, inside_share: +(insideN / Math.max(1, nStates)).toFixed(3), mean_is_layer: +(isLsum / Math.max(1, nStates)).toFixed(4),
+  mean_is_builder: +(isBsum / Math.max(1, nStates)).toFixed(4), pass: nStates > 0 && insideN / nStates >= 0.7 && isLsum < isBsum, five_plus_share: "not tested: outside this layer (declared deviation)" };
 
-// --- 6. no apartments on single-family streets
+// no apartments on single-family streets
 const fiveDiff: number[] = [];
 for (const c of all) {
-  if (!(c.singleUnitShare >= 0.8) || c.years.length < 3) continue;
+  if (!(c.single >= 0.8) || c.years.length < 3) continue;
   const tot = sumYears(c.geoid, c.years.slice(0, 3), "t14"), five = sumYears(c.geoid, c.years.slice(0, 3), "u5p");
   if (tot === null || five === null || !(tot + five > 0)) continue;
-  fiveDiff.push(0 - five / (tot + five)); // the layer places no 5+ units on single-family lots (asserted in T2 and by construction here)
+  fiveDiff.push(0 - five / (tot + five)); // the layer's 5+ share is 0: unitsByType throws if a 5+ option ever gets a share
 }
 const fd = fiveDiff.sort((a, b) => a - b);
 const noApartments = { counties: fd.length, layer_5plus_share: 0, median_excess_points: fd.length ? +(100 * q7(fd, 0.5)).toFixed(2) : null, p90_excess_points: fd.length ? +(100 * q7(fd, 0.9)).toFixed(2) : null,
-  pass: !fd.length || (q7(fd, 0.5) <= 0.02 && q7(fd, 0.9) <= 0.05), unit_test: "tests/model/turbo-choice.test.ts; 5+ options are never in the back-test choice set" };
+  pass: !fd.length || (q7(fd, 0.5) <= 0.02 && q7(fd, 0.9) <= 0.05), unit_test: "tests/model/turbo-choice.test.ts and tests/model/turbo-t3.test.ts; unitsByType throws on any 5+ share" };
 
 // --- 7. retrocasts (tuning cases, informational), against the current model's registered ranges
 const RETRO = [
@@ -461,7 +537,8 @@ const RETRO = [
 const retrocasts: Record<string, unknown> = {};
 for (const R of RETRO) {
   const U = await prepUnit(R.folder, R.state, R.origin);
-  const fit = fitted.get(`${R.state}|${R.origin}`)!;
+  const fit = fitted[`${R.state}|${R.origin}`]!;
+  if (!fit) throw new Error(`retrocast ${R.id}: no fitted nest scales`);
   const T0 = U.T1.T0;
   // California ADUs: the D-051 hold-out counties and the D-082 final-test county-years are never read (cli/adu-lock.ts)
   const aduLock = loadAduLock(), aduHeld = new Set(aduLock.counties);
@@ -524,15 +601,15 @@ for (const R of RETRO) {
   console.log(`  retrocast ${R.id}: ${JSON.stringify(retrocasts[R.id])}`);
 }
 
-const results = { experiment: "E-174", decision: "D-240", prereg: "validation/turbo/t3_prereg.json", draws: DRAWS, seed: SEED,
-  units: PRE.units.map((u) => ({ ...u, counties: all.filter((c) => c.origin === u.origin && u.states.includes(c.state)).length })),
-  calibration: { county_origins: all.length, county_origins_without_anchor: skipped.length, owner_floored_draw_share: +(all.reduce((a, c) => a + c.ownerFloored, 0) / (all.length * DRAWS * GRID.length)).toFixed(4),
-    not_converged_draw_share: +(all.reduce((a, c) => a + c.notConverged, 0) / (all.length * DRAWS * GRID.length)).toFixed(4) },
-  fitted_nest_scales: Object.fromEntries([...fitted].map(([k, v]) => [k, { s: v.s, lambda: v.l, training_rows: v.training_rows }])),
-  pass_through: kRes, primary, primary_pass_d211: primaryPass, missing_middle_share_error: shareErr,
-  levels_rate_response: levels, rate_check: rateCheck, no_apartments: noApartments, retrocasts };
-mkdirSync("outputs/turbo/t3", { recursive: true });
-writeFileSync("outputs/turbo/t3/rows.json", JSON.stringify({ primary: prim, primary_state: primState, levels: l1rows }) + "\n");
+
+
+const results = { experiment: "E-174", decision: "D-240", prereg: "validation/turbo/t3_prereg.json", draws: DRAWS, seed: SEED, origins: ORIGINS,
+  county_origins: all.length, states: new Set(all.map((c) => c.state)).size,
+  calibration: { county_origins_without_anchor: stats.skipped, owner_floored_draw_share: +(stats.ownerFloored / (all.length * DRAWS)).toFixed(4), not_converged_draw_share: +(stats.notConverged / (all.length * DRAWS)).toFixed(4) },
+  fitted_nest_scales: fitted, pass_through: kres, primary, primary_pass_d211: primaryPass, missing_middle_share_error: shareErr,
+  levels_rate_response: levels, rate_check: rateCheck, no_apartments: noApartments, retrocasts,
+  notes: ["California ADU actual: the sum of HCD's county table over the scored counties, which can differ from a statewide total", "masked states are not run (D-157)"] };
+writeFileSync(`${T3DIR}/rows.json`, JSON.stringify({ primary: prim, primary_state: primState, levels: l1rows }) + "\n");
 writeFileSync("validation/turbo/t3_results.json", JSON.stringify(results, null, 1) + "\n");
-console.log(JSON.stringify({ fitted: results.fitted_nest_scales, pass_through: kRes, primary_pass_d211: primaryPass, rate_check_pass: rateCheck.pass, no_apartments: noApartments.pass }, null, 1));
-console.log(`done in ${((Date.now() - t0) / 1000).toFixed(0)} s -> validation/turbo/t3_results.json`);
+console.log(JSON.stringify({ centre, primary_pass_d211: primaryPass, rate_check_pass: rateCheck.pass, no_apartments: noApartments.pass }));
+console.log(`score done in ${((Date.now() - t0) / 1000).toFixed(0)} s -> validation/turbo/t3_results.json`);

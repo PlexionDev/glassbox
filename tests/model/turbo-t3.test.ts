@@ -52,8 +52,11 @@ test("D-211 no-worse: margin and the 2-SE guard", () => {
 });
 
 test("the registration names no masked state and is committed before results", () => {
-  const pre = JSON.parse(readFileSync("validation/turbo/t3_prereg.json", "utf8")) as { units: { states: string[] }[] };
-  for (const u of pre.units) for (const s of u.states) assert.ok(!["53", "37", "26", "30"].includes(s));
+  const pre = JSON.parse(readFileSync("validation/turbo/t3_prereg.json", "utf8")) as { national: { states: string; origins: number[] }; pass_through_test: { origins: number[] } };
+  assert.match(pre.national.states, /except WA 53, NC 37, MI 26, MT 30/);
+  assert.ok(pre.pass_through_test.origins.every((o) => o + 3 <= 2021)); // outcome windows end by 2021 (§9.4a)
+  const src = readFileSync("cli/turbo-t3.ts", "utf8");
+  assert.match(src, /filter\(\(s\) => !masked\.has\(s\)\)/); // the runner drops masked states before running any
   const r = spawnSync("git", ["log", "--format=%H", "--diff-filter=A", "--", "validation/turbo/t3_prereg.json"], { encoding: "utf8" });
   const results = spawnSync("git", ["log", "--format=%H", "--diff-filter=A", "--", "validation/turbo/t3_results.json"], { encoding: "utf8" });
   if (results.stdout.trim()) { // results committed: the registration must be in an earlier commit
