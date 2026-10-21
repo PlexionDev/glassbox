@@ -1,0 +1,650 @@
+# Five Lenses threshold register (LENSES-MOTOR-BUILD.md §2, step V2; D-237).
+# A register only: no lens is computed from it yet (V3). Every check the five lenses will compute is defined here
+# with its formula over named published fields, its green / yellow / red thresholds, the source of each threshold,
+# its evidence grade and a documented plausible range (used for the threshold-sensitivity report, V7).
+# docs/LENSES-THRESHOLDS.md is generated from this file (node packages/lenses/src/cli.ts thresholds-md); a test fails
+# if the two differ. Changing a threshold needs a logged decision with its source (§7), never to make a case look better.
+version: lenses-thresholds-v1
+decision: D-237
+status: proposed
+as_of: "2026-10-20"
+
+inputs:
+  run: "A model run file (schemas/run-file.schema.json): outputs/**/run_<fips>.json and the extracts in docs/generated/runs/."
+  law_reach: "The law package's reach check (schemas/law-reach.schema.json): outputs/law/reach/reach.json, outputs/law/reach/<state>/reach.json."
+  law_loopholes: "The law package's loophole findings (schemas/law-loopholes.schema.json): outputs/law/loopholes/loopholes.json, outputs/law/loopholes/<state>/loopholes.json."
+  law_durability: "The law package's durability comparison (schemas/law-durability.schema.json): docs/generated/runs/pa_durability.json."
+  lever_library: "The lever library (levers/*.yaml, schema levers/schema/lever.schema.json): read for listing options only, never for a number."
+  turbo: "The developer-choice layer (turbocharger): not adopted yet; no schema. Checks that need it say what they use meanwhile (interim basis)."
+  published_in: >-
+    Which published run files carry a check's run inputs: full_run = the full run file (outputs/**/run_<fips>.json,
+    written by node cli/run.ts); extract = also the docs/generated/runs extracts, which carry only the fields the briefs
+    read. The lenses read full run files; a test checks each claim against a fixture-mode run and the committed extracts.
+
+pointers: >-
+  An input is written doc:/path. "*" stands for every element of an array; "[scenario]" for the result's own scenario
+  key (e.g. adu_benchmark), "[product]" for its building type (adu, middle or midrise, as the model's hazard block
+  names them), "[bill]" for the bill's key in the law package's findings (e.g. HB 2186; a starter
+  bill's findings sit under targets/*/findings, keyed by its name).
+
+source_types:
+  published_standard: "A code, statute or agency standard, cited by section."
+  lending_convention: "A lender or agency underwriting rule, cited by document and section."
+  literature: "A published study, cited in full (authors, year, title, journal, volume, pages); verified to exist; cited, never copied."
+  model_assumption: "The same value the model already uses (assumptions/*.yaml), so the lens and the model agree; its own source and grade carry over."
+  judgment: "Labeled judgment: no cited source sets the value."
+
+evidence_grades:
+  sourced: "The threshold is a value a cited source states."
+  derived: "Computed from cited sources."
+  judgment: "Set by judgment; the plausible range is what the sensitivity report moves it across."
+
+review_states:
+  awaiting_paul: "proposed, awaiting Paul: a builder or lender threshold set by judgment; Paul reviews it before the lenses are built (V2 done-when)."
+  proposed: "proposed: part of this register; changes only through a logged decision."
+
+colors: >-
+  Each check returns green, yellow or red with a one-line reason; "not colored" checks are shown for context only;
+  "not assessed" means no published input exists yet. A lens's status is the worst colored check that applies to the
+  result. Bottleneck rules are V4.
+
+masked_view: >-
+  For a no-inspection state (D-157: WA, NC, MI, MT) every lens shows pass or fail only: pass = green or yellow,
+  fail = red. No value, reason with a number, or threshold position is shown until the rule is lifted.
+
+rollup:
+  rule: >-
+    A county-level check on a state, district or bill result: each county's color is weighted by the homes the result
+    adds there; the check shows the color holding the largest share of those homes, with the three shares listed.
+  inputs: ["run:/scenarios/*/counties/*/five_year_total/p50", "run:/district_increments/lower/*/homes_added_five_year/[scenario]/homes_added_five_year/p50", "run:/district_increments/upper/*/homes_added_five_year/[scenario]/homes_added_five_year/p50"]
+  inputs_note: "A scenario's per-county five_year_total is the homes it adds there (the counties sum to the scenario's increment); a district takes its rows of district_increments."
+  source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+  alternatives: "Worst color in any county holding at least 10% of the homes; or the median county."
+  review: awaiting_paul
+
+# Lens parameters: values the formulas need that are not thresholds. A parameter the model already has is taken
+# from the same assumption so the two agree.
+parameters:
+  - id: opex_share
+    label: "Vacancy and operating costs as a share of gross rent"
+    value: 0.32
+    plausible_range: [0.25, 0.40]
+    source: {type: model_assumption, citation: "assumptions/scenarios.yaml opex_vacancy_share (modeling judgment)", verification: "The value of the model's opex_vacancy_share; a test ties the two."}
+    evidence_grade: judgment
+    review: proposed
+    ties: [{file: assumptions/scenarios.yaml, id: opex_vacancy_share, scale: 1}]
+  - id: required_return_premium
+    label: "Return a small builder needs above the 10-year Treasury (percentage points)"
+    value: 3.5
+    plausible_range: [3.0, 4.0]
+    source:
+      type: model_assumption
+      citation: >-
+        assumptions/scenarios.yaml risk_premium_small_builder; evidence table K9 (docs/EVIDENCE-BASE.md): Duca, J.V.
+        and Ling, D.C. (2020), The Other (Commercial) Real Estate Boom and Bust: The Effects of Risk Premia and
+        Regulatory Capital Arbitrage, Journal of Banking and Finance 112:105317; Jordà, Ò., Knoll, K., Kuvshinov, D.,
+        Schularick, M. and Taylor, A.M. (2019), The Rate of Return on Everything, 1870–2015, Quarterly Journal of
+        Economics 134(3):1225–1298.
+      verification: "Both studies read in full for the K9 table (docs/EVIDENCE-BASE.md, verified: fulltext)."
+    evidence_grade: judgment
+    review: proposed
+    ties: [{file: assumptions/scenarios.yaml, id: risk_premium_small_builder, scale: 100}]
+  - id: lender_spread
+    label: "Permanent-loan rate minus the 10-year Treasury yield (percentage points)"
+    value: 2.0
+    plausible_range: [1.5, 3.0]
+    source:
+      type: judgment
+      citation: >-
+        Labeled judgment. For scale only: the model's 30-year mortgage spread over the 10-year Treasury is 1.8 points
+        (assumptions/value_gap.yaml vg_mortgage_spread_over_10y, Freddie Mac PMMS and Federal Reserve H.15, 2000–2026);
+        loans on small rentals usually price above owner-occupied mortgages.
+      verification: "The mortgage spread is the model's derived value; no lender rate sheet is cited."
+    evidence_grade: judgment
+    review: awaiting_paul
+  - id: amortization_years
+    label: "Loan amortization period (years)"
+    value: 30
+    plausible_range: [25, 30]
+    source: {type: judgment, citation: "Labeled judgment: 30 years for 1–4 unit loans; 25–30 for 5+ unit loans.", verification: "No underwriting guide is cited yet."}
+    evidence_grade: judgment
+    review: awaiting_paul
+  - id: equity_share
+    label: "Builder's cash equity as a share of total cost"
+    value: 0.20
+    plausible_range: [0.10, 0.30]
+    source: {type: judgment, citation: "Labeled judgment.", verification: "None yet."}
+    evidence_grade: judgment
+    review: awaiting_paul
+  - id: max_ltv
+    label: "Largest loan a lender makes as a share of appraised value"
+    value: 0.75
+    plausible_range: [0.65, 0.80]
+    source: {type: judgment, citation: "Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency multifamily and bank construction-to-permanent loan limits.", verification: "None yet."}
+    evidence_grade: judgment
+    review: awaiting_paul
+
+lenses:
+  - id: rules
+    name: Rules
+    order: 1
+    question: "Is it allowed, and how hard is approval?"
+    checks:
+      - id: rules.approval_path
+        label: "By right or discretionary review"
+        applies_to: [bill]
+        level: result
+        inputs: ["law_loopholes:/findings/[bill]/*/category", "law_loopholes:/findings/[bill]/*/status"]
+        formula: "The status of the bill's review_type loophole (discretionary review or hearings): closed, partly open or open."
+        units: status
+        rule: {kind: categorical, green: [closed], yellow: [partly open], red: [open]}
+        bands: {green: "The bill makes the homes allowed by right.", yellow: "Some projects can still be sent to hearings.", red: "Hearings or discretionary review remain."}
+        source: {type: judgment, citation: "Labeled judgment: the mapping of the law package's statuses to colors.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "partly open shown red"}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: "Benchmark scenarios and levers: not applicable (the model's scenarios assume the permission is by right)."}
+
+      - id: rules.decision_deadline
+        label: "Decision deadline"
+        applies_to: [bill]
+        level: result
+        inputs: ["law_loopholes:/findings/[bill]/*/status", "law_loopholes:/estimates/*/p50"]
+        formula: "The status of the bill's decision_deadline loophole; homes at stake from its estimate where one exists."
+        units: status
+        rule: {kind: categorical, green: [closed], yellow: [partly open], red: [open]}
+        bands: {green: "A deadline with a deemed approval.", yellow: "A deadline with a weaker remedy, or for some projects only.", red: "No decision deadline."}
+        source: {type: judgment, citation: "Labeled judgment: the mapping of the law package's statuses to colors.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "open shown yellow when its homes at stake are under 1% of the bill's added homes"}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: "Benchmark scenarios and levers: not applicable."}
+
+      - id: rules.reach
+        label: "Places the rule reaches"
+        applies_to: [bill]
+        level: result
+        inputs: ["law_reach:/results/*/reach/rows/*/covered", "law_reach:/results/*/reach/rows/*/modeled_reading"]
+        formula: >-
+          The law package's reach rows for the bill: every class of local government covered (y); some classes
+          uncertain (a question for counsel; the model runs the row's modeled reading); or some classes not reached (n).
+        units: reach rows
+        rule: {kind: categorical, green: [all reached], yellow: [some uncertain], red: [some not reached]}
+        bands: {green: "Reaches every class of local government.", yellow: "Whether it reaches some places is a question for counsel.", red: "Leaves some classes of local government out."}
+        source: {type: judgment, citation: "Labeled judgment: the mapping of the law package's reach rows to colors.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "uncertain rows whose modeled reading is n shown red"}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: "A state with no law-package reach output: limited."}
+
+      - id: rules.open_loopholes
+        label: "Open loopholes and homes at stake"
+        applies_to: [bill]
+        level: result
+        inputs: ["law_loopholes:/findings/[bill]/*/status", "law_loopholes:/estimates/*/p50", "run:/scenarios/*/increment_vs_baseline/five_year_total/p50"]
+        formula: >-
+          Homes at stake = the sum of the law package's estimates for the bill's open loopholes (p50), divided by the
+          bill's added homes (p50); open and partly open categories are counted.
+        units: share of the bill's added homes
+        rule: {kind: numeric, direction: lower_is_better, green: 0, red: 0.10}
+        bands: {green: "No open or partly open loophole.", yellow: "Loopholes remain open, with homes at stake under 10% of the bill's added homes or not estimated.", red: "Open loopholes put 10% or more of the bill's added homes at stake."}
+        source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [0, 0], red: [0.05, 0.20]}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: "Loopholes without an estimate count toward yellow only; the reason says they are not estimated."}
+        published_in: [full_run, extract]
+
+      - id: rules.parking
+        label: "Parking required per home"
+        applies_to: [state, scenario, lever]
+        level: result
+        inputs: ["run:/scenarios/*/spaces_required_per_home/p50"]
+        formula: "Spaces required per home under current law, as the run's parking scenario (parking_benchmark) reads it; the same state value applies to every scenario and lever in the run."
+        units: spaces per home
+        rule: {kind: numeric, direction: lower_is_better, green: 0.5, red: 1.0}
+        bands: {green: "Half a space per home or less.", yellow: "More than half and up to one space per home.", red: "More than one space per home."}
+        source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [0.25, 0.75], red: [1.0, 1.5]}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: "A run without the parking scenario: not assessed."}
+        published_in: [full_run, extract]
+
+      - id: rules.parking_loophole
+        label: "Parking requirements left in place by the bill"
+        applies_to: [bill]
+        level: result
+        inputs: ["law_loopholes:/findings/[bill]/*/status"]
+        formula: "The status of the bill's parking loophole (parking requirements left in place)."
+        units: status
+        rule: {kind: categorical, green: [closed], yellow: [partly open], red: [open]}
+        bands: {green: "The bill limits parking requirements.", yellow: "Partly limited.", red: "Not limited."}
+        source: {type: judgment, citation: "Labeled judgment: the mapping of the law package's statuses to colors.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "partly open shown red"}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+
+  - id: site
+    name: Site
+    order: 2
+    question: "Can the land physically support it?"
+    checks:
+      - id: site.lot_fit
+        label: "Lots with room for the building type"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/eligible_lots/counties/*/lot_room_share/p50", "run:/eligible_lots/reference_lot_room"]
+        formula: "County lot room (share of lots of about 5,000 sq ft or more) divided by the reference place's lot room for the product (California for ADUs, Portland for missing middle)."
+        units: ratio to the reference place
+        rule: {kind: numeric, direction: higher_is_better, green: 0.8, red: 0.5}
+        bands: {green: "At least 80% of the reference place's lot room.", yellow: "50–80%.", red: "Under half the reference place's lot room."}
+        source: {type: judgment, citation: "Labeled judgment; the lot-room measure is the model's (D-042, D-046).", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [0.7, 0.9], red: [0.4, 0.6]}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+        published_in: [full_run]
+
+      - id: site.teardown
+        label: "Teardown required"
+        applies_to: [scenario, lever, bill]
+        level: result
+        inputs: ["run:/scenarios/*/scenario", "turbo:(not adopted)"]
+        formula: "Whether the product replaces an existing home (missing middle and transit-area redevelopment) or adds to a lot (ADUs)."
+        units: category
+        rule: {kind: categorical, green: [adds to a lot], yellow: [replaces a home], red: []}
+        bands: {green: "Adds homes without demolishing one.", yellow: "Replaces an existing home (net new homes are fewer than homes built).", red: "Not used."}
+        source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "replaces a home shown red where the county's lot room is under half the reference"}
+        review: proposed
+        basis: {needs_turbo: true, interim_input: "The product implied by the scenario key (the model's prototypes); the turbocharger will report teardowns per lot choice.", no_input: null}
+        published_in: [full_run, extract]
+
+      - id: site.infrastructure
+        label: "Water, sewer and utility constraints"
+        applies_to: [bill]
+        level: result
+        inputs: ["law_loopholes:/findings/[bill]/*/status"]
+        formula: "The status of the bill's utility loophole (hookup charges or infrastructure moratoria). Physical capacity has no published input."
+        units: status
+        rule: {kind: categorical, green: [closed], yellow: [partly open], red: [open]}
+        bands: {green: "Utility charges and moratoria are limited by the bill.", yellow: "Partly limited.", red: "Not limited."}
+        source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "open shown yellow"}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: "Water and sewer capacity: no open published source yet; shown as not assessed for every result."}
+
+      - id: site.hazard_cost
+        label: "Hazard cost add-on"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/hazards/counties/*/[product]/cost_multiplier/p50"]
+        formula: "Hazard add-on to hard cost = cost_multiplier (p50) − 1, for the product's building type."
+        units: share of hard cost
+        rule: {kind: numeric, direction: lower_is_better, green: 0.02, red: 0.05}
+        bands: {green: "Under 2% of hard cost.", yellow: "2–5%.", red: "5% or more."}
+        source: {type: judgment, citation: "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [0.01, 0.03], red: [0.04, 0.08]}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+        published_in: [full_run]
+
+      - id: site.hazard_insurance
+        label: "Extra insurance per home"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/hazards/counties/*/[product]/extra_insurance_per_home_year/central"]
+        formula: "The model's extra insurance per home per year for the product's building type (central)."
+        units: USD per home per year
+        rule: {kind: numeric, direction: lower_is_better, green: 500, red: 1500}
+        bands: {green: "Under $500 a year.", yellow: "$500–1,500.", red: "$1,500 a year or more."}
+        source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [300, 800], red: [1000, 2500]}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+        published_in: [full_run]
+
+  - id: market
+    name: Market
+    order: 3
+    question: "Is there demand, at what price or rent?"
+    checks:
+      - id: market.absorption
+        label: "Share of added homes the market absorbs"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/demand_absorption/counties/*/absorption/p50"]
+        formula: "The model's demand absorption (share of added homes absorbed within five years), p50."
+        units: share
+        rule: {kind: numeric, direction: higher_is_better, green: 0.92, red: 0.85}
+        bands: {green: "92% or more absorbed.", yellow: "85–92%.", red: "Under 85%: demand, not rules, limits building."}
+        source: {type: model_assumption, citation: "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.", verification: "Same value as the model's binding-constraint rule."}
+        evidence_grade: judgment
+        plausible_range: {green: [0.90, 0.95], red: [0.80, 0.88]}
+        review: awaiting_paul
+        ties: [{boundary: red, file: assumptions/value_gap.yaml, id: vg_weak_demand_absorption, scale: 1}]
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+        published_in: [full_run]
+
+      - id: market.vacancy
+        label: "Homes already empty and available"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/demand_absorption/counties/*/available_vacancy"]
+        formula: "Available vacancy (homes for rent or sale ÷ occupied plus available homes) against the balanced-market rate."
+        units: share
+        rule: {kind: numeric, direction: lower_is_better, green: 0.04, red: 0.06}
+        bands: {green: "At or below 4% (balanced or tight).", yellow: "4–6%.", red: "Above 6%: homes already sit empty."}
+        source:
+          type: model_assumption
+          citation: >-
+            Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental
+            homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the
+            Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149;
+            Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy
+            Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.
+          verification: "K8 table (docs/EVIDENCE-BASE.md): Gabriel and Nothaft read in full; Rosen and Smith through a secondary source."
+        evidence_grade: judgment
+        plausible_range: {green: [0.03, 0.05], red: [0.05, 0.08]}
+        review: proposed
+        ties: [{boundary: green, file: assumptions/scenarios.yaml, id: demand_healthy_vacancy, scale: 1}]
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+        published_in: [full_run]
+
+      - id: market.five_year_balance
+        label: "Homes against households, 2027–2031"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p10", "run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p90"]
+        formula: >-
+          The model's 2027–2031 balance for the result's scenario (homes reaching the market minus households formed,
+          with the result's added homes): its 80% range (p10 to p90) below zero, across zero, or above zero.
+        units: balance range
+        rule: {kind: categorical, green: [shortage across the range], yellow: [either way], red: [surplus across the range]}
+        bands: {green: "A shortage remains across the range (p90 below zero).", yellow: "The range spans zero.", red: "A surplus across the range (p10 at or above zero)."}
+        source: {type: judgment, citation: "Labeled judgment; the balance and its range are the model's (E-094, D-130).", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "the sign of the median (p50) alone"}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: "A run without the long-range block: not assessed."}
+        published_in: [full_run]
+
+      - id: market.long_range
+        label: "Long-range surplus (2030s)"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/long_range_context/counties/*/[scenario]/likely_tips_into_surplus_2030s"]
+        formula: "Whether the model flags the county as likely to tip into surplus in the 2030s (silver-tsunami timing)."
+        units: flag
+        rule: {kind: categorical, green: [false], yellow: [true], red: []}
+        bands: {green: "No likely surplus in the 2030s.", yellow: "Likely tips into surplus in the 2030s (outside the five-year horizon; context).", red: "Not used: long-range context never sets red."}
+        source: {type: model_assumption, citation: "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).", verification: "Same flag the model reports."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "not colored"}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+        published_in: [full_run]
+
+      - id: market.substitution
+        label: "Homes that would be built anyway"
+        applies_to: [scenario, lever, bill]
+        level: result
+        inputs: ["run:/scenarios/*/current_law_alone_five_year/p50", "run:/scenarios/*/increment_vs_baseline/five_year_total/p50", "turbo:(not adopted)"]
+        formula: "Homes current law already produces ÷ (those homes + the result's added homes), where the run publishes them (ADU scenarios)."
+        units: share
+        rule: {kind: numeric, direction: lower_is_better, green: 0.25, red: 0.50}
+        bands: {green: "Under a quarter would be built anyway.", yellow: "25–50%.", red: "Half or more would be built anyway."}
+        source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [0.15, 0.35], red: [0.40, 0.60]}
+        review: proposed
+        basis: {needs_turbo: true, interim_input: "current_law_alone_five_year where the run publishes it (ADU scenarios); other results not assessed until the turbocharger reports substitution.", no_input: null}
+        published_in: [full_run, extract]
+
+      - id: market.price_effect
+        label: "Rent and value effects"
+        applies_to: [state, scenario, lever, bill]
+        level: result
+        inputs: ["run:/rent_price_effects/scenarios/*/status"]
+        formula: "The model's indirect, literature-based rent and value change for the scenario, where estimated."
+        units: percent
+        rule: {kind: not_colored}
+        bands: {green: "Not colored.", yellow: "Not colored.", red: "Not colored: shown for context; a lower rent is a gain for renters and a cost for owners, so no color is neutral."}
+        source: {type: judgment, citation: "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "not colored"}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: "Scenarios the model marks not estimated."}
+        published_in: [full_run]
+
+  - id: money
+    name: Money
+    order: 4
+    question: "Can it be funded?"
+    checks:
+      - id: money.loan_type
+        label: "Loan type"
+        applies_to: [scenario, lever, bill]
+        level: result
+        inputs: ["run:/scenarios/*/scenario", "turbo:(not adopted)"]
+        formula: "Homes per project of the product: 1–4 homes, a residential mortgage; 5 or more, a commercial (multifamily) loan."
+        units: category
+        rule: {kind: categorical, green: [residential 1-4], yellow: [commercial 5+], red: []}
+        bands: {green: "Residential mortgage (1–4 homes).", yellow: "Commercial loan (5 or more homes): shorter terms, income-based underwriting.", red: "Not used."}
+        source: {type: judgment, citation: "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.", verification: "None yet."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "commercial shown green for institutional builders"}
+        review: awaiting_paul
+        basis: {needs_turbo: true, interim_input: "The model's prototype for the scenario (ADU: 1 home; missing middle: up to 4 per lot; mid-rise: 5+).", no_input: null}
+        published_in: [full_run, extract]
+
+      - id: money.dscr
+        label: "Debt-service coverage at current rates"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs:
+          - "run:/rent_price_effects/context/rent_cross_check/counties/*/acs_median_gross_rent_usd"
+          - "run:/value_gap/counties/*/cost_floor_per_home/p50"
+          - "run:/value_gap/counties/*/market_value_new_home/p50"
+          - "run:/treasury_10y_used/pct"
+          - "turbo:(not adopted)"
+        formula: >-
+          DSCR = NOI ÷ annual debt service. NOI = 12 × monthly rent × (1 − opex_share). Debt service = loan × the
+          annual payment factor at rate = 10-year Treasury + lender_spread over amortization_years. Loan = the lower
+          of (1 − equity_share) × cost (cost floor per home) and max_ltv × value (market value of a new home).
+        units: ratio
+        rule: {kind: numeric, direction: higher_is_better, green: 1.25, red: 1.10}
+        bands: {green: "Income covers the payment 1.25 times or more.", yellow: "1.10–1.25.", red: "Under 1.10: rent does not cover the loan at current rates."}
+        source: {type: judgment, citation: "Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency multifamily and bank minimum coverage ratios.", verification: "None yet."}
+        evidence_grade: judgment
+        plausible_range: {green: [1.20, 1.35], red: [1.00, 1.20]}
+        review: awaiting_paul
+        basis:
+          needs_turbo: true
+          interim_input: >-
+            County median gross rent of all rentals (ACS) and the cost floor of a new single-family home: both describe
+            the county, not the product's prototype. New homes usually rent above the all-rentals median, so the
+            interim DSCR is likely low. The turbocharger will supply the prototype's own rent, cost and loan.
+          no_input: null
+        published_in: [full_run]
+
+      - id: money.ltv
+        label: "Loan needed against appraised value"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/value_gap/counties/*/cost_floor_per_home/p50", "run:/value_gap/counties/*/market_value_new_home/p50", "turbo:(not adopted)"]
+        formula: "Loan-to-value needed = cost floor per home × (1 − equity_share) ÷ market value of a new home (the appraisal); above the lender's limit, the appraisal does not support the loan the cost needs."
+        units: share of appraised value
+        rule: {kind: numeric, direction: lower_is_better, green: 0.75, red: 0.80}
+        bands: {green: "The appraisal supports the loan (75% or less).", yellow: "75–80%: more equity needed.", red: "Over 80%: cost runs ahead of value (thin comps or a value gap)."}
+        source: {type: judgment, citation: "Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency and bank maximum loan-to-value limits.", verification: "None yet."}
+        evidence_grade: judgment
+        plausible_range: {green: [0.70, 0.80], red: [0.80, 0.90]}
+        review: awaiting_paul
+        ties: [{boundary: green, parameter: max_ltv}]
+        basis: {needs_turbo: true, interim_input: "The county's new single-family cost floor and new-home value; the turbocharger will supply the product's own.", no_input: null}
+        published_in: [full_run]
+
+      - id: money.thin_comps
+        label: "Appraisal risk from thin comparable sales"
+        applies_to: [scenario, lever, bill]
+        level: county
+        inputs: ["turbo:(not adopted)"]
+        formula: "Number of recent sales of the same building type nearby; fewer than a lender's minimum raises appraisal risk."
+        units: count
+        rule: {kind: not_assessed}
+        bands: {green: "Not assessed.", yellow: "Not assessed.", red: "Not assessed: no published input yet."}
+        source: {type: judgment, citation: "Labeled judgment; threshold to be set with its input.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "set with the input"}
+        review: awaiting_paul
+        basis: {needs_turbo: true, interim_input: null, no_input: "No open sales-by-building-type source; not assessed until the turbocharger or a vetted source supplies it."}
+
+      - id: money.buyer_affordability
+        label: "Can a local buyer finance it"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/value_gap/counties/*/affordable_price_new_home_buyer/p50", "run:/value_gap/counties/*/market_value_new_home/p50"]
+        formula: "Affordable price for a new-home buyer (the model's, at a 28% front-end ratio) ÷ market value of a new home."
+        units: ratio
+        rule: {kind: numeric, direction: higher_is_better, green: 1.0, red: 0.9}
+        bands: {green: "Local new-home buyers can finance the price.", yellow: "Within 10%.", red: "The price is more than 10% above what they can finance."}
+        source: {type: judgment, citation: "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [0.95, 1.05], red: [0.85, 0.95]}
+        review: awaiting_paul
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+        published_in: [full_run]
+
+      - id: money.subsidy_layers
+        label: "Subsidy layers available"
+        applies_to: [state, scenario, lever, bill]
+        level: result
+        inputs: ["lever_library:/*/mechanisms/*/mechanism"]
+        formula: "Levers in the library whose mechanisms include M3 (value and subsidy), with their modeling status."
+        units: list
+        rule: {kind: not_colored}
+        bands: {green: "Not colored.", yellow: "Not colored.", red: "Not colored: a list of options, never a recommendation."}
+        source: {type: judgment, citation: "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "not colored"}
+        review: proposed
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+
+  - id: builder
+    name: Builder
+    order: 5
+    question: "Is this the best option for the lot, and is it worth the effort?"
+    checks:
+      - id: builder.margin
+        label: "Return against the hurdle rate"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs:
+          - "run:/rent_price_effects/context/rent_cross_check/counties/*/acs_median_gross_rent_usd"
+          - "run:/value_gap/counties/*/cost_floor_per_home/p50"
+          - "run:/treasury_10y_used/pct"
+          - "turbo:(not adopted)"
+        formula: "Margin (percentage points) = 100 × yield on cost − (10-year Treasury in percent + required_return_premium), where yield on cost = NOI (as in money.dscr) ÷ cost floor per home."
+        units: percentage points
+        rule: {kind: numeric, direction: higher_is_better, green: 1.0, red: 0}
+        bands: {green: "Clears the hurdle by a point or more.", yellow: "Clears it by under a point.", red: "Below the hurdle rate."}
+        source: {type: judgment, citation: "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [0.5, 1.5], red: [-0.5, 0.5]}
+        review: awaiting_paul
+        basis: {needs_turbo: true, interim_input: "County rent and single-family cost floor (likely low, as in money.dscr); the turbocharger will supply the product's own yield.", no_input: null}
+        published_in: [full_run]
+
+      - id: builder.value_gap
+        label: "Cost against value"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["run:/value_gap/counties/*/gap_per_home/p50", "run:/value_gap/counties/*/market_value_new_home/p50"]
+        formula: "The model's value gap per home (cost floor − value ceiling), p50, as a share of the market value of a new home."
+        units: share of value
+        rule: {kind: numeric, direction: lower_is_better, green: 0, red: 0.05}
+        bands: {green: "Value covers cost.", yellow: "Cost exceeds value by under 5%.", red: "Cost exceeds value by 5% or more."}
+        source: {type: judgment, citation: "Labeled judgment; the gap is the model's (D-061).", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [-0.05, 0.02], red: [0.03, 0.10]}
+        review: awaiting_paul
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+        published_in: [full_run]
+
+      - id: builder.vs_single_family
+        label: "Against a single-family house on the same lot"
+        applies_to: [scenario, lever, bill]
+        level: county
+        inputs: ["turbo:(not adopted)"]
+        formula: "Once the turbocharger is adopted: compare the options on the same lot (single-family, the product, a larger building, doing nothing) by risk-adjusted return."
+        units: category
+        rule: {kind: not_assessed}
+        bands: {green: "When assessed: the product pays best.", yellow: "When assessed: no option pays.", red: "When assessed: a single-family house earns more on these lots."}
+        source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {alternative: "no option pays shown red"}
+        review: awaiting_paul
+        basis: {needs_turbo: true, interim_input: null, no_input: "Not assessed until the turbocharger: the run's interim data (value gap, cost floor) describe single-family homes only, so a comparison built from them would compare single-family with itself."}
+
+      - id: builder.approval_time
+        label: "Time to approval"
+        applies_to: [bill, scenario, lever]
+        level: result
+        inputs: ["turbo:(not adopted)"]
+        formula: "Months from a complete application to approval for the product."
+        units: months
+        rule: {kind: numeric, direction: lower_is_better, green: 3.7, red: 8.4}
+        bands: {green: "3.7 months or less (the average in lightly regulated places).", yellow: "3.7–8.4 months.", red: "Over 8.4 months (the average in highly regulated places)."}
+        source:
+          type: literature
+          citation: >-
+            Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment
+            across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337
+            (average approval times by regulation level, 2018 survey).
+          verification: "Cited by the model for vg_approval_months_sf (assumptions/value_gap.yaml); summary numbers read for D-061."
+        evidence_grade: derived
+        plausible_range: {green: [3.0, 5.0], red: [8.0, 12.0]}
+        review: awaiting_paul
+        basis: {needs_turbo: true, interim_input: null, no_input: "No published field gives approval months: the run uses vg_approval_months_sf inside its cost floor but does not publish months by county, and the law package records a deadline's status, not its length. Not assessed until the turbocharger (or the run) publishes them; the bill's deadline is covered meanwhile by rules.decision_deadline."}
+
+      - id: builder.code_cost_jump
+        label: "Building-code cost jump"
+        applies_to: [scenario, lever, bill]
+        level: result
+        inputs: ["run:/scenarios/*/scenario", "turbo:(not adopted)"]
+        formula: "Whether the product leaves the residential code (detached one- and two-family homes and townhouses, at any count) for the commercial building code (three or more homes in one building)."
+        units: category
+        rule: {kind: categorical, green: [residential code], yellow: [commercial code], red: []}
+        bands: {green: "Built under the residential code.", yellow: "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).", red: "Not used."}
+        source:
+          type: published_standard
+          citation: "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses)."
+          verification: "Standard in force in most states; section to be checked against the ICC public-access text before V3."
+        evidence_grade: derived
+        plausible_range: {alternative: "commercial code shown red where the model's building-code limit applies (packages/law model-limits)"}
+        review: awaiting_paul
+        basis: {needs_turbo: true, interim_input: "The model's prototype for the scenario.", no_input: null}
+        published_in: [full_run, extract]
+
+      - id: builder.capacity
+        label: "Builder and labor capacity"
+        applies_to: [state, scenario, lever, bill]
+        level: result
+        inputs: ["run:/scenarios/*/increment_vs_baseline/five_year_total/p50", "run:/baseline/recent_annual_mean"]
+        formula: "Added homes per year (the result's five-year increment ÷ 5) ÷ the state's recent annual pace of permits."
+        units: share of the recent pace
+        rule: {kind: numeric, direction: lower_is_better, green: 0.10, red: 0.25}
+        bands: {green: "Adds 10% or less to the recent pace.", yellow: "10–25%.", red: "More than 25%: builders and trades would need to grow."}
+        source: {type: judgment, citation: "Labeled judgment.", verification: "Not applicable."}
+        evidence_grade: judgment
+        plausible_range: {green: [0.05, 0.15], red: [0.20, 0.40]}
+        review: awaiting_paul
+        basis: {needs_turbo: false, interim_input: null, no_input: null}
+        published_in: [full_run, extract]

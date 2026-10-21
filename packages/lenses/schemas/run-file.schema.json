@@ -1,0 +1,539 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://glassbox.org/schemas/lenses/run-file.schema.json",
+ "title": "Model run file, as the lenses read it (model -> lenses)",
+ "description": "The fields of a published model run file (node cli/run.ts output: outputs/**/run_<fips>.json, and the extracts in docs/generated/runs/) that the lens checks read. Every field but the identity block is optional, and so is each quantile of a range: an extract carries only some of them, and a check whose field is absent is labeled 'no input'. Other fields of the run file are allowed and ignored. Field meanings are the model's (docs/MODEL_AND_ASSUMPTIONS.md); the lenses never write to a run file.",
+ "type": "object",
+ "required": [
+  "run_id",
+  "state_fips",
+  "reproduce"
+ ],
+ "$defs": {
+  "range": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "p10": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "p50": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "p90": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "geoid": {
+   "type": "string",
+   "pattern": "^\\d{5}$"
+  },
+  "hazardProduct": {
+   "type": "object",
+   "properties": {
+    "cost_multiplier": {
+     "$ref": "#/$defs/range"
+    },
+    "extra_insurance_per_home_year": {
+     "type": "object",
+     "properties": {
+      "central": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "lrBlock": {
+   "type": "object",
+   "properties": {
+    "p_surplus_by_year": {
+     "type": "object",
+     "additionalProperties": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "likely_tips_into_surplus_2030s": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "balance_2027_2031": {
+     "$ref": "#/$defs/range"
+    }
+   }
+  }
+ },
+ "properties": {
+  "run_id": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{12}$"
+  },
+  "state_fips": {
+   "type": "string",
+   "pattern": "^\\d{2}$"
+  },
+  "reproduce": {
+   "type": "object",
+   "required": [
+    "command",
+    "model_code_sha256"
+   ],
+   "properties": {
+    "command": {
+     "type": "string",
+     "pattern": "^(make setup && .*)?node cli/run\\.ts --state \\d{2}"
+    },
+    "model_code_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{16}$"
+    },
+    "assumptions_versions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "treasury_10y_used": {
+   "type": "object",
+   "required": [
+    "pct"
+   ],
+   "properties": {
+    "pct": {
+     "type": "number"
+    },
+    "year": {
+     "type": "integer"
+    }
+   }
+  },
+  "baseline": {
+   "type": "object",
+   "required": [
+    "five_year_total"
+   ],
+   "properties": {
+    "five_year_total": {
+     "$ref": "#/$defs/range"
+    },
+    "recent_annual_mean": {
+     "type": "number"
+    }
+   }
+  },
+  "scenarios": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "scenario"
+    ],
+    "properties": {
+     "scenario": {
+      "type": "string"
+     },
+     "increment_vs_baseline": {
+      "type": "object",
+      "required": [
+       "five_year_total"
+      ],
+      "properties": {
+       "five_year_total": {
+        "$ref": "#/$defs/range"
+       }
+      }
+     },
+     "current_law_alone_five_year": {
+      "$ref": "#/$defs/range"
+     },
+     "spaces_required_per_home": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/range"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "counties": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "geoid"
+       ],
+       "properties": {
+        "geoid": {
+         "$ref": "#/$defs/geoid"
+        },
+        "five_year_total": {
+         "$ref": "#/$defs/range"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "value_gap": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "counties": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "geoid"
+      ],
+      "properties": {
+       "geoid": {
+        "$ref": "#/$defs/geoid"
+       },
+       "binding_constraint": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "cost_floor_per_home": {
+        "$ref": "#/$defs/range"
+       },
+       "market_value_new_home": {
+        "$ref": "#/$defs/range"
+       },
+       "affordable_price_new_home_buyer": {
+        "$ref": "#/$defs/range"
+       },
+       "gap_per_home": {
+        "$ref": "#/$defs/range"
+       }
+      }
+     }
+    }
+   }
+  },
+  "demand_absorption": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "counties": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "geoid"
+      ],
+      "properties": {
+       "geoid": {
+        "$ref": "#/$defs/geoid"
+       },
+       "available_vacancy": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "absorption": {
+        "$ref": "#/$defs/range"
+       }
+      }
+     }
+    }
+   }
+  },
+  "eligible_lots": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "reference_lot_room": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "counties": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "geoid"
+      ],
+      "properties": {
+       "geoid": {
+        "$ref": "#/$defs/geoid"
+       },
+       "lot_room_share": {
+        "$ref": "#/$defs/range"
+       }
+      }
+     }
+    }
+   }
+  },
+  "hazards": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "counties": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "geoid"
+      ],
+      "properties": {
+       "geoid": {
+        "$ref": "#/$defs/geoid"
+       },
+       "adu": {
+        "$ref": "#/$defs/hazardProduct"
+       },
+       "middle": {
+        "$ref": "#/$defs/hazardProduct"
+       },
+       "midrise": {
+        "$ref": "#/$defs/hazardProduct"
+       }
+      }
+     }
+    }
+   }
+  },
+  "rent_price_effects": {
+   "type": "object",
+   "properties": {
+    "scenarios": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "scenario",
+       "status"
+      ],
+      "properties": {
+       "scenario": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "context": {
+     "type": "object",
+     "properties": {
+      "rent_cross_check": {
+       "type": "object",
+       "properties": {
+        "counties": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "geoid"
+          ],
+          "properties": {
+           "geoid": {
+            "$ref": "#/$defs/geoid"
+           },
+           "acs_median_gross_rent_usd": {
+            "type": [
+             "number",
+             "null"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "demographics": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "counties": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "geoid"
+      ],
+      "properties": {
+       "geoid": {
+        "$ref": "#/$defs/geoid"
+       },
+       "households_formed_2027_2031": {
+        "$ref": "#/$defs/range"
+       }
+      }
+     }
+    }
+   }
+  },
+  "long_range_context": {
+   "type": "object",
+   "properties": {
+    "counties": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "geoid"
+      ],
+      "properties": {
+       "geoid": {
+        "$ref": "#/$defs/geoid"
+       }
+      },
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": [
+          "string",
+          "number",
+          "boolean",
+          "null",
+          "array"
+         ]
+        },
+        {
+         "$ref": "#/$defs/lrBlock"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "district_increments": {
+   "type": "object",
+   "properties": {
+    "lower": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "district": {
+        "type": "string"
+       },
+       "homes_added_five_year": {
+        "type": "object",
+        "additionalProperties": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "reached": {
+             "type": "boolean"
+            },
+            "homes_added_five_year": {
+             "anyOf": [
+              {
+               "$ref": "#/$defs/range"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "upper": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "district": {
+        "type": "string"
+       },
+       "homes_added_five_year": {
+        "type": "object",
+        "additionalProperties": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "reached": {
+             "type": "boolean"
+            },
+            "homes_added_five_year": {
+             "anyOf": [
+              {
+               "$ref": "#/$defs/range"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "excluded_places": {
+   "type": [
+    "array",
+    "object"
+   ]
+  },
+  "approval_clock_scenario": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "adu_all_types_scenario": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

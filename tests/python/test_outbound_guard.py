@@ -128,6 +128,7 @@ TS_ALLOW = {
     "tests/model/no-network.test.ts": ("asserts that fetch is blocked in the model tests", None),
     "tests/model/no-network.ts": ("imports node:net and node:tls only to replace their connect functions with ones that throw (R17)", None),
     "packages/law/tests/no-network.ts": ("the law package's copy of tests/model/no-network.ts: replaces connect functions with ones that throw (R17, D-186)", None),
+    "packages/lenses/tests/no-network.ts": ("the lenses package's copy of tests/model/no-network.ts: replaces connect functions with ones that throw (R17, D-237)", None),
 }
 SHELL_NET = re.compile(r"(?<![\w.-])(curl|wget)(?![\w.-])")
 

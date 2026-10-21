@@ -19,6 +19,7 @@
 #   make law-health   all 51 jurisdictions: adapter, last snapshot, counts, tier, limit reasons; offline (D-198)
 #   make law-replicate  the stored law corpus against its committed text-hash manifests and raw files; offline (D-201)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
+#   make test-lenses  the Five Lenses package alone (packages/lenses: typecheck, tests, rules; part of make test; D-237)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
 #   make briefs-runs  remake the runs behind the briefs (about 15 min) and refresh docs/generated/runs/, then make briefs
@@ -43,7 +44,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -70,6 +71,7 @@ test:
 	npm --prefix app run typecheck --silent
 	npm test --silent
 	$(MAKE) test-law
+	$(MAKE) test-lenses
 
 # Pennsylvania law corpus (packages/law, L2; D-186): terms and robots checked first, then official texts from palegis.us
 # -> data/law/pa/<date>/; L3 enacted reforms of WA, OR, MT, ME (TX, CA limited) -> data/law/<st>/<date>/; L7 the New
@@ -160,6 +162,12 @@ test-law:
 	npx --no-install tsc --noEmit -p packages/law
 	npm --prefix packages/law test --silent
 	node packages/law/tools/rules.ts
+
+# The Five Lenses package alone (packages/lenses, D-237): typecheck, tests (incl. model goldens with and without it), rules.
+test-lenses:
+	npx --no-install tsc --noEmit -p packages/lenses
+	npm --prefix packages/lenses test --silent
+	node packages/lenses/tools/rules.ts
 
 bandwidth:
 	uv run --frozen python -m pipeline.run --bandwidth-status
@@ -289,6 +297,7 @@ rules-check:
 	uv run --frozen python tools/rules_check.py
 	uv run --frozen python tools/no_inspection_scan.py
 	node packages/law/tools/rules.ts
+	node packages/lenses/tools/rules.ts
 
 data-flood-national:
 	GLASSBOX_NFIP_NATIONAL=1 uv run --frozen python -m pipeline.run --only openfema_nfip_policies
