@@ -3,6 +3,7 @@ import { strict as assert } from "node:assert";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { districtIncrements, outsidePlaceShares, type Shares } from "../../cli/district-increments.ts";
+import { ADOPTED_DISTRICT_SPLIT } from "../../app/lib/select.ts";
 
 const D = 4;
 const yd = (...v: number[]) => [Float64Array.from(v)]; // one year, D draws
@@ -97,8 +98,12 @@ const hb = fullRun("pa_hb2186"), sb = fullRun("pa_sb1346");
 test("real runs: SB 1346 never shows more ADU homes than HB 2186 in a district (D-229)",
   { skip: !process.env.GLASSBOX_REQUIRE_BILL_RUNS && !process.env.GLASSBOX_D229_RUNS_DIR && !(hb?.district_increments?.allocation_basis && sb?.district_increments?.allocation_basis) && "full bill runs with the D-229 basis not present" }, () => {
   assert.ok(hb?.district_increments?.allocation_basis && sb?.district_increments?.allocation_basis, "GLASSBOX_REQUIRE_BILL_RUNS: the remade bill runs with the D-229 basis are required");
-  // E-177 (D-241): runs named by GLASSBOX_D229_RUNS_DIR must carry the split they are meant to check
-  if (process.env.GLASSBOX_D229_EXPERIMENT) for (const r of [hb, sb]) assert.equal(r.district_increments.allocation_uncertainty?.experiment, process.env.GLASSBOX_D229_EXPERIMENT);
+  // E-177 (D-241): the runs carry the split they are meant to check - by default the adopted one
+  // (ADOPTED_DISTRICT_SPLIT; none adopted = no split), or GLASSBOX_D229_EXPERIMENT when set
+  const want = process.env.GLASSBOX_D229_EXPERIMENT ?? (ADOPTED_DISTRICT_SPLIT || undefined);
+  for (const r of [hb, sb]) assert.equal(r.district_increments.allocation_uncertainty?.experiment, want);
+  for (const ch of ["lower", "upper"] as const) for (const r of [hb, sb]) assert.ok(r.district_increments[ch]?.length > 0, `no ${ch} district rows`);
+  let compared = 0;
   const DOCUMENTED: string[] = [];
   for (const ch of ["lower", "upper"] as const) {
     const H = new Map(hb.district_increments[ch].map((r: any) => [r.district, r]));
@@ -106,9 +111,13 @@ test("real runs: SB 1346 never shows more ADU homes than HB 2186 in a district (
       if (DOCUMENTED.includes(`${ch}:${r.district}`)) continue;
       const b = r.homes_added_five_year.adu_all_types?.homes_added_five_year, a = (H.get(r.district) as any)?.homes_added_five_year.adu_all_types?.homes_added_five_year;
       // D-241 (Paul 2026-10-21): SB 1346 never exceeds HB 2186 in any district, for the median and each 80% range end
-      if (b && a) for (const q of ["p10", "p50", "p90"] as const) assert.ok(b[q] <= a[q], `${ch} ${r.district} ${q}: SB 1346 ${b[q]} > HB 2186 ${a[q]}`);
+      assert.ok(b && a, `${ch} ${r.district}: a bill has no adu_all_types figure`);
+      compared++;
+      for (const q of ["p10", "p50", "p90"] as const) assert.ok(b[q] <= a[q], `${ch} ${r.district} ${q}: SB 1346 ${b[q]} > HB 2186 ${a[q]}`);
     }
   }
+  // Pennsylvania: 203 House and 50 Senate districts, every one compared (no vacuous pass)
+  assert.equal(compared, 253);
 });
 
 // D-239: a chamber with no districts is skipped, not checked; a county with no district part (a BPS pseudo-county,
