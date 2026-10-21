@@ -89,6 +89,26 @@
    "quote2": "grant of the request would result in unlawful spot zoning",
    "terms_basis": "Commonwealth of Pennsylvania official publication",
    "robots": "allowed (dced.pa.gov robots.txt: no disallow)"
+  },
+  {
+   "id": "duca_ling_wp1504",
+   "url": "https://www.dallasfed.org/-/media/documents/research/papers/2015/wp1504.pdf",
+   "date": "2026-10-20",
+   "publisher": "Federal Reserve Bank of Dallas, Working Paper 1504 (Duca and Ling), published as Journal of Banking and Finance 112:105317 (2020)",
+   "quote": "with magnitudes not far from the one-for-one theoretical effect",
+   "note": "long-run coefficient of cap rates on required returns; Treasury and premium not split",
+   "terms_basis": "Federal Reserve Bank public working paper",
+   "robots": "allowed"
+  },
+  {
+   "id": "fed_fsr_2023_10",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20231020.pdf",
+   "date": "2026-10-20",
+   "publisher": "Board of Governors of the Federal Reserve System, Financial Stability Report, October 2023",
+   "quote": "have not increased as much as real Treasury yields",
+   "note": "capitalization rates during the 2022-23 rate rise",
+   "terms_basis": "sources.yaml:fed_sloos_credit (Federal Reserve Board website policies)",
+   "robots": "allowed"
   }
  ],
  "refused_by_the_guard": [

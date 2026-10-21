@@ -5,28 +5,28 @@
 **The idea.** For each kind of lot in each county, Glassbox compares every option a builder has (do nothing, fix up what is there, a new house, an ADU, a lot split, a duplex, a triplex or fourplex, a 5–19 or 20+ unit building) and the return each would earn against a hurdle that moves with interest rates. Options that beat both the hurdle and the alternatives get built more often.
 
 **The eight recommendations, in plain words.**
-1. **How builders choose.** Better options win more often, not always. Builders first decide whether to build at all; then a new small product (2–4 units) competes mainly with a single-family house on the same lot, not with doing nothing. The spread is learned from permits before 2022.
+1. **How builders choose.** Better options win more often, not always. Builders first decide whether to build at all; then a new small product (2–4 units) competes mainly with a single-family house on the same lot, not with doing nothing. How often the best option wins is learned from permits before 2022.
 2. **What is decided on.** Groups of similar lots in each county (by lot size, what is on the lot now, and price range). County lot records we have a license to use only help count the lots, where they exist.
 3. **Which options are physically possible** on each kind of lot. A table you check (P3).
-4. **The hurdle.** The 10-year Treasury yield as published, one for one, plus a required premium per product that you supply (P4). Approval delay and financing are counted as costs, not in the premium.
+4. **The hurdle.** The 10-year Treasury yield as published, with between half and all of each change passed through (about three quarters; P5), plus a required premium per product that you supply (P4). Approval delay and financing are counted as costs, not in the premium.
 5. **Zoning (your rule).** Three categories: forbidden (state law, deed restrictions, floodways, no legal path: zero odds); a legal relief path exists (small odds, from evidence only); by right. Apartments (5+ units) on ordinary single-family lots are forbidden by default, because single-lot rezonings to multifamily are legally vulnerable as spot zoning. They move to the relief category only on sites with clear signs a rezoning would hold up, which today means larger or combined lots, or a lot next to commercial property, in counties whose lot records we have a license to use.
 6. **Ease and complexity.** Every factor is counted once: time and denial risk as cost, code steps as cost, how hard it is to sell or refinance in the premium.
 7. **Limits on output.** Lots available, how much the market will take up (with room for unmet demand), and how fast builders have grown output before.
 8. **How it fits in.** It replaces today's "does one product pay, times how fast that product catches on" step, and starts from the same totals as today's tested model. Interest-rate changes can then move totals; that is tested before it is used against a simple rule (permits fall 15% the year after mortgage rates jump at least 0.75 points).
 
-**Departures from your spec, for your decision.**
-- **P5. Do required returns rise one for one with interest rates?** Your formula says yes: if the 10-year Treasury goes from 4% to 5% and a builder needs 4 points on top, the required return goes from 8% to 9%. The current model moves it only about half as far, from 8% to 8.5%. Under your formula, projects earning between 8.5% and 9% become much less likely to be built after that rise, so rate increases cut building more, downturn and high-rate results show bigger drops, and reforms would likely add somewhat fewer homes when rates are high. The memo follows your formula; please confirm.
-- **P12. Does profit raise the odds of approval, or only who applies?** In the memo, profit decides which builders bother to apply for a variance or rezoning; the board's odds depend only on the kind of relief and the type of place. Example: a project with $100,000 profit after all costs if approved (including the $20,000 spent before the hearing), and 30% odds, is worth 0.3 × $100,000 − 0.7 × $20,000 = $16,000 on average, so builders are likely to apply; a project with $30,000 profit is worth −$5,000, so they are unlikely to. If the odds were also raised because the first project is profitable, the same profit would count twice, once in deciding to apply and again in winning. Your spec has the odds rise with profit; the memo recommends against it. Please confirm or overrule.
+**Departures from your spec, as decided (2026-10-20).**
+- **P5 (your decision, 2026-10-20). How much do required returns move with interest rates?** Not fixed at one for one: it is a setting between half and all of a Treasury change, centred at three quarters. Example: if the 10-year Treasury goes from 4% to 5% and a builder needs 4 points on top, the required return goes from 8% to between 8.5% and 9%, most likely about 8.75%. The centre comes from published evidence: over the long run, property yields move nearly one for one with required returns, though that study does not separate the Treasury from the risk premium; and in the 2022–23 rate rise, property yields rose less than inflation-adjusted Treasury yields. The setting is then tested against the history of building types (§9), and the test can move the centre toward either end.
+- **P12 (approved as written, 2026-10-20). Does profit raise the odds of approval, or only who applies?** In the memo, profit decides which builders bother to apply for a variance or rezoning; the board's odds depend only on the kind of relief and the type of place. Example: a project with $100,000 profit after all costs if approved (including the $20,000 spent before the hearing), and 30% odds, is worth 0.3 × $100,000 − 0.7 × $20,000 = $16,000 on average, so builders are likely to apply; a project with $30,000 profit is worth −$5,000, so they are unlikely to. If the odds were also raised because the first project is profitable, the same profit would count twice, once in deciding to apply and again in winning. Your spec had the odds rise with profit; you approved the memo's approach.
 - **P7 (resolved by you, 2026-10-20).** Your three-category zoning rule replaces the memo's earlier default; 5+ units on ordinary single-family lots are forbidden by default, with relief only on sites with clear signs a rezoning would hold up (§5). What remains is the size threshold for a qualifying lot or assembled site.
 
-**Your questions** (§10): P1 lot sizes and teardown proxy · P2 cost of each code step · P3 feasibility table and lot assembly · P4 required return by product · P5 one-for-one rates · P6 where to find recorded approval data · P7 lot or assembled-site size that qualifies 5+ for relief · P8 money at risk before a decision · P9 builder capacity by product · P10 unmet demand where vacancy is low · P11 yearly lot turnover · P12 approval odds and profit.
+**Your questions** (§10): P1 lot sizes and teardown proxy · P2 cost of each code step · P3 feasibility table and lot assembly · P4 required return by product · P5 decided (pass-through 0.5–1.0) · P6 where to find recorded approval data · P7 lot or assembled-site size that qualifies 5+ for relief · P8 money at risk before a decision · P9 builder capacity by product · P10 unmet demand where vacancy is low · P11 yearly lot turnover · P12 approved as written.
 
-**How it will be judged.** It is adopted only if it beats the current model on past permits by building type, on years it was not fitted to, under the existing rules, and does well when re-running past reforms, with an outside-style review before the next locked version of the model.
+**How it will be judged.** It is adopted only if it beats the current model on past permits by building type, on years it was not fitted to, under the existing rules, and does well when re-running past reforms, with a review by outsiders acting as critics before the next locked version of the model.
 
 ---
 
 
-Status: **design only; no model code.** This memo waits for Paul's sign-off (docs/TURBO-BUILD.md §2). The model is unfrozen for this one addition (D-235), and nothing here changes a production number.
+Status: **signed off by Paul, 2026-10-20, with the P5 change (rate pass-through as a parameter, 0.5–1.0); P12 approved as written.** Design only; no model code in this memo (docs/TURBO-BUILD.md §2). The model is unfrozen for this one addition (D-235), and nothing here changes a production number.
 
 How to read it:
 - Each of the eight T0 questions gives the options, the evidence, a recommendation, a **Data** line (source, licence, robots), and what stays **labeled judgment** for Paul's builder input (§10).
@@ -147,12 +147,16 @@ This table is **physical and code feasibility only**. Zoning status (by right, r
 
 ## 4. Hurdle rate
 
-**Paul's formula:** H_j = the 10-year Treasury yield as published at the forecast date + a product premium p_j, moving **one for one** with the Treasury.
+**Paul's rule (P5, 2026-10-20):** H_j = T_0 + **k** × (T − T_0) + p_j, where T is the 10-year Treasury yield as published at the forecast date, T_0 is the yield at the calibration date the premiums p_j refer to, and p_j is the product premium (P4). Here **k, the rate pass-through, is a parameter with a range of 0.5–1.0** (a triangular distribution: 0.5, 0.75, 1.0; its draw median equals its centre, 0.75).
 
-**Deviation to decide.**
-- Glassbox today moves required returns by only part of a Treasury change (assumptions/scenarios.yaml:rate_passthrough, 0.3–0.7).
-- The memo recommends Paul's one-for-one formula, with partial pass-through as the T3 alternative, because rate_passthrough's citation draws on cap-rate spreads from 2019–21 to early 2026, across the rate rise. Using it would contaminate the rate check (§9.4).
-- Paul to confirm (P5).
+**Where the centre comes from (validation/turbo/t0_sources.json, read 2026-10-20):**
+- **Long run, close to one for one.** In Duca and Ling's study of U.S. commercial real estate cap rates (Federal Reserve Bank of Dallas Working Paper 1504), required returns relate to cap rates "with magnitudes not far from the one-for-one theoretical effect". The same paper finds that risk premia move with credit conditions, and they do not split a Treasury change from a premium change (docs/EVIDENCE-BASE.md, K9).
+- **Short run, less than one for one.** In October 2023 the Federal Reserve Board reported that cap rates "have not increased as much as real Treasury yields" (Financial Stability Report, October 2023). That comparison is with inflation-adjusted yields, while H uses the nominal 10-year yield; T3's test (§9.4a) is what settles the centre.
+- **Midpoint.** Glassbox's horizon is five years, between the short and the long run. So the centre is the midpoint, 0.75. This is a reasoned centre from two pieces of evidence, not an estimate, and it is labeled so.
+- **Brokerage sensitivities** (about 0.4–0.8 point per point) are closed-licence. They are context only and do not set the centre (K9, excluded list).
+- The existing rate_passthrough parameter (0.3–0.7) is not used by the layer.
+
+**Test (§9.4a).** The centre is tested against the building-type history before adoption, under a rule fixed now.
 
 **Treasury source:**
 - Treasury's daily par yield curve files, 1990 to date (pipeline/sources.yaml:treasury_daily_yields; terms in home.treasury.gov site policies; robots by the guard).
@@ -180,7 +184,7 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 
 **Data:** Treasury as above; K9 for reference only.
 
-**Labeled judgment:** p_j by product (P4) and one-for-one vs partial pass-through (P5).
+**Labeled judgment:** p_j by product (P4). The pass-through k has a centre reasoned from evidence and is tested in T3 (§9.4a).
 
 ---
 
@@ -214,7 +218,7 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 
 **How relief odds enter (category 2).**
 - Odds depend on the kind of relief and the type of place, from evidence. They enter once, through the option's expected return (§0).
-- The decision to apply follows profit through the choice rule. Whether the odds themselves should also rise with profit is Paul's call (P12); the memo recommends not, to avoid counting profit twice. A margin-dependent form, solved by iterating until odds and margin agree (a fixed point), is the T3 alternative.
+- The decision to apply follows profit through the choice rule. The odds themselves do not rise with profit (P12, approved as written 2026-10-20), to avoid counting profit twice. A margin-dependent form, solved by iterating until odds and margin agree (a fixed point), is the T3 alternative.
 - **Evidence:** no published approval rate by relief type with open, automatable data was found and verified for this memo. Approval rates published by some cities' zoning boards are a T1 search item, each checked for terms before use. Until such evidence exists, category-2 options have no odds (above).
 
 **Data:** licensed parcel files for lot area, assembly and land-use adjacency (D-042); the PA tracker and reform-reach files; the DCED guide for the Pennsylvania doctrine.
@@ -313,7 +317,7 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 | Parameter | Window | Status for the check |
 |---|---|---|
 | Nest scales, option constants | BPS rows before 2022 | clean |
-| Hurdle | Treasury as published + p_j | clean if one-for-one (P5); partial pass-through is not used here because its citation spans 2019–21 to early 2026 |
+| Hurdle | Treasury as published × pass-through k + p_j | **k's centre is informed by evidence published in 2023 about the rate rise** (the Fed's October 2023 report), so the check is labeled "not fitted, centre informed after the event"; the k test (§9.4a) uses years before 2022 only |
 | p_j | Paul's judgment, given in 2026 | **informed by 2022–23 experience**: the check is labeled "not fitted, judgment given after the event" |
 | σ | California ADU 2022–2023 | **not used** in the layer (§1) |
 | Costs, fees, prices | as published by the origin | clean |
@@ -323,6 +327,10 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 
    - The check scores the change in total permits and in the 5+ share from 2021 to 2023 by state, on the stable-reporter subset, because the 2022 and 2023 breaks fall inside the window.
    - **Rule:** observed change inside the layer's 80% range in at least 70% of scored states (count rule fixed now), **and** an interval score (a single number that rewards a narrow 80% range and penalises outcomes outside it) for the layer score better than the builder rule's (D-178) on the same states.
+4a. **Rate pass-through test (Paul's P5).**
+   - Run the layer with k fixed at 0.5, 0.75 and 1.0 on the rolling-origin back-test of building-type shares and levels, using start years before 2022 only (origin-safe; as-of Treasury yields).
+   - **Rule, fixed now:** keep 0.75 unless 0.5 or 1.0 has a better weighted interval score on the building-type back-test by more than a margin for building-type scores, registered under D-207's procedure before any k run, after the 2-standard-error guard. If both ends beat 0.75, keep 0.75. If one end wins, the centre moves to the midpoint between 0.75 and that end (0.625 or 0.875), and the range stays 0.5–1.0.
+   - The 2021→2023 check (4) is then run once with the chosen centre.
 4b. **No apartments on single-family streets (Paul's check).**
    - **Unit test (by construction):** the layer places zero 5+ unit buildings in any category-1 cell (ordinary single-family lots without a measured marker), in every run.
    - **Back-test against building-type history:** in counties where at least 80% of homes are in single-unit structures (ACS units in structure, B25024), the layer's current-law 5+ unit share of permits over each back-test horizon may exceed the county's observed BPS 5+ share for the same years by no more than 2 percentage points in the median county, and by no more than 5 points in 90% of those counties.
@@ -347,17 +355,17 @@ Answers apply to every state unless Paul gives regional values. T3 checks them b
 - **P2.** In your experience, what does each code step add per home, as a low–high range: going from a duplex to a triplex (from the residential code to the building code used for larger buildings), sprinklers, ground-floor accessibility at four units, and an elevator? (The legal rule itself will be sourced from official pages, not asked of you.)
 - **P3.** Which cells of the §3 table are wrong? How often can a builder assemble adjacent lots for 20+ units, and at what extra cost?
 - **P4.** Total required return over the 10-year Treasury, in points, **excluding approval and financing costs but including exit difficulty**, for: single-family for sale; 2–4 units; 5–19 units; 20+ units. Give a low, typical and high value for each. For reference, the evidence base shows 3.2–5.0 points with all risks included.
-- **P5.** When the 10-year Treasury rises one point, does your required return rise about one point, or less?
+- **P5 (decided, 2026-10-20).** Pass-through is a parameter, 0.5–1.0, centred at 0.75 from published evidence, and tested in T3 (§4, §9.4a). No further answer needed.
 - **P6.** Category-2 odds must come from evidence, not judgment (your rule). Do you know of recorded approval data we could use, such as zoning hearing board decisions a county or city publishes, for variances, special exceptions and rezonings?
 - **P7.** For 5+ units on single-family lots, what lot or assembled-site size counts as an objective rezoning marker (for example, half an acre or more)? (Your three-category rule itself is recorded as decided, §5.)
 - **P8.** Money at risk before a zoning or permit decision (design, applications, legal), per project, by product: a low–high range.
 - **P9.** Does a small builder's yearly capacity differ by product, for example fourplexes vs single-family homes a year?
 - **P10.** Where vacancy is very low, how much more would the market absorb than it does today (latent demand), as a percentage range?
 - **P11.** Roughly what share of single-family lots in a typical county is rebuilt or changes use in a year, as a range?
-- **P12.** Should a board's approval odds rise with the project's profit margin (your spec), or depend only on the kind of relief and the place, letting the builder's decision to apply carry the margin (this memo's recommendation)?
+- **P12 (approved as written, 2026-10-20).** Approval odds depend on the kind of relief and the place; profit acts through the decision to apply (§5).
 
 ---
 
-## 11. Not decided here
+## 11. What happens next
 
-T1 to T5 (TURBO-BUILD §3–§7) start only after Paul signs off this memo. Every choice above that changes a production number is pre-registered as an experiment, gated under D-211, reviewed and logged before adoption.
+Paul signed off this memo on 2026-10-20 (with the P5 change); T1 to T5 (TURBO-BUILD §3–§7) follow. Every choice above that changes a production number is pre-registered as an experiment, gated under D-211, reviewed and logged before adoption.
