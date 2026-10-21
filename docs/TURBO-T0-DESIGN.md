@@ -329,7 +329,11 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
    - **Rule:** observed change inside the layer's 80% range in at least 70% of scored states (count rule fixed now), **and** an interval score (a single number that rewards a narrow 80% range and penalises outcomes outside it) for the layer score better than the builder rule's (D-178) on the same states.
 4a. **Rate pass-through test (Paul's P5).**
    - Run the layer with k fixed at 0.5, 0.75 and 1.0 on the rolling-origin back-test of building-type shares and levels, using start years before 2022 only (origin-safe; as-of Treasury yields).
-   - **Rule, fixed now:** keep 0.75 unless 0.5 or 1.0 has a better weighted interval score on the building-type back-test by more than a margin for building-type scores, registered under D-207's procedure before any k run, after the 2-standard-error guard. If both ends beat 0.75, keep 0.75. If one end wins, the centre moves to the midpoint between 0.75 and that end (0.625 or 0.875), and the range stays 0.5–1.0.
+   - **Rule, fixed now.** "Beats" means a better weighted interval score on the building-type back-test by more than a margin for building-type scores, registered under D-207's procedure before any k run, after the 2-standard-error guard. Then:
+     - neither end beats 0.75: the centre stays 0.75;
+     - exactly one end beats 0.75: the centre moves halfway to that end (0.625 or 0.875);
+     - both ends beat 0.75: the centre stays 0.75 (the evidence points both ways), as signed off on 2026-10-20.
+     The range stays 0.5–1.0 in every case.
    - The 2021→2023 check (4) is then run once with the chosen centre.
 4b. **No apartments on single-family streets (Paul's check).**
    - **Unit test (by construction):** the layer places zero 5+ unit buildings in any category-1 cell (ordinary single-family lots without a measured marker), in every run.

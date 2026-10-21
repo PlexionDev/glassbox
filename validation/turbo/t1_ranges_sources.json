@@ -1,0 +1,301 @@
+[
+ {
+  "id": "duca_ling_wp1504",
+  "url": "https://www.dallasfed.org/-/media/documents/research/papers/2015/wp1504.pdf",
+  "date": "2026-10-20",
+  "publisher": "Federal Reserve Bank of Dallas (Duca and Ling, WP 1504)",
+  "quote": "average 5.0 percent for apartments and 5.4 percent for regional malls",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: Federal Reserve Bank of Dallas working paper, public",
+  "status": "read",
+  "note": "P4 20+ anchor: unlevered required IRR minus 10-year Treasury, 1996q1-2014q3; mean real apartment cap rate 5.0%"
+ },
+ {
+  "id": "glaeser_gyourko_w23833",
+  "url": "https://www.nber.org/papers/w23833.pdf",
+  "date": "2026-10-20",
+  "publisher": "NBER (Glaeser and Gyourko, WP 23833, 2017)",
+  "quote": "range from 9-11 percent per annum across the cycle",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: nonprofit research working paper (NBER), read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "P4 single-family: gross profit on land and construction cost; premium derived by subtracting the 10-year Treasury"
+ },
+ {
+  "id": "fed_fsr_2023_10",
+  "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20231020.pdf",
+  "date": "2026-10-20",
+  "publisher": "Board of Governors of the Federal Reserve System, Financial Stability Report Oct 2023",
+  "quote": "have not increased as much as real Treasury yields",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: sources.yaml:fed_sloos_credit (Federal Reserve Board website policies allow copying and distribution)",
+  "status": "read",
+  "note": "direction only; no numeric spread"
+ },
+ {
+  "id": "fed_fsr_2024_11",
+  "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20241122.pdf",
+  "date": "2026-10-20",
+  "publisher": "Board of Governors of the Federal Reserve System, Financial Stability Report Nov 2024",
+  "quote": "remained below its historical average",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: sources.yaml:fed_sloos_credit (Federal Reserve Board website policies allow copying and distribution)",
+  "status": "read",
+  "note": "direction only; refers to income of commercial properties relative to prices (cap rates)"
+ },
+ {
+  "id": "bostonfed_2016_figures",
+  "url": "https://www.bostonfed.org/-/media/Documents/Speeches/PDF/083116figuresandcomments.pdf",
+  "date": "2026-10-20",
+  "publisher": "Federal Reserve Bank of Boston, speech figures Aug 2016",
+  "quote": "cap rates are hitting historic lows",
+  "grade": "context",
+  "robots_terms_basis": "guard: robots allowed; terms basis: Federal Reserve Bank of Boston public publication; read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "chart only; underlying data Real Capital Analytics (not fetched); no figures taken"
+ },
+ {
+  "id": "brookings_small_mf",
+  "url": "https://www.brookings.edu/articles/why-do-small-multifamily-properties-bedevil-us",
+  "date": "2026-10-20",
+  "publisher": "Brookings Institution",
+  "quote": "financed predominantly with adjustable rate mortgages",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: nonprofit research article (Brookings Institution), read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "P4 5-19 direction only (77% individually owned)"
+ },
+ {
+  "id": "dcoz_bza21451_ex33",
+  "url": "https://app.dcoz.dc.gov/Exhibits/2010/BZA/21451/Exhibit33.pdf",
+  "date": "2026-10-20",
+  "publisher": "District of Columbia Office of Zoning, BZA case 21451 Exhibit 33 (consultant filing, May 2026)",
+  "quote": "a healthy spread is typically 100–200 basis points",
+  "grade": "context",
+  "robots_terms_basis": "guard: robots allowed; terms basis: District of Columbia Office of Zoning public case record (BZA exhibit); read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "context only: practitioner statement relying on brokerage data"
+ },
+ {
+  "id": "treasury_par_yields_repo",
+  "url": "data/sample/treasury_daily_yields (repository copy of https://home.treasury.gov/resource-center/data-chart-center/interest-rates/)",
+  "date": "2026-10-20",
+  "publisher": "U.S. Department of the Treasury",
+  "quote": null,
+  "grade": "sourced",
+  "robots_terms_basis": "sources.yaml:treasury_daily_yields (Public domain, U.S. Government work); repository files, no new fetch",
+  "status": "read",
+  "note": "annual means of the 10-year yield: 2000-2016 3.6%, 2025 4.3%"
+ },
+ {
+  "id": "pew_single_stair_summary",
+  "url": "https://www.pewtrusts.org/-/media/assets/2025/05/single-stair_report_summary.pdf",
+  "date": "2026-10-20",
+  "publisher": "The Pew Charitable Trusts with the Center for Building in North America (2025)",
+  "quote": "cost 6% to 13% less to construct than similar dual-stairway buildings",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: nonprofit research report (The Pew Charitable Trusts), read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "PDF SHA-256 d32fbe8d139ee515d0bf14dc0f0df5a479cb82f93fb32cc3737fc7499fcc36b7 (same file as single_stair.yaml)"
+ },
+ {
+  "id": "pew_jchs_rodnyansky_2025",
+  "url": "https://www.jchs.harvard.edu/sites/default/files/media-files/2025-10/Rodnyansky%20-%20Fire%20Safety%20By%20Building%20Type%20and%20Single%20Stair%20-%20Oct%203%202025.pdf",
+  "date": "2026-10-20",
+  "publisher": "The Pew Charitable Trusts (S. Rodnyansky), presentation at Harvard JCHS, Oct 3 2025",
+  "quote": "Cost savings: $180,000 - $390,000",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: university research presentation (Harvard Joint Center for Housing Studies), read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "6-story, 4 units per story, $250/sq ft example; per-unit $7,500-$16,250 derived"
+ },
+ {
+  "id": "cbna_home_elevators",
+  "url": "https://www.centerforbuilding.org/",
+  "date": "2026-10-20",
+  "publisher": "Center for Building in North America (homepage with Elevators report text, 2024)",
+  "quote": "these installations start at around $150,000 in even low-cost areas",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: nonprofit research report (Center for Building in North America), read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "also: 'operating and maintenance expenses of $7,500 per device'; second stair 'costs roughly $200,000 to construct'; shaft opportunity cost $69,000 at $150/buildable sq ft"
+ },
+ {
+  "id": "cbna_2027_ibc_single_exit",
+  "url": "https://www.centerforbuilding.org/article/2027-ibc-single-exit-height-limit-to-be-raised-to-four-stories",
+  "date": "2026-10-20",
+  "publisher": "Center for Building in North America (June 19, 2026)",
+  "quote": "2027 IBC single-exit height limit to be raised to four stories",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: nonprofit research report (Center for Building in North America), read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "secondary report of an ICC vote; ICC text not read"
+ },
+ {
+  "id": "fprf_2008_sprinkler_cost",
+  "url": "https://assets.lawrenceks.org/agendas/cc/2008/10-28-08h/cm_report_home_fire_sprinkler_cost_report.pdf",
+  "date": "2026-10-20",
+  "publisher": "Fire Protection Research Foundation / Newport Partners (2008), City of Lawrence KS agenda copy",
+  "quote": "the average cost being $1.61 per sprinklered SF",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: City of Lawrence, Kansas public agenda document (hosts the 2008 FPRF report); read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "range $0.38-$3.66 per sprinklered sq ft; $2,386-$16,061 per house (2008 $)"
+ },
+ {
+  "id": "nist_ir7451",
+  "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir7451.pdf",
+  "date": "2026-10-20",
+  "publisher": "NIST (Butry, Brown, Fuller), NIST IR 7451 (2007)",
+  "quote": "$2075 for the colonial, $1895 for the townhouse, and $829 for the ranch",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: U.S. Government work (NIST publications server); report read for verification",
+  "status": "read",
+  "note": "2005 dollars, multipurpose network 13D-type systems"
+ },
+ {
+  "id": "pew_maine_testimony_2025",
+  "url": "https://legislature.maine.gov/testimony/resources/HED20250425Liang133900029507464063.pdf",
+  "date": "2026-10-20",
+  "publisher": "The Pew Charitable Trusts (L. Liang), testimony to the Maine Legislature (2025)",
+  "quote": "sprinklers even in small new multifamily developments with as few as three units",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: Maine Legislature public testimony record; read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "also: '48 states have fully or partially removed sprinkler requirements' (one- and two-family)"
+ },
+ {
+  "id": "oklahoma_ubcc_2024",
+  "url": "https://oklahoma.gov/content/dam/ok/en/oubcc/documents/afcdtc2024/AHCDTC%20Presentation%20final.pdf",
+  "date": "2026-10-20",
+  "publisher": "Oklahoma Uniform Building Code Commission, code committee presentation (2024)",
+  "quote": "the continuous remote monitoring and annual inspections",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: State of Oklahoma official public document (Uniform Building Code Commission); read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "13R cost items as described by a submitter; no dollar figures"
+ },
+ {
+  "id": "wa_sbcc_multiplex_pcba",
+  "url": "https://sbcc.wa.gov/sites/default/files/2026-04/pCBA_MultiplexBuildings.pdf",
+  "date": "2026-10-20",
+  "publisher": "Washington State Building Code Council, preliminary cost-benefit analysis (2026)",
+  "quote": "shifting from IBC to IRC reduces the overall cost-per-square-foot",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: Washington State Building Code Council official public document; read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "direction only; no figure"
+ },
+ {
+  "id": "hud_pr01_104",
+  "url": "https://archives.hud.gov/news/2001/pr01-104.cfm",
+  "date": "2026-10-20",
+  "publisher": "U.S. Department of Housing and Urban Development, news release 01-104 (2001)",
+  "quote": "rise by only about one-half of one percent",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: U.S. Government work (HUD archived news releases); read for verification",
+  "status": "read",
+  "note": "P2.3 centre: Fair Housing Act compliance during construction"
+ },
+ {
+  "id": "census_price_uc",
+  "url": "https://www.census.gov/construction/cpi/pdf/price_uc.pdf",
+  "date": "2026-10-20",
+  "publisher": "U.S. Census Bureau, price indexes of new single-family houses under construction",
+  "quote": "Constant Quality (Laspeyres) Price Index of New Single-Family Houses Under Construction",
+  "grade": "sourced",
+  "robots_terms_basis": "guard: robots allowed; terms basis: sources.yaml:census_bps_county (Public domain, U.S. Government work)",
+  "status": "read",
+  "note": "2005=100.0, 2008=103.3, 2013=104.8; escalation factors derived with the repository's 2013-2025 factor 1.49"
+ },
+ {
+  "id": "hud_cost_of_accessible_housing_1993",
+  "url": "https://docs.huduser.gov/portal/sites/default/files/pdf/Cost-of-Accessible-Housing.pdf",
+  "date": "2026-10-20",
+  "publisher": "HUD PD&R (Steven Winter Associates, 1993)",
+  "quote": null,
+  "grade": "not read",
+  "robots_terms_basis": "refused by guard: robots.txt unreadable (HTTP 403)",
+  "status": "refused"
+ },
+ {
+  "id": "fprf_2013_sprinkler_cost",
+  "url": "https://www.nfpa.org/-/media/Files/News-and-Research/Fire-statistics-and-reports/Suppression/HomeFireSprinklerCostAssessment2013.ashx",
+  "date": "2026-10-20",
+  "publisher": "NFPA / Fire Protection Research Foundation (2013)",
+  "quote": null,
+  "grade": "not read",
+  "robots_terms_basis": "refused by guard: disallowed by nfpa.org robots.txt",
+  "status": "refused"
+ },
+ {
+  "id": "huduser_node_11679",
+  "url": "https://www.huduser.gov/PORTAL/node/11679",
+  "date": "2026-10-20",
+  "publisher": "HUD USER catalog page",
+  "quote": null,
+  "grade": "not read",
+  "robots_terms_basis": "guard allowed; page returned empty (0 bytes)",
+  "status": "empty"
+ },
+ {
+  "id": "hud_1991_fhag_pdf",
+  "url": "https://www.hud.gov/sites/dfiles/FHEO/documents/1991FH%20Accessibility%20Guidelines.pdf",
+  "date": "2026-10-20",
+  "publisher": "HUD",
+  "quote": null,
+  "grade": "not read",
+  "robots_terms_basis": "guard allowed; HTTP 404",
+  "status": "not found"
+ },
+ {
+  "id": "hud_map_guide",
+  "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/4430GHSGH.pdf",
+  "date": "2026-10-20",
+  "publisher": "HUD (MAP Guide 4430.G)",
+  "quote": null,
+  "grade": "not read",
+  "robots_terms_basis": "guard allowed; HTTP 404 (also https://www.hud.gov/program_offices/housing/mfh/map/maphome, HTTP 404)",
+  "status": "not found"
+ },
+ {
+  "id": "oklahoma_ahcdtc2",
+  "url": "https://oklahoma.gov/content/dam/ok/en/oubcc/documents/afcdtc2024/AHCDTC%202.pdf",
+  "date": "2026-10-20",
+  "publisher": "Oklahoma UBCC",
+  "quote": null,
+  "grade": "not read",
+  "robots_terms_basis": "guard allowed; HTTP 404 (also AHCDTC2.pdf, HTTP 404)",
+  "status": "not found"
+ },
+ {
+  "id": "fanniemae_media_21536",
+  "url": "https://fanniemae.com/media/21536",
+  "date": "2026-10-20",
+  "publisher": "Fannie Mae",
+  "quote": null,
+  "grade": "not read",
+  "robots_terms_basis": "guard allowed; HTTP 404",
+  "status": "not found"
+ },
+ {
+  "id": "glaeser_gyourko_operations",
+  "url": "https://www.nber.org/papers/w23833.pdf",
+  "date": "2026-10-20",
+  "publisher": "NBER Working Paper 23833 (Glaeser and Gyourko)",
+  "quote": "the roughly 35-40 percent cost of operations for such companies",
+  "grade": "sourced",
+  "robots_terms_basis": "NBER working paper, read for verification only, quoted under 15 words"
+ },
+ {
+  "id": "glaeser_gyourko_gross_margin",
+  "url": "https://www.nber.org/papers/w23833.pdf",
+  "date": "2026-10-20",
+  "publisher": "NBER Working Paper 23833 (Glaeser and Gyourko)",
+  "quote": "This implies gross margins of about 17 percent",
+  "grade": "sourced",
+  "robots_terms_basis": "NBER working paper, read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "same guarded read of NBER w23833 as glaeser_gyourko_w23833 (host www.nber.org in validation/turbo/guard_hosts_t0_t1.json); the quote is from that text"
+ }
+]

@@ -23,12 +23,21 @@ def test_make_data_reproduces_the_frozen_tables_offline(tmp_path, monkeypatch):
     monkeypatch.setattr(http, "open_url", _no_network)  # every fetch goes through open_url (test_outbound_guard)
     monkeypatch.setattr(R, "download", _no_network)
     prov = R.run(tmp_path, fixtures=False, only=IDS)
-    for e in MANIFEST["files"]:
+    for e in [x for x in MANIFEST["files"] if x.get("pipeline_frozen", True)]:
         out = tmp_path / "processed" / f"{e['table']}.parquet"
         assert hashlib.sha256(out.read_bytes()).hexdigest() == e["sha256"] == hashlib.sha256((ROOT / e["file"]).read_bytes()).hexdigest()
         rec = next(x for x in prov["sources"] if x["id"] == e["source_id"])
         assert rec["status"] == "frozen (D-218)" and rec["output_sha256"] == e["sha256"]
-    assert {e["source_id"] for e in MANIFEST["files"]} == IDS
+    assert {e["source_id"] for e in MANIFEST["files"] if e.get("pipeline_frozen", True)} == IDS
+
+
+def test_the_turbo_fhfa_vintage_is_not_a_pipeline_frozen_source():
+    """D-240: the FHFA land vintage is read only by cli/turbo-t1.ts; make data never copies it (no 'frozen' key)."""
+    import yaml
+    src = next(x for x in yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())["sources"] if x["id"] == "fhfa_land_county")
+    assert "frozen" not in src
+    e = next(x for x in MANIFEST["files"] if x["source_id"] == "fhfa_land_county")
+    assert e["pipeline_frozen"] is False and hashlib.sha256((ROOT / e["file"]).read_bytes()).hexdigest() == e["sha256"]
 
 
 def test_a_changed_frozen_file_is_refused(tmp_path, monkeypatch):

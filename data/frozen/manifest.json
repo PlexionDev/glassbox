@@ -143,7 +143,8 @@
      "url": "https://www.bls.gov/lau/laucnty25.xlsx",
      "sha256": "8b7d01a87807bbeb13cf18db9ee1cb393273803a5384f4f48262048fb37b1505"
     }
-   ]
+   ],
+   "pipeline_frozen": true
   },
   {
    "source_id": "bls_ppi_residential_inputs",
@@ -165,7 +166,52 @@
      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
      "sha256": "0f3474c79dc67fd0e94242cab9e583a4936b14ee92fbf3db4217917e02328fa6"
     }
-   ]
+   ],
+   "pipeline_frozen": true
+  },
+  {
+   "source_id": "fhfa_land_county",
+   "table": "fhfa_land_county",
+   "file": "data/frozen/fhfa_land/fhfa_land_county.parquet",
+   "bytes": 93601,
+   "sha256": "360f7bcce125a220d02e80d3e2d9472817732a52dc04a7d7aa2d559f5c562d26",
+   "fetched_at": "2026-10-21T01:23:29+00:00",
+   "version": "Version 4.0 (June 2024), pooled cross-section",
+   "fetched_from": [
+    "https://www.fhfa.gov/document/land-prices_2024_20_june.xlsx"
+   ],
+   "raw_files": [
+    {
+     "url": "https://www.fhfa.gov/document/land-prices_2024_20_june.xlsx",
+     "bytes": 17160123,
+     "sha256": "3db67f331d609117ef52adab6068f18eb1184f821ed750af2517d03f047b618b"
+    }
+   ],
+   "note": "D-240: dated vintage for the turbocharger T1 (not read by production; sources.yaml has no 'frozen' key for it, so make data does not copy it). Acquired through pipeline.run --only fhfa_land_county and the source guard; Paul approved the source 2026-10-17. The 74 PA, NH and fixture counties are identical to the golden fixture copy.",
+   "pipeline_frozen": false,
+   "consumer": "turbo (cli/turbo-t1.ts); not copied by make data"
+  },
+  {
+   "source_id": "census_soc_starts_intent",
+   "table": "(xlsx, parsed by tools/turbo_builder_split.py)",
+   "file": "data/frozen/census_soc/starts_quarterly_cust.xlsx",
+   "bytes": 146682,
+   "sha256": "33e2b91f29a1a3944018436aba9254dd4b56b03ca3946a10424e41c83aca5680",
+   "fetched_at": "2026-10-20 (U.S. local date; 2026-10-21 UTC)",
+   "version": "Census Survey of Construction, starts by intent and design, current file as fetched 2026-10-20 (last year 2025); Census replaces the file at each release",
+   "fetched_from": [
+    "https://www.census.gov/construction/nrc/xls/starts_quarterly_cust.xlsx"
+   ],
+   "raw_files": [
+    {
+     "url": "https://www.census.gov/construction/nrc/xls/starts_quarterly_cust.xlsx",
+     "bytes": 146682,
+     "sha256": "33e2b91f29a1a3944018436aba9254dd4b56b03ca3946a10424e41c83aca5680"
+    }
+   ],
+   "pipeline_frozen": false,
+   "consumer": "turbo (tools/turbo_builder_split.py); not copied by make data",
+   "note": "D-240: fetched through pipeline.http and the source guard (census.gov, U.S. Government work)."
   }
  ]
 }

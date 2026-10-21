@@ -1,0 +1,180 @@
+{
+ "decision": "D-240",
+ "phase": "T1 option economics (not adopted, not read by production)",
+ "state_fips": "42",
+ "draws": 400,
+ "seed": 20261020,
+ "treasury_10y_origin": 0.04293212851405622,
+ "treasury_shift": 0,
+ "permit_years": [
+  2023,
+  2025
+ ],
+ "counties": 67,
+ "cells_per_county": 6,
+ "options": [
+  "do_nothing",
+  "rehab",
+  "new_sf",
+  "new_sf_owner",
+  "new_sf_rent",
+  "adu",
+  "lot_split",
+  "duplex",
+  "fourplex",
+  "units_5_19",
+  "units_20p"
+ ],
+ "sources": {
+  "medianValue": "ACS 5-year median_value_usd (data/processed/acs5_housing; 2020–2024 dollars as published, not deflated)",
+  "newHomeValue": "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
+  "medianRent": "ACS median_gross_rent_usd",
+  "incomeMedian": "ACS median_household_income_usd",
+  "incomeP80": "ACS household_income_p80_usd",
+  "ptaxRate": "ACS median_real_estate_taxes_usd ÷ median_value_usd",
+  "hardPerUnit": "BPS county valuation ÷ units by structure type (Census: valuations may differ from true cost; multiplied by t1_hard_cost_vs_valuation, shown as a component), 2023–2025, imputed estimates, sealed county-years dropped (0 rows); each county's value shrunk toward the state's by its unit count, (u × county + 30 × state) ÷ (u + 30); dollars of 2023–2025",
+  "hardPerSqft1": "BPS 1-unit valuation per unit ÷ FHFA typical interior square feet (state median where missing)",
+  "landPerSqft": "FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, a pooled cross-section in its own dollars, not deflated, data/frozen/fhfa_land/fhfa_land_county.parquet, SHA-256 checked; state median where missing)",
+  "roomLotSqft": "FHFA typical lot size, at least 5,000 sq ft",
+  "feePerUnit": "pooled county fee (assumptions/fees_pooled.json, E-101) at each draw",
+  "treasury": "10-year Treasury, 2025 annual average (treasury_yields_annual), plus --treasury-shift 0"
+ },
+ "judgment_file": "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges; P2 and P4 use the cited ranges of docs/TURBO-T1-RANGES.md, approved by Paul 2026-10-20 as a reviewer's sign-off on judgment ranges, not expert confirmation)",
+ "not_in_t1": [
+  "zoning categories and relief odds (T2)",
+  "choice shares and capacity (T2)",
+  "value bands (ACS value distribution not in the processed data)",
+  "extra hazard insurance beyond the operating share",
+  "financing terms by class (1-4 residential vs 5+ commercial): one construction spread for every product (P4)",
+  "code steps other than the elevator (IBC at 3+ units, sprinklers, accessibility at 4+): assumed inside the BPS valuation per unit of the 3-4 and 5+ types, not added (P2)",
+  "approval carrying cost on pre-development spending (only the land is carried; P8)",
+  "selling and closing costs for for-sale options (P4)",
+  "approval time by product (one permit time for every product; zoning approval time comes with T2's categories)",
+  "dollar years differ by source (ACS 2020-2024, BPS last three years, FHFA 2024 pooled); not deflated to one year",
+  "an occupied lot's price does not depend on its size band"
+ ],
+ "quantile_methods": "R and H: interpolated p10/p50/p90; m: the value at rank floor(p × draws), so a no-margin draw can be reported as such",
+ "for_sale_convention": "R = profit after every cost, construction and approval interest included, annualised from land purchase (start of approval) to sale (confirmed by Paul 2026-10-20)",
+ "rule": "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)",
+ "by_option": {
+  "do_nothing": {
+   "county_cells": 402,
+   "median_of_cell_median_margin": 0,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "rehab": {
+   "county_cells": 268,
+   "median_of_cell_median_margin": "no margin (R ≤ 0)",
+   "share_of_cells_with_no_margin_at_the_median": 0.978,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0.003
+  },
+  "new_sf": {
+   "county_cells": 402,
+   "median_of_cell_median_margin": "no margin (R ≤ 0)",
+   "share_of_cells_with_no_margin_at_the_median": 0.9,
+   "share_of_cells_with_median_margin_above_0": 0.05,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "new_sf_owner": {
+   "county_cells": 402,
+   "median_of_cell_median_margin": -0.545,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0.052,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "new_sf_rent": {
+   "county_cells": 402,
+   "median_of_cell_median_margin": -1.576,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "adu": {
+   "county_cells": 134,
+   "median_of_cell_median_margin": -0.739,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0.015,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "lot_split": {
+   "county_cells": 134,
+   "median_of_cell_median_margin": "no margin (R ≤ 0)",
+   "share_of_cells_with_no_margin_at_the_median": 0.881,
+   "share_of_cells_with_median_margin_above_0": 0.045,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "duplex": {
+   "county_cells": 402,
+   "median_of_cell_median_margin": -1.361,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "fourplex": {
+   "county_cells": 402,
+   "median_of_cell_median_margin": -1.223,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "units_5_19": {
+   "county_cells": 201,
+   "median_of_cell_median_margin": -1.133,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "units_20p": {
+   "county_cells": 402,
+   "median_of_cell_median_margin": -1.023,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  }
+ },
+ "by_builder_type": {
+  "census_split_of_single_family_starts": {
+   "region": "Northeast",
+   "years": [
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "for_sale_builder": 0.571,
+   "owner_commissioned": 0.343,
+   "rental_investor": 0.086,
+   "source": "validation/turbo/builder_split.json (Census Survey of Construction, starts by intent)"
+  },
+  "for_sale_builder_best_option": {
+   "do_nothing": 376,
+   "new_sf": 20,
+   "lot_split": 6
+  },
+  "rental_investor_best_option": {
+   "do_nothing": 400,
+   "adu": 2
+  },
+  "owner_commissioned": {
+   "cells": 402,
+   "cells_where_value_exceeds_cost_at_the_median": 21,
+   "owner_channel_homes_per_year_statewide": {
+    "p10": 1656,
+    "p50": 2709,
+    "p90": 5021
+   },
+   "counties_where_value_beats_cost_in_most_draws": 12,
+   "cap_rule": "per draw: county households × share able to pay for the new home (on its value, as the wanting rate was calibrated) × wanting rate, in draws where an owner's value beats cost on some vacant lot; a quantity that replaces 'build wherever value beats cost' (the cell count above is value over cost only)"
+  },
+  "first_slice_view_investor_hurdle_on_every_option": {
+   "do_nothing": 376,
+   "new_sf": 20,
+   "lot_split": 6
+  },
+  "cells_where_some_builder_type_builds": 27,
+  "cells_where_some_builder_type_builds_note": "a for-sale or rental option beats doing nothing, or an owner-commissioned home's value exceeds its cost; the owner channel's size is owner_commissioned.owner_channel_homes_per_year_statewide",
+  "cells": 402
+ }
+}
