@@ -12025,7 +12025,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "3a69333ecaa5",
+ "run_id": "3819caec0642",
  "single_stair_scenario": {
   "channels_five_year": {
    "cost": {
@@ -12766,8 +12766,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9798077,
-  "full_run_sha256": "98ff7930c5e4d7a8714e78c7388f2948a2441e199fdbf5b0ec5b560312f7ff1e",
+  "full_run_bytes": 9798429,
+  "full_run_sha256": "f6f8c2cb1fa45e70e9d6bd4e20825a920c2f646a39da9f2f363980872485c969",
   "remake": "make briefs-runs"
  }
 }

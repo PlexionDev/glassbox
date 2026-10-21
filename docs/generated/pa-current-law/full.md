@@ -3,7 +3,7 @@
 
 # Pennsylvania: homes likely to be permitted under current law and five benchmark reforms, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-State brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">298f84161baa</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
+State brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">5611163ab912</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
 
 ## Bottom line
 
@@ -128,7 +128,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">298f84161baa</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">4ad150e3b5c8b2ef</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
+Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">5611163ab912</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">4ad150e3b5c8b2ef</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

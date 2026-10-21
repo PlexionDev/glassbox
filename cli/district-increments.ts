@@ -272,8 +272,8 @@ export function districtIncrements(a: {
           const basis = REACH_BASIS[s.id] ?? "units";
           const f = !o?.size ? 0 : !i?.size ? 1 : a.split!.reach.get(county)![basis];
           const op = fromMap(o), ip = fromMap(i);
-          if (f > 0) splitGroup(county, "out", op, (d) => f * tot[d]!).forEach((w, j) => add(op[j]!.di, w, f / Math.max(1e-300, op.reduce((t, p) => t + p.share, 0))));
-          if (f < 1) splitGroup(county, "in", ip, (d) => (1 - f) * tot[d]!).forEach((w, j) => add(ip[j]!.di, w, (1 - f) / Math.max(1e-300, ip.reduce((t, p) => t + p.share, 0))));
+          if (f > 0) splitGroup(county, "out", op, (d) => f * tot[d]!).forEach((w, j) => add(op[j]!.di, w, f));
+          if (f < 1) splitGroup(county, "in", ip, (d) => (1 - f) * tot[d]!).forEach((w, j) => add(ip[j]!.di, w, 1 - f));
         } else {
           splitGroup(county, "all", parts, (d) => S * tot[d]!).forEach((w, j) => add(parts[j]!.di, w, 1));
         }
@@ -356,7 +356,7 @@ export function districtIncrements(a: {
     ...(chambersWithout.length ? { chambers_without_districts: chambersWithout.map((ch) => ({ chamber: ch, note: "no districts in this chamber (e.g. a single-chamber legislature or DC's council); not allocated or checked (D-239)" })) } : {}),
     ...(Object.keys(byStatePop).length ? { counties_shared_by_state_population: byStatePop } : {}),
     ...(a.allocation?.zeroLogit ? { allocation_uncertainty: { experiment: a.allocation.experiment ?? "E-176", decision: "D-241",
-      method: "each county's five-year draws split over its district parts by a hurdle: a part gets none of the county's homes with a probability that falls with its expected count (logistic on the log of share x the county draw), the rest split by Dirichlet weights over the parts that get some (mean their renormalised shares, concentration by county density class), and the fixed population shares when every part draws zero (validation/district_allocation_e176.json, Census BPS place files 2010-2019, start-year population shares); parts add to the county draw by draw (checks.districts_sum_to_county_per_draw), so county and state figures are unchanged",
+      method: "each county's five-year draws split over its district parts by a hurdle: a part gets none of the county's homes with a probability that falls with its expected count (logistic on the log of share x the county draw), the rest split by Dirichlet weights over the parts that get some (mean their renormalised shares, concentration by county density class), and the fixed population shares when every part draws zero (validation/district_allocation_e176.json, Census BPS place files 2010-2019, start-year population shares); parts add to the county draw by draw (checks.districts_sum_to_county_per_draw), so county and state figures are unchanged. Post-score implementation (disclosed deviation, D-241): common random numbers per district part shared by every scenario and bill of a run; in a county holding a place some bill excludes (D-229), the outside and inside components are split separately and combined by the reach share, which narrows the spread there and was not part of the scored test",
       districts_sum_to_county_per_draw: countySumOk } }
       : a.allocation ? { allocation_uncertainty: { experiment: "E-172", decision: "D-241",
       method: "each county's five-year draws split over its district parts by Dirichlet weights with mean equal to the parts' shares and concentration kappa by county density class (validation/district_allocation.json: method of moments on where permits fell among each county's permit-issuing places, Census BPS place files 2010-2019); parts still add to the county draw by draw, so county and state figures are unchanged" } } : {}),

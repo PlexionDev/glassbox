@@ -287,7 +287,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "1bb2776778ea",
+ "run_id": "08eea1c59e3f",
  "scenarios": [
   {
    "increment_vs_baseline": {
@@ -419,8 +419,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 4755412,
-  "full_run_sha256": "50b71ee139e3e616437216551126c3989585b9b5ee47f005ec0ab0822de6e692",
+  "full_run_bytes": 4755764,
+  "full_run_sha256": "1d09915fbf7e0a55db84b6be92db1dba4be3dbc7afdeedf3df5ab86e3e909788",
   "remake": "make briefs-runs"
  }
 }

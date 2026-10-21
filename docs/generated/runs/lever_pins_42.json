@@ -16,10 +16,10 @@
      "evidence": "derived",
      "low_value": 37.4499,
      "result_at_low": 7456,
-     "run_id_low": "9169de1a4eb9",
+     "run_id_low": "f6ed9d731f3a",
      "high_value": 76.4258,
      "result_at_high": 15216,
-     "run_id_high": "23c7d7d714d3",
+     "run_id_high": "d852f323d630",
      "swing": 7760
     },
     {
@@ -28,10 +28,10 @@
      "evidence": "derived",
      "low_value": 8231.65,
      "result_at_low": 8770,
-     "run_id_low": "c01d0fda0959",
+     "run_id_low": "b7e7a87d01db",
      "high_value": 12192.7,
      "result_at_high": 12990,
-     "run_id_high": "2e94fd297670",
+     "run_id_high": "983f8dc13e52",
      "swing": 4220
     },
     {
@@ -40,10 +40,10 @@
      "evidence": "judgment",
      "low_value": 0.17746,
      "result_at_low": 12358,
-     "run_id_low": "4d23fca7720f",
+     "run_id_low": "489149bac4a7",
      "high_value": 0.4,
      "result_at_high": 9014,
-     "run_id_high": "0a852dcfd37d",
+     "run_id_high": "808397bce8bb",
      "swing": 3344
     },
     {
@@ -52,10 +52,10 @@
      "evidence": "judgment",
      "low_value": 2.54772,
      "result_at_low": 9567,
-     "run_id_low": "e68f3d4ae1f2",
+     "run_id_low": "978235510d47",
      "high_value": 4.2254,
      "result_at_high": 11960,
-     "run_id_high": "6abf0496c6c2",
+     "run_id_high": "e90b9f623b88",
      "swing": 2393
     },
     {
@@ -64,10 +64,10 @@
      "evidence": "judgment",
      "low_value": 0.38,
      "result_at_low": 9981,
-     "run_id_low": "63a58c1d9baa",
+     "run_id_low": "c0dd54553aa6",
      "high_value": 0.62,
      "result_at_high": 11270,
-     "run_id_high": "a5ff8ec7f1aa",
+     "run_id_high": "6b67ec714ade",
      "swing": 1289
     },
     {
@@ -76,10 +76,10 @@
      "evidence": "judgment",
      "low_value": 0.854772,
      "result_at_low": 10912,
-     "run_id_low": "c2181d44db3d",
+     "run_id_low": "df0d1ff8e25b",
      "high_value": 0.968377,
      "result_at_high": 10323,
-     "run_id_high": "b7d36022c063",
+     "run_id_high": "8bf63d7a38fa",
      "swing": 589
     },
     {
@@ -88,10 +88,10 @@
      "evidence": "judgment",
      "low_value": 27.6491,
      "result_at_low": 10597,
-     "run_id_low": "fe9ea7bf6148",
+     "run_id_low": "2f29e38098f3",
      "high_value": 73.0911,
      "result_at_high": 10597,
-     "run_id_high": "6f3627219b2e",
+     "run_id_high": "33526b02655f",
      "swing": 0
     },
     {
@@ -100,15 +100,15 @@
      "evidence": "judgment",
      "low_value": 1.54772,
      "result_at_low": 10597,
-     "run_id_low": "550d9669614e",
+     "run_id_low": "6e5dcbfdc9c1",
      "high_value": 3.2254,
      "result_at_high": 10597,
-     "run_id_high": "d1151553cc81",
+     "run_id_high": "bd762168f4be",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "6e902594089d",
+    "run_id": "cf835bd91af5",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --commercial-by-right tx",
     "value": 10597
    }
@@ -126,10 +126,10 @@
      "evidence": "judgment",
      "low_value": 0.195,
      "result_at_low": 25,
-     "run_id_low": "58f6e8e86dfc",
+     "run_id_low": "f1e79b78617e",
      "high_value": 0.555,
      "result_at_high": 73,
-     "run_id_high": "36b6f6f51f04",
+     "run_id_high": "496ed8e97dd5",
      "swing": 48
     },
     {
@@ -138,10 +138,10 @@
      "evidence": "judgment",
      "low_value": 0.34,
      "result_at_low": 31,
-     "run_id_low": "42347e1428e5",
+     "run_id_low": "ba9cc75114f0",
      "high_value": 0.66,
      "result_at_high": 61,
-     "run_id_high": "1ab98d7729f6",
+     "run_id_high": "1a3bcaa162a8",
      "swing": 30
     },
     {
@@ -150,10 +150,10 @@
      "evidence": "judgment",
      "low_value": 2.4,
      "result_at_low": 55,
-     "run_id_low": "073c09a855a3",
+     "run_id_low": "e0bdfcaaa7a4",
      "high_value": 5.6,
      "result_at_high": 35,
-     "run_id_high": "c65ea24893de",
+     "run_id_high": "5a5ea4f5ee90",
      "swing": 20
     },
     {
@@ -162,10 +162,10 @@
      "evidence": "judgment",
      "low_value": 7643.17,
      "result_at_low": 40,
-     "run_id_low": "31d741f537a9",
+     "run_id_low": "8abcaef896a2",
      "high_value": 12676.2,
      "result_at_high": 51,
-     "run_id_high": "6809d9aa0a17",
+     "run_id_high": "632dc490a551",
      "swing": 11
     },
     {
@@ -174,10 +174,10 @@
      "evidence": "judgment",
      "low_value": 0.3,
      "result_at_low": 45,
-     "run_id_low": "87430637306b",
+     "run_id_low": "edc89f20b3bf",
      "high_value": 0.7,
      "result_at_high": 45,
-     "run_id_high": "5d64fed5c151",
+     "run_id_high": "9040df9466f6",
      "swing": 0
     },
     {
@@ -186,10 +186,10 @@
      "evidence": "judgment",
      "low_value": 208983.0,
      "result_at_low": 45,
-     "run_id_low": "bcf7d4ba3567",
+     "run_id_low": "251be786d90d",
      "high_value": 286534.0,
      "result_at_high": 45,
-     "run_id_high": "86cf4f61e9c5",
+     "run_id_high": "b7086cf3bf70",
      "swing": 0
     },
     {
@@ -198,10 +198,10 @@
      "evidence": "derived",
      "low_value": 2.38601,
      "result_at_low": 45,
-     "run_id_low": "bc77353447fd",
+     "run_id_low": "234c63d03635",
      "high_value": 3.2198,
      "result_at_high": 45,
-     "run_id_high": "3e6dbcd39971",
+     "run_id_high": "1bf7dd343aa9",
      "swing": 0
     },
     {
@@ -210,10 +210,10 @@
      "evidence": "derived",
      "low_value": 3.35588,
      "result_at_low": 45,
-     "run_id_low": "ee6cfd573e0f",
+     "run_id_low": "0538ff98a506",
      "high_value": 4.1812,
      "result_at_high": 45,
-     "run_id_high": "9820b75c8e22",
+     "run_id_high": "6afab8ce96a5",
      "swing": 0
     },
     {
@@ -222,10 +222,10 @@
      "evidence": "judgment",
      "low_value": 0.025,
      "result_at_low": 45,
-     "run_id_low": "46050af7832b",
+     "run_id_low": "19f0aaf2a70d",
      "high_value": 0.225,
      "result_at_high": 45,
-     "run_id_high": "5a56167dd51c",
+     "run_id_high": "a1d1975c6114",
      "swing": 0
     },
     {
@@ -234,10 +234,10 @@
      "evidence": "judgment",
      "low_value": 0.35,
      "result_at_low": 45,
-     "run_id_low": "30396a0b4809",
+     "run_id_low": "557279650493",
      "high_value": 0.75,
      "result_at_high": 45,
-     "run_id_high": "2d902863c4bd",
+     "run_id_high": "4cdccade299a",
      "swing": 0
     },
     {
@@ -246,10 +246,10 @@
      "evidence": "judgment",
      "low_value": 0.865,
      "result_at_low": 45,
-     "run_id_low": "43ab83cb953e",
+     "run_id_low": "91305be46c58",
      "high_value": 0.985,
      "result_at_high": 45,
-     "run_id_high": "974b36261a32",
+     "run_id_high": "da57f8c92393",
      "swing": 0
     },
     {
@@ -258,10 +258,10 @@
      "evidence": "judgment",
      "low_value": 0.43,
      "result_at_low": 45,
-     "run_id_low": "56bd3ce66c48",
+     "run_id_low": "3804c0c53aab",
      "high_value": 0.67,
      "result_at_high": 45,
-     "run_id_high": "11699d5e1e2f",
+     "run_id_high": "ef0d6d92e9d4",
      "swing": 0
     },
     {
@@ -270,10 +270,10 @@
      "evidence": "judgment",
      "low_value": 0.85,
      "result_at_low": 45,
-     "run_id_low": "eab6db928743",
+     "run_id_low": "94993096bc25",
      "high_value": 1.25,
      "result_at_high": 45,
-     "run_id_high": "658cb90fa2c2",
+     "run_id_high": "366df1d847ba",
      "swing": 0
     },
     {
@@ -282,10 +282,10 @@
      "evidence": "judgment",
      "low_value": 0.45,
      "result_at_low": 45,
-     "run_id_low": "3ecbe673fe29",
+     "run_id_low": "6ba329cd0bb6",
      "high_value": 0.85,
      "result_at_high": 45,
-     "run_id_high": "9121a39532ed",
+     "run_id_high": "4eac63be468c",
      "swing": 0
     },
     {
@@ -294,10 +294,10 @@
      "evidence": "judgment",
      "low_value": 0.08,
      "result_at_low": 45,
-     "run_id_low": "66b980a4f539",
+     "run_id_low": "e18d55c711de",
      "high_value": 0.32,
      "result_at_high": 45,
-     "run_id_high": "3b794192586d",
+     "run_id_high": "3f1603a823f5",
      "swing": 0
     },
     {
@@ -306,10 +306,10 @@
      "evidence": "judgment",
      "low_value": 0.54,
      "result_at_low": 45,
-     "run_id_low": "0f363e7e961c",
+     "run_id_low": "b114ff3ffa4d",
      "high_value": 0.86,
      "result_at_high": 45,
-     "run_id_high": "fe8afbfc22af",
+     "run_id_high": "6833c03b4dcb",
      "swing": 0
     },
     {
@@ -318,10 +318,10 @@
      "evidence": "judgment",
      "low_value": 0.865,
      "result_at_low": 45,
-     "run_id_low": "6ea61f0c5803",
+     "run_id_low": "859959a3c3e1",
      "high_value": 0.985,
      "result_at_high": 45,
-     "run_id_high": "a7295845189d",
+     "run_id_high": "3128b35b6fad",
      "swing": 0
     },
     {
@@ -330,10 +330,10 @@
      "evidence": "derived",
      "low_value": 0.638717,
      "result_at_low": 45,
-     "run_id_low": "933c218decd0",
+     "run_id_low": "c52cc11ad64b",
      "high_value": 0.791849,
      "result_at_high": 45,
-     "run_id_high": "55469f81dacc",
+     "run_id_high": "22e13b28e1d5",
      "swing": 0
     },
     {
@@ -342,10 +342,10 @@
      "evidence": "derived",
      "low_value": 0.560962,
      "result_at_low": 45,
-     "run_id_low": "c38fc1ee36bf",
+     "run_id_low": "d8cf0fb76091",
      "high_value": 0.756772,
      "result_at_high": 45,
-     "run_id_high": "492867b03dfd",
+     "run_id_high": "2b2626580983",
      "swing": 0
     },
     {
@@ -354,10 +354,10 @@
      "evidence": "derived",
      "low_value": 0.192046,
      "result_at_low": 45,
-     "run_id_low": "7afb205396e5",
+     "run_id_low": "0413e85128d2",
      "high_value": 0.445375,
      "result_at_high": 45,
-     "run_id_high": "bc83b74b12f4",
+     "run_id_high": "e80a4a66bde0",
      "swing": 0
     },
     {
@@ -366,10 +366,10 @@
      "evidence": "derived",
      "low_value": 0.452919,
      "result_at_low": 45,
-     "run_id_low": "eb733ad782ff",
+     "run_id_low": "df47e8aba0bc",
      "high_value": 0.609949,
      "result_at_high": 45,
-     "run_id_high": "94aa7ec2c4bc",
+     "run_id_high": "bc83b65a9923",
      "swing": 0
     },
     {
@@ -378,10 +378,10 @@
      "evidence": "derived",
      "low_value": 0.364645,
      "result_at_low": 45,
-     "run_id_low": "21f078895d97",
+     "run_id_low": "7a1b27e33d1f",
      "high_value": 0.557826,
      "result_at_high": 45,
-     "run_id_high": "ed8f199b7adb",
+     "run_id_high": "99ae604b6191",
      "swing": 0
     },
     {
@@ -390,10 +390,10 @@
      "evidence": "derived",
      "low_value": 0.0929421,
      "result_at_low": 45,
-     "run_id_low": "82f240316f88",
+     "run_id_low": "5e83d859d901",
      "high_value": 0.247099,
      "result_at_high": 45,
-     "run_id_high": "9e59cf563484",
+     "run_id_high": "505cacdd395a",
      "swing": 0
     },
     {
@@ -402,10 +402,10 @@
      "evidence": "derived",
      "low_value": 0.843034,
      "result_at_low": 45,
-     "run_id_low": "a9a8d9b1f0ac",
+     "run_id_low": "099744890e02",
      "high_value": 0.922224,
      "result_at_high": 45,
-     "run_id_high": "4bf17a0bd37f",
+     "run_id_high": "6a48cf9df6fb",
      "swing": 0
     },
     {
@@ -414,10 +414,10 @@
      "evidence": "derived",
      "low_value": 0.804857,
      "result_at_low": 45,
-     "run_id_low": "217ba1095a44",
+     "run_id_low": "98d8dda239b6",
      "high_value": 0.898398,
      "result_at_high": 45,
-     "run_id_high": "4ba119a56997",
+     "run_id_high": "a1a2d19fc05f",
      "swing": 0
     },
     {
@@ -426,10 +426,10 @@
      "evidence": "derived",
      "low_value": 0.415144,
      "result_at_low": 45,
-     "run_id_low": "23af6abaf93b",
+     "run_id_low": "f0d8b8ca4e18",
      "high_value": 0.75565,
      "result_at_high": 45,
-     "run_id_high": "b4a35e9fc58e",
+     "run_id_high": "3e2be594b13b",
      "swing": 0
     },
     {
@@ -438,10 +438,10 @@
      "evidence": "judgment",
      "low_value": 0.038,
      "result_at_low": 45,
-     "run_id_low": "089a5b185553",
+     "run_id_low": "9f1cae9d2b99",
      "high_value": 0.182,
      "result_at_high": 45,
-     "run_id_high": "78fc5cd746d0",
+     "run_id_high": "1acbfde922b2",
      "swing": 0
     },
     {
@@ -450,10 +450,10 @@
      "evidence": "derived",
      "low_value": -1.28155,
      "result_at_low": 45,
-     "run_id_low": "a74bbd118559",
+     "run_id_low": "fb47ca9010d3",
      "high_value": 1.28155,
      "result_at_high": 45,
-     "run_id_high": "0bc12b9a73d0",
+     "run_id_high": "9a02b226170b",
      "swing": 0
     },
     {
@@ -462,15 +462,15 @@
      "evidence": "judgment",
      "low_value": 0.104772,
      "result_at_low": 45,
-     "run_id_low": "e96f0a963c4d",
+     "run_id_low": "a3f62183b005",
      "high_value": 0.27254,
      "result_at_high": 45,
-     "run_id_high": "ed79a549d59b",
+     "run_id_high": "f9adf1d949a8",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "a62532bcbd80",
+    "run_id": "2db4c335b34c",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --lot-size-cap tx_sb15",
     "value": 45
    }
@@ -488,10 +488,10 @@
      "evidence": "judgment",
      "low_value": 0.015,
      "result_at_low": 339,
-     "run_id_low": "f337fad079e6",
+     "run_id_low": "32855206628a",
      "high_value": 0.135,
      "result_at_high": 1817,
-     "run_id_high": "5ebcd18addd1",
+     "run_id_high": "f1e638bfa3f9",
      "swing": 1478
     },
     {
@@ -500,10 +500,10 @@
      "evidence": "judgment",
      "low_value": 0.45,
      "result_at_low": 742,
-     "run_id_low": "3781acbfc33e",
+     "run_id_low": "3b5ced2f1815",
      "high_value": 0.85,
      "result_at_high": 1272,
-     "run_id_high": "719a05ab7343",
+     "run_id_high": "911da71ca485",
      "swing": 530
     },
     {
@@ -512,10 +512,10 @@
      "evidence": "derived",
      "low_value": 1.86603,
      "result_at_low": 811,
-     "run_id_low": "c64db8ae5451",
+     "run_id_low": "466faed1b0d9",
      "high_value": 4.67712,
      "result_at_high": 1172,
-     "run_id_high": "e1cf234056bc",
+     "run_id_high": "6750b41b169a",
      "swing": 361
     },
     {
@@ -524,10 +524,10 @@
      "evidence": "derived",
      "low_value": 0.71062,
      "result_at_low": 931,
-     "run_id_low": "6bd25aefa6de",
+     "run_id_low": "95f83713d3df",
      "high_value": 0.795505,
      "result_at_high": 1042,
-     "run_id_high": "1bc6725251de",
+     "run_id_high": "b3b0cdb750cd",
      "swing": 111
     },
     {
@@ -536,10 +536,10 @@
      "evidence": "derived",
      "low_value": 1.45652,
      "result_at_low": 935,
-     "run_id_low": "d7e7cd6b5277",
+     "run_id_low": "b9413c24fd5c",
      "high_value": 1.84348,
      "result_at_high": 1040,
-     "run_id_high": "52952e9f8e34",
+     "run_id_high": "cf3db9e4b5f5",
      "swing": 105
     },
     {
@@ -548,10 +548,10 @@
      "evidence": "judgment",
      "low_value": 0.622474,
      "result_at_low": 946,
-     "run_id_low": "18e8731450f0",
+     "run_id_low": "24b057f66170",
      "high_value": 0.9,
      "result_at_high": 1008,
-     "run_id_high": "87a8b919c926",
+     "run_id_high": "ac5d6ec35133",
      "swing": 62
     },
     {
@@ -560,10 +560,10 @@
      "evidence": "judgment",
      "low_value": 0.015,
      "result_at_low": 979,
-     "run_id_low": "99ca8b8fe713",
+     "run_id_low": "f982c1986f15",
      "high_value": 0.135,
      "result_at_high": 979,
-     "run_id_high": "6a78d1bd8346",
+     "run_id_high": "83458bb0558e",
      "swing": 0
     },
     {
@@ -572,10 +572,10 @@
      "evidence": "judgment",
      "low_value": 0.195,
      "result_at_low": 979,
-     "run_id_low": "5da9c64f0139",
+     "run_id_low": "4f932f06cc54",
      "high_value": 0.555,
      "result_at_high": 979,
-     "run_id_high": "25dd2bd0b7af",
+     "run_id_high": "85c87d074746",
      "swing": 0
     },
     {
@@ -584,10 +584,10 @@
      "evidence": "judgment",
      "low_value": 0.445,
      "result_at_low": 979,
-     "run_id_low": "75fa089e0e90",
+     "run_id_low": "0442e3b7d7d1",
      "high_value": 0.805,
      "result_at_high": 979,
-     "run_id_high": "4adb2ca0deb7",
+     "run_id_high": "b1554b6cd4d4",
      "swing": 0
     },
     {
@@ -596,10 +596,10 @@
      "evidence": "judgment",
      "low_value": 0.03,
      "result_at_low": 979,
-     "run_id_low": "ec90359e0c90",
+     "run_id_low": "9e484d1512c3",
      "high_value": 0.27,
      "result_at_high": 979,
-     "run_id_high": "dc46ae468ce1",
+     "run_id_high": "e4d86c5d2a2a",
      "swing": 0
     },
     {
@@ -608,10 +608,10 @@
      "evidence": "judgment",
      "low_value": 0.24,
      "result_at_low": 979,
-     "run_id_low": "aaf755278db9",
+     "run_id_low": "600166704f8e",
      "high_value": 0.56,
      "result_at_high": 979,
-     "run_id_high": "41a90cb24638",
+     "run_id_high": "b91230b67e27",
      "swing": 0
     },
     {
@@ -620,10 +620,10 @@
      "evidence": "judgment",
      "low_value": 0.35,
      "result_at_low": 979,
-     "run_id_low": "a5e14a575bb8",
+     "run_id_low": "c5012088ab79",
      "high_value": 0.75,
      "result_at_high": 979,
-     "run_id_high": "12433609d76e",
+     "run_id_high": "ae7cdb07996d",
      "swing": 0
     },
     {
@@ -632,10 +632,10 @@
      "evidence": "judgment",
      "low_value": 0.36,
      "result_at_low": 979,
-     "run_id_low": "ce495df97f1c",
+     "run_id_low": "9f76c3caa559",
      "high_value": 0.84,
      "result_at_high": 979,
-     "run_id_high": "5b8ed684bbd4",
+     "run_id_high": "5456c59a2690",
      "swing": 0
     },
     {
@@ -644,10 +644,10 @@
      "evidence": "judgment",
      "low_value": 0.1,
      "result_at_low": 979,
-     "run_id_low": "cd8ed0c4eeba",
+     "run_id_low": "6f3c0e232e13",
      "high_value": 0.9,
      "result_at_high": 979,
-     "run_id_high": "3be23e46d239",
+     "run_id_high": "06b73cb1d994",
      "swing": 0
     },
     {
@@ -656,10 +656,10 @@
      "evidence": "judgment",
      "low_value": 0.085,
      "result_at_low": 979,
-     "run_id_low": "c77e932fb84a",
+     "run_id_low": "b91448378a62",
      "high_value": 0.365,
      "result_at_high": 979,
-     "run_id_high": "a221dc6295f5",
+     "run_id_high": "60432c913db0",
      "swing": 0
     },
     {
@@ -668,10 +668,10 @@
      "evidence": "judgment",
      "low_value": 1.54772,
      "result_at_low": 979,
-     "run_id_low": "539ab75ec591",
+     "run_id_low": "792050890b9e",
      "high_value": 3.2254,
      "result_at_high": 979,
-     "run_id_high": "b350101a266b",
+     "run_id_high": "f3303f19212b",
      "swing": 0
     },
     {
@@ -680,10 +680,10 @@
      "evidence": "judgment",
      "low_value": 0.325,
      "result_at_low": 979,
-     "run_id_low": "93b873b50ee0",
+     "run_id_low": "1b191d33a48a",
      "high_value": 0.925,
      "result_at_high": 979,
-     "run_id_high": "af433bed0e10",
+     "run_id_high": "58b9fc14dfdf",
      "swing": 0
     },
     {
@@ -692,10 +692,10 @@
      "evidence": "judgment",
      "low_value": 0.04,
      "result_at_low": 979,
-     "run_id_low": "c6f39cdd38ff",
+     "run_id_low": "829f3e81a364",
      "high_value": 0.36,
      "result_at_high": 979,
-     "run_id_high": "38655c15cbbf",
+     "run_id_high": "1fc11a3daf04",
      "swing": 0
     },
     {
@@ -704,15 +704,15 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 979,
-     "run_id_low": "3150b6ba8c54",
+     "run_id_low": "72044d5bb081",
      "high_value": 0.665836,
      "result_at_high": 979,
-     "run_id_high": "370f5672073e",
+     "run_id_high": "98d62c5e85a7",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "dd85635ed887",
+    "run_id": "baf2e7f00eb3",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --approval-clock wy_hb2",
     "value": 979
    }
@@ -730,10 +730,10 @@
      "evidence": "judgment",
      "low_value": 0.3,
      "result_at_low": 132,
-     "run_id_low": "f13eb53f3201",
+     "run_id_low": "860e5b1c2bca",
      "high_value": 0.577526,
      "result_at_high": 254,
-     "run_id_high": "06e2d781ad54",
+     "run_id_high": "4ec762a492b6",
      "swing": 122
     },
     {
@@ -742,10 +742,10 @@
      "evidence": "sourced",
      "low_value": 0.067,
      "result_at_low": 130,
-     "run_id_low": "c221f8efc02c",
+     "run_id_low": "b7acaf3f7c82",
      "high_value": 0.123,
      "result_at_high": 244,
-     "run_id_high": "be2edebde1a3",
+     "run_id_high": "3651db742ac9",
      "swing": 114
     },
     {
@@ -754,10 +754,10 @@
      "evidence": "derived",
      "low_value": 0.110432,
      "result_at_low": 140,
-     "run_id_low": "739bd446aadb",
+     "run_id_low": "491d6b8ecb9a",
      "high_value": 0.19186,
      "result_at_high": 244,
-     "run_id_high": "426cb04ab869",
+     "run_id_high": "473714189951",
      "swing": 104
     },
     {
@@ -766,10 +766,10 @@
      "evidence": "judgment",
      "low_value": 2.54772,
      "result_at_low": 203,
-     "run_id_low": "eb2592c96eb9",
+     "run_id_low": "1893bc6f2e69",
      "high_value": 4.2254,
      "result_at_high": 164,
-     "run_id_high": "dbebd93e1efc",
+     "run_id_high": "ef8281c995ec",
      "swing": 39
     },
     {
@@ -778,10 +778,10 @@
      "evidence": "judgment",
      "low_value": 0.02,
      "result_at_low": 189,
-     "run_id_low": "e6e9fcbd862f",
+     "run_id_low": "5b291bbffab2",
      "high_value": 0.18,
      "result_at_high": 189,
-     "run_id_high": "d98318106cfd",
+     "run_id_high": "1271be2e570d",
      "swing": 0
     },
     {
@@ -790,10 +790,10 @@
      "evidence": "judgment",
      "low_value": 0.35,
      "result_at_low": 189,
-     "run_id_low": "9277a7868af4",
+     "run_id_low": "4a2e1dfb9f43",
      "high_value": 0.75,
      "result_at_high": 189,
-     "run_id_high": "c76495b0de89",
+     "run_id_high": "855fd1432496",
      "swing": 0
     },
     {
@@ -802,10 +802,10 @@
      "evidence": "judgment",
      "low_value": 0.154881,
      "result_at_low": 189,
-     "run_id_low": "b4c30f62d7c0",
+     "run_id_low": "7c8c367c54d9",
      "high_value": 0.461256,
      "result_at_high": 189,
-     "run_id_high": "1eb05a0f8bbd",
+     "run_id_high": "bf8d40baebc2",
      "swing": 0
     },
     {
@@ -814,10 +814,10 @@
      "evidence": "judgment",
      "low_value": 0.13,
      "result_at_low": 189,
-     "run_id_low": "e5f970a8e745",
+     "run_id_low": "f568f4a2f1b2",
      "high_value": 0.37,
      "result_at_high": 189,
-     "run_id_high": "3224da777785",
+     "run_id_high": "a1efcac485dc",
      "swing": 0
     },
     {
@@ -826,10 +826,10 @@
      "evidence": "judgment",
      "low_value": 0.375,
      "result_at_low": 189,
-     "run_id_low": "b0cd7dca02e0",
+     "run_id_low": "c4c7f8fbd35c",
      "high_value": 0.575,
      "result_at_high": 189,
-     "run_id_high": "b4ad8ed2821f",
+     "run_id_high": "8de06371d638",
      "swing": 0
     },
     {
@@ -838,10 +838,10 @@
      "evidence": "judgment",
      "low_value": 0.215,
      "result_at_low": 189,
-     "run_id_low": "40480de307b1",
+     "run_id_low": "663ebdd57826",
      "high_value": 0.335,
      "result_at_high": 189,
-     "run_id_high": "07ee35ffa691",
+     "run_id_high": "c198bb2636e2",
      "swing": 0
     },
     {
@@ -850,15 +850,15 @@
      "evidence": "judgment",
      "low_value": 0.0447214,
      "result_at_low": 189,
-     "run_id_low": "8d96a6976361",
+     "run_id_low": "97f83ceea578",
      "high_value": 0.184808,
      "result_at_high": 189,
-     "run_id_high": "c7549f0e2d50",
+     "run_id_high": "0f85ff5a0a1c",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "de1f9c7497f1",
+    "run_id": "2848920c8f10",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --single-stair mt_sb213",
     "value": 189
    }
@@ -876,10 +876,10 @@
      "evidence": "judgment",
      "low_value": 0.14083,
      "result_at_low": 6,
-     "run_id_low": "11e4b5a33bd6",
+     "run_id_low": "38a4d599fcd3",
      "high_value": 0.451676,
      "result_at_high": 21,
-     "run_id_high": "6af06d99e3af",
+     "run_id_high": "1a7c8c31d4ce",
      "swing": 15
     },
     {
@@ -888,10 +888,10 @@
      "evidence": "judgment",
      "low_value": 2236.07,
      "result_at_low": 6,
-     "run_id_low": "96eb63ad368a",
+     "run_id_low": "4db8a6e06c29",
      "high_value": 7763.93,
      "result_at_high": 20,
-     "run_id_high": "731c6e29ae42",
+     "run_id_high": "f1f9464bb1c8",
      "swing": 14
     },
     {
@@ -900,10 +900,10 @@
      "evidence": "judgment",
      "low_value": 1.54772,
      "result_at_low": 18,
-     "run_id_low": "b7bce80f7483",
+     "run_id_low": "e7906289ba7f",
      "high_value": 3.2254,
      "result_at_high": 6,
-     "run_id_high": "64bf9d3d5e97",
+     "run_id_high": "5c4ff16c05fc",
      "swing": 12
     },
     {
@@ -912,10 +912,10 @@
      "evidence": "judgment",
      "low_value": 0.412019,
      "result_at_low": 8,
-     "run_id_low": "c7b08f473caa",
+     "run_id_low": "b95204484ef4",
      "high_value": 0.826795,
      "result_at_high": 16,
-     "run_id_high": "326a7b75be9f",
+     "run_id_high": "a9f0c72a5e66",
      "swing": 8
     },
     {
@@ -924,10 +924,10 @@
      "evidence": "judgment",
      "low_value": 2.54772,
      "result_at_low": 15,
-     "run_id_low": "490b0b1346bb",
+     "run_id_low": "c89643cb7915",
      "high_value": 4.2254,
      "result_at_high": 9,
-     "run_id_high": "8ce0868ee8dc",
+     "run_id_high": "13d7a475e99c",
      "swing": 6
     },
     {
@@ -936,10 +936,10 @@
      "evidence": "judgment",
      "low_value": 0.132158,
      "result_at_low": 12,
-     "run_id_low": "b149058ea45e",
+     "run_id_low": "ab7122ac2614",
      "high_value": 0.38381,
      "result_at_high": 12,
-     "run_id_high": "b58be9009b27",
+     "run_id_high": "d67f76c2f36c",
      "swing": 0
     },
     {
@@ -948,10 +948,10 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 12,
-     "run_id_low": "a0742166e692",
+     "run_id_low": "b1f8d2364831",
      "high_value": 0.665836,
      "result_at_high": 12,
-     "run_id_high": "c4bec716221e",
+     "run_id_high": "1a13e35498ab",
      "swing": 0
     },
     {
@@ -960,10 +960,10 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 12,
-     "run_id_low": "0ecaea161c26",
+     "run_id_low": "81ff39555c2d",
      "high_value": 0.665836,
      "result_at_high": 12,
-     "run_id_high": "2c28d19867fc",
+     "run_id_high": "9285c965d1a0",
      "swing": 0
     },
     {
@@ -972,10 +972,10 @@
      "evidence": "derived",
      "low_value": 0.486733,
      "result_at_low": 12,
-     "run_id_low": "8fbdbfa0bb90",
+     "run_id_low": "4d2e598e46c6",
      "high_value": 0.513267,
      "result_at_high": 12,
-     "run_id_high": "a1b8ce074aa9",
+     "run_id_high": "93d29a2365b7",
      "swing": 0
     },
     {
@@ -984,10 +984,10 @@
      "evidence": "judgment",
      "low_value": 0.0173205,
      "result_at_low": 12,
-     "run_id_low": "a3f46f0e59e7",
+     "run_id_low": "e6fecfc59a89",
      "high_value": 0.0735425,
      "result_at_high": 12,
-     "run_id_high": "744ff3981839",
+     "run_id_high": "278493a58cca",
      "swing": 0
     },
     {
@@ -996,10 +996,10 @@
      "evidence": "judgment",
      "low_value": 0.0173205,
      "result_at_low": 12,
-     "run_id_low": "b17b6eeff62d",
+     "run_id_low": "0df5372741d1",
      "high_value": 0.0735425,
      "result_at_high": 12,
-     "run_id_high": "05bf6ee40d38",
+     "run_id_high": "cf9fc1415bd3",
      "swing": 0
     },
     {
@@ -1008,10 +1008,10 @@
      "evidence": "derived",
      "low_value": 123932.0,
      "result_at_low": 12,
-     "run_id_low": "931ad519161e",
+     "run_id_low": "ce1bffa0049d",
      "high_value": 126205.0,
      "result_at_high": 12,
-     "run_id_high": "8f20423ab540",
+     "run_id_high": "58a6d404736e",
      "swing": 0
     },
     {
@@ -1020,10 +1020,10 @@
      "evidence": "judgment",
      "low_value": 0.15,
      "result_at_low": 12,
-     "run_id_low": "b61be3cbb4ed",
+     "run_id_low": "7fedc8bf6f0f",
      "high_value": 0.288763,
      "result_at_high": 12,
-     "run_id_high": "2a6db4658af3",
+     "run_id_high": "38ea18566a1a",
      "swing": 0
     },
     {
@@ -1032,10 +1032,10 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 12,
-     "run_id_low": "adfbbfb54304",
+     "run_id_low": "fa4256aaccb4",
      "high_value": 0.665836,
      "result_at_high": 12,
-     "run_id_high": "8194b8470b65",
+     "run_id_high": "c9881f0287e9",
      "swing": 0
     },
     {
@@ -1044,10 +1044,10 @@
      "evidence": "judgment",
      "low_value": 0.17746,
      "result_at_low": 12,
-     "run_id_low": "0107d2531bea",
+     "run_id_low": "3befe02209d6",
      "high_value": 0.4,
      "result_at_high": 12,
-     "run_id_high": "5af26b424dff",
+     "run_id_high": "579e445c0313",
      "swing": 0
     },
     {
@@ -1056,10 +1056,10 @@
      "evidence": "judgment",
      "low_value": 0.0547723,
      "result_at_low": 12,
-     "run_id_low": "aa96b867b493",
+     "run_id_low": "683ff5969e26",
      "high_value": 0.22254,
      "result_at_high": 12,
-     "run_id_high": "941b2ecd86ad",
+     "run_id_high": "7ab025c65232",
      "swing": 0
     },
     {
@@ -1068,10 +1068,10 @@
      "evidence": "judgment",
      "low_value": 0.1,
      "result_at_low": 12,
-     "run_id_low": "12d72931d69e",
+     "run_id_low": "da50c11140ac",
      "high_value": 0.238763,
      "result_at_high": 12,
-     "run_id_high": "75a72728e4cc",
+     "run_id_high": "740bf27ef074",
      "swing": 0
     },
     {
@@ -1080,10 +1080,10 @@
      "evidence": "judgment",
      "low_value": 0.01,
      "result_at_low": 12,
-     "run_id_low": "dd6b1b1e7e7b",
+     "run_id_low": "94d2111de90c",
      "high_value": 0.0377526,
      "result_at_high": 12,
-     "run_id_high": "070d39143792",
+     "run_id_high": "b78dfa0435fe",
      "swing": 0
     },
     {
@@ -1092,10 +1092,10 @@
      "evidence": "derived",
      "low_value": 0.0344721,
      "result_at_low": 12,
-     "run_id_low": "12f8cd801e4a",
+     "run_id_low": "c60eeff46a47",
      "high_value": 0.0455279,
      "result_at_high": 12,
-     "run_id_high": "97a02ca0a6af",
+     "run_id_high": "3b0d4a8db0d7",
      "swing": 0
     },
     {
@@ -1104,15 +1104,15 @@
      "evidence": "derived",
      "low_value": 0.00954772,
      "result_at_low": 12,
-     "run_id_low": "b5043ccc147c",
+     "run_id_low": "c071eef18609",
      "high_value": 0.0112254,
      "result_at_high": 12,
-     "run_id_high": "31bf911b9854",
+     "run_id_high": "d876abf43afa",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "8466d98b4df4",
+    "run_id": "41baae38fd01",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --manufactured road301",
     "value": 12
    }
@@ -1130,10 +1130,10 @@
      "evidence": "derived",
      "low_value": 1017.08,
      "result_at_low": 835,
-     "run_id_low": "dd14f1b42259",
+     "run_id_low": "cc92598f964f",
      "high_value": 1182.92,
      "result_at_high": 120,
-     "run_id_high": "5d34ec5823e3",
+     "run_id_high": "027675d32a56",
      "swing": 715
     },
     {
@@ -1142,10 +1142,10 @@
      "evidence": "judgment",
      "low_value": 0.002,
      "result_at_low": 835,
-     "run_id_low": "c133d735aae0",
+     "run_id_low": "91ea13c75651",
      "high_value": 0.018,
      "result_at_high": 140,
-     "run_id_high": "ab4e10133de7",
+     "run_id_high": "90766718b286",
      "swing": 695
     },
     {
@@ -1154,10 +1154,10 @@
      "evidence": "derived",
      "low_value": 2008.36,
      "result_at_low": 153,
-     "run_id_low": "bcf2a5a64070",
+     "run_id_low": "ce8ba67e75e1",
      "high_value": 2553.47,
      "result_at_high": 779,
-     "run_id_high": "8b7f6d88e877",
+     "run_id_high": "bd626d782286",
      "swing": 626
     },
     {
@@ -1166,10 +1166,10 @@
      "evidence": "derived",
      "low_value": 50.0,
      "result_at_low": 779,
-     "run_id_low": "086567ce3213",
+     "run_id_low": "d1654217897d",
      "high_value": 90.0,
      "result_at_high": 187,
-     "run_id_high": "cf3cacfeef58",
+     "run_id_high": "d0710a19dc5d",
      "swing": 592
     },
     {
@@ -1178,10 +1178,10 @@
      "evidence": "judgment",
      "low_value": 0.057,
      "result_at_low": 704,
-     "run_id_low": "03b087e95d85",
+     "run_id_low": "93a6088e1f84",
      "high_value": 0.113,
      "result_at_high": 452,
-     "run_id_high": "d44980572e37",
+     "run_id_high": "96d3b4ade328",
      "swing": 252
     },
     {
@@ -1190,10 +1190,10 @@
      "evidence": "judgment",
      "low_value": 0.0773861,
      "result_at_low": 439,
-     "run_id_low": "368c473427c6",
+     "run_id_low": "38ce6862ac45",
      "high_value": 0.16127,
      "result_at_high": 684,
-     "run_id_high": "9e01cac81d23",
+     "run_id_high": "bd0339166875",
      "swing": 245
     },
     {
@@ -1202,10 +1202,10 @@
      "evidence": "judgment",
      "low_value": 188.0,
      "result_at_low": 687,
-     "run_id_low": "1592fad1746a",
+     "run_id_low": "974ceba3517c",
      "high_value": 212.0,
      "result_at_high": 475,
-     "run_id_high": "c2c148048c2d",
+     "run_id_high": "bf3f86d7e052",
      "swing": 212
     },
     {
@@ -1214,10 +1214,10 @@
      "evidence": "derived",
      "low_value": 1816.48,
      "result_at_low": 539,
-     "run_id_low": "1cb8d2010ebb",
+     "run_id_low": "aa8dbf39c8ee",
      "high_value": 2311.1,
      "result_at_high": 696,
-     "run_id_high": "41fdd6aebbb2",
+     "run_id_high": "97b62c4d10ea",
      "swing": 157
     },
     {
@@ -1226,10 +1226,10 @@
      "evidence": "derived",
      "low_value": 50.0,
      "result_at_low": 705,
-     "run_id_low": "0d41e9848dca",
+     "run_id_low": "e3510fdd82bd",
      "high_value": 90.0,
      "result_at_high": 553,
-     "run_id_high": "ee1f40325643",
+     "run_id_high": "b29f1cae7235",
      "swing": 152
     },
     {
@@ -1238,10 +1238,10 @@
      "evidence": "judgment",
      "low_value": 0.125,
      "result_at_low": 639,
-     "run_id_low": "d88d3d27042a",
+     "run_id_low": "28f84ddc600b",
      "high_value": 0.325,
      "result_at_high": 520,
-     "run_id_high": "3b149a266e77",
+     "run_id_high": "b7ce1fac5314",
      "swing": 119
     },
     {
@@ -1250,10 +1250,10 @@
      "evidence": "derived",
      "low_value": 47288.1,
      "result_at_low": 538,
-     "run_id_low": "fca9e87957a9",
+     "run_id_low": "d3a947760a70",
      "high_value": 51939.8,
      "result_at_high": 642,
-     "run_id_high": "de3665a0b196",
+     "run_id_high": "0051156d02cd",
      "swing": 104
     },
     {
@@ -1262,10 +1262,10 @@
      "evidence": "judgment",
      "low_value": 0.27746,
      "result_at_low": 570,
-     "run_id_low": "33154f64e00e",
+     "run_id_low": "e0c8c37989bc",
      "high_value": 0.5,
      "result_at_high": 619,
-     "run_id_high": "0443fe95597d",
+     "run_id_high": "2c3864a24deb",
      "swing": 49
     },
     {
@@ -1274,10 +1274,10 @@
      "evidence": "judgment",
      "low_value": 0.815,
      "result_at_low": 584,
-     "run_id_low": "2cf1627d70b3",
+     "run_id_low": "9c3aaa3fa982",
      "high_value": 0.935,
      "result_at_high": 584,
-     "run_id_high": "17e989afe1a3",
+     "run_id_high": "16f144ca55c1",
      "swing": 0
     },
     {
@@ -1286,10 +1286,10 @@
      "evidence": "judgment",
      "low_value": 0.34,
      "result_at_low": 584,
-     "run_id_low": "7d1d5822ef4b",
+     "run_id_low": "2ed4ecf43b73",
      "high_value": 0.66,
      "result_at_high": 584,
-     "run_id_high": "73ca51c2b7b3",
+     "run_id_high": "925911d07c91",
      "swing": 0
     },
     {
@@ -1298,10 +1298,10 @@
      "evidence": "judgment",
      "low_value": 0.34,
      "result_at_low": 584,
-     "run_id_low": "a14b111f79c6",
+     "run_id_low": "0f375292b416",
      "high_value": 0.66,
      "result_at_high": 584,
-     "run_id_high": "8fe3836ac70f",
+     "run_id_high": "d3d465b12fb0",
      "swing": 0
     },
     {
@@ -1310,10 +1310,10 @@
      "evidence": "derived",
      "low_value": 99.641,
      "result_at_low": 584,
-     "run_id_low": "323fb5369015",
+     "run_id_low": "6af7be2271e3",
      "high_value": 188.122,
      "result_at_high": 584,
-     "run_id_high": "264bac263b69",
+     "run_id_high": "933376a63358",
      "swing": 0
     },
     {
@@ -1322,10 +1322,10 @@
      "evidence": "judgment",
      "low_value": 0.64,
      "result_at_low": 584,
-     "run_id_low": "63ca7b5839f7",
+     "run_id_low": "ee07f2f42f1b",
      "high_value": 0.96,
      "result_at_high": 584,
-     "run_id_high": "6d96f2df826c",
+     "run_id_high": "643c632dad0a",
      "swing": 0
     },
     {
@@ -1334,10 +1334,10 @@
      "evidence": "derived",
      "low_value": 26.446,
      "result_at_low": 584,
-     "run_id_low": "2bee65940aca",
+     "run_id_low": "b47aaa5a1de5",
      "high_value": 27.214,
      "result_at_high": 584,
-     "run_id_high": "05af7b887908",
+     "run_id_high": "d2b3c73cc238",
      "swing": 0
     },
     {
@@ -1346,10 +1346,10 @@
      "evidence": "judgment",
      "low_value": 1.03,
      "result_at_low": 584,
-     "run_id_low": "3b0ef3efacce",
+     "run_id_low": "63b36ff4a7fa",
      "high_value": 1.27,
      "result_at_high": 584,
-     "run_id_high": "9110aac5a231",
+     "run_id_high": "e843df22c5df",
      "swing": 0
     },
     {
@@ -1358,10 +1358,10 @@
      "evidence": "judgment",
      "low_value": 0.815,
      "result_at_low": 584,
-     "run_id_low": "5eae1db30e1f",
+     "run_id_low": "ede22190e529",
      "high_value": 0.935,
      "result_at_high": 584,
-     "run_id_high": "b6a0afd74d69",
+     "run_id_high": "1a31ee38ab74",
      "swing": 0
     },
     {
@@ -1370,10 +1370,10 @@
      "evidence": "judgment",
      "low_value": 0.22,
      "result_at_low": 584,
-     "run_id_low": "f1d34d912059",
+     "run_id_low": "426d519a0e6e",
      "high_value": 0.38,
      "result_at_high": 584,
-     "run_id_high": "bea59ce9e1d4",
+     "run_id_high": "5a2d93fe209a",
      "swing": 0
     },
     {
@@ -1382,10 +1382,10 @@
      "evidence": "judgment",
      "low_value": 0.01,
      "result_at_low": 584,
-     "run_id_low": "0a7f2e353d7a",
+     "run_id_low": "7427d7300f47",
      "high_value": 0.09,
      "result_at_high": 584,
-     "run_id_high": "f6acc71bf571",
+     "run_id_high": "7444ed1aef9d",
      "swing": 0
     },
     {
@@ -1394,10 +1394,10 @@
      "evidence": "judgment",
      "low_value": 0.12,
      "result_at_low": 584,
-     "run_id_low": "2d7ee1974bde",
+     "run_id_low": "a1e5108896de",
      "high_value": 0.28,
      "result_at_high": 584,
-     "run_id_high": "5299b678abe8",
+     "run_id_high": "5f141bd37135",
      "swing": 0
     },
     {
@@ -1406,10 +1406,10 @@
      "evidence": "judgment",
      "low_value": 0.72,
      "result_at_low": 584,
-     "run_id_low": "ee86f5fe1a6f",
+     "run_id_low": "936cdcce8147",
      "high_value": 0.88,
      "result_at_high": 584,
-     "run_id_high": "219caf5fd522",
+     "run_id_high": "800690e5c6de",
      "swing": 0
     },
     {
@@ -1418,10 +1418,10 @@
      "evidence": "judgment",
      "low_value": 0.048,
      "result_at_low": 584,
-     "run_id_low": "079c51a7dea1",
+     "run_id_low": "6914d33512f7",
      "high_value": 0.112,
      "result_at_high": 584,
-     "run_id_high": "9418dd706eff",
+     "run_id_high": "0f6e609f1ac1",
      "swing": 0
     },
     {
@@ -1430,10 +1430,10 @@
      "evidence": "derived",
      "low_value": 119.904,
      "result_at_low": 595,
-     "run_id_low": "1008639393a9",
+     "run_id_low": "13461128fadd",
      "high_value": 184.652,
      "result_at_high": 595,
-     "run_id_high": "c243d823a55a",
+     "run_id_high": "a133a8893ecd",
      "swing": 0
     },
     {
@@ -1442,15 +1442,15 @@
      "evidence": "judgment",
      "low_value": 0.815,
      "result_at_low": 584,
-     "run_id_low": "62094f8884dc",
+     "run_id_low": "e8db2b1c652e",
      "high_value": 0.935,
      "result_at_high": 584,
-     "run_id_high": "4d0926703a65",
+     "run_id_high": "70912ef8d5f9",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "3abb5ebb7d5c",
+    "run_id": "fe0032690fee",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --office-conversion cap_pdcp",
     "value": 584
    }

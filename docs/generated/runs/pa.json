@@ -9568,7 +9568,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "298f84161baa",
+ "run_id": "5611163ab912",
  "scenarios": [
   {
    "counties": [
@@ -14068,8 +14068,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9087465,
-  "full_run_sha256": "e5213a48388ef2c9aab081bc86fa87a7d74fc47af6280f80dc52a3fe16fcae40",
+  "full_run_bytes": 9087817,
+  "full_run_sha256": "d11cbf446b204c595239b7766a352fcc11980d2b3e5b03744804b7d114f270fe",
   "remake": "make briefs-runs"
  }
 }

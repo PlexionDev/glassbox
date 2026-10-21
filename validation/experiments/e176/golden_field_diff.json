@@ -2,7 +2,7 @@
  "experiment": "E-176",
  "decision": "D-241",
  "before": "split off (GLASSBOX_DISTRICT_ALLOCATION=off)",
- "after": "E-176 hurdle split applied (score passed; common random numbers and reach components, post-score implementation)",
+ "after": "E-176 hurdle split applied (score passed); post-score deviation disclosed (E-176 deviation_after_score)",
  "allowed_changed": [
   "district_increments.lower[*]*",
   "district_increments.upper[*]*",

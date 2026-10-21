@@ -2701,6 +2701,9 @@ async function main(): Promise<void> {
     runId.update(src);
     codeHash.update(src);
   }
+  // D-241 (review): the district split and allocation live in cli/district-increments.ts; a change there changes outputs,
+  // so the run ID hashes it too (model_code_sha256 stays the model/src hash the law pin and the freeze tag read).
+  runId.update("cli/district-increments.ts:").update(readFileSync("cli/district-increments.ts"));
   // Reproduce: everything needed to rerun this exact result (CLAUDE.md §18).
   const provenance = JSON.parse(readFileSync(`${DATA}/provenance.json`, "utf8")) as {
     mode: string;

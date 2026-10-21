@@ -3031,7 +3031,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "db0c580346f6",
+ "run_id": "5e0e6fa6cbc5",
  "scenarios": [
   {
    "scenario": "adu_benchmark"
@@ -4004,8 +4004,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9088212,
-  "full_run_sha256": "9da02ed3307441eb1cd3265b6d1dddc99e702b11561de03ec01e47a9881fb84e",
+  "full_run_bytes": 9088564,
+  "full_run_sha256": "78dd9ed2ec581b4867078238cded0dd7158cda85cff22e4f134d8745fb0b2c80",
   "remake": "make briefs-runs"
  }
 }

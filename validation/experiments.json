@@ -6220,7 +6220,8 @@
     "se_state_clustered": {
      "all": 0.0099,
      "suburban": 0.0168,
-     "urban": 0.0395
+     "urban": 0.0395,
+     "rural": 0.0103
     },
     "closed_interval_units_with_permits": 0.7343,
     "zero_permit_units": {
@@ -6236,7 +6237,17 @@
    },
    "decision": "keep",
    "note": "Adopted by its registered rule, scored once. Suburban and urban sit 1.1 and 1.2 points under 70%, inside the 2-point county margin and 2 SEs. The label is lifted for runs carrying E-176.",
-   "closed": "2026-10-21"
+   "closed": "2026-10-21",
+   "deviation_after_score": {
+    "date": "2026-10-21",
+    "disclosed_by": "post-score review",
+    "items": [
+     "common random numbers: each district part's randomness is keyed by chamber, county, component, district and draw, not by scenario, so every scenario and bill of a run shares it (needed so nested bills compare district by district, D-229)",
+     "in counties holding a place some bill excludes (D-229 basis places: Philadelphia, Allegheny), the registered single Dirichlet over the county's positive parts becomes two, one over the outside parts and one over the inside parts, with the outside mass fixed at the reach share; this narrows the spread in those counties and was not part of the scored test",
+     "the run ID now hashes cli/district-increments.ts (it did not, so a change to the split altered outputs under the same run ID)"
+    ],
+    "status": "implementation of the adopted method; not scored; disclosed here and in D-241"
+   }
   }
  ]
 }

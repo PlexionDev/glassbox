@@ -53,7 +53,8 @@ def _adopted_split_in_run() -> bool:
     run = ROOT / "docs/generated/runs/pa_hb2185.json"
     if not (m and m.group(1)) or not run.exists():
         return False
-    return m.group(1) in run.read_text()
+    au = (_json.loads(run.read_text()).get("district_increments") or {}).get("allocation_uncertainty") or {}
+    return au.get("experiment") == m.group(1)
 
 
 ADOPTED_SPLIT_IN_RUN = _adopted_split_in_run()

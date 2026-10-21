@@ -3842,7 +3842,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "b0683678d5d3",
+ "run_id": "5408a3eb0624",
  "scenarios": [
   {
    "current_law_alone_five_year": {
@@ -4241,8 +4241,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9181549,
-  "full_run_sha256": "8dd92e7ae7c5bd07d9fd0b5515fe7a4cd2bcaffb088d97617ce6cb33812aac60",
+  "full_run_bytes": 9181901,
+  "full_run_sha256": "88b73d804132f843438da074e06009f2e9f07ee041d8e19f243bd35e46eea737",
   "remake": "make briefs-runs"
  }
 }
