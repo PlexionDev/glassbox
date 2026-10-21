@@ -90,7 +90,8 @@ test("basis places: Pennsylvania's are the places any bill run excludes (Philade
 // the D-229 basis). HB 2186 reaches Philadelphia and Pittsburgh, SB 1346 excludes them; the ADU all-types scenario has
 // the same parameters in both, so SB 1346 may not show more homes in any district. Documented exceptions (parameters that
 // differ between the two runs): none for this scenario; SB 1346's approval clock is its own scenario and not compared.
-const FULL = (k: string) => `outputs/briefs/runs/${k}/run_42.json`;
+// GLASSBOX_D229_RUNS_DIR points the check at other bill runs (E-177's hard condition: runs with the split applied).
+const FULL = (k: string) => `${process.env.GLASSBOX_D229_RUNS_DIR ?? "outputs/briefs/runs"}/${k}/run_42.json`;
 const fullRun = (k: string) => (existsSync(FULL(k)) ? JSON.parse(readFileSync(FULL(k), "utf8")) : undefined);
 const hb = fullRun("pa_hb2186"), sb = fullRun("pa_sb1346");
 test("real runs: SB 1346 never shows more ADU homes than HB 2186 in a district (D-229)",
@@ -102,7 +103,8 @@ test("real runs: SB 1346 never shows more ADU homes than HB 2186 in a district (
     for (const r of sb.district_increments[ch]) {
       if (DOCUMENTED.includes(`${ch}:${r.district}`)) continue;
       const b = r.homes_added_five_year.adu_all_types?.homes_added_five_year, a = (H.get(r.district) as any)?.homes_added_five_year.adu_all_types?.homes_added_five_year;
-      if (b && a) assert.ok(b.p50 <= a.p50, `${ch} ${r.district}: SB 1346 ${b.p50} > HB 2186 ${a.p50}`);
+      // D-241 (Paul 2026-10-21): SB 1346 never exceeds HB 2186 in any district, for the median and each 80% range end
+      if (b && a) for (const q of ["p10", "p50", "p90"] as const) assert.ok(b[q] <= a[q], `${ch} ${r.district} ${q}: SB 1346 ${b[q]} > HB 2186 ${a[q]}`);
     }
   }
 });

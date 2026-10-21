@@ -23,9 +23,9 @@ def test_label_tied_only_to_the_adopted_experiment():
     assert f'ADOPTED_DISTRICT_SPLIT: string = "{ad}"' in (ROOT / "app/lib/select.ts").read_text()
     assert 'c.s[r].v(f"{di}/allocation_uncertainty/experiment") == ADOPTED_DISTRICT_SPLIT' in (ROOT / "pipeline/briefs.py").read_text()
     if ad:
-        f = {"E-176": "validation/district_allocation_e176.json"}[ad]
+        f = {"E-176": "validation/district_allocation_e176.json", "E-177": "validation/district_allocation_e177.json"}[ad]
         rep = json.loads((ROOT / f).read_text())
-        assert rep["score"]["pass"] is True and not rep.get("score_void")
+        assert rep["score"]["pass"] is True and not rep.get("score_void") and rep.get("adopted") is True
 
 
 def _split_passed() -> bool:

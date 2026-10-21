@@ -547,9 +547,15 @@ const E176_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && 
 // D-241 (Paul 2026-10-21): E-176 passed but is not adopted (superseded by E-177); a split applies only when its file
 // records adopted: true, or when forced for tests and diagnostics.
 const E176 = E176_RAW && E176_RAW.experiment === "E-176" && ((E176_RAW.score?.pass === true && !E176_RAW.score_void && (E176_RAW as { adopted?: boolean }).adopted === true) || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-e176") ? E176_RAW : undefined;
+// E-177 (D-241): the changed split, third look; same gate (a pass and adopted: true), GLASSBOX_DISTRICT_ALLOCATION=force-e177 for tests.
+const E177_FILE = "validation/district_allocation_e177.json";
+const E177_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(E177_FILE)
+  ? (JSON.parse(readFileSync(E177_FILE, "utf8")) as { experiment: string; kappa_positive: Record<string, number>; zero_logit: Record<string, [number, number]>; score?: { pass?: boolean }; adopted?: boolean; score_void?: unknown }) : undefined;
+const E177 = E177_RAW && E177_RAW.experiment === "E-177" && ((E177_RAW.score?.pass === true && !E177_RAW.score_void && E177_RAW.adopted === true) || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-e177") ? E177_RAW : undefined;
 const ALLOC: { kappa: Record<string, number>; zero_logit?: Record<string, [number, number]>; experiment?: string } | undefined =
-  E176 ? { kappa: E176.kappa_positive, zero_logit: E176.zero_logit, experiment: "E-176" } : ALLOC_E172;
-const ALLOC_SOURCE = E176 ? E176_FILE : ALLOC_FILE;
+  E177 ? { kappa: E177.kappa_positive, zero_logit: E177.zero_logit, experiment: "E-177" }
+  : E176 ? { kappa: E176.kappa_positive, zero_logit: E176.zero_logit, experiment: "E-176" } : ALLOC_E172;
+const ALLOC_SOURCE = E177 ? E177_FILE : E176 ? E176_FILE : ALLOC_FILE;
 
 interface PermitRow {
   geoid: string; state_fips: string; county_name: string; year: number;

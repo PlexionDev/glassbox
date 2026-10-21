@@ -197,8 +197,12 @@ def score() -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["fit", "score", "fit-e176", "score-e176"])
+    ap.add_argument("step", choices=["fit", "score", "fit-e176", "score-e176", "init-e177", "score-e177"])
     a = ap.parse_args()
+    if a.step in ("init-e177", "score-e177"):
+        rep = init_e177() if a.step == "init-e177" else score_e177()
+        print(json.dumps({k: v for k, v in rep.items() if k in ("parameters_from", "score")}, indent=1))
+        return 0
     if a.step in ("fit-e176", "score-e176"):
         rep = fit_e176() if a.step == "fit-e176" else score_e176()
         print(json.dumps({k: v for k, v in rep.items() if k in ("zero_logit", "kappa_positive", "places", "score")}, indent=1))
@@ -365,6 +369,103 @@ def score_e176() -> dict:
                     "rule": "pooled and each class: inside 70-90% or outside by no more than 2 points (D-211 county margin) AND by no more than 2 state-clustered SEs",
                     "pass": bool(passed)}
     OUT_E176.write_text(json.dumps(rep, indent=1) + "\n")
+    return rep
+
+
+# ---------------------------------------------- E-177: the changed split, third look (scored once; seed 177)
+OUT_E177 = ROOT / "validation/district_allocation_e177.json"
+E177_SEED = 177
+E177_BASIS = {"42003": {"4261000"}, "42101": {"4260000"}}  # D-229 basis places: Allegheny (Pittsburgh), Philadelphia
+
+
+def init_e177() -> dict:
+    """E-177 uses E-176's fitted parameters unchanged (fitted on 2010-2019 before any score)."""
+    if OUT_E177.exists():
+        raise SystemExit("validation/district_allocation_e177.json exists")
+    src = json.loads(OUT_E176.read_text())
+    rep = {"experiment": "E-177", "decision": "D-241", "parameters_from": "validation/district_allocation_e176.json (fit, unchanged)",
+           **{k: src[k] for k in ("fit_windows", "starting_shares", "zero_logit", "zero_logit_note", "kappa_positive", "places", "places_with_permits", "excluded", "density_class_source")}}
+    OUT_E177.write_text(json.dumps(rep, indent=1) + "\n")
+    return rep
+
+
+def _sim_components(rows, comps, ab, kap, rng, sims):
+    """E-177: each component (outside / inside the basis places) split separately, its mass fixed at its start-year
+    population share; within a component, the E-176 hurdle split (all-zero = the component's fixed shares)."""
+    out = [[0.0] * len(rows) for _ in range(sims)]
+    for comp in comps:
+        mass = sum(rows[j]["p"] for j in comp)
+        norm = [{**rows[j], "p": rows[j]["p"] / mass} for j in comp]
+        part = _simulate_county(norm, ab, kap, rng, sims) if len(comp) > 1 else [[1.0] for _ in range(sims)]
+        for k in range(sims):
+            for i, j in enumerate(comp):
+                out[k][j] = mass * part[k][i]
+    return out
+
+
+def score_e177() -> dict:
+    import random
+    rep = json.loads(OUT_E177.read_text())
+    if "score" in rep:
+        raise SystemExit("already scored once (E-177)")
+    df = read_places(range(SCORE_WINDOW[0], SCORE_WINDOW[1] + 1))
+    cls = county_class()
+    units = wholly_in_one_district()
+    rng = random.Random(E177_SEED)
+    rows_out = []
+    for county, g in sorted(shares_start(df, SCORE_WINDOW).group_by("county"), key=lambda x: x[0]):
+        rows = sorted(g.to_dicts(), key=lambda r: r["place"])
+        test = [i for i, r in enumerate(rows) if r["fips_place"] in units]
+        if not test:
+            continue
+        c = cls.get(county[0], "rural")
+        ab = tuple(rep["zero_logit"].get(c, rep["zero_logit"]["all"]))
+        kap = rep["kappa_positive"].get(c, rep["kappa_positive"]["all"])
+        if county[0] in E177_BASIS:
+            inside = [j for j, r in enumerate(rows) if r["fips_place"] in E177_BASIS[county[0]]]
+            outside = [j for j in range(len(rows)) if j not in inside]
+            sims = _sim_components(rows, [x for x in (outside, inside) if x], ab, kap, rng, E176_SIMS)
+        else:
+            sims = _simulate_county(rows, ab, kap, rng, E176_SIMS)
+        for i in test:
+            xs = sorted(sim[i] for sim in sims)
+            s = rows[i]["s"]
+            below = sum(1 for x in xs if x < s - 1e-12) / E176_SIMS
+            at_or_below = sum(1 for x in xs if x <= s + 1e-12) / E176_SIMS
+            u = below + rng.random() * (at_or_below - below)  # randomized PIT
+            lo, hi = xs[int(0.1 * E176_SIMS)], xs[int(0.9 * E176_SIMS) - 1]
+            rows_out.append((c, county[0][:2], 0.1 <= u <= 0.9, rows[i]["units"] > 0, lo - 1e-12 <= s <= hi + 1e-12))
+
+    def summary(sel):
+        n = len(sel)
+        if not n:
+            return {"n": 0, "untested": True, "within_margin": False, "within_2se": False}
+        cov = sum(r[2] for r in sel) / n
+        by_state = defaultdict(list)
+        for r in sel:
+            by_state[r[1]].append(r[2])
+        se = math.sqrt(sum(sum(h - cov for h in hs) ** 2 for hs in by_state.values())) / n
+        dist = max(0.0, 0.70 - cov, cov - 0.90)
+        return {"n": n, "coverage_80": round(cov, 4), "se_state_clustered": round(se, 4), "distance_outside_70_90": round(dist, 4),
+                "within_margin": dist <= 0.02 + 1e-12, "within_2se": dist <= 2 * se + 1e-12,
+                "d191_own_se_beside": {"tolerance": round(se, 4), "within": dist <= se + 1e-12}}
+
+    res = {"all": summary(rows_out)}
+    for c in ("rural", "suburban", "urban"):
+        res[c] = summary([r for r in rows_out if r[0] == c])
+    pos = [r for r in rows_out if r[3]]
+    zer = [r for r in rows_out if not r[3]]
+    coverage_pass = all(v["within_margin"] and v["within_2se"] for v in res.values())
+    rep["score"] = {"window": SCORE_WINDOW, "sims_per_county": E176_SIMS, "seed": E177_SEED,
+                    "units": "places wholly inside one state House district (2020 blocks) with a 2020 start-year population",
+                    "primary_randomized_pit": res,
+                    "reported_not_gated": {"closed_interval_80_units_with_permits": {"n": len(pos), "coverage_80": round(sum(r[4] for r in pos) / len(pos), 4) if pos else None},
+                                           "zero_permit_units": {"n": len(zer), "closed_interval_hit_rate": round(sum(r[4] for r in zer) / len(zer), 4) if zer else None,
+                                                                 "randomized_pit_hit_rate": round(sum(r[2] for r in zer) / len(zer), 4) if zer else None}},
+                    "coverage_rule": "pooled and each class: inside 70-90% or outside by no more than 2 points (D-211 county margin) AND by no more than 2 state-clustered SEs",
+                    "coverage_pass": bool(coverage_pass),
+                    "d229_and_golden_conditions": "pending: checked on the Pennsylvania bill runs and the goldens after this score; pass needs all three (validation/experiments.json E-177 rule)"}
+    OUT_E177.write_text(json.dumps(rep, indent=1) + "\n")
     return rep
 
 
