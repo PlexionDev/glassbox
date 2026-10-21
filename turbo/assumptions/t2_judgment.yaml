@@ -1,0 +1,95 @@
+# Turbocharger T2 (D-240): labeled judgment for choice, lot flow and capacity. NOT read by production (cli/run.ts loads
+# assumptions/*.yaml only). Provisional: T3 fits the spread and nest scale on pre-2022 building-type history under a rule
+# registered before scoring (docs/TURBO-T0-DESIGN.md §9); the other ranges wait for Paul's answers (P9, P10, P11).
+version: turbo-t2-v0
+parameters:
+  - id: t2_choice_spread
+    label: "Choice spread s: how far margins are spread across lots and owners (V = m / s)"
+    value: 0.2
+    distribution: { type: triangular, min: 0.1, mode: 0.2, max: 0.4 }
+    units: log-return units
+    source: "Modeling judgment, provisional until the T3 fit"
+    citation: "Labeled judgment; T3 fits s leave-one-state-out on BPS building-type mix before 2022 (memo §9.3)."
+    rationale: "At s = 0.2 an option whose return is 20% below another's gets about e^-1 (37%) of its odds; the range spans sharper and flatter responses."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t2_nest_lambda
+    label: "Nest scale λ (one value for the keep, 1-4 and 5+ nests)"
+    value: 0.75
+    distribution: { type: triangular, min: 0.5, mode: 0.75, max: 1.0 }
+    units: ratio (0 to 1; 1 is a plain logit)
+    source: "Modeling judgment, provisional until the T3 fit"
+    citation: "Labeled judgment; λ ≤ 1 keeps the nested logit consistent with choice by the best option; T3 fits it (memo §9.3)."
+    rationale: "Options within a nest (for example duplex and fourplex) are closer substitutes than options across nests."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t2_turnover_occupied
+    label: "Share of occupied single-family lots whose owner faces a keep-or-build decision in a year"
+    value: 0.02
+    distribution: { type: triangular, min: 0.01, mode: 0.02, max: 0.04 }
+    units: share of lots per year
+    source: "Modeling judgment, pending Paul (P11)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P11, docs/TURBO-T0-DESIGN.md §10); the ACS year-built cross-check is reported beside it, not fitted."
+    rationale: "A lot comes up for decision mainly when it sells or its owner considers adding a unit; this sets the do-nothing normalisation (memo §8)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t2_vacant_lots_per_sf_lot
+    label: "Buildable vacant residential lots per single-family lot"
+    value: 0.05
+    distribution: { type: triangular, min: 0.02, mode: 0.05, max: 0.1 }
+    units: ratio
+    source: "Modeling judgment (no permissive national count of vacant residential lots was found)"
+    citation: "Labeled judgment; licensed parcel files would measure it where available (D-042)."
+    rationale: "Vacant lots are not in the ACS; the range is wide on purpose."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t2_turnover_vacant
+    label: "Share of vacant lots whose owner decides whether to build in a year"
+    value: 0.1
+    distribution: { type: triangular, min: 0.05, mode: 0.1, max: 0.2 }
+    units: share of lots per year
+    source: "Modeling judgment, pending Paul (P11)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P11)."
+    rationale: "Vacant lots are held for building more often than occupied lots are offered for rebuilding."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t2_latent_demand_tight
+    label: "Demand cap where vacancy is low: multiple of recent permits the market would take"
+    value: 1.2
+    distribution: { type: uniform, min: 1.0, max: 1.5 }
+    units: multiple of the county's recent three-year mean permits
+    source: "Modeling judgment, pending Paul (P10); explicit and uncertain, allowing latent demand (D-216)"
+    citation: "Paul's direction: make the demand cap an explicit, uncertain assumption that allows for latent demand (D-216)."
+    rationale: "Where homes for rent and sale are scarce, take-up can exceed recent building."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t2_latent_demand_loose
+    label: "Demand cap elsewhere: multiple of recent permits the market would take"
+    value: 1.1
+    distribution: { type: uniform, min: 1.0, max: 1.2 }
+    units: multiple of the county's recent three-year mean permits
+    source: "Modeling judgment, pending Paul (P10)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P10)."
+    rationale: "Less room above recent take-up where vacancy is normal."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t2_tight_vacancy_rate
+    label: "Vacancy rate below which a county's demand cap uses the low-vacancy range"
+    value: 0.05
+    distribution: { type: fixed }
+    units: share of homes for rent or sale, vacant
+    source: "Modeling judgment"
+    citation: "Labeled threshold; vacancy = (ACS vacant for rent + for sale) ÷ (occupied + those)."
+    rationale: "A simple split; P10 asks for the size of latent demand, not the threshold."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t2_capacity_percentile
+    label: "Percentile of year-over-year permit growth used as the builder-capacity limit"
+    value: 0.95
+    distribution: { type: fixed }
+    units: quantile
+    source: "Modeling judgment (memo §7)"
+    citation: "The memo names the 95th percentile as an example and labels the choice as judgment (docs/TURBO-T0-DESIGN.md §7)."
+    rationale: "Growth above what almost every county has managed in a year is treated as beyond local builders' capacity."
+    evidence: judgment
+    last_reviewed: 2026-10-20

@@ -55,6 +55,7 @@ For each option, compute a risk-adjusted return:
 - Apply the choice rule (T0 #1): the chosen option must beat "do nothing" (the hurdle rate) and the other feasible options.
 - Apply capacity limits (T0 #7).
 - Reforms work by changing the inputs: legalizing a use (by right), removing parking, cutting fees, faster approvals, code changes (e.g., single-stair), financing programs, tax abatements.
+- **First slice (D-240, 2026-10-20):** cli/turbo-t2.ts for PA and NH (`make turbo-t2`), writing validation/turbo/t2_slice_<fips>.json. Diagnostic only: compared with the recent BPS mix, not scored. Pre-registration: no T2 output is scored; the T3 scoring rules (memo §9) are registered before any scoring, and no parameter in turbo/assumptions/t2_judgment.yaml is tuned to the BPS comparison.
 
 ## 5. Phase T3 — Validation (the reason to trust it)
 1. **Building-type mix back-test (primary):** Census Building Permits Survey reports permits by building type (1 unit, 2 units, 3–4 units, 5+ units) for counties since 1990. Test, out of sample by state and by start year (origin-safe), whether the layer forecasts **the share and level of each type** and how the mix shifted as rates, costs and prices changed.

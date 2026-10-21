@@ -1,0 +1,24 @@
+{
+ "decision": "D-240",
+ "what": "Turbocharger T2: today's zoning status, on ordinary single-family lots, of the products whose status varies by place (ADU, lot split, duplex, fourplex). Not read by production. Paul's rule (2026-10-20, docs/TURBO-T0-DESIGN.md §5): category 1 forbidden (zero odds), category 2 a legal relief path (odds from evidence only; none found yet, so out of the choice set and reported), category 3 by right. Unknown is run both ways and reported as a range.",
+ "five_plus_on_single_family_lots": {
+  "category": 1,
+  "basis": "Spot-zoning doctrine: Pennsylvania's planning guide describes unlawful spot zoning as singling out one lot or small area (DCED, Zoning, Planning Series #4, 10th ed., April 2015, p. 24; validation/turbo/t0_sources.json). Other states' doctrine is not yet read: the Pennsylvania default is used and labeled (memo §5). No objective rezoning marker is measurable without licensed parcel data."
+ },
+ "default": {
+  "adu": "unknown", "lot_split": "unknown", "duplex": "unknown", "fourplex": "unknown",
+  "basis": "No permissive national source of local zoning status was relied on (memo §5)."
+ },
+ "states": {
+  "33": {
+   "adu": "adopted",
+   "adu_basis": "RSA 674:72 (as amended by HB 577, 2025) allows one attached or detached ADU by right on every single-family lot; towns may still require owner occupancy and one parking space (assumptions/scenarios.yaml: nh_adu_owner_occupancy_share, nh_adu_parking_required_share). T2 does not yet apply the owner-occupancy limit to the rental ADU option (reported).",
+   "lot_split": "unknown", "duplex": "unknown", "fourplex": "unknown"
+  },
+  "42": {
+   "adu": "tracker", "duplex": "tracker", "lot_split": "unknown", "fourplex": "unknown",
+   "tracker": "assumptions/local_implementation/42.json (W4, D-109): each tracked municipality's ADU and duplex status, weighted by its single-family detached homes; untracked homes in a county are unknown. Partial and not adopted are category 2 on single-family lots (a hearing, only some districts, or relief by variance or rezoning), so the researchers' partial / not-adopted coding differences for duplexes do not change the category.",
+   "tracker_duplex_note": "The tracker records duplex status for reference and production does not use it; T2 uses it here, not in production."
+  }
+ }
+}
