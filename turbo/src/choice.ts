@@ -7,9 +7,8 @@
  *   ordinary single-family lots are category 1 unless an objective rezoning marker is measured (none measurable without
  *   licensed parcel data). Where a product's status is unknown it is run both ways (category 3, and category 2 without
  *   odds) and reported as a range, never silently assumed.
- * Choice (memo §1): a nested logit. Top level: keep (do nothing, rehab) vs build; build splits into a 1–4 unit nest and a
- *   5+ unit nest. V_j = m_j / s; nest k with dissimilarity λ_k: P(k) ∝ exp(λ_k I_k), I_k = ln Σ_{j∈k} exp(V_j / λ_k);
- *   P(j | k) = exp(V_j / λ_k − I_k). Options with no margin (R ≤ 0) or excluded by zoning have zero share. The spread s and
+ * Choice (memo §1): a three-level nested logit. Top level: keep (do nothing, rehab) vs build; build splits into a
+ *   1–4 unit nest and a 5+ unit nest (formulas at nestedShares). Options with no margin (R ≤ 0) or excluded by zoning have zero share. The spread s and
  *   λ are provisional labeled judgment here; T3 fits them on pre-2022 building-type history under a pre-registered rule.
  * Owner-commissioned homes are not in this choice: they are T1's capped quantity (ownerChannelDraws), added separately.
  */
@@ -80,31 +79,45 @@ export function allowedSets(share: Record<Flex, number>): { allowed: Set<OptionI
   return out;
 }
 
-/** Nested-logit shares over the options of one cell. Margins null or category 1, and category 2 without odds, get 0. */
+/** Nest scales of the three-level tree (memo §1(c)): keep vs build at the top; build splits into the 1-4 and 5+ nests.
+ *  Consistency needs 0 < build_1_4, build_5p ≤ build ≤ 1 and 0 < keep ≤ 1. */
+export interface NestScales { keep: number; build: number; build_1_4: number; build_5p: number }
+
+/**
+ * Nested-logit shares over the options of one cell (memo §1(c)). V_j = m_j / s. Within a lowest nest k (keep, 1-4, 5+):
+ * I_k = ln Σ exp(V_j / λ_k), P(j | k) = exp(V_j / λ_k − I_k). The build nest over 1-4 and 5+: I_b = ln Σ_k exp(λ_k I_k / λ_b),
+ * P(k | build) = exp(λ_k I_k / λ_b − I_b). Top: P(keep) ∝ exp(λ_keep I_keep), P(build) ∝ exp(λ_b I_b). Options with a null
+ * margin, or not allowed (category 1, or category 2 without odds), get no share.
+ */
 export function nestedShares(margins: Partial<Record<OptionId, number | null>>, allowed: (o: OptionId) => boolean, s: number,
-                             lambda: Record<keyof typeof NESTS, number>): Record<string, number> {
-  const nestTerm: Record<string, number> = {};
-  const inner: Record<string, Record<string, number>> = {};
+                             lambda: NestScales): Record<string, number> {
+  if (!(lambda.build_1_4 <= lambda.build && lambda.build_5p <= lambda.build && lambda.build <= 1 && lambda.keep <= 1)) throw new Error("nest scales out of order");
+  const lse = (xs: number[]) => { const mx = Math.max(...xs); return mx + Math.log(xs.reduce((a, v) => a + Math.exp(v - mx), 0)); };
+  const lowest: Record<string, { I: number; p: Record<string, number> }> = {};
   for (const [k, opts] of Object.entries(NESTS) as [keyof typeof NESTS, readonly OptionId[]][]) {
-    const lam = lambda[k];
     const ex: Record<string, number> = {};
     for (const o of opts) {
       const m = margins[o];
       if (m === null || m === undefined || !allowed(o)) continue;
-      ex[o] = (m / s) / lam;
+      ex[o] = (m / s) / lambda[k];
     }
     const vals = Object.values(ex);
     if (!vals.length) continue;
-    const mx = Math.max(...vals);
-    const I = mx + Math.log(vals.reduce((a, v) => a + Math.exp(v - mx), 0));
-    nestTerm[k] = lam * I;
-    inner[k] = Object.fromEntries(Object.entries(ex).map(([o, v]) => [o, Math.exp(v - I)]));
+    const I = lse(vals);
+    lowest[k] = { I, p: Object.fromEntries(Object.entries(ex).map(([o, v]) => [o, Math.exp(v - I)])) };
   }
-  const tv = Object.values(nestTerm);
-  const tm = Math.max(...tv);
-  const den = tv.reduce((a, v) => a + Math.exp(v - tm), 0);
+  const subs = (["build_1_4", "build_5p"] as const).filter((k) => lowest[k]);
+  const top: Record<string, number> = {};
+  if (lowest.keep) top.keep = lambda.keep * lowest.keep.I;
+  let Ib = NaN;
+  if (subs.length) { Ib = lse(subs.map((k) => (lambda[k] * lowest[k]!.I) / lambda.build)); top.build = lambda.build * Ib; }
+  const T = lse(Object.values(top));
   const out: Record<string, number> = {};
-  for (const [k, t] of Object.entries(nestTerm)) for (const [o, p] of Object.entries(inner[k]!)) out[o] = (Math.exp(t - tm) / den) * p;
+  if (lowest.keep) for (const [o, p] of Object.entries(lowest.keep.p)) out[o] = Math.exp(top.keep! - T) * p;
+  for (const k of subs) {
+    const pk = Math.exp(top.build! - T) * Math.exp((lambda[k] * lowest[k]!.I) / lambda.build - Ib);
+    for (const [o, p] of Object.entries(lowest[k]!.p)) out[o] = pk * p;
+  }
   return out;
 }
 

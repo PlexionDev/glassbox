@@ -57,7 +57,7 @@
   "independence_note": "ADU, lot split, duplex and fourplex statuses are combined as independent across products within a county (a labeled simplification)"
  },
  "choice": {
-  "rule": "nested logit over T1 margins: nests keep {do nothing, rehab}, 1-4 units, 5+ units; V = m / s; one λ for all nests; options with no margin (R ≤ 0), infeasible on the cell, or out of the choice set get zero share; owner-commissioned homes are T1's capped quantity, outside the choice",
+  "rule": "three-level nested logit over T1 margins (memo §1(c)): keep {do nothing, rehab} vs build, build split into 1-4 and 5+ nests; V = m / s; λ_keep = λ_build = t2_nest_lambda, the 1-4 and 5+ nests at t2_nest_lambda × t2_subnest_lambda_ratio; options with no margin (R ≤ 0), infeasible on the cell, or out of the choice set get zero share; owner-commissioned homes are T1's capped quantity, outside the choice",
   "parameters": "turbo/assumptions/t2_judgment.yaml (provisional labeled judgment; T3 fits s and λ on pre-2022 BPS mix)"
  },
  "lots": {
@@ -66,7 +66,8 @@
   "pre1950": "ACS year built: built 1949 or earlier ÷ total",
   "vacant_lots": "t2_vacant_lots_per_sf_lot × single-family lots (judgment)",
   "deciding": "lots × yearly turnover (t2_turnover_occupied / t2_turnover_vacant, judgment pending P11)",
-  "inventory": "a cell's chosen builds come from its deciding lots, so they cannot exceed its lots; owner-commissioned homes use vacant lots offered and not built on"
+  "inventory": "a cell's chosen builds come from its deciding lots, so they cannot exceed its lots; owner-commissioned homes use vacant lots offered and not built on, pooled over the two vacant cells (a county quantity)",
+  "shares_basis": "zoning shares are weighted by single-family homes and applied to vacant lots too; the pre-1950 share is over all homes (labeled; T3)"
  },
  "caps": {
   "demand": "recent three-year mean 1-4 unit permits × t2_latent_demand_tight (vacancy for rent or sale < t2_tight_vacancy_rate) or × t2_latent_demand_loose (D-216; judgment pending P10)",
@@ -86,7 +87,8 @@
    }
   },
   "apply": "per county and draw: when total permits exceed the smaller cap, every type is scaled down in proportion (no reallocation); ADUs count toward the caps",
-  "product_capacity": "one capacity for every product until Paul answers P9"
+  "product_capacity": "one capacity for every product until Paul answers P9",
+  "base_note": "the memo (§7) names total permits; 1-4 unit permits are used because the layer builds only on single-family lots and BPS 5+ permits come from other land (recorded deviation, D-240)"
  },
  "beside_bps_recent_mix_not_a_score": {
   "bps_units_per_year_mean_of_last_three_years": {
@@ -113,9 +115,9 @@
   "unknown_as_relief": {
    "permits_by_bps_type_per_year": {
     "u1": {
-     "p10": 822,
-     "p50": 1268,
-     "p90": 1864
+     "p10": 821,
+     "p50": 1264,
+     "p90": 1860
     },
     "u2": {
      "p10": 0,
@@ -134,18 +136,18 @@
     },
     "adu": {
      "p10": 26,
-     "p50": 255,
-     "p90": 825
+     "p50": 256,
+     "p90": 827
     }
    },
    "total_per_year": {
     "p10": 1024,
-    "p50": 1593,
-    "p90": 2364
+    "p50": 1591,
+    "p90": 2360
    },
    "net_homes_added_per_year": {
     "p10": 1024,
-    "p50": 1589,
+    "p50": 1590,
     "p90": 2357
    },
    "owner_commissioned_after_lot_limit": {
@@ -155,8 +157,8 @@
    },
    "before_caps_per_year": {
     "p10": 1024,
-    "p50": 1598,
-    "p90": 2618
+    "p50": 1597,
+    "p90": 2614
    },
    "share_of_county_draws_demand_cap_binds": 0.043,
    "share_of_county_draws_capacity_cap_binds": 0.005,
@@ -166,24 +168,31 @@
     "lot_split": 0,
     "duplex": 0,
     "fourplex": 0
-   }
+   },
+   "out_of_choice_set_share_of_sf_lots": {
+    "adu": 0,
+    "lot_split": 1,
+    "duplex": 1,
+    "fourplex": 1
+   },
+   "out_of_choice_set_note": "recorded category 2 plus, at the unknown-as-relief end, every lot of unknown status: the gap that relief odds from evidence would fill"
   },
   "unknown_as_by_right": {
    "permits_by_bps_type_per_year": {
     "u1": {
-     "p10": 1175,
-     "p50": 1906,
-     "p90": 2432
+     "p10": 1147,
+     "p50": 1922,
+     "p90": 2440
     },
     "u2": {
-     "p10": 1,
-     "p50": 17,
-     "p90": 108
+     "p10": 0,
+     "p50": 7,
+     "p90": 57
     },
     "u34": {
-     "p10": 20,
-     "p50": 189,
-     "p90": 782
+     "p10": 14,
+     "p50": 135,
+     "p90": 670
     },
     "u5p": {
      "p10": 0,
@@ -191,40 +200,47 @@
      "p90": 0
     },
     "adu": {
-     "p10": 11,
-     "p50": 105,
-     "p90": 338
+     "p10": 10,
+     "p50": 96,
+     "p90": 322
     }
    },
    "total_per_year": {
-    "p10": 1496,
-    "p50": 2338,
-    "p90": 3182
+    "p10": 1465,
+    "p50": 2283,
+    "p90": 3099
    },
    "net_homes_added_per_year": {
-    "p10": 1463,
-    "p50": 2296,
-    "p90": 3080
+    "p10": 1437,
+    "p50": 2263,
+    "p90": 3022
    },
    "owner_commissioned_after_lot_limit": {
-    "p10": 133,
-    "p50": 222,
-    "p90": 327
+    "p10": 135,
+    "p50": 230,
+    "p90": 328
    },
    "before_caps_per_year": {
-    "p10": 1497,
-    "p50": 3820,
-    "p90": 6175
+    "p10": 1484,
+    "p50": 3766,
+    "p90": 5985
    },
-   "share_of_county_draws_demand_cap_binds": 0.187,
-   "share_of_county_draws_capacity_cap_binds": 0.041,
-   "share_of_county_draws_owner_lot_limit_binds": 0.242,
+   "share_of_county_draws_demand_cap_binds": 0.179,
+   "share_of_county_draws_capacity_cap_binds": 0.038,
+   "share_of_county_draws_owner_lot_limit_binds": 0.241,
    "category_2_without_odds_share_of_sf_lots": {
     "adu": 0,
     "lot_split": 0,
     "duplex": 0,
     "fourplex": 0
-   }
+   },
+   "out_of_choice_set_share_of_sf_lots": {
+    "adu": 0,
+    "lot_split": 0,
+    "duplex": 0,
+    "fourplex": 0
+   },
+   "out_of_choice_set_note": "recorded category 2 plus, at the unknown-as-relief end, every lot of unknown status: the gap that relief odds from evidence would fill"
   }
  }
 }

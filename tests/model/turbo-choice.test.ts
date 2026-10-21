@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { CELLS, OPTIONS } from "../../turbo/src/options.ts";
 import { BPS_TYPE, CHOICE_OPTIONS, FLEX, NESTS, allowedSets, capScale, categoryOfStatus, fixedCategory, growthQuantiles, inChoiceShare, nestedShares, netHomes } from "../../turbo/src/choice.ts";
 
-const lam = { keep: 0.75, build_1_4: 0.75, build_5p: 0.75 };
+const lam = { keep: 0.75, build: 0.75, build_1_4: 0.6, build_5p: 0.6 };
 const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
 
 test("5+ units on an ordinary single-family lot are category 1 (zero odds) unless a rezoning marker is measured", () => {
@@ -47,12 +47,22 @@ test("nested shares sum to 1, exclude disallowed and no-margin options, and favo
   // only do nothing: all lots keep
   assert.deepEqual(nestedShares({ do_nothing: 0, new_sf: null }, () => true, 0.2, lam), { do_nothing: 1 });
   // λ = 1 is a plain logit
-  const P1 = nestedShares({ do_nothing: 0, new_sf: -0.2, duplex: 0.1 }, () => true, 0.2, { keep: 1, build_1_4: 1, build_5p: 1 });
+  const P1 = nestedShares({ do_nothing: 0, new_sf: -0.2, duplex: 0.1 }, () => true, 0.2, { keep: 1, build: 1, build_1_4: 1, build_5p: 1 });
   const z = 1 + Math.exp(-1) + Math.exp(0.5);
   assert.ok(Math.abs(P1.do_nothing! - 1 / z) < 1e-12 && Math.abs(P1.duplex! - Math.exp(0.5) / z) < 1e-12);
   // a wider spread flattens shares
   const sharp = nestedShares({ do_nothing: 0, new_sf: -0.2 }, () => true, 0.1, lam), flat = nestedShares({ do_nothing: 0, new_sf: -0.2 }, () => true, 0.4, lam);
   assert.ok(flat.new_sf! > sharp.new_sf!);
+});
+
+test("the three-level tree matches a hand calculation and refuses scales out of order", () => {
+  const sc = { keep: 1, build: 0.8, build_1_4: 0.5, build_5p: 0.5 };
+  const P = nestedShares({ do_nothing: 0, new_sf: -0.2, units_5_19: 0.1 }, () => true, 0.2, sc);
+  const a = Math.exp((0.5 * -2) / 0.8), b = Math.exp((0.5 * 1) / 0.8), Ib = Math.log(a + b), pb = Math.exp(0.8 * Ib) / (1 + Math.exp(0.8 * Ib));
+  assert.ok(Math.abs(P.do_nothing! - (1 - pb)) < 1e-12);
+  assert.ok(Math.abs(P.new_sf! - pb * a / (a + b)) < 1e-12);
+  assert.ok(Math.abs(P.units_5_19! - pb * b / (a + b)) < 1e-12);
+  assert.throws(() => nestedShares({ do_nothing: 0 }, () => true, 0.2, { keep: 1, build: 0.5, build_1_4: 0.8, build_5p: 0.5 }), /out of order/);
 });
 
 test("nests cover every choice option once, and the owner-commissioned home is outside the choice", () => {

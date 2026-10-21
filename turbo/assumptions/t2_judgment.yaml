@@ -10,11 +10,11 @@ parameters:
     units: log-return units
     source: "Modeling judgment, provisional until the T3 fit"
     citation: "Labeled judgment; T3 fits s leave-one-state-out on BPS building-type mix before 2022 (memo §9.3)."
-    rationale: "At s = 0.2 an option whose return is 20% below another's gets about e^-1 (37%) of its odds; the range spans sharper and flatter responses."
+    rationale: "In a plain logit at s = 0.2, an option whose return is 20% below another's gets e^(ln 0.8 / 0.2), about 33%, of its odds (less inside a nest with λ below 1); the range spans sharper and flatter responses."
     evidence: judgment
     last_reviewed: 2026-10-20
   - id: t2_nest_lambda
-    label: "Nest scale λ (one value for the keep, 1-4 and 5+ nests)"
+    label: "Nest scale λ of the keep and build nests"
     value: 0.75
     distribution: { type: triangular, min: 0.5, mode: 0.75, max: 1.0 }
     units: ratio (0 to 1; 1 is a plain logit)
@@ -91,5 +91,15 @@ parameters:
     source: "Modeling judgment (memo §7)"
     citation: "The memo names the 95th percentile as an example and labels the choice as judgment (docs/TURBO-T0-DESIGN.md §7)."
     rationale: "Growth above what almost every county has managed in a year is treated as beyond local builders' capacity."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t2_subnest_lambda_ratio
+    label: "Scale of the 1-4 and 5+ nests relative to the build nest (λ_sub = λ × ratio)"
+    value: 0.75
+    distribution: { type: triangular, min: 0.5, mode: 0.75, max: 1.0 }
+    units: ratio (0 to 1; 1 merges the 1-4 and 5+ nests into the build nest)
+    source: "Modeling judgment, provisional until the T3 fit"
+    citation: "Labeled judgment; the memo's three-level tree (§1(c)) needs λ_sub ≤ λ_build; T3 fits it (memo §9.3)."
+    rationale: "Products within 1-4 units are closer substitutes for each other than for 5+ buildings."
     evidence: judgment
     last_reviewed: 2026-10-20

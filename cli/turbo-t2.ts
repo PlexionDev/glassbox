@@ -45,7 +45,7 @@ async function main(): Promise<void> {
   const t2Ids = t2.parameters.filter((p) => p.distribution?.type !== "fixed").map((p) => p.id);
   const P2 = drawParameters([t2], t2Ids, DRAWS, SEED + 2); // its own stream: T1's draws are unchanged
   const fixed2 = (id: string) => t2.parameters.find((p) => p.id === id)!.value;
-  const s = get(P2, "t2_choice_spread"), lam = get(P2, "t2_nest_lambda"), tauO = get(P2, "t2_turnover_occupied"), tauV = get(P2, "t2_turnover_vacant");
+  const s = get(P2, "t2_choice_spread"), lam = get(P2, "t2_nest_lambda"), subR = get(P2, "t2_subnest_lambda_ratio"), tauO = get(P2, "t2_turnover_occupied"), tauV = get(P2, "t2_turnover_vacant");
   const vRatio = get(P2, "t2_vacant_lots_per_sf_lot"), Ltight = get(P2, "t2_latent_demand_tight"), Lloose = get(P2, "t2_latent_demand_loose");
   const TIGHT = fixed2("t2_tight_vacancy_rate"), PCT = fixed2("t2_capacity_percentile");
 
@@ -90,7 +90,7 @@ async function main(): Promise<void> {
 
   const zero = () => Object.fromEntries(TYPES.map((t) => [t, new Float64Array(DRAWS)])) as Record<BType, Float64Array>;
   const stateBy = Object.fromEntries(CASES.map((zc) => [zc, { gross: zero(), net: new Float64Array(DRAWS), owner: new Float64Array(DRAWS),
-    uncapped: new Float64Array(DRAWS), demandBinds: 0, capacityBinds: 0, ownerLotBinds: 0, cat2Lots: Object.fromEntries(FLEX.map((f) => [f, 0])) as Record<Flex, number> }]));
+    uncapped: new Float64Array(DRAWS), demandBinds: 0, capacityBinds: 0, ownerLotBinds: 0, cat2Lots: Object.fromEntries(FLEX.map((f) => [f, 0])) as Record<Flex, number>, outLots: Object.fromEntries(FLEX.map((f) => [f, 0])) as Record<Flex, number> }]));
   const countyOut: Record<string, unknown>[] = [];
   let sfLotsState = 0;
 
@@ -118,7 +118,7 @@ async function main(): Promise<void> {
       recent_mean_1_4_permits: +recentMean.toFixed(1), prior_year_1_4_permits: prior, capacity_cap: Math.round(capacity) };
     for (const zc of CASES) {
       const share = Object.fromEntries(FLEX.map((f) => [f, inChoiceShare(mixFor(c.geoid, f), zc)])) as Record<Flex, number>;
-      for (const f of FLEX) { const m = mixFor(c.geoid, f); stateBy[zc]!.cat2Lots[f] += sfLots * m.cat2 / (m.cat3 + m.cat2 + m.unknown); }
+      for (const f of FLEX) { const m = mixFor(c.geoid, f); stateBy[zc]!.cat2Lots[f] += sfLots * m.cat2 / (m.cat3 + m.cat2 + m.unknown); stateBy[zc]!.outLots[f] += sfLots * (1 - share[f]); }
       const sets = allowedSets(share);
       const S = stateBy[zc]!;
       const cGross = zero();
@@ -130,10 +130,10 @@ async function main(): Promise<void> {
           const margins: Partial<Record<OptionId, number | null>> = {};
           CHOICE_OPTIONS.forEach((o, oi) => { const r = ev[ci]![oi]![d]!; margins[o] = r.feasible ? r.m : null; });
           for (const set of sets) {
-            const P = nestedShares(margins, (o) => set.allowed.has(o), s[d]!, { keep: lam[d]!, build_1_4: lam[d]!, build_5p: lam[d]! });
+            const P = nestedShares(margins, (o) => set.allowed.has(o), s[d]!, { keep: lam[d]!, build: lam[d]!, build_1_4: lam[d]! * subR[d]!, build_5p: lam[d]! * subR[d]! });
             for (const [o, p] of Object.entries(P) as [OptionId, number][]) {
               const units = ev[ci]![CHOICE_OPTIONS.indexOf(o)]![d]!.units, t = BPS_TYPE[o];
-              const lotsPer = o === "units_5_19" ? draws[d]!.lots5_19 : o === "units_20p" ? draws[d]!.lots20p : 1;
+              const lotsPer = o === "units_5_19" || o === "units_20p" ? Math.max(1, Math.round(o === "units_5_19" ? draws[d]!.lots5_19 : draws[d]!.lots20p)) : 1; // as evaluate assembles lots
               const projects = (set.w * deciding * p) / lotsPer;
               if (t) gross[t] += projects * units;
               net += projects * netHomes(o, cell, units);
@@ -169,7 +169,9 @@ async function main(): Promise<void> {
       net_homes_added_per_year: q([...S.net]), owner_commissioned_after_lot_limit: q([...S.owner]), before_caps_per_year: q([...S.uncapped]),
       share_of_county_draws_demand_cap_binds: +(S.demandBinds / nCountyDraws).toFixed(3), share_of_county_draws_capacity_cap_binds: +(S.capacityBinds / nCountyDraws).toFixed(3),
       share_of_county_draws_owner_lot_limit_binds: +(S.ownerLotBinds / nCountyDraws).toFixed(3),
-      category_2_without_odds_share_of_sf_lots: Object.fromEntries(FLEX.map((f) => [f, +(S.cat2Lots[f] / sfLotsState).toFixed(4)])) }];
+      category_2_without_odds_share_of_sf_lots: Object.fromEntries(FLEX.map((f) => [f, +(S.cat2Lots[f] / sfLotsState).toFixed(4)])),
+      out_of_choice_set_share_of_sf_lots: Object.fromEntries(FLEX.map((f) => [f, +(S.outLots[f] / sfLotsState).toFixed(4)])),
+      out_of_choice_set_note: "recorded category 2 plus, at the unknown-as-relief end, every lot of unknown status: the gap that relief odds from evidence would fill" }];
   }));
   const meta = { decision: "D-240", phase: "T2 first slice: zoning categories, nested choice, capacity (diagnostic; not adopted, not scored, not read by production)",
     state_fips: STATE, draws: DRAWS, seed: SEED, t2_seed: SEED + 2, counties: countyOut.length, permit_years: [lastYear - 2, lastYear],
@@ -177,17 +179,17 @@ async function main(): Promise<void> {
       fixed: Object.fromEntries(CHOICE_OPTIONS.map((o) => [o, fixedCategory(o) ?? "varies by place (turbo/assumptions/t2_zoning_status.json)"])),
       status_used: st, cases: { unknown_as_relief: "unknown status treated as category 2 (out of the choice set): the low end", unknown_as_by_right: "unknown status treated as category 3: the high end" },
       independence_note: "ADU, lot split, duplex and fourplex statuses are combined as independent across products within a county (a labeled simplification)" },
-    choice: { rule: "nested logit over T1 margins: nests keep {do nothing, rehab}, 1-4 units, 5+ units; V = m / s; one λ for all nests; options with no margin (R ≤ 0), infeasible on the cell, or out of the choice set get zero share; owner-commissioned homes are T1's capped quantity, outside the choice",
+    choice: { rule: "three-level nested logit over T1 margins (memo §1(c)): keep {do nothing, rehab} vs build, build split into 1-4 and 5+ nests; V = m / s; λ_keep = λ_build = t2_nest_lambda, the 1-4 and 5+ nests at t2_nest_lambda × t2_subnest_lambda_ratio; options with no margin (R ≤ 0), infeasible on the cell, or out of the choice set get zero share; owner-commissioned homes are T1's capped quantity, outside the choice",
       parameters: "turbo/assumptions/t2_judgment.yaml (provisional labeled judgment; T3 fits s and λ on pre-2022 BPS mix)" },
     lots: { sf_lots: "ACS single-family detached homes (the validated lot-count model's central value; validation/eligible_lots_validation.json)", lot_room: "lot-room model (density, pre-1940 share), central value",
       pre1950: "ACS year built: built 1949 or earlier ÷ total", vacant_lots: "t2_vacant_lots_per_sf_lot × single-family lots (judgment)",
       deciding: "lots × yearly turnover (t2_turnover_occupied / t2_turnover_vacant, judgment pending P11)",
-      inventory: "a cell's chosen builds come from its deciding lots, so they cannot exceed its lots; owner-commissioned homes use vacant lots offered and not built on" },
+      inventory: "a cell's chosen builds come from its deciding lots, so they cannot exceed its lots; owner-commissioned homes use vacant lots offered and not built on, pooled over the two vacant cells (a county quantity)", shares_basis: "zoning shares are weighted by single-family homes and applied to vacant lots too; the pre-1950 share is over all homes (labeled; T3)" },
     caps: { demand: "recent three-year mean 1-4 unit permits × t2_latent_demand_tight (vacancy for rent or sale < t2_tight_vacancy_rate) or × t2_latent_demand_loose (D-216; judgment pending P10)",
       capacity: `max(prior-year 1-4 unit permits, ${MIN_PRIOR}) × (1 + the ${PCT} quantile of year-over-year growth for its size class), BPS 2000-2021, prior year at least ${MIN_PRIOR} units, sealed county-years, the locked demand counties and the masked states dropped`,
       capacity_growth_by_size_class: Object.fromEntries(Object.entries(growth).map(([k, v]) => [k, { growth: +v.q.toFixed(3), county_years: v.n }])),
       apply: "per county and draw: when total permits exceed the smaller cap, every type is scaled down in proportion (no reallocation); ADUs count toward the caps",
-      product_capacity: "one capacity for every product until Paul answers P9" },
+      product_capacity: "one capacity for every product until Paul answers P9", base_note: "the memo (§7) names total permits; 1-4 unit permits are used because the layer builds only on single-family lots and BPS 5+ permits come from other land (recorded deviation, D-240)" },
     beside_bps_recent_mix_not_a_score: { bps_units_per_year_mean_of_last_three_years: bpsRecent, note: "BPS 5+ units are built on land outside this layer's single-family lots; the layer creates no 5+ units on single-family lots in any draw (checked per county and draw). BPS does not report ADUs separately." },
     turnover_cross_check_not_fitted: { acs_homes_built_2020_or_later_per_existing_home: +(acsNew / Math.max(1, acsHu)).toFixed(4), note: "ACS 2020-2024: about four and a half years of building over the stock; a reference for P11, not a fit" },
     not_in_t2_first_slice: ["category-2 relief odds (no evidence found yet)", "objective rezoning markers for 5+ (licensed parcel data, D-042)", "the NH owner-occupancy limit on rental ADUs",
