@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import inspect
 import json
 import shutil
 import sys
@@ -47,7 +48,11 @@ def acquire(source: dict, adapter, raw_dir: Path, fixtures: bool) -> list[dict]:
     raw_dir.mkdir(parents=True, exist_ok=True)
     records = []
     requests = getattr(adapter, "requests", None)
-    planned = requests(source) if requests else [(url, name, None) for url, name in adapter.files(source)]
+    # An adapter whose file list depends on a fetched index (D-239: the GTFS catalogue) takes raw_dir as well.
+    takes_dir = requests is not None and "raw_dir" in inspect.signature(requests).parameters
+    # Such an adapter fetches while planning, so in fixtures mode it is not called (no network): its samples stand in.
+    planned = ([] if fixtures else requests(source, raw_dir)) if takes_dir else \
+        requests(source) if requests else [(url, name, None) for url, name in adapter.files(source)]
     if fixtures:
         # Extracts that stand in for a large raw download (e.g. a column subset); named by the adapter.
         planned += [(f"fixture:{name}", name, None) for name in getattr(adapter, "FIXTURE_FILES", [])]

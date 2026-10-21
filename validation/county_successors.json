@@ -1,0 +1,45 @@
+{
+ "decision": "D-239",
+ "built": "2026-10-20",
+ "method": "County successor crosswalk for permit series broken by county changes (D-239; Paul 2026-10-20).\n\nWhat:   For a state whose county codes changed (Alaska: Skagway-Hoonah-Angoon 2007, Wrangell-Petersburg and Prince of\n        Wales-Outer Ketchikan 2008, Wade Hampton renamed Kusilvak 2015, Valdez-Cordova split 2019), the share of each\n        old county now in each current county (homes for 2000-2010, people for 2010-2020), from the Census Bureau's official relationship files:\n          2000 -> 2010: trf_txt/<st><fips>trf.txt, housing units in each tract part (HUPT, 2010 Census);\n          2010 -> 2020: rel2020/t10t20/TAB2010_TAB2020_ST<fips>.zip (2010-2020 block relationship, land area of\n                        each part), weighted by the 2020 block's census population (data/processed/districts/\n                        sld_block_assignment.parquet) x the part's share of the 2020 block's land (blocks are small,\n                        so land moved without people carries almost no weight; reviewer finding, D-239).\n        The two steps are chained, so a 2000 code maps to current (2020) counties. Only old codes that are no longer\n        current counties are listed; parts under 1% of an old county's homes (slivers of the area weighting) are dropped\n        and the rest renormalised.",
+ "states": {
+  "02": {
+   "successors": {
+    "02201": {
+     "02130": 0.018001,
+     "02198": 0.961749,
+     "02275": 0.020251
+    },
+    "02232": {
+     "02105": 0.73526,
+     "02230": 0.26474
+    },
+    "02261": {
+     "02063": 0.73029,
+     "02066": 0.26971
+    },
+    "02270": {
+     "02158": 1.0
+    },
+    "02280": {
+     "02195": 0.501115,
+     "02198": 0.092514,
+     "02275": 0.406371
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www2.census.gov/geo/docs/maps-data/data/rel/trf_txt/ak02trf.txt",
+     "sha256": "93f2e596412d1dbc4ff9a5cab09ab51f3a4fc81c04f36a40c7e7085ba1c718f5",
+     "bytes": 45154
+    },
+    {
+     "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/t10t20/TAB2010_TAB2020_ST02.zip",
+     "sha256": "930a490a9967a793de02774a0a0d366bff457f412863a32d67419b95ea5a78c0",
+     "bytes": 714823
+    }
+   ],
+   "weights": "2000->2010: HUPT (2010 Census housing units in each tract part); 2010->2020: 2020 census population of the 2020 block x the part's share of its land (2010-2020 block relationship)"
+  }
+ }
+}

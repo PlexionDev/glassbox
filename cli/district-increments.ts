@@ -35,7 +35,7 @@ import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "h
 import { range } from "../model/index.ts";
 
 export type Chamber = "upper" | "lower";
-export type Shares = Record<Chamber, { district: string; parts: { county: string; share: number }[] }[]>;
+export type Shares = Record<Chamber, { district: string; parts: { county: string; share: number; pop?: number }[] }[]>;
 type R = { p10: number; p50: number; p90: number };
 
 const r0 = (x: R): R => ({ p10: Math.round(x.p10), p50: Math.round(x.p50), p90: Math.round(x.p90) });
@@ -140,11 +140,25 @@ export function districtIncrements(a: {
     return m;
   });
   const out: Record<Chamber, unknown[]> = { upper: [], lower: [] };
+  // D-239: a chamber with no districts (DC's council, Nebraska's single chamber: no lower-chamber districts) is skipped
+  // and listed, not checked; counties with an increment but no district part in a chamber (BPS pseudo-counties, FIPS
+  // ending 000, "Balance of State" / "Unorganized Territory": permits Census could not assign to a county) are shared over
+  // every district by the district's share of the state's population (ACS county parts), so no permit is dropped.
+  const chambersWithout: Chamber[] = [];
+  const byStatePop: Record<string, string[]> = {};
   for (const ch of ["lower", "upper"] as const) {
+    if (!a.shares[ch].length) { chambersWithout.push(ch); continue; }
+    const inCrosswalk = new Set(a.shares[ch].flatMap((x) => x.parts.map((p) => p.county)));
+    const distPop = a.shares[ch].map((x) => x.parts.reduce((t, p) => t + (p.pop ?? 0), 0));
+    const statePop = distPop.reduce((t, x) => t + x, 0);
+    // Without district populations (no pop on the parts) nothing is shared and the sum check reports the gap.
+    const countyless = !(statePop > 0) ? [] : [...new Set(a.scenarios.flatMap((s) => s.counties.map((c) => c.geoid)))].filter((g) => !inCrosswalk.has(g)).sort();
+    if (countyless.length) byStatePop[ch] = countyless;
     // parts per district: ACS shares, replaced in counties with an excluded place by the outside-place 2020 shares
     const partsOf = (dIdx: number, applies: boolean, scenario?: string) => {
       const x = a.shares[ch][dIdx]!;
-      if (!applies) return x.parts;
+      const extra = countyless.map((g) => ({ county: g, share: distPop[dIdx]! / statePop }));
+      if (!applies) return [...x.parts, ...extra];
       const ps = x.parts.filter((p) => !excludedCounties.has(p.county) && !splitCounties.has(p.county));
       for (const c of excludedCounties) {
         const w = a.outside[ch].get(c)?.get(x.district);
@@ -159,7 +173,7 @@ export function districtIncrements(a: {
         const w = f * (o?.get(x.district) ?? 0) + (1 - f) * (i?.get(x.district) ?? 0);
         if (w > 0) ps.push({ county: c, share: w });
       }
-      return ps;
+      return [...ps, ...extra];
     };
     // a district in an excluded county with no outside share is still listed (share 0) if the ACS shares named it
     const stateSum = a.scenarios.map(() => new Float64Array(a.draws));
@@ -184,7 +198,7 @@ export function districtIncrements(a: {
         // Draw d of the balance and draw d of the increment share the baseline draw (both index baseline.countyYearDraws).
         if (base) bal[s.id] = r0(range(Float64Array.from(base, (b, d) => b + v[d]!)));
       });
-      return { district: x.district, parts: ps.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)), basis: excludedCounties.has(p.county) ? "2020 blocks outside excluded places" : splitCounties.has(p.county) ? "2020 blocks, outside and inside the basis places by the reach share (homes for this listing)" : "ACS 2020-2024 population" })),
+      return { district: x.district, parts: ps.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)), basis: countyless.includes(p.county) ? "county with no district part (e.g. a BPS pseudo-county): district's share of the state's population (D-239)" : excludedCounties.has(p.county) ? "2020 blocks outside excluded places" : splitCounties.has(p.county) ? "2020 blocks, outside and inside the basis places by the reach share (homes for this listing)" : "ACS 2020-2024 population" })),
         ...(excludedCounties.size ? { parts_for_scenarios_the_exclusions_do_not_reach: x.parts.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)) })) } : {}),
         ...(splitCounties.size ? { parts_for_scenarios_not_split_by_place: x.parts.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)) })) } : {}),
         homes_added_five_year: sc, ...(base ? { balance_2027_2031: bal } : {}) };
@@ -224,6 +238,8 @@ export function districtIncrements(a: {
     checks_note: "relative width = (p90 - p10) / max(1, p50) from the unrounded district draws, districts with a median of at least 1 home; "
       + "district_ranges_not_narrower_than_state = the median district's relative width is at least 0.9 times the state's. Where a scenario's spread comes mostly from statewide parameters shared by every district (single stair, TOD), district relative widths come out close to the state's while each district's absolute width is far smaller; "
       + "districts not reached = every county part's increment is zero in every draw (no lots, stops or places the scenario reaches), shown without a range",
+    ...(chambersWithout.length ? { chambers_without_districts: chambersWithout.map((ch) => ({ chamber: ch, note: "no districts in this chamber (e.g. a single-chamber legislature or DC's council); not allocated or checked (D-239)" })) } : {}),
+    ...(Object.keys(byStatePop).length ? { counties_shared_by_state_population: byStatePop } : {}),
     scenarios: a.scenarios.map((s) => s.id), excluded_places: a.exclude.map((e) => `${e.place}:${e.county}`), checks, lower: out.lower, upper: out.upper,
   };
 }

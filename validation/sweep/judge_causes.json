@@ -8,7 +8,7 @@
    "cli/district-increments.ts:176-177",
    "cli/run.ts:1551-1552"
   ],
-  "suggested_fix": "Skip (and label) a chamber with no districts; give pseudo-county increments an explicit 'not allocated to a district' line, or allocate them by population of the unincorporated remainder, instead of throwing. Keep the identity check, but on the allocated part plus the unallocated line."
+  "suggested_fix": "Applied in D-239: chambers without districts are skipped and listed; pseudo-counties are shared by district population; a failed identity withholds only that output's district figures (failed_outputs); commercial land marks counties without ACS as not estimated."
  },
  "D1|missing_middle_benchmark": {
   "likely_cause": "The missing-middle increment is built from single-family lots x the share that pencils relative to Portland x Portland's uptake rate; nothing ties it to the state's own record of 2-4 unit building, so its share of the baseline does not follow the historical 2-4 share at all (rank correlation in historical_diagnostics). States that build few 2-4 unit buildings (Maryland, Virginia, Delaware, West Virginia) get several times their historical 2-4 volume; Maryland is also a definitional case, since BPS counts townhouses as 1-unit buildings.",
@@ -20,28 +20,29 @@
   "suggested_fix": "Partially pool the mature uptake toward each state's own 2-4 unit permit share (the D-136 pooling rule), or let missing middle compete with the single-family and townhouse products on the same lot (developer-choice layer); report the townhouse definitional gap beside the result."
  },
  "D2|adu_benchmark": {
-  "likely_cause": "ADU increments are small everywhere against the single-family pace (median ratio about two hundredths; California itself about a tenth, against about a half observed after its laws). New Hampshire is lowest because its current law already allows ADUs, so the benchmark adds little; South Carolina and South Dakota take low transfer factors and low value-to-cost ratios.",
+  "likely_cause": "Not a bug (D-239 diagnosis). New Hampshire: its current law (RSA 674:71-73, HB 577) already allows ADUs, so the benchmark adds only the increment over current law (about 22 ADUs over five years beside about 358 under current law alone; the run's current_law_alone_five_year). South Carolina and South Dakota sit just under the band (0.009 against 0.01): low values relative to California and the pooled cross-state transfer factor (D-051, D-137) keep uptake low; both are inside the far band.",
   "refs": [
-   "model/src/benchmarks.ts:298-302",
-   "model/src/benchmarks.ts:502",
-   "cli/run.ts:628"
+   "cli/run.ts:628",
+   "model/src/benchmarks.ts:298-302"
   ],
-  "suggested_fix": "Judgment rule: confirm with Paul whether the band should be relative to current law (New Hampshire passes then); review the cross-state transfer factor (D-051, D-137) against the out-of-state evidence for low-value states."
+  "suggested_fix": "Judgment: measure the ADU band against current law plus the increment (New Hampshire then passes); no model change."
  },
  "D2|adu_all_types_scenario": {
-  "likely_cause": "As for the ADU benchmark: New Hampshire's current law already allows ADUs, so the increment over current law is tiny.",
+  "likely_cause": "Not a bug (D-239 diagnosis). New Hampshire: its current law (RSA 674:71-73, HB 577) already allows ADUs, so the benchmark adds only the increment over current law (about 22 ADUs over five years beside about 358 under current law alone; the run's current_law_alone_five_year). South Carolina and South Dakota sit just under the band (0.009 against 0.01): low values relative to California and the pooled cross-state transfer factor (D-051, D-137) keep uptake low; both are inside the far band.",
   "refs": [
-   "cli/run.ts:628"
+   "cli/run.ts:628",
+   "model/src/benchmarks.ts:298-302"
   ],
-  "suggested_fix": "Report the band against current law plus benchmark, or exempt states whose current law already meets the benchmark (judgment)."
+  "suggested_fix": "Judgment: measure the ADU band against current law plus the increment (New Hampshire then passes); no model change."
  },
  "D8|*": {
-  "likely_cause": "Two different things. (1) single_stair co_hb1273 and its small-lot channel: identical single-digit headlines from a variant that reaches only cities of 100,000+, plausibly small-number coincidence. (2) manufactured ut_sb168 (modular code): the same p10/p50/p90 and nearly the same quantiles in Arkansas, Connecticut, Kentucky and Maryland, whose baselines differ by a factor of about 2.5 and whose regions differ (Connecticut is Northeast), although the modular increment is written to scale with baseline 1-unit permits and the regional modular share. Unconfirmed: this looks like a constant that is never local, or a near-zero uplift dominated by a few counties; not investigated further in this sweep.",
+  "likely_cause": "Not a constant (D-239 investigation). manufactured ut_sb168: the increment is baseline 1-unit permits x the regional modular share (Northeast 0.04, elsewhere 0.01, triangular) x a small pencil uplift (about 1.7%), so it is about 8e-5 to 1.1e-4 of the baseline outside the Northeast and 2e-4 to 3.4e-4 inside it. Arkansas, Kentucky and Maryland have similar baselines, and Connecticut's Northeast share (four times larger) offsets its smaller baseline; every state uses the same seed, so the draws' relative spread is shared, and rounding to whole homes makes the quantiles identical. single_stair co_hb1273: single-digit results from a variant that reaches only cities of 100,000+.",
   "refs": [
    "model/src/manufactured.ts:181-190",
+   "assumptions/levers/manufactured_housing.yaml:240-268",
    "model/src/singleStair.ts:63-66"
   ],
-  "suggested_fix": "Trace ut_sb168's county uplift and reach in those four states (model/src/manufactured.ts:181-190) before any use of the modular result; tighten D8(a) to headlines of at least 10 homes in a later sweep (judgment)."
+  "suggested_fix": "No model change. Tighten D8(a) to headlines of at least 10 homes, or compare unrounded draws, in a later sweep (judgment)."
  },
  "A1|fee_companion_documented_fees": {
   "likely_cause": "By design the documented-fees companion runs only where a documented fee sample exists (Pennsylvania, New Hampshire), but other states carry no marker saying so; the output is simply absent.",
@@ -49,7 +50,7 @@
    "cli/run.ts:1337",
    "cli/run.ts:1784"
   ],
-  "suggested_fix": "Emit an explicit not-estimated block with the reason (no documented fee sample) so the output is never silently absent."
+  "suggested_fix": "Applied in D-239: runs without a documented fee sample now carry not_estimated_outputs with the reason."
  },
  "D10|run:inputs": {
   "likely_cause": "Counties with any missing year in the baseline fit window are dropped from the baseline (Alaska's boroughs, Connecticut's 2022 planning regions); counties without ACS rows (California and others) get no lot-based increment. The state totals then omit those counties' homes.",
@@ -57,16 +58,16 @@
    "model/src/baseline.ts:189-191",
    "cli/run.ts:2936"
   ],
-  "suggested_fix": "Crosswalk changed county geographies (Connecticut regions, Alaska boroughs) before the fit; show the share of the state's recent permits the excluded counties carried beside the headline."
+  "suggested_fix": "D-239 discloses what dropped counties permitted (excluded_counties_summary). Proposed, not applied (it would change baselines): crosswalk Connecticut's 2022 planning regions back to its 8 counties for the fit window (Census publishes the county-to-region relationship file), or fit the regions on a series rebuilt from town-level BPS; the same for Alaska's borough changes."
  },
  "D5|tod_benchmark": {
-  "likely_cause": "Major stops are rail stops only (rail_stops table), so states without rail get exactly zero; the project brief defines major stops as rail, BRT and high-frequency bus.",
+  "likely_cause": "Major stops were rail only. D-239 adds frequent bus and BRT stops (15 minutes or better in both weekday peaks, PRC 21155(b)) from public GTFS feeds whose catalogue entry records an open, non-share-alike licence; of 1,193 US feeds in the Mobility Database catalogue only four qualify and none has a frequent stop under the rule, so no state moves from zero. Most agencies record no licence or a developer agreement that needs acceptance (MTA, WMATA, BART and others), and the Mobility Database mirror host disallows all agents in robots.txt.",
   "refs": [
-   "cli/run.ts:1134-1138",
-   "model/src/tod.ts:50",
-   "model/src/benchmarks.ts:758-760"
+   "adapters/national/gtfs_frequent_stops.py",
+   "cli/run.ts:1167-1182",
+   "model/src/tod.ts:57-111"
   ],
-  "suggested_fix": "Add BRT and high-frequency bus stops from GTFS/NTD where licensed, or label TOD 'not estimated: no rail stops' instead of a zero range."
+  "suggested_fix": "Decision for Paul: accept the FTA statement that 'All GTFS data submitted to the NTD will enter the public domain' (BTS National Transit Map metadata) as the licence basis for NTD reporters' feeds fetched from the NTD-listed URLs (robots still checked), or keep open licences only (frequent bus stays nearly absent)."
  },
  "D5|single_stair_scenario": {
   "likely_cause": "co_hb1273 reaches only cities of 100,000+ (Type I/II/IV construction), so small states have no covered place and an exact zero.",
@@ -111,11 +112,12 @@
   "suggested_fix": "Label 'no covered place'."
  },
  "D7|*": {
-  "likely_cause": "District ranges narrower than the state range for scenarios concentrated in a few counties (TOD near rail, lot-size caps, the manufactured parity variant in Connecticut's regions): the district share of a concentrated county carries less relative spread than the state total's mix.",
+  "likely_cause": "Not an error in the draws (D-239 diagnosis). District draws are exact linear combinations of county draws (district = sum of population share x county increment, draw by draw), and county draws move almost together because the spread comes from statewide parameters: the state's relative width equals the increment-weighted mean of the counties' (Florida TOD 1.57 vs 1.60; Kansas lot-size cap 3.72 vs 4.09). A district inside one county has exactly that county's relative width, and the median district sits in the many-district large counties, whose relative width is below the state's mix (Florida: the largest TOD county, a third of the increment, has 2.10; the median county 1.33). No sub-county allocation uncertainty is added (Model and Assumptions district limit: homes spread by population).",
   "refs": [
-   "cli/district-increments.ts:191-200"
+   "cli/district-increments.ts:133-141",
+   "cli/district-increments.ts:185-215"
   ],
-  "suggested_fix": "Review the width check for concentrated scenarios; widen district ranges by the allocation-share uncertainty."
+  "suggested_fix": "None applied. If district ranges should carry allocation uncertainty, draw the district shares (e.g. a Dirichlet around the population shares) in the turbocharger's sub-county layer; or report the width check against each district's own county rather than the state."
  },
  "A4|*": {
   "likely_cause": "Districts the scenario does not reach carry homes_added_five_year null with reached false (no station area, no covered place, no placements); blank by design and marked.",

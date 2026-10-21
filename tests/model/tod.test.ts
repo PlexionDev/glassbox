@@ -40,3 +40,17 @@ test("D-053: tracts already at mid-rise density are left out", () => {
   assert.equal(stationAreas(tracts, [{ lat: 40, lon: -75 }], 0.5, 16000).get("C")!.housingUnits, 1000);
   assert.equal(stationAreas(tracts, [{ lat: 40, lon: -75 }], 0.5).get("C")!.housingUnits, 5000);
 });
+
+// D-239: frequent bus stops are a union of circles: duplicates (two feeds, stops across the street) count once, and a
+// corridor of close stops never covers more than the tract.
+test("frequent bus stops: union coverage, duplicates count once", () => {
+  const big = [{ tract: "T", geoid: "G", lat: 40, lon: -75, landSqmi: 20, housingUnits: 10000 }];
+  const one = stationAreas(big, [], 0.5, Infinity, [{ lat: 40, lon: -75 }]).get("G")!.housingUnits;
+  const dup = stationAreas(big, [], 0.5, Infinity, [{ lat: 40, lon: -75 }, { lat: 40, lon: -75 }, { lat: 40.0003, lon: -75 }]).get("G")!.housingUnits;
+  assert.equal(dup, one, "duplicates and stops across the street add nothing");
+  const corridor = Array.from({ length: 40 }, (_, i) => ({ lat: 40, lon: -75.1 + i * 0.005 }));
+  const c = stationAreas(big, [], 0.5, Infinity, corridor).get("G")!.housingUnits;
+  assert.ok(c <= 10000 && c > one, "a corridor covers more than one stop and never more than the tract");
+  // rail-only results are unchanged by an empty bus list
+  assert.deepEqual(stationAreas(big, [{ lat: 40, lon: -75 }], 0.5), stationAreas(big, [{ lat: 40, lon: -75 }], 0.5, Infinity, []));
+});

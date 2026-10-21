@@ -104,3 +104,18 @@ test("real runs: SB 1346 never shows more ADU homes than HB 2186 in a district (
     }
   }
 });
+
+// D-239: a chamber with no districts is skipped, not checked; a county with no district part (a BPS pseudo-county,
+// FIPS ending 000) is shared over the districts by their share of the state's population, so districts add to the state.
+test("D-239: no lower chamber (DC, Nebraska) is skipped; a pseudo-county is shared by district population", () => {
+  const sh: Shares = { lower: [], upper: [{ district: "1", parts: [{ county: "A", share: 1, pop: 300 }] }, { district: "2", parts: [{ county: "B", share: 1, pop: 100 }] }] };
+  const s = { id: "fee_benchmark", exclusionApplies: true, counties: [{ geoid: "A" }, { geoid: "B" }, { geoid: "S000" }],
+    countyYearDraws: [yd(10, 20, 30, 40), yd(4, 8, 12, 16), yd(8, 8, 8, 8)] };
+  const out = districtIncrements({ shares: sh, outside: { lower: new Map(), upper: new Map() }, exclude: [], scenarios: [s], draws: D }) as any;
+  assert.deepEqual(out.chambers_without_districts.map((x: any) => x.chamber), ["lower"]);
+  assert.equal("lower:fee_benchmark" in out.checks.districts_sum_to_state_per_draw, false);
+  assert.equal(out.checks.districts_sum_to_state_per_draw["upper:fee_benchmark"], true);
+  assert.deepEqual(out.counties_shared_by_state_population, { upper: ["S000"] });
+  const d1 = out.upper.find((r: any) => r.district === "1");
+  assert.equal(d1.parts.find((p: any) => p.geoid === "S000").share, 0.75);
+});

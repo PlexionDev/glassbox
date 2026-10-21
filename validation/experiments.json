@@ -5976,6 +5976,70 @@
    "rule": "KEEP only if no range or assumption changes (field diff) and the headline-P50 tests pass.",
    "registered": "2026-10-19",
    "decisions": "D-230"
+  },
+  {
+   "id": "E-170",
+   "date": "2026-10-20",
+   "stage": "Judge-sweep bug fixes (D-239; coordinator 2026-10-20)",
+   "title": "Output-only bug fixes from the judge sweep: a failed district identity fails that output, not the state run; chambers without districts skipped; BPS pseudo-counties shared by district population; commercial land marks counties without ACS as not estimated; fee companion and dropped counties disclosed",
+   "hypothesis": "Coordinator (2026-10-20): fix the sweep's genuine bugs. DC, NE, ME, NM and OR (and one masked state) produced no run at all because the district-sum identity threw; commercial land by right threw on a county without ACS; the fee companion was absent without a reason; dropped counties carried no disclosure.",
+   "role": "validation",
+   "change": "cli/district-increments.ts: a chamber with no districts is skipped and listed; counties with an increment but no district part (BPS pseudo-counties, FIPS ending 000) are shared by each district's share of the state's population (ACS county parts). cli/demographics-county.ts: district parts carry their population. cli/run.ts: a failed district identity withholds that output's district figures with a reason (failed_outputs) instead of throwing; commercial land gives counties without ACS no parcels and lists them as not estimated; not_estimated_outputs marks the fee companion where no documented fee sample exists; excluded_counties_summary discloses what dropped counties permitted. tools/judge_sweep.py reads the new marker.",
+   "decisions": "D-239",
+   "expected": "Golden field diff, live and fixtures: no existing field changes or is removed; new fields only (not_estimated_outputs, excluded_counties_summary; in golden states without pseudo-counties no district field changes); the five failing states run; masked states pass/fail only.",
+   "rule": "KEEP only if no existing golden field changes in either mode and make test passes; REJECT otherwise.",
+   "registered": "2026-10-20",
+   "decision": "keep",
+   "before": {
+    "states_without_any_run": "DC, ME, NE, NM, OR and one masked state (pass/fail)",
+    "judge_run_failed_flags": 138
+   },
+   "after": {
+    "judge_run_failed_flags": 0,
+    "golden_existing_fields_changed": 0,
+    "field_diff": "validation/experiments/e170/golden_field_diff.json",
+    "note": "goldens accepted with E-171 on the same branch"
+   },
+   "note": "",
+   "closed": "2026-10-20"
+  },
+  {
+   "id": "E-171",
+   "date": "2026-10-20",
+   "stage": "Judge-sweep fixes, Paul's adjustments (D-239; Paul 2026-10-20)",
+   "role": "validation",
+   "title": "TOD major stops include frequent bus and BRT (15-minute peaks, open-licence GTFS); Alaska county successors from the Census tract relationship files; 'limited' only beside a number",
+   "hypothesis": "Paul (2026-10-20): '(2) For transit-oriented density, define major stops to include frequent bus and BRT routes from public GTFS feeds (terms checked), not only rail, and document the definition. (3) Fix dropped counties (e.g., crosswalk Connecticut planning regions) rather than only disclosing them. ... (7) Make sure limited is always an evidence grade shown beside a real answer, never in place of one.' Approved plan (Paul 2026-10-20): the 15-minute-or-better headway standard, the Census relationship files for Connecticut and Alaska, and the test.",
+   "change": "adapters/national/gtfs_frequent_stops.py + pipeline/sources.yaml gtfs_frequent_stops: Mobility Database catalogue (GitHub, CC0), US feeds with an open licence recorded, downloaded from providers (robots and terms guard), stops with a bus route at 15 minutes or better in both weekday peaks -> table frequent_bus_stops; cli/run.ts adds them to TOD major stops (optional table) and documents the definition. pipeline/county_successors.py -> validation/county_successors.json (Census 2000-2010 tract relationship housing parts; 2010-2020 tract relationship land parts x ACS tract housing); cli/run.ts maps retired county codes to current counties for years the current county has no row. Connecticut needs no crosswalk (already on planning regions every year). tools/judge_sweep.py limited_without_number + tests/python/test_limited_beside_number.py.",
+   "commands": [
+    "uv run python -m pipeline.run --only gtfs_frequent_stops",
+    "uv run python -m pipeline.county_successors",
+    "make golden ACCEPT=E-171",
+    "make golden-ci ACCEPT=E-171",
+    "uv run python tools/judge_sweep.py run && uv run python tools/judge_sweep.py judge"
+   ],
+   "expected": "Golden states (no Alaska, no frequent-bus feed in a golden state): no numeric field changes; the TOD definition string changes; new fields only. Alaska's baseline changes (successor counties fitted). TOD changes only where an open-licence feed has frequent stops.",
+   "rule": "KEEP only if every changed golden field is listed with its cause (field diff), make test passes, and no masked state is shown except pass/fail.",
+   "registered": "2026-10-20",
+   "decisions": "D-239",
+   "before": {
+    "tod_major_stops": "rail only",
+    "alaska_dropped_counties": 14,
+    "alaska_baseline_five_year_p50_live": 5166
+   },
+   "after": {
+    "golden_changed_fields": "scenarios[*].major_transit_stop (text) only; new fields only",
+    "field_diff": "validation/experiments/e171/golden_field_diff.json",
+    "alaska_dropped_counties": 9,
+    "alaska_baseline_five_year_p50_live": 5317,
+    "open_licence_us_feeds": "4 of 1193",
+    "frequent_stops_live": 0,
+    "states_moving_from_zero_tod": 0,
+    "limited_without_number_flags": 0
+   },
+   "decision": "keep",
+   "note": "",
+   "closed": "2026-10-20"
   }
  ]
 }

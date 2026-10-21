@@ -275,10 +275,10 @@ export async function districtPyramids(dir: string, stateFips: string, counties:
  * county's parts in the same chamber, so a county's shares add to 1 and districts add to the state. Census "ZZZ" areas
  * (not in any district) are left out, as in districtPyramids. The same county parts as the district pyramids.
  */
-export async function districtCountyShares(dir: string, stateFips: string): Promise<Record<"upper" | "lower", { district: string; parts: { county: string; share: number }[] }[]>> {
+export async function districtCountyShares(dir: string, stateFips: string): Promise<Record<"upper" | "lower", { district: string; parts: { county: string; share: number; pop: number }[] }[]>> {
   const rows = (await readGeoidRange<{ geoid: string; sumlev: string; table: string; label: string; estimate: number | null }>(dir, "acs5_households_age", ["geoid", "sumlev", "table", "label", "estimate"], "612", "622~"))
     .filter((r) => r.table === "b01001" && r.label === "total" && (r.sumlev === "612" || r.sumlev === "622") && r.geoid.slice(9, 11) === stateFips);
-  const out = { upper: [], lower: [] } as Record<"upper" | "lower", { district: string; parts: { county: string; share: number }[] }[]>;
+  const out = { upper: [], lower: [] } as Record<"upper" | "lower", { district: string; parts: { county: string; share: number; pop: number }[] }[]>;
   for (const [chamber, sumlev] of [["upper", "612"], ["lower", "622"]] as const) {
     const parts = rows.filter((r) => r.sumlev === sumlev && r.geoid.slice(11, 14) !== "ZZZ")
       .map((r) => ({ district: r.geoid.slice(11, 14), county: stateFips + r.geoid.slice(14, 17), pop: Number(r.estimate ?? 0) }));
@@ -286,7 +286,7 @@ export async function districtCountyShares(dir: string, stateFips: string): Prom
     for (const p of parts) countyPop.set(p.county, (countyPop.get(p.county) ?? 0) + p.pop);
     const byDistrict = Map.groupBy(parts, (p) => p.district);
     out[chamber] = [...byDistrict.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([district, ps]) => ({
-      district, parts: ps.map((p) => ({ county: p.county, share: countyPop.get(p.county)! > 0 ? p.pop / countyPop.get(p.county)! : 0 })),
+      district, parts: ps.map((p) => ({ county: p.county, share: countyPop.get(p.county)! > 0 ? p.pop / countyPop.get(p.county)! : 0, pop: p.pop })),
     }));
   }
   return out;

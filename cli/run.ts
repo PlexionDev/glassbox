@@ -656,7 +656,30 @@ async function main(): Promise<void> {
   const permits = await read<PermitRow>("permits_county_annual", ["geoid", "state_fips", "county_name", "year", "units_total", "units_1", "value_1", "value_total", "units_2", "units_34", "units_5p", "value_2", "value_34", "value_5p"]);
   const mine = permits.filter((r) => r.state_fips === stateFips);
   if (mine.length === 0) throw new Error(`no permit data for state FIPS ${stateFips} — run \`make data\``);
-  const records: PermitRecord[] = mine.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
+  // D-239: county codes that no longer exist (Alaska's 2007-2019 changes) are mapped to their current counties by the
+  // Census tract relationship files' housing shares (validation/county_successors.json, pipeline/county_successors.py),
+  // for years in which the current county has no row of its own; current runs only (as-of retrocasts unchanged).
+  const successors: Record<string, Record<string, number>> = (!asOf && existsSync("validation/county_successors.json"))
+    ? (JSON.parse(readFileSync("validation/county_successors.json", "utf8")).states?.[stateFips]?.successors ?? {}) : {};
+  const successorRows: { old: string; new: string; year: number; share: number }[] = [];
+  const overlapSkipped: { old: string; new: string; year: number }[] = [];
+  const records: PermitRecord[] = (() => {
+    const own = mine.filter((r) => !successors[r.geoid]);
+    const has = new Set(own.map((r) => `${r.geoid}:${Number(r.year)}`));
+    const names = new Map(own.map((r) => [r.geoid, r.county_name]));
+    const mapped = new Map<string, PermitRecord>();
+    for (const r of mine.filter((x) => successors[x.geoid])) {
+      for (const [g, w] of Object.entries(successors[r.geoid]!)) {
+        const y = Number(r.year), k = `${g}:${y}`;
+        if (has.has(k)) { overlapSkipped.push({ old: r.geoid, new: g, year: y }); continue; } // the current county's own row wins
+        const u = num(r.units_total);
+        const prev = mapped.get(k);
+        mapped.set(k, { geoid: g, name: names.get(g) ?? g, year: y, units: u == null ? (prev?.units ?? null) : (prev?.units ?? 0) + u * w });
+        successorRows.push({ old: r.geoid, new: g, year: y, share: w });
+      }
+    }
+    return [...own.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) })), ...mapped.values()];
+  })();
   const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale", "owner_1_detached", "renter_1_detached", "median_household_income_usd", "median_real_estate_taxes_usd", "vacant_other", "median_value_built_2020_later_usd", "household_income_p60_usd", "household_income_p80_usd", "vacant_seasonal"])).map((r) => [r.geoid, r]));
   const rates = (await read<RateRow>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
@@ -670,6 +693,16 @@ async function main(): Promise<void> {
   if (input.counties.length === 0) {
     throw new Error(`no county has permits for every year ${input.years[0]}–${input.years[input.years.length - 1]}; geography changed (e.g. Connecticut's 2022 planning regions) — a county crosswalk is needed (planned)`);
   }
+  // D-239: what the dropped counties carried, so the state totals' gap is disclosed beside excluded_counties.
+  const excludedSummary = excluded.length ? (() => {
+    const ex = new Set(excluded.map((e) => e.geoid));
+    const yrs = [lastDataYear - 4, lastDataYear];
+    const inYrs = mine.filter((r) => Number(r.year) >= yrs[0]! && Number(r.year) <= yrs[1]!);
+    const all = inYrs.reduce((t, r) => t + (num(r.units_total) ?? 0), 0);
+    const dropped = inYrs.filter((r) => ex.has(r.geoid)).reduce((t, r) => t + (num(r.units_total) ?? 0), 0);
+    return { counties: excluded.length, years: yrs, units_permitted_in_dropped_counties: dropped, share_of_state_units: all > 0 ? Number((dropped / all).toFixed(4)) : null,
+      reason: "dropped from the baseline and from every scenario: a county with a missing year in the fit window is not fitted, so its permits are not in the state totals (model/src/baseline.ts alignCounties). Retired county codes are first mapped to their current counties (county_successors_applied, D-239); what remains are years in which Census BPS has no row for the county (e.g. Alaska's 2013 transition year, counties without permit-issuing places in some years)" };
+  })() : undefined;
   // Persistence of shocks, estimated from this state's counties (mean reversion).
   const fit0 = v(base, "fit_window_years");
   const persistence = estimatePersistence(input, fit0);
@@ -1132,10 +1165,17 @@ async function main(): Promise<void> {
   // street-running trolley stops count only under the frequent-bus test, which needs schedule
   // data not yet cleared — so they are left out of the central case and shown as a variant.
   const allRailStops = await read<{ lat: number; lon: number; street_running: boolean }>("rail_stops", ["lat", "lon", "street_running"]);
+  // D-239 (Paul 2026-10-20): major stops also include stops a bus route (BRT included) serves every 15 minutes or
+  // better in both weekday peaks, from public GTFS feeds with an open licence (table frequent_bus_stops, adapter
+  // adapters/national/gtfs_frequent_stops.py; PRC 21155(b) service interval). Optional table: absent = rail only.
+  const FREQ_TABLE = `${DATA}/frequent_bus_stops.parquet`;
+  const freqBusStops = !asOf && existsSync(FREQ_TABLE)
+    ? (await read<{ lat: number; lon: number; mdb_id: number | bigint; provider: string }>("frequent_bus_stops", ["lat", "lon", "mdb_id", "provider"])) : [];
   const majorStops = allRailStops.filter((s) => !s.street_running);
+  const busStops = freqBusStops.map((b) => ({ lat: b.lat, lon: b.lon })); // union of circles, model/src/tod.ts (D-239)
   const todMaxDensity = param(scen, "tod_exclude_tract_density_from").value;
   const stationHomes = (radius: number, stops = majorStops, maxDensity = todMaxDensity) => {
-    const m = stationAreas(tractRows, stops, radius, maxDensity);
+    const m = stationAreas(tractRows, stops, radius, maxDensity, busStops);
     return contexts.map((c) => m.get(c.geoid)?.housingUnits ?? 0);
   };
   const todRadius = v(bench, "tod_radius_miles");
@@ -1548,9 +1588,11 @@ async function main(): Promise<void> {
     ensureHazards(cp, draws, "midrise");
     const ratioId = stateFips === "42" ? "cbr_commercial_parcels_per_1000_homes_pa" : stateFips === FLORIDA_FIPS ? "cbr_commercial_parcels_per_1000_homes_fl" : "cbr_commercial_parcels_per_1000_homes_other";
     const ratio = get(cp, ratioId);
-    const noAcs = contexts.filter((c) => !(acs.get(c.geoid)?.housing_units! > 0)).map((c) => c.name);
-    if (noAcs.length) throw new Error(`--commercial-by-right: ACS housing units missing for ${noAcs.join(", ")}`);
-    const parcels = contexts.map((c) => { const hu = acs.get(c.geoid)!.housing_units!; return Float64Array.from({ length: draws }, (_, d) => (hu * ratio[d]!) / 1000); });
+    // D-239: a county without an ACS housing count (e.g. a BPS pseudo-county, FIPS ending 000) has no commercial-parcel
+    // estimate: it gets no parcels (an increment of 0) and is listed as not estimated, with the reason; the run continues.
+    const notEstimated = contexts.filter((c) => !(acs.get(c.geoid)?.housing_units! > 0))
+      .map((c) => ({ geoid: c.geoid, name: c.name, reason: "not estimated: no ACS housing-unit count for this county, so no commercial-parcel estimate (parcels = homes x parcels per 1,000 homes)" }));
+    const parcels = contexts.map((c) => { const hu = acs.get(c.geoid)?.housing_units ?? 0; return Float64Array.from({ length: draws }, (_, d) => (hu > 0 ? (hu * ratio[d]!) / 1000 : 0)); });
     const flAcs = acs.get(FLORIDA_FIPS);
     const fl = permits.filter((r) => r.state_fips === FLORIDA_FIPS);
     const flValuation1 = valuation(fl, lastYear, "1");
@@ -1578,7 +1620,7 @@ async function main(): Promise<void> {
       tx_at_least_fl: every((d) => all.tx.stateTotalDraws[d]! >= all.fl.stateTotalDraws[d]! - 1e-9),
       tx_at_least_sb6: every((d) => all.tx.stateTotalDraws[d]! >= all.sb6.stateTotalDraws[d]! - 1e-9),
     };
-    return { ...r, variant, ratioId, checks, anchor: { name: anchor.name, median_gross_rent_usd: anchor.medianGrossRent, cost_scaler: Number(anchor.costScaler.toFixed(3)), hazard_cost_multiplier: roundTo3(range(anchor.hazardCostMultiplier)), extra_insurance_per_home: roundRange(range(anchor.insurancePerHome)) }, others };
+    return { ...r, variant, ratioId, checks, notEstimated, anchor: { name: anchor.name, median_gross_rent_usd: anchor.medianGrossRent, cost_scaler: Number(anchor.costScaler.toFixed(3)), hazard_cost_multiplier: roundTo3(range(anchor.hazardCostMultiplier)), extra_insurance_per_home: roundRange(range(anchor.insurancePerHome)) }, others };
   };
   // Statewide minimum-lot-size caps (E-079): lot splits (the E-071 mechanism, each county its own reference) and new
   // subdivisions on smaller lots (a land-cost cut on new 1-unit homes); statute variants from the register.
@@ -2463,6 +2505,7 @@ async function main(): Promise<void> {
         // Districts
         const dCounts: Record<string, Record<string, number>> = {};
         for (const ch of ["upper", "lower"] as const) {
+          if (!shares[ch].length) { dCounts[`${ch}_districts`] = tally([]); continue; } // D-239: no districts in this chamber (DC, Nebraska): nothing to allocate or check
           const sumDist = new Float64Array(draws);
           const fs = shares[ch].map((x, di) => {
             for (const p of x.parts) if (!comp.has(p.county) && p.share > 0) missingParts.add(`${ch} ${x.district}: ${p.county}`);
@@ -2506,7 +2549,8 @@ async function main(): Promise<void> {
       state,
       counties: counties.map((c) => ({ geoid: c.geoid, name: c.name, ...c.variants, release_speed: c.release_speed })),
       districts: districtOut,
-      checks: { districts_sum_to_state_2040: districtsSumOk, district_county_parts_without_demographics: [...missingParts].sort() },
+      checks: { districts_sum_to_state_2040: districtsSumOk, district_county_parts_without_demographics: [...missingParts].sort(),
+        ...((["upper", "lower"] as const).some((ch) => !shares[ch].length) ? { chambers_without_districts: (["upper", "lower"] as const).filter((ch) => !shares[ch].length) } : {}) },
       sustained_companion: { note: "Disclosed beside the registered rule (E-094 review), not part of it: likely_surplus_sustained_from is the first year from which P(surplus) stays at or above the threshold through 2040; dips_back_below_threshold marks areas whose probability falls back below it after the first likely-surplus year (a first crossing in 2027 rests on one year of additions).",
         counts_baseline_central: { counties_dip_back: counties.filter((c) => (c.variants.baseline as Flag).dips_back_below_threshold).length,
           counties_sustained_by_2030: counties.filter((c) => { const y = (c.variants.baseline as Flag).likely_surplus_sustained_from; return y !== null && y < 2030; }).length,
@@ -2552,7 +2596,8 @@ async function main(): Promise<void> {
   const sensKeyFor = (mainDraws: number) => {
     const h = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts).update(TRACKER_TEXT).update(String(seed));
     for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`));
-    for (const tb of TABLES) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
+    for (const tb of [...TABLES, ...(asOf ? [] : ["frequent_bus_stops"])]) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
+    if (successorRows.length) h.update("county_successors:").update(readFileSync("validation/county_successors.json")); // D-239
     if (existsSync(RANGE_ERRORS_PATH)) h.update(readFileSync(RANGE_ERRORS_PATH));
     if (ECON && ECONOMY !== "typical") h.update(`economy=${ECONOMY}|${readFileSync(ECON_FILE, "utf8")}`); // E-135: an expansion or downturn panel never stands in for production's (typical = production key)
     h.update("sigma-shape-D-226-v2|"); // the panel's sigma-shape dimension (D-226)
@@ -2628,6 +2673,7 @@ async function main(): Promise<void> {
   if (MHL) { runId.update(readFileSync(MHL_PARAMS)); runId.update(readFileSync(MH_SHIPMENTS)); } // E-087: likewise, with its shipments file
   if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); runId.update(readFileSync(OC_RENTS)); } // E-091/E-092: likewise, with its query and rent files
   if (insTrend) runId.update(readFileSync(INSURANCE_TREND)); // E-136: the insurance trend (not read as of a past date)
+  if (successorRows.length) runId.update("county_successors:").update(readFileSync("validation/county_successors.json")); // D-239
   // D-229: the district allocation's basis places come from bills/definitions; they enter the run id and reproduce.
   const DISTRICT_BASIS = basisPlaces(stateFips);
   if (DISTRICT_BASIS.length) runId.update(`district-basis|${JSON.stringify(DISTRICT_BASIS)}`);
@@ -2656,6 +2702,7 @@ async function main(): Promise<void> {
   // As of a past date the demographic tables are not built (asof_manifest.json says so).
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
+  if (!asOf && existsSync(`${DATA}/frequent_bus_stops.parquet`)) runId.update("frequent_bus_stops:").update(readFileSync(`${DATA}/frequent_bus_stops.parquet`)); // D-239
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
   if (values["baseline-cycle-drift"]) runId.update(readFileSync(values["baseline-cycle-drift"])); // E-121 candidate cycle drift
@@ -2716,8 +2763,16 @@ async function main(): Promise<void> {
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
     const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k);
-    if (failed.length) throw new Error(`district increments do not add to the state total draw by draw: ${failed.join(", ")}`);
-    return { ...out, ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) };
+    // D-239: a failed identity fails that output (scenario x chamber), with the reason; it never stops the state's run.
+    const why = "districts do not add to the state total draw by draw, so this output's district figures are withheld (D-239)";
+    for (const key of failed) {
+      const [ch, id] = key.split(":") as ["lower" | "upper", string];
+      for (const row of (out[ch] as { homes_added_five_year: Record<string, unknown>; balance_2027_2031?: Record<string, unknown> }[])) {
+        row.homes_added_five_year[id] = { reached: null, homes_added_five_year: null, failed: why };
+        if (row.balance_2027_2031 && id in row.balance_2027_2031) row.balance_2027_2031[id] = null; // the balance carries the same increment
+      }
+    }
+    return { ...out, ...(failed.length ? { failed_outputs: failed.map((k) => ({ output: k, reason: why })) } : {}), ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) };
   })();
   const out = {
     run_id: id,
@@ -2774,6 +2829,7 @@ async function main(): Promise<void> {
       gross_homes_net_of_substitution_five_year: roundRange(range(Float64Array.from({ length: draws }, (_, d) => lotSize.grossNetOfSubstitutionCountyTotalDraws.reduce((t, c) => t + c[d]!, 0)))) } } : {}),
     ...(commercial ? { commercial_by_right_scenario: { ...scenarioJson(commercial), variant: commercial.variant, label: COMMERCIAL_VARIANTS[commercial.variant].label,
       register_ids: COMMERCIAL_VARIANTS[commercial.variant].register, parameters_file: CBR_PARAMS, parcel_ratio_parameter: commercial.ratioId,
+      ...(commercial.notEstimated.length ? { counties_not_estimated: commercial.notEstimated } : {}),
       commercial_parcels_total: roundRange(commercial.parcelsTotal), florida_rate_homes_per_commercial_parcel_per_year: { p10: Number(commercial.ratePerParcel.p10.toFixed(5)), p50: Number(commercial.ratePerParcel.p50.toFixed(5)), p90: Number(commercial.ratePerParcel.p90.toFixed(5)) },
       anchor: commercial.anchor, other_variants: commercial.others, plausibility_checks_by_draw: commercial.checks,
       market_factor_by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, factor: roundTo2(commercial.marketFactor[i]!), factor_with_discretionary_approval: roundTo2(commercial.factorNoM4[i]!) })),
@@ -2934,6 +2990,13 @@ async function main(): Promise<void> {
       counties_flagged_for_review: flags.map((f) => ({ ...f, ratio: Number(f.ratio.toFixed(2)) })),
     },
     excluded_counties: excluded,
+    ...(successorRows.length ? { county_successors_applied: { decision: "D-239", file: "validation/county_successors.json",
+      method: "permits of a county code that no longer exists, shared over its current counties by the Census tract relationship files' housing shares, for years in which the current county has no row of its own",
+      mapped: Object.entries(successors).map(([old, to]) => ({ old, to, years: [...new Set(successorRows.filter((x) => x.old === old).map((x) => x.year))].sort((a, b) => a - b) })).filter((x) => x.years.length),
+      ...(overlapSkipped.length ? { not_mapped_current_county_has_own_row: overlapSkipped } : {}) } } : {}),
+    ...(excludedSummary ? { excluded_counties_summary: excludedSummary } : {}),
+    ...(!feesLocal ? { not_estimated_outputs: [{ output: "fee_companion_documented_fees", status: "not estimated",
+      reason: "not estimated: no documented local fee data for this state's towns (model/src/fees.ts hasDocumentedFees). The fee benchmark itself (the contest definition: a 50% cut of $50,000 per unit in total fees) needs no local fee data and is estimated in every state; this local-fee companion is added only where documented fees exist (D-239)" }] } : {}),
     demand_absorption: { method: `1 − λ·excess available vacancy − μ·job decline (BLS QCEW ${JOBS_FROM}–${JOBS_TO}), floored — D-048`, counties: demand },
     zoning_single_family_only_share: { method: "own open zoning layer where available, else drawn from same-state sibling counties (D-045); share by land area", counties: zoning },
     eligible_lots: {
@@ -2963,7 +3026,11 @@ async function main(): Promise<void> {
       { ...scenarioJson(parking), decisive_assumption: parkingSigma, spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit) },
       {
         ...scenarioJson(tod),
-        major_transit_stop: "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
+        major_transit_stop: freqBusStops.length || existsSync(FREQ_TABLE)
+          ? "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; street-running trolley stops excluded), or a stop served by a bus route (BRT included) with a headway of 15 minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from public GTFS feeds whose catalogue entry records an open licence (feeds without one are not used, so frequent bus stops are understated). Stations: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US); bus: adapters/national/gtfs_frequent_stops.py"
+          : "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
+        ...(existsSync(FREQ_TABLE) && !asOf ? { frequent_bus_stops: { in_table: freqBusStops.length,
+          feeds: [...new Set(freqBusStops.map((b) => `${Number(b.mdb_id)}`))].length, table: "frequent_bus_stops (D-239)" } } : {}),
         street_running_station_area_homes_excluded: Math.round(stationHomes(todRadius, allRailStops).reduce((a, b) => a + b, 0) - todHomes.reduce((a, b) => a + b, 0)),
         radius_miles: todRadius,
         excluded_tracts_at_or_above_homes_per_sqmi: todMaxDensity,
