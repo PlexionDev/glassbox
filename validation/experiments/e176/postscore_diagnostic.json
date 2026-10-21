@@ -1,0 +1,1023 @@
+{
+ "label": "post-score diagnostic (D-241, Paul 2026-10-21); changes nothing",
+ "experiment": "E-176",
+ "scoring_code": "pipeline/district_allocation.py, unchanged since the score (git diff b2b1d5e..HEAD shows no change)",
+ "as_scored_reproduces_stored_score": true,
+ "as_scored": {
+  "all": {
+   "n": 9115,
+   "coverage_80": 0.7229,
+   "se": 0.0099
+  },
+  "rural": {
+   "n": 5757,
+   "coverage_80": 0.7429,
+   "se": 0.0103
+  },
+  "suburban": {
+   "n": 2595,
+   "coverage_80": 0.6886,
+   "se": 0.0168
+  },
+  "urban": {
+   "n": 763,
+   "coverage_80": 0.6881,
+   "se": 0.0395
+  },
+  "units_with_permits_closed_80": 0.7343,
+  "zero_permit_units": {
+   "n": 2081,
+   "closed_hit": 0.9135,
+   "pit_hit": 0.6867
+  }
+ },
+ "changed": {
+  "all": {
+   "n": 9115,
+   "coverage_80": 0.7252,
+   "se": 0.009
+  },
+  "rural": {
+   "n": 5757,
+   "coverage_80": 0.745,
+   "se": 0.0093
+  },
+  "suburban": {
+   "n": 2595,
+   "coverage_80": 0.6902,
+   "se": 0.0172
+  },
+  "urban": {
+   "n": 763,
+   "coverage_80": 0.6946,
+   "se": 0.0417
+  },
+  "units_with_permits_closed_80": 0.7349,
+  "zero_permit_units": {
+   "n": 2081,
+   "closed_hit": 0.9149,
+   "pit_hit": 0.6949
+  }
+ },
+ "scored_numbers_that_differ_old_to_new": {
+  "all.coverage_80": [
+   0.7229,
+   0.7252
+  ],
+  "all.se": [
+   0.0099,
+   0.009
+  ],
+  "rural.coverage_80": [
+   0.7429,
+   0.745
+  ],
+  "rural.se": [
+   0.0103,
+   0.0093
+  ],
+  "suburban.coverage_80": [
+   0.6886,
+   0.6902
+  ],
+  "suburban.se": [
+   0.0168,
+   0.0172
+  ],
+  "urban.coverage_80": [
+   0.6881,
+   0.6946
+  ],
+  "urban.se": [
+   0.0395,
+   0.0417
+  ],
+  "units_with_permits_closed_80": [
+   0.7343,
+   0.7349
+  ],
+  "zero_permit_units.closed_hit": [
+   0.9135,
+   0.9149
+  ],
+  "zero_permit_units.pit_hit": [
+   0.6867,
+   0.6949
+  ]
+ },
+ "scored_numbers_that_differ_isolated_old_to_new": {
+  "all.coverage_80": [
+   0.7229,
+   0.7234
+  ],
+  "all.se": [
+   0.0099,
+   0.0097
+  ],
+  "urban.coverage_80": [
+   0.6881,
+   0.6946
+  ],
+  "urban.se": [
+   0.0395,
+   0.0408
+  ],
+  "units_with_permits_closed_80": [
+   0.7343,
+   0.7349
+  ],
+  "zero_permit_units.pit_hit": [
+   0.6867,
+   0.6872
+  ]
+ },
+ "isolated_note": "only the two basis counties' units re-scored under the change; all other units keep their as-scored result",
+ "basis_county_units": {
+  "as_scored": [
+   {
+    "county": "42003",
+    "place": "4203320",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4203608",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4203928",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4205216",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4205312",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4205520",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4205504",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4206064",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4207000",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4207976",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4208008",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4207992",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4208064",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4208416",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4208624",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4211336",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4211680",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4212496",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4213392",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4213608",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4213704",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4216144",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4216848",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4219576",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4219856",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4220432",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4221444",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4221712",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4222520",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4222576",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4222992",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4223616",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4224160",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4226592",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4227120",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4227552",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4229432",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4229592",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4231256",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4233312",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4233592",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4235424",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4237000",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4237955",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4242392",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4243064",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4243408",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4246264",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4246256",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4249920",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4251744",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4252320",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4250528",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4254816",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4255840",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4256088",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4229732",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4259152",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4260712",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4261328",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4262320",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4263408",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4266320",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4269400",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4269416",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4269376",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4269776",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4272960",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4275816",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4276104",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4276560",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4277912",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4280032",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4280040",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4280600",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4282848",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4283200",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4284144",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4284440",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4284704",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4284512",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4285188",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4285496",
+    "hit": true
+   }
+  ],
+  "changed": [
+   {
+    "county": "42003",
+    "place": "4203320",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4203608",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4203928",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4205216",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4205312",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4205520",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4205504",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4206064",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4207000",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4207976",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4208008",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4207992",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4208064",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4208416",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4208624",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4211336",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4211680",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4212496",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4213392",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4213608",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4213704",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4216144",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4216848",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4219576",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4219856",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4220432",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4221444",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4221712",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4222520",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4222576",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4222992",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4223616",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4224160",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4226592",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4227120",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4227552",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4229432",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4229592",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4231256",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4233312",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4233592",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4235424",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4237000",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4237955",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4242392",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4243064",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4243408",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4246264",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4246256",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4249920",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4251744",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4252320",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4250528",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4254816",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4255840",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4256088",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4229732",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4259152",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4260712",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4261328",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4262320",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4263408",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4266320",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4269400",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4269416",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4269376",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4269776",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4272960",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4275816",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4276104",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4276560",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4277912",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4280032",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4280040",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4280600",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4282848",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4283200",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4284144",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4284440",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4284704",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4284512",
+    "hit": true
+   },
+   {
+    "county": "42003",
+    "place": "4285188",
+    "hit": false
+   },
+   {
+    "county": "42003",
+    "place": "4285496",
+    "hit": true
+   }
+  ],
+  "n": 83,
+  "note": "held-out units in Allegheny (42003) and Philadelphia (42101): places wholly inside one House district with a 2020 population; Philadelphia is one place (the county), so it has no unit; Pittsburgh spans several districts, so it is not a unit"
+ },
+ "published_district_results": {
+  "note": "Pennsylvania bill runs at production settings: as scored (cli/district-increments.ts at b2b1d5e, split forced on with the same fit) against the current code (c1a67012); each bill's own scenario, State House and Senate districts",
+  "HB 2186": {
+   "scenario": "adu_all_types",
+   "districts": 253,
+   "changed": 200,
+   "largest_median_change": "lower 019: median 4 -> 14",
+   "largest_range_width_change": "upper 010: range 107-987 -> 100-949"
+  },
+  "SB 1346": {
+   "scenario": "adu_all_types",
+   "districts": 253,
+   "changed": 181,
+   "largest_median_change": "upper 024: median 237 -> 230",
+   "largest_range_width_change": "upper 010: range 107-987 -> 100-949"
+  },
+  "HB 2185": {
+   "scenario": "missing_middle_benchmark",
+   "districts": 253,
+   "changed": 210,
+   "largest_median_change": "lower 019: median 2 -> 11",
+   "largest_range_width_change": "upper 006: range 106-494 -> 100-514"
+  },
+  "HB 2155": {
+   "scenario": "parking_benchmark",
+   "districts": 253,
+   "changed": 148,
+   "largest_median_change": "lower 023: median 12 -> 25",
+   "largest_range_width_change": "upper 043: range 8-349 -> 20-332"
+  },
+  "sb1346_over_hb2186": {
+   "as_scored": [
+    "lower 025 (12 > 11)",
+    "lower 028 (12 > 10)",
+    "lower 030 (12 > 11)",
+    "lower 032 (12 > 11)",
+    "lower 033 (11 > 9)",
+    "lower 035 (12 > 11)",
+    "lower 039 (13 > 11)",
+    "lower 040 (13 > 12)",
+    "lower 042 (12 > 10)",
+    "lower 044 (13 > 12)",
+    "lower 045 (13 > 12)",
+    "lower 046 (17 > 16)",
+    "upper 037 (77 > 75)",
+    "upper 045 (76 > 75)"
+   ],
+   "changed": []
+  }
+ }
+}
