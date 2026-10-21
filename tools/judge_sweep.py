@@ -805,7 +805,11 @@ class Judge:
         zero is not a blank)."""
         req = ["baseline", "adu_benchmark", "missing_middle_benchmark", "tod_benchmark", "fee_benchmark", "parking_benchmark"]
         rows, zeros, masked = [], [], {}
-        for f in self.flags:
+        flags = list(self.flags)
+        for f in self.flags:  # a failed c0 run blanks every required output of that state (reviewer finding, D-241)
+            if f["rule"] == "E1" and f["output"] == "run":
+                flags += [{**f, "output": o} for o in req]
+        for f in flags:
             if f["output"] not in req:
                 continue
             blank = f["category"] in ("blank", "not_estimated", "run_failed")
@@ -921,6 +925,13 @@ def markdown(rep: dict) -> str:
               "buildings, or in 1-unit buildings for ADUs; BPS, sealed county-years dropped). A rank correlation near zero between "
               "the historical share and the scenario's share of the baseline means the scenario does not follow what the state "
               "has built. State-by-state ratios are in the JSON (historical_ratios)."]
+    rb = rep.get("required_blanks") or {}
+    if rb:
+        L += ["", "## Blank or not-estimated required outputs (D-241; target zero)", "",
+              f"Baseline and the five required benchmarks (ADU, missing middle, TOD, fees, parking), every state: "
+              f"{A('/required_blanks/count', rb['count'])} blank or not-estimated outputs; exact zero estimates (not blanks): "
+              f"{', '.join(f'{z['output']} {z['state']}' for z in rb['exact_zero_estimates']) or 'none'}. "
+              "No-inspection states: " + "; ".join(f"{k} has a blank: {v}" for k, v in rb["masked_has_a_blank"].items())]
     lo = rep.get("limited_only") or {}
     if lo:
         L += ["", "## 'Limited' only beside a number (D-239)", "",

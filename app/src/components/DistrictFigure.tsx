@@ -1,7 +1,7 @@
 /**
  * D-205: one district's figures for one bill, each number anchored to the run file (data-path is the JSON Pointer of
  * the value in the run named by data-run, as R14 anchors brief numbers), with the detached ADUs and the shortage
- * balance without and with the bill where the bundle has them. A district the bill does not reach shows no range.
+ * balance without and with the bill where the bundle has them. A district the bill does not reach shows 0 homes (not reached; D-241).
  */
 import type { DistrictDetail, Summary } from "../../lib/contract.ts";
 import { formatCount } from "../../lib/stats.ts";
@@ -24,7 +24,7 @@ export function DistrictDetailLines({ d, runId }: { d: DistrictDetail; runId?: s
     <>
       {d.detached !== undefined && (d.detached
         ? <p className="text-small">Detached ADUs alone: <RangeText s={d.detached} path={`${row}/homes_added_five_year/adu_benchmark/homes_added_five_year`} run={runId} />.</p>
-        : <p className="text-small">Detached ADUs alone: not reached (no range).</p>)}
+        : <p className="text-small">Detached ADUs alone: 0 homes (not reached).</p>)}
       {d.balance_current_law && d.balance_with && (
         <p className="text-small">Shortage balance 2027–2031 (negative = short of homes): current law <RangeText s={d.balance_current_law} path={`${row}/balance_2027_2031/current_law`} run={runId} />; with the bill <RangeText s={d.balance_with} path={`${row}/balance_2027_2031/${esc}`} run={runId} />.</p>
       )}

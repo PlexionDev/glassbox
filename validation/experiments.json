@@ -6096,7 +6096,26 @@
    "expected": "TOD increments rise only where frequent bus stops reach tracts; every other scenario, the baseline and every county and state field outside TOD unchanged (golden field diff); district cells that were null become 0 with reached false; required-output blanks in the judge sweep fall to zero.",
    "rule": "KEEP only if the golden field diff shows changes only in TOD fields (state, county, district, rent and long-range fields that read TOD, and the TOD definition), in district cells that were null (now 0), and in run identifiers; make test passes; masked states pass/fail only.",
    "registered": "2026-10-20",
-   "decisions": "D-241"
+   "decisions": "D-241",
+   "before": {
+    "tod_states_with_zero": 12,
+    "required_output_blanks_judge": 65,
+    "frequent_bus_stops": 0
+   },
+   "after": {
+    "tod_states_with_zero": 3,
+    "moved_from_zero": "IA, ID, KS, MS, NE, NV, SC, VT, WY",
+    "still_zero": "AL, ND, SD (masked states pass/fail only)",
+    "required_output_blanks_judge": 0,
+    "frequent_bus_stops": 42461,
+    "feeds_with_frequent_stops": 142,
+    "feeds_fetched": 834,
+    "feeds_skipped": 321,
+    "golden_field_diff": "validation/experiments/e173/golden_field_diff.json: every moved field is TOD, a district cell null -> 0, or the checks note; 0 unexplained"
+   },
+   "decision": "keep",
+   "note": "",
+   "closed": "2026-10-20"
   }
  ]
 }

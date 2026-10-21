@@ -50,7 +50,7 @@ BUS_MODES = {"MB", "RB", "CB", "TB"}
 PEAKS = ((7 * 3600, 9 * 3600), (16 * 3600, 18 * 3600))
 MIN_DEPARTURES = 8  # 2 hours / 15 minutes
 BUS = lambda t: t == 3 or 700 <= t <= 799  # noqa: E731
-KEY_IN_URL = re.compile(r"[?&](api[_-]?key|apikey|key|token|subscription-key)=", re.I)
+KEY_IN_URL = re.compile(r"[?&][\w-]*(key|token)=|/(api[_-]?key|token)/", re.I)
 BASIS = ("FTA NTD GTFS weblinks (data.transportation.gov 2u7n-ub22, Public Domain U.S. Government): FTA requires reporters "
          "to 'create and maintain a public domain general transit feed specification (GTFS) dataset' (checked 2026-10-20; D-241)")
 # Fixtures: one synthetic feed (no agency data) whose frequent stop sits at 0 N 0 E, far from every tract, so the
@@ -95,17 +95,30 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
     from pipeline.http import download
     raw_dir.mkdir(parents=True, exist_ok=True)
     download(source["url"], raw_dir / WEBLINKS)
-    keep, skip = select(json.loads((raw_dir / WEBLINKS).read_text()))
+    links = json.loads((raw_dir / WEBLINKS).read_text())
+    if len(links) >= 50000:
+        raise ValueError("FTA weblinks reached the $limit=50000 page size: raise the limit in pipeline/sources.yaml so no link is cut")
+    keep, skip = select(links)
     cap = int(source.get("fetch", {}).get("max_feeds", 2000))
     skip += [{**f, "skipped": f"over fetch.max_feeds ({cap})"} for f in keep[cap:]]
     keep = keep[:cap]
     for f in keep:
         source_access.register_gated([urlparse(f["url"]).hostname], f"sources.yaml:{source['id']} NTD {f['ntd_id']}: {BASIS}")
+    # Read each host's robots.txt once, one host at a time, before the downloads run in parallel (the guard's robots
+    # cache is not shared safely between threads that read the same host at once; reviewer finding, D-241).
+    for host in sorted({urlparse(f["url"]).scheme + "://" + urlparse(f["url"]).netloc for f in keep}):
+        try:
+            source_access.robots_allows(host + "/")
+        except Exception:  # noqa: BLE001 — a refusal is cached and reported per feed below
+            pass
+    from pipeline import bandwidth
 
     def one(f):
         try:
             rec = download(f["url"], raw_dir / f"gtfs_{f['feed_id']}.zip")
             return {**f, "bytes": rec.get("bytes"), "sha256": rec.get("sha256")}, None
+        except bandwidth.BandwidthStop:  # a bandwidth cap, pause or schedule stop ends the acquisition, never a skip
+            raise
         except Exception as exc:  # noqa: BLE001 — any refusal or failure skips this feed only
             return None, {**f, "skipped": f"download refused or failed: {str(exc)[:200]}"}
     from concurrent.futures import ThreadPoolExecutor

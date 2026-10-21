@@ -10,7 +10,8 @@ What:   How unevenly a county's new homes fall across its parts, from where perm
         carries kappa from places to districts: cli/district-increments.ts splits each county's draws over its
         district parts with Dirichlet(kappa x shares).
 fit:    windows 2010-2014 and 2015-2019 -> validation/district_allocation.json (kappa by class, counts).
-score:  held-out window 2020-2024, on the district-level units: places whose 2020 census blocks lie wholly inside one
+score:  held-out window 2020-2024, on the district-level units (a test of the place-level split that the Dirichlet
+        aggregation property carries to districts, not of district totals themselves, which have no permit series): places whose 2020 census blocks lie wholly inside one
         state House district (their permits are permits of that district). Each unit's share of its county's permits
         against the 80% interval of Beta(kappa p, kappa (1 - p)); coverage pooled and by class, before (a point at p)
         and after. The rule is E-172's, registered before this score (validation/experiments.json).
@@ -48,6 +49,8 @@ def _sealed_places() -> set[str]:
     fc = json.loads((ROOT / "validation/retrocasts/fresh_cases.json").read_text())
     out = set()
     for s in fc.get("sealed_places", []):
+        if s.get("state"):  # a whole-state seal (Montana): every place of the state
+            out.add(f"state:{s['state']}")
         for k in ("place", "geoid", "place_geoid"):
             if s.get(k):
                 out.add(str(s[k]))
@@ -84,7 +87,7 @@ def read_places(years: range) -> pl.DataFrame:
                     county = st + cty
                     fp = st + rec[fips_col].strip().zfill(5)
                     # identifiers only: sealed counties (every year), sealed places, masked states, no county code
-                    if any(county.startswith(p) for p in sealed_counties) or fp in sealed_places or is_masked(st) or cty == "000":
+                    if any(county.startswith(p) for p in sealed_counties) or fp in sealed_places or f"state:{st}" in sealed_places or is_masked(st) or cty == "000":
                         continue
                     pop = rec[7].strip()
                     units = sum(int(rec[i]) for i in (-23, -20, -17, -14))  # units: 1, 2, 3-4, 5+ (imputed)
@@ -93,7 +96,7 @@ def read_places(years: range) -> pl.DataFrame:
     return pl.DataFrame(rows)
 
 
-def county_class() -> dict[str, str]:
+def county_class() -> dict[str, str]:  # counties missing from ACS (e.g. Connecticut's old county codes) fall back to rural
     acs = pl.read_parquet(ROOT / "data/processed/acs5_housing.parquet", columns=["geoid", "housing_units"])
     land = pl.read_parquet(ROOT / "data/processed/county_land_area.parquet", columns=["geoid", "land_sqmi"])
     j = acs.join(land, on="geoid")
@@ -116,6 +119,8 @@ def shares(df: pl.DataFrame, window: tuple[int, int]) -> pl.DataFrame:
 
 
 def fit() -> dict:
+    if OUT.exists() and "score" in json.loads(OUT.read_text()):
+        raise SystemExit("validation/district_allocation.json already holds a score: kappa is not refitted after scoring (E-172 rule)")
     fetch(range(2010, SCORE_WINDOW[1] + 1))
     df = read_places(range(FIT_WINDOWS[0][0], FIT_WINDOWS[-1][1] + 1))
     cls = county_class()

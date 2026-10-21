@@ -69,8 +69,8 @@
     "p10": 120694,
     "p50": 138620,
     "p90": 169533,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [
     {
@@ -126,8 +126,8 @@
     "p10": 148542,
     "p50": 166725,
     "p90": 198078,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [
     {
@@ -156,11 +156,11 @@
    "glassbox": {
     "label": "ADU benchmark (one detached ADU per single-family lot, no parking)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 1819,
-    "p50": 3311,
-    "p90": 5730,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "p10": 1812,
+    "p50": 3325,
+    "p90": 5701,
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -190,11 +190,11 @@
    "glassbox": {
     "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 2957,
-    "p50": 5747,
-    "p90": 9705,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "p10": 2959,
+    "p50": 5745,
+    "p90": 9720,
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -227,8 +227,8 @@
     "p10": 802,
     "p50": 2272,
     "p90": 5999,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -258,11 +258,11 @@
    "glassbox": {
     "label": "TOD benchmark (density near major transit stops)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 4126,
-    "p50": 11427,
-    "p90": 20532,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "p10": 5165,
+    "p50": 14272,
+    "p90": 25541,
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -279,10 +279,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.124,
+    "share_of_plan_gap": 0.154,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 11921
+   "golden_live_p50_at_build": 14832
   },
   {
    "id": "PA-fee_benchmark",
@@ -295,8 +295,8 @@
     "p10": 4004,
     "p50": 7392,
     "p90": 14666,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -329,8 +329,8 @@
     "p10": 738,
     "p50": 1583,
     "p90": 3579,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -360,11 +360,11 @@
    "glassbox": {
     "label": "HB 2186 (ADU by right, all municipalities): detached ADUs only (its headline counts all ADU types, D-175)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 1819,
-    "p50": 3311,
-    "p90": 5730,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "p10": 1812,
+    "p50": 3325,
+    "p90": 5701,
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [
     {
@@ -407,11 +407,11 @@
    "glassbox": {
     "label": "SB 1346 (ADU by right; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 1781,
-    "p50": 3248,
-    "p90": 5612,
-    "run_id": "77606d47eecf",
-    "command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types"
+    "p10": 1786,
+    "p50": 3263,
+    "p90": 5592,
+    "run_id": "7cb49e17367a",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -441,11 +441,11 @@
    "glassbox": {
     "label": "HB 2185 (duplex to quadplex by right, no parking minimums for them)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 3494,
-    "p50": 6182,
-    "p90": 10131,
-    "run_id": "0a6204124561",
-    "command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
+    "p10": 3432,
+    "p50": 6197,
+    "p90": 10192,
+    "run_id": "78e54ff998ac",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -478,8 +478,8 @@
     "p10": 802,
     "p50": 2272,
     "p90": 5999,
-    "run_id": "19a32886c102",
-    "command": "make setup && make data && node cli/run.ts --state 42"
+    "run_id": "4ae2fa124503",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -512,8 +512,8 @@
     "p10": 21278,
     "p50": 26678,
     "p90": 37232,
-    "run_id": "97f48db70537",
-    "command": "make setup && make data && node cli/run.ts --state 33"
+    "run_id": "d59e763f936a",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [
     {
@@ -584,8 +584,8 @@
     "p10": 20526,
     "p50": 25942,
     "p90": 36487,
-    "run_id": "97f48db70537",
-    "command": "make setup && make data && node cli/run.ts --state 33"
+    "run_id": "d59e763f936a",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [
     {
@@ -617,8 +617,8 @@
     "p10": 12,
     "p50": 22,
     "p90": 41,
-    "run_id": "97f48db70537",
-    "command": "make setup && make data && node cli/run.ts --state 33"
+    "run_id": "d59e763f936a",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -642,10 +642,10 @@
     "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
     "p10": 319,
-    "p50": 721,
-    "p90": 1351,
-    "run_id": "97f48db70537",
-    "command": "make setup && make data && node cli/run.ts --state 33"
+    "p50": 719,
+    "p90": 1360,
+    "run_id": "d59e763f936a",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -671,8 +671,8 @@
     "p10": 110,
     "p50": 301,
     "p90": 859,
-    "run_id": "97f48db70537",
-    "command": "make setup && make data && node cli/run.ts --state 33"
+    "run_id": "d59e763f936a",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -695,11 +695,11 @@
    "glassbox": {
     "label": "TOD benchmark (density near major transit stops)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 19,
-    "p50": 58,
-    "p90": 111,
-    "run_id": "97f48db70537",
-    "command": "make setup && make data && node cli/run.ts --state 33"
+    "p10": 21,
+    "p50": 72,
+    "p90": 142,
+    "run_id": "d59e763f936a",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -712,7 +712,7 @@
    ],
    "limit_23": null,
    "context": null,
-   "golden_live_p50_at_build": 63
+   "golden_live_p50_at_build": 76
   },
   {
    "id": "NH-fee_benchmark",
@@ -725,8 +725,8 @@
     "p10": 611,
     "p50": 1167,
     "p90": 2421,
-    "run_id": "97f48db70537",
-    "command": "make setup && make data && node cli/run.ts --state 33"
+    "run_id": "d59e763f936a",
+    "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,

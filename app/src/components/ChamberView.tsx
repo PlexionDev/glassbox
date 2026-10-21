@@ -22,7 +22,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
       name: districtName(bundle, chamber, id),
       stats: Object.fromEntries(scenarios.map((s) => [s.id, statFor(bundle, chamber, id, s.id)])),
     }));
-    // districts the bill does not reach (no range) sort last, never among true zeros (D-205)
+    // districts the bill does not reach (0 homes in every draw, D-241) sort last, apart from districts with a range (D-205)
     const nr = (id: string) => (detailFor(bundle, chamber, id, sortBy)?.reached === false ? 1 : 0);
     if (sortBy !== "district") r.sort((a, b) => nr(a.id) - nr(b.id) || (b.stats[sortBy]?.p50 ?? 0) - (a.stats[sortBy]?.p50 ?? 0));
     return r;
@@ -99,7 +99,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                 {scenarios.map((s) => {
                   const st = r.stats[s.id]!;
                   const dt = detailFor(bundle, chamber, r.id, s.id);
-                  if (dt && !dt.reached) return <td colSpan={3} key={s.id} className="text-small">Not reached by the bill (no range)</td>;
+                  if (dt && !dt.reached) return <td colSpan={3} key={s.id} className="text-small">0 homes (not reached by the bill)</td>;
                   const p = dt ? `${dt.source}/homes_added_five_year` : undefined;
                   return (
                     <Fragment key={s.id}>

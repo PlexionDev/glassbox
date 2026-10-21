@@ -22,7 +22,7 @@ def test_county_and_state_rows_unchanged(tmp_path):
     data = tmp_path / "fx"
     subprocess.run([sys.executable, "-m", "pipeline.run", "--fixtures", "--data-dir", str(data)], cwd=ROOT, check=True, capture_output=True)
     runs = {}
-    for tag, env in (("on", {"GLASSBOX_DISTRICT_ALLOCATION": "force"}), ("off", {"GLASSBOX_DISTRICT_ALLOCATION": "off"})):
+    for tag, env in (("on", {"GLASSBOX_DISTRICT_ALLOCATION": "force"}), ("off", {"GLASSBOX_DISTRICT_ALLOCATION": "off"}), ("default", {})):
         od = tmp_path / tag
         subprocess.run(["node", "cli/run.ts", "--state", "33", "--draws", "200", "--sensitivity", "skip", "--out-dir", str(od),
                         "--data-dir", str(data / "processed")], cwd=ROOT, check=True, capture_output=True, text=True, env={**os.environ, **env})
@@ -34,11 +34,17 @@ def test_county_and_state_rows_unchanged(tmp_path):
     assert json.dumps(strip(on), sort_keys=True) == json.dumps(strip(off), sort_keys=True)
     assert "allocation_uncertainty" in on["district_increments"] and "allocation_uncertainty" not in off["district_increments"]
     assert all(on["district_increments"]["checks"]["districts_sum_to_state_per_draw"].values())
+    # widths: forced on, the median district's relative width is at least the fixed-share one for every scenario
+    w_on = on["district_increments"]["checks"]["median_district_relative_width_over_state"]
+    w_off = off["district_increments"]["checks"]["median_district_relative_width_over_state"]
+    # (a 0 means no district keeps a median of at least 1 home once split: the skewed split's medians fall below 1)
+    assert all(w_on[k] >= w_off[k] - 1e-9 or w_on[k] == 0 for k in w_off)
+    assert sum(w_on[k] > w_off[k] for k in w_off) >= len(w_off) / 2
+    # the gate: by default the split applies only after a passing score (E-172 failed), so default = off
+    rep = json.loads((ROOT / "validation/district_allocation.json").read_text())
+    default = runs["default"]
+    if rep.get("score", {}).get("pass") is True:
+        assert "allocation_uncertainty" in default["district_increments"]
+    else:
+        assert json.dumps(default["district_increments"], sort_keys=True) == json.dumps(off["district_increments"], sort_keys=True)
 
-
-def test_not_applied_unless_the_score_passed():
-    rep = json.loads((ROOT / "validation/district_allocation.json").read_text()) if (ROOT / "validation/district_allocation.json").exists() else {}
-    src = (ROOT / "cli/run.ts").read_text()
-    assert 'ALLOC_RAW.score?.pass === true' in src
-    if rep.get("score", {}).get("pass") is not True:
-        assert "score" in rep, "the fit file must carry its one score"

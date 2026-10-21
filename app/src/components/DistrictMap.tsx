@@ -39,7 +39,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   const map = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
 
-  // D-205: a district the bill does not reach has no range; it is hatched as "not reached", never shaded as 0.
+  // D-205, D-241: a district the bill does not reach adds 0 homes in every draw; it is hatched as "not reached" and labelled 0 homes.
   const notReached = useMemo(() => new Set(districtIds(bundle, chamber).filter((id) => detailFor(bundle, chamber, id, scenario)?.reached === false)), [bundle, chamber, scenario]);
   const values = useMemo(() => {
     const v: Record<string, number> = {};
@@ -164,7 +164,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
               <span className="map-ramp" />
               <span>{formatCount(hi)}</span>
               <span className="text-small"> {unit}, {measureLabel.toLowerCase()}</span>
-              {notReached.size > 0 && <><span className="map-not-reached" /><span className="text-small">Not reached by the bill (no range)</span></>}
+              {notReached.size > 0 && <><span className="map-not-reached" /><span className="text-small">0 homes (not reached by the bill)</span></>}
             </div>
           </div>
         ) : (
@@ -179,7 +179,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
                   {(() => {
                     const dt = detailFor(bundle, chamber, selected, s.id);
                     const head = <><strong>{s.bill}</strong>{s.stand_in && <> <span className="badge badge-stand-in">{s.stand_in}</span></>}</>;
-                    if (dt && !dt.reached) return <p>{head}: not reached by the bill (no range).</p>;
+                    if (dt && !dt.reached) return <p>{head}: 0 homes (not reached by the bill).</p>;
                     return (
                       <>
                         <p>{head}: likely to be permitted over five years, 80% range {dt ? <RangeText s={st} path={`${dt.source}/homes_added_five_year`} run={s.run_id} /> : <>{formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)})</>} added {s.unit}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
@@ -231,7 +231,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
             {districtIds(bundle, chamber).map((id) => (
               <tr key={id} aria-selected={selected === id}>
                 <th scope="row"><button type="button" className="link-button" onClick={() => setSelected(id)}>{districtName(bundle, chamber, id)}</button></th>
-                <td className="num">{notReached.has(id) ? "Not reached (no range)" : formatCount(values[id] ?? 0)}</td>
+                <td className="num">{notReached.has(id) ? "0 homes (not reached)" : formatCount(values[id] ?? 0)}</td>
               </tr>
             ))}
           </tbody>
