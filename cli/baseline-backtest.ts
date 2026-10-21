@@ -58,6 +58,8 @@
  *                            The rule file has factors for start years 1964-2019 only (MIRS ends in 2019): a later
  *                            origin, or a pool row from one, stops the run with an error rather than guessing a factor.
  *         E-108 (D-146): --row-quantiles adds each written row's five-year-total draw quantiles p05-p95 (q); reporting only.
+ *         P0 (validation/eval_contract.json): --eval-forecasts <file> (with --humming-rows) saves every scored forecast for
+ *                            pipeline/eval_recompute.py; reporting only.
  *         G3 (E-159, D-212): --g3-params <file> reshapes each county's final draws with model/g3/dispersion.ts using that
  *                            origin's fitted parameters (pipeline/g3_fit.py, fitted only on earlier outcomes); the five-year
  *                            median is held exactly; a county or origin without parameters is left as is. Off by default.
@@ -67,8 +69,9 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve, sep } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve, sep } from "node:path";
+import { gzipSync } from "node:zlib";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
@@ -174,6 +177,10 @@ const { values } = parseArgs({ options: {
   // G1 (D-209): production geometry, one unreported bridge year (as cli/run.ts, D-019): targets are origin+2..origin+6.
   // Default 0 (targets origin+1..origin+5, every output as before).
   "bridge-years": { type: "string", default: "0" },
+  // P0 evaluation contract (validation/eval_contract.json): with --humming-rows, also write every scored county-origin and
+  // state-origin forecast (quantiles at the humming levels, PIT, benchmark points and ranges, unrounded) to this gzipped
+  // JSON-lines file (git-ignored, under data/eval/). Reporting only: every other output is byte-identical.
+  "eval-forecasts": { type: "string" },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
@@ -379,6 +386,21 @@ async function main(): Promise<void> {
   const stateRows: { origin: number; state: string; actual: number; model: number; p10: number; p90: number; pt: Record<F, number> }[] = [];
   // D-143 humming cells: coverage at central range levels 10–90%, mid-rank PIT and widths, accumulated per cell and per state.
   const HUMMING = values["humming-rows"];
+  // P0 evaluation contract (--eval-forecasts): the forecasts behind the humming cells and the benchmark table, saved so
+  // every score recomputes without a rerun (pipeline/eval_recompute.py). Reporting only: nothing else changes.
+  const EVALF = values["eval-forecasts"];
+  if (EVALF && !HUMMING) throw new Error("--eval-forecasts needs --humming-rows (the county-year draws it saves are kept for the humming cells)");
+  const evalRows: Record<string, unknown>[] = [];
+  /** A draw set at the outcome: the quantiles the humming cells use (central ranges at LEVELS, p10-p90 for widths) and
+   *  the mid-rank PIT (the only outcome-dependent field; a quantile grid cannot reproduce the PIT of the draws). */
+  const gridOf = (a: number, draws: ArrayLike<number>) => {
+    const s = Float64Array.from(draws).sort();
+    let below = 0, equal = 0;
+    for (const x of s) { if (x < a) below++; else if (x === a) equal++; }
+    const q = (u: number) => quantile(s, u);
+    return { lo: LEVELS.map((L) => q((1 - L) / 2)), hi: LEVELS.map((L) => q((1 + L) / 2)), q10: q(0.1), q25: q(0.25), q50: q(0.5), q75: q(0.75), q90: q(0.9),
+      pit: (below + 0.5 * equal) / s.length };
+  };
   const G3P: { by_origin: Record<string, Record<string, DispersionParams>> } | undefined = values["g3-params"] ? JSON.parse(readFileSync(values["g3-params"], "utf8")) : undefined;
   if (G3P && (values["split-5plus"] || values["metro-first"])) throw new Error("--g3-params applies to the production county path only");
   let g3Applied = 0;
@@ -691,6 +713,8 @@ async function main(): Promise<void> {
           const e = evalDraws(act, res.countyTotalDraws![i]!);
           for (const k of ["county|total|all", `county|total|type=${t}`, `county|total|origin=${origin}`]) addCell(k, st, origin, e);
           for (let h = 0; h < H; h++) addCell(`county|h${h + 1}|all`, st, origin, evalDraws(fut[h]!, res.countyYearDraws![i]![h]!));
+          if (EVALF) evalRows.push({ k: "c", o: origin, g: c.geoid, s: st, t, a: act, ya: fut, scale: naiveScale(win), pt, lo, hi,
+            tot: gridOf(act, res.countyTotalDraws![i]!), h: fut.map((y, h) => gridOf(y, res.countyYearDraws![i]![h]!)) });
         }
         sa += act;
         scored.push(i);
@@ -704,6 +728,7 @@ async function main(): Promise<void> {
       if (HUMMING && scored.length) {
         const e = evalDraws(sa, sd);
         for (const k of ["state|total|all", `state|total|origin=${origin}`]) addCell(k, st, origin, e);
+        const sh: ReturnType<typeof gridOf>[] = [], sya: number[] = [];
         for (let h = 0; h < H; h++) {
           const yd = new Float64Array(DRAWS);
           let ya = 0;
@@ -713,7 +738,10 @@ async function main(): Promise<void> {
             ya += actual.get(`${res.counties[i]!.geoid}|${origin + 1 + BRIDGE + h}`)!;
           }
           addCell(`state|h${h + 1}|all`, st, origin, evalDraws(ya, yd));
+          if (EVALF) { sh.push(gridOf(ya, yd)); sya.push(ya); }
         }
+        if (EVALF) evalRows.push({ k: "s", o: origin, s: st, a: sa, ya: sya, counties: scored.length, p10: sr.p10, p50: sr.p50, p90: sr.p90,
+          pt: { ...Object.fromEntries(BENCHMARKS.map((b) => [b, ssum[b]])), model: sr.p50 }, tot: gridOf(sa, sd), h: sh });
       }
       if (scored.length < res.counties.length) (statewidePartial[origin] ??= []).push(`${st} (${scored.length}/${res.counties.length})`);
       ssum.model = sr.p50;
@@ -851,6 +879,10 @@ async function main(): Promise<void> {
       state_rows: stateRows.map((r) => [r.origin, r.state, r.actual, r3h(r.p10), r3h(r.model), r3h(r.p90), ...BENCHMARKS.map((b) => r3h(r.pt[b]))]),
     };
     writeFileSync(HUMMING, JSON.stringify(doc) + "\n");
+  }
+  if (EVALF) {
+    mkdirSync(dirname(EVALF), { recursive: true });
+    writeFileSync(EVALF, gzipSync(evalRows.map((r) => JSON.stringify(r)).join("\n") + "\n", { level: 9 }));
   }
   console.log(JSON.stringify({ all: out.all.forecasters, vs_model: out.all.vs_model }, null, 1));
 }

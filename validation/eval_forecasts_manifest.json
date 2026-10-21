@@ -1,0 +1,178 @@
+{
+ "description": "SHA-256 manifest of the saved forecasts behind validation/eval_contract.json (files under data/eval/, git-ignored). Written by pipeline/eval_forecasts.py; read by pipeline/eval_recompute.py (make eval-recompute), which refuses a file whose hash differs.",
+ "files": {
+  "backtest_loo": {
+   "path": "data/eval/backtest_loo/forecasts.jsonl.gz",
+   "sha256": "ee0d1921687c3caa553a2ebaf07a0c17c7c393d417981a338252d1bf97883e37",
+   "bytes": 32976902,
+   "content_sha256": "06a82840dd515d228d88d34b9ed3b0280b23915891a491eaf5331f009a99057b",
+   "test": "backtest_loo"
+  },
+  "backtest_rolling": {
+   "path": "data/eval/backtest_rolling/forecasts.jsonl.gz",
+   "sha256": "a15259c7705262aa54ee6a8df4daa62517ccdf3653d766a0b55693a49bb07652",
+   "bytes": 12249816,
+   "content_sha256": "6f9203f40e4ae150f6e8ff8858101214f2da59e3bd3dab7e4ac8aa1bf1c3f254",
+   "test": "backtest_rolling"
+  },
+  "cycle_bias": {
+   "path": "data/eval/cycle_bias/backtest_2005_2020.json.gz",
+   "sha256": "a978d606f747d0fb06b91d08e900e8b8c15f3132ccd00ecc7a2149268733833c",
+   "bytes": 1966221,
+   "content_sha256": "cc2d9885bb91930d8fd43cc23e4333df93562f4694ae1e0aaed91f355fcfebea",
+   "test": "cycle_bias"
+  },
+  "e177_d229": {
+   "path": "data/eval/e177/d229_districts.json.gz",
+   "sha256": "0981addff0384c7428e73929df558b5bd4236c102133484f2ad93905df3aa1f7",
+   "bytes": 3016,
+   "content_sha256": "0d8848819ed40952cdae0ae31e7caf192bcbb230952ab18a4d4fe01a7dc43d98",
+   "test": "e177"
+  },
+  "e177_units": {
+   "path": "data/eval/e177/units.jsonl.gz",
+   "sha256": "e995962a2e5ee8641a66051e853fcd1b3c64843e4da089f6c8cde4147af34432",
+   "bytes": 1907990,
+   "content_sha256": "5b7b20beb1cf34cdccf61ba491a23820a7203f077799962c846d67202c07b38d",
+   "test": "e177"
+  },
+  "t3_e174_extra": {
+   "path": "data/eval/t3_e174/extra.json.gz",
+   "sha256": "68935e00cd60b94dd089453f66d37320765a7ec5aeff0cd4062ef17ae458354a",
+   "bytes": 2175238,
+   "content_sha256": "e373c71048e96d31327aad22aee6cf3aa203def0b7c3301ccb2859a1b533f65e",
+   "test": "t3_e174"
+  },
+  "t3_e174_ktest": {
+   "path": "data/eval/t3_e174/ktest.json.gz",
+   "sha256": "4a675eca336e5ac13f995aecd60b175c6a9443dc2ebb78f4d9104d5a99a7eb1a",
+   "bytes": 2209027,
+   "content_sha256": "be43a7beb865e08fc68aab595649e0974f01d1b4ea6cc3b1037ef41924aade39",
+   "test": "t3_e174"
+  },
+  "t3_e174_rows": {
+   "path": "data/eval/t3_e174/rows.json.gz",
+   "sha256": "f83f29664a1fd09a4a4c34825ceff3ec1990184e9d223e85a017993b8c440923",
+   "bytes": 5248134,
+   "content_sha256": "abd8208a975027fc530889ac347e348a1c59d301ba8f31bcc8316a1e256290fe",
+   "test": "t3_e174"
+  },
+  "t3b_e178_extra": {
+   "path": "data/eval/t3b_e178/extra.json.gz",
+   "sha256": "0bd3a2b45b083d9d6770402b566b2c3a126e3b25f89931ee4c2e11ed32c491e3",
+   "bytes": 2170795,
+   "content_sha256": "c26bcff907f6710c03763dfa1847cc1f923200ba2fac8320ec88df8e290973bb",
+   "test": "t3b_e178"
+  },
+  "t3b_e178_rows": {
+   "path": "data/eval/t3b_e178/rows.json.gz",
+   "sha256": "29a7c540ddc7ce155c83581a944396774ad923c4b5049e68698cda4a28de93e1",
+   "bytes": 5163922,
+   "content_sha256": "219aa3f4f2ef4a665894fa12981e502d6b33c2c8e5fef9f059ae07c3aa2b41a3",
+   "test": "t3b_e178"
+  }
+ },
+ "reproductions": {
+  "backtest_loo": {
+   "command": "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --calibrate-from validation/baseline_backtest.json --origins 2010,2011,2012,2013,2014,2016,2018,2019 --loo --rows no --builder-rule validation/builder_rule.json --out validation/baseline_benchmarks_builder.json --humming-rows validation/baseline_humming_rows_builder.json --eval-forecasts data/eval/backtest_loo/forecasts.jsonl.gz",
+   "code_commit": "f7983cbd60bc6c80cac5a2d36e235937e49d678e",
+   "seed": "assumptions/baseline.yaml seed (production)",
+   "check": "validation/baseline_benchmarks_builder.json byte-identical; validation/baseline_humming_rows_builder.json identical except its recorded main_output path; the same command without --builder-rule reproduces validation/baseline_benchmarks.json byte-identically and validation/baseline_humming_rows.json (path excepted)",
+   "reproduced_exactly": true
+  },
+  "backtest_rolling": {
+   "command": "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --calibrate-from validation/baseline_backtest.json --origins 2016,2018,2019 --loo-rolling --rows no --out validation/baseline_benchmarks_rolling.json --humming-rows validation/baseline_humming_rows_rolling.json --eval-forecasts data/eval/backtest_rolling/forecasts.jsonl.gz",
+   "code_commit": "f7983cbd60bc6c80cac5a2d36e235937e49d678e",
+   "seed": "assumptions/baseline.yaml seed (production)",
+   "check": "validation/baseline_benchmarks_rolling.json byte-identical; validation/baseline_humming_rows_rolling.json identical except its recorded main_output path",
+   "reproduced_exactly": true
+  },
+  "cycle_bias": {
+   "command": "node cli/baseline-backtest.ts --origins 2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020 --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --calibrate-from validation/baseline_backtest.json --loo --rows yes --row-decimals 6 --out <rows file>",
+   "code_commit": "f7983cbd60bc6c80cac5a2d36e235937e49d678e",
+   "recorded_rows_sha256": "cc2d9885bb91930d8fd43cc23e4333df93562f4694ae1e0aaed91f355fcfebea",
+   "check": "rows file SHA-256 equals validation/baseline_cycle_bias.json rows_file_sha256",
+   "reproduced_exactly": true
+  },
+  "e177": {
+   "command": "uv run --frozen python -m pipeline.eval_forecasts e177 (score_e177's loop, seed 177, 2,000 simulations per county)",
+   "code_commit": "f7983cbd60bc6c80cac5a2d36e235937e49d678e",
+   "seed": 177,
+   "check": "primary_randomized_pit, reported_not_gated and coverage_pass equal validation/district_allocation_e177.json score",
+   "reproduced_exactly": true,
+   "d229_runs_dir": "outputs/e177_d229",
+   "d229_source": "the Pennsylvania bill runs finalize_e177 read (outputs/e177_d229 of the stageG/e177 checkout; their SHA-256 recorded inside the saved file at save time, none was recorded at score time)"
+  },
+  "t3_e174": {
+   "command": "EVAL_FORECASTS_OUT=<dir> node cli/turbo-t3.ts --pass ktest, then --pass score (stored draws in outputs/turbo/t3)",
+   "code_commit": "d764701720f3a6c33fd088e1bb6b287435fc92ef",
+   "dump_lines_added_sha256": "c55cef709308d4af5d8551af084132fbcfeb439acd4da0dcb5770343d36bc962",
+   "dump_lines_added": 15,
+   "seed": 20261021,
+   "stored_inputs_sha256": {
+    "centre.json": "8f5b0918a4812a0fb209e84bf59c37f84425628c43459197ed1b76a8d6908ae1",
+    "draws_2012_0.75.bin": "d3304447be06b17dae50ee60a29628d16aba7622331ddce0cb40cfae8faea829",
+    "draws_2012_0.75.json": "4b20306b025f76f85e47b3df646ec7ad42ed3bfe9f7f1f0b200c7724296a6a27",
+    "draws_2014_0.75.bin": "da17f16cb2394f1cbe6031ea498f8e2f59016bc948c628432aef3ad451561393",
+    "draws_2014_0.75.json": "4cbb68f3640eeef5a22e88f424dbf0a57bfd7be6e96a7f86f6482c0599e5283b",
+    "draws_2015_0.75.bin": "a114c26eb456ed2ff1b5fb2b9c2b864fbf6d54f9850db5ce08a5beca4c651fa0",
+    "draws_2015_0.75.json": "7879da4c517b7e2b65443fc9cf527f0e7414f7f8b7576a2e74541da0d55734c2",
+    "draws_2016_0.75.bin": "52e90f9660da54192b2448424d71ebfdc61365fc50398c47e9dfbaaec5a3d947",
+    "draws_2016_0.75.json": "048d892c27668c79d701d9f4630e09b81edfa9d22ac9c7eaf731251f6c9409ea",
+    "draws_2017_0.75.bin": "eef1f7ac0dc1f98829b5c8753d4c278256eee577cf5573cb78622ca16c06e5e4",
+    "draws_2017_0.75.json": "4213dfa35d1cc47cc1f0520d07fb58c963decd211c8dd7ba7a09a0bf5b0d2a7e",
+    "draws_2018_0.75.bin": "39ffe40a243a053bbae3ff57522b507ea97c7b8ff2f23c2ea0d2943419e87fdb",
+    "draws_2018_0.75.json": "2c368ca933b41adb2939617c33703405b57d07f8059d8afd22346dd5769b4867",
+    "draws_2019_0.75.bin": "b54f78b9518c0ddb320f15a830279fe2ff0c2d3aa9ff9234481001d159efa26d",
+    "draws_2019_0.75.json": "791bc14cfd323e461c6f78dc0fa673117d39f20b2ec4ad030f0921ffcafd206b",
+    "draws_2020_0.75.bin": "ee026039bd6ac5ae45ebad5b9ec72e4d8db01a86106f9f4fe12ea60df77409aa",
+    "draws_2020_0.75.json": "6ed27af7d766b9e7adc1fc7f79768b760d5080e7ac2aebeb627cc7378cdee736",
+    "draws_2021_0.75.bin": "2426bcecfa811c9c1024179ff0906650f531cfd8b7afd7c2e633df77149f8559",
+    "draws_2021_0.75.json": "8dc6e94d101ce9e8863f50c24f5788fa8893aad31a05bf7235aa989733da7a2f",
+    "fitted.json": "1773afbb9610804185169cad9adb8790139e6b50b392f5d9cc14780f8e58068e",
+    "stable_2019_2023.json": "2eb8c34b90dbc76c54857afd3836b8b05c0cb45c6e053d93483cc6bb4388bc24",
+    "stable_rows.json": "f7d55331486bd85176df60f6af621e4ae698539f87beaae71c9ddc0c59131e87",
+    "outputs/g0/bt_rows.json": "a3f1bf2b00be3b66a53676922866e7431741e34cb40e2b58b6ac08241741f957"
+   },
+   "check": "validation/turbo/t3_results.json written by the re-run is byte-identical to the committed file; outputs/turbo/t3/centre.json written by the k test re-run is byte-identical to the stored one",
+   "reproduced_exactly": true
+  },
+  "t3b_e178": {
+   "command": "EVAL_FORECASTS_OUT=<dir> node cli/turbo-t3b.ts --pass score (stored draws in outputs/turbo/t3b)",
+   "code_commit": "34589be9 (tree; run in a fresh local repository, commit dd61110a169e215105023c27a699c4c3d05b28e5, holding that tree plus the dump lines)",
+   "dump_lines_added_sha256": "cdc65efdab95fd540feca0f80102344fd3cff445b687d721d510b6b17353dc59",
+   "dump_lines_added": 10,
+   "seed": 20261021,
+   "stored_inputs_sha256": {
+    "draws_2012_0.75.bin": "8b58ed2b132c07dae1bee19b56c29da0dd8eaafda1abac32143d962edb5eb65f",
+    "draws_2012_0.75.json": "0ea595d567a0c520749391798672b8c2a9d8d3fbf0c0fc161a9b5c289d74d144",
+    "draws_2014_0.75.bin": "4a317884b983e67c50bd196d52aeff0d770a4be6eff3dabc79e12f739212cc7f",
+    "draws_2014_0.75.json": "b65ecd45ab930cb50cab535c8ead2eec6a8ca49c2f72d81738a84eaa5570e0fc",
+    "draws_2015_0.75.bin": "e6fc6cf6e1ac5488bfe4af06eec0ad3eeffb6b21549ebf20bc054792d0603c94",
+    "draws_2015_0.75.json": "507cbd216478a216eea6522edb6f8c31d82f81d5c973bfce24410eede20109e8",
+    "draws_2016_0.75.bin": "8e1b85f69c8ddf209520b161174239f499198c83936d18d13aabae1580b18704",
+    "draws_2016_0.75.json": "e0f8e0ab52dc6772be2766911c8220a4e5a343416bf58d87e18c3b351af709f3",
+    "draws_2017_0.75.bin": "4193bbadb2226d1a1d420894f9443b8f567db0460068da6d9ddcf98faf2ce10e",
+    "draws_2017_0.75.json": "aab6b5c26955817380fde9e9a88ee6f285788f1c577904fab756a93ff22423a2",
+    "draws_2018_0.75.bin": "aac178a3f337f09a4357045f566f3676cd1649bcc36d2903ebd6a1dcd9b92802",
+    "draws_2018_0.75.json": "79e05c878c2b1b8e892ecb27177e8de5542f9dceec303509213211b616dac7b8",
+    "draws_2019_0.75.bin": "84a078ebb44ce93236c8ac4266d9f865416e0bfb211a85d6ba72e0213ae2add5",
+    "draws_2019_0.75.json": "a159a0dc245e4f3cacbbf1c85590d904855d4496be6e5bccd90fe6821feeea7e",
+    "draws_2020_0.75.bin": "ea9a9c1b16494a6af7844b4846cc4b10e9c017b4f8b51005d232034d46b78328",
+    "draws_2020_0.75.json": "95e4b9813651fea609fbd0d3afef49e5d540c86dd09eab05839d24bf252b9051",
+    "draws_2021_0.75.bin": "45b74ad63575a301f166d6acf06c0c28e2e6bd931704b15ce103fad5d37e0493",
+    "draws_2021_0.75.json": "7ba60a8f911d762bd8f4d9af9b737a7d93ebf8e4aafa6e179ec8bf5436ac759a",
+    "fitted.json": "b73071cd84ce2f9fcb23ac57cb7e8ec63e2f140d60790c50c23981b527eaf29f",
+    "stable_2019_2023.json": "2eb8c34b90dbc76c54857afd3836b8b05c0cb45c6e053d93483cc6bb4388bc24",
+    "stable_rows.json": "f7d55331486bd85176df60f6af621e4ae698539f87beaae71c9ddc0c59131e87",
+    "outputs/g0/bt_rows.json": "a3f1bf2b00be3b66a53676922866e7431741e34cb40e2b58b6ac08241741f957"
+   },
+   "check": "validation/turbo/t3b_results.json written by the re-run is byte-identical to the committed file once code_commit, registration_commit, which name the scratch repository's commit, are swapped back",
+   "fields_naming_the_checkout": {
+    "code_commit": "dd61110a169e215105023c27a699c4c3d05b28e5",
+    "registration_commit": "dd61110a169e215105023c27a699c4c3d05b28e5"
+   },
+   "reproduced_exactly": true
+  }
+ }
+}
