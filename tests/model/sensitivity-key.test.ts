@@ -1,5 +1,6 @@
 // D-254: the build-time sensitivity cache (cli/run.ts sensKeyFor) must be keyed to every run flag that can change a
-// scenario. Before D-254 the key left out --exclude-places and other scenario flags, so an SB 1346 bill run wrote its
+// scenario. These source checks fail if the key stops hashing the remaining flags, or if a scenario flag is added to
+// the exempt list; R14 (tools/brief_check.py panel_problems) checks the published runs themselves. Before D-254 the key left out --exclude-places and other scenario flags, so an SB 1346 bill run wrote its
 // panel under the production key and the production briefs published it (E-177, parking tornado 710 instead of 1,152).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

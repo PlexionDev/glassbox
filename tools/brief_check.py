@@ -450,7 +450,7 @@ def panel_problems(root: Path) -> list[str]:
         except (json.JSONDecodeError, UnicodeDecodeError):
             continue
         sens = d.get("sensitivity") if isinstance(d, dict) else None
-        if not isinstance(sens, dict) or "scenarios" not in sens:
+        if not isinstance(sens, dict) or not ({"cache", "scenarios", "baseline"} & sens.keys()):
             continue
         rel = path.relative_to(root).as_posix()
         own = (d.get("reproduce") or {}).get("panel_flags")

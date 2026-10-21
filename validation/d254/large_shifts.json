@@ -1,8 +1,9 @@
 {
  "description": "D-254: every published sensitivity number that moved by more than 10% or more than 100 homes when the published files were regenerated at 0a46ec1b with a fresh cache (old = committed at 0a46ec1b, new = regenerated). Matched by scenario and parameter id, not by bar position.",
  "cause": {
-  "e273f9dc": "e273f9dc (E-177 regeneration): the published panel was the SB 1346 run's (Philadelphia and Pittsburgh excluded), read from the production cache key; the new value is the production panel, as published before E-177",
-  "d254_own_panel": "this fix (D-254, cache key covers every run flag): this run's flags (for example --adu-headline, --exclude-places, --approval-clock, --set) now get a panel built for them; before, the run reused a panel built by a run with other flags"
+  "e273f9dc": "E-177 regeneration (e273f9dc): the SB 1346 run built the Pennsylvania panel first, under the production key, and the current-law run and the app's current-law, fee and missing-middle choices published it; the new values equal the current-law panel published before E-177 (c12cd97b).",
+  "borrowed_since_8e8e4c3a": "Every regeneration from 8e8e4c3a (2026-10-18) to e273f9dc: the HB 2186 run published a panel built by another run (the SB 1346 run's, or the production run's, whichever built the shared key first). The new values are its own panel, equal to the current-law panel because --adu-headline only changes reporting.",
+  "choice_borrowed": "The app's choice runs (--economy typical plus scenario flags) read whatever panel the shared key held; now each choice's run builds its own."
  },
  "masked_states": "none: only Pennsylvania and New Hampshire are published",
  "count": 363,
@@ -1765,7 +1766,7 @@
    "old": 24,
    "new": 16,
    "pre_e177": 29,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "docs/generated/runs/pa_hb2186.json",
@@ -1776,7 +1777,7 @@
    "old": 4,
    "new": 2,
    "pre_e177": 7,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "docs/generated/runs/pa_hb2186.json",
@@ -1787,7 +1788,7 @@
    "old": 6,
    "new": 5,
    "pre_e177": 14,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "docs/generated/runs/pa_hb2186.json",
@@ -1798,7 +1799,7 @@
    "old": 5,
    "new": 6,
    "pre_e177": 8,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "docs/generated/runs/pa_hb2186.json",
@@ -1809,7 +1810,7 @@
    "old": 27,
    "new": 36,
    "pre_e177": 42,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "docs/generated/runs/pa_hb2186.json",
@@ -1820,7 +1821,7 @@
    "old": 3,
    "new": 5,
    "pre_e177": 4,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "docs/generated/runs/pa_hb2186.json",
@@ -1831,7 +1832,7 @@
    "old": 58,
    "new": 78,
    "pre_e177": 78,
-   "cause": "e273f9dc"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "docs/generated/runs/pa_hb2186.json",
@@ -1842,7 +1843,7 @@
    "old": 114,
    "new": 135,
    "pre_e177": 147,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "docs/generated/runs/pa_hb2186.json",
@@ -1853,7 +1854,7 @@
    "old": 43,
    "new": 36,
    "pre_e177": 50,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1864,7 +1865,7 @@
    "old": 24,
    "new": 16,
    "pre_e177": 29,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1875,7 +1876,7 @@
    "old": 1.629677780659379e-05,
    "new": 1.286762680925413e-05,
    "pre_e177": 1.1115095091442286e-05,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1886,7 +1887,7 @@
    "old": 4,
    "new": 2,
    "pre_e177": 7,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1897,7 +1898,7 @@
    "old": 0.020788856698115213,
    "new": 0.018606830857938433,
    "pre_e177": 0.018969770006507475,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1908,7 +1909,7 @@
    "old": 6,
    "new": 5,
    "pre_e177": 14,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1919,7 +1920,7 @@
    "old": 7.50198229604926e-05,
    "new": 6.66425173431425e-05,
    "pre_e177": 2.6170767645185914e-05,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1930,7 +1931,7 @@
    "old": 5,
    "new": 6,
    "pre_e177": 8,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1941,7 +1942,7 @@
    "old": 27,
    "new": 36,
    "pre_e177": 42,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1952,7 +1953,7 @@
    "old": 3.3994348596706026e-05,
    "new": 2.6566017842152265e-05,
    "pre_e177": 7.859890891915613e-05,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1963,7 +1964,7 @@
    "old": 3,
    "new": 5,
    "pre_e177": 4,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1974,7 +1975,7 @@
    "old": 58,
    "new": 78,
    "pre_e177": 78,
-   "cause": "e273f9dc"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1985,7 +1986,7 @@
    "old": 114,
    "new": 135,
    "pre_e177": 147,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -1996,7 +1997,7 @@
    "old": 0.0003912921938107816,
    "new": 0.00045644774401988494,
    "pre_e177": 0.000419277211381606,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2007,7 +2008,7 @@
    "old": 43,
    "new": 36,
    "pre_e177": 50,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2018,7 +2019,7 @@
    "old": 0.00038808261729001006,
    "new": 0.0004325521065561813,
    "pre_e177": 0.0004325109923189669,
-   "cause": "d254_own_panel"
+   "cause": "borrowed_since_8e8e4c3a"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2689,7 +2690,7 @@
    "old": 5618,
    "new": 5778,
    "pre_e177": 5828,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2700,7 +2701,7 @@
    "old": 5605,
    "new": 5769,
    "pre_e177": 5814,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2711,7 +2712,7 @@
    "old": 13,
    "new": 9,
    "pre_e177": 13,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2722,7 +2723,7 @@
    "old": 5387,
    "new": 5572,
    "pre_e177": 5554,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2744,7 +2745,7 @@
    "old": 5688,
    "new": 5819,
    "pre_e177": 5873,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2755,7 +2756,7 @@
    "old": 5553,
    "new": 5717,
    "pre_e177": 5749,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2766,7 +2767,7 @@
    "old": 135,
    "new": 101,
    "pre_e177": 124,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2777,7 +2778,7 @@
    "old": 5839,
    "new": 6024,
    "pre_e177": 6026,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2788,7 +2789,7 @@
    "old": 5402,
    "new": 5573,
    "pre_e177": 5545,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2799,7 +2800,7 @@
    "old": 5620,
    "new": 5790,
    "pre_e177": 5831,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2810,7 +2811,7 @@
    "old": 5601,
    "new": 5776,
    "pre_e177": 5810,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2821,7 +2822,7 @@
    "old": 19,
    "new": 14,
    "pre_e177": 21,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2832,7 +2833,7 @@
    "old": 5616,
    "new": 5774,
    "pre_e177": 5818,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2843,7 +2844,7 @@
    "old": 5608,
    "new": 5768,
    "pre_e177": 5811,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2865,7 +2866,7 @@
    "old": 3.419560530292656e-05,
    "new": 3.829473380663447e-05,
    "pre_e177": 3.69259066246356e-07,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2876,7 +2877,7 @@
    "old": 5640,
    "new": 5786,
    "pre_e177": 5849,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2887,7 +2888,7 @@
    "old": 5579,
    "new": 5758,
    "pre_e177": 5800,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2898,7 +2899,7 @@
    "old": 61,
    "new": 28,
    "pre_e177": 49,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2909,7 +2910,7 @@
    "old": 5614,
    "new": 5772,
    "pre_e177": 5817,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2920,7 +2921,7 @@
    "old": 5614,
    "new": 5771,
    "pre_e177": 5817,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2931,7 +2932,7 @@
    "old": 5619,
    "new": 5777,
    "pre_e177": 5823,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2942,7 +2943,7 @@
    "old": 5603,
    "new": 5766,
    "pre_e177": 5815,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2953,7 +2954,7 @@
    "old": 16,
    "new": 11,
    "pre_e177": 8,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2964,7 +2965,7 @@
    "old": 5614,
    "new": 5772,
    "pre_e177": 5817,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2975,7 +2976,7 @@
    "old": 5614,
    "new": 5772,
    "pre_e177": 5817,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2986,7 +2987,7 @@
    "old": 5579,
    "new": 5755,
    "pre_e177": 5783,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -2997,7 +2998,7 @@
    "old": 5642,
    "new": 5802,
    "pre_e177": 5842,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3008,7 +3009,7 @@
    "old": 63,
    "new": 47,
    "pre_e177": 59,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3019,7 +3020,7 @@
    "old": 5615,
    "new": 5772,
    "pre_e177": 5818,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3030,7 +3031,7 @@
    "old": 5613,
    "new": 5771,
    "pre_e177": 5816,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3041,7 +3042,7 @@
    "old": 5614,
    "new": 5772,
    "pre_e177": 5817,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3052,7 +3053,7 @@
    "old": 5614,
    "new": 5772,
    "pre_e177": 5817,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3063,7 +3064,7 @@
    "old": 5.726338665650105e-07,
    "new": 7.817792663442025e-07,
    "pre_e177": 5.746622087557884e-05,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3074,7 +3075,7 @@
    "old": 5557,
    "new": 5741,
    "pre_e177": 5794,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3085,7 +3086,7 @@
    "old": 5629,
    "new": 5823,
    "pre_e177": 5862,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3096,7 +3097,7 @@
    "old": 72,
    "new": 83,
    "pre_e177": 68,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3107,7 +3108,7 @@
    "old": 5608,
    "new": 5771,
    "pre_e177": 5814,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3118,7 +3119,7 @@
    "old": 5615,
    "new": 5774,
    "pre_e177": 5818,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3129,7 +3130,7 @@
    "old": 7,
    "new": 3,
    "pre_e177": 4,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3140,7 +3141,7 @@
    "old": 5617,
    "new": 5778,
    "pre_e177": 5833,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3151,7 +3152,7 @@
    "old": 5597,
    "new": 5751,
    "pre_e177": 5816,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3162,7 +3163,7 @@
    "old": 20,
    "new": 27,
    "pre_e177": 18,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3173,7 +3174,7 @@
    "old": 5710,
    "new": 5895,
    "pre_e177": 5864,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3184,7 +3185,7 @@
    "old": 5504,
    "new": 5672,
    "pre_e177": 5732,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3195,7 +3196,7 @@
    "old": 0.00014878723814661592,
    "new": 0.00019185728691842015,
    "pre_e177": 9.351907245103108e-05,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3206,7 +3207,7 @@
    "old": 5345,
    "new": 5496,
    "pre_e177": 5534,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3217,7 +3218,7 @@
    "old": 5949,
    "new": 6148,
    "pre_e177": 6150,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3228,7 +3229,7 @@
    "old": 3955,
    "new": 4081,
    "pre_e177": 4041,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3239,7 +3240,7 @@
    "old": 8242,
    "new": 8506,
    "pre_e177": 8422,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3250,7 +3251,7 @@
    "old": 4287,
    "new": 4425,
    "pre_e177": 4381,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3261,7 +3262,7 @@
    "old": 6480,
    "new": 6696,
    "pre_e177": 6631,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3272,7 +3273,7 @@
    "old": 4719,
    "new": 4877,
    "pre_e177": 4829,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3283,7 +3284,7 @@
    "old": 5616,
    "new": 5778,
    "pre_e177": 5829,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3294,7 +3295,7 @@
    "old": 5592,
    "new": 5757,
    "pre_e177": 5802,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3305,7 +3306,7 @@
    "old": 25,
    "new": 21,
    "pre_e177": 27,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3316,7 +3317,7 @@
    "old": 5270,
    "new": 5450,
    "pre_e177": 5402,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3327,7 +3328,7 @@
    "old": 6006,
    "new": 6174,
    "pre_e177": 6171,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3338,7 +3339,7 @@
    "old": 5849,
    "new": 6044,
    "pre_e177": 6033,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3349,7 +3350,7 @@
    "old": 5387,
    "new": 5566,
    "pre_e177": 5556,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3360,7 +3361,7 @@
    "old": 5459,
    "new": 5648,
    "pre_e177": 5710,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3371,7 +3372,7 @@
    "old": 5736,
    "new": 5947,
    "pre_e177": 5909,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3382,7 +3383,7 @@
    "old": 5608,
    "new": 5764,
    "pre_e177": 5812,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3393,7 +3394,7 @@
    "old": 5634,
    "new": 5788,
    "pre_e177": 5833,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3404,7 +3405,7 @@
    "old": 6454,
    "new": 6692,
    "pre_e177": 6714,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3415,7 +3416,7 @@
    "old": 4525,
    "new": 4684,
    "pre_e177": 4723,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3426,7 +3427,7 @@
    "old": 6072,
    "new": 6256,
    "pre_e177": 6274,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3437,7 +3438,7 @@
    "old": 5220,
    "new": 5393,
    "pre_e177": 5256,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3448,7 +3449,7 @@
    "old": 5544,
    "new": 5733,
    "pre_e177": 5784,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3459,7 +3460,7 @@
    "old": 5630,
    "new": 5802,
    "pre_e177": 5851,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3470,7 +3471,7 @@
    "old": 86,
    "new": 69,
    "pre_e177": 67,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3481,7 +3482,7 @@
    "old": 5637,
    "new": 5788,
    "pre_e177": 5837,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3492,7 +3493,7 @@
    "old": 5600,
    "new": 5761,
    "pre_e177": 5795,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3503,7 +3504,7 @@
    "old": 37,
    "new": 28,
    "pre_e177": 42,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3514,7 +3515,7 @@
    "old": 3755,
    "new": 3887,
    "pre_e177": 3839,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -3525,7 +3526,7 @@
    "old": 7610,
    "new": 7836,
    "pre_e177": 7715,
-   "cause": "d254_own_panel"
+   "cause": "choice_borrowed"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
@@ -4002,7 +4003,9 @@
   }
  ],
  "count_by_cause": {
-  "e273f9dc": 266,
-  "d254_own_panel": 97
- }
+  "e273f9dc": 264,
+  "borrowed_since_8e8e4c3a": 24,
+  "choice_borrowed": 75
+ },
+ "note": "pre_e177 = the value at c12cd97b (for HB 2186 that value was itself a borrowed panel). Causes are assigned by run and value, then checked against the published history; the SB 1346 run's own panel did not change."
 }

@@ -39,6 +39,18 @@ def test_own_panel_passes(tmp_path):
     assert bc.panel_problems(_tree(tmp_path / "b", {}, {"panel_flags": OWN})) == []  # computed in the run itself
 
 
+def test_baseline_only_extract_is_checked(tmp_path):
+    runs = tmp_path / bc.GENERATED / "runs"
+    runs.mkdir(parents=True)
+    (runs / "nh.json").write_text(json.dumps({"sensitivity": {"baseline": [], "cache": "c.json", "computed_for": SB1346}, "reproduce": {"panel_flags": OWN}}))
+    assert len(bc.panel_problems(tmp_path)) == 1
+
+
+def test_bundle_build_refuses_a_borrowed_panel():
+    src = (ROOT / "app/scripts/build-bundles.ts").read_text()
+    assert "run.sensitivity.computed_for !== run.reproduce?.panel_flags" in src and "built by another run" in src
+
+
 def test_run_without_panel_flags_fails(tmp_path):
     assert len(bc.panel_problems(_tree(tmp_path, {}, {"command": "node cli/run.ts --state 42"}))) == 1
 
