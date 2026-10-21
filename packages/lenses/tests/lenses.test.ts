@@ -167,6 +167,8 @@ test("PA and NH from the published full runs: every benchmark scenario, bill, le
         const kinds = new Set(doc.results.map((r: Result) => r.kind));
         for (const k of st === "pa" ? ["scenario", "bill", "lever", "county", "district"] : ["scenario", "county", "district"]) assert.ok(kinds.has(k), `${st}: no ${k} result`);
         for (const r of doc.results as Result[]) for (const l of r.lenses) if (l.id === "money" || l.id === "builder") assert.equal(l.basis, "interim basis");
+        // V5: every state-level result carries its public impact summary (compute re-reads every number from its run).
+        for (const r of doc.results as (Result & { impact?: { homes_added: unknown } })[]) assert.equal(r.geography.level === "state", !!r.impact?.homes_added, r.id);
         // V4: every result names its bottleneck (or says there is none) in one sentence.
         for (const r of doc.results as (Result & { bottleneck: { lens: string | null; sentence: string } })[]) assert.ok(r.bottleneck && r.bottleneck.sentence.length > 0 && (r.bottleneck.lens === null || r.lenses.find((l) => l.id === r.bottleneck.lens)!.status === "red"), r.id);
       }

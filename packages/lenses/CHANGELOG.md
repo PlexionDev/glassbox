@@ -8,6 +8,10 @@ The lenses package has its own version, independent of the forecasting model and
   - Every result names its bottleneck: the earliest red lens, or the most severe when several are red (the largest share of homes behind a red check; ties to the earlier lens). When no lens is red, the result says so.
   - The options are the lever-library entries whose mechanisms address the bottleneck lens. They are listed by name and never ranked. Each carries its effect from a paired run already published (state, county or district homes, with the pointer read), or "no paired run".
   - The lens-to-mechanism mapping is proposed and awaits Paul.
+- V5: public impact summary (`src/impact.ts`) on every state-level result.
+  - It covers homes added against current law, districts reached and where the most homes go, public cost per added home where the run publishes public money, and the run's own limits.
+  - "Who benefits" is left empty until Paul rules on its wording.
+  - Every number carries its run and pointer and is re-read by the number validator in `compute`.
 
 ## 0.2.0 — 2026-10-20 (D-237 amendment)
 

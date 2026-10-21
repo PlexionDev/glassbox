@@ -10,11 +10,12 @@ The Five Lenses package (spec: `docs/LENSES-MOTOR-BUILD.md`, D-237) reviews each
 
 The checks are calculated from documented thresholds. They do not forecast, and they never change a model number.
 
-**Status (0.3.0):** steps V1 to V4 are done.
+**Status (0.3.0):** steps V1 to V5 are done.
 - **V1:** skeleton and contracts.
 - **V2:** the threshold register. Paul signed it off on 2026-10-20 with five changes (D-237 amendment).
 - **V3:** the five lenses, computed for PA and NH.
 - **V4:** the bottleneck of every result and the levers that would change it.
+- **V5:** the public impact summary on top of every state-level result.
 
 ## Separation rules (LENSES-MOTOR-BUILD.md §4)
 
@@ -84,6 +85,18 @@ The levers are listed by name in library order. They are never ranked, and nothi
 - the district's homes.
 
 Each effect carries the JSON Pointer it was read from. The effect is the lever's own run against current law; it is not added to the result. The result under review is never offered as its own option.
+
+## Public impact summary (V5)
+
+`src/impact.ts` puts a summary on top of every state-level result (benchmark scenario, bill or lever). It gives:
+
+- **Homes added:** against current law over five years (P10, P50, P90), with current law's own five-year homes.
+- **Where:** for each chamber, the districts where the median adds homes, and the five with the most homes. These are listed as places, not ranked for action.
+- **Public cost per added home:** only where the run itself publishes public money (office conversion today). Otherwise the summary says the run publishes none.
+- **Who benefits:** not shown. No published field says which households a result's homes serve, and that wording awaits Paul's ruling.
+- **Limits:** the limits and notes the run states for the block, plus each lens that is not on full basis.
+
+Every number carries its run and JSON Pointer. `compute` re-reads each one from its run (`validateNumbers`) and fails on any difference.
 
 ## Commands
 

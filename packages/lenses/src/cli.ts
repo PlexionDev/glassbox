@@ -20,6 +20,7 @@ import { loadInputs, PACKAGE_VERSION, SCHEMAS } from "./inputs.ts";
 import { loadRegister, registerErrors, registerMarkdown } from "./thresholds.ts";
 import { reviewLenses, type Block, type Product, type Subsidy } from "./lenses.ts";
 import { reviewBottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
+import { publicImpact, validateNumbers } from "./impact.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -97,7 +98,12 @@ export function main(argv: string[]): number {
       const reviewed = st.blocks.flatMap((b) => reviewLenses(loaded[b.run]!.run!, loaded[b.run]!.law, reg, b, cfg.products, subsidies));
       // V4: the bottleneck of every result and the levers that address it, with effects from the state's paired runs.
       const paired = new Map(st.blocks.filter((b) => b.kind !== "bill").map((b) => [b.block, { block: b, run: loaded[b.run]!.run! }]));
-      const results = reviewed.map((r) => ({ ...r, bottleneck: reviewBottleneck(r, levers, changes, paired) }));
+      // V5: the public impact summary on top of every state-level result; its numbers are re-read from the runs.
+      const byId = new Map(st.blocks.map((b) => [b.id, b]));
+      const results = reviewed.map((r) => ({ ...r, bottleneck: reviewBottleneck(r, levers, changes, paired),
+        ...(r.geography.level === "state" ? { impact: publicImpact(loaded[byId.get(r.id)!.run]!.run!, byId.get(r.id)!, r) } : {}) }));
+      const problems = validateNumbers(results.map((r) => ("impact" in r ? r.impact : null)), Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.run!])));
+      if (problems.length) { for (const p of problems) console.error(`FAIL ${p}`); return 1; }
       const doc = { kind: "glassbox.lens_results", lenses_package_version: PACKAGE_VERSION, register: reg.version, state_fips: fips,
         inputs: Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record])), results };
       const out = join(outDir, `${st.abbr.toLowerCase()}.json`);
