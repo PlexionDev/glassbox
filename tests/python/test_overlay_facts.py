@@ -43,7 +43,7 @@ def test_a_fact_must_read_as_a_rule_value(tmp_path):
     assert ov.overlay_classes("x", f)["setting"] == ["parking_spaces_required_per_unit"]
 
 
-def test_fresh_overlays_pass_as_classified_with_pending_fields_marked():
+def test_fresh_overlays_pass_as_classified():
     # D-255: final classification, nothing pending; the overlays keep only facts production consumes.
     expected_pending = {"raleigh_missing_middle_2021": [], "grand_rapids_housing_now_2018": []}
     expected_facts = {"raleigh_missing_middle_2021": ["parking_spaces_required_per_unit"], "grand_rapids_housing_now_2018": []}
@@ -53,8 +53,7 @@ def test_fresh_overlays_pass_as_classified_with_pending_fields_marked():
         assert sorted(k["pending"]) == sorted(expected_pending[c]), (c, k)
         assert sorted(k["fact"]) == expected_facts[c], (c, k)
         status = str((yaml.safe_load((ROOT / f"validation/retrocasts/{c}/overlay.yaml").read_text()) or {}).get("status", ""))
-        if k["pending"]:
-            assert status.startswith("pending") and "D-253" in status, f"{c}: pending fields need the overlay marked pending (blocks pre-registration)"
+        assert status.startswith("pending"), f"{c}: the overlay stays pending (blocks pre-registration) until Paul's final review and the ADU vintage question"
 
 
 def test_every_overlay_field_is_classified_in_the_field_table():
@@ -78,3 +77,14 @@ def test_classification_is_final_and_unconsumed_facts_are_recorded():
     assert gr["parking_two_family_per_unit"]["value"] == 2.0 and gr["parking_multiple_family_per_unit"]["value"] == 1.5
     for f in ("parking_two_family_per_unit", "parking_multiple_family_per_unit"):
         assert "Table 5.10.04.C" in gr[f]["source"]
+
+
+def test_fresh_case_refuses_a_revised_history_adu_table():
+    """D-255: a fresh case's pre-cutoff ADU rate must be computed from data as published; cli/run.ts refuses a fresh-case
+    as-of run whose California ADU table is not real-time (fresh as-of builds are never run here, so the check is on
+    the guard's presence and its condition)."""
+    src = (ROOT / "cli/run.ts").read_text()
+    i = src.index("D-255: a fresh case's pre-cutoff ADU rate")
+    block = src[i:i + 700]
+    assert 'freshIds.includes(caseId)' in block and 'status !== "real_time"' in block and "throw new Error" in block
+    assert src.index("D-255: a fresh case's pre-cutoff ADU rate") < src.index('if (aduCalibration.length === 0) throw new Error(asOf')

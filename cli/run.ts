@@ -1299,6 +1299,10 @@ async function main(): Promise<void> {
   // All four shares or none as of a past date (no double count); the four are normalised to sum to 1 in each draw.
   const typesAllowed = aduSharesApply(!!asOf, overlayIds);
   const detachedShareFor = (p: Draws) => (typesAllowed ? normalizedAduShares(p).adu_detached_share_ca : undefined);
+  // D-255: a fresh case's pre-cutoff ADU rate must come from data as published before its cutoff; an as-of build whose
+  // California ADU table is today's file cut at the date (truncated-current, later revisions inside) is refused.
+  if (asOf && caseId && freshIds.includes(caseId) && aduCalibration.length && asOf.tables["ca_adu_county_year"]?.status !== "real_time")
+    throw new Error(`${caseId}: the as-of California ADU table is '${asOf.tables["ca_adu_county_year"]?.status ?? "missing"}', not as published before the cutoff; the pre-cutoff ADU rate cannot be computed strictly (D-255)`);
   if (aduCalibration.length === 0) throw new Error(asOf ? "no California ADU permits before the cutoff: the refit overlay needs adu_prior_mature_rate_urban and _not_urban" : "no California ADU calibration rows — run `make data`");
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
 

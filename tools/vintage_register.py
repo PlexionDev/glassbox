@@ -238,7 +238,7 @@ FIX = {
     "source:bls_qcew_county": "QCEW keeps annual archives by release; build the as-of table from the files public on the as-of date (download needed)",
     "source:bls_laus_county": "LAUS re-benchmarks every year; first-published annual averages would need archived releases (download needed)",
     "source:bls_ppi_residential_inputs": "PPI is revised for four months after release, then fixed: years at least a year before the as-of date are already as first published after revision; a strict build would take the then-current release (download needed)",
-    "source:hcd_apr_adu_county": "California only: the table is in the build but no North Carolina or Michigan figure reads it (no effect on these cases)",
+    "source:hcd_apr_adu_county": "California rows only, but the ADU calibration reads them in every as-of run (cli/run.ts) and its level applies to these cases' counties; a fresh-case as-of run refuses this revised-history table (D-255)",
     "source:census_gazetteer_counties": "use the 2010 Gazetteer (census_counties_2010, released 2012), already in the repository",
     "source:bts_ntm_rail_stops": "drop stations opened after the as-of date (opening dates needed; TOD is not scored in either case)",
     "source:fema_nfhl_county": "no archived as-of flood layer in the repository; hazard add-ons do not enter the scored 2-4 unit quantity's baseline",

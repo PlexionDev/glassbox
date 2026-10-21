@@ -8818,7 +8818,7 @@
      "source": "source:hcd_apr_adu_county",
      "status": "revised-history",
      "reason": "today's file cut at the as-of date: later revisions inside",
-     "fix": "California only: the table is in the build but no North Carolina or Michigan figure reads it (no effect on these cases)"
+     "fix": "California rows only, but the ADU calibration reads them in every as-of run (cli/run.ts) and its level applies to these cases' counties; a fresh-case as-of run refuses this revised-history table (D-255)"
     },
     {
      "table": "climate_zone_county",
@@ -9065,7 +9065,7 @@
      "source": "source:hcd_apr_adu_county",
      "status": "revised-history",
      "reason": "today's file cut at the as-of date: later revisions inside",
-     "fix": "California only: the table is in the build but no North Carolina or Michigan figure reads it (no effect on these cases)"
+     "fix": "California rows only, but the ADU calibration reads them in every as-of run (cli/run.ts) and its level applies to these cases' counties; a fresh-case as-of run refuses this revised-history table (D-255)"
     },
     {
      "table": "climate_zone_county",

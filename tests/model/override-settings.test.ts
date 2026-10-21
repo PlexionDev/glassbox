@@ -54,5 +54,4 @@ test("D-253: pending fields are not facts for their case", () => {
   assert.ok(!factsFor(undefined, f).has("zone_list"));
   // D-255: the repository's classes are final (nothing pending); the single-family-only share is a setting.
   assert.ok(!factsFor("raleigh_missing_middle_2021").has("place_sf_only_share"));
-  assert.ok(factsFor("grand_rapids_housing_now_2018").has("parking_spaces_required_per_unit"));
 });
