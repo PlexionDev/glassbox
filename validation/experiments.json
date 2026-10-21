@@ -6266,7 +6266,38 @@
    "expected": "80% randomized-PIT coverage within 70-90% pooled and by density class; no Pennsylvania district where SB 1346 exceeds HB 2186.",
    "rule": "PASS (adopt) only if ALL hold: (1) for the pooled units and for each density class (rural, suburban, urban), the randomized-PIT 80% coverage is inside 70-90%, or outside it by no more than D-211's county coverage margin (2 points) AND by no more than 2 state-clustered standard errors (both); (2) D-229 hard condition: in the Pennsylvania bill runs at production settings with the split applied, zero State House or Senate districts where SB 1346's ADU all-types figure exceeds HB 2186's, for the median and for each 80% range end (tests/model/district-increments.test.ts); (3) golden runs' county and state fields byte-identical with the split applied (field diff), and districts add to their county and to the state in every draw. FAIL otherwise: the label stays and nothing is adopted. Scored once; nothing changed after the score.",
    "registered": "2026-10-21",
-   "decisions": "D-241"
+   "decisions": "D-241",
+   "before": {
+    "district_split": "none adopted (E-172 rejected, E-175 void, E-176 not adopted)",
+    "label": "District ranges likely understate uncertainty"
+   },
+   "after": {
+    "primary_randomized_pit_80": {
+     "all": 0.7253,
+     "rural": 0.7483,
+     "suburban": 0.6859,
+     "urban": 0.6855
+    },
+    "se_state_clustered": {
+     "all": 0.0096,
+     "rural": 0.0093,
+     "suburban": 0.0165,
+     "urban": 0.0385
+    },
+    "closed_interval_units_with_permits": 0.733,
+    "zero_permit_units": {
+     "n": 2081,
+     "closed_interval_hit_rate": 0.9149,
+     "randomized_pit_hit_rate": 0.6977
+    },
+    "d229_districts_sb1346_over_hb2186": 0,
+    "sums_per_draw_ok": true,
+    "golden_county_state_identical": true,
+    "pass": true
+   },
+   "decision": "keep",
+   "note": "Scored once after the registration push (2026-10-21T11:52:20Z, 0d2022c0); passed every part of the rule; adopted; the label is lifted for runs carrying E-177.",
+   "closed": "2026-10-21"
   }
  ]
 }

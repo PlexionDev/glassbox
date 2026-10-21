@@ -140,7 +140,7 @@ const PA_REACH_LIMIT = "The run leaves out Philadelphia and Pittsburgh: the Plan
 /** D-241: the label every district table carries until a within-county district split passes its test. */
 export const DISTRICT_CAVEAT = "District ranges likely understate uncertainty";
 /** D-241: the experiment id of the adopted within-county district split ("" = none); the label is lifted only for it. */
-export const ADOPTED_DISTRICT_SPLIT: string = "";
+export const ADOPTED_DISTRICT_SPLIT: string = "E-177";
 
 /** Rows per chamber in the appendix's district table (largest central increments); every district is in the bundle and the run file. */
 export const APPENDIX_DISTRICT_TOP = 10;
