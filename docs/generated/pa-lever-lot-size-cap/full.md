@@ -190,9 +190,9 @@ Most evidence on smaller lots comes from Houston, which has no use zoning; place
 
 ## How the method was tested
 
-How tested: the split channel's mechanism was back-tested on Houston's minimum lot size (a case used in tuning, so not an independent test; calibration card); the new-subdivision channel is not back-tested. Its pooled split rate passes a leave-one-out check within the places it is pooled from, which is not out of sample (humming criterion eight, validation/humming.json).
+How tested: the split channel's mechanism was back-tested on revised historical data around Houston's minimum lot size (a case used in tuning, so not an independent test; calibration card; some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project, vintage audit, <span class="k" data-lit="ref">D-245</span>); the new-subdivision channel is not back-tested. Its pooled split rate passes a leave-one-out check within the places it is pooled from, which is not out of sample (humming criterion eight, validation/humming.json).
 
-Where a scenario has retrocasts (line above), the method was run as of the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
+Where a scenario has retrocasts (line above), the method was back-tested on revised historical data at the dates of reforms that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, <span class="k" data-lit="ref">D-245</span>). Results against published studies are labelled literature benchmark; designers knew the published conclusion (docs/LITERATURE-BENCHMARKS.md).
 
 ## Sources and vintages
 

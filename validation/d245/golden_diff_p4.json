@@ -1,0 +1,9 @@
+{
+ "decision": "D-245",
+ "change": "P4 vintage audit (tools/vintage_register.py, validation/vintage_register.json, tests, docs); reads no input the model reads",
+ "method": "as golden_diff_fix2a.json",
+ "fixtures_same": true,
+ "live_same": true,
+ "fields_changed": 0,
+ "production_numbers_changed": 0
+}

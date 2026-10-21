@@ -1,0 +1,745 @@
+{
+ "decision": "D-245",
+ "fix": "P1 fix 6 (docs/P1-TRACE-AUDIT.md item 5)",
+ "rule": "strict only if every dated layer input was published by the information date ((o + 1)-06-30 for a back-test origin; the as-of date for a retrocast arm); otherwise 'revised-history diagnostic'",
+ "inputs": [
+  {
+   "id": "owner_rate",
+   "published": "2026-10-20"
+  },
+  {
+   "id": "fhfa_land",
+   "published": "2024-06-20"
+  },
+  {
+   "id": "t1_premiums",
+   "published": "2026-10-20"
+  },
+  {
+   "id": "fees_pooled",
+   "published": "2026-10-17"
+  },
+  {
+   "id": "builder_split",
+   "published": "2026-10-20"
+  }
+ ],
+ "experiments": {
+  "E-174": {
+   "label_note": "Label only: every origin and retrocast arm used inputs published after its information date, so T3's results are a revised-history diagnostic. The registered verdict (not adopted) is unchanged.",
+   "origins": [
+    {
+     "origin": 2012,
+     "information_date": "2013-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2014,
+     "information_date": "2015-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2015,
+     "information_date": "2016-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2016,
+     "information_date": "2017-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2017,
+     "information_date": "2018-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2018,
+     "information_date": "2019-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2019,
+     "information_date": "2020-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2020,
+     "information_date": "2021-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2021,
+     "information_date": "2022-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    }
+   ],
+   "retrocast_arms": [
+    {
+     "case": "portland_rip_2020",
+     "as_of": "2020-08-11",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "case": "mpls_2040_2019",
+     "as_of": "2019-11-07",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "case": "austin_home_2023",
+     "as_of": "2023-12-06",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "case": "ca_adu_2017",
+     "as_of": "2016-12-31",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    }
+   ]
+  },
+  "E-178": {
+   "label_note": "Label only: every origin and retrocast arm used inputs published after its information date, so T3b's results are a revised-history diagnostic. The registered verdict (not adopted; layer shelved) is unchanged.",
+   "origins": [
+    {
+     "origin": 2012,
+     "information_date": "2013-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2014,
+     "information_date": "2015-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2015,
+     "information_date": "2016-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2016,
+     "information_date": "2017-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2017,
+     "information_date": "2018-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2018,
+     "information_date": "2019-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2019,
+     "information_date": "2020-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2020,
+     "information_date": "2021-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "origin": 2021,
+     "information_date": "2022-06-30",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    }
+   ],
+   "retrocast_arms": [
+    {
+     "case": "portland_rip_2020",
+     "as_of": "2020-08-11",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "case": "mpls_2040_2019",
+     "as_of": "2019-11-07",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "case": "austin_home_2023",
+     "as_of": "2023-12-06",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "case": "ca_adu_2017",
+     "as_of": "2016-12-31",
+     "label": "revised-history diagnostic",
+     "late": [
+      {
+       "id": "owner_rate",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fhfa_land",
+       "published": "2024-06-20"
+      },
+      {
+       "id": "t1_premiums",
+       "published": "2026-10-20"
+      },
+      {
+       "id": "fees_pooled",
+       "published": "2026-10-17"
+      },
+      {
+       "id": "builder_split",
+       "published": "2026-10-20"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

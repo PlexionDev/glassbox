@@ -140,6 +140,8 @@ WIS: Bracher, Ray, Gneiting and Reich (2021), PLoS Comput Biol 17(2): e1008618, 
 
 Target: proper interval scores beat the simple benchmarks; widths reported by level. Status: **not met**.
 
+Vintage: back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the back-test origins and retrocasts behind this criterion used some inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number or status changes.
+
 - county interval score (80%, log units) vs avg5: **not met**. model 2.903; benchmark 2.910; model minus benchmark -0.007; se clustered by state 0.030; verdict E058 ties; gap needs a difference beyond 1.96 SE (0.0305) in the model's favour
 - county interval score (80%, log units) vs last3: **met**. model 2.903; benchmark 2.974; model minus benchmark -0.071; se clustered by state 0.016; verdict E058 beats
 - county interval score (80%, log units) vs last1: **met**. model 2.903; benchmark 3.615; model minus benchmark -0.713; se clustered by state 0.094; verdict E058 beats
@@ -154,12 +156,16 @@ Target: proper interval scores beat the simple benchmarks; widths reported by le
 
 Target: beat the best simple benchmark at state level (last1, the best there by data) by more than one SE; at least tie the 3-year average (last3) at county level (D-146). Status: **met**.
 
+Vintage: back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the back-test origins behind this criterion used some inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number or status changes.
+
 - state level, model minus last1 (mean absolute log error, state five-year totals): **met**. benchmark name last1; benchmark rule the simple benchmark with the lowest error at state level (D-146); ruling benchmark last1; best by data differs from ruling 0; model 0.211; benchmark 0.247; model minus benchmark -0.036; se state bootstrap 0.007; ci95 -0.050 to -0.021; n state origins 395; states 50; best benchmark by data last1; every benchmark avg5: mean_abs_log_error: 0.298 / model_minus_benchmark: -0.086 / se: 0.008 / last3: mean_abs_log_error: 0.291 / model_minus_benchmark: -0.080 / se: 0.008 / last1: mean_abs_log_error: 0.247 / model_minus_benchmark: -0.036 / se: 0.007 / drift: mean_abs_log_error: 0.452 / model_minus_benchmark: -0.240 / se: 0.024 / trend10: mean_abs_log_error: 0.957 / model_minus_benchmark: -0.745 / se: 0.064 / builder: mean_abs_log_error: 0.247 / model_minus_benchmark: -0.036 / se: 0.007; standards as_scored: met: better than the benchmark by more than one SE (D-146) / D-211: no D-211 margin for mean absolute log error (D-211 sets bias, coverage and interval-score margins) / protocol_v2: v2: margin not declared (registered before D-243)
 - county level, model minus last3 (mean absolute log error): **met**. benchmark name last3; model 0.533; benchmark 0.534; model minus benchmark -0.001; se clustered by state 0.001; bootstrap ci95 benchmark minus model -0.000 to 0.003; verdict E058 ties; best benchmark by data last3; comparator rule last3 (D-146) unless the builder rule has the lower county mean absolute log error, then the builder rule (D-178); builder rule mean_abs_log_error: 0.588 / model_minus_benchmark: -0.055 / se_clustered_by_state: 0.008 / verdict_E058: beats; standards as_scored: met: not worse beyond the E-058 tie band (1.96 SE; D-146) / D-211: no D-211 margin for mean absolute log error (D-211 sets bias, coverage and interval-score margins) / protocol_v2: v2: margin not declared (registered before D-243)
 
 ## 4. Bias
 
 Target: median signed error within ±10% (log error from ln 0.9 = -0.105 to ln 1.1 = +0.095; + = model too low) overall and for every county type (rural / suburban / urban density classes). Status: **not met**.
+
+Vintage: back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the back-test origins behind this criterion used some inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number or status changes.
 
 - baseline five-year county totals, overall: **not met**. median signed log error 0.184; actual above model pct 20.200; model below actual pct 16.800; gap 0.089
 - baseline five-year county totals, rural: **not met**. median signed log error 0.154; actual above model pct 16.600; model below actual pct 14.300; gap 0.059
@@ -318,7 +324,7 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | validation/release_validation_states.json | `84f259b51c4f5609...` |
 | validation/e056_city_range_bins.json | `71369f916a66585c...` |
 | validation/sigma_calibration.json | `147d221cb07f9b65...` |
-| validation/calibration_card.json | `f5f77c17bb8d432a...` |
+| validation/calibration_card.json | `9a46700044a1a74b...` |
 | validation/retrocasts/fresh_cases.json | `92e80f0ea2d93e23...` |
 | validation/sensitivity_sobol.json | `d5ffbcfb1f4dd8d4...` |
 | validation/stress_tests.json | `255fe352a024949d...` |

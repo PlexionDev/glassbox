@@ -28,6 +28,7 @@
  "tests": {
   "backtest_loo": {
    "what": "Baseline back-test, all origins, leave-one-origin-out range widths (E-058 benchmark table; D-143 humming cells; E-138 builder-rule table)",
+   "vintage": {"register": "validation/vintage_register.json", "label": "revised-history diagnostic", "why": "P4 (D-245): inputs published after the origins' information dates (docs/P4-VINTAGE-AUDIT.md); label only, no status or verdict changes"},
    "feeds": "humming criteria 1 (beside figures), 2, 3, 4; validation/baseline_benchmarks.json, validation/baseline_benchmarks_builder.json, validation/baseline_humming_rows.json, validation/baseline_humming_rows_builder.json",
    "outcome": "Census BPS county permits, all structure sizes (units_total), five-year total over origin+1..origin+5 and each year h1..h5; state = the sum over the state's counties with all five actual years",
    "horizon": "five years after the origin (no bridge year); also each horizon year 1-5",
@@ -37,7 +38,8 @@
     "calibration_rows": "validation/baseline_backtest.json sha256 b22597f1bef8810689c754575b8683a9a0593f128bcc398a4766c1a69f79f2f8",
     "builder_rule": "validation/builder_rule.json sha256 3eab842ef4c7f9acfb112864329148d8c735b397745055b3a8c62299db583816",
     "settings": "assumptions/baseline.yaml sha256 8e00a9372207278f347cd6facaaadcd513d72af8215bbb703e875c5a025785d7",
-    "sealed": "validation/sealed_county_years.json sha256 60c85d1ff9540d8f82811245aa0a6c2212e746663b1157b315e1d8f84b405d15 (dropped at load)"
+    "sealed": "validation/sealed_county_years.json sha256 60c85d1ff9540d8f82811245aa0a6c2212e746663b1157b315e1d8f84b405d15 (dropped at load)",
+    "density_and_county_type": "data/processed/acs5_housing.parquet (ACS 2020-2024 homes), county_land_area.parquet (Gazetteer 2024) and county_housing_units.parquet, read by cli/baseline-backtest.ts for density class and county type (added by P4, D-245; their hashes at the stored runs were not recorded)"
    },
    "score_formulas": "mean and median absolute log error; median signed log error (bias, the upper middle for even counts); MASE; interval_score_80_log; pinball loss at p10/p50/p90 on log(units + 1); 80% coverage; paired benchmark - model differences with state_cluster_se and a state-block bootstrap 95% CI (2,000 replicates, seed 58); verdict beats/ties/loses per E-058 (beats if > 1.96 SE and the CI excludes 0); humming cells: coverage of central ranges at 10-90%, mid-rank PIT histogram (10 bins), median widths (absolute; relative = width / max(1, p50)), per-state counts for cluster bootstraps",
    "benchmarks": "avg5, last3, last1 (x 5), drift, trend10 (E-058); builder = last1 x 5 x the rule's factor (E-138); benchmark ranges from their own pool errors by county type",
@@ -255,6 +257,7 @@
   },
   "backtest_rolling": {
    "what": "Baseline back-test on the origin-safe origins with rolling-origin range widths (G0, D-206, E-157): the gating calibration rows of humming criterion 1",
+   "vintage": {"register": "validation/vintage_register.json", "label": "revised-history diagnostic", "why": "P4 (D-245): inputs published after the origins' information dates (docs/P4-VINTAGE-AUDIT.md); label only, no status or verdict changes"},
    "feeds": "humming criterion 1 (gating county and state rows); validation/baseline_benchmarks_rolling.json, validation/baseline_humming_rows_rolling.json",
    "outcome": "as backtest_loo",
    "horizon": "as backtest_loo",
@@ -340,6 +343,7 @@
   },
   "cycle_bias": {
    "what": "E-108b baseline bias over the housing cycle (humming criterion 4, reported, not gating)",
+   "vintage": {"register": "validation/vintage_register.json", "label": "revised-history diagnostic", "why": "P4 (D-245): inputs published after the origins' information dates (docs/P4-VINTAGE-AUDIT.md); label only, no status or verdict changes"},
    "feeds": "humming criterion 4 cycle figures; validation/baseline_cycle_bias.json",
    "outcome": "five-year county permit totals (as backtest_loo)",
    "horizon": "five years",
@@ -398,6 +402,7 @@
   },
   "humming": {
    "what": "The humming scorecard (make humming; D-143): validation/humming.json rebuilt by pipeline/humming.py with the back-test and cycle inputs replaced by their recomputation from saved forecasts; the other inputs are read as committed (see each number's provenance)",
+   "vintage": {"register": "validation/vintage_register.json", "label": "revised-history diagnostic", "why": "P4 (D-245): inputs published after the origins' information dates (docs/P4-VINTAGE-AUDIT.md); label only, no status or verdict changes"},
    "outcome": "per criterion: docs/TUNING-PROGRAM.md humming criteria; see the provenance of each number",
    "horizon": "per criterion",
    "data_vintage": "the committed inputs hashed in validation/humming.json inputs",
@@ -913,6 +918,7 @@
   },
   "retrocasts": {
    "what": "The six tuning retrocasts' saved quantiles (E-108, D-146) behind humming criteria 1 (retrocast rows, not gating) and 2 (retrocast interval scores)",
+   "vintage": {"register": "validation/vintage_register.json", "label": "revised-history diagnostic", "why": "P4 (D-245): inputs published after the origins' information dates (docs/P4-VINTAGE-AUDIT.md); label only, no status or verdict changes"},
    "outcome": "per case (validation/calibration_card.json quantity): CA ADU permits 2018-2019; Minneapolis, Portland and Austin 2-4 unit permits; Houston 1-unit permits; New Hampshire towns' ADUs",
    "horizon": "the case window (scored_years in the card)",
    "data_vintage": "each case's as-of folder (data/asof/<case>) as pre-registered",
@@ -1004,6 +1010,7 @@
   },
   "t3_e174": {
    "what": "Turbocharger T3 validation (E-174, D-240), scored once 2026-10-21; rejected",
+   "vintage": {"register": "validation/vintage_register.json", "label": "revised-history diagnostic", "why": "P4 (D-245): inputs published after the origins' information dates (docs/P4-VINTAGE-AUDIT.md); label only, no status or verdict changes"},
    "outcome": "Census BPS county permits by structure type (1, 2, 3-4 units) summed over origin+1..origin+3; state = sum over scored counties; levels arm: five-year all-type totals; rate check: log change of 1-4 unit permits 2021 to 2023 in stable-reporting counties (origin 2019)",
    "horizon": "three years (mix), five years (levels), 2021 to 2023 (rate check); retrocasts: each case's window",
    "data_vintage": {
@@ -1240,6 +1247,7 @@
   },
   "t3b_e178": {
    "what": "Turbocharger T3b, the second registered attempt (E-178, D-240), scored once 2026-10-21; rejected, layer shelved",
+   "vintage": {"register": "validation/vintage_register.json", "label": "revised-history diagnostic", "why": "P4 (D-245): inputs published after the origins' information dates (docs/P4-VINTAGE-AUDIT.md); label only, no status or verdict changes"},
    "outcome": "as t3_e174",
    "horizon": "as t3_e174",
    "data_vintage": "as t3_e174",
@@ -1461,6 +1469,7 @@
   },
   "e177": {
    "what": "District allocation, third look (E-177, D-241), scored once 2026-10-21 with seed 177; passed and adopted",
+   "vintage": {"register": "validation/vintage_register.json", "label": "revised-history diagnostic", "why": "P4 (D-245): inputs published after the origins' information dates (docs/P4-VINTAGE-AUDIT.md); label only, no status or verdict changes"},
    "outcome": "each held-out place's share of its county's permits (all structure sizes) in 2020-2024, Census BPS annual place files",
    "horizon": "five-year window 2020-2024",
    "data_vintage": {
@@ -1638,6 +1647,7 @@
   },
   "e107_placebos": {
    "what": "E-107 placebo effects behind humming criterion 7 (E-108c centring, MDE and separation where powered)",
+   "vintage": {"register": "validation/vintage_register.json", "label": "not applicable", "why": "P4 (D-245): an ex-post effect analysis on outcomes by design, not a forecast from an origin; not in the vintage register"},
    "outcome": "synthetic-control effect of each placebo unit and date, share of the pre-period level (E-107)",
    "horizon": "each case's post-reform window (E-107)",
    "data_vintage": "as scored by E-107 (pipeline/e107_pooled.py; validation/experiments/e107/results.json settings)",

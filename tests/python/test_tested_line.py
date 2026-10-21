@@ -57,5 +57,5 @@ def test_lever_lines_follow_humming_criterion_eight():
     assert "in-sample" in src[LEVER_FILES["commercial_by_right_scenario"]]
     assert "an in-sample Florida check exists" in line_of("pa-lever-commercial-by-right", "brief.md")
     line = line_of("pa-lever-lot-size-cap", "brief.md")
-    assert line.startswith("How tested: the split channel's mechanism was back-tested on Houston")
+    assert line.startswith("How tested: the split channel's mechanism was back-tested on revised historical data around Houston")  # D-245 wording
     assert "the new-subdivision channel is not back-tested" in line and "not out of sample" in line

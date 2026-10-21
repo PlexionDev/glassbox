@@ -2632,6 +2632,7 @@
      }
     ]
    },
+   "vintage": "back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the back-test origins and retrocasts behind this criterion used some inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number or status changes",
    "plot_files": [
     "docs/humming/calibration.svg",
     "docs/humming/pit.svg"
@@ -3152,7 +3153,8 @@
      }
     }
    ],
-   "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10, beats builder; retrocasts beat their simple benchmark in 3 of 6"
+   "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10, beats builder; retrocasts beat their simple benchmark in 3 of 6",
+   "vintage": "back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the back-test origins and retrocasts behind this criterion used some inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number or status changes"
   },
   {
    "id": 3,
@@ -3250,7 +3252,8 @@
      }
     }
    ],
-   "summary": "state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties) [D-211: no margin for this score; v2: margin not declared (registered before D-243)]"
+   "summary": "state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties) [D-211: no margin for this score; v2: margin not declared (registered before D-243)]",
+   "vintage": "back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the back-test origins behind this criterion used some inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number or status changes"
   },
   {
    "id": 4,
@@ -3754,7 +3757,8 @@
    },
    "statement": "The baseline does not anticipate turns in the housing cycle: it ran high in the 2005–2009 bust and low in the 2010s expansion; over the full cycle the bias is +0.000 (median log error, + = model too low; bust -0.581, expansion +0.188).",
    "disclosure": "In back-tests over expansion years (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's), the no-reform baseline's median county five-year total ran about 17% under the actual; over the full housing cycle (start years 2005–2020), which includes the 2005–2009 bust when it ran high, it ran neither under nor over the actual: about 0% (validation/baseline_cycle_bias.json, E-108b).",
-   "summary": "baseline overall +0.184, rural +0.154, suburban +0.256, urban +0.315 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188"
+   "summary": "baseline overall +0.184, rural +0.154, suburban +0.256, urban +0.315 (+ = model too low); over the cycle (reported): full cycle +0.000, bust -0.581, expansion +0.188",
+   "vintage": "back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the back-test origins behind this criterion used some inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number or status changes"
   },
   {
    "id": 5,
@@ -4980,7 +4984,7 @@
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "f5f77c17bb8d432ae23436249dc92089ae23207c853a11044c1de2cec5991955",
+  "validation/calibration_card.json": "9a46700044a1a74bff664582e531692a057472fa8d4f5f214f84a6ca680777a8",
   "validation/retrocasts/fresh_cases.json": "92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c",
   "validation/sensitivity_sobol.json": "d5ffbcfb1f4dd8d4f332be32084832f5b4670875cc415de48e2e5ec25b622e71",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",

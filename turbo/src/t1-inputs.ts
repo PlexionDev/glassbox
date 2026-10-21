@@ -12,6 +12,10 @@ import { parse as parseYaml } from "yaml";
 import { countyFeeDraws, drawParameters, get, makeRng, quantile, sample, validateAssumptions, type AssumptionFile, type FeeClass, type FeePool } from "../../model/index.ts";
 import { dropSealed } from "../../cli/sealed.ts";
 import { CELLS, evaluate, ownerChannelDraws, type CountyInputs, type DrawInputs } from "./options.ts";
+import { layerVintage, originInfoDate, type LayerInput } from "./vintage.ts";
+
+/** P1 fix 6 (D-245): the layer inputs dated by publication (turbo/assumptions/layer_input_vintages.json). */
+export const layerInputs = (file = "turbo/assumptions/layer_input_vintages.json"): LayerInput[] => (JSON.parse(readFileSync(file, "utf8")) as { inputs: LayerInput[] }).inputs;
 
 export interface T1Options { state: string; draws: number; seed: number; shift: number; dataDir: string; landFile: string;
   /** T3 (E-174): multiplies each county's FHFA land price, to carry the 2024 cross-section back to an origin year. */
@@ -119,7 +123,9 @@ export async function loadT1Inputs(opt: T1Options) {
     ownerMortgageSpread: g("t1_owner_mortgage_spread")[d]!, ownerDownShare: g("t1_owner_down_share")[d]!, ownerPaymentToIncome: g("t1_owner_payment_to_income")[d]!, rentRatioSf: g("t1_rent_ratio_sf")[d]!, contractorOpShare: g("t1_contractor_op_share")[d]!, rehabUplift: g("t1_rehab_value_uplift")[d]!, smallLotSqft: g("t1_small_lot_sqft")[d]!,
   });
   const draws = Array.from({ length: DRAWS }, (_, d) => drawAt(d));
-  return { files, P, g, fixed, SHRINK_UNITS, acs, area, permits, dropped, lastYear, recent, T0, rates, sources, counties, draws };
+  // P1 fix 6 (D-245): this origin's vintage label (strict only if every dated layer input was published by its information date)
+  const vintage = { origin: lastYear, information_date: originInfoDate(lastYear), ...layerVintage(originInfoDate(lastYear), layerInputs()) };
+  return { files, P, g, fixed, SHRINK_UNITS, acs, area, permits, dropped, lastYear, recent, T0, rates, sources, counties, draws, vintage };
 }
 
 /** Per-draw owner wanting-to-build rate for a state: the Northeast-centred t1_owner_want_rate draws scaled by the state's
