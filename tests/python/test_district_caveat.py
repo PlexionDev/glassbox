@@ -10,6 +10,24 @@ ROOT = Path(__file__).resolve().parents[2]
 CAVEAT = "District ranges likely understate uncertainty"
 
 
+def _adopted() -> str:
+    import re as _re
+    m = _re.search(r'ADOPTED_DISTRICT_SPLIT = "([^"]*)"', (ROOT / "pipeline/briefs.py").read_text())
+    return m.group(1) if m else ""
+
+
+def test_label_tied_only_to_the_adopted_experiment():
+    """E-176 rule: the label lifts only for the adopted experiment id, which must be a passed, non-void score."""
+    ad = _adopted()
+    assert f'ADOPTED_DISTRICT_SPLIT: string = "{ad}"' in (ROOT / "packages/law/src/render.ts").read_text()
+    assert f'ADOPTED_DISTRICT_SPLIT: string = "{ad}"' in (ROOT / "app/lib/select.ts").read_text()
+    assert 'c.s[r].v(f"{di}/allocation_uncertainty/experiment") == ADOPTED_DISTRICT_SPLIT' in (ROOT / "pipeline/briefs.py").read_text()
+    if ad:
+        f = {"E-176": "validation/district_allocation_e176.json", "E-177": "validation/district_allocation_e177.json"}[ad]
+        rep = json.loads((ROOT / f).read_text())
+        assert rep["score"]["pass"] is True and not rep.get("score_void") and rep.get("adopted") is True
+
+
 def _split_passed() -> bool:
     p = ROOT / "validation/district_allocation.json"
     return p.exists() and json.loads(p.read_text()).get("score", {}).get("pass") is True
@@ -27,7 +45,7 @@ def test_every_district_view_shows_it():
 
 
 def test_every_generated_district_table_carries_it():
-    if _split_passed():
+    if _adopted():  # once adopted, briefs remade from runs with the split drop it; others keep it
         return
     found = 0
     for p in sorted((ROOT / "docs/generated").rglob("*.md")):

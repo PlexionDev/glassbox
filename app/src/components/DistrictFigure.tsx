@@ -18,7 +18,7 @@ export function RangeText({ s, path, run }: { s: Summary; path?: string; run?: s
 /** The pointer of the district row (detail.source ends in /homes_added_five_year/<scenario>). */
 const rowOf = (source: string) => source.replace(/\/homes_added_five_year\/[^/]+$/, "");
 
-export function DistrictDetailLines({ d, runId }: { d: DistrictDetail; runId?: string }) {
+export function DistrictDetailLines({ d, runId, caveat = true }: { d: DistrictDetail; runId?: string; caveat?: boolean }) {
   const row = rowOf(d.source);
   const esc = d.source.split("/").pop()!; // the scenario key, already escaped in the pointer
   return (
@@ -26,7 +26,7 @@ export function DistrictDetailLines({ d, runId }: { d: DistrictDetail; runId?: s
       {d.detached !== undefined && (d.detached
         ? <p className="text-small">Detached ADUs alone: <RangeText s={d.detached} path={`${row}/homes_added_five_year/adu_benchmark/homes_added_five_year`} run={runId} />.</p>
         : <p className="text-small">Detached ADUs alone: 0 homes (not reached).</p>)}
-      <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong> (homes shared out within each county by population).</p>
+      {caveat && <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong> (homes shared out within each county by population).</p>}
       {d.balance_current_law && d.balance_with && (
         <p className="text-small">Shortage balance 2027–2031 (negative = short of homes): current law <RangeText s={d.balance_current_law} path={`${row}/balance_2027_2031/current_law`} run={runId} />; with the bill <RangeText s={d.balance_with} path={`${row}/balance_2027_2031/${esc}`} run={runId} />.</p>
       )}

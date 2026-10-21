@@ -1,6 +1,12 @@
 /** D-241 (Paul 2026-10-21): every district view and report carries this label until a within-county district split
  *  passes its pre-registered test (E-172 failed; E-175 registered). */
 export const DISTRICT_CAVEAT = "District ranges likely understate uncertainty";
+/** D-241: the experiment id of the adopted within-county district split ("" = none); the label is lifted only for it. */
+export const ADOPTED_DISTRICT_SPLIT: string = "E-177";
+/** True unless every run behind the bundle carries the adopted district split. */
+export function showDistrictCaveat(m: { allocation_experiment?: string }): boolean {
+  return !(ADOPTED_DISTRICT_SPLIT !== "" && m.allocation_experiment === ADOPTED_DISTRICT_SPLIT);
+}
 
 /** Selectors: turn a validated bundle into the rows the pages show. */
 import { CHAMBERS, type Bundle, type Chamber, type DistrictDetail, type DistrictScenarioStat, type LongRangeDistrict, type Summary } from "./contract.ts";

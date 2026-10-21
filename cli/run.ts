@@ -538,7 +538,27 @@ const ALLOC_FILE = "validation/district_allocation.json";
 // GLASSBOX_DISTRICT_ALLOCATION=force applies it regardless (diagnostics and the unchanged-rows test only).
 const ALLOC_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(ALLOC_FILE)
   ? (JSON.parse(readFileSync(ALLOC_FILE, "utf8")) as { kappa: Record<string, number>; score?: { pass?: boolean } }) : undefined;
-const ALLOC = ALLOC_RAW && (ALLOC_RAW.score?.pass === true || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force") ? ALLOC_RAW : undefined;
+const ALLOC_E172 = ALLOC_RAW && (ALLOC_RAW.score?.pass === true || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force") ? ALLOC_RAW : undefined;
+// E-176 (D-241): the hurdle split (validation/district_allocation_e176.json), applied only once its one score passed
+// (experiment E-176, not void); GLASSBOX_DISTRICT_ALLOCATION=force-e176 applies it regardless (tests and diagnostics only).
+const E176_FILE = "validation/district_allocation_e176.json";
+const E176_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(E176_FILE)
+  ? (JSON.parse(readFileSync(E176_FILE, "utf8")) as { experiment: string; kappa_positive: Record<string, number>; zero_logit: Record<string, [number, number]>; score?: { pass?: boolean }; score_void?: unknown }) : undefined;
+// D-241 (Paul 2026-10-21): E-176 passed but is not adopted (superseded by E-177); a split applies only when its file
+// records adopted: true, or when forced for tests and diagnostics.
+const E176 = E176_RAW && E176_RAW.experiment === "E-176" && ((E176_RAW.score?.pass === true && !E176_RAW.score_void && (E176_RAW as { adopted?: boolean }).adopted === true) || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-e176") ? E176_RAW : undefined;
+// E-177 (D-241): the changed split, third look; same gate (a pass and adopted: true), GLASSBOX_DISTRICT_ALLOCATION=force-e177 for tests.
+const E177_FILE = "validation/district_allocation_e177.json";
+const E177_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(E177_FILE)
+  ? (JSON.parse(readFileSync(E177_FILE, "utf8")) as { experiment: string; kappa_positive: Record<string, number>; zero_logit: Record<string, [number, number]>; score?: { pass?: boolean }; adopted?: boolean; score_void?: unknown }) : undefined;
+const E177 = E177_RAW && E177_RAW.experiment === "E-177" && ((E177_RAW.score?.pass === true && !E177_RAW.score_void && E177_RAW.adopted === true) || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-e177") ? E177_RAW : undefined;
+// A forced experiment (tests, diagnostics) takes precedence; otherwise the adopted one.
+const FORCE = process.env.GLASSBOX_DISTRICT_ALLOCATION ?? "";
+const PICK = FORCE === "force-e176" ? "E-176" : FORCE === "force" ? "E-172" : E177 ? "E-177" : E176 ? "E-176" : "E-172";
+const ALLOC: { kappa: Record<string, number>; zero_logit?: Record<string, [number, number]>; experiment?: string } | undefined =
+  PICK === "E-177" && E177 ? { kappa: E177.kappa_positive, zero_logit: E177.zero_logit, experiment: "E-177" }
+  : PICK === "E-176" && E176 ? { kappa: E176.kappa_positive, zero_logit: E176.zero_logit, experiment: "E-176" } : ALLOC_E172;
+const ALLOC_SOURCE = PICK === "E-177" && E177 ? E177_FILE : PICK === "E-176" && E176 ? E176_FILE : ALLOC_FILE;
 
 interface PermitRow {
   geoid: string; state_fips: string; county_name: string; year: number;
@@ -2682,7 +2702,7 @@ async function main(): Promise<void> {
   if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); runId.update(readFileSync(OC_RENTS)); } // E-091/E-092: likewise, with its query and rent files
   if (insTrend) runId.update(readFileSync(INSURANCE_TREND)); // E-136: the insurance trend (not read as of a past date)
   if (successorRows.length) runId.update("county_successors:").update(readFileSync("validation/county_successors.json")); // D-239
-  if (ALLOC) runId.update("district_allocation:").update(readFileSync(ALLOC_FILE)); // E-172
+  if (ALLOC) runId.update("district_allocation:").update(readFileSync(ALLOC_SOURCE)); // E-172, E-176, E-177
   // D-229: the district allocation's basis places come from bills/definitions; they enter the run id and reproduce.
   const DISTRICT_BASIS = basisPlaces(stateFips);
   if (DISTRICT_BASIS.length) runId.update(`district-basis|${JSON.stringify(DISTRICT_BASIS)}`);
@@ -2692,6 +2712,9 @@ async function main(): Promise<void> {
     runId.update(src);
     codeHash.update(src);
   }
+  // D-241 (review): the district split and allocation live in cli/district-increments.ts; a change there changes outputs,
+  // so the run ID hashes it too (model_code_sha256 stays the model/src hash the law pin and the freeze tag read).
+  runId.update("cli/district-increments.ts:").update(readFileSync("cli/district-increments.ts"));
   // Reproduce: everything needed to rerun this exact result (CLAUDE.md §18).
   const provenance = JSON.parse(readFileSync(`${DATA}/provenance.json`, "utf8")) as {
     mode: string;
@@ -2769,14 +2792,16 @@ async function main(): Promise<void> {
       return [{ id, counties: r!.counties, countyYearDraws: r!.countyYearDraws, exclusionApplies: !notReachedByExclusion.has(id) }];
     });
     // E-172 (D-241): within-county allocation uncertainty, kappa by county density class (validation/district_allocation.json).
-    const allocation = ALLOC ? { seed, kappa: (g: string) => {
-      const cls = contexts.find((c) => c.geoid === g)?.densityClass;
-      return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0;
-    } } : undefined;
+    const clsOf = (g: string) => contexts.find((c) => c.geoid === g)?.densityClass;
+    const allocation = ALLOC ? { seed, kappa: (g: string) => { const cls = clsOf(g); return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0; },
+      ...(ALLOC.zero_logit ? { experiment: ALLOC.experiment, zeroLogit: (g: string) => { const cls = clsOf(g); return ((cls && ALLOC.zero_logit![cls]) ?? ALLOC.zero_logit!.all)!; } } : {}) } : undefined;
     const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}) });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
-    const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k);
+    const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k)
+      // E-176: a county whose district parts do not add to its draw in every draw fails that output too
+      .concat(Object.entries(((out as { allocation_uncertainty?: { districts_sum_to_county_per_draw?: Record<string, boolean> } }).allocation_uncertainty?.districts_sum_to_county_per_draw) ?? {}).filter(([, ok]) => !ok).map(([k]) => k))
+      .filter((k, i, all) => all.indexOf(k) === i);
     // D-239: a failed identity fails that output (scenario x chamber), with the reason; it never stops the state's run.
     const why = "districts do not add to the state total draw by draw, so this output's district figures are withheld (D-239)";
     for (const key of failed) {

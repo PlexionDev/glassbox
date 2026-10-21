@@ -70,6 +70,8 @@ export interface Manifest {
   unicameral?: boolean;
   /** Free-text note shown beside the numbers. */
   note?: string;
+  /** D-241: the within-county district split every run of this bundle carries (district_increments.allocation_uncertainty.experiment); absent = none. */
+  allocation_experiment?: string;
 }
 
 export interface Summary {

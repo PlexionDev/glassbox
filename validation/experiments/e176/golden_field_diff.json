@@ -1,0 +1,39 @@
+{
+ "experiment": "E-176",
+ "decision": "D-241",
+ "before": "split off (GLASSBOX_DISTRICT_ALLOCATION=off)",
+ "after": "E-176 hurdle split applied (score passed); post-score deviation disclosed (E-176 deviation_after_score)",
+ "allowed_changed": [
+  "district_increments.lower[*]*",
+  "district_increments.upper[*]*",
+  "district_increments.checks*"
+ ],
+ "allowed_new": [
+  "district_increments.allocation_uncertainty*"
+ ],
+ "modes": {
+  "live": {
+   "exit": 0,
+   "lines": [
+    "run_06.json: 102461 existing fields, changed 0 (listed fields moved 3525), removed 0, new 13 (disallowed 0) -> OK",
+    "run_12.json: 127087 existing fields, changed 0 (listed fields moved 4335), removed 0, new 13 (disallowed 0) -> OK",
+    "run_33.json: 96294 existing fields, changed 0 (listed fields moved 3213), removed 0, new 13 (disallowed 0) -> OK",
+    "run_39.json: 130284 existing fields, changed 0 (listed fields moved 2832), removed 0, new 13 (disallowed 0) -> OK",
+    "run_42.json: 185491 existing fields, changed 0 (listed fields moved 7442), removed 0, new 15 (disallowed 0) -> OK",
+    "run_48.json: 273144 existing fields, changed 0 (listed fields moved 5250), removed 0, new 15 (disallowed 0) -> OK",
+    "run_53.json: 78101 existing fields, changed 0 (listed fields moved 2788), removed 0, new 13 (disallowed 0) -> OK",
+    "    (no-inspection state, D-157: field list not shown)",
+    "{\"files\": 7, \"all_ok\": true}"
+   ]
+  },
+  "fixtures": {
+   "exit": 0,
+   "lines": [
+    "run_33.json: 96325 existing fields, changed 0 (listed fields moved 3127), removed 0, new 13 (disallowed 0) -> OK",
+    "run_42.json: 184821 existing fields, changed 0 (listed fields moved 7432), removed 0, new 15 (disallowed 0) -> OK",
+    "run_44.json: 4615 existing fields, changed 0 (listed fields moved 0), removed 0, new 0 (disallowed 0) -> OK",
+    "{\"files\": 3, \"all_ok\": true}"
+   ]
+  }
+ }
+}

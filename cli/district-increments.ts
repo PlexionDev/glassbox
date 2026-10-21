@@ -55,7 +55,14 @@ function gammaDraw(shape: number, rng: Rng): number {
 /** E-172 (D-241): within-county allocation uncertainty. A county's draws are split over its district parts by
  *  Dirichlet weights with mean equal to the parts' shares and concentration kappa (validation/district_allocation.json,
  *  pipeline/district_allocation.py), so the parts still add to the county draw by draw. */
-export interface AllocationUncertainty { kappa: (county: string) => number; seed: number }
+export interface AllocationUncertainty {
+  kappa: (county: string) => number; seed: number;
+  /** E-176 hurdle: P(a part gets none of the county's homes) = 1 / (1 + exp(-(a + b ln(expected homes)))), expected homes =
+   *  share x the county draw; the rest split by Dirichlet(kappa x renormalised shares) over the parts that get some; when
+   *  every part draws zero, the fixed shares (registered). Absent = the plain Dirichlet (E-172). */
+  zeroLogit?: (county: string) => [number, number];
+  experiment?: string;
+}
 
 export type Chamber = "upper" | "lower";
 export type Shares = Record<Chamber, { district: string; parts: { county: string; share: number; pop?: number }[] }[]>;
@@ -151,6 +158,7 @@ export function districtIncrements(a: {
     share_of_districts_with_relative_range_at_least_0_9_of_state: {} as Record<string, number>,
     median_district_relative_width_over_state: {} as Record<string, number>,
     district_ranges_not_narrower_than_state: {} as Record<string, boolean> };
+  const countySumOk: Record<string, boolean> = {}; // E-176: per chamber and scenario, every county's parts add to its draw
   const RW_FLOOR = 0.9; // a district's relative range should be about as wide as the state's or wider (D-205)
   const unrounded = new Map<string, R>(); // `${ch}:${scenario}:${district}` -> unrounded range, for the width checks
   // county five-year totals by draw, per scenario
@@ -202,7 +210,7 @@ export function districtIncrements(a: {
     // a district in an excluded county with no outside share is still listed (share 0) if the ACS shares named it
     const stateSum = a.scenarios.map(() => new Float64Array(a.draws));
     const relWidth = (r: R) => (r.p90 - r.p10) / Math.max(1, Math.abs(r.p50));
-    // E-172: random per-draw weights for each (scenario, district, county) part; absent = the fixed shares.
+    // E-172, E-176: random per-draw weights for each (scenario, district, county) part; absent = the fixed shares.
     const randomShare: Map<string, Float64Array>[] = a.scenarios.map((s, k) => {
       const m = new Map<string, Float64Array>();
       if (!a.allocation) return m;
@@ -210,19 +218,71 @@ export function districtIncrements(a: {
       a.shares[ch].forEach((_, di) => {
         for (const p of partsOf(di, s.exclusionApplies, s.id)) if (p.share > 0) (byCounty.get(p.county) ?? byCounty.set(p.county, []).get(p.county)!).push({ di, share: p.share });
       });
-      for (const [county, parts] of byCounty) {
-        const kappa = a.allocation.kappa(county);
-        if (parts.length < 2 || !(kappa > 0) || !totals[k]!.has(county)) continue;
+      const diOf = new Map(a.shares[ch].map((x, di) => [x.district, di]));
+      // One random split of a group of parts (shares sum S) of a county's draw; lamScale(d) = the group's homes in draw d.
+      // E-176: common random numbers - each part's draw d uses its own stream keyed by chamber, county, component,
+      // district and draw (not the scenario), so runs over nested sets of places (D-229) draw the same randomness.
+      const splitGroup = (county: string, comp: string, parts: { di: number; share: number }[], lamScale: (d: number) => number) => {
+        const kappa = a.allocation!.kappa(county);
         const S = parts.reduce((t, p) => t + p.share, 0);
-        const rng = makeRng(streamSeed(a.allocation.seed, `alloc:${ch}:${s.id}:${county}`));
         const ws = parts.map(() => new Float64Array(a.draws));
+        if (parts.length < 2 || !(kappa > 0)) { parts.forEach((p, j) => ws[j]!.fill(p.share)); return ws; }
+        const zl = a.allocation!.zeroLogit?.(county);
+        const rng = makeRng(streamSeed(a.allocation!.seed, `alloc:${ch}:${s.id}:${county}:${comp}`));
+        const partRng = (di: number, d: number) => makeRng(streamSeed(a.allocation!.seed, `alloc176:${ch}:${county}:${comp}:${a.shares[ch][di]!.district}:${d}`));
         const g = new Float64Array(parts.length);
+        const on = new Uint8Array(parts.length);
         for (let d = 0; d < a.draws; d++) {
-          let sum = 0;
-          for (let j = 0; j < parts.length; j++) { g[j] = gammaDraw((kappa * parts[j]!.share) / S, rng); sum += g[j]!; }
+          let sum = 0, sPos = S, nOn = parts.length;
+          const prs = zl ? parts.map((p) => partRng(p.di, d)) : null;
+          if (zl) {
+            sPos = 0; nOn = 0;
+            for (let j = 0; j < parts.length; j++) {
+              const lam = Math.max(((parts[j]!.share / S) * Math.max(lamScale(d), 0)), 1e-6);
+              on[j] = prs![j]!() >= 1 / (1 + Math.exp(-(zl[0] + zl[1] * Math.log(lam)))) ? 1 : 0;
+              if (on[j]) { sPos += parts[j]!.share; nOn++; }
+            }
+          } else on.fill(1);
+          if (nOn === 0) { for (let j = 0; j < parts.length; j++) ws[j]![d] = parts[j]!.share; continue; } // all zero: fixed shares (E-176)
+          for (let j = 0; j < parts.length; j++) { g[j] = on[j] ? gammaDraw((kappa * parts[j]!.share) / sPos, prs ? prs[j]! : rng) : 0; sum += g[j]!; }
           for (let j = 0; j < parts.length; j++) ws[j]![d] = sum > 0 ? (S * g[j]!) / sum : parts[j]!.share;
         }
-        parts.forEach((p, j) => m.set(`${p.di}|${county}`, ws[j]!));
+        return ws;
+      };
+      const fromMap = (mp: Map<string, number> | undefined) =>
+        [...(mp ?? new Map()).entries()].filter(([dist, w]) => w > 0 && diOf.has(dist)).map(([dist, w]) => ({ di: diOf.get(dist)!, share: w }));
+      for (const [county, parts] of byCounty) {
+        if (!totals[k]!.has(county)) continue;
+        const tot = totals[k]!.get(county)!;
+        const S = parts.reduce((t, p) => t + p.share, 0);
+        const weights = new Map<number, Float64Array>();
+        const add = (di: number, w: Float64Array, f: number) => {
+          const cur = weights.get(di) ?? new Float64Array(a.draws);
+          for (let d = 0; d < a.draws; d++) cur[d]! += f * w[d]!;
+          weights.set(di, cur);
+        };
+        if (s.exclusionApplies && excludedCounties.has(county)) {
+          // the run leaves the places out: split over the outside component only
+          const op = fromMap(a.outside[ch].get(county));
+          splitGroup(county, "out", op, (d) => tot[d]!).forEach((w, j) => add(op[j]!.di, w, 1));
+        } else if (s.exclusionApplies && splitCounties.has(county)) {
+          // D-229 basis: outside and inside components split separately, then combined by the reach share, so a run that
+          // excludes the places (outside component alone) never shows more homes in a district than one that reaches them
+          const o = a.outside[ch].get(county), i = a.split!.inside[ch].get(county);
+          const basis = REACH_BASIS[s.id] ?? "units";
+          const f = !o?.size ? 0 : !i?.size ? 1 : a.split!.reach.get(county)![basis];
+          const op = fromMap(o), ip = fromMap(i);
+          if (f > 0) splitGroup(county, "out", op, (d) => f * tot[d]!).forEach((w, j) => add(op[j]!.di, w, f));
+          if (f < 1) splitGroup(county, "in", ip, (d) => (1 - f) * tot[d]!).forEach((w, j) => add(ip[j]!.di, w, 1 - f));
+        } else {
+          splitGroup(county, "all", parts, (d) => S * tot[d]!).forEach((w, j) => add(parts[j]!.di, w, 1));
+        }
+        // every draw: the county's parts add to the fixed-share total (so districts add to the county draw by draw)
+        let okCounty = true;
+        const ws = [...weights.values()];
+        for (let d = 0; d < a.draws; d++) { let t = 0; for (const w of ws) t += w[d]!; if (Math.abs(t - S) > 1e-9 * Math.max(1, S)) okCounty = false; }
+        countySumOk[`${ch}:${s.id}`] = (countySumOk[`${ch}:${s.id}`] ?? true) && okCounty;
+        for (const [di, w] of weights) m.set(`${di}|${county}`, w);
       }
       return m;
     });
@@ -295,7 +355,10 @@ export function districtIncrements(a: {
       + "districts not reached = every county part's increment is zero in every draw (no lots, stops or places the scenario reaches), shown as 0 homes (D-241)",
     ...(chambersWithout.length ? { chambers_without_districts: chambersWithout.map((ch) => ({ chamber: ch, note: "no districts in this chamber (e.g. a single-chamber legislature or DC's council); not allocated or checked (D-239)" })) } : {}),
     ...(Object.keys(byStatePop).length ? { counties_shared_by_state_population: byStatePop } : {}),
-    ...(a.allocation ? { allocation_uncertainty: { experiment: "E-172", decision: "D-241",
+    ...(a.allocation?.zeroLogit ? { allocation_uncertainty: { experiment: a.allocation.experiment ?? "E-176", decision: "D-241",
+      method: "each county's five-year draws split over its district parts by a hurdle: a part gets none of the county's homes with a probability that falls with its expected count (logistic on the log of share x the county draw), the rest split by Dirichlet weights over the parts that get some (mean their renormalised shares, concentration by county density class), and the fixed population shares when every part draws zero (validation/district_allocation_e176.json, Census BPS place files 2010-2019, start-year population shares); parts add to the county draw by draw (checks.districts_sum_to_county_per_draw), so county and state figures are unchanged. Common random numbers per district part, shared by every scenario and bill of a run; in a county holding a place some bill excludes (D-229), the outside and inside components are split separately and combined by the reach share (E-177's registered method; E-176 scored the single split)",
+      districts_sum_to_county_per_draw: countySumOk } }
+      : a.allocation ? { allocation_uncertainty: { experiment: "E-172", decision: "D-241",
       method: "each county's five-year draws split over its district parts by Dirichlet weights with mean equal to the parts' shares and concentration kappa by county density class (validation/district_allocation.json: method of moments on where permits fell among each county's permit-issuing places, Census BPS place files 2010-2019); parts still add to the county draw by draw, so county and state figures are unchanged" } } : {}),
     scenarios: a.scenarios.map((s) => s.id), excluded_places: a.exclude.map((e) => `${e.place}:${e.county}`), checks, lower: out.lower, upper: out.upper,
   };

@@ -1,0 +1,139 @@
+{
+ "experiment": "E-177",
+ "decision": "D-241",
+ "parameters_from": "validation/district_allocation_e176.json (fit, unchanged)",
+ "fit_windows": [
+  [
+   2010,
+   2014
+  ],
+  [
+   2015,
+   2019
+  ]
+ ],
+ "starting_shares": "start-year population only",
+ "zero_logit": {
+  "all": [
+   0.5837,
+   -0.9085
+  ],
+  "rural": [
+   0.6389,
+   -0.9958
+  ],
+  "suburban": [
+   0.7488,
+   -0.9508
+  ],
+  "urban": [
+   1.1646,
+   -0.7779
+  ]
+ },
+ "zero_logit_note": "P(no permits in the window) = 1 / (1 + exp(-(a + b ln(start-year share x the county's permits))))",
+ "kappa_positive": {
+  "all": 5.196,
+  "rural": 4.573,
+  "suburban": 7.219,
+  "urban": 11.049
+ },
+ "places": {
+  "all": 32907,
+  "rural": 19183,
+  "suburban": 11202,
+  "urban": 2522
+ },
+ "places_with_permits": {
+  "all": 27424,
+  "rural": 15114,
+  "suburban": 10128,
+  "urban": 2182
+ },
+ "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out",
+ "density_class_source": "ACS 2020-2024 county housing units per sq mi (the model's county classes); a stratification used alike in the fit and the score, not a starting share",
+ "score": {
+  "window": [
+   2020,
+   2024
+  ],
+  "sims_per_county": 2000,
+  "seed": 177,
+  "units": "places wholly inside one state House district (2020 blocks) with a 2020 start-year population",
+  "primary_randomized_pit": {
+   "all": {
+    "n": 9115,
+    "coverage_80": 0.7253,
+    "se_state_clustered": 0.0096,
+    "distance_outside_70_90": 0.0,
+    "within_margin": true,
+    "within_2se": true,
+    "d191_own_se_beside": {
+     "tolerance": 0.0096,
+     "within": true
+    }
+   },
+   "rural": {
+    "n": 5757,
+    "coverage_80": 0.7483,
+    "se_state_clustered": 0.0093,
+    "distance_outside_70_90": 0.0,
+    "within_margin": true,
+    "within_2se": true,
+    "d191_own_se_beside": {
+     "tolerance": 0.0093,
+     "within": true
+    }
+   },
+   "suburban": {
+    "n": 2595,
+    "coverage_80": 0.6859,
+    "se_state_clustered": 0.0165,
+    "distance_outside_70_90": 0.0141,
+    "within_margin": true,
+    "within_2se": true,
+    "d191_own_se_beside": {
+     "tolerance": 0.0165,
+     "within": true
+    }
+   },
+   "urban": {
+    "n": 763,
+    "coverage_80": 0.6855,
+    "se_state_clustered": 0.0385,
+    "distance_outside_70_90": 0.0145,
+    "within_margin": true,
+    "within_2se": true,
+    "d191_own_se_beside": {
+     "tolerance": 0.0385,
+     "within": true
+    }
+   }
+  },
+  "reported_not_gated": {
+   "closed_interval_80_units_with_permits": {
+    "n": 7034,
+    "coverage_80": 0.733
+   },
+   "zero_permit_units": {
+    "n": 2081,
+    "closed_interval_hit_rate": 0.9149,
+    "randomized_pit_hit_rate": 0.6977
+   }
+  },
+  "coverage_rule": "pooled and each class: inside 70-90% or outside by no more than 2 points (D-211 county margin) AND by no more than 2 state-clustered SEs",
+  "coverage_pass": true,
+  "d229_and_golden_conditions": "pending: checked on the Pennsylvania bill runs and the goldens after this score (finalize-e177); pass needs all three (validation/experiments.json E-177 rule)",
+  "d229": {
+   "runs_dir": "outputs/e177_d229",
+   "districts_where_sb1346_exceeds_hb2186": [],
+   "count": 0,
+   "runs_carry_e177": true
+  },
+  "sums_per_draw_ok": true,
+  "golden_county_state_identical": true,
+  "pass": true
+ },
+ "adopted": true,
+ "adopted_on": "2026-10-21 (Paul's rule: adopt only on a pass; finalize-e177 pass true)"
+}

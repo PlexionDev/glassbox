@@ -46,6 +46,20 @@ def rows_by_chamber(text: str) -> dict[str, list[str]]:
     return out
 
 
+def _adopted_split_in_run() -> bool:
+    import json as _json
+    import re as _re
+    m = _re.search(r'ADOPTED_DISTRICT_SPLIT = "([^"]*)"', (ROOT / "pipeline/briefs.py").read_text())
+    run = ROOT / "docs/generated/runs/pa_hb2185.json"
+    if not (m and m.group(1)) or not run.exists():
+        return False
+    au = (_json.loads(run.read_text()).get("district_increments") or {}).get("allocation_uncertainty") or {}
+    return au.get("experiment") == m.group(1)
+
+
+ADOPTED_SPLIT_IN_RUN = _adopted_split_in_run()
+
+
 def test_flagged_districts_keep_a_range_and_are_never_not_reached_or_zero():
     full = plain((ROOT / "docs/generated/pa-hb2185/full.md").read_text())
     tables = rows_by_chamber(full)
@@ -60,7 +74,12 @@ def test_flagged_districts_keep_a_range_and_are_never_not_reached_or_zero():
             rows = [ln for ln in tables[ch] if ln.startswith(f"| {d} |")]
             assert rows, (ch, d)
             for ln in rows:
-                assert "Reach uncertain" in ln and "Not reached" not in ln and "central 0)" not in ln, ln
+                assert "Reach uncertain" in ln and "Not reached" not in ln, ln
+                # D-241 (E-176 adopted): the hurdle split lets a district's median be 0 homes (a part draws none of its
+                # county's homes in most draws) while its range stays open (p90 > 0, checked above); without the split a
+                # central 0 would mean the exclusion logic dropped it, which stays forbidden.
+                if not ADOPTED_SPLIT_IN_RUN:
+                    assert "central 0)" not in ln, ln
         assert f"| {label} | Homes added, 80% range | People in the two cities | Reach |" in full
 
 
