@@ -1046,3 +1046,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | P0 manifest: back-test, cycle and E-177 forecasts re-saved from the committed code (f7983cbd) as exact reproductions | make eval-recompute 99 of 99; masked states pass/fail only |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Merged reviewed P0 evaluation contract; Makefile .PHONY union | Branch reviewed; tests and golden green on the merge |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Recorded D-244 (model v2 order, P6 inputs from P1, lens rules approved) | Verbatim ruling; no model or output change |
+| 2026-10-21 | Claude Code / Claude Opus 5.5 | Merged decision record D-244 | Branch reviewed; tests and golden green on the merge |
