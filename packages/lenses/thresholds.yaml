@@ -1,5 +1,5 @@
-# Five Lenses threshold register (LENSES-MOTOR-BUILD.md §2, step V2; D-237).
-# A register only: no lens is computed from it yet (V3). Every check the five lenses will compute is defined here
+# Five Lenses threshold register (LENSES-MOTOR-BUILD.md §2, steps V2 and V3; D-237 and its amendment).
+# The lenses (packages/lenses/src/lenses.ts) compute every check from this register. Every check is defined here
 # with its formula over named published fields, its green / yellow / red thresholds, the source of each threshold,
 # its evidence grade and a documented plausible range (used for the threshold-sensitivity report, V7).
 # docs/LENSES-THRESHOLDS.md is generated from this file (node packages/lenses/src/cli.ts thresholds-md); a test fails
@@ -136,9 +136,9 @@ parameters:
       citation: >-
         Labeled judgment, below the agency maximums: Freddie Mac Multifamily, Optigo Conventional Forwards product
         snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf
-        (read 2026-10-21; values stated, not quoted, as Freddie Mac's terms require); HUD Mortgagee Letter 2025-03,
+        (read 2026-10-20; values stated, not quoted, as Freddie Mac's terms require); HUD Mortgagee Letter 2025-03,
         market-rate 221(d)(4) new construction maximum loan-to-cost 87%,
-        https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21).
+        https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20).
       verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
       guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
     evidence_grade: judgment
@@ -488,12 +488,12 @@ lenses:
           citation: >-
             Green line = the agency conventional minimum: Freddie Mac Multifamily, Optigo Conventional Forwards product
             snapshot (09/25), minimum debt coverage 1.25x,
-            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-21; stated, not quoted, as
-            Freddie Mac's terms require). Below the lowest agency floor is red: HUD Mortgagee Letter 2025-03 (January
-            8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed,
-            quoted: "Market Rate (or LIHTC w/o Rent Advantage)",
-            https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21). The red line, 1.10,
-            is judgment below that floor.
+            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as
+            Freddie Mac's terms require). The lowest agency floor sits inside the yellow band: HUD Mortgagee Letter
+            2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in
+            its table row headed, quoted: "Market Rate (or LIHTC w/o Rent Advantage)",
+            https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). The red line, 1.10,
+            is judgment, a margin below that floor.
           verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
           guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
         evidence_grade: derived
@@ -523,9 +523,9 @@ lenses:
           citation: >-
             Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product
             snapshot (09/25), maximum loan-to-value 80%,
-            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-21; stated, not quoted, as
+            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as
             Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter
-            2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-21). The green
+            2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green
             line is max_ltv (judgment, below the maximums).
           verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
           guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
@@ -533,7 +533,7 @@ lenses:
         plausible_range: {green: [0.70, 0.80], red: [0.80, 0.90]}
         review: signed_off
         ties: [{boundary: green, parameter: max_ltv}]
-        basis: {needs_turbo: true, interim_input: "The county's new single-family cost floor and new-home value; the turbocharger will supply the product's own.", no_input: null, interim_view: likely_understated}
+        basis: {needs_turbo: true, interim_input: "The county's new single-family cost floor and new-home value. A whole new single-family home costs more per home than the small homes most blocks add, so the interim loan needed is likely high and feasibility likely understated; the turbocharger will supply the product's own.", no_input: null, interim_view: likely_understated}
         published_in: [full_run]
 
       - id: money.thin_comps

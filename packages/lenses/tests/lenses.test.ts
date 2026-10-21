@@ -7,7 +7,7 @@
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
@@ -84,7 +84,9 @@ test("ruling 3: homes-weighted majority color with a 'mixed' marker when red cou
   const r2 = rollUp(c, reg, [{ entry: e("green", -0.1), weight: 95 }, { entry: e("red", 0.2), weight: 5 }]);
   assert.equal(r2.rollup!.mixed, false);
   const r3 = rollUp(c, reg, [{ entry: e("red", 0.2), weight: 60 }, { entry: e("green", -0.1), weight: 40 }]);
-  assert.deepEqual([r3.color, r3.rollup!.mixed], ["red", false], "a red majority is red, not mixed");
+  assert.deepEqual([r3.color, r3.rollup!.mixed], ["red", true], "ruling 3, literally: mixed whenever red holds 10% or more, a red majority included");
+  const tie = rollUp(c, reg, [{ entry: e("red", 0.2), weight: 50 }, { entry: e("green", -0.1), weight: 50 }]);
+  assert.equal(tie.color, "red", "a tie goes to the worse color");
 });
 
 test("no lens changes any model number: the run and law documents are frozen and byte-identical afterwards", () => {
@@ -100,16 +102,54 @@ test("every check of the register has a formula and every lens a status, for eve
     for (const r of rs) {
       assert.equal(r.lenses.length, 5);
       assert.equal(r.lenses.flatMap((l) => l.checks).length, reg.lenses.reduce((a, l) => a + l.checks.length, 0));
-      for (const l of r.lenses) assert.ok(["green", "yellow", "red", "interim", "not_assessed"].includes(l.status));
+      for (const l of r.lenses) assert.ok(["green", "yellow", "red", "interim", "no_input", "not_assessed"].includes(l.status));
       for (const e of r.lenses.flatMap((l) => l.checks)) assert.ok(e.reason.length > 0 && (e.view === "colored") === (e.color !== null), `${r.id} ${e.id}`);
     }
   }
 });
 
+test("districts: county parts weighted by the homes the block adds there; unreached districts have no input", () => {
+  const run = structuredClone(RUN);
+  const sc = run.scenarios.find((x: any) => x.scenario === "adu_benchmark");
+  sc.counties.push({ geoid: "42003", name: "Second County", five_year_total: { p10: 0, p50: 0, p90: 0 } });
+  run.value_gap.counties.push({ ...run.value_gap.counties[0], geoid: "42003", gap_per_home: { p10: -90000, p50: -80000, p90: -70000 } });
+  run.district_increments = { lower: [
+    { district: "001", parts: [{ geoid: "42001", share: 0.5 }, { geoid: "42003", share: 0.5 }], homes_added_five_year: { adu_benchmark: { reached: true, homes_added_five_year: { p10: 1, p50: 2, p90: 3 } } } },
+    { district: "002", parts: [{ geoid: "42003", share: 1 }], homes_added_five_year: { adu_benchmark: { reached: false, homes_added_five_year: null } } }] };
+  const rs = reviewLenses(run, LAW, reg, ADU, CFG.products);
+  const d1 = rs.find((r) => r.id === "t.adu.lower.001")!, d2 = rs.find((r) => r.id === "t.adu.lower.002")!;
+  // Equal population shares, but the block adds homes only in 42001 (value gap red there, green in 42003).
+  assert.deepEqual([check(d1, "builder.value_gap").color, check(d1, "builder.value_gap").rollup!.shares.red], ["red", 1]);
+  assert.equal(check(d2, "builder.value_gap").view, "no_input");
+  assert.match(check(d2, "builder.value_gap").reason, /does not reach this district/);
+});
+
+test("bills and levers the long-range block does not cover: no input, said plainly, Market basis limited", () => {
+  const s = reviewLenses(RUN, LAW, reg, { ...BILL, block: "adu_all_types_scenario" }, CFG.products)[0]!;
+  assert.match(check(s, "market.five_year_balance").reason, /long-range block does not cover this block/);
+  assert.equal(s.lenses.find((l) => l.id === "market")!.basis, "limited");
+});
+
 test("masked states (D-157): pass or fail per lens only", () => {
   const pf = maskedPassFail(reviewLenses(RUN, LAW, reg, ADU, CFG.products));
   for (const r of pf) for (const v of Object.values(r.lenses)) assert.ok(["pass", "fail", "not assessed"].includes(v));
-  assert.ok(!JSON.stringify(pf).match(/\d\.\d/), "no number in the pass/fail view");
+  assert.deepEqual(Object.keys(pf[0]!).sort(), ["id", "lenses"]);
+  assert.ok(!/\d+\.\d|green|yellow|red|reason|value/.test(JSON.stringify(pf.map((r) => r.lenses))), "nothing but pass, fail or not assessed");
+});
+
+test("masked states through compute: the output carries pass/fail per lens and no value", () => {
+  const dir = mkdtempSync(join(tmpdir(), "glassbox-lenses-masked-"));
+  try {
+    const masked = { ...RUN, state_fips: "53", reproduce: { ...RUN.reproduce, command: "node cli/run.ts --state 53" } };
+    writeFileSync(join(dir, "run.json"), JSON.stringify(masked));
+    writeFileSync(join(dir, "results.json"), JSON.stringify({ products: CFG.products, states: { "53": { abbr: "WA", law: {}, runs: { t: "run.json" }, blocks: [ADU] } } }));
+    execFileSync(process.execPath, [join(PKG, "src/cli.ts"), "compute", "--results", join(dir, "results.json"), "--root", dir, "--out-dir", join(dir, "out")], { encoding: "utf8" });
+    const doc = readJson(join(dir, "out/wa.json"));
+    assert.equal(doc.view, "pass_fail_only");
+    assert.ok(!("results" in doc));
+    assert.ok(!/450000|0\.88|\breason\b|"value"/.test(JSON.stringify(doc)), "no value or reason written");
+    for (const r of doc.pass_fail) for (const v of Object.values(r.lenses)) assert.ok(["pass", "fail", "not assessed"].includes(v as string));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 const FULL = ["pa/run_42.json", "nh/run_33.json"].map((f) => join(ROOT, "outputs/briefs/runs", f));

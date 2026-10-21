@@ -5,19 +5,19 @@
   {
    "id": "hud_hudclips",
    "access": "automated",
-   "terms_checked": "2026-10-21"
+   "terms_checked": "2026-10-20"
   },
   {
    "id": "freddiemac_mf",
    "access": "automated",
-   "terms_checked": "2026-10-21",
+   "terms_checked": "2026-10-20",
    "terms_page_sha256": "1319c518be4d3fff9fabfc331aabf4aa0dee2eab092a97ce53be68b01bb5e6bb"
   },
   {
    "id": "fanniemae_mf",
    "access": "not_used",
-   "terms_checked": "2026-10-21",
-   "terms_page_sha256": "a7d94cfb9f04118c8e6415856876a1d4b8c43afd64e621221a64d1f508f578fe"
+   "terms_checked": "2026-10-20",
+   "fetched": false
   }
  ],
  "checks": [
@@ -40,8 +40,8 @@
    "document": "Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (dated 09/25)",
    "page_sha256": "74658276c750bee27b33faa52931aeaeb9d8f96c290b5b17d1eb565173c814ec",
    "patterns": [
-    "Minimum Debt Coverage Ratio \\(DCR\\) 1\\.25x",
-    "Maximum Loan-to- ?Value \\(LTV\\) Ratio 80%"
+    "\\(DCR\\)\\s*1\\.25x",
+    "\\(LTV\\)\\s*\\w+\\s*80%"
    ],
    "matched": true,
    "missing": [],

@@ -47,7 +47,7 @@ The checks are calculated from documented thresholds. They do not forecast, and 
 - its evidence grade;
 - its plausible range, used later by the sensitivity report.
 
-Builder and lender thresholds set by judgment are marked **proposed, awaiting Paul**. The readable copy, `docs/LENSES-THRESHOLDS.md`, is generated from the YAML; edit the YAML, never the copy.
+Builder and lender judgment values carry Paul's sign-off of 2026-10-20 (a reviewer's approval, not expert confirmation). The readable copy, `docs/LENSES-THRESHOLDS.md`, is generated from the YAML; edit the YAML, never the copy.
 
 ## Lenses (V3)
 

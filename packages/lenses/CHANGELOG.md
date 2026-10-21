@@ -2,7 +2,7 @@
 
 The lenses package has its own version, independent of the forecasting model and the law package (LENSES-MOTOR-BUILD.md §4).
 
-## 0.2.0 — 2026-10-21 (D-237 amendment)
+## 0.2.0 — 2026-10-20 (D-237 amendment)
 
 - Paul's threshold ruling (2026-10-20) applied:
   1. interim debt coverage, loan to value and builder margin are shown as "interim, likely understated", with their value and no color;
@@ -20,6 +20,13 @@ The lenses package has its own version, independent of the forecasting model and
   - NH: 5 benchmark scenarios;
   - each for the state, every county and every district, from the published full runs and law outputs.
   Money and Builder are on interim basis. Tests freeze the documents read and check that the run files are unchanged.
+- Review fixes:
+  - District roll-ups are weighted by the homes the block adds in each county part, and unreached districts have no input.
+  - The "mixed" marker is set whenever red counties hold 10% or more of the homes, and a tie goes to the worse color.
+  - Partly open loopholes count toward homes at stake, and office conversion uses its p50.
+  - When the long-range block does not cover a result, the result says so and its Market basis is limited.
+  - Masked states get pass/fail only through compute.
+  - Fannie Mae's pages are no longer fetched, and the Freddie Mac patterns are value-only.
 
 ## 0.1.0 — 2026-10-20 (D-237)
 

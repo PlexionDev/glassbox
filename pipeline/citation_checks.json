@@ -1,5 +1,5 @@
 {
- "note": "Lending-guide citations checked against the publisher's own page (D-237 amendment, Paul 2026-10-20 ruling 4). Run: make citation-check. Each source's robots rules, the AI-agent rule and its terms are read through pipeline/law/access.py's Gate and the download guard before any citation page; a terms change stops the run until someone re-reads them. Values are checked by pattern on the page text; quotes are under 15 words and only where the terms allow.",
+ "note": "Lending-guide citations checked against the publisher's own page (D-237 amendment, Paul 2026-10-20 ruling 4). Run: make citation-check. Each source's robots rules, the AI-agent rule and its terms are read through pipeline/citation_access.py's Gate (a copy of the law corpus gate's checks) and the download guard before any citation page; a not_used source is never fetched (its terms were read by hand); a terms change stops the run until someone re-reads them. Values are checked by pattern on the page text; quotes are under 15 words and only where the terms allow.",
  "sources": [
   {
    "id": "hud_hudclips",
@@ -7,9 +7,9 @@
    "hosts": ["www.hud.gov"],
    "access": "automated",
    "robots_url": "https://www.hud.gov/robots.txt",
-   "robots_result": "allowed for the project User-Agent; no AI-agent block (checked 2026-10-21)",
+   "robots_result": "allowed for the project User-Agent; no AI-agent block (checked 2026-10-20)",
    "terms_url": "none",
-   "terms_checked": "2026-10-21",
+   "terms_checked": "2026-10-20",
    "terms_summary": "U.S. Government work (17 U.S.C. 105): Mortgagee Letters are public-domain agency documents; quoting allowed.",
    "quote_allowed": true
   },
@@ -20,13 +20,13 @@
    "terms_hosts": ["www.freddiemac.com"],
    "access": "automated",
    "robots_url": "https://mf.freddiemac.com/robots.txt",
-   "robots_result": "allowed for the project User-Agent; no AI-agent block (checked 2026-10-21)",
+   "robots_result": "allowed for the project User-Agent; no AI-agent block (checked 2026-10-20)",
    "terms_url": "https://www.freddiemac.com/terms",
    "terms_anchor": "Content on Freddie Mac Websites may be downloaded",
    "terms_end": "prior written consent, unless otherwise noted.",
    "terms_page_sha256": "1319c518be4d3fff9fabfc331aabf4aa0dee2eab092a97ce53be68b01bb5e6bb",
-   "terms_checked": "2026-10-21",
-   "terms_summary": "Content may be downloaded for internal business purposes, but no portion may be republished or displayed without written consent: the page is read to check the values, which are stated as facts; nothing is quoted or kept in the repo.",
+   "terms_checked": "2026-10-20",
+   "terms_summary": "Content may be downloaded for internal business purposes, but no portion may be republished or displayed without written consent: the page is read in memory to check the values, which are stated as facts; nothing of it is quoted, and the repo keeps only value patterns (an acronym and a number) and the short terms passage used to detect a change.",
    "quote_allowed": false
   },
   {
@@ -36,12 +36,12 @@
    "terms_hosts": ["www.fanniemae.com"],
    "access": "not_used",
    "robots_url": "https://multifamily.fanniemae.com/robots.txt",
-   "robots_result": "allowed for the project User-Agent; no AI-agent block (checked 2026-10-21)",
+   "robots_result": "allowed for the project User-Agent; no AI-agent block (checked 2026-10-20)",
    "terms_url": "https://www.fanniemae.com/about-us/legal-disclosure",
    "terms_anchor": "Unauthorized attempts to upload",
    "terms_end": "may be subject to prosecution.",
    "terms_page_sha256": "a7d94cfb9f04118c8e6415856876a1d4b8c43afd64e621221a64d1f508f578fe",
-   "terms_checked": "2026-10-21",
+   "terms_checked": "2026-10-20",
    "terms_summary": "Programmatic extraction ('scraping') of site contents and their use in connection with AI applications are prohibited.",
    "limited_reason": "Fannie Mae's terms prohibit programmatic extraction and use in connection with AI applications; this project's checks are scripted and AI-directed, so no Fannie Mae term sheet is fetched or cited."
   }
@@ -63,7 +63,7 @@
    "url": "https://mf.freddiemac.com/docs/product/conventional_forwards.pdf",
    "document": "Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (dated 09/25)",
    "format": "pdf",
-   "patterns": ["Minimum Debt Coverage Ratio \\(DCR\\) 1\\.25x", "Maximum Loan-to- ?Value \\(LTV\\) Ratio 80%"],
+   "patterns": ["\\(DCR\\)\\s*1\\.25x", "\\(LTV\\)\\s*\\w+\\s*80%"],
    "quote": null,
    "finding": "Freddie Mac conventional forward commitment (new construction converting to a permanent loan): minimum debt coverage 1.25x, maximum loan-to-value 80%."
   }

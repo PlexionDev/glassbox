@@ -5,8 +5,8 @@ What:   For each check in pipeline/citation_checks.json, read the publisher's pa
         request) after that source's terms are read and match the reviewed excerpt. The page text must match every
         recorded pattern; the record (URL, date, page SHA-256, the patterns matched, the short quote where the terms
         allow one) is written to validation/citation_checks.json. Pages are read in memory and never stored.
-        A source marked not_used (its terms bar this use) is never fetched; its terms are re-read only to show they
-        still say so.
+        A source marked not_used (its terms bar this use) is never fetched, not even its terms or robots pages; its
+        terms review is by hand and recorded in the config.
 Why:    The lens thresholds that rest on lender and agency guides cite the guide's own page, checked by script.
 Usage:  uv run --frozen python -m pipeline.citation_check [--out validation/citation_checks.json]
 """
@@ -41,6 +41,8 @@ def page_text(body: bytes, fmt: str) -> str:
 
 def check_terms(gate: access.Gate, src: dict, fetch=None) -> dict:
     """Read the source's robots rules on every host and its terms page; raise when the reviewed excerpt changed."""
+    if src["access"] != "automated":  # terms bar this use: nothing on its hosts is fetched; the review is by hand
+        return {"id": src["id"], "access": src["access"], "terms_checked": src["terms_checked"], "fetched": False}
     hosts = src["hosts"] + src.get("terms_hosts", [])
     source_access.register_gated(hosts, f"{src['id']} (citation check: terms and robots read by its own gate, D-237)")
     for h in hosts:

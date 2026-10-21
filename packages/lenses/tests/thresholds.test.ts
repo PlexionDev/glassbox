@@ -42,7 +42,7 @@ test("Paul's rulings (2026-10-20): judgment values signed off, interim money and
   for (const id of ["money.dscr", "money.ltv"]) assert.equal(checks.find((x) => x.c.id === id)!.c.source.type, "lending_convention", id);
   assert.match(reg.ruling ?? "", /reviewer's sign-off on\s+judgment values, not expert confirmation/);
   const md = registerMarkdown(reg);
-  assert.ok(!/expert confirmation(?! )/.test(md.replace(/not expert confirmation/g, "")), "never called expert confirmation");
+  assert.ok(!/(?<!not )expert confirmation/.test(md) && !/(?<!not )expert confirmation/.test(readFileSync(REGISTER_PATH, "utf8")), "never called expert confirmation");
   assert.match(md, /interim, likely understated/);
 });
 
@@ -56,6 +56,7 @@ test("lending-guide citations match passing entries of the committed citation ch
     assert.ok(c && c.matched, `${g} not matched in validation/citation_checks.json`);
     assert.ok(s.citation.includes(c!.url), `${g}: the citation gives the checked URL`);
     if (c!.quote) assert.ok(c!.quote.split(/\s+/).length < 15);
+    for (const m of s.citation.matchAll(/\(read (\d{4}-\d{2}-\d{2})/g)) assert.equal(m[1], rec.checked, `${g}: the citation's read date is the check's date`);
   }
 });
 

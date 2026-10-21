@@ -24,7 +24,7 @@ export interface Entry {
   id: string; view: View; color: Color | null; value: number | string | null; reason: string;
   inputs?: Record<string, unknown>; rollup?: { majority: Color | null; shares: Record<Color, number>; mixed: boolean; counties: number };
 }
-export interface LensResult { id: string; name: string; status: Color | "interim" | "not_assessed"; basis: string; checks: Entry[] }
+export interface LensResult { id: string; name: string; status: Color | "interim" | "no_input" | "not_assessed"; basis: string; checks: Entry[] }
 export interface Result {
   id: string; kind: "scenario" | "bill" | "lever" | "county" | "district"; label: string; state_fips: string; block: string; product: string;
   geography: { level: "state" | "county" | "district"; id: string; name?: string; chamber?: "lower" | "upper" };
@@ -61,7 +61,7 @@ const fmt = (v: number) => (Math.abs(v) >= 100 ? String(Math.round(v)) : String(
 function reason(c: Check, view: View, color: Color | null, value: number | string | null, extra = ""): string {
   const v = value === null ? "" : typeof value === "number" ? ` (${fmt(value)} ${c.units})` : ` (${value})`;
   if (view === "colored" && color) return `${c.bands[color]}${v}${extra}`;
-  if (view === "interim_likely_understated") return `${INTERIM_LABEL}: interim inputs run low, so no color until the turbocharger supplies the product's own rent, cost and loan${v}${extra}`;
+  if (view === "interim_likely_understated") return `${INTERIM_LABEL}: the interim inputs understate feasibility (${c.basis.interim_input?.split(".")[0]?.toLowerCase() ?? "county inputs"}), so no color until the turbocharger supplies the product's own rent, cost and loan${v}${extra}`;
   if (view === "not_assessed") return `not assessed: ${c.basis.no_input ?? "no published input yet"}${c.required_from_turbo ? ` Required from the turbocharger ${c.required_from_turbo}.` : ""}`;
   if (view === "not_colored") return `shown for context, not colored${v}${extra}`;
   if (view === "no_input") return `no input${extra}`;
@@ -118,10 +118,10 @@ function blockData(run: Doc, block: Block): Doc | undefined {
   return block.block.endsWith("_scenario") ? run[block.block] : (run["scenarios"] as Doc[] | undefined)?.find((s) => s.scenario === block.block);
 }
 
-/** Homes the block adds in the state (p50; office conversion publishes its headline as the p90 of its programme). */
+/** Homes the block adds in the state (p50; office conversion's programme block publishes its range under homes_added_by_programme). */
 export function blockIncrement(run: Doc, block: Block): number | null {
   const d = blockData(run, block);
-  return p50(d?.increment_vs_baseline?.five_year_total) ?? num(d?.homes_added_by_programme?.increment_vs_baseline?.five_year_total?.p90);
+  return p50(d?.increment_vs_baseline?.five_year_total) ?? p50(d?.homes_added_by_programme?.increment_vs_baseline?.five_year_total);
 }
 
 /** Result-level check entries for the state-level result of a block. */
@@ -134,7 +134,7 @@ function resultEntry(c: Check, run: Doc, law: LawDocs, block: Block, prod: Produ
   }
   switch (c.id) {
     case "rules.reach": {
-      const r = (law.reach?.results as any[] | undefined)?.find((x) => block.bill && String(x.target).startsWith(block.bill));
+      const r = (law.reach?.results as any[] | undefined)?.find((x) => block.bill && (String(x.target) === block.bill || String(x.target).startsWith(`${block.bill} `)));
       if (!r) return entry(c, null, {}, block.bill ? ` (limited: the law package has no reach check for ${block.bill})` : "");
       const rows = r.reach.rows as { local_government_class: string; covered: string; examples?: string[] }[];
       const named = rows.filter((x) => x.examples?.length);
@@ -150,7 +150,7 @@ function resultEntry(c: Check, run: Doc, law: LawDocs, block: Block, prod: Produ
       const lib = new Map<string, string>(((law.loopholes?.library as any[]) ?? []).map((l) => [l.label, l.id]));
       const ests = [...((law.loopholes?.estimates as any[]) ?? []).filter((e) => e.bill === block.bill).map((e) => ({ cat: e.category, p50: num(e.p50) })),
         ...((law.durability?.estimates as any[]) ?? []).filter((e) => e.bill === block.bill).map((e) => ({ cat: lib.get(e.label), p50: num(e.p50) }))];
-      const openCats = new Set(open.filter((f) => f.status === "open").map((f) => f.category));
+      const openCats = new Set(open.map((f) => f.category)); // open and partly open (register: rules.open_loopholes)
       const stake = [...new Map(ests.filter((e) => e.cat && openCats.has(e.cat) && e.p50 !== null).map((e) => [e.cat, e.p50!])).values()].reduce((a, b) => a + b, 0);
       const inc = blockIncrement(run, block);
       const share = inc && inc > 0 ? stake / inc : 0;
@@ -195,14 +195,17 @@ export function rollUp(c: Check, reg: Register, parts: { entry: Entry; weight: n
   const mean = ok.every((p) => typeof p.entry.value === "number") ? ok.reduce((a, p) => a + (p.entry.value as number) * p.weight, 0) / total : null;
   const view = ok[0]!.entry.view;
   if (view !== "colored") {
-    const e = entry(c, mean ?? (ok[0]!.entry.value as string | null), {}, " (homes-weighted mean of counties)");
+    const vals = new Set(ok.map((p) => String(p.entry.value)));
+    const e = entry(c, mean ?? (vals.size === 1 ? (ok[0]!.entry.value as string | null) : null), {}, mean !== null ? " (homes-weighted mean of counties)" : vals.size === 1 ? "" : " (counties differ)");
     e.rollup = { majority: null, shares: { green: 0, yellow: 0, red: 0 }, mixed: false, counties: ok.length };
     return e;
   }
   const shares: Record<Color, number> = { green: 0, yellow: 0, red: 0 };
   for (const p of ok) if (p.entry.color) shares[p.entry.color] += p.weight / total;
-  const majority = (["red", "yellow", "green"] as Color[]).reduce((best, col) => (shares[col] > shares[best] ? col : best), "green" as Color);
-  const mixed = shares.red >= reg.rollup.mixed_marker.red_share_at_least && majority !== "red";
+  // The color holding the largest share of homes; a tie goes to the worse color.
+  const majority = (["red", "yellow", "green"] as Color[]).reduce((best, col) => (shares[col] > shares[best] + 1e-12 ? col : best), "red" as Color);
+  // Ruling 3: "mixed" whenever red counties hold the register's share of homes or more (a red majority included).
+  const mixed = shares.red >= reg.rollup.mixed_marker.red_share_at_least;
   const r3 = (x: number) => +x.toFixed(3);
   const sh = { green: r3(shares.green), yellow: r3(shares.yellow), red: r3(shares.red) };
   const tail = ` (homes-weighted: green ${Math.round(sh.green * 100)}%, yellow ${Math.round(sh.yellow * 100)}%, red ${Math.round(sh.red * 100)}%${mixed ? "; mixed" : ""})`;
@@ -212,7 +215,8 @@ export function rollUp(c: Check, reg: Register, parts: { entry: Entry; weight: n
 function lensStatus(entries: Entry[]): LensResult["status"] {
   const colored = entries.filter((e) => e.view === "colored" && e.color);
   if (colored.length) return colored.reduce((w, e) => (RANK[e.color!] > RANK[w] ? e.color! : w), "green" as Color);
-  return entries.some((e) => e.view === "interim_likely_understated") ? "interim" : "not_assessed";
+  if (entries.some((e) => e.view === "interim_likely_understated")) return "interim";
+  return entries.some((e) => e.view === "no_input") ? "no_input" : "not_assessed";
 }
 
 const applies = (c: Check, kinds: string[]) => c.applies_to.some((k) => kinds.includes(k));
@@ -230,8 +234,13 @@ export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block
   };
   const counties = ((blockData(run, block)?.counties as any[] | undefined) ?? []).map((x) => ({ geoid: String(x.geoid), name: String(x.name ?? ""), homes: Math.max(0, p50(x.five_year_total) ?? 0) }));
   const fips = String(run["state_fips"]);
+  // The model's long-range block covers the benchmark scenarios only; for other blocks its two checks have no input.
+  const LR_CHECKS = new Set(["market.five_year_balance", "market.long_range"]);
+  const lrCovers = [...idx["lr"]!.values()].some((x) => x && typeof x === "object" && block.block in x);
+  const noLR = (c: Check) => entry(c, null, {}, " (the run's long-range block does not cover this block)");
   const lawLimited = !law.reach && !law.loopholes;
-  const basis = (lensId: string) => lensId === "money" || lensId === "builder" ? "interim basis" : lensId === "rules" && (lawLimited || (block.bill && !law.loopholes?.findings?.[block.bill])) ? "limited" : "full";
+  const basis = (lensId: string) => lensId === "money" || lensId === "builder" ? "interim basis"
+    : lensId === "rules" && (lawLimited || (block.bill && !law.loopholes?.findings?.[block.bill])) ? "limited" : lensId === "market" && !lrCovers ? "limited" : "full";
   const perCounty = new Map<string, Map<string, Entry>>(); // check id -> geoid -> entry
   for (const lens of reg.lenses) for (const c of lens.checks) if (c.level === "county" && !unassessed(c)) {
     const m = new Map<string, Entry>();
@@ -240,7 +249,7 @@ export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block
   }
   const build = (kinds: string[], countyEntry: (c: Check) => Entry, resultLevel: (c: Check) => Entry) =>
     reg.lenses.map((lens) => {
-      const checks = lens.checks.map((c) => !applies(c, kinds) ? NOT_APPLICABLE(c) : unassessed(c) ? NOT_ASSESSED(c) : c.level === "county" ? countyEntry(c) : resultLevel(c));
+      const checks = lens.checks.map((c) => !applies(c, kinds) ? NOT_APPLICABLE(c) : unassessed(c) ? NOT_ASSESSED(c) : LR_CHECKS.has(c.id) && !lrCovers ? noLR(c) : c.level === "county" ? countyEntry(c) : resultLevel(c));
       return { id: lens.id, name: lens.name, status: lensStatus(checks), basis: basis(lens.id), checks };
     });
   const stateKinds = block.kind === "scenario" ? ["state", "scenario"] : [block.kind];
@@ -254,10 +263,13 @@ export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block
   const dkey = block.block === "adu_all_types_scenario" ? "adu_all_types" : block.block;
   for (const chamber of ["lower", "upper"] as const) for (const d of (run["district_increments"]?.[chamber] as any[] | undefined) ?? []) {
     if (!d?.homes_added_five_year || !(dkey in d.homes_added_five_year)) continue;
-    const parts = ((d.parts as any[] | undefined) ?? []).map((p) => ({ geoid: String(p.geoid), share: num(p.share) ?? 0 }));
+    // Each county part is weighted by the homes the block adds there: the district's share of the county x the county's homes.
+    const homes = new Map(counties.map((k) => [k.geoid, k.homes]));
+    const parts = ((d.parts as any[] | undefined) ?? []).map((p) => ({ geoid: String(p.geoid), weight: (num(p.share) ?? 0) * (homes.get(String(p.geoid)) ?? 0) }));
+    const reached = d.homes_added_five_year[dkey]?.reached !== false;
     out.push({ id: `${block.id}.${chamber}.${d.district}`, kind: "district", label: `${block.label}: ${chamber === "lower" ? "House" : "Senate"} district ${d.district}`, state_fips: fips,
       block: block.block, product: block.product, geography: { level: "district", id: String(d.district), chamber },
-      lenses: build(["district"], (c) => counties.length ? rollUp(c, reg, parts.map((p) => ({ entry: perCounty.get(c.id)!.get(p.geoid) ?? entry(c, null, {}), weight: p.share }))) : noCounties(c), NOT_APPLICABLE) });
+      lenses: build(["district"], (c) => !reached ? entry(c, null, {}, " (the block does not reach this district)") : counties.length ? rollUp(c, reg, parts.map((p) => ({ entry: perCounty.get(c.id)!.get(p.geoid) ?? entry(c, null, {}), weight: p.weight }))) : noCounties(c), NOT_APPLICABLE) });
   }
   return out;
 }
