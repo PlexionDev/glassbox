@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loadInputs, PACKAGE_VERSION, SCHEMAS } from "./inputs.ts";
 import { loadRegister, registerErrors, registerMarkdown } from "./thresholds.ts";
-import { maskedPassFail, reviewLenses, type Block, type Product, type Subsidy } from "./lenses.ts";
+import { reviewLenses, type Block, type Product, type Subsidy } from "./lenses.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -68,14 +68,13 @@ export function main(argv: string[]): number {
       const loaded = Object.fromEntries(Object.entries(st.runs).map(([k, f]) => [k, loadInputs({ run: join(root, f), lawReach: law("reach"), lawLoopholes: law("loopholes"), lawDurability: law("durability"), root })]));
       const masked = Object.values(loaded).some((v) => v.record.masked);
       if (masked) {
-        // D-157: a no-inspection state's run is not read, so no lens is computed; the output names the state and the
-        // inputs' hashes only. Pass/fail per lens (maskedPassFail) waits for Paul's ruling on computing it in memory
-        // before the fresh cases are scored.
+        // D-157: a no-inspection state's run is not read and no lens is computed (D-237 amendment); the output names
+        // the state and the inputs' hashes only, until the fresh cases are scored and Paul lifts the masking.
         const out = join(outDir, `${st.abbr.toLowerCase()}.json`);
         writeFileSync(out, JSON.stringify({ kind: "glassbox.lens_results", lenses_package_version: PACKAGE_VERSION, register: reg.version, state_fips: fips, masked: true,
-          view: "pass_fail_only", pass_fail: null, note: "withheld (D-157): pass/fail is not computed until Paul rules on computing it before the fresh cases are scored",
+          view: "pass_fail_only", pass_fail: null, note: "withheld until the no-inspection rule lifts (D-157)",
           inputs: Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record])) }) + "\n");
-        console.log(`${st.abbr}: no-inspection state (D-157): nothing read; pass/fail withheld -> ${out}`);
+        console.log(`${st.abbr}: no-inspection state (D-157): withheld until the no-inspection rule lifts (D-157) -> ${out}`);
         continue;
       }
       const results = st.blocks.flatMap((b) => reviewLenses(loaded[b.run]!.run!, loaded[b.run]!.law, reg, b, cfg.products, subsidies));

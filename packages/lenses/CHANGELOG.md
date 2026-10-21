@@ -32,7 +32,7 @@ The lenses package has its own version, independent of the forecasting model and
   - yellow 1.15–1.25;
   - green at 1.25 or above (Freddie Mac);
   - graded sourced.
-- Masked states: compute reads nothing and withholds pass/fail until Paul rules on computing it before the fresh cases are scored.
+- Masked states: compute reads nothing and computes no lens. They show "withheld until the no-inspection rule lifts (D-157)" until the fresh cases are scored and Paul lifts the masking.
 
 ## 0.1.0 — 2026-10-20 (D-237)
 

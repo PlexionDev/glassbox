@@ -58,8 +58,9 @@ colors: >-
   result. Bottleneck rules are V4.
 
 masked_view: >-
-  For a no-inspection state (D-157: WA, NC, MI, MT) every lens shows pass or fail only: pass = green or yellow,
-  fail = red. No value, reason with a number, or threshold position is shown until the rule is lifted.
+  For a no-inspection state (D-157: WA, NC, MI, MT) no run file is read and no lens is computed: every result shows
+  "withheld until the no-inspection rule lifts (D-157)" until the fresh cases are scored and Paul lifts the masking
+  (D-237 amendment). When computed, a masked state's lenses show pass or fail only: pass = green or yellow, fail = red.
 
 rollup:
   rule: >-
@@ -482,7 +483,7 @@ lenses:
           of (1 − equity_share) × cost (cost floor per home) and max_ltv × value (market value of a new home).
         units: ratio
         rule: {kind: numeric, direction: higher_is_better, green: 1.25, red: 1.15}
-        bands: {green: "Income covers the payment 1.25 times or more (the agency conventional minimum).", yellow: "1.15–1.25: only the most lenient published minimum (FHA) is met.", red: "Under 1.15: below every published minimum found; rent does not cover the loan at current rates."}
+        bands: {green: "Income covers the payment 1.25 times or more (the agency conventional minimum).", yellow: "1.15–1.25: only the most lenient published minimum (FHA) is met.", red: "Under 1.15: below every published lender minimum found."}
         source:
           type: lending_convention
           citation: >-

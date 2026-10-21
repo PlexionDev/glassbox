@@ -148,7 +148,8 @@ test("masked states through compute: the run is not read, nothing but the input 
     assert.equal(doc.view, "pass_fail_only");
     assert.ok(!("results" in doc));
     assert.ok(!/450000|0\.88|\breason\b|"value"/.test(JSON.stringify(doc)), "no value or reason written");
-    assert.equal(doc.pass_fail, null, "pass/fail withheld until Paul rules (the run is not read)");
+    assert.equal(doc.pass_fail, null, "withheld: the run is not read");
+    assert.equal(doc.note, "withheld until the no-inspection rule lifts (D-157)");
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

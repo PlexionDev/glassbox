@@ -34,7 +34,7 @@ The checks are calculated from documented thresholds. They do not forecast, and 
 - **Partial inputs:**
   - Money and Builder are labeled **"interim basis"** until the developer-choice layer is adopted.
   - Rules is labeled **"limited"** when the state has no law-package reach or loophole output.
-  - For a no-inspection state (D-157, `masked-states.json`), no result value is read and every lens shows **pass/fail only**.
+  - For a no-inspection state (D-157, `masked-states.json`), no run file is read and no lens is computed: results show **"withheld until the no-inspection rule lifts (D-157)"**. After the rule lifts, a lens shows pass/fail only.
 - **Model goldens unchanged.** `tests/golden.test.ts` runs the offline golden check in two copies of the repo, one with this package and one without. Both copies must match the committed goldens, and their run files must be byte-identical.
 
 ## Threshold register (V2)
@@ -64,7 +64,7 @@ A check gives one of these outcomes:
 - no input;
 - not applicable.
 
-Each outcome comes with a one-line reason. County checks roll up by homes, and a result is marked "mixed" when red counties hold 10% or more of its homes. A lens's status is its worst colored check. Masked states get pass/fail only.
+Each outcome comes with a one-line reason. County checks roll up by homes, and a result is marked "mixed" when red counties hold 10% or more of its homes. A lens's status is its worst colored check. Masked states are withheld until the no-inspection rule lifts (D-157).
 
 ## Commands
 
