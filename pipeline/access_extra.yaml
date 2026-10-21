@@ -19,3 +19,22 @@ hosts:
   - host: codeload.github.com
     used_by: "adapters/national/gtfs_frequent_stops.py (D-241 - each transit provider's recorded access and licence, from MobilityData's mobility-database-catalogs repository)"
     terms_basis: "Catalogue metadata CC0 1.0 (MobilityData repository README); GitHub serves repository archives to anonymous clients; robots.txt checked by the guard"
+  - host: www.govinfo.gov
+    used_by: pipeline/rules_register.py (P3 dated rules register, D-248; CFR annual editions and the U.S. Code, section files)
+    terms_basis: "U.S. Government Publishing Office, govinfo: official U.S. Government works, not subject to copyright (17 U.S.C. 105); robots.txt checked by the guard (2026-10-21)"
+  - host: www.hud.gov
+    used_by: pipeline/rules_register.py (P3, D-248; Mortgagee Letter 2025-23 and Handbook 4000.1)
+    terms_basis: "U.S. Government work (17 U.S.C. 105); public program documents of HUD's Office of Housing; robots.txt checked by the guard (2026-10-21)"
+  - host: apps.hud.gov
+    used_by: pipeline/rules_register.py (P3, D-248; FHA forward mortgage limit files from the CHUMS file-layouts page)
+    terms_basis: "U.S. Government work (17 U.S.C. 105); HUD posts the county limit files for download (pub/chums/file_layouts.html); robots.txt checked by the guard (2026-10-21)"
+  - host: www.pa.gov
+    used_by: pipeline/rules_register.py (P3, D-248; Department of Labor & Industry Uniform Construction Code pages)
+    terms_basis: "Commonwealth of Pennsylvania public website; the footer links only privacy, security, accessibility and social-media policies, none of which restricts reading or reusing public program pages (checked 2026-10-21); quoted with citation; robots.txt checked by the guard"
+  - host: gc.nh.gov
+    used_by: pipeline/rules_register.py (P3, D-248; RSA 155-A:1 and 155-A:2)
+    terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json nh_gc, 2026-10-18): no terms-of-use page; official statute text, a public record; one request per 11 seconds"
+  - host: www.palegis.us
+    used_by: pipeline/rules_register.py (P3, D-248; Pennsylvania Construction Code Act, Act 45 of 1999 as amended)
+    terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json palegis, Legal Notices 2026-10-18): no clause restricts automated access or reuse; official legislative text"
+

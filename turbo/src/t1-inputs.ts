@@ -13,6 +13,7 @@ import { countyFeeDraws, drawParameters, get, makeRng, quantile, sample, validat
 import { dropSealed } from "../../cli/sealed.ts";
 import { CELLS, evaluate, ownerChannelDraws, type CountyInputs, type DrawInputs } from "./options.ts";
 import { layerVintage, originInfoDate, type LayerInput } from "./vintage.ts";
+import { ruleIdsForUnits, rulesInForce, type RulesRegister } from "./rules.ts";
 
 /** P1 fix 6 (D-245): the layer inputs dated by publication (turbo/assumptions/layer_input_vintages.json). */
 export const layerInputs = (file = "turbo/assumptions/layer_input_vintages.json"): LayerInput[] => (JSON.parse(readFileSync(file, "utf8")) as { inputs: LayerInput[] }).inputs;
@@ -125,7 +126,13 @@ export async function loadT1Inputs(opt: T1Options) {
   const draws = Array.from({ length: DRAWS }, (_, d) => drawAt(d));
   // P1 fix 6 (D-245): this origin's vintage label (strict only if every dated layer input was published by its information date)
   const vintage = { origin: lastYear, information_date: originInfoDate(lastYear), ...layerVintage(originInfoDate(lastYear), layerInputs()) };
-  return { files, P, g, fixed, SHRINK_UNITS, acs, area, permits, dropped, lastYear, recent, T0, rates, sources, counties, draws, vintage };
+  // P3 (D-248): the code, accessibility and lending rules in force at this origin (validation/rules_register.json). Recorded
+  // only: no number here reads them (the model's current thresholds are compared with the register in model_thresholds).
+  const register = JSON.parse(readFileSync("validation/rules_register.json", "utf8")) as RulesRegister;
+  const at = rulesInForce(register, { jurisdiction: STATE, date: vintage.information_date });
+  const rules = { date: vintage.information_date, in_force: at.inForce.map((r) => r.id), unknown: at.unknown.map((u) => `${u.rule.id} (${u.why})`),
+    by_units: Object.fromEntries([1, 2, 4, 12, 30].map((u) => [u, ruleIdsForUnits(register, STATE, vintage.information_date, u)])) };
+  return { files, P, g, fixed, SHRINK_UNITS, acs, area, permits, dropped, lastYear, recent, T0, rates, sources, counties, draws, vintage, rules };
 }
 
 /** Per-draw owner wanting-to-build rate for a state: the Northeast-centred t1_owner_want_rate draws scaled by the state's
