@@ -47,25 +47,41 @@ def case_overrides(case_id: str, prod: set[str]) -> dict:
 
 
 CLASSES = ROOT / "validation/overlay_field_classes.json"
-SCORED_BEFORE_D252 = {"ca_adu_2017", "mpls_2040_2019", "nh_adu_2017", "portland_rip_2020", "houston_lot_size_2013", "austin_home_2023"}
+SCORED_BEFORE_D252 = set(json.loads(LABELS.read_text())["cases"]) if LABELS.exists() else set()  # labelled override (D-252)
 SMOKE = {"smoke_pittsburgh_2016"}  # harness check only: never pre-registered or scored
 
 
-def overlay_classes(case_id: str) -> dict[str, list[str]]:
-    """D-253: each field of a case's overlay as fact, setting or pending (ambiguous, for Paul). Field names only."""
+def overlay_files(case_id: str) -> list[Path]:
+    """Every refit overlay file in a case folder (overlay.yaml and any other file --overlay could name)."""
+    out = []
+    for f in sorted((ROOT / f"validation/retrocasts/{case_id}").glob("*.yaml")):
+        d = yaml.safe_load(f.read_text())
+        if isinstance(d, dict) and str(d.get("version", "")).startswith("retrocast-refit"):
+            out.append(f)
+    return out
+
+
+def overlay_classes(case_id: str, path: Path | None = None) -> dict[str, list[str]]:
+    """D-253: each field of a case's overlay as fact, setting or pending (ambiguous, for Paul). A fact must be listed as
+    one, not pending for the case, and read as a rule value, fixed (as cli/override-settings.ts and cli/run.ts)."""
     c = json.loads(CLASSES.read_text())
     pending = set(c["ambiguous_pending_paul"])
-    o = yaml.safe_load((ROOT / f"validation/retrocasts/{case_id}/overlay.yaml").read_text()) or {}
+    o = yaml.safe_load((path or ROOT / f"validation/retrocasts/{case_id}/overlay.yaml").read_text()) or {}
     out: dict[str, list[str]] = {"fact": [], "setting": [], "pending": []}
     for q in o.get("parameters") or []:
         i = q["id"]
         if i in pending or f"{i}@{case_id}" in pending:
             out["pending"].append(i)
-        elif i in c["facts"]:
+        elif i in c["facts"] and q.get("evidence") == "rule" and (q.get("distribution") or {}).get("type") == "fixed":
             out["fact"].append(i)
         else:
             out["setting"].append(i)
     return out
+
+
+def overlay_pending_marked(path: Path) -> bool:
+    st = str((yaml.safe_load(path.read_text()) or {}).get("status", ""))
+    return st.startswith("pending") and "D-253" in st
 
 
 def labels() -> None:

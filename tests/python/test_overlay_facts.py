@@ -16,15 +16,31 @@ FRESH = [c["id"] for c in json.loads((ROOT / "validation/retrocasts/fresh_cases.
 
 
 def case_folders() -> list[str]:
-    return sorted(p.parent.name for p in (ROOT / "validation/retrocasts").glob("*/overlay.yaml"))
+    return sorted(p.name for p in (ROOT / "validation/retrocasts").iterdir() if p.is_dir() and ov.overlay_files(p.name))
 
 
 def test_no_overlay_sets_a_model_setting():
-    """Fresh cases and every future retrocast: an overlay field that is not a case fact fails. The six cases scored before
-    D-252 (labelled 'override settings, not production') and the smoke case (never scored) are the only exceptions."""
-    bad = {c: ov.overlay_classes(c)["setting"] for c in case_folders() if c not in ov.SCORED_BEFORE_D252 | ov.SMOKE}
-    bad = {c: s for c, s in bad.items() if s}
+    """Fresh cases and every future retrocast, every refit overlay file: a field that is not a case fact fails; a pending
+    field fails unless its overlay is marked pending under D-253 (which blocks pre-registration). The cases scored before
+    D-252 (validation/retrocasts/override_settings_labels.json) and the smoke case (never scored) are the only exceptions."""
+    assert len(ov.SCORED_BEFORE_D252) == 6
+    bad = {}
+    for c in case_folders():
+        if c in ov.SCORED_BEFORE_D252 | ov.SMOKE:
+            continue
+        for f in ov.overlay_files(c):
+            k = ov.overlay_classes(c, f)
+            v = k["setting"] + ([] if ov.overlay_pending_marked(f) else k["pending"])
+            if v:
+                bad[str(f.relative_to(ROOT))] = v
     assert not bad, f"overlays set model settings (D-253): {bad}"
+
+
+def test_a_fact_must_read_as_a_rule_value(tmp_path):
+    f = tmp_path / "overlay.yaml"
+    f.write_text("version: retrocast-refit-x\nparameters:\n  - id: parking_spaces_required_per_unit\n    value: 1.5\n"
+                 "    distribution: { type: uniform, min: 1, max: 2 }\n    evidence: judgment\n")
+    assert ov.overlay_classes("x", f)["setting"] == ["parking_spaces_required_per_unit"]
 
 
 def test_fresh_overlays_pass_as_classified_with_pending_fields_marked():

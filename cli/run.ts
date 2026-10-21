@@ -23,7 +23,7 @@
 import { factsFor, overridingPins, settingsFor, type Settings } from "./override-settings.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { basename, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { assertAduTuningRows } from "./adu-lock.ts";
@@ -527,6 +527,7 @@ if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.te
 const REFIT = values.refit;
 let SETTINGS: Settings = { status: "production" }; // D-252: set once the assumptions and pins are read
 let OVERLAY_IDS: { replaced: string[]; added: string[] } | undefined;
+let OVERLAY_RULE_FIXED = new Set<string>();
 const RANGE_ERRORS_PATH = REFIT ? `${REFIT}/baseline_range_errors.json` : "validation/baseline_range_errors.json";
 if (REFIT && !existsSync(RANGE_ERRORS_PATH)) throw new Error(`--refit ${REFIT}: ${RANGE_ERRORS_PATH} missing (python -m pipeline.retrocast refit <case>)`);
 // Tables that exist only in as-of builds (or only matter there) and shape the forecast: hashed into the run ID too.
@@ -619,6 +620,8 @@ function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
     }
     if (added.parameters.length) files.push(added);
     OVERLAY_IDS = { replaced: replacedIds, added: added.parameters.map((q) => q.id) };
+    // D-253: a case fact must also read as one: a rule value, fixed (not a judged or ranged value under a fact's name).
+    OVERLAY_RULE_FIXED = new Set(overlay.parameters.filter((q) => q.evidence === "rule" && q.distribution?.type === "fixed").map((q) => q.id));
   } else if (overlayPath && values.overlay !== "overlay.yaml") throw new Error(`--overlay ${values.overlay}: not found in --refit ${REFIT}`);
   return { files, texts };
 }
@@ -689,11 +692,14 @@ async function main(): Promise<void> {
   // D-252: a retrocast runs on production settings only; an overlay setting or a --set pin on an assumption (other than
   // the challenge's scenario definitions and the start year) is an override, allowed only with --override-settings.
   const pinnedOverrides = REFIT ? overridingPins([...pinsAll.keys()], new Set(bench.parameters.map((q) => q.id)), new Set(files.flatMap((f) => f.parameters.map((q) => q.id)))) : [];
-  // D-253: overlay case facts are not overrides; a fresh case never takes --override-settings.
-  const caseId = asOf?.case_id as string | undefined;
-  const freshIds = (JSON.parse(readFileSync("validation/retrocasts/fresh_cases.json", "utf8")) as { cases: { id: string }[] }).cases.map((c) => c.id);
+  // D-253: overlay case facts are not overrides; a fresh case never takes --override-settings. The case is the --refit
+  // folder's name (and must be the as-of build's case); no refit, no case.
+  const caseId = REFIT ? basename(REFIT.replace(/\/+$/, "")) : undefined;
+  if (caseId && asOf && asOf.case_id !== caseId) throw new Error(`--refit ${REFIT}: case ${caseId} is not the as-of build's case ${asOf.case_id} (D-253)`);
+  const freshIds = REFIT ? (JSON.parse(readFileSync("validation/retrocasts/fresh_cases.json", "utf8")) as { cases: { id: string }[] }).cases.map((c) => c.id) : [];
+  const caseFacts = REFIT ? new Set([...factsFor(caseId)].filter((id) => OVERLAY_RULE_FIXED.has(id))) : new Set<string>();
   SETTINGS = settingsFor(OVERLAY_IDS || pinnedOverrides.length ? { replaced: OVERLAY_IDS?.replaced ?? [], added: OVERLAY_IDS?.added ?? [], pinned: pinnedOverrides } : undefined, values["override-settings"], REFIT ? `--refit ${REFIT}` : "this run",
-    { facts: factsFor(caseId), fresh: !!caseId && freshIds.includes(caseId) });
+    { facts: caseFacts, fresh: !!caseId && freshIds.includes(caseId) });
   const damping = param(base, "trend_damping");
   const productionDraws = v(base, "draws");
   const draws = values.draws ? Number(values.draws) : values.live ? LIVE_DRAWS : productionDraws;

@@ -12,7 +12,8 @@
 # Mapping of TC-5-20's provisions to the model and the bias direction of each unmodelled one: approval_summary.md.
 version: retrocast-refit-raleigh_missing_middle_2021
 # D-253 (Paul, 2026-10-21): facts allowed, settings blocked. The 11 general values were model settings and are removed;
-# every model setting comes from production. place_sf_only_share is pending Paul (fact or setting, see the field table).
+# every model setting comes from production (the comments above describe the D-210 overlay, whose settings are gone).
+# Pending Paul (fact or setting): see docs/FRESH-CASE-OVERLAY-FIELDS.md.
 status: "pending: Paul reviews the field classes (docs/FRESH-CASE-OVERLAY-FIELDS.md, D-253); model settings removed, every setting now comes from production"
 parameters:
   - id: place_sf_only_share
