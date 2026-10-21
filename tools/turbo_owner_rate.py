@@ -63,7 +63,7 @@ def build() -> dict:
             "rate_per_qualified_household_per_year": round(owner_starts / qualified, 6),
             "treasury_10y": treasury, "owner_terms": {"mortgage_spread": spread, "down_share": down, "payment_to_income": limit, "new_value_ratio_where_unpublished": ratio},
             "counties_read": acs.height, "counties_skipped_missing_income_or_value": skipped,
-            "basis": "ability to pay is judged on the new home's value; T1's owner channel applies the same basis (turbo/src/options.ts ownerChannelDraws), so households × share × rate summed over the region reproduces the SOC starts by construction",
+            "basis": "ability to pay is judged on the new home's value; T1's owner channel applies the same basis (turbo/src/options.ts ownerChannelDraws), so households × share × rate summed over the region reproduces the SOC starts by construction at the centre terms and the latest Treasury, before T1's value-beats-cost gate (T1 varies the terms per draw and sets the channel to zero where value does not beat cost)",
             "method": "owner-commissioned SF starts (contractor-built + owner-built, Census SOC) ÷ households able to carry a new home at the county's new-home value (ACS), Northeast",
             "grade": "derived from published data (Census SOC; ACS), with judgment in the owner terms (T1 centres, read from turbo/assumptions/t1_judgment.yaml) and a log-normal income fit through the ACS median and 80th percentile; SOC starts are rounded to thousands (about ±1.5 thousand on 22 thousand, roughly 7%)"}
 

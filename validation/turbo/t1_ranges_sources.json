@@ -294,6 +294,8 @@
   "publisher": "NBER Working Paper 23833 (Glaeser and Gyourko)",
   "quote": "This implies gross margins of about 17 percent",
   "grade": "sourced",
-  "robots_terms_basis": "NBER working paper, read for verification only, quoted under 15 words"
+  "robots_terms_basis": "NBER working paper, read for verification only, quoted under 15 words",
+  "status": "read",
+  "note": "same guarded read of NBER w23833 as glaeser_gyourko_w23833 (host www.nber.org in validation/turbo/guard_hosts_t0_t1.json); the quote is from that text"
  }
 ]

@@ -259,6 +259,7 @@ export const POOLS: Record<"for_sale_builder" | "rental_investor", readonly Opti
  *  Per draw: homes a year = households × share able to pay for the new home (ownerAffordShare on the home's value, the
  *  basis the wanting rate was calibrated on; tools/turbo_owner_rate.py) × the wanting rate, and only in a draw where an
  *  owner-commissioned home's value beats its cost on some vacant lot of the county. */
-export function ownerChannelDraws(households: number, valueBeatsCost: boolean[], value: number, c: CountyInputs, draws: DrawInputs[], want: ArrayLike<number>): Float64Array {
-  return Float64Array.from(draws, (d, i) => (valueBeatsCost[i] ? households * ownerAffordShare(value, value, c, d).share * want[i]! : 0));
+export function ownerChannelDraws(households: number, valueBeatsCost: boolean[], value: number | ArrayLike<number>, c: CountyInputs, draws: DrawInputs[], want: ArrayLike<number>): Float64Array {
+  const v = (i: number) => (typeof value === "number" ? value : value[i]!);
+  return Float64Array.from(draws, (d, i) => (valueBeatsCost[i] ? households * ownerAffordShare(v(i), v(i), c, d).share * want[i]! : 0));
 }

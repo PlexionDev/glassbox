@@ -177,7 +177,7 @@ async function main(): Promise<void> {
   const stateDraws = new Float64Array(DRAWS);
   const ownerCounty = counties.map((c) => {
     const beats = draws.map((d, i) => vacantCells.some((cell) => (evaluate("new_sf_owner", cell, { ...c.base, feePerUnit: c.fee[i]! } as CountyInputs, d).m ?? -1) > 0));
-    const value = c.base.newHomeValue ?? c.base.medianValue * fixed("t1_new_sf_value_ratio");
+    const value = draws.map((d) => c.base.newHomeValue ?? c.base.medianValue * d.newSfValueRatio); // per draw, as evaluate uses it
     const homes = ownerChannelDraws(c.households, beats, value, { ...c.base, feePerUnit: 0 } as CountyInputs, draws, want);
     homes.forEach((v, i) => { stateDraws[i]! += v; });
     return { geoid: c.geoid, households: c.households, share_of_draws_value_beats_cost: +(beats.filter(Boolean).length / beats.length).toFixed(3),
