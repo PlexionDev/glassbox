@@ -28,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # run as a scri
 from adapters.national.census_acs_seq import STATE_DIRS
 from pipeline.http import sha256_of
 from pipeline.retrocast import build_acs
+from pipeline.sealed import read_county_permits
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/t3_acs"
@@ -57,7 +58,7 @@ def build(v: int, skip: set[str] = frozenset()) -> dict:
     od.mkdir(exist_ok=True)
     counties.write_parquet(od / "acs5_housing.parquet", compression="snappy")
     pl.read_parquet(P / "county_land_area.parquet").write_parquet(od / "county_land_area.parquet", compression="snappy")
-    pl.read_parquet(P / "permits_county_annual.parquet").filter(pl.col("year") <= o).write_parquet(od / "permits_county_annual.parquet", compression="snappy")
+    read_county_permits(P / "permits_county_annual.parquet").filter(pl.col("year") <= o).write_parquet(od / "permits_county_annual.parquet", compression="snappy")  # sealed county-years dropped (D-087)
     pl.read_parquet(P / "treasury_yields_annual.parquet").filter(pl.col("year") <= o, ~pl.col("partial_year")).write_parquet(od / "treasury_yields_annual.parquet", compression="snappy")
     return {"vintage": v, "origin": o, "newest_year_built_band_from": newest, "states": len(states), "states_not_built": sorted(skip), "counties": counties.height,
             "built": {str(p.relative_to(ROOT)): sha256_of(p) for p in [acs_path, *sorted(od.glob("*.parquet"))]},
