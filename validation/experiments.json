@@ -6235,7 +6235,7 @@
     "field_diff": "validation/experiments/e176/golden_field_diff.json",
     "pass": true
    },
-   "decision": "keep",
+   "decision": "passed, not adopted",
    "note": "Adopted by its registered rule, scored once. Suburban and urban sit 1.1 and 1.2 points under 70%, inside the 2-point county margin and 2 SEs. The label is lifted for runs carrying E-176.",
    "closed": "2026-10-21",
    "deviation_after_score": {
@@ -6247,6 +6247,10 @@
      "the run ID now hashes cli/district-increments.ts (it did not, so a change to the split altered outputs under the same run ID)"
     ],
     "status": "implementation of the adopted method; not scored; disclosed here and in D-241"
+   },
+   "not_adopted": {
+    "by": "Paul (2026-10-21)",
+    "reason": "its post-score change moves scored numbers (post-score diagnostic); superseded by E-177 (the disclosed third look); production district outputs stay on the pre-E-176 basis until E-177 passes"
    }
   }
  ]

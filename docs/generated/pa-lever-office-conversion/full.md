@@ -3,7 +3,7 @@
 
 # Pennsylvania: Office-to-residential conversion with a capped gap grant, estimated effect relative to no conversion programme, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">3819caec0642</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
+Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
 
 ## Bottom line
 
@@ -139,7 +139,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">3819caec0642</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">4ad150e3b5c8b2ef</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>.
+Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4d2132214f49</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">c29ee32d93ddef66</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

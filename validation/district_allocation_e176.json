@@ -106,5 +106,11 @@
   },
   "rule": "pooled and each class: inside 70-90% or outside by no more than 2 points (D-211 county margin) AND by no more than 2 state-clustered SEs",
   "pass": true
+ },
+ "adopted": false,
+ "not_adopted": {
+  "by": "Paul (2026-10-21)",
+  "ruling": "E-177: register the changed split as a disclosed third look, push the registration before scoring, score it once, and adopt it only if it passes. Keep the District ranges likely understate uncertainty label until a split is adopted",
+  "reason": "E-176 passed its registered rule, but the post-score change (two components in the basis-place counties, common random numbers) moves scored numbers (validation/experiments/e176/postscore_diagnostic.json); it is superseded by E-177, so E-176 is not adopted"
  }
 }

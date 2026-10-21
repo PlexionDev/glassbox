@@ -42,11 +42,16 @@ def test_county_and_state_rows_unchanged(tmp_path):
     assert sum(w_on[k] > w_off[k] for k in w_off) >= len(w_off) / 2
     # the gate: by default a split applies only after its passing score (E-172 failed; E-176 passed and is adopted)
     rep = json.loads((ROOT / "validation/district_allocation.json").read_text())
-    e176p = ROOT / "validation/district_allocation_e176.json"
-    e176 = json.loads(e176p.read_text()) if e176p.exists() else {}
+    adopted = None  # a split applies by default only when its file records adopted: true (D-241)
+    for exp, f in (("E-177", "validation/district_allocation_e177.json"), ("E-176", "validation/district_allocation_e176.json")):
+        fp = ROOT / f
+        r = json.loads(fp.read_text()) if fp.exists() else {}
+        if r.get("score", {}).get("pass") is True and not r.get("score_void") and r.get("adopted") is True:
+            adopted = exp
+            break
     default = runs["default"]
-    if e176.get("score", {}).get("pass") is True and not e176.get("score_void"):
-        assert default["district_increments"]["allocation_uncertainty"]["experiment"] == "E-176"
+    if adopted:
+        assert default["district_increments"]["allocation_uncertainty"]["experiment"] == adopted
     elif rep.get("score", {}).get("pass") is True:
         assert "allocation_uncertainty" in default["district_increments"]
     else:

@@ -544,7 +544,9 @@ const ALLOC_E172 = ALLOC_RAW && (ALLOC_RAW.score?.pass === true || process.env.G
 const E176_FILE = "validation/district_allocation_e176.json";
 const E176_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(E176_FILE)
   ? (JSON.parse(readFileSync(E176_FILE, "utf8")) as { experiment: string; kappa_positive: Record<string, number>; zero_logit: Record<string, [number, number]>; score?: { pass?: boolean }; score_void?: unknown }) : undefined;
-const E176 = E176_RAW && E176_RAW.experiment === "E-176" && ((E176_RAW.score?.pass === true && !E176_RAW.score_void) || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-e176") ? E176_RAW : undefined;
+// D-241 (Paul 2026-10-21): E-176 passed but is not adopted (superseded by E-177); a split applies only when its file
+// records adopted: true, or when forced for tests and diagnostics.
+const E176 = E176_RAW && E176_RAW.experiment === "E-176" && ((E176_RAW.score?.pass === true && !E176_RAW.score_void && (E176_RAW as { adopted?: boolean }).adopted === true) || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-e176") ? E176_RAW : undefined;
 const ALLOC: { kappa: Record<string, number>; zero_logit?: Record<string, [number, number]>; experiment?: string } | undefined =
   E176 ? { kappa: E176.kappa_positive, zero_logit: E176.zero_logit, experiment: "E-176" } : ALLOC_E172;
 const ALLOC_SOURCE = E176 ? E176_FILE : ALLOC_FILE;

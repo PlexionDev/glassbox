@@ -1129,7 +1129,7 @@ def tornado_table(c: Ctx, r: str, sens: str, n: int = 5) -> tuple[list, list]:
 
 DISTRICT_CAVEAT = "District ranges likely understate uncertainty"  # D-241 (Paul 2026-10-21)
 # The experiment id of the adopted within-county district split ("" = none adopted); set only when its one score passed.
-ADOPTED_DISTRICT_SPLIT = "E-176"
+ADOPTED_DISTRICT_SPLIT = ""
 DISTRICT_TOP = 10  # rows per chamber in the full brief's district table (largest central increments); every district is in the run file and the app
 
 

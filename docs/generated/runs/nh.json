@@ -98,7 +98,7 @@
  },
  "reproduce": {
   "command": "make setup && make data-live && node cli/run.ts --state 33",
-  "model_code_sha256": "4ad150e3b5c8b2ef",
+  "model_code_sha256": "0ee2545c9a5f54e2",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -287,7 +287,7 @@
   ],
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "08eea1c59e3f",
+ "run_id": "af281a59626c",
  "scenarios": [
   {
    "increment_vs_baseline": {
@@ -322,9 +322,9 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 21,
-     "p50": 72,
-     "p90": 142
+     "p10": 19,
+     "p50": 58,
+     "p90": 111
     }
    },
    "scenario": "tod_benchmark"
@@ -419,8 +419,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 4755764,
-  "full_run_sha256": "1d09915fbf7e0a55db84b6be92db1dba4be3dbc7afdeedf3df5ab86e3e909788",
+  "full_run_bytes": 4742239,
+  "full_run_sha256": "c82e020158148bfc931a0bad9acf947e85b01db19c60c1e8ce58a130aecde299",
   "remake": "make briefs-runs"
  }
 }
