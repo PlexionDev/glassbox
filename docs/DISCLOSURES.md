@@ -70,6 +70,10 @@ This product uses the Federal Emergency Management Agency's OpenFEMA API, but is
 
 While checking the terms of Freddie Mac's Primary Mortgage Market Survey as a possible market-rate source for E-129 (2026-10-17), the pipeline's downloader (`pipeline.http`, project User-Agent) fetched the PMMS web page, the Freddie Mac terms page and the PMMS historical weekly workbook once each. Freddie Mac's Terms and Conditions (updated 2026-09-11) bar automated access to its site content without express permission and bar redistributing, publishing or commercially exploiting its Data without a written license. The workbook was deleted unopened, no PMMS value entered any file, fit or result, and PMMS is not a source of this project. E-129 uses FHFA's National Mortgage Database aggregate statistics (federal, public domain) instead.
 
+# Freddie Mac Multifamily Page: One Script Read, Removed (D-237 amendment, D-250)
+
+On 2026-10-20 the lending-guide citation check (`pipeline/citation_check.py`) read Freddie Mac's multifamily product snapshot, its robots file and its terms page once each through the project's downloader, to confirm the 1.25 debt coverage and 80% loan-to-value figures by pattern. Freddie Mac's terms bar automated access (read by hand 2026-10-21, D-249), and Paul's ruling of 2026-10-21 (D-250) is that Freddie Mac is stated in our own words, not quoted, and never fetched by script. The check and its record were removed; nothing from the page is stored, the figures were only stated; and the source guard now refuses every Freddie Mac host. Each figure has an allowed second source (12 CFR 43.17 and 12 CFR Part 34, Subpart D, Appendix A) except the mortgage-spread statistic, for which none was found.
+
 # Model v2 Bug Fixes and Vintage Labels (D-245)
 
 - **P1 fix 2a (2026-10-21):** a code comment in turbo/src/options.ts claimed that option margins are never ranked across builder types. The shelved choice layer's nests and the T4 diagnostic do rank them. The comment was corrected; no output changed (golden diff none: validation/d245/golden_diff_fix2a.json).

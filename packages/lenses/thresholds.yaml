@@ -128,7 +128,7 @@ parameters:
       type: judgment
       citation: >-
         Labeled judgment. For scale only: the model's 30-year mortgage spread over the 10-year Treasury is 1.8 points
-        (assumptions/value_gap.yaml vg_mortgage_spread_over_10y, Freddie Mac PMMS and Federal Reserve H.15, 2000–2026);
+        (assumptions/value_gap.yaml vg_mortgage_spread_over_10y, derived from Freddie Mac's survey series, stated in our own words and never fetched by script, with Federal Reserve H.15, 2000–2026; D-250: no allowed second source, see docs/LENSES-THRESHOLDS.md);
         loans on small rentals usually price above owner-occupied mortgages.
       verification: "The mortgage spread is the model's derived value; no lender rate sheet is cited."
     evidence_grade: judgment
@@ -154,13 +154,14 @@ parameters:
     source:
       type: judgment
       citation: >-
-        Labeled judgment, below the agency maximums: Freddie Mac Multifamily, Optigo Conventional Forwards product
-        snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf
-        (read 2026-10-20; values stated, not quoted, as Freddie Mac's terms require); HUD Mortgagee Letter 2025-03,
-        market-rate 221(d)(4) new construction maximum loan-to-cost 87%,
+        Labeled judgment, below the agency maximums: the supervisory limit for multifamily construction loans is 80%
+        (12 CFR Part 34, Subpart D, Appendix A, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml, read 2026-10-21);
+        Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%, stated in our own words, not quoted, and
+        never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md);
+        HUD Mortgagee Letter 2025-03, market-rate 221(d)(4) new construction maximum loan-to-cost 87%,
         https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20).
-      verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
-      guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
+      verification: "Pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use. Freddie Mac is stated in our own words, not quoted, and never fetched by script (D-250)."
+      guide_checks: [cfr_12_43_17_multifamily_dscr, cfr_12_34_appA_supervisory_ltv, hud_ml_2025_03_market_rate]
     evidence_grade: judgment
     review: signed_off
 
@@ -535,12 +536,14 @@ lenses:
             2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in
             its table row headed, quoted: "Market Rate (or LIHTC w/o Rent Advantage)",
             https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the
-            agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product
-            snapshot (09/25), minimum debt coverage 1.25x,
-            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as
-            Freddie Mac's terms require).
-          verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
-          guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
+            agency conventional minimum, which the federal banking agencies' credit risk retention rule sets as a debt
+            coverage ratio of 1.25 or more for a qualifying multifamily property loan (five or more units), 12 CFR 43.17,
+            https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml (read 2026-10-21). Freddie Mac
+            Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 1.25; that figure is stated in our
+            own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf
+            (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md).
+          verification: "Pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use. Freddie Mac is stated in our own words, not quoted, and never fetched by script (D-250)."
+          guide_checks: [cfr_12_43_17_multifamily_dscr, cfr_12_34_appA_supervisory_ltv, hud_ml_2025_03_market_rate]
         evidence_grade: sourced
         plausible_range: {green: [1.15, 1.25], red: [1.15, 1.25]}
         review: signed_off
@@ -566,14 +569,17 @@ lenses:
         source:
           type: lending_convention
           citation: >-
-            Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product
-            snapshot (09/25), maximum loan-to-value 80%,
-            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as
-            Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter
+            Red line = the supervisory maximum for construction lending on multifamily property, 80% of value: the
+            federal banking agencies' real estate lending guidelines, 12 CFR Part 34, Subpart D, Appendix A,
+            https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml (read 2026-10-21); the same table gives 85% for improved
+            property, and the credit risk retention rule's own limit for qualifying commercial real estate loans is
+            65% (12 CFR 43.17), a different test. Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%; that figure is stated in our
+            own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf
+            (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter
             2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green
             line is max_ltv (judgment, below the maximums).
-          verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
-          guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
+          verification: "Pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use. Freddie Mac is stated in our own words, not quoted, and never fetched by script (D-250)."
+          guide_checks: [cfr_12_43_17_multifamily_dscr, cfr_12_34_appA_supervisory_ltv, hud_ml_2025_03_market_rate]
         evidence_grade: derived
         plausible_range: {green: [0.70, 0.80], red: [0.80, 0.90]}
         review: signed_off

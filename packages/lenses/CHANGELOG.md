@@ -2,6 +2,13 @@
 
 The lenses package has its own version, independent of the forecasting model and the law package (LENSES-MOTOR-BUILD.md §4).
 
+## 0.5.0 addendum — 2026-10-21 (D-250)
+
+- Citation wording only; no threshold, value or color changed:
+  - Freddie Mac figures are stated in our own words, not quoted, and are no longer fetched by script (the script check on its multifamily page was removed).
+  - Debt coverage green 1.25 now cites 12 CFR 43.17 (same value); loan-to-value red 80% and `max_ltv` cite 12 CFR Part 34, Subpart D, Appendix A (same value), with the 85% improved-property limit and the 65% retention-rule limit recorded as differences.
+  - `lender_spread`: no allowed second source found.
+
 ## 0.5.0 — 2026-10-21 (D-246)
 
 - The five-year market balance is assessed again with option D, following Paul's ruling:

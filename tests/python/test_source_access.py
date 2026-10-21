@@ -27,9 +27,19 @@ def test_bls_only_documented_qcew_products():
             A.check(bad)
 
 
+def test_freddie_mac_is_denied_even_for_robots_and_gated_registration():
+    for u in ("https://www.freddiemac.com/pmms", "https://mf.freddiemac.com/docs/product/conventional_forwards.pdf",
+              "https://guide.freddiemac.com/robots.txt", "https://www.freddiemac.com/robots.txt"):
+        with pytest.raises(A.AccessRefused, match="D-250"):
+            A.check(u)
+        assert not A.is_robots_fetch(u)
+    with pytest.raises(A.AccessRefused, match="D-250"):
+        A.register_gated(["mf.freddiemac.com"], "test")
+
+
 def test_unregistered_host_is_refused():
     with pytest.raises(A.AccessRefused, match="no recorded terms basis"):
-        A.check("https://www.freddiemac.com/pmms")
+        A.check("https://www.example.org/pmms")
 
 
 def test_robots_disallow_refuses_a_registered_host(monkeypatch):

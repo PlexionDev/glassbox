@@ -1,6 +1,6 @@
 {
  "note": "Written by pipeline/citation_check.py from pipeline/citation_checks.json; pages read in memory, not stored.",
- "checked": "2026-10-20",
+ "checked": "2026-10-21",
  "sources": [
   {
    "id": "hud_hudclips",
@@ -8,10 +8,15 @@
    "terms_checked": "2026-10-20"
   },
   {
-   "id": "freddiemac_mf",
+   "id": "gpo_cfr",
    "access": "automated",
-   "terms_checked": "2026-10-20",
-   "terms_page_sha256": "1319c518be4d3fff9fabfc331aabf4aa0dee2eab092a97ce53be68b01bb5e6bb"
+   "terms_checked": "2026-10-21"
+  },
+  {
+   "id": "freddiemac_mf",
+   "access": "not_used",
+   "terms_checked": "2026-10-21",
+   "fetched": false
   },
   {
    "id": "fanniemae_mf",
@@ -35,18 +40,31 @@
    "finding": "FHA 221(d)(4) new construction, market rate: maximum loan-to-cost 87% and minimum DSCR 1.15 (previously 85% and 1.176)."
   },
   {
-   "id": "freddiemac_conventional_forwards",
-   "url": "https://mf.freddiemac.com/docs/product/conventional_forwards.pdf",
-   "document": "Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (dated 09/25)",
-   "page_sha256": "74658276c750bee27b33faa52931aeaeb9d8f96c290b5b17d1eb565173c814ec",
+   "id": "cfr_12_43_17_multifamily_dscr",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml",
+   "document": "12 CFR 43.17 Qualifying commercial real estate loans (credit risk retention; OCC, 2025 annual edition)",
+   "page_sha256": "f4d8c9b5ed8f88db074e0d158ef69af1fcd822103e7526f82782302ca09ffba9",
    "patterns": [
-    "\\(DCR\\)\\s*1\\.25x",
-    "\\(LTV\\)\\s*\\w+\\s*80%"
+    "DSC ratio of 1\\.25 or greater, if the loan is a qualifying multi-family property loan"
    ],
    "matched": true,
    "missing": [],
    "quote": null,
-   "finding": "Freddie Mac conventional forward commitment (new construction converting to a permanent loan): minimum debt coverage 1.25x, maximum loan-to-value 80%."
+   "finding": "Federal banking agencies' credit risk retention rule: a qualifying multifamily property loan (five or more units) must show a debt service coverage ratio of 1.25 or greater; its own loan-to-value limit for qualifying commercial real estate loans is 65%, a different test for a different purpose."
+  },
+  {
+   "id": "cfr_12_34_appA_supervisory_ltv",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml",
+   "document": "12 CFR Part 34, Subpart D, Appendix A, Interagency Guidelines for Real Estate Lending Policies (OCC, 2025 annual edition)",
+   "page_sha256": "bd3ae47d810b5d947fef70a8b6f694255e825a4295491b39ca3c00200af65aa9",
+   "patterns": [
+    "Construction: Commercial, multifamily, 1 and other nonresidential 80",
+    "Improved property 85"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "Supervisory loan-to-value limits: construction of commercial, multifamily and other nonresidential property 80%; improved property 85%."
   }
  ]
 }
