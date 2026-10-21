@@ -9,7 +9,8 @@
   "sealed": "sealed county-years (validation/sealed_county_years.json) are dropped from every permit table read; a row whose window touches one is dropped",
   "locked": "the locked demand counties (validation/locked_test_set.json locked.demand) are left out of every fit, score and noise pool: their 2010-2019 BPS counts are the denominator of the locked decennial absorption measure (pipeline/demand_validation_decennial.py:37-39); D-240 condition check; they are also left out of the state BPS valuation per unit and of the pooled thin-type shares",
   "fresh_and_sealed_cases": "no fresh case, no Raleigh or Grand Rapids file (validation/retrocasts/raleigh_*, grand_rapids_*, data/asof/grand_rapids_*), no Spokane note, nothing under permit-private",
-  "outcomes": "outcome years are read from data/processed/permits_county_annual.parquet only for scoring and for the training rows of later origins"
+  "outcomes": "outcome years are read from data/processed/permits_county_annual.parquet only for scoring and for the training rows of later origins",
+  "adu_lock": "the California ADU table is read only through cli/adu-lock.ts assertAduTuningRows: the 21 D-051 hold-out counties and the D-082 final-test county-years never enter"
  },
  "data_limits_declared": [
   "No national origin-safe ACS county vintages before 2021 are in the repository; origin-safe ACS exists only in the retrocast as-of folders, which cover each case's state plus California, Maryland and Oregon. T3 v1 therefore runs on those state-origins (units below). A national rolling-origin test needs the ACS 5-year county tables for 2009-2020 (about 0.5 GB per vintage through pipeline.retrocast.build_acs): a decision for Paul.",
@@ -142,7 +143,7 @@
    "portland_rip_2020": "county 41051, origin 2019, years 2021-2025; city share = Portland city's ACS single-family detached homes ÷ the county's; reform: duplex and fourplex constants raised to the 1-unit constant (where lower), parking spaces 0; scored: city 2-4 unit permits",
    "mpls_2040_2019": "county 27053, origin 2018, years 2020-2024; city share as above; reform: up to three homes (the fourplex option at 3 units) and duplex constants raised to the 1-unit constant, parking spaces 0; scored: city 2-4 unit permits",
    "austin_home_2023": "county 48453, origin 2022, years 2024-2025; city share = Austin city's single-family detached homes × 0.9376 (the case file's primary-county home share) ÷ Travis County's; reform: up to three homes (fourplex option at 3 units) and duplex constants raised to the 1-unit constant; scored: city 2-4 unit permits",
-   "ca_adu_2017": "California counties that are not locked and have an anchor, origin 2015, years 2018-2019; current law: ADU out; reform: ADU by right with the 1-unit constant; scored: those counties' ADUs (data/processed/ca_adu_county_year, HCD); the current model's statewide range scaled by those counties' share of California single-family detached homes (ACS 2015)"
+   "ca_adu_2017": "California counties that are not locked demand counties, not D-051 ADU hold-out counties (cli/adu-lock.ts; D-082 final-test county-years never read) and have an anchor, origin 2015, years 2018-2019; current law: ADU out; reform: ADU by right with the 1-unit constant; scored: those counties' ADUs (data/processed/ca_adu_county_year, HCD); the current model's statewide range scaled by those counties' share of California single-family detached homes (ACS 2015)"
   },
   "ranges": "2-4 unit cases: the layer's draws with the county 3-4 unit noise of its size band (3-year errors applied to the case window: declared); California ADUs: draws only",
   "ramp": "none (declared: the layer's yearly flows start in the first year)",

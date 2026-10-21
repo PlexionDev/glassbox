@@ -13,6 +13,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { drawParameters, get, makeRng, roomShareCentral } from "../model/index.ts";
 import { isMasked, maskedStates } from "./no-inspection.ts";
+import { assertAduTuningRows, loadAduLock } from "./adu-lock.ts";
 import { dropSealed } from "./sealed.ts";
 import { CELLS, evaluate, type Cell, type CountyInputs, type DrawInputs, type OptionId } from "../turbo/src/options.ts";
 import { CHOICE_OPTIONS, capScale, growthQuantiles, type NestScales } from "../turbo/src/choice.ts";
@@ -462,6 +463,9 @@ for (const R of RETRO) {
   const U = await prepUnit(R.folder, R.state, R.origin);
   const fit = fitted.get(`${R.state}|${R.origin}`)!;
   const T0 = U.T1.T0;
+  // California ADUs: the D-051 hold-out counties and the D-082 final-test county-years are never read (cli/adu-lock.ts)
+  const aduLock = loadAduLock(), aduHeld = new Set(aduLock.counties);
+  const nameOf = new Map((await read<{ geoid: string; county_name: string }>(R.folder, "county_land_area")).map((r) => [String(r.geoid), String(r.county_name).replace(/ County$/, "")]));
   const placeRows = R.place ? (await read<Record<string, unknown>>(R.folder, "acs5_housing")).filter((x) => String(x.geoid) === R.place) : [];
   const total = new Float64Array(DRAWS);
   let countyPre = 0, citySf = 0, countySf = 0, caCounties = 0, caSfKept = 0, caSfAll = 0;
@@ -470,6 +474,7 @@ for (const R of RETRO) {
     if (R.county && c.geoid !== R.county) continue;
     if (!R.county) caSfAll += num(U.acsBy.get(c.geoid)?.units_1_detached);
     if (locked.has(c.geoid)) continue;
+    if (!R.county && aduHeld.has(nameOf.get(c.geoid) ?? "")) continue;
     const P = prepCounty(U, c); if (!P) continue;
     if (!R.county) { caCounties++; caSfKept += P.sfLots; caKept.add(c.geoid); }
     const share = R.place ? (num(placeRows[0]?.units_1_detached) * R.share) / P.sfLots : 1;
@@ -502,9 +507,10 @@ for (const R of RETRO) {
   let actual: number;
   if (R.kind === "adu") { // amended before scoring: the counties the layer scores (not locked, anchored), from HCD's county table; the
     // current model's statewide range scaled by those counties' share of California single-family detached homes (ACS 2015)
-    const names = new Map((await read<{ geoid: string; county_name: string }>(R.folder, "county_land_area")).map((r) => [String(r.county_name).replace(/ County$/, "").toLowerCase(), String(r.geoid)]));
-    const hcd = await read<{ county_name: string; year: number; adu_permits: number }>("data/processed", "ca_adu_county_year");
-    actual = hcd.filter((r) => (R.years as readonly number[]).includes(Number(r.year)) && caKept.has(names.get(String(r.county_name).replace(/ County$/, "").toLowerCase()) ?? "")).reduce((a, r) => a + Number(r.adu_permits), 0);
+    const keptNames = new Set([...caKept].map((g) => nameOf.get(g)!.toLowerCase()));
+    const hcd = (await read<{ county_name: string; year: number; adu_permits: number }>("data/processed", "ca_adu_county_year"))
+      .filter((r) => (R.years as readonly number[]).includes(Number(r.year)) && keptNames.has(String(r.county_name).replace(/ County$/, "").toLowerCase()));
+    actual = assertAduTuningRows(hcd, "turbo-t3 CA ADU retrocast", aduLock).reduce((a, r) => a + Number(r.adu_permits), 0);
     const f = caSfKept / caSfAll;
     cur = { p10: cur.p10 * f, p50: cur.p50 * f, p90: cur.p90 * f };
   } else actual = (JSON.parse(readFileSync(`validation/retrocasts/${R.id}/score.json`, "utf8")) as { actual: number }).actual;
