@@ -1,5 +1,31 @@
 # TURBO-T0-DESIGN.md: developer-choice layer, Phase T0 design memo (D-238)
 
+## What Paul is signing
+
+**The idea.** For each kind of lot in each county, Glassbox compares every option a builder has (do nothing, fix up what is there, a new house, an ADU, a lot split, a duplex, a triplex or fourplex, a 5–19 or 20+ unit building) and the return each would earn against a hurdle that moves with interest rates. Options that beat both the hurdle and the alternatives get built more often.
+
+**The eight recommendations, in plain words.**
+1. **How builders choose.** Better options win more often, not always. Builders first decide whether to build at all; then a new small product (2–4 units) competes mainly with a single-family house on the same lot, not with doing nothing. The spread is learned from permits before 2022.
+2. **What is decided on.** Groups of similar lots in each county (by lot size, what is on the lot now, and price range). County lot records we have a license to use only help count the lots, where they exist.
+3. **Which options are physically possible** on each kind of lot. A table you check (P3).
+4. **The hurdle.** The 10-year Treasury yield as published, one for one, plus a required premium per product that you supply (P4). Approval delay and financing are counted as costs, not in the premium.
+5. **Zoning (your rule).** Three categories: forbidden (state law, deed restrictions, floodways, no legal path: zero odds); a legal relief path exists (small odds, from evidence only); by right. Apartments (5+ units) on ordinary single-family lots are forbidden by default, because single-lot rezonings to multifamily are legally vulnerable as spot zoning. They move to the relief category only on sites with clear signs a rezoning would hold up, which today means larger or combined lots, or a lot next to commercial property, in counties whose lot records we have a license to use.
+6. **Ease and complexity.** Every factor is counted once: time and denial risk as cost, code steps as cost, how hard it is to sell or refinance in the premium.
+7. **Limits on output.** Lots available, how much the market will take up (with room for unmet demand), and how fast builders have grown output before.
+8. **How it fits in.** It replaces today's "does one product pay, times how fast that product catches on" step, and starts from the same totals as today's tested model. Interest-rate changes can then move totals; that is tested before it is used against a simple rule (permits fall 15% the year after mortgage rates jump at least 0.75 points).
+
+**Departures from your spec, for your decision.**
+- **P5. Do required returns rise one for one with interest rates?** Your formula says yes: if the 10-year Treasury goes from 4% to 5% and a builder needs 4 points on top, the required return goes from 8% to 9%. The current model moves it only about half as far, from 8% to 8.5%. Under your formula, projects earning between 8.5% and 9% become much less likely to be built after that rise, so rate increases cut building more, downturn and high-rate results show bigger drops, and reforms would likely add somewhat fewer homes when rates are high. The memo follows your formula; please confirm.
+- **P12. Does profit raise the odds of approval, or only who applies?** In the memo, profit decides which builders bother to apply for a variance or rezoning; the board's odds depend only on the kind of relief and the type of place. Example: a project with $100,000 profit after all costs if approved (including the $20,000 spent before the hearing), and 30% odds, is worth 0.3 × $100,000 − 0.7 × $20,000 = $16,000 on average, so builders are likely to apply; a project with $30,000 profit is worth −$5,000, so they are unlikely to. If the odds were also raised because the first project is profitable, the same profit would count twice, once in deciding to apply and again in winning. Your spec has the odds rise with profit; the memo recommends against it. Please confirm or overrule.
+- **P7 (resolved by you, 2026-10-20).** Your three-category zoning rule replaces the memo's earlier default; 5+ units on ordinary single-family lots are forbidden by default, with relief only on sites with clear signs a rezoning would hold up (§5). What remains is the size threshold for a qualifying lot or assembled site.
+
+**Your questions** (§10): P1 lot sizes and teardown proxy · P2 cost of each code step · P3 feasibility table and lot assembly · P4 required return by product · P5 one-for-one rates · P6 where to find recorded approval data · P7 lot or assembled-site size that qualifies 5+ for relief · P8 money at risk before a decision · P9 builder capacity by product · P10 unmet demand where vacancy is low · P11 yearly lot turnover · P12 approval odds and profit.
+
+**How it will be judged.** It is adopted only if it beats the current model on past permits by building type, on years it was not fitted to, under the existing rules, and does well when re-running past reforms, with an outside-style review before the next locked version of the model.
+
+---
+
+
 Status: **design only; no model code.** This memo waits for Paul's sign-off (docs/TURBO-BUILD.md §2). The model is unfrozen for this one addition (D-235), and nothing here changes a production number.
 
 How to read it:
@@ -20,31 +46,6 @@ How to read it:
 - No fresh-case pre-registration exists from model-freeze-1 or model-freeze-2 (D-235, b82b1b2). Raleigh and Grand Rapids are therefore unused, stay sealed, and are run only after the next freeze tag.
 - The Spokane sealed note (D-232) is off-limits to design, fitting and validation.
 - A red-team review of the layer comes before the next freeze tag (model-freeze-3 or later), as in TURBO-BUILD §9.
-
-## What Paul is signing (one page)
-
-**The idea.** For each kind of lot in each county, Glassbox compares every option a builder has (do nothing, fix up what is there, a new house, an ADU, a lot split, a duplex, a triplex or fourplex, a 5–19 or 20+ unit building) and the return each would earn against a hurdle that moves with interest rates. Options that beat both the hurdle and the alternatives get built more often.
-
-**The eight recommendations, in plain words.**
-1. **How builders choose.** Better options win more often, not always. Builders first decide whether to build at all; then a new small product (2–4 units) competes mainly with a single-family house on the same lot, not with doing nothing. (The technical name is a *nested logit*: choices grouped so that close substitutes compete with each other first.) The spread is learned from permits before 2022.
-2. **What is decided on.** Groups of similar lots in each county (by lot size, what is on the lot now, and value band). Parcel data are used only to count lots where they exist.
-3. **Which options are physically possible** on each kind of lot. A table you check (P3).
-4. **The hurdle.** The 10-year Treasury yield as published, one for one, plus a required premium per product that you supply (P4). Approval delay and financing are counted as costs, not in the premium.
-5. **Zoning (your rule).** Three categories: forbidden (state law, deed restrictions, floodways, no legal path: zero odds); a legal relief path exists (small odds, from evidence only); by right. Apartments (5+ units) on ordinary single-family lots are forbidden by default, because single-lot rezonings to multifamily are legally vulnerable as spot zoning. They move to the relief category only on sites with objective rezoning markers, which today means larger or assembled lots, or a commercial edge, in counties with licensed parcel data.
-6. **Ease and complexity.** Every factor is counted once: time and denial risk as cost, code steps as cost, exit difficulty in the premium.
-7. **Limits on output.** Lots available, how much the market will take up (with room for unmet demand), and how fast builders have grown output before.
-8. **How it fits in.** It replaces "does one product pencil, times an uptake rate" and keeps the tested baseline level at the start. Interest-rate changes can then move totals, which is tested against a simple rule of thumb before it is used.
-
-**Departures from your spec, for your decision.**
-- **P5.** Your formula moves the hurdle one for one with the Treasury; the current model moves it by about half. The memo follows your formula; confirm.
-- **P12.** Your spec has approval odds rise with profit. The memo makes profit drive who applies, not the odds, to avoid counting profit twice; confirm or overrule.
-- **P7 (resolved by you, 2026-10-20).** Your three-category zoning rule replaces the memo's earlier default; 5+ units on ordinary single-family lots are forbidden by default, with relief only on sites with objective markers (§5). What remains is the size threshold for a qualifying lot or assembled site.
-
-**Your questions** (§10): P1 lot sizes and teardown proxy · P2 cost of each code step · P3 feasibility table and lot assembly · P4 required return by product · P5 one-for-one rates · P6 where to find recorded approval data · P7 lot or assembled-site size that qualifies 5+ for relief · P8 money at risk before a decision · P9 builder capacity by product · P10 unmet demand where vacancy is low · P11 yearly lot turnover · P12 approval odds and profit.
-
-**How it will be judged.** It is adopted only if it beats the current model on past permits by building type, out of sample, under the existing rules, and passes the retrocasts and a red-team review before the next freeze.
-
----
 
 ## 0. One definition used throughout: the margin m
 
