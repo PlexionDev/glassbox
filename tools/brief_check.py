@@ -46,12 +46,13 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/evidence/k01_output_response.json",  # D-224: the long-run literature note beside fee and parking results
                    "validation/humming.json", "validation/sensitivity_sobol.json",  # D-228: generated document blocks
                    "validation/experiments/e166/headlines.json",  # D-226: the σ-shape sensitivity (also under validation/experiments/; kept explicit)
-                   "validation/input_medians.json")  # D-230: stated central values beside their draw medians
+                   "validation/input_medians.json",  # D-230: stated central values beside their draw medians
+                   "validation/sweep/judge_sweep.json")  # D-236: the judge sweep report
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.
 CHECKED_DOCS = ("docs/POLICY_SCENARIO_COMPARISON.md",)
-RECORD_DOCS = ("docs/DECISIONS.md",)  # D-226: the decision record anchors its σ-shape figures; not a bias-disclosure document
+RECORD_DOCS = ("docs/DECISIONS.md", "docs/JUDGE-SWEEP.md")  # D-226: the decision record anchors its σ-shape figures; D-236: the judge sweep (diagnosis); neither is a bias-disclosure document
 ANCHORED_DOCS = ("docs/MODEL_ASSUMPTIONS_OVERVIEW.md", "docs/MODEL_AND_ASSUMPTIONS.md", "docs/EXTERNAL-BENCHMARKS.md", "docs/TUNING-PROGRAM.md", "docs/G3-DESIGN.md")  # TUNING-PROGRAM: D-207; G3-DESIGN: D-212
 # Bias disclosure (Paul, 2026-10-19): wherever the baseline bias is disclosed, both the expansion-period figure and the
 # full-cycle figure, anchored to the cycle file so they follow it when it is regenerated. BIAS_DOCS must cite both;
