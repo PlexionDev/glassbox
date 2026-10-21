@@ -1,0 +1,117 @@
+{
+ "decision": "D-240",
+ "phase": "T1 option economics (not adopted, not read by production)",
+ "state_fips": "33",
+ "draws": 400,
+ "seed": 20261020,
+ "treasury_10y_origin": 0.04293212851405622,
+ "treasury_shift": 0,
+ "permit_years": [
+  2023,
+  2025
+ ],
+ "counties": 10,
+ "cells_per_county": 6,
+ "options": [
+  "do_nothing",
+  "rehab",
+  "new_sf",
+  "adu",
+  "lot_split",
+  "duplex",
+  "fourplex",
+  "units_5_19",
+  "units_20p"
+ ],
+ "sources": {
+  "medianValue": "ACS 5-year median_value_usd (data/processed/acs5_housing)",
+  "newHomeValue": "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
+  "medianRent": "ACS median_gross_rent_usd",
+  "ptaxRate": "ACS median_real_estate_taxes_usd ÷ median_value_usd",
+  "hardPerUnit": "BPS county valuation ÷ units by structure type, 2023–2025, imputed estimates, sealed county-years dropped (0 rows); state level where a county has fewer than 10 units of a type",
+  "hardPerSqft1": "BPS 1-unit valuation per unit ÷ FHFA typical interior square feet (state median where missing)",
+  "landPerSqft": "FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, read from outputs/golden/fixture-data/processed; state median where missing)",
+  "roomLotSqft": "FHFA typical lot size, at least 5,000 sq ft",
+  "feePerUnit": "pooled county fee (assumptions/fees_pooled.json, E-101) at each draw",
+  "treasury": "10-year Treasury, 2025 annual average (treasury_yields_annual), plus --treasury-shift 0"
+ },
+ "judgment_file": "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges, pending Paul's P1-P11)",
+ "not_in_t1": [
+  "zoning categories and relief odds (T2)",
+  "choice shares and capacity (T2)",
+  "value bands (ACS value distribution not in the processed data)",
+  "extra hazard insurance beyond the operating share"
+ ],
+ "rule": "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)",
+ "by_option": {
+  "do_nothing": {
+   "county_cells": 60,
+   "median_of_cell_median_margin": 0,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "rehab": {
+   "county_cells": 40,
+   "median_of_cell_median_margin": "no margin (R ≤ 0)",
+   "share_of_cells_with_no_margin_at_the_median": 0.85,
+   "share_of_cells_with_median_margin_above_0": 0.15,
+   "median_share_of_draws_with_positive_margin": 0.116
+  },
+  "new_sf": {
+   "county_cells": 60,
+   "median_of_cell_median_margin": "no margin (R ≤ 0)",
+   "share_of_cells_with_no_margin_at_the_median": 0.833,
+   "share_of_cells_with_median_margin_above_0": 0.117,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "adu": {
+   "county_cells": 20,
+   "median_of_cell_median_margin": -1.065,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "lot_split": {
+   "county_cells": 20,
+   "median_of_cell_median_margin": "no margin (R ≤ 0)",
+   "share_of_cells_with_no_margin_at_the_median": 0.7,
+   "share_of_cells_with_median_margin_above_0": 0.2,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "duplex": {
+   "county_cells": 60,
+   "median_of_cell_median_margin": -1.484,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "fourplex": {
+   "county_cells": 60,
+   "median_of_cell_median_margin": -1.168,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "units_5_19": {
+   "county_cells": 60,
+   "median_of_cell_median_margin": -1.185,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "units_20p": {
+   "county_cells": 60,
+   "median_of_cell_median_margin": -1.146,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
+   "median_share_of_draws_with_positive_margin": 0
+  }
+ },
+ "best_option_by_cell_median_margin": {
+  "do_nothing": 43,
+  "rehab": 6,
+  "new_sf": 7,
+  "lot_split": 4
+ }
+}

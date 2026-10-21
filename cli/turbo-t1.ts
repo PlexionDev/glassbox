@@ -1,0 +1,161 @@
+/**
+ * Turbocharger T1 runner (D-240): option economics for every option, lot cell and county of one state. Economics only:
+ * nothing is adopted, nothing is read by production, goldens are untouched (docs/TURBO-T0-DESIGN.md; docs/TURBO-BUILD.md §3).
+ *
+ * What:   Reads the processed tables (ACS, BPS permit valuations, county land area, Treasury yields), FHFA land prices
+ *         (--land-dir; the official June 2024 file as built by adapters/national/fhfa_land.py), the pooled fee table
+ *         (assumptions/fees_pooled.json) and the parameters (production assumption files for shared terms, and
+ *         turbo/assumptions/t1_judgment.yaml for the labeled judgment ranges pending Paul). For each county, lot cell and
+ *         option it evaluates turbo/src/options.ts over the draws and writes, per option, R, H and m (p10 / p50 / p90),
+ *         the share of draws with a positive margin, and every component at its draw median (Show-the-math).
+ * Integrity: masked states (validation/no_inspection.json) are refused before anything is read; sealed county-years
+ *         are dropped from the permit table (cli/sealed.ts); the locked test set is not read.
+ * Output: outputs/turbo/t1_<fips>.json (full, git-ignored) and validation/turbo/t1_slice_<fips>.json (a summary).
+ * Usage:  node cli/turbo-t1.ts --state 42 [--draws 400] [--treasury-shift 0.01] [--land-dir <dir>]
+ */
+
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { parseArgs } from "node:util";
+import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
+import { parse as parseYaml } from "yaml";
+import { countyFeeDraws, drawParameters, get, makeRng, quantile, sample, validateAssumptions, type AssumptionFile, type FeeClass, type FeePool } from "../model/index.ts";
+import { isMasked } from "./no-inspection.ts";
+import { dropSealed } from "./sealed.ts";
+import { CELLS, OPTIONS, evaluate, type CountyInputs, type DrawInputs, type OptionId } from "../turbo/src/options.ts";
+
+const { values } = parseArgs({ options: { state: { type: "string" }, draws: { type: "string", default: "400" }, seed: { type: "string", default: "20261020" },
+  "treasury-shift": { type: "string", default: "0" }, "land-dir": { type: "string", default: "outputs/golden/fixture-data/processed" }, "data-dir": { type: "string", default: "data/processed" } } });
+const STATE = values.state ?? "";
+if (!/^\d{2}$/.test(STATE)) throw new Error("--state <2-digit FIPS>");
+if (isMasked(STATE)) throw new Error(`state ${STATE} is under the no-inspection rule (D-157): T1 is not run for it`);
+const DRAWS = Number(values.draws), SEED = Number(values.seed), SHIFT = Number(values["treasury-shift"]);
+const DATA = values["data-dir"]!, LAND = values["land-dir"]!;
+
+const num = (x: unknown) => (x == null || x === "" ? NaN : Number(x));
+async function read<T>(dir: string, table: string): Promise<T[]> {
+  return (await parquetReadObjects({ file: await asyncBufferFromFile(`${dir}/${table}.parquet`) })) as unknown as T[];
+}
+const yamlFile = (p: string) => { const f = parseYaml(readFileSync(p, "utf8")) as AssumptionFile; const e = validateAssumptions(f, p); if (e.length) throw new Error(e.join("\n")); return f; };
+const med = (xs: number[]) => { const s = xs.filter(Number.isFinite).sort((a, b) => a - b); return s.length ? quantile(s, 0.5) : NaN; };
+
+async function main(): Promise<void> {
+  const files = ["assumptions/scenarios.yaml", "assumptions/benchmarks.yaml", "assumptions/value_gap.yaml", "assumptions/levers/approval_clocks.yaml", "turbo/assumptions/t1_judgment.yaml"].map(yamlFile);
+  const ids = files.flatMap((f) => f.parameters.filter((p) => p.distribution?.type !== "fixed").map((p) => p.id));
+  const P = drawParameters(files, ids, DRAWS, SEED);
+  const fixed = (id: string) => files.flatMap((f) => f.parameters).find((p) => p.id === id)!.value;
+  const g = (id: string) => (P.has(id) ? get(P, id) : Float64Array.from({ length: DRAWS }, () => fixed(id)));
+
+  // --- county tables
+  const acs = (await read<Record<string, unknown>>(DATA, "acs5_housing")).filter((r) => String(r.geoid).startsWith(STATE) && String(r.geoid).length === 5);
+  const area = new Map((await read<{ geoid: string; land_sqmi: number }>(DATA, "county_land_area")).map((r) => [String(r.geoid), Number(r.land_sqmi)]));
+  const permitsAll = (await read<Record<string, unknown>>(DATA, "permits_county_annual")).filter((r) => String(r.state_fips) === STATE)
+    .map((r) => ({ ...r, geoid: String(r.geoid), year: Number(r.year) }));
+  const { rows: permits, dropped } = dropSealed(permitsAll);
+  const lastYear = Math.max(...permits.map((r) => r.year));
+  const recent = permits.filter((r) => r.year > lastYear - 3);
+  const land = new Map((await read<Record<string, unknown>>(LAND, "fhfa_land_county")).map((r) => [String(r.geoid), r]));
+  const rates = (await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>(DATA, "treasury_yields_annual"))
+    .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
+  const T0 = Number(rates.at(-1)!.ust_10y_pct) / 100;
+  const pool = JSON.parse(readFileSync("assumptions/fees_pooled.json", "utf8")) as FeePool;
+  const perUnit = (rows: Record<string, unknown>[], t: string) => {
+    const v = rows.reduce((a, r) => a + (num(r[`value_${t}`]) || 0), 0), u = rows.reduce((a, r) => a + (num(r[`units_${t}`]) || 0), 0);
+    return { perUnit: u > 0 ? v / u : NaN, units: u };
+  };
+  const stateHard = Object.fromEntries(["1", "2", "34", "5p"].map((t) => [t, perUnit(recent, t).perUnit]));
+  const stateInterior = med([...land.values()].filter((r) => String(r.geoid).startsWith(STATE)).map((r) => num(r.interior_sqft)));
+  const stateLandSqft = med([...land.values()].filter((r) => String(r.geoid).startsWith(STATE)).map((r) => num(r.land_value_per_acre) / 43560));
+  const stateLot = med([...land.values()].filter((r) => String(r.geoid).startsWith(STATE)).map((r) => num(r.lot_size_sqft)));
+
+  const zRng = makeRng(SEED ^ 0x7a1);
+  const z = Float64Array.from({ length: DRAWS }, () => sample({ type: "normal", mean: 0, sd: 1 }, 0, zRng));
+  const sources: Record<string, string> = {
+    medianValue: "ACS 5-year median_value_usd (data/processed/acs5_housing)", newHomeValue: "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
+    medianRent: "ACS median_gross_rent_usd", ptaxRate: "ACS median_real_estate_taxes_usd ÷ median_value_usd",
+    hardPerUnit: `BPS county valuation ÷ units by structure type, ${lastYear - 2}–${lastYear}, imputed estimates, sealed county-years dropped (${dropped} rows); state level where a county has fewer than 10 units of a type`,
+    hardPerSqft1: "BPS 1-unit valuation per unit ÷ FHFA typical interior square feet (state median where missing)",
+    landPerSqft: `FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, read from ${LAND}; state median where missing)`,
+    roomLotSqft: "FHFA typical lot size, at least 5,000 sq ft", feePerUnit: "pooled county fee (assumptions/fees_pooled.json, E-101) at each draw",
+    treasury: `10-year Treasury, ${rates.at(-1)!.year} annual average (treasury_yields_annual), plus --treasury-shift ${SHIFT}`,
+  };
+
+  const counties = acs.map((a) => {
+    const geoid = String(a.geoid);
+    const L = land.get(geoid);
+    const cty = recent.filter((r) => r.geoid === geoid);
+    const hp = (t: string) => { const x = perUnit(cty, t); return x.units >= 10 ? x.perUnit : stateHard[t]!; };
+    const density = num(a.housing_units) / (area.get(geoid) ?? NaN);
+    const cls: FeeClass = density >= 750 ? "urban" : density >= 75 ? "suburban" : "rural";
+    const interior = L ? num(L.interior_sqft) : stateInterior;
+    return { geoid, cls, fee: countyFeeDraws(pool, geoid, STATE, cls, z), base: {
+      geoid, medianValue: num(a.median_value_usd), newHomeValue: Number.isFinite(num(a.median_value_built_2020_later_usd)) ? num(a.median_value_built_2020_later_usd) : null,
+      medianRent: num(a.median_gross_rent_usd), ptaxRate: num(a.median_real_estate_taxes_usd) / num(a.median_value_usd),
+      hardPerUnit: { u1: hp("1"), u2: hp("2"), u34: hp("34"), u5p: hp("5p") },
+      hardPerSqft1: hp("1") / (Number.isFinite(interior) ? interior : stateInterior),
+      landPerSqft: L && Number.isFinite(num(L.land_value_per_acre)) ? num(L.land_value_per_acre) / 43560 : stateLandSqft,
+      roomLotSqft: Math.max(5000, L && Number.isFinite(num(L.lot_size_sqft)) ? num(L.lot_size_sqft) : stateLot),
+    } };
+  }).filter((c) => Number.isFinite(c.base.medianValue) && Number.isFinite(c.base.medianRent));
+
+  const drawAt = (d: number): DrawInputs => ({
+    treasury: T0 + SHIFT, treasury0: T0, k: g("t1_passthrough_k")[d]!, constructionSpread: g("construction_rate_spread")[d]!,
+    softCostShare: g("soft_cost_share")[d]!, opexShare: g("opex_vacancy_share")[d]!, ptaxReference: g("ptax_reference_rate")[d]!,
+    parkingPerUnit: g("parking_spaces_required_per_unit")[d]!, parkingCostPerSpace: g("parking_cost_per_space")[d]!,
+    aduRentRatio: g("adu_rent_to_median_ratio")[d]!, aduSqft: g("adu_min_size_sqft")[d]!, aduMonths: g("adu_construction_months")[d]!,
+    approvalMonths: g("ac_permit_months_now")[d]!,
+    premium: { sf_sale: g("t1_premium_sf_sale")[d]!, adu: g("t1_premium_adu")[d]!, u2_4: g("t1_premium_2_4")[d]!, u5_19: g("t1_premium_5_19")[d]!,
+      u20p: g("t1_premium_20p")[d]!, rehab: g("t1_premium_rehab")[d]! },
+    months: { sf: g("t1_months_sf")[d]!, u2_4: g("t1_months_2_4")[d]!, u5_19: g("t1_months_5_19")[d]!, u20p: g("t1_months_20p")[d]!,
+      rehab: g("t1_months_rehab")[d]!, sale: g("t1_months_sale")[d]! },
+    rentRatio2_4: g("t1_rent_ratio_2_4")[d]!, rentRatio5p: g("t1_rent_ratio_5p")[d]!, newSfValueRatio: g("t1_new_sf_value_ratio")[d]!,
+    splitValueRatio: g("t1_split_value_ratio")[d]!, demolition: g("t1_demolition_per_project")[d]!, oldHomePriceRatio: g("t1_old_home_price_ratio")[d]!,
+    lots5_19: g("t1_lots_5_19")[d]!, lots20p: g("t1_lots_20p")[d]!, assemblyPremium: g("t1_assembly_premium")[d]!, elevatorPerUnit: g("t1_elevator_per_unit")[d]!,
+    rehabCost: g("t1_rehab_cost")[d]!, rehabUplift: g("t1_rehab_value_uplift")[d]!, smallLotSqft: g("t1_small_lot_sqft")[d]!,
+  });
+  const draws = Array.from({ length: DRAWS }, (_, d) => drawAt(d));
+
+  const q = (xs: number[]) => { const s = xs.filter(Number.isFinite).sort((a, b) => a - b);
+    return s.length ? { p10: +quantile(s, 0.1).toPrecision(4), p50: +quantile(s, 0.5).toPrecision(4), p90: +quantile(s, 0.9).toPrecision(4) } : null; };
+  const out = counties.map((c) => ({ geoid: c.geoid, density_class: c.cls, inputs: c.base, cells: CELLS.map((cell) => ({ ...cell,
+    options: OPTIONS.map((o) => {
+      const rs = draws.map((d, i) => evaluate(o, cell, { ...c.base, feePerUnit: c.fee[i]! } as CountyInputs, d));
+      const first = rs[0]!;
+      if (!first.feasible) return { option: o, feasible: false, why: first.why };
+      const keys = Object.keys(first.components);
+      return { option: o, feasible: true, units: first.units, R: q(rs.map((r) => r.R ?? NaN)), H: q(rs.map((r) => r.H)), m: q(rs.map((r) => r.m ?? NaN)),
+        share_m_positive: +(rs.filter((r) => (r.m ?? -1) > 0).length / rs.length).toFixed(3),
+        share_no_margin: +(rs.filter((r) => r.m === null).length / rs.length).toFixed(3),
+        components_at_draw_median: Object.fromEntries(keys.map((k) => { const v = med(rs.map((r) => r.components[k] ?? NaN)); return [k, Math.abs(v) < 100 ? +v.toFixed(2) : Math.round(v)]; })) };
+    }) })) }));
+
+  // --- state summary: per option, over county-cells
+  const summary = Object.fromEntries(OPTIONS.map((o) => {
+    const rows = out.flatMap((c) => c.cells.map((cell) => cell.options.find((x) => x.option === o)!)).filter((x) => x.feasible) as { m: { p50: number } | null; share_m_positive: number; share_no_margin: number }[];
+    // a cell whose median draw has no margin (R ≤ 0) counts as the lowest margin, not as missing (memo §0)
+    const mm = rows.map((r) => (r.share_no_margin >= 0.5 || !r.m ? -Infinity : r.m.p50));
+    const mmed = med(mm.map((x) => (x === -Infinity ? -1e9 : x)));
+    return [o, { county_cells: rows.length, median_of_cell_median_margin: mmed <= -1e9 ? "no margin (R ≤ 0)" : +mmed.toFixed(3),
+      share_of_cells_with_no_margin_at_the_median: +(mm.filter((x) => x === -Infinity).length / Math.max(1, rows.length)).toFixed(3),
+      share_of_cells_with_median_margin_above_0: +(mm.filter((x) => x > 0).length / Math.max(1, rows.length)).toFixed(3),
+      median_share_of_draws_with_positive_margin: +med(rows.map((r) => r.share_m_positive)).toFixed(3) }];
+  }));
+  const winners: Record<string, number> = {};
+  for (const c of out) for (const cell of c.cells) {
+    const best = cell.options.filter((x) => x.feasible).map((x) => ({ o: x.option, m: (x as { m: { p50: number } | null }).m?.p50 ?? -Infinity })).sort((a, b) => b.m - a.m)[0]!;
+    winners[best.o] = (winners[best.o] ?? 0) + 1;
+  }
+  const meta = { decision: "D-240", phase: "T1 option economics (not adopted, not read by production)", state_fips: STATE, draws: DRAWS, seed: SEED,
+    treasury_10y_origin: T0, treasury_shift: SHIFT, permit_years: [lastYear - 2, lastYear], counties: out.length, cells_per_county: CELLS.length,
+    options: OPTIONS, sources, judgment_file: "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges, pending Paul's P1-P11)",
+    not_in_t1: ["zoning categories and relief odds (T2)", "choice shares and capacity (T2)", "value bands (ACS value distribution not in the processed data)", "extra hazard insurance beyond the operating share"],
+    rule: "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)" };
+  mkdirSync("outputs/turbo", { recursive: true });
+  writeFileSync(`outputs/turbo/t1_${STATE}.json`, JSON.stringify({ ...meta, counties: out }, null, 1) + "\n");
+  mkdirSync("validation/turbo", { recursive: true });
+  writeFileSync(`validation/turbo/t1_slice_${STATE}.json`, JSON.stringify({ ...meta, by_option: summary, best_option_by_cell_median_margin: winners }, null, 1) + "\n");
+  console.log(`T1 ${STATE}: ${out.length} counties × ${CELLS.length} cells × ${OPTIONS.length} options, ${DRAWS} draws -> outputs/turbo/t1_${STATE}.json`);
+  for (const o of OPTIONS) console.log(`  ${o.padEnd(11)} ${JSON.stringify(summary[o as OptionId])}`);
+  console.log(`  best option by cell (median margin): ${JSON.stringify(winners)}`);
+}
+
+main().catch((e: unknown) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

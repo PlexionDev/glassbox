@@ -1,0 +1,264 @@
+# Turbocharger T1 (D-240): labeled judgment ranges for option economics. NOT read by production (cli/run.ts loads
+# assumptions/*.yaml only). Every value marked 'pending Paul' waits for his answer to the memo's question (docs/TURBO-T0-DESIGN.md §10).
+version: turbo-t1-v0
+parameters:
+  - id: t1_premium_sf_sale
+    label: "Required return over the 10-year Treasury: new single-family for sale (excl. approval and financing; incl. exit)"
+    value: 0.04
+    distribution: { type: triangular, min: 0.03, mode: 0.04, max: 0.05 }
+    units: decimal over the 10-year Treasury
+    source: "Modeling judgment, pending Paul (P4)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Reference only: K9 shows 3.24-5.0 points with all risks included (docs/EVIDENCE-BASE.md)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_premium_adu
+    label: "Required return over the 10-year Treasury: ADU kept as a rental"
+    value: 0.045
+    distribution: { type: triangular, min: 0.035, mode: 0.045, max: 0.055 }
+    units: decimal over the 10-year Treasury
+    source: "Modeling judgment, pending Paul (P4)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Thin comps for ADU-heavy lots raise the exit part (memo §4, §6)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_premium_2_4
+    label: "Required return over the 10-year Treasury: duplex, triplex or fourplex rental"
+    value: 0.05
+    distribution: { type: triangular, min: 0.04, mode: 0.05, max: 0.06 }
+    units: decimal over the 10-year Treasury
+    source: "Modeling judgment, pending Paul (P4)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Small multifamily has the thinnest comps and buyer pool (memo §6)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_premium_5_19
+    label: "Required return over the 10-year Treasury: 5-19 unit rental"
+    value: 0.05
+    distribution: { type: triangular, min: 0.04, mode: 0.05, max: 0.06 }
+    units: decimal over the 10-year Treasury
+    source: "Modeling judgment, pending Paul (P4)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Commercial financing class; exit to small investors (memo §4)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_premium_20p
+    label: "Required return over the 10-year Treasury: 20+ unit rental"
+    value: 0.045
+    distribution: { type: triangular, min: 0.035, mode: 0.045, max: 0.055 }
+    units: decimal over the 10-year Treasury
+    source: "Modeling judgment, pending Paul (P4)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Deeper institutional buyer pool than 5-19 (memo §6)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_premium_rehab
+    label: "Required return over the 10-year Treasury: rehab of the existing home for sale"
+    value: 0.04
+    distribution: { type: triangular, min: 0.03, mode: 0.04, max: 0.05 }
+    units: decimal over the 10-year Treasury
+    source: "Modeling judgment, pending Paul (P4)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Treated like single-family for sale."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_months_sf
+    label: "Construction months: new single-family home"
+    value: 9
+    distribution: { type: triangular, min: 7, mode: 9, max: 12 }
+    units: months
+    source: "Modeling judgment, pending Paul (P2/P8)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P2/P8, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Construction period for the financing term."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_months_2_4
+    label: "Construction months: duplex to fourplex"
+    value: 12
+    distribution: { type: triangular, min: 9, mode: 12, max: 16 }
+    units: months
+    source: "Modeling judgment, pending Paul (P2/P8)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P2/P8, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Longer than a single home; building-code step at 3+ units."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_months_5_19
+    label: "Construction months: 5-19 units"
+    value: 18
+    distribution: { type: triangular, min: 14, mode: 18, max: 24 }
+    units: months
+    source: "Modeling judgment, pending Paul (P2/P8)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P2/P8, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Commercial-family code and financing."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_months_20p
+    label: "Construction months: 20+ units"
+    value: 24
+    distribution: { type: triangular, min: 18, mode: 24, max: 32 }
+    units: months
+    source: "Modeling judgment, pending Paul (P2/P8)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P2/P8, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Elevator building."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_months_rehab
+    label: "Months for a rehab"
+    value: 4
+    distribution: { type: triangular, min: 3, mode: 4, max: 6 }
+    units: months
+    source: "Modeling judgment, pending Paul (P2/P8)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P2/P8, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Rehab of an existing home."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_months_sale
+    label: "Months to sell a finished for-sale home"
+    value: 3
+    distribution: { type: triangular, min: 2, mode: 3, max: 5 }
+    units: months
+    source: "Modeling judgment, pending Paul (P4)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Marketing period after completion."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_rent_ratio_2_4
+    label: "Rent of a new duplex-to-fourplex unit relative to the county median gross rent"
+    value: 1.0
+    distribution: { type: triangular, min: 0.9, mode: 1.0, max: 1.15 }
+    units: ratio
+    source: "Modeling judgment, pending Paul (P4)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "New small units near the median: smaller than houses, newer than the stock."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_rent_ratio_5p
+    label: "Rent of a new 5+ unit apartment relative to the county median gross rent"
+    value: 1.1
+    distribution: { type: triangular, min: 1.0, mode: 1.1, max: 1.25 }
+    units: ratio
+    source: "Modeling judgment, pending Paul (P4)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "New-construction premium over the median of the existing stock."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_new_sf_value_ratio
+    label: "New single-family value relative to the county median home value, where ACS has no built-2020-or-later median"
+    value: 1.3
+    distribution: { type: triangular, min: 1.15, mode: 1.3, max: 1.45 }
+    units: ratio
+    source: "Modeling judgment, pending Paul (P1)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P1, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Fallback only; ACS median value of homes built 2020 or later is used where published."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_split_value_ratio
+    label: "Sale value of a new home on a split lot relative to a new home on a full lot"
+    value: 0.85
+    distribution: { type: triangular, min: 0.75, mode: 0.85, max: 0.95 }
+    units: ratio
+    source: "Modeling judgment, pending Paul (P1/P3)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P1/P3, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Smaller lot, smaller yard."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_demolition_per_project
+    label: "Demolition and site clearing per project on an occupied lot"
+    value: 25000
+    distribution: { type: triangular, min: 15000, mode: 25000, max: 40000 }
+    units: USD
+    source: "Modeling judgment, pending Paul (P2)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P2, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Removal of one existing house."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_old_home_price_ratio
+    label: "Purchase price of a pre-1950 house relative to the county median value"
+    value: 0.8
+    distribution: { type: triangular, min: 0.65, mode: 0.8, max: 0.95 }
+    units: ratio
+    source: "Modeling judgment, pending Paul (P1)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P1, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Teardown candidates sell below the median."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_lots_5_19
+    label: "Lots assembled for a 5-19 unit building"
+    value: 3
+    distribution: { type: triangular, min: 2, mode: 3, max: 4 }
+    units: lots
+    source: "Modeling judgment, pending Paul (P3)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P3, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Assembly of adjacent lots."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_lots_20p
+    label: "Lots assembled for a 20+ unit building"
+    value: 6
+    distribution: { type: triangular, min: 4, mode: 6, max: 8 }
+    units: lots
+    source: "Modeling judgment, pending Paul (P3)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P3, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Assembly of adjacent lots."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_assembly_premium
+    label: "Premium paid per lot to assemble adjacent lots"
+    value: 1.3
+    distribution: { type: triangular, min: 1.1, mode: 1.3, max: 1.6 }
+    units: multiple of one lot's price
+    source: "Modeling judgment, pending Paul (P3)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P3, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Hold-out sellers raise the price of assembly."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_elevator_per_unit
+    label: "Added hard cost per unit for an elevator building (20+ units) beyond the 5+ unit permit valuation"
+    value: 15000
+    distribution: { type: triangular, min: 8000, mode: 15000, max: 25000 }
+    units: USD per unit
+    source: "Modeling judgment, pending Paul (P2)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P2, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Code step; the BPS 5+ valuation averages walk-ups and elevator buildings."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_rehab_cost
+    label: "Cost of rehabilitating the existing home"
+    value: 60000
+    distribution: { type: triangular, min: 30000, mode: 60000, max: 120000 }
+    units: USD
+    source: "Modeling judgment, pending Paul (P2)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P2, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Kitchen, systems, roof."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_rehab_value_uplift
+    label: "Sale value after rehab relative to purchase price"
+    value: 1.2
+    distribution: { type: triangular, min: 1.1, mode: 1.2, max: 1.35 }
+    units: ratio
+    source: "Modeling judgment, pending Paul (P1)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P1, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Value added by the rehab."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_small_lot_sqft
+    label: "Lot size of a small (under 5,000 sq ft) lot"
+    value: 4000
+    distribution: { type: triangular, min: 3000, mode: 4000, max: 4999 }
+    units: square feet
+    source: "Modeling judgment, pending Paul (P1)"
+    citation: "Labeled judgment range, pending Paul's builder input (question P1, docs/TURBO-T0-DESIGN.md §10)."
+    rationale: "Lot-size band (memo §2)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_passthrough_k
+    label: "Rate pass-through: share of a 10-year Treasury change passed into the hurdle"
+    value: 0.75
+    distribution: { type: triangular, min: 0.5, mode: 0.75, max: 1.0 }
+    units: share
+    source: "Paul's decision P5 with published evidence"
+    citation: "Federal Reserve Bank of Dallas Working Paper 1504; Federal Reserve Board Financial Stability Report, October 2023 (validation/turbo/t0_sources.json)."
+    rationale: "Paul's P5 (2026-10-20); centre from Dallas Fed WP 1504 and the Fed's October 2023 Financial Stability Report (docs/TURBO-T0-DESIGN.md §4)."
+    evidence: derived
+    last_reviewed: 2026-10-20
