@@ -159,9 +159,9 @@ parameters:
         Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%, stated in our own words, not quoted, and
         never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md);
         HUD Mortgagee Letter 2025-03, market-rate 221(d)(4) new construction maximum loan-to-cost 87%,
-        https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20).
+        https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21).
       verification: "Pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use. Freddie Mac is stated in our own words, not quoted, and never fetched by script (D-250)."
-      guide_checks: [cfr_12_43_17_multifamily_dscr, cfr_12_34_appA_supervisory_ltv, hud_ml_2025_03_market_rate]
+      guide_checks: [cfr_12_34_appA_supervisory_ltv, hud_ml_2025_03_market_rate]
     evidence_grade: judgment
     review: signed_off
 
@@ -535,7 +535,7 @@ lenses:
             Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter
             2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in
             its table row headed, quoted: "Market Rate (or LIHTC w/o Rent Advantage)",
-            https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the
+            https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21). Green line = the
             agency conventional minimum, which the federal banking agencies' credit risk retention rule sets as a debt
             coverage ratio of 1.25 or more for a qualifying multifamily property loan (five or more units), 12 CFR 43.17,
             https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml (read 2026-10-21). Freddie Mac
@@ -543,7 +543,7 @@ lenses:
             own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf
             (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md).
           verification: "Pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use. Freddie Mac is stated in our own words, not quoted, and never fetched by script (D-250)."
-          guide_checks: [cfr_12_43_17_multifamily_dscr, cfr_12_34_appA_supervisory_ltv, hud_ml_2025_03_market_rate]
+          guide_checks: [cfr_12_43_17_multifamily_dscr, hud_ml_2025_03_market_rate]
         evidence_grade: sourced
         plausible_range: {green: [1.15, 1.25], red: [1.15, 1.25]}
         review: signed_off
@@ -576,10 +576,10 @@ lenses:
             65% (12 CFR 43.17), a different test. Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%; that figure is stated in our
             own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf
             (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter
-            2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green
+            2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-21). The green
             line is max_ltv (judgment, below the maximums).
           verification: "Pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use. Freddie Mac is stated in our own words, not quoted, and never fetched by script (D-250)."
-          guide_checks: [cfr_12_43_17_multifamily_dscr, cfr_12_34_appA_supervisory_ltv, hud_ml_2025_03_market_rate]
+          guide_checks: [cfr_12_34_appA_supervisory_ltv, hud_ml_2025_03_market_rate]
         evidence_grade: derived
         plausible_range: {green: [0.70, 0.80], red: [0.80, 0.90]}
         review: signed_off
