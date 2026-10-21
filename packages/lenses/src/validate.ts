@@ -119,6 +119,8 @@ export interface ValidationReport {
   sensitivity: { results: number; variants: Variant[] };
   usability: { id: string; label: string; strip: string; sentence: string }[];
   fragile?: { colored: number; fragile: number; by_lens: Record<string, number> };
+  /** The registered market-balance sanity rule (validation/lenses/market_sanity_rule.json, D-246) and its result once run. */
+  market_rule?: { rule: Record<string, any>; result?: Record<string, any> | null };
 }
 
 const pct = (n: number, d: number) => (d ? `${(100 * n / d).toFixed(1)}%` : "n/a");
@@ -143,6 +145,18 @@ export function validationMarkdown(r: ValidationReport): string {
   for (const s of r.sanity) L.push(`| ${s.case}${s.run_id ? ` (run ${s.run_id})` : ""} | ${s.expected} | ${s.result} | ${s.outcome} |`);
   L.push("");
   L.push("The Market lens's five-year balance (`market.five_year_balance`) is not assessed (Paul's ruling, 2026-10-21): the model's 2027–2031 balance counts new homes against household growth and ignores the existing shortage, so a tight market with slow household growth reads as a surplus. In Los Angeles County, households change by about −31,000 against about 110,000 permits, a balance of about +143,000, while absorption (0.98) and available vacancy (2.4%) say the market is tight. It awaits Paul's choice of a stock-based measure.", "");
+  if (r.market_rule) {
+    const m = r.market_rule.rule;
+    L.push("### Market balance: registered sanity rule (D-246)", "");
+    L.push(`Registered ${m.registered} and pushed before option D was computed for any county; run once, nothing tuned after its result. ${m.california}`, "");
+    L.push(`- **Counties:** ${m.selection.decile} Rental vacancy rate: ${m.selection.rental_vacancy_rate}, from ${m.selection.source}. Size floor: at least ${m.selection.size_floor.renter_units_at_least} renter units (${m.selection.size_floor.reason}) Excluded: ${m.selection.excluded.join(" ").replace(/ \(\d{2}\)/g, "")}`);
+    L.push(`- **Measure:** ${m.measure}`);
+    L.push(`- **Expected:** shortage across the range in at least ${100 * m.expected.shortage_share_at_least}% of them. ${m.expected.reason}`);
+    L.push(`- **Pass or fail:** ${m.pass_fail}`);
+    L.push(`- **Result:** ${r.market_rule.result ? r.market_rule.result.text : "not run yet."}`);
+    if (r.market_rule.result?.spent) L.push(`- **Consequence:** ${r.market_rule.result.consequence} Rule pushed 2026-10-21T17:35:14Z.`);
+    L.push("");
+  }
   L.push("## 3. Threshold sensitivity", "");
   L.push(`Each numeric threshold and each parameter is moved to both ends of its documented range (thresholds.yaml), one at a time; the table counts the ${r.sensitivity.results} results whose lens colors change, whose bottleneck changes, and the state-level results (benchmark scenarios, bills, levers) whose colors change. Categorical checks are not varied (each states its alternative mapping in the register). Fragility (approved rule, D-244): a lens color is fragile when it changes anywhere within these ranges; ${r.fragile ? `${r.fragile.fragile} of ${r.fragile.colored} colored lens results are fragile (${Object.entries(r.fragile.by_lens).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}), and each is marked "fragile" in the strip with the lines that change it.` : "not computed."}`, "");
   L.push("| Threshold or parameter | Line | From | To | Results changing color | Bottleneck changes | State-level results changing |", "| --- | --- | ---: | ---: | ---: | ---: | ---: |");

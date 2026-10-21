@@ -10,7 +10,7 @@ The Five Lenses package (spec: `docs/LENSES-MOTOR-BUILD.md`, D-237) reviews each
 
 The checks are calculated from documented thresholds. They do not forecast, and they never change a model number.
 
-**Status (0.4.0):** steps V1 to V7 are done, except Paul's usability check. V8 is waiting on masking being lifted, and V9 on the developer-choice layer, which is shelved.
+**Status (0.5.0):** steps V1 to V7 are done, except Paul's usability check. V8 is waiting on masking being lifted, and V9 on the developer-choice layer, which is shelved.
 - **V1:** skeleton and contracts.
 - **V2:** the threshold register. Paul signed it off on 2026-10-20 with five changes (D-237 amendment).
 - **V3:** the five lenses, computed for PA and NH.
@@ -147,6 +147,17 @@ Nothing in the validation changes a threshold.
 
 - **No-inspection states (WA, NC, MI, MT; D-157):** never run. They are listed as withheld before any path is formed. They will be reviewed after the fresh cases are scored and Paul lifts the masking.
 - **Rules:** "limited" outside PA and NH, because the law package has no other state yet.
+
+## Market balance (D-246)
+
+The Market lens's five-year balance uses option D: the model's flow balance for 2027–2031, less the county's headship gap.
+
+- **The gap:** the households the county would have at national householder rates by age, floored at zero.
+- **The range:** P10 less the gap at Census 2000 national rates, to P90 less the gap at current ACS 2020–2024 rates. It is colored by P10 and P90 against zero.
+- **The cross-check:** the vacancy gap (option A) is shown beside it, uncolored.
+- **Inputs:** `validation/lenses/market_stock.json` (`make lenses-market-stock`).
+- **Known biases:** disclosed in the register and in the full brief.
+- **Sanity rule:** the rule and its single result are in `validation/lenses/` and `docs/LENSES-VALIDATION.md`. It failed (26 of 92 counties, against a bar of 50%), so the check is "not assessed". The range and the vacancy gap stay in the full brief as an uncolored diagnostic.
 
 ## Commands
 

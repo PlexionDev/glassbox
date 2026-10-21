@@ -32,6 +32,7 @@ export const SCHEMAS = {
   lawLoopholes: readJson(join(PKG, "schemas/law-loopholes.schema.json")) as Schema,
   lawDurability: readJson(join(PKG, "schemas/law-durability.schema.json")) as Schema,
   inputs: readJson(join(PKG, "schemas/lens-inputs.schema.json")) as Schema,
+  marketStock: readJson(join(PKG, "schemas/market-stock.schema.json")) as Schema,
 };
 
 export const INTERIM_NOTE = "Money and Builder: interim basis (the developer-choice layer is not adopted; the model's value-gap and pro forma outputs are used).";

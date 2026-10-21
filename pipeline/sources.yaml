@@ -874,6 +874,31 @@ sources:
       and Virginia's Bedford city rejoined Bedford County in 2013 (so 2010
       has an extra independent city); crosswalk before comparing.
 
+  - id: census_2000_national_age
+    name: Census 2000 — national householders and population by age (Summary File 1, national record)
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_2000_national_age
+    table: census_2000_national_age
+    url: https://www2.census.gov/census_2000/datasets/Summary_File_1/0Final_National/
+    files: "usgeo_uf1.zip (13 MB); us00002_uf1.zip (58 MB, tables P6-P18); us00037_uf1.zip (60 MB, tables H1-H20)"
+    fetch:
+      timeout_s: 600
+      retries: 4
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Census 2000 Summary File 1 (2002 final national files): P12 Sex by Age; H16 Tenure by Age of Householder"
+    access_date: 2026-10-21
+    access_method: http_download
+    cleaning: >-
+      Finds the national record (summary level 010, component 00) in the geographic header; locates P12 in
+      segment 02 and H16 in segment 37 by their published national totals and structure; sums owner and renter
+      householders and male and female population into H16's eight householder age bands (15-24 through 85 and
+      over; 2000 has 55-64 as one band).
+    limitations: >-
+      National level only (D-246: the reference rates of the market balance's headship gap). Population by age
+      includes people in group quarters, as the ACS population by age used for current rates does.
+
   - id: census_pl_occupancy
     name: Census decennial 2010 and 2020 Redistricting Data (PL 94-171) — housing occupancy status (counties)
     publisher: U.S. Census Bureau

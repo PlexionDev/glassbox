@@ -200,6 +200,11 @@ lenses-all-states:
 	node packages/lenses/src/cli.ts unmasked-states | xargs -P 4 -I{} sh -c 'test -f outputs/lenses/states/{}/run_{}.json || node cli/run.ts --state {} --out-dir outputs/lenses/states/{} > /dev/null'
 	node packages/lenses/src/cli.ts all-states
 
+# Market stock measures for the Market lens's five-year balance (D-246): option D (headship gap at current and 2000
+# national rates) and A (vacancy gap) per county -> validation/lenses/market_stock.json (needs census_2000_national_age).
+lenses-market-stock:
+	node tools/market-stock.ts
+
 # Lending-guide citations of the lens register checked on the publishers' own pages (D-237 amendment; network).
 citation-check:
 	uv run --frozen python -m pipeline.citation_check

@@ -1,0 +1,1679 @@
+{
+ "rule": "validation/lenses/market_sanity_rule.json",
+ "run_at": "2026-10-21T17:48:03.386Z",
+ "inputs_sha256": {
+  "rule": "c6dd245401e131f765976de0a805c1f94de90d02b3865351a69613ffb5ec5c38",
+  "market_stock": "da9a74b0009da5c912c98f90710fa6f4532946bc58dc008a9af5f027af81223f",
+  "note": "Recorded after the run (code-review finding): both files are unchanged since commit f8ffcf99, which the run used."
+ },
+ "method_notes": "Decile cut by nearest rank (ties at the cut included) on the published rental vacancy rate (rounded to four decimals). No county lacked a run, so the rule's \"reported, not counted\" exclusion had no effect.",
+ "eligible": 911,
+ "rental_vacancy_cut": 0.0263,
+ "selected": 92,
+ "with_result": 92,
+ "shortage": 26,
+ "shortage_share": 0.283,
+ "flow_only_shortage": 10,
+ "outcome": "fail",
+ "counties": [
+  {
+   "geoid": "01071",
+   "rental_vacancy_rate": 0.0116,
+   "run_id": "7767250b96e0",
+   "flow": {
+    "p10": 504,
+    "p90": 1232
+   },
+   "d_low": 0,
+   "d_high": 598,
+   "gap_a": 840,
+   "range": {
+    "p10": -94,
+    "p90": 1232
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "04015",
+   "rental_vacancy_rate": 0.0249,
+   "run_id": "e217e4aaaa03",
+   "flow": {
+    "p10": -521,
+    "p90": 20157
+   },
+   "d_low": 0,
+   "d_high": 818,
+   "gap_a": 3138,
+   "range": {
+    "p10": -1339,
+    "p90": 20157
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "09150",
+   "rental_vacancy_rate": 0.0131,
+   "run_id": "0fda59f82ca7",
+   "flow": {
+    "p10": -875,
+    "p90": 141
+   },
+   "d_low": 769,
+   "d_high": 2403,
+   "gap_a": 1458,
+   "range": {
+    "p10": -3278,
+    "p90": -628
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "12019",
+   "rental_vacancy_rate": 0.0196,
+   "run_id": "4b4c84254ae7",
+   "flow": {
+    "p10": -1195,
+    "p90": 8767
+   },
+   "d_low": 5031,
+   "d_high": 8845,
+   "gap_a": 2503,
+   "range": {
+    "p10": -10040,
+    "p90": 3736
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "12039",
+   "rental_vacancy_rate": 0.0169,
+   "run_id": "4b4c84254ae7",
+   "flow": {
+    "p10": 390,
+    "p90": 1391
+   },
+   "d_low": 498,
+   "d_high": 1252,
+   "gap_a": 546,
+   "range": {
+    "p10": -862,
+    "p90": 893
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "13031",
+   "rental_vacancy_rate": 0.0249,
+   "run_id": "60233acd346b",
+   "flow": {
+    "p10": -3369,
+    "p90": 6010
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 977,
+   "range": {
+    "p10": -3369,
+    "p90": 6010
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "13103",
+   "rental_vacancy_rate": 0.0162,
+   "run_id": "60233acd346b",
+   "flow": {
+    "p10": -2356,
+    "p90": 3151
+   },
+   "d_low": 977,
+   "d_high": 2123,
+   "gap_a": 869,
+   "range": {
+    "p10": -4479,
+    "p90": 2174
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "13275",
+   "rental_vacancy_rate": 0.0136,
+   "run_id": "60233acd346b",
+   "flow": {
+    "p10": 716,
+    "p90": 2436
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 520,
+   "range": {
+    "p10": 716,
+    "p90": 2436
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "15007",
+   "rental_vacancy_rate": 0.0201,
+   "run_id": "38741b03e86c",
+   "flow": {
+    "p10": 1441,
+    "p90": 2715
+   },
+   "d_low": 6448,
+   "d_high": 7658,
+   "gap_a": 951,
+   "range": {
+    "p10": -6217,
+    "p90": -3733
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "17037",
+   "rental_vacancy_rate": 0.026,
+   "run_id": "bc7eb8c62604",
+   "flow": {
+    "p10": -3228,
+    "p90": -836
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1206,
+   "range": {
+    "p10": -3228,
+    "p90": -836
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "17063",
+   "rental_vacancy_rate": 0.0098,
+   "run_id": "bc7eb8c62604",
+   "flow": {
+    "p10": -521,
+    "p90": 273
+   },
+   "d_low": 0,
+   "d_high": 232,
+   "gap_a": 751,
+   "range": {
+    "p10": -753,
+    "p90": 273
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "18005",
+   "rental_vacancy_rate": 0.0248,
+   "run_id": "bbf11816b7b8",
+   "flow": {
+    "p10": -1138,
+    "p90": -16
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 900,
+   "range": {
+    "p10": -1138,
+    "p90": -16
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "18071",
+   "rental_vacancy_rate": 0.0157,
+   "run_id": "bbf11816b7b8",
+   "flow": {
+    "p10": 828,
+    "p90": 1838
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 623,
+   "range": {
+    "p10": 828,
+    "p90": 1838
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "19061",
+   "rental_vacancy_rate": 0.0207,
+   "run_id": "7256937ceb32",
+   "flow": {
+    "p10": 391,
+    "p90": 3281
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1284,
+   "range": {
+    "p10": 391,
+    "p90": 3281
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "19155",
+   "rental_vacancy_rate": 0.0187,
+   "run_id": "7256937ceb32",
+   "flow": {
+    "p10": 680,
+    "p90": 4207
+   },
+   "d_low": 0,
+   "d_high": 28,
+   "gap_a": 1265,
+   "range": {
+    "p10": 652,
+    "p90": 4207
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "20037",
+   "rental_vacancy_rate": 0.0228,
+   "run_id": "2c5227eb810f",
+   "flow": {
+    "p10": -1364,
+    "p90": -788
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 482,
+   "range": {
+    "p10": -1364,
+    "p90": -788
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "20169",
+   "rental_vacancy_rate": 0.0198,
+   "run_id": "2c5227eb810f",
+   "flow": {
+    "p10": 731,
+    "p90": 2244
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 471,
+   "range": {
+    "p10": 731,
+    "p90": 2244
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "21209",
+   "rental_vacancy_rate": 0.0192,
+   "run_id": "99013caadc64",
+   "flow": {
+    "p10": -775,
+    "p90": 1258
+   },
+   "d_low": 0,
+   "d_high": 285,
+   "gap_a": 635,
+   "range": {
+    "p10": -1060,
+    "p90": 1258
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "22001",
+   "rental_vacancy_rate": 0.0147,
+   "run_id": "8b54545b83be",
+   "flow": {
+    "p10": 1028,
+    "p90": 2246
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 867,
+   "range": {
+    "p10": 1028,
+    "p90": 2246
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "23001",
+   "rental_vacancy_rate": 0.0162,
+   "run_id": "c5ee61652e19",
+   "flow": {
+    "p10": -1463,
+    "p90": 594
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1639,
+   "range": {
+    "p10": -1463,
+    "p90": 594
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "23011",
+   "rental_vacancy_rate": 0.0185,
+   "run_id": "c5ee61652e19",
+   "flow": {
+    "p10": -1517,
+    "p90": 2926
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1916,
+   "range": {
+    "p10": -1517,
+    "p90": 2926
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "23025",
+   "rental_vacancy_rate": 0.0231,
+   "run_id": "c5ee61652e19",
+   "flow": {
+    "p10": 256,
+    "p90": 1450
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1021,
+   "range": {
+    "p10": 256,
+    "p90": 1450
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "25005",
+   "rental_vacancy_rate": 0.0213,
+   "run_id": "4a013fe20b29",
+   "flow": {
+    "p10": -4725,
+    "p90": 309
+   },
+   "d_low": 0,
+   "d_high": 7547,
+   "gap_a": 7430,
+   "range": {
+    "p10": -12272,
+    "p90": 309
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "25009",
+   "rental_vacancy_rate": 0.0261,
+   "run_id": "4a013fe20b29",
+   "flow": {
+    "p10": -4609,
+    "p90": 590
+   },
+   "d_low": 8829,
+   "d_high": 22537,
+   "gap_a": 9431,
+   "range": {
+    "p10": -27146,
+    "p90": -8239
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "25011",
+   "rental_vacancy_rate": 0.0102,
+   "run_id": "4a013fe20b29",
+   "flow": {
+    "p10": 69,
+    "p90": 761
+   },
+   "d_low": 0,
+   "d_high": 382,
+   "gap_a": 1237,
+   "range": {
+    "p10": -313,
+    "p90": 761
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "25023",
+   "rental_vacancy_rate": 0.0197,
+   "run_id": "4a013fe20b29",
+   "flow": {
+    "p10": -3497,
+    "p90": 2658
+   },
+   "d_low": 12069,
+   "d_high": 21153,
+   "gap_a": 7227,
+   "range": {
+    "p10": -24650,
+    "p90": -9411
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "27009",
+   "rental_vacancy_rate": 0.0118,
+   "run_id": "1b41a50d0835",
+   "flow": {
+    "p10": -132,
+    "p90": 667
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 567,
+   "range": {
+    "p10": -132,
+    "p90": 667
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "27019",
+   "rental_vacancy_rate": 0.0258,
+   "run_id": "1b41a50d0835",
+   "flow": {
+    "p10": -572,
+    "p90": 3908
+   },
+   "d_low": 121,
+   "d_high": 1908,
+   "gap_a": 1391,
+   "range": {
+    "p10": -2480,
+    "p90": 3787
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "27035",
+   "rental_vacancy_rate": 0.0147,
+   "run_id": "1b41a50d0835",
+   "flow": {
+    "p10": -65,
+    "p90": 5326
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1504,
+   "range": {
+    "p10": -65,
+    "p90": 5326
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "27141",
+   "rental_vacancy_rate": 0.0221,
+   "run_id": "1b41a50d0835",
+   "flow": {
+    "p10": -1543,
+    "p90": 331
+   },
+   "d_low": 1352,
+   "d_high": 2994,
+   "gap_a": 1267,
+   "range": {
+    "p10": -4537,
+    "p90": -1021
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "29043",
+   "rental_vacancy_rate": 0.0176,
+   "run_id": "a7b7b3435f92",
+   "flow": {
+    "p10": -1354,
+    "p90": 4278
+   },
+   "d_low": 92,
+   "d_high": 1628,
+   "gap_a": 1260,
+   "range": {
+    "p10": -2982,
+    "p90": 4186
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "29097",
+   "rental_vacancy_rate": 0.0226,
+   "run_id": "a7b7b3435f92",
+   "flow": {
+    "p10": 50,
+    "p90": 2948
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1463,
+   "range": {
+    "p10": 50,
+    "p90": 2948
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "29099",
+   "rental_vacancy_rate": 0.0183,
+   "run_id": "a7b7b3435f92",
+   "flow": {
+    "p10": -246,
+    "p90": 3475
+   },
+   "d_low": 1596,
+   "d_high": 5465,
+   "gap_a": 2753,
+   "range": {
+    "p10": -5711,
+    "p90": 1879
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "29101",
+   "rental_vacancy_rate": 0.0227,
+   "run_id": "a7b7b3435f92",
+   "flow": {
+    "p10": -2346,
+    "p90": -1306
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 533,
+   "range": {
+    "p10": -2346,
+    "p90": -1306
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "31019",
+   "rental_vacancy_rate": 0.0184,
+   "run_id": "286ffe7b74b3",
+   "flow": {
+    "p10": -864,
+    "p90": 271
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 621,
+   "range": {
+    "p10": -864,
+    "p90": 271
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "31079",
+   "rental_vacancy_rate": 0.0224,
+   "run_id": "286ffe7b74b3",
+   "flow": {
+    "p10": 294,
+    "p90": 2530
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 740,
+   "range": {
+    "p10": 294,
+    "p90": 2530
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "33001",
+   "rental_vacancy_rate": 0.0207,
+   "run_id": "ada3cb550aa1",
+   "flow": {
+    "p10": 366,
+    "p90": 2166
+   },
+   "d_low": 1606,
+   "d_high": 2689,
+   "gap_a": 1248,
+   "range": {
+    "p10": -2323,
+    "p90": 560
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "34019",
+   "rental_vacancy_rate": 0.0253,
+   "run_id": "7c2c4ae2a946",
+   "flow": {
+    "p10": 155,
+    "p90": 2210
+   },
+   "d_low": 3225,
+   "d_high": 5411,
+   "gap_a": 1761,
+   "range": {
+    "p10": -5256,
+    "p90": -1015
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "34023",
+   "rental_vacancy_rate": 0.0239,
+   "run_id": "7c2c4ae2a946",
+   "flow": {
+    "p10": -4858,
+    "p90": 6419
+   },
+   "d_low": 29392,
+   "d_high": 44400,
+   "gap_a": 9118,
+   "range": {
+    "p10": -49258,
+    "p90": -22973
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "34031",
+   "rental_vacancy_rate": 0.021,
+   "run_id": "7c2c4ae2a946",
+   "flow": {
+    "p10": -922,
+    "p90": 3688
+   },
+   "d_low": 16869,
+   "d_high": 25625,
+   "gap_a": 5060,
+   "range": {
+    "p10": -26547,
+    "p90": -13181
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "34035",
+   "rental_vacancy_rate": 0.0202,
+   "run_id": "7c2c4ae2a946",
+   "flow": {
+    "p10": -2471,
+    "p90": 1433
+   },
+   "d_low": 8589,
+   "d_high": 14491,
+   "gap_a": 4308,
+   "range": {
+    "p10": -16962,
+    "p90": -7156
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "34041",
+   "rental_vacancy_rate": 0.0081,
+   "run_id": "7c2c4ae2a946",
+   "flow": {
+    "p10": 1007,
+    "p90": 3373
+   },
+   "d_low": 169,
+   "d_high": 2080,
+   "gap_a": 1561,
+   "range": {
+    "p10": -1073,
+    "p90": 3204
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "35031",
+   "rental_vacancy_rate": 0.0228,
+   "run_id": "afd1ffbdc7fa",
+   "flow": {
+    "p10": 804,
+    "p90": 1431
+   },
+   "d_low": 3716,
+   "d_high": 4903,
+   "gap_a": 823,
+   "range": {
+    "p10": -4099,
+    "p90": -2285
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "36005",
+   "rental_vacancy_rate": 0.0244,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": 26251,
+    "p90": 67104
+   },
+   "d_low": 0,
+   "d_high": 7139,
+   "gap_a": 10432,
+   "range": {
+    "p10": 19112,
+    "p90": 67104
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "36017",
+   "rental_vacancy_rate": 0.0202,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": 1205,
+    "p90": 2207
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 716,
+   "range": {
+    "p10": 1205,
+    "p90": 2207
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "36019",
+   "rental_vacancy_rate": 0.0185,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": 1289,
+    "p90": 3055
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1156,
+   "range": {
+    "p10": 1289,
+    "p90": 3055
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "36035",
+   "rental_vacancy_rate": 0.0125,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": 710,
+    "p90": 1535
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 873,
+   "range": {
+    "p10": 710,
+    "p90": 1535
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "36051",
+   "rental_vacancy_rate": 0.021,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": -672,
+    "p90": -85
+   },
+   "d_low": 0,
+   "d_high": 726,
+   "gap_a": 850,
+   "range": {
+    "p10": -1398,
+    "p90": -85
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "36053",
+   "rental_vacancy_rate": 0.021,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": 64,
+    "p90": 1399
+   },
+   "d_low": 306,
+   "d_high": 1493,
+   "gap_a": 986,
+   "range": {
+    "p10": -1429,
+    "p90": 1093
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "36079",
+   "rental_vacancy_rate": 0.016,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": -296,
+    "p90": 237
+   },
+   "d_low": 4744,
+   "d_high": 6427,
+   "gap_a": 1265,
+   "range": {
+    "p10": -6723,
+    "p90": -4507
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "36087",
+   "rental_vacancy_rate": 0.0262,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": -761,
+    "p90": 1322
+   },
+   "d_low": 14681,
+   "d_high": 20003,
+   "gap_a": 2878,
+   "range": {
+    "p10": -20764,
+    "p90": -13359
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "36117",
+   "rental_vacancy_rate": 0.0191,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": 101,
+    "p90": 2628
+   },
+   "d_low": 0,
+   "d_high": 69,
+   "gap_a": 1464,
+   "range": {
+    "p10": 32,
+    "p90": 2628
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "36119",
+   "rental_vacancy_rate": 0.0251,
+   "run_id": "5448e6ca75de",
+   "flow": {
+    "p10": -9110,
+    "p90": -538
+   },
+   "d_low": 22892,
+   "d_high": 39342,
+   "gap_a": 10189,
+   "range": {
+    "p10": -48452,
+    "p90": -23430
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "39003",
+   "rental_vacancy_rate": 0.0247,
+   "run_id": "f730414ca99a",
+   "flow": {
+    "p10": 1038,
+    "p90": 1590
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1235,
+   "range": {
+    "p10": 1038,
+    "p90": 1590
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "39023",
+   "rental_vacancy_rate": 0.0246,
+   "run_id": "f730414ca99a",
+   "flow": {
+    "p10": 1720,
+    "p90": 3028
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1622,
+   "range": {
+    "p10": 1720,
+    "p90": 3028
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "39037",
+   "rental_vacancy_rate": 0.0148,
+   "run_id": "f730414ca99a",
+   "flow": {
+    "p10": 631,
+    "p90": 1073
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 790,
+   "range": {
+    "p10": 631,
+    "p90": 1073
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "39129",
+   "rental_vacancy_rate": 0.0222,
+   "run_id": "f730414ca99a",
+   "flow": {
+    "p10": -855,
+    "p90": 2055
+   },
+   "d_low": 1525,
+   "d_high": 2578,
+   "gap_a": 734,
+   "range": {
+    "p10": -3433,
+    "p90": 530
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "39141",
+   "rental_vacancy_rate": 0.0107,
+   "run_id": "f730414ca99a",
+   "flow": {
+    "p10": 445,
+    "p90": 784
+   },
+   "d_low": 718,
+   "d_high": 2029,
+   "gap_a": 1099,
+   "range": {
+    "p10": -1584,
+    "p90": 66
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "39143",
+   "rental_vacancy_rate": 0.0188,
+   "run_id": "f730414ca99a",
+   "flow": {
+    "p10": 531,
+    "p90": 863
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 660,
+   "range": {
+    "p10": 531,
+    "p90": 863
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "39151",
+   "rental_vacancy_rate": 0.0212,
+   "run_id": "f730414ca99a",
+   "flow": {
+    "p10": 1671,
+    "p90": 4411
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 5340,
+   "range": {
+    "p10": 1671,
+    "p90": 4411
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "39159",
+   "rental_vacancy_rate": 0.0109,
+   "run_id": "f730414ca99a",
+   "flow": {
+    "p10": -2011,
+    "p90": 7891
+   },
+   "d_low": 1241,
+   "d_high": 2377,
+   "gap_a": 950,
+   "range": {
+    "p10": -4388,
+    "p90": 6650
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "41009",
+   "rental_vacancy_rate": 0.0164,
+   "run_id": "1ad3c5a122e9",
+   "flow": {
+    "p10": -133,
+    "p90": 617
+   },
+   "d_low": 959,
+   "d_high": 1851,
+   "gap_a": 691,
+   "range": {
+    "p10": -1984,
+    "p90": -342
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "41011",
+   "rental_vacancy_rate": 0.0208,
+   "run_id": "1ad3c5a122e9",
+   "flow": {
+    "p10": 624,
+    "p90": 1339
+   },
+   "d_low": 0,
+   "d_high": 311,
+   "gap_a": 888,
+   "range": {
+    "p10": 313,
+    "p90": 1339
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "41019",
+   "rental_vacancy_rate": 0.016,
+   "run_id": "1ad3c5a122e9",
+   "flow": {
+    "p10": 942,
+    "p90": 2997
+   },
+   "d_low": 0,
+   "d_high": 1736,
+   "gap_a": 1493,
+   "range": {
+    "p10": -794,
+    "p90": 2997
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "41035",
+   "rental_vacancy_rate": 0.0193,
+   "run_id": "1ad3c5a122e9",
+   "flow": {
+    "p10": 505,
+    "p90": 2003
+   },
+   "d_low": 0,
+   "d_high": 176,
+   "gap_a": 815,
+   "range": {
+    "p10": 329,
+    "p90": 2003
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "41043",
+   "rental_vacancy_rate": 0.0231,
+   "run_id": "1ad3c5a122e9",
+   "flow": {
+    "p10": -2201,
+    "p90": 547
+   },
+   "d_low": 762,
+   "d_high": 2951,
+   "gap_a": 1587,
+   "range": {
+    "p10": -5152,
+    "p90": -215
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "42041",
+   "rental_vacancy_rate": 0.017,
+   "run_id": "fb778ab8faca",
+   "flow": {
+    "p10": -5807,
+    "p90": -379
+   },
+   "d_low": 0,
+   "d_high": 3372,
+   "gap_a": 3444,
+   "range": {
+    "p10": -9179,
+    "p90": -379
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "42071",
+   "rental_vacancy_rate": 0.0211,
+   "run_id": "fb778ab8faca",
+   "flow": {
+    "p10": 1192,
+    "p90": 8383
+   },
+   "d_low": 1704,
+   "d_high": 10779,
+   "gap_a": 6902,
+   "range": {
+    "p10": -9587,
+    "p90": 6679
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "42095",
+   "rental_vacancy_rate": 0.0255,
+   "run_id": "fb778ab8faca",
+   "flow": {
+    "p10": -3088,
+    "p90": 967
+   },
+   "d_low": 4726,
+   "d_high": 10140,
+   "gap_a": 3621,
+   "range": {
+    "p10": -13228,
+    "p90": -3759
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "47011",
+   "rental_vacancy_rate": 0.0225,
+   "run_id": "b267bbb9dc43",
+   "flow": {
+    "p10": -1045,
+    "p90": 2436
+   },
+   "d_low": 360,
+   "d_high": 2250,
+   "gap_a": 1328,
+   "range": {
+    "p10": -3295,
+    "p90": 2076
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "47107",
+   "rental_vacancy_rate": 0.0108,
+   "run_id": "b267bbb9dc43",
+   "flow": {
+    "p10": -2015,
+    "p90": -789
+   },
+   "d_low": 665,
+   "d_high": 1606,
+   "gap_a": 693,
+   "range": {
+    "p10": -3621,
+    "p90": -1454
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "47123",
+   "rental_vacancy_rate": 0.0065,
+   "run_id": "b267bbb9dc43",
+   "flow": {
+    "p10": -1261,
+    "p90": 498
+   },
+   "d_low": 0,
+   "d_high": 687,
+   "gap_a": 830,
+   "range": {
+    "p10": -1948,
+    "p90": 498
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "47145",
+   "rental_vacancy_rate": 0.009,
+   "run_id": "b267bbb9dc43",
+   "flow": {
+    "p10": -649,
+    "p90": 1951
+   },
+   "d_low": 485,
+   "d_high": 1421,
+   "gap_a": 890,
+   "range": {
+    "p10": -2070,
+    "p90": 1466
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "48021",
+   "rental_vacancy_rate": 0.0169,
+   "run_id": "d28597e3a48a",
+   "flow": {
+    "p10": -3105,
+    "p90": 12900
+   },
+   "d_low": 2214,
+   "d_high": 4009,
+   "gap_a": 1118,
+   "range": {
+    "p10": -7114,
+    "p90": 10686
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "48465",
+   "rental_vacancy_rate": 0.0249,
+   "run_id": "d28597e3a48a",
+   "flow": {
+    "p10": -728,
+    "p90": -32
+   },
+   "d_low": 0,
+   "d_high": 259,
+   "gap_a": 518,
+   "range": {
+    "p10": -987,
+    "p90": -32
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "50007",
+   "rental_vacancy_rate": 0.0127,
+   "run_id": "e97b350efdf6",
+   "flow": {
+    "p10": -1103,
+    "p90": 3520
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 2596,
+   "range": {
+    "p10": -1103,
+    "p90": 3520
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "50025",
+   "rental_vacancy_rate": 0.0263,
+   "run_id": "e97b350efdf6",
+   "flow": {
+    "p10": 581,
+    "p90": 1910
+   },
+   "d_low": 0,
+   "d_high": 611,
+   "gap_a": 829,
+   "range": {
+    "p10": -30,
+    "p90": 1910
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "51067",
+   "rental_vacancy_rate": 0.0176,
+   "run_id": "ee429db15aef",
+   "flow": {
+    "p10": -61,
+    "p90": 1477
+   },
+   "d_low": 132,
+   "d_high": 1079,
+   "gap_a": 886,
+   "range": {
+    "p10": -1140,
+    "p90": 1345
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "51069",
+   "rental_vacancy_rate": 0.0227,
+   "run_id": "ee429db15aef",
+   "flow": {
+    "p10": -459,
+    "p90": 3608
+   },
+   "d_low": 1984,
+   "d_high": 3563,
+   "gap_a": 1141,
+   "range": {
+    "p10": -4022,
+    "p90": 1624
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "51085",
+   "rental_vacancy_rate": 0.0251,
+   "run_id": "ee429db15aef",
+   "flow": {
+    "p10": -1075,
+    "p90": 1492
+   },
+   "d_low": 2238,
+   "d_high": 4151,
+   "gap_a": 1316,
+   "range": {
+    "p10": -5226,
+    "p90": -746
+   },
+   "shortage": true,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "51089",
+   "rental_vacancy_rate": 0.0259,
+   "run_id": "ee429db15aef",
+   "flow": {
+    "p10": 1274,
+    "p90": 1602
+   },
+   "d_low": 0,
+   "d_high": 778,
+   "gap_a": 642,
+   "range": {
+    "p10": 496,
+    "p90": 1602
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "51165",
+   "rental_vacancy_rate": 0.0261,
+   "run_id": "ee429db15aef",
+   "flow": {
+    "p10": -1167,
+    "p90": 4652
+   },
+   "d_low": 648,
+   "d_high": 2105,
+   "gap_a": 1142,
+   "range": {
+    "p10": -3272,
+    "p90": 4004
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "51540",
+   "rental_vacancy_rate": 0.02,
+   "run_id": "ee429db15aef",
+   "flow": {
+    "p10": -28,
+    "p90": 1972
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 493,
+   "range": {
+    "p10": -28,
+    "p90": 1972
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "51660",
+   "rental_vacancy_rate": 0.0217,
+   "run_id": "ee429db15aef",
+   "flow": {
+    "p10": -1705,
+    "p90": -865
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 443,
+   "range": {
+    "p10": -1705,
+    "p90": -865
+   },
+   "shortage": true,
+   "flow_shortage": true
+  },
+  {
+   "geoid": "54003",
+   "rental_vacancy_rate": 0.0128,
+   "run_id": "9f48bd9e5e31",
+   "flow": {
+    "p10": -3443,
+    "p90": 4010
+   },
+   "d_low": 0,
+   "d_high": 1023,
+   "gap_a": 1676,
+   "range": {
+    "p10": -4466,
+    "p90": 4010
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "55017",
+   "rental_vacancy_rate": 0.0179,
+   "run_id": "9b9799264a96",
+   "flow": {
+    "p10": 2,
+    "p90": 2831
+   },
+   "d_low": 0,
+   "d_high": 879,
+   "gap_a": 965,
+   "range": {
+    "p10": -877,
+    "p90": 2831
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "55027",
+   "rental_vacancy_rate": 0.0169,
+   "run_id": "9b9799264a96",
+   "flow": {
+    "p10": 666,
+    "p90": 3145
+   },
+   "d_low": 393,
+   "d_high": 1885,
+   "gap_a": 1229,
+   "range": {
+    "p10": -1219,
+    "p90": 2752
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "55087",
+   "rental_vacancy_rate": 0.0204,
+   "run_id": "9b9799264a96",
+   "flow": {
+    "p10": -1153,
+    "p90": 2029
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 2645,
+   "range": {
+    "p10": -1153,
+    "p90": 2029
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "55089",
+   "rental_vacancy_rate": 0.0257,
+   "run_id": "9b9799264a96",
+   "flow": {
+    "p10": 347,
+    "p90": 2657
+   },
+   "d_low": 0,
+   "d_high": 734,
+   "gap_a": 1162,
+   "range": {
+    "p10": -387,
+    "p90": 2657
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "55109",
+   "rental_vacancy_rate": 0.0146,
+   "run_id": "9b9799264a96",
+   "flow": {
+    "p10": -1103,
+    "p90": 2708
+   },
+   "d_low": 0,
+   "d_high": 1172,
+   "gap_a": 1393,
+   "range": {
+    "p10": -2275,
+    "p90": 2708
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "55135",
+   "rental_vacancy_rate": 0.0254,
+   "run_id": "9b9799264a96",
+   "flow": {
+    "p10": 240,
+    "p90": 2164
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 824,
+   "range": {
+    "p10": 240,
+    "p90": 2164
+   },
+   "shortage": false,
+   "flow_shortage": false
+  },
+  {
+   "geoid": "56021",
+   "rental_vacancy_rate": 0.0185,
+   "run_id": "4da146ea7b0a",
+   "flow": {
+    "p10": -40,
+    "p90": 3723
+   },
+   "d_low": 0,
+   "d_high": 0,
+   "gap_a": 1363,
+   "range": {
+    "p10": -40,
+    "p90": 3723
+   },
+   "shortage": false,
+   "flow_shortage": false
+  }
+ ],
+ "text": "fail: 26 of 92 selected counties (28%) show shortage across the range under option D (rule: at least 50%); 92 counties selected from 911 eligible (rental vacancy at or below 2.63%), 0 without a result; the flow balance alone shows shortage in 10.",
+ "spent": true,
+ "consequence": "Spent: run once and never re-run. Under Paul's standing rule for failed lens checks the five-year balance is shown as not assessed (uncolored, in no tally, never a bottleneck); the option D range and the vacancy gap stay visible as an uncolored diagnostic in the full brief."
+}

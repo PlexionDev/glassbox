@@ -2138,6 +2138,19 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
                      ", red ", c.n("lens", b + "/homes_share/red", "pct"), "; mixed)" if x["mixed"] else ")"]
         rows.append([[c.text("lens", b + "/label")], [c.text("lens", b + "/outcome")], value, mean, [c.text("lens", b + "/source_kind")]])
     out.append(("table", [["Check"], ["Outcome"], ["Value"], ["What it means"], ["Source type"]], rows, {2}))
+    md = f"/results/{i}/market_diagnostic"
+    if c.s["lens"].data["results"][i].get("market_diagnostic"):
+        # D-246: the market balance is not assessed (its registered sanity check failed); its range stays visible, uncolored.
+        out.append(("p", [c.text("lens", md + "/note"), " Diagnostic only, uncolored: the flow balance (new homes, with this result's "
+                          "added homes, against household growth) runs from ", c.n("lens", md + "/flow_p10"), " to ", c.n("lens", md + "/flow_p90"),
+                          "; less the headship gap (", c.n("lens", md + "/d_low"), " households at current national rates, ",
+                          c.n("lens", md + "/d_high"), " at Census rates from the earlier benchmark year), it runs from ",
+                          c.n("lens", md + "/range_p10"), " to ", c.n("lens", md + "/range_p90"), "; homes short of a healthy vacancy (the "
+                          "cross-check): ", c.n("lens", md + "/gap_a"), "."]))
+    for j, x in enumerate(c.s["lens"].v(f"/results/{i}/checks")):
+        if x.get("disclosure"):
+            b = f"/results/{i}/checks/{j}"
+            out.append(("p", [c.text("lens", b + "/label"), ": ", c.text("lens", b + "/disclosure")]))
     if unread:
         out.append(("p", ["Not assessed or no input yet: ", *join_groups(unread, "; "), ". Each check's source and formula are in the threshold register."]))
     b = f"/results/{i}/bottleneck"
