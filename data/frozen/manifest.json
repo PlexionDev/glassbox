@@ -9,7 +9,7 @@
    "bytes": 1124631,
    "sha256": "dc13d4e2e328f66721432776c74aa58e3507d4f89ac9a5504d4dbb335935f5f8",
    "fetched_at": "2026-10-16T12:31:02+00:00",
-   "version": "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)",
+   "version": "Annual averages 2000\u20132025 as published in the May 2026 release (2025 = 11-month average)",
    "fetched_from": [
     "https://www.bls.gov/lau/laucnty00.xlsx",
     "https://www.bls.gov/lau/laucnty01.xlsx",
@@ -143,7 +143,8 @@
      "url": "https://www.bls.gov/lau/laucnty25.xlsx",
      "sha256": "8b7d01a87807bbeb13cf18db9ee1cb393273803a5384f4f48262048fb37b1505"
     }
-   ]
+   ],
+   "pipeline_frozen": true
   },
   {
    "source_id": "bls_ppi_residential_inputs",
@@ -165,7 +166,8 @@
      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
      "sha256": "0f3474c79dc67fd0e94242cab9e583a4936b14ee92fbf3db4217917e02328fa6"
     }
-   ]
+   ],
+   "pipeline_frozen": true
   },
   {
    "source_id": "fhfa_land_county",
@@ -185,7 +187,9 @@
      "sha256": "3db67f331d609117ef52adab6068f18eb1184f821ed750af2517d03f047b618b"
     }
    ],
-   "note": "D-240: dated vintage for the turbocharger T1 (not read by production; sources.yaml has no 'frozen' key for it, so make data does not copy it). Acquired through pipeline.run --only fhfa_land_county and the source guard; Paul approved the source 2026-10-17. The 74 PA, NH and fixture counties are identical to the golden fixture copy."
+   "note": "D-240: dated vintage for the turbocharger T1 (not read by production; sources.yaml has no 'frozen' key for it, so make data does not copy it). Acquired through pipeline.run --only fhfa_land_county and the source guard; Paul approved the source 2026-10-17. The 74 PA, NH and fixture counties are identical to the golden fixture copy.",
+   "pipeline_frozen": false,
+   "consumer": "turbo (cli/turbo-t1.ts); not copied by make data"
   }
  ]
 }

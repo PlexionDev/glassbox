@@ -24,13 +24,13 @@
   "units_20p"
  ],
  "sources": {
-  "medianValue": "ACS 5-year median_value_usd (data/processed/acs5_housing)",
+  "medianValue": "ACS 5-year median_value_usd (data/processed/acs5_housing; 2020–2024 dollars as published, not deflated)",
   "newHomeValue": "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
   "medianRent": "ACS median_gross_rent_usd",
   "ptaxRate": "ACS median_real_estate_taxes_usd ÷ median_value_usd",
-  "hardPerUnit": "BPS county valuation ÷ units by structure type (Census: valuations may differ from true cost; multiplied by t1_hard_cost_vs_valuation, shown as a component), 2023–2025, imputed estimates, sealed county-years dropped (0 rows); state level where a county has fewer than 10 units of a type",
+  "hardPerUnit": "BPS county valuation ÷ units by structure type (Census: valuations may differ from true cost; multiplied by t1_hard_cost_vs_valuation, shown as a component), 2023–2025, imputed estimates, sealed county-years dropped (0 rows); each county's value shrunk toward the state's by its unit count, (u × county + 30 × state) ÷ (u + 30); dollars of 2023–2025",
   "hardPerSqft1": "BPS 1-unit valuation per unit ÷ FHFA typical interior square feet (state median where missing)",
-  "landPerSqft": "FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, data/frozen/fhfa_land/fhfa_land_county.parquet, SHA-256 checked; state median where missing)",
+  "landPerSqft": "FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, a pooled cross-section in its own dollars, not deflated, data/frozen/fhfa_land/fhfa_land_county.parquet, SHA-256 checked; state median where missing)",
   "roomLotSqft": "FHFA typical lot size, at least 5,000 sq ft",
   "feePerUnit": "pooled county fee (assumptions/fees_pooled.json, E-101) at each draw",
   "treasury": "10-year Treasury, 2025 annual average (treasury_yields_annual), plus --treasury-shift 0"
@@ -40,8 +40,16 @@
   "zoning categories and relief odds (T2)",
   "choice shares and capacity (T2)",
   "value bands (ACS value distribution not in the processed data)",
-  "extra hazard insurance beyond the operating share"
+  "extra hazard insurance beyond the operating share",
+  "financing terms by class (1-4 residential vs 5+ commercial): one construction spread for every product (P4)",
+  "code steps other than the elevator (IBC at 3+ units, sprinklers, accessibility at 4+): assumed inside the BPS valuation per unit of the 3-4 and 5+ types, not added (P2)",
+  "approval carrying cost on pre-development spending (only the land is carried; P8)",
+  "selling and closing costs for for-sale options (P4)",
+  "approval time by product (one permit time for every product; zoning approval time comes with T2's categories)",
+  "dollar years differ by source (ACS 2020-2024, BPS last three years, FHFA 2024 pooled); not deflated to one year",
+  "an occupied lot's price does not depend on its size band"
  ],
+ "for_sale_convention": "R = profit after every cost, construction and approval interest included, per year of the owner's holding period (approval + construction + sale); interest is the lender's cost, the annualisation is the owner's time (pending Paul's confirmation)",
  "rule": "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)",
  "by_option": {
   "do_nothing": {
@@ -55,19 +63,19 @@
    "county_cells": 268,
    "median_of_cell_median_margin": "no margin (R ≤ 0)",
    "share_of_cells_with_no_margin_at_the_median": 0.978,
-   "share_of_cells_with_median_margin_above_0": 0.022,
+   "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0.005
   },
   "new_sf": {
    "county_cells": 402,
    "median_of_cell_median_margin": "no margin (R ≤ 0)",
-   "share_of_cells_with_no_margin_at_the_median": 0.891,
-   "share_of_cells_with_median_margin_above_0": 0.062,
+   "share_of_cells_with_no_margin_at_the_median": 0.9,
+   "share_of_cells_with_median_margin_above_0": 0.052,
    "median_share_of_draws_with_positive_margin": 0
   },
   "adu": {
    "county_cells": 134,
-   "median_of_cell_median_margin": -0.737,
+   "median_of_cell_median_margin": -0.739,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0.015,
    "median_share_of_draws_with_positive_margin": 0
@@ -75,44 +83,42 @@
   "lot_split": {
    "county_cells": 134,
    "median_of_cell_median_margin": "no margin (R ≤ 0)",
-   "share_of_cells_with_no_margin_at_the_median": 0.866,
+   "share_of_cells_with_no_margin_at_the_median": 0.881,
    "share_of_cells_with_median_margin_above_0": 0.045,
    "median_share_of_draws_with_positive_margin": 0
   },
   "duplex": {
    "county_cells": 402,
-   "median_of_cell_median_margin": -1.414,
+   "median_of_cell_median_margin": -1.384,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   },
   "fourplex": {
    "county_cells": 402,
-   "median_of_cell_median_margin": -1.268,
+   "median_of_cell_median_margin": -1.241,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   },
   "units_5_19": {
-   "county_cells": 402,
-   "median_of_cell_median_margin": -1.144,
+   "county_cells": 201,
+   "median_of_cell_median_margin": -1.107,
    "share_of_cells_with_no_margin_at_the_median": 0,
-   "share_of_cells_with_median_margin_above_0": 0.002,
+   "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   },
   "units_20p": {
    "county_cells": 402,
-   "median_of_cell_median_margin": -1.156,
+   "median_of_cell_median_margin": -1.118,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   }
  },
  "best_option_by_cell_median_margin": {
-  "do_nothing": 364,
-  "new_sf": 25,
-  "units_5_19": 1,
-  "rehab": 6,
+  "do_nothing": 375,
+  "new_sf": 21,
   "lot_split": 6
  }
 }

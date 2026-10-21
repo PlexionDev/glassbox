@@ -332,7 +332,7 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
    - **Rule, fixed now.** "Beats" means a better weighted interval score on the building-type back-test by more than a margin for building-type scores, registered under D-207's procedure before any k run, after the 2-standard-error guard. Then:
      - neither end beats 0.75: the centre stays 0.75;
      - exactly one end beats 0.75: the centre moves halfway to that end (0.625 or 0.875);
-     - both ends beat 0.75: if the better end also beats the other end, the centre moves halfway to the better end; otherwise it stays 0.75.
+     - both ends beat 0.75: the centre stays 0.75 (the evidence points both ways), as signed off on 2026-10-20.
      The range stays 0.5–1.0 in every case.
    - The 2021→2023 check (4) is then run once with the chosen centre.
 4b. **No apartments on single-family streets (Paul's check).**

@@ -1,9 +1,10 @@
 // D-240 (turbocharger T1): option economics are traceable, follow the signed-off memo's rules, and are not read by production.
 import { strict as assert } from "node:assert";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { proForma } from "../../model/index.ts";
-import { CELLS, OPTIONS, evaluate, feasible, hurdle, margin, type CountyInputs, type DrawInputs } from "../../turbo/src/options.ts";
+import { CELLS, COST_FACTORS, OPTIONS, PREMIUM_CONTENTS, evaluate, feasible, hurdle, margin, type CountyInputs, type DrawInputs } from "../../turbo/src/options.ts";
 
 const c: CountyInputs = { geoid: "99001", medianValue: 250000, newHomeValue: 450000, medianRent: 1300, ptaxRate: 0.015,
   hardPerUnit: { u1: 300000, u2: 170000, u34: 160000, u5p: 120000 }, hardPerSqft1: 180, landPerSqft: 4, roomLotSqft: 9000, feePerUnit: 6000 };
@@ -28,7 +29,8 @@ test("feasibility is physical only (memo §3): no ADU or split on small lots, no
   assert.equal(feasible("adu", { lot: "small", existing: "occupied_later" }).ok, false);
   assert.equal(feasible("lot_split", { lot: "small", existing: "occupied_later" }).ok, false);
   assert.equal(feasible("rehab", { lot: "room", existing: "vacant" }).ok, false);
-  assert.equal(feasible("units_20p", { lot: "small", existing: "vacant" }).ok, true, "zoning is T2's, not T1's");
+  assert.equal(feasible("units_20p", { lot: "small", existing: "vacant" }).ok, true, "zoning is T2's, not T1's; 20+ only by assembly");
+  assert.equal(feasible("units_5_19", { lot: "small", existing: "vacant" }).ok, false, "memo §3: a hard zero");
 });
 
 test("do nothing is the outside option with margin 0", () => {
@@ -42,16 +44,28 @@ test("a rental option's R is the model's own pro forma yield on cost; its compon
   const pf = proForma({ id: "fourplex", unitsPerProject: 4, netNewUnits: 4, sqftPerUnit: 0, parkingSpaces: 6, needsLand: true, investor: "small_local" },
     { rentPerUnitMonthly: 1300, hardCostPerSqft: 0, hardCostPerUnit: 160000, landCostPerProject: land + carry },
     { softCostShare: 0.2, feesPerUnit: 6000, costPerParkingSpace: 15000, opexAndVacancyShare: 0.32, propertyTaxExcess: 0.015 - 0.0105 },
-    { treasury10y: 0.045, riskPremium: 0, constructionRate: 0.075, constructionMonths: 12, yieldDispersion: 1 });
+    { treasury10y: 0.045, riskPremium: hurdle("fourplex", d) - 0.045, constructionRate: 0.075, constructionMonths: 12, yieldDispersion: 0.5 });
   assert.ok(Math.abs(r.R! - pf.yieldOnCost) < 1e-12);
   const k = r.components;
-  assert.ok(Math.abs(k.hard_cost! + k.parking! + k.soft_cost! + k.fees! + k.land_or_acquisition! + k.approval_carrying! + k.construction_financing! - k.total_cost!) < 1e-6);
+  assert.ok(Math.abs(k.hard_cost! + k.parking! + k.soft_cost! + k.fees! + k.land_or_acquisition! + k.demolition! + k.approval_carrying! + k.construction_financing! - k.total_cost!) < 1e-6);
+});
+
+test("the property-tax excess is capitalised at the option's own hurdle (no zero-premium placeholder)", () => {
+  const lo = evaluate("duplex", { lot: "room", existing: "vacant" }, c, d), hi = evaluate("duplex", { lot: "room", existing: "vacant" }, c, { ...d, premium: { ...d.premium, u2_4: 0.07 } });
+  assert.notEqual(lo.R, hi.R, "a higher hurdle capitalises the tax excess differently: R depends on H, not on a placeholder");
+});
+
+test("occupied lots: demolition is its own cost line, charged once and not carried through approval or marked up by assembly", () => {
+  const r = evaluate("units_20p", { lot: "room", existing: "occupied_later" }, c, d), k = r.components;
+  assert.equal(k.demolition, d.demolition * 6);
+  assert.equal(k.land_or_acquisition, c.medianValue * 6 * d.assemblyPremium);
+  assert.ok(Math.abs(k.approval_carrying! - k.land_or_acquisition! * (d.treasury + d.constructionSpread) * (d.approvalMonths / 12)) < 1e-6);
 });
 
 test("a for-sale option earns (value − cost) ÷ cost per year over approval, construction and sale", () => {
   const r = evaluate("new_sf", { lot: "room", existing: "vacant" }, c, d);
   const k = r.components;
-  assert.ok(Math.abs(k.hard_cost! + k.soft_cost! + k.fees! + k.land_or_acquisition! + k.approval_carrying! + k.construction_financing! - k.total_cost!) < 1e-6);
+  assert.ok(Math.abs(k.hard_cost! + k.soft_cost! + k.fees! + k.land_or_acquisition! + k.demolition! + k.approval_carrying! + k.construction_financing! - k.total_cost!) < 1e-6);
   assert.ok(Math.abs(r.R! - (450000 - k.total_cost!) / k.total_cost! / ((3 + 9 + 3) / 12)) < 1e-12);
 });
 
@@ -59,8 +73,27 @@ test("every option evaluates on every cell without error", () => {
   for (const cell of CELLS) for (const o of OPTIONS) { const r = evaluate(o, cell, c, d); assert.ok(r.feasible || typeof r.why === "string"); }
 });
 
-test("T1 is not read by production: cli/run.ts and model/src never import turbo/", () => {
-  assert.ok(!/turbo/.test(readFileSync("cli/run.ts", "utf8")));
+test("memo §6: no factor is both a cost line and part of the premium", () => {
+  assert.deepEqual(COST_FACTORS.filter((f) => (PREMIUM_CONTENTS as readonly string[]).includes(f)), []);
+  for (const cell of CELLS) for (const o of OPTIONS) for (const k of Object.keys(evaluate(o, cell, c, d).components))
+    assert.ok(!(PREMIUM_CONTENTS as readonly string[]).includes(k), `${o}: ${k}`);
+});
+
+test("T1 is not read by production: no file under model/, cli/run.ts or app/lib names turbo/ or the FHFA vintage", () => {
+  const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+  for (const f of [...walk("model"), "cli/run.ts", ...walk("app/lib")].filter((f) => /\.(ts|tsx)$/.test(f))) {
+    const t = readFileSync(f, "utf8");
+    assert.ok(!/turbo\/|data\/frozen\/fhfa_land/.test(t), f);
+  }
+});
+
+test("the T1 runner refuses a masked state and any land file other than the checksummed FHFA vintage, before reading data", () => {
+  const masked = spawnSync("node", ["cli/turbo-t1.ts", "--state", "53"], { encoding: "utf8" });
+  assert.notEqual(masked.status, 0);
+  assert.match(masked.stderr, /no-inspection rule/);
+  const other = spawnSync("node", ["cli/turbo-t1.ts", "--state", "33", "--draws", "2", "--land-file", "data/frozen/bls_laus/laus_county_annual.parquet"], { encoding: "utf8" });
+  assert.notEqual(other.status, 0);
+  assert.match(other.stderr + other.stdout, /not the fhfa_land_county vintage/);
 });
 
 test("the hard-cost multiplier on the permit valuation is applied openly and shown as a component (pending P2)", () => {

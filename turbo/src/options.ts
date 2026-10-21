@@ -83,10 +83,12 @@ export function feasible(o: OptionId, cell: Cell): { ok: boolean; why?: string }
   if ((o === "adu" || o === "lot_split") && cell.lot === "small") return { ok: false, why: "no room on a lot under 5,000 sq ft (lot-room model)" };
   if (o === "adu" && cell.existing === "vacant") return { ok: false, why: "an ADU accompanies an existing home" };
   if (o === "lot_split" && cell.existing === "vacant") return { ok: false, why: "a split keeps the existing home on one half" };
+  if (o === "units_5_19" && cell.lot === "small") return { ok: false, why: "memo §3: no 5-19 unit building on a lot under 5,000 sq ft (20+ only by assembly)" };
   return { ok: true };
 }
 
-/** Land or acquisition for one lot in this cell: vacant land at the FHFA price, or the existing home's price. */
+/** Land or acquisition for one lot in this cell: vacant land at the FHFA price, or the existing home's price. An occupied
+ *  lot's price does not depend on its size band (the county median value, discounted for pre-1950 homes). */
 function lotPrice(c: CountyInputs, cell: Cell, d: DrawInputs): number {
   if (cell.existing === "vacant") return c.landPerSqft * (cell.lot === "small" ? d.smallLotSqft : c.roomLotSqft);
   return c.medianValue * (cell.existing === "occupied_pre1950" ? d.oldHomePriceRatio : 1);
@@ -100,34 +102,43 @@ const PROTO = (id: string, units: number, net: number, parking: number, needsLan
   ({ id, unitsPerProject: units, netNewUnits: net, sqftPerUnit: 0, parkingSpaces: parking, needsLand, investor: "small_local" });
 
 /** A rental option through the model's pro forma, with approval carrying cost and demolition in the land line. */
-function rental(o: OptionId, units: number, hardPerUnit: number, rent: number, land: number, parkingSpaces: number, months: number,
+function rental(o: OptionId, units: number, hardPerUnit: number, rent: number, land: number, demolition: number, parkingSpaces: number, months: number,
                 c: CountyInputs, d: DrawInputs, extra: Record<string, number> = {}): Omit<OptionResult, "option" | "feasible" | "H" | "m"> {
-  const approvalCarry = carry(land, d, d.approvalMonths);
+  const approvalCarry = carry(land, d, d.approvalMonths); // carried during approval: the land only (demolition is spent after approval)
+  // The pro forma capitalises any property-tax excess at its required return, so it is given this option's hurdle
+  // (riskPremium = H − T): R is then the yield on cost the choice layer compares with H. yieldDispersion only feeds the
+  // pro forma's pPencil, which T1 does not use.
   const pf = proForma(PROTO(o, units, units, parkingSpaces, true),
-    { rentPerUnitMonthly: rent, hardCostPerSqft: 0, hardCostPerUnit: hardPerUnit, landCostPerProject: land + approvalCarry },
+    { rentPerUnitMonthly: rent, hardCostPerSqft: 0, hardCostPerUnit: hardPerUnit, landCostPerProject: land + demolition + approvalCarry },
     { softCostShare: d.softCostShare, feesPerUnit: c.feePerUnit, costPerParkingSpace: d.parkingCostPerSpace, opexAndVacancyShare: d.opexShare,
       propertyTaxExcess: Math.max(0, c.ptaxRate - d.ptaxReference) },
-    { treasury10y: d.treasury, riskPremium: 0, constructionRate: d.treasury + d.constructionSpread, constructionMonths: months, yieldDispersion: 1 });
+    { treasury10y: d.treasury, riskPremium: hurdle(o, d) - d.treasury, constructionRate: d.treasury + d.constructionSpread, constructionMonths: months, yieldDispersion: 1 });
   return { units, R: pf.yieldOnCost,
     components: { revenue_noi_per_year: pf.noi, hard_cost: pf.hardCost, parking: pf.parkingCost, soft_cost: pf.softCost, fees: pf.fees,
-      land_or_acquisition: land, approval_carrying: approvalCarry, construction_financing: pf.financing, total_cost: pf.totalCost, ...extra } };
+      land_or_acquisition: land, demolition, approval_carrying: approvalCarry, construction_financing: pf.financing, total_cost: pf.totalCost, ...extra } };
 }
 
 /** A for-sale option: return on cost per year over approval, construction and sale. */
-function forSale(units: number, hardPerUnit: number, valuePerUnit: number, land: number, months: number, c: CountyInputs, d: DrawInputs,
+/** Convention (memo §0): R = profit after every cost, interest included, per year of the equity's holding period
+ *  (approval + construction + sale). Interest is the lender's cost; the annualisation is the owner's time. */
+function forSale(units: number, hardPerUnit: number, valuePerUnit: number, land: number, demolition: number, months: number, c: CountyInputs, d: DrawInputs,
                  extra: Record<string, number> = {}, fees = true): Omit<OptionResult, "option" | "feasible" | "H" | "m"> {
   const hard = hardPerUnit * units;
   const soft = d.softCostShare * hard;
   const fee = fees ? c.feePerUnit * units : 0;
   const financing = 0.5 * (hard + soft + fee) * (d.treasury + d.constructionSpread) * (months / 12);
   const approvalCarry = carry(land, d, d.approvalMonths);
-  const total = hard + soft + fee + land + approvalCarry + financing;
+  const total = hard + soft + fee + land + demolition + approvalCarry + financing;
   const revenue = valuePerUnit * units;
   const years = (d.approvalMonths + months + d.months.sale) / 12;
   return { units, R: total > 0 ? (revenue - total) / total / years : null,
-    components: { revenue_sale: revenue, hard_cost: hard, soft_cost: soft, fees: fee, land_or_acquisition: land, approval_carrying: approvalCarry,
+    components: { revenue_sale: revenue, hard_cost: hard, soft_cost: soft, fees: fee, land_or_acquisition: land, demolition, approval_carrying: approvalCarry,
       construction_financing: financing, total_cost: total, years_to_sale: years, ...extra } };
 }
+
+/** memo §6: each factor enters once. Cost lines (in R) and the premium's stated contents (in H) must not overlap. */
+export const COST_FACTORS = ["hard_cost", "parking", "soft_cost", "fees", "land_or_acquisition", "demolition", "approval_carrying", "construction_financing"] as const;
+export const PREMIUM_CONTENTS = ["market_risk", "construction_risk", "exit_liquidity", "builder_effort"] as const;
 
 export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs): OptionResult {
   const H = hurdle(o, d);
@@ -149,35 +160,35 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
       const years = (d.months.rehab + d.months.sale) / 12;
       const total = cost + fin;
       r = { units: 1, R: (lot * d.rehabUplift - total) / total / years,
-        components: { revenue_sale: lot * d.rehabUplift, acquisition: lot, rehab_cost: d.rehabCost, soft_cost: d.rehabCost * d.softCostShare,
+        components: { revenue_sale: lot * d.rehabUplift, land_or_acquisition: lot, rehab_cost: d.rehabCost, soft_cost: d.rehabCost * d.softCostShare,
           construction_financing: fin, total_cost: total, years_to_sale: years } };
       break;
     }
     case "new_sf":
-      r = forSale(1, hc.u1, newValue, lot + demo, d.months.sf, c, d, { demolition: demo });
+      r = forSale(1, hc.u1, newValue, lot, demo, d.months.sf, c, d);
       break;
     case "lot_split": // the existing home stays on one half; the new half is sold: land is the price of half the lot's land
-      r = forSale(1, hc.u1, newValue * d.splitValueRatio, 0.5 * c.landPerSqft * c.roomLotSqft, d.months.sf, c, d);
+      r = forSale(1, hc.u1, newValue * d.splitValueRatio, 0.5 * c.landPerSqft * c.roomLotSqft, 0, d.months.sf, c, d);
       break;
     case "adu": // the owner's lot, no land; rents at the ADU ratio (the existing model's ADU terms)
-      r = rental(o, 1, hc.sqft1 * d.aduSqft, c.medianRent * d.aduRentRatio, 0, 0, d.aduMonths, c, d);
+      r = rental(o, 1, hc.sqft1 * d.aduSqft, c.medianRent * d.aduRentRatio, 0, 0, 0, d.aduMonths, c, d);
       break;
     case "duplex":
-      r = rental(o, 2, hc.u2, c.medianRent * d.rentRatio2_4, lot + demo, 2 * d.parkingPerUnit, d.months.u2_4, c, d, { demolition: demo });
+      r = rental(o, 2, hc.u2, c.medianRent * d.rentRatio2_4, lot, demo, 2 * d.parkingPerUnit, d.months.u2_4, c, d);
       break;
     case "fourplex":
-      r = rental(o, 4, hc.u34, c.medianRent * d.rentRatio2_4, lot + demo, 4 * d.parkingPerUnit, d.months.u2_4, c, d, { demolition: demo });
+      r = rental(o, 4, hc.u34, c.medianRent * d.rentRatio2_4, lot, demo, 4 * d.parkingPerUnit, d.months.u2_4, c, d);
       break;
     case "units_5_19": {
-      const land = (lot + demo) * d.lots5_19 * d.assemblyPremium;
-      r = rental(o, 12, hc.u5p, c.medianRent * d.rentRatio5p, land, 12 * d.parkingPerUnit, d.months.u5_19, c, d,
-        { lots_assembled: d.lots5_19, demolition: demo * d.lots5_19 });
+      const lots = Math.round(d.lots5_19); // whole lots
+      r = rental(o, 12, hc.u5p, c.medianRent * d.rentRatio5p, lot * lots * d.assemblyPremium, demo * lots, 12 * d.parkingPerUnit, d.months.u5_19, c, d,
+        { lots_assembled: lots });
       break;
     }
     case "units_20p": {
-      const land = (lot + demo) * d.lots20p * d.assemblyPremium;
-      r = rental(o, 30, hc.u5p + d.elevatorPerUnit, c.medianRent * d.rentRatio5p, land, 30 * d.parkingPerUnit, d.months.u20p, c, d,
-        { lots_assembled: d.lots20p, demolition: demo * d.lots20p, code_step_elevator_per_unit: d.elevatorPerUnit });
+      const lots = Math.round(d.lots20p);
+      r = rental(o, 30, hc.u5p + d.elevatorPerUnit, c.medianRent * d.rentRatio5p, lot * lots * d.assemblyPremium, demo * lots, 30 * d.parkingPerUnit, d.months.u20p, c, d,
+        { lots_assembled: lots, code_step_elevator_per_unit: d.elevatorPerUnit });
       break;
     }
   }

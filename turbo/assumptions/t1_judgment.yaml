@@ -117,8 +117,8 @@ parameters:
     value: 3
     distribution: { type: triangular, min: 2, mode: 3, max: 5 }
     units: months
-    source: "Modeling judgment, pending Paul (P4)"
-    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    source: "Modeling judgment, pending Paul (not yet a numbered question)"
+    citation: "Labeled judgment range, pending Paul's builder input (no numbered question yet; to add to docs/TURBO-T0-DESIGN.md §10)."
     rationale: "Marketing period after completion."
     evidence: judgment
     last_reviewed: 2026-10-20
@@ -127,8 +127,8 @@ parameters:
     value: 1.0
     distribution: { type: triangular, min: 0.9, mode: 1.0, max: 1.15 }
     units: ratio
-    source: "Modeling judgment, pending Paul (P4)"
-    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    source: "Modeling judgment, pending Paul (not yet a numbered question)"
+    citation: "Labeled judgment range, pending Paul's builder input (no numbered question yet; to add to docs/TURBO-T0-DESIGN.md §10)."
     rationale: "New small units near the median: smaller than houses, newer than the stock."
     evidence: judgment
     last_reviewed: 2026-10-20
@@ -137,8 +137,8 @@ parameters:
     value: 1.1
     distribution: { type: triangular, min: 1.0, mode: 1.1, max: 1.25 }
     units: ratio
-    source: "Modeling judgment, pending Paul (P4)"
-    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    source: "Modeling judgment, pending Paul (not yet a numbered question)"
+    citation: "Labeled judgment range, pending Paul's builder input (no numbered question yet; to add to docs/TURBO-T0-DESIGN.md §10)."
     rationale: "New-construction premium over the median of the existing stock."
     evidence: judgment
     last_reviewed: 2026-10-20

@@ -33,6 +33,7 @@ if (isMasked(STATE)) throw new Error(`state ${STATE} is under the no-inspection 
 const DRAWS = Number(values.draws), SEED = Number(values.seed), SHIFT = Number(values["treasury-shift"]);
 const DATA = values["data-dir"]!, LAND_FILE = values["land-file"]!;
 
+const SHRINK_UNITS = 30; // BPS county valuation shrinkage weight (units), recorded in the output's sources
 const num = (x: unknown) => (x == null || x === "" ? NaN : Number(x));
 async function read<T>(dir: string, table: string): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${dir}/${table}.parquet`) })) as unknown as T[];
@@ -57,9 +58,9 @@ async function main(): Promise<void> {
   const recent = permits.filter((r) => r.year > lastYear - 3);
   // D-240: the dated FHFA vintage, checked against its recorded SHA-256 before use.
   const man = JSON.parse(readFileSync("data/frozen/manifest.json", "utf8")) as { files: { file: string; sha256: string }[] };
-  const entry = man.files.find((f) => f.file === LAND_FILE);
+  const entry = man.files.find((f) => f.file === LAND_FILE && (f as { source_id?: string }).source_id === "fhfa_land_county");
   if (!entry || createHash("sha256").update(readFileSync(LAND_FILE)).digest("hex") !== entry.sha256)
-    throw new Error(`${LAND_FILE}: not listed in data/frozen/manifest.json or its SHA-256 does not match (D-240)`);
+    throw new Error(`${LAND_FILE}: not the fhfa_land_county vintage listed in data/frozen/manifest.json, or its SHA-256 does not match (D-240)`);
   const land = new Map(((await parquetReadObjects({ file: await asyncBufferFromFile(LAND_FILE) })) as Record<string, unknown>[]).map((r) => [String(r.geoid), r]));
   const rates = (await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>(DATA, "treasury_yields_annual"))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
@@ -77,11 +78,11 @@ async function main(): Promise<void> {
   const zRng = makeRng(SEED ^ 0x7a1);
   const z = Float64Array.from({ length: DRAWS }, () => sample({ type: "normal", mean: 0, sd: 1 }, 0, zRng));
   const sources: Record<string, string> = {
-    medianValue: "ACS 5-year median_value_usd (data/processed/acs5_housing)", newHomeValue: "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
+    medianValue: "ACS 5-year median_value_usd (data/processed/acs5_housing; 2020–2024 dollars as published, not deflated)", newHomeValue: "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
     medianRent: "ACS median_gross_rent_usd", ptaxRate: "ACS median_real_estate_taxes_usd ÷ median_value_usd",
-    hardPerUnit: `BPS county valuation ÷ units by structure type (Census: valuations may differ from true cost; multiplied by t1_hard_cost_vs_valuation, shown as a component), ${lastYear - 2}–${lastYear}, imputed estimates, sealed county-years dropped (${dropped} rows); state level where a county has fewer than 10 units of a type`,
+    hardPerUnit: `BPS county valuation ÷ units by structure type (Census: valuations may differ from true cost; multiplied by t1_hard_cost_vs_valuation, shown as a component), ${lastYear - 2}–${lastYear}, imputed estimates, sealed county-years dropped (${dropped} rows); each county's value shrunk toward the state's by its unit count, (u × county + ${SHRINK_UNITS} × state) ÷ (u + ${SHRINK_UNITS}); dollars of ${lastYear - 2}–${lastYear}`,
     hardPerSqft1: "BPS 1-unit valuation per unit ÷ FHFA typical interior square feet (state median where missing)",
-    landPerSqft: `FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, ${LAND_FILE}, SHA-256 checked; state median where missing)`,
+    landPerSqft: `FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, a pooled cross-section in its own dollars, not deflated, ${LAND_FILE}, SHA-256 checked; state median where missing)`,
     roomLotSqft: "FHFA typical lot size, at least 5,000 sq ft", feePerUnit: "pooled county fee (assumptions/fees_pooled.json, E-101) at each draw",
     treasury: `10-year Treasury, ${rates.at(-1)!.year} annual average (treasury_yields_annual), plus --treasury-shift ${SHIFT}`,
   };
@@ -90,7 +91,9 @@ async function main(): Promise<void> {
     const geoid = String(a.geoid);
     const L = land.get(geoid);
     const cty = recent.filter((r) => r.geoid === geoid);
-    const hp = (t: string) => { const x = perUnit(cty, t); return x.units >= 10 ? x.perUnit : stateHard[t]!; };
+    // County valuation per unit shrunk toward the state's by its unit count: (u × county + 30 × state) ÷ (u + 30), so a county
+    // with few units of a type (an outlier valuation) moves toward the state value.
+    const hp = (t: string) => { const x = perUnit(cty, t); return x.units > 0 && Number.isFinite(x.perUnit) ? (x.units * x.perUnit + SHRINK_UNITS * stateHard[t]!) / (x.units + SHRINK_UNITS) : stateHard[t]!; };
     const density = num(a.housing_units) / (area.get(geoid) ?? NaN);
     const cls: FeeClass = density >= 750 ? "urban" : density >= 75 ? "suburban" : "rural";
     const interior = L ? num(L.interior_sqft) : stateInterior;
@@ -129,32 +132,45 @@ async function main(): Promise<void> {
       const first = rs[0]!;
       if (!first.feasible) return { option: o, feasible: false, why: first.why };
       const keys = Object.keys(first.components);
-      return { option: o, feasible: true, units: first.units, R: q(rs.map((r) => r.R ?? NaN)), H: q(rs.map((r) => r.H)), m: q(rs.map((r) => r.m ?? NaN)),
+      // A draw with no margin (R ≤ 0) is the lowest margin, not a missing value (memo §0).
+      const ms = rs.map((r) => (r.m === null ? -Infinity : r.m)).sort((a, b) => a - b);
+      const mq = (p: number) => { const v = ms[Math.min(ms.length - 1, Math.floor(p * ms.length))]!; return v === -Infinity ? "no margin" : +v.toPrecision(4); };
+      const byR = rs.map((r, i) => [r.R ?? -Infinity, i] as const).sort((a, b) => a[0] - b[0]);
+      const atMedian = rs[byR[Math.floor(byR.length / 2)]![1]]!;
+      return { option: o, feasible: true, units: first.units, R: q(rs.map((r) => r.R ?? NaN)), H: q(rs.map((r) => r.H)), m: { p10: mq(0.1), p50: mq(0.5), p90: mq(0.9) },
         share_m_positive: +(rs.filter((r) => (r.m ?? -1) > 0).length / rs.length).toFixed(3),
         share_no_margin: +(rs.filter((r) => r.m === null).length / rs.length).toFixed(3),
-        components_at_draw_median: Object.fromEntries(keys.map((k) => { const v = med(rs.map((r) => r.components[k] ?? NaN)); return [k, Math.abs(v) < 100 ? +v.toFixed(2) : Math.round(v)]; })) };
+        components_of_the_median_R_draw: Object.fromEntries(keys.map((k) => { const v = atMedian.components[k] ?? NaN; return [k, Math.abs(v) < 100 ? +v.toFixed(2) : Math.round(v)]; })) };
     }) })) }));
 
   // --- state summary: per option, over county-cells
+  type Row = { m: { p50: number | string }; share_m_positive: number; share_no_margin: number };
+  const p50num = (r: Row) => (typeof r.m.p50 === "number" ? r.m.p50 : -Infinity);
   const summary = Object.fromEntries(OPTIONS.map((o) => {
-    const rows = out.flatMap((c) => c.cells.map((cell) => cell.options.find((x) => x.option === o)!)).filter((x) => x.feasible) as { m: { p50: number } | null; share_m_positive: number; share_no_margin: number }[];
-    // a cell whose median draw has no margin (R ≤ 0) counts as the lowest margin, not as missing (memo §0)
-    const mm = rows.map((r) => (r.share_no_margin >= 0.5 || !r.m ? -Infinity : r.m.p50));
-    const mmed = med(mm.map((x) => (x === -Infinity ? -1e9 : x)));
-    return [o, { county_cells: rows.length, median_of_cell_median_margin: mmed <= -1e9 ? "no margin (R ≤ 0)" : +mmed.toFixed(3),
-      share_of_cells_with_no_margin_at_the_median: +(mm.filter((x) => x === -Infinity).length / Math.max(1, rows.length)).toFixed(3),
-      share_of_cells_with_median_margin_above_0: +(mm.filter((x) => x > 0).length / Math.max(1, rows.length)).toFixed(3),
+    const rows = out.flatMap((c) => c.cells.map((cell) => cell.options.find((x) => x.option === o)!)).filter((x) => x.feasible) as unknown as Row[];
+    const ms = rows.map(p50num).sort((a, b) => a - b);
+    const mid = ms.length ? ms[Math.floor(ms.length / 2)]! : NaN; // by rank: no interpolation across "no margin"
+    return [o, { county_cells: rows.length, median_of_cell_median_margin: mid === -Infinity ? "no margin (R ≤ 0)" : Number.isFinite(mid) ? +mid.toFixed(3) : null,
+      share_of_cells_with_no_margin_at_the_median: +(ms.filter((x) => x === -Infinity).length / Math.max(1, rows.length)).toFixed(3),
+      share_of_cells_with_median_margin_above_0: +(ms.filter((x) => x > 0).length / Math.max(1, rows.length)).toFixed(3),
       median_share_of_draws_with_positive_margin: +med(rows.map((r) => r.share_m_positive)).toFixed(3) }];
   }));
   const winners: Record<string, number> = {};
   for (const c of out) for (const cell of c.cells) {
-    const best = cell.options.filter((x) => x.feasible).map((x) => ({ o: x.option, m: (x as { m: { p50: number } | null }).m?.p50 ?? -Infinity })).sort((a, b) => b.m - a.m)[0]!;
+    const best = cell.options.filter((x) => x.feasible).map((x) => ({ o: x.option, m: p50num(x as unknown as Row) })).sort((a, b) => b.m - a.m)[0]!;
     winners[best.o] = (winners[best.o] ?? 0) + 1;
   }
   const meta = { decision: "D-240", phase: "T1 option economics (not adopted, not read by production)", state_fips: STATE, draws: DRAWS, seed: SEED,
     treasury_10y_origin: T0, treasury_shift: SHIFT, permit_years: [lastYear - 2, lastYear], counties: out.length, cells_per_county: CELLS.length,
     options: OPTIONS, sources, judgment_file: "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges, pending Paul's P1-P11)",
-    not_in_t1: ["zoning categories and relief odds (T2)", "choice shares and capacity (T2)", "value bands (ACS value distribution not in the processed data)", "extra hazard insurance beyond the operating share"],
+    not_in_t1: ["zoning categories and relief odds (T2)", "choice shares and capacity (T2)", "value bands (ACS value distribution not in the processed data)",
+      "extra hazard insurance beyond the operating share", "financing terms by class (1-4 residential vs 5+ commercial): one construction spread for every product (P4)",
+      "code steps other than the elevator (IBC at 3+ units, sprinklers, accessibility at 4+): assumed inside the BPS valuation per unit of the 3-4 and 5+ types, not added (P2)",
+      "approval carrying cost on pre-development spending (only the land is carried; P8)", "selling and closing costs for for-sale options (P4)",
+      "approval time by product (one permit time for every product; zoning approval time comes with T2's categories)",
+      "dollar years differ by source (ACS 2020-2024, BPS last three years, FHFA 2024 pooled); not deflated to one year",
+      "an occupied lot's price does not depend on its size band"],
+    for_sale_convention: "R = profit after every cost, construction and approval interest included, per year of the owner's holding period (approval + construction + sale); interest is the lender's cost, the annualisation is the owner's time (pending Paul's confirmation)",
     rule: "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)" };
   mkdirSync("outputs/turbo", { recursive: true });
   writeFileSync(`outputs/turbo/t1_${STATE}.json`, JSON.stringify({ ...meta, counties: out }, null, 1) + "\n");
