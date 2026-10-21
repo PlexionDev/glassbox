@@ -71,6 +71,7 @@ For each option, compute a risk-adjusted return:
 - **Gap table per county and lot type:** each option's risk-adjusted return vs the hurdle, and the winner.
 - **Missing-middle gap waterfall:** how far a fourplex falls short of the winning option, broken down by cause (revenue/comps, code cost jump, per-unit fees, parking, approval risk, financing, exit), and **what closes it** (each lever's contribution, from the same model).
 - Wired into the Full brief, the district view, the HB 2185 brief and the starter-bill appendix; plain-language summary first.
+- **Built (2026-10-21), explanation only:** turbo/src/gap.ts and cli/turbo-t4.ts for PA and NH (`make turbo-t4`), writing validation/turbo/t4_slice_<fips>.json, plain-language summary first. Built on the adopted T1 option economics and T2 zoning categories only: **the developer-choice step is not applied** (T3 and T3b failed; the layer is shelved, E-178). The winner is the memo's best-option diagnostic (TURBO-T0-DESIGN §1(a)). **Not yet wired** into the briefs or the app: that waits for Paul's decision, because the shelved layer is not wired into production.
 
 ## 7. Phase T5 — Judge sweep (before the next freeze)
 Run every state × every benchmark scenario, bill and lever, as a judge clicking around would. List every output that is blank, "not estimated," "limited," or implausible (e.g., building-type shares far outside history). Fix or explain each before the next freeze.
