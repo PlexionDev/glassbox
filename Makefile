@@ -46,7 +46,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -232,6 +232,10 @@ freeze-regenerate:
 # Turbocharger T1 (D-240): option economics for PA and NH (economics only; nothing adopted, production untouched).
 turbo-t1:
 	for s in 42 33; do node cli/turbo-t1.ts --state $$s || exit 1; done
+
+# Turbocharger T2 (D-240): zoning categories, nested choice and capacity for PA and NH (diagnostic; nothing adopted or scored).
+turbo-t2:
+	for s in 42 33; do node cli/turbo-t2.ts --state $$s || exit 1; done
 
 # Tuning program instrumentation (docs/TUNING-PROGRAM.md §1).
 scorecard:

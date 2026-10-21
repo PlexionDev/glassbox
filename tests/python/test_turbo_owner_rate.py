@@ -8,7 +8,9 @@ from tools import turbo_owner_rate as T
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_northeast_only_and_no_masked_state():
+def test_every_state_in_one_region_and_the_northeast_has_no_masked_state():
+    allf = [f for r in T.REGIONS.values() for f in r]
+    assert len(allf) == len(set(allf)) == 51
     assert set(T.NORTHEAST) == {"09", "23", "25", "33", "34", "36", "42", "44", "50"}
     assert not set(T.NORTHEAST) & {"53", "37", "26", "30"}
 
@@ -17,6 +19,9 @@ def test_reproducible_and_plausible():
     d = T.build()
     assert d == json.loads((ROOT / "validation/turbo/owner_rate.json").read_text())
     assert 0 < d["rate_per_qualified_household_per_year"] < 0.05 and d["income_qualified_households"] < d["households"]
+    assert set(d["regions"]) == {"Northeast", "Midwest", "South", "West"}
+    for r in d["regions"].values():
+        assert 0 < r["rate_per_qualified_household_per_year"] < 0.05
 
 
 def test_afford_share_is_one_half_at_the_median_income():
