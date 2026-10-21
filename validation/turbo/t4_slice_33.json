@@ -1,0 +1,651 @@
+{
+ "summary": [
+  "This explains why a fourplex does or does not get built on single-family lots in New Hampshire, county by county. It compares each option's return with the return a builder requires (the hurdle) and names the option that clears it by the most.",
+  "The developer-choice step is not applied: that layer failed its registered tests (E-174, E-178) and is shelved. So this shows which option pays best, not how often each gets built.",
+  "On a vacant lot under 5,000 sq ft: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 75% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a lot under 5,000 sq ft with a pre-1950 home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 70% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a lot under 5,000 sq ft with a newer home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 73% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a vacant lot of 5,000 sq ft or more: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 69% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a lot of 5,000 sq ft or more with a pre-1950 home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 73% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a lot of 5,000 sq ft or more with a newer home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 75% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short."
+ ],
+ "phase": "T4: gap tables and missing-middle waterfall (explanation only; not adopted, not scored, not read by production)",
+ "decision": "D-240",
+ "state_fips": "33",
+ "draws": 400,
+ "seed": 20261020,
+ "counties": 10,
+ "developer_choice_step": "NOT APPLIED. T3 (E-174) and T3b (E-178) failed; the nested-logit shares, spread and nest scales are shelved as a disclosed diagnostic (docs/TURBO-T3-DIAGNOSIS.md). Built on the adopted T1 option economics and T2 zoning categories only. The winner is the best-option diagnostic (docs/TURBO-T0-DESIGN.md §1(a)): the highest margin m = ln(R / H) in each draw; shares of draws are reported, not build shares.",
+ "wiring": "Not wired into the Full brief, the district view, the HB 2185 brief, the starter-bill appendix or the app (TURBO-BUILD §6). That step waits for Paul's decision, because the layer is shelved and not wired into production (E-178).",
+ "gap_table": {
+  "rule": "each choice option's R (return on cost per year), H (hurdle) and m = ln(R / H) per draw, from turbo/src/options.ts as in T1; the owner-commissioned home has no investor hurdle and is not in the table",
+  "winners": {
+   "not_forbidden": "every option except 5+ units, which are category 1 on single-family lots (memo §5); ADU, lot split, duplex and fourplex included whatever their local status (their status by place is in validation/turbo/t2_slice_<fips>.json)",
+   "by_right_everywhere": "only do nothing, rehab and a new single-family home for sale or for rent: the options with no zoning reform"
+  }
+ },
+ "waterfall": {
+  "gap": "m(best alternative) − m(fourplex) in log points; negative where the fourplex pays best. Best alternative: the not-forbidden winner with the fourplex left out",
+  "causes": "cumulative changes to the fourplex's own inputs, in this order; each contribution is the change in the fourplex's margin; the remainder is what is left; per draw they sum to the gap, and the means reported sum to the mean gap",
+  "steps": {
+   "exit_premium": "premium for 2-4 units → a single-family rental's premium (exit difficulty and thin comps are inside the premium, memo §6)",
+   "code_cost_jump": "3-4 unit cost per home (BPS valuation) → a duplex's (residential code; the IRC/IBC step and Fair Housing Act accessibility fall between them, memo §3). BPS valuations also differ by home size, which this step cannot separate: a negative value means 3-4 unit homes are valued below duplex homes per home",
+   "per_unit_fees": "fees for four homes → fees for one home on the lot",
+   "parking": "required spaces per home → none (T1 gives a single-family home no parking line)",
+   "approval_risk": "no change: T1 gives every option the same approval time, and T2 has no evidence-based denial odds (category 2 is out of the choice set), so the fourplex carries no extra approval cost here",
+   "financing_time": "2-4 unit construction months → a house's",
+   "remainder": "rent per home, land per home and tenure against the best alternative"
+  },
+  "draws_used": "draws where the fourplex has a margin at the start and after every step"
+ },
+ "levers": {
+  "rule": "each lever changes inputs for every option and the winner is chosen again; contribution = gap before − gap after; a lever 'makes the fourplex win' in a county when the fourplex pays best in more than half the draws after it; a negative contribution means the lever helps the best alternative more than the fourplex",
+  "parking_minimums_removed": "spaces per home × (1 − parking_share_dropped) (assumptions/scenarios.yaml)",
+  "fees_waived": "per-home fees set to zero: the bound of a fee cut",
+  "approval_time_cut": "approval months × (1 − ac_time_cut_deemed) (assumptions/levers/approval_clocks.yaml); applied to all approval months, so an upper bound for a deemed-approval clock",
+  "property_tax_abatement": "property tax above the reference rate removed (rentals only; T1's for-sale returns carry no property tax)",
+  "all_four_levers": "the four together",
+  "not_modeled": [
+   "financing programs (no sourced parameter)",
+   "single-stair (applies to 5+ units, not a fourplex)",
+   "legalising a product by right (changes the choice set, not the margin; see the by-right winner)"
+  ]
+ },
+ "limits": [
+  "counties weighted equally in the state summary",
+  "T1's own limits apply (docs/TURBO-T1-RANGES.md; validation/turbo/t1_slice_<fips>.json)",
+  "cumulative causes depend on their order; the order is fixed above"
+ ],
+ "by_cell": {
+  "small_vacant": {
+   "counties": 10,
+   "counties_where_fourplex_wins_most_draws": 0,
+   "modal_winner_not_forbidden_counties": {
+    "do_nothing": 0.6,
+    "new_sf": 0.4
+   },
+   "modal_winner_by_right_everywhere_counties": {
+    "do_nothing": 0.6,
+    "new_sf": 0.4
+   },
+   "gap_log_points_county_mean": {
+    "mean": 1.3755,
+    "p10": 0.8138,
+    "p50": 1.2714,
+    "p90": 2.177
+   },
+   "contributions_mean_over_counties": {
+    "exit_premium": -0.0014,
+    "code_cost_jump": -0.1701,
+    "per_unit_fees": 0.0363,
+    "parking": 0.1389,
+    "approval_risk": 0,
+    "financing_time": 0.0089,
+    "remainder": 1.3628
+   },
+   "levers_over_counties": {
+    "parking_minimums_removed": {
+     "gap_change_mean": 0.0456,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "fees_waived": {
+     "gap_change_mean": 0,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "approval_time_cut": {
+     "gap_change_mean": -0.0734,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "property_tax_abatement": {
+     "gap_change_mean": 0.0705,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "all_four_levers": {
+     "gap_change_mean": 0.0388,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    }
+   }
+  },
+  "small_occupied_pre1950": {
+   "counties": 10,
+   "counties_where_fourplex_wins_most_draws": 0,
+   "modal_winner_not_forbidden_counties": {
+    "do_nothing": 1
+   },
+   "modal_winner_by_right_everywhere_counties": {
+    "do_nothing": 1
+   },
+   "gap_log_points_county_mean": {
+    "mean": 1.2158,
+    "p10": 1.0516,
+    "p50": 1.2014,
+    "p90": 1.4268
+   },
+   "contributions_mean_over_counties": {
+    "exit_premium": -0.0014,
+    "code_cost_jump": -0.1367,
+    "per_unit_fees": 0.0294,
+    "parking": 0.1106,
+    "approval_risk": 0,
+    "financing_time": 0.007,
+    "remainder": 1.2069
+   },
+   "levers_over_counties": {
+    "parking_minimums_removed": {
+     "gap_change_mean": 0.0358,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "fees_waived": {
+     "gap_change_mean": 0.0457,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "approval_time_cut": {
+     "gap_change_mean": 0.003,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "property_tax_abatement": {
+     "gap_change_mean": 0.0705,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "all_four_levers": {
+     "gap_change_mean": 0.1569,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    }
+   }
+  },
+  "small_occupied_later": {
+   "counties": 10,
+   "counties_where_fourplex_wins_most_draws": 0,
+   "modal_winner_not_forbidden_counties": {
+    "do_nothing": 1
+   },
+   "modal_winner_by_right_everywhere_counties": {
+    "do_nothing": 1
+   },
+   "gap_log_points_county_mean": {
+    "mean": 1.3106,
+    "p10": 1.1202,
+    "p50": 1.2806,
+    "p90": 1.5201
+   },
+   "contributions_mean_over_counties": {
+    "exit_premium": -0.0014,
+    "code_cost_jump": -0.1308,
+    "per_unit_fees": 0.0282,
+    "parking": 0.1056,
+    "approval_risk": 0,
+    "financing_time": 0.0066,
+    "remainder": 1.3023
+   },
+   "levers_over_counties": {
+    "parking_minimums_removed": {
+     "gap_change_mean": 0.0341,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "fees_waived": {
+     "gap_change_mean": 0.0435,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "approval_time_cut": {
+     "gap_change_mean": 0.0035,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "property_tax_abatement": {
+     "gap_change_mean": 0.0705,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "all_four_levers": {
+     "gap_change_mean": 0.1535,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    }
+   }
+  },
+  "room_vacant": {
+   "counties": 10,
+   "counties_where_fourplex_wins_most_draws": 0,
+   "modal_winner_not_forbidden_counties": {
+    "do_nothing": 0.7,
+    "new_sf": 0.3
+   },
+   "modal_winner_by_right_everywhere_counties": {
+    "do_nothing": 0.7,
+    "new_sf": 0.3
+   },
+   "gap_log_points_county_mean": {
+    "mean": 1.1787,
+    "p10": 0.8639,
+    "p50": 1.0793,
+    "p90": 1.7359
+   },
+   "contributions_mean_over_counties": {
+    "exit_premium": -0.0014,
+    "code_cost_jump": -0.1616,
+    "per_unit_fees": 0.0344,
+    "parking": 0.131,
+    "approval_risk": 0,
+    "financing_time": 0.0083,
+    "remainder": 1.168
+   },
+   "levers_over_counties": {
+    "parking_minimums_removed": {
+     "gap_change_mean": 0.0429,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "fees_waived": {
+     "gap_change_mean": 0.01,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "approval_time_cut": {
+     "gap_change_mean": -0.0517,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "property_tax_abatement": {
+     "gap_change_mean": 0.0705,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "all_four_levers": {
+     "gap_change_mean": 0.07,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    }
+   }
+  },
+  "room_occupied_pre1950": {
+   "counties": 10,
+   "counties_where_fourplex_wins_most_draws": 0,
+   "modal_winner_not_forbidden_counties": {
+    "do_nothing": 0.8,
+    "lot_split": 0.2
+   },
+   "modal_winner_by_right_everywhere_counties": {
+    "do_nothing": 1
+   },
+   "gap_log_points_county_mean": {
+    "mean": 1.2941,
+    "p10": 1.058,
+    "p50": 1.2696,
+    "p90": 1.544
+   },
+   "contributions_mean_over_counties": {
+    "exit_premium": -0.0014,
+    "code_cost_jump": -0.1367,
+    "per_unit_fees": 0.0294,
+    "parking": 0.1106,
+    "approval_risk": 0,
+    "financing_time": 0.007,
+    "remainder": 1.2852
+   },
+   "levers_over_counties": {
+    "parking_minimums_removed": {
+     "gap_change_mean": 0.0358,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "fees_waived": {
+     "gap_change_mean": 0.0141,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "approval_time_cut": {
+     "gap_change_mean": -0.0261,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "property_tax_abatement": {
+     "gap_change_mean": 0.0705,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "all_four_levers": {
+     "gap_change_mean": 0.0892,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    }
+   }
+  },
+  "room_occupied_later": {
+   "counties": 10,
+   "counties_where_fourplex_wins_most_draws": 0,
+   "modal_winner_not_forbidden_counties": {
+    "do_nothing": 0.8,
+    "lot_split": 0.2
+   },
+   "modal_winner_by_right_everywhere_counties": {
+    "do_nothing": 1
+   },
+   "gap_log_points_county_mean": {
+    "mean": 1.3816,
+    "p10": 1.1262,
+    "p50": 1.353,
+    "p90": 1.5858
+   },
+   "contributions_mean_over_counties": {
+    "exit_premium": -0.0014,
+    "code_cost_jump": -0.1308,
+    "per_unit_fees": 0.0282,
+    "parking": 0.1056,
+    "approval_risk": 0,
+    "financing_time": 0.0066,
+    "remainder": 1.3733
+   },
+   "levers_over_counties": {
+    "parking_minimums_removed": {
+     "gap_change_mean": 0.0341,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "fees_waived": {
+     "gap_change_mean": 0.0144,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "approval_time_cut": {
+     "gap_change_mean": -0.0233,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "property_tax_abatement": {
+     "gap_change_mean": 0.0705,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    },
+    "all_four_levers": {
+     "gap_change_mean": 0.0909,
+     "counties_where_it_makes_the_fourplex_win_most_draws": 0,
+     "of_counties_where_it_falls_short": 10
+    }
+   }
+  }
+ },
+ "by_county": [
+  {
+   "geoid": "33001",
+   "small_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.2349
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.4161
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.5165
+   },
+   "room_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.2305
+   },
+   "room_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.4161
+   },
+   "room_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.5165
+   }
+  },
+  {
+   "geoid": "33003",
+   "small_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 0.9974
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.2929
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.4055
+   },
+   "room_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.0626
+   },
+   "room_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.2929
+   },
+   "room_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.4055
+   }
+  },
+  {
+   "geoid": "33005",
+   "small_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 0.8142
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.0662
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.1303
+   },
+   "room_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 0.8674
+   },
+   "room_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.0662
+   },
+   "room_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.1303
+   }
+  },
+  {
+   "geoid": "33007",
+   "small_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.3778
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.5227
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.5533
+   },
+   "room_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.3947
+   },
+   "room_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.5227
+   },
+   "room_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.5533
+   }
+  },
+  {
+   "geoid": "33009",
+   "small_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 0.8109
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.1038
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.1976
+   },
+   "room_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 0.8778
+   },
+   "room_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.1038
+   },
+   "room_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.1976
+   }
+  },
+  {
+   "geoid": "33011",
+   "small_vacant": {
+    "winner": "new_sf",
+    "fourplex_gap": 1.3079
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.0928
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.2209
+   },
+   "room_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 0.8324
+   },
+   "room_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.0981
+   },
+   "room_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.2258
+   }
+  },
+  {
+   "geoid": "33013",
+   "small_vacant": {
+    "winner": "new_sf",
+    "fourplex_gap": 2.1394
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.1564
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.2607
+   },
+   "room_vacant": {
+    "winner": "new_sf",
+    "fourplex_gap": 1.7347
+   },
+   "room_occupied_pre1950": {
+    "winner": "lot_split",
+    "fourplex_gap": 1.4742
+   },
+   "room_occupied_later": {
+    "winner": "lot_split",
+    "fourplex_gap": 1.5576
+   }
+  },
+  {
+   "geoid": "33015",
+   "small_vacant": {
+    "winner": "new_sf",
+    "fourplex_gap": 2.5153
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.3408
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.4909
+   },
+   "room_vacant": {
+    "winner": "new_sf",
+    "fourplex_gap": 1.7469
+   },
+   "room_occupied_pre1950": {
+    "winner": "lot_split",
+    "fourplex_gap": 1.7366
+   },
+   "room_occupied_later": {
+    "winner": "lot_split",
+    "fourplex_gap": 1.8398
+   }
+  },
+  {
+   "geoid": "33017",
+   "small_vacant": {
+    "winner": "new_sf",
+    "fourplex_gap": 1.5164
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 0.9202
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.0296
+   },
+   "room_vacant": {
+    "winner": "new_sf",
+    "fourplex_gap": 0.9445
+   },
+   "room_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 0.9839
+   },
+   "room_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.0891
+   }
+  },
+  {
+   "geoid": "33019",
+   "small_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.0411
+   },
+   "small_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.2463
+   },
+   "small_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.3006
+   },
+   "room_vacant": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.096
+   },
+   "room_occupied_pre1950": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.2463
+   },
+   "room_occupied_later": {
+    "winner": "do_nothing",
+    "fourplex_gap": 1.3006
+   }
+  }
+ ]
+}

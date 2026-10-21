@@ -1019,3 +1019,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | E-178 scored once after the pushed registration (make turbo-t3b): fails; layer shelved as a disclosed diagnostic; results, registry, D-240 and TURBO-BUILD updated | make turbo-t3b; full make test |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | E-178 results review wording (retrocasts, spread count, gate list) | full make test |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Merged reviewed T3/T3b records; coordinator verified registrations pushed before scores and unchanged after | Branch reviewed; tests and golden green on the merge |
+| 2026-10-21 | Claude Code / Claude Opus 5.5 | T4 (TURBO-BUILD §6): gap tables and fourplex waterfall on T1/T2 only (developer-choice step not applied; not wired into briefs or app pending Paul); make turbo-t4 for PA and NH | make turbo-t4; full make test; rules-check |
