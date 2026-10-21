@@ -20,7 +20,7 @@ import { parseArgs } from "node:util";
 import { validate } from "./jsonschema.ts";
 import { loadInputs, MASKED_STATES, PACKAGE_VERSION, SCHEMAS, STATE_ABBR } from "./inputs.ts";
 import { loadRegister, registerErrors, registerMarkdown, type Register } from "./thresholds.ts";
-import { INTERIM_LABEL, INTERIM_UNCOLORED, reviewLenses, type Block, type Product, type Result, type Subsidy } from "./lenses.ts";
+import { INTERIM_LABEL, INTERIM_UNCOLORED, marketDiagnostic, reviewLenses, type Block, type Product, type Result, type Subsidy } from "./lenses.ts";
 import { findBottleneck, reviewBottleneck, type Bottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
 import { publicImpact, validateNumbers, type Impact } from "./impact.ts";
 import { consistency, fragility, sensitivity, validationMarkdown } from "./validate.ts";
@@ -61,7 +61,7 @@ const OUTCOME: Record<string, string> = { interim_likely_understated: INTERIM_LA
  * the bottleneck, the options with their paired-run effects, the public impact summary, and per chamber how many
  * districts have each lens as their bottleneck.
  */
-export function publishDoc(fips: string, reg: Register, runs: Record<string, string>, results: (Result & { bottleneck: Bottleneck; impact?: Impact })[], changesReview = "approved (D-244, 2026-10-21)") {
+export function publishDoc(fips: string, reg: Register, runs: Record<string, string>, results: (Result & { bottleneck: Bottleneck; impact?: Impact; market_diagnostic?: Record<string, number> | null })[], changesReview = "approved (D-244, 2026-10-21)") {
   const checks = new Map(reg.lenses.flatMap((l) => l.checks.map((c) => [c.id, c] as const)));
   const counts = (blockId: string, chamber: "lower" | "upper") => {
     const out: Record<string, number> = { rules: 0, site: 0, market: 0, money: 0, builder: 0, none: 0 };
@@ -89,6 +89,7 @@ export function publishDoc(fips: string, reg: Register, runs: Record<string, str
         effect: o.effect?.homes ? { ...o.effect.homes, run: o.effect.run, pointer: o.effect.pointer, label: o.effect.label } : null, note: o.effect_note })),
       district_bottlenecks: { lower: counts(r.id, "lower"), upper: counts(r.id, "upper") },
       impact: r.impact ?? null,
+      market_diagnostic: r.market_diagnostic ? { ...r.market_diagnostic, note: checks.get("market.five_year_balance")!.basis.no_input } : null,
     })),
   };
 }
@@ -196,7 +197,8 @@ export function main(argv: string[]): number {
       // V5: the public impact summary on top of every state-level result; its numbers are re-read from the runs.
       const byId = new Map(st.blocks.map((b) => [b.id, b]));
       const results = reviewed.map((r) => ({ ...r, bottleneck: reviewBottleneck(r, levers, changes, paired),
-        ...(r.geography.level === "state" ? { impact: publicImpact(loaded[byId.get(r.id)!.run]!.run!, byId.get(r.id)!, r) } : {}) }));
+        ...(r.geography.level === "state" ? { impact: publicImpact(loaded[byId.get(r.id)!.run]!.run!, byId.get(r.id)!, r),
+          market_diagnostic: marketDiagnostic(loaded[byId.get(r.id)!.run]!.run!, byId.get(r.id)!, stock?.doc ?? null) } : {}) }));
       const problems = validateNumbers(results.map((r) => ("impact" in r ? r.impact : null)), Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.run!])));
       if (problems.length) { for (const p of problems) console.error(`FAIL ${p}`); return 1; }
       const doc = { kind: "glassbox.lens_results", lenses_package_version: PACKAGE_VERSION, register: reg.version, state_fips: fips,

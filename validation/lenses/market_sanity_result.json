@@ -1673,5 +1673,7 @@
    "flow_shortage": false
   }
  ],
- "text": "fail: 26 of 92 selected counties (28%) show shortage across the range under option D (rule: at least 50%); 92 counties selected from 911 eligible (rental vacancy at or below 2.63%), 0 without a result; the flow balance alone shows shortage in 10."
+ "text": "fail: 26 of 92 selected counties (28%) show shortage across the range under option D (rule: at least 50%); 92 counties selected from 911 eligible (rental vacancy at or below 2.63%), 0 without a result; the flow balance alone shows shortage in 10.",
+ "spent": true,
+ "consequence": "Spent: run once and never re-run. Under Paul's standing rule for failed lens checks the five-year balance is shown as not assessed (uncolored, in no tally, never a bottleneck); the option D range and the vacancy gap stay visible as an uncolored diagnostic in the full brief."
 }

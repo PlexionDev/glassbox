@@ -32,6 +32,8 @@ export interface Check {
   published_in?: ("full_run" | "state_extract")[]; ties?: Tie[]; required_from_turbo?: string;
   /** Known biases, disclosed beside the check in the full brief (D-246). */
   disclosure?: string;
+  /** A not-assessed check whose measure is still shown as an uncolored diagnostic (D-246). */
+  diagnostic?: boolean;
 }
 export interface Lens { id: string; name: string; order: number; question: string; checks: Check[] }
 export interface Parameter { id: string; label: string; value: number; plausible_range: [number, number]; source: Source; evidence_grade: string; review: string; ties?: Tie[] }

@@ -11,6 +11,9 @@ The lenses package has its own version, independent of the forecasting model and
 - The stock measures are published in `validation/lenses/market_stock.json` (`tools/market-stock.ts`, `schemas/market-stock.schema.json`).
 - D's known biases are disclosed in the register and in the full brief: suppressed national rates; multigenerational and immigrant households; students; military areas.
 - The sanity rule was registered and pushed before computing (`validation/lenses/market_sanity_rule.json`). California no longer counts as independent evidence.
+- The rule was run once and failed: 26 of 92 counties (28%) showed shortage, against a bar of 50%. The rule is spent.
+- Under Paul's standing rule for failed checks, the five-year balance is "not assessed": uncolored, in no tally, never a bottleneck. Its coloring sign-off is removed.
+- The D range and the vacancy gap stay in the full brief as an uncolored diagnostic (`market_diagnostic`), with the bias disclosure.
 
 ## 0.4.0 — 2026-10-21 (D-244)
 

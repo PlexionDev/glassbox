@@ -157,7 +157,7 @@ The Market lens's five-year balance uses option D: the model's flow balance for 
 - **The cross-check:** the vacancy gap (option A) is shown beside it, uncolored.
 - **Inputs:** `validation/lenses/market_stock.json` (`make lenses-market-stock`).
 - **Known biases:** disclosed in the register and in the full brief.
-- **Sanity rule:** the rule and its single result are in `validation/lenses/` and `docs/LENSES-VALIDATION.md`.
+- **Sanity rule:** the rule and its single result are in `validation/lenses/` and `docs/LENSES-VALIDATION.md`. It failed (26 of 92 counties, against a bar of 50%), so the check is "not assessed". The range and the vacancy gap stay in the full brief as an uncolored diagnostic.
 
 ## Commands
 

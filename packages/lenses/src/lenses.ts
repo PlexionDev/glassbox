@@ -295,6 +295,21 @@ export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block
   return out;
 }
 
+/**
+ * The market balance's uncolored diagnostic for a state-level result (D-246; the check itself is not assessed): the
+ * state's flow balance for the block (P10, P90), the headship gaps summed over its counties (lower at current national
+ * rates, upper at Census 2000 rates), the range they give, and the vacancy gap (option A). Null without inputs.
+ */
+export function marketDiagnostic(run: Doc, block: Block, stock: Doc | null): Record<string, number> | null {
+  const b = run["long_range_context"]?.state?.[block.block]?.balance_2027_2031;
+  const fips = String(run["state_fips"]);
+  const cs = ((stock?.["counties"] as any[] | undefined) ?? []).filter((c) => String(c.geoid).startsWith(fips));
+  if (num(b?.p10) === null || num(b?.p90) === null || !cs.length) return null;
+  const sum = (k: string) => cs.reduce((a, c) => a + (num(c[k]) ?? 0), 0);
+  const dl = sum("d_low"), dh = sum("d_high");
+  return { flow_p10: b.p10, flow_p90: b.p90, d_low: dl, d_high: dh, range_p10: b.p10 - Math.max(dl, dh), range_p90: b.p90 - Math.min(dl, dh), gap_a: sum("gap_a") };
+}
+
 /** Pass/fail only, per lens, for a no-inspection state (D-157): pass = green or yellow, fail = red; nothing else kept. */
 export function maskedPassFail(results: Result[]): { id: string; lenses: Record<string, "pass" | "fail" | "not assessed"> }[] {
   return results.map((r) => ({ id: r.id, lenses: Object.fromEntries(r.lenses.map((l) => [l.id, l.status === "red" ? "fail" : l.status === "green" || l.status === "yellow" ? "pass" : "not assessed"])) }));

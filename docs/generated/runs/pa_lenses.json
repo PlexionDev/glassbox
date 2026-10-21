@@ -194,19 +194,13 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "green",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A shortage remains across the range (P90 below zero).",
+     "lens_band": null,
      "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
      "source_kind": "judgment",
-     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
-     "homes_share": {
-      "green": 0.692,
-      "yellow": 0.164,
-      "red": 0.144
-     },
-     "mixed": true
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band."
     },
     {
      "lens": "market",
@@ -397,18 +391,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 85,
+     "market": 18,
      "money": 0,
      "builder": 0,
-     "none": 118
+     "none": 185
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 17,
+     "market": 3,
      "money": 0,
      "builder": 0,
-     "none": 33
+     "none": 47
     }
    },
    "impact": {
@@ -555,6 +549,16 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
+   },
+   "market_diagnostic": {
+    "flow_p10": 88728,
+    "flow_p90": 145081,
+    "d_low": 77046,
+    "d_high": 200829,
+    "range_p10": -112101,
+    "range_p90": 68035,
+    "gap_a": 118162,
+    "note": "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%)."
    }
   },
   {
@@ -727,19 +731,13 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "green",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A shortage remains across the range (P90 below zero).",
+     "lens_band": null,
      "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
      "source_kind": "judgment",
-     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
-     "homes_share": {
-      "green": 0.572,
-      "yellow": 0.206,
-      "red": 0.221
-     },
-     "mixed": true
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band."
     },
     {
      "lens": "market",
@@ -1106,18 +1104,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 87,
+     "market": 20,
      "money": 0,
      "builder": 0,
-     "none": 116
+     "none": 183
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 21,
+     "market": 6,
      "money": 0,
      "builder": 0,
-     "none": 29
+     "none": 44
     }
    },
    "impact": {
@@ -1263,6 +1261,16 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
+   },
+   "market_diagnostic": {
+    "flow_p10": 91082,
+    "flow_p90": 147859,
+    "d_low": 77046,
+    "d_high": 200829,
+    "range_p10": -109747,
+    "range_p90": 70813,
+    "gap_a": 118162,
+    "note": "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%)."
    }
   },
   {
@@ -1290,10 +1298,12 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full",
-     "fragile": false,
-     "fragile_on": []
+     "fragile": true,
+     "fragile_on": [
+      "Homes already empty and available (green line) at 0.03"
+     ]
     },
     {
      "lens": "money",
@@ -1313,13 +1323,11 @@
     }
    ],
    "bottleneck": {
-    "lens": "market",
-    "label": "Market",
-    "red_lenses": [
-     "market"
-    ],
-    "lens_band": "A surplus across the range (P10 at or above zero).",
-    "check": "market.five_year_balance"
+    "lens": null,
+    "label": null,
+    "red_lenses": [],
+    "lens_band": null,
+    "check": null
    },
    "checks": [
     {
@@ -1433,19 +1441,13 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "red",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A surplus across the range (P10 at or above zero).",
+     "lens_band": null,
      "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
      "source_kind": "judgment",
-     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
-     "homes_share": {
-      "green": 0.228,
-      "yellow": 0.156,
-      "red": 0.616
-     },
-     "mixed": true
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band."
     },
     {
      "lens": "market",
@@ -1631,80 +1633,23 @@
     }
    ],
    "options_review": "project mapping",
-   "options": [
-    {
-     "lever": "capital_gains_home_exclusion",
-     "label": "Capital-gains exclusion on home sales",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "demographics_aging",
-     "label": "Demographics and aging",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "homebuyer_assistance",
-     "label": "Homebuyer assistance (demand side)",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "investor_ownership_caps",
-     "label": "Investor ownership caps",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "jobs_economic_development",
-     "label": "Jobs and economic development",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "migration_immigration",
-     "label": "Migration and immigration",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "occupancy_coliving",
-     "label": "Occupancy limits, co-living and SROs",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "property_tax_portability",
-     "label": "Property-tax portability for older owners",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    }
-   ],
+   "options": [],
    "district_bottlenecks": {
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 79,
+     "market": 11,
      "money": 0,
      "builder": 0,
-     "none": 124
+     "none": 192
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 21,
+     "market": 2,
      "money": 0,
      "builder": 0,
-     "none": 29
+     "none": 48
     }
    },
    "impact": {
@@ -1850,6 +1795,16 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
+   },
+   "market_diagnostic": {
+    "flow_p10": 87486,
+    "flow_p90": 144594,
+    "d_low": 77046,
+    "d_high": 200829,
+    "range_p10": -113343,
+    "range_p90": 67548,
+    "gap_a": 118162,
+    "note": "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%)."
    }
   },
   {
@@ -1879,10 +1834,12 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full",
-     "fragile": false,
-     "fragile_on": []
+     "fragile": true,
+     "fragile_on": [
+      "Homes already empty and available (green line) at 0.03"
+     ]
     },
     {
      "lens": "money",
@@ -1905,8 +1862,7 @@
     "lens": "rules",
     "label": "Rules",
     "red_lenses": [
-     "rules",
-     "market"
+     "rules"
     ],
     "lens_band": "More than one space per home.",
     "check": "rules.parking"
@@ -2023,19 +1979,13 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "red",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A surplus across the range (P10 at or above zero).",
+     "lens_band": null,
      "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
      "source_kind": "judgment",
-     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
-     "homes_share": {
-      "green": 0.23,
-      "yellow": 0.178,
-      "red": 0.592
-     },
-     "mixed": true
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band."
     },
     {
      "lens": "market",
@@ -2402,18 +2352,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 55,
+     "market": 0,
      "money": 0,
      "builder": 0,
-     "none": 148
+     "none": 203
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 15,
+     "market": 0,
      "money": 0,
      "builder": 0,
-     "none": 35
+     "none": 50
     }
    },
    "impact": {
@@ -2559,6 +2509,16 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
+   },
+   "market_diagnostic": {
+    "flow_p10": 95974,
+    "flow_p90": 153705,
+    "d_low": 77046,
+    "d_high": 200829,
+    "range_p10": -104855,
+    "range_p90": 76659,
+    "gap_a": 118162,
+    "note": "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%)."
    }
   },
   {
@@ -2588,7 +2548,7 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full",
      "fragile": false,
      "fragile_on": []
@@ -2614,8 +2574,7 @@
     "lens": "rules",
     "label": "Rules",
     "red_lenses": [
-     "rules",
-     "market"
+     "rules"
     ],
     "lens_band": "More than one space per home.",
     "check": "rules.parking"
@@ -2732,19 +2691,13 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "red",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A surplus across the range (P10 at or above zero).",
+     "lens_band": null,
      "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
      "source_kind": "judgment",
-     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
-     "homes_share": {
-      "green": 0.29,
-      "yellow": 0.289,
-      "red": 0.422
-     },
-     "mixed": true
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band."
     },
     {
      "lens": "market",
@@ -3118,18 +3071,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 88,
+     "market": 18,
      "money": 0,
      "builder": 0,
-     "none": 115
+     "none": 185
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 20,
+     "market": 2,
      "money": 0,
      "builder": 0,
-     "none": 30
+     "none": 48
     }
    },
    "impact": {
@@ -3275,6 +3228,16 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
+   },
+   "market_diagnostic": {
+    "flow_p10": 92079,
+    "flow_p90": 151202,
+    "d_low": 77046,
+    "d_high": 200829,
+    "range_p10": -108750,
+    "range_p90": 74156,
+    "gap_a": 118162,
+    "note": "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%)."
    }
   },
   {
@@ -3447,19 +3410,13 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "green",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A shortage remains across the range (P90 below zero).",
+     "lens_band": null,
      "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
      "source_kind": "judgment",
-     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
-     "homes_share": {
-      "green": 0.423,
-      "yellow": 0.326,
-      "red": 0.251
-     },
-     "mixed": true
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band."
     },
     {
      "lens": "market",
@@ -3833,18 +3790,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 87,
+     "market": 18,
      "money": 0,
      "builder": 0,
-     "none": 116
+     "none": 185
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 19,
+     "market": 3,
      "money": 0,
      "builder": 0,
-     "none": 31
+     "none": 47
     }
    },
    "impact": {
@@ -3990,6 +3947,16 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
+   },
+   "market_diagnostic": {
+    "flow_p10": 86726,
+    "flow_p90": 143256,
+    "d_low": 77046,
+    "d_high": 200829,
+    "range_p10": -114103,
+    "range_p90": 66210,
+    "gap_a": 118162,
+    "note": "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%)."
    }
   },
   {
@@ -4216,7 +4183,7 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
@@ -4750,7 +4717,8 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
-   }
+   },
+   "market_diagnostic": null
   },
   {
    "id": "pa.sb1346",
@@ -4975,7 +4943,7 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
@@ -5509,7 +5477,8 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
-   }
+   },
+   "market_diagnostic": null
   },
   {
    "id": "pa.hb2185",
@@ -5732,19 +5701,13 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "green",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A shortage remains across the range (P90 below zero).",
+     "lens_band": null,
      "source": "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).",
      "source_kind": "judgment",
-     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.",
-     "homes_share": {
-      "green": 0.563,
-      "yellow": 0.21,
-      "red": 0.227
-     },
-     "mixed": true
+     "disclosure": "Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band."
     },
     {
      "lens": "market",
@@ -5935,18 +5898,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 87,
+     "market": 21,
      "money": 0,
      "builder": 0,
-     "none": 116
+     "none": 182
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 21,
+     "market": 6,
      "money": 0,
      "builder": 0,
-     "none": 29
+     "none": 44
     }
    },
    "impact": {
@@ -6093,6 +6056,16 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
+   },
+   "market_diagnostic": {
+    "flow_p10": 91574,
+    "flow_p90": 148247,
+    "d_low": 77046,
+    "d_high": 200829,
+    "range_p10": -109255,
+    "range_p90": 71201,
+    "gap_a": 118162,
+    "note": "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%)."
    }
   },
   {
@@ -6265,7 +6238,7 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
@@ -6792,7 +6765,8 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
-   }
+   },
+   "market_diagnostic": null
   },
   {
    "id": "pa.lever.lot_size_cap",
@@ -6968,7 +6942,7 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
@@ -7454,7 +7428,8 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
-   }
+   },
+   "market_diagnostic": null
   },
   {
    "id": "pa.lever.approval_clock",
@@ -7626,7 +7601,7 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
@@ -8153,7 +8128,8 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
-   }
+   },
+   "market_diagnostic": null
   },
   {
    "id": "pa.lever.single_stair",
@@ -8327,7 +8303,7 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
@@ -8853,7 +8829,8 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
-   }
+   },
+   "market_diagnostic": null
   },
   {
    "id": "pa.lever.manufactured_housing",
@@ -8995,7 +8972,7 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
@@ -9481,7 +9458,8 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
-   }
+   },
+   "market_diagnostic": null
   },
   {
    "id": "pa.lever.office_conversion",
@@ -9623,7 +9601,7 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
@@ -10080,7 +10058,8 @@
      "Money: interim basis.",
      "Builder: interim basis."
     ]
-   }
+   },
+   "market_diagnostic": null
   }
  ]
 }

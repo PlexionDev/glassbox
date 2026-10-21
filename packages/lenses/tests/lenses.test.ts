@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { INTERIM_LABEL, maskedPassFail, params, reviewLenses, rollUp, type Block, type Entry, type Product, type Result } from "../src/lenses.ts";
+import { INTERIM_LABEL, marketDiagnostic, maskedPassFail, params, reviewLenses, rollUp, type Block, type Entry, type Product, type Result } from "../src/lenses.ts";
 import { loadRegister } from "../src/thresholds.ts";
 import { findBottleneck } from "../src/bottleneck.ts";
 
@@ -76,16 +76,20 @@ test("a not-assessed check never gets a color and never counts toward a bottlene
   }
 });
 
-test("market balance, option D (D-246): flow P10 less the 2000-rate gap, P90 less the current-rate gap; A beside it, uncolored; no stock, no input", () => {
+test("market balance (D-246): failed its registered sanity check, so not assessed everywhere; the range stays as an uncolored diagnostic", () => {
   const run = structuredClone(RUN);
   run.long_range_context.counties[0].adu_benchmark = { balance_2027_2031: { p10: 100, p50: 200, p90: 300 } };
-  const stock = (dl: number, dh: number) => ({ counties: [{ geoid: "42001", housing_units: 1000, available_vacant: 10, gap_a: 30, d_low: dl, d_high: dh, renter_units: 400, rental_vacancy_rate: 0.02 }] });
-  const at = (st: any) => check(reviewLenses(run, LAW, reg, ADU, CFG.products, [], st).find((r) => r.id === "t.adu.county.42001")!, "market.five_year_balance");
-  assert.deepEqual([at(stock(50, 80)).value, at(stock(50, 80)).color], ["surplus across the range", "red"], "100 - 80 >= 0");
-  assert.deepEqual([at(stock(200, 400)).value, at(stock(200, 400)).color], ["either way", "yellow"], "100 - 400 < 0 <= 300 - 200");
-  assert.deepEqual([at(stock(301, 500)).value, at(stock(301, 500)).color], ["shortage across the range", "green"], "300 - 301 < 0");
-  assert.equal(at(null).view, "no_input");
-  const a = check(reviewLenses(run, LAW, reg, ADU, CFG.products, [], stock(1, 2)).find((r) => r.id === "t.adu.county.42001")!, "market.vacancy_gap");
+  run.long_range_context.state = { adu_benchmark: { balance_2027_2031: { p10: 100, p50: 200, p90: 300 } } };
+  const stock = { counties: [{ geoid: "42001", housing_units: 1000, available_vacant: 10, gap_a: 30, d_low: 200, d_high: 400, renter_units: 400, rental_vacancy_rate: 0.02 }] };
+  for (const r of reviewLenses(run, LAW, reg, ADU, CFG.products, [], stock)) {
+    const e = check(r, "market.five_year_balance");
+    if (e.view === "not_applicable") continue;
+    assert.deepEqual([e.view, e.color], ["not_assessed", null], r.id);
+    assert.match(e.reason, /failed its registered sanity check \(26 of 92 low-vacancy counties showed shortage; the bar was 50%\)/);
+  }
+  assert.equal(reg.lenses[2]!.checks.find((c) => c.id === "market.five_year_balance")!.review, "proposed", "sign-off removed");
+  assert.deepEqual(marketDiagnostic(run, ADU, stock), { flow_p10: 100, flow_p90: 300, d_low: 200, d_high: 400, range_p10: -300, range_p90: 100, gap_a: 30 });
+  const a = check(reviewLenses(run, LAW, reg, ADU, CFG.products, [], stock).find((r) => r.id === "t.adu.county.42001")!, "market.vacancy_gap");
   assert.deepEqual([a.view, a.color, a.value], ["not_colored", null, 0.03]);
   assert.match(reg.lenses[2]!.checks.find((c) => c.id === "market.five_year_balance")!.disclosure!, /multigenerational and immigrant households.*students.*military/s);
 });
@@ -217,6 +221,8 @@ test("PA and NH from the published full runs: every benchmark scenario, bill, le
         }
         // V5: every state-level result carries its public impact summary (compute re-reads every number from its run).
         for (const r of doc.results as (Result & { impact?: { homes_added: unknown } })[]) assert.equal(r.geography.level === "state", !!r.impact?.homes_added, r.id);
+        // D-246: no Market balance color anywhere.
+        for (const r of doc.results as Result[]) { const e = check(r, "market.five_year_balance"); assert.ok(e.color === null, `${r.id}: market balance colored`); }
         // The parking benchmark's own rule: parking never names Rules as its bottleneck.
         const pk = (doc.results as Result[]).find((r) => r.id === `${st}.parking_benchmark`)!;
         assert.equal(check(pk, "rules.parking").color, "green", `${st} parking benchmark`);

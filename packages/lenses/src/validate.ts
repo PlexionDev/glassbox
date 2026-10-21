@@ -153,7 +153,9 @@ export function validationMarkdown(r: ValidationReport): string {
     L.push(`- **Measure:** ${m.measure}`);
     L.push(`- **Expected:** shortage across the range in at least ${100 * m.expected.shortage_share_at_least}% of them. ${m.expected.reason}`);
     L.push(`- **Pass or fail:** ${m.pass_fail}`);
-    L.push(`- **Result:** ${r.market_rule.result ? r.market_rule.result.text : "not run yet."}`, "");
+    L.push(`- **Result:** ${r.market_rule.result ? r.market_rule.result.text : "not run yet."}`);
+    if (r.market_rule.result?.spent) L.push(`- **Consequence:** ${r.market_rule.result.consequence} Rule pushed 2026-10-21T17:35:14Z.`);
+    L.push("");
   }
   L.push("## 3. Threshold sensitivity", "");
   L.push(`Each numeric threshold and each parameter is moved to both ends of its documented range (thresholds.yaml), one at a time; the table counts the ${r.sensitivity.results} results whose lens colors change, whose bottleneck changes, and the state-level results (benchmark scenarios, bills, levers) whose colors change. Categorical checks are not varied (each states its alternative mapping in the register). Fragility (approved rule, D-244): a lens color is fragile when it changes anywhere within these ranges; ${r.fragile ? `${r.fragile.fragile} of ${r.fragile.colored} colored lens results are fragile (${Object.entries(r.fragile.by_lens).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}), and each is marked "fragile" in the strip with the lines that change it.` : "not computed."}`, "");
