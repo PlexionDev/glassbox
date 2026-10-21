@@ -95,8 +95,10 @@ const FULL = (k: string) => `${process.env.GLASSBOX_D229_RUNS_DIR ?? "outputs/br
 const fullRun = (k: string) => (existsSync(FULL(k)) ? JSON.parse(readFileSync(FULL(k), "utf8")) : undefined);
 const hb = fullRun("pa_hb2186"), sb = fullRun("pa_sb1346");
 test("real runs: SB 1346 never shows more ADU homes than HB 2186 in a district (D-229)",
-  { skip: !process.env.GLASSBOX_REQUIRE_BILL_RUNS && !(hb?.district_increments?.allocation_basis && sb?.district_increments?.allocation_basis) && "full bill runs with the D-229 basis not present" }, () => {
+  { skip: !process.env.GLASSBOX_REQUIRE_BILL_RUNS && !process.env.GLASSBOX_D229_RUNS_DIR && !(hb?.district_increments?.allocation_basis && sb?.district_increments?.allocation_basis) && "full bill runs with the D-229 basis not present" }, () => {
   assert.ok(hb?.district_increments?.allocation_basis && sb?.district_increments?.allocation_basis, "GLASSBOX_REQUIRE_BILL_RUNS: the remade bill runs with the D-229 basis are required");
+  // E-177 (D-241): runs named by GLASSBOX_D229_RUNS_DIR must carry the split they are meant to check
+  if (process.env.GLASSBOX_D229_EXPERIMENT) for (const r of [hb, sb]) assert.equal(r.district_increments.allocation_uncertainty?.experiment, process.env.GLASSBOX_D229_EXPERIMENT);
   const DOCUMENTED: string[] = [];
   for (const ch of ["lower", "upper"] as const) {
     const H = new Map(hb.district_increments[ch].map((r: any) => [r.district, r]));

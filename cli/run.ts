@@ -2699,7 +2699,7 @@ async function main(): Promise<void> {
   if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); runId.update(readFileSync(OC_RENTS)); } // E-091/E-092: likewise, with its query and rent files
   if (insTrend) runId.update(readFileSync(INSURANCE_TREND)); // E-136: the insurance trend (not read as of a past date)
   if (successorRows.length) runId.update("county_successors:").update(readFileSync("validation/county_successors.json")); // D-239
-  if (ALLOC) runId.update("district_allocation:").update(readFileSync(ALLOC_SOURCE)); // E-172, E-176
+  if (ALLOC) runId.update("district_allocation:").update(readFileSync(ALLOC_SOURCE)); // E-172, E-176, E-177
   // D-229: the district allocation's basis places come from bills/definitions; they enter the run id and reproduce.
   const DISTRICT_BASIS = basisPlaces(stateFips);
   if (DISTRICT_BASIS.length) runId.update(`district-basis|${JSON.stringify(DISTRICT_BASIS)}`);

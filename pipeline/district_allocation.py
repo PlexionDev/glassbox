@@ -197,10 +197,12 @@ def score() -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["fit", "score", "fit-e176", "score-e176", "init-e177", "score-e177"])
+    ap.add_argument("step", choices=["fit", "score", "fit-e176", "score-e176", "init-e177", "score-e177", "finalize-e177"])
+    ap.add_argument("--runs-dir")
+    ap.add_argument("--golden-diff")
     a = ap.parse_args()
-    if a.step in ("init-e177", "score-e177"):
-        rep = init_e177() if a.step == "init-e177" else score_e177()
+    if a.step in ("init-e177", "score-e177", "finalize-e177"):
+        rep = init_e177() if a.step == "init-e177" else score_e177() if a.step == "score-e177" else finalize_e177(a.runs_dir, a.golden_diff)
         print(json.dumps({k: v for k, v in rep.items() if k in ("parameters_from", "score")}, indent=1))
         return 0
     if a.step in ("fit-e176", "score-e176"):
@@ -395,7 +397,9 @@ def _sim_components(rows, comps, ab, kap, rng, sims):
     out = [[0.0] * len(rows) for _ in range(sims)]
     for comp in comps:
         mass = sum(rows[j]["p"] for j in comp)
-        norm = [{**rows[j], "p": rows[j]["p"] / mass} for j in comp]
+        # within a component: shares renormalised to it, and the component's permits (mass x county) as the total, so the
+        # expected count p x cu is the model's (share / S) x f x county draw (pre-score review)
+        norm = [{**rows[j], "p": rows[j]["p"] / mass, "cu": rows[j]["cu"] * mass} for j in comp]
         part = _simulate_county(norm, ab, kap, rng, sims) if len(comp) > 1 else [[1.0] for _ in range(sims)]
         for k in range(sims):
             for i, j in enumerate(comp):
@@ -464,7 +468,38 @@ def score_e177() -> dict:
                                                                  "randomized_pit_hit_rate": round(sum(r[2] for r in zer) / len(zer), 4) if zer else None}},
                     "coverage_rule": "pooled and each class: inside 70-90% or outside by no more than 2 points (D-211 county margin) AND by no more than 2 state-clustered SEs",
                     "coverage_pass": bool(coverage_pass),
-                    "d229_and_golden_conditions": "pending: checked on the Pennsylvania bill runs and the goldens after this score; pass needs all three (validation/experiments.json E-177 rule)"}
+                    "d229_and_golden_conditions": "pending: checked on the Pennsylvania bill runs and the goldens after this score (finalize-e177); pass needs all three (validation/experiments.json E-177 rule)"}
+    OUT_E177.write_text(json.dumps(rep, indent=1) + "\n")
+    return rep
+
+
+def finalize_e177(runs_dir: str, golden_diff: str) -> dict:
+    """E-177 rule parts (2) and (3), once, after the score: the D-229 hard condition on the Pennsylvania bill runs with
+    the split applied (SB 1346 <= HB 2186 for p10, p50, p90 in every district), the runs carry E-177 and every county's
+    and the state's district sums hold in every draw, and the golden field diff (county and state fields byte-identical).
+    Sets score.pass; never sets adopted (adoption is a separate, recorded step)."""
+    rep = json.loads(OUT_E177.read_text())
+    sc = rep["score"]
+    if "pass" in sc:
+        raise SystemExit("E-177 already finalized")
+    hb = json.loads((Path(runs_dir) / "pa_hb2186/run_42.json").read_text())["district_increments"]
+    sb = json.loads((Path(runs_dir) / "pa_sb1346/run_42.json").read_text())["district_increments"]
+    exceed = []
+    for ch in ("lower", "upper"):
+        H = {r["district"]: r for r in hb[ch]}
+        for r in sb[ch]:
+            b = (r["homes_added_five_year"].get("adu_all_types") or {}).get("homes_added_five_year")
+            a = (H[r["district"]]["homes_added_five_year"].get("adu_all_types") or {}).get("homes_added_five_year")
+            if a and b:
+                exceed += [f"{ch} {r['district']} {q}" for q in ("p10", "p50", "p90") if b[q] > a[q]]
+    carries = all((x.get("allocation_uncertainty") or {}).get("experiment") == "E-177" for x in (hb, sb))
+    sums = all(all(x["checks"]["districts_sum_to_state_per_draw"].values()) and all(((x.get("allocation_uncertainty") or {}).get("districts_sum_to_county_per_draw") or {"none": False}).values()) for x in (hb, sb))
+    gd = json.loads(Path(golden_diff).read_text())
+    golden_ok = all(m.get("exit") == 0 for m in gd["modes"].values())
+    sc["d229"] = {"runs_dir": runs_dir, "districts_where_sb1346_exceeds_hb2186": exceed, "count": len(exceed), "runs_carry_e177": carries}
+    sc["sums_per_draw_ok"] = sums
+    sc["golden_county_state_identical"] = golden_ok
+    sc["pass"] = bool(sc["coverage_pass"] and not exceed and carries and sums and golden_ok)
     OUT_E177.write_text(json.dumps(rep, indent=1) + "\n")
     return rep
 
