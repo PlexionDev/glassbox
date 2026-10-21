@@ -10,7 +10,7 @@ import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { SCHEMAS } from "../src/inputs.ts";
-import { LENS_ORDER, loadRegister, PAUL_LENSES, REGISTER_PATH, registerErrors, registerMarkdown, resolves, type Register } from "../src/thresholds.ts";
+import { LENS_ORDER, loadRegister, PAUL_LENSES, present, REGISTER_PATH, registerErrors, registerMarkdown, resolves, type Register } from "../src/thresholds.ts";
 import { parseYaml } from "../src/yaml.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,7 +26,7 @@ test("the register passes its own checks", () => {
 test("five lenses in project order, each with checks; the spec's example checks are all there", () => {
   assert.deepEqual(reg.lenses.map((l) => l.id), LENS_ORDER);
   const ids = checks.map((x) => x.c.id);
-  for (const id of ["rules.approval_path", "rules.reach", "rules.open_loopholes", "rules.parking", "site.lot_fit", "site.teardown", "site.infrastructure", "site.hazard_cost",
+  for (const id of ["rules.approval_path", "rules.reach", "rules.open_loopholes", "rules.parking", "rules.parking_loophole", "site.lot_fit", "site.teardown", "site.infrastructure", "site.hazard_cost",
     "market.absorption", "market.vacancy", "market.long_range", "market.substitution", "market.price_effect", "money.loan_type", "money.dscr", "money.ltv", "money.thin_comps",
     "money.subsidy_layers", "builder.margin", "builder.vs_single_family", "builder.approval_time", "builder.code_cost_jump", "builder.capacity"]) assert.ok(ids.includes(id), id);
 });
@@ -37,7 +37,7 @@ test("builder and lender thresholds set by judgment are 'proposed, awaiting Paul
   for (const id of ["lender_spread", "amortization_years", "max_ltv", "equity_share"]) assert.equal(reg.parameters.find((p) => p.id === id)!.review, "awaiting_paul", id);
   const md = registerMarkdown(reg);
   const n = checks.filter((x) => x.c.review === "awaiting_paul").length;
-  assert.match(md, new RegExp(`${n} builder and lender thresholds`));
+  assert.match(md, new RegExp(`${n} thresholds \\(`));
   assert.equal((md.match(/\*\*proposed, awaiting Paul\*\*/g) ?? []).length, n + 1 + reg.parameters.filter((p) => p.review === "awaiting_paul").length + 1, "each awaiting item is marked once in its section, plus the summary line and the roll-up");
 });
 
@@ -45,7 +45,7 @@ test("checks that need the turbocharger say what they use meanwhile", () => {
   const turbo = checks.filter((x) => x.c.basis.needs_turbo);
   assert.ok(turbo.length >= 6);
   for (const { c } of turbo) assert.ok(c.inputs.includes("turbo:(not adopted)") && (c.basis.interim_input || c.basis.no_input), c.id);
-  for (const id of ["money.dscr", "money.ltv", "builder.margin", "builder.vs_single_family"]) assert.ok(turbo.some((x) => x.c.id === id), id);
+  for (const id of ["money.dscr", "money.ltv", "builder.margin", "builder.vs_single_family", "builder.approval_time"]) assert.ok(turbo.some((x) => x.c.id === id), id);
 });
 
 test("every literature citation is complete; no threshold copies source text", () => {
@@ -88,6 +88,38 @@ test("the lever-library input resolves against the lever schema", { skip: !exist
   const lever = JSON.parse(readFileSync(join(ROOT, "levers/schema/lever.schema.json"), "utf8"));
   for (const { c } of checks) for (const i of c.inputs.filter((x) => x.startsWith("lever_library:/*/")))
     assert.ok(resolves(lever, i.slice("lever_library:/*/".length).split("/")), `${c.id}: ${i}`);
+});
+
+/** The value of `- id: <id>` in an assumptions file (block form: a "value:" line under the id). */
+function assumptionValue(file: string, id: string): number {
+  const text = readFileSync(join(ROOT, file), "utf8");
+  const m = new RegExp(`^\\s*- id: ${id}\\s*\\n(?:(?!\\s*- id:).*\\n)*?\\s+value: ([-0-9.]+)`, "m").exec(text);
+  assert.ok(m, `${id} not found in ${file}`);
+  return Number(m![1]);
+}
+
+test("values taken from the model are tied to its assumptions (scaled), and parameter ties hold", { skip: !existsSync(join(ROOT, "assumptions")) && "model not present" }, () => {
+  let n = 0;
+  for (const p of reg.parameters) for (const t of p.ties ?? []) { n++; assert.equal(+(assumptionValue(t.file!, t.id!) * (t.scale ?? 1)).toFixed(6), p.value, `${p.id} vs ${t.id}`); }
+  for (const { c } of checks) for (const t of c.ties ?? []) {
+    n++;
+    const v = t.parameter ? reg.parameters.find((p) => p.id === t.parameter)!.value : +(assumptionValue(t.file!, t.id!) * (t.scale ?? 1)).toFixed(6);
+    assert.equal((c.rule as unknown as Record<string, unknown>)[t.boundary!], v, `${c.id} ${t.boundary} vs ${t.parameter ?? t.id}`);
+  }
+  assert.ok(n >= 5);
+  const mutated = structuredClone(reg);
+  mutated.lenses[3]!.checks.find((c) => c.id === "money.ltv")!.rule.green = 0.7;
+  assert.ok(registerErrors(mutated, S).some((e) => /equal parameter max_ltv/.test(e)), "a drifted parameter tie is caught");
+});
+
+test("checks that say the run extracts carry their inputs are right about it (committed extracts)", { skip: !existsSync(join(ROOT, "docs/generated/runs/pa.json")) && "model not present" }, () => {
+  const exts = ["pa", "nh", "pa_hb2186", "pa_sb1346", "pa_levers", "pa_hb2185"].map((n) => JSON.parse(readFileSync(join(ROOT, `docs/generated/runs/${n}.json`), "utf8")));
+  for (const { c } of checks) {
+    if (!c.published_in) continue;
+    const runIn = c.inputs.filter((i) => i.startsWith("run:")).map((i) => i.slice(4).split("/").filter(Boolean));
+    const inSome = exts.some((d) => runIn.every((seg) => present(d, seg)));
+    assert.equal(inSome, c.published_in.includes("extract"), `${c.id}: published_in says ${c.published_in.join(", ")}`);
+  }
 });
 
 const PY = join(ROOT, ".venv/bin/python");

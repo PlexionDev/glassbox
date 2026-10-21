@@ -8,8 +8,9 @@
  *         "interim basis" while the developer-choice layer (turbocharger) is not adopted.
  * Why:    The lenses never import model or law code and never write to their outputs; they read documents through
  *         documented schemas, so either side can change without breaking the other silently, and no model number moves.
- * Masked: for a state on the no-inspection list (D-157, masked-states.json) the run's values are dropped as soon as its
- *         state is known: the record carries the file hash only and the view is "pass_fail_only".
+ * Masked: for a state on the no-inspection list (D-157, masked-states.json) the state is read from the file's bytes before
+ *         it is parsed; the record carries the file hash only and the view is "pass_fail_only".
+ * State:  a law-package output is refused unless its home jurisdiction (law_inputs[0]) is the run's state.
  * Inputs: file paths. Output: { record, run, law }. Throws on a document that does not match its schema.
  */
 
@@ -24,6 +25,7 @@ const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 
 export const PACKAGE_VERSION: string = readJson(join(PKG, "package.json")).version;
 export const MASKED_STATES: string[] = (readJson(join(PKG, "masked-states.json")).states as { fips: string }[]).map((s) => s.fips);
+export const STATE_ABBR: Record<string, string> = readJson(join(PKG, "states.json")).states;
 export const SCHEMAS = {
   run: readJson(join(PKG, "schemas/run-file.schema.json")) as Schema,
   lawReach: readJson(join(PKG, "schemas/law-reach.schema.json")) as Schema,
@@ -59,24 +61,37 @@ function load(path: string, schema: Schema, what: string, root: string): { doc: 
   return { doc, source };
 }
 
+function maskedRecord(fips: string, bytes: Buffer, path: string, root: string): LensInputs {
+  // D-157: only the state code and the file's hash are kept.
+  const record: LensInputRecord = { schema_version: 1, kind: "glassbox.lens_inputs", lenses_package_version: PACKAGE_VERSION, state_fips: fips, masked: true, view: "pass_fail_only",
+    sources: { run: { path: relative(root, resolve(path)), sha256: createHash("sha256").update(bytes).digest("hex") }, law_reach: null, law_loopholes: null, law_durability: null, turbo: null },
+    basis: { rules: "limited", site: "full", market: "full", money: "interim basis", builder: "interim basis" }, notes: [MASKED_NOTE] };
+  const errs = validate(SCHEMAS.inputs, record);
+  if (errs.length) throw new Error(`input record does not match its schema: ${errs.join("; ")}`);
+  return { record, run: null, law: { reach: null, loopholes: null, durability: null } };
+}
+
 /** Reads and validates the inputs of one lens review. A masked state's run values never leave this function. */
 export function loadInputs(p: InputPaths): LensInputs {
   const root = resolve(p.root ?? join(PKG, "../.."));
   const bytes = readFileSync(p.run);
+  // A masked state is recognised from the first "state_fips" in the bytes, before the file is parsed (D-157). A
+  // nested match can only mark a file masked wrongly, which errs safe; the parsed state is checked again below.
+  const first = /"state_fips"\s*:\s*"(\d{2})"/.exec(bytes.toString("utf8"))?.[1];
+  if (first && MASKED_STATES.includes(first)) return maskedRecord(first, bytes, p.run, root);
   const fips = String((JSON.parse(bytes.toString("utf8")) as { state_fips?: unknown }).state_fips ?? "");
   if (!/^\d{2}$/.test(fips)) throw new Error(`run file ${p.run}: state_fips missing or not a FIPS code`);
+  if (MASKED_STATES.includes(fips)) return maskedRecord(fips, bytes, p.run, root);
   const basis = { rules: "full" as "full" | "limited", site: "full" as const, market: "full" as const, money: "interim basis" as const, builder: "interim basis" as const };
-  if (MASKED_STATES.includes(fips)) {
-    // D-157: only the state code and the file's hash are kept; the parsed document is discarded unread.
-    const record: LensInputRecord = { schema_version: 1, kind: "glassbox.lens_inputs", lenses_package_version: PACKAGE_VERSION, state_fips: fips, masked: true, view: "pass_fail_only",
-      sources: { run: { path: relative(root, resolve(p.run)), sha256: createHash("sha256").update(bytes).digest("hex") }, law_reach: null, law_loopholes: null, law_durability: null, turbo: null },
-      basis: { ...basis, rules: "limited" }, notes: [MASKED_NOTE] };
-    const errs = validate(SCHEMAS.inputs, record);
-    if (errs.length) throw new Error(`input record does not match its schema: ${errs.join("; ")}`);
-    return { record, run: null, law: { reach: null, loopholes: null, durability: null } };
-  }
   const run = load(p.run, SCHEMAS.run, "run file", root);
-  const opt = (path: string | null | undefined, schema: Schema, what: string) => (path ? load(path, schema, what, root) : null);
+  const abbr = STATE_ABBR[fips];
+  const opt = (path: string | null | undefined, schema: Schema, what: string) => {
+    if (!path) return null;
+    const got = load(path, schema, what, root);
+    const home = (got.doc["law_inputs"] as { jurisdiction: string }[])[0]!.jurisdiction;
+    if (home !== abbr) throw new Error(`${what} ${path} is for ${home}, not the run's state ${abbr ?? fips}`);
+    return got;
+  };
   const reach = opt(p.lawReach, SCHEMAS.lawReach, "law reach output");
   const loopholes = opt(p.lawLoopholes, SCHEMAS.lawLoopholes, "law loophole output");
   const durability = opt(p.lawDurability, SCHEMAS.lawDurability, "law durability output");

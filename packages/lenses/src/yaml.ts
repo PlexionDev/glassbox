@@ -5,7 +5,8 @@
  *         "- key: value" items, comments, plain / single-quoted / double-quoted scalars, numbers, true/false, null/~,
  *         folded (>, >-) and literal (|, |-) block scalars, and one-line flow sequences and mappings (nesting allowed).
  *         Anything else (anchors, aliases, tags, multi-document streams, multi-line flow, duplicate keys, tabs) throws,
- *         so the file can never rely on a construct that is read differently from a full YAML parser.
+ *         as do plain scalars PyYAML (YAML 1.1) reads differently (yes/no/on/off, True, 1e5, 1_000, 08, 0x1F, .inf,
+ *         1:2, dates): such a value must be quoted or written plainly. A test compares the result with PyYAML.
  * Why:    The package has no dependencies (LENSES-MOTOR-BUILD.md §4); a test compares this reader with PyYAML on
  *         the real file when the repo's Python environment is present.
  * Inputs: a string. Output: plain JSON-compatible values. No I/O.
@@ -39,7 +40,11 @@ function scalar(raw: string, no: number): unknown {
     return s.slice(1, -1).replace(/''/g, "'");
   }
   if (s.startsWith("[") || s.startsWith("{")) return flow(s, no);
-  if (/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(s)) return Number(s);
+  // Forms a YAML 1.1 reader (PyYAML) reads as something else are refused, never guessed: other spellings of booleans and
+  // null, exponents, underscores, leading zeros, hex/octal, .inf/.nan, sexagesimal and dates.
+  if (/^(?:y|n|yes|no|on|off|true|false|null)$/i.test(s)) throw new Error(`line ${no}: "${s}" is read differently by YAML 1.1 readers; write true, false or null, or quote it`);
+  if (/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(s)) return Number(s);
+  if (/^[-+]?\.(?:inf|nan)$/i.test(s) || /^[-+.]?\d/.test(s)) throw new Error(`line ${no}: "${s}" is not a plain decimal number; write one (e.g. 0.5, -2, 1500) or quote it`);
   if (/: |\s#/.test(s)) throw new Error(`line ${no}: plain scalar contains ": " or " #"; quote it`);
   return s;
 }
@@ -167,6 +172,7 @@ class Parser {
       const rest = l.text === "-" ? "" : l.text.slice(2);
       const itemIndent = indent + 2 + (rest.length - rest.trimStart().length);
       const body = rest.trimStart();
+      if (body === "-" || body.startsWith("- ")) throw new Error(`line ${l.no}: nested inline sequences ("- - x") are not supported`);
       if (body !== "" && KEY.test(body)) {
         // "- key: value" opens a mapping whose further keys sit at the item's indent.
         this.lines[this.i] = { indent: itemIndent, text: body, no: l.no };

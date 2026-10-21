@@ -6,27 +6,27 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 
 ## For Paul's review
 
-12 builder and lender thresholds, 4 lending parameters and the roll-up rule are set by judgment and marked **proposed, awaiting Paul**. Nothing below is final until you rule on them.
+12 thresholds (5 Money, 6 Builder, 1 Market absorption), 4 lending parameters and the roll-up rule are set by judgment and marked **proposed, awaiting Paul**. Nothing below is final until you rule on them.
 
-| Check | Threshold | Plausible range | Source |
-| --- | --- | --- | --- |
-| Market: Share of added homes the market absorbs (`market.absorption`) | higher is better; green ≥ 0.92, red < 0.85 share | green 0.9–0.95; red 0.8–0.88 | Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment. |
-| Money: Loan type (`money.loan_type`) | green: residential 1-4; yellow: commercial 5+; red: none | commercial shown green for institutional builders | Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet. |
-| Money: Debt-service coverage at current rates (`money.dscr`) | higher is better; green ≥ 1.25, red < 1.1 ratio | green 1.2–1.35; red 1–1.2 | Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency multifamily and bank minimum coverage ratios. |
-| Money: Loan needed against appraised value (`money.ltv`) | lower is better; green ≤ 0.75, red > 0.8 ratio | green 0.7–0.8; red 0.8–0.9 | Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency and bank maximum loan-to-value limits. |
-| Money: Appraisal risk from thin comparable sales (`money.thin_comps`) | not assessed (no published input yet) | set with the input | Labeled judgment; threshold to be set with its input. |
-| Money: Can a local buyer finance it (`money.buyer_affordability`) | higher is better; green ≥ 1, red < 0.9 ratio | green 0.95–1.05; red 0.85–0.95 | Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%). |
-| Builder: Return against the hurdle rate (`builder.margin`) | higher is better; green ≥ 1, red < 0 percentage points | green 0.5–1.5; red -0.5–0.5 | Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium). |
-| Builder: Cost against value (`builder.value_gap`) | lower is better; green ≤ 0, red > 0.05 share of value | green -0.05–0.02; red 0.03–0.1 | Labeled judgment; the gap is the model's (D-061). |
-| Builder: Against a single-family house on the same lot (`builder.vs_single_family`) | green: the product pays; yellow: neither pays; red: single-family pays and the product does not | neither pays shown red | Labeled judgment. |
-| Builder: Time to approval (`builder.approval_time`) | lower is better; green ≤ 3.7, red > 8.4 months | green 3–5; red 8–12 | Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey). |
-| Builder: Building-code cost jump (`builder.code_cost_jump`) | green: residential code; yellow: commercial code; red: none | commercial code shown red where the model's building-code limit applies (packages/law model-limits) | International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses). |
-| Builder: Builder and labor capacity (`builder.capacity`) | lower is better; green ≤ 0.1, red > 0.25 ratio to recent pace | green 0.05–0.15; red 0.2–0.4 | Labeled judgment. |
-| Parameter: Permanent-loan rate minus the 10-year Treasury yield (percentage points) (`lender_spread`) | 2 | 1.5–3 | Labeled judgment. For scale only: the model's 30-year mortgage spread over the 10-year Treasury is 1.8 points (assumptions/value_gap.yaml vg_mortgage_spread_over_10y, Freddie Mac PMMS and Federal Reserve H.15, 2000–2026); loans on small rentals usually price above owner-occupied mortgages. |
-| Parameter: Loan amortization period (years) (`amortization_years`) | 30 | 25–30 | Labeled judgment: 30 years for 1–4 unit loans; 25–30 for 5+ unit loans. |
-| Parameter: Builder's cash equity as a share of total cost (`equity_share`) | 0.2 | 0.1–0.3 | Labeled judgment. |
-| Parameter: Largest loan a lender makes as a share of appraised value (`max_ltv`) | 0.75 | 0.65–0.8 | Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency multifamily and bank construction-to-permanent loan limits. |
-| Roll-up of county checks to a state, district or bill | A county-level check on a state, district or bill result: each county's color is weighted by the homes the result adds there (run:/scenarios/*/counties/*/five_year_total/p50; for a district, run:/district_increments); the check shows the color holding the largest share of those homes, with the three shares listed. | Worst color in any county holding at least 10% of the homes; or the median county. | Labeled judgment. |
+| Check | Proposed threshold | What it means | Plausible range | Source |
+| --- | --- | --- | --- | --- |
+| Market: Share of added homes the market absorbs (`market.absorption`) | higher is better; green ≥ 92%, red < 85% | green: 92% or more absorbed. yellow: 85–92%. red: Under 85%: demand, not rules, limits building. | green 90%–95%; red 80%–88% | Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment. |
+| Money: Loan type (`money.loan_type`) | green: residential 1-4; yellow: commercial 5+; red: none | green: Residential mortgage (1–4 homes). yellow: Commercial loan (5 or more homes): shorter terms, income-based underwriting. red: Not used. | commercial shown green for institutional builders | Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet. |
+| Money: Debt-service coverage at current rates (`money.dscr`) | higher is better; green ≥ 1.25, red < 1.1 ratio | green: Income covers the payment 1.25 times or more. yellow: 1.10–1.25. red: Under 1.10: rent does not cover the loan at current rates. | green 1.2–1.35; red 1–1.2 | Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency multifamily and bank minimum coverage ratios. |
+| Money: Loan needed against appraised value (`money.ltv`) | lower is better; green ≤ 75%, red > 80% | green: The appraisal supports the loan (75% or less). yellow: 75–80%: more equity needed. red: Over 80%: cost runs ahead of value (thin comps or a value gap). | green 70%–80%; red 80%–90% | Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency and bank maximum loan-to-value limits. |
+| Money: Appraisal risk from thin comparable sales (`money.thin_comps`) | not assessed (no published input yet) | Not assessed yet. No open sales-by-building-type source; not assessed until the turbocharger or a vetted source supplies it. | set with the input | Labeled judgment; threshold to be set with its input. |
+| Money: Can a local buyer finance it (`money.buyer_affordability`) | higher is better; green ≥ 1, red < 0.9 ratio | green: Local new-home buyers can finance the price. yellow: Within 10%. red: The price is more than 10% above what they can finance. | green 0.95–1.05; red 0.85–0.95 | Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%). |
+| Builder: Return against the hurdle rate (`builder.margin`) | higher is better; green ≥ 1, red < 0 percentage points | green: Clears the hurdle by a point or more. yellow: Clears it by under a point. red: Below the hurdle rate. | green 0.5–1.5; red -0.5–0.5 | Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium). |
+| Builder: Cost against value (`builder.value_gap`) | lower is better; green ≤ 0%, red > 5% | green: Value covers cost. yellow: Cost exceeds value by under 5%. red: Cost exceeds value by 5% or more. | green -5%–2%; red 3%–10% | Labeled judgment; the gap is the model's (D-061). |
+| Builder: Against a single-family house on the same lot (`builder.vs_single_family`) | not assessed (no published input yet) | Not assessed yet. Not assessed until the turbocharger: the run's interim data (value gap, cost floor) describe single-family homes only, so a comparison built from them would compare single-family with itself. | no option pays shown red | Labeled judgment. |
+| Builder: Time to approval (`builder.approval_time`) | lower is better; green ≤ 3.7, red > 8.4 months | green: 3.7 months or less (the average in lightly regulated places). yellow: 3.7–8.4 months. red: Over 8.4 months (the average in highly regulated places). | green 3–5; red 8–12 | Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey). |
+| Builder: Building-code cost jump (`builder.code_cost_jump`) | green: residential code; yellow: commercial code; red: none | green: Built under the residential code. yellow: Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional). red: Not used. | commercial code shown red where the model's building-code limit applies (packages/law model-limits) | International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses). |
+| Builder: Builder and labor capacity (`builder.capacity`) | lower is better; green ≤ 10%, red > 25% | green: Adds 10% or less to the recent pace. yellow: 10–25%. red: More than 25%: builders and trades would need to grow. | green 5%–15%; red 20%–40% | Labeled judgment. |
+| Parameter: Permanent-loan rate minus the 10-year Treasury yield (percentage points) (`lender_spread`) | 2 | Used in the formulas, not a color line. | 1.5–3 | Labeled judgment. For scale only: the model's 30-year mortgage spread over the 10-year Treasury is 1.8 points (assumptions/value_gap.yaml vg_mortgage_spread_over_10y, Freddie Mac PMMS and Federal Reserve H.15, 2000–2026); loans on small rentals usually price above owner-occupied mortgages. |
+| Parameter: Loan amortization period (years) (`amortization_years`) | 30 | Used in the formulas, not a color line. | 25–30 | Labeled judgment: 30 years for 1–4 unit loans; 25–30 for 5+ unit loans. |
+| Parameter: Builder's cash equity as a share of total cost (`equity_share`) | 0.2 | Used in the formulas, not a color line. | 0.1–0.3 | Labeled judgment. |
+| Parameter: Largest loan a lender makes as a share of appraised value (`max_ltv`) | 0.75 | Used in the formulas, not a color line. | 0.65–0.8 | Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency multifamily and bank construction-to-permanent loan limits. |
+| Roll-up of county checks to a state, district or bill | A county-level check on a state, district or bill result: each county's color is weighted by the homes the result adds there; the check shows the color holding the largest share of those homes, with the three shares listed. | How a state or district result gets one color from its counties. | Worst color in any county holding at least 10% of the homes; or the median county. | Labeled judgment. |
 
 ## How to read it
 
@@ -41,6 +41,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
   - `turbo`: The developer-choice layer (turbocharger): not adopted yet; no schema. Checks that need it say what they use meanwhile (interim basis).
 - **Source types.** `published_standard`: A code, statute or agency standard, cited by section. `lending_convention`: A lender or agency underwriting rule, cited by document and section. `literature`: A published study, cited in full (authors, year, title, journal, volume, pages); verified to exist; cited, never copied. `model_assumption`: The same value the model already uses (assumptions/*.yaml), so the lens and the model agree; its own source and grade carry over. `judgment`: Labeled judgment: no cited source sets the value.
 - **Evidence grades.** `sourced`: The threshold is a value a cited source states. `derived`: Computed from cited sources. `judgment`: Set by judgment; the plausible range is what the sensitivity report moves it across.
+- **Run files.** Which published run files carry a check's run inputs: full_run = the full run file (outputs/**/run_<fips>.json, written by node cli/run.ts); extract = also the docs/generated/runs extracts, which carry only the fields the briefs read. The lenses read full run files; a test checks each claim against a fixture-mode run and the committed extracts.
 - **Interim basis.** A check marked "needs the turbocharger" uses the interim input named in its row until the developer-choice layer is adopted (V9), and says so on every result.
 
 ## Checks that need the turbocharger
@@ -54,8 +55,8 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 | Money: Loan needed against appraised value (`money.ltv`) | The county's new single-family cost floor and new-home value; the turbocharger will supply the product's own. |
 | Money: Appraisal risk from thin comparable sales (`money.thin_comps`) | No open sales-by-building-type source; not assessed until the turbocharger or a vetted source supplies it. |
 | Builder: Return against the hurdle rate (`builder.margin`) | County rent and single-family cost floor (likely low, as in money.dscr); the turbocharger will supply the product's own yield. |
-| Builder: Against a single-family house on the same lot (`builder.vs_single_family`) | The single-family value gap from the run against builder.margin; interim basis. |
-| Builder: Time to approval (`builder.approval_time`) | The bill's clock only; the run does not publish approval months by county. |
+| Builder: Against a single-family house on the same lot (`builder.vs_single_family`) | Not assessed until the turbocharger: the run's interim data (value gap, cost floor) describe single-family homes only, so a comparison built from them would compare single-family with itself. |
+| Builder: Time to approval (`builder.approval_time`) | No published field gives approval months: the run uses vg_approval_months_sf inside its cost floor but does not publish months by county, and the law package records a deadline's status, not its length. Not assessed until the turbocharger (or the run) publishes them; the bill's deadline is covered meanwhile by rules.decision_deadline. |
 | Builder: Building-code cost jump (`builder.code_cost_jump`) | The model's prototype for the scenario. |
 
 ## 1. Rules: Is it allowed, and how hard is approval?
@@ -93,16 +94,16 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 ### Places the rule reaches (`rules.reach`)
 
 - **Review:** proposed
-- **Applies to:** bill, lever (computed for the result)
-- **Formula:** Share of the state's homes in places the bill does not reach (rows with covered = n) or reaches only on a reading that is a question for counsel (rows with a counsel caveat and no ruling); the places come from the law package's rows and the homes from the run's excluded places.
-- **Inputs:** `law_reach:/results/*/reach/rows/*/covered`, `law_reach:/results/*/reach/rows/*/confidence`, `run:/excluded_places`
-- **Thresholds:** lower is better; green ≤ 0, red > 0.25 share of the state's homes
+- **Applies to:** bill (computed for the result)
+- **Formula:** The law package's reach rows for the bill: every class of local government covered (y); some classes uncertain (a question for counsel; the model runs the row's modeled reading); or some classes not reached (n).
+- **Inputs:** `law_reach:/results/*/reach/rows/*/covered`, `law_reach:/results/*/reach/rows/*/modeled_reading`
+- **Thresholds:** green: all reached; yellow: some uncertain; red: some not reached
   - green: Reaches every class of local government.
-  - yellow: Leaves out, or may leave out, places holding under 25% of the state's homes.
-  - red: Leaves out, or may leave out, places holding 25% or more of the state's homes.
-- **Source (judgment):** Labeled judgment. *Verification:* Not applicable.
+  - yellow: Whether it reaches some places is a question for counsel.
+  - red: Leaves some classes of local government out.
+- **Source (judgment):** Labeled judgment: the mapping of the law package's reach rows to colors. *Verification:* Not applicable.
 - **Evidence grade:** judgment
-- **Plausible range:** green 0–0.02; red 0.15–0.35
+- **Plausible range:** uncertain rows whose modeled reading is n shown red
 - **Turbocharger:** not needed. No input: A state with no law-package reach output: limited.
 
 ### Open loopholes and homes at stake (`rules.open_loopholes`)
@@ -111,28 +112,45 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Applies to:** bill (computed for the result)
 - **Formula:** Homes at stake = the sum of the law package's estimates for the bill's open loopholes (p50), divided by the bill's added homes (p50); open and partly open categories are counted.
 - **Inputs:** `law_loopholes:/findings/[bill]/*/status`, `law_loopholes:/estimates/*/p50`, `run:/scenarios/*/increment_vs_baseline/five_year_total/p50`
-- **Thresholds:** lower is better; green ≤ 0, red > 0.1 share of the bill's added homes
+- **Thresholds:** lower is better; green ≤ 0%, red > 10%
   - green: No open or partly open loophole.
   - yellow: Loopholes remain open, with homes at stake under 10% of the bill's added homes or not estimated.
   - red: Open loopholes put 10% or more of the bill's added homes at stake.
 - **Source (judgment):** Labeled judgment. *Verification:* Not applicable.
 - **Evidence grade:** judgment
-- **Plausible range:** green 0–0; red 0.05–0.2
+- **Plausible range:** green 0%–0%; red 5%–20%
+- **Carried by:** full run files and the docs/generated/runs extracts
 - **Turbocharger:** not needed. No input: Loopholes without an estimate count toward yellow only; the reason says they are not estimated.
 
 ### Parking required per home (`rules.parking`)
 
 - **Review:** proposed
-- **Applies to:** state, county, scenario, lever, bill (computed for the result)
-- **Formula:** Spaces required per added home under the rules being modeled (parking scenario); for a bill, its parking loophole status.
-- **Inputs:** `run:/scenarios/*/spaces_required_per_home/p50`, `law_loopholes:/findings/[bill]/*/status`
+- **Applies to:** state, scenario, lever (computed for the result)
+- **Formula:** Spaces required per home under current law, as the run's parking scenario (parking_benchmark) reads it; the same state value applies to every scenario and lever in the run.
+- **Inputs:** `run:/scenarios/*/spaces_required_per_home/p50`
 - **Thresholds:** lower is better; green ≤ 0.5, red > 1 spaces per home
-  - green: Half a space per home or less (bill: parking loophole closed).
-  - yellow: More than half and up to one space per home (bill: partly open).
-  - red: More than one space per home (bill: open).
+  - green: Half a space per home or less.
+  - yellow: More than half and up to one space per home.
+  - red: More than one space per home.
 - **Source (judgment):** Labeled judgment. *Verification:* Not applicable.
 - **Evidence grade:** judgment
 - **Plausible range:** green 0.25–0.75; red 1–1.5
+- **Carried by:** full run files and the docs/generated/runs extracts
+- **Turbocharger:** not needed. No input: A run without the parking scenario: not assessed.
+
+### Parking requirements left in place by the bill (`rules.parking_loophole`)
+
+- **Review:** proposed
+- **Applies to:** bill (computed for the result)
+- **Formula:** The status of the bill's parking loophole (parking requirements left in place).
+- **Inputs:** `law_loopholes:/findings/[bill]/*/status`
+- **Thresholds:** green: closed; yellow: partly open; red: open
+  - green: The bill limits parking requirements.
+  - yellow: Partly limited.
+  - red: Not limited.
+- **Source (judgment):** Labeled judgment: the mapping of the law package's statuses to colors. *Verification:* Not applicable.
+- **Evidence grade:** judgment
+- **Plausible range:** partly open shown red
 - **Turbocharger:** not needed
 
 ## 2. Site: Can the land physically support it?
@@ -150,6 +168,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Source (judgment):** Labeled judgment; the lot-room measure is the model's (D-042, D-046). *Verification:* Not applicable.
 - **Evidence grade:** judgment
 - **Plausible range:** green 0.7–0.9; red 0.4–0.6
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Turbocharger:** not needed
 
 ### Teardown required (`site.teardown`)
@@ -165,6 +184,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Source (judgment):** Labeled judgment. *Verification:* Not applicable.
 - **Evidence grade:** judgment
 - **Plausible range:** replaces a home shown red where the county's lot room is under half the reference
+- **Carried by:** full run files and the docs/generated/runs extracts
 - **Turbocharger:** needed; meanwhile The product implied by the scenario key (the model's prototypes); the turbocharger will report teardowns per lot choice.
 
 ### Water, sewer and utility constraints (`site.infrastructure`)
@@ -188,13 +208,14 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
 - **Formula:** Hazard add-on to hard cost = cost_multiplier (p50) − 1, for the product's building type.
 - **Inputs:** `run:/hazards/counties/*/[product]/cost_multiplier/p50`
-- **Thresholds:** lower is better; green ≤ 0.02, red > 0.05 share of hard cost
+- **Thresholds:** lower is better; green ≤ 2%, red > 5%
   - green: Under 2% of hard cost.
   - yellow: 2–5%.
   - red: 5% or more.
 - **Source (judgment):** Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml). *Verification:* Not applicable.
 - **Evidence grade:** judgment
-- **Plausible range:** green 0.01–0.03; red 0.04–0.08
+- **Plausible range:** green 1%–3%; red 4%–8%
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Turbocharger:** not needed
 
 ### Extra insurance per home (`site.hazard_insurance`)
@@ -210,6 +231,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Source (judgment):** Labeled judgment. *Verification:* Not applicable.
 - **Evidence grade:** judgment
 - **Plausible range:** green 300–800; red 1000–2500
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Turbocharger:** not needed
 
 ## 3. Market: Is there demand, at what price or rent?
@@ -220,13 +242,15 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
 - **Formula:** The model's demand absorption (share of added homes absorbed within five years), p50.
 - **Inputs:** `run:/demand_absorption/counties/*/absorption/p50`
-- **Thresholds:** higher is better; green ≥ 0.92, red < 0.85 share
+- **Thresholds:** higher is better; green ≥ 92%, red < 85%
   - green: 92% or more absorbed.
   - yellow: 85–92%.
   - red: Under 85%: demand, not rules, limits building.
 - **Source (model assumption):** Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment. *Verification:* Same value as the model's binding-constraint rule.
 - **Evidence grade:** judgment
-- **Plausible range:** green 0.9–0.95; red 0.8–0.88
+- **Plausible range:** green 90%–95%; red 80%–88%
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
+- **Tied to:** the red line equals the model's `vg_weak_demand_absorption` (assumptions/value_gap.yaml); a test fails if they differ
 - **Turbocharger:** not needed
 
 ### Homes already empty and available (`market.vacancy`)
@@ -235,29 +259,32 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
 - **Formula:** Available vacancy (homes for rent or sale ÷ occupied plus available homes) against the balanced-market rate.
 - **Inputs:** `run:/demand_absorption/counties/*/available_vacancy`
-- **Thresholds:** lower is better; green ≤ 0.04, red > 0.06 share
+- **Thresholds:** lower is better; green ≤ 4%, red > 6%
   - green: At or below 4% (balanced or tight).
   - yellow: 4–6%.
   - red: Above 6%: homes already sit empty.
 - **Source (model assumption):** Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment. *Verification:* K8 table (docs/EVIDENCE-BASE.md): Gabriel and Nothaft read in full; Rosen and Smith through a secondary source.
 - **Evidence grade:** judgment
-- **Plausible range:** green 0.03–0.05; red 0.05–0.08
+- **Plausible range:** green 3%–5%; red 5%–8%
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
+- **Tied to:** the green line equals the model's `demand_healthy_vacancy` (assumptions/scenarios.yaml); a test fails if they differ
 - **Turbocharger:** not needed
 
 ### Homes against households, 2027–2031 (`market.five_year_balance`)
 
 - **Review:** proposed
 - **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
-- **Formula:** Probability that homes reaching the market meet or exceed household growth by 2031 with the result's added homes (the model's long-range block).
-- **Inputs:** `run:/long_range_context/counties/*/[scenario]/p_surplus_by_year/2031`
-- **Thresholds:** lower is better; green ≤ 0.333, red > 0.667 probability
-  - green: A shortage likely remains (surplus probability under 1 in 3).
-  - yellow: Either way.
-  - red: A surplus is likely (2 in 3 or more).
-- **Source (model assumption):** Red line: assumptions/reporting/long_range.yaml lr_surplus_probability_threshold (0.667, registered before any run, E-094). Green line: its mirror, labeled judgment. *Verification:* Same value as the model's surplus flag.
+- **Formula:** The model's 2027–2031 balance for the result's scenario (homes reaching the market minus households formed, with the result's added homes): its 80% range (p10 to p90) below zero, across zero, or above zero.
+- **Inputs:** `run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p10`, `run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p90`
+- **Thresholds:** green: shortage across the range; yellow: either way; red: surplus across the range
+  - green: A shortage remains across the range (p90 below zero).
+  - yellow: The range spans zero.
+  - red: A surplus across the range (p10 at or above zero).
+- **Source (judgment):** Labeled judgment; the balance and its range are the model's (E-094, D-130). *Verification:* Not applicable.
 - **Evidence grade:** judgment
-- **Plausible range:** green 0.25–0.4; red 0.6–0.75
-- **Turbocharger:** not needed. No input: A run extract without the long-range block: not assessed.
+- **Plausible range:** the sign of the median (p50) alone
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
+- **Turbocharger:** not needed. No input: A run without the long-range block: not assessed.
 
 ### Long-range surplus (2030s) (`market.long_range`)
 
@@ -272,6 +299,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Source (model assumption):** The model's E-094 flag rule (assumptions/reporting/long_range.yaml). *Verification:* Same flag the model reports.
 - **Evidence grade:** judgment
 - **Plausible range:** not colored
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Turbocharger:** not needed
 
 ### Homes that would be built anyway (`market.substitution`)
@@ -280,13 +308,14 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Applies to:** scenario, lever, bill (computed for the result)
 - **Formula:** Homes current law already produces ÷ (those homes + the result's added homes), where the run publishes them (ADU scenarios).
 - **Inputs:** `run:/scenarios/*/current_law_alone_five_year/p50`, `run:/scenarios/*/increment_vs_baseline/five_year_total/p50`, `turbo:(not adopted)`
-- **Thresholds:** lower is better; green ≤ 0.25, red > 0.5 share
+- **Thresholds:** lower is better; green ≤ 25%, red > 50%
   - green: Under a quarter would be built anyway.
   - yellow: 25–50%.
   - red: Half or more would be built anyway.
 - **Source (judgment):** Labeled judgment. *Verification:* Not applicable.
 - **Evidence grade:** judgment
-- **Plausible range:** green 0.15–0.35; red 0.4–0.6
+- **Plausible range:** green 15%–35%; red 40%–60%
+- **Carried by:** full run files and the docs/generated/runs extracts
 - **Turbocharger:** needed; meanwhile current_law_alone_five_year where the run publishes it (ADU scenarios); other results not assessed until the turbocharger reports substitution.
 
 ### Rent and value effects (`market.price_effect`)
@@ -302,6 +331,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Source (judgment):** Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5). *Verification:* Not applicable.
 - **Evidence grade:** judgment
 - **Plausible range:** not colored
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Turbocharger:** not needed. No input: Scenarios the model marks not estimated.
 
 ## 4. Money: Can it be funded?
@@ -319,6 +349,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Source (judgment):** Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet. *Verification:* None yet.
 - **Evidence grade:** judgment
 - **Plausible range:** commercial shown green for institutional builders
+- **Carried by:** full run files and the docs/generated/runs extracts
 - **Turbocharger:** needed; meanwhile The model's prototype for the scenario (ADU: 1 home; missing middle: up to 4 per lot; mid-rise: 5+).
 
 ### Debt-service coverage at current rates (`money.dscr`)
@@ -334,6 +365,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Source (judgment):** Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency multifamily and bank minimum coverage ratios. *Verification:* None yet.
 - **Evidence grade:** judgment
 - **Plausible range:** green 1.2–1.35; red 1–1.2
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Turbocharger:** needed; meanwhile County median gross rent of all rentals (ACS) and the cost floor of a new single-family home: both describe the county, not the product's prototype. New homes usually rent above the all-rentals median, so the interim DSCR is likely low. The turbocharger will supply the prototype's own rent, cost and loan.
 
 ### Loan needed against appraised value (`money.ltv`)
@@ -342,13 +374,15 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
 - **Formula:** Loan-to-value needed = cost floor per home × (1 − equity_share) ÷ market value of a new home (the appraisal); above the lender's limit, the appraisal does not support the loan the cost needs.
 - **Inputs:** `run:/value_gap/counties/*/cost_floor_per_home/p50`, `run:/value_gap/counties/*/market_value_new_home/p50`, `turbo:(not adopted)`
-- **Thresholds:** lower is better; green ≤ 0.75, red > 0.8 ratio
+- **Thresholds:** lower is better; green ≤ 75%, red > 80%
   - green: The appraisal supports the loan (75% or less).
   - yellow: 75–80%: more equity needed.
   - red: Over 80%: cost runs ahead of value (thin comps or a value gap).
 - **Source (judgment):** Labeled judgment. Candidate conventions for Paul to confirm (not yet verified, so not cited): agency and bank maximum loan-to-value limits. *Verification:* None yet.
 - **Evidence grade:** judgment
-- **Plausible range:** green 0.7–0.8; red 0.8–0.9
+- **Plausible range:** green 70%–80%; red 80%–90%
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
+- **Tied to:** the green line equals parameter `max_ltv`; a test fails if they differ
 - **Turbocharger:** needed; meanwhile The county's new single-family cost floor and new-home value; the turbocharger will supply the product's own.
 
 ### Appraisal risk from thin comparable sales (`money.thin_comps`)
@@ -379,6 +413,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Source (judgment):** Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%). *Verification:* Not applicable.
 - **Evidence grade:** judgment
 - **Plausible range:** green 0.95–1.05; red 0.85–0.95
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Turbocharger:** not needed
 
 ### Subsidy layers available (`money.subsidy_layers`)
@@ -402,7 +437,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 
 - **Review:** **proposed, awaiting Paul**
 - **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
-- **Formula:** Margin = yield on cost − (10-year Treasury + required_return_premium), where yield on cost = NOI (as in money.dscr) ÷ cost floor per home.
+- **Formula:** Margin (percentage points) = 100 × yield on cost − (10-year Treasury in percent + required_return_premium), where yield on cost = NOI (as in money.dscr) ÷ cost floor per home.
 - **Inputs:** `run:/rent_price_effects/context/rent_cross_check/counties/*/acs_median_gross_rent_usd`, `run:/value_gap/counties/*/cost_floor_per_home/p50`, `run:/treasury_10y_used/pct`, `turbo:(not adopted)`
 - **Thresholds:** higher is better; green ≥ 1, red < 0 percentage points
   - green: Clears the hurdle by a point or more.
@@ -411,6 +446,7 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Source (judgment):** Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium). *Verification:* Not applicable.
 - **Evidence grade:** judgment
 - **Plausible range:** green 0.5–1.5; red -0.5–0.5
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Turbocharger:** needed; meanwhile County rent and single-family cost floor (likely low, as in money.dscr); the turbocharger will supply the product's own yield.
 
 ### Cost against value (`builder.value_gap`)
@@ -419,73 +455,76 @@ Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is
 - **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
 - **Formula:** The model's value gap per home (cost floor − value ceiling), p50, as a share of the market value of a new home.
 - **Inputs:** `run:/value_gap/counties/*/gap_per_home/p50`, `run:/value_gap/counties/*/market_value_new_home/p50`
-- **Thresholds:** lower is better; green ≤ 0, red > 0.05 share of value
+- **Thresholds:** lower is better; green ≤ 0%, red > 5%
   - green: Value covers cost.
   - yellow: Cost exceeds value by under 5%.
   - red: Cost exceeds value by 5% or more.
 - **Source (judgment):** Labeled judgment; the gap is the model's (D-061). *Verification:* Not applicable.
 - **Evidence grade:** judgment
-- **Plausible range:** green -0.05–0.02; red 0.03–0.1
+- **Plausible range:** green -5%–2%; red 3%–10%
+- **Carried by:** full run files only (not the docs/generated/runs extracts)
 - **Turbocharger:** not needed
 
 ### Against a single-family house on the same lot (`builder.vs_single_family`)
 
 - **Review:** **proposed, awaiting Paul**
 - **Applies to:** scenario, lever, bill (computed per county, rolled up)
-- **Formula:** Interim: red when a new single-family home's value gap is at most zero (it pays) while builder.margin is red; yellow when neither pays; green when builder.margin is not red. The turbocharger will compare the options on the same lot directly (single-family, the product, a larger building, doing nothing).
-- **Inputs:** `run:/value_gap/counties/*/gap_per_home/p50`, `turbo:(not adopted)`
-- **Thresholds:** green: the product pays; yellow: neither pays; red: single-family pays and the product does not
-  - green: The product pays.
-  - yellow: Neither pays.
-  - red: A single-family house earns more on these lots.
+- **Formula:** Once the turbocharger is adopted: compare the options on the same lot (single-family, the product, a larger building, doing nothing) by risk-adjusted return.
+- **Inputs:** `turbo:(not adopted)`
+- **Thresholds:** not assessed (no published input yet)
+  - green: When assessed: the product pays best.
+  - yellow: When assessed: no option pays.
+  - red: When assessed: a single-family house earns more on these lots.
 - **Source (judgment):** Labeled judgment. *Verification:* Not applicable.
 - **Evidence grade:** judgment
-- **Plausible range:** neither pays shown red
-- **Turbocharger:** needed; meanwhile The single-family value gap from the run against builder.margin; interim basis.
+- **Plausible range:** no option pays shown red
+- **Turbocharger:** needed; meanwhile not assessed. No input: Not assessed until the turbocharger: the run's interim data (value gap, cost floor) describe single-family homes only, so a comparison built from them would compare single-family with itself.
 
 ### Time to approval (`builder.approval_time`)
 
 - **Review:** **proposed, awaiting Paul**
 - **Applies to:** bill, scenario, lever (computed for the result)
-- **Formula:** Months from complete application to approval: the bill's deemed-approval clock where the law package finds one; otherwise not assessed.
-- **Inputs:** `law_loopholes:/findings/[bill]/*/status`, `turbo:(not adopted)`
+- **Formula:** Months from a complete application to approval for the product.
+- **Inputs:** `turbo:(not adopted)`
 - **Thresholds:** lower is better; green ≤ 3.7, red > 8.4 months
   - green: 3.7 months or less (the average in lightly regulated places).
   - yellow: 3.7–8.4 months.
   - red: Over 8.4 months (the average in highly regulated places).
 - **Source (literature):** Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey). *Verification:* Cited by the model for vg_approval_months_sf (assumptions/value_gap.yaml); summary numbers read for D-061.
-- **Evidence grade:** sourced
+- **Evidence grade:** derived
 - **Plausible range:** green 3–5; red 8–12
-- **Turbocharger:** needed; meanwhile The bill's clock only; the run does not publish approval months by county.. No input: Results with no clock: not assessed.
+- **Turbocharger:** needed; meanwhile not assessed. No input: No published field gives approval months: the run uses vg_approval_months_sf inside its cost floor but does not publish months by county, and the law package records a deadline's status, not its length. Not assessed until the turbocharger (or the run) publishes them; the bill's deadline is covered meanwhile by rules.decision_deadline.
 
 ### Building-code cost jump (`builder.code_cost_jump`)
 
 - **Review:** **proposed, awaiting Paul**
 - **Applies to:** scenario, lever, bill (computed for the result)
-- **Formula:** Whether the product leaves the residential code (detached one- and two-family homes and townhouses) for the commercial building code.
+- **Formula:** Whether the product leaves the residential code (detached one- and two-family homes and townhouses, at any count) for the commercial building code (three or more homes in one building).
 - **Inputs:** `run:/scenarios/*/scenario`, `turbo:(not adopted)`
 - **Thresholds:** green: residential code; yellow: commercial code; red: none
   - green: Built under the residential code.
-  - yellow: Three or more homes in one building: commercial code (sprinklers, accessibility, design by a licensed professional).
+  - yellow: Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).
   - red: Not used.
 - **Source (published standard):** International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses). *Verification:* Standard in force in most states; section to be checked against the ICC public-access text before V3.
-- **Evidence grade:** sourced
+- **Evidence grade:** derived
 - **Plausible range:** commercial code shown red where the model's building-code limit applies (packages/law model-limits)
+- **Carried by:** full run files and the docs/generated/runs extracts
 - **Turbocharger:** needed; meanwhile The model's prototype for the scenario.
 
 ### Builder and labor capacity (`builder.capacity`)
 
 - **Review:** **proposed, awaiting Paul**
-- **Applies to:** state, county, scenario, lever, bill (computed for the result)
-- **Formula:** Added homes per year (five-year increment ÷ 5) ÷ the recent annual pace of permits.
+- **Applies to:** state, scenario, lever, bill (computed for the result)
+- **Formula:** Added homes per year (the result's five-year increment ÷ 5) ÷ the state's recent annual pace of permits.
 - **Inputs:** `run:/scenarios/*/increment_vs_baseline/five_year_total/p50`, `run:/baseline/recent_annual_mean`
-- **Thresholds:** lower is better; green ≤ 0.1, red > 0.25 ratio to recent pace
+- **Thresholds:** lower is better; green ≤ 10%, red > 25%
   - green: Adds 10% or less to the recent pace.
   - yellow: 10–25%.
   - red: More than 25%: builders and trades would need to grow.
 - **Source (judgment):** Labeled judgment. *Verification:* Not applicable.
 - **Evidence grade:** judgment
-- **Plausible range:** green 0.05–0.15; red 0.2–0.4
+- **Plausible range:** green 5%–15%; red 20%–40%
+- **Carried by:** full run files and the docs/generated/runs extracts
 - **Turbocharger:** not needed
 
 ## Parameters
@@ -494,8 +533,8 @@ Values the formulas need that are not thresholds. Where the model already has th
 
 | Parameter | Value | Plausible range | Source | Grade | Review |
 | --- | --- | --- | --- | --- | --- |
-| Vacancy and operating costs as a share of gross rent (`opex_share`) | 0.32 | 0.25–0.4 | assumptions/scenarios.yaml opex_vacancy_share (modeling judgment) *Verification:* Same id and value as the model's assumption. | judgment | proposed |
-| Return a small builder needs above the 10-year Treasury (percentage points) (`required_return_premium`) | 3.5 | 3–4 | assumptions/scenarios.yaml risk_premium_small_builder; evidence table K9 (docs/EVIDENCE-BASE.md): Duca, J.V. and Ling, D.C. (2020), The Other (Commercial) Real Estate Boom and Bust: The Effects of Risk Premia and Regulatory Capital Arbitrage, Journal of Banking and Finance 112:105317; Jordà, Ò., Knoll, K., Kuvshinov, D., Schularick, M. and Taylor, A.M. (2019), The Rate of Return on Everything, 1870–2015, Quarterly Journal of Economics 134(3):1225–1298. *Verification:* Both studies read in full for the K9 table (docs/EVIDENCE-BASE.md, verified: fulltext). | judgment | proposed |
+| Vacancy and operating costs as a share of gross rent (`opex_share`) | 0.32 (= the model's `opex_vacancy_share`) | 0.25–0.4 | assumptions/scenarios.yaml opex_vacancy_share (modeling judgment) *Verification:* The value of the model's opex_vacancy_share; a test ties the two. | judgment | proposed |
+| Return a small builder needs above the 10-year Treasury (percentage points) (`required_return_premium`) | 3.5 (= the model's `risk_premium_small_builder` × 100) | 3–4 | assumptions/scenarios.yaml risk_premium_small_builder; evidence table K9 (docs/EVIDENCE-BASE.md): Duca, J.V. and Ling, D.C. (2020), The Other (Commercial) Real Estate Boom and Bust: The Effects of Risk Premia and Regulatory Capital Arbitrage, Journal of Banking and Finance 112:105317; Jordà, Ò., Knoll, K., Kuvshinov, D., Schularick, M. and Taylor, A.M. (2019), The Rate of Return on Everything, 1870–2015, Quarterly Journal of Economics 134(3):1225–1298. *Verification:* Both studies read in full for the K9 table (docs/EVIDENCE-BASE.md, verified: fulltext). | judgment | proposed |
 | Permanent-loan rate minus the 10-year Treasury yield (percentage points) (`lender_spread`) | 2 | 1.5–3 | Labeled judgment. For scale only: the model's 30-year mortgage spread over the 10-year Treasury is 1.8 points (assumptions/value_gap.yaml vg_mortgage_spread_over_10y, Freddie Mac PMMS and Federal Reserve H.15, 2000–2026); loans on small rentals usually price above owner-occupied mortgages. *Verification:* The mortgage spread is the model's derived value; no lender rate sheet is cited. | judgment | **proposed, awaiting Paul** |
 | Loan amortization period (years) (`amortization_years`) | 30 | 25–30 | Labeled judgment: 30 years for 1–4 unit loans; 25–30 for 5+ unit loans. *Verification:* No underwriting guide is cited yet. | judgment | **proposed, awaiting Paul** |
 | Builder's cash equity as a share of total cost (`equity_share`) | 0.2 | 0.1–0.3 | Labeled judgment. *Verification:* None yet. | judgment | **proposed, awaiting Paul** |
@@ -503,4 +542,4 @@ Values the formulas need that are not thresholds. Where the model already has th
 
 ## Roll-up
 
-A county-level check on a state, district or bill result: each county's color is weighted by the homes the result adds there (run:/scenarios/*/counties/*/five_year_total/p50; for a district, run:/district_increments); the check shows the color holding the largest share of those homes, with the three shares listed. Alternatives for the sensitivity report: Worst color in any county holding at least 10% of the homes; or the median county. Review: **proposed, awaiting Paul**.
+A county-level check on a state, district or bill result: each county's color is weighted by the homes the result adds there; the check shows the color holding the largest share of those homes, with the three shares listed. A scenario's per-county five_year_total is the homes it adds there (the counties sum to the scenario's increment); a district takes its rows of district_increments. Inputs: `run:/scenarios/*/counties/*/five_year_total/p50`, `run:/district_increments/lower/*/homes_added_five_year/[scenario]/homes_added_five_year/p50`, `run:/district_increments/upper/*/homes_added_five_year/[scenario]/homes_added_five_year/p50`. Alternatives for the sensitivity report: Worst color in any county holding at least 10% of the homes; or the median county. Review: **proposed, awaiting Paul**.

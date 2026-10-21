@@ -5,6 +5,7 @@
  * `node cli/golden.ts --mode fixtures` (the offline golden check of `make golden-ci`) runs in each. Both must match the
  * committed goldens for every state, and the canonical run files they write must be byte-identical between the two
  * copies once the run ID and the reproduce block (which differ on every run) are set aside, as cli/golden.ts does, at full precision.
+ * The same fixture PA run then shows every run field the threshold register names is one a full run publishes.
  * Fixture mode covers PA, NH and RI only (no masked state). Skipped when the model, git or the repo's Python
  * environment is not present (e.g. the package copied alone).
  */
@@ -16,6 +17,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { loadRegister, present } from "../src/thresholds.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -60,6 +62,11 @@ test("model goldens are byte-identical with the lenses package present or absent
       for (const l of lines) assert.match(l, /^\d{2}: match; report-only blocks: match/, `${variant}: ${l}`);
     }
     assert.deepEqual(Object.keys(results["with"]!.runs), Object.keys(results["without"]!.runs));
+    // The register's run inputs are fields a real full run publishes (PA fixture run, written just now in the copy).
+    const run42 = JSON.parse(readFileSync(join(dir, "with/outputs/golden/fixtures/run_42.json"), "utf8"));
+    const reg = loadRegister();
+    for (const inp of [...reg.lenses.flatMap((l) => l.checks.flatMap((c) => c.inputs)), ...reg.rollup.inputs].filter((i) => i.startsWith("run:")))
+      assert.ok(present(run42, inp.slice(4).split("/").filter(Boolean)), `${inp} is not in a full PA run file`);
     for (const f of Object.keys(results["with"]!.runs)) assert.ok(results["with"]!.runs[f] === results["without"]!.runs[f], `${f} differs with the lenses package present`);
   } finally {
     rmSync(dir, { recursive: true, force: true });

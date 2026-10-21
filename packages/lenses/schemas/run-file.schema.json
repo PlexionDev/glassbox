@@ -74,6 +74,9 @@
       "boolean",
       "null"
      ]
+    },
+    "balance_2027_2031": {
+     "$ref": "#/$defs/range"
     }
    }
   }
@@ -430,7 +433,89 @@
    }
   },
   "district_increments": {
-   "type": "object"
+   "type": "object",
+   "properties": {
+    "lower": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "district": {
+        "type": "string"
+       },
+       "homes_added_five_year": {
+        "type": "object",
+        "additionalProperties": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "reached": {
+             "type": "boolean"
+            },
+            "homes_added_five_year": {
+             "anyOf": [
+              {
+               "$ref": "#/$defs/range"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "upper": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "district": {
+        "type": "string"
+       },
+       "homes_added_five_year": {
+        "type": "object",
+        "additionalProperties": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "reached": {
+             "type": "boolean"
+            },
+            "homes_added_five_year": {
+             "anyOf": [
+              {
+               "$ref": "#/$defs/range"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
   },
   "excluded_places": {
    "type": [

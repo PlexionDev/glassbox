@@ -21,19 +21,22 @@ export const REGISTER_PATH = join(PKG, "thresholds.yaml");
 
 export type Color = "green" | "yellow" | "red";
 export interface Source { type: string; citation: string; verification: string }
+/** A threshold or parameter that must equal a model assumption (value × scale) or a lens parameter. */
+export interface Tie { boundary?: "green" | "red"; file?: string; id?: string; scale?: number; parameter?: string }
 export interface Rule { kind: "numeric" | "categorical" | "not_colored" | "not_assessed"; direction?: "higher_is_better" | "lower_is_better"; green?: number | string[]; red?: number | string[]; yellow?: string[] }
 export interface Check {
   id: string; label: string; applies_to: string[]; level: "county" | "result"; inputs: string[]; formula: string; units: string;
   rule: Rule; bands: Record<Color, string>; source: Source; evidence_grade: string;
   plausible_range: { green?: [number, number]; red?: [number, number]; alternative?: string }; review: string;
   basis: { needs_turbo: boolean; interim_input: string | null; no_input: string | null };
+  published_in?: ("full_run" | "extract")[]; ties?: Tie[];
 }
 export interface Lens { id: string; name: string; order: number; question: string; checks: Check[] }
-export interface Parameter { id: string; label: string; value: number; plausible_range: [number, number]; source: Source; evidence_grade: string; review: string }
+export interface Parameter { id: string; label: string; value: number; plausible_range: [number, number]; source: Source; evidence_grade: string; review: string; ties?: Tie[] }
 export interface Register {
   version: string; decision: string; status: string; as_of: string; inputs: Record<string, string>; pointers: string;
   source_types: Record<string, string>; evidence_grades: Record<string, string>; review_states: Record<string, string>;
-  colors: string; masked_view: string; rollup: { rule: string; source: Source; alternatives: string; review: string };
+  colors: string; masked_view: string; rollup: { rule: string; inputs: string[]; inputs_note: string; source: Source; alternatives: string; review: string };
   parameters: Parameter[]; lenses: Lens[];
 }
 
@@ -81,6 +84,19 @@ export function resolves(root: Schema, path: string[], node: Schema = root): boo
   return !props && extra === undefined && JSON.stringify(s["type"] ?? "").includes("object") && rest.length === 0;
 }
 
+/** Whether a pointer path is present in a real document ("*" = some element; "[product]" = each of adu, middle,
+ *  midrise; another "[x]" = some key). Used to record which published files carry a check's inputs. */
+export function present(doc: unknown, path: string[]): boolean {
+  if (!path.length) return doc !== undefined;
+  const [seg, ...rest] = path as [string, ...string[]];
+  if (seg === "*") return Array.isArray(doc) && doc.some((x) => present(x, rest));
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) return false;
+  const o = doc as Record<string, unknown>;
+  if (seg === "[product]") return PRODUCTS.every((p) => present(o[p], rest));
+  if (/^\[\w+\]$/.test(seg)) return Object.values(o).some((v) => present(v, rest));
+  return Object.hasOwn(o, seg) && present(o[seg], rest);
+}
+
 const INPUT_DOCS: Record<string, string | null> = { run: "run", law_reach: "lawReach", law_loopholes: "lawLoopholes", law_durability: "lawDurability", lever_library: null, turbo: null };
 
 /** Every problem with the register; empty = complete and consistent. */
@@ -97,6 +113,16 @@ export function registerErrors(reg: Register, schemas: Record<string, Schema>): 
     if (s?.type === "judgment") req(grade === "judgment", `${where}: a judgment source has evidence grade judgment`);
     req(GRADES.includes(grade), `${where}: evidence grade must be one of ${GRADES.join(", ")}`);
   };
+  const checkInputs = (inputs: string[], w: string) => {
+    for (const inp of inputs) {
+      const m = /^([a-z_]+):(.*)$/.exec(inp);
+      const doc = m?.[1] ?? "";
+      req(m && Object.hasOwn(INPUT_DOCS, doc), `${w}: input ${inp} names no documented input`);
+      if (doc === "turbo") req(m![2] === "(not adopted)", `${w}: the turbocharger has no schema yet; write turbo:(not adopted)`);
+      const schemaKey = INPUT_DOCS[doc];
+      if (schemaKey && schemas[schemaKey]) req(resolves(schemas[schemaKey]!, m![2]!.split("/").filter(Boolean)), `${w}: input ${inp} is not a field of ${doc}'s schema`);
+    }
+  };
   const ids = new Set<string>();
   for (const p of reg.parameters ?? []) {
     const w = `parameter ${p.id}`;
@@ -106,6 +132,8 @@ export function registerErrors(reg: Register, schemas: Record<string, Schema>): 
     req(REVIEWS.includes(p.review), `${w}: review must be one of ${REVIEWS.join(", ")}`);
   }
   source(reg.rollup?.source, "rollup", "judgment");
+  req(Array.isArray(reg.rollup?.inputs) && reg.rollup.inputs.length > 0, "rollup: no inputs");
+  checkInputs(reg.rollup?.inputs ?? [], "rollup");
   req(REVIEWS.includes(reg.rollup?.review), "rollup: review state");
   req(JSON.stringify((reg.lenses ?? []).map((l) => l.id)) === JSON.stringify(LENS_ORDER), `lenses must be ${LENS_ORDER.join(", ")} in that order`);
   for (const lens of reg.lenses ?? []) {
@@ -119,13 +147,15 @@ export function registerErrors(reg: Register, schemas: Record<string, Schema>): 
       req(Array.isArray(c.applies_to) && c.applies_to.length && c.applies_to.every((k) => RESULT_KINDS.includes(k)), `${w}: applies_to must list result kinds (${RESULT_KINDS.join(", ")})`);
       req(["county", "result"].includes(c.level), `${w}: level must be county or result`);
       req(Array.isArray(c.inputs) && c.inputs.length > 0, `${w}: no inputs`);
-      for (const inp of c.inputs ?? []) {
-        const m = /^([a-z_]+):(.*)$/.exec(inp);
-        const doc = m?.[1] ?? "";
-        req(m && Object.hasOwn(INPUT_DOCS, doc), `${w}: input ${inp} names no documented input`);
-        if (doc === "turbo") req(m![2] === "(not adopted)", `${w}: the turbocharger has no schema yet; write turbo:(not adopted)`);
-        const schemaKey = INPUT_DOCS[doc];
-        if (schemaKey && schemas[schemaKey]) req(resolves(schemas[schemaKey]!, m![2]!.split("/").filter(Boolean)), `${w}: input ${inp} is not a field of ${doc}'s schema`);
+      checkInputs(c.inputs ?? [], w);
+      const runInputs = (c.inputs ?? []).some((i) => i.startsWith("run:"));
+      req(!runInputs || (Array.isArray(c.published_in) && c.published_in.includes("full_run") && c.published_in.every((x) => x === "full_run" || x === "extract")),
+        `${w}: a check with run inputs says which published run files carry them (published_in: [full_run] or [full_run, extract])`);
+      req(runInputs || c.published_in === undefined, `${w}: published_in is for run inputs only`);
+      for (const t of c.ties ?? []) req((t.boundary === "green" || t.boundary === "red") && c.rule?.kind === "numeric", `${w}: a tie names the green or red boundary of a numeric rule`);
+      for (const t of (c.ties ?? []).filter((x) => x.parameter)) {
+        const par = (reg.parameters ?? []).find((x) => x.id === t.parameter);
+        req(par && par.value === (c.rule as Rule)[t.boundary!], `${w}: its ${t.boundary} boundary must equal parameter ${t.parameter}`);
       }
       const r = c.rule ?? ({} as Rule);
       req(["numeric", "categorical", "not_colored", "not_assessed"].includes(r.kind), `${w}: rule kind`);
@@ -161,16 +191,20 @@ const md = (s: string) => s.replace(/\s+/g, " ").trim().replace(/\|/g, "\\|");
 const fmt = (n: number | undefined) => (n === undefined ? "" : String(n));
 const REVIEW_TEXT: Record<string, string> = { awaiting_paul: "**proposed, awaiting Paul**", proposed: "proposed" };
 
+/** Shares and probabilities are shown as percentages for the reader; the YAML keeps decimals. */
+const isShare = (c: Check) => /^(share|probability)/.test(c.units);
+const val = (c: Check, n: number) => (isShare(c) ? `${+(n * 100).toFixed(1)}%` : String(n));
+
 function thresholdText(c: Check): string {
   const r = c.rule;
-  if (r.kind === "numeric") return `${r.direction === "higher_is_better" ? "higher is better" : "lower is better"}; green ${r.direction === "higher_is_better" ? "≥" : "≤"} ${fmt(r.green as number)}, red ${r.direction === "higher_is_better" ? "<" : ">"} ${fmt(r.red as number)} ${md(c.units)}`;
+  if (r.kind === "numeric") return `${r.direction === "higher_is_better" ? "higher is better" : "lower is better"}; green ${r.direction === "higher_is_better" ? "≥" : "≤"} ${val(c, r.green as number)}, red ${r.direction === "higher_is_better" ? "<" : ">"} ${val(c, r.red as number)}${isShare(c) ? "" : ` ${md(c.units)}`}`;
   if (r.kind === "categorical") return `green: ${(r.green as string[]).join(", ") || "none"}; yellow: ${(r.yellow ?? []).join(", ") || "none"}; red: ${(r.red as string[]).join(", ") || "none"}`;
   return r.kind === "not_colored" ? "not colored (context only)" : "not assessed (no published input yet)";
 }
 
 function rangeText(c: Check): string {
   const p = c.plausible_range;
-  if (p.green && p.red) return `green ${p.green[0]}–${p.green[1]}; red ${p.red[0]}–${p.red[1]}`;
+  if (p.green && p.red) return `green ${val(c, p.green[0])}–${val(c, p.green[1])}; red ${val(c, p.red[0])}–${val(c, p.red[1])}`;
   return md(p.alternative ?? "");
 }
 
@@ -184,19 +218,22 @@ export function registerMarkdown(reg: Register): string {
   L.push(`*Generated from packages/lenses/thresholds.yaml (${reg.version}, ${reg.decision}, as of ${reg.as_of}) by \`node packages/lenses/src/cli.ts thresholds-md\`; edit the YAML, not this page. Status: ${reg.status}. A register only: no lens is computed yet (LENSES-MOTOR-BUILD.md step V3).*`, "");
   L.push("Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is listed with its formula over named published fields, its green / yellow / red thresholds, the source of each threshold, its evidence grade, and the plausible range the sensitivity report will move it across. A threshold changes only through a logged decision with its source, never to make a case look better.", "");
   L.push("## For Paul's review", "");
-  L.push(`${awaiting.length} builder and lender thresholds, ${awaitingParams.length} lending parameters and the roll-up rule are set by judgment and marked **proposed, awaiting Paul**. Nothing below is final until you rule on them.`, "");
-  L.push("| Check | Threshold | Plausible range | Source |", "| --- | --- | --- | --- |");
-  for (const { lens, c } of awaiting) L.push(`| ${lens.name}: ${md(c.label)} (\`${c.id}\`) | ${thresholdText(c)} | ${rangeText(c)} | ${md(c.source.citation)} |`);
-  for (const p of awaitingParams) L.push(`| Parameter: ${md(p.label)} (\`${p.id}\`) | ${p.value} | ${p.plausible_range[0]}–${p.plausible_range[1]} | ${md(p.source.citation)} |`);
-  if (reg.rollup.review === "awaiting_paul") L.push(`| Roll-up of county checks to a state, district or bill | ${md(reg.rollup.rule)} | ${md(reg.rollup.alternatives)} | ${md(reg.rollup.source.citation)} |`);
+  const byLens = (id: string) => awaiting.filter((x) => x.lens.id === id).length;
+  L.push(`${awaiting.length} thresholds (${byLens("money")} Money, ${byLens("builder")} Builder${awaiting.length - byLens("money") - byLens("builder") ? `, ${awaiting.length - byLens("money") - byLens("builder")} Market absorption` : ""}), ${awaitingParams.length} lending parameters and the roll-up rule are set by judgment and marked **proposed, awaiting Paul**. Nothing below is final until you rule on them.`, "");
+  L.push("| Check | Proposed threshold | What it means | Plausible range | Source |", "| --- | --- | --- | --- | --- |");
+  const means = (c: Check) => c.rule.kind === "not_assessed" ? `Not assessed yet. ${md(c.basis.no_input ?? "")}` : `green: ${md(c.bands.green)} yellow: ${md(c.bands.yellow)} red: ${md(c.bands.red)}`;
+  for (const { lens, c } of awaiting) L.push(`| ${lens.name}: ${md(c.label)} (\`${c.id}\`) | ${thresholdText(c)} | ${means(c)} | ${rangeText(c)} | ${md(c.source.citation)} |`);
+  for (const p of awaitingParams) L.push(`| Parameter: ${md(p.label)} (\`${p.id}\`) | ${p.value} | Used in the formulas, not a color line. | ${p.plausible_range[0]}–${p.plausible_range[1]} | ${md(p.source.citation)} |`);
+  if (reg.rollup.review === "awaiting_paul") L.push(`| Roll-up of county checks to a state, district or bill | ${md(reg.rollup.rule)} | How a state or district result gets one color from its counties. | ${md(reg.rollup.alternatives)} | ${md(reg.rollup.source.citation)} |`);
   L.push("");
   L.push("## How to read it", "");
   L.push(`- **Colors.** ${md(reg.colors)}`);
   L.push(`- **No-inspection states.** ${md(reg.masked_view)}`);
   L.push(`- **Inputs.** ${md(reg.pointers)}`);
-  for (const [k, v] of Object.entries(reg.inputs)) L.push(`  - \`${k}\`: ${md(v)}`);
+  for (const [k, v] of Object.entries(reg.inputs).filter(([k]) => k !== "published_in")) L.push(`  - \`${k}\`: ${md(v)}`);
   L.push(`- **Source types.** ${Object.entries(reg.source_types).map(([k, v]) => `\`${k}\`: ${md(v)}`).join(" ")}`);
   L.push(`- **Evidence grades.** ${Object.entries(reg.evidence_grades).map(([k, v]) => `\`${k}\`: ${md(v)}`).join(" ")}`);
+  L.push(`- **Run files.** ${md(reg.inputs["published_in"] ?? "")}`);
   L.push(`- **Interim basis.** A check marked "needs the turbocharger" uses the interim input named in its row until the developer-choice layer is adopted (V9), and says so on every result.`, "");
   const needTurbo = all.filter((x) => x.c.basis.needs_turbo);
   L.push("## Checks that need the turbocharger", "");
@@ -216,15 +253,17 @@ export function registerMarkdown(reg: Register): string {
       L.push(`- **Source (${c.source.type.replace(/_/g, " ")}):** ${md(c.source.citation)} *Verification:* ${md(c.source.verification)}`);
       L.push(`- **Evidence grade:** ${c.evidence_grade}`);
       L.push(`- **Plausible range:** ${rangeText(c)}`);
+      if (c.published_in) L.push(`- **Carried by:** ${c.published_in.includes("extract") ? "full run files and the docs/generated/runs extracts" : "full run files only (not the docs/generated/runs extracts)"}`);
+      for (const t of c.ties ?? []) L.push(`- **Tied to:** the ${t.boundary} line equals ${t.parameter ? `parameter \`${t.parameter}\`` : `the model's \`${t.id}\` (${t.file}${t.scale && t.scale !== 1 ? `, × ${t.scale}` : ""})`}; a test fails if they differ`);
       L.push(`- **Turbocharger:** ${c.basis.needs_turbo ? `needed; meanwhile ${md(c.basis.interim_input ?? "not assessed")}` : "not needed"}${c.basis.no_input ? `. No input: ${md(c.basis.no_input)}` : ""}`, "");
     }
   }
   L.push("## Parameters", "");
   L.push("Values the formulas need that are not thresholds. Where the model already has the value, the lens uses the same assumption so the two agree.", "");
   L.push("| Parameter | Value | Plausible range | Source | Grade | Review |", "| --- | --- | --- | --- | --- | --- |");
-  for (const p of reg.parameters) L.push(`| ${md(p.label)} (\`${p.id}\`) | ${p.value} | ${p.plausible_range[0]}–${p.plausible_range[1]} | ${md(p.source.citation)} *Verification:* ${md(p.source.verification)} | ${p.evidence_grade} | ${REVIEW_TEXT[p.review] ?? p.review} |`);
+  for (const p of reg.parameters) L.push(`| ${md(p.label)} (\`${p.id}\`) | ${p.value}${(p.ties ?? []).map((t) => ` (= the model's \`${t.id}\`${t.scale && t.scale !== 1 ? ` × ${t.scale}` : ""})`).join("")} | ${p.plausible_range[0]}–${p.plausible_range[1]} | ${md(p.source.citation)} *Verification:* ${md(p.source.verification)} | ${p.evidence_grade} | ${REVIEW_TEXT[p.review] ?? p.review} |`);
   L.push("");
   L.push("## Roll-up", "");
-  L.push(`${md(reg.rollup.rule)} Alternatives for the sensitivity report: ${md(reg.rollup.alternatives)} Review: ${REVIEW_TEXT[reg.rollup.review] ?? reg.rollup.review}.`, "");
+  L.push(`${md(reg.rollup.rule)} ${md(reg.rollup.inputs_note)} Inputs: ${reg.rollup.inputs.map((i) => `\`${i}\``).join(", ")}. Alternatives for the sensitivity report: ${md(reg.rollup.alternatives)} Review: ${REVIEW_TEXT[reg.rollup.review] ?? reg.rollup.review}.`, "");
   return L.join("\n");
 }

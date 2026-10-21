@@ -49,15 +49,34 @@ test("partial inputs: no law output for the state -> Rules 'limited'", () => {
 });
 
 test("law -> lenses: a starter-bill loophole output (findings under targets) is read as law data", () => {
-  const t = tmpJson({ law_package_version: "0.0.0", snapshot_date: "2026-01-01", targets: [{ name: "Starter bill: synthetic", findings: [{ category: "fees", status: "closed" }] }],
+  const LI = [{ jurisdiction: "PA", snapshot_date: "2026-01-01" }];
+  const t = tmpJson({ law_package_version: "0.0.0", snapshot_date: "2026-01-01", law_inputs: LI, targets: [{ name: "Starter bill: synthetic", findings: [{ category: "fees", status: "closed" }] }],
     estimates: [{ bill: "Starter bill: synthetic", category: "slow_review", p50: 1, pending: ["synthetic_input"] }] });
   try {
     assert.equal(loadInputs({ run: RUN, lawLoopholes: t.path, root: PKG }).record.basis.rules, "full");
   } finally { t.done(); }
-  const none = tmpJson({ law_package_version: "0.0.0", snapshot_date: "2026-01-01" });
+  const none = tmpJson({ law_package_version: "0.0.0", snapshot_date: "2026-01-01", law_inputs: LI });
   try {
     assert.throws(() => loadInputs({ run: RUN, lawLoopholes: none.path, root: PKG }), /at least one alternative/, "neither findings nor targets");
   } finally { none.done(); }
+});
+
+test("a law-package output for another state is refused, never labeled full", () => {
+  const reach = readJson(REACH);
+  reach.law_inputs = [{ jurisdiction: "NH", snapshot_date: "2026-01-01" }];
+  const t = tmpJson(reach);
+  try {
+    assert.throws(() => loadInputs({ run: RUN, lawReach: t.path, root: PKG }), /is for NH, not the run's state PA/);
+  } finally { t.done(); }
+});
+
+test("the input-record schema itself keeps masked and unmasked records apart", () => {
+  const { record } = loadInputs({ run: RUN, root: PKG });
+  assert.deepEqual(validate(SCHEMAS.inputs, record), []);
+  assert.ok(validate(SCHEMAS.inputs, { ...record, view: "pass_fail_only" }).length > 0, "unmasked record with the masked view");
+  assert.ok(validate(SCHEMAS.inputs, { ...record, masked: true, view: "pass_fail_only" }).length > 0, "masked record carrying run_id");
+  const { run_id: _r, model_code_sha256: _m, ...bare } = record;
+  assert.ok(validate(SCHEMAS.inputs, bare).length > 0, "unmasked record without run_id");
 });
 
 test("masked states (D-157): no value read, pass/fail only, record schema-valid", () => {
@@ -75,6 +94,13 @@ test("masked states (D-157): no value read, pass/fail only, record schema-valid"
       assert.ok(!JSON.stringify(record).includes("450000"), "no result value in the record");
     } finally { t.done(); }
   }
+  // Recognised from the bytes before parsing: a masked file that is not even valid JSON past its state code is not parsed.
+  const dir = mkdtempSync(join(tmpdir(), "glassbox-lenses-"));
+  try {
+    const f = join(dir, "run.json");
+    writeFileSync(f, `{"run_id": "0123456789ab", "state_fips": "${MASKED_STATES[0]}", "baseline": NOT JSON`);
+    assert.equal(loadInputs({ run: f, root: PKG }).record.view, "pass_fail_only");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test("documents that do not match their schema are refused", () => {

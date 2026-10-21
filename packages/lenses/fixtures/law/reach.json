@@ -21,9 +21,23 @@
       "decision": "synthetic",
       "confidence": "reading",
       "caveat": "a question for counsel"
+     },
+     {
+      "local_government_class": "class C",
+      "covered": "uncertain",
+      "modeled_reading": "n",
+      "decision": "synthetic",
+      "confidence": "project_reading",
+      "caveat": "a question for counsel"
      }
     ]
    }
+  }
+ ],
+ "law_inputs": [
+  {
+   "jurisdiction": "PA",
+   "snapshot_date": "2026-01-01"
   }
  ]
 }

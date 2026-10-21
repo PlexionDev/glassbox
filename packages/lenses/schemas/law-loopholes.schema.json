@@ -2,11 +2,12 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://glassbox.org/schemas/lenses/law-loopholes.schema.json",
  "title": "Law package loophole findings, as the lenses read it (law -> lenses)",
- "description": "The law package's durability output (node packages/law/src/cli.ts loopholes -> outputs/law/loopholes/loopholes.json, per bill under findings; outputs/law/loopholes/nh/loopholes.json, per starter bill under targets): each loophole category's status, and the homes at stake where a run estimates them. Other fields are allowed and ignored. The Rules lens reads it.",
+ "description": "The law package's durability output (node packages/law/src/cli.ts loopholes -> outputs/law/loopholes/loopholes.json, per bill under findings; outputs/law/loopholes/nh/loopholes.json, per starter bill under targets): each loophole category's status, and the homes at stake where a run estimates them. Other fields are allowed and ignored. The Rules lens reads it. law_inputs[0] names the home jurisdiction, which must be the run's state.",
  "type": "object",
  "required": [
   "law_package_version",
-  "snapshot_date"
+  "snapshot_date",
+  "law_inputs"
  ],
  "properties": {
   "law_package_version": {
@@ -87,6 +88,9 @@
      }
     }
    }
+  },
+  "law_inputs": {
+   "$ref": "#/$defs/law_inputs"
   }
  },
  "$defs": {
@@ -112,6 +116,30 @@
       "string",
       "null"
      ]
+    }
+   }
+  },
+  "law_inputs": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "jurisdiction",
+     "snapshot_date"
+    ],
+    "properties": {
+     "jurisdiction": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+     },
+     "snapshot_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "snapshot_sha256": {
+      "type": "string"
+     }
     }
    }
   }

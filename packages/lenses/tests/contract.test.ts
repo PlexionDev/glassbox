@@ -101,17 +101,36 @@ test("model -> lenses: every published run file of an unmasked state matches the
   }
 });
 
-test("law -> lenses: the published durability comparison matches the lenses' schema, and its required fields are the law package's", { skip: !LAW_PRESENT && "law package not present" }, () => {
+test("law -> lenses: the published durability comparison matches the lenses' schema, and every field it requires is declared by the law package's schema", { skip: !LAW_PRESENT && "law package not present" }, () => {
   const f = join(ROOT, "docs/generated/runs/pa_durability.json");
   assert.deepEqual(validate(SCHEMAS.lawDurability, readJson(f)), []);
   const law = readJson(join(ROOT, "packages/law/schemas/durability-comparison.schema.json"));
-  for (const r of SCHEMAS.lawDurability["required"] as string[]) assert.ok((law.required as string[]).includes(r), `${r} is not required by the law package's own schema`);
+  // Every field the lenses require is one the law package's own schema declares (law_inputs is declared there, not required).
+  for (const r of SCHEMAS.lawDurability["required"] as string[]) assert.ok((law.required as string[]).includes(r) || Object.hasOwn(law.properties, r), `${r} is not a field of the law package's own schema`);
 });
 
 test("law -> lenses: law-package reach and loophole outputs match the lenses' schemas, if they exist", { skip: !existsSync(join(ROOT, "outputs/law")) && "no law outputs (make law-reach, make law-loopholes write them)" }, () => {
   const found = [...walk(join(ROOT, "outputs/law/reach"), [".json"]).filter((f) => f.endsWith(`${sep}reach.json`)).map((f) => [f, SCHEMAS.lawReach] as const),
     ...walk(join(ROOT, "outputs/law/loopholes"), [".json"]).filter((f) => f.endsWith(`${sep}loopholes.json`) && !f.includes(`${sep}r14${sep}`)).map((f) => [f, SCHEMAS.lawLoopholes] as const)];
   for (const [f, s] of found) assert.deepEqual(validate(s, readJson(f)), [], relative(ROOT, f));
+});
+
+test("law -> lenses: the law package's committed reach and loophole goldens match the lenses' schemas (incl. uncertain reach rows)", { skip: !LAW_PRESENT && "law package not present" }, () => {
+  const item = (schema: Record<string, unknown>, def: string) => ({ $defs: schema["$defs"], $ref: `#/$defs/${def}` });
+  const dir = join(ROOT, "packages/law/fixtures/reach");
+  const goldens = readdirSync(dir).filter((f) => f.endsWith("_golden.json"));
+  assert.ok(goldens.length >= 2);
+  let uncertain = 0;
+  for (const f of goldens) {
+    const doc = readJson(join(dir, f));
+    for (const r of Array.isArray(doc) ? doc : [doc]) {
+      assert.deepEqual(validate(item(SCHEMAS.lawReach, "result"), r), [], f);
+      uncertain += (r.reach.rows as { covered: string }[]).filter((x) => x.covered === "uncertain").length;
+    }
+  }
+  assert.ok(uncertain > 0, "the goldens carry uncertain rows, so the schema is tested on them");
+  const loop = readJson(join(ROOT, "packages/law/fixtures/loopholes/pa_loopholes_golden.json"));
+  for (const [bill, fs] of Object.entries(loop.findings as Record<string, unknown[]>)) for (const x of fs) assert.deepEqual(validate(item(SCHEMAS.lawLoopholes, "finding"), x), [], bill);
 });
 
 test("masked-state list matches validation/no_inspection.json", { skip: !existsSync(join(ROOT, "validation/no_inspection.json")) && "model not present" }, () => {

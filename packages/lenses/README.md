@@ -25,6 +25,8 @@ The checks are calculated from documented thresholds. They do not forecast, and 
   | law durability comparison | `law-durability.schema.json` | `docs/generated/runs/pa_durability.json` |
   | turbocharger | none yet | not adopted (V9) |
 
+  The lenses read **full run files**. The `docs/generated/runs` extracts carry only the fields the briefs read, so each check records which files carry its run fields (`published_in`).
+  A law-package output is refused unless its home jurisdiction (`law_inputs[0]`) is the run's state.
   The package never imports model or law code. `tests/contract.test.ts` checks this in both directions.
 - **Partial inputs:**
   - Money and Builder are labeled **"interim basis"** until the developer-choice layer is adopted.

@@ -19,6 +19,7 @@ test("reads the subset the register uses", () => {
 });
 
 test("refuses constructs it does not read", () => {
-  for (const bad of ["a: &x 1", "a: *x", "a: !!str 1", "---\na: 1", "a: 1\na: 2", "a:\n\tb: 1", "a: [1, 2", "a: {b: 1} x", "a: b: c", "a: >+\n  x", "a: >\n  x\n    y"])
+  for (const bad of ["a: &x 1", "a: *x", "a: !!str 1", "---\na: 1", "a: 1\na: 2", "a:\n\tb: 1", "a: [1, 2", "a: {b: 1} x", "a: b: c", "a: >+\n  x", "a: >\n  x\n    y",
+    "a: yes", "a: No", "a: on", "a: True", "a: Null", "a: 1e5", "a: 1.0e5", "a: 1_000", "a: 08", "a: 0x1F", "a: .inf", "a: 1:2", "a: 2026-10-20", "a: .5", "a: +1", "a:\n  - - x"])
     assert.throws(() => parseYaml(bad), Error, JSON.stringify(bad));
 });
