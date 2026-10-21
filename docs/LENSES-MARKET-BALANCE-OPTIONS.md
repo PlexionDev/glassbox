@@ -77,7 +77,7 @@ Context columns from the same run (script output):
 **D, the headship gap, with A shown beside it as a cross-check.**
 
 - D is the only option that measures the shortage the current balance misses: households that have not formed because homes are scarce. It turns California and Los Angeles from surplus to shortage, matching the ADU boom and the tight vacancy.
-- D leaves ordinary counties close to their flow balance: Lancaster moves only a little (still a small surplus) and Hillsborough stays short.
+- In the two ordinary counties D keeps the flow balance's direction: Lancaster's surplus drops by about 44% (+3,922 to +2,199) and Hillsborough stays short.
 - A, B and C keep California in surplus. They fix only the vacancy part of the shortage.
 
 Before wiring D in, three choices are Paul's:

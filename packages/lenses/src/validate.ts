@@ -102,7 +102,7 @@ export function fragility(reg: Register, review: (reg: Register) => Result[]): M
   const status = new Map(base.map((r) => [r.id, Object.fromEntries(r.lenses.map((l) => [l.id, l.status]))]));
   for (const { v, reg: reg2 } of variantRegisters(reg)) {
     if (!reg2) continue;
-    const tag = `${v.id}${v.boundary === "value" ? "" : ` ${v.boundary} line`} at ${v.to}`;
+    const tag = `${v.what}${v.boundary === "value" ? "" : ` (${v.boundary} line)`} at ${v.to}`;
     for (const r of review(reg2)) {
       const f = out.get(r.id), s0 = status.get(r.id);
       if (!f || !s0) continue;
@@ -142,7 +142,7 @@ export function validationMarkdown(r: ValidationReport): string {
   L.push("| Case | Expected | Result (per lens) | Outcome |", "| --- | --- | --- | --- |");
   for (const s of r.sanity) L.push(`| ${s.case}${s.run_id ? ` (run ${s.run_id})` : ""} | ${s.expected} | ${s.result} | ${s.outcome} |`);
   L.push("");
-  L.push("The Market lens's five-year balance (`market.five_year_balance`) is not assessed (Paul's ruling, 2026-10-21): the model's 2027–2031 balance counts new homes against household growth and ignores the existing shortage, so a tight market with slow household growth reads as a surplus. In Los Angeles County, households change by about −31,000 against about 110,000 permits, a balance of about +143,000, while absorption (0.98) and vacancy (2.5%) say the market is tight. It awaits Paul's choice of a stock-based measure.", "");
+  L.push("The Market lens's five-year balance (`market.five_year_balance`) is not assessed (Paul's ruling, 2026-10-21): the model's 2027–2031 balance counts new homes against household growth and ignores the existing shortage, so a tight market with slow household growth reads as a surplus. In Los Angeles County, households change by about −31,000 against about 110,000 permits, a balance of about +143,000, while absorption (0.98) and available vacancy (2.4%) say the market is tight. It awaits Paul's choice of a stock-based measure.", "");
   L.push("## 3. Threshold sensitivity", "");
   L.push(`Each numeric threshold and each parameter is moved to both ends of its documented range (thresholds.yaml), one at a time; the table counts the ${r.sensitivity.results} results whose lens colors change, whose bottleneck changes, and the state-level results (benchmark scenarios, bills, levers) whose colors change. Categorical checks are not varied (each states its alternative mapping in the register). Fragility (approved rule, D-244): a lens color is fragile when it changes anywhere within these ranges; ${r.fragile ? `${r.fragile.fragile} of ${r.fragile.colored} colored lens results are fragile (${Object.entries(r.fragile.by_lens).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}), and each is marked "fragile" in the strip with the lines that change it.` : "not computed."}`, "");
   L.push("| Threshold or parameter | Line | From | To | Results changing color | Bottleneck changes | State-level results changing |", "| --- | --- | ---: | ---: | ---: | ---: | ---: |");

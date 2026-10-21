@@ -79,7 +79,33 @@ test("a lens moved across a line inside its range is flagged fragile, and its st
   const c = reg.lenses.flatMap((l) => l.checks).find((x) => x.id === "site.lot_fit")!;
   c.plausible_range.green = [c.rule.red as number, v + 0.01];
   const fr = fragility(reg, (r) => reviewLenses(RUN, LAW, r, ADU, CFG.products));
-  assert.ok(fr.get("t.adu")!["site"]!.some((t) => t.startsWith("site.lot_fit green line")));
+  assert.ok(fr.get("t.adu")!["site"]!.some((t) => t.startsWith(`${c.label} (green line)`)));
   const s = strip({ ...rs[0]!, lenses: rs[0]!.lenses.map((l) => (l.id === "site" ? { ...l, fragile: fr.get("t.adu")!["site"]! } : l)) });
   assert.match(s, /Site \w+ \(fragile\)/);
+});
+
+test("fragility: moving a line to interior points of its range finds no color change the range ends miss (monotone)", () => {
+  const reg = loadRegister();
+  const review = (r: typeof reg) => reviewLenses(RUN, LAW, r, ADU, CFG.products);
+  const fr = fragility(reg, review);
+  const base = new Map(review(reg).map((r) => [r.id, Object.fromEntries(r.lenses.map((l) => [l.id, l.status]))]));
+  for (const l of reg.lenses) for (const c of l.checks) {
+    if (c.rule.kind !== "numeric") continue;
+    for (const b of ["green", "red"] as const) {
+      const range = c.plausible_range[b];
+      if (!range) continue;
+      for (let k = 1; k < 6; k++) {
+        const to: number = range[0] + (range[1] - range[0]) * k / 6;
+        const other = c.rule[b === "green" ? "red" : "green"] as number;
+        const g = b === "green" ? to : other, r = b === "red" ? to : other;
+        if (c.rule.direction === "higher_is_better" ? g < r : g > r) continue;
+        const reg2 = structuredClone(reg);
+        reg2.lenses.flatMap((x) => x.checks).find((x) => x.id === c.id)!.rule[b] = to;
+        for (const res of review(reg2)) for (const lens of res.lenses) {
+          if (lens.status !== base.get(res.id)![lens.id] && ["green", "yellow", "red"].includes(base.get(res.id)![lens.id]!))
+            assert.ok(fr.get(res.id)![lens.id]!.length > 0, `${res.id} ${lens.id} flips at ${c.id} ${b} ${to} but is not flagged fragile`);
+        }
+      }
+    }
+  }
 });

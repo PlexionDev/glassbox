@@ -24,7 +24,7 @@ Per lens: pass, fail, or not assessed where the lens has no valid colored check 
 | California ADUs, a strong market (statewide, ADU benchmark) (run eaf189ef81e3) | mostly green: more than half of the assessed lenses green | Rules green (pass), Site green (pass), Market green (pass), Money interim (not assessed), Builder interim (not assessed) (3 of 3 assessed lenses green) | pass |
 | Value-gap counties (PA and NH county results whose cost exceeds value by 5% or more) | Money or Builder red | 683 counties; Money and Builder not assessed in any (interim basis, uncolored) | not assessed |
 
-The Market lens's five-year balance (`market.five_year_balance`) is not assessed (Paul's ruling, 2026-10-21): the model's 2027–2031 balance counts new homes against household growth and ignores the existing shortage, so a tight market with slow household growth reads as a surplus. In Los Angeles County, households change by about −31,000 against about 110,000 permits, a balance of about +143,000, while absorption (0.98) and vacancy (2.5%) say the market is tight. It awaits Paul's choice of a stock-based measure.
+The Market lens's five-year balance (`market.five_year_balance`) is not assessed (Paul's ruling, 2026-10-21): the model's 2027–2031 balance counts new homes against household growth and ignores the existing shortage, so a tight market with slow household growth reads as a surplus. In Los Angeles County, households change by about −31,000 against about 110,000 permits, a balance of about +143,000, while absorption (0.98) and available vacancy (2.4%) say the market is tight. It awaits Paul's choice of a stock-based measure.
 
 ## 3. Threshold sensitivity
 

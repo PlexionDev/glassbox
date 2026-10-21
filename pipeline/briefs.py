@@ -2067,11 +2067,11 @@ def lens_strip(c: Ctx, i: int) -> list[Seg]:
     for k in range(len(c.s["lens"].v(f"/results/{i}/strip"))):
         b = f"/results/{i}/strip/{k}"
         out += ([" · "] if k else []) + [c.text("lens", b + "/label"), " ", c.text("lens", b + "/outcome")]
-        if c.s["lens"].v(b + "/fragile"):
-            out += [" (fragile)"]
         basis = c.s["lens"].v(b + "/basis")
         if basis != "full" and not c.s["lens"].v(b + "/outcome").startswith("interim"):
             out += [" (interim)"] if basis == "interim basis" else [" (", c.text("lens", b + "/basis"), ")"]
+        if c.s["lens"].data["results"][i]["strip"][k].get("fragile"):
+            out += [" (fragile)"]
     return out
 
 
@@ -2120,7 +2120,7 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
         return out + [("table", [["Reform"], ["Five lenses"], ["Bottleneck"]], rows, set())]
     i = idx[0]
     out += [("p", lens_strip(c, i)), ("p", lens_bottleneck(c, i))]
-    fragile = [k for k, x in enumerate(c.s["lens"].v(f"/results/{i}/strip")) if x["fragile"]]
+    fragile = [k for k, x in enumerate(c.s["lens"].v(f"/results/{i}/strip")) if x.get("fragile")]
     if fragile:
         out.append(("p", ["Fragile (the color changes somewhere within the approved threshold ranges): ", *join_groups([
             [c.text("lens", f"/results/{i}/strip/{k}/label"), " (changes with ", *join([c.text("lens", f"/results/{i}/strip/{k}/fragile_on/{j}") for j in range(len(c.s["lens"].v(f"/results/{i}/strip/{k}/fragile_on")))], "; "), ")"]

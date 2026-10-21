@@ -87,7 +87,7 @@ Each result is reviewed through the five tests a housing project has to pass, in
 
 Bottleneck: <span class="n" data-src="lens" data-path="/results/3/bottleneck/label" data-rule="str">Rules</span> — <span class="n" data-src="lens" data-path="/results/3/bottleneck/lens_band" data-rule="str">More than one space per home.</span>
 
-Fragile (the color changes somewhere within the approved threshold ranges): <span class="n" data-src="lens" data-path="/results/3/strip/0/label" data-rule="str">Rules</span> (changes with <span class="n" data-src="lens" data-path="/results/3/strip/0/fragile_on/0" data-rule="str">rules.parking red line at 1.5</span>); <span class="n" data-src="lens" data-path="/results/3/strip/2/label" data-rule="str">Market</span> (changes with <span class="n" data-src="lens" data-path="/results/3/strip/2/fragile_on/0" data-rule="str">market.vacancy green line at 0.03</span>).
+Fragile (the color changes somewhere within the approved threshold ranges): <span class="n" data-src="lens" data-path="/results/3/strip/0/label" data-rule="str">Rules</span> (changes with <span class="n" data-src="lens" data-path="/results/3/strip/0/fragile_on/0" data-rule="str">Parking required per home (red line) at 1.5</span>); <span class="n" data-src="lens" data-path="/results/3/strip/2/label" data-rule="str">Market</span> (changes with <span class="n" data-src="lens" data-path="/results/3/strip/2/fragile_on/0" data-rule="str">Homes already empty and available (green line) at 0.03</span>).
 
 | Check | Outcome | Value | What it means | Source type |
 | --- | --- | ---: | --- | --- |
