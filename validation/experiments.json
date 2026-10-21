@@ -6086,8 +6086,28 @@
    "expected": "Registered in validation/turbo/t3b_prereg.json, pushed before any T3b score.",
    "rule": "Same as T3 (E-174): adopt only if the primary D-211 gates against persistence pass at county and state level, the rate check passes and the no-apartments checks pass, and Paul approves; if it fails, shelve the layer as a disclosed diagnostic.",
    "registered": "2026-10-21",
-   "decision": "pending",
-   "decisions": "D-240"
+   "decision": "reject",
+   "decisions": "D-240",
+   "closed": "2026-10-21",
+   "before": {
+    "comparator": "persistence (primary); current model (levels); builder rule (rate check)",
+    "county_is80": 3.0724,
+    "county_bias": 0.0967,
+    "county_cov80": 0.8482,
+    "state_is80": 1.889,
+    "levels_county_is80": 3.0388,
+    "rate_mean_is": 0.8722
+   },
+   "after": {
+    "county_is80": 3.3152,
+    "county_bias": 0.0554,
+    "county_cov80": 0.6499,
+    "state_is80": 1.8945,
+    "levels_county_is80": 3.0754,
+    "rate_inside_share": 0.929,
+    "rate_mean_is": 0.9189
+   },
+   "note": "Not adopted; the layer is shelved as a disclosed diagnostic (Paul, 2026-10-21). Scored once after the pushed registration (d6ed0ad8, 2026-10-21T12:11:16Z); results record code commit 34589be9 and the registration SHA-256. Primary gates against persistence fail at county level (80% interval score 3.32 vs 3.07; coverage 65% vs 85%, 3-4 units 29%; bias passes, 0.055 vs 0.097); at state level the interval score and coverage pass (1.89 vs 1.89; 87% vs 89%) and bias fails (0.165 vs 0.152, 2-SE guard). Levels rate response vs the current model fails (3.08 vs 3.04). Rate check fails: inside the layer's range in 39 of 42 states (93%) but interval score 0.92 vs the builder rule's 0.87. No-apartments: pass (by construction). Retrocasts (tuning; the three 2-4 cases set the brake): Portland -1.05 vs -2.07, Minneapolis +0.65 vs -0.35, Austin -0.51 vs -0.84, California ADUs -0.33 vs +0.77 (log error, layer vs current model). validation/turbo/t3b_results.json."
   }
  ]
 }
