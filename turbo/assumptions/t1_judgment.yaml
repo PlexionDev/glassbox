@@ -4,11 +4,11 @@ version: turbo-t1-v0
 parameters:
   - id: t1_premium_sf_sale
     label: "Required return over the 10-year Treasury: new single-family for sale (excl. approval and financing; incl. exit)"
-    value: 0.04
-    distribution: { type: triangular, min: 0.03, mode: 0.04, max: 0.05 }
+    value: 0.045
+    distribution: { type: triangular, min: 0.02, mode: 0.045, max: 0.07 }
     units: decimal over the 10-year Treasury
     source: "Modeling judgment, pending Paul (P4)"
-    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
     rationale: "Reference only: K9 shows 3.24-5.0 points with all risks included (docs/EVIDENCE-BASE.md)."
     evidence: judgment
     last_reviewed: 2026-10-20
@@ -24,31 +24,31 @@ parameters:
     last_reviewed: 2026-10-20
   - id: t1_premium_2_4
     label: "Required return over the 10-year Treasury: duplex, triplex or fourplex rental"
-    value: 0.05
-    distribution: { type: triangular, min: 0.04, mode: 0.05, max: 0.06 }
+    value: 0.0475
+    distribution: { type: triangular, min: 0.03, mode: 0.0475, max: 0.07 }
     units: decimal over the 10-year Treasury
     source: "Modeling judgment, pending Paul (P4)"
-    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
     rationale: "Small multifamily has the thinnest comps and buyer pool (memo §6)."
     evidence: judgment
     last_reviewed: 2026-10-20
   - id: t1_premium_5_19
     label: "Required return over the 10-year Treasury: 5-19 unit rental"
-    value: 0.05
-    distribution: { type: triangular, min: 0.04, mode: 0.05, max: 0.06 }
+    value: 0.0525
+    distribution: { type: triangular, min: 0.03, mode: 0.0525, max: 0.075 }
     units: decimal over the 10-year Treasury
     source: "Modeling judgment, pending Paul (P4)"
-    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
     rationale: "Commercial financing class; exit to small investors (memo §4)."
     evidence: judgment
     last_reviewed: 2026-10-20
   - id: t1_premium_20p
     label: "Required return over the 10-year Treasury: 20+ unit rental"
-    value: 0.045
-    distribution: { type: triangular, min: 0.035, mode: 0.045, max: 0.055 }
+    value: 0.04
+    distribution: { type: triangular, min: 0.025, mode: 0.04, max: 0.055 }
     units: decimal over the 10-year Treasury
     source: "Modeling judgment, pending Paul (P4)"
-    citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
     rationale: "Deeper institutional buyer pool than 5-19 (memo §6)."
     evidence: judgment
     last_reviewed: 2026-10-20
@@ -214,11 +214,11 @@ parameters:
     last_reviewed: 2026-10-20
   - id: t1_elevator_per_unit
     label: "Added hard cost per unit for an elevator building (20+ units) beyond the 5+ unit permit valuation"
-    value: 15000
-    distribution: { type: triangular, min: 8000, mode: 15000, max: 25000 }
+    value: 7500
+    distribution: { type: triangular, min: 3500, mode: 7500, max: 15000 }
     units: USD per unit
     source: "Modeling judgment, pending Paul (P2)"
-    citation: "Labeled judgment range, pending Paul's builder input (question P2, docs/TURBO-T0-DESIGN.md §10)."
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P2.4, derived from the Center for Building in North America), pending Paul's review."
     rationale: "Code step; the BPS 5+ valuation averages walk-ups and elevator buildings."
     evidence: judgment
     last_reviewed: 2026-10-20
@@ -280,5 +280,45 @@ parameters:
     source: "Modeling judgment (D-240 code review)"
     citation: "Shrinkage so that a county with few units of a structure type (an outlier valuation) moves toward the state value: (u × county + w × state) ÷ (u + w)."
     rationale: "Thirty units is about a year of small multifamily permits in a mid-sized county; recorded so the rule is traceable."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_owner_mortgage_spread
+    label: "Owner-occupant mortgage rate over the 10-year Treasury (owner-commissioned homes)"
+    value: 0.018
+    distribution: { type: triangular, min: 0.012, mode: 0.018, max: 0.028 }
+    units: decimal over the 10-year Treasury
+    source: "Modeling judgment, pending Paul (not yet a numbered question)"
+    citation: "Labeled judgment; a public-domain source (FHFA Monthly Interest Rate Survey) can replace it in T2. Freddie Mac PMMS is barred."
+    rationale: "Owner-commissioned homes are financed at owner-occupant terms (Paul, 2026-10-20)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_owner_down_share
+    label: "Down payment share for an owner-commissioned home"
+    value: 0.1
+    distribution: { type: triangular, min: 0.05, mode: 0.1, max: 0.2 }
+    units: share of cost
+    source: "Modeling judgment, pending Paul (not yet a numbered question)"
+    citation: "Labeled judgment."
+    rationale: "Construction-to-permanent owner loans."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_owner_payment_to_income
+    label: "Largest share of household income an owner household puts toward the mortgage payment and property tax"
+    value: 0.28
+    distribution: { type: triangular, min: 0.25, mode: 0.28, max: 0.33 }
+    units: share of income
+    source: "Modeling judgment, pending Paul (not yet a numbered question)"
+    citation: "Labeled judgment; a common front-end lending limit, not verified for this memo."
+    rationale: "Ability to pay (Paul, 2026-10-20)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_rent_ratio_sf
+    label: "Rent of a new single-family home built for rent relative to the county median gross rent"
+    value: 1.4
+    distribution: { type: triangular, min: 1.15, mode: 1.4, max: 1.7 }
+    units: ratio
+    source: "Modeling judgment, pending Paul (not yet a numbered question)"
+    citation: "Labeled judgment."
+    rationale: "A new detached home rents above the median of the existing stock."
     evidence: judgment
     last_reviewed: 2026-10-20

@@ -12,10 +12,19 @@
  *         memo §5: zoning categories and relief odds are T2's; T1 prices every physically feasible option (memo §3).
  */
 
-import { proForma, type Prototype } from "../../model/index.ts";
+import { normalCdf, proForma, type Prototype } from "../../model/index.ts";
 
-export const OPTIONS = ["do_nothing", "rehab", "new_sf", "adu", "lot_split", "duplex", "fourplex", "units_5_19", "units_20p"] as const;
+export const OPTIONS = ["do_nothing", "rehab", "new_sf", "new_sf_owner", "new_sf_rent", "adu", "lot_split", "duplex", "fourplex", "units_5_19", "units_20p"] as const;
 export type OptionId = (typeof OPTIONS)[number];
+
+/** Paul (2026-10-20): three builder types. For-sale builders face a profit hurdle; owner-commissioned homes face no
+ *  investor hurdle (household demand and ability to pay decide); rental investors face a return hurdle. The split of
+ *  single-family starts among them comes from Census's Survey of Construction (validation/turbo/builder_split.json). */
+export type Builder = "for_sale_builder" | "owner_commissioned" | "rental_investor" | "none";
+export const BUILDER_OF: Record<OptionId, Builder> = {
+  do_nothing: "none", rehab: "for_sale_builder", new_sf: "for_sale_builder", lot_split: "for_sale_builder", new_sf_owner: "owner_commissioned",
+  new_sf_rent: "rental_investor", adu: "rental_investor", duplex: "rental_investor", fourplex: "rental_investor", units_5_19: "rental_investor", units_20p: "rental_investor",
+};
 export type LotBand = "small" | "room";            // under 5,000 sq ft, or 5,000+ with room (lot-room model, D-046)
 export type Existing = "vacant" | "occupied_pre1950" | "occupied_later";
 export interface Cell { lot: LotBand; existing: Existing }
@@ -34,6 +43,8 @@ export interface CountyInputs {
   landPerSqft: number;          // FHFA land value per acre ÷ 43,560
   roomLotSqft: number;          // FHFA typical lot size (at least 5,000)
   feePerUnit: number;           // pooled county fee level (E-101) at this draw
+  incomeMedian: number;         // ACS median household income
+  incomeP80: number;            // ACS household income, 80th percentile
 }
 
 /** One draw of every parameter the options read (production parameters and the T1 judgment ranges). */
@@ -49,10 +60,15 @@ export interface DrawInputs {
   elevatorPerUnit: number; rehabCost: number; rehabUplift: number; smallLotSqft: number;
   /** Hard cost ÷ BPS permit valuation (Census: valuations may differ from true cost; direction unverified; pending P2). */
   hardVsValuation: number;
+  /** Owner-commissioned homes: mortgage rate over the Treasury, down payment share, payment-to-income limit. */
+  ownerMortgageSpread: number; ownerDownShare: number; ownerPaymentToIncome: number;
+  /** Single-family built for rent: rent relative to the county median gross rent. */
+  rentRatioSf: number;
 }
 
 export interface OptionResult {
   option: OptionId;
+  builder: Builder;
   feasible: boolean;
   why?: string;
   units: number;
@@ -63,13 +79,27 @@ export interface OptionResult {
 }
 
 const PREMIUM_OF: Record<OptionId, keyof DrawInputs["premium"]> = {
-  do_nothing: "sf_sale", rehab: "rehab", new_sf: "sf_sale", adu: "adu", lot_split: "sf_sale", duplex: "u2_4", fourplex: "u2_4",
+  do_nothing: "sf_sale", rehab: "rehab", new_sf: "sf_sale", new_sf_owner: "sf_sale", new_sf_rent: "u2_4", adu: "adu", lot_split: "sf_sale", duplex: "u2_4", fourplex: "u2_4",
   units_5_19: "u5_19", units_20p: "u20p",
 };
 
-/** memo §4: H_j = T0 + k (T − T0) + p_j. */
+/** memo §4: H_j = T0 + k (T − T0) + p_j. Owner-commissioned homes have no investor hurdle (0). */
 export function hurdle(o: OptionId, d: DrawInputs): number {
+  if (BUILDER_OF[o] === "owner_commissioned") return 0;
   return d.treasury0 + d.k * (d.treasury - d.treasury0) + d.premium[PREMIUM_OF[o]];
+}
+
+/** Share of the county's households who can carry an owner-commissioned home of this cost: income ≥ annual payment
+ *  (30-year mortgage at T + spread on cost × (1 − down), plus property tax on value) ÷ the payment-to-income limit; income
+ *  log-normal through the ACS median and 80th percentile. */
+export function ownerAffordShare(totalCost: number, value: number, c: CountyInputs, d: DrawInputs): { share: number; requiredIncome: number; annualPayment: number } {
+  const rate = (d.treasury + d.ownerMortgageSpread) / 12, n = 360, loan = totalCost * (1 - d.ownerDownShare);
+  const monthly = rate > 0 ? (loan * rate) / (1 - Math.pow(1 + rate, -n)) : loan / n;
+  const annualPayment = monthly * 12 + c.ptaxRate * value;
+  const requiredIncome = annualPayment / d.ownerPaymentToIncome;
+  const mu = Math.log(c.incomeMedian), sd = (Math.log(c.incomeP80) - mu) / 0.8416;
+  const share = sd > 0 ? 1 - normalCdf((Math.log(requiredIncome) - mu) / sd) : requiredIncome <= c.incomeMedian ? 0.5 : 0;
+  return { share, requiredIncome, annualPayment };
 }
 
 /** memo §0: m = ln(R / H) for R > 0; null otherwise (the option's share is zero). */
@@ -103,7 +133,7 @@ const PROTO = (id: string, units: number, net: number, parking: number, needsLan
 
 /** A rental option through the model's pro forma, with approval carrying cost and demolition in the land line. */
 function rental(o: OptionId, units: number, hardPerUnit: number, rent: number, land: number, demolition: number, parkingSpaces: number, months: number,
-                c: CountyInputs, d: DrawInputs, extra: Record<string, number> = {}): Omit<OptionResult, "option" | "feasible" | "H" | "m"> {
+                c: CountyInputs, d: DrawInputs, extra: Record<string, number> = {}): Omit<OptionResult, "option" | "builder" | "feasible" | "H" | "m"> {
   const approvalCarry = carry(land, d, d.approvalMonths); // carried during approval: the land only (demolition is spent after approval)
   // The pro forma capitalises any property-tax excess at its required return, so it is given this option's hurdle
   // (riskPremium = H − T): R is then the yield on cost the choice layer compares with H. yieldDispersion only feeds the
@@ -122,7 +152,7 @@ function rental(o: OptionId, units: number, hardPerUnit: number, rent: number, l
 /** Convention (memo §0): R = profit after every cost, interest included, per year of the equity's holding period
  *  (approval + construction + sale). Interest is the lender's cost; the annualisation is the owner's time. */
 function forSale(units: number, hardPerUnit: number, valuePerUnit: number, land: number, demolition: number, months: number, c: CountyInputs, d: DrawInputs,
-                 extra: Record<string, number> = {}, fees = true): Omit<OptionResult, "option" | "feasible" | "H" | "m"> {
+                 extra: Record<string, number> = {}, fees = true): Omit<OptionResult, "option" | "builder" | "feasible" | "H" | "m"> {
   const hard = hardPerUnit * units;
   const soft = d.softCostShare * hard;
   const fee = fees ? c.feePerUnit * units : 0;
@@ -143,17 +173,17 @@ export const PREMIUM_CONTENTS = ["market_risk", "construction_risk", "exit_liqui
 export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs): OptionResult {
   const H = hurdle(o, d);
   const f = feasible(o, cell);
-  if (!f.ok) return { option: o, feasible: false, why: f.why, units: 0, components: {}, R: null, H, m: null };
+  if (!f.ok) return { option: o, builder: BUILDER_OF[o], feasible: false, why: f.why, units: 0, components: {}, R: null, H, m: null };
   const lot = lotPrice(c, cell, d);
   const occupied = cell.existing !== "vacant";
   const demo = occupied ? d.demolition : 0;
   const newValue = c.newHomeValue ?? c.medianValue * d.newSfValueRatio;
   const hv = d.hardVsValuation; // shown as its own component below
   const hc = { u1: c.hardPerUnit.u1 * hv, u2: c.hardPerUnit.u2 * hv, u34: c.hardPerUnit.u34 * hv, u5p: c.hardPerUnit.u5p * hv, sqft1: c.hardPerSqft1 * hv };
-  let r: Omit<OptionResult, "option" | "feasible" | "H" | "m">;
+  let r: Omit<OptionResult, "option" | "builder" | "feasible" | "H" | "m">;
   switch (o) {
     case "do_nothing": // the outside option: margin 0 by definition (memo §0)
-      return { option: o, feasible: true, units: 0, components: {}, R: H, H, m: 0 };
+      return { option: o, builder: "none", feasible: true, units: 0, components: {}, R: H, H, m: 0 };
     case "rehab": {
       const cost = lot + d.rehabCost * (1 + d.softCostShare);
       const fin = 0.5 * d.rehabCost * (d.treasury + d.constructionSpread) * (d.months.rehab / 12);
@@ -166,6 +196,19 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
     }
     case "new_sf":
       r = forSale(1, hc.u1, newValue, lot, demo, d.months.sf, c, d);
+      break;
+    case "new_sf_owner": { // a household builds for itself: no investor hurdle; value over cost, and who can pay for it
+      const r0 = forSale(1, hc.u1, newValue, lot, demo, d.months.sf, c, d);
+      const k = r0.components, total = k.total_cost!;
+      const a = ownerAffordShare(total, newValue, c, d);
+      const comps = { ...k, owner_annual_payment: a.annualPayment, owner_required_income: a.requiredIncome, owner_afford_share: a.share };
+      delete (comps as Record<string, number>).years_to_sale;
+      // R for an owner is value over cost minus 1 (not a return per year); m = ln(value / cost) against no hurdle.
+      return { option: o, builder: "owner_commissioned", feasible: true, units: 1, components: { ...comps, hard_cost_vs_permit_valuation: hv }, R: newValue / total - 1, H: 0,
+        m: newValue > 0 && total > 0 ? Math.log(newValue / total) : null };
+    }
+    case "new_sf_rent":
+      r = rental(o, 1, hc.u1, c.medianRent * d.rentRatioSf, lot, demo, 0, d.months.sf, c, d);
       break;
     case "lot_split": // the existing home stays on one half; the new half is sold: land is the price of half the lot's land
       r = forSale(1, hc.u1, newValue * d.splitValueRatio, 0.5 * c.landPerSqft * c.roomLotSqft, 0, d.months.sf, c, d);
@@ -193,5 +236,5 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
     }
   }
   if (o !== "rehab") r.components.hard_cost_vs_permit_valuation = hv;
-  return { option: o, feasible: true, ...r, H, m: margin(r.R, H) };
+  return { option: o, builder: BUILDER_OF[o], feasible: true, ...r, H, m: margin(r.R, H) };
 }

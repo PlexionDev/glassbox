@@ -99,7 +99,7 @@ async function main(): Promise<void> {
     const interior = L ? num(L.interior_sqft) : stateInterior;
     return { geoid, cls, fee: countyFeeDraws(pool, geoid, STATE, cls, z), base: {
       geoid, medianValue: num(a.median_value_usd), newHomeValue: Number.isFinite(num(a.median_value_built_2020_later_usd)) ? num(a.median_value_built_2020_later_usd) : null,
-      medianRent: num(a.median_gross_rent_usd), ptaxRate: num(a.median_real_estate_taxes_usd) / num(a.median_value_usd),
+      medianRent: num(a.median_gross_rent_usd), incomeMedian: num(a.median_household_income_usd), incomeP80: num(a.household_income_p80_usd), ptaxRate: num(a.median_real_estate_taxes_usd) / num(a.median_value_usd),
       hardPerUnit: { u1: hp("1"), u2: hp("2"), u34: hp("34"), u5p: hp("5p") },
       hardPerSqft1: hp("1") / (Number.isFinite(interior) ? interior : stateInterior),
       landPerSqft: L && Number.isFinite(num(L.land_value_per_acre)) ? num(L.land_value_per_acre) / 43560 : stateLandSqft,
@@ -120,7 +120,8 @@ async function main(): Promise<void> {
     rentRatio2_4: g("t1_rent_ratio_2_4")[d]!, rentRatio5p: g("t1_rent_ratio_5p")[d]!, newSfValueRatio: g("t1_new_sf_value_ratio")[d]!,
     splitValueRatio: g("t1_split_value_ratio")[d]!, demolition: g("t1_demolition_per_project")[d]!, oldHomePriceRatio: g("t1_old_home_price_ratio")[d]!,
     lots5_19: g("t1_lots_5_19")[d]!, lots20p: g("t1_lots_20p")[d]!, assemblyPremium: g("t1_assembly_premium")[d]!, elevatorPerUnit: g("t1_elevator_per_unit")[d]!,
-    rehabCost: g("t1_rehab_cost")[d]!, hardVsValuation: g("t1_hard_cost_vs_valuation")[d]!, rehabUplift: g("t1_rehab_value_uplift")[d]!, smallLotSqft: g("t1_small_lot_sqft")[d]!,
+    rehabCost: g("t1_rehab_cost")[d]!, hardVsValuation: g("t1_hard_cost_vs_valuation")[d]!,
+    ownerMortgageSpread: g("t1_owner_mortgage_spread")[d]!, ownerDownShare: g("t1_owner_down_share")[d]!, ownerPaymentToIncome: g("t1_owner_payment_to_income")[d]!, rentRatioSf: g("t1_rent_ratio_sf")[d]!, rehabUplift: g("t1_rehab_value_uplift")[d]!, smallLotSqft: g("t1_small_lot_sqft")[d]!,
   });
   const draws = Array.from({ length: DRAWS }, (_, d) => drawAt(d));
 
@@ -155,11 +156,37 @@ async function main(): Promise<void> {
       share_of_cells_with_median_margin_above_0: +(ms.filter((x) => x > 0).length / Math.max(1, rows.length)).toFixed(3),
       median_share_of_draws_with_positive_margin: +med(rows.map((r) => r.share_m_positive)).toFixed(3) }];
   }));
-  const winners: Record<string, number> = {};
-  for (const c of out) for (const cell of c.cells) {
-    const best = cell.options.filter((x) => x.feasible).map((x) => ({ o: x.option, m: p50num(x as unknown as Row) })).sort((a, b) => b.m - a.m)[0]!;
-    winners[best.o] = (winners[best.o] ?? 0) + 1;
-  }
+  // Best option by cell, per builder type (margins are comparable only within a type: owner-commissioned homes have no
+  // investor hurdle). "investor hurdle on all single-family" is the first slice's view, kept for comparison.
+  const tally = (pool: readonly OptionId[]) => {
+    const w: Record<string, number> = {};
+    for (const c of out) for (const cell of c.cells) {
+      const best = cell.options.filter((x) => x.feasible && pool.includes(x.option)).map((x) => ({ o: x.option, m: p50num(x as unknown as Row) })).sort((a, b) => b.m - a.m)[0]!;
+      w[best.o] = (w[best.o] ?? 0) + 1;
+    }
+    return w;
+  };
+  const FOR_SALE: OptionId[] = ["do_nothing", "rehab", "new_sf", "lot_split"];
+  const RENTAL: OptionId[] = ["do_nothing", "new_sf_rent", "adu", "duplex", "fourplex", "units_5_19", "units_20p"];
+  const INVESTOR_ALL: OptionId[] = OPTIONS.filter((o) => o !== "new_sf_owner");
+  const ownerCells = out.flatMap((c) => c.cells.map((cell) => cell.options.find((x) => x.option === "new_sf_owner")!)) as unknown as (Row & { components_of_the_median_R_draw: Record<string, number> })[];
+  const ownerBuild = ownerCells.filter((r) => p50num(r) > 0).length;
+  const split = (JSON.parse(readFileSync("validation/turbo/builder_split.json", "utf8")) as { regions: Record<string, Record<string, Record<string, number>>> }).regions;
+  const region = STATE === "33" || STATE === "42" || ["09", "23", "25", "34", "36", "44", "50"].includes(STATE) ? "Northeast" : "US";
+  const yrs = Object.keys(split[region]!).sort().slice(-3);
+  const avg = (k: string) => +(yrs.reduce((a, y) => a + split[region]![y]![k]!, 0) / yrs.length).toFixed(3);
+  const byBuilder = {
+    census_split_of_single_family_starts: { region, years: yrs, for_sale_builder: avg("share_for_sale_builder"), owner_commissioned: avg("share_owner_commissioned"),
+      rental_investor: avg("share_rental_investor"), source: "validation/turbo/builder_split.json (Census Survey of Construction, starts by intent)" },
+    for_sale_builder_best_option: tally(FOR_SALE),
+    rental_investor_best_option: tally(RENTAL),
+    owner_commissioned: { cells: ownerCells.length, cells_where_value_exceeds_cost_at_the_median: ownerBuild,
+      median_share_of_households_able_to_pay: +med(ownerCells.map((r) => r.components_of_the_median_R_draw.owner_afford_share ?? NaN)).toFixed(3) },
+    first_slice_view_investor_hurdle_on_every_option: tally(INVESTOR_ALL),
+    cells_where_some_builder_type_builds: out.flatMap((c) => c.cells).filter((cell) => cell.options.some((x) => x.feasible && x.option !== "do_nothing" && p50num(x as unknown as Row) > 0)).length,
+    cells: out.length * CELLS.length,
+  };
+  const winners = byBuilder.first_slice_view_investor_hurdle_on_every_option;
   const meta = { decision: "D-240", phase: "T1 option economics (not adopted, not read by production)", state_fips: STATE, draws: DRAWS, seed: SEED,
     treasury_10y_origin: T0, treasury_shift: SHIFT, permit_years: [lastYear - 2, lastYear], counties: out.length, cells_per_county: CELLS.length,
     options: OPTIONS, sources, judgment_file: "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges, pending Paul's P1-P11)",
@@ -176,10 +203,11 @@ async function main(): Promise<void> {
   mkdirSync("outputs/turbo", { recursive: true });
   writeFileSync(`outputs/turbo/t1_${STATE}.json`, JSON.stringify({ ...meta, counties: out }, null, 1) + "\n");
   mkdirSync("validation/turbo", { recursive: true });
-  writeFileSync(`validation/turbo/t1_slice_${STATE}.json`, JSON.stringify({ ...meta, by_option: summary, best_option_by_cell_median_margin: winners }, null, 1) + "\n");
+  writeFileSync(`validation/turbo/t1_slice_${STATE}.json`, JSON.stringify({ ...meta, by_option: summary, by_builder_type: byBuilder }, null, 1) + "\n");
   console.log(`T1 ${STATE}: ${out.length} counties × ${CELLS.length} cells × ${OPTIONS.length} options, ${DRAWS} draws -> outputs/turbo/t1_${STATE}.json`);
   for (const o of OPTIONS) console.log(`  ${o.padEnd(11)} ${JSON.stringify(summary[o as OptionId])}`);
-  console.log(`  best option by cell (median margin): ${JSON.stringify(winners)}`);
+  console.log(`  by builder type: ${JSON.stringify(byBuilder)}`);
+  void winners;
 }
 
 main().catch((e: unknown) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

@@ -16,6 +16,8 @@
   "do_nothing",
   "rehab",
   "new_sf",
+  "new_sf_owner",
+  "new_sf_rent",
   "adu",
   "lot_split",
   "duplex",
@@ -71,7 +73,21 @@
    "county_cells": 402,
    "median_of_cell_median_margin": "no margin (R ≤ 0)",
    "share_of_cells_with_no_margin_at_the_median": 0.9,
-   "share_of_cells_with_median_margin_above_0": 0.052,
+   "share_of_cells_with_median_margin_above_0": 0.05,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "new_sf_owner": {
+   "county_cells": 402,
+   "median_of_cell_median_margin": -0.468,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0.1,
+   "median_share_of_draws_with_positive_margin": 0
+  },
+  "new_sf_rent": {
+   "county_cells": 402,
+   "median_of_cell_median_margin": -1.575,
+   "share_of_cells_with_no_margin_at_the_median": 0,
+   "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   },
   "adu": {
@@ -90,36 +106,66 @@
   },
   "duplex": {
    "county_cells": 402,
-   "median_of_cell_median_margin": -1.384,
+   "median_of_cell_median_margin": -1.361,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   },
   "fourplex": {
    "county_cells": 402,
-   "median_of_cell_median_margin": -1.241,
+   "median_of_cell_median_margin": -1.223,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   },
   "units_5_19": {
    "county_cells": 201,
-   "median_of_cell_median_margin": -1.107,
+   "median_of_cell_median_margin": -1.133,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   },
   "units_20p": {
    "county_cells": 402,
-   "median_of_cell_median_margin": -1.118,
+   "median_of_cell_median_margin": -1.023,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   }
  },
- "best_option_by_cell_median_margin": {
-  "do_nothing": 375,
-  "new_sf": 21,
-  "lot_split": 6
+ "by_builder_type": {
+  "census_split_of_single_family_starts": {
+   "region": "Northeast",
+   "years": [
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "for_sale_builder": 0.571,
+   "owner_commissioned": 0.343,
+   "rental_investor": 0.086,
+   "source": "validation/turbo/builder_split.json (Census Survey of Construction, starts by intent)"
+  },
+  "for_sale_builder_best_option": {
+   "do_nothing": 376,
+   "new_sf": 20,
+   "lot_split": 6
+  },
+  "rental_investor_best_option": {
+   "do_nothing": 400,
+   "adu": 2
+  },
+  "owner_commissioned": {
+   "cells": 402,
+   "cells_where_value_exceeds_cost_at_the_median": 40,
+   "median_share_of_households_able_to_pay": 0.18
+  },
+  "first_slice_view_investor_hurdle_on_every_option": {
+   "do_nothing": 376,
+   "new_sf": 20,
+   "lot_split": 6
+  },
+  "cells_where_some_builder_type_builds": 46,
+  "cells": 402
  }
 }

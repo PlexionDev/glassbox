@@ -190,6 +190,28 @@
    "note": "D-240: dated vintage for the turbocharger T1 (not read by production; sources.yaml has no 'frozen' key for it, so make data does not copy it). Acquired through pipeline.run --only fhfa_land_county and the source guard; Paul approved the source 2026-10-17. The 74 PA, NH and fixture counties are identical to the golden fixture copy.",
    "pipeline_frozen": false,
    "consumer": "turbo (cli/turbo-t1.ts); not copied by make data"
+  },
+  {
+   "source_id": "census_soc_starts_intent",
+   "table": "(xlsx, parsed by tools/turbo_builder_split.py)",
+   "file": "data/frozen/census_soc/starts_quarterly_cust.xlsx",
+   "bytes": 146682,
+   "sha256": "33e2b91f29a1a3944018436aba9254dd4b56b03ca3946a10424e41c83aca5680",
+   "fetched_at": "2026-10-21",
+   "version": "Census Survey of Construction, starts by intent and design, current file as fetched",
+   "fetched_from": [
+    "https://www.census.gov/construction/nrc/xls/starts_quarterly_cust.xlsx"
+   ],
+   "raw_files": [
+    {
+     "url": "https://www.census.gov/construction/nrc/xls/starts_quarterly_cust.xlsx",
+     "bytes": 146682,
+     "sha256": "33e2b91f29a1a3944018436aba9254dd4b56b03ca3946a10424e41c83aca5680"
+    }
+   ],
+   "pipeline_frozen": false,
+   "consumer": "turbo (tools/turbo_builder_split.py); not copied by make data",
+   "note": "D-240: fetched through pipeline.http and the source guard (census.gov, U.S. Government work)."
   }
  ]
 }

@@ -1,0 +1,1621 @@
+{
+ "decision": "D-240",
+ "source": "U.S. Census Bureau and HUD, Survey of Construction: New Privately-Owned Housing Units Started, by Intent and Design (annual, by region)",
+ "url": "https://www.census.gov/construction/nrc/xls/starts_quarterly_cust.xlsx",
+ "file": "data/frozen/census_soc/starts_quarterly_cust.xlsx",
+ "file_sha256": "33e2b91f29a1a3944018436aba9254dd4b56b03ca3946a10424e41c83aca5680",
+ "definitions": "built for sale = for-sale builders; contractor-built + owner-built = owner-commissioned homes on the owner's land; built for rent = single-family total minus the three published intents (rounding means detail may not add)",
+ "vintage": "Census's current file (revised as published); no earlier vintage of this table is available on Census's page",
+ "regions": {
+  "US": {
+   "1974": {
+    "sf_starts_thousands": 888.0,
+    "built_for_sale": 501.0,
+    "contractor_built": 205.0,
+    "owner_built": 174.0,
+    "built_for_rent_residual": 8.0,
+    "share_for_sale_builder": 0.5642,
+    "share_owner_commissioned": 0.4268,
+    "share_rental_investor": 0.009
+   },
+   "1975": {
+    "sf_starts_thousands": 892.0,
+    "built_for_sale": 531.0,
+    "contractor_built": 190.0,
+    "owner_built": 164.0,
+    "built_for_rent_residual": 7.0,
+    "share_for_sale_builder": 0.5953,
+    "share_owner_commissioned": 0.3969,
+    "share_rental_investor": 0.0078
+   },
+   "1976": {
+    "sf_starts_thousands": 1162.0,
+    "built_for_sale": 705.0,
+    "contractor_built": 240.0,
+    "owner_built": 209.0,
+    "built_for_rent_residual": 8.0,
+    "share_for_sale_builder": 0.6067,
+    "share_owner_commissioned": 0.3864,
+    "share_rental_investor": 0.0069
+   },
+   "1977": {
+    "sf_starts_thousands": 1451.0,
+    "built_for_sale": 904.0,
+    "contractor_built": 298.0,
+    "owner_built": 240.0,
+    "built_for_rent_residual": 9.0,
+    "share_for_sale_builder": 0.623,
+    "share_owner_commissioned": 0.3708,
+    "share_rental_investor": 0.0062
+   },
+   "1978": {
+    "sf_starts_thousands": 1433.0,
+    "built_for_sale": 901.0,
+    "contractor_built": 287.0,
+    "owner_built": 231.0,
+    "built_for_rent_residual": 14.0,
+    "share_for_sale_builder": 0.6288,
+    "share_owner_commissioned": 0.3615,
+    "share_rental_investor": 0.0098
+   },
+   "1979": {
+    "sf_starts_thousands": 1194.0,
+    "built_for_sale": 742.0,
+    "contractor_built": 213.0,
+    "owner_built": 222.0,
+    "built_for_rent_residual": 17.0,
+    "share_for_sale_builder": 0.6214,
+    "share_owner_commissioned": 0.3643,
+    "share_rental_investor": 0.0142
+   },
+   "1980": {
+    "sf_starts_thousands": 852.0,
+    "built_for_sale": 526.0,
+    "contractor_built": 149.0,
+    "owner_built": 164.0,
+    "built_for_rent_residual": 13.0,
+    "share_for_sale_builder": 0.6174,
+    "share_owner_commissioned": 0.3674,
+    "share_rental_investor": 0.0153
+   },
+   "1981": {
+    "sf_starts_thousands": 705.0,
+    "built_for_sale": 426.0,
+    "contractor_built": 122.0,
+    "owner_built": 148.0,
+    "built_for_rent_residual": 9.0,
+    "share_for_sale_builder": 0.6043,
+    "share_owner_commissioned": 0.383,
+    "share_rental_investor": 0.0128
+   },
+   "1982": {
+    "sf_starts_thousands": 663.0,
+    "built_for_sale": 409.0,
+    "contractor_built": 108.0,
+    "owner_built": 133.0,
+    "built_for_rent_residual": 13.0,
+    "share_for_sale_builder": 0.6169,
+    "share_owner_commissioned": 0.3635,
+    "share_rental_investor": 0.0196
+   },
+   "1983": {
+    "sf_starts_thousands": 1068.0,
+    "built_for_sale": 713.0,
+    "contractor_built": 151.0,
+    "owner_built": 179.0,
+    "built_for_rent_residual": 25.0,
+    "share_for_sale_builder": 0.6676,
+    "share_owner_commissioned": 0.309,
+    "share_rental_investor": 0.0234
+   },
+   "1984": {
+    "sf_starts_thousands": 1084.0,
+    "built_for_sale": 728.0,
+    "contractor_built": 157.0,
+    "owner_built": 165.0,
+    "built_for_rent_residual": 34.0,
+    "share_for_sale_builder": 0.6716,
+    "share_owner_commissioned": 0.297,
+    "share_rental_investor": 0.0314
+   },
+   "1985": {
+    "sf_starts_thousands": 1072.0,
+    "built_for_sale": 713.0,
+    "contractor_built": 177.0,
+    "owner_built": 157.0,
+    "built_for_rent_residual": 25.0,
+    "share_for_sale_builder": 0.6651,
+    "share_owner_commissioned": 0.3116,
+    "share_rental_investor": 0.0233
+   },
+   "1986": {
+    "sf_starts_thousands": 1179.0,
+    "built_for_sale": 782.0,
+    "contractor_built": 204.0,
+    "owner_built": 166.0,
+    "built_for_rent_residual": 27.0,
+    "share_for_sale_builder": 0.6633,
+    "share_owner_commissioned": 0.3138,
+    "share_rental_investor": 0.0229
+   },
+   "1987": {
+    "sf_starts_thousands": 1146.0,
+    "built_for_sale": 732.0,
+    "contractor_built": 208.0,
+    "owner_built": 178.0,
+    "built_for_rent_residual": 28.0,
+    "share_for_sale_builder": 0.6387,
+    "share_owner_commissioned": 0.3368,
+    "share_rental_investor": 0.0244
+   },
+   "1988": {
+    "sf_starts_thousands": 1081.0,
+    "built_for_sale": 709.0,
+    "contractor_built": 196.0,
+    "owner_built": 154.0,
+    "built_for_rent_residual": 22.0,
+    "share_for_sale_builder": 0.6559,
+    "share_owner_commissioned": 0.3238,
+    "share_rental_investor": 0.0204
+   },
+   "1989": {
+    "sf_starts_thousands": 1003.0,
+    "built_for_sale": 648.0,
+    "contractor_built": 192.0,
+    "owner_built": 144.0,
+    "built_for_rent_residual": 19.0,
+    "share_for_sale_builder": 0.6461,
+    "share_owner_commissioned": 0.335,
+    "share_rental_investor": 0.0189
+   },
+   "1990": {
+    "sf_starts_thousands": 895.0,
+    "built_for_sale": 529.0,
+    "contractor_built": 196.0,
+    "owner_built": 147.0,
+    "built_for_rent_residual": 23.0,
+    "share_for_sale_builder": 0.5911,
+    "share_owner_commissioned": 0.3832,
+    "share_rental_investor": 0.0257
+   },
+   "1991": {
+    "sf_starts_thousands": 840.0,
+    "built_for_sale": 490.0,
+    "contractor_built": 198.0,
+    "owner_built": 138.0,
+    "built_for_rent_residual": 14.0,
+    "share_for_sale_builder": 0.5833,
+    "share_owner_commissioned": 0.4,
+    "share_rental_investor": 0.0167
+   },
+   "1992": {
+    "sf_starts_thousands": 1030.0,
+    "built_for_sale": 618.0,
+    "contractor_built": 224.0,
+    "owner_built": 168.0,
+    "built_for_rent_residual": 20.0,
+    "share_for_sale_builder": 0.6,
+    "share_owner_commissioned": 0.3806,
+    "share_rental_investor": 0.0194
+   },
+   "1993": {
+    "sf_starts_thousands": 1126.0,
+    "built_for_sale": 716.0,
+    "contractor_built": 225.0,
+    "owner_built": 162.0,
+    "built_for_rent_residual": 23.0,
+    "share_for_sale_builder": 0.6359,
+    "share_owner_commissioned": 0.3437,
+    "share_rental_investor": 0.0204
+   },
+   "1994": {
+    "sf_starts_thousands": 1198.0,
+    "built_for_sale": 763.0,
+    "contractor_built": 245.0,
+    "owner_built": 169.0,
+    "built_for_rent_residual": 21.0,
+    "share_for_sale_builder": 0.6369,
+    "share_owner_commissioned": 0.3456,
+    "share_rental_investor": 0.0175
+   },
+   "1995": {
+    "sf_starts_thousands": 1076.0,
+    "built_for_sale": 712.0,
+    "contractor_built": 199.0,
+    "owner_built": 133.0,
+    "built_for_rent_residual": 32.0,
+    "share_for_sale_builder": 0.6617,
+    "share_owner_commissioned": 0.3086,
+    "share_rental_investor": 0.0297
+   },
+   "1996": {
+    "sf_starts_thousands": 1161.0,
+    "built_for_sale": 774.0,
+    "contractor_built": 218.0,
+    "owner_built": 144.0,
+    "built_for_rent_residual": 25.0,
+    "share_for_sale_builder": 0.6667,
+    "share_owner_commissioned": 0.3118,
+    "share_rental_investor": 0.0215
+   },
+   "1997": {
+    "sf_starts_thousands": 1134.0,
+    "built_for_sale": 784.0,
+    "contractor_built": 189.0,
+    "owner_built": 131.0,
+    "built_for_rent_residual": 30.0,
+    "share_for_sale_builder": 0.6914,
+    "share_owner_commissioned": 0.2822,
+    "share_rental_investor": 0.0265
+   },
+   "1998": {
+    "sf_starts_thousands": 1271.0,
+    "built_for_sale": 882.0,
+    "contractor_built": 209.0,
+    "owner_built": 144.0,
+    "built_for_rent_residual": 36.0,
+    "share_for_sale_builder": 0.6939,
+    "share_owner_commissioned": 0.2777,
+    "share_rental_investor": 0.0283
+   },
+   "1999": {
+    "sf_starts_thousands": 1302.0,
+    "built_for_sale": 912.0,
+    "contractor_built": 208.0,
+    "owner_built": 142.0,
+    "built_for_rent_residual": 40.0,
+    "share_for_sale_builder": 0.7005,
+    "share_owner_commissioned": 0.2688,
+    "share_rental_investor": 0.0307
+   },
+   "2000": {
+    "sf_starts_thousands": 1231.0,
+    "built_for_sale": 871.0,
+    "contractor_built": 195.0,
+    "owner_built": 128.0,
+    "built_for_rent_residual": 37.0,
+    "share_for_sale_builder": 0.7076,
+    "share_owner_commissioned": 0.2624,
+    "share_rental_investor": 0.0301
+   },
+   "2001": {
+    "sf_starts_thousands": 1273.0,
+    "built_for_sale": 919.0,
+    "contractor_built": 186.0,
+    "owner_built": 129.0,
+    "built_for_rent_residual": 39.0,
+    "share_for_sale_builder": 0.7219,
+    "share_owner_commissioned": 0.2474,
+    "share_rental_investor": 0.0306
+   },
+   "2002": {
+    "sf_starts_thousands": 1359.0,
+    "built_for_sale": 999.0,
+    "contractor_built": 198.0,
+    "owner_built": 125.0,
+    "built_for_rent_residual": 37.0,
+    "share_for_sale_builder": 0.7351,
+    "share_owner_commissioned": 0.2377,
+    "share_rental_investor": 0.0272
+   },
+   "2003": {
+    "sf_starts_thousands": 1499.0,
+    "built_for_sale": 1120.0,
+    "contractor_built": 205.0,
+    "owner_built": 127.0,
+    "built_for_rent_residual": 47.0,
+    "share_for_sale_builder": 0.7472,
+    "share_owner_commissioned": 0.2215,
+    "share_rental_investor": 0.0314
+   },
+   "2004": {
+    "sf_starts_thousands": 1611.0,
+    "built_for_sale": 1240.0,
+    "contractor_built": 198.0,
+    "owner_built": 130.0,
+    "built_for_rent_residual": 43.0,
+    "share_for_sale_builder": 0.7697,
+    "share_owner_commissioned": 0.2036,
+    "share_rental_investor": 0.0267
+   },
+   "2005": {
+    "sf_starts_thousands": 1716.0,
+    "built_for_sale": 1358.0,
+    "contractor_built": 197.0,
+    "owner_built": 129.0,
+    "built_for_rent_residual": 32.0,
+    "share_for_sale_builder": 0.7914,
+    "share_owner_commissioned": 0.19,
+    "share_rental_investor": 0.0186
+   },
+   "2006": {
+    "sf_starts_thousands": 1465.0,
+    "built_for_sale": 1121.0,
+    "contractor_built": 189.0,
+    "owner_built": 119.0,
+    "built_for_rent_residual": 36.0,
+    "share_for_sale_builder": 0.7652,
+    "share_owner_commissioned": 0.2102,
+    "share_rental_investor": 0.0246
+   },
+   "2007": {
+    "sf_starts_thousands": 1046.0,
+    "built_for_sale": 760.0,
+    "contractor_built": 151.0,
+    "owner_built": 104.0,
+    "built_for_rent_residual": 31.0,
+    "share_for_sale_builder": 0.7266,
+    "share_owner_commissioned": 0.2438,
+    "share_rental_investor": 0.0296
+   },
+   "2008": {
+    "sf_starts_thousands": 622.0,
+    "built_for_sale": 408.0,
+    "contractor_built": 107.0,
+    "owner_built": 74.0,
+    "built_for_rent_residual": 33.0,
+    "share_for_sale_builder": 0.6559,
+    "share_owner_commissioned": 0.291,
+    "share_rental_investor": 0.0531
+   },
+   "2009": {
+    "sf_starts_thousands": 445.0,
+    "built_for_sale": 297.0,
+    "contractor_built": 83.0,
+    "owner_built": 51.0,
+    "built_for_rent_residual": 14.0,
+    "share_for_sale_builder": 0.6674,
+    "share_owner_commissioned": 0.3011,
+    "share_rental_investor": 0.0315
+   },
+   "2010": {
+    "sf_starts_thousands": 471.0,
+    "built_for_sale": 306.0,
+    "contractor_built": 83.0,
+    "owner_built": 55.0,
+    "built_for_rent_residual": 27.0,
+    "share_for_sale_builder": 0.6497,
+    "share_owner_commissioned": 0.293,
+    "share_rental_investor": 0.0573
+   },
+   "2011": {
+    "sf_starts_thousands": 431.0,
+    "built_for_sale": 287.0,
+    "contractor_built": 74.0,
+    "owner_built": 47.0,
+    "built_for_rent_residual": 23.0,
+    "share_for_sale_builder": 0.6659,
+    "share_owner_commissioned": 0.2807,
+    "share_rental_investor": 0.0534
+   },
+   "2012": {
+    "sf_starts_thousands": 535.0,
+    "built_for_sale": 373.0,
+    "contractor_built": 82.0,
+    "owner_built": 47.0,
+    "built_for_rent_residual": 33.0,
+    "share_for_sale_builder": 0.6972,
+    "share_owner_commissioned": 0.2411,
+    "share_rental_investor": 0.0617
+   },
+   "2013": {
+    "sf_starts_thousands": 618.0,
+    "built_for_sale": 457.0,
+    "contractor_built": 91.0,
+    "owner_built": 45.0,
+    "built_for_rent_residual": 25.0,
+    "share_for_sale_builder": 0.7395,
+    "share_owner_commissioned": 0.2201,
+    "share_rental_investor": 0.0405
+   },
+   "2014": {
+    "sf_starts_thousands": 648.0,
+    "built_for_sale": 460.0,
+    "contractor_built": 110.0,
+    "owner_built": 50.0,
+    "built_for_rent_residual": 28.0,
+    "share_for_sale_builder": 0.7099,
+    "share_owner_commissioned": 0.2469,
+    "share_rental_investor": 0.0432
+   },
+   "2015": {
+    "sf_starts_thousands": 715.0,
+    "built_for_sale": 526.0,
+    "contractor_built": 109.0,
+    "owner_built": 50.0,
+    "built_for_rent_residual": 30.0,
+    "share_for_sale_builder": 0.7357,
+    "share_owner_commissioned": 0.2224,
+    "share_rental_investor": 0.042
+   },
+   "2016": {
+    "sf_starts_thousands": 782.0,
+    "built_for_sale": 579.0,
+    "contractor_built": 116.0,
+    "owner_built": 49.0,
+    "built_for_rent_residual": 38.0,
+    "share_for_sale_builder": 0.7404,
+    "share_owner_commissioned": 0.211,
+    "share_rental_investor": 0.0486
+   },
+   "2017": {
+    "sf_starts_thousands": 849.0,
+    "built_for_sale": 635.0,
+    "contractor_built": 116.0,
+    "owner_built": 55.0,
+    "built_for_rent_residual": 43.0,
+    "share_for_sale_builder": 0.7479,
+    "share_owner_commissioned": 0.2014,
+    "share_rental_investor": 0.0506
+   },
+   "2018": {
+    "sf_starts_thousands": 876.0,
+    "built_for_sale": 660.0,
+    "contractor_built": 119.0,
+    "owner_built": 51.0,
+    "built_for_rent_residual": 46.0,
+    "share_for_sale_builder": 0.7534,
+    "share_owner_commissioned": 0.1941,
+    "share_rental_investor": 0.0525
+   },
+   "2019": {
+    "sf_starts_thousands": 888.0,
+    "built_for_sale": 669.0,
+    "contractor_built": 124.0,
+    "owner_built": 55.0,
+    "built_for_rent_residual": 40.0,
+    "share_for_sale_builder": 0.7534,
+    "share_owner_commissioned": 0.2016,
+    "share_rental_investor": 0.045
+   },
+   "2020": {
+    "sf_starts_thousands": 990.0,
+    "built_for_sale": 764.0,
+    "contractor_built": 123.0,
+    "owner_built": 53.0,
+    "built_for_rent_residual": 50.0,
+    "share_for_sale_builder": 0.7717,
+    "share_owner_commissioned": 0.1778,
+    "share_rental_investor": 0.0505
+   },
+   "2021": {
+    "sf_starts_thousands": 1127.0,
+    "built_for_sale": 868.0,
+    "contractor_built": 140.0,
+    "owner_built": 59.0,
+    "built_for_rent_residual": 60.0,
+    "share_for_sale_builder": 0.7702,
+    "share_owner_commissioned": 0.1766,
+    "share_rental_investor": 0.0532
+   },
+   "2022": {
+    "sf_starts_thousands": 1005.0,
+    "built_for_sale": 720.0,
+    "contractor_built": 146.0,
+    "owner_built": 58.0,
+    "built_for_rent_residual": 81.0,
+    "share_for_sale_builder": 0.7164,
+    "share_owner_commissioned": 0.203,
+    "share_rental_investor": 0.0806
+   },
+   "2023": {
+    "sf_starts_thousands": 948.0,
+    "built_for_sale": 680.0,
+    "contractor_built": 123.0,
+    "owner_built": 55.0,
+    "built_for_rent_residual": 90.0,
+    "share_for_sale_builder": 0.7173,
+    "share_owner_commissioned": 0.1878,
+    "share_rental_investor": 0.0949
+   },
+   "2024": {
+    "sf_starts_thousands": 1013.0,
+    "built_for_sale": 742.0,
+    "contractor_built": 127.0,
+    "owner_built": 51.0,
+    "built_for_rent_residual": 93.0,
+    "share_for_sale_builder": 0.7325,
+    "share_owner_commissioned": 0.1757,
+    "share_rental_investor": 0.0918
+   },
+   "2025": {
+    "sf_starts_thousands": 940.0,
+    "built_for_sale": 675.0,
+    "contractor_built": 131.0,
+    "owner_built": 55.0,
+    "built_for_rent_residual": 79.0,
+    "share_for_sale_builder": 0.7181,
+    "share_owner_commissioned": 0.1979,
+    "share_rental_investor": 0.084
+   }
+  },
+  "Northeast": {
+   "1999": {
+    "sf_starts_thousands": 126.0,
+    "built_for_sale": 79.0,
+    "contractor_built": 26.0,
+    "owner_built": 17.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.627,
+    "share_owner_commissioned": 0.3413,
+    "share_rental_investor": 0.0317
+   },
+   "2000": {
+    "sf_starts_thousands": 118.0,
+    "built_for_sale": 73.0,
+    "contractor_built": 25.0,
+    "owner_built": 17.0,
+    "built_for_rent_residual": 3.0,
+    "share_for_sale_builder": 0.6186,
+    "share_owner_commissioned": 0.3559,
+    "share_rental_investor": 0.0254
+   },
+   "2001": {
+    "sf_starts_thousands": 111.0,
+    "built_for_sale": 65.0,
+    "contractor_built": 24.0,
+    "owner_built": 18.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.5856,
+    "share_owner_commissioned": 0.3784,
+    "share_rental_investor": 0.036
+   },
+   "2002": {
+    "sf_starts_thousands": 118.0,
+    "built_for_sale": 72.0,
+    "contractor_built": 24.0,
+    "owner_built": 19.0,
+    "built_for_rent_residual": 3.0,
+    "share_for_sale_builder": 0.6102,
+    "share_owner_commissioned": 0.3644,
+    "share_rental_investor": 0.0254
+   },
+   "2003": {
+    "sf_starts_thousands": 116.0,
+    "built_for_sale": 73.0,
+    "contractor_built": 23.0,
+    "owner_built": 16.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.6293,
+    "share_owner_commissioned": 0.3362,
+    "share_rental_investor": 0.0345
+   },
+   "2004": {
+    "sf_starts_thousands": 128.0,
+    "built_for_sale": 87.0,
+    "contractor_built": 24.0,
+    "owner_built": 15.0,
+    "built_for_rent_residual": 2.0,
+    "share_for_sale_builder": 0.6797,
+    "share_owner_commissioned": 0.3047,
+    "share_rental_investor": 0.0156
+   },
+   "2005": {
+    "sf_starts_thousands": 138.0,
+    "built_for_sale": 94.0,
+    "contractor_built": 26.0,
+    "owner_built": 14.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.6812,
+    "share_owner_commissioned": 0.2899,
+    "share_rental_investor": 0.029
+   },
+   "2006": {
+    "sf_starts_thousands": 118.0,
+    "built_for_sale": 77.0,
+    "contractor_built": 25.0,
+    "owner_built": 14.0,
+    "built_for_rent_residual": 2.0,
+    "share_for_sale_builder": 0.6525,
+    "share_owner_commissioned": 0.3305,
+    "share_rental_investor": 0.0169
+   },
+   "2007": {
+    "sf_starts_thousands": 93.0,
+    "built_for_sale": 60.0,
+    "contractor_built": 19.0,
+    "owner_built": 10.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.6452,
+    "share_owner_commissioned": 0.3118,
+    "share_rental_investor": 0.043
+   },
+   "2008": {
+    "sf_starts_thousands": 63.0,
+    "built_for_sale": 34.0,
+    "contractor_built": 18.0,
+    "owner_built": 9.0,
+    "built_for_rent_residual": 2.0,
+    "share_for_sale_builder": 0.5397,
+    "share_owner_commissioned": 0.4286,
+    "share_rental_investor": 0.0317
+   },
+   "2009": {
+    "sf_starts_thousands": 44.0,
+    "built_for_sale": 24.0,
+    "contractor_built": 12.0,
+    "owner_built": 6.0,
+    "built_for_rent_residual": 2.0,
+    "share_for_sale_builder": 0.5455,
+    "share_owner_commissioned": 0.4091,
+    "share_rental_investor": 0.0455
+   },
+   "2010": {
+    "sf_starts_thousands": 52.0,
+    "built_for_sale": 30.0,
+    "contractor_built": 12.0,
+    "owner_built": 6.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.5769,
+    "share_owner_commissioned": 0.3462,
+    "share_rental_investor": 0.0769
+   },
+   "2011": {
+    "sf_starts_thousands": 41.0,
+    "built_for_sale": 23.0,
+    "contractor_built": 11.0,
+    "owner_built": 6.0,
+    "built_for_rent_residual": 1.0,
+    "share_for_sale_builder": 0.561,
+    "share_owner_commissioned": 0.4146,
+    "share_rental_investor": 0.0244
+   },
+   "2012": {
+    "sf_starts_thousands": 46.0,
+    "built_for_sale": 26.0,
+    "contractor_built": 11.0,
+    "owner_built": 5.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.5652,
+    "share_owner_commissioned": 0.3478,
+    "share_rental_investor": 0.087
+   },
+   "2013": {
+    "sf_starts_thousands": 55.0,
+    "built_for_sale": 33.0,
+    "contractor_built": 13.0,
+    "owner_built": 6.0,
+    "built_for_rent_residual": 3.0,
+    "share_for_sale_builder": 0.6,
+    "share_owner_commissioned": 0.3455,
+    "share_rental_investor": 0.0545
+   },
+   "2014": {
+    "sf_starts_thousands": 51.0,
+    "built_for_sale": 29.0,
+    "contractor_built": 13.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 2.0,
+    "share_for_sale_builder": 0.5686,
+    "share_owner_commissioned": 0.3922,
+    "share_rental_investor": 0.0392
+   },
+   "2015": {
+    "sf_starts_thousands": 55.0,
+    "built_for_sale": 31.0,
+    "contractor_built": 13.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.5636,
+    "share_owner_commissioned": 0.3636,
+    "share_rental_investor": 0.0727
+   },
+   "2016": {
+    "sf_starts_thousands": 60.0,
+    "built_for_sale": 36.0,
+    "contractor_built": 14.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 3.0,
+    "share_for_sale_builder": 0.6,
+    "share_owner_commissioned": 0.35,
+    "share_rental_investor": 0.05
+   },
+   "2017": {
+    "sf_starts_thousands": 62.0,
+    "built_for_sale": 37.0,
+    "contractor_built": 13.0,
+    "owner_built": 8.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.5968,
+    "share_owner_commissioned": 0.3387,
+    "share_rental_investor": 0.0645
+   },
+   "2018": {
+    "sf_starts_thousands": 64.0,
+    "built_for_sale": 36.0,
+    "contractor_built": 15.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 6.0,
+    "share_for_sale_builder": 0.5625,
+    "share_owner_commissioned": 0.3438,
+    "share_rental_investor": 0.0938
+   },
+   "2019": {
+    "sf_starts_thousands": 57.0,
+    "built_for_sale": 33.0,
+    "contractor_built": 15.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 2.0,
+    "share_for_sale_builder": 0.5789,
+    "share_owner_commissioned": 0.386,
+    "share_rental_investor": 0.0351
+   },
+   "2020": {
+    "sf_starts_thousands": 60.0,
+    "built_for_sale": 31.0,
+    "contractor_built": 17.0,
+    "owner_built": 8.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.5167,
+    "share_owner_commissioned": 0.4167,
+    "share_rental_investor": 0.0667
+   },
+   "2021": {
+    "sf_starts_thousands": 68.0,
+    "built_for_sale": 42.0,
+    "contractor_built": 18.0,
+    "owner_built": 6.0,
+    "built_for_rent_residual": 2.0,
+    "share_for_sale_builder": 0.6176,
+    "share_owner_commissioned": 0.3529,
+    "share_rental_investor": 0.0294
+   },
+   "2022": {
+    "sf_starts_thousands": 63.0,
+    "built_for_sale": 34.0,
+    "contractor_built": 17.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 5.0,
+    "share_for_sale_builder": 0.5397,
+    "share_owner_commissioned": 0.381,
+    "share_rental_investor": 0.0794
+   },
+   "2023": {
+    "sf_starts_thousands": 61.0,
+    "built_for_sale": 37.0,
+    "contractor_built": 13.0,
+    "owner_built": 6.0,
+    "built_for_rent_residual": 5.0,
+    "share_for_sale_builder": 0.6066,
+    "share_owner_commissioned": 0.3115,
+    "share_rental_investor": 0.082
+   },
+   "2024": {
+    "sf_starts_thousands": 70.0,
+    "built_for_sale": 37.0,
+    "contractor_built": 17.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 9.0,
+    "share_for_sale_builder": 0.5286,
+    "share_owner_commissioned": 0.3429,
+    "share_rental_investor": 0.1286
+   },
+   "2025": {
+    "sf_starts_thousands": 64.0,
+    "built_for_sale": 37.0,
+    "contractor_built": 17.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 3.0,
+    "share_for_sale_builder": 0.5781,
+    "share_owner_commissioned": 0.375,
+    "share_rental_investor": 0.0469
+   }
+  },
+  "Midwest": {
+   "1999": {
+    "sf_starts_thousands": 289.0,
+    "built_for_sale": 174.0,
+    "contractor_built": 56.0,
+    "owner_built": 48.0,
+    "built_for_rent_residual": 11.0,
+    "share_for_sale_builder": 0.6021,
+    "share_owner_commissioned": 0.3599,
+    "share_rental_investor": 0.0381
+   },
+   "2000": {
+    "sf_starts_thousands": 260.0,
+    "built_for_sale": 159.0,
+    "contractor_built": 49.0,
+    "owner_built": 41.0,
+    "built_for_rent_residual": 11.0,
+    "share_for_sale_builder": 0.6115,
+    "share_owner_commissioned": 0.3462,
+    "share_rental_investor": 0.0423
+   },
+   "2001": {
+    "sf_starts_thousands": 269.0,
+    "built_for_sale": 173.0,
+    "contractor_built": 51.0,
+    "owner_built": 37.0,
+    "built_for_rent_residual": 8.0,
+    "share_for_sale_builder": 0.6431,
+    "share_owner_commissioned": 0.3271,
+    "share_rental_investor": 0.0297
+   },
+   "2002": {
+    "sf_starts_thousands": 277.0,
+    "built_for_sale": 190.0,
+    "contractor_built": 49.0,
+    "owner_built": 31.0,
+    "built_for_rent_residual": 7.0,
+    "share_for_sale_builder": 0.6859,
+    "share_owner_commissioned": 0.2888,
+    "share_rental_investor": 0.0253
+   },
+   "2003": {
+    "sf_starts_thousands": 309.0,
+    "built_for_sale": 211.0,
+    "contractor_built": 54.0,
+    "owner_built": 34.0,
+    "built_for_rent_residual": 10.0,
+    "share_for_sale_builder": 0.6828,
+    "share_owner_commissioned": 0.2848,
+    "share_rental_investor": 0.0324
+   },
+   "2004": {
+    "sf_starts_thousands": 306.0,
+    "built_for_sale": 221.0,
+    "contractor_built": 41.0,
+    "owner_built": 34.0,
+    "built_for_rent_residual": 10.0,
+    "share_for_sale_builder": 0.7222,
+    "share_owner_commissioned": 0.2451,
+    "share_rental_investor": 0.0327
+   },
+   "2005": {
+    "sf_starts_thousands": 306.0,
+    "built_for_sale": 207.0,
+    "contractor_built": 53.0,
+    "owner_built": 38.0,
+    "built_for_rent_residual": 8.0,
+    "share_for_sale_builder": 0.6765,
+    "share_owner_commissioned": 0.2974,
+    "share_rental_investor": 0.0261
+   },
+   "2006": {
+    "sf_starts_thousands": 235.0,
+    "built_for_sale": 157.0,
+    "contractor_built": 39.0,
+    "owner_built": 30.0,
+    "built_for_rent_residual": 9.0,
+    "share_for_sale_builder": 0.6681,
+    "share_owner_commissioned": 0.2936,
+    "share_rental_investor": 0.0383
+   },
+   "2007": {
+    "sf_starts_thousands": 171.0,
+    "built_for_sale": 105.0,
+    "contractor_built": 33.0,
+    "owner_built": 28.0,
+    "built_for_rent_residual": 5.0,
+    "share_for_sale_builder": 0.614,
+    "share_owner_commissioned": 0.3567,
+    "share_rental_investor": 0.0292
+   },
+   "2008": {
+    "sf_starts_thousands": 102.0,
+    "built_for_sale": 57.0,
+    "contractor_built": 22.0,
+    "owner_built": 18.0,
+    "built_for_rent_residual": 5.0,
+    "share_for_sale_builder": 0.5588,
+    "share_owner_commissioned": 0.3922,
+    "share_rental_investor": 0.049
+   },
+   "2009": {
+    "sf_starts_thousands": 76.0,
+    "built_for_sale": 40.0,
+    "contractor_built": 18.0,
+    "owner_built": 15.0,
+    "built_for_rent_residual": 3.0,
+    "share_for_sale_builder": 0.5263,
+    "share_owner_commissioned": 0.4342,
+    "share_rental_investor": 0.0395
+   },
+   "2010": {
+    "sf_starts_thousands": 79.0,
+    "built_for_sale": 39.0,
+    "contractor_built": 19.0,
+    "owner_built": 15.0,
+    "built_for_rent_residual": 6.0,
+    "share_for_sale_builder": 0.4937,
+    "share_owner_commissioned": 0.4304,
+    "share_rental_investor": 0.0759
+   },
+   "2011": {
+    "sf_starts_thousands": 74.0,
+    "built_for_sale": 40.0,
+    "contractor_built": 17.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 6.0,
+    "share_for_sale_builder": 0.5405,
+    "share_owner_commissioned": 0.3784,
+    "share_rental_investor": 0.0811
+   },
+   "2012": {
+    "sf_starts_thousands": 92.0,
+    "built_for_sale": 53.0,
+    "contractor_built": 21.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 7.0,
+    "share_for_sale_builder": 0.5761,
+    "share_owner_commissioned": 0.3478,
+    "share_rental_investor": 0.0761
+   },
+   "2013": {
+    "sf_starts_thousands": 102.0,
+    "built_for_sale": 65.0,
+    "contractor_built": 23.0,
+    "owner_built": 10.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.6373,
+    "share_owner_commissioned": 0.3235,
+    "share_rental_investor": 0.0392
+   },
+   "2014": {
+    "sf_starts_thousands": 106.0,
+    "built_for_sale": 59.0,
+    "contractor_built": 28.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 8.0,
+    "share_for_sale_builder": 0.5566,
+    "share_owner_commissioned": 0.3679,
+    "share_rental_investor": 0.0755
+   },
+   "2015": {
+    "sf_starts_thousands": 107.0,
+    "built_for_sale": 62.0,
+    "contractor_built": 25.0,
+    "owner_built": 12.0,
+    "built_for_rent_residual": 8.0,
+    "share_for_sale_builder": 0.5794,
+    "share_owner_commissioned": 0.3458,
+    "share_rental_investor": 0.0748
+   },
+   "2016": {
+    "sf_starts_thousands": 121.0,
+    "built_for_sale": 71.0,
+    "contractor_built": 29.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 10.0,
+    "share_for_sale_builder": 0.5868,
+    "share_owner_commissioned": 0.3306,
+    "share_rental_investor": 0.0826
+   },
+   "2017": {
+    "sf_starts_thousands": 130.0,
+    "built_for_sale": 78.0,
+    "contractor_built": 31.0,
+    "owner_built": 12.0,
+    "built_for_rent_residual": 9.0,
+    "share_for_sale_builder": 0.6,
+    "share_owner_commissioned": 0.3308,
+    "share_rental_investor": 0.0692
+   },
+   "2018": {
+    "sf_starts_thousands": 123.0,
+    "built_for_sale": 75.0,
+    "contractor_built": 27.0,
+    "owner_built": 10.0,
+    "built_for_rent_residual": 11.0,
+    "share_for_sale_builder": 0.6098,
+    "share_owner_commissioned": 0.3008,
+    "share_rental_investor": 0.0894
+   },
+   "2019": {
+    "sf_starts_thousands": 120.0,
+    "built_for_sale": 71.0,
+    "contractor_built": 28.0,
+    "owner_built": 12.0,
+    "built_for_rent_residual": 9.0,
+    "share_for_sale_builder": 0.5917,
+    "share_owner_commissioned": 0.3333,
+    "share_rental_investor": 0.075
+   },
+   "2020": {
+    "sf_starts_thousands": 136.0,
+    "built_for_sale": 82.0,
+    "contractor_built": 32.0,
+    "owner_built": 10.0,
+    "built_for_rent_residual": 12.0,
+    "share_for_sale_builder": 0.6029,
+    "share_owner_commissioned": 0.3088,
+    "share_rental_investor": 0.0882
+   },
+   "2021": {
+    "sf_starts_thousands": 148.0,
+    "built_for_sale": 98.0,
+    "contractor_built": 29.0,
+    "owner_built": 13.0,
+    "built_for_rent_residual": 8.0,
+    "share_for_sale_builder": 0.6622,
+    "share_owner_commissioned": 0.2838,
+    "share_rental_investor": 0.0541
+   },
+   "2022": {
+    "sf_starts_thousands": 130.0,
+    "built_for_sale": 72.0,
+    "contractor_built": 31.0,
+    "owner_built": 12.0,
+    "built_for_rent_residual": 15.0,
+    "share_for_sale_builder": 0.5538,
+    "share_owner_commissioned": 0.3308,
+    "share_rental_investor": 0.1154
+   },
+   "2023": {
+    "sf_starts_thousands": 118.0,
+    "built_for_sale": 68.0,
+    "contractor_built": 25.0,
+    "owner_built": 10.0,
+    "built_for_rent_residual": 15.0,
+    "share_for_sale_builder": 0.5763,
+    "share_owner_commissioned": 0.2966,
+    "share_rental_investor": 0.1271
+   },
+   "2024": {
+    "sf_starts_thousands": 131.0,
+    "built_for_sale": 83.0,
+    "contractor_built": 28.0,
+    "owner_built": 9.0,
+    "built_for_rent_residual": 11.0,
+    "share_for_sale_builder": 0.6336,
+    "share_owner_commissioned": 0.2824,
+    "share_rental_investor": 0.084
+   },
+   "2025": {
+    "sf_starts_thousands": 133.0,
+    "built_for_sale": 84.0,
+    "contractor_built": 27.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 11.0,
+    "share_for_sale_builder": 0.6316,
+    "share_owner_commissioned": 0.2857,
+    "share_rental_investor": 0.0827
+   }
+  },
+  "South": {
+   "1999": {
+    "sf_starts_thousands": 580.0,
+    "built_for_sale": 414.0,
+    "contractor_built": 95.0,
+    "owner_built": 53.0,
+    "built_for_rent_residual": 18.0,
+    "share_for_sale_builder": 0.7138,
+    "share_owner_commissioned": 0.2552,
+    "share_rental_investor": 0.031
+   },
+   "2000": {
+    "sf_starts_thousands": 556.0,
+    "built_for_sale": 402.0,
+    "contractor_built": 91.0,
+    "owner_built": 46.0,
+    "built_for_rent_residual": 17.0,
+    "share_for_sale_builder": 0.723,
+    "share_owner_commissioned": 0.2464,
+    "share_rental_investor": 0.0306
+   },
+   "2001": {
+    "sf_starts_thousands": 590.0,
+    "built_for_sale": 436.0,
+    "contractor_built": 83.0,
+    "owner_built": 49.0,
+    "built_for_rent_residual": 22.0,
+    "share_for_sale_builder": 0.739,
+    "share_owner_commissioned": 0.2237,
+    "share_rental_investor": 0.0373
+   },
+   "2002": {
+    "sf_starts_thousands": 628.0,
+    "built_for_sale": 469.0,
+    "contractor_built": 92.0,
+    "owner_built": 46.0,
+    "built_for_rent_residual": 21.0,
+    "share_for_sale_builder": 0.7468,
+    "share_owner_commissioned": 0.2197,
+    "share_rental_investor": 0.0334
+   },
+   "2003": {
+    "sf_starts_thousands": 686.0,
+    "built_for_sale": 524.0,
+    "contractor_built": 90.0,
+    "owner_built": 49.0,
+    "built_for_rent_residual": 23.0,
+    "share_for_sale_builder": 0.7638,
+    "share_owner_commissioned": 0.2026,
+    "share_rental_investor": 0.0335
+   },
+   "2004": {
+    "sf_starts_thousands": 743.0,
+    "built_for_sale": 574.0,
+    "contractor_built": 96.0,
+    "owner_built": 49.0,
+    "built_for_rent_residual": 24.0,
+    "share_for_sale_builder": 0.7725,
+    "share_owner_commissioned": 0.1952,
+    "share_rental_investor": 0.0323
+   },
+   "2005": {
+    "sf_starts_thousands": 831.0,
+    "built_for_sale": 690.0,
+    "contractor_built": 78.0,
+    "owner_built": 48.0,
+    "built_for_rent_residual": 15.0,
+    "share_for_sale_builder": 0.8303,
+    "share_owner_commissioned": 0.1516,
+    "share_rental_investor": 0.0181
+   },
+   "2006": {
+    "sf_starts_thousands": 757.0,
+    "built_for_sale": 596.0,
+    "contractor_built": 93.0,
+    "owner_built": 48.0,
+    "built_for_rent_residual": 20.0,
+    "share_for_sale_builder": 0.7873,
+    "share_owner_commissioned": 0.1863,
+    "share_rental_investor": 0.0264
+   },
+   "2007": {
+    "sf_starts_thousands": 540.0,
+    "built_for_sale": 413.0,
+    "contractor_built": 74.0,
+    "owner_built": 40.0,
+    "built_for_rent_residual": 13.0,
+    "share_for_sale_builder": 0.7648,
+    "share_owner_commissioned": 0.2111,
+    "share_rental_investor": 0.0241
+   },
+   "2008": {
+    "sf_starts_thousands": 324.0,
+    "built_for_sale": 225.0,
+    "contractor_built": 48.0,
+    "owner_built": 33.0,
+    "built_for_rent_residual": 18.0,
+    "share_for_sale_builder": 0.6944,
+    "share_owner_commissioned": 0.25,
+    "share_rental_investor": 0.0556
+   },
+   "2009": {
+    "sf_starts_thousands": 232.0,
+    "built_for_sale": 163.0,
+    "contractor_built": 42.0,
+    "owner_built": 21.0,
+    "built_for_rent_residual": 6.0,
+    "share_for_sale_builder": 0.7026,
+    "share_owner_commissioned": 0.2716,
+    "share_rental_investor": 0.0259
+   },
+   "2010": {
+    "sf_starts_thousands": 247.0,
+    "built_for_sale": 169.0,
+    "contractor_built": 39.0,
+    "owner_built": 26.0,
+    "built_for_rent_residual": 13.0,
+    "share_for_sale_builder": 0.6842,
+    "share_owner_commissioned": 0.2632,
+    "share_rental_investor": 0.0526
+   },
+   "2011": {
+    "sf_starts_thousands": 229.0,
+    "built_for_sale": 158.0,
+    "contractor_built": 35.0,
+    "owner_built": 25.0,
+    "built_for_rent_residual": 11.0,
+    "share_for_sale_builder": 0.69,
+    "share_owner_commissioned": 0.262,
+    "share_rental_investor": 0.048
+   },
+   "2012": {
+    "sf_starts_thousands": 283.0,
+    "built_for_sale": 199.0,
+    "contractor_built": 41.0,
+    "owner_built": 24.0,
+    "built_for_rent_residual": 19.0,
+    "share_for_sale_builder": 0.7032,
+    "share_owner_commissioned": 0.2297,
+    "share_rental_investor": 0.0671
+   },
+   "2013": {
+    "sf_starts_thousands": 326.0,
+    "built_for_sale": 250.0,
+    "contractor_built": 41.0,
+    "owner_built": 21.0,
+    "built_for_rent_residual": 14.0,
+    "share_for_sale_builder": 0.7669,
+    "share_owner_commissioned": 0.1902,
+    "share_rental_investor": 0.0429
+   },
+   "2014": {
+    "sf_starts_thousands": 346.0,
+    "built_for_sale": 255.0,
+    "contractor_built": 54.0,
+    "owner_built": 23.0,
+    "built_for_rent_residual": 14.0,
+    "share_for_sale_builder": 0.737,
+    "share_owner_commissioned": 0.2225,
+    "share_rental_investor": 0.0405
+   },
+   "2015": {
+    "sf_starts_thousands": 387.0,
+    "built_for_sale": 295.0,
+    "contractor_built": 55.0,
+    "owner_built": 23.0,
+    "built_for_rent_residual": 14.0,
+    "share_for_sale_builder": 0.7623,
+    "share_owner_commissioned": 0.2016,
+    "share_rental_investor": 0.0362
+   },
+   "2016": {
+    "sf_starts_thousands": 421.0,
+    "built_for_sale": 326.0,
+    "contractor_built": 55.0,
+    "owner_built": 22.0,
+    "built_for_rent_residual": 18.0,
+    "share_for_sale_builder": 0.7743,
+    "share_owner_commissioned": 0.1829,
+    "share_rental_investor": 0.0428
+   },
+   "2017": {
+    "sf_starts_thousands": 453.0,
+    "built_for_sale": 355.0,
+    "contractor_built": 54.0,
+    "owner_built": 24.0,
+    "built_for_rent_residual": 20.0,
+    "share_for_sale_builder": 0.7837,
+    "share_owner_commissioned": 0.1722,
+    "share_rental_investor": 0.0442
+   },
+   "2018": {
+    "sf_starts_thousands": 466.0,
+    "built_for_sale": 368.0,
+    "contractor_built": 54.0,
+    "owner_built": 23.0,
+    "built_for_rent_residual": 21.0,
+    "share_for_sale_builder": 0.7897,
+    "share_owner_commissioned": 0.1652,
+    "share_rental_investor": 0.0451
+   },
+   "2019": {
+    "sf_starts_thousands": 497.0,
+    "built_for_sale": 394.0,
+    "contractor_built": 60.0,
+    "owner_built": 26.0,
+    "built_for_rent_residual": 17.0,
+    "share_for_sale_builder": 0.7928,
+    "share_owner_commissioned": 0.173,
+    "share_rental_investor": 0.0342
+   },
+   "2020": {
+    "sf_starts_thousands": 553.0,
+    "built_for_sale": 452.0,
+    "contractor_built": 53.0,
+    "owner_built": 24.0,
+    "built_for_rent_residual": 24.0,
+    "share_for_sale_builder": 0.8174,
+    "share_owner_commissioned": 0.1392,
+    "share_rental_investor": 0.0434
+   },
+   "2021": {
+    "sf_starts_thousands": 644.0,
+    "built_for_sale": 510.0,
+    "contractor_built": 67.0,
+    "owner_built": 29.0,
+    "built_for_rent_residual": 38.0,
+    "share_for_sale_builder": 0.7919,
+    "share_owner_commissioned": 0.1491,
+    "share_rental_investor": 0.059
+   },
+   "2022": {
+    "sf_starts_thousands": 581.0,
+    "built_for_sale": 438.0,
+    "contractor_built": 70.0,
+    "owner_built": 29.0,
+    "built_for_rent_residual": 44.0,
+    "share_for_sale_builder": 0.7539,
+    "share_owner_commissioned": 0.1704,
+    "share_rental_investor": 0.0757
+   },
+   "2023": {
+    "sf_starts_thousands": 564.0,
+    "built_for_sale": 422.0,
+    "contractor_built": 62.0,
+    "owner_built": 28.0,
+    "built_for_rent_residual": 52.0,
+    "share_for_sale_builder": 0.7482,
+    "share_owner_commissioned": 0.1596,
+    "share_rental_investor": 0.0922
+   },
+   "2024": {
+    "sf_starts_thousands": 589.0,
+    "built_for_sale": 451.0,
+    "contractor_built": 60.0,
+    "owner_built": 24.0,
+    "built_for_rent_residual": 54.0,
+    "share_for_sale_builder": 0.7657,
+    "share_owner_commissioned": 0.1426,
+    "share_rental_investor": 0.0917
+   },
+   "2025": {
+    "sf_starts_thousands": 540.0,
+    "built_for_sale": 406.0,
+    "contractor_built": 64.0,
+    "owner_built": 25.0,
+    "built_for_rent_residual": 45.0,
+    "share_for_sale_builder": 0.7519,
+    "share_owner_commissioned": 0.1648,
+    "share_rental_investor": 0.0833
+   }
+  },
+  "West": {
+   "1999": {
+    "sf_starts_thousands": 308.0,
+    "built_for_sale": 246.0,
+    "contractor_built": 32.0,
+    "owner_built": 24.0,
+    "built_for_rent_residual": 6.0,
+    "share_for_sale_builder": 0.7987,
+    "share_owner_commissioned": 0.1818,
+    "share_rental_investor": 0.0195
+   },
+   "2000": {
+    "sf_starts_thousands": 297.0,
+    "built_for_sale": 238.0,
+    "contractor_built": 30.0,
+    "owner_built": 24.0,
+    "built_for_rent_residual": 5.0,
+    "share_for_sale_builder": 0.8013,
+    "share_owner_commissioned": 0.1818,
+    "share_rental_investor": 0.0168
+   },
+   "2001": {
+    "sf_starts_thousands": 303.0,
+    "built_for_sale": 244.0,
+    "contractor_built": 28.0,
+    "owner_built": 25.0,
+    "built_for_rent_residual": 6.0,
+    "share_for_sale_builder": 0.8053,
+    "share_owner_commissioned": 0.1749,
+    "share_rental_investor": 0.0198
+   },
+   "2002": {
+    "sf_starts_thousands": 336.0,
+    "built_for_sale": 269.0,
+    "contractor_built": 33.0,
+    "owner_built": 28.0,
+    "built_for_rent_residual": 6.0,
+    "share_for_sale_builder": 0.8006,
+    "share_owner_commissioned": 0.1815,
+    "share_rental_investor": 0.0179
+   },
+   "2003": {
+    "sf_starts_thousands": 388.0,
+    "built_for_sale": 312.0,
+    "contractor_built": 38.0,
+    "owner_built": 28.0,
+    "built_for_rent_residual": 10.0,
+    "share_for_sale_builder": 0.8041,
+    "share_owner_commissioned": 0.1701,
+    "share_rental_investor": 0.0258
+   },
+   "2004": {
+    "sf_starts_thousands": 433.0,
+    "built_for_sale": 358.0,
+    "contractor_built": 37.0,
+    "owner_built": 32.0,
+    "built_for_rent_residual": 6.0,
+    "share_for_sale_builder": 0.8268,
+    "share_owner_commissioned": 0.1594,
+    "share_rental_investor": 0.0139
+   },
+   "2005": {
+    "sf_starts_thousands": 441.0,
+    "built_for_sale": 367.0,
+    "contractor_built": 39.0,
+    "owner_built": 28.0,
+    "built_for_rent_residual": 7.0,
+    "share_for_sale_builder": 0.8322,
+    "share_owner_commissioned": 0.1519,
+    "share_rental_investor": 0.0159
+   },
+   "2006": {
+    "sf_starts_thousands": 356.0,
+    "built_for_sale": 290.0,
+    "contractor_built": 32.0,
+    "owner_built": 28.0,
+    "built_for_rent_residual": 6.0,
+    "share_for_sale_builder": 0.8146,
+    "share_owner_commissioned": 0.1685,
+    "share_rental_investor": 0.0169
+   },
+   "2007": {
+    "sf_starts_thousands": 242.0,
+    "built_for_sale": 183.0,
+    "contractor_built": 26.0,
+    "owner_built": 26.0,
+    "built_for_rent_residual": 7.0,
+    "share_for_sale_builder": 0.7562,
+    "share_owner_commissioned": 0.2149,
+    "share_rental_investor": 0.0289
+   },
+   "2008": {
+    "sf_starts_thousands": 133.0,
+    "built_for_sale": 92.0,
+    "contractor_built": 20.0,
+    "owner_built": 14.0,
+    "built_for_rent_residual": 7.0,
+    "share_for_sale_builder": 0.6917,
+    "share_owner_commissioned": 0.2556,
+    "share_rental_investor": 0.0526
+   },
+   "2009": {
+    "sf_starts_thousands": 93.0,
+    "built_for_sale": 70.0,
+    "contractor_built": 11.0,
+    "owner_built": 8.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.7527,
+    "share_owner_commissioned": 0.2043,
+    "share_rental_investor": 0.043
+   },
+   "2010": {
+    "sf_starts_thousands": 93.0,
+    "built_for_sale": 68.0,
+    "contractor_built": 13.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 5.0,
+    "share_for_sale_builder": 0.7312,
+    "share_owner_commissioned": 0.2151,
+    "share_rental_investor": 0.0538
+   },
+   "2011": {
+    "sf_starts_thousands": 86.0,
+    "built_for_sale": 66.0,
+    "contractor_built": 11.0,
+    "owner_built": 6.0,
+    "built_for_rent_residual": 3.0,
+    "share_for_sale_builder": 0.7674,
+    "share_owner_commissioned": 0.1977,
+    "share_rental_investor": 0.0349
+   },
+   "2012": {
+    "sf_starts_thousands": 114.0,
+    "built_for_sale": 95.0,
+    "contractor_built": 10.0,
+    "owner_built": 6.0,
+    "built_for_rent_residual": 3.0,
+    "share_for_sale_builder": 0.8333,
+    "share_owner_commissioned": 0.1404,
+    "share_rental_investor": 0.0263
+   },
+   "2013": {
+    "sf_starts_thousands": 134.0,
+    "built_for_sale": 110.0,
+    "contractor_built": 14.0,
+    "owner_built": 7.0,
+    "built_for_rent_residual": 3.0,
+    "share_for_sale_builder": 0.8209,
+    "share_owner_commissioned": 0.1567,
+    "share_rental_investor": 0.0224
+   },
+   "2014": {
+    "sf_starts_thousands": 145.0,
+    "built_for_sale": 116.0,
+    "contractor_built": 15.0,
+    "owner_built": 9.0,
+    "built_for_rent_residual": 5.0,
+    "share_for_sale_builder": 0.8,
+    "share_owner_commissioned": 0.1655,
+    "share_rental_investor": 0.0345
+   },
+   "2015": {
+    "sf_starts_thousands": 165.0,
+    "built_for_sale": 138.0,
+    "contractor_built": 15.0,
+    "owner_built": 8.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.8364,
+    "share_owner_commissioned": 0.1394,
+    "share_rental_investor": 0.0242
+   },
+   "2016": {
+    "sf_starts_thousands": 179.0,
+    "built_for_sale": 147.0,
+    "contractor_built": 19.0,
+    "owner_built": 9.0,
+    "built_for_rent_residual": 4.0,
+    "share_for_sale_builder": 0.8212,
+    "share_owner_commissioned": 0.1564,
+    "share_rental_investor": 0.0223
+   },
+   "2017": {
+    "sf_starts_thousands": 204.0,
+    "built_for_sale": 165.0,
+    "contractor_built": 19.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 9.0,
+    "share_for_sale_builder": 0.8088,
+    "share_owner_commissioned": 0.1471,
+    "share_rental_investor": 0.0441
+   },
+   "2018": {
+    "sf_starts_thousands": 222.0,
+    "built_for_sale": 181.0,
+    "contractor_built": 22.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 8.0,
+    "share_for_sale_builder": 0.8153,
+    "share_owner_commissioned": 0.1486,
+    "share_rental_investor": 0.036
+   },
+   "2019": {
+    "sf_starts_thousands": 214.0,
+    "built_for_sale": 172.0,
+    "contractor_built": 22.0,
+    "owner_built": 10.0,
+    "built_for_rent_residual": 10.0,
+    "share_for_sale_builder": 0.8037,
+    "share_owner_commissioned": 0.1495,
+    "share_rental_investor": 0.0467
+   },
+   "2020": {
+    "sf_starts_thousands": 241.0,
+    "built_for_sale": 199.0,
+    "contractor_built": 22.0,
+    "owner_built": 10.0,
+    "built_for_rent_residual": 10.0,
+    "share_for_sale_builder": 0.8257,
+    "share_owner_commissioned": 0.1328,
+    "share_rental_investor": 0.0415
+   },
+   "2021": {
+    "sf_starts_thousands": 268.0,
+    "built_for_sale": 218.0,
+    "contractor_built": 26.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 13.0,
+    "share_for_sale_builder": 0.8134,
+    "share_owner_commissioned": 0.1381,
+    "share_rental_investor": 0.0485
+   },
+   "2022": {
+    "sf_starts_thousands": 231.0,
+    "built_for_sale": 176.0,
+    "contractor_built": 28.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 16.0,
+    "share_for_sale_builder": 0.7619,
+    "share_owner_commissioned": 0.1688,
+    "share_rental_investor": 0.0693
+   },
+   "2023": {
+    "sf_starts_thousands": 205.0,
+    "built_for_sale": 154.0,
+    "contractor_built": 23.0,
+    "owner_built": 11.0,
+    "built_for_rent_residual": 17.0,
+    "share_for_sale_builder": 0.7512,
+    "share_owner_commissioned": 0.1659,
+    "share_rental_investor": 0.0829
+   },
+   "2024": {
+    "sf_starts_thousands": 222.0,
+    "built_for_sale": 171.0,
+    "contractor_built": 22.0,
+    "owner_built": 12.0,
+    "built_for_rent_residual": 17.0,
+    "share_for_sale_builder": 0.7703,
+    "share_owner_commissioned": 0.1532,
+    "share_rental_investor": 0.0766
+   },
+   "2025": {
+    "sf_starts_thousands": 203.0,
+    "built_for_sale": 148.0,
+    "contractor_built": 23.0,
+    "owner_built": 12.0,
+    "built_for_rent_residual": 20.0,
+    "share_for_sale_builder": 0.7291,
+    "share_owner_commissioned": 0.1724,
+    "share_rental_investor": 0.0985
+   }
+  }
+ }
+}
