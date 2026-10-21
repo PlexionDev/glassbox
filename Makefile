@@ -46,7 +46,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -228,6 +228,10 @@ final-accuracy:
 # check that their code hash is the tag's (validation/freeze_regeneration.json). Refuses before the tag.
 freeze-regenerate:
 	uv run --frozen python -m pipeline.freeze_regenerate
+
+# Turbocharger T1 (D-240): option economics for PA and NH (economics only; nothing adopted, production untouched).
+turbo-t1:
+	for s in 42 33; do node cli/turbo-t1.ts --state $$s || exit 1; done
 
 # Tuning program instrumentation (docs/TUNING-PROGRAM.md §1).
 scorecard:

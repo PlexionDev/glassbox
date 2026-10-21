@@ -306,5 +306,5 @@ def test_r4_admits_only_listed_frozen_files_with_matching_sha():
     assert r.status == "PASS", r.details
     rules_check._FROZEN = {}  # nothing listed (e.g. a changed file): the same files fail
     r = rules_check.r4_data(sorted(listed))
-    assert r.status == "FAIL" and len(r.details) == 2 and all("not listed" in f for f in r.details)
+    assert r.status == "FAIL" and len(r.details) == len(listed) and all("not listed" in f for f in r.details)
     rules_check._FROZEN = None

@@ -1,0 +1,163 @@
+{
+ "decision": "D-238 / D-240",
+ "what": "hosts registered at run time (pipeline.source_access.register_gated) for reading documentation pages and reports for the T0 memo and the T1 ranges memo; the guard still checked robots.txt for every host. Data registry hosts (census.gov, federalreserve.gov, fhfa.gov) used their sources.yaml terms basis.",
+ "how": "a scratch reader that called pipeline.source_access.register_gated(hosts, basis), then pipeline.http.fetch_bytes(url) for each page (no other reader was used)",
+ "hosts": [
+  {
+   "host": "app.dcoz.dc.gov",
+   "terms_basis": "District of Columbia Office of Zoning public case record (BZA exhibit); read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "archives.hud.gov",
+   "terms_basis": "U.S. Government work (HUD archived news releases); read for verification (D-238)"
+  },
+  {
+   "host": "assets.lawrenceks.org",
+   "terms_basis": "City of Lawrence, Kansas public agenda document (hosts the 2008 FPRF report); read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "centerforbuilding.org",
+   "terms_basis": "nonprofit research report (Center for Building in North America), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "codes.iccsafe.org",
+   "terms_basis": "ICC Digital Codes free public view, read for verification only; quoted under 15 words (D-238)"
+  },
+  {
+   "host": "dced.pa.gov",
+   "terms_basis": "Commonwealth of Pennsylvania DCED official publication; read for verification (D-238)"
+  },
+  {
+   "host": "docs.huduser.gov",
+   "terms_basis": "U.S. Government work (HUD PD&R document server); report read for verification (D-238)"
+  },
+  {
+   "host": "fanniemae.com",
+   "terms_basis": "Fannie Mae public research note (government-sponsored enterprise), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "jchs.harvard.edu",
+   "terms_basis": "university research presentation (Harvard Joint Center for Housing Studies), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "legislature.maine.gov",
+   "terms_basis": "Maine Legislature public testimony record; read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "nvlpubs.nist.gov",
+   "terms_basis": "U.S. Government work (NIST publications server); report read for verification (D-238)"
+  },
+  {
+   "host": "oklahoma.gov",
+   "terms_basis": "State of Oklahoma official public document (Uniform Building Code Commission); read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "sbcc.wa.gov",
+   "terms_basis": "Washington State Building Code Council official public document; read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "ternercenter.berkeley.edu",
+   "terms_basis": "university research report (Terner Center, UC Berkeley), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "uscode.house.gov",
+   "terms_basis": "U.S. Government work (Office of the Law Revision Counsel); documentation read for verification (D-238)"
+  },
+  {
+   "host": "www.bostonfed.org",
+   "terms_basis": "Federal Reserve Bank of Boston public publication; read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.brookings.edu",
+   "terms_basis": "nonprofit research article (Brookings Institution), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.census.gov",
+   "terms_basis": "U.S. Government work (17 U.S.C. 105); documentation read for verification (D-238)"
+  },
+  {
+   "host": "www.centerforbuilding.org",
+   "terms_basis": "nonprofit research report (Center for Building in North America), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.courtlistener.com",
+   "terms_basis": "Free Law Project CourtListener, public court opinions (public domain texts); read for verification (D-238)"
+  },
+  {
+   "host": "www.dallasfed.org",
+   "terms_basis": "Federal Reserve Bank of Dallas working paper, public; read for verification (D-238)"
+  },
+  {
+   "host": "www.ecfr.gov",
+   "terms_basis": "U.S. Government work (eCFR, Office of the Federal Register); documentation read for verification (D-238)"
+  },
+  {
+   "host": "www.fanniemae.com",
+   "terms_basis": "Fannie Mae public research note (government-sponsored enterprise), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.federalreserve.gov",
+   "terms_basis": "Board of Governors of the Federal Reserve System, U.S. Government work; read for verification (D-238)"
+  },
+  {
+   "host": "www.fhfa.gov",
+   "terms_basis": "U.S. Government work (Federal Housing Finance Agency); report read for verification (D-238)"
+  },
+  {
+   "host": "www.govinfo.gov",
+   "terms_basis": "U.S. Government work (GPO); documentation read for verification (D-238)"
+  },
+  {
+   "host": "www.hud.gov",
+   "terms_basis": "U.S. Government work (17 U.S.C. 105); documentation page read for verification (D-238)"
+  },
+  {
+   "host": "www.huduser.gov",
+   "terms_basis": "U.S. Government work (HUD PD&R); documentation read for verification (D-238)"
+  },
+  {
+   "host": "www.iccsafe.org",
+   "terms_basis": "ICC public product page read for verification only; quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.jchs.harvard.edu",
+   "terms_basis": "university research presentation (Harvard Joint Center for Housing Studies), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.nber.org",
+   "terms_basis": "nonprofit research working paper (NBER), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.newyorkfed.org",
+   "terms_basis": "Federal Reserve Bank of New York public publication; read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.nfpa.org",
+   "terms_basis": "nonprofit research report (NFPA / Fire Protection Research Foundation), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.nist.gov",
+   "terms_basis": "U.S. Government work (NIST); report read for verification (D-238)"
+  },
+  {
+   "host": "www.pacodeandbulletin.gov",
+   "terms_basis": "Commonwealth of Pennsylvania official publication (Pennsylvania Code); documentation read for verification (D-238)"
+  },
+  {
+   "host": "www.pacourts.us",
+   "terms_basis": "Unified Judicial System of Pennsylvania, official opinions; read for verification (D-238)"
+  },
+  {
+   "host": "www.pew.org",
+   "terms_basis": "nonprofit research report (The Pew Charitable Trusts), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.pewtrusts.org",
+   "terms_basis": "nonprofit research report (The Pew Charitable Trusts), read for verification only, quoted under 15 words (D-238)"
+  },
+  {
+   "host": "www.usfa.fema.gov",
+   "terms_basis": "U.S. Government work (U.S. Fire Administration); report read for verification (D-238)"
+  }
+ ]
+}
