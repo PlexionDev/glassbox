@@ -1,0 +1,24 @@
+{
+ "kind": "glassbox.lens_sanity_rule",
+ "decision": "D-246",
+ "registered": "2026-10-21",
+ "check": "market.five_year_balance (option D, the headship-gap range, with A, the vacancy gap, shown beside it uncolored)",
+ "ruling": "Paul, 2026-10-21: \"(2) California no longer counts as independent evidence for this check. Before running anything, register a replacement sanity rule chosen by objective criteria (e.g., counties in the lowest decile of rental vacancy over the prior five years), not a hand-picked place.\"",
+ "registered_before": "Registered and pushed before the 2000 national rates were acquired and before option D was computed for any county; the rule is run once, and nothing is tuned after its result.",
+ "selection": {
+  "source": "ACS 2020-2024 5-year, US Census Bureau (public domain): data/processed/acs5_housing.parquet, county rows (B25003 tenure, B25004 vacancy status)",
+  "window": "The ACS 2020-2024 5-year estimate covers the five years before the forecast period (2020-2024).",
+  "rental_vacancy_rate": "vacant_for_rent / (renter_occupied + vacant_rented_not_occupied + vacant_for_rent) (the Census Bureau's rental vacancy rate)",
+  "size_floor": {"renter_units_at_least": 5000, "renter_units": "renter_occupied + vacant_rented_not_occupied + vacant_for_rent", "reason": "A county rental vacancy rate rests on its renter units; at 5,000 or more, one percentage point is at least 50 homes, so the rate is not set by a handful of units. Counties below the floor are dropped before the decile is taken."},
+  "excluded": [
+   "No-inspection states WA (53), NC (37), MI (26), MT (30) (D-157): their runs are not read; they join the rule only after masking is lifted.",
+   "California (06): no longer independent evidence for this check (Paul, 2026-10-21); option D was chosen after looking at California.",
+   "Puerto Rico and any county without a current-law run in the lens all-states set (reported, not counted)."
+  ],
+  "decile": "Eligible counties at or below the 10th percentile of the rental vacancy rate (ties at the cut included)."
+ },
+ "measure": "For each selected county, the current-law (baseline) five-year balance 2027-2031 under option D: the flow balance's P10 minus the upper gap and its P90 minus the lower gap (gaps floored at zero). Shortage across the range = P90 below zero.",
+ "expected": {"shortage_share_at_least": 0.5, "reason": "These are the tightest rental markets outside California by a rule fixed in advance. A balance that measures the existing shortage should read shortage in most of them; at least half is the plain majority bar, set before any county was computed."},
+ "pass_fail": "Pass when at least 50% of the selected counties with a result show shortage across the range (P90 < 0); fail otherwise. Not assessed when more than 20% of the selected counties have no result. The flow-only balance is reported beside it for comparison and does not enter the rule.",
+ "california": "California no longer counts as independent evidence for the five-year balance; its figures are shown for context only."
+}
