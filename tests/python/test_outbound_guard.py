@@ -44,6 +44,8 @@ PY_ALLOW = {
     # IncompleteRead and HTTPMessage types. Nothing connects (and sockets are blocked)
     ("tests/python/test_bandwidth.py", "urllib.request"),
     ("tests/python/test_bandwidth.py", "http.client"),
+    # release archive tests: the same in-memory fake server (urllib's opener replaced); nothing connects
+    ("tests/python/test_release_archive.py", "urllib.request"),
 }
 # Third-party CLIs run by our Python code: (file, program) -> what it sends. Stated, not changed (not ours to modify).
 THIRD_PARTY = {

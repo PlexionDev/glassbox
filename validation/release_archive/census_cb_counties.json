@@ -1,0 +1,8 @@
+{
+  "source_id": "census_cb_counties",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_cb_counties","file":"cb_2024_us_county_20m.zip","url":"https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_20m.zip","downloaded_at":"2026-10-15T14:47:24+00:00","download_date":"2026-10-15","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:17+00:00","sha256":"c9a54fd95422436b8822e0b070a45a9bc3de08eb13f943cdba66e7a9c2a135ff","bytes":900230,"archive_path":"census_cb_counties/2026-10-15/cb_2024_us_county_20m.zip","release_label":"#896aaa48cc","publisher_last_modified":null,"terms_basis":"#755e8d1633"},
+    {"source_id":"census_cb_counties","file":"county_shapes_extract.json","url":"fixture:county_shapes_extract.json","downloaded_at":"2026-10-16T22:05:35+00:00","download_date":"2026-10-16","date_basis":"recorded in permit-p4-bills/data/processed/provenance.json","archived_at":"2026-10-21T17:51:48+00:00","sha256":"8161b27db95dfbe1d0c1eab48b52013478e5b7adf07ddb633e181b9a338aab15","bytes":26932,"archive_path":"census_cb_counties/2026-10-16/county_shapes_extract.json","release_label":"#896aaa48cc","publisher_last_modified":null,"terms_basis":"#ebfca44f21"}
+  ]
+}

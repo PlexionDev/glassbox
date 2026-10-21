@@ -1,0 +1,7 @@
+{
+  "source_id": "hud_mh_zones_county",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"hud_mh_zones_county","file":"ecfr_24cfr3280_305.html","url":"https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-09-28/title-24?part=3280&section=3280.305","downloaded_at":"2026-10-15T14:23:11+00:00","download_date":"2026-10-15","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:17+00:00","sha256":"b4f610507dd14362da9c140aa6bcbe7afb2be80338def2f65aa30ed1bc49133c","bytes":76538,"archive_path":"hud_mh_zones_county/2026-10-15/ecfr_24cfr3280_305.html","release_label":"#3211d08637","publisher_last_modified":null,"terms_basis":"#b597419276"}
+  ]
+}

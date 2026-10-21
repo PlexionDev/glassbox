@@ -24,6 +24,8 @@ Method: identifies itself, waits >= 1 s between requests to the same host,
         checked on completion).
         Terms and robots (D-217, pipeline/source_access.py): open_url refuses any URL whose host has no recorded terms
         basis, any bls.gov URL that is not a documented BLS data product, and any URL the host's robots.txt disallows.
+        Release archive (Paul, 2026-10-21; pipeline/release_archive.py): download() and fetch_bytes() keep every file as
+        fetched under data/archive/<source>/<date>/ and record it in validation/release_archive_manifest.json.
 """
 
 from __future__ import annotations
@@ -220,7 +222,11 @@ class _Metered:
 def fetch_bytes(url: str, *, timeout: float = 120) -> bytes:
     """One GET into memory with the project headers."""
     with open_url(url, timeout=timeout) as r:
-        return r.read()
+        body = r.read()
+    from pipeline import release_archive, source_access
+    if not source_access.is_robots_fetch(url):
+        release_archive.on_fetch(url, body, bandwidth.current_source())  # the bytes as fetched, dated (Paul, 2026-10-21)
+    return body
 
 
 def _audit(event: str, args: tuple) -> None:
@@ -378,6 +384,7 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
                 meter.note("skipped", url, src, saved=dest.stat().st_size)
                 bandwidth.set_validators(dest, {k: v for k, v in stored.items() if k != "partial"}
                                          | {"checked_at": _now()})
+                _archive(url, dest, old_sha(), src, stored.get("last_modified"), not_modified=True)  # confirmed current: a dated check
                 return {"url": url, "bytes": dest.stat().st_size, "sha256": old_sha()}
             if exc.code == 416 and offset:
                 whole = re.match(r"bytes \*/(\d+)", (exc.headers.get("Content-Range") if exc.headers else None) or "")
@@ -408,7 +415,16 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
     if plain_get:
         bandwidth.set_validators(dest, {"url": url, "etag": partial.get("etag"), "last_modified": partial.get("last_modified"),
                                         "sha256": new_sha, "bytes": size, "checked_at": _now()})
+    _archive(url, dest, new_sha, src, partial.get("last_modified"))
     return {"url": url, "bytes": size, "sha256": new_sha}
+
+
+def _archive(url: str, dest: Path, sha: str, src: str, last_modified: str | None, not_modified: bool = False) -> None:
+    """Release archive (pipeline/release_archive.py, Paul 2026-10-21): the file as fetched, under a dated path, never
+    overwritten; identical bytes are recorded as unchanged with no second copy. An archive failure fails the fetch
+    (fail-closed: no acquisition goes unrecorded)."""
+    from pipeline import release_archive
+    release_archive.on_download(url, dest, sha, src, last_modified, not_modified)
 
 
 def _now() -> str:
