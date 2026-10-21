@@ -11,7 +11,7 @@
   "fresh_and_sealed_cases": "no fresh case, no Raleigh or Grand Rapids file (validation/retrocasts/raleigh_*, grand_rapids_*, data/asof/grand_rapids_*), no Spokane note, nothing under permit-private",
   "outcomes": "outcome years are read from data/processed/permits_county_annual.parquet only for scoring and for the training rows of later origins",
   "adu_lock": "the California ADU table is read only through cli/adu-lock.ts assertAduTuningRows: the 21 D-051 hold-out counties and the D-082 final-test county-years never enter",
-  "non_county_rows": "permit rows whose geoid ends in 000 (state remainder rows) are left out of every pool and fit"
+  "non_county_rows": "permit rows whose geoid ends in 000 (state remainder rows) are left out of the noise pools, the capacity growth fit and the rate-check state totals (they still enter T1's state valuation per unit, as in T1)"
  },
  "data_limits_declared": [
   "Origins run 2012-2021 where the approved ACS releases could be built (vintages_not_built lists the gaps); the first ACS 5-year release (2005-2009) is the earliest county source of values, rents and incomes, so the memo's 1991 start is not possible for the economics.",
@@ -123,7 +123,7 @@
   "acs": "origin o uses the ACS 5-year release of vintage o - 1 (released by Census before o's annual county permits in May o + 1: December of year o for most releases, March 2022 for 2016-2020); sequence-based Summary File state files for 2009-2020, all states except the masked ones, built by tools/turbo_t3_acs.py through pipeline.retrocast.build_acs (pipeline.http, terms-and-robots guard, bandwidth caps); data/t3_acs/manifest.json records each raw file's URL, bytes, SHA-256 and date (git-ignored, not committed)",
   "tables": "per origin: acs5_housing (that vintage), county_land_area, permits_county_annual (years <= o), treasury_yields_annual (full years <= o); T0 = Treasury of year o",
   "states": "every state and DC except WA 53, NC 37, MI 26, MT 30 (never run: D-157); Connecticut not scored (county geography mismatch, declared)",
-  "build_checks": "tools/turbo_t3_acs.py refuses a vintage unless all 47 requested states are present, at least 2,800 counties are built and the key columns are filled for at least 98% of counties; the runner refuses an origin whose ACS vintage is not o - 1",
+  "build_checks": "tools/turbo_t3_acs.py refuses a vintage unless every requested state is present (all except the masked states and the declared skips), at least 2,800 − 70 per skipped state counties are built, and the key columns are filled for at least 98% of counties; the runner refuses an origin whose ACS vintage is not o - 1",
   "vintages_not_built": {
    "2009, 2010, 2012 (origins 2010, 2011, 2013)": "these releases publish their sequence-to-table lookup only as XLS or SAS files (documentation/5_year/user_tools/, listed 2026-10-21), which the checked reader (adapters/national/census_acs_seq.py) does not read; not built, so those origins are not scored",
    "Louisiana in 2011 and 2013 (origins 2012, 2014)": "Census's server refuses one sequence file each (HTTP 403: 20115la0060000.zip, 20135la0063000.zip, repeated over several runs); Louisiana is not run at those origins",

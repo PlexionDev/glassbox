@@ -238,7 +238,8 @@ turbo-t2:
 	for s in 42 33; do node cli/turbo-t2.ts --state $$s || exit 1; done
 
 # Turbocharger T3 (D-240, E-174): validation as registered in validation/turbo/t3_prereg.json (not wired to production).
-# Needs the national ACS vintages: uv run --frozen python tools/turbo_t3_acs.py 2009 ... 2020 (Paul, 2026-10-21).
+# Needs the national ACS vintages (Paul, 2026-10-21): uv run --frozen python tools/turbo_t3_acs.py 2020 2019 2018 2016 2015 2014;
+#   ... 2017 --skip-states 55; ... 2011 --skip-states 22; ... 2013 --skip-states 22 (gaps declared in the registration).
 turbo-t3:
 	uv run --frozen python tools/turbo_t3_stable.py all
 	echo 2012 2014 2015 2016 2017 2018 2019 2020 2021 | tr ' ' '\n' | xargs -P 6 -I{} node cli/turbo-t3.ts --pass medians --origin {}
