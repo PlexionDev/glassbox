@@ -1,0 +1,62 @@
+{
+ "decision": "D-245",
+ "what": "Publication evidence for the developer-choice layer's inputs that do not come from an origin's own tables (P1 fix 6; docs/P1-TRACE-AUDIT.md item 5). An origin may use an input strictly only if the input was published by the origin's information date; otherwise that origin's layer results are labelled 'revised-history diagnostic' (turbo/src/vintage.ts). No origin-dated replacement exists in the repository for any of these inputs, and none is downloaded here, so no input is swapped: the label is the fix.",
+ "information_date_rule": "back-test origin o: (o + 1)-06-30 (o's annual county permits are released about May of o + 1); a retrocast arm: its as-of date (data/asof/<case>/asof_manifest.json)",
+ "inputs": [
+  {
+   "id": "owner_rate",
+   "what": "owner-commissioned wanting-to-build rate per income-qualified household, by Census region (t1_owner_want_rate and its regional scale)",
+   "used_in": ["turbo/src/t1-inputs.ts ownerWantDraws", "cli/turbo-t3.ts", "cli/turbo-t3b.ts"],
+   "file": "validation/turbo/owner_rate.json",
+   "published": "2026-10-20",
+   "data_through": "2025",
+   "evidence": "derived in this repository on 2026-10-20 (commit fa599621, D-240) from Census Survey of Construction starts by intent 2023-2025 (validation/turbo/builder_split.json), ACS 2020-2024 and the 2025 Treasury mean",
+   "url": "https://www.census.gov/construction/nrc/xls/starts_quarterly_cust.xlsx",
+   "archive": "data/frozen/census_soc/starts_quarterly_cust.xlsx (SHA-256 in data/frozen/manifest.json); Census keeps no earlier vintage on its page"
+  },
+  {
+   "id": "fhfa_land",
+   "what": "county land value per acre, lot size and interior square feet (FHFA residential land prices)",
+   "used_in": ["turbo/src/t1-inputs.ts loadT1Inputs (land_value_per_acre, lot_size_sqft, interior_sqft)"],
+   "file": "data/frozen/fhfa_land/fhfa_land_county.parquet",
+   "published": "2024-06-20",
+   "data_through": "2024",
+   "evidence": "FHFA, The Price of Residential Land for Counties, ZIP Codes, and Census Tracts in the United States, version 4.0 (June 2024); method first published as FHFA Working Paper 19-01 (2019); pipeline/sources.yaml fhfa_land_county",
+   "url": "https://www.fhfa.gov/document/land-prices_2024_20_june.xlsx",
+   "archive": "data/frozen/fhfa_land/fhfa_land_county.parquet (SHA-256 in data/frozen/manifest.json); earlier versions not in the repository"
+  },
+  {
+   "id": "t1_premiums",
+   "what": "required return over the 10-year Treasury by product (t1_premium_sf_sale, t1_premium_sf_rent, t1_premium_adu, t1_premium_2_4, t1_premium_5_19, t1_premium_20p, t1_premium_rehab)",
+   "used_in": ["turbo/assumptions/t1_judgment.yaml", "turbo/src/options.ts hurdle"],
+   "file": "turbo/assumptions/t1_judgment.yaml",
+   "published": "2026-10-20",
+   "data_through": "2024",
+   "evidence": "ranges proposed in docs/TURBO-T1-RANGES.md (P4) and approved by Paul as a reviewer on 2026-10-20 (commits f91c45a5, 60a28409); cited sources dated 2015-2024 (Duca and Ling 2015; Glaeser and Gyourko 2017; Federal Reserve Financial Stability Reports October 2023 and November 2024); the rest labelled judgment",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20241122.pdf",
+   "archive": "validation/turbo/t1_ranges_sources.json (read dates and quotes)"
+  },
+  {
+   "id": "fees_pooled",
+   "what": "pooled fee prior by density class and local fee evidence (E-101)",
+   "used_in": ["turbo/src/t1-inputs.ts countyFeeDraws", "cli/run.ts (production)"],
+   "file": "assumptions/fees_pooled.json",
+   "published": "2026-10-17",
+   "data_through": "2026",
+   "evidence": "fitted in this repository on 2026-10-17 (commit eea6a447, E-101, D-138) from Pennsylvania fee schedules dated 2022-2026 (validation/pa_fee_sample.json) and the Texas A&M survey of June 2022 (validation/fee_survey_rows.json)",
+   "url": "https://trerc.tamu.edu/wp-content/uploads/files/PDFs/Articles/2348.pdf",
+   "archive": "validation/pa_fee_sample.json and validation/fee_survey_rows.json (source URLs per row)"
+  },
+  {
+   "id": "builder_split",
+   "what": "Census single-family starts by intent (for sale, owner-commissioned, built for rent) by region",
+   "used_in": ["cli/turbo-t1.ts (reported)", "tools/turbo_owner_rate.py (owner rate)"],
+   "file": "validation/turbo/builder_split.json",
+   "published": "2026-10-20",
+   "data_through": "2025",
+   "evidence": "Census's current Survey of Construction file as fetched on 2026-10-20 (revised as published; validation/turbo/builder_split.json vintage); the layer reads the last three years, 2023-2025",
+   "url": "https://www.census.gov/construction/nrc/xls/starts_quarterly_cust.xlsx",
+   "archive": "data/frozen/census_soc/starts_quarterly_cust.xlsx (SHA-256 in data/frozen/manifest.json)"
+  }
+ ]
+}

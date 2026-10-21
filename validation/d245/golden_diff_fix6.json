@@ -1,0 +1,101 @@
+{
+ "decision": "D-245",
+ "fix": "P1 fix 6: layer inputs dated by origin (turbo/assumptions/layer_input_vintages.json, turbo/src/vintage.ts, loadT1Inputs returns the origin's vintage label, cli/turbo-vintage.ts writes validation/turbo/layer_vintage_labels.json); label only, no input value changed",
+ "method": "as validation/d245/golden_diff_fix2a.json; before = base 3ebe4fc5",
+ "fixtures": {
+  "before": {
+   "33": {
+    "run_hash16": "5de0a7adbc02c45c",
+    "full_hash16": "996243ee30f49557"
+   },
+   "42": {
+    "run_hash16": "c991a884f1a98ad1",
+    "full_hash16": "4fe86f54a1b5e100"
+   },
+   "44": {
+    "run_hash16": "c3383e6493c7293e",
+    "full_hash16": "a9d07672bdbd96d7"
+   }
+  },
+  "after": {
+   "33": {
+    "run_hash16": "5de0a7adbc02c45c",
+    "full_hash16": "996243ee30f49557"
+   },
+   "42": {
+    "run_hash16": "c991a884f1a98ad1",
+    "full_hash16": "4fe86f54a1b5e100"
+   },
+   "44": {
+    "run_hash16": "c3383e6493c7293e",
+    "full_hash16": "a9d07672bdbd96d7"
+   }
+  },
+  "committed_goldens": "match (make golden-ci passes)"
+ },
+ "live": {
+  "before": {
+   "06": {
+    "run_hash16": "0676aa1dd8042b40",
+    "full_hash16": "abc98d413ead1995"
+   },
+   "12": {
+    "run_hash16": "5d088391bc68c749",
+    "full_hash16": "3857096c77848af4"
+   },
+   "33": {
+    "run_hash16": "738458201196420d",
+    "full_hash16": "e78009319138745d"
+   },
+   "39": {
+    "run_hash16": "196e19c4127abad1",
+    "full_hash16": "fa696b0b8e609868"
+   },
+   "42": {
+    "run_hash16": "23daf1ad895e8489",
+    "full_hash16": "85d365be16b2000d"
+   },
+   "48": {
+    "run_hash16": "80fc5c51416c8b25",
+    "full_hash16": "ea99206df5f11c2e"
+   },
+   "53": {
+    "run_hash16": "05dd1914393cccae",
+    "full_hash16": "636c3ba7a812fd1c"
+   }
+  },
+  "after": {
+   "06": {
+    "run_hash16": "0676aa1dd8042b40",
+    "full_hash16": "abc98d413ead1995"
+   },
+   "12": {
+    "run_hash16": "5d088391bc68c749",
+    "full_hash16": "3857096c77848af4"
+   },
+   "33": {
+    "run_hash16": "738458201196420d",
+    "full_hash16": "e78009319138745d"
+   },
+   "39": {
+    "run_hash16": "196e19c4127abad1",
+    "full_hash16": "fa696b0b8e609868"
+   },
+   "42": {
+    "run_hash16": "23daf1ad895e8489",
+    "full_hash16": "85d365be16b2000d"
+   },
+   "48": {
+    "run_hash16": "80fc5c51416c8b25",
+    "full_hash16": "ea99206df5f11c2e"
+   },
+   "53": {
+    "run_hash16": "05dd1914393cccae",
+    "full_hash16": "636c3ba7a812fd1c"
+   }
+  },
+  "committed_goldens": "differs on this machine before and after alike (pre-existing, local live data)"
+ },
+ "fields_changed": 0,
+ "production_numbers_changed": 0
+}

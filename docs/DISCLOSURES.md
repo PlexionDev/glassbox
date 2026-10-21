@@ -73,6 +73,7 @@ While checking the terms of Freddie Mac's Primary Mortgage Market Survey as a po
 # Model v2 Bug Fixes and Vintage Labels (D-245)
 
 - **P1 fix 2a (2026-10-21):** a code comment in turbo/src/options.ts claimed that option margins are never ranked across builder types. The shelved choice layer's nests and the T4 diagnostic do rank them. The comment was corrected; no output changed (golden diff none: validation/d245/golden_diff_fix2a.json).
+- **P1 fix 6 (2026-10-21):** the shelved developer-choice layer's T3 and T3b back-tests used five inputs published after their origins (owner rate, FHFA land version 4.0, return premiums, pooled fees, builder split). Their results are labelled "revised-history diagnostic" (validation/turbo/layer_vintage_labels.json); their verdicts (not adopted) are unchanged. No output changed (golden diff none: validation/d245/golden_diff_fix6.json).
 
 # Dependency Licenses
 
