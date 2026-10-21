@@ -1,0 +1,7 @@
+{
+  "source_id": "fhfa_nmdb_new_national_q",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fhfa_nmdb_new_national_q","file":"nmdb_new_national_q.zip","url":"https://www.fhfa.gov/document/d/nmdb/nmdb-new-mortgage-statistics-national-census-areas-quarterly.zip","downloaded_at":"2026-10-21T21:04:11.354124+00:00","download_date":"2026-10-21","date_basis":"recorded at acquisition","archived_at":"2026-10-21T21:04:11.354230+00:00","sha256":"6f1a55e488fea88d3388c5272be78b2cfe1a0b347077d62d44912733af8f52bc","bytes":21127364,"archive_path":"fhfa_nmdb_new_national_q/2026-10-21/nmdb_new_national_q.zip","release_label":null,"publisher_last_modified":"Mon, 28 Sep 2026 18:47:54 GMT","terms_basis":"#0ab6151c88"}
+  ]
+}

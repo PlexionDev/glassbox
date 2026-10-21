@@ -284,14 +284,14 @@ parameters:
     last_reviewed: 2026-10-20
   - id: t1_owner_mortgage_spread
     label: "Owner-occupant mortgage rate over the 10-year Treasury (owner-commissioned homes)"
-    value: 0.018
-    distribution: { type: triangular, min: 0.012, mode: 0.018, max: 0.028 }
+    value: 0.02
+    distribution: { type: triangular, min: 0.016, mode: 0.02, max: 0.026 }
     units: decimal over the 10-year Treasury
-    source: "Modeling judgment, pending Paul (not yet a numbered question)"
-    citation: "Labeled judgment; a public-domain source (FHFA Monthly Interest Rate Survey) can replace it in T2. Freddie Mac PMMS is barred."
+    source: "FHFA National Mortgage Database and U.S. Treasury daily 10-year yields; the value gap's derived spread (assumptions/value_gap.yaml vg_mortgage_spread_over_10y; D-252)"
+    citation: "Same derivation as the value gap: home-purchase loan contract rate minus the 10-year Treasury, quarterly 2000Q1-2025Q4, 5th percentile / median / 95th percentile (validation/mortgage_spread.json), in decimal form."
     rationale: "Owner-commissioned homes are financed at owner-occupant terms (Paul, 2026-10-20)."
-    evidence: judgment
-    last_reviewed: 2026-10-20
+    evidence: derived
+    last_reviewed: 2026-10-21
   - id: t1_owner_down_share
     label: "Down payment share for an owner-commissioned home"
     value: 0.1

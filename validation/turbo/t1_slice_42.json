@@ -4,6 +4,92 @@
  "state_fips": "42",
  "draws": 400,
  "seed": 20261020,
+ "rules_at_origin": {
+  "date": "2026-06-30",
+  "in_force": [
+   "pa_ucc_triennial_2026",
+   "pa_ucc_accessibility_2018",
+   "pa_residential_code_scope",
+   "pa_irc_sprinkler_excluded",
+   "fha_accessibility_covered",
+   "fha_accessibility_design",
+   "single_family_vs_multifamily_definition",
+   "conforming_limits_by_units",
+   "fha_minimum_cash_investment",
+   "fha_owner_occupancy",
+   "fha_self_sufficiency_3_4",
+   "fha_reserves_3_4",
+   "fhfa_conforming_limits_by_county",
+   "fha_forward_limits_by_county"
+  ],
+  "unknown": [
+   "pa_ucc_2009_edition (not sourced)",
+   "icc_irc_scope_text (not sourced)",
+   "fha_203b_one_to_four (start date not determined; known in force from 2026-10-21)",
+   "gse_2_4_minimum_down_payment (not sourced)",
+   "construction_vs_permanent_loan_terms (not sourced)"
+  ],
+  "by_units": {
+   "1": [
+    "conforming_limits_by_units",
+    "fha_forward_limits_by_county",
+    "fha_minimum_cash_investment",
+    "fha_owner_occupancy",
+    "fha_reserves_3_4",
+    "fhfa_conforming_limits_by_county",
+    "pa_irc_sprinkler_excluded",
+    "pa_residential_code_scope",
+    "pa_ucc_triennial_2026",
+    "single_family_vs_multifamily_definition"
+   ],
+   "2": [
+    "conforming_limits_by_units",
+    "fha_forward_limits_by_county",
+    "fha_minimum_cash_investment",
+    "fha_owner_occupancy",
+    "fha_reserves_3_4",
+    "fhfa_conforming_limits_by_county",
+    "pa_irc_sprinkler_excluded",
+    "pa_residential_code_scope",
+    "pa_ucc_triennial_2026",
+    "single_family_vs_multifamily_definition"
+   ],
+   "4": [
+    "conforming_limits_by_units",
+    "fha_accessibility_covered",
+    "fha_accessibility_design",
+    "fha_forward_limits_by_county",
+    "fha_minimum_cash_investment",
+    "fha_owner_occupancy",
+    "fha_reserves_3_4",
+    "fha_self_sufficiency_3_4",
+    "fhfa_conforming_limits_by_county",
+    "pa_irc_sprinkler_excluded",
+    "pa_residential_code_scope",
+    "pa_ucc_accessibility_2018",
+    "pa_ucc_triennial_2026",
+    "single_family_vs_multifamily_definition"
+   ],
+   "12": [
+    "fha_accessibility_covered",
+    "fha_accessibility_design",
+    "pa_irc_sprinkler_excluded",
+    "pa_residential_code_scope",
+    "pa_ucc_accessibility_2018",
+    "pa_ucc_triennial_2026",
+    "single_family_vs_multifamily_definition"
+   ],
+   "30": [
+    "fha_accessibility_covered",
+    "fha_accessibility_design",
+    "pa_irc_sprinkler_excluded",
+    "pa_residential_code_scope",
+    "pa_ucc_accessibility_2018",
+    "pa_ucc_triennial_2026",
+    "single_family_vs_multifamily_definition"
+   ]
+  }
+ },
  "treasury_10y_origin": 0.04293212851405622,
  "treasury_shift": 0,
  "permit_years": [
@@ -161,9 +247,9 @@
    "cells": 402,
    "cells_where_value_exceeds_cost_at_the_median": 21,
    "owner_channel_homes_per_year_statewide": {
-    "p10": 1656,
-    "p50": 2709,
-    "p90": 5021
+    "p10": 1639,
+    "p50": 2640,
+    "p90": 4881
    },
    "counties_where_value_beats_cost_in_most_draws": 12,
    "cap_rule": "per draw: county households × share able to pay for the new home (on its value, as the wanting rate was calibrated) × wanting rate, in draws where an owner's value beats cost on some vacant lot; a quantity that replaces 'build wherever value beats cost' (the cell count above is value over cost only)"

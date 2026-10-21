@@ -3029,9 +3029,16 @@
     "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
    }
   ],
+  "optional_tables": {
+   "frequent_bus_stops": {
+    "present": true,
+    "read": true,
+    "sha256": "0632a202394f7b913cef16de21314fa7379bf93d48900212dc72b0d467bcc126"
+   }
+  },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "db5045871be6",
+ "run_id": "aac7e2e6026c",
  "scenarios": [
   {
    "scenario": "adu_benchmark"
@@ -4004,8 +4011,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9088433,
-  "full_run_sha256": "4dfaa9307f56928bc9be3a6465b725bbf73c9c5465846afb682df79acd90be11",
+  "full_run_bytes": 9088640,
+  "full_run_sha256": "f302cc61882af4a7464544e63ad4a85d033f0c05b9008bd158938fe438193f2c",
   "remake": "make briefs-runs"
  }
 }

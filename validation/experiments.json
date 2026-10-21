@@ -6366,6 +6366,36 @@
     "rate_mean_is": 0.9189
    },
    "note": "Not adopted; the layer is shelved as a disclosed diagnostic (Paul, 2026-10-21). Scored once after the pushed registration (d6ed0ad8, 2026-10-21T12:11:16Z); results record code commit 34589be9 and the registration SHA-256. Primary gates against persistence fail at county level (80% interval score 3.32 vs 3.07; coverage 65% vs 85%, 3-4 units 29%; bias passes, 0.055 vs 0.097); at state level the interval score and coverage pass (1.89 vs 1.89; 87% vs 89%) and bias fails (0.165 vs 0.152, 2-SE guard). Levels rate response vs the current model fails (3.08 vs 3.04). Rate check fails: inside the layer's range in 39 of 42 states (93%) but interval score 0.92 vs the builder rule's 0.87. No-apartments: pass (by construction). Retrocasts (tuning; the three 2-4 cases set the brake): Portland -1.05 vs -2.07, Minneapolis +0.65 vs -0.35, Austin -0.51 vs -0.84, California ADUs -0.33 vs +0.77 (log error, layer vs current model); interval scores Portland 3.34 vs 14.06, Minneapolis 3.44 vs 2.40, Austin 3.07 vs 2.36, California ADUs 0.85 vs 3.15. validation/turbo/t3b_results.json."
+  },
+  {
+   "id": "E-179",
+   "date": "2026-10-21",
+   "stage": "Disclosed source fix: mortgage spread (D-252; Paul 2026-10-21)",
+   "title": "Mortgage spread over the 10-year Treasury re-derived from FHFA's National Mortgage Database (federal, public domain) in place of a restricted survey series",
+   "hypothesis": "Paul (2026-10-21): 'Mortgage spread: re-derive it from FHFA as a disclosed source fix. First confirm FHFA's series covers every year the model uses, including the latest ... Archive the release with date and checksum, and report the golden diff and every changed number before merging.' Not a tuning move: no outcome is looked at; the rule is fixed before any run.",
+   "role": "tuning",
+   "change": "assumptions/value_gap.yaml vg_mortgage_spread_over_10y triangular 1.5/1.8/2.6 -> 1.6/2.0/2.6 (central 1.8 -> 2.0) and turbo/assumptions/t1_judgment.yaml t1_owner_mortgage_spread 0.012/0.018/0.028 -> 0.016/0.020/0.026, from pipeline/mortgage_spread.py: NMDB AVE_INTRATE, All Mortgages (Home Purchase), national, quarterly, minus the quarter's mean Treasury 10-year par yield, 2000Q1-2025Q4 (104 quarters); min/mode/max = 5th percentile/median/95th percentile rounded to 0.1 (validation/mortgage_spread.json). NMDB release archived (data/archive/fhfa_nmdb_new_national_q/2026-10-21, SHA-256 6f1a55e4...). Runs, goldens, lenses, T1 slices, briefs and bundles regenerated.",
+   "decisions": "D-252",
+   "expected": "Every result that reads the value-gap affordable price or the T1 owner channel moves (a higher spread lowers the affordable price); everything else unchanged.",
+   "rule": "KEEP (the fix is ordered, not tested) only if: both parameters equal the derivation (pipeline.mortgage_spread check); NMDB covers every year the model applies the spread to; make test, npm test, rules-check, golden-ci and eval-recompute pass; the golden diff and every changed published number are reported to Paul before any merge; masked states pass/fail or hashes only.",
+   "registered": "2026-10-21",
+   "decision": "keep",
+   "before": {
+    "spread_pp": "1.5/1.8/2.6",
+    "t1_owner_spread": "0.012/0.018/0.028",
+    "source": "restricted survey series (withdrawn)"
+   },
+   "after": {
+    "spread_pp": "1.6/2.0/2.6",
+    "t1_owner_spread": "0.016/0.020/0.026",
+    "nmdb_quarters": "2000Q1-2025Q4 (104)",
+    "mean_median_p5_p95": "2.07/2.04/1.61/2.63",
+    "years_used_covered": "2012-2022, 2025",
+    "golden_field_diff": "validation/d252/golden_diff.json: value_gap county fields and sensitivity variance shares only; no forecast, increment or binding constraint moved; WA hashes only",
+    "published": "lens buyer-financing check -0.01 in 9 PA full briefs; T1 owner channel PA p50 2,709 -> 2,640, NH 406.8 -> 398.4; T2 slices about 1% at most; base catch-up (sensitivity panels since E-177) disclosed separately in docs/DISCLOSURES.md"
+   },
+   "note": "Source fix ordered by Paul (D-252); merge awaits his review of the golden diff and changed numbers.",
+   "closed": "2026-10-21"
   }
  ]
 }

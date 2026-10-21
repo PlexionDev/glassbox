@@ -1,6 +1,77 @@
 {
  "decision": "D-240",
  "phase": "T2 first slice: zoning categories, nested choice, capacity (diagnostic; not adopted, not scored, not read by production)",
+ "rules_at_origin": {
+  "date": "2026-06-30",
+  "in_force": [
+   "nh_single_stair_4_floors",
+   "fha_accessibility_covered",
+   "fha_accessibility_design",
+   "single_family_vs_multifamily_definition",
+   "conforming_limits_by_units",
+   "fha_minimum_cash_investment",
+   "fha_owner_occupancy",
+   "fha_self_sufficiency_3_4",
+   "fha_reserves_3_4",
+   "fhfa_conforming_limits_by_county",
+   "fha_forward_limits_by_county"
+  ],
+  "unknown": [
+   "nh_state_building_code_2024 (start date not determined; known in force from 2026-10-21)",
+   "nh_code_in_effect_at_application (start date not determined; known in force from 2026-10-21)",
+   "icc_irc_scope_text (not sourced)",
+   "fha_203b_one_to_four (start date not determined; known in force from 2026-10-21)",
+   "gse_2_4_minimum_down_payment (not sourced)",
+   "construction_vs_permanent_loan_terms (not sourced)"
+  ],
+  "by_units": {
+   "1": [
+    "conforming_limits_by_units",
+    "fha_forward_limits_by_county",
+    "fha_minimum_cash_investment",
+    "fha_owner_occupancy",
+    "fha_reserves_3_4",
+    "fhfa_conforming_limits_by_county",
+    "nh_single_stair_4_floors",
+    "single_family_vs_multifamily_definition"
+   ],
+   "2": [
+    "conforming_limits_by_units",
+    "fha_forward_limits_by_county",
+    "fha_minimum_cash_investment",
+    "fha_owner_occupancy",
+    "fha_reserves_3_4",
+    "fhfa_conforming_limits_by_county",
+    "nh_single_stair_4_floors",
+    "single_family_vs_multifamily_definition"
+   ],
+   "4": [
+    "conforming_limits_by_units",
+    "fha_accessibility_covered",
+    "fha_accessibility_design",
+    "fha_forward_limits_by_county",
+    "fha_minimum_cash_investment",
+    "fha_owner_occupancy",
+    "fha_reserves_3_4",
+    "fha_self_sufficiency_3_4",
+    "fhfa_conforming_limits_by_county",
+    "nh_single_stair_4_floors",
+    "single_family_vs_multifamily_definition"
+   ],
+   "12": [
+    "fha_accessibility_covered",
+    "fha_accessibility_design",
+    "nh_single_stair_4_floors",
+    "single_family_vs_multifamily_definition"
+   ],
+   "30": [
+    "fha_accessibility_covered",
+    "fha_accessibility_design",
+    "nh_single_stair_4_floors",
+    "single_family_vs_multifamily_definition"
+   ]
+  }
+ },
  "state_fips": "33",
  "draws": 400,
  "seed": 20261020,
@@ -115,9 +186,9 @@
   "unknown_as_relief": {
    "permits_by_bps_type_per_year": {
     "u1": {
-     "p10": 821,
-     "p50": 1264,
-     "p90": 1860
+     "p10": 814,
+     "p50": 1260,
+     "p90": 1858
     },
     "u2": {
      "p10": 0,
@@ -137,32 +208,32 @@
     "adu": {
      "p10": 26,
      "p50": 256,
-     "p90": 827
+     "p90": 828
     }
    },
    "total_per_year": {
-    "p10": 1024,
-    "p50": 1591,
-    "p90": 2360
+    "p10": 1012,
+    "p50": 1588,
+    "p90": 2348
    },
    "net_homes_added_per_year": {
-    "p10": 1024,
-    "p50": 1590,
-    "p90": 2357
+    "p10": 1012,
+    "p50": 1586,
+    "p90": 2345
    },
    "owner_commissioned_after_lot_limit": {
-    "p10": 155,
-    "p50": 247,
-    "p90": 361
+    "p10": 152,
+    "p50": 244,
+    "p90": 354
    },
    "before_caps_per_year": {
-    "p10": 1024,
-    "p50": 1597,
-    "p90": 2614
+    "p10": 1012,
+    "p50": 1596,
+    "p90": 2604
    },
    "share_of_county_draws_demand_cap_binds": 0.043,
    "share_of_county_draws_capacity_cap_binds": 0.005,
-   "share_of_county_draws_owner_lot_limit_binds": 0.241,
+   "share_of_county_draws_owner_lot_limit_binds": 0.24,
    "category_2_without_odds_share_of_sf_lots": {
     "adu": 0,
     "lot_split": 0,
@@ -180,9 +251,9 @@
   "unknown_as_by_right": {
    "permits_by_bps_type_per_year": {
     "u1": {
-     "p10": 1147,
-     "p50": 1922,
-     "p90": 2440
+     "p10": 1145,
+     "p50": 1920,
+     "p90": 2442
     },
     "u2": {
      "p10": 0,
@@ -192,7 +263,7 @@
     "u34": {
      "p10": 14,
      "p50": 135,
-     "p90": 670
+     "p90": 671
     },
     "u5p": {
      "p10": 0,
@@ -206,28 +277,28 @@
     }
    },
    "total_per_year": {
-    "p10": 1465,
-    "p50": 2283,
+    "p10": 1466,
+    "p50": 2285,
     "p90": 3099
    },
    "net_homes_added_per_year": {
     "p10": 1437,
-    "p50": 2263,
+    "p50": 2262,
     "p90": 3022
    },
    "owner_commissioned_after_lot_limit": {
-    "p10": 135,
-    "p50": 230,
-    "p90": 328
+    "p10": 132,
+    "p50": 224,
+    "p90": 321
    },
    "before_caps_per_year": {
-    "p10": 1484,
-    "p50": 3766,
-    "p90": 5985
+    "p10": 1481,
+    "p50": 3765,
+    "p90": 5984
    },
    "share_of_county_draws_demand_cap_binds": 0.179,
    "share_of_county_draws_capacity_cap_binds": 0.038,
-   "share_of_county_draws_owner_lot_limit_binds": 0.241,
+   "share_of_county_draws_owner_lot_limit_binds": 0.24,
    "category_2_without_odds_share_of_sf_lots": {
     "adu": 0,
     "lot_split": 0,

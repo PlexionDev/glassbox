@@ -1365,6 +1365,29 @@ sources:
       A Treasury yield, not a mortgage rate. Freddie Mac PMMS is not used (its terms); FHFA's Monthly Interest Rate
       Survey tables online end in 2018–2019. Daily yields are not revised.
 
+  - id: fhfa_nmdb_new_national_q
+    name: National Mortgage Database — new residential mortgage statistics, national and census areas, quarterly (mortgage spread, D-252)
+    publisher: Federal Housing Finance Agency
+    adapter: pipeline.mortgage_spread
+    retrocast_only: true
+    url: https://www.fhfa.gov/document/d/nmdb/nmdb-new-mortgage-statistics-national-census-areas-quarterly.zip
+    files: nmdb_new_national_q.zip (one CSV)
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics
+    version: "Quarterly, 1998Q1–2025Q4 (CSV dated 2026-09-24 in the zip; server Last-Modified 2026-09-28); downloaded 2026-10-21"
+    access_date: 2026-10-21
+    access_method: http_download
+    cleaning: >-
+      National rows, market "All Mortgages (Home Purchase)": AVE_INTRATE (average contract rate at origination) and the
+      term shares PCT_TERM_FRM_30, PCT_TERM_FRM_15, PCT_ARM. Minus the quarter's mean 10-year Treasury yield
+      (treasury_daily_yields), 2000Q1 on. Fetched by `python -m pipeline.mortgage_spread fetch` into
+      data/raw/fhfa_nmdb_new_national_q/; the result is validation/mortgage_spread.json, never data/processed.
+    limitations: >-
+      No rate by loan term: the average mixes 30-year and 15-year fixed-rate and adjustable-rate loans (adjustable
+      loans were about 40% of purchase loans in 2005, up to 41% in 2005Q1), which pulls the average below a 30-year fixed rate in
+      those years. Only the current file is posted (no archived vintages); the latest two quarters are preliminary.
+
   - id: census_cbp_county_asof
     name: Census County Business Patterns — county establishments of new-housing builders (NAICS 236115, 236116, 236117), data years 2005–2017, for E-070
     publisher: U.S. Census Bureau, County Business Patterns

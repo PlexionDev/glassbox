@@ -53,6 +53,7 @@
     "fema_nfhl_county": {"shards":["release_archive/fema_nfhl_county.json"],"releases":55,"files":53,"stored_bytes":810421,"undated":2,"first":"2026-10-17","last":"2026-10-21"},
     "fema_nri_county": {"shards":["release_archive/fema_nri_county.json"],"releases":2,"files":2,"stored_bytes":25033297,"undated":1,"first":"2026-10-16","last":"2026-10-21"},
     "fhfa_hpi_county": {"shards":["release_archive/fhfa_hpi_county.json"],"releases":2,"files":1,"stored_bytes":5473593,"undated":1,"first":"2026-10-16","last":"2026-10-21"},
+    "fhfa_nmdb_new_national_q": {"shards":["release_archive/fhfa_nmdb_new_national_q.json"],"releases":1,"files":1,"stored_bytes":21127364,"undated":0,"first":"2026-10-21","last":"2026-10-21"},
     "fl_leg": {"shards":["release_archive/fl_leg.json"],"releases":1,"files":1,"stored_bytes":1274008,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
     "g2": {"shards":["release_archive/g2.json"],"releases":25,"files":25,"stored_bytes":600808255,"undated":10,"first":"2026-10-19","last":"2026-10-21"},
     "hcd_apr_adu_county": {"shards":["release_archive/hcd_apr_adu_county.json"],"releases":2,"files":1,"stored_bytes":46828,"undated":0,"first":"2026-10-15","last":"2026-10-17"},

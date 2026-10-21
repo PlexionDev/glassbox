@@ -63,6 +63,8 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     "census_counties_2010": (SR, "2012-12-31", None), "census_tiger_sld": (SR, None, "2026-01-01"), "census_sld_bef": (SR, "2026-08-27", None),
     "census_pl_blocks": (SR, "2021-08-12", None),
     "census_2000_national_age": (SR, "2002-12-31", None),  # SF1 2002 final national files (version string); year end, conservative
+    # D-252: current file only, latest quarters preliminary (revised); release date = server Last-Modified of the file fetched 2026-10-21
+    "fhfa_nmdb_new_national_q": (TC, "2026-09-28", None),
 }
 REAL_TIME_RULE = ("values as first published and not revised (Census BPS annual files are final when released; Treasury daily "
                   "yields and SLOOS responses are not revised: data/asof manifests and validation/retrocasts/<case>/prereg.json); "
