@@ -46,7 +46,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -249,6 +249,15 @@ turbo-t3:
 	c=$$(node -e "console.log(JSON.parse(require('fs').readFileSync('outputs/turbo/t3/centre.json','utf8')).centre)"); \
 	  if [ "$$c" != "0.75" ]; then echo 2012 2014 2015 2016 2017 2018 2019 2020 2021 | tr ' ' '\n' | xargs -P 6 -I{} node cli/turbo-t3.ts --pass draws --origin {} --centre $$c || exit 1; fi
 	node cli/turbo-t3.ts --pass score
+
+# Turbocharger T3b (D-240, E-178): the second registered attempt (validation/turbo/t3b_prereg.json); scored once after its push.
+turbo-t3b:
+	uv run --frozen python tools/turbo_t3_stable.py all
+	mkdir -p outputs/turbo/t3b && cp outputs/turbo/t3/stable_2019_2023.json outputs/turbo/t3/stable_rows.json outputs/turbo/t3b/
+	echo 2012 2014 2015 2016 2017 2018 2019 2020 2021 | tr ' ' '\n' | xargs -P 6 -I{} node cli/turbo-t3b.ts --pass medians --origin {}
+	node cli/turbo-t3b.ts --pass fit
+	echo 2012 2014 2015 2016 2017 2018 2019 2020 2021 | tr ' ' '\n' | xargs -P 6 -I{} node cli/turbo-t3b.ts --pass draws --origin {}
+	node cli/turbo-t3b.ts --pass score
 
 # Tuning program instrumentation (docs/TUNING-PROGRAM.md §1).
 scorecard:

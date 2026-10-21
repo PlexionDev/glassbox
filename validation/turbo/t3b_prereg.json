@@ -1,0 +1,165 @@
+{
+ "experiment": "E-178",
+ "decision": "D-240",
+ "second_look": "This is the second look at T3 (E-174). It was designed after T3's failure was seen, from the diagnosis on development data (docs/TURBO-T3-DIAGNOSIS.md, validation/turbo/t3_diagnosis.json). Paul (2026-10-21): \"Developer-choice layer: diagnose, then one more registered attempt ... register one redesigned version (T3b) that starts from each county's own building-type history, adds the thin-comps brake (comps density from existing 2–4 unit stock and recent 2–4 unit permits), and uses the pass-through range from the evidence, disclosed as a second look, scored once under the same gates. If it fails, shelve the layer as a disclosed diagnostic and move to T4 and lenses V4–V9.\"",
+ "registered": "pushed before any T3b score; the push commit and time are recorded in docs/DECISIONS.md (D-240); cli/turbo-t3b.ts and turbo/src/t3.ts at that commit; the results file records the code commit and this file's SHA-256",
+ "what_t3_saw": "T3's results were seen before this design: county and state mix gates, levels arm and rate check failed; no-apartments passed; centre 0.75; retrocasts as reported in D-240",
+ "development_data": "docs/TURBO-T3-DIAGNOSIS.md: for each scoring origin the years up to the origin, and the four tuning retrocasts; no T3 back-test error on a scored window was computed for this design",
+ "integrity": {
+  "masked_states": "WA 53, NC 37, MI 26, MT 30 are not run and not scored (T1-T3 runners refuse them; none is in any unit below); the noise pools leave them out",
+  "sealed": "sealed county-years (validation/sealed_county_years.json) are dropped from every permit table read; a row whose window touches one is dropped",
+  "locked": "the locked demand counties (validation/locked_test_set.json locked.demand) are left out of every fit, score and noise pool: their 2010-2019 BPS counts are the denominator of the locked decennial absorption measure (pipeline/demand_validation_decennial.py:37-39); D-240 condition check; they are also left out of the state BPS valuation per unit and of the pooled thin-type shares",
+  "fresh_and_sealed_cases": "no fresh case, no Raleigh or Grand Rapids file (validation/retrocasts/raleigh_*, grand_rapids_*, data/asof/grand_rapids_*), no Spokane note, nothing under permit-private",
+  "outcomes": "outcome years are read from data/processed/permits_county_annual.parquet only for scoring and for the training rows of later origins",
+  "adu_lock": "the California ADU table is read only through cli/adu-lock.ts assertAduTuningRows: the 21 D-051 hold-out counties and the D-082 final-test county-years never enter",
+  "non_county_rows": "permit rows whose geoid ends in 000 (state remainder rows) are left out of the noise pools, the capacity growth fit and the rate-check state totals (they still enter T1's state valuation per unit, as in T1)"
+ },
+ "data_limits_declared": [
+  "Origins run 2012-2021 where the approved ACS releases could be built (vintages_not_built lists the gaps); the first ACS 5-year release (2005-2009) is the earliest county source of values, rents and incomes, so the memo's 1991 start is not possible for the economics.",
+  "FHFA land prices exist as one 2024 cross-section: each county's land price is carried back to the origin year by its FHFA county house price index, HPI(origin) / HPI(2023) (data/processed/hpi_county_annual, current vintage), a declared look-ahead in land levels.",
+  "The pooled county fee table (assumptions/fees_pooled.json) is today's; fees are a small cost line.",
+  "The sequence-based ACS reader (adapters/national/census_acs_seq.py) does not read the 1940-1949 year-built band for any vintage 2009-2020: the pre-1950 cell uses the pre-1940 share at every origin.",
+  "ACS 'newest homes' value column means homes built 2005 or later (2009-2011 releases), 2010 or later (2012-2014) or 2014 or later (2015-2020), per each vintage's lookup file.",
+  "Connecticut is not scored: its ACS 2009-2020 counties (09001-09015) do not match the planning regions (09110-09190) that the permit table uses in every year, so no Connecticut county has an anchor. Counties without three origin permit years (for example the 2019 Alaska split) are counted as having no anchor."
+ ],
+ "national": {
+  "origins": [
+   2012,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "data_dir": "data/t3_acs",
+  "acs": "origin o uses the ACS 5-year release of vintage o - 1 (released by Census before o's annual county permits in May o + 1: December of year o for most releases, March 2022 for 2016-2020); sequence-based Summary File state files for 2009-2020, all states except the masked ones, built by tools/turbo_t3_acs.py through pipeline.retrocast.build_acs (pipeline.http, terms-and-robots guard, bandwidth caps); data/t3_acs/manifest.json records each raw file's URL, bytes, SHA-256 and date (git-ignored, not committed)",
+  "tables": "per origin: acs5_housing (that vintage), county_land_area, permits_county_annual (years <= o), treasury_yields_annual (full years <= o); T0 = Treasury of year o",
+  "states": "every state and DC except WA 53, NC 37, MI 26, MT 30 (never run: D-157); Connecticut not scored (county geography mismatch, declared)",
+  "build_checks": "tools/turbo_t3_acs.py refuses a vintage unless every requested state is present (all except the masked states and the declared skips), at least 2,800 − 70 per skipped state counties are built, and the key columns are filled for at least 98% of counties; the runner refuses an origin whose ACS vintage is not o - 1",
+  "vintages_not_built": {
+   "2009, 2010, 2012 (origins 2010, 2011, 2013)": "these releases publish their sequence-to-table lookup only as XLS or SAS files (documentation/5_year/user_tools/, listed 2026-10-21), which the checked reader (adapters/national/census_acs_seq.py) does not read; not built, so those origins are not scored",
+   "Louisiana in 2011 and 2013 (origins 2012, 2014)": "Census's server refuses one sequence file each (HTTP 403: 20115la0060000.zip, 20135la0063000.zip, repeated over several runs); Louisiana is not run at those origins",
+   "Wisconsin in 2017 (origin 2018)": "Census's server answers one sequence file (20175wi0063000.zip) with a 'Request Rejected' page, repeated over several runs; Wisconsin is not run at that origin"
+  }
+ },
+ "origin": "origin o = the last annual permit year in the origin's tables; inputs are those tables (ACS release public by then, permits to o, Treasury to o)",
+ "draws": 100,
+ "seed": 20261021,
+ "primary_mix_backtest": {
+  "rows": "county × origin × type (1, 2, 3-4 units) and the 1-4 total: the three-year sum o+1..o+3 (BPS imputed estimates); every national origin built (2012, 2014-2021)",
+  "comparator": "persistence: 3 × the county's mean of o-2..o for that type (memo §9.6; the current model has no 1/2/3-4 split)",
+  "ranges": "both the layer and persistence get the same county noise: centred log errors of persistence at the same horizon, type and size band (pre-origin mean a year under 2, 2 to under 20, 20 or more), from BPS county rows 2000-2025 of other states, windows o'-2..o'+3 ending by o, sealed, locked and masked rows out. Noise e is defined on log(y + 1), so it is applied as (x + 1) e^e − 1, floored at 0. Layer: each draw with 20 noise picks from the row's own seeded stream (common random numbers across arms); persistence: its point with the noise quantiles. State level: state sums, with state-level noise built the same way.",
+  "metrics": "80% interval score on log(units + 1) (E-058, D-211), signed log error (bias), 80% coverage; WIS (D-207, K = 2) reported; share of the 2 and 3-4 unit types in 1-4 units reported; D-191 (one state-clustered SE) beside every gate; the 1-4 total rows and the stable-reporter subset (E-155: stable over o-2..o+3) reported, not gating",
+  "gates_d211": "pooled 1, 2 and 3-4 unit rows, layer vs persistence: interval score no worse by more than 1% (county) and 3% (state); |mean log error| no worse by more than 0.02 (county and state); |coverage - 80%| no worse by more than 2 points (county) and 3 (state); every gate also fails if worse by more than 2 state-clustered SEs of the paired change. D-191 (one state-clustered SE) reported beside. The same gates are reported for the 2 + 3-4 unit rows alone (the missing middle). A gate whose SE cannot be computed (one cluster) fails.",
+  "pass": "all D-211 gates pass on the pooled rows",
+  "reporting_by_group": "bias, coverage and interval scores by building type, county type (rural, suburban, urban density class) and size band, by origin, and at state level by type"
+ },
+ "rate_check": {
+  "unit": "origin 2019 (ACS 2018, permits to 2019, Treasury 2019), every scored state",
+  "quantity": "state change in 1-4 unit permits 2021 to 2023, log((Y2023 + 1) / (Y2021 + 1)), over stable reporting counties (E-155 definition: imputed share at most 5% and reported units positive in every year 2019-2023; outputs/g0/bps_county_reporting.parquet), locked demand counties out",
+  "layer": "per draw, the same counties' layer 1-4 units in 2023 over 2021 (realized Treasury), plus centred state-level noise of 2-year log changes from other states' years y with y + 2 ≤ 2019 (state 1-4 unit totals)",
+  "builder_rule": "D-178 from origin 2019: last year × one factor held for all five years (validation/builder_rule.json, start year 2019), so its 2021→2023 change is 0; the same noise as the layer",
+  "rule": "observed change inside the layer's 80% range in at least 70% of scored states AND the layer's mean 80% interval score (on the log change) lower than the builder rule's",
+  "deviation_declared": "the memo's rate check also scores the 5+ share; 5+ units are outside this layer (category 1 on single-family lots; BPS 5+ permits come from other land), so only 1-4 units are scored"
+ },
+ "levels_rate_response_arm": {
+  "what": "memo §8: the layer's own response to the realized Treasury path applied to the current model's level, against the current model (rates held neutral)",
+  "rows": "the current model's committed back-test rows outputs/g0/bt_rows.json (five-year county totals, leave-one-origin-out ranges; origins 2012, 2014, 2016, 2018, 2019 where both exist) for the national counties at those origins, masked states and locked demand counties out",
+  "candidate": "current model p10, p50, p90 × r, r = median over draws of the layer's 1-4 units over o+1..o+5 at the realized Treasury ÷ 5 × its origin-calibrated units",
+  "gates_d211": "vs the current model: interval score 1% (county) and 3% (state), |bias| 0.02, coverage 2 and 3 points, 2-SE guard; D-191 beside",
+  "note": "bt_rows totals include 5+ units; r is applied to the whole total (declared)"
+ },
+ "no_apartments_on_single_family_streets": {
+  "unit_test": "zero 5+ units from any single-family-lot cell in every run (tests/model/turbo-choice.test.ts and an assertion in the runner)",
+  "backtest": "counties of the primary rows with at least 80% of homes in single-unit structures (ACS units in structure at the origin): the layer's 5+ share of permits over o+1..o+3 minus the observed BPS 5+ share must be at most 2 points in the median county and at most 5 points at the 90th percentile"
+ },
+ "retrocasts": {
+  "label": "tuning cases, informational, not evidence (memo §9.5)",
+  "comparator": "the current model's registered with-reform 80% range and median (validation/retrocasts/<case>/quantiles.json), scored on the same actual (validation/retrocasts/<case>/score.json), read after this registration",
+  "rule": "log error ln((actual + 1) / (median + 1)) and 80% interval score on log(units + 1) for the layer beside the current model; D-211's retrocast margin (5% on the interval score) reported, not gating",
+  "legalisation": "the borrowed constant is braked: α_new = α_own + w × max(0, α_u1 − α_own); California ADUs as T3 (1-unit constant)",
+  "cases": {
+   "portland_rip_2020": "county 41051, origin 2019, years 2021-2025; city share = Portland city's ACS single-family detached homes ÷ the county's; reform: duplex and fourplex constants raised to the 1-unit constant (where lower), parking spaces 0; scored: city 2-4 unit permits",
+   "mpls_2040_2019": "county 27053, origin 2018, years 2020-2024; city share as above; reform: up to three homes (the fourplex option at 3 units) and duplex constants raised to the 1-unit constant, parking spaces 0; scored: city 2-4 unit permits",
+   "austin_home_2023": "county 48453, origin 2022, years 2024-2025; city share = Austin city's single-family detached homes × 0.9376 (the case file's primary-county home share) ÷ Travis County's; reform: up to three homes (fourplex option at 3 units) and duplex constants raised to the 1-unit constant; scored: city 2-4 unit permits",
+   "ca_adu_2017": "California counties that are not locked demand counties, not D-051 ADU hold-out counties (cli/adu-lock.ts; D-082 final-test county-years never read) and have an anchor, origin 2015, years 2018-2019; current law: ADU out; reform: ADU by right with the 1-unit constant; scored: those counties' ADUs (data/processed/ca_adu_county_year, HCD); the current model's statewide range scaled by those counties' share of California single-family detached homes (ACS 2015)"
+  },
+  "ranges": "2-4 unit cases: the layer's draws with the county 3-4 unit noise of its size band (3-year errors applied to the case window: declared); California ADUs: draws only",
+  "ramp": "none (declared: the layer's yearly flows start in the first year)",
+  "current_model_comparison_note": "the current model's ranges are its registered with-reform forecasts; the layer's quantity is its own anchored county level × the city's share of the county's single-family homes, not the current model's baseline plus an increment (no registered no-reform 2-4 baseline exists for Portland or Minneapolis)",
+  "dropped": {
+   "houston_lot_size_2013": "Harris County (48201) is a locked demand county: not scored (D-240 condition check)"
+  },
+  "nest_scales": "each case uses the fitted scales of its state and origin from the national fit (Austin 2022: fitted the same way, training windows ending by 2022)",
+  "brake_fit_note": "Portland, Minneapolis and Austin fix the brake parameter (development data), so their T3b scores are in-sample for it"
+ },
+ "retrocasts_fit_keys": [
+  "48|2022"
+ ],
+ "declared_differences_from_memo": [
+  "persistence uses the three-year mean, not last year's level (memo §9.6)",
+  "the k test and the gates use the 80% interval score (D-211's margins are defined on it); WIS is reported",
+  "the FHFA land base year is taken as 2023 for the HPI scaling",
+  "the 3-unit reform (Minneapolis, Austin) scales the fourplex option's units by 3/4 and keeps a 4-unit building's economics",
+  "the levels arm inherits the current model's leave-one-origin-out widths (origin 2011's come from later origins) for both arms alike",
+  "5+ units and the 5+ share are outside the layer"
+ ],
+ "adoption": "The layer can be adopted only if the primary gates pass, the rate check passes, the no-apartments checks pass, and Paul approves; goldens change only through the adopted experiment, with a field-by-field report. Otherwise it stays a diagnostic. If T3b fails, the layer is shelved as a disclosed diagnostic and not wired in (Paul, 2026-10-21).",
+ "changes_from_t3": {
+  "anchor": "each county's own 1, 2 and 3-4 unit means over o-2..o are the targets (no pooled thin-type shares; floor 0.05 a year). Diagnosis items 1 and 3.",
+  "owner_channel": "held at or below owner_cap_share (0.9) of the county's 1-unit target at the origin, by a per-draw county factor kept through the horizon, so the anchor can hold. Diagnosis item 1.",
+  "thin_comps_brake": "comps density D = 1,000 × (ACS 2-unit and 3-4 unit homes + the county's 2-4 unit permits over o-2..o) ÷ ACS housing units; weight w = min(1, D ÷ comps_full_per_1000). (a) A legalised 2-4 product's constant moves toward the 1-unit constant by w only: α_new = α_own + w × max(0, α_u1 − α_own) (retrocasts). (b) Duplex and fourplex margins move with the Treasury path by w of their change: m_h' = m_0 + w (m_h − m_0) (back-test). One parameter, comps_full_per_1000, fixed before registration on development data: the three 2-4 unit tuning retrocasts at T3's fitted nest scales (cli/turbo-t3b.ts --pass brakefit; outputs/turbo/t3b/brake.json); the candidate with the smallest mean |log error| is used. The retrocasts are therefore fit data for this parameter and are reported as such. Diagnosis item 2.",
+  "spread_grid": "s in {0.2, 0.4, 0.8, 1.6} × λ in {0.5, 0.75, 1.0} (T3 stopped at s = 0.4, the value the fit chose most often). Diagnosis item 4.",
+  "pass_through": "k drawn triangular(0.5, 0.75, 1.0), the T0 evidence range (P5); no k test (T3's k test kept the centre at 0.75)."
+ },
+ "owner_cap_share": 0.9,
+ "spread_grid": [
+  0.2,
+  0.4,
+  0.8,
+  1.6
+ ],
+ "nest_grid": [
+  0.5,
+  0.75,
+  1.0
+ ],
+ "brake": {
+  "comps_full_per_1000": 400,
+  "candidates": [
+   25,
+   50,
+   100,
+   200,
+   400,
+   1000000000.0
+  ],
+  "candidates_note": "1e9 means w ≈ 0 (own 2-4 constants only); the run also tries null (w = 1, T3's full borrowing)",
+  "fit_on_development_data": {
+   "chosen": 400,
+   "mean_abs_log_error_by_candidate": {
+    "25": 2.243,
+    "50": 2.243,
+    "100": 2.037,
+    "200": 1.334,
+    "400": 0.751,
+    "1000000000": 0.777,
+    "null": 2.243
+   },
+   "note": "Portland, Minneapolis and Austin city 2-4 unit permits, T3's fitted scales; null = T3's full borrowing; 1e9 = own constants only"
+  }
+ },
+ "layer": {
+  "economics": "T1 (turbo/src/options.ts) on the origin inputs; horizon years use the realized 10-year Treasury of each year (data/processed/treasury_yields_annual) and every other input held at the origin: the rate mechanism the memo tests (§8). The Treasury path is a conditioning input (as the economy selector), not a forecast.",
+  "lots_and_flow": "T2 as built (cli/turbo-t2.ts): ACS single-family detached homes, lot-room model, ACS year built, vacant lots and turnover from turbo/assumptions/t2_judgment.yaml (seed + 2 stream); owner-commissioned homes limited to vacant lots offered and not built on (T2), at the origin and every year; origin flows capped like the horizon years",
+  "choice_set": "do nothing, rehab, new single-family for sale and for rent, lot split, duplex, fourplex. 5+ is category 1 on single-family lots (never in the set); ADUs are left out of the back-test (BPS does not count them, so no constant can be fitted); the runner fails if any 5+ option ever gets a share",
+  "constants": "each county's own 1, 2 and 3-4 unit means over o-2..o are the targets (no pooled thin-type shares; floor 0.05 a year). Diagnosis items 1 and 3. Calibration as in T3 (λ_sub × log ratio steps, 0.01%, at most 150 steps; owner fixed point counted).",
+  "caps": "T2's demand cap (recent three-year 1-4 mean × latent-demand draw) and builder-capacity cap, with the capacity growth quantile fitted on BPS rows up to the origin year only (2000 to o; sealed, locked, masked out)",
+  "pass_through": "k drawn triangular(0.5, 0.75, 1.0), the T0 evidence range (P5); no k test (T3's k test kept the centre at 0.75).",
+  "nest_scales": "fitted per scored state and origin, leave-one-state-out and origin-safe, on the spread_grid × nest_grid, minimising mean |log((y+1)/(median+1))| of the three-year 1, 2 and 3-4 totals on other states' rows of origins o' with o' + 3 ≤ o; origins without training rows (2012, 2014) use s 0.2, λ 0.75"
+ },
+ "run": "make turbo-t3b: tools/turbo_t3_stable.py all (as T3); medians per origin; fit; draws per origin; score. brakefit runs before registration only"
+}

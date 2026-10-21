@@ -991,3 +991,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | E-174 results review fixes: California ADU retrocast wording, rate-check state count reason, before/after metrics, as-built origins | full make test |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | T3 diagnosis (D-240): development data defined before any look (docs/TURBO-T3-DIAGNOSIS.md) | none (docs) |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | T3 diagnosis on development data (cli/turbo-t3-diag.ts, validation/turbo/t3_diagnosis.json, docs/TURBO-T3-DIAGNOSIS.md); anchor unit test; shared calibrateWithOwner in turbo/src/t3.ts | turbo tests |
+| 2026-10-21 | Claude Code / Claude Opus 5.5 | E-178 (D-240) T3b registration: cli/turbo-t3b.ts, validation/turbo/t3b_prereg.json (second look, disclosed); brake parameter fixed on development data; experiment registry entry; Makefile target | dry check; brakefit on retrocasts; turbo tests |

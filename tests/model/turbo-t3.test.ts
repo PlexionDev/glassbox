@@ -93,3 +93,12 @@ test("T3 diagnosis item 1: the county anchor is applied: origin flows by type eq
     assert.ok(Math.abs(u.u2 / targets.u2 - 1) < 1e-3 && Math.abs(u.u34 / targets.u34 - 1) < 1e-3);
   }
 });
+
+test("T3b registration: second look disclosed, same exclusions, brake fixed before registration", () => {
+  const pre = JSON.parse(readFileSync("validation/turbo/t3b_prereg.json", "utf8")) as { second_look: string; national: { states: string }; brake: { comps_full_per_1000: number | null }; experiment: string };
+  assert.equal(pre.experiment, "E-178");
+  assert.match(pre.second_look, /second look/);
+  assert.match(pre.national.states, /except WA 53, NC 37, MI 26, MT 30/);
+  assert.ok(typeof pre.brake.comps_full_per_1000 === "number" && pre.brake.comps_full_per_1000 > 0);
+  assert.match(readFileSync("cli/turbo-t3b.ts", "utf8"), /filter\(\(s\) => !masked\.has\(s\)\)/);
+});
