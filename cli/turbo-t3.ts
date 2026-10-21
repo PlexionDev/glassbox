@@ -17,7 +17,8 @@ import { parseArgs } from "node:util";
 import { drawParameters, get, makeRng, roomShareCentral } from "../model/index.ts";
 import { isMasked, maskedStates } from "./no-inspection.ts";
 import { assertAduTuningRows, loadAduLock } from "./adu-lock.ts";
-import { dropSealed } from "./sealed.ts";
+import { dropSealed, isSealed, sealedRules } from "./sealed.ts";
+const sealRules = sealedRules();
 import { CELLS, evaluate, type Cell, type CountyInputs, type DrawInputs, type OptionId } from "../turbo/src/options.ts";
 import { CHOICE_OPTIONS, capScale, growthQuantiles, type NestScales } from "../turbo/src/choice.ts";
 import { loadT1Inputs, num, ownerHomesForCounty, ownerWantDraws, read, yamlFile } from "../turbo/src/t1-inputs.ts";
@@ -45,7 +46,7 @@ const locked = new Set((JSON.parse(readFileSync("validation/locked_test_set.json
 type PRow = Record<string, unknown> & { geoid: string; year: number };
 const allPermits = dropSealed((await read<Record<string, unknown>>("data/processed", "permits_county_annual"))
   .map((r) => ({ ...r, geoid: String(r.geoid), year: Number(r.year) }) as PRow)
-  .filter((r) => !masked.has(r.geoid.slice(0, 2)) && !locked.has(r.geoid))).rows;
+  .filter((r) => !masked.has(r.geoid.slice(0, 2)) && !locked.has(r.geoid) && !r.geoid.endsWith("000"))).rows; // no state remainder rows
 const byCounty = new Map<string, Map<number, PRow>>();
 for (const r of allPermits) { if (!byCounty.has(r.geoid)) byCounty.set(r.geoid, new Map()); byCounty.get(r.geoid)!.set(r.year, r); }
 const sumYears = (g: string, ys: number[], t: ScoredType | "t14" | "u5p"): number | null => {
@@ -96,6 +97,7 @@ async function prepUnit(folder: string, state: string, origin: number) {
   const T1 = await loadT1Inputs({ state, draws: DRAWS, seed: SEED, shift: 0, dataDir: folder, landFile: LAND_FILE, excludeFromState: locked,
     landScale: (g) => { const x = landScale(g); return Number.isFinite(x) ? x : stateLandScale; } });
   if (T1.lastYear !== origin) throw new Error(`${folder}: last permit year ${T1.lastYear}, registered origin ${origin}`);
+  if (folder.startsWith(PRE.national.data_dir)) { const v = new Set(T1.acs.map((a) => Number(a.vintage))); if (v.size !== 1 || !v.has(origin - 1)) throw new Error(`${folder}: ACS vintage ${[...v]} is not ${origin - 1}`); }
   const t2 = yamlFile("turbo/assumptions/t2_judgment.yaml");
   const P2 = drawParameters([t2], t2.parameters.filter((p) => p.distribution?.type !== "fixed").map((p) => p.id), DRAWS, SEED + 2);
   const fixed2 = (id: string) => t2.parameters.find((p) => p.id === id)!.value;
@@ -150,14 +152,15 @@ function prepCounty(U: Unit, c: Unit["T1"]["counties"][number]) {
 function calibrateWithOwner(cells: CellDraw[], targets: Alpha, owner: number, s: number, lam: NestScales, allowed: (o: OptionId) => boolean) {
   let own = owner;
   let cal = calibrate(cells, { ...targets, u1: targets.u1 - own }, allowed, s, lam);
+  let fixedPoint = false;
   for (let it = 0; it < 20; it++) { // fixed point: own = min(owner, vacant lots left at the fitted constants)
     const lim = Math.min(owner, unitsByType(cells, cal.alpha, allowed, s, lam).vacantFree);
-    if (Math.abs(lim - own) <= 1e-4 * Math.max(1, own)) break;
+    if (Math.abs(lim - own) <= 1e-4 * Math.max(1, own)) { fixedPoint = true; break; }
     own = lim;
     cal = calibrate(cells, { ...targets, u1: targets.u1 - own }, allowed, s, lam);
   }
   own = Math.min(owner, unitsByType(cells, cal.alpha, allowed, s, lam).vacantFree); // counted as the horizon counts it
-  return { cal, own };
+  return { cal: { ...cal, converged: cal.converged && fixedPoint }, own };
 }
 
 
@@ -309,12 +312,14 @@ if (PASS === "draws") {
 
 // ---------- shared by ktest and score: load the stored draws
 interface Stored { state: string; geoid: string; origin: number; cls: string; single: number; pre: Record<ScoredType | "t14", number>; years: number[]; buf: Float32Array }
-function loadDraws(centre: number): { rows: Stored[]; stats: { ownerFloored: number; notConverged: number; skipped: number } } {
+function loadDraws(centre: number, needArms = false): { rows: Stored[]; stats: { ownerFloored: number; notConverged: number; skipped: number } } {
   const rows: Stored[] = []; const stats = { ownerFloored: 0, notConverged: 0, skipped: 0 };
   for (const o of ORIGINS) {
-    const m = JSON.parse(readFileSync(`${drawsFile(o, centre)}.json`, "utf8")) as { draws: number; counties: Omit<Stored, "buf">[]; ownerFloored: number; notConverged: number; skipped_no_anchor: number };
-    if (m.draws !== DRAWS) throw new Error(`draws file ${o}: ${m.draws} draws, expected ${DRAWS}`);
+    const m = JSON.parse(readFileSync(`${drawsFile(o, centre)}.json`, "utf8")) as { draws: number; slots: number; k_arms: boolean; counties: Omit<Stored, "buf">[]; ownerFloored: number; notConverged: number; skipped_no_anchor: number };
+    if (m.draws !== DRAWS || m.slots !== SLOTS) throw new Error(`draws file ${o}: ${m.draws} draws, ${m.slots} slots; expected ${DRAWS}, ${SLOTS}`);
+    if (needArms && PRE.pass_through_test.origins.includes(o) && !m.k_arms) throw new Error(`draws file ${o}: no k arms`);
     const b = readFileSync(`${drawsFile(o, centre)}.bin`);
+    if (b.byteLength !== m.counties.length * SLOTS * DRAWS * 4) throw new Error(`draws file ${o}: ${b.byteLength} bytes, expected ${m.counties.length * SLOTS * DRAWS * 4}`);
     const all = new Float32Array(b.buffer, b.byteOffset, b.byteLength / 4);
     m.counties.forEach((c, i) => rows.push({ ...c, buf: all.subarray(i * SLOTS * DRAWS, (i + 1) * SLOTS * DRAWS) }));
     stats.ownerFloored += m.ownerFloored; stats.notConverged += m.notConverged; stats.skipped += m.skipped_no_anchor;
@@ -403,7 +408,7 @@ function stateRows(rows: Scored[], cs: Stored[], arm?: number): Scored[] {
 
 // ---------- pass: ktest — the pass-through rule (§9.4a) on origins whose outcome windows end by 2021
 if (PASS === "ktest") {
-  const { rows: cs } = loadDraws(0.75);
+  const { rows: cs } = loadDraws(0.75, true);
   const kc = cs.filter((c) => PRE.pass_through_test.origins.includes(c.origin));
   const base = scoreRows(kc, 1);
   const res: Record<string, unknown> = {}; const beats: Record<string, boolean> = {};
@@ -471,6 +476,7 @@ const l1rows: Scored[] = [];
 for (const r of bt) {
   const g = String(r.g).padStart(5, "0"), k = `${g}|${r.o}`;
   if (!ratio.has(k) || masked.has(g.slice(0, 2)) || locked.has(g)) continue;
+  if (range(r.o + 1, r.o + 5).some((y) => isSealed(g, y, sealRules))) continue; // no window touching a sealed county-year
   const x = ratio.get(k)!;
   l1rows.push({ state: g.slice(0, 2), geoid: g, origin: r.o, t: "total", y: r.a, L: { p10: r.p10 * x, p25: NaN, p50: r.m * x, p75: NaN, p90: r.p90 * x }, P: { p10: r.p10, p25: NaN, p50: r.m, p75: NaN, p90: r.p90 } });
 }

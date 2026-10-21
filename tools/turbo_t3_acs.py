@@ -40,6 +40,13 @@ def build(v: int) -> dict:
     counties = df.filter(pl.col("summary_level") == "050") if "summary_level" in df.columns else df.filter(pl.col("geoid").str.len_chars() == 5)
     if counties.filter(pl.col("geoid").str.slice(0, 2).is_in(list(MASKED))).height:
         raise SystemExit("masked state rows in the build (D-157)")
+    found = counties["geoid"].str.slice(0, 2).n_unique()
+    if found != len(STATES) or counties.height < 2800:
+        raise SystemExit(f"ACS {v}: {found} states and {counties.height} counties built; expected {len(STATES)} states and at least 2,800 counties")
+    for col in ("units_1_detached", "year_built_total", "built_1939_earlier", "median_value_usd", "median_gross_rent_usd", "median_household_income_usd", "household_income_p80_usd", "housing_units", "occupied"):
+        filled = counties[col].is_not_null().mean()
+        if filled < 0.98:
+            raise SystemExit(f"ACS {v}: {col} filled for {filled:.1%} of counties")
     OUT.mkdir(parents=True, exist_ok=True)
     acs_path = OUT / f"acs5_housing_{v}.parquet"
     counties.write_parquet(acs_path, compression="snappy")

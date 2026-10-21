@@ -10,15 +10,16 @@
   "locked": "the locked demand counties (validation/locked_test_set.json locked.demand) are left out of every fit, score and noise pool: their 2010-2019 BPS counts are the denominator of the locked decennial absorption measure (pipeline/demand_validation_decennial.py:37-39); D-240 condition check; they are also left out of the state BPS valuation per unit and of the pooled thin-type shares",
   "fresh_and_sealed_cases": "no fresh case, no Raleigh or Grand Rapids file (validation/retrocasts/raleigh_*, grand_rapids_*, data/asof/grand_rapids_*), no Spokane note, nothing under permit-private",
   "outcomes": "outcome years are read from data/processed/permits_county_annual.parquet only for scoring and for the training rows of later origins",
-  "adu_lock": "the California ADU table is read only through cli/adu-lock.ts assertAduTuningRows: the 21 D-051 hold-out counties and the D-082 final-test county-years never enter"
+  "adu_lock": "the California ADU table is read only through cli/adu-lock.ts assertAduTuningRows: the 21 D-051 hold-out counties and the D-082 final-test county-years never enter",
+  "non_county_rows": "permit rows whose geoid ends in 000 (state remainder rows) are left out of every pool and fit"
  },
  "data_limits_declared": [
   "Origins start at 2010: the first ACS 5-year release (2005-2009) is the earliest county source of values, rents and incomes, so the memo's 1991 start is not possible for the economics; outcomes run to 2025, so the last origin with a three-year window is 2022, and 2021 is the last whose ACS (2020) is in the approved download.",
-  "The memo's 1991 start is not possible for the economics: no ACS 5-year release exists before 2009 (2005-2009). Permits from 1990 are used only for the persistence noise pool where in range.",
   "FHFA land prices exist as one 2024 cross-section: each county's land price is carried back to the origin year by its FHFA county house price index, HPI(origin) / HPI(2023) (data/processed/hpi_county_annual, current vintage), a declared look-ahead in land levels.",
   "The pooled county fee table (assumptions/fees_pooled.json) is today's; fees are a small cost line.",
-  "Seq-based ACS vintages (2011-2018) lack the 1940-1949 year-built band: the pre-1950 cell uses the pre-1940 share there.",
-  "ACS 'newest homes' value column means homes built 2005 or later (2011 release) or 2014 or later (2015-2018), per the as-of manifests."
+  "The sequence-based ACS reader (adapters/national/census_acs_seq.py) does not read the 1940-1949 year-built band for any vintage 2009-2020: the pre-1950 cell uses the pre-1940 share at every origin.",
+  "ACS 'newest homes' value column means homes built 2005 or later (2009-2011 releases), 2010 or later (2012-2014) or 2014 or later (2015-2020), per each vintage's lookup file.",
+  "Connecticut is not scored: its ACS 2009-2020 counties (09001-09015) do not match the planning regions (09110-09190) that the permit table uses in every year, so no Connecticut county has an anchor. Counties without three origin permit years (for example the 2019 Alaska split) are counted as having no anchor."
  ],
  "origin": "origin o = the last annual permit year in the origin's tables; inputs are those tables (ACS release public by then, permits to o, Treasury to o)",
  "draws": 100,
@@ -125,9 +126,10 @@
    2021
   ],
   "data_dir": "data/t3_acs",
-  "acs": "origin o uses the ACS 5-year release of vintage o - 1 (public in December of year o, before o's annual county permits in May o + 1); sequence-based Summary File state files for 2009-2020, all states except the masked ones, built by tools/turbo_t3_acs.py through pipeline.retrocast.build_acs (pipeline.http, terms-and-robots guard, bandwidth caps); data/t3_acs/manifest.json records each raw file's URL, bytes, SHA-256 and date (git-ignored, not committed)",
+  "acs": "origin o uses the ACS 5-year release of vintage o - 1 (released by Census before o's annual county permits in May o + 1: December of year o for most releases, March 2022 for 2016-2020); sequence-based Summary File state files for 2009-2020, all states except the masked ones, built by tools/turbo_t3_acs.py through pipeline.retrocast.build_acs (pipeline.http, terms-and-robots guard, bandwidth caps); data/t3_acs/manifest.json records each raw file's URL, bytes, SHA-256 and date (git-ignored, not committed)",
   "tables": "per origin: acs5_housing (that vintage), county_land_area, permits_county_annual (years <= o), treasury_yields_annual (full years <= o); T0 = Treasury of year o",
-  "states": "every state and DC except WA 53, NC 37, MI 26, MT 30 (never run: D-157)"
+  "states": "every state and DC except WA 53, NC 37, MI 26, MT 30 (never run: D-157); Connecticut not scored (county geography mismatch, declared)",
+  "build_checks": "tools/turbo_t3_acs.py refuses a vintage unless all 47 requested states are present, at least 2,800 counties are built and the key columns are filled for at least 98% of counties; the runner refuses an origin whose ACS vintage is not o - 1"
  },
  "retrocasts_fit_keys": [
   "48|2022"
