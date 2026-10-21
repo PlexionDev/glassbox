@@ -29,6 +29,8 @@
   "medianValue": "ACS 5-year median_value_usd (data/processed/acs5_housing; 2020–2024 dollars as published, not deflated)",
   "newHomeValue": "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
   "medianRent": "ACS median_gross_rent_usd",
+  "incomeMedian": "ACS median_household_income_usd",
+  "incomeP80": "ACS household_income_p80_usd",
   "ptaxRate": "ACS median_real_estate_taxes_usd ÷ median_value_usd",
   "hardPerUnit": "BPS county valuation ÷ units by structure type (Census: valuations may differ from true cost; multiplied by t1_hard_cost_vs_valuation, shown as a component), 2023–2025, imputed estimates, sealed county-years dropped (0 rows); each county's value shrunk toward the state's by its unit count, (u × county + 30 × state) ÷ (u + 30); dollars of 2023–2025",
   "hardPerSqft1": "BPS 1-unit valuation per unit ÷ FHFA typical interior square feet (state median where missing)",
@@ -37,7 +39,7 @@
   "feePerUnit": "pooled county fee (assumptions/fees_pooled.json, E-101) at each draw",
   "treasury": "10-year Treasury, 2025 annual average (treasury_yields_annual), plus --treasury-shift 0"
  },
- "judgment_file": "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges, pending Paul's P1-P11)",
+ "judgment_file": "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges pending Paul; P2 and P4 use the proposed, cited ranges of docs/TURBO-T1-RANGES.md pending his review)",
  "not_in_t1": [
   "zoning categories and relief odds (T2)",
   "choice shares and capacity (T2)",
@@ -67,7 +69,7 @@
    "median_of_cell_median_margin": "no margin (R ≤ 0)",
    "share_of_cells_with_no_margin_at_the_median": 0.85,
    "share_of_cells_with_median_margin_above_0": 0,
-   "median_share_of_draws_with_positive_margin": 0.116
+   "median_share_of_draws_with_positive_margin": 0.108
   },
   "new_sf": {
    "county_cells": 60,
@@ -85,7 +87,7 @@
   },
   "new_sf_rent": {
    "county_cells": 60,
-   "median_of_cell_median_margin": -1.584,
+   "median_of_cell_median_margin": -1.593,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
@@ -157,13 +159,16 @@
   "owner_commissioned": {
    "cells": 60,
    "cells_where_value_exceeds_cost_at_the_median": 10,
-   "median_share_of_households_able_to_pay": 0.14
+   "note": "value over cost only; ability to pay is reported beside it and weights this builder type in T2, it does not gate the count",
+   "share_of_households_able_to_pay_in_those_cells_median": 0.245,
+   "share_able_to_pay_is_taken_at": "each cell's median-return draw"
   },
   "first_slice_view_investor_hurdle_on_every_option": {
    "do_nothing": 49,
    "new_sf": 7,
    "lot_split": 4
   },
+  "cells_where_some_builder_type_builds_note": "a for-sale or rental option beats doing nothing, or an owner-commissioned home's value exceeds its cost (ability to pay not applied)",
   "cells_where_some_builder_type_builds": 14,
   "cells": 60
  }

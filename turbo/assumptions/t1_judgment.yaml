@@ -7,9 +7,9 @@ parameters:
     value: 0.045
     distribution: { type: triangular, min: 0.02, mode: 0.045, max: 0.07 }
     units: decimal over the 10-year Treasury
-    source: "Modeling judgment, pending Paul (P4)"
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), pending Paul's review"
     citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
-    rationale: "Reference only: K9 shows 3.24-5.0 points with all risks included (docs/EVIDENCE-BASE.md)."
+    rationale: "Open question for Paul: the memo says to use the lower half if total cost already includes builder overhead; T1's soft cost (about 20% of hard cost) may include it, and the centre is used until Paul decides."
     evidence: judgment
     last_reviewed: 2026-10-20
   - id: t1_premium_adu
@@ -27,7 +27,7 @@ parameters:
     value: 0.0475
     distribution: { type: triangular, min: 0.03, mode: 0.0475, max: 0.07 }
     units: decimal over the 10-year Treasury
-    source: "Modeling judgment, pending Paul (P4)"
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), pending Paul's review"
     citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
     rationale: "Small multifamily has the thinnest comps and buyer pool (memo §6)."
     evidence: judgment
@@ -37,7 +37,7 @@ parameters:
     value: 0.0525
     distribution: { type: triangular, min: 0.03, mode: 0.0525, max: 0.075 }
     units: decimal over the 10-year Treasury
-    source: "Modeling judgment, pending Paul (P4)"
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), pending Paul's review"
     citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
     rationale: "Commercial financing class; exit to small investors (memo §4)."
     evidence: judgment
@@ -47,19 +47,19 @@ parameters:
     value: 0.04
     distribution: { type: triangular, min: 0.025, mode: 0.04, max: 0.055 }
     units: decimal over the 10-year Treasury
-    source: "Modeling judgment, pending Paul (P4)"
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), pending Paul's review"
     citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
     rationale: "Deeper institutional buyer pool than 5-19 (memo §6)."
     evidence: judgment
     last_reviewed: 2026-10-20
   - id: t1_premium_rehab
     label: "Required return over the 10-year Treasury: rehab of the existing home for sale"
-    value: 0.04
-    distribution: { type: triangular, min: 0.03, mode: 0.04, max: 0.05 }
+    value: 0.045
+    distribution: { type: triangular, min: 0.02, mode: 0.045, max: 0.07 }
     units: decimal over the 10-year Treasury
     source: "Modeling judgment, pending Paul (P4)"
     citation: "Labeled judgment range, pending Paul's builder input (question P4, docs/TURBO-T0-DESIGN.md §10)."
-    rationale: "Treated like single-family for sale."
+    rationale: "Treated like single-family for sale: the same range as t1_premium_sf_sale (the proposed P4 range), since both compete in the for-sale pool."
     evidence: judgment
     last_reviewed: 2026-10-20
   - id: t1_months_sf
@@ -215,9 +215,9 @@ parameters:
   - id: t1_elevator_per_unit
     label: "Added hard cost per unit for an elevator building (20+ units) beyond the 5+ unit permit valuation"
     value: 7500
-    distribution: { type: triangular, min: 3500, mode: 7500, max: 15000 }
+    distribution: { type: triangular, min: 3750, mode: 7500, max: 15000 }
     units: USD per unit
-    source: "Modeling judgment, pending Paul (P2)"
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P2.4), pending Paul's review"
     citation: "Proposed range in docs/TURBO-T1-RANGES.md (P2.4, derived from the Center for Building in North America), pending Paul's review."
     rationale: "Code step; the BPS 5+ valuation averages walk-ups and elevator buildings."
     evidence: judgment
@@ -320,5 +320,15 @@ parameters:
     source: "Modeling judgment, pending Paul (not yet a numbered question)"
     citation: "Labeled judgment."
     rationale: "A new detached home rents above the median of the existing stock."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_premium_sf_rent
+    label: "Required return over the 10-year Treasury: single-family home built for rent"
+    value: 0.0475
+    distribution: { type: triangular, min: 0.03, mode: 0.0475, max: 0.07 }
+    units: decimal over the 10-year Treasury
+    source: "Modeling judgment, pending Paul (P4 does not cover it yet)"
+    citation: "Labeled judgment; set equal to the proposed 2-4 unit range (docs/TURBO-T1-RANGES.md) for a small rental with a thin exit market."
+    rationale: "Single-family built for rent (Census: built for rent) faces a rental investor's return hurdle (Paul, 2026-10-20)."
     evidence: judgment
     last_reviewed: 2026-10-20

@@ -53,7 +53,7 @@ export interface DrawInputs {
   constructionSpread: number; softCostShare: number; opexShare: number; ptaxReference: number;
   parkingPerUnit: number; parkingCostPerSpace: number;
   aduRentRatio: number; aduSqft: number; aduMonths: number; approvalMonths: number;
-  premium: Record<"sf_sale" | "adu" | "u2_4" | "u5_19" | "u20p" | "rehab", number>;
+  premium: Record<"sf_sale" | "sf_rent" | "adu" | "u2_4" | "u5_19" | "u20p" | "rehab", number>;
   months: Record<"sf" | "u2_4" | "u5_19" | "u20p" | "rehab" | "sale", number>;
   rentRatio2_4: number; rentRatio5p: number; newSfValueRatio: number; splitValueRatio: number;
   demolition: number; oldHomePriceRatio: number; lots5_19: number; lots20p: number; assemblyPremium: number;
@@ -79,7 +79,7 @@ export interface OptionResult {
 }
 
 const PREMIUM_OF: Record<OptionId, keyof DrawInputs["premium"]> = {
-  do_nothing: "sf_sale", rehab: "rehab", new_sf: "sf_sale", new_sf_owner: "sf_sale", new_sf_rent: "u2_4", adu: "adu", lot_split: "sf_sale", duplex: "u2_4", fourplex: "u2_4",
+  do_nothing: "sf_sale", rehab: "rehab", new_sf: "sf_sale", new_sf_owner: "sf_sale", new_sf_rent: "sf_rent", adu: "adu", lot_split: "sf_sale", duplex: "u2_4", fourplex: "u2_4",
   units_5_19: "u5_19", units_20p: "u20p",
 };
 
@@ -97,8 +97,9 @@ export function ownerAffordShare(totalCost: number, value: number, c: CountyInpu
   const monthly = rate > 0 ? (loan * rate) / (1 - Math.pow(1 + rate, -n)) : loan / n;
   const annualPayment = monthly * 12 + c.ptaxRate * value;
   const requiredIncome = annualPayment / d.ownerPaymentToIncome;
+  if (!(c.incomeMedian > 0 && c.incomeP80 > c.incomeMedian)) throw new Error(`${c.geoid}: owner affordability needs ACS median income and an 80th percentile above it`);
   const mu = Math.log(c.incomeMedian), sd = (Math.log(c.incomeP80) - mu) / 0.8416;
-  const share = sd > 0 ? 1 - normalCdf((Math.log(requiredIncome) - mu) / sd) : requiredIncome <= c.incomeMedian ? 0.5 : 0;
+  const share = 1 - normalCdf((Math.log(requiredIncome) - mu) / sd);
   return { share, requiredIncome, annualPayment };
 }
 
@@ -197,7 +198,9 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
     case "new_sf":
       r = forSale(1, hc.u1, newValue, lot, demo, d.months.sf, c, d);
       break;
-    case "new_sf_owner": { // a household builds for itself: no investor hurdle; value over cost, and who can pay for it
+    case "new_sf_owner": { // a household builds for itself: no investor hurdle; value over cost, and who can pay for it.
+      // Its cost lines use the same construction terms as a builder (construction loan, soft cost); owner-occupant terms
+      // enter the ability to pay (mortgage rate, down payment, payment limit). Insurance is not in the payment (T1 limit).
       const r0 = forSale(1, hc.u1, newValue, lot, demo, d.months.sf, c, d);
       const k = r0.components, total = k.total_cost!;
       const a = ownerAffordShare(total, newValue, c, d);
@@ -238,3 +241,9 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
   if (o !== "rehab") r.components.hard_cost_vs_permit_valuation = hv;
   return { option: o, builder: BUILDER_OF[o], feasible: true, ...r, H, m: margin(r.R, H) };
 }
+
+/** Option pools whose margins are comparable (memo §0): never rank across builder types. */
+export const POOLS: Record<"for_sale_builder" | "rental_investor", readonly OptionId[]> = {
+  for_sale_builder: ["do_nothing", "rehab", "new_sf", "lot_split"],
+  rental_investor: ["do_nothing", "new_sf_rent", "adu", "duplex", "fourplex", "units_5_19", "units_20p"],
+};

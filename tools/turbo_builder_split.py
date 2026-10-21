@@ -32,26 +32,36 @@ def num(x):
 def build() -> dict:
     warnings.simplefilter("ignore")
     wb = openpyxl.load_workbook(SRC, read_only=True)
-    out = {}
+    out, dropped, clamped = {}, {}, {}
     for sheet, region in REGIONS.items():
         rows = {}
-        for r in wb[sheet].iter_rows(values_only=True):
+        allrows = list(wb[sheet].iter_rows(values_only=True))
+        head = next((r for r in allrows if r and r[1] == "Total" and r[2] == "Built for sale"), None)
+        if not head or head[4] != "Contractor built" or head[5] != "Owner built":
+            raise SystemExit(f"{sheet}: unexpected column headers {head and head[:6]}: Census changed the table layout")
+        for r in allrows:
             if not isinstance(r[0], int):
                 continue
             total, sale, contractor, owner = num(r[1]), num(r[2]), num(r[4]), num(r[5])
             if None in (total, sale, contractor, owner) or not total:
+                dropped.setdefault(region, []).append(r[0])
                 continue
-            rent = max(0.0, total - sale - contractor - owner)
+            raw = total - sale - contractor - owner
+            if raw < 0:
+                clamped.setdefault(region, []).append(r[0])
+            rent = max(0.0, raw)
             rows[str(r[0])] = {"sf_starts_thousands": total, "built_for_sale": sale, "contractor_built": contractor, "owner_built": owner,
                                "built_for_rent_residual": round(rent, 1),
                                "share_for_sale_builder": round(sale / total, 4), "share_owner_commissioned": round((contractor + owner) / total, 4),
                                "share_rental_investor": round(rent / total, 4)}
         out[region] = rows
-    return {"decision": "D-240", "source": "U.S. Census Bureau and HUD, Survey of Construction: New Privately-Owned Housing Units Started, by Intent and Design (annual, by region)",
+    return {"years_without_all_four_figures": dropped, "years_with_a_negative_residual_set_to_zero": clamped,
+            "residual_uncertainty": "inputs are rounded to thousands, so the built-for-rent residual carries about ±2 thousand units of rounding error",
+            "last_year": {r: max(v) for r, v in out.items() if v},"decision": "D-240", "source": "U.S. Census Bureau and HUD, Survey of Construction: New Privately-Owned Housing Units Started, by Intent and Design (annual, by region)",
             "url": "https://www.census.gov/construction/nrc/xls/starts_quarterly_cust.xlsx", "file": str(SRC.relative_to(ROOT)),
             "file_sha256": hashlib.sha256(SRC.read_bytes()).hexdigest(),
             "definitions": "built for sale = for-sale builders; contractor-built + owner-built = owner-commissioned homes on the owner's land; built for rent = single-family total minus the three published intents (rounding means detail may not add)",
-            "vintage": "Census's current file (revised as published); no earlier vintage of this table is available on Census's page", "regions": out}
+            "vintage": "Census's current file as fetched on 2026-10-20 (U.S. local date), revised as published; Census replaces this file at each release and keeps no earlier vintage on its page", "regions": out}
 
 
 def main() -> int:

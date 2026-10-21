@@ -4,13 +4,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { proForma } from "../../model/index.ts";
-import { BUILDER_OF, CELLS, COST_FACTORS, OPTIONS, PREMIUM_CONTENTS, evaluate, ownerAffordShare, feasible, hurdle, margin, type CountyInputs, type DrawInputs } from "../../turbo/src/options.ts";
+import { BUILDER_OF, CELLS, COST_FACTORS, OPTIONS, POOLS, PREMIUM_CONTENTS, evaluate, ownerAffordShare, feasible, hurdle, margin, type CountyInputs, type DrawInputs } from "../../turbo/src/options.ts";
 
 const c: CountyInputs = { geoid: "99001", medianValue: 250000, newHomeValue: 450000, medianRent: 1300, ptaxRate: 0.015,
   hardPerUnit: { u1: 300000, u2: 170000, u34: 160000, u5p: 120000 }, hardPerSqft1: 180, landPerSqft: 4, roomLotSqft: 9000, feePerUnit: 6000, incomeMedian: 80000, incomeP80: 140000 };
 const d: DrawInputs = { treasury: 0.045, treasury0: 0.045, k: 0.75, constructionSpread: 0.03, softCostShare: 0.2, opexShare: 0.32, ptaxReference: 0.0105,
   parkingPerUnit: 1.5, parkingCostPerSpace: 15000, aduRentRatio: 0.85, aduSqft: 600, aduMonths: 9, approvalMonths: 3,
-  premium: { sf_sale: 0.04, adu: 0.045, u2_4: 0.05, u5_19: 0.05, u20p: 0.045, rehab: 0.04 },
+  premium: { sf_sale: 0.04, sf_rent: 0.05, adu: 0.045, u2_4: 0.05, u5_19: 0.05, u20p: 0.045, rehab: 0.04 },
   months: { sf: 9, u2_4: 12, u5_19: 18, u20p: 24, rehab: 4, sale: 3 }, rentRatio2_4: 1, rentRatio5p: 1.1, newSfValueRatio: 1.3, splitValueRatio: 0.85,
   demolition: 25000, oldHomePriceRatio: 0.8, lots5_19: 3, lots20p: 6, assemblyPremium: 1.3, elevatorPerUnit: 15000, rehabCost: 60000, rehabUplift: 1.2, smallLotSqft: 4000, hardVsValuation: 1, ownerMortgageSpread: 0.018, ownerDownShare: 0.1, ownerPaymentToIncome: 0.28, rentRatioSf: 1.4 };
 
@@ -113,4 +113,20 @@ test("owner-commissioned homes have no investor hurdle: m = ln(value / cost); th
 test("every option names its builder type; for-sale and rental options face the investor hurdle", () => {
   for (const o of OPTIONS) assert.ok(BUILDER_OF[o]);
   assert.ok(hurdle("new_sf", d) > 0 && hurdle("new_sf_rent", d) > 0 && hurdle("new_sf_owner", d) === 0);
+});
+
+test("ability to pay: required income at the median gives 0.5, at the 80th percentile 0.2; missing income refuses", () => {
+  const pay = (cost: number) => ownerAffordShare(cost, cost, c, d);
+  // solve for the cost whose required income equals a target by bisection
+  const costFor = (income: number) => { let lo = 1e4, hi = 5e6; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (pay(m).requiredIncome < income) lo = m; else hi = m; } return lo; };
+  assert.ok(Math.abs(pay(costFor(c.incomeMedian)).share - 0.5) < 1e-6);
+  assert.ok(Math.abs(pay(costFor(c.incomeP80)).share - 0.2) < 1e-3);
+  assert.throws(() => ownerAffordShare(300000, 300000, { ...c, incomeP80: NaN }, d), /80th percentile/);
+});
+
+test("pools never mix builder types; single-family built for rent goes through the rental pro forma at its own rent ratio", () => {
+  for (const [type, pool] of Object.entries(POOLS)) for (const o of pool) assert.ok(o === "do_nothing" || BUILDER_OF[o] === type, `${type}: ${o}`);
+  assert.ok(!Object.values(POOLS).some((p) => (p as readonly string[]).includes("new_sf_owner")));
+  const a = evaluate("new_sf_rent", { lot: "room", existing: "vacant" }, c, d), b = evaluate("new_sf_rent", { lot: "room", existing: "vacant" }, c, { ...d, rentRatioSf: 1.6 });
+  assert.ok(b.components.revenue_noi_per_year! > a.components.revenue_noi_per_year! && a.builder === "rental_investor");
 });

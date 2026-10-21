@@ -23,7 +23,7 @@ import { parse as parseYaml } from "yaml";
 import { countyFeeDraws, drawParameters, get, makeRng, quantile, sample, validateAssumptions, type AssumptionFile, type FeeClass, type FeePool } from "../model/index.ts";
 import { isMasked } from "./no-inspection.ts";
 import { dropSealed } from "./sealed.ts";
-import { CELLS, OPTIONS, evaluate, type CountyInputs, type DrawInputs, type OptionId } from "../turbo/src/options.ts";
+import { CELLS, OPTIONS, POOLS, evaluate, type CountyInputs, type DrawInputs, type OptionId } from "../turbo/src/options.ts";
 
 const { values } = parseArgs({ options: { state: { type: "string" }, draws: { type: "string", default: "400" }, seed: { type: "string", default: "20261020" },
   "treasury-shift": { type: "string", default: "0" }, "land-file": { type: "string", default: "data/frozen/fhfa_land/fhfa_land_county.parquet" }, "data-dir": { type: "string", default: "data/processed" } } });
@@ -79,7 +79,7 @@ async function main(): Promise<void> {
   const z = Float64Array.from({ length: DRAWS }, () => sample({ type: "normal", mean: 0, sd: 1 }, 0, zRng));
   const sources: Record<string, string> = {
     medianValue: "ACS 5-year median_value_usd (data/processed/acs5_housing; 2020–2024 dollars as published, not deflated)", newHomeValue: "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
-    medianRent: "ACS median_gross_rent_usd", ptaxRate: "ACS median_real_estate_taxes_usd ÷ median_value_usd",
+    medianRent: "ACS median_gross_rent_usd", incomeMedian: "ACS median_household_income_usd", incomeP80: "ACS household_income_p80_usd", ptaxRate: "ACS median_real_estate_taxes_usd ÷ median_value_usd",
     hardPerUnit: `BPS county valuation ÷ units by structure type (Census: valuations may differ from true cost; multiplied by t1_hard_cost_vs_valuation, shown as a component), ${lastYear - 2}–${lastYear}, imputed estimates, sealed county-years dropped (${dropped} rows); each county's value shrunk toward the state's by its unit count, (u × county + ${SHRINK_UNITS} × state) ÷ (u + ${SHRINK_UNITS}); dollars of ${lastYear - 2}–${lastYear}`,
     hardPerSqft1: "BPS 1-unit valuation per unit ÷ FHFA typical interior square feet (state median where missing)",
     landPerSqft: `FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, a pooled cross-section in its own dollars, not deflated, ${LAND_FILE}, SHA-256 checked; state median where missing)`,
@@ -113,7 +113,7 @@ async function main(): Promise<void> {
     parkingPerUnit: g("parking_spaces_required_per_unit")[d]!, parkingCostPerSpace: g("parking_cost_per_space")[d]!,
     aduRentRatio: g("adu_rent_to_median_ratio")[d]!, aduSqft: g("adu_min_size_sqft")[d]!, aduMonths: g("adu_construction_months")[d]!,
     approvalMonths: g("ac_permit_months_now")[d]!,
-    premium: { sf_sale: g("t1_premium_sf_sale")[d]!, adu: g("t1_premium_adu")[d]!, u2_4: g("t1_premium_2_4")[d]!, u5_19: g("t1_premium_5_19")[d]!,
+    premium: { sf_sale: g("t1_premium_sf_sale")[d]!, sf_rent: g("t1_premium_sf_rent")[d]!, adu: g("t1_premium_adu")[d]!, u2_4: g("t1_premium_2_4")[d]!, u5_19: g("t1_premium_5_19")[d]!,
       u20p: g("t1_premium_20p")[d]!, rehab: g("t1_premium_rehab")[d]! },
     months: { sf: g("t1_months_sf")[d]!, u2_4: g("t1_months_2_4")[d]!, u5_19: g("t1_months_5_19")[d]!, u20p: g("t1_months_20p")[d]!,
       rehab: g("t1_months_rehab")[d]!, sale: g("t1_months_sale")[d]! },
@@ -166,13 +166,21 @@ async function main(): Promise<void> {
     }
     return w;
   };
-  const FOR_SALE: OptionId[] = ["do_nothing", "rehab", "new_sf", "lot_split"];
-  const RENTAL: OptionId[] = ["do_nothing", "new_sf_rent", "adu", "duplex", "fourplex", "units_5_19", "units_20p"];
-  const INVESTOR_ALL: OptionId[] = OPTIONS.filter((o) => o !== "new_sf_owner");
+  const FOR_SALE = POOLS.for_sale_builder, RENTAL = POOLS.rental_investor;
+  const INVESTOR_ALL: OptionId[] = ["do_nothing", "rehab", "new_sf", "lot_split", "adu", "duplex", "fourplex", "units_5_19", "units_20p"]; // the first slice's options
   const ownerCells = out.flatMap((c) => c.cells.map((cell) => cell.options.find((x) => x.option === "new_sf_owner")!)) as unknown as (Row & { components_of_the_median_R_draw: Record<string, number> })[];
   const ownerBuild = ownerCells.filter((r) => p50num(r) > 0).length;
+  const ownerShares = ownerCells.filter((r) => p50num(r) > 0).map((r) => r.components_of_the_median_R_draw.owner_afford_share ?? NaN);
   const split = (JSON.parse(readFileSync("validation/turbo/builder_split.json", "utf8")) as { regions: Record<string, Record<string, Record<string, number>>> }).regions;
-  const region = STATE === "33" || STATE === "42" || ["09", "23", "25", "34", "36", "44", "50"].includes(STATE) ? "Northeast" : "US";
+  // Census regions by state FIPS (Census Bureau regions and divisions).
+  const REGION: Record<string, string> = Object.fromEntries([
+    ...["09", "23", "25", "33", "34", "36", "42", "44", "50"].map((f) => [f, "Northeast"]),
+    ...["17", "18", "19", "20", "26", "27", "29", "31", "38", "39", "46", "55"].map((f) => [f, "Midwest"]),
+    ...["01", "05", "10", "11", "12", "13", "21", "22", "24", "28", "37", "40", "45", "47", "48", "51", "54"].map((f) => [f, "South"]),
+    ...["02", "04", "06", "08", "15", "16", "30", "32", "35", "41", "49", "53", "56"].map((f) => [f, "West"]),
+  ]);
+  const region = REGION[STATE];
+  if (!region) throw new Error(`state ${STATE}: no Census region`);
   const yrs = Object.keys(split[region]!).sort().slice(-3);
   const avg = (k: string) => +(yrs.reduce((a, y) => a + split[region]![y]![k]!, 0) / yrs.length).toFixed(3);
   const byBuilder = {
@@ -181,15 +189,17 @@ async function main(): Promise<void> {
     for_sale_builder_best_option: tally(FOR_SALE),
     rental_investor_best_option: tally(RENTAL),
     owner_commissioned: { cells: ownerCells.length, cells_where_value_exceeds_cost_at_the_median: ownerBuild,
-      median_share_of_households_able_to_pay: +med(ownerCells.map((r) => r.components_of_the_median_R_draw.owner_afford_share ?? NaN)).toFixed(3) },
+      note: "value over cost only; ability to pay is reported beside it and weights this builder type in T2, it does not gate the count",
+      share_of_households_able_to_pay_in_those_cells_median: ownerShares.length ? +med(ownerShares).toFixed(3) : null,
+      share_able_to_pay_is_taken_at: "each cell's median-return draw" },
     first_slice_view_investor_hurdle_on_every_option: tally(INVESTOR_ALL),
+    cells_where_some_builder_type_builds_note: "a for-sale or rental option beats doing nothing, or an owner-commissioned home's value exceeds its cost (ability to pay not applied)",
     cells_where_some_builder_type_builds: out.flatMap((c) => c.cells).filter((cell) => cell.options.some((x) => x.feasible && x.option !== "do_nothing" && p50num(x as unknown as Row) > 0)).length,
     cells: out.length * CELLS.length,
   };
-  const winners = byBuilder.first_slice_view_investor_hurdle_on_every_option;
   const meta = { decision: "D-240", phase: "T1 option economics (not adopted, not read by production)", state_fips: STATE, draws: DRAWS, seed: SEED,
     treasury_10y_origin: T0, treasury_shift: SHIFT, permit_years: [lastYear - 2, lastYear], counties: out.length, cells_per_county: CELLS.length,
-    options: OPTIONS, sources, judgment_file: "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges, pending Paul's P1-P11)",
+    options: OPTIONS, sources, judgment_file: "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges pending Paul; P2 and P4 use the proposed, cited ranges of docs/TURBO-T1-RANGES.md pending his review)",
     not_in_t1: ["zoning categories and relief odds (T2)", "choice shares and capacity (T2)", "value bands (ACS value distribution not in the processed data)",
       "extra hazard insurance beyond the operating share", "financing terms by class (1-4 residential vs 5+ commercial): one construction spread for every product (P4)",
       "code steps other than the elevator (IBC at 3+ units, sprinklers, accessibility at 4+): assumed inside the BPS valuation per unit of the 3-4 and 5+ types, not added (P2)",
@@ -207,7 +217,6 @@ async function main(): Promise<void> {
   console.log(`T1 ${STATE}: ${out.length} counties × ${CELLS.length} cells × ${OPTIONS.length} options, ${DRAWS} draws -> outputs/turbo/t1_${STATE}.json`);
   for (const o of OPTIONS) console.log(`  ${o.padEnd(11)} ${JSON.stringify(summary[o as OptionId])}`);
   console.log(`  by builder type: ${JSON.stringify(byBuilder)}`);
-  void winners;
 }
 
 main().catch((e: unknown) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });
