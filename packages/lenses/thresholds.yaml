@@ -481,23 +481,23 @@ lenses:
           annual payment factor at rate = 10-year Treasury + lender_spread over amortization_years. Loan = the lower
           of (1 − equity_share) × cost (cost floor per home) and max_ltv × value (market value of a new home).
         units: ratio
-        rule: {kind: numeric, direction: higher_is_better, green: 1.25, red: 1.10}
-        bands: {green: "Income covers the payment 1.25 times or more.", yellow: "1.10–1.25.", red: "Under 1.10: rent does not cover the loan at current rates."}
+        rule: {kind: numeric, direction: higher_is_better, green: 1.25, red: 1.15}
+        bands: {green: "Income covers the payment 1.25 times or more (the agency conventional minimum).", yellow: "1.15–1.25: only the most lenient published minimum (FHA) is met.", red: "Under 1.15: below every published minimum found; rent does not cover the loan at current rates."}
         source:
           type: lending_convention
           citation: >-
-            Green line = the agency conventional minimum: Freddie Mac Multifamily, Optigo Conventional Forwards product
-            snapshot (09/25), minimum debt coverage 1.25x,
-            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as
-            Freddie Mac's terms require). The lowest agency floor sits inside the yellow band: HUD Mortgagee Letter
+            Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter
             2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in
             its table row headed, quoted: "Market Rate (or LIHTC w/o Rent Advantage)",
-            https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). The red line, 1.10,
-            is judgment, a margin below that floor.
+            https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the
+            agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product
+            snapshot (09/25), minimum debt coverage 1.25x,
+            https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as
+            Freddie Mac's terms require).
           verification: "Both pages read through the source guard and matched by pattern: validation/citation_checks.json (pipeline/citation_check.py). Fannie Mae's pages are not used: its terms bar programmatic extraction and AI use."
           guide_checks: [freddiemac_conventional_forwards, hud_ml_2025_03_market_rate]
-        evidence_grade: derived
-        plausible_range: {green: [1.20, 1.35], red: [1.00, 1.20]}
+        evidence_grade: sourced
+        plausible_range: {green: [1.20, 1.35], red: [1.10, 1.20]}
         review: signed_off
         basis:
           needs_turbo: true

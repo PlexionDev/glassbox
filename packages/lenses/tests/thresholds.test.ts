@@ -40,6 +40,9 @@ test("Paul's rulings (2026-10-20): judgment values signed off, interim money and
   assert.equal(reg.rollup.mixed_marker.red_share_at_least, 0.10);
   for (const id of ["money.thin_comps", "builder.vs_single_family"]) assert.match(checks.find((x) => x.c.id === id)!.c.required_from_turbo ?? "", /next model freeze/, id);
   for (const id of ["money.dscr", "money.ltv"]) assert.equal(checks.find((x) => x.c.id === id)!.c.source.type, "lending_convention", id);
+  const dscr = checks.find((x) => x.c.id === "money.dscr")!.c;
+  assert.deepEqual([dscr.rule.green, dscr.rule.red], [1.25, 1.15], "Paul's DSCR ruling: red below HUD's 1.15, green from Freddie Mac's 1.25");
+  assert.match(dscr.source.citation, /Red line = the most lenient published minimum found[\s\S]*2025-03hsgml\.pdf[\s\S]*Green line[\s\S]*conventional_forwards\.pdf/);
   assert.match(reg.ruling ?? "", /reviewer's sign-off on\s+judgment values, not expert confirmation/);
   const md = registerMarkdown(reg);
   assert.ok(!/(?<!not )expert confirmation/.test(md) && !/(?<!not )expert confirmation/.test(readFileSync(REGISTER_PATH, "utf8")), "never called expert confirmation");

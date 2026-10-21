@@ -61,7 +61,7 @@ const fmt = (v: number) => (Math.abs(v) >= 100 ? String(Math.round(v)) : String(
 function reason(c: Check, view: View, color: Color | null, value: number | string | null, extra = ""): string {
   const v = value === null ? "" : typeof value === "number" ? ` (${fmt(value)} ${c.units})` : ` (${value})`;
   if (view === "colored" && color) return `${c.bands[color]}${v}${extra}`;
-  if (view === "interim_likely_understated") return `${INTERIM_LABEL}: the interim inputs understate feasibility (${c.basis.interim_input?.split(".")[0]?.toLowerCase() ?? "county inputs"}), so no color until the turbocharger supplies the product's own rent, cost and loan${v}${extra}`;
+  if (view === "interim_likely_understated") return `${INTERIM_LABEL}: the interim inputs understate feasibility (${c.basis.interim_input?.split(". ")[0] ?? "county inputs"}), so no color until the turbocharger supplies the product's own rent, cost and loan${v}${extra}`;
   if (view === "not_assessed") return `not assessed: ${c.basis.no_input ?? "no published input yet"}${c.required_from_turbo ? ` Required from the turbocharger ${c.required_from_turbo}.` : ""}`;
   if (view === "not_colored") return `shown for context, not colored${v}${extra}`;
   if (view === "no_input") return `no input${extra}`;

@@ -137,7 +137,7 @@ test("masked states (D-157): pass or fail per lens only", () => {
   assert.ok(!/\d+\.\d|green|yellow|red|reason|value/.test(JSON.stringify(pf.map((r) => r.lenses))), "nothing but pass, fail or not assessed");
 });
 
-test("masked states through compute: the output carries pass/fail per lens and no value", () => {
+test("masked states through compute: the run is not read, nothing but the input hashes is written", () => {
   const dir = mkdtempSync(join(tmpdir(), "glassbox-lenses-masked-"));
   try {
     const masked = { ...RUN, state_fips: "53", reproduce: { ...RUN.reproduce, command: "node cli/run.ts --state 53" } };
@@ -148,7 +148,7 @@ test("masked states through compute: the output carries pass/fail per lens and n
     assert.equal(doc.view, "pass_fail_only");
     assert.ok(!("results" in doc));
     assert.ok(!/450000|0\.88|\breason\b|"value"/.test(JSON.stringify(doc)), "no value or reason written");
-    for (const r of doc.pass_fail) for (const v of Object.values(r.lenses)) assert.ok(["pass", "fail", "not assessed"].includes(v as string));
+    assert.equal(doc.pass_fail, null, "pass/fail withheld until Paul rules (the run is not read)");
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

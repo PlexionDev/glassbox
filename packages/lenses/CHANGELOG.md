@@ -27,6 +27,12 @@ The lenses package has its own version, independent of the forecasting model and
   - When the long-range block does not cover a result, the result says so and its Market basis is limited.
   - Masked states get pass/fail only through compute.
   - Fannie Mae's pages are no longer fetched, and the Freddie Mac patterns are value-only.
+- Paul's DSCR ruling (2026-10-20):
+  - red below 1.15 (HUD ML 2025-03, the most lenient published minimum found);
+  - yellow 1.15–1.25;
+  - green at 1.25 or above (Freddie Mac);
+  - graded sourced.
+- Masked states: compute reads nothing and withholds pass/fail until Paul rules on computing it before the fresh cases are scored.
 
 ## 0.1.0 — 2026-10-20 (D-237)
 

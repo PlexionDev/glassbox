@@ -68,16 +68,14 @@ export function main(argv: string[]): number {
       const loaded = Object.fromEntries(Object.entries(st.runs).map(([k, f]) => [k, loadInputs({ run: join(root, f), lawReach: law("reach"), lawLoopholes: law("loopholes"), lawDurability: law("durability"), root })]));
       const masked = Object.values(loaded).some((v) => v.record.masked);
       if (masked) {
-        // D-157: the lenses are computed in memory and only pass or fail per lens is kept; no value, reason or county
-        // number is written or printed.
-        const passFail = st.blocks.flatMap((b) => {
-          const run = JSON.parse(readFileSync(join(root, st.runs[b.run]!), "utf8"));
-          return maskedPassFail(reviewLenses(run, { reach: null, loopholes: null, durability: null }, reg, b, cfg.products, subsidies));
-        });
+        // D-157: a no-inspection state's run is not read, so no lens is computed; the output names the state and the
+        // inputs' hashes only. Pass/fail per lens (maskedPassFail) waits for Paul's ruling on computing it in memory
+        // before the fresh cases are scored.
         const out = join(outDir, `${st.abbr.toLowerCase()}.json`);
         writeFileSync(out, JSON.stringify({ kind: "glassbox.lens_results", lenses_package_version: PACKAGE_VERSION, register: reg.version, state_fips: fips, masked: true,
-          view: "pass_fail_only", inputs: Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record])), pass_fail: passFail }) + "\n");
-        console.log(`${st.abbr}: no-inspection state (D-157): pass/fail only -> ${out}`);
+          view: "pass_fail_only", pass_fail: null, note: "withheld (D-157): pass/fail is not computed until Paul rules on computing it before the fresh cases are scored",
+          inputs: Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record])) }) + "\n");
+        console.log(`${st.abbr}: no-inspection state (D-157): nothing read; pass/fail withheld -> ${out}`);
         continue;
       }
       const results = st.blocks.flatMap((b) => reviewLenses(loaded[b.run]!.run!, loaded[b.run]!.law, reg, b, cfg.products, subsidies));
