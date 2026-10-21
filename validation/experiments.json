@@ -6040,6 +6040,25 @@
    "decision": "keep",
    "note": "",
    "closed": "2026-10-20"
+  },
+  {
+   "id": "E-172",
+   "date": "2026-10-20",
+   "stage": "District allocation uncertainty (D-241; Paul 2026-10-20)",
+   "role": "validation",
+   "title": "Within-county allocation uncertainty for district results: a Dirichlet split of each county's homes across its districts, centred on the population shares, concentration fitted from where permits fell inside counties (BPS place files)",
+   "hypothesis": "Paul (2026-10-20): 'District ranges are narrower than they should be because district results inherit county draws with no sub-county uncertainty. Add a documented within-county allocation uncertainty (how a county's homes split across its districts) so district ranges are honestly wider relative to their size, pre-registered and validated where district-level permit data exists.'",
+   "change": "cli/district-increments.ts: per scenario, chamber, county and draw, the county's increment is split over its district parts by Dirichlet weights with mean equal to the current shares and concentration kappa (one value per county density class), seeded per (run seed, scenario, chamber, county), so every county's parts still sum to the county draw by draw; county and state rows are not touched. kappa comes from pipeline/district_allocation.py: Census BPS annual place files 2010-2019 (permit-issuing places; sealed counties and places dropped unread; no-inspection states left out), five-year windows 2010-2014 and 2015-2019, method of moments on each place's share of its county's permits against its population share (BPS Pop field): kappa + 1 = sum p(1-p) / sum (s - p)^2, by density class. The Dirichlet aggregation property carries kappa from places to districts.",
+   "commands": [
+    "uv run python -m pipeline.district_allocation fit",
+    "uv run python -m pipeline.district_allocation score",
+    "make golden ACCEPT=E-172",
+    "make golden-ci ACCEPT=E-172"
+   ],
+   "expected": "Held-out window 2020-2024, places whose 2020 blocks lie wholly inside one state House district (district-level permit data): the share of their county's five-year permits falls inside the 80% interval of Beta(kappa p, kappa (1-p)) for 70-90% of places (before: a point at p, coverage near 0). District ranges widen relative to their size; county and state rows byte-identical.",
+   "rule": "KEEP only if (1) the held-out 80% coverage of the district-level units is within 70-90% pooled (the calibration band) and, by D-211, no density class is outside it by more than 3 points (the state margin; coverage of the district rows is the target); (2) every county and state field of the golden runs is byte-identical in both modes (golden field diff) and a test shows it; (3) districts still add to the county and the state draw by draw. REJECT otherwise; no retuning of kappa after the score.",
+   "registered": "2026-10-20",
+   "decisions": "D-241"
   }
  ]
 }
