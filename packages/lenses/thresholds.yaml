@@ -41,6 +41,7 @@ inputs:
   law_loopholes: "The law package's loophole findings (schemas/law-loopholes.schema.json): outputs/law/loopholes/loopholes.json, outputs/law/loopholes/<state>/loopholes.json."
   law_durability: "The law package's durability comparison (schemas/law-durability.schema.json): docs/generated/runs/pa_durability.json."
   lever_library: "The lever library (levers/*.yaml, schema levers/schema/lever.schema.json): read for listing options only, never for a number."
+  market_stock: "Market stock measures (schemas/market-stock.schema.json): validation/lenses/market_stock.json, made by tools/market-stock.ts from ACS 2020–2024 and Census 2000 tables (D-246)."
   turbo: "The developer-choice layer (turbocharger): not adopted yet; no schema. Checks that need it say what they use meanwhile (interim basis)."
   published_in: >-
     Which published run files carry a check's run inputs: full_run = the full run file (outputs/**/run_<fips>.json,
@@ -402,19 +403,44 @@ lenses:
         label: "Homes against households, 2027–2031"
         applies_to: [state, county, district, scenario, lever, bill]
         level: county
-        inputs: ["run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p10", "run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p90"]
+        inputs: ["run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p10", "run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p90", "market_stock:/counties/*/d_low", "market_stock:/counties/*/d_high"]
         formula: >-
-          The model's 2027–2031 balance for the result's scenario (homes reaching the market minus households formed,
-          with the result's added homes): its 80% range (p10 to p90) below zero, across zero, or above zero.
+          Option D (Paul's ruling, D-246): the model's 2027–2031 flow balance for the result's scenario (new homes plus
+          net vacant returns minus net household growth, with the result's added homes) less the county's headship
+          gap, the households it would have at national householders-per-person rates by age (floored at zero). The
+          range runs from the flow's P10 less the gap at Census 2000 national rates (the upper gap) to its P90 less
+          the gap at current ACS 2020–2024 national rates (the lower gap); below zero, across zero, or above zero.
         units: balance range
         rule: {kind: not_assessed}
-        bands: {green: "Not assessed.", yellow: "Not assessed.", red: "Not assessed: the flow balance ignores the existing shortage."}
-        source: {type: judgment, citation: "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.", verification: "Not applicable."}
+        bands: {green: "Not assessed.", yellow: "Not assessed.", red: "Not assessed: the household-formation measure failed its registered sanity check."}
+        source: {type: judgment, citation: "Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau).", verification: "Sanity rule registered before computing (validation/lenses/market_sanity_rule.json, pushed 2026-10-21T17:35:14Z) and run once: fail (validation/lenses/market_sanity_result.json). Under Paul's standing rule for failed checks it is shown as not assessed, with the range as an uncolored diagnostic."}
         evidence_grade: judgment
-        plausible_range: {alternative: "a stock-based measure (the existing shortage), Paul's choice"}
+        plausible_range: {alternative: "the gap at current national rates alone (the lower end)"}
+        diagnostic: true
         review: proposed
-        basis: {needs_turbo: false, interim_input: null, no_input: "Not assessed: the model's 2027–2031 balance counts new homes against household growth only and ignores the existing shortage, so a tight market with slow household growth reads as a surplus (California). It awaits Paul's choice of a stock-based measure (Paul's ruling, 2026-10-21)."}
+        basis: {needs_turbo: false, interim_input: null, no_input: "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%)."}
         published_in: [full_run]
+        disclosure: >-
+          Known biases of the headship gap: national householder rates are themselves held down by the national
+          shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage,
+          with more multigenerational and immigrant households (which can overstate the gap), college students in
+          dormitories and military areas whose people live in group quarters (which count in population but form no
+          household); the earlier census rates reflect an older age mix within each band.
+
+      - id: market.vacancy_gap
+        label: "Homes short of a healthy vacancy (cross-check)"
+        applies_to: [state, county, district, scenario, lever, bill]
+        level: county
+        inputs: ["market_stock:/counties/*/gap_a", "market_stock:/counties/*/housing_units"]
+        formula: "Option A beside D (D-246): homes needed to bring vacancy for rent or sale up to the model's healthy vacancy (assumptions/scenarios.yaml demand_healthy_vacancy), as a share of all homes."
+        units: share of homes
+        rule: {kind: not_colored}
+        bands: {green: "Shown for context, not colored.", yellow: "Shown for context, not colored.", red: "Shown for context, not colored."}
+        source: {type: model_assumption, citation: "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).", verification: "Not applicable."}
+        evidence_grade: derived
+        plausible_range: {alternative: "not colored"}
+        review: signed_off
+        basis: {needs_turbo: false, interim_input: null, no_input: "A county without stock measures: no input."}
 
       - id: market.long_range
         label: "Long-range surplus (2030s)"

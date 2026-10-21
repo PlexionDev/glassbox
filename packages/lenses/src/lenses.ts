@@ -98,10 +98,14 @@ function countyValue(c: Check, run: Doc, block: Block, prod: Product, geoid: str
     case "market.absorption": return p50(da?.absorption);
     case "market.vacancy": return num(da?.available_vacancy);
     case "market.five_year_balance": {
-      const b = lr?.[block.block]?.balance_2027_2031; const lo = num(b?.p10), hi = num(b?.p90);
-      if (lo === null || hi === null) return null;
+      // Option D (D-246): the flow balance less the headship gap; P10 less the upper (2000-rate) gap, P90 less the lower.
+      const b = lr?.[block.block]?.balance_2027_2031, st = idx["st"]!.get(geoid);
+      const lo0 = num(b?.p10), hi0 = num(b?.p90), dl = num(st?.d_low), dh = num(st?.d_high);
+      if (lo0 === null || hi0 === null || dl === null || dh === null) return null;
+      const lo = lo0 - Math.max(dl, dh), hi = hi0 - Math.min(dl, dh); // the larger gap takes the low end
       return hi < 0 ? "shortage across the range" : lo >= 0 ? "surplus across the range" : "either way";
     }
+    case "market.vacancy_gap": { const st = idx["st"]!.get(geoid); const g = num(st?.gap_a), u = num(st?.housing_units); return g !== null && u ? g / u : null; }
     case "market.long_range": { const f = lr?.[block.block]?.likely_tips_into_surplus_2030s; return typeof f === "boolean" ? String(f) : null; }
     case "money.dscr": {
       if (noi === null || cost === null || value === null || t === null) return null;
@@ -239,13 +243,14 @@ const applies = (c: Check, kinds: string[]) => c.applies_to.some((k) => kinds.in
 const unassessed = (c: Check) => c.rule.kind === "not_assessed" || c.inputs.every((i) => i.startsWith("turbo:"));
 
 /** Every result for one block: the state, each county, each district (lower and upper chambers). */
-export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block, products: Record<string, Product>, subsidies: Subsidy[] = []): Result[] {
+export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block, products: Record<string, Product>, subsidies: Subsidy[] = [], stock: Doc | null = null): Result[] {
   const P = params(reg);
   const prod = products[block.product];
   if (!prod) throw new Error(`${block.id}: unknown product ${block.product}`);
   const idx: Record<string, Map<string, any>> = {
     vg: byGeoid(run["value_gap"]?.counties), da: byGeoid(run["demand_absorption"]?.counties), el: byGeoid(run["eligible_lots"]?.counties),
     hz: byGeoid(run["hazards"]?.counties), rent: byGeoid(run["rent_price_effects"]?.context?.rent_cross_check?.counties), lr: byGeoid(run["long_range_context"]?.counties),
+    st: byGeoid(stock?.["counties"]),
   };
   const counties = ((blockData(run, block)?.counties as any[] | undefined) ?? []).map((x) => ({ geoid: String(x.geoid), name: String(x.name ?? ""), homes: Math.max(0, p50(x.five_year_total) ?? 0) }));
   const fips = String(run["state_fips"]);
@@ -288,6 +293,21 @@ export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block
       lenses: build(["district"], (c) => !reached ? entry(c, null, {}, " (the block does not reach this district)") : counties.length ? rollUp(c, reg, parts.map((p) => ({ entry: perCounty.get(c.id)!.get(p.geoid) ?? entry(c, null, {}), weight: p.weight }))) : noCounties(c), NOT_APPLICABLE) });
   }
   return out;
+}
+
+/**
+ * The market balance's uncolored diagnostic for a state-level result (D-246; the check itself is not assessed): the
+ * state's flow balance for the block (P10, P90), the headship gaps summed over its counties (lower at current national
+ * rates, upper at Census 2000 rates), the range they give, and the vacancy gap (option A). Null without inputs.
+ */
+export function marketDiagnostic(run: Doc, block: Block, stock: Doc | null): Record<string, number> | null {
+  const b = run["long_range_context"]?.state?.[block.block]?.balance_2027_2031;
+  const fips = String(run["state_fips"]);
+  const cs = ((stock?.["counties"] as any[] | undefined) ?? []).filter((c) => String(c.geoid).startsWith(fips));
+  if (num(b?.p10) === null || num(b?.p90) === null || !cs.length) return null;
+  const sum = (k: string) => cs.reduce((a, c) => a + (num(c[k]) ?? 0), 0);
+  const dl = sum("d_low"), dh = sum("d_high");
+  return { flow_p10: b.p10, flow_p90: b.p90, d_low: dl, d_high: dh, range_p10: b.p10 - Math.max(dl, dh), range_p90: b.p90 - Math.min(dl, dh), gap_a: sum("gap_a") };
 }
 
 /** Pass/fail only, per lens, for a no-inspection state (D-157): pass = green or yellow, fail = red; nothing else kept. */

@@ -16,11 +16,12 @@ Paul, 2026-10-20 (D-237 amendment): approve as proposed, with five changes, all 
 
 ## Signed-off judgment values
 
-12 thresholds, 4 parameters and the roll-up rule are judgment values that Paul signed off on 2026-10-20: a reviewer's approval, not expert confirmation. Where a lender or agency guide bears on a value, the guide is cited and was checked on its own page.
+13 thresholds, 4 parameters and the roll-up rule are judgment values that Paul signed off on 2026-10-20: a reviewer's approval, not expert confirmation. Where a lender or agency guide bears on a value, the guide is cited and was checked on its own page.
 
 | Check | Threshold | What it means | Plausible range | Source |
 | --- | --- | --- | --- | --- |
 | Market: Share of added homes the market absorbs (`market.absorption`) | higher is better; green ≥ 92%, red < 85% | green: 92% or more absorbed. yellow: 85–92%. red: Under 85%: demand, not rules, limits building. | green 90%–95%; red 80%–88% | Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment. |
+| Market: Homes short of a healthy vacancy (cross-check) (`market.vacancy_gap`) | not colored (context only) | green: Shown for context, not colored. yellow: Shown for context, not colored. red: Shown for context, not colored. | not colored | assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau). |
 | Money: Loan type (`money.loan_type`) | green: residential 1-4; yellow: commercial 5+; red: none | green: Residential mortgage (1–4 homes). yellow: Commercial loan (5 or more homes): shorter terms, income-based underwriting. red: Not used. | commercial shown green for institutional builders | Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet. |
 | Money: Debt-service coverage at current rates (`money.dscr`) | higher is better; green ≥ 1.25, red < 1.15 ratio | green: Income covers the payment 1.25 times or more (the agency conventional minimum). yellow: 1.15–1.25: only the most lenient published minimum (FHA) is met. red: Under 1.15: below every published lender minimum found. Until the turbocharger: shown as "interim, likely understated", with no color. | green 1.15–1.25; red 1.15–1.25 | Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: "Market Rate (or LIHTC w/o Rent Advantage)", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). |
 | Money: Loan needed against appraised value (`money.ltv`) | lower is better; green ≤ 75%, red > 80% | green: The appraisal supports the loan (75% or less). yellow: 75–80%: more equity needed. red: Over 80%: cost runs ahead of value (thin comps or a value gap). Until the turbocharger: shown as "interim, likely understated", with no color. | green 70%–80%; red 80%–90% | Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums). |
@@ -48,6 +49,7 @@ Paul, 2026-10-20 (D-237 amendment): approve as proposed, with five changes, all 
   - `law_loopholes`: The law package's loophole findings (schemas/law-loopholes.schema.json): outputs/law/loopholes/loopholes.json, outputs/law/loopholes/<state>/loopholes.json.
   - `law_durability`: The law package's durability comparison (schemas/law-durability.schema.json): docs/generated/runs/pa_durability.json.
   - `lever_library`: The lever library (levers/*.yaml, schema levers/schema/lever.schema.json): read for listing options only, never for a number.
+  - `market_stock`: Market stock measures (schemas/market-stock.schema.json): validation/lenses/market_stock.json, made by tools/market-stock.ts from ACS 2020–2024 and Census 2000 tables (D-246).
   - `turbo`: The developer-choice layer (turbocharger): not adopted yet; no schema. Checks that need it say what they use meanwhile (interim basis).
 - **Source types.** `published_standard`: A code, statute or agency standard, cited by section. `lending_convention`: A lender or agency underwriting rule, cited by document and section. `literature`: A published study, cited in full (authors, year, title, journal, volume, pages); verified to exist; cited, never copied. `model_assumption`: The same value the model already uses (assumptions/*.yaml), so the lens and the model agree; its own source and grade carry over. `judgment`: Labeled judgment: no cited source sets the value.
 - **Evidence grades.** `sourced`: The threshold is a value a cited source states. `derived`: Computed from cited sources. `judgment`: Set by judgment; the plausible range is what the sensitivity report moves it across.
@@ -284,17 +286,33 @@ Paul, 2026-10-20 (D-237 amendment): approve as proposed, with five changes, all 
 
 - **Review:** proposed
 - **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
-- **Formula:** The model's 2027–2031 balance for the result's scenario (homes reaching the market minus households formed, with the result's added homes): its 80% range (p10 to p90) below zero, across zero, or above zero.
-- **Inputs:** `run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p10`, `run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p90`
+- **Formula:** Option D (Paul's ruling, D-246): the model's 2027–2031 flow balance for the result's scenario (new homes plus net vacant returns minus net household growth, with the result's added homes) less the county's headship gap, the households it would have at national householders-per-person rates by age (floored at zero). The range runs from the flow's P10 less the gap at Census 2000 national rates (the upper gap) to its P90 less the gap at current ACS 2020–2024 national rates (the lower gap); below zero, across zero, or above zero.
+- **Inputs:** `run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p10`, `run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p90`, `market_stock:/counties/*/d_low`, `market_stock:/counties/*/d_high`
 - **Thresholds:** not assessed (no published input yet)
   - green: Not assessed.
   - yellow: Not assessed.
-  - red: Not assessed: the flow balance ignores the existing shortage.
-- **Source (judgment):** Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen. *Verification:* Not applicable.
+  - red: Not assessed: the household-formation measure failed its registered sanity check.
+- **Source (judgment):** Paul's ruling, 2026-10-21 (D-246): option D with A beside it, colored by P10 and P90 against zero; the flow balance is the model's (E-094, D-130); headship rates from ACS 2020–2024 and Census 2000 (US Census Bureau). *Verification:* Sanity rule registered before computing (validation/lenses/market_sanity_rule.json, pushed 2026-10-21T17:35:14Z) and run once: fail (validation/lenses/market_sanity_result.json). Under Paul's standing rule for failed checks it is shown as not assessed, with the range as an uncolored diagnostic.
 - **Evidence grade:** judgment
-- **Plausible range:** a stock-based measure (the existing shortage), Paul's choice
+- **Plausible range:** the gap at current national rates alone (the lower end)
 - **Carried by:** full run files only (not the docs/generated/runs extracts)
-- **Turbocharger:** not needed. No input: Not assessed: the model's 2027–2031 balance counts new homes against household growth only and ignores the existing shortage, so a tight market with slow household growth reads as a surplus (California). It awaits Paul's choice of a stock-based measure (Paul's ruling, 2026-10-21).
+- **Known biases:** Known biases of the headship gap: national householder rates are themselves held down by the national shortage, so the current-rate (lower) end likely understates; places differ for reasons other than shortage, with more multigenerational and immigrant households (which can overstate the gap), college students in dormitories and military areas whose people live in group quarters (which count in population but form no household); the earlier census rates reflect an older age mix within each band.
+- **Turbocharger:** not needed. No input: Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%).
+
+### Homes short of a healthy vacancy (cross-check) (`market.vacancy_gap`)
+
+- **Review:** signed off by Paul (2026-10-20): a reviewer's approval of a judgment value, not expert confirmation
+- **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
+- **Formula:** Option A beside D (D-246): homes needed to bring vacancy for rent or sale up to the model's healthy vacancy (assumptions/scenarios.yaml demand_healthy_vacancy), as a share of all homes.
+- **Inputs:** `market_stock:/counties/*/gap_a`, `market_stock:/counties/*/housing_units`
+- **Thresholds:** not colored (context only)
+  - green: Shown for context, not colored.
+  - yellow: Shown for context, not colored.
+  - red: Shown for context, not colored.
+- **Source (model assumption):** assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau). *Verification:* Not applicable.
+- **Evidence grade:** derived
+- **Plausible range:** not colored
+- **Turbocharger:** not needed. No input: A county without stock measures: no input.
 
 ### Long-range surplus (2030s) (`market.long_range`)
 

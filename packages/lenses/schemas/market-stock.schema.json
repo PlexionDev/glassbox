@@ -1,0 +1,35 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://glassbox.org/schemas/lenses/market-stock.schema.json",
+ "title": "Market stock measures, as the lenses read them (D-246)",
+ "description": "validation/lenses/market_stock.json, made by tools/market-stock.ts from ACS 2020-2024 and Census 2000 tables: per county, the vacancy gap (A) and the headship gap at current and 2000 national rates (D low and high), floored at zero, plus the renter units and rental vacancy rate the registered sanity rule selects on. No-inspection states are left out.",
+ "type": "object",
+ "required": ["kind", "schema_version", "decision", "healthy_vacancy", "national_rates", "counties"],
+ "properties": {
+  "kind": {"const": "glassbox.market_stock"},
+  "schema_version": {"const": 1},
+  "decision": {"const": "D-246"},
+  "note": {"type": "string"},
+  "healthy_vacancy": {"type": "number"},
+  "national_rates": {"type": "object"},
+  "sources": {"type": "array", "items": {"type": "string"}},
+  "counties": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["geoid", "housing_units", "available_vacant", "gap_a", "d_low", "d_high", "renter_units", "rental_vacancy_rate"],
+    "additionalProperties": false,
+    "properties": {
+     "geoid": {"type": "string", "pattern": "^\\d{5}$"},
+     "housing_units": {"type": "number"},
+     "available_vacant": {"type": "number"},
+     "gap_a": {"type": "number", "minimum": 0},
+     "d_low": {"type": "number", "minimum": 0},
+     "d_high": {"type": "number", "minimum": 0},
+     "renter_units": {"type": "number"},
+     "rental_vacancy_rate": {"type": ["number", "null"]}
+    }
+   }
+  }
+ }
+}
