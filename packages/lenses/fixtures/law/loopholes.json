@@ -1,0 +1,29 @@
+{
+ "law_package_version": "0.0.0",
+ "snapshot_date": "2026-01-01",
+ "note": "Synthetic law loophole output for the lenses package's tests.",
+ "findings": {
+  "Synthetic Bill 1": [
+   {
+    "category": "review_type",
+    "status": "closed",
+    "section": "\u00a7 1"
+   },
+   {
+    "category": "fees",
+    "status": "open",
+    "section": null
+   }
+  ]
+ },
+ "estimates": [
+  {
+   "bill": "Synthetic Bill 1",
+   "category": "fees",
+   "p10": 1,
+   "p50": 2,
+   "p90": 3,
+   "pending": false
+  }
+ ]
+}

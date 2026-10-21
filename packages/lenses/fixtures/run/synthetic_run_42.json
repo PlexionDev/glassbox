@@ -1,0 +1,218 @@
+{
+ "run_id": "0123456789ab",
+ "state_fips": "42",
+ "reproduce": {
+  "command": "node cli/run.ts --state 42",
+  "model_code_sha256": "0123456789abcdef",
+  "assumptions_versions": [
+   "baseline-v1"
+  ]
+ },
+ "note": "Synthetic run file for the lenses package's tests: made-up numbers in the shape of a model run file; not a model result.",
+ "treasury_10y_used": {
+  "pct": 4.3,
+  "year": 2025
+ },
+ "baseline": {
+  "five_year_total": {
+   "p10": 1000,
+   "p50": 1200,
+   "p90": 1400
+  },
+  "recent_annual_mean": 240
+ },
+ "scenarios": [
+  {
+   "scenario": "adu_benchmark",
+   "increment_vs_baseline": {
+    "five_year_total": {
+     "p10": 50,
+     "p50": 80,
+     "p90": 120
+    }
+   },
+   "current_law_alone_five_year": {
+    "p10": 5,
+    "p50": 10,
+    "p90": 20
+   },
+   "counties": [
+    {
+     "geoid": "42001",
+     "name": "Synthetic County",
+     "five_year_total": {
+      "p10": 50,
+      "p50": 80,
+      "p90": 120
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "parking_benchmark",
+   "increment_vs_baseline": {
+    "five_year_total": {
+     "p10": 10,
+     "p50": 20,
+     "p90": 30
+    }
+   },
+   "spaces_required_per_home": {
+    "p10": 1.1,
+    "p50": 1.5,
+    "p90": 1.9
+   },
+   "counties": [
+    {
+     "geoid": "42001",
+     "name": "Synthetic County",
+     "five_year_total": {
+      "p10": 10,
+      "p50": 20,
+      "p90": 30
+     }
+    }
+   ]
+  }
+ ],
+ "value_gap": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "name": "Synthetic County",
+    "binding_constraint": "value gap",
+    "cost_floor_per_home": {
+     "p10": 400000,
+     "p50": 450000,
+     "p90": 500000
+    },
+    "market_value_new_home": {
+     "p10": 400000,
+     "p50": 400000,
+     "p90": 400000
+    },
+    "affordable_price_new_home_buyer": {
+     "p10": 350000,
+     "p50": 380000,
+     "p90": 420000
+    },
+    "gap_per_home": {
+     "p10": 0,
+     "p50": 50000,
+     "p90": 100000
+    }
+   }
+  ]
+ },
+ "demand_absorption": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "name": "Synthetic County",
+    "available_vacancy": 0.03,
+    "absorption": {
+     "p10": 0.8,
+     "p50": 0.88,
+     "p90": 0.93
+    }
+   }
+  ]
+ },
+ "eligible_lots": {
+  "reference_lot_room": {
+   "adu_reference_california": 0.96,
+   "missing_middle_reference_portland": 0.88
+  },
+  "counties": [
+   {
+    "geoid": "42001",
+    "lot_room_share": {
+     "p10": 0.8,
+     "p50": 0.9,
+     "p90": 0.95
+    }
+   }
+  ]
+ },
+ "hazards": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "adu": {
+     "cost_multiplier": {
+      "p10": 1.0,
+      "p50": 1.01,
+      "p90": 1.02
+     },
+     "extra_insurance_per_home_year": {
+      "central": 100
+     }
+    },
+    "middle": {
+     "cost_multiplier": {
+      "p10": 1.0,
+      "p50": 1.01,
+      "p90": 1.02
+     },
+     "extra_insurance_per_home_year": {
+      "central": 100
+     }
+    },
+    "midrise": {
+     "cost_multiplier": {
+      "p10": 1.0,
+      "p50": 1.02,
+      "p90": 1.03
+     },
+     "extra_insurance_per_home_year": {
+      "central": 200
+     }
+    }
+   }
+  ]
+ },
+ "rent_price_effects": {
+  "scenarios": [
+   {
+    "scenario": "adu_benchmark",
+    "status": "not estimated"
+   }
+  ],
+  "context": {
+   "rent_cross_check": {
+    "counties": [
+     {
+      "geoid": "42001",
+      "acs_median_gross_rent_usd": 1100
+     }
+    ]
+   }
+  }
+ },
+ "demographics": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "households_formed_2027_2031": {
+     "p10": 100,
+     "p50": 150,
+     "p90": 200
+    }
+   }
+  ]
+ },
+ "long_range_context": {
+  "counties": [
+   {
+    "geoid": "42001",
+    "name": "Synthetic County",
+    "baseline": {
+     "p_surplus_by_year": {
+      "2031": 0.5
+     },
+     "likely_tips_into_surplus_2030s": false
+    }
+   }
+  ]
+ }
+}

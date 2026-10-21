@@ -1,0 +1,94 @@
+/**
+ * Lens inputs (LENSES-MOTOR-BUILD.md §4): the only way the lenses read Glassbox results.
+ *
+ * What:   loadInputs() reads a published model run file and, where they exist, the law package's reach, loophole and
+ *         durability outputs; each is validated against this package's schema in schemas/ and hashed. It returns the
+ *         validated documents and an input record (schemas/lens-inputs.schema.json) that labels each lens's basis:
+ *         Rules "limited" when the law package has no reach or loophole output for the state; Money and Builder
+ *         "interim basis" while the developer-choice layer (turbocharger) is not adopted.
+ * Why:    The lenses never import model or law code and never write to their outputs; they read documents through
+ *         documented schemas, so either side can change without breaking the other silently, and no model number moves.
+ * Masked: for a state on the no-inspection list (D-157, masked-states.json) the run's values are dropped as soon as its
+ *         state is known: the record carries the file hash only and the view is "pass_fail_only".
+ * Inputs: file paths. Output: { record, run, law }. Throws on a document that does not match its schema.
+ */
+
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { validate, type Schema } from "./jsonschema.ts";
+
+const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+
+export const PACKAGE_VERSION: string = readJson(join(PKG, "package.json")).version;
+export const MASKED_STATES: string[] = (readJson(join(PKG, "masked-states.json")).states as { fips: string }[]).map((s) => s.fips);
+export const SCHEMAS = {
+  run: readJson(join(PKG, "schemas/run-file.schema.json")) as Schema,
+  lawReach: readJson(join(PKG, "schemas/law-reach.schema.json")) as Schema,
+  lawLoopholes: readJson(join(PKG, "schemas/law-loopholes.schema.json")) as Schema,
+  lawDurability: readJson(join(PKG, "schemas/law-durability.schema.json")) as Schema,
+  inputs: readJson(join(PKG, "schemas/lens-inputs.schema.json")) as Schema,
+};
+
+export const INTERIM_NOTE = "Money and Builder: interim basis (the developer-choice layer is not adopted; the model's value-gap and pro forma outputs are used).";
+export const LIMITED_NOTE = "Rules: limited (the law package has no reach or loophole output for this state; only the run's own fields are used).";
+export const MASKED_NOTE = "No-inspection state (D-157): no result value is read; every lens shows pass/fail only until the rule is lifted.";
+
+export interface Source { path: string; sha256: string; law_package_version?: string }
+export interface LensInputRecord {
+  schema_version: 1; kind: "glassbox.lens_inputs"; lenses_package_version: string;
+  state_fips: string; run_id?: string; model_code_sha256?: string; masked: boolean; view: "full" | "pass_fail_only";
+  sources: { run: Source; law_reach: Source | null; law_loopholes: Source | null; law_durability: Source | null; turbo: null };
+  basis: { rules: "full" | "limited"; site: "full"; market: "full"; money: "interim basis"; builder: "interim basis" };
+  notes: string[];
+}
+export interface LawDocs { reach: Record<string, unknown> | null; loopholes: Record<string, unknown> | null; durability: Record<string, unknown> | null }
+export interface LensInputs { record: LensInputRecord; run: Record<string, unknown> | null; law: LawDocs }
+export interface InputPaths { run: string; lawReach?: string | null; lawLoopholes?: string | null; lawDurability?: string | null; root?: string }
+
+function load(path: string, schema: Schema, what: string, root: string): { doc: Record<string, unknown>; source: Source } {
+  const bytes = readFileSync(path);
+  const doc = JSON.parse(bytes.toString("utf8")) as Record<string, unknown>;
+  const errs = validate(schema, doc);
+  if (errs.length) throw new Error(`${what} ${path} does not match ${String(schema["$id"])}: ${errs.slice(0, 5).join("; ")}`);
+  const abs = resolve(path);
+  const source: Source = { path: relative(root, abs), sha256: createHash("sha256").update(bytes).digest("hex") };
+  if (typeof doc["law_package_version"] === "string") source.law_package_version = doc["law_package_version"] as string;
+  return { doc, source };
+}
+
+/** Reads and validates the inputs of one lens review. A masked state's run values never leave this function. */
+export function loadInputs(p: InputPaths): LensInputs {
+  const root = resolve(p.root ?? join(PKG, "../.."));
+  const bytes = readFileSync(p.run);
+  const fips = String((JSON.parse(bytes.toString("utf8")) as { state_fips?: unknown }).state_fips ?? "");
+  if (!/^\d{2}$/.test(fips)) throw new Error(`run file ${p.run}: state_fips missing or not a FIPS code`);
+  const basis = { rules: "full" as "full" | "limited", site: "full" as const, market: "full" as const, money: "interim basis" as const, builder: "interim basis" as const };
+  if (MASKED_STATES.includes(fips)) {
+    // D-157: only the state code and the file's hash are kept; the parsed document is discarded unread.
+    const record: LensInputRecord = { schema_version: 1, kind: "glassbox.lens_inputs", lenses_package_version: PACKAGE_VERSION, state_fips: fips, masked: true, view: "pass_fail_only",
+      sources: { run: { path: relative(root, resolve(p.run)), sha256: createHash("sha256").update(bytes).digest("hex") }, law_reach: null, law_loopholes: null, law_durability: null, turbo: null },
+      basis: { ...basis, rules: "limited" }, notes: [MASKED_NOTE] };
+    const errs = validate(SCHEMAS.inputs, record);
+    if (errs.length) throw new Error(`input record does not match its schema: ${errs.join("; ")}`);
+    return { record, run: null, law: { reach: null, loopholes: null, durability: null } };
+  }
+  const run = load(p.run, SCHEMAS.run, "run file", root);
+  const opt = (path: string | null | undefined, schema: Schema, what: string) => (path ? load(path, schema, what, root) : null);
+  const reach = opt(p.lawReach, SCHEMAS.lawReach, "law reach output");
+  const loopholes = opt(p.lawLoopholes, SCHEMAS.lawLoopholes, "law loophole output");
+  const durability = opt(p.lawDurability, SCHEMAS.lawDurability, "law durability output");
+  const notes: string[] = [];
+  if (!reach && !loopholes) { basis.rules = "limited"; notes.push(LIMITED_NOTE); }
+  notes.push(INTERIM_NOTE);
+  const reproduce = run.doc["reproduce"] as { model_code_sha256: string };
+  const record: LensInputRecord = { schema_version: 1, kind: "glassbox.lens_inputs", lenses_package_version: PACKAGE_VERSION, state_fips: fips,
+    run_id: run.doc["run_id"] as string, model_code_sha256: reproduce.model_code_sha256, masked: false, view: "full",
+    sources: { run: run.source, law_reach: reach?.source ?? null, law_loopholes: loopholes?.source ?? null, law_durability: durability?.source ?? null, turbo: null },
+    basis, notes };
+  const errs = validate(SCHEMAS.inputs, record);
+  if (errs.length) throw new Error(`input record does not match its schema: ${errs.join("; ")}`);
+  return { record, run: run.doc, law: { reach: reach?.doc ?? null, loopholes: loopholes?.doc ?? null, durability: durability?.doc ?? null } };
+}

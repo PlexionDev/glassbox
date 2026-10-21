@@ -1,0 +1,29 @@
+{
+ "law_package_version": "0.0.0",
+ "snapshot_date": "2026-01-01",
+ "note": "Synthetic law reach output for the lenses package's tests.",
+ "results": [
+  {
+   "target": "Synthetic Bill 1",
+   "statute": "Synthetic statute",
+   "reading": "synthetic",
+   "reach": {
+    "rows": [
+     {
+      "local_government_class": "class A",
+      "covered": "y",
+      "decision": "synthetic",
+      "confidence": "ruling"
+     },
+     {
+      "local_government_class": "class B",
+      "covered": "n",
+      "decision": "synthetic",
+      "confidence": "reading",
+      "caveat": "a question for counsel"
+     }
+    ]
+   }
+  }
+ ]
+}

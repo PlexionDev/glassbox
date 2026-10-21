@@ -1,0 +1,158 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://glassbox.org/schemas/lenses/lens-inputs.schema.json",
+ "title": "Five Lenses input record (lenses -> briefs and app)",
+ "description": "What one lens review is built on: the run file and law-package outputs it read (with their hashes), and the basis of each lens. 'interim basis' = the developer-choice layer (turbocharger) is not adopted (until V9 adds 'turbo' and the turbocharger's schema), so Money and Builder use the model's current value-gap and pro forma outputs; 'limited' = the law package has no reach or loophole output for the state, so the Rules lens has only the run's own fields. For a masked state (D-157) the record carries no result value and every lens shows pass/fail only.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "kind",
+  "lenses_package_version",
+  "state_fips",
+  "masked",
+  "view",
+  "sources",
+  "basis",
+  "notes"
+ ],
+ "$defs": {
+  "source": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "path",
+    "sha256"
+   ],
+   "properties": {
+    "path": {
+     "type": "string",
+     "minLength": 1
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "law_package_version": {
+     "type": "string"
+    }
+   }
+  },
+  "maybeSource": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/source"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ },
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "kind": {
+   "const": "glassbox.lens_inputs"
+  },
+  "lenses_package_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "state_fips": {
+   "type": "string",
+   "pattern": "^\\d{2}$"
+  },
+  "run_id": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{12}$"
+  },
+  "model_code_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{16}$"
+  },
+  "masked": {
+   "type": "boolean"
+  },
+  "view": {
+   "enum": [
+    "full",
+    "pass_fail_only"
+   ]
+  },
+  "sources": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "run",
+    "law_reach",
+    "law_loopholes",
+    "law_durability",
+    "turbo"
+   ],
+   "properties": {
+    "run": {
+     "$ref": "#/$defs/source"
+    },
+    "law_reach": {
+     "$ref": "#/$defs/maybeSource"
+    },
+    "law_loopholes": {
+     "$ref": "#/$defs/maybeSource"
+    },
+    "law_durability": {
+     "$ref": "#/$defs/maybeSource"
+    },
+    "turbo": {
+     "type": "null"
+    }
+   }
+  },
+  "basis": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "rules",
+    "site",
+    "market",
+    "money",
+    "builder"
+   ],
+   "properties": {
+    "rules": {
+     "enum": [
+      "full",
+      "limited"
+     ]
+    },
+    "site": {
+     "enum": [
+      "full"
+     ]
+    },
+    "market": {
+     "enum": [
+      "full"
+     ]
+    },
+    "money": {
+     "enum": [
+      "interim basis"
+     ]
+    },
+    "builder": {
+     "enum": [
+      "interim basis"
+     ]
+    }
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}
