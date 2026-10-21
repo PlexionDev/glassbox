@@ -40,7 +40,7 @@ const CELL_PLAIN: Record<string, string> = { small_vacant: "a vacant lot under 5
   room_occupied_later: "a lot of 5,000 sq ft or more with a newer home" };
 const OPTION_PLAIN: Record<string, string> = { do_nothing: "doing nothing", rehab: "fixing up the existing home", new_sf: "a new house for sale", new_sf_rent: "a new house for rent",
   adu: "an ADU", lot_split: "a lot split", duplex: "a duplex", fourplex: "a fourplex" };
-const CAUSE_PLAIN: Record<Cause, string> = { exit_premium: "the higher required return for small apartment buildings (thin comps, exit)", code_cost_jump: "the cost per home above a duplex's (building-code step)",
+const CAUSE_PLAIN: Record<Cause, string> = { exit_premium: "the required return for a small apartment building against a rented house (thin comps, exit)", code_cost_jump: "the cost per home against a duplex's (building-code step and home size)",
   per_unit_fees: "fees charged per home", parking: "required parking", approval_risk: "approval risk (no extra cost in this model)", financing_time: "longer construction financing",
   remainder: "rent per home against the remaining cost and land per home (the remainder)" };
 
@@ -57,7 +57,7 @@ async function main(): Promise<void> {
   const { g, counties, draws } = T1;
   const leverP = draws.map((_, i) => ({ parkingShareDropped: g("parking_share_dropped")[i]!, approvalTimeCut: g("ac_time_cut_deemed")[i]! }));
   const byCounty: Record<string, unknown>[] = [];
-  const perCell: Record<string, { gapMean: number; closedBase: boolean; contrib: Record<Cause, number>; leverMean: Record<string, number>; leverCloses: Record<string, boolean>; winner: string; byRightWinner: string }[]> = {};
+  const perCell: Record<string, { gapMean: number; closedBase: boolean; lossShare: number; contrib: Record<Cause, number>; leverMean: Record<string, number>; leverCloses: Record<string, boolean>; winner: string; byRightWinner: string }[]> = {};
 
   for (const c of counties) {
     const cells: Record<string, unknown> = {};
@@ -79,18 +79,20 @@ async function main(): Promise<void> {
       const gaps = used.map((i) => wf[i]!.gap);
       const contrib = Object.fromEntries(CAUSES.map((k) => [k, mean(used.map((i) => wf[i]!.contributions[k]))])) as Record<Cause, number>;
       const leverSets: [string, readonly Lever[]][] = [...LEVERS.map((l) => [l, [l]] as [string, readonly Lever[]]), [ALL, LEVERS]];
-      const lev: Record<string, { gap_change_mean: number; share_of_draws_fourplex_wins_after: number }> = {};
+      const lev: Record<string, { gap_change_mean: number; draws_with_margin_after: number; share_of_draws_fourplex_wins_after: number }> = {};
       for (const [name, set] of leverSets) {
         const after = used.map((i) => gapAfter(set, cell, ins[i]!.c, ins[i]!.d, ins[i]!.p));
         const ok = used.map((i, j) => [wf[i]!.gap, after[j]] as const).filter(([, a]) => a !== null) as [number, number][];
-        lev[name] = { gap_change_mean: r4(mean(ok.map(([b, a]) => b - a))), share_of_draws_fourplex_wins_after: r4(ok.filter(([, a]) => a <= 0).length / Math.max(1, ok.length)) };
+        // money-losing draws (no margin) count as the fourplex not winning
+        lev[name] = { gap_change_mean: r4(mean(ok.map(([b, a]) => b - a))), draws_with_margin_after: ok.length, share_of_draws_fourplex_wins_after: r4(ok.filter(([, a]) => a <= 0).length / DRAWS) };
       }
-      const closedBase = gaps.filter((x) => x <= 0).length / Math.max(1, gaps.length);
+      const closedBase = gaps.filter((x) => x <= 0).length / DRAWS; // draws with no margin count as the fourplex not winning
+      const lossShare = 1 - used.length / DRAWS;
       cells[cellKey(cell)] = { gap_table: table, winner_share_not_forbidden: winNF, winner_share_by_right_everywhere: winBR,
-        fourplex_waterfall: used.length ? { draws_used: used.length, gap_log_points: { mean: r4(mean(gaps)), ...q3(gaps) }, share_of_draws_fourplex_wins: r4(closedBase),
+        fourplex_waterfall: used.length ? { draws_used: used.length, gap_log_points: { mean: r4(mean(gaps)), ...q3(gaps) }, share_of_draws_fourplex_wins: r4(closedBase), share_of_draws_without_margin: r4(lossShare),
           best_alternative_share: shares(used.map((i) => wf[i]!.alternative)), contributions_mean: Object.fromEntries(CAUSES.map((k) => [k, r4(contrib[k])])), levers: lev }
           : { draws_used: 0, note: "the fourplex is infeasible or loses money in every draw" } };
-      if (used.length) (perCell[cellKey(cell)] ??= []).push({ gapMean: mean(gaps), closedBase: closedBase > 0.5, contrib,
+      (perCell[cellKey(cell)] ??= []).push({ gapMean: used.length ? mean(gaps) : NaN, closedBase: closedBase > 0.5, lossShare, contrib,
         leverMean: Object.fromEntries(Object.entries(lev).map(([k, v]) => [k, v.gap_change_mean])), leverCloses: Object.fromEntries(Object.entries(lev).map(([k, v]) => [k, v.share_of_draws_fourplex_wins_after > 0.5])),
         winner: modal(winNF), byRightWinner: modal(winBR) });
     }
@@ -100,11 +102,13 @@ async function main(): Promise<void> {
   // --- state summary per lot cell (counties weighted equally; means of county means, so contributions still sum)
   const byCell = Object.fromEntries(Object.entries(perCell).map(([k, xs]) => {
     const short = xs.filter((x) => !x.closedBase);
-    return [k, { counties: xs.length, counties_where_fourplex_wins_most_draws: xs.filter((x) => x.closedBase).length,
+    const withGap = xs.filter((x) => Number.isFinite(x.gapMean));
+    return [k, { counties: xs.length, counties_without_any_margin_draw: xs.length - withGap.length, share_of_draws_without_margin_county_mean: r4(mean(xs.map((x) => x.lossShare))),
+      counties_where_fourplex_wins_most_draws: xs.filter((x) => x.closedBase).length,
       modal_winner_not_forbidden_counties: shares(xs.map((x) => x.winner)), modal_winner_by_right_everywhere_counties: shares(xs.map((x) => x.byRightWinner)),
-      gap_log_points_county_mean: { mean: r4(mean(xs.map((x) => x.gapMean))), ...q3(xs.map((x) => x.gapMean)) },
-      contributions_mean_over_counties: Object.fromEntries(CAUSES.map((c) => [c, r4(mean(xs.map((x) => x.contrib[c])))])),
-      levers_over_counties: Object.fromEntries([...LEVERS, ALL].map((l) => [l, { gap_change_mean: r4(mean(xs.map((x) => x.leverMean[l]!))),
+      gap_log_points_county_mean: { mean: r4(mean(withGap.map((x) => x.gapMean))), ...q3(withGap.map((x) => x.gapMean)) },
+      contributions_mean_over_counties: Object.fromEntries(CAUSES.map((c) => [c, r4(mean(withGap.map((x) => x.contrib[c])))])),
+      levers_over_counties: Object.fromEntries([...LEVERS, ALL].map((l) => [l, { gap_change_mean: r4(mean(withGap.map((x) => x.leverMean[l]!))),
         counties_where_it_makes_the_fourplex_win_most_draws: short.filter((x) => x.leverCloses[l]).length, of_counties_where_it_falls_short: short.length }])) }];
   }));
 
@@ -112,16 +116,20 @@ async function main(): Promise<void> {
   const name = STATE_NAME[STATE] ?? `state ${STATE}`;
   const pct = (gap: number) => Math.round(100 * (1 - Math.exp(-gap)));
   const summary = [
-    `This explains why a fourplex does or does not get built on single-family lots in ${name}, county by county. It compares each option's return with the return a builder requires (the hurdle) and names the option that clears it by the most.`,
+    `This explains why a fourplex does or does not pay best on single-family lots in ${name}, county by county. It compares each option's return with the return a builder requires (the hurdle) and names the option that clears it by the most.`,
     "The developer-choice step is not applied: that layer failed its registered tests (E-174, E-178) and is shelved. So this shows which option pays best, not how often each gets built.",
     ...Object.entries(byCell).map(([k, s]) => {
       const cm = s.contributions_mean_over_counties as Record<Cause, number>;
       const top = (Object.entries(cm) as [Cause, number][]).filter(([c, v]) => c !== "remainder" && v > 0).sort((a, b) => b[1] - a[1]).slice(0, 2);
+      const fav = (Object.entries(cm) as [Cause, number][]).filter(([c, v]) => c !== "remainder" && v < 0);
       const all = s.levers_over_counties[ALL]!;
       const gap = s.gap_log_points_county_mean.mean;
       return `On ${CELL_PLAIN[k]}: the fourplex pays best in ${s.counties_where_fourplex_wins_most_draws} of ${s.counties} counties; the option that most often pays best is ${OPTION_PLAIN[modal(s.modal_winner_not_forbidden_counties)] ?? modal(s.modal_winner_not_forbidden_counties)}. ` +
-        (gap > 0 ? `Measured against each option's hurdle, the fourplex's return is on average ${pct(gap)}% lower than the best alternative's. ` +
-          `${Math.round(100 * cm.remainder / gap)}% of that gap is ${CAUSE_PLAIN.remainder}${top.length ? `; of the named causes, the largest ${top.length > 1 ? "are" : "is"} ${top.map(([c]) => CAUSE_PLAIN[c]).join(" and ")}` : ""}. ` : "") +
+        (s.share_of_draws_without_margin_county_mean > 0 ? `In ${Math.round(100 * s.share_of_draws_without_margin_county_mean)}% of draws (county average) the fourplex loses money outright; those draws count against it above and are left out of the gap below. ` : "") +
+        (gap > 0 ? `Where it makes money, its return as a share of its hurdle is typically ${pct(gap)}% below the best alternative's (geometric mean over draws and counties). ` +
+          (cm.remainder >= 0 && cm.remainder <= gap ? `${Math.round(100 * cm.remainder / gap)}% of that gap is ${CAUSE_PLAIN.remainder}` : `The remainder (${CAUSE_PLAIN.remainder}) is larger than the whole gap, because some named causes favour the fourplex`) +
+          `${top.length ? `; of the named causes, the largest against the fourplex ${top.length > 1 ? "are" : "is"} ${top.map(([c]) => CAUSE_PLAIN[c]).join(" and ")}` : ""}` +
+          `${fav.length ? `; ${fav.map(([c]) => CAUSE_PLAIN[c]).join(" and ")} ${fav.length > 1 ? "favour" : "favours"} it` : ""}. ` : "") +
         `All four levers together make the fourplex the best option in ${all.counties_where_it_makes_the_fourplex_win_most_draws} of the ${all.of_counties_where_it_falls_short} counties where it falls short.`;
     }),
   ];
@@ -138,7 +146,7 @@ async function main(): Promise<void> {
         per_unit_fees: "fees for four homes → fees for one home on the lot", parking: "required spaces per home → none (T1 gives a single-family home no parking line)",
         approval_risk: "no change: T1 gives every option the same approval time, and T2 has no evidence-based denial odds (category 2 is out of the choice set), so the fourplex carries no extra approval cost here",
         financing_time: "2-4 unit construction months → a house's", remainder: "rent per home, land per home and tenure against the best alternative" },
-      draws_used: "draws where the fourplex has a margin at the start and after every step" },
+      draws_used: "draws where the fourplex has a margin at the start and after every step; draws where it loses money (no margin) are counted as it not winning in every 'wins' share and are reported as share_of_draws_without_margin" },
     levers: { rule: "each lever changes inputs for every option and the winner is chosen again; contribution = gap before − gap after; a lever 'makes the fourplex win' in a county when the fourplex pays best in more than half the draws after it; a negative contribution means the lever helps the best alternative more than the fourplex",
       parking_minimums_removed: "spaces per home × (1 − parking_share_dropped) (assumptions/scenarios.yaml)", fees_waived: "per-home fees set to zero: the bound of a fee cut",
       approval_time_cut: "approval months × (1 − ac_time_cut_deemed) (assumptions/levers/approval_clocks.yaml); applied to all approval months, so an upper bound for a deemed-approval clock",

@@ -1,13 +1,13 @@
 {
  "summary": [
-  "This explains why a fourplex does or does not get built on single-family lots in New Hampshire, county by county. It compares each option's return with the return a builder requires (the hurdle) and names the option that clears it by the most.",
+  "This explains why a fourplex does or does not pay best on single-family lots in New Hampshire, county by county. It compares each option's return with the return a builder requires (the hurdle) and names the option that clears it by the most.",
   "The developer-choice step is not applied: that layer failed its registered tests (E-174, E-178) and is shelved. So this shows which option pays best, not how often each gets built.",
-  "On a vacant lot under 5,000 sq ft: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 75% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
-  "On a lot under 5,000 sq ft with a pre-1950 home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 70% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
-  "On a lot under 5,000 sq ft with a newer home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 73% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
-  "On a vacant lot of 5,000 sq ft or more: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 69% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
-  "On a lot of 5,000 sq ft or more with a pre-1950 home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 73% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
-  "On a lot of 5,000 sq ft or more with a newer home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Measured against each option's hurdle, the fourplex's return is on average 75% lower than the best alternative's. 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest are required parking and fees charged per home. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short."
+  "On a vacant lot under 5,000 sq ft: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Where it makes money, its return as a share of its hurdle is typically 75% below the best alternative's (geometric mean over draws and counties). 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest against the fourplex are required parking and fees charged per home; the required return for a small apartment building against a rented house (thin comps, exit) and the cost per home against a duplex's (building-code step and home size) favour it. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a lot under 5,000 sq ft with a pre-1950 home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Where it makes money, its return as a share of its hurdle is typically 70% below the best alternative's (geometric mean over draws and counties). 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest against the fourplex are required parking and fees charged per home; the required return for a small apartment building against a rented house (thin comps, exit) and the cost per home against a duplex's (building-code step and home size) favour it. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a lot under 5,000 sq ft with a newer home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Where it makes money, its return as a share of its hurdle is typically 73% below the best alternative's (geometric mean over draws and counties). 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest against the fourplex are required parking and fees charged per home; the required return for a small apartment building against a rented house (thin comps, exit) and the cost per home against a duplex's (building-code step and home size) favour it. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a vacant lot of 5,000 sq ft or more: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Where it makes money, its return as a share of its hurdle is typically 69% below the best alternative's (geometric mean over draws and counties). 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest against the fourplex are required parking and fees charged per home; the required return for a small apartment building against a rented house (thin comps, exit) and the cost per home against a duplex's (building-code step and home size) favour it. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a lot of 5,000 sq ft or more with a pre-1950 home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Where it makes money, its return as a share of its hurdle is typically 73% below the best alternative's (geometric mean over draws and counties). 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest against the fourplex are required parking and fees charged per home; the required return for a small apartment building against a rented house (thin comps, exit) and the cost per home against a duplex's (building-code step and home size) favour it. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short.",
+  "On a lot of 5,000 sq ft or more with a newer home: the fourplex pays best in 0 of 10 counties; the option that most often pays best is doing nothing. Where it makes money, its return as a share of its hurdle is typically 75% below the best alternative's (geometric mean over draws and counties). 99% of that gap is rent per home against the remaining cost and land per home (the remainder); of the named causes, the largest against the fourplex are required parking and fees charged per home; the required return for a small apartment building against a rented house (thin comps, exit) and the cost per home against a duplex's (building-code step and home size) favour it. All four levers together make the fourplex the best option in 0 of the 10 counties where it falls short."
  ],
  "phase": "T4: gap tables and missing-middle waterfall (explanation only; not adopted, not scored, not read by production)",
  "decision": "D-240",
@@ -36,7 +36,7 @@
    "financing_time": "2-4 unit construction months → a house's",
    "remainder": "rent per home, land per home and tenure against the best alternative"
   },
-  "draws_used": "draws where the fourplex has a margin at the start and after every step"
+  "draws_used": "draws where the fourplex has a margin at the start and after every step; draws where it loses money (no margin) are counted as it not winning in every 'wins' share and are reported as share_of_draws_without_margin"
  },
  "levers": {
   "rule": "each lever changes inputs for every option and the winner is chosen again; contribution = gap before − gap after; a lever 'makes the fourplex win' in a county when the fourplex pays best in more than half the draws after it; a negative contribution means the lever helps the best alternative more than the fourplex",
@@ -59,6 +59,8 @@
  "by_cell": {
   "small_vacant": {
    "counties": 10,
+   "counties_without_any_margin_draw": 0,
+   "share_of_draws_without_margin_county_mean": 0,
    "counties_where_fourplex_wins_most_draws": 0,
    "modal_winner_not_forbidden_counties": {
     "do_nothing": 0.6,
@@ -113,6 +115,8 @@
   },
   "small_occupied_pre1950": {
    "counties": 10,
+   "counties_without_any_margin_draw": 0,
+   "share_of_draws_without_margin_county_mean": 0,
    "counties_where_fourplex_wins_most_draws": 0,
    "modal_winner_not_forbidden_counties": {
     "do_nothing": 1
@@ -165,6 +169,8 @@
   },
   "small_occupied_later": {
    "counties": 10,
+   "counties_without_any_margin_draw": 0,
+   "share_of_draws_without_margin_county_mean": 0,
    "counties_where_fourplex_wins_most_draws": 0,
    "modal_winner_not_forbidden_counties": {
     "do_nothing": 1
@@ -217,6 +223,8 @@
   },
   "room_vacant": {
    "counties": 10,
+   "counties_without_any_margin_draw": 0,
+   "share_of_draws_without_margin_county_mean": 0,
    "counties_where_fourplex_wins_most_draws": 0,
    "modal_winner_not_forbidden_counties": {
     "do_nothing": 0.7,
@@ -271,6 +279,8 @@
   },
   "room_occupied_pre1950": {
    "counties": 10,
+   "counties_without_any_margin_draw": 0,
+   "share_of_draws_without_margin_county_mean": 0,
    "counties_where_fourplex_wins_most_draws": 0,
    "modal_winner_not_forbidden_counties": {
     "do_nothing": 0.8,
@@ -324,6 +334,8 @@
   },
   "room_occupied_later": {
    "counties": 10,
+   "counties_without_any_margin_draw": 0,
+   "share_of_draws_without_margin_county_mean": 0,
    "counties_where_fourplex_wins_most_draws": 0,
    "modal_winner_not_forbidden_counties": {
     "do_nothing": 0.8,
