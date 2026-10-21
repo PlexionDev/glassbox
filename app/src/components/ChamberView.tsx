@@ -4,7 +4,7 @@
  */
 import { Fragment, useMemo, useState } from "react";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
-import { chambersPresent, detailFor, districtIds, districtName, statFor } from "../../lib/select.ts";
+import { DISTRICT_CAVEAT, chambersPresent, detailFor, districtIds, districtName, statFor } from "../../lib/select.ts";
 import { formatCount, summarize } from "../../lib/stats.ts";
 import { RangeBar } from "./RangeBar.tsx";
 
@@ -22,7 +22,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
       name: districtName(bundle, chamber, id),
       stats: Object.fromEntries(scenarios.map((s) => [s.id, statFor(bundle, chamber, id, s.id)])),
     }));
-    // districts the bill does not reach (no range) sort last, never among true zeros (D-205)
+    // districts the bill does not reach (0 homes in every draw, D-241) sort last, apart from districts with a range (D-205)
     const nr = (id: string) => (detailFor(bundle, chamber, id, sortBy)?.reached === false ? 1 : 0);
     if (sortBy !== "district") r.sort((a, b) => nr(a.id) - nr(b.id) || (b.stats[sortBy]?.p50 ?? 0) - (a.stats[sortBy]?.p50 ?? 0));
     return r;
@@ -74,6 +74,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
       </div>
 
       <div className="table-wrap">
+        <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built.</p>
         <table className="data-table">
           <caption>{CHAMBER_LABEL[chamber]} districts: 80% range and median by bill</caption>
           <thead>
@@ -99,7 +100,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                 {scenarios.map((s) => {
                   const st = r.stats[s.id]!;
                   const dt = detailFor(bundle, chamber, r.id, s.id);
-                  if (dt && !dt.reached) return <td colSpan={3} key={s.id} className="text-small">Not reached by the bill (no range)</td>;
+                  if (dt && !dt.reached) return <td colSpan={3} key={s.id} className="text-small">0 homes (not reached by the bill)</td>;
                   const p = dt ? `${dt.source}/homes_added_five_year` : undefined;
                   return (
                     <Fragment key={s.id}>

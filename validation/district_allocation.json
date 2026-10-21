@@ -1,0 +1,62 @@
+{
+ "experiment": "E-172",
+ "decision": "D-241",
+ "method": "Within-county allocation uncertainty for district results (E-172, D-241; Paul 2026-10-20).\n\nWhat:   How unevenly a county's new homes fall across its parts, from where permits actually fell: Census BPS annual\n        place files (every permit-issuing place, town or township, with its county code and population). For each\n        county and five-year window, each place's share s of the county's permits (the county's permit-issuing places\n        together) against its population share p. A Dirichlet split with mean p and concentration kappa has\n        Var(s) = p(1 - p) / (kappa + 1), so by the method of moments kappa + 1 = sum p(1 - p) / sum (s - p)^2, pooled by\n        county density class (homes per sq mi: rural < 75 <= suburban < 750 <= urban, model/src/eligibility.ts). The\n        Dirichlet aggregation property (summing parts of a Dirichlet gives a Dirichlet with the same concentration)\n        carries kappa from places to districts: cli/district-increments.ts splits each county's draws over its\n        district parts with Dirichlet(kappa x shares).\nfit:    windows 2010-2014 and 2015-2019 -> validation/district_allocation.json (kappa by class, counts).",
+ "fit_windows": [
+  [
+   2010,
+   2014
+  ],
+  [
+   2015,
+   2019
+  ]
+ ],
+ "kappa": {
+  "all": 4.706,
+  "rural": 3.993,
+  "suburban": 8.127,
+  "urban": 12.891
+ },
+ "places": {
+  "all": 34875,
+  "rural": 20824,
+  "suburban": 11499,
+  "urban": 2552
+ },
+ "counties": {
+  "all": 2032,
+  "rural": 1566,
+  "suburban": 424,
+  "urban": 42
+ },
+ "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out",
+ "source": "https://www2.census.gov/econ/bps/Place/ (annual place files, 2010-2024; public domain)",
+ "score": {
+  "window": [
+   2020,
+   2024
+  ],
+  "units": "places wholly inside one state House district (2020 blocks)",
+  "n": {
+   "suburban": 2638,
+   "all": 9229,
+   "rural": 5826,
+   "urban": 765
+  },
+  "coverage_80": {
+   "suburban": 0.5986,
+   "all": 0.5822,
+   "rural": 0.5743,
+   "urban": 0.5856
+  },
+  "coverage_80_before": {
+   "suburban": 0.0,
+   "all": 0.0,
+   "rural": 0.0,
+   "urban": 0.0
+  },
+  "rule": "pooled 70-90%; each class within 3 points of the band (D-211 state margin)",
+  "pass": false
+ }
+}

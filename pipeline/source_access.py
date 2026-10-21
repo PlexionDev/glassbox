@@ -124,23 +124,29 @@ def _robots_text(robots_url: str) -> str | None:
 _ROBOTS: dict[str, urllib.robotparser.RobotFileParser | Exception] = {}
 
 
+_ROBOTS_LOCK = __import__("threading").RLock()
+
+
 def robots_allows(url: str) -> bool:
     from pipeline.http import user_agent
     p = urlparse(url)
     key = f"{p.scheme}://{p.netloc}"
-    if key not in _ROBOTS:
-        _ROBOTS[key] = AccessRefused(f"{key}/robots.txt: redirected while being read")  # no recursion through a redirect
-        try:
-            text = _robots_text(f"{key}/robots.txt")
-            rp = urllib.robotparser.RobotFileParser()
-            rp.parse((text or "").splitlines())
-            _ROBOTS[key] = rp
-        except AccessRefused as e:
-            _ROBOTS[key] = e
-        except BaseException:  # transient (RobotsUnavailable, a bandwidth stop): not cached
-            _ROBOTS.pop(key, None)
-            raise
-    rp = _ROBOTS[key]
+    # D-241: one lock (re-entrant, so a redirect inside the same read still sees the placeholder) keeps a second thread
+    # from reading the placeholder of a host another thread is reading.
+    with _ROBOTS_LOCK:
+        if key not in _ROBOTS:
+            _ROBOTS[key] = AccessRefused(f"{key}/robots.txt: redirected while being read")  # no recursion through a redirect
+            try:
+                text = _robots_text(f"{key}/robots.txt")
+                rp = urllib.robotparser.RobotFileParser()
+                rp.parse((text or "").splitlines())
+                _ROBOTS[key] = rp
+            except AccessRefused as e:
+                _ROBOTS[key] = e
+            except BaseException:  # transient (RobotsUnavailable, a bandwidth stop): not cached
+                _ROBOTS.pop(key, None)
+                raise
+        rp = _ROBOTS[key]
     if isinstance(rp, Exception):
         raise AccessRefused(str(rp))
     return rp.can_fetch(user_agent(), url)

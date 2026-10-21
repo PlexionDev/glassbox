@@ -1,3 +1,7 @@
+/** D-241 (Paul 2026-10-21): every district view and report carries this label until a within-county district split
+ *  passes its pre-registered test (E-172 failed; E-175 registered). */
+export const DISTRICT_CAVEAT = "District ranges likely understate uncertainty";
+
 /** Selectors: turn a validated bundle into the rows the pages show. */
 import { CHAMBERS, type Bundle, type Chamber, type DistrictDetail, type DistrictScenarioStat, type LongRangeDistrict, type Summary } from "./contract.ts";
 import { summarize } from "./stats.ts";

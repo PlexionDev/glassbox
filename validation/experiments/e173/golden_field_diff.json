@@ -1,0 +1,110 @@
+{
+ "experiment": "E-173",
+ "decision": "D-241",
+ "made_by": "tools/e173_field_causes.py",
+ "before": "e516ef91 (merge of D-239; empty frequent_bus_stops table)",
+ "after": "stageG/d241 (FTA GTFS table: 42,461 frequent stops from 142 feeds; unreached districts as 0)",
+ "modes": {
+  "live": {
+   "run_06.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 2362,
+     "district not reached: null -> 0": 72,
+     "text: not-reached districts shown as 0": 1
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_12.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 1764,
+     "district not reached: null -> 0": 272,
+     "text: not-reached districts shown as 0": 1
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_33.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 1073,
+     "district not reached: null -> 0": 520,
+     "text: not-reached districts shown as 0": 1
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_39.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 1611,
+     "district not reached: null -> 0": 428,
+     "text: not-reached districts shown as 0": 1
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_42.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 1675,
+     "district not reached: null -> 0": 480,
+     "text: not-reached districts shown as 0": 1
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_48.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 2566,
+     "district not reached: null -> 0": 324,
+     "text: not-reached districts shown as 0": 1
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_53.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 2099,
+     "district not reached: null -> 0": 168,
+     "text: not-reached districts shown as 0": 1
+    },
+    "unexplained": 0,
+    "ok": true
+   }
+  },
+  "fixtures": {
+   "run_33.json": {
+    "by_cause": {
+     "district not reached: null -> 0": 520,
+     "TOD (frequent bus stops)": 1,
+     "text: not-reached districts shown as 0": 1
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_42.json": {
+    "by_cause": {
+     "district not reached: null -> 0": 480,
+     "TOD (frequent bus stops)": 1,
+     "text: not-reached districts shown as 0": 1
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_44.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 1
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   }
+  }
+ }
+}

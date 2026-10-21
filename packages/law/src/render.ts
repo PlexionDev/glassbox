@@ -137,6 +137,9 @@ export const APPENDIX_SCENARIO = { adu: { headline: "/adu_all_types_scenario/inc
 const PA_REACH_LIMIT = "The run leaves out Philadelphia and Pittsburgh: the Planning Code's definition does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (reach check).";
 
 /** `reachLimit`: the appendix's reach line (the state's template); Pennsylvania's MPC line by default. */
+/** D-241: the label every district table carries until a within-county district split passes its test. */
+export const DISTRICT_CAVEAT = "District ranges likely understate uncertainty";
+
 /** Rows per chamber in the appendix's district table (largest central increments); every district is in the bundle and the run file. */
 export const APPENDIX_DISTRICT_TOP = 10;
 
@@ -154,9 +157,11 @@ function districtSection(run: any, bundle: RunBundleRef | undefined, bill: Start
     const body = rows.map((r) => `<tr><td>${s(run, r.pointer + "/district")}</td><td>${rng(run, `${r.pointer}/homes_added_five_year/${esc(blk.scenario)}/homes_added_five_year`)}</td>`
       + `<td>${r.balance_current_law ? n(run, r.pointer + "/balance_2027_2031/current_law/p50") : "—"}</td><td>${r.balance_with ? n(run, `${r.pointer}/balance_2027_2031/${esc(blk.scenario)}/p50`) : "—"}</td></tr>`).join("\n");
     return `<h3>${label}</h3>\n<table><thead><tr><th>District</th><th>Homes added over five years</th><th>Balance, current law (central)</th><th>Balance, with the bill (central)</th></tr></thead><tbody>\n${body}\n</tbody></table>`
-      + (notReached ? "\n<p>Some districts are not reached by the bill (wholly inside a place the run leaves out, or with no lots it reaches): they show no range and are listed in the run file's district checks.</p>" : "");
+      + (notReached ? "\n<p>Some districts are not reached by the bill (wholly inside a place the run leaves out, or with no lots it reaches): they show 0 homes and are listed in the run file's district checks.</p>" : "");
   };
-  return `<p>Homes the bill adds in each legislative district over the five years: each county's added homes, draw by draw, shared out to its districts by population (in counties with a place the bill does not reach, only the population outside that place), so each range is the district's own; districts with the largest central figures are shown, and every district is in the run file. Balance: net household growth against new homes plus vacant homes returned to use over the same five years (negative means short of homes).</p>
+  // D-241 (Paul 2026-10-21): until a within-county district split passes its test, every district table carries this label.
+  const caveat = run?.district_increments?.allocation_uncertainty ? "" : `<p><strong>${DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built, so district ranges are likely too narrow.</p>\n`;
+  return `${caveat}<p>Homes the bill adds in each legislative district over the five years: each county's added homes, draw by draw, shared out to its districts by population (in counties with a place the bill does not reach, only the population outside that place), so each range is the district's own; districts with the largest central figures are shown, and every district is in the run file. Balance: net household growth against new homes plus vacant homes returned to use over the same five years (negative means short of homes).</p>
 ${table("lower", "State House districts")}
 ${table("upper", "State Senate districts")}`;
 }
