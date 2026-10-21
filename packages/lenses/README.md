@@ -18,6 +18,8 @@ The checks are calculated from documented thresholds. They do not forecast, and 
 - **V5:** the public impact summary on top of every state-level result.
 - **V6:** the published lens results, read by the briefs and the app.
 - **V7:** validation, in `docs/LENSES-VALIDATION.md`.
+- **V8 (machinery):** every state and DC, with coverage per lens. The no-inspection states stay withheld until masking is lifted.
+- **V9 (not built):** the turbocharger hookup. The developer-choice layer was shelved after T3 and T3b failed (E-174, E-178, D-240), so Money and Builder stay on interim basis.
 
 ## Separation rules (LENSES-MOTOR-BUILD.md §4)
 
@@ -138,6 +140,13 @@ There is no separate district report yet. District results appear as the bottlen
 
 Nothing in the validation changes a threshold.
 
+## All states (V8)
+
+`make lenses-all-states` makes one run per state with `node cli/run.ts --state <fips>` into `outputs/lenses/states/<fips>/`, then runs `node packages/lenses/src/cli.ts all-states`. That writes `outputs/lenses/all_states.json` with each state's five benchmark reforms at state level: the strip, the bottleneck, and each lens's coverage (its basis, and how many applicable checks had an input).
+
+- **No-inspection states (WA, NC, MI, MT; D-157):** never run. They are listed as withheld before any path is formed. They will be reviewed after the fresh cases are scored and Paul lifts the masking.
+- **Rules:** "limited" outside PA and NH, because the law package has no other state yet.
+
 ## Commands
 
 ```
@@ -147,5 +156,6 @@ node packages/lenses/src/cli.ts thresholds-md          # regenerates docs/LENSES
 node packages/lenses/src/cli.ts status
 node packages/lenses/src/cli.ts compute [--state 42|33] [--publish]  # -> outputs/lenses/<abbr>.json (make lenses); --publish also docs/generated/runs/<abbr>_lenses.json (make lenses-publish)
 node packages/lenses/src/cli.ts validate               # -> docs/LENSES-VALIDATION.md (make lenses-validate)
+node packages/lenses/src/cli.ts all-states [--runs-dir outputs/lenses/states]   # -> outputs/lenses/all_states.json (make lenses-all-states)
 make test-lenses                                       # typecheck, tests, rules (part of make test)
 ```

@@ -17,10 +17,10 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFi
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { loadInputs, PACKAGE_VERSION, SCHEMAS } from "./inputs.ts";
+import { loadInputs, MASKED_STATES, PACKAGE_VERSION, SCHEMAS, STATE_ABBR } from "./inputs.ts";
 import { loadRegister, registerErrors, registerMarkdown, type Register } from "./thresholds.ts";
 import { INTERIM_LABEL, reviewLenses, type Block, type Product, type Result, type Subsidy } from "./lenses.ts";
-import { reviewBottleneck, type Bottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
+import { findBottleneck, reviewBottleneck, type Bottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
 import { publicImpact, validateNumbers, type Impact } from "./impact.ts";
 import { consistency, sensitivity, validationMarkdown } from "./validate.ts";
 
@@ -91,9 +91,46 @@ export function publishDoc(fips: string, reg: Register, runs: Record<string, str
   };
 }
 
+/** The benchmark blocks every state's run carries, with the products results.json gives them (V8). */
+export const BENCHMARK_BLOCKS: Omit<Block, "id" | "run">[] = [
+  { block: "adu_benchmark", kind: "scenario", label: "ADU benchmark", product: "adu" },
+  { block: "missing_middle_benchmark", kind: "scenario", label: "Missing-middle benchmark", product: "middle" },
+  { block: "parking_benchmark", kind: "scenario", label: "Parking benchmark", product: "middle" },
+  { block: "tod_benchmark", kind: "scenario", label: "Transit-area benchmark", product: "midrise" },
+  { block: "fee_benchmark", kind: "scenario", label: "Fee benchmark", product: "middle" },
+];
+
+/**
+ * V8: the five lenses for every state and DC from one run per state (<runs-dir>/<fips>/run_<fips>.json), state level,
+ * with each lens's coverage (its basis and how many applicable checks had an input). A no-inspection state (D-157) is
+ * withheld before its path is even formed: nothing is read, nothing computed.
+ */
+export function allStates(root: string, runsDir: string, cfg: { products: Record<string, Product>; states: Record<string, { law: Record<string, string | null> }> }) {
+  const reg = loadRegister();
+  const subsidies = leverSubsidies(root);
+  return Object.keys(STATE_ABBR).sort().map((fips) => {
+    const abbr = STATE_ABBR[fips]!;
+    if (MASKED_STATES.includes(fips)) return { state_fips: fips, abbr, status: "withheld until the no-inspection rule lifts (D-157)" as const };
+    const f = join(runsDir, fips, `run_${fips}.json`);
+    if (!existsSync(f)) return { state_fips: fips, abbr, status: "no run" as const };
+    const lawCfg = cfg.states[fips]?.law ?? {};
+    const law = (k: string) => (lawCfg[k] && existsSync(join(root, lawCfg[k]!)) ? join(root, lawCfg[k]!) : null);
+    const inp = loadInputs({ run: f, lawReach: law("reach"), lawLoopholes: law("loopholes"), lawDurability: law("durability"), root });
+    if (inp.record.masked || !inp.run) return { state_fips: fips, abbr, status: "withheld until the no-inspection rule lifts (D-157)" as const };
+    const blocks = BENCHMARK_BLOCKS.map((b) => ({ ...b, id: `${abbr.toLowerCase()}.${b.block}`, run: abbr.toLowerCase() }));
+    return { state_fips: fips, abbr, status: "computed" as const, run_id: inp.record.run_id ?? null,
+      results: blocks.map((b) => {
+        const s = reviewLenses(inp.run!, inp.law, reg, b, cfg.products, subsidies)[0]!;
+        return { id: s.id, label: s.label, strip: s.lenses.map((l) => ({ lens: l.id, status: l.status, basis: l.basis,
+          coverage: { with_input: l.checks.filter((c) => !["no_input", "not_assessed", "not_applicable"].includes(c.view)).length, applicable: l.checks.filter((c) => c.view !== "not_applicable").length } })),
+          bottleneck: findBottleneck(s).lens };
+      }) };
+  });
+}
+
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" }, state: { type: "string" }, "out-dir": { type: "string" }, results: { type: "string" }, publish: { type: "boolean" } } });
+  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" }, state: { type: "string" }, "out-dir": { type: "string" }, results: { type: "string" }, publish: { type: "boolean" }, "runs-dir": { type: "string" } } });
   const root = resolve(values.root ?? ROOT);
   if (cmd === "inputs") {
     if (!values.run) { console.error("inputs: --run <run file> is required"); return 2; }
@@ -214,6 +251,21 @@ export function main(argv: string[]): number {
     writeFileSync(join(outDir, "validation.json"), JSON.stringify(report, null, 1) + "\n");
     writeFileSync(resolve(values.out ?? join(root, "docs/LENSES-VALIDATION.md")), validationMarkdown(report));
     console.log(`validation: ${base.length} results; recompute identical: ${recompute_identical}; green with a red check: ${cons.green_with_red_check.length}; Money green with interim coverage below 1: ${cons.money_green_dscr_below_1.length}; Builder green with interim margin below 0: ${cons.builder_green_margin_below_0.length}; sanity ${sanity.map((s) => s.agrees === null ? "n/a" : s.agrees ? "agrees" : "differs").join(", ")}; ${sens.variants.length} sensitivity variants`);
+    return 0;
+  }
+  if (cmd === "unmasked-states") {
+    // The state FIPS codes a run may be made for (every state and DC, less the no-inspection states; D-157).
+    console.log(Object.keys(STATE_ABBR).sort().filter((f) => !MASKED_STATES.includes(f)).join("\n"));
+    return 0;
+  }
+  if (cmd === "all-states") {
+    const cfg = JSON.parse(readFileSync(resolve(values.results ?? join(PKG, "results.json")), "utf8"));
+    const rows = allStates(root, resolve(values["runs-dir"] ?? join(root, "outputs/lenses/states")), cfg);
+    const outDir = resolve(values["out-dir"] ?? join(root, "outputs/lenses"));
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(join(outDir, "all_states.json"), JSON.stringify({ kind: "glassbox.lens_all_states", lenses_package_version: PACKAGE_VERSION, register: loadRegister().version, states: rows }) + "\n");
+    const n = (s: string) => rows.filter((r) => r.status === s).length;
+    console.log(`all states: ${n("computed")} computed, ${n("no run")} with no run, ${rows.length - n("computed") - n("no run")} withheld (D-157) -> ${join(outDir, "all_states.json")}`);
     return 0;
   }
   if (cmd === "status") {

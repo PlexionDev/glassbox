@@ -22,6 +22,8 @@ The lenses package has its own version, independent of the forecasting model and
   - Sanity cases (tuning cases, not blind): Portland missing middle agrees; California ADUs differs (2 of 5 lenses green); value-gap counties agree by construction.
   - Threshold sensitivity across every documented range. No fragility cut-off is set; that awaits Paul.
   - Usability material is ready for Paul's check.
+- V8 (machinery): `all-states` and `make lenses-all-states` give the five benchmark reforms for every state and DC, at state level, with coverage per lens. No-inspection states are withheld before their path is formed. V8 is complete only after masking is lifted.
+- V9: not built. The developer-choice layer is shelved (T3 and T3b failed), so Money and Builder stay on interim basis.
 
 ## 0.2.0 — 2026-10-20 (D-237 amendment)
 
