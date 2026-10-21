@@ -280,15 +280,15 @@ Paul, 2026-10-20 (D-237 amendment): approve as proposed, with five changes, all 
 - **Applies to:** state, county, district, scenario, lever, bill (computed per county, rolled up)
 - **Formula:** The model's 2027–2031 balance for the result's scenario (homes reaching the market minus households formed, with the result's added homes): its 80% range (p10 to p90) below zero, across zero, or above zero.
 - **Inputs:** `run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p10`, `run:/long_range_context/counties/*/[scenario]/balance_2027_2031/p90`
-- **Thresholds:** green: shortage across the range; yellow: either way; red: surplus across the range
-  - green: A shortage remains across the range (p90 below zero).
-  - yellow: The range spans zero.
-  - red: A surplus across the range (p10 at or above zero).
-- **Source (judgment):** Labeled judgment; the balance and its range are the model's (E-094, D-130). *Verification:* Not applicable.
+- **Thresholds:** not assessed (no published input yet)
+  - green: Not assessed.
+  - yellow: Not assessed.
+  - red: Not assessed: the flow balance ignores the existing shortage.
+- **Source (judgment):** Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen. *Verification:* Not applicable.
 - **Evidence grade:** judgment
-- **Plausible range:** the sign of the median (p50) alone
+- **Plausible range:** a stock-based measure (the existing shortage), Paul's choice
 - **Carried by:** full run files only (not the docs/generated/runs extracts)
-- **Turbocharger:** not needed. No input: A run without the long-range block: not assessed.
+- **Turbocharger:** not needed. No input: Not assessed: the model's 2027–2031 balance counts new homes against household growth only and ignores the existing shortage, so a tight market with slow household growth reads as a surplus (California). It awaits Paul's choice of a stock-based measure (Paul's ruling, 2026-10-21).
 
 ### Long-range surplus (2030s) (`market.long_range`)
 

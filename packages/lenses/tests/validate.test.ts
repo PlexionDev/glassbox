@@ -46,7 +46,7 @@ test("sensitivity: every numeric line and parameter moved to both ends of its ra
 test("the report sets no fragility cut-off and passes the package's copy rules", () => {
   const md = validationMarkdown({ lenses_package_version: "x", register: "r", runs: { t: "id" }, recompute_identical: true,
     consistency: { results: 1, green_with_red_check: 0, money_green_dscr_below_1: [], builder_green_margin_below_0: [] },
-    sanity: [{ case: "c", expected: "e", result: "r", agrees: null, run_id: null }], sensitivity: { results: 1, variants: [] }, usability: [] });
+    sanity: [{ case: "c", expected: "e", result: "r", outcome: "not assessed", per_lens: {}, run_id: null }], sensitivity: { results: 1, variants: [] }, usability: [] });
   assert.match(md, /No cut-off for calling a threshold fragile is set/);
   assert.deepEqual(textFailures(md, "report"), []);
 });

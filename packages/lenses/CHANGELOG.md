@@ -36,6 +36,8 @@ The lenses package has its own version, independent of the forecasting model and
   - Interim inputs are shown uncolored, under the approved rule. While Money and Builder are on interim basis, none of their checks is colored and none counts in a red, green or mixed tally, so neither lens is ever green or red.
   - The Portland sanity case therefore cannot show Money or Builder red; it now differs.
   - "Who benefits", and public cost where no public money is published (a fee cut included), read "not estimated in this version".
+- Paul's ruling (2026-10-21): `market.five_year_balance` is not assessed. The model's flow balance ignores the existing shortage, so a tight market with slow household growth reads as a surplus (California). It is uncolored, in no tally and never a bottleneck, until Paul chooses a stock-based measure.
+  - Sanity cases now report pass, fail or not assessed per lens. California passes (Rules, Site and Market green; Money and Builder not assessed). Portland and the value-gap counties are not assessed (Money and Builder on interim basis).
 - V9: not built. The developer-choice layer is shelved (T3 and T3b failed), so Money and Builder stay on interim basis.
 
 ## 0.2.0 — 2026-10-20 (D-237 amendment)

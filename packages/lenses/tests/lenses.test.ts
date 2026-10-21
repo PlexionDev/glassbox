@@ -67,6 +67,17 @@ test("interim inputs shown uncolored: no check of an interim-basis lens has a co
   }
 });
 
+test("a not-assessed check never gets a color and never counts toward a bottleneck (five-year balance, Paul's ruling 2026-10-21)", () => {
+  for (const b of [ADU, BILL, { ...ADU, id: "t.lever", kind: "lever" as const }]) for (const r of reviewLenses(RUN, LAW, reg, b, CFG.products)) {
+    for (const e of r.lenses.flatMap((l) => l.checks)) if (e.view === "not_assessed") assert.ok(e.color === null && !e.rollup, `${r.id} ${e.id}`);
+    const fb = check(r, "market.five_year_balance");
+    if (fb.view !== "not_applicable") { assert.equal(fb.view, "not_assessed"); assert.match(fb.reason, /ignores the existing shortage/); }
+    // Forcing every other Market check to no input leaves the lens with no color, so it cannot be a bottleneck.
+    const only: Result = { ...r, lenses: r.lenses.map((l) => (l.id === "market" ? { ...l, status: "not_assessed" as const, checks: l.checks.map((e) => (e.id === "market.five_year_balance" ? e : { ...e, view: "no_input" as const, color: null })) } : { ...l, status: "green" as const, checks: [] })) };
+    assert.equal(findBottleneck(only).lens, null);
+  }
+});
+
 test("ruling 5 and turbo-only checks: thin comps, versus single-family and approval time are not assessed", () => {
   const s = reviewLenses(RUN, LAW, reg, BILL, CFG.products)[0]!;
   for (const id of ["money.thin_comps", "builder.vs_single_family", "builder.approval_time"]) assert.equal(check(s, id).view, "not_assessed", id);
@@ -135,7 +146,7 @@ test("districts: county parts weighted by the homes the block adds there; unreac
 
 test("bills and levers the long-range block does not cover: no input, said plainly, Market basis limited", () => {
   const s = reviewLenses(RUN, LAW, reg, { ...BILL, block: "adu_all_types_scenario" }, CFG.products)[0]!;
-  assert.match(check(s, "market.five_year_balance").reason, /long-range block does not cover this block/);
+  assert.match(check(s, "market.long_range").reason, /long-range block does not cover this block/);
   assert.equal(s.lenses.find((l) => l.id === "market")!.basis, "limited");
 });
 

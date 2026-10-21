@@ -219,27 +219,39 @@ export function main(argv: string[]): number {
     const cons = consistency(base);
     // Sanity cases (§7): tuning cases, not blind. Runs: outputs/lenses/sanity/<or|ca>/run_<fips>.json (node cli/run.ts).
     const sanityRun = (dir: string, fips: string) => { const f = join(root, "outputs/lenses/sanity", dir, `run_${fips}.json`); return existsSync(f) ? loadInputs({ run: f, root }) : null; };
-    const statuses = (r: { lenses: { name: string; status: string }[] } | undefined) => r ? r.lenses.map((l) => `${l.name} ${l.status.replace("_", " ")}`).join(", ") : "not computed";
-    const sanity: { case: string; expected: string; result: string; agrees: boolean | null; run_id: string | null }[] = [];
+    type Out = "pass" | "fail" | "not assessed" | "not part of the case";
+    const ASSESSED = ["green", "yellow", "red"];
+    // Per lens: pass, fail, or not assessed where the lens has no colored check yet (interim, not assessed, no input).
+    const perLens = (r: Result | undefined, want: Record<string, "green" | "red">) => Object.fromEntries((r?.lenses ?? []).map((l): [string, Out] =>
+      [l.id, !(l.id in want) ? "not part of the case" : !ASSESSED.includes(l.status) ? "not assessed" : l.status === want[l.id] ? "pass" : "fail"]));
+    const fmtLens = (r: Result | undefined, pl: Record<string, Out>) => r ? r.lenses.map((l) => `${l.name} ${l.status.replace("_", " ")}${pl[l.id] === "not part of the case" ? "" : ` (${pl[l.id]})`}`).join(", ") : "not computed";
+    const sanity: { case: string; expected: string; result: string; outcome: "pass" | "fail" | "not assessed"; per_lens: Record<string, Out>; run_id: string | null }[] = [];
     const or = sanityRun("or", "41");
-    if (or?.run) {
-      const rs = reviewLenses(or.run, or.law, reg, { id: "or.missing_middle_benchmark", run: "or", block: "missing_middle_benchmark", kind: "scenario", label: "Missing-middle benchmark", product: "middle" }, cfg.products, subsidies);
-      const m = rs.find((r) => r.geography.level === "county" && r.geography.id === "41051");
-      const st = (id: string) => m?.lenses.find((l) => l.id === id)?.status;
-      sanity.push({ case: "Portland missing middle (Multnomah County, OR, missing-middle benchmark)", expected: "Builder and/or Money red", result: statuses(m),
-        agrees: m ? st("builder") === "red" || st("money") === "red" : null, run_id: or.record.run_id ?? null });
-    } else sanity.push({ case: "Portland missing middle", expected: "Builder and/or Money red", result: "no run (node cli/run.ts --state 41 --out-dir outputs/lenses/sanity/or)", agrees: null, run_id: null });
+    {
+      const m = or?.run ? reviewLenses(or.run, or.law, reg, { id: "or.missing_middle_benchmark", run: "or", block: "missing_middle_benchmark", kind: "scenario", label: "Missing-middle benchmark", product: "middle" }, cfg.products, subsidies)
+        .find((r) => r.geography.level === "county" && r.geography.id === "41051") : undefined;
+      const pl = perLens(m, { money: "red", builder: "red" });
+      const vals = ["money", "builder"].map((k) => pl[k]);
+      sanity.push({ case: "Portland missing middle (Multnomah County, OR, missing-middle benchmark)", expected: "Builder and/or Money red", result: m ? fmtLens(m, pl) : "no run (node cli/run.ts --state 41 --out-dir outputs/lenses/sanity/or)",
+        outcome: !m || vals.every((v) => v === "not assessed") ? "not assessed" : vals.includes("pass") ? "pass" : "fail", per_lens: pl, run_id: or?.record.run_id ?? null });
+    }
     const ca = sanityRun("ca", "06");
-    if (ca?.run) {
-      const s = reviewLenses(ca.run, ca.law, reg, { id: "ca.adu_benchmark", run: "ca", block: "adu_benchmark", kind: "scenario", label: "ADU benchmark", product: "adu", parking_rule: (cfg.states["42"]?.blocks.find((b) => b.block === "adu_benchmark") as Block | undefined)?.parking_rule }, cfg.products, subsidies)[0]!;
-      const green = s.lenses.filter((l) => l.status === "green").length;
-      sanity.push({ case: "California ADUs, a strong market (statewide, ADU benchmark)", expected: "mostly green (more than half of the five lenses)", result: `${statuses(s)} (${green} of 5 green)`,
-        agrees: green >= 3, run_id: ca.record.run_id ?? null });
-    } else sanity.push({ case: "California ADUs", expected: "mostly green", result: "no run (node cli/run.ts --state 06 --out-dir outputs/lenses/sanity/ca)", agrees: null, run_id: null });
-    const vg = base.filter((r) => r.geography.level === "county" && r.lenses.flatMap((l) => l.checks).some((c) => c.id === "builder.value_gap" && c.color === "red"));
-    const vgHit = vg.filter((r) => ["money", "builder"].some((id) => r.lenses.find((l) => l.id === id)!.status === "red"));
-    sanity.push({ case: "Value-gap counties (PA and NH county results whose cost-against-value check is red)", expected: "Money or Builder red",
-      result: `${vgHit.length} of ${vg.length}; Builder is red by construction (a lens shows its worst colored check), so this is not evidence`, agrees: null, run_id: null });
+    {
+      const s = ca?.run ? reviewLenses(ca.run, ca.law, reg, { id: "ca.adu_benchmark", run: "ca", block: "adu_benchmark", kind: "scenario", label: "ADU benchmark", product: "adu", parking_rule: (cfg.states["42"]?.blocks.find((b) => b.block === "adu_benchmark") as Block | undefined)?.parking_rule }, cfg.products, subsidies)[0] : undefined;
+      const pl = perLens(s, { rules: "green", site: "green", market: "green", money: "green", builder: "green" });
+      const assessed = Object.values(pl).filter((v) => v === "pass" || v === "fail");
+      const passN = assessed.filter((v) => v === "pass").length;
+      sanity.push({ case: "California ADUs, a strong market (statewide, ADU benchmark)", expected: "mostly green: more than half of the assessed lenses green", result: s ? `${fmtLens(s, pl)} (${passN} of ${assessed.length} assessed lenses green)` : "no run (node cli/run.ts --state 06 --out-dir outputs/lenses/sanity/ca)",
+        outcome: !s || !assessed.length ? "not assessed" : passN * 2 > assessed.length ? "pass" : "fail", per_lens: pl, run_id: ca?.record.run_id ?? null });
+    }
+    {
+      const vg = base.filter((r) => r.geography.level === "county" && r.lenses.flatMap((l) => l.checks).some((c) => c.id === "builder.value_gap" && c.value !== null && typeof c.value === "number" && c.value >= 0.05));
+      const pls = vg.map((r) => perLens(r, { money: "red", builder: "red" }));
+      const assessed = pls.filter((pl) => pl["money"] !== "not assessed" || pl["builder"] !== "not assessed");
+      sanity.push({ case: "Value-gap counties (PA and NH county results whose cost exceeds value by 5% or more)", expected: "Money or Builder red",
+        result: `${vg.length} counties; Money and Builder ${assessed.length ? "assessed in " + assessed.length : "not assessed in any (interim basis, uncolored)"}`,
+        outcome: assessed.length ? (assessed.every((pl) => pl["money"] === "pass" || pl["builder"] === "pass") ? "pass" : "fail") : "not assessed", per_lens: { money: "not assessed", builder: "not assessed" }, run_id: null });
+    }
     const sens = sensitivity(reg, review);
     const usability = base.filter((r) => r.geography.level === "state").map((r) => { const b = findBottleneck(r); return { id: r.id, label: r.label, strip: b.strip, sentence: b.sentence }; });
     const report = { kind: "glassbox.lens_validation", lenses_package_version: PACKAGE_VERSION, register: reg.version,
@@ -250,7 +262,7 @@ export function main(argv: string[]): number {
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, "validation.json"), JSON.stringify(report, null, 1) + "\n");
     writeFileSync(resolve(values.out ?? join(root, "docs/LENSES-VALIDATION.md")), validationMarkdown(report));
-    console.log(`validation: ${base.length} results; recompute identical: ${recompute_identical}; green with a red check: ${cons.green_with_red_check.length}; Money green with interim coverage below 1: ${cons.money_green_dscr_below_1.length}; Builder green with interim margin below 0: ${cons.builder_green_margin_below_0.length}; sanity ${sanity.map((s) => s.agrees === null ? "n/a" : s.agrees ? "agrees" : "differs").join(", ")}; ${sens.variants.length} sensitivity variants`);
+    console.log(`validation: ${base.length} results; recompute identical: ${recompute_identical}; green with a red check: ${cons.green_with_red_check.length}; Money green with interim coverage below 1: ${cons.money_green_dscr_below_1.length}; Builder green with interim margin below 0: ${cons.builder_green_margin_below_0.length}; sanity ${sanity.map((s) => s.outcome).join(", ")}; ${sens.variants.length} sensitivity variants`);
     return 0;
   }
   if (cmd === "unmasked-states") {

@@ -49,7 +49,7 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "yellow",
+     "outcome": "green",
      "basis": "full"
     },
     {
@@ -184,18 +184,12 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "yellow",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "The range spans zero.",
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.082,
-      "yellow": 0.485,
-      "red": 0.433
-     },
-     "mixed": true
+     "lens_band": null,
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
+     "source_kind": "judgment"
     },
     {
      "lens": "market",
@@ -375,18 +369,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 131,
+     "market": 18,
      "money": 0,
      "builder": 0,
-     "none": 72
+     "none": 185
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 29,
+     "market": 3,
      "money": 0,
      "builder": 0,
-     "none": 21
+     "none": 47
     }
    },
    "impact": {
@@ -556,7 +550,7 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full"
     },
     {
@@ -576,8 +570,7 @@
     "lens": "rules",
     "label": "Rules",
     "red_lenses": [
-     "rules",
-     "market"
+     "rules"
     ],
     "lens_band": "More than one space per home.",
     "check": "rules.parking"
@@ -694,18 +687,12 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "red",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A surplus across the range (p10 at or above zero).",
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.093,
-      "yellow": 0.394,
-      "red": 0.512
-     },
-     "mixed": true
+     "lens_band": null,
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
+     "source_kind": "judgment"
     },
     {
      "lens": "market",
@@ -1061,18 +1048,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 132,
+     "market": 20,
      "money": 0,
      "builder": 0,
-     "none": 71
+     "none": 183
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 33,
+     "market": 6,
      "money": 0,
      "builder": 0,
-     "none": 17
+     "none": 44
     }
    },
    "impact": {
@@ -1241,7 +1228,7 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full"
     },
     {
@@ -1258,13 +1245,11 @@
     }
    ],
    "bottleneck": {
-    "lens": "market",
-    "label": "Market",
-    "red_lenses": [
-     "market"
-    ],
-    "lens_band": "A surplus across the range (p10 at or above zero).",
-    "check": "market.five_year_balance"
+    "lens": null,
+    "label": null,
+    "red_lenses": [],
+    "lens_band": null,
+    "check": null
    },
    "checks": [
     {
@@ -1378,18 +1363,12 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "red",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A surplus across the range (p10 at or above zero).",
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.057,
-      "yellow": 0.207,
-      "red": 0.736
-     },
-     "mixed": true
+     "lens_band": null,
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
+     "source_kind": "judgment"
     },
     {
      "lens": "market",
@@ -1564,80 +1543,23 @@
     }
    ],
    "options_review": "lens-to-lever mapping proposed, awaiting Paul",
-   "options": [
-    {
-     "lever": "capital_gains_home_exclusion",
-     "label": "Capital-gains exclusion on home sales",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "demographics_aging",
-     "label": "Demographics and aging",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "homebuyer_assistance",
-     "label": "Homebuyer assistance (demand side)",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "investor_ownership_caps",
-     "label": "Investor ownership caps",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "jobs_economic_development",
-     "label": "Jobs and economic development",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "migration_immigration",
-     "label": "Migration and immigration",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "occupancy_coliving",
-     "label": "Occupancy limits, co-living and SROs",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "property_tax_portability",
-     "label": "Property-tax portability for older owners",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    }
-   ],
+   "options": [],
    "district_bottlenecks": {
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 121,
+     "market": 11,
      "money": 0,
      "builder": 0,
-     "none": 82
+     "none": 192
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 30,
+     "market": 2,
      "money": 0,
      "builder": 0,
-     "none": 20
+     "none": 48
     }
    },
    "impact": {
@@ -1806,7 +1728,7 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full"
     },
     {
@@ -1826,8 +1748,7 @@
     "lens": "rules",
     "label": "Rules",
     "red_lenses": [
-     "rules",
-     "market"
+     "rules"
     ],
     "lens_band": "More than one space per home.",
     "check": "rules.parking"
@@ -1944,18 +1865,12 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "red",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A surplus across the range (p10 at or above zero).",
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0,
-      "yellow": 0.333,
-      "red": 0.667
-     },
-     "mixed": true
+     "lens_band": null,
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
+     "source_kind": "judgment"
     },
     {
      "lens": "market",
@@ -2311,18 +2226,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 74,
+     "market": 0,
      "money": 0,
      "builder": 0,
-     "none": 129
+     "none": 203
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 21,
+     "market": 0,
      "money": 0,
      "builder": 0,
-     "none": 29
+     "none": 50
     }
    },
    "impact": {
@@ -2491,7 +2406,7 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full"
     },
     {
@@ -2511,8 +2426,7 @@
     "lens": "rules",
     "label": "Rules",
     "red_lenses": [
-     "rules",
-     "market"
+     "rules"
     ],
     "lens_band": "More than one space per home.",
     "check": "rules.parking"
@@ -2629,18 +2543,12 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "red",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A surplus across the range (p10 at or above zero).",
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.035,
-      "yellow": 0.347,
-      "red": 0.617
-     },
-     "mixed": true
+     "lens_band": null,
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
+     "source_kind": "judgment"
     },
     {
      "lens": "market",
@@ -3003,18 +2911,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 134,
+     "market": 18,
      "money": 0,
      "builder": 0,
-     "none": 69
+     "none": 185
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 32,
+     "market": 2,
      "money": 0,
      "builder": 0,
-     "none": 18
+     "none": 48
     }
    },
    "impact": {
@@ -3183,7 +3091,7 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full"
     },
     {
@@ -3203,8 +3111,7 @@
     "lens": "rules",
     "label": "Rules",
     "red_lenses": [
-     "rules",
-     "market"
+     "rules"
     ],
     "lens_band": "More than one space per home.",
     "check": "rules.parking"
@@ -3321,18 +3228,12 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "red",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A surplus across the range (p10 at or above zero).",
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.098,
-      "yellow": 0.396,
-      "red": 0.506
-     },
-     "mixed": true
+     "lens_band": null,
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
+     "source_kind": "judgment"
     },
     {
      "lens": "market",
@@ -3695,18 +3596,18 @@
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 133,
+     "market": 18,
      "money": 0,
      "builder": 0,
-     "none": 70
+     "none": 185
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 31,
+     "market": 3,
      "money": 0,
      "builder": 0,
-     "none": 19
+     "none": 47
     }
    },
    "impact": {
@@ -4068,11 +3969,11 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
      "source_kind": "judgment"
     },
     {
@@ -4805,11 +4706,11 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
      "source_kind": "judgment"
     },
     {
@@ -5350,7 +5251,7 @@
     {
      "lens": "market",
      "label": "Market",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full"
     },
     {
@@ -5367,13 +5268,11 @@
     }
    ],
    "bottleneck": {
-    "lens": "market",
-    "label": "Market",
-    "red_lenses": [
-     "market"
-    ],
-    "lens_band": "A surplus across the range (p10 at or above zero).",
-    "check": "market.five_year_balance"
+    "lens": null,
+    "label": null,
+    "red_lenses": [],
+    "lens_band": null,
+    "check": null
    },
    "checks": [
     {
@@ -5542,18 +5441,12 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "red",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
-     "lens_band": "A surplus across the range (p10 at or above zero).",
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.095,
-      "yellow": 0.389,
-      "red": 0.517
-     },
-     "mixed": true
+     "lens_band": null,
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
+     "source_kind": "judgment"
     },
     {
      "lens": "market",
@@ -5728,80 +5621,23 @@
     }
    ],
    "options_review": "lens-to-lever mapping proposed, awaiting Paul",
-   "options": [
-    {
-     "lever": "capital_gains_home_exclusion",
-     "label": "Capital-gains exclusion on home sales",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "demographics_aging",
-     "label": "Demographics and aging",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "homebuyer_assistance",
-     "label": "Homebuyer assistance (demand side)",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "investor_ownership_caps",
-     "label": "Investor ownership caps",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "jobs_economic_development",
-     "label": "Jobs and economic development",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "migration_immigration",
-     "label": "Migration and immigration",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "occupancy_coliving",
-     "label": "Occupancy limits, co-living and SROs",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "property_tax_portability",
-     "label": "Property-tax portability for older owners",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    }
-   ],
+   "options": [],
    "district_bottlenecks": {
     "lower": {
      "rules": 0,
      "site": 0,
-     "market": 132,
+     "market": 21,
      "money": 0,
      "builder": 0,
-     "none": 71
+     "none": 182
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 33,
+     "market": 6,
      "money": 0,
      "builder": 0,
-     "none": 17
+     "none": 44
     }
    },
    "impact": {
@@ -6108,11 +5944,11 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
      "source_kind": "judgment"
     },
     {
@@ -6783,11 +6619,11 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
      "source_kind": "judgment"
     },
     {
@@ -7417,11 +7253,11 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
      "source_kind": "judgment"
     },
     {
@@ -8092,11 +7928,11 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
      "source_kind": "judgment"
     },
     {
@@ -8736,11 +8572,11 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
      "source_kind": "judgment"
     },
     {
@@ -9340,11 +9176,11 @@
      "lens": "market",
      "id": "market.five_year_balance",
      "label": "Homes against households, 2027–2031",
-     "outcome": "no input",
+     "outcome": "not assessed",
      "value": null,
      "units": "balance range",
      "lens_band": null,
-     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
+     "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.",
      "source_kind": "judgment"
     },
     {

@@ -87,7 +87,7 @@ export function sensitivity(reg: Register, review: (reg: Register) => Result[]):
 export interface ValidationReport {
   lenses_package_version: string; register: string; runs: Record<string, string | null>; recompute_identical: boolean;
   consistency: { results: number; green_with_red_check: number; money_green_dscr_below_1: string[]; builder_green_margin_below_0: string[] };
-  sanity: { case: string; expected: string; result: string; agrees: boolean | null; run_id: string | null }[];
+  sanity: { case: string; expected: string; result: string; outcome: "pass" | "fail" | "not assessed"; per_lens: Record<string, string>; run_id: string | null }[];
   sensitivity: { results: number; variants: Variant[] };
   usability: { id: string; label: string; strip: string; sentence: string }[];
 }
@@ -109,9 +109,11 @@ export function validationMarkdown(r: ValidationReport): string {
   L.push(`- Builder shown green while its interim margin is below the hurdle (below 0): ${r.consistency.builder_green_margin_below_0.length} results (${list(r.consistency.builder_green_margin_below_0)}).`);
   L.push("", "Under the approved rule (interim inputs shown uncolored), Money and Builder are never green or red while they are on interim basis, so the last two counts are zero by rule; they stay as a check.", "");
   L.push("## 2. Sanity cases (tuning cases, not blind)", "");
-  L.push("| Case | Expected | Result | Agrees |", "| --- | --- | --- | --- |");
-  for (const s of r.sanity) L.push(`| ${s.case}${s.run_id ? ` (run ${s.run_id})` : ""} | ${s.expected} | ${s.result} | ${s.agrees === null ? (s.run_id === null && !s.result.startsWith("no run") ? "by construction" : "not run") : s.agrees ? "yes" : "no"} |`);
+  L.push("Per lens: pass, fail, or not assessed where the lens has no valid colored check yet (Money and Builder on interim basis; checks not assessed). A case is not assessed when none of the lenses it names is.", "");
+  L.push("| Case | Expected | Result (per lens) | Outcome |", "| --- | --- | --- | --- |");
+  for (const s of r.sanity) L.push(`| ${s.case}${s.run_id ? ` (run ${s.run_id})` : ""} | ${s.expected} | ${s.result} | ${s.outcome} |`);
   L.push("");
+  L.push("The Market lens's five-year balance (`market.five_year_balance`) is not assessed (Paul's ruling, 2026-10-21): the model's 2027–2031 balance counts new homes against household growth and ignores the existing shortage, so a tight market with slow household growth reads as a surplus. In Los Angeles County, households change by about −31,000 against about 110,000 permits, a balance of about +143,000, while absorption (0.98) and vacancy (2.5%) say the market is tight. It awaits Paul's choice of a stock-based measure.", "");
   L.push("## 3. Threshold sensitivity", "");
   L.push(`Each numeric threshold and each parameter is moved to both ends of its documented range (thresholds.yaml), one at a time; the table counts the ${r.sensitivity.results} results whose lens colors change, whose bottleneck changes, and the state-level results (benchmark scenarios, bills, levers) whose colors change. Categorical checks are not varied (each states its alternative mapping in the register). No cut-off for calling a threshold fragile is set: that is a threshold judgment awaiting Paul.`, "");
   L.push("| Threshold or parameter | Line | From | To | Results changing color | Bottleneck changes | State-level results changing |", "| --- | --- | ---: | ---: | ---: | ---: | ---: |");
