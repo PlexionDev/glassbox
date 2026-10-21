@@ -6133,6 +6133,74 @@
     },
     "golden_field_diff": "validation/experiments/e173/golden_field_diff_feed_audit.json (against the E-173 goldens: only TOD fields moved; 0 unexplained)"
    }
+  },
+  {
+   "id": "E-175",
+   "date": "2026-10-21",
+   "stage": "Zero-inflated district split (D-241; Paul 2026-10-21)",
+   "role": "validation",
+   "title": "Hurdle split of each county's homes across its districts: a part gets none of the county's homes with a probability that falls with its expected count, the rest split by a Dirichlet over the parts that get some; fitted and scored as E-172",
+   "hypothesis": "Paul (2026-10-21): 'Yes, register a district-split version that allows for places with no permits.' E-172 (one Dirichlet) covered 58% of held-out units: 23% of units had no permits, which a Dirichlet with these concentrations rarely gives.",
+   "change": "pipeline/district_allocation.py fit_hurdle: on the same BPS place files and fit windows (2010-2014, 2015-2019; sealed counties and places dropped unread; no-inspection states left out), (a) zero part: logistic regression of 'the place has no permits in the window' on log(expected permits) = log(p x county permits) (p: population share), by density class; (b) positive part: Dirichlet concentration kappa_+ by method of moments on the places with permits, their shares against population shares renormalised over those places. Model (cli/district-increments.ts, only after a passing score): per county, chamber, scenario and draw, each district part is zero with that probability (expected count = share x the county's draw), and the county's draw is split by Dirichlet(kappa_+ x renormalised shares) over the others (all zero: the fixed shares), so parts still add to the county draw by draw.",
+   "commands": [
+    "uv run python -m pipeline.district_allocation fit-hurdle",
+    "uv run python -m pipeline.district_allocation score-hurdle"
+   ],
+   "expected": "Held-out window 2020-2024, the same units as E-172 (places whose 2020 blocks lie wholly inside one state House district): 80% intervals from 2,000 simulated county splits per county (the point mass at zero included) cover the place's share of its county's permits for 70-90% of places.",
+   "rule": "KEEP only if (1) the held-out 80% coverage is within 70-90% pooled and every density class within 67-93% (D-211 state margin of 3 points); (2) every county and state field of the golden runs is byte-identical in both modes (golden field diff) and a test shows it; (3) districts still add to the county and the state draw by draw. REJECT otherwise; scored once; no retuning after the score.",
+   "registered": "2026-10-21",
+   "decisions": "D-241",
+   "before": {
+    "district_80_coverage_held_out_e172": 0.5822
+   },
+   "after": {
+    "district_80_coverage_held_out_pooled": 0.7823,
+    "rural": 0.809,
+    "suburban": 0.7392,
+    "urban": 0.7281,
+    "n_units": 9229,
+    "golden_county_and_state_fields_changed": 0,
+    "districts_sum_to_state_per_draw": "all true (masked state pass)",
+    "field_diff": "validation/experiments/e175/golden_field_diff.json",
+    "pass": true
+   },
+   "decision": "score void",
+   "note": "Kept by its registered rule, scored once. The hurdle split now applies to district results; county and state figures unchanged.",
+   "closed": "2026-10-21",
+   "void": {
+    "by": "Paul (2026-10-21)",
+    "ruling": "Void and re-run: set E-175's score aside with the errata recorded ... then register E-176 as a disclosed second look",
+    "errata": [
+     "HURDLE_SIMS was 1000 against the registered 2000 simulated county splits (pipeline/district_allocation.py)",
+     "shares() took each place's maximum population over the held-out years 2020-2024 for the starting shares (test-year data in the predictor)",
+     "with closed intervals and a point mass at zero, places with no permits counted as hits whenever the interval reached zero; zero-permit hits were not reported apart",
+     "the gate used the state margin (3 points by class) instead of D-211's county margin (2 points) with the 2-SE guard",
+     "when every part drew zero, the code split by a Dirichlet over all parts where the registration says fixed shares (cli/district-increments.ts, pipeline/district_allocation.py)",
+     "the district label lifted on any run with allocation_uncertainty, not only on the adopted experiment (pipeline/briefs.py, packages/law/src/render.ts)",
+     "no test that districts add to their county in every draw (only the state check)"
+    ],
+    "successor": "E-176"
+   },
+   "note_branch": "registered, fitted and scored on stageG/e175 (c66280f, 777e9e7, 318a363e); score void 86a41be (not merged)"
+  },
+  {
+   "id": "E-176",
+   "date": "2026-10-21",
+   "stage": "Zero-inflated district split, second look (D-241; Paul 2026-10-21)",
+   "role": "validation",
+   "title": "Hurdle split of each county's homes across its districts, re-registered after E-175's void: start-year population shares, randomized PIT coverage with the zero atom handled, D-211 county margin with the 2-SE guard, fixed shares on all-zero draws",
+   "disclosure": "A disclosed second look at the same held-out rows: E-172 (one Dirichlet, rejected) and E-175 (this split, score void for the errata listed in its record) were both scored on the 2020-2024 window and the same units. The method family, the fit windows and the units are unchanged; only the errata are fixed. No parameter is chosen after seeing either score.",
+   "hypothesis": "Paul (2026-10-21): 'Void and re-run: set E-175's score aside with the errata recorded, fix every finding ... then register E-176 as a disclosed second look, push the registration, and score it once. Keep the District ranges likely understate uncertainty label until a split is adopted.'",
+   "change": "pipeline/district_allocation.py fit_e176/score_e176. Data: Census BPS annual place files (permit-issuing places with county code and population); sealed counties and places dropped on identifiers before any value is read; no-inspection states left out; county code 000 left out. Starting shares: each place's population share among its county's places, from the population in the window's START-YEAR file only (2010, 2015 for the fit; 2020 for the score); a place with no start-year row has no starting share and is not a scored unit (its permits stay in the county total). Fit (windows 2010-2014, 2015-2019): (a) zero part: logistic regression of 'no permits in the window' on log(start-year share x county permits in the window), by density class (rural < 75 <= suburban < 750 <= urban homes per sq mi); (b) positive part: Dirichlet concentration by method of moments on the places with permits, shares renormalised over them. Model (cli/district-increments.ts; applied only once this experiment is adopted): per county, chamber, scenario and draw, each district part is zero with the fitted probability at expected count = share x the county draw, the county draw is split by Dirichlet over the others, and when every part draws zero the fixed population shares are used; parts add to the county draw by draw (checked in every run as districts_sum_to_county_per_draw). Label: 'District ranges likely understate uncertainty' is lifted only for runs whose split is the adopted experiment (a constant naming E-176, set only on a pass).",
+   "commands": [
+    "uv run python -m pipeline.district_allocation fit-e176",
+    "uv run python -m pipeline.district_allocation score-e176"
+   ],
+   "scoring": "Held-out window 2020-2024; units: places whose 2020 census blocks with people lie wholly inside one state House district and that have a 2020 start-year population. For each county with a unit, 2,000 simulated splits of the county's observed 2020-2024 permits (seed 176). Primary measure: randomized PIT coverage, u = F(s-) + V (F(s) - F(s-)) with V uniform (seeded) and F the unit's simulated share distribution (atom at zero included); a hit is 0.1 <= u <= 0.9. Reported beside it, not gated: closed-interval 80% coverage of units with permits only, and the hit rate of zero-permit units, separately.",
+   "expected": "Primary 80% coverage within 70-90% pooled and by density class.",
+   "rule": "KEEP (adopt) only if, for the pooled units and for each density class, the primary 80% coverage lies inside 70-90% or outside it by no more than D-211's county coverage margin (2 points) AND by no more than 2 standard errors (clustered by state) - both conditions; and the golden runs' county and state fields are byte-identical with the split applied (field diff), districts add to their county and to the state in every draw (tests). REJECT otherwise; scored once; no change after the score. On REJECT the label stays.",
+   "registered": "2026-10-21",
+   "decisions": "D-241"
   }
  ]
 }
