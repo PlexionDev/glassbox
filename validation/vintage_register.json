@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 519,
+  "inputs_registered": 520,
   "inputs_used_by_tests": 395,
   "used_dated": 395,
   "used_undated": 0,
-  "registered_dated": 519,
+  "registered_dated": 520,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -14518,6 +14518,17 @@
    "access_date": "2026-10-15",
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_date": "2026-03-09",
+   "release_basis": "stated in the version string (pipeline/sources.yaml)"
+  },
+  "source:census_2000_national_age": {
+   "id": "source:census_2000_national_age",
+   "kind": "time_series",
+   "class": "single_release",
+   "url": "https://www2.census.gov/census_2000/datasets/Summary_File_1/0Final_National/",
+   "version": "Census 2000 Summary File 1 (2002 final national files): P12 Sex by Age; H16 Tenure by Age of Householder",
+   "access_date": "2026-10-21",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_date": "2002-12-31",
    "release_basis": "stated in the version string (pipeline/sources.yaml)"
   },
   "source:census_acs5_asof": {

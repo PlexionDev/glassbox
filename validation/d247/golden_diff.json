@@ -1,0 +1,18 @@
+{
+ "decision": "D-247",
+ "fix": "TOD provenance: run files record the frequent-bus-stop table's SHA-256 (or its absence) in reproduce.optional_tables; a production run without the table stops unless --allow-rail-only-tod, which labels the run tod_rail_only and the brief pipeline refuses it",
+ "method": "golden runs in both modes before (HEAD cli/run.ts) and after on the same machine and data; canonical hashes (cli/golden-lib.ts canon, which drops run_id and reproduce) and a field-level diff of the fixture runs; masked state 53 by hash only (D-157)",
+ "committed_goldens": {
+  "fixtures": "match before and after",
+  "live": "match before and after (all seven states, with the frequent-bus-stop table present)"
+ },
+ "canonical_hashes_identical": {
+  "fixtures": true,
+  "live": true
+ },
+ "fields_changed": [
+  "reproduce.optional_tables (new)",
+  "reproduce.data_versions[].fetched_at (fixture rebuild timestamps, not from this change)"
+ ],
+ "production_numbers_changed": 0
+}

@@ -208,6 +208,9 @@ const { values } = parseArgs({ options: {
   "credit-shock": { type: "string" },
   // D-165 "high lock-in" stress scenario (not a forecast, not fitted): mild | central | strong; off by default.
   "stress-lockin": { type: "string" },
+  // D-247 (disclosed bug fix): run TOD on rail stations only when data/processed/frequent_bus_stops.parquet is missing.
+  // Without this flag a missing table stops the run; with it the run is labelled tod_rail_only and is never published.
+  "allow-rail-only-tod": { type: "boolean", default: false },
   // E-134 (D-169) economic condition the user chooses: typical (default; today's production baseline) | expansion |
   // downturn, built from the held-out back-test's 2010-2019 and 2005-2009 start years. A chosen economy, not a forecast.
   economy: { type: "string" },
@@ -1197,7 +1200,18 @@ async function main(): Promise<void> {
   // better in both weekday peaks, from the GTFS feeds NTD reporters submit to FTA (D-241; table frequent_bus_stops, adapter
   // adapters/national/gtfs_frequent_stops.py; PRC 21155(b) service interval). Optional table: absent = rail only.
   const FREQ_TABLE = `${DATA}/frequent_bus_stops.parquet`;
-  const freqBusStops = !asOf && existsSync(FREQ_TABLE)
+  // D-247 (disclosed bug fix): the table was optional and a missing table silently gave rail-only TOD, with nothing in the
+  // run file to show it. Now its SHA-256 (or its absence) is recorded in reproduce.optional_tables, and a production run
+  // without it stops unless --allow-rail-only-tod is given (the run is then labelled tod_rail_only and never published).
+  // As-of runs never read it (today's GTFS feeds postdate every cutoff).
+  const freqPresent = existsSync(FREQ_TABLE);
+  const RAIL_ONLY_TOD = !asOf && !freqPresent;
+  if (RAIL_ONLY_TOD && !values["allow-rail-only-tod"])
+    throw new Error(`${FREQ_TABLE} is missing: TOD would count rail stations only (D-239 includes frequent bus stops). Build it (adapters/national/gtfs_frequent_stops.py, make data) or pass --allow-rail-only-tod for a labelled, unpublished run (D-247)`);
+  const freqTableRecord = asOf ? { present: false, read: false, reason: "not read in as-of runs: today's GTFS feeds postdate the cutoff" }
+    : freqPresent ? { present: true, read: true, sha256: createHash("sha256").update(readFileSync(FREQ_TABLE)).digest("hex") }
+    : { present: false, read: false, reason: "missing; run with --allow-rail-only-tod (rail stations only)" };
+  const freqBusStops = !asOf && freqPresent
     ? (await read<{ lat: number; lon: number; feed_id: number | bigint; provider: string }>("frequent_bus_stops", ["lat", "lon", "feed_id", "provider"])) : [];
   const majorStops = allRailStops.filter((s) => !s.street_running);
   const busStops = freqBusStops.map((b) => ({ lat: b.lat, lon: b.lon })); // union of circles, model/src/tod.ts (D-239)
@@ -2822,9 +2836,11 @@ async function main(): Promise<void> {
       assumptions_versions: [...files.map((f) => f.version), ...(cbrFile ? [cbrFile.version] : []), ...(lscFile ? [lscFile.version] : [])],
       data_mode: provenance.mode,
       data_versions: provenance.sources.map((s) => ({ source: s.id, version: s.version, fetched_at: s.fetched_at, table_sha256: s.output_sha256 })),
+      optional_tables: { frequent_bus_stops: freqTableRecord }, // D-247
       note: "Live downloads can change when publishers revise data; the table checksums show whether yours match.",
     },
     method: { baseline: baseline.method, scenarios: scen.version },
+    ...(RAIL_ONLY_TOD ? { tod_rail_only: { label: "TOD counted rail stations only: the frequent-bus-stop table was missing (--allow-rail-only-tod); not a published run", decision: "D-247" } } : {}),
     assumptions_versions: files.map((f) => f.version),
     state_fips: stateFips,
     ...(asOf ? { as_of: { case_id: asOf.case_id, date: asOf.as_of_date, refit: REFIT, last_year: asOf.last_year,

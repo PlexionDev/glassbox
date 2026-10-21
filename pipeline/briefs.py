@@ -1522,6 +1522,14 @@ def adu_parts_line(c: Ctx, r: str, i: int) -> list[Seg]:
 REPRODUCE_PREFIXES = ("make setup && make data-live && ", "make setup && make data && ")
 
 
+def published_run(run: dict, name: str) -> dict:
+    """D-247: a run labelled tod_rail_only (made with --allow-rail-only-tod because the frequent-bus-stop table was missing)
+    is never published."""
+    if run.get("tod_rail_only"):
+        raise BriefError(f"{name}: the run counted rail stations only for TOD (tod_rail_only, D-247); rebuild data/processed/frequent_bus_stops.parquet and rerun")
+    return run
+
+
 def run_command_body(cmd: str) -> str:
     """The model command of a run's reproduce string, without its setup and data prefix."""
     for p in REPRODUCE_PREFIXES:
@@ -2362,7 +2370,7 @@ def main() -> int:
                 return load_json(ROOT / rel)
             if stem == PINS:
                 return load_json(ROOT / FULL_RUNS / f"{PINS}.json")
-            return load_json(ROOT / FULL_RUNS / stem / f"run_{run_keys[stem]['state']}.json")
+            return published_run(load_json(ROOT / FULL_RUNS / stem / f"run_{run_keys[stem]['state']}.json"), stem)
         first, used = render_all(load_full)
         (ROOT / RUNS).mkdir(parents=True, exist_ok=True)
         extracts: dict[str, str] = {}
