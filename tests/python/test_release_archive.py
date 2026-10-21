@@ -117,7 +117,8 @@ def test_committed_manifest_is_consistent_and_matches_local_bytes():
     keys: dict = {}
     for r in rels:
         assert len(r["sha256"]) == 64 and r["bytes"] >= 0 and r["terms_basis"] and r["archive_path"].startswith(r["source_id"] + "/")
-        assert (r["downloaded_at"] is None) == (r["date_basis"] == "unknown")
+        assert (r["downloaded_at"] is None) == r["date_basis"].startswith("unknown")
+        assert r.get("sealed") in (None, True)
         if r["downloaded_at"] is None:
             assert r["note"].endswith("original download date unknown") and "_date-unknown" in r["archive_path"]
         k = (r["source_id"], r["file"], r["sha256"])
@@ -192,3 +193,31 @@ def test_seed_keeps_recorded_dates_and_marks_the_rest_unknown(arch):
     assert "census_acs5_asof" in {k[0] for k in rels}
     assert ra.verify() == []
     assert ra.seed([co1, co2])["new"] == 0  # seeding again adds nothing
+
+
+def test_resolver_refuses_sealed_releases_except_through_the_seal_helpers(arch, monkeypatch):
+    from pipeline import sealed
+    case = sorted(ra.sealed_case_ids())[0]
+    co = arch / "co"
+    sealed_dir, open_dir = co / f"data/raw_asof/bps_place_{case}", co / "data/raw_asof/bps_place_other_case"
+    sealed_dir.mkdir(parents=True)
+    open_dir.mkdir(parents=True)
+    (sealed_dir / "mw2016a.txt").write_bytes(b"region file")  # the same bytes in an unsealed folder are sealed too
+    (open_dir / "mw2016a.txt").write_bytes(b"region file")
+    (open_dir / "mw2015a.txt").write_bytes(b"older file")
+    stats = ra.seed([co])
+    assert stats["sealed"] == 1
+    rels = {r["file"]: r for r in ra.load()["releases"]}
+    assert rels["mw2016a.txt"]["sealed"] is True and "sealed" not in rels["mw2015a.txt"]
+    assert ra.as_of("census_bps_place", "2030-01-01", file="mw2015a.txt")["file"] == "mw2015a.txt"
+    for kw in ({"file": "mw2016a.txt"}, {}):
+        with pytest.raises(ra.ArchiveRefused, match="sealed release"):
+            ra.as_of("census_bps_place", "2030-01-01", **kw)
+    with pytest.raises(SystemExit, match="explicit reason"):
+        ra.as_of("census_bps_place", "2030-01-01", file="mw2016a.txt", include_sealed=True)
+    logged = []
+    monkeypatch.setattr(sealed, "log_optout", lambda what, reason: logged.append((what, reason)))
+    r = ra.as_of("census_bps_place", "2030-01-01", file="mw2016a.txt", include_sealed=True, reason="authorised scoring")
+    assert r["sealed"] and logged and logged[0][1] == "authorised scoring"
+    assert ra.is_sealed_path(f"/x/permit-d-sealfilter/data/raw_asof/bps_place_{case}/a.txt")
+    assert not ra.is_sealed_path("/x/permit-d-sealfilter/data/raw/census_pl_blocks/a.zip")

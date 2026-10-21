@@ -45,7 +45,16 @@ A release is current from its download date (an undated release from its archive
 
 A download date is when Glassbox fetched the file, which may be later than the publisher's release date, so the resolver is conservative: a release posted before it was fetched counts only from the fetch.
 
+## Rules for the resolver and for failures (coordinator, 2026-10-21)
+
+- **Unknown order refuses.** When two different releases of a file exist and which was fetched later is not known (an undated release), `as_of` refuses on that date and every later one, until a dated newer release is archived. It never guesses.
+- **An archive failure fails the fetch.** If a fetched file cannot be archived (disk full, checksum drift between the fetched and archived copies), the fetch fails, so no acquisition goes unrecorded.
+
+## Sealed releases (D-087, D-151)
+
+A file fetched into a sealed case's folder (a folder whose name holds a case id in `validation/sealed_county_years.json`, e.g. `data/raw_asof/bps_place_raleigh_missing_middle_2021/`), or into a folder named as sealed or locked, is marked `"sealed": true` in its record, and so are the same bytes archived from any other folder (a Census region file holds the sealed places whatever folder it was fetched into). `as_of` refuses a sealed release unless the seal is opted out through the existing helper: `include_sealed=True` with a reason, which `pipeline.sealed.log_optout` requires and logs (stderr and `outputs/logs/sealed_optouts.jsonl`). Live fetches into such folders are marked the same way. Sealed files were only hashed, never opened.
+
 ## Checks
 
 - `python -m pipeline.release_archive verify` re-hashes every archived file against the records.
-- `tests/python/test_release_archive.py`: an entry is written on acquisition (`download()` and `fetch_bytes()`), entries are never overwritten, the records' checksums match the archived bytes (and a sample of the committed records where the bytes are on the machine), the resolver refuses dates before the first archived release, and seeding keeps recorded dates and marks the rest unknown. Tests write only to temporary folders; under pytest the archive is off unless a test points it at one.
+- `tests/python/test_release_archive.py`: an entry is written on acquisition (`download()` and `fetch_bytes()`), entries are never overwritten, the records' checksums match the archived bytes (and a sample of the committed records where the bytes are on the machine), the resolver refuses dates before the first archived release, seeding keeps recorded dates and marks the rest unknown, and sealed releases are refused except through the seal helper. Tests write only to temporary folders; under pytest the archive is off unless a test points it at one.

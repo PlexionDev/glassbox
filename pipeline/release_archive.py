@@ -164,6 +164,35 @@ def restricted(source_id: str, url: str | None, path: str = "") -> bool:
     return bool(RESTRICTED.search(f"{source_id} {url or ''} {path}")) or bool(g and g.get("access") != "automated")
 
 
+# --- sealing (D-087, D-151) ----------------------------------------------------------------------------------------
+SEALED_NOTE = "sealed: fetched into a sealed case's folder (validation/sealed_county_years.json); as_of refuses it unless the seal is opted out through pipeline.sealed (D-151)"
+
+
+def sealed_case_ids() -> set[str]:
+    from pipeline import sealed
+    return {r["case_id"] for r in sealed.sealed_rules()}
+
+
+def is_sealed_path(path: Path | str) -> bool:
+    """A file under a sealed case's folder (its folder name holds a sealed case id, e.g. raw_asof/bps_place_<case>/),
+    or under any folder named as sealed or locked."""
+    parts = [x.lower() for x in Path(path).parts]
+    if "data" in parts:  # only the folders inside data/ (a checkout's own name says nothing about sealing)
+        parts = parts[len(parts) - parts[::-1].index("data"):]
+    return any(c in x for x in parts for c in sealed_case_ids()) or \
+        any(re.search(r"(^|[_.-])(sealed|locked)([_.-]|$)", x) for x in parts[:-1])
+
+
+def mark_sealed(m: dict, shas: set[tuple[str, str, str]]) -> int:
+    """Flag every release whose (source, file, bytes) came from a sealed path; returns how many are flagged."""
+    n = 0
+    for r in m["releases"]:
+        if (r["source_id"], r["file"], r["sha256"]) in shas and not r.get("sealed"):
+            r["sealed"], r["sealed_note"] = True, SEALED_NOTE
+            n += 1
+    return n
+
+
 # --- the manifest ---------------------------------------------------------------------------------------------------
 # validation/release_archive_manifest.json is the index (one line per source: releases, bytes, first and last dates,
 # shard); each source's releases, one per line, are in validation/release_archive/<source_id>.json, so no committed
@@ -379,7 +408,7 @@ class Archive:
 
 def record(source_id: str, file: str, *, path: Path | None = None, data: bytes | None = None, url: str | None,
            downloaded_at: str | None = None, last_modified: str | None = None, expect_sha256: str | None = None,
-           date_basis: str = "recorded at acquisition", undated: bool = False) -> dict | None:
+           date_basis: str = "recorded at acquisition", undated: bool = False, sealed: bool = False) -> dict | None:
     """Archive one acquisition now (the live hook). None when archiving is off."""
     if not enabled() or restricted(source_id, url):
         return None
@@ -387,6 +416,8 @@ def record(source_id: str, file: str, *, path: Path | None = None, data: bytes |
         a = Archive()
         status, row = a.add(source_id, file, path=path, data=data, url=url, downloaded_at=None if undated else downloaded_at or _now(),
                             date_basis=date_basis, last_modified=last_modified, expect_sha256=expect_sha256)
+        if sealed:
+            mark_sealed(a.m, {(row["source_id"], row["file"], row["sha256"])})
         a.save()
     return {"status": status, **row}
 
@@ -398,10 +429,11 @@ def on_download(url: str, dest: Path, sha256: str, label: str | None, last_modif
     if not enabled():
         return None
     sid, file = source_and_file(dest, label)
+    seal = is_sealed_path(dest)
     if not_modified:
-        return record(sid, file, path=dest, url=url, last_modified=last_modified, expect_sha256=sha256, undated=True,
+        return record(sid, file, path=dest, url=url, last_modified=last_modified, expect_sha256=sha256, undated=True, sealed=seal,
                       date_basis=f"unknown: confirmed current by the server (HTTP 304) on {_now()[:10]}")
-    return record(sid, file, path=dest, url=url, last_modified=last_modified, expect_sha256=sha256)
+    return record(sid, file, path=dest, url=url, last_modified=last_modified, expect_sha256=sha256, sealed=seal)
 
 
 def on_fetch(url: str, body: bytes, label: str | None) -> dict | None:
@@ -437,11 +469,14 @@ def _latest(source_id: str, f: str, cands: list[dict]) -> dict:
     return win
 
 
-def as_of(source_id: str, when: str | dt.date, file: str | None = None, m: dict | None = None) -> dict | list[dict]:
+def as_of(source_id: str, when: str | dt.date, file: str | None = None, m: dict | None = None, *,
+          include_sealed: bool = False, reason: str | None = None) -> dict | list[dict]:
     """The archived release(s) of `source_id` current on `when`: per file, the newest release whose effective date
     (download date, else archive date) is on or before `when`. With `file`, that one release; without, every file
     that had one. Refuses (ArchiveRefused) when `when` is before the first archived release, or when the order of two
-    different releases of a file is unknown (an undated release could be newer than the one chosen)."""
+    different releases of a file is unknown (an undated release could be newer than the one chosen). A release marked
+    sealed (bytes fetched into a sealed case's folder) is refused unless the seal is opted out through
+    pipeline.sealed.log_optout: include_sealed=True with a reason, which is logged (D-151)."""
     when = when if isinstance(when, str) else when.isoformat()
     dt.date.fromisoformat(when)
     rows = [r for r in (m or load())["releases"] if r["source_id"] == source_id and (file is None or r["file"] == file)]
@@ -457,6 +492,13 @@ def as_of(source_id: str, when: str | dt.date, file: str | None = None, m: dict 
         if not cands:
             continue
         out.append(_latest(source_id, f, cands))
+    for r in out:
+        if r.get("sealed"):
+            if not include_sealed:
+                raise ArchiveRefused(f"{source_id}/{r['file']}: sealed release (validation/sealed_county_years.json, D-087); "
+                                     "only through the seal helpers: include_sealed=True with a reason (D-151)")
+            from pipeline import sealed
+            sealed.log_optout(f"release_archive.as_of({source_id}/{r['file']}, {when})", reason)
     if file:
         return out[0]
     return out
@@ -565,7 +607,7 @@ def seed(checkouts: list[Path], dry_run: bool = False) -> dict:
                 stats["restricted"] += 1
                 continue
             cands.append((sid, file, p))
-        hashed = []
+        hashed, sealed_keys = [], set()
         for sid, file, p in cands:
             try:
                 sha, _ = sha256_file(p)
@@ -582,21 +624,24 @@ def seed(checkouts: list[Path], dry_run: bool = False) -> dict:
                     stats["restricted"] += 1
                     continue
             hashed.append((_iso(rec["date"]) if rec else "9999", sid, file, p, sha, rec))
+            if is_sealed_path(p):
+                sealed_keys.add((sid, _safe(file), sha))
         hashed.sort(key=lambda t: (t[0], t[1], t[2], str(t[3])))  # oldest recorded first; undated last
         for _, sid, file, p, sha, rec in hashed:
-            if any(r["sha256"] == sha for r in a._by_key.get((sid, file), [])):
+            if any(r["sha256"] == sha for r in a._by_key.get((sid, _safe(file)), [])):
                 stats["unchanged"] += 1  # the same bytes in another checkout: already archived, no second copy
                 continue
             if dry_run:
                 stats["new"] += 1
                 stats["dated" if rec else "undated"] += 1
-                a._by_key.setdefault((sid, file), []).append({"sha256": sha})
+                a._by_key.setdefault((sid, _safe(file)), []).append({"sha256": sha})
                 continue
             status, _row = a.add(sid, file, path=p, url=(rec or {}).get("url"), downloaded_at=_iso(rec["date"]) if rec else None,
                                  date_basis=rec["basis"] if rec else UNKNOWN, last_modified=(rec or {}).get("last_modified"),
                                  expect_sha256=sha)
             stats[status] += 1
             stats["dated" if rec else "undated"] += 1
+        stats["sealed"] = mark_sealed(a.m, sealed_keys)
         a.m["releases"].sort(key=lambda r: (r["source_id"], r["file"], effective_date(r), r["archived_at"]))
         if not dry_run:
             a.save()
