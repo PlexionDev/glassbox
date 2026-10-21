@@ -14,6 +14,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { INTERIM_LABEL, maskedPassFail, params, reviewLenses, rollUp, type Block, type Entry, type Product, type Result } from "../src/lenses.ts";
 import { loadRegister } from "../src/thresholds.ts";
+import { findBottleneck } from "../src/bottleneck.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -42,7 +43,7 @@ test("county formulas match the register (debt coverage, loan to value, margin, 
   assert.ok(Math.abs((check(c, "money.dscr").value as number) - noi / (12 * loan * mr / (1 - (1 + mr) ** -n))) < 1e-9);
   assert.ok(Math.abs((check(c, "money.ltv").value as number) - 450000 * (1 - P["equity_share"]!) / 400000) < 1e-12);
   assert.ok(Math.abs((check(c, "builder.margin").value as number) - (100 * noi / 450000 - (4.3 + P["required_return_premium"]!))) < 1e-9);
-  assert.deepEqual([check(c, "builder.value_gap").value, check(c, "builder.value_gap").color], [0.125, "red"]);
+  assert.deepEqual([check(c, "builder.value_gap").value, check(c, "builder.value_gap").view], [0.125, "interim_uncolored"], "interim lens: value kept, no color");
   assert.deepEqual([check(c, "market.absorption").value, check(c, "market.absorption").color], [0.88, "yellow"]);
   assert.equal(check(c, "site.lot_fit").color, "green");
   assert.equal(P["equity_share"], 0.25, "ruling 2");
@@ -55,6 +56,25 @@ test("ruling 1: interim debt coverage, loan to value and builder margin show 'in
     assert.equal(e.view, "interim_likely_understated", `${r.id} ${id}`);
     assert.equal(e.color, null);
     assert.ok(e.reason.startsWith(INTERIM_LABEL));
+  }
+});
+
+test("interim inputs shown uncolored: no check of an interim-basis lens has a color or a roll-up tally, at any level, and the lens is never green or red", () => {
+  for (const b of [ADU, BILL, { ...ADU, id: "t.lever", kind: "lever" as const }]) for (const r of reviewLenses(RUN, LAW, reg, b, CFG.products)) for (const l of r.lenses) {
+    if (l.basis !== "interim basis") continue;
+    assert.equal(l.status === "green" || l.status === "red" || l.status === "yellow", false, `${r.id} ${l.id}`);
+    for (const e of l.checks) assert.ok(e.color === null && !e.rollup, `${r.id} ${e.id}`);
+  }
+});
+
+test("a not-assessed check never gets a color and never counts toward a bottleneck (five-year balance, Paul's ruling 2026-10-21)", () => {
+  for (const b of [ADU, BILL, { ...ADU, id: "t.lever", kind: "lever" as const }]) for (const r of reviewLenses(RUN, LAW, reg, b, CFG.products)) {
+    for (const e of r.lenses.flatMap((l) => l.checks)) if (e.view === "not_assessed") assert.ok(e.color === null && !e.rollup, `${r.id} ${e.id}`);
+    const fb = check(r, "market.five_year_balance");
+    if (fb.view !== "not_applicable") { assert.equal(fb.view, "not_assessed"); assert.match(fb.reason, /ignores the existing shortage/); }
+    // Forcing every other Market check to no input leaves the lens with no color, so it cannot be a bottleneck.
+    const only: Result = { ...r, lenses: r.lenses.map((l) => (l.id === "market" ? { ...l, status: "not_assessed" as const, checks: l.checks.map((e) => (e.id === "market.five_year_balance" ? e : { ...e, view: "no_input" as const, color: null })) } : { ...l, status: "green" as const, checks: [] })) };
+    assert.equal(findBottleneck(only).lens, null);
   }
 });
 
@@ -118,16 +138,29 @@ test("districts: county parts weighted by the homes the block adds there; unreac
     { district: "002", parts: [{ geoid: "42003", share: 1 }], homes_added_five_year: { adu_benchmark: { reached: false, homes_added_five_year: null } } }] };
   const rs = reviewLenses(run, LAW, reg, ADU, CFG.products);
   const d1 = rs.find((r) => r.id === "t.adu.lower.001")!, d2 = rs.find((r) => r.id === "t.adu.lower.002")!;
-  // Equal population shares, but the block adds homes only in 42001 (value gap red there, green in 42003).
-  assert.deepEqual([check(d1, "builder.value_gap").color, check(d1, "builder.value_gap").rollup!.shares.red], ["red", 1]);
-  assert.equal(check(d2, "builder.value_gap").view, "no_input");
-  assert.match(check(d2, "builder.value_gap").reason, /does not reach this district/);
+  // Equal population shares, but the block adds homes only in 42001 (value gap 0.125 there, negative in 42003).
+  assert.ok(Math.abs((check(d1, "builder.value_gap").value as number) - 0.125) < 1e-12);
+  assert.equal(check(d2, "site.lot_fit").view, "no_input");
+  assert.match(check(d2, "site.lot_fit").reason, /does not reach this district/);
 });
 
 test("bills and levers the long-range block does not cover: no input, said plainly, Market basis limited", () => {
   const s = reviewLenses(RUN, LAW, reg, { ...BILL, block: "adu_all_types_scenario" }, CFG.products)[0]!;
-  assert.match(check(s, "market.five_year_balance").reason, /long-range block does not cover this block/);
+  assert.match(check(s, "market.long_range").reason, /long-range block does not cover this block/);
   assert.equal(s.lenses.find((l) => l.id === "market")!.basis, "limited");
+});
+
+test("parking: the parking benchmark reads its own rule (no minimums), so parking never makes Rules its bottleneck", () => {
+  const cfg = JSON.parse(readFileSync(join(PKG, "results.json"), "utf8"));
+  const pb: Block = cfg.states["42"].blocks.find((b: Block) => b.block === "parking_benchmark");
+  assert.equal(pb.parking_rule?.spaces_required_per_home, 0);
+  const s = reviewLenses(RUN, LAW, reg, { ...pb, run: "t" }, CFG.products)[0]!;
+  assert.deepEqual([check(s, "rules.parking").value, check(s, "rules.parking").color], [0, "green"]);
+  const b = findBottleneck(s);
+  assert.ok(!(b.lens === "rules" && b.reason.startsWith(reg.lenses[0]!.checks.find((c) => c.id === "rules.parking")!.bands.red)), b.sentence);
+  // A block with no rule of its own still reads current law.
+  const mm = reviewLenses(RUN, LAW, reg, { ...ADU, id: "t.mm", block: "missing_middle_benchmark", product: "middle" }, CFG.products)[0]!;
+  assert.equal(check(mm, "rules.parking").value, RUN.scenarios.find((x: any) => x.scenario === "parking_benchmark").spaces_required_per_home.p50);
 });
 
 test("masked states (D-157): pass or fail per lens only", () => {
@@ -166,7 +199,17 @@ test("PA and NH from the published full runs: every benchmark scenario, bill, le
         const doc = readJson(join(dir, `${st}.json`));
         const kinds = new Set(doc.results.map((r: Result) => r.kind));
         for (const k of st === "pa" ? ["scenario", "bill", "lever", "county", "district"] : ["scenario", "county", "district"]) assert.ok(kinds.has(k), `${st}: no ${k} result`);
-        for (const r of doc.results as Result[]) for (const l of r.lenses) if (l.id === "money" || l.id === "builder") assert.equal(l.basis, "interim basis");
+        for (const r of doc.results as Result[]) for (const l of r.lenses) if (l.id === "money" || l.id === "builder") {
+          assert.equal(l.basis, "interim basis");
+          assert.ok(!["green", "yellow", "red"].includes(l.status) && l.checks.every((e) => e.color === null), `${r.id} ${l.id}: interim inputs uncolored`);
+        }
+        // V5: every state-level result carries its public impact summary (compute re-reads every number from its run).
+        for (const r of doc.results as (Result & { impact?: { homes_added: unknown } })[]) assert.equal(r.geography.level === "state", !!r.impact?.homes_added, r.id);
+        // The parking benchmark's own rule: parking never names Rules as its bottleneck.
+        const pk = (doc.results as Result[]).find((r) => r.id === `${st}.parking_benchmark`)!;
+        assert.equal(check(pk, "rules.parking").color, "green", `${st} parking benchmark`);
+        // V4: every result names its bottleneck (or says there is none) in one sentence.
+        for (const r of doc.results as (Result & { bottleneck: { lens: string | null; sentence: string } })[]) assert.ok(r.bottleneck && r.bottleneck.sentence.length > 0 && (r.bottleneck.lens === null || r.lenses.find((l) => l.id === r.bottleneck.lens)!.status === "red"), r.id);
       }
       assert.deepEqual(runs.map(hash), before, "the lenses wrote nothing into a run file");
     } finally { rmSync(dir, { recursive: true, force: true }); }

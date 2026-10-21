@@ -1,5 +1,5 @@
 {
- "note": "The Glassbox results the lenses review (LENSES-MOTOR-BUILD.md V3, D-237): for each state, the published full run files and the result blocks in them. Each block is reviewed for the state and for every county and district in its run. Products are the building types the lens checks use for a block (hazard add-ons, lot room, loan type, code, teardown); each mapping is judgment, the type the block's prototype is closest to.",
+ "note": "parking_rule: a block whose scenario sets its own parking requirement (rules.parking reads it in place of current law). The Glassbox results the lenses review (LENSES-MOTOR-BUILD.md V3, D-237): for each state, the published full run files and the result blocks in them. Each block is reviewed for the state and for every county and district in its run. Products are the building types the lens checks use for a block (hazard add-ons, lot room, loan type, code, teardown); each mapping is judgment, the type the block's prototype is closest to.",
  "products": {
   "adu": {"label": "accessory dwelling unit (or another single small home on a lot)", "homes_per_building": 1, "replaces_a_home": false, "residential_code": true, "lot_reference": "adu_reference_california"},
   "middle": {"label": "missing-middle building (2–4 homes on a lot)", "homes_per_building": 4, "replaces_a_home": true, "residential_code": false, "lot_reference": "missing_middle_reference_portland"},
@@ -12,9 +12,9 @@
    "runs": {"pa": "outputs/briefs/runs/pa/run_42.json", "pa_hb2186": "outputs/briefs/runs/pa_hb2186/run_42.json", "pa_sb1346": "outputs/briefs/runs/pa_sb1346/run_42.json",
             "pa_hb2185": "outputs/briefs/runs/pa_hb2185/run_42.json", "pa_levers": "outputs/briefs/runs/pa_levers/run_42.json"},
    "blocks": [
-    {"id": "pa.adu_benchmark", "run": "pa", "block": "adu_benchmark", "kind": "scenario", "label": "ADU benchmark", "product": "adu"},
+    {"id": "pa.adu_benchmark", "run": "pa", "block": "adu_benchmark", "kind": "scenario", "label": "ADU benchmark", "product": "adu", "parking_rule": {"spaces_required_per_home": 0, "basis": "The ADU benchmark requires no added parking (docs/CHALLENGE_SPEC.md benchmark 1; the model prices the ADU with no parking space)."}},
     {"id": "pa.missing_middle_benchmark", "run": "pa", "block": "missing_middle_benchmark", "kind": "scenario", "label": "Missing-middle benchmark", "product": "middle"},
-    {"id": "pa.parking_benchmark", "run": "pa", "block": "parking_benchmark", "kind": "scenario", "label": "Parking benchmark", "product": "middle"},
+    {"id": "pa.parking_benchmark", "run": "pa", "block": "parking_benchmark", "kind": "scenario", "label": "Parking benchmark", "product": "middle", "parking_rule": {"spaces_required_per_home": 0, "basis": "The parking benchmark removes minimum parking requirements (docs/CHALLENGE_SPEC.md benchmark 4); what developers build anyway is the run's spaces_built_anyway_per_home, not a requirement."}},
     {"id": "pa.tod_benchmark", "run": "pa", "block": "tod_benchmark", "kind": "scenario", "label": "Transit-area benchmark", "product": "midrise"},
     {"id": "pa.fee_benchmark", "run": "pa", "block": "fee_benchmark", "kind": "scenario", "label": "Fee benchmark", "product": "middle"},
     {"id": "pa.fee_companion_documented_fees", "run": "pa", "block": "fee_companion_documented_fees", "kind": "scenario", "label": "Documented-fee companion", "product": "middle"},
@@ -34,9 +34,9 @@
    "law": {"reach": "outputs/law/reach/nh/reach.json", "loopholes": "outputs/law/loopholes/nh/loopholes.json", "durability": null},
    "runs": {"nh": "outputs/briefs/runs/nh/run_33.json"},
    "blocks": [
-    {"id": "nh.adu_benchmark", "run": "nh", "block": "adu_benchmark", "kind": "scenario", "label": "ADU benchmark", "product": "adu"},
+    {"id": "nh.adu_benchmark", "run": "nh", "block": "adu_benchmark", "kind": "scenario", "label": "ADU benchmark", "product": "adu", "parking_rule": {"spaces_required_per_home": 0, "basis": "The ADU benchmark requires no added parking (docs/CHALLENGE_SPEC.md benchmark 1; the model prices the ADU with no parking space)."}},
     {"id": "nh.missing_middle_benchmark", "run": "nh", "block": "missing_middle_benchmark", "kind": "scenario", "label": "Missing-middle benchmark", "product": "middle"},
-    {"id": "nh.parking_benchmark", "run": "nh", "block": "parking_benchmark", "kind": "scenario", "label": "Parking benchmark", "product": "middle"},
+    {"id": "nh.parking_benchmark", "run": "nh", "block": "parking_benchmark", "kind": "scenario", "label": "Parking benchmark", "product": "middle", "parking_rule": {"spaces_required_per_home": 0, "basis": "The parking benchmark removes minimum parking requirements (docs/CHALLENGE_SPEC.md benchmark 4); what developers build anyway is the run's spaces_built_anyway_per_home, not a requirement."}},
     {"id": "nh.tod_benchmark", "run": "nh", "block": "tod_benchmark", "kind": "scenario", "label": "Transit-area benchmark", "product": "midrise"},
     {"id": "nh.fee_benchmark", "run": "nh", "block": "fee_benchmark", "kind": "scenario", "label": "Fee benchmark", "product": "middle"}
    ]

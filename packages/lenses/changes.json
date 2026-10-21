@@ -1,0 +1,24 @@
+{
+ "note": "What would change a bottleneck (LENSES-MOTOR-BUILD.md §3, step V4). lens_mechanisms: which lever-library mechanisms (levers/README.md, M1-M7) address each lens, read from the spec's own list of each lens's checks (§1). paired_runs: the lever-library entries that have a model run already published as a block of a run the lenses read (results.json), with the run's own flag as evidence. Levers are listed by name, never ranked or recommended; effects are each lever's own run against current law, not added to the result under review.",
+ "review": "proposed, awaiting Paul",
+ "lens_mechanisms": {
+  "rules": {"mechanisms": ["M1", "M4"], "basis": "§1 Rules: by-right versus hearings and variances (M1 where you can build); approval time (M4 approval time and risk)."},
+  "site": {"mechanisms": ["M1"], "basis": "§1 Site: lot size and shape versus the product's needs, water and sewer constraints (M1 eligible lots)."},
+  "market": {"mechanisms": ["M7"], "basis": "§1 Market: household growth and demand absorption (M7 demand)."},
+  "money": {"mechanisms": ["M2", "M3", "M4"], "basis": "§1 Money: debt coverage and loan to value (M2 cost, M3 value and subsidy), subsidy layers (M3), financing at current rates (M4 required return and credit; §3's example names a financing program and a fee waiver)."},
+  "builder": {"mechanisms": ["M2", "M3", "M4", "M5"], "basis": "§1 Builder: margin versus the hurdle rate (M2 cost, M3 value), ease and time (M4), builder and labor capacity (M5)."}
+ },
+ "paired_runs": {
+  "adu_by_right": {"block": "adu_benchmark", "evidence": "the ADU benchmark scenario of the state run"},
+  "missing_middle": {"block": "missing_middle_benchmark", "evidence": "the missing-middle benchmark scenario of the state run"},
+  "parking_minimums": {"block": "parking_benchmark", "evidence": "the parking benchmark scenario of the state run"},
+  "tod_upzoning": {"block": "tod_benchmark", "evidence": "the transit-area benchmark scenario of the state run"},
+  "impact_fees": {"block": "fee_benchmark", "evidence": "the fee benchmark scenario of the state run"},
+  "commercial_land_by_right": {"block": "commercial_by_right_scenario", "evidence": "flag commercial-by-right"},
+  "min_lot_size_caps": {"block": "lot_size_cap_scenario", "evidence": "flag lot-size-cap"},
+  "permit_shot_clocks": {"block": "approval_clock_scenario", "evidence": "flag approval-clock"},
+  "single_stair": {"block": "single_stair_scenario", "evidence": "flag single-stair"},
+  "manufactured_housing": {"block": "manufactured_housing_scenario", "evidence": "flag manufactured"},
+  "adaptive_reuse": {"block": "office_conversion_scenario", "evidence": "flag office-conversion (programme-added homes)"}
+ }
+}

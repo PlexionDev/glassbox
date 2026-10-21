@@ -52,6 +52,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {o && !choice.alternative_estimate && <p className="answer-line">{o.any}</p>}
         {o && !choice.alternative_estimate && <p className="answer-line">{o.meaningful}</p>}
         <p className="answer-line">{confidenceSentence(answers, choice, economy)} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
+        {choice.lenses && <p className="answer-line">Five lenses (is it allowed, can the site handle it, does the market want it, can it be funded, will anyone build it): {choice.lenses.strip}. {choice.lenses.bottleneck}</p>}
       </div>
       {r.stress_label && <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions: {r.stress_label} (E-135).</p>}
       {typicalOnly && (r.same_as_typical

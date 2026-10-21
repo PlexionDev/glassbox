@@ -120,6 +120,9 @@ export interface Choice {
   alternative_estimate?: string | null;
   /** D-228: HB 2185 only, the share of its statewide estimate from municipalities where its reach is uncertain. */
   reach_note?: string | null;
+  /** D-237 (V6): the Five Lenses strip (each lens and its outcome, in order) and the bottleneck line, copied from the
+   *  published lens results (docs/generated/runs/<abbr>_lenses.json); null where the choice has no lens result. */
+  lenses?: { strip: string; bottleneck: string } | null;
   /** Five-year increment over current law, per economy present in the run. same_as_typical: the increment does not
    *  move with the economy (typical's result and grid are reused); stress_label: E-135's downturn stress path, where it applies. */
   conditions: Partial<Record<Economy, { five_year: Quant; baseline_five_year: Quant; same_as_typical?: boolean; stress_label?: string }>>;

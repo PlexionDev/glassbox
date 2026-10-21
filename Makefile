@@ -21,6 +21,9 @@
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make lenses       all five lenses for every PA and NH result from the full runs and law outputs (D-237)
 #   make citation-check  the lens register's lending-guide citations checked on the publishers' pages (network)
+#   make lenses-publish  publish the lens results the briefs and the app read (docs/generated/runs/<abbr>_lenses.json; D-237)
+#   make lenses-validate  lens validation report (docs/LENSES-VALIDATION.md; D-237)
+#   make lenses-all-states  five lenses for every state and DC except the no-inspection states (D-237)
 #   make test-lenses  the Five Lenses package alone (packages/lenses: typecheck, tests, rules; part of make test; D-237)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
@@ -46,7 +49,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -174,6 +177,28 @@ lenses:
 	node packages/law/src/cli.ts loopholes
 	node packages/law/src/cli.ts loopholes --state nh
 	node packages/lenses/src/cli.ts compute
+
+# The lens results the briefs and the app read (D-237, V6): docs/generated/runs/<abbr>_lenses.json, from the full runs
+# already in outputs/briefs/runs (make lenses or pipeline.brief_runs first).
+lenses-publish:
+	node packages/law/src/cli.ts reach
+	node packages/law/src/cli.ts reach --state nh
+	node packages/law/src/cli.ts loopholes
+	node packages/law/src/cli.ts loopholes --state nh
+	node packages/lenses/src/cli.ts compute --publish
+
+# Lens validation (D-237, V7): consistency, sanity cases (Oregon and California runs, tuning cases), threshold
+# sensitivity and the usability material -> docs/LENSES-VALIDATION.md and outputs/lenses/validation.json.
+lenses-validate:
+	node cli/run.ts --state 41 --out-dir outputs/lenses/sanity/or
+	node cli/run.ts --state 06 --out-dir outputs/lenses/sanity/ca
+	node packages/lenses/src/cli.ts validate
+
+# Five Lenses for every state and DC (D-237, V8): one run per state (no-inspection states never run, D-157), then the
+# state-level lenses with each lens's coverage -> outputs/lenses/all_states.json (not committed).
+lenses-all-states:
+	node packages/lenses/src/cli.ts unmasked-states | xargs -P 4 -I{} sh -c 'test -f outputs/lenses/states/{}/run_{}.json || node cli/run.ts --state {} --out-dir outputs/lenses/states/{} > /dev/null'
+	node packages/lenses/src/cli.ts all-states
 
 # Lending-guide citations of the lens register checked on the publishers' own pages (D-237 amendment; network).
 citation-check:

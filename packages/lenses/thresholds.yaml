@@ -223,7 +223,7 @@ lenses:
         applies_to: [state, scenario, lever]
         level: result
         inputs: ["run:/scenarios/*/spaces_required_per_home/p50"]
-        formula: "Spaces required per home under current law, as the run's parking scenario (parking_benchmark) reads it; the same state value applies to every scenario and lever in the run."
+        formula: "Spaces required per home under the result's own parking rule: the scenario's own requirement where it sets one (results.json parking_rule: the ADU and parking benchmarks require none), otherwise current law as the run's parking scenario (parking_benchmark) reads it."
         units: spaces per home
         rule: {kind: numeric, direction: lower_is_better, green: 0.5, red: 1.0}
         bands: {green: "Half a space per home or less.", yellow: "More than half and up to one space per home.", red: "More than one space per home."}
@@ -389,13 +389,13 @@ lenses:
           The model's 2027–2031 balance for the result's scenario (homes reaching the market minus households formed,
           with the result's added homes): its 80% range (p10 to p90) below zero, across zero, or above zero.
         units: balance range
-        rule: {kind: categorical, green: [shortage across the range], yellow: [either way], red: [surplus across the range]}
-        bands: {green: "A shortage remains across the range (p90 below zero).", yellow: "The range spans zero.", red: "A surplus across the range (p10 at or above zero)."}
-        source: {type: judgment, citation: "Labeled judgment; the balance and its range are the model's (E-094, D-130).", verification: "Not applicable."}
+        rule: {kind: not_assessed}
+        bands: {green: "Not assessed.", yellow: "Not assessed.", red: "Not assessed: the flow balance ignores the existing shortage."}
+        source: {type: judgment, citation: "Labeled judgment; the balance and its range are the model's (E-094, D-130). Previously colored green below zero, yellow across zero, red above zero; set aside by Paul's ruling of 2026-10-21 until a stock-based measure is chosen.", verification: "Not applicable."}
         evidence_grade: judgment
-        plausible_range: {alternative: "the sign of the median (p50) alone"}
+        plausible_range: {alternative: "a stock-based measure (the existing shortage), Paul's choice"}
         review: proposed
-        basis: {needs_turbo: false, interim_input: null, no_input: "A run without the long-range block: not assessed."}
+        basis: {needs_turbo: false, interim_input: null, no_input: "Not assessed: the model's 2027–2031 balance counts new homes against household growth only and ignores the existing shortage, so a tight market with slow household growth reads as a surplus (California). It awaits Paul's choice of a stock-based measure (Paul's ruling, 2026-10-21)."}
         published_in: [full_run]
 
       - id: market.long_range

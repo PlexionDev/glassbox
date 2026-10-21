@@ -10,10 +10,16 @@ The Five Lenses package (spec: `docs/LENSES-MOTOR-BUILD.md`, D-237) reviews each
 
 The checks are calculated from documented thresholds. They do not forecast, and they never change a model number.
 
-**Status (0.2.0):** steps V1, V2 and V3 are done; V4 onward come later.
+**Status (0.3.0):** steps V1 to V7 are done, except Paul's usability check. V8 is waiting on masking being lifted, and V9 on the developer-choice layer, which is shelved.
 - **V1:** skeleton and contracts.
 - **V2:** the threshold register. Paul signed it off on 2026-10-20 with five changes (D-237 amendment).
 - **V3:** the five lenses, computed for PA and NH.
+- **V4:** the bottleneck of every result and the levers that would change it.
+- **V5:** the public impact summary on top of every state-level result.
+- **V6:** the published lens results, read by the briefs and the app.
+- **V7:** validation, in `docs/LENSES-VALIDATION.md`.
+- **V8 (machinery):** every state and DC, with coverage per lens. The no-inspection states stay withheld until masking is lifted.
+- **V9 (not built):** the turbocharger hookup. The developer-choice layer was shelved after T3 and T3b failed (E-174, E-178, D-240), so Money and Builder stay on interim basis.
 
 ## Separation rules (LENSES-MOTOR-BUILD.md §4)
 
@@ -64,7 +70,82 @@ A check gives one of these outcomes:
 - no input;
 - not applicable.
 
-Each outcome comes with a one-line reason. County checks roll up by homes, and a result is marked "mixed" when red counties hold 10% or more of its homes. A lens's status is its worst colored check. Masked states are withheld until the no-inspection rule lifts (D-157).
+Each outcome comes with a one-line reason. While Money and Builder are on interim basis, every check in them is shown "interim, uncolored", with its value, and counts in no tally. County checks roll up by homes, and a result is marked "mixed" when red counties hold 10% or more of its homes. A lens's status is its worst colored check. Masked states are withheld until the no-inspection rule lifts (D-157).
+
+## Bottleneck and what would change it (V4)
+
+`src/bottleneck.ts` names a bottleneck for every result:
+
+- It is the earliest red lens in the sequence Rules, Site, Market, Money, Builder.
+- When several lenses are red, it is the most severe: the lens with the largest share of the result's homes behind a red check. A result-level red check counts as the whole result, and a tie goes to the earlier lens.
+- When no lens is red, the result says there is no bottleneck, and names any lens still on interim basis.
+
+The levers that address the bottleneck lens come from the lever library (`levers/*.yaml`). `changes.json` lists which mechanisms address each lens. That mapping is marked "proposed, awaiting Paul".
+
+The levers are listed by name in library order. They are never ranked, and nothing is recommended. Each lever shows its effect from a paired model run that is already published, at the result's own geography:
+
+- the state increment;
+- the county's five-year total;
+- the district's homes.
+
+Each effect carries the JSON Pointer it was read from. The effect is the lever's own run against current law; it is not added to the result. The result under review is never offered as its own option.
+
+## Public impact summary (V5)
+
+`src/impact.ts` puts a summary on top of every state-level result (benchmark scenario, bill or lever). It gives:
+
+- **Homes added:** against current law over five years (P10, P50, P90), with current law's own five-year homes.
+- **Where:** for each chamber, the districts where the median adds homes, and the five with the most homes. These are listed as places, not ranked for action.
+- **Public cost per added home:** only where the run itself publishes public money (office conversion today). Otherwise, the fee cut included, "not estimated in this version".
+- **Who benefits:** "not estimated in this version".
+- **Limits:** the limits and notes the run states for the block, plus each lens that is not on full basis.
+
+Every number carries its run and JSON Pointer. `compute` re-reads each one from its run (`validateNumbers`) and fails on any difference.
+
+## Briefs and app (V6)
+
+`compute --publish` (`make lenses-publish`) writes `docs/generated/runs/<abbr>_lenses.json`. The model's freeze regeneration remakes it (`pipeline/freeze_regenerate.py`). The file holds the state-level results:
+
+- the strip;
+- the bottleneck, with the register's band text;
+- every check, with its outcome word, value, band text, citation and source type;
+- the options, with their paired-run effects;
+- the public impact summary;
+- per chamber, how many districts have each lens as their bottleneck.
+
+Outcome words carry no digits. Numbers travel as values, so the briefs anchor each one (R14).
+
+The briefs (`pipeline/briefs.py`) and the app bundles (`app/scripts/build-bundles.ts`) read this file as data, as they read the law package's durability comparison. Neither names this package.
+
+- **One-page briefs:** one line with the strip and the bottleneck lens. HB 2185's page has room for the bottleneck lens only (R16 one-page limit). The ADU bills carry the line inside their durability pointer.
+- **Full briefs:** a "Five Lenses: feasibility review" section. It gives the strip, the bottleneck with its band text, and a table of every colored or interim check (outcome, value, band, homes shares, source type). Checks with no input or not yet assessed are listed by name. It then gives the levers that address the bottleneck, with paired-run effects (listed, never ranked), and the district bottleneck counts per chamber. The state briefs show the strip and bottleneck for each benchmark reform.
+- **The app:** each choice with a lens result shows the strip and the bottleneck line under the confidence line (`AnswerCard`).
+
+There is no separate district report yet. District results appear as the bottleneck counts in the full brief.
+
+## Validation (V7)
+
+`node packages/lenses/src/cli.ts validate` (`make lenses-validate`) writes `docs/LENSES-VALIDATION.md` and `outputs/lenses/validation.json`. It covers four things.
+
+- **Consistency:**
+  - flags recompute identically;
+  - no lens is green with a red check of its own;
+  - counts of Money shown green while the interim debt coverage is below 1, and of Builder shown green while the interim margin is below 0.
+- **Sanity cases:** tuning cases, not blind tests:
+  - Portland missing middle (Multnomah County, from an Oregon run);
+  - California ADUs (from a California run);
+  - value-gap counties.
+- **Threshold sensitivity:** each numeric line and parameter is moved to both ends of its documented range. The report counts the results whose colors or bottleneck change. It sets no cut-off for "fragile": that is a threshold judgment for Paul.
+- **Usability check:** one strip and sentence per state-level result, for Paul's check with a first-time reader.
+
+Nothing in the validation changes a threshold.
+
+## All states (V8)
+
+`make lenses-all-states` makes one run per state with `node cli/run.ts --state <fips>` into `outputs/lenses/states/<fips>/`, then runs `node packages/lenses/src/cli.ts all-states`. That writes `outputs/lenses/all_states.json` with each state's five benchmark reforms at state level: the strip, the bottleneck, and each lens's coverage (its basis, and how many applicable checks had an input).
+
+- **No-inspection states (WA, NC, MI, MT; D-157):** never run. They are listed as withheld before any path is formed. They will be reviewed after the fresh cases are scored and Paul lifts the masking.
+- **Rules:** "limited" outside PA and NH, because the law package has no other state yet.
 
 ## Commands
 
@@ -73,6 +154,8 @@ node packages/lenses/src/cli.ts inputs --run <run file> [--law-reach f] [--law-l
 node packages/lenses/src/cli.ts thresholds-check
 node packages/lenses/src/cli.ts thresholds-md          # regenerates docs/LENSES-THRESHOLDS.md
 node packages/lenses/src/cli.ts status
-node packages/lenses/src/cli.ts compute [--state 42|33]  # -> outputs/lenses/<abbr>.json (make lenses)
+node packages/lenses/src/cli.ts compute [--state 42|33] [--publish]  # -> outputs/lenses/<abbr>.json (make lenses); --publish also docs/generated/runs/<abbr>_lenses.json (make lenses-publish)
+node packages/lenses/src/cli.ts validate               # -> docs/LENSES-VALIDATION.md (make lenses-validate)
+node packages/lenses/src/cli.ts all-states [--runs-dir outputs/lenses/states]   # -> outputs/lenses/all_states.json (make lenses-all-states)
 make test-lenses                                       # typecheck, tests, rules (part of make test)
 ```

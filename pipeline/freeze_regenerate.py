@@ -44,6 +44,7 @@ STEPS = (
     # HB 2185 extract published at the tag, which main() has moved aside (the extract itself is remade by the next step).
     [sys.executable, "-m", "pipeline.reach_uncertain", "--reuse", "--committed", "outputs/freeze_regenerate/previous/docs/generated/runs/pa_hb2185.json"],
     ["make", "law-loopholes"],
+    ["make", "lenses-publish"],  # D-237 (V6): docs/generated/runs/<abbr>_lenses.json, from the full runs remade above
     [sys.executable, "-m", "pipeline.briefs", "--extract"],
     [sys.executable, "-m", "pipeline.doc_blocks"],  # D-234: the hand-written documents' generated blocks, run IDs included
     [sys.executable, "tools/brief_check.py"],

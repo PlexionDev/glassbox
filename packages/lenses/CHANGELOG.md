@@ -2,6 +2,44 @@
 
 The lenses package has its own version, independent of the forecasting model and the law package (LENSES-MOTOR-BUILD.md §4).
 
+## 0.3.0 — 2026-10-21 (V4 onward)
+
+- V4: bottleneck and "what would change it" (`src/bottleneck.ts`, `changes.json`).
+  - Every result names its bottleneck: the earliest red lens, or the most severe when several are red (the largest share of homes behind a red check; ties to the earlier lens). When no lens is red, the result says so.
+  - The options are the lever-library entries whose mechanisms address the bottleneck lens. They are listed by name and never ranked. Each carries its effect from a paired run already published (state, county or district homes, with the pointer read), or "no paired run".
+  - The lens-to-mechanism mapping is proposed and awaits Paul.
+- V5: public impact summary (`src/impact.ts`) on every state-level result.
+  - It covers homes added against current law, districts reached and where the most homes go, public cost per added home where the run publishes public money, and the run's own limits.
+  - "Who benefits" is left empty until Paul rules on its wording.
+  - Every number carries its run and pointer and is re-read by the number validator in `compute`.
+- V6: briefs and app integration.
+  - `compute --publish` / `make lenses-publish` writes `docs/generated/runs/<abbr>_lenses.json`, and the freeze regeneration remakes it.
+  - Briefs: a strip line in every one-page brief (HB 2185: bottleneck lens only, for its one-page limit), and a "Five Lenses: feasibility review" section in every full brief. The brief number check gains one quote field, `band` (the register's band text, quoted verbatim).
+  - App: the strip and bottleneck line under each choice's confidence line.
+  - R14 and R16 pass on the 33 printed PDFs.
+- V7: validation (`src/validate.ts`, `validate` command, `make lenses-validate`, `docs/LENSES-VALIDATION.md`).
+  - Consistency: flags recompute identically, and no lens is green with a red check. The report counts green Money or Builder lenses whose interim figure says the project does not cover its loan or hurdle, which ruling 1 allows.
+  - Sanity cases (tuning cases, not blind): Portland missing middle agrees; California ADUs differs (2 of 5 lenses green); value-gap counties agree by construction.
+  - Threshold sensitivity across every documented range. No fragility cut-off is set; that awaits Paul.
+  - Usability material is ready for Paul's check.
+- V8 (machinery): `all-states` and `make lenses-all-states` give the five benchmark reforms for every state and DC, at state level, with coverage per lens. No-inspection states are withheld before their path is formed. V8 is complete only after masking is lifted.
+- Review fixes (code-reviewer pass):
+  - The strips in the briefs and the app keep "(interim)" or "(limited)" beside a lens that is not on full basis.
+  - The full brief says the lens-to-lever mapping is proposed and awaits review (`options_review`).
+  - The band text is published as `lens_band`, so the brief check's quote exemption cannot cover another source's field.
+  - A lever choice in the app finds its lever result.
+  - The circular value-gap sanity case is reported as "by construction", not as agreement.
+  - Briefs for a state with no lens document render without the lens results.
+  - Effects not found publish no pointer.
+- Fixes (coordinator, after review):
+  - The parking check reads each scenario's own parking rule (`parking_rule` in results.json): the ADU and parking benchmarks require no parking. Other blocks read current law.
+  - Interim inputs are shown uncolored, under the approved rule. While Money and Builder are on interim basis, none of their checks is colored and none counts in a red, green or mixed tally, so neither lens is ever green or red.
+  - The Portland sanity case therefore cannot show Money or Builder red; it now differs.
+  - "Who benefits", and public cost where no public money is published (a fee cut included), read "not estimated in this version".
+- Paul's ruling (2026-10-21): `market.five_year_balance` is not assessed. The model's flow balance ignores the existing shortage, so a tight market with slow household growth reads as a surplus (California). It is uncolored, in no tally and never a bottleneck, until Paul chooses a stock-based measure.
+  - Sanity cases now report pass, fail or not assessed per lens. California passes (Rules, Site and Market green; Money and Builder not assessed). Portland and the value-gap counties are not assessed (Money and Builder on interim basis).
+- V9: not built. The developer-choice layer is shelved (T3 and T3b failed), so Money and Builder stay on interim basis.
+
 ## 0.2.0 — 2026-10-20 (D-237 amendment)
 
 - Paul's threshold ruling (2026-10-20) applied:
