@@ -46,7 +46,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-recompute eval-forecasts eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -316,6 +316,19 @@ profile:
 # Humming criteria report (docs/TUNING-PROGRAM.md; D-143): reads committed validation outputs only (seconds).
 humming:
 	uv run --frozen python -m pipeline.humming $(if $(HUMMING_DIR),--out-dir $(HUMMING_DIR),)
+
+# P0 evaluation contract (docs/MODEL-V2-SPEC.md; validation/eval_contract.json): every humming, T3, T3b and E-177 number
+# recomputed from the saved forecasts in data/eval/ (git-ignored; SHA-256 in validation/eval_forecasts_manifest.json), no
+# model run (about 4 min). eval-forecasts re-saves the back-test, cycle and E-177 forecasts as exact reproductions (about
+# 4 min; E177_RUNS names the Pennsylvania bill runs E-177 was finalized on); T3 and T3b need scratch checkouts
+# (pipeline/eval_forecasts.py turbo, see its header).
+eval-recompute:
+	uv run --frozen python -m pipeline.eval_recompute
+
+eval-forecasts:
+	uv run --frozen python -m pipeline.eval_forecasts backtest
+	uv run --frozen python -m pipeline.eval_forecasts cycle
+	$(if $(E177_RUNS),uv run --frozen python -m pipeline.eval_forecasts e177 --runs-dir $(E177_RUNS),@echo "E177_RUNS not set: E-177 forecasts not re-saved")
 
 # D-207: coverage and weighted interval score by horizon, county size, county type and cycle phase (runs the back-test; reporting only),
 # and the proposed no-worse rule beside D-191 (reads committed result files only). Re-run make humming after eval-breakdowns.

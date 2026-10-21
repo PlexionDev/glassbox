@@ -169,6 +169,12 @@ function calibrateWithOwner(cells: CellDraw[], targets: Alpha, owner: number, s:
 // ktest → [draws at the chosen centre, if it moved] → score. Intermediate files live in outputs/turbo/t3/ (git-ignored).
 // =====================================================================================================================
 const T3DIR = "outputs/turbo/t3";
+// P0 evaluation contract: EVAL_FORECASTS_OUT=<dir> also writes the forecasts behind the scores that rows.json does not
+// hold (pipeline/eval_forecasts.py turbo; pipeline/eval_recompute.py). Write-only: no score or output changes.
+const EVAL_OUT = process.env.EVAL_FORECASTS_OUT;
+const evalRate: { state: string; obs: number; layer: { p10: number; p90: number }; builder: { p10: number; p90: number } }[] = [];
+const evalRetro: Record<string, { layer: { p10: number; p50: number; p90: number }; current: { p10: number; p50: number; p90: number }; actual: number }> = {};
+
 mkdirSync(T3DIR, { recursive: true });
 const ORIGINS = PRE.national.origins;
 const dirOf = (o: number) => `${PRE.national.data_dir}/origin_${o}`;
@@ -421,6 +427,11 @@ if (PASS === "ktest") {
     res[`k_${name}`] = { interval_score_80: +(a.reduce((p, q) => p + q, 0) / a.length).toFixed(4), k_0_75: +bm.toFixed(4), delta: +mean.toFixed(4), se: +se.toFixed(4), beats_0_75: beats[name] };
   }
   const centre = beats["0.5"] && !beats["1"] ? 0.625 : beats["1"] && !beats["0.5"] ? 0.875 : 0.75;
+  if (EVAL_OUT) { // the k test's forecasts: each row's 80% range at k 0.5, 0.75 (base) and 1.0, same rows and order
+    const arms = [scoreRows(kc, 0), base, scoreRows(kc, 2)];
+    writeFileSync(`${EVAL_OUT}/ktest.json`, JSON.stringify({ description: "T3 pass-through k test forecasts (P0): per row state, actual and the 80% range at k 0.5 / 0.75 / 1.0",
+      rows: base.map((x, i) => ({ state: x.state, y: x.y, k: arms.map((a) => [a[i]!.L.p10, a[i]!.L.p90]) })) }) + "\n");
+  }
   writeFileSync(`${T3DIR}/centre.json`, JSON.stringify({ centre, rows: base.length, ...res }) + "\n");
   console.log(`  k test: centre ${centre} ${JSON.stringify(res)}`);
   process.exit(0);
@@ -515,6 +526,7 @@ for (const st of [...new Set(all.filter((c) => c.origin === 2019).map((c) => c.s
   const isr = (x: number, q: { p10: number; p90: number }) => q.p90 - q.p10 + (x < q.p10 ? 10 * (q.p10 - x) : 0) + (x > q.p90 ? 10 * (x - q.p90) : 0);
   const ins = obs >= lq.p10 && obs <= lq.p90;
   insideN += ins ? 1 : 0; isLsum += isr(obs, lq); isBsum += isr(obs, bq); nStates++;
+  if (EVAL_OUT) evalRate.push({ state: st, obs, layer: lq, builder: bq });
   rateStates[st] = { stable_counties: cs.length, observed_log_change: +obs.toFixed(4), layer_80: [+lq.p10.toFixed(4), +lq.p90.toFixed(4)], layer_median_draw: +median([...lch]).toFixed(4),
     builder_80: [+bq.p10.toFixed(4), +bq.p90.toFixed(4)], inside_layer_80: ins, interval_score_layer: +isr(obs, lq).toFixed(4), interval_score_builder: +isr(obs, bq).toFixed(4) };
 }
@@ -598,6 +610,7 @@ for (const R of RETRO) {
     cur = { p10: cur.p10 * f, p50: cur.p50 * f, p90: cur.p90 * f };
   } else actual = (JSON.parse(readFileSync(`validation/retrocasts/${R.id}/score.json`, "utf8")) as { actual: number }).actual;
   const isL = intervalScore80(actual, L.p10, L.p90), isC = intervalScore80(actual, cur.p10, cur.p90);
+  if (EVAL_OUT) evalRetro[R.id] = { layer: { p10: L.p10, p50: L.p50, p90: L.p90 }, current: cur, actual };
   const r0 = (x: number) => Math.round(x);
   retrocasts[R.id] = { layer_80: { p10: r0(L.p10), p50: r0(L.p50), p90: r0(L.p90) }, current_model_80: cur, actual,
     log_error_layer: +logError(actual, L.p50).toFixed(3), log_error_current: +logError(actual, cur.p50).toFixed(3),
@@ -615,6 +628,8 @@ const results = { experiment: "E-174", decision: "D-240", prereg: "validation/tu
   fitted_nest_scales: fitted, pass_through: kres, primary, primary_pass_d211: primaryPass, missing_middle_share_error: shareErr,
   levels_rate_response: levels, rate_check: rateCheck, no_apartments: noApartments, retrocasts,
   notes: ["California ADU actual: the sum of HCD's county table over the scored counties, which can differ from a statewide total", "masked states are not run (D-157)"] };
+if (EVAL_OUT) writeFileSync(`${EVAL_OUT}/extra.json`, JSON.stringify({ description: "T3 forecasts beside rows.json (P0): the 1-4 total rows, the stable-reporter keys, the levels ratio per county-origin, the rate check's per-state ranges, the no-apartments excesses and the retrocasts' unrounded ranges",
+  primary_total: primTotal, stable_rows: [...stableRows].sort(), levels_ratio: Object.fromEntries([...ratio].sort((a, b) => (a[0] < b[0] ? -1 : 1))), rate: evalRate, five_plus_excess: fd, retrocasts: evalRetro }) + "\n");
 writeFileSync(`${T3DIR}/rows.json`, JSON.stringify({ primary: prim, primary_state: primState, levels: l1rows }) + "\n");
 writeFileSync("validation/turbo/t3_results.json", JSON.stringify(results, null, 1) + "\n");
 console.log(JSON.stringify({ centre, primary_pass_d211: primaryPass, rate_check_pass: rateCheck.pass, no_apartments: noApartments.pass }));
