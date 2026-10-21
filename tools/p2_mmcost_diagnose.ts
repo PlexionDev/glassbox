@@ -10,8 +10,8 @@
  *         over production's five-year cost window (COST_YEARS). Change factor per county = new scaler ÷ old scaler
  *         = (v24s_c ÷ v1_c) × (v1_ref ÷ v24s_ref).
  * Data:   development data only (defined here and recorded in the output's `development_data`): the current release
- *         with masked states dropped on identifiers before any value is read, sealed county-years dropped (cli/sealed.ts),
- *         every county in any locked family dropped, and the three missing-middle retrocasts' scored-window county-years
+ *         with masked states and every county in any locked family dropped on identifiers (in every table read, as-of
+ *         folders included), sealed county-years dropped (cli/sealed.ts), and the three missing-middle retrocasts' scored-window county-years
  *         dropped (Hennepin 2020-2024, Multnomah 2021-2025, Travis/Williamson/Hays 2024-2025). The reference (Multnomah) for
  *         the current release therefore comes from the Portland as-of folder (pre-reform, 2015-2019). Retrocast inputs come
  *         from each case's committed as-of folder (pre-reform data only). No forecast is run and no outcome is read.
@@ -41,9 +41,11 @@ type Row = { geoid: string; state_fips: string; year: number; u1: number; v1: nu
 const n = (x: unknown) => (x == null || x === "" ? 0 : Number(x) || 0);
 
 async function load(file: string, keepState: (s: string) => boolean): Promise<Row[]> {
-  // Identifiers first: masked states are dropped before any value column is read.
+  // Identifiers first: masked-state and locked-county rows are marked from the identifiers; the value columns are read
+  // for the whole table (hyparquet reads columns, not rows), but masked and locked rows are skipped before any value is
+  // used, aggregated or written.
   const ids = (await parquetReadObjects({ file: await asyncBufferFromFile(file), columns: ["geoid", "state_fips", "year"] })) as Record<string, unknown>[];
-  const keep = ids.map((r) => !MASKED.includes(String(r.state_fips)) && keepState(String(r.state_fips)));
+  const keep = ids.map((r) => !MASKED.includes(String(r.state_fips)) && !LOCKED.has(String(r.geoid)) && keepState(String(r.state_fips)));
   const vals = (await parquetReadObjects({ file: await asyncBufferFromFile(file), columns: ["units_1", "value_1", "units_2", "units_34", "value_2", "value_34"] })) as Record<string, unknown>[];
   const out: Row[] = [];
   ids.forEach((r, i) => {

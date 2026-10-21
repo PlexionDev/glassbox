@@ -81,12 +81,12 @@
    "p50": 0.744,
    "p90": 1.168,
    "min": 0.107,
-   "max": 8.857
+   "max": 8.856
   },
   "abs_log_change_median": 0.327,
   "reference": {
    "ref_1unit": 258794,
-   "ref_2_4_shrunk": 197311,
+   "ref_2_4_shrunk": 197348,
    "ref_2_4_units": 781
   },
   "pennsylvania": {
@@ -94,7 +94,7 @@
     "n": 43,
     "p10": 0.576,
     "p50": 0.66,
-    "p90": 0.84,
+    "p90": 0.839,
     "min": 0.485,
     "max": 1.163
    },
@@ -108,11 +108,11 @@
      "county_2_4_shrunk": 147853,
      "state_2_4": 145101,
      "ref_1unit": 258794,
-     "ref_2_4_shrunk": 197311,
+     "ref_2_4_shrunk": 197348,
      "ref_2_4_units": 781,
      "old_scaler": 1.2683,
-     "new_scaler": 0.7493,
-     "change_factor": 0.5908
+     "new_scaler": 0.7492,
+     "change_factor": 0.5907
     },
     {
      "geoid": "42043",
@@ -123,11 +123,11 @@
      "county_2_4_shrunk": 152208,
      "state_2_4": 145101,
      "ref_1unit": 258794,
-     "ref_2_4_shrunk": 197311,
+     "ref_2_4_shrunk": 197348,
      "ref_2_4_units": 781,
      "old_scaler": 0.917,
-     "new_scaler": 0.7714,
-     "change_factor": 0.8412
+     "new_scaler": 0.7713,
+     "change_factor": 0.841
     },
     {
      "geoid": "42101",
@@ -138,22 +138,22 @@
      "county_2_4_shrunk": 141996,
      "state_2_4": 145101,
      "ref_1unit": 258794,
-     "ref_2_4_shrunk": 197311,
+     "ref_2_4_shrunk": 197348,
      "ref_2_4_units": 781,
      "old_scaler": 1.1619,
-     "new_scaler": 0.7197,
-     "change_factor": 0.6194
+     "new_scaler": 0.7195,
+     "change_factor": 0.6193
     }
    ]
   },
   "new_hampshire": {
    "change_factor": {
     "n": 6,
-    "p10": 0.717,
+    "p10": 0.716,
     "p50": 0.787,
     "p90": 0.949,
     "min": 0.671,
-    "max": 1.084
+    "max": 1.083
    }
   }
  },
@@ -165,14 +165,14 @@
    "county_1unit": 387867,
    "county_2_4_raw": 226612,
    "county_2_4_units": 189,
-   "county_2_4_shrunk": 216122,
-   "state_2_4": 150033,
+   "county_2_4_shrunk": 216142,
+   "state_2_4": 150181,
    "ref_1unit": 256392,
-   "ref_2_4_shrunk": 190554,
+   "ref_2_4_shrunk": 190610,
    "ref_2_4_units": 645,
    "old_scaler": 1.5128,
-   "new_scaler": 1.1342,
-   "change_factor": 0.7497
+   "new_scaler": 1.1339,
+   "change_factor": 0.7496
   },
   {
    "case_id": "austin_home_2023",
@@ -181,14 +181,14 @@
    "county_1unit": 251071,
    "county_2_4_raw": 117351,
    "county_2_4_units": 1407,
-   "county_2_4_shrunk": 117268,
-   "state_2_4": 113366,
+   "county_2_4_shrunk": 117257,
+   "state_2_4": 112829,
    "ref_1unit": 269338,
-   "ref_2_4_shrunk": 185590,
+   "ref_2_4_shrunk": 185700,
    "ref_2_4_units": 627,
    "old_scaler": 0.9322,
-   "new_scaler": 0.6319,
-   "change_factor": 0.6778
+   "new_scaler": 0.6314,
+   "change_factor": 0.6774
   },
   {
    "case_id": "portland_rip_2020",
@@ -197,10 +197,10 @@
    "county_1unit": 258794,
    "county_2_4_raw": 198679,
    "county_2_4_units": 781,
-   "county_2_4_shrunk": 197311,
-   "state_2_4": 161708,
+   "county_2_4_shrunk": 197348,
+   "state_2_4": 162690,
    "ref_1unit": 258794,
-   "ref_2_4_shrunk": 197311,
+   "ref_2_4_shrunk": 197348,
    "ref_2_4_units": 781,
    "old_scaler": 1,
    "new_scaler": 1,
