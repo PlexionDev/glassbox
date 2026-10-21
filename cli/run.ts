@@ -2784,7 +2784,10 @@ async function main(): Promise<void> {
     const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}) });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
-    const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k);
+    const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k)
+      // E-176: a county whose district parts do not add to its draw in every draw fails that output too
+      .concat(Object.entries(((out as { allocation_uncertainty?: { districts_sum_to_county_per_draw?: Record<string, boolean> } }).allocation_uncertainty?.districts_sum_to_county_per_draw) ?? {}).filter(([, ok]) => !ok).map(([k]) => k))
+      .filter((k, i, all) => all.indexOf(k) === i);
     // D-239: a failed identity fails that output (scenario x chamber), with the reason; it never stops the state's run.
     const why = "districts do not add to the state total draw by draw, so this output's district figures are withheld (D-239)";
     for (const key of failed) {
