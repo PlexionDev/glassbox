@@ -37,7 +37,7 @@
     {
      "lens": "rules",
      "label": "Rules",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full"
     },
     {
@@ -66,23 +66,21 @@
     }
    ],
    "bottleneck": {
-    "lens": "rules",
-    "label": "Rules",
-    "red_lenses": [
-     "rules"
-    ],
-    "lens_band": "More than one space per home.",
-    "check": "rules.parking"
+    "lens": null,
+    "label": null,
+    "red_lenses": [],
+    "lens_band": null,
+    "check": null
    },
    "checks": [
     {
      "lens": "rules",
      "id": "rules.parking",
      "label": "Parking required per home",
-     "outcome": "red",
-     "value": 1.5,
+     "outcome": "green",
+     "value": 0,
      "units": "spaces per home",
-     "lens_band": "More than one space per home.",
+     "lens_band": "Half a space per home or less.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -384,183 +382,7 @@
     }
    ],
    "options_review": "lens-to-lever mapping proposed, awaiting Paul",
-   "options": [
-    {
-     "lever": "adu_by_right",
-     "label": "ADUs by right",
-     "status": "modeled",
-     "effect": null,
-     "note": "this is the result under review"
-    },
-    {
-     "lever": "ceqa_nepa_reform",
-     "label": "Environmental review reform (CEQA/NEPA-style)",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "commercial_land_by_right",
-     "label": "Housing allowed by right on commercial land",
-     "status": "partial",
-     "effect": {
-      "p10": 6576,
-      "p50": 10780,
-      "p90": 17006,
-      "run": "pa_levers",
-      "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
-      "label": "Commercial land by right"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "housing_targets_builders_remedy",
-     "label": "Housing targets with enforcement and builder's remedy",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "infrastructure_funds",
-     "label": "Infrastructure-first funds (water, sewer, roads to lots)",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "institutional_land",
-     "label": "Institutional land (YIGBY): churches, colleges, school districts",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "interest_rates_credit",
-     "label": "Interest rates and credit",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "lot_splits",
-     "label": "Lot splits",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "manufactured_housing",
-     "label": "Manufactured and modular housing (zoning parity and the chassis rule)",
-     "status": "partial",
-     "effect": {
-      "p10": 3,
-      "p50": 12,
-      "p90": 37,
-      "run": "pa_levers",
-      "pointer": "/manufactured_housing_scenario/increment_vs_baseline/five_year_total",
-      "label": "Manufactured housing"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "min_lot_size_caps",
-     "label": "Statewide minimum-lot-size caps and starter homes",
-     "status": "partial",
-     "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
-      "run": "pa_levers",
-      "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
-      "label": "Minimum lot size cap"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "missing_middle",
-     "label": "Missing middle in single-family zones",
-     "status": "modeled",
-     "effect": {
-      "p10": 2959,
-      "p50": 5745,
-      "p90": 9720,
-      "run": "pa",
-      "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "label": "Missing-middle benchmark"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "pa_bill_overlays",
-     "label": "Pennsylvania bill overlays (reach, unit caps and parking for middle housing)",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "permit_shot_clocks",
-     "label": "Permit shot clocks and deemed approval",
-     "status": "partial",
-     "effect": {
-      "p10": 293,
-      "p50": 1001,
-      "p90": 2596,
-      "run": "pa_levers",
-      "pointer": "/approval_clock_scenario/increment_vs_baseline/five_year_total",
-      "label": "Permit shot clock"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "pre_approved_plans",
-     "label": "Pre-approved plans",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "public_land",
-     "label": "Public and state-owned land",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "single_stair",
-     "label": "Single-stair buildings",
-     "status": "partial",
-     "effect": {
-      "p10": 78,
-      "p50": 176,
-      "p90": 427,
-      "run": "pa_levers",
-      "pointer": "/single_stair_scenario/increment_vs_baseline/five_year_total",
-      "label": "Single-stair buildings"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "third_party_review",
-     "label": "Third-party plan review and inspection",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "tod_upzoning",
-     "label": "Transit-oriented upzoning",
-     "status": "modeled",
-     "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
-      "run": "pa",
-      "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
-      "label": "Transit-area benchmark"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    }
-   ],
+   "options": [],
    "district_bottlenecks": {
     "lower": {
      "rules": 0,
@@ -1431,7 +1253,7 @@
     {
      "lens": "rules",
      "label": "Rules",
-     "outcome": "red",
+     "outcome": "green",
      "basis": "full"
     },
     {
@@ -1460,25 +1282,24 @@
     }
    ],
    "bottleneck": {
-    "lens": "rules",
-    "label": "Rules",
+    "lens": "market",
+    "label": "Market",
     "red_lenses": [
-     "rules",
      "market",
      "money"
     ],
-    "lens_band": "More than one space per home.",
-    "check": "rules.parking"
+    "lens_band": "A surplus across the range (p10 at or above zero).",
+    "check": "market.five_year_balance"
    },
    "checks": [
     {
      "lens": "rules",
      "id": "rules.parking",
      "label": "Parking required per home",
-     "outcome": "red",
-     "value": 1.5,
+     "outcome": "green",
+     "value": 0,
      "units": "spaces per home",
-     "lens_band": "More than one space per home.",
+     "lens_band": "Half a space per home or less.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -1782,186 +1603,60 @@
    "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
-     "lever": "adu_by_right",
-     "label": "ADUs by right",
-     "status": "modeled",
-     "effect": {
-      "p10": 1812,
-      "p50": 3325,
-      "p90": 5701,
-      "run": "pa",
-      "pointer": "/scenarios/0/increment_vs_baseline/five_year_total",
-      "label": "ADU benchmark"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "ceqa_nepa_reform",
-     "label": "Environmental review reform (CEQA/NEPA-style)",
+     "lever": "capital_gains_home_exclusion",
+     "label": "Capital-gains exclusion on home sales",
      "status": "disclosed only",
      "effect": null,
      "note": "no paired run"
     },
     {
-     "lever": "commercial_land_by_right",
-     "label": "Housing allowed by right on commercial land",
-     "status": "partial",
-     "effect": {
-      "p10": 6576,
-      "p50": 10780,
-      "p90": 17006,
-      "run": "pa_levers",
-      "pointer": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
-      "label": "Commercial land by right"
-     },
-     "note": "its own paired run against current law, not added to this result"
+     "lever": "demographics_aging",
+     "label": "Demographics and aging",
+     "status": "modeled",
+     "effect": null,
+     "note": "no paired run"
     },
     {
-     "lever": "housing_targets_builders_remedy",
-     "label": "Housing targets with enforcement and builder's remedy",
+     "lever": "homebuyer_assistance",
+     "label": "Homebuyer assistance (demand side)",
      "status": "disclosed only",
      "effect": null,
      "note": "no paired run"
     },
     {
-     "lever": "infrastructure_funds",
-     "label": "Infrastructure-first funds (water, sewer, roads to lots)",
-     "status": "not modeled",
+     "lever": "investor_ownership_caps",
+     "label": "Investor ownership caps",
+     "status": "disclosed only",
      "effect": null,
      "note": "no paired run"
     },
     {
-     "lever": "institutional_land",
-     "label": "Institutional land (YIGBY): churches, colleges, school districts",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "interest_rates_credit",
-     "label": "Interest rates and credit",
+     "lever": "jobs_economic_development",
+     "label": "Jobs and economic development",
      "status": "modeled",
      "effect": null,
      "note": "no paired run"
     },
     {
-     "lever": "lot_splits",
-     "label": "Lot splits",
+     "lever": "migration_immigration",
+     "label": "Migration and immigration",
+     "status": "disclosed only",
+     "effect": null,
+     "note": "no paired run"
+    },
+    {
+     "lever": "occupancy_coliving",
+     "label": "Occupancy limits, co-living and SROs",
      "status": "not modeled",
      "effect": null,
      "note": "no paired run"
     },
     {
-     "lever": "manufactured_housing",
-     "label": "Manufactured and modular housing (zoning parity and the chassis rule)",
-     "status": "partial",
-     "effect": {
-      "p10": 3,
-      "p50": 12,
-      "p90": 37,
-      "run": "pa_levers",
-      "pointer": "/manufactured_housing_scenario/increment_vs_baseline/five_year_total",
-      "label": "Manufactured housing"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "min_lot_size_caps",
-     "label": "Statewide minimum-lot-size caps and starter homes",
-     "status": "partial",
-     "effect": {
-      "p10": 16,
-      "p50": 45,
-      "p90": 133,
-      "run": "pa_levers",
-      "pointer": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
-      "label": "Minimum lot size cap"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "missing_middle",
-     "label": "Missing middle in single-family zones",
-     "status": "modeled",
-     "effect": {
-      "p10": 2959,
-      "p50": 5745,
-      "p90": 9720,
-      "run": "pa",
-      "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "label": "Missing-middle benchmark"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "pa_bill_overlays",
-     "label": "Pennsylvania bill overlays (reach, unit caps and parking for middle housing)",
-     "status": "modeled",
+     "lever": "property_tax_portability",
+     "label": "Property-tax portability for older owners",
+     "status": "disclosed only",
      "effect": null,
      "note": "no paired run"
-    },
-    {
-     "lever": "permit_shot_clocks",
-     "label": "Permit shot clocks and deemed approval",
-     "status": "partial",
-     "effect": {
-      "p10": 293,
-      "p50": 1001,
-      "p90": 2596,
-      "run": "pa_levers",
-      "pointer": "/approval_clock_scenario/increment_vs_baseline/five_year_total",
-      "label": "Permit shot clock"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "pre_approved_plans",
-     "label": "Pre-approved plans",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "public_land",
-     "label": "Public and state-owned land",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "single_stair",
-     "label": "Single-stair buildings",
-     "status": "partial",
-     "effect": {
-      "p10": 78,
-      "p50": 176,
-      "p90": 427,
-      "run": "pa_levers",
-      "pointer": "/single_stair_scenario/increment_vs_baseline/five_year_total",
-      "label": "Single-stair buildings"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "third_party_review",
-     "label": "Third-party plan review and inspection",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "tod_upzoning",
-     "label": "Transit-oriented upzoning",
-     "status": "modeled",
-     "effect": {
-      "p10": 4126,
-      "p50": 11427,
-      "p90": 20532,
-      "run": "pa",
-      "pointer": "/scenarios/3/increment_vs_baseline/five_year_total",
-      "label": "Transit-area benchmark"
-     },
-     "note": "its own paired run against current law, not added to this result"
     }
    ],
    "district_bottlenecks": {

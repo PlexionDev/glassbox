@@ -14,6 +14,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { INTERIM_LABEL, maskedPassFail, params, reviewLenses, rollUp, type Block, type Entry, type Product, type Result } from "../src/lenses.ts";
 import { loadRegister } from "../src/thresholds.ts";
+import { findBottleneck } from "../src/bottleneck.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -130,6 +131,19 @@ test("bills and levers the long-range block does not cover: no input, said plain
   assert.equal(s.lenses.find((l) => l.id === "market")!.basis, "limited");
 });
 
+test("parking: the parking benchmark reads its own rule (no minimums), so parking never makes Rules its bottleneck", () => {
+  const cfg = JSON.parse(readFileSync(join(PKG, "results.json"), "utf8"));
+  const pb: Block = cfg.states["42"].blocks.find((b: Block) => b.block === "parking_benchmark");
+  assert.equal(pb.parking_rule?.spaces_required_per_home, 0);
+  const s = reviewLenses(RUN, LAW, reg, { ...pb, run: "t" }, CFG.products)[0]!;
+  assert.deepEqual([check(s, "rules.parking").value, check(s, "rules.parking").color], [0, "green"]);
+  const b = findBottleneck(s);
+  assert.ok(!(b.lens === "rules" && b.reason.startsWith(reg.lenses[0]!.checks.find((c) => c.id === "rules.parking")!.bands.red)), b.sentence);
+  // A block with no rule of its own still reads current law.
+  const mm = reviewLenses(RUN, LAW, reg, { ...ADU, id: "t.mm", block: "missing_middle_benchmark", product: "middle" }, CFG.products)[0]!;
+  assert.equal(check(mm, "rules.parking").value, RUN.scenarios.find((x: any) => x.scenario === "parking_benchmark").spaces_required_per_home.p50);
+});
+
 test("masked states (D-157): pass or fail per lens only", () => {
   const pf = maskedPassFail(reviewLenses(RUN, LAW, reg, ADU, CFG.products));
   for (const r of pf) for (const v of Object.values(r.lenses)) assert.ok(["pass", "fail", "not assessed"].includes(v));
@@ -169,6 +183,9 @@ test("PA and NH from the published full runs: every benchmark scenario, bill, le
         for (const r of doc.results as Result[]) for (const l of r.lenses) if (l.id === "money" || l.id === "builder") assert.equal(l.basis, "interim basis");
         // V5: every state-level result carries its public impact summary (compute re-reads every number from its run).
         for (const r of doc.results as (Result & { impact?: { homes_added: unknown } })[]) assert.equal(r.geography.level === "state", !!r.impact?.homes_added, r.id);
+        // The parking benchmark's own rule: parking never names Rules as its bottleneck.
+        const pk = (doc.results as Result[]).find((r) => r.id === `${st}.parking_benchmark`)!;
+        assert.equal(check(pk, "rules.parking").color, "green", `${st} parking benchmark`);
         // V4: every result names its bottleneck (or says there is none) in one sentence.
         for (const r of doc.results as (Result & { bottleneck: { lens: string | null; sentence: string } })[]) assert.ok(r.bottleneck && r.bottleneck.sentence.length > 0 && (r.bottleneck.lens === null || r.lenses.find((l) => l.id === r.bottleneck.lens)!.status === "red"), r.id);
       }

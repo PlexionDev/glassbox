@@ -130,7 +130,7 @@ Paul, 2026-10-20 (D-237 amendment): approve as proposed, with five changes, all 
 
 - **Review:** proposed
 - **Applies to:** state, scenario, lever (computed for the result)
-- **Formula:** Spaces required per home under current law, as the run's parking scenario (parking_benchmark) reads it; the same state value applies to every scenario and lever in the run.
+- **Formula:** Spaces required per home under the result's own parking rule: the scenario's own requirement where it sets one (results.json parking_rule: the ADU and parking benchmarks require none), otherwise current law as the run's parking scenario (parking_benchmark) reads it.
 - **Inputs:** `run:/scenarios/*/spaces_required_per_home/p50`
 - **Thresholds:** lower is better; green ≤ 0.5, red > 1 spaces per home
   - green: Half a space per home or less.

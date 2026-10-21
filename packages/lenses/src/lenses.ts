@@ -19,7 +19,9 @@ import type { Check, Color, Register } from "./thresholds.ts";
 export type View = "colored" | "interim_likely_understated" | "not_assessed" | "not_colored" | "no_input" | "not_applicable";
 export const INTERIM_LABEL = "interim, likely understated";
 export interface Product { label: string; homes_per_building: number; replaces_a_home: boolean; residential_code: boolean; lot_reference: string }
-export interface Block { id: string; run: string; block: string; kind: "scenario" | "bill" | "lever"; label: string; product: string; bill?: string }
+export interface Block { id: string; run: string; block: string; kind: "scenario" | "bill" | "lever"; label: string; product: string; bill?: string;
+  /** The scenario's own parking requirement where it sets one (results.json); otherwise rules.parking reads current law. */
+  parking_rule?: { spaces_required_per_home: number; basis: string } }
 export interface Entry {
   id: string; view: View; color: Color | null; value: number | string | null; reason: string;
   inputs?: Record<string, unknown>; rollup?: { majority: Color | null; shares: Record<Color, number>; mixed: boolean; counties: number };
@@ -161,6 +163,7 @@ function resultEntry(c: Check, run: Doc, law: LawDocs, block: Block, prod: Produ
       return { id: c.id, view: "colored", color, value: share, reason: c.bands[color] + tail, inputs: { open: open.map((f) => `${f.category} ${f.status}`), homes_at_stake_p50: stake, increment_p50: inc } };
     }
     case "rules.parking": {
+      if (block.parking_rule) return entry(c, block.parking_rule.spaces_required_per_home, { "results.json:parking_rule": block.parking_rule.basis }, " (the scenario's own rule)");
       const s = (run["scenarios"] as Doc[] | undefined)?.find((x) => x.scenario === "parking_benchmark");
       return entry(c, p50(s?.spaces_required_per_home), { "run:/scenarios/parking_benchmark/spaces_required_per_home/p50": p50(s?.spaces_required_per_home) });
     }

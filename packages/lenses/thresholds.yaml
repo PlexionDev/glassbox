@@ -223,7 +223,7 @@ lenses:
         applies_to: [state, scenario, lever]
         level: result
         inputs: ["run:/scenarios/*/spaces_required_per_home/p50"]
-        formula: "Spaces required per home under current law, as the run's parking scenario (parking_benchmark) reads it; the same state value applies to every scenario and lever in the run."
+        formula: "Spaces required per home under the result's own parking rule: the scenario's own requirement where it sets one (results.json parking_rule: the ADU and parking benchmarks require none), otherwise current law as the run's parking scenario (parking_benchmark) reads it."
         units: spaces per home
         rule: {kind: numeric, direction: lower_is_better, green: 0.5, red: 1.0}
         bands: {green: "Half a space per home or less.", yellow: "More than half and up to one space per home.", red: "More than one space per home."}

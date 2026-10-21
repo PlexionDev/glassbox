@@ -32,7 +32,7 @@ Each numeric threshold and each parameter is moved to both ends of its documente
 | Lots with room for the building type (`site.lot_fit`) | green | 0.8 | 0.9 | 678 (12.3%) | 0 | 1 |
 | Can a local buyer finance it (`money.buyer_affordability`) | green | 1 | 0.95 | 461 (8.4%) | 4 | 5 |
 | Can a local buyer finance it (`money.buyer_affordability`) | green | 1 | 1.05 | 365 (6.6%) | 0 | 3 |
-| Can a local buyer finance it (`money.buyer_affordability`) | red | 0.9 | 0.95 | 317 (5.8%) | 170 | 6 |
+| Can a local buyer finance it (`money.buyer_affordability`) | red | 0.9 | 0.95 | 318 (5.8%) | 172 | 7 |
 | Homes already empty and available (`market.vacancy`) | green | 0.04 | 0.03 | 228 (4.2%) | 0 | 2 |
 | Cost against value (`builder.value_gap`) | red | 0.05 | 0.1 | 190 (3.5%) | 190 | 0 |
 | Share of added homes the market absorbs (`market.absorption`) | red | 0.85 | 0.88 | 185 (3.4%) | 171 | 0 |
@@ -43,7 +43,7 @@ Each numeric threshold and each parameter is moved to both ends of its documente
 | Share of added homes the market absorbs (`market.absorption`) | green | 0.92 | 0.95 | 114 (2.1%) | 0 | 0 |
 | Cost against value (`builder.value_gap`) | green | 0 | -0.05 | 112 (2.0%) | 0 | 0 |
 | Share of added homes the market absorbs (`market.absorption`) | green | 0.92 | 0.9 | 30 (0.5%) | 0 | 0 |
-| Parking required per home (`rules.parking`) | red | 1 | 1.5 | 17 (0.3%) | 17 | 17 |
+| Parking required per home (`rules.parking`) | red | 1 | 1.5 | 13 (0.2%) | 13 | 13 |
 | Homes already empty and available (`market.vacancy`) | green | 0.04 | 0.05 | 11 (0.2%) | 0 | 0 |
 | Builder and labor capacity (`builder.capacity`) | green | 0.1 | 0.05 | 2 (0.0%) | 0 | 2 |
 | Loan amortization period (years) (`amortization_years`) | value | 30 | 25 | 0 (0.0%) | 0 | 0 |
@@ -100,14 +100,14 @@ Each numeric threshold and each parameter is moved to both ends of its documente
 
 For a first-time, non-technical reader: after the strip and one sentence, can they say what the bottleneck is and why? The material for the check, one line per state-level result:
 
-- **ADU benchmark** (`nh.adu_benchmark`): Rules red · Site green · Market red · Money red (interim basis) · Builder green (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (3 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
+- **ADU benchmark** (`nh.adu_benchmark`): Rules green · Site green · Market red · Money red (interim basis) · Builder green (interim basis). Bottleneck: Market. Half or more would be built anyway (0.942 share) (interim basis) (2 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
 - **Missing-middle benchmark** (`nh.missing_middle_benchmark`): Rules red · Site yellow · Market yellow · Money red (interim basis) · Builder yellow (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (2 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
-- **Parking benchmark** (`nh.parking_benchmark`): Rules red · Site yellow · Market yellow · Money red (interim basis) · Builder yellow (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (2 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
+- **Parking benchmark** (`nh.parking_benchmark`): Rules green · Site yellow · Market yellow · Money red (interim basis) · Builder yellow (interim basis). Bottleneck: Money. The price is more than 10% above what they can finance (homes-weighted: green 2%, yellow 0%, red 99%; mixed).
 - **Transit-area benchmark** (`nh.tod_benchmark`): Rules red · Site yellow · Market yellow · Money red (interim basis) · Builder yellow (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (2 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
 - **Fee benchmark** (`nh.fee_benchmark`): Rules red · Site yellow · Market yellow · Money red (interim basis) · Builder yellow (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (2 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
-- **ADU benchmark** (`pa.adu_benchmark`): Rules red · Site green · Market yellow · Money yellow (interim basis) · Builder green (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home).
+- **ADU benchmark** (`pa.adu_benchmark`): Rules green · Site green · Market yellow · Money yellow (interim basis) · Builder green (interim basis). No lens is red: no bottleneck.
 - **Missing-middle benchmark** (`pa.missing_middle_benchmark`): Rules red · Site yellow · Market red · Money yellow (interim basis) · Builder yellow (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (2 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
-- **Parking benchmark** (`pa.parking_benchmark`): Rules red · Site yellow · Market red · Money red (interim basis) · Builder yellow (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (3 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
+- **Parking benchmark** (`pa.parking_benchmark`): Rules green · Site yellow · Market red · Money red (interim basis) · Builder yellow (interim basis). Bottleneck: Market. A surplus across the range (p10 at or above zero) (homes-weighted: green 6%, yellow 21%, red 74%; mixed) (2 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
 - **Transit-area benchmark** (`pa.tod_benchmark`): Rules red · Site yellow · Market red · Money red (interim basis) · Builder yellow (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (3 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
 - **Fee benchmark** (`pa.fee_benchmark`): Rules red · Site yellow · Market red · Money red (interim basis) · Builder yellow (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (3 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
 - **Documented-fee companion** (`pa.fee_companion_documented_fees`): Rules red · Site yellow · Market red · Money green (interim basis) · Builder yellow (interim basis). Bottleneck: Rules. More than one space per home (1.5 spaces per home) (2 lenses are red; this one holds the largest share of homes behind a red check, ties to the earlier lens).
