@@ -17,6 +17,7 @@ FRESH = json.loads((ROOT / "validation/retrocasts/fresh_cases.json").read_text()
 # Readers of the county permit table that are not back-tests or fits, with the reason. Every other reader must load
 # through the seal helpers (pipeline/sealed.py, cli/sealed.ts) or be the baseline back-test (sealed by default).
 NOT_A_FIT = {
+    "tools/vintage_register.py": "P4 (D-245): maps table names to source ids for the vintage register; opens no data file and reads no permit value",
     "pipeline/eval_forecasts.py": "P0: passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads the back-test's forecasts only",
     "cli/run.ts": "the production forecast for one state; sealing it moves WA, NC and MI and stops MT (D-151 trial), so it is held for a pre-registered decision (D-087 open question)",
     "cli/adu-transfer.ts": "California fit; Oregon and New Hampshire comparison (loads every state, uses those three)",

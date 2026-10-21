@@ -1,0 +1,344 @@
+"""P4 vintage audit (docs/MODEL-V2-SPEC.md §P4; D-245): builds validation/vintage_register.json.
+
+What:   Every input that production or a scored test reads (time series, scalar constants, priors, studies, legal maps,
+        fitted parameters) with its original publication evidence (URL, release date or bounds, archive), and for every
+        back-test origin and retrocast case of the evaluation contract (validation/eval_contract.json, read only) whether
+        each input it used was published by that origin's information date. An origin is eligible for strict historical
+        validation only if every input it used was; otherwise its results carry the label "revised-history diagnostic".
+        Labels only: no score, verdict or output changes.
+Rules:  information date: back-test origin o -> (o + 1)-06-30 (o's annual county permits are released about May of
+        o + 1); a retrocast case -> its as-of date; the shelved layer's origins as in turbo/src/vintage.ts.
+        Input classes: real_time (values as first published and not revised; truncated at the origin), as_of_vintage (the
+        release public at each origin is used), truncated_current (today's file cut at the origin: revisions included),
+        single_release (one release, compared with the information date), fitted (data window and fit date), parameter
+        (cited sources or the date the value was set), setting (no information content: seed, draws, horizon).
+        A dated input is usable at an origin if its release (or upper bound) is on or before the information date;
+        truncated_current inputs are never strict; an input without publication evidence is "undated" and its origins
+        are relabelled.
+Inputs: pipeline/sources.yaml, assumptions/**/*.yaml, turbo/assumptions/*, validation/retrocasts/<case>/{prereg.json,
+        overlay.yaml}, turbo/assumptions/layer_input_vintages.json, validation/turbo/t3_prereg.json and t3b_prereg.json. No data file is read,
+        no value is printed (masked states have no rows here), nothing is downloaded.
+Usage:  uv run --frozen python tools/vintage_register.py [--check]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "validation/vintage_register.json"
+STRICT, REVISED = "strict", "revised-history diagnostic"
+
+# ---------------------------------------------------------------------------------------------- time series (sources)
+# class, release (ISO date of the release used) or bounds (earliest possible: the day after the data period ends;
+# latest: the access date), archive. Evidence text is the source's own version string in pipeline/sources.yaml.
+RT, AV, TC, SR = "real_time", "as_of_vintage", "truncated_current", "single_release"
+SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
+    # id: (class, release date if stated in the version string, earliest-possible date otherwise)
+    "census_bps_county": (RT, None, None), "census_bps_county_1990s": (RT, None, None), "census_bps_place": (RT, None, None),
+    "census_bps_state_e137": (RT, None, None), "census_bps_g1": (RT, None, None),
+    "treasury_daily_yields": (RT, None, None), "treasury_daily_yields_e137": (RT, None, None), "fed_sloos_credit": (RT, None, None),
+    "census_acs5_asof": (AV, None, None), "census_popest_county_asof": (AV, None, None), "census_cbsa_delineation_asof": (AV, None, None),
+    "census_acs5_headship_asof": (AV, None, None), "census_popest_components_asof": (AV, None, None), "irs_soi_state_migration_asof": (AV, None, None),
+    "census_hvs_state_rvr_asof": (AV, None, None), "census_hvs_state_rvr_1995_2004_e137": (AV, None, None), "census_cbp_county_asof": (AV, None, None),
+    "bls_qcew_county": (TC, None, "2025-01-01"), "bls_laus_county": (TC, "2026-05-01", None), "bls_ppi_residential_inputs": (TC, None, "2026-01-01"),
+    "fhfa_hpi_county": (TC, "2026-03-31", None), "fhfa_hpi_state_e137": (TC, None, "2026-07-01"), "hcd_apr_adu_county": (TC, "2026-10-13", None),
+    "census_popest_county": (TC, None, "2026-01-01"), "city_permits_san_francisco": (TC, None, "2024-01-01"), "city_permits_minneapolis": (TC, None, "2026-01-01"),
+    "city_permits_austin": (TC, None, "2026-01-01"), "city_permits_houston_summary": (TC, "2026-05-01", None), "city_permits_pittsburgh": (TC, None, "2019-01-01"),
+    "census_acs5_county": (SR, None, "2025-01-01"), "census_acs5_county_2021": (SR, None, "2025-01-01"), "census_acs5_place": (SR, None, "2025-01-01"),
+    "census_acs5_households": (SR, None, "2025-01-01"), "census_pums_bedrooms": (SR, None, "2025-01-01"), "census_tract_housing": (SR, None, "2025-01-01"),
+    "fhfa_land_county": (SR, "2024-06-20", None), "fhfa_land_tract": (SR, "2024-06-20", None),
+    "dot_ntd_agency_service": (SR, None, "2023-01-01"), "census_gazetteer_counties": (SR, None, "2024-01-01"), "census_cb_counties": (SR, None, "2024-01-01"),
+    "pnnl_climate_zones_county": (SR, "2022-09-30", None), "hud_mh_zones_county": (SR, "2026-09-28", None), "fema_nri_county": (SR, "2025-12-18", None),
+    "openfema_nfip_policies": (SR, "2026-09-09", None), "treasury_fio_homeowners_zip": (SR, "2025-01-16", None), "fema_nfhl_county": (SR, "2026-10-15", None),
+    "usgs_seismic_county": (SR, "2026-10-15", None), "usfs_wildfire_county": (SR, None, "2024-01-01"), "census_popproj_national": (SR, "2023-11-01", None),
+    "nchs_state_life_tables": (SR, None, "2025-01-01"), "census_decennial_tenure_age": (SR, None, "2023-01-01"), "census_pl_occupancy": (SR, "2021-08-12", None),
+    "bts_ntm_rail_stops": (SR, "2026-03-09", None), "gtfs_frequent_stops": (SR, "2026-10-20", None), "census_tracts_2010": (SR, "2012-12-31", None),
+    "census_counties_2010": (SR, "2012-12-31", None), "census_tiger_sld": (SR, None, "2026-01-01"), "census_sld_bef": (SR, "2026-08-27", None),
+    "census_pl_blocks": (SR, "2021-08-12", None),
+}
+REAL_TIME_RULE = ("values as first published and not revised (Census BPS annual files are final when released; Treasury daily "
+                  "yields and SLOOS responses are not revised: data/asof manifests and validation/retrocasts/<case>/prereg.json); "
+                  "each year is used only after its release, so the series is strict at any origin")
+AS_OF_RULE = "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
+EARLIEST_RULE = "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+
+# processed tables -> source ids (production; the as-of manifests use the same table names)
+TABLE_SOURCE = {
+    "permits_county_annual": "census_bps_county", "treasury_yields_annual": "treasury_daily_yields", "credit_tightening_annual": "fed_sloos_credit",
+    "qcew_county_annual": "bls_qcew_county", "laus_county_annual": "bls_laus_county", "ppi_residential_inputs_annual": "bls_ppi_residential_inputs",
+    "ca_adu_county_year": "hcd_apr_adu_county", "county_land_area": "census_gazetteer_counties", "rail_stops": "bts_ntm_rail_stops",
+    "hazard_flood_county": "fema_nfhl_county", "hazard_seismic_county": "usgs_seismic_county", "climate_zone_county": "pnnl_climate_zones_county",
+    "hud_zones_county": "hud_mh_zones_county", "nri_county": "fema_nri_county", "wildfire_county": "usfs_wildfire_county",
+    "flood_insurance_county": "openfema_nfip_policies", "homeowners_insurance_county": "treasury_fio_homeowners_zip",
+    "acs5_housing": "census_acs5_county", "acs5_housing_2021": "census_acs5_county_2021", "tract_housing": "census_tract_housing",
+    "county_housing_units": "census_counties_2010", "permits_place_annual": "census_bps_place", "hpi_county_annual": "fhfa_hpi_county",
+}
+
+# ---------------------------------------------------------------------------------------------- fitted files and legal maps
+# id: (kind, file, data_through, fitted_on (repository date), evidence)
+FITTED = {
+    "baseline_calibration_rows_loo": ("fitted", "validation/baseline_backtest.json", "2024", "2026-10-15",
+                                      "back-test errors of every origin (E-034, E-036); leave-one-origin-out still uses later origins' outcome windows"),
+    "baseline_calibration_rows_rolling": ("fitted", "validation/baseline_backtest.json", None, "2026-10-19",
+                                          "rows whose five-year window ended by the scored origin (o + 5 <= origin; G0, D-206): data-window safe"),
+    "builder_rule": ("fitted", "validation/builder_rule.json", "2004", "2026-10-18", "E-138: national BPS totals and MIRS rates, outcome years 1965-2004"),
+    "eligible_lots_validation": ("fitted", "validation/eligible_lots_validation.json", "2026", "2026-10-16", "today's parcel counts (retrocast prereg fits_used_as_is)"),
+    "eligible_lots_truth": ("fitted", "validation/eligible_lots_truth.json", "2026", "2026-10-16", "today's parcel counts"),
+    "zoning_siblings": ("legal_map", "validation/zoning_siblings.json", "2026", "2026-10-16", "today's zoning layers"),
+    "zoning_validation": ("legal_map", "validation/zoning_validation.json", "2026", "2026-10-16", "today's zoning layers"),
+    "fees_pooled": ("fitted", "assumptions/fees_pooled.json", "2026", "2026-10-17", "E-101: fee schedules dated 2022-2026"),
+    "t2_zoning_status": ("legal_map", "turbo/assumptions/t2_zoning_status.json", "2026", "2026-10-20", "today's status (D-240)"),
+    "local_implementation_42": ("legal_map", "assumptions/local_implementation/42.json", "2026", "2026-10-17", "today's municipal ADU rules (D-109)"),
+    "district_allocation_e176": ("fitted", "validation/district_allocation_e176.json", "2019", "2026-10-21", "fit windows 2010-2014 and 2015-2019 (E-176)"),
+    "t3_acs": ("time_series", "data/t3_acs/manifest.json", None, "2026-10-21", "ACS 5-year vintage o - 1 per origin (as-of vintage; tools/turbo_t3_acs.py)"),
+}
+SETTINGS = {"seed", "draws", "horizon_years", "horizon_start_year"}
+
+YEAR = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
+
+
+def _date_ok(s: str | None) -> bool:
+    return bool(s) and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", s))
+
+
+def source_inputs() -> dict[str, dict]:
+    src = yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())
+    rows = src["sources"] if isinstance(src, dict) else src
+    out = {}
+    for s in rows:
+        cls, rel, lo = SOURCE_CLASS.get(s["id"], (None, None, None))
+        e = {"id": f"source:{s['id']}", "kind": "time_series", "class": cls, "url": s.get("url"), "version": s.get("version"),
+             "access_date": str(s.get("access_date")), "archive": "data/frozen (SHA-256 in data/frozen/manifest.json)" if s.get("frozen") else
+             "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)"}
+        if cls in (RT, AV):
+            e["release_rule"] = REAL_TIME_RULE if cls == RT else AS_OF_RULE
+        elif rel:
+            e["release_date"] = rel
+            e["release_basis"] = "stated in the version string (pipeline/sources.yaml)"
+        elif lo:
+            e["release_earliest"] = lo
+            e["release_latest"] = str(s.get("access_date"))
+            e["release_basis"] = EARLIEST_RULE
+        out[e["id"]] = e
+    return out
+
+
+def param_inputs() -> dict[str, dict]:
+    out = {}
+    files = sorted([*(ROOT / "assumptions").rglob("*.yaml"), *(ROOT / "turbo/assumptions").glob("*.yaml")])
+    for f in files:
+        doc = yaml.safe_load(f.read_text()) or {}
+        for p in doc.get("parameters") or []:
+            out[f"param:{p['id']}"] = param_entry(p, str(f.relative_to(ROOT)))
+    return out
+
+
+def param_entry(p: dict, where: str) -> dict:
+    text = f"{p.get('source', '')} {p.get('citation', '')}"
+    years = [int(y) for y in YEAR.findall(text)]
+    ev = str(p.get("evidence", "") or "")
+    e = {"id": f"param:{p['id']}", "kind": "setting" if p["id"] in SETTINGS or ev == "setting" else "parameter", "file": where, "evidence_grade": ev or None,
+         "url": (re.findall(r"https?://\S+", text) or [None])[0], "set_in_repository": str(p.get("last_reviewed")) if p.get("last_reviewed") else None,
+         "archive": f"{where} (git history)"}
+    if e["kind"] == "setting":
+        e["release_rule"] = "no information content (a run setting)"
+        return e
+    if ev == "judgment" or not years:
+        # a value set in this repository: published when set (the date it was last reviewed); no later than that
+        if e["set_in_repository"]:
+            e["release_date"] = e["set_in_repository"]
+            e["release_basis"] = "value set in this repository (last_reviewed); judgment or no dated source"
+        return e
+    y = max(years)
+    if not e["url"]:
+        # a cited year with no address to check it against: dated only by the value's setting in this repository
+        e["cited_year_without_url"] = y
+        if e["set_in_repository"]:
+            e["release_date"] = e["set_in_repository"]
+            e["release_basis"] = f"value set in this repository (last_reviewed); its citation names {y} but gives no URL"
+        return e
+    e["release_earliest"], e["release_latest"] = f"{y}-01-01", f"{y}-12-31"
+    e["release_basis"] = f"latest year cited in source/citation ({y}); the value applied was set {e['set_in_repository']}"
+    # sourced, derived (arithmetic on the cited figures) or a cited rule: datable to its latest cited source
+    return e
+
+
+def fitted_inputs() -> dict[str, dict]:
+    out = {}
+    for k, (kind, f, through, fitted_on, ev) in FITTED.items():
+        e = {"id": f"fitted:{k}", "kind": kind, "file": f, "data_through": through, "fitted_on": fitted_on, "evidence": ev, "archive": f"{f} (git history)"}
+        if k == "t3_acs":
+            e["class"], e["release_rule"] = AV, AS_OF_RULE
+        elif through:
+            e["release_earliest"] = min(f"{int(through) + 1}-01-01", fitted_on) if kind != "legal_map" else fitted_on
+            e["release_latest"] = fitted_on
+            e["release_basis"] = "data-window rule: a fit is usable at an origin whose information date follows its data window" if kind == "fitted" else "legal map as of the date it was built"
+            e["data_window_rule"] = kind == "fitted"
+        else:
+            e["release_rule"] = "data-window safe by construction (rows whose window ended by the scored origin)"
+            e["class"] = AV
+        out[e["id"]] = e
+    for x in json.loads((ROOT / "turbo/assumptions/layer_input_vintages.json").read_text())["inputs"]:
+        out[f"layer:{x['id']}"] = {"id": f"layer:{x['id']}", "kind": "fitted", "file": "turbo/assumptions/layer_input_vintages.json", "url": x["url"],
+                                    "release_date": x["published"], "release_basis": x["evidence"], "archive": x["archive"]}
+    return out
+
+
+def status_at(e: dict, info: str) -> str:
+    """strict, late, revised_current or undated for one input at one information date."""
+    if e.get("kind") == "setting" or e.get("class") in (RT, AV):
+        return "strict"
+    if e.get("class") == TC:
+        return "revised_current"
+    if e.get("data_window_rule"):
+        return "strict" if e["release_earliest"] <= info else "late"
+    rel = e.get("release_date")
+    if _date_ok(rel):
+        return "strict" if rel <= info else "late"
+    lo, hi = e.get("release_earliest"), e.get("release_latest")
+    if _date_ok(lo) and _date_ok(hi):
+        return "strict" if hi <= info else "late"
+    return "undated"
+
+
+def has_evidence(e: dict) -> bool:
+    """Publication evidence: a release rule, or an archive plus a release date (or bounds). An external date (a version
+    string or a cited year) also needs a URL; a value set in this repository is evidenced by its file's git history."""
+    if e.get("release_rule"):
+        return True
+    dated = _date_ok(e.get("release_date")) or (_date_ok(e.get("release_earliest")) and _date_ok(e.get("release_latest")))
+    external = str(e.get("release_basis", "")).startswith(("latest year cited", "stated in the version", EARLIEST_RULE))
+    return bool(e.get("archive")) and dated and (bool(e.get("url")) or not external)
+
+
+def yaml_ids(*files: str) -> list[str]:
+    ids = []
+    for f in files:
+        ids += [f"param:{p['id']}" for p in (yaml.safe_load((ROOT / f).read_text()) or {}).get("parameters") or []]
+    return ids
+
+
+def build() -> dict:
+    inputs = {**source_inputs(), **param_inputs(), **fitted_inputs()}
+    top_yaml = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "assumptions").glob("*.yaml"))  # cli/run.ts loadAssumptions
+    baseline = yaml_ids("assumptions/baseline.yaml")
+    t1_files = ["assumptions/scenarios.yaml", "assumptions/benchmarks.yaml", "assumptions/value_gap.yaml", "assumptions/levers/approval_clocks.yaml",
+                "turbo/assumptions/t1_judgment.yaml", "turbo/assumptions/t2_judgment.yaml"]
+    bt_tables = ["source:census_bps_county", "source:census_bps_county_1990s", "source:census_acs5_county", "source:census_gazetteer_counties", "source:census_counties_2010"]
+    t3_uses = ["fitted:t3_acs", "source:census_bps_county", "source:treasury_daily_yields", "source:fhfa_hpi_county", "source:fhfa_land_county",
+               "fitted:eligible_lots_validation", "fitted:t2_zoning_status", *[k for k in inputs if k.startswith("layer:")], *yaml_ids(*t1_files)]
+    tests: dict[str, dict] = {}
+
+    def origins(os_: list[int]) -> list[dict]:
+        return [{"origin": o, "information_date": f"{o + 1}-06-30"} for o in os_]
+
+    tests["backtest_loo"] = {"origins": origins([2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019]),
+                             "uses": [*bt_tables, "fitted:baseline_calibration_rows_loo", "fitted:builder_rule", *baseline]}
+    tests["backtest_rolling"] = {"origins": origins([2016, 2018, 2019]), "uses": [*bt_tables, "fitted:baseline_calibration_rows_rolling", *baseline]}
+    tests["cycle_bias"] = {"origins": origins(list(range(2005, 2021))), "uses": [*bt_tables, "fitted:baseline_calibration_rows_loo", "fitted:builder_rule", *baseline]}
+    cases = []
+    for c in ["ca_adu_2017", "mpls_2040_2019", "nh_adu_2017", "portland_rip_2020", "houston_lot_size_2013", "austin_home_2023"]:
+        pre = json.loads((ROOT / f"validation/retrocasts/{c}/prereg.json").read_text())
+        overlay = yaml.safe_load((ROOT / f"validation/retrocasts/{c}/overlay.yaml").read_text()) or {}
+        over_ids = {p["id"] for p in overlay.get("parameters") or []}
+        for p in overlay.get("parameters") or []:
+            inputs[f"param:{c}:{p['id']}"] = {**param_entry(p, f"validation/retrocasts/{c}/overlay.yaml"), "id": f"param:{c}:{p['id']}"}
+        nrt = pre.get("as_of_not_real_time") or {}
+        uses = []
+        for t in pre.get("input_tables_sha256") or {}:
+            sid = TABLE_SOURCE.get(t)
+            status = str(nrt.get(t, "real_time")).split(":")[0]
+            if t in ("acs5_housing", "tract_housing", "county_housing_units") and status == "real_time":
+                uses.append("source:census_acs5_asof")
+            elif t == "tract_housing" and status == "stale":
+                uses.append("source:census_tracts_2010")
+            elif t == "county_housing_units" and status == "stale":
+                uses += ["source:census_acs5_asof", "source:census_counties_2010"]
+            elif sid:
+                uses.append(f"source:{sid}")
+            else:
+                raise SystemExit(f"{c}: as-of table {t} has no source mapping in TABLE_SOURCE")
+        base_params = yaml_ids(*top_yaml) + (yaml_ids("assumptions/levers/lot_size_caps.yaml") if "--lot-size" in str(pre.get("reproduce")) else [])
+        params = [x if x.removeprefix("param:") not in over_ids else f"param:{c}:{x.removeprefix('param:')}" for x in base_params]
+        params += [f"param:{c}:{i}" for i in over_ids if f"param:{i}" not in base_params]  # overlay ids added as new
+        uses += ["fitted:eligible_lots_validation", "fitted:eligible_lots_truth", "fitted:zoning_siblings", "fitted:zoning_validation", "fitted:fees_pooled", *params]
+        cases.append({"case": c, "as_of": pre["as_of_date"], "information_date": pre["as_of_date"], "uses": sorted(set(uses))})
+    tests["retrocasts"] = {"cases": cases}
+    arms = {k: json.loads((ROOT / f"validation/retrocasts/{k}/prereg.json").read_text())["as_of_date"] for k in ("portland_rip_2020", "mpls_2040_2019", "austin_home_2023", "ca_adu_2017")}
+    for t, reg in (("t3_e174", "t3_prereg.json"), ("t3b_e178", "t3b_prereg.json")):
+        t3o = json.loads((ROOT / f"validation/turbo/{reg}").read_text())["national"]["origins"]
+        tests[t] = {"origins": origins(t3o), "uses": sorted(set(t3_uses)), "retrocast_arms": [{"case": k, "information_date": v} for k, v in arms.items()]}
+    tests["e177"] = {"origins": [{"origin": 2019, "information_date": "2020-06-30", "note": "fit windows end 2019; held-out window 2020-2024"}],
+                     "uses": ["source:census_bps_place", "source:census_sld_bef", "source:census_tiger_sld", "source:census_pl_blocks", "source:census_acs5_county",
+                              "source:census_gazetteer_counties", "fitted:district_allocation_e176"]}
+    tests["humming"] = {"derived_from": ["backtest_loo", "backtest_rolling", "cycle_bias", "retrocasts"],
+                        "note": "inherits the labels of the tests it reads (validation/eval_contract.json humming.forecasts)"}
+
+    # --- labels per origin
+    def judge(uses: list[str], info: str) -> dict:
+        st = {u: status_at(inputs[u], info) for u in uses}
+        bad = {u: s for u, s in st.items() if s != "strict"}
+        return {"label": STRICT if not bad else REVISED, "strict_eligible": not bad,
+                "counts": {k: sum(1 for s in st.values() if s == k) for k in ("strict", "late", "revised_current", "undated")},
+                "blocking": sorted(bad)}
+
+    for t, d in tests.items():
+        if "origins" in d:
+            for o in d["origins"]:
+                o.update(judge(d["uses"], o["information_date"]))
+        for a in d.get("retrocast_arms", []):
+            a.update(judge(d["uses"], a["information_date"]))
+        for c in d.get("cases", []):
+            c.update(judge(c["uses"], c["information_date"]))
+    used = sorted({u for d in tests.values() for u in d.get("uses", [])} | {u for c in tests["retrocasts"]["cases"] for u in c["uses"]})
+    origin_rows = [o for d in tests.values() for o in [*d.get("origins", []), *d.get("retrocast_arms", []), *d.get("cases", [])]]
+    blockers: dict[str, int] = {}
+    for o in origin_rows:
+        for b in o["blocking"]:
+            blockers[b] = blockers.get(b, 0) + 1
+    missing = [u for u in used if u not in inputs]
+    if missing:
+        raise SystemExit(f"inputs used but not registered: {missing[:5]}")
+    return {
+        "decision": "D-245", "phase": "P4 vintage audit (docs/MODEL-V2-SPEC.md §P4; docs/P4-VINTAGE-AUDIT.md)",
+        "built_by": "uv run --frozen python tools/vintage_register.py", "labels": [STRICT, REVISED],
+        "rules": {"information_date": "back-test origin o: (o + 1)-06-30; retrocast case: its as-of date", "classes": {
+            RT: REAL_TIME_RULE, AV: AS_OF_RULE, TC: "today's file cut at the origin: revisions after the origin are included; never strict",
+            SR: "one release; strict only if released by the information date", "fitted": "strict only if its data window ended before the information date (data-window rule) or, for legal maps and parameters, if set by then",
+            "parameter": "sourced, derived or rule with a URL: latest year cited; judgment, no dated source or no URL: the date the value was set in this repository (last_reviewed)", "setting": "no information content"},
+            "verdicts": "labels only: no registered verdict, score or output changes"},
+        "summary": {"inputs_registered": len(inputs), "inputs_used_by_tests": len(used),
+                    "used_dated": sum(1 for u in used if has_evidence(inputs[u])), "used_undated": sum(1 for u in used if not has_evidence(inputs[u])),
+                    "registered_dated": sum(1 for e in inputs.values() if has_evidence(e)), "registered_undated": sum(1 for e in inputs.values() if not has_evidence(e)),
+                    "origins_and_cases": len(origin_rows), "relabelled": sum(1 for o in origin_rows if o["label"] == REVISED),
+                    "strict": sum(1 for o in origin_rows if o["label"] == STRICT),
+                    "most_frequent_blockers": sorted(blockers.items(), key=lambda kv: (-kv[1], kv[0]))[:25]},
+        "tests": tests, "inputs": dict(sorted(inputs.items())),
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="fail if the committed register differs from a fresh build")
+    a = ap.parse_args()
+    text = json.dumps(build(), indent=1, ensure_ascii=False) + "\n"
+    if a.check:
+        if OUT.read_text() != text:
+            print("validation/vintage_register.json is out of date: run tools/vintage_register.py", file=sys.stderr)
+            return 1
+        return 0
+    OUT.write_text(text)
+    s = json.loads(text)["summary"]
+    print(json.dumps({k: v for k, v in s.items() if k != "most_frequent_blockers"}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
