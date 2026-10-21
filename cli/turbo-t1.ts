@@ -172,7 +172,17 @@ async function main(): Promise<void> {
   // Paul (2026-10-20): the owner channel is capped by households able to pay and plausibly wanting to build, per draw
   // (turbo/src/options.ts ownerChannelDraws): homes a year = households × share able to pay for the new home × wanting rate,
   // in draws where the owner's value beats cost on some vacant lot. It is a quantity, not a cell count.
-  const want = g("t1_owner_want_rate");
+  // The wanting rate's range is set around the Northeast centre (t1_owner_want_rate); each region's derived rate scales it
+  // (validation/turbo/owner_rate.json, tools/turbo_owner_rate.py). Needs the state's region, set below.
+  const ownerRates = (JSON.parse(readFileSync("validation/turbo/owner_rate.json", "utf8")) as { regions: Record<string, { rate_per_qualified_household_per_year: number }> }).regions;
+  const REGION_OF: Record<string, string> = Object.fromEntries([
+    ...["09", "23", "25", "33", "34", "36", "42", "44", "50"].map((f) => [f, "Northeast"]),
+    ...["17", "18", "19", "20", "26", "27", "29", "31", "38", "39", "46", "55"].map((f) => [f, "Midwest"]),
+    ...["01", "05", "10", "11", "12", "13", "21", "22", "24", "28", "37", "40", "45", "47", "48", "51", "54"].map((f) => [f, "South"]),
+    ...["02", "04", "06", "08", "15", "16", "30", "32", "35", "41", "49", "53", "56"].map((f) => [f, "West"]),
+  ]);
+  const scale = ownerRates[REGION_OF[STATE]!]!.rate_per_qualified_household_per_year / ownerRates.Northeast!.rate_per_qualified_household_per_year;
+  const want = Float64Array.from(g("t1_owner_want_rate"), (x) => x * scale);
   const vacantCells = CELLS.filter((x) => x.existing === "vacant");
   const stateDraws = new Float64Array(DRAWS);
   const ownerCounty = counties.map((c) => {
@@ -194,7 +204,7 @@ async function main(): Promise<void> {
   ]);
   const region = REGION[STATE];
   if (!region) throw new Error(`state ${STATE}: no Census region`);
-  if (region !== "Northeast") throw new Error(`state ${STATE}: the owner wanting-to-build rate is derived for the Northeast only (validation/turbo/owner_rate.json); derive it for the ${region} first`);
+
   const yrs = Object.keys(split[region]!).sort().slice(-3);
   const avg = (k: string) => +(yrs.reduce((a, y) => a + split[region]![y]![k]!, 0) / yrs.length).toFixed(3);
   const byBuilder = {

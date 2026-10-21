@@ -23,6 +23,13 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "validation/turbo/owner_rate.json"
 NORTHEAST = ["09", "23", "25", "33", "34", "36", "42", "44", "50"]
+# Census regions by state FIPS (Census Bureau regions and divisions).
+REGIONS = {
+    "Northeast": NORTHEAST,
+    "Midwest": ["17", "18", "19", "20", "26", "27", "29", "31", "38", "39", "46", "55"],
+    "South": ["01", "05", "10", "11", "12", "13", "21", "22", "24", "28", "37", "40", "45", "47", "48", "51", "54"],
+    "West": ["02", "04", "06", "08", "15", "16", "30", "32", "35", "41", "49", "53", "56"],
+}
 
 
 def afford_share(cost: float, value: float, ptax: float, inc_med: float, inc_p80: float, treasury: float,
@@ -39,10 +46,10 @@ def _centre(pid: str) -> float:
     return float(next(p for p in doc["parameters"] if p["id"] == pid)["value"])
 
 
-def build() -> dict:
+def region_rate(region: str) -> dict:
     spread, down, limit, ratio = (_centre(x) for x in ("t1_owner_mortgage_spread", "t1_owner_down_share", "t1_owner_payment_to_income", "t1_new_sf_value_ratio"))
     acs = pl.read_parquet(ROOT / "data/processed/acs5_housing.parquet")
-    acs = acs.filter(pl.col("geoid").str.len_chars() == 5).filter(pl.col("geoid").str.slice(0, 2).is_in(NORTHEAST))
+    acs = acs.filter(pl.col("geoid").str.len_chars() == 5).filter(pl.col("geoid").str.slice(0, 2).is_in(REGIONS[region]))
     ty = pl.read_parquet(ROOT / "data/processed/treasury_yields_annual.parquet").filter(~pl.col("partial_year")).sort("year")
     treasury = float(ty["ust_10y_pct"].drop_nulls()[-1]) / 100
     qualified, households, skipped = 0.0, 0.0, []
@@ -55,22 +62,30 @@ def build() -> dict:
         ptax = (r.get("median_real_estate_taxes_usd") or 0) / val
         qualified += occ * afford_share(new, new, ptax, med, p80, treasury, spread, down, limit)
         households += occ
-    split = json.loads((ROOT / "validation/turbo/builder_split.json").read_text())["regions"]["Northeast"]
+    split = json.loads((ROOT / "validation/turbo/builder_split.json").read_text())["regions"][region]
     yrs = sorted(split)[-3:]
     owner_starts = sum((split[y]["contractor_built"] + split[y]["owner_built"]) * 1000 for y in yrs) / len(yrs)
-    return {"decision": "D-240", "region": "Northeast", "years": yrs, "owner_commissioned_starts_per_year": round(owner_starts),
+    return {"decision": "D-240", "region": region, "years": yrs, "owner_commissioned_starts_per_year": round(owner_starts),
             "households": round(households), "income_qualified_households": round(qualified),
             "rate_per_qualified_household_per_year": round(owner_starts / qualified, 6),
             "treasury_10y": treasury, "owner_terms": {"mortgage_spread": spread, "down_share": down, "payment_to_income": limit, "new_value_ratio_where_unpublished": ratio},
             "counties_read": acs.height, "counties_skipped_missing_income_or_value": skipped,
             "basis": "ability to pay is judged on the new home's value; T1's owner channel applies the same basis (turbo/src/options.ts ownerChannelDraws), so households × share × rate summed over the region reproduces the SOC starts by construction at the centre terms and the latest Treasury, before T1's value-beats-cost gate (T1 varies the terms per draw and sets the channel to zero where value does not beat cost)",
-            "method": "owner-commissioned SF starts (contractor-built + owner-built, Census SOC) ÷ households able to carry a new home at the county's new-home value (ACS), Northeast",
+            "method": "owner-commissioned SF starts (contractor-built + owner-built, Census SOC) ÷ households able to carry a new home at the county's new-home value (ACS), " + region,
             "grade": "derived from published data (Census SOC; ACS), with judgment in the owner terms (T1 centres, read from turbo/assumptions/t1_judgment.yaml) and a log-normal income fit through the ACS median and 80th percentile; SOC starts are rounded to thousands (about ±1.5 thousand on 22 thousand, roughly 7%)"}
+
+
+def build() -> dict:
+    """Every Census region. Denominators are ACS inputs (households, incomes, values) for all counties of a region, masked
+    states included as inputs only (D-157 covers production outputs); no model output is read."""
+    out = {r: region_rate(r) for r in REGIONS}
+    return {**out["Northeast"], "regions": out}
 
 
 def main() -> int:
     OUT.write_text(json.dumps(build(), indent=1) + "\n")
-    print(json.dumps(json.loads(OUT.read_text()), indent=1))
+    for r, x in json.loads(OUT.read_text())["regions"].items():
+        print(r, x["rate_per_qualified_household_per_year"], x["owner_commissioned_starts_per_year"], x["income_qualified_households"], len(x["counties_skipped_missing_income_or_value"]))
     return 0
 
 
