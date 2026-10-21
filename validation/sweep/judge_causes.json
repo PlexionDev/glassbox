@@ -1,0 +1,149 @@
+{
+ "about": "D-236: likely cause and suggested fix for each judge-sweep issue, written after the results (the rules in judge_rules.json were fixed before). Read by tools/judge_sweep.py judge. Nothing here is applied.",
+ "E1|*": {
+  "likely_cause": "The CLI throws when district increments do not add to the state draw by draw, so the whole state run (every benchmark, lever and line) is lost. Two triggers: unicameral or council geographies with no lower-chamber districts (DC, NE), where every scenario sums to zero in 'lower'; and BPS pseudo-counties (state FIPS + 000, 'Balance of State' / 'Unorganized Territory'; ME, NM, OR) that carry baseline permits but no ACS row and no district crosswalk, so baseline-driven increments (fee benchmark, approval clock) have no district to land in. Separately, commercial land by right stops with an error ('ACS housing units missing') in states whose BPS pseudo-county has no ACS row; that lever's output is lost there.",
+  "refs": [
+   "cli/run.ts:2718-2719",
+   "cli/district-increments.ts:191-197",
+   "cli/district-increments.ts:176-177",
+   "cli/run.ts:1551-1552"
+  ],
+  "suggested_fix": "Skip (and label) a chamber with no districts; give pseudo-county increments an explicit 'not allocated to a district' line, or allocate them by population of the unincorporated remainder, instead of throwing. Keep the identity check, but on the allocated part plus the unallocated line."
+ },
+ "D1|missing_middle_benchmark": {
+  "likely_cause": "The missing-middle increment is built from single-family lots x the share that pencils relative to Portland x Portland's uptake rate; nothing ties it to the state's own record of 2-4 unit building, so its share of the baseline does not follow the historical 2-4 share at all (rank correlation in historical_diagnostics). States that build few 2-4 unit buildings (Maryland, Virginia, Delaware, West Virginia) get several times their historical 2-4 volume; Maryland is also a definitional case, since BPS counts townhouses as 1-unit buildings.",
+  "refs": [
+   "model/src/benchmarks.ts:676",
+   "model/src/benchmarks.ts:688",
+   "model/src/scenario.ts:51-66"
+  ],
+  "suggested_fix": "Partially pool the mature uptake toward each state's own 2-4 unit permit share (the D-136 pooling rule), or let missing middle compete with the single-family and townhouse products on the same lot (developer-choice layer); report the townhouse definitional gap beside the result."
+ },
+ "D2|adu_benchmark": {
+  "likely_cause": "ADU increments are small everywhere against the single-family pace (median ratio about two hundredths; California itself about a tenth, against about a half observed after its laws). New Hampshire is lowest because its current law already allows ADUs, so the benchmark adds little; South Carolina and South Dakota take low transfer factors and low value-to-cost ratios.",
+  "refs": [
+   "model/src/benchmarks.ts:298-302",
+   "model/src/benchmarks.ts:502",
+   "cli/run.ts:628"
+  ],
+  "suggested_fix": "Judgment rule: confirm with Paul whether the band should be relative to current law (New Hampshire passes then); review the cross-state transfer factor (D-051, D-137) against the out-of-state evidence for low-value states."
+ },
+ "D2|adu_all_types_scenario": {
+  "likely_cause": "As for the ADU benchmark: New Hampshire's current law already allows ADUs, so the increment over current law is tiny.",
+  "refs": [
+   "cli/run.ts:628"
+  ],
+  "suggested_fix": "Report the band against current law plus benchmark, or exempt states whose current law already meets the benchmark (judgment)."
+ },
+ "D8|*": {
+  "likely_cause": "Two different things. (1) single_stair co_hb1273 and its small-lot channel: identical single-digit headlines from a variant that reaches only cities of 100,000+, plausibly small-number coincidence. (2) manufactured ut_sb168 (modular code): the same p10/p50/p90 and nearly the same quantiles in Arkansas, Connecticut, Kentucky and Maryland, whose baselines differ by a factor of about 2.5 and whose regions differ (Connecticut is Northeast), although the modular increment is written to scale with baseline 1-unit permits and the regional modular share. Unconfirmed: this looks like a constant that is never local, or a near-zero uplift dominated by a few counties; not investigated further in this sweep.",
+  "refs": [
+   "model/src/manufactured.ts:181-190",
+   "model/src/singleStair.ts:63-66"
+  ],
+  "suggested_fix": "Trace ut_sb168's county uplift and reach in those four states (model/src/manufactured.ts:181-190) before any use of the modular result; tighten D8(a) to headlines of at least 10 homes in a later sweep (judgment)."
+ },
+ "A1|fee_companion_documented_fees": {
+  "likely_cause": "By design the documented-fees companion runs only where a documented fee sample exists (Pennsylvania, New Hampshire), but other states carry no marker saying so; the output is simply absent.",
+  "refs": [
+   "cli/run.ts:1337",
+   "cli/run.ts:1784"
+  ],
+  "suggested_fix": "Emit an explicit not-estimated block with the reason (no documented fee sample) so the output is never silently absent."
+ },
+ "D10|run:inputs": {
+  "likely_cause": "Counties with any missing year in the baseline fit window are dropped from the baseline (Alaska's boroughs, Connecticut's 2022 planning regions); counties without ACS rows (California and others) get no lot-based increment. The state totals then omit those counties' homes.",
+  "refs": [
+   "model/src/baseline.ts:189-191",
+   "cli/run.ts:2936"
+  ],
+  "suggested_fix": "Crosswalk changed county geographies (Connecticut regions, Alaska boroughs) before the fit; show the share of the state's recent permits the excluded counties carried beside the headline."
+ },
+ "D5|tod_benchmark": {
+  "likely_cause": "Major stops are rail stops only (rail_stops table), so states without rail get exactly zero; the project brief defines major stops as rail, BRT and high-frequency bus.",
+  "refs": [
+   "cli/run.ts:1134-1138",
+   "model/src/tod.ts:50",
+   "model/src/benchmarks.ts:758-760"
+  ],
+  "suggested_fix": "Add BRT and high-frequency bus stops from GTFS/NTD where licensed, or label TOD 'not estimated: no rail stops' instead of a zero range."
+ },
+ "D5|single_stair_scenario": {
+  "likely_cause": "co_hb1273 reaches only cities of 100,000+ (Type I/II/IV construction), so small states have no covered place and an exact zero.",
+  "refs": [
+   "model/src/singleStair.ts:63-66"
+  ],
+  "suggested_fix": "Label 'no covered place' instead of a zero range."
+ },
+ "D5|single_stair_scenario:possible_additional_effect": {
+  "likely_cause": "As for the cost channel: no covered place under co_hb1273.",
+  "refs": [
+   "model/src/singleStair.ts:63-66"
+  ],
+  "suggested_fix": "Label 'no covered place'."
+ },
+ "D5|manufactured_housing_scenario": {
+  "likely_cause": "road301 works on the state's manufactured-home placements; states with almost none (Alaska, Hawaii) give an exact zero.",
+  "refs": [
+   "model/src/manufactured.ts:189"
+  ],
+  "suggested_fix": "Label 'no placements to act on' instead of a zero range."
+ },
+ "D5|net_homes_vacant_returned": {
+  "likely_cause": "Vacant homes returned is zero or nearly fixed in a few states (Connecticut zero; Nevada a very narrow range), suggesting the vacancy input is missing or fixed there (Connecticut's planning-region change is a likely cause).",
+  "refs": [
+   "model/src/baseline.ts:189-191"
+  ],
+  "suggested_fix": "Check the vacancy inputs for Connecticut's regions and Nevada; label a missing input instead of a zero."
+ },
+ "D5|office_conversion_scenario": {
+  "likely_cause": "By design: without public money no office conversion pencils (docs/MODEL_AND_ASSUMPTIONS.md, office conversion paragraph), so the market variant is exactly zero.",
+  "refs": [
+   "docs/MODEL_AND_ASSUMPTIONS.md:192"
+  ],
+  "suggested_fix": "None needed; label it 'none pencil without public money'."
+ },
+ "D5|lot_size_cap_scenario": {
+  "likely_cause": "tx_sb15 covers cities over 150,000 in counties over 300,000; a state with no such place gets zero.",
+  "refs": [
+   "model/src/lotSizeCap.ts:60-62"
+  ],
+  "suggested_fix": "Label 'no covered place'."
+ },
+ "D7|*": {
+  "likely_cause": "District ranges narrower than the state range for scenarios concentrated in a few counties (TOD near rail, lot-size caps, the manufactured parity variant in Connecticut's regions): the district share of a concentrated county carries less relative spread than the state total's mix.",
+  "refs": [
+   "cli/district-increments.ts:191-200"
+  ],
+  "suggested_fix": "Review the width check for concentrated scenarios; widen district ranges by the allocation-share uncertainty."
+ },
+ "A4|*": {
+  "likely_cause": "Districts the scenario does not reach carry homes_added_five_year null with reached false (no station area, no covered place, no placements); blank by design and marked.",
+  "refs": [
+   "cli/district-increments.ts:179-182"
+  ],
+  "suggested_fix": "None needed; the app should show 'not reached' rather than a blank."
+ },
+ "A5|*": {
+  "likely_cause": "Null leaves in context blocks (counties without a flood map, property-tax rate or zoning share; long-range years never reached). One sits under a headline field: in Pennsylvania the approval clock's other_variants entry for pa_sb1346 has a null five_year_total, because that clause runs only with the SB 1346 exclusions.",
+  "refs": [
+   "cli/run.ts:503"
+  ],
+  "suggested_fix": "Mark each with a reason where it reaches a user-facing view."
+ },
+ "B1|*": {
+  "likely_cause": "Explicit not-estimated markers or design refusals: tx_sb15 needs Texas's covered-city list; id_h800 and ut_sb168 are not run in their own states (already law there); office conversion is Pennsylvania-only; rent and price effects are not estimated for ADUs and the levers.",
+  "refs": [
+   "model/src/lotSizeCap.ts:60-62",
+   "cli/run.ts:511"
+  ],
+  "suggested_fix": "Design scope; no change."
+ },
+ "C1|*": {
+  "likely_cause": "Evidence graded limited in the lever catalog (every P1 lever, missing middle, TOD, vacant homes) or by the run's own field (rent and price effects, the single-stair small-lot channel).",
+  "refs": [
+   "levers/"
+  ],
+  "suggested_fix": "None in this sweep; grades follow the evidence."
+ }
+}

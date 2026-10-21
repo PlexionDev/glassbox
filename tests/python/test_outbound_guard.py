@@ -66,6 +66,7 @@ VARIABLE_CMD = {
     "pipeline/e105_anchor.py": "cmd = node cli/baseline-backtest.ts or node cli/run.ts (retrocast.run_command) (offline)",
     "pipeline/e115_centre.py": "cmd = node cli/run.ts (retrocast.run_command, or the headline runs) (offline)",
     "pipeline/litbench.py": "cmd = node cli/run.ts (offline)",
+    "tools/judge_sweep.py": "cmd = node cli/run.ts with lever and bill flags (D-236 judge sweep grid; offline)",
     "pipeline/economy_conditions.py": "args = node cli/run.ts --economy ... (offline headline and masked-state checks, E-134)",
     "pipeline/e117_family.py": "cmd = retrocast.run_command() or node cli/run.ts headlines (offline)",
     "pipeline/e119_lots.py": "cmd = node cli/run.ts headlines or retrocast.run_command() + --lot-state-pooling (offline)",
