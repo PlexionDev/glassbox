@@ -17,6 +17,34 @@ How to read it:
   - masked states' production outputs are never read, printed or shown, and are reported as pass or fail only;
   - their input rows enter fits only as any state's inputs do, never their outputs.
 - No data was downloaded for this memo. The only pages read were documentation pages.
+- No fresh-case pre-registration exists from model-freeze-1 or model-freeze-2 (D-235, b82b1b2). Raleigh and Grand Rapids are therefore unused, stay sealed, and are run only after the next freeze tag.
+- The Spokane sealed note (D-232) is off-limits to design, fitting and validation.
+- A red-team review of the layer comes before the next freeze tag (model-freeze-3 or later), as in TURBO-BUILD §9.
+
+## What Paul is signing (one page)
+
+**The idea.** For each kind of lot in each county, Glassbox compares every option a builder has (do nothing, fix up what is there, a new house, an ADU, a lot split, a duplex, a triplex or fourplex, a 5–19 or 20+ unit building) and the return each would earn against a hurdle that moves with interest rates. Options that beat both the hurdle and the alternatives get built more often.
+
+**The eight recommendations, in plain words.**
+1. **How builders choose.** Better options win more often, not always. Builders first decide whether to build at all; then a new small product (2–4 units) competes mainly with a single-family house on the same lot, not with doing nothing. (The technical name is a *nested logit*: choices grouped so that close substitutes compete with each other first.) The spread is learned from permits before 2022.
+2. **What is decided on.** Groups of similar lots in each county (by lot size, what is on the lot now, and value band). Parcel data are used only to count lots where they exist.
+3. **Which options are physically possible** on each kind of lot. A table you check (P3).
+4. **The hurdle.** The 10-year Treasury yield as published, one for one, plus a required premium per product that you supply (P4). Approval delay and financing are counted as costs, not in the premium.
+5. **Zoning relief.** Each kind of relief (variance, special exception, rezoning) has its own odds of approval by type of place. Profitable projects apply more often; the odds themselves do not depend on profit. Odds are zero only where a statute flatly forbids the use. Apartments on single-family lots default to rezoning, with low odds.
+6. **Ease and complexity.** Every factor is counted once: time and denial risk as cost, code steps as cost, exit difficulty in the premium.
+7. **Limits on output.** Lots available, how much the market will take up (with room for unmet demand), and how fast builders have grown output before.
+8. **How it fits in.** It replaces "does one product pencil, times an uptake rate" and keeps the tested baseline level at the start. Interest-rate changes can then move totals, which is tested against a simple rule of thumb before it is used.
+
+**Departures from your spec, for your decision.**
+- **P5.** Your formula moves the hurdle one for one with the Treasury; the current model moves it by about half. The memo follows your formula; confirm.
+- **P12.** Your spec has approval odds rise with profit. The memo makes profit drive who applies, not the odds, to avoid counting profit twice; confirm or overrule.
+- **P7** only if you think some apartment uses should be forbidden outright (odds zero) beyond statute.
+
+**Your questions** (§10): P1 lot sizes and teardown proxy · P2 cost of each code step · P3 feasibility table and lot assembly · P4 required return by product · P5 one-for-one rates · P6 relief success rates · P7 unwaivable prohibitions and default zoning · P8 money at risk before a decision · P9 builder capacity by product · P10 unmet demand where vacancy is low · P11 yearly lot turnover · P12 approval odds and profit.
+
+**How it will be judged.** It is adopted only if it beats the current model on past permits by building type, out of sample, under the existing rules, and passes the retrocasts and a red-team review before the next freeze.
+
+---
 
 ## 0. One definition used throughout: the margin m
 
@@ -160,7 +188,7 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 **Current status (by right / relief possible / forbidden) per county and product.** The §3 table cannot carry zoning, which varies by municipality. Sources, in order:
 1. Pennsylvania: the local implementation tracker's records for its large towns (assumptions/local_implementation/42.json, W4; D-109), and each bill's reform-reach data.
 2. Elsewhere: a national zoning dataset only if T1 finds one whose terms allow automated use, checked through the guard before any use. None is relied on here.
-3. Default, labeled: by county group (rural, suburban, urban; D-046 classes), single-family by right, 2–4 units by relief, 5+ forbidden on single-family lots. Paul confirms or corrects this default (P7). Its uncertainty enters the draws.
+3. Default, labeled: by county group (rural, suburban, urban; D-046 classes), single-family by right, 2–4 units by relief, 5+ units by **rezoning relief** with low, place-specific odds. Zero odds only where a statute flatly prohibits the use. Paul confirms or corrects this default (P7). Its uncertainty enters the draws.
 
 **Relief probability.**
 - **Options:**
@@ -168,12 +196,12 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
   - (b) Probability depends only on the board side (relief type and place group).
   - (c) A step.
 - **Problem with (a):** the logit (§1) already decides whether a builder pursues an option, so a margin-dependent approval chance counts margin twice. It is also circular, because the denial cost sits inside the margin.
-- **Deviation to decide.** Paul's spec asks how approval odds rise with the project's margin. This memo recommends (b) instead, for the double-counting reason above; Paul decides (P13).
+- **Deviation to decide.** Paul's spec asks how approval odds rise with the project's margin. This memo recommends (b) instead, for the double-counting reason above; Paul decides (P12).
 - **Recommendation: (b).**
   - P(relief) varies by relief type (variance, special exception, rezoning) and county group.
   - It enters once, through the option's expected outcome: expected profit = P × profit − (1 − P) × money spent before the decision. The margin m uses that expected value.
   - Paul's principle that "zoning is a ceiling, not a driver" is kept because only profitable options attract applications, through the choice rule.
-  - A margin-dependent form is the T3 alternative, solved as a fixed point, only if (b) fails its gates.
+  - A margin-dependent form is the T3 alternative, solved by iterating until the approval odds and the margin agree (a fixed point), only if (b) fails its gates.
 - **Where relief is impossible** (probability zero): only flat prohibitions with no relief path, listed with their sources before T2 (P7).
   - A floodway is **not** treated as an automatic zero. Development there is restricted (for example, no-rise requirements) rather than always prohibited, so it enters as cost and risk unless Paul's answer says otherwise.
 - **Evidence:** no published estimate of approval chances by relief type with open, automatable data was found and verified for this memo. Approval rates published by some cities' zoning boards are a T1 search item, each checked for terms before use.
@@ -201,7 +229,7 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 
 **Data:** the approval-clock lever's sourced terms (repository); code cost steps per §3.
 
-**Labeled judgment:** pre-development money at risk (P9); exit liquidity sits inside P4.
+**Labeled judgment:** pre-development money at risk (P8); exit liquidity sits inside P4.
 
 ---
 
@@ -216,11 +244,11 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 1. **Lot inventory per cell (identity).** A cell cannot change the use of more lots than it holds. If a cell's chosen builds exceed its lots, the excess returns to do nothing in that cell. There is no reallocation across cells.
 2. **Demand cap, explicit and uncertain, allowing latent demand (D-216).** Absorption gets a drawn range that can exceed today's market take-up where vacancy is low. It replaces "absorption as now".
 3. **Builder capacity per county (measured).** The maximum year-over-year growth of total permits by county size class, from tuning rows only (BPS 2000–2025 in the repository, rows up to 2021 for the rate check; sealed county-years dropped, D-151). The choice of upper percentile (for example the 95th) is labeled judgment.
-   - If Paul says capacity differs by product (P10), the cap applies within the build nest by product as well.
+   - If Paul says capacity differs by product (P9), the cap applies within the build nest by product as well.
 
 **Data:** BPS county files in the repository; vacancy and jobs inputs of the existing demand block.
 
-**Labeled judgment:** the latent-demand range (P11), the capacity percentile, and product-specific capacity (P10).
+**Labeled judgment:** the latent-demand range (P10), the capacity percentile, and product-specific capacity (P9).
 
 ---
 
@@ -248,7 +276,7 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 
 **Data:** BPS type mix (§9.1); ACS year built.
 
-**Labeled judgment:** borrowed constants for banned products, and the do-nothing share where ACS does not support it (P12).
+**Labeled judgment:** borrowed constants for banned products, and the do-nothing share where ACS does not support it (P11).
 
 **Compute.** About 3,100 counties × up to 18 cells (parcel counties: 3 lot bands × 2 uses × 3 value bands) × 10 options × 1,000 draws is roughly 560 million option evaluations per run. That is feasible in the TypeScript model in minutes if it is vectorised by option. T1 measures it before adoption.
 
@@ -280,16 +308,16 @@ So p_j = market-and-construction premium + exit-liquidity premium. Paul gives p_
 | Costs, fees, prices | as published by the origin | clean |
 | Builder-capacity cap (§7) | BPS rows up to 2021 for the check (2000–2025 otherwise) | clean once refitted |
 | ACS year built (do-nothing normalisation, teardown proxy) | the ACS vintage published by the origin | clean |
-| Paul's inputs P2, P6, P9, P11, P12, P13 | judgment given in 2026 | **given after the event**, as p_j |
+| Paul's inputs P2, P6, P8, P10, P11, P12 | judgment given in 2026 | **given after the event**, as p_j |
 
    - The check scores the change in total permits and in the 5+ share from 2021 to 2023 by state, on the stable-reporter subset, because the 2022 and 2023 breaks fall inside the window.
-   - **Rule:** observed change inside the layer's 80% range in at least 70% of scored states (count rule fixed now), **and** an interval score better than the builder rule's (D-178) on the same states.
+   - **Rule:** observed change inside the layer's 80% range in at least 70% of scored states (count rule fixed now), **and** an interval score (a single number that rewards a narrow 80% range and penalises outcomes outside it) for the layer score better than the builder rule's (D-178) on the same states.
 5. **Retrocasts (tuning cases, not evidence):** Portland, Minneapolis, Austin, Houston and the California ADU case, against the current model.
    - G0's caveat applies: Portland's missing-middle uptake may include conversions while it is scored on new 2–4 unit buildings, which bears on the "about 8× high" target.
-   - Raleigh and Grand Rapids stay sealed until the next freeze tag (model-freeze-3 or later).
+   - Raleigh and Grand Rapids: no freeze-1 pre-registration exists (D-235, b82b1b2), so both are unused and stay sealed. They are pre-registered and scored only after the red-team review and the next freeze tag (model-freeze-3 or later). The Spokane sealed note (D-232) is never read.
 6. **Benchmarks and gates.**
    - Comparators: the current model, persistence (last year's type mix and level), and the builder rule (D-178).
-   - Gates: D-211 (fixed margins plus a 2-SE guard) with D-191's values beside.
+   - Gates: D-211 (fixed margins plus a 2-SE guard: a change counts as worse unless it is within the fixed margin and also more than two standard errors from a real loss) with D-191's values beside.
    - Margins for building-type shares do not exist yet. They are fixed under D-207's procedure and registered before any T3 result.
    - The layer is adopted only if it passes. Goldens change only through the adopted experiment, with a field-by-field report.
 
@@ -305,13 +333,12 @@ Answers apply to every state unless Paul gives regional values. T3 checks them b
 - **P4.** Total required return over the 10-year Treasury, in points, **excluding approval and financing costs but including exit difficulty**, for: single-family for sale; 2–4 units; 5–19 units; 20+ units. Give a low, typical and high value for each. For reference, the evidence base shows 3.2–5.0 points with all risks included.
 - **P5.** When the 10-year Treasury rises one point, does your required return rise about one point, or less?
 - **P6.** About what share of applications succeed for a variance, a special exception and a rezoning, in rural, suburban and urban places?
-- **P7.** Which prohibitions can no board waive? And is this default right: single-family by right, 2–4 units by relief, 5+ forbidden on single-family lots?
-- **P8.** (Folded into P4: exit difficulty is part of the total premium, not a separate figure.)
-- **P9.** Money at risk before a zoning or permit decision (design, applications, legal), per project, by product: a low–high range.
-- **P10.** Does a small builder's yearly capacity differ by product, for example fourplexes vs single-family homes a year?
-- **P11.** Where vacancy is very low, how much more would the market absorb than it does today (latent demand), as a percentage range?
-- **P12.** Roughly what share of single-family lots in a typical county is rebuilt or changes use in a year, as a range?
-- **P13.** Should a board's approval odds rise with the project's profit margin (your spec), or depend only on the kind of relief and the place, letting the builder's decision to apply carry the margin (this memo's recommendation)?
+- **P7.** Which prohibitions can no board waive? And is this default right: single-family by right, 2–4 units by relief, 5+ units by rezoning relief with low odds (never zero unless a statute forbids it)?
+- **P8.** Money at risk before a zoning or permit decision (design, applications, legal), per project, by product: a low–high range.
+- **P9.** Does a small builder's yearly capacity differ by product, for example fourplexes vs single-family homes a year?
+- **P10.** Where vacancy is very low, how much more would the market absorb than it does today (latent demand), as a percentage range?
+- **P11.** Roughly what share of single-family lots in a typical county is rebuilt or changes use in a year, as a range?
+- **P12.** Should a board's approval odds rise with the project's profit margin (your spec), or depend only on the kind of relief and the place, letting the builder's decision to apply carry the margin (this memo's recommendation)?
 
 ---
 
