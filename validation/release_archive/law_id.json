@@ -1,0 +1,8 @@
+{
+  "source_id": "law_id",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"law_id","file":"IC-67-65_0.html","url":null,"downloaded_at":null,"download_date":null,"date_basis":"unknown","archived_at":"2026-10-21T17:53:05+00:00","sha256":"3959e2ac2ef4ac1e1aa10348b8882ca10203a2384510006839485e8493276918","bytes":100808,"archive_path":"law_id/2026-10-21_date-unknown/IC-67-65_0.html","release_label":null,"publisher_last_modified":null,"terms_basis":"not recorded","note":"archived 2026-10-21, original download date unknown"},
+    {"source_id":"law_id","file":"IC-67-65_0.pdf","url":null,"downloaded_at":null,"download_date":null,"date_basis":"unknown","archived_at":"2026-10-21T17:53:05+00:00","sha256":"3180867ceb3a91c6485d76b97e00969902534d6d588a74ecae8fcd81513fdbe3","bytes":249509,"archive_path":"law_id/2026-10-21_date-unknown/IC-67-65_0.pdf","release_label":null,"publisher_last_modified":null,"terms_basis":"not recorded","note":"archived 2026-10-21, original download date unknown"}
+  ]
+}

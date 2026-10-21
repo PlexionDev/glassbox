@@ -25,6 +25,7 @@ import urllib.parse
 from datetime import date
 from pathlib import Path
 
+from pipeline import release_archive
 from pipeline.http import open_url
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,7 +57,9 @@ def _get_json(url: str) -> dict:
     for attempt in range(4):
         try:
             with open_url(url, timeout=60) as r:
-                payload = json.load(r)
+                body = r.read()
+            release_archive.on_fetch(url, body, "pipeline.office_stock")  # the response as fetched (Paul, 2026-10-21)
+            payload = json.loads(body)
             time.sleep(1.0)
             return payload
         except urllib.error.HTTPError as e:

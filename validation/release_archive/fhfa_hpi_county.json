@@ -1,0 +1,8 @@
+{
+  "source_id": "fhfa_hpi_county",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fhfa_hpi_county","file":"hpi_at_county.xlsx","url":"https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx","downloaded_at":"2026-10-16T03:02:30+00:00","download_date":"2026-10-16","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:42+00:00","sha256":"534e9fd3224c4d9365300cc1be471bcfe4455b72311263a35e9cb50adf79afd1","bytes":5334194,"archive_path":"fhfa_hpi_county/2026-10-16/hpi_at_county.xlsx","release_label":"#2af693228a","publisher_last_modified":null,"terms_basis":"#0ab6151c88"},
+    {"source_id":"fhfa_hpi_county","file":"hpi_at_county.xlsx","url":null,"downloaded_at":null,"download_date":null,"date_basis":"unknown","archived_at":"2026-10-21T17:53:05+00:00","sha256":"77e910b86e3261031352916f6722430b40107c3904b521905571a8455208ed89","bytes":139399,"archive_path":"fhfa_hpi_county/2026-10-21_date-unknown/hpi_at_county.xlsx","release_label":"#2af693228a","publisher_last_modified":null,"terms_basis":"#178e5af6dc","note":"archived 2026-10-21, original download date unknown"}
+  ]
+}

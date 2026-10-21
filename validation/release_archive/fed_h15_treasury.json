@@ -1,0 +1,7 @@
+{
+  "source_id": "fed_h15_treasury",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fed_h15_treasury","file":"h15_treasury_daily.csv","url":"https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from=&to=&filetype=csv&label=include&layout=seriescolumn","downloaded_at":"2026-10-15T14:00:37+00:00","download_date":"2026-10-15","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:17+00:00","sha256":"d45b478f86cd8f50997bb81981759c2963e81a5d8e1bb2e5e24b99cc90a2b58b","bytes":455158,"archive_path":"fed_h15_treasury/2026-10-15/h15_treasury_daily.csv","release_label":null,"publisher_last_modified":null,"terms_basis":"#dc33427e36"}
+  ]
+}

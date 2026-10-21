@@ -291,8 +291,11 @@ class Gate:
         tmp = dest.with_suffix(dest.suffix + ".part")
         tmp.write_bytes(body)
         tmp.replace(dest)  # never a truncated file under the final name
-        return {"source_id": src_id, "url": url, "path": dest.name, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
-                "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+        rec = {"source_id": src_id, "url": url, "path": dest.name, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+               "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+        from pipeline import release_archive  # the bytes as fetched, dated, never overwritten (Paul, 2026-10-21)
+        release_archive.record(src_id, dest.name, data=body, url=url, downloaded_at=rec["retrieved_at"], expect_sha256=rec["sha256"])
+        return rec
 
     def fetch(self, src_id: str, url: str, retries: int = 3, getter=None) -> bytes:
         self.allowed(src_id, url)

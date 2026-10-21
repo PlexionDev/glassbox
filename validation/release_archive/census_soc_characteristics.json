@@ -1,0 +1,8 @@
+{
+  "source_id": "census_soc_characteristics",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_soc_characteristics","file":"contractpricesqft_cust.xls","url":null,"downloaded_at":null,"download_date":null,"date_basis":"unknown","archived_at":"2026-10-21T17:53:02+00:00","sha256":"7cfd24aa201ad2e62af9f475b5e2d978ba5e2b70c58eb2f3ee0f9bef790d4fce","bytes":57344,"archive_path":"census_soc_characteristics/2026-10-21_date-unknown/contractpricesqft_cust.xls","release_label":null,"publisher_last_modified":null,"terms_basis":"not recorded","note":"archived 2026-10-21, original download date unknown"},
+    {"source_id":"census_soc_characteristics","file":"squarefeet_cust.xls","url":null,"downloaded_at":null,"download_date":null,"date_basis":"unknown","archived_at":"2026-10-21T17:53:02+00:00","sha256":"81c9156cde3dcfc43e5cc97c827fd83c1f076d5fc621feb6f50ba955c44e5735","bytes":201216,"archive_path":"census_soc_characteristics/2026-10-21_date-unknown/squarefeet_cust.xls","release_label":null,"publisher_last_modified":null,"terms_basis":"not recorded","note":"archived 2026-10-21, original download date unknown"}
+  ]
+}
