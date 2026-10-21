@@ -47,6 +47,8 @@ export interface DrawInputs {
   rentRatio2_4: number; rentRatio5p: number; newSfValueRatio: number; splitValueRatio: number;
   demolition: number; oldHomePriceRatio: number; lots5_19: number; lots20p: number; assemblyPremium: number;
   elevatorPerUnit: number; rehabCost: number; rehabUplift: number; smallLotSqft: number;
+  /** Hard cost ÷ BPS permit valuation (Census: valuations may differ from true cost; direction unverified; pending P2). */
+  hardVsValuation: number;
 }
 
 export interface OptionResult {
@@ -135,6 +137,8 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
   const occupied = cell.existing !== "vacant";
   const demo = occupied ? d.demolition : 0;
   const newValue = c.newHomeValue ?? c.medianValue * d.newSfValueRatio;
+  const hv = d.hardVsValuation; // shown as its own component below
+  const hc = { u1: c.hardPerUnit.u1 * hv, u2: c.hardPerUnit.u2 * hv, u34: c.hardPerUnit.u34 * hv, u5p: c.hardPerUnit.u5p * hv, sqft1: c.hardPerSqft1 * hv };
   let r: Omit<OptionResult, "option" | "feasible" | "H" | "m">;
   switch (o) {
     case "do_nothing": // the outside option: margin 0 by definition (memo §0)
@@ -150,32 +154,33 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
       break;
     }
     case "new_sf":
-      r = forSale(1, c.hardPerUnit.u1, newValue, lot + demo, d.months.sf, c, d, { demolition: demo });
+      r = forSale(1, hc.u1, newValue, lot + demo, d.months.sf, c, d, { demolition: demo });
       break;
     case "lot_split": // the existing home stays on one half; the new half is sold: land is the price of half the lot's land
-      r = forSale(1, c.hardPerUnit.u1, newValue * d.splitValueRatio, 0.5 * c.landPerSqft * c.roomLotSqft, d.months.sf, c, d);
+      r = forSale(1, hc.u1, newValue * d.splitValueRatio, 0.5 * c.landPerSqft * c.roomLotSqft, d.months.sf, c, d);
       break;
     case "adu": // the owner's lot, no land; rents at the ADU ratio (the existing model's ADU terms)
-      r = rental(o, 1, c.hardPerSqft1 * d.aduSqft, c.medianRent * d.aduRentRatio, 0, 0, d.aduMonths, c, d);
+      r = rental(o, 1, hc.sqft1 * d.aduSqft, c.medianRent * d.aduRentRatio, 0, 0, d.aduMonths, c, d);
       break;
     case "duplex":
-      r = rental(o, 2, c.hardPerUnit.u2, c.medianRent * d.rentRatio2_4, lot + demo, 2 * d.parkingPerUnit, d.months.u2_4, c, d, { demolition: demo });
+      r = rental(o, 2, hc.u2, c.medianRent * d.rentRatio2_4, lot + demo, 2 * d.parkingPerUnit, d.months.u2_4, c, d, { demolition: demo });
       break;
     case "fourplex":
-      r = rental(o, 4, c.hardPerUnit.u34, c.medianRent * d.rentRatio2_4, lot + demo, 4 * d.parkingPerUnit, d.months.u2_4, c, d, { demolition: demo });
+      r = rental(o, 4, hc.u34, c.medianRent * d.rentRatio2_4, lot + demo, 4 * d.parkingPerUnit, d.months.u2_4, c, d, { demolition: demo });
       break;
     case "units_5_19": {
       const land = (lot + demo) * d.lots5_19 * d.assemblyPremium;
-      r = rental(o, 12, c.hardPerUnit.u5p, c.medianRent * d.rentRatio5p, land, 12 * d.parkingPerUnit, d.months.u5_19, c, d,
+      r = rental(o, 12, hc.u5p, c.medianRent * d.rentRatio5p, land, 12 * d.parkingPerUnit, d.months.u5_19, c, d,
         { lots_assembled: d.lots5_19, demolition: demo * d.lots5_19 });
       break;
     }
     case "units_20p": {
       const land = (lot + demo) * d.lots20p * d.assemblyPremium;
-      r = rental(o, 30, c.hardPerUnit.u5p + d.elevatorPerUnit, c.medianRent * d.rentRatio5p, land, 30 * d.parkingPerUnit, d.months.u20p, c, d,
+      r = rental(o, 30, hc.u5p + d.elevatorPerUnit, c.medianRent * d.rentRatio5p, land, 30 * d.parkingPerUnit, d.months.u20p, c, d,
         { lots_assembled: d.lots20p, demolition: demo * d.lots20p, code_step_elevator_per_unit: d.elevatorPerUnit });
       break;
     }
   }
+  if (o !== "rehab") r.components.hard_cost_vs_permit_valuation = hv;
   return { option: o, feasible: true, ...r, H, m: margin(r.R, H) };
 }

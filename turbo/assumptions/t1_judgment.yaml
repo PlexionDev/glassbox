@@ -262,3 +262,13 @@ parameters:
     rationale: "Paul's P5 (2026-10-20); centre from Dallas Fed WP 1504 and the Fed's October 2023 Financial Stability Report (docs/TURBO-T0-DESIGN.md §4)."
     evidence: derived
     last_reviewed: 2026-10-20
+  - id: t1_hard_cost_vs_valuation
+    label: "Hard construction cost relative to the BPS permit valuation per unit"
+    value: 1.0
+    distribution: { type: triangular, min: 0.85, mode: 1.0, max: 1.15 }
+    units: ratio
+    source: "Modeling judgment, pending Paul (P2)"
+    citation: "Census BPS methodology: valuations may frequently differ from the true cost of construction (census.gov/construction/bps/methodology.html, read 2026-10-20; validation/turbo/t0_sources.json). No published comparison giving the direction was found and verified."
+    rationale: "Symmetric range because the direction of the difference is not verified; Paul's P2 answer sets it. Shown as its own component, never applied silently."
+    evidence: judgment
+    last_reviewed: 2026-10-20

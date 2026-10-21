@@ -3,7 +3,8 @@
  * nothing is adopted, nothing is read by production, goldens are untouched (docs/TURBO-T0-DESIGN.md; docs/TURBO-BUILD.md §3).
  *
  * What:   Reads the processed tables (ACS, BPS permit valuations, county land area, Treasury yields), FHFA land prices
- *         (--land-dir; the official June 2024 file as built by adapters/national/fhfa_land.py), the pooled fee table
+ *         (data/frozen/fhfa_land/fhfa_land_county.parquet: version 4.0, June 2024, acquired through pipeline.run and the source
+ *         guard, its SHA-256 checked against data/frozen/manifest.json before use), the pooled fee table
  *         (assumptions/fees_pooled.json) and the parameters (production assumption files for shared terms, and
  *         turbo/assumptions/t1_judgment.yaml for the labeled judgment ranges pending Paul). For each county, lot cell and
  *         option it evaluates turbo/src/options.ts over the draws and writes, per option, R, H and m (p10 / p50 / p90),
@@ -11,9 +12,10 @@
  * Integrity: masked states (validation/no_inspection.json) are refused before anything is read; sealed county-years
  *         are dropped from the permit table (cli/sealed.ts); the locked test set is not read.
  * Output: outputs/turbo/t1_<fips>.json (full, git-ignored) and validation/turbo/t1_slice_<fips>.json (a summary).
- * Usage:  node cli/turbo-t1.ts --state 42 [--draws 400] [--treasury-shift 0.01] [--land-dir <dir>]
+ * Usage:  node cli/turbo-t1.ts --state 42 [--draws 400] [--treasury-shift 0.01] [--land-file <parquet>]
  */
 
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
@@ -24,12 +26,12 @@ import { dropSealed } from "./sealed.ts";
 import { CELLS, OPTIONS, evaluate, type CountyInputs, type DrawInputs, type OptionId } from "../turbo/src/options.ts";
 
 const { values } = parseArgs({ options: { state: { type: "string" }, draws: { type: "string", default: "400" }, seed: { type: "string", default: "20261020" },
-  "treasury-shift": { type: "string", default: "0" }, "land-dir": { type: "string", default: "outputs/golden/fixture-data/processed" }, "data-dir": { type: "string", default: "data/processed" } } });
+  "treasury-shift": { type: "string", default: "0" }, "land-file": { type: "string", default: "data/frozen/fhfa_land/fhfa_land_county.parquet" }, "data-dir": { type: "string", default: "data/processed" } } });
 const STATE = values.state ?? "";
 if (!/^\d{2}$/.test(STATE)) throw new Error("--state <2-digit FIPS>");
 if (isMasked(STATE)) throw new Error(`state ${STATE} is under the no-inspection rule (D-157): T1 is not run for it`);
 const DRAWS = Number(values.draws), SEED = Number(values.seed), SHIFT = Number(values["treasury-shift"]);
-const DATA = values["data-dir"]!, LAND = values["land-dir"]!;
+const DATA = values["data-dir"]!, LAND_FILE = values["land-file"]!;
 
 const num = (x: unknown) => (x == null || x === "" ? NaN : Number(x));
 async function read<T>(dir: string, table: string): Promise<T[]> {
@@ -53,7 +55,12 @@ async function main(): Promise<void> {
   const { rows: permits, dropped } = dropSealed(permitsAll);
   const lastYear = Math.max(...permits.map((r) => r.year));
   const recent = permits.filter((r) => r.year > lastYear - 3);
-  const land = new Map((await read<Record<string, unknown>>(LAND, "fhfa_land_county")).map((r) => [String(r.geoid), r]));
+  // D-240: the dated FHFA vintage, checked against its recorded SHA-256 before use.
+  const man = JSON.parse(readFileSync("data/frozen/manifest.json", "utf8")) as { files: { file: string; sha256: string }[] };
+  const entry = man.files.find((f) => f.file === LAND_FILE);
+  if (!entry || createHash("sha256").update(readFileSync(LAND_FILE)).digest("hex") !== entry.sha256)
+    throw new Error(`${LAND_FILE}: not listed in data/frozen/manifest.json or its SHA-256 does not match (D-240)`);
+  const land = new Map(((await parquetReadObjects({ file: await asyncBufferFromFile(LAND_FILE) })) as Record<string, unknown>[]).map((r) => [String(r.geoid), r]));
   const rates = (await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>(DATA, "treasury_yields_annual"))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
   const T0 = Number(rates.at(-1)!.ust_10y_pct) / 100;
@@ -72,9 +79,9 @@ async function main(): Promise<void> {
   const sources: Record<string, string> = {
     medianValue: "ACS 5-year median_value_usd (data/processed/acs5_housing)", newHomeValue: "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
     medianRent: "ACS median_gross_rent_usd", ptaxRate: "ACS median_real_estate_taxes_usd ÷ median_value_usd",
-    hardPerUnit: `BPS county valuation ÷ units by structure type, ${lastYear - 2}–${lastYear}, imputed estimates, sealed county-years dropped (${dropped} rows); state level where a county has fewer than 10 units of a type`,
+    hardPerUnit: `BPS county valuation ÷ units by structure type (Census: valuations may differ from true cost; multiplied by t1_hard_cost_vs_valuation, shown as a component), ${lastYear - 2}–${lastYear}, imputed estimates, sealed county-years dropped (${dropped} rows); state level where a county has fewer than 10 units of a type`,
     hardPerSqft1: "BPS 1-unit valuation per unit ÷ FHFA typical interior square feet (state median where missing)",
-    landPerSqft: `FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, read from ${LAND}; state median where missing)`,
+    landPerSqft: `FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, ${LAND_FILE}, SHA-256 checked; state median where missing)`,
     roomLotSqft: "FHFA typical lot size, at least 5,000 sq ft", feePerUnit: "pooled county fee (assumptions/fees_pooled.json, E-101) at each draw",
     treasury: `10-year Treasury, ${rates.at(-1)!.year} annual average (treasury_yields_annual), plus --treasury-shift ${SHIFT}`,
   };
@@ -110,7 +117,7 @@ async function main(): Promise<void> {
     rentRatio2_4: g("t1_rent_ratio_2_4")[d]!, rentRatio5p: g("t1_rent_ratio_5p")[d]!, newSfValueRatio: g("t1_new_sf_value_ratio")[d]!,
     splitValueRatio: g("t1_split_value_ratio")[d]!, demolition: g("t1_demolition_per_project")[d]!, oldHomePriceRatio: g("t1_old_home_price_ratio")[d]!,
     lots5_19: g("t1_lots_5_19")[d]!, lots20p: g("t1_lots_20p")[d]!, assemblyPremium: g("t1_assembly_premium")[d]!, elevatorPerUnit: g("t1_elevator_per_unit")[d]!,
-    rehabCost: g("t1_rehab_cost")[d]!, rehabUplift: g("t1_rehab_value_uplift")[d]!, smallLotSqft: g("t1_small_lot_sqft")[d]!,
+    rehabCost: g("t1_rehab_cost")[d]!, hardVsValuation: g("t1_hard_cost_vs_valuation")[d]!, rehabUplift: g("t1_rehab_value_uplift")[d]!, smallLotSqft: g("t1_small_lot_sqft")[d]!,
   });
   const draws = Array.from({ length: DRAWS }, (_, d) => drawAt(d));
 

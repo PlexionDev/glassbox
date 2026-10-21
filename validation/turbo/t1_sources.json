@@ -1,0 +1,33 @@
+{
+ "decision": "D-240",
+ "read": [
+  {
+   "id": "bps_methodology",
+   "url": "https://www.census.gov/construction/bps/methodology.html",
+   "date": "2026-10-20",
+   "publisher": "U.S. Census Bureau, BPS: how the data are collected",
+   "quote": "valuations may frequently differ from the true cost of construction",
+   "note": "no direction given; also: valuations missing from a report are imputed from the region's average cost per unit for the structure type",
+   "terms_basis": "sources.yaml:census_bps_county",
+   "robots": "allowed"
+  },
+  {
+   "id": "bps_definitions_valuation",
+   "url": "https://www.census.gov/construction/bps/definitions.html",
+   "date": "2026-10-20",
+   "publisher": "U.S. Census Bureau, BPS definitions",
+   "quote": "the estimated value of the residential structure as shown on the building permit",
+   "terms_basis": "sources.yaml:census_bps_county",
+   "robots": "allowed"
+  }
+ ],
+ "not_found": "no published comparison of permit valuations with actual construction costs was found and verified; the direction of the difference stays judgment (t1_hard_cost_vs_valuation, pending P2)",
+ "fhfa_land_vintage": {
+  "file": "data/frozen/fhfa_land/fhfa_land_county.parquet",
+  "raw_url": "https://www.fhfa.gov/document/land-prices_2024_20_june.xlsx",
+  "raw_sha256": "3db67f331d609117ef52adab6068f18eb1184f821ed750af2517d03f047b618b",
+  "fetched_at": "2026-10-21T01:23:29+00:00",
+  "rows": 2444,
+  "vs_golden_fixture": "all 74 fixture counties (64 Pennsylvania, 10 New Hampshire) identical on every column"
+ }
+}

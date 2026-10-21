@@ -28,9 +28,9 @@
   "newHomeValue": "ACS median_value_built_2020_later_usd (null where not published: t1_new_sf_value_ratio × median value)",
   "medianRent": "ACS median_gross_rent_usd",
   "ptaxRate": "ACS median_real_estate_taxes_usd ÷ median_value_usd",
-  "hardPerUnit": "BPS county valuation ÷ units by structure type, 2023–2025, imputed estimates, sealed county-years dropped (0 rows); state level where a county has fewer than 10 units of a type",
+  "hardPerUnit": "BPS county valuation ÷ units by structure type (Census: valuations may differ from true cost; multiplied by t1_hard_cost_vs_valuation, shown as a component), 2023–2025, imputed estimates, sealed county-years dropped (0 rows); state level where a county has fewer than 10 units of a type",
   "hardPerSqft1": "BPS 1-unit valuation per unit ÷ FHFA typical interior square feet (state median where missing)",
-  "landPerSqft": "FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, read from outputs/golden/fixture-data/processed; state median where missing)",
+  "landPerSqft": "FHFA land value per acre ÷ 43,560 (fhfa_land_county, version 4.0 June 2024, data/frozen/fhfa_land/fhfa_land_county.parquet, SHA-256 checked; state median where missing)",
   "roomLotSqft": "FHFA typical lot size, at least 5,000 sq ft",
   "feePerUnit": "pooled county fee (assumptions/fees_pooled.json, E-101) at each draw",
   "treasury": "10-year Treasury, 2025 annual average (treasury_yields_annual), plus --treasury-shift 0"
@@ -67,7 +67,7 @@
   },
   "adu": {
    "county_cells": 134,
-   "median_of_cell_median_margin": -0.751,
+   "median_of_cell_median_margin": -0.737,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0.015,
    "median_share_of_draws_with_positive_margin": 0
@@ -88,29 +88,30 @@
   },
   "fourplex": {
    "county_cells": 402,
-   "median_of_cell_median_margin": -1.274,
+   "median_of_cell_median_margin": -1.268,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   },
   "units_5_19": {
    "county_cells": 402,
-   "median_of_cell_median_margin": -1.147,
+   "median_of_cell_median_margin": -1.144,
    "share_of_cells_with_no_margin_at_the_median": 0,
-   "share_of_cells_with_median_margin_above_0": 0,
+   "share_of_cells_with_median_margin_above_0": 0.002,
    "median_share_of_draws_with_positive_margin": 0
   },
   "units_20p": {
    "county_cells": 402,
-   "median_of_cell_median_margin": -1.157,
+   "median_of_cell_median_margin": -1.156,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0,
    "median_share_of_draws_with_positive_margin": 0
   }
  },
  "best_option_by_cell_median_margin": {
-  "do_nothing": 365,
+  "do_nothing": 364,
   "new_sf": 25,
+  "units_5_19": 1,
   "rehab": 6,
   "lot_split": 6
  }
