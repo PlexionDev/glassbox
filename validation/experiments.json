@@ -5976,6 +5976,20 @@
    "rule": "KEEP only if no range or assumption changes (field diff) and the headline-P50 tests pass.",
    "registered": "2026-10-19",
    "decisions": "D-230"
+  },
+  {
+   "id": "E-170",
+   "date": "2026-10-20",
+   "stage": "Judge-sweep bug fixes (D-239; coordinator 2026-10-20)",
+   "title": "Output-only bug fixes from the judge sweep: a failed district identity fails that output, not the state run; chambers without districts skipped; BPS pseudo-counties shared by district population; commercial land marks counties without ACS as not estimated; fee companion and dropped counties disclosed",
+   "hypothesis": "Coordinator (2026-10-20): fix the sweep's genuine bugs. DC, NE, ME, NM and OR (and one masked state) produced no run at all because the district-sum identity threw; commercial land by right threw on a county without ACS; the fee companion was absent without a reason; dropped counties carried no disclosure.",
+   "role": "validation",
+   "change": "cli/district-increments.ts: a chamber with no districts is skipped and listed; counties with an increment but no district part (BPS pseudo-counties, FIPS ending 000) are shared by each district's share of the state's population (ACS county parts). cli/demographics-county.ts: district parts carry their population. cli/run.ts: a failed district identity withholds that output's district figures with a reason (failed_outputs) instead of throwing; commercial land gives counties without ACS no parcels and lists them as not estimated; not_estimated_outputs marks the fee companion where no documented fee sample exists; excluded_counties_summary discloses what dropped counties permitted. tools/judge_sweep.py reads the new marker.",
+   "decisions": "D-239",
+   "expected": "Golden field diff, live and fixtures: no existing field changes or is removed; new fields only (not_estimated_outputs, excluded_counties_summary; in golden states without pseudo-counties no district field changes); the five failing states run; masked states pass/fail only.",
+   "rule": "KEEP only if no existing golden field changes in either mode and make test passes; REJECT otherwise.",
+   "registered": "2026-10-20",
+   "decision": "pending"
   }
  ]
 }
