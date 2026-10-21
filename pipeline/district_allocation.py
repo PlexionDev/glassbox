@@ -18,7 +18,7 @@ score:  held-out window 2020-2024, on the district-level units (a test of the pl
 Seals:  rows of sealed counties (validation/sealed_county_years.json, every year) and sealed places
         (validation/retrocasts/fresh_cases.json sealed_places) are discarded on their identifiers before any value is
         read; no-inspection states (D-157) are left out of the fit and the score.
-Usage:  uv run python -m pipeline.district_allocation fit|score
+Usage:  uv run python -m pipeline.district_allocation fit|score|fit-hurdle|score-hurdle (E-175: the hurdle split, validation/district_allocation_hurdle.json)
 """
 
 from __future__ import annotations
@@ -197,11 +197,134 @@ def score() -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["fit", "score"])
+    ap.add_argument("step", choices=["fit", "score", "fit-hurdle", "score-hurdle"])
     a = ap.parse_args()
+    if a.step in ("fit-hurdle", "score-hurdle"):
+        rep = fit_hurdle() if a.step == "fit-hurdle" else score_hurdle()
+        print(json.dumps({k: v for k, v in rep.items() if k in ("zero_logit", "kappa_positive", "places", "score")}, indent=1))
+        return 0
     rep = fit() if a.step == "fit" else score()
     print(json.dumps({k: rep[k] for k in ("kappa", "places", "counties")} | ({"score": rep["score"]} if "score" in rep else {}), indent=1))
     return 0
+
+
+
+# ------------------------------------------------------------------------------------------------ E-175: hurdle split
+OUT_HURDLE = ROOT / "validation/district_allocation_hurdle.json"
+HURDLE_SIMS = 1000
+
+
+def _logit_fit(xs: list[float], ys: list[int]) -> tuple[float, float]:
+    """Logistic regression y ~ a + b x by Newton's method (two parameters; no dependency)."""
+    a = b = 0.0
+    for _ in range(50):
+        ga = gb = haa = hab = hbb = 0.0
+        for x, y in zip(xs, ys):
+            p = 1 / (1 + math.exp(-(a + b * x)))
+            w = p * (1 - p)
+            ga += y - p
+            gb += (y - p) * x
+            haa += w
+            hab += w * x
+            hbb += w * x * x
+        det = haa * hbb - hab * hab
+        if det <= 0:
+            break
+        da, db = (hbb * ga - hab * gb) / det, (haa * gb - hab * ga) / det
+        a, b = a + da, b + db
+        if abs(da) + abs(db) < 1e-9:
+            break
+    return a, b
+
+
+def p_zero(lam: float, ab: tuple[float, float]) -> float:
+    x = math.log(max(lam, 1e-6))
+    return 1 / (1 + math.exp(-(ab[0] + ab[1] * x)))
+
+
+def fit_hurdle() -> dict:
+    if OUT_HURDLE.exists() and "score" in json.loads(OUT_HURDLE.read_text()):
+        raise SystemExit("validation/district_allocation_hurdle.json already holds a score (E-175 rule)")
+    df = read_places(range(FIT_WINDOWS[0][0], FIT_WINDOWS[-1][1] + 1))
+    cls = county_class()
+    xs, ys = defaultdict(list), defaultdict(list)
+    num, den = defaultdict(float), defaultdict(float)
+    n_pos = defaultdict(int)
+    for win in FIT_WINDOWS:
+        sh = shares(df, win)
+        for county, g in sh.group_by("county"):
+            c = cls.get(county[0], "rural")
+            rows = g.to_dicts()
+            for r in rows:
+                lam = r["p"] * r["cu"]
+                for k in (c, "all"):
+                    xs[k].append(math.log(max(lam, 1e-6)))
+                    ys[k].append(1 if r["units"] == 0 else 0)
+            pos = [r for r in rows if r["units"] > 0]
+            if len(pos) < 2:
+                continue
+            ppos = sum(r["p"] for r in pos)
+            for r in pos:
+                q = r["p"] / ppos
+                for k in (c, "all"):
+                    num[k] += q * (1 - q)
+                    den[k] += (r["s"] - q) ** 2
+                    n_pos[k] += 1
+    zero = {k: _logit_fit(xs[k], ys[k]) for k in xs}
+    kappa = {k: max(0.5, num[k] / den[k] - 1) for k in num if den[k] > 0}
+    rep = {"experiment": "E-175", "decision": "D-241", "fit_windows": FIT_WINDOWS,
+           "zero_logit": {k: [round(v[0], 4), round(v[1], 4)] for k, v in sorted(zero.items())},
+           "zero_logit_note": "P(no permits in the window) = 1 / (1 + exp(-(a + b log(expected permits)))), expected permits = population share x county permits",
+           "kappa_positive": {k: round(v, 3) for k, v in sorted(kappa.items())},
+           "places": {k: len(v) for k, v in sorted(xs.items())}, "places_with_permits": dict(sorted(n_pos.items())),
+           "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out"}
+    OUT_HURDLE.write_text(json.dumps(rep, indent=1) + "\n")
+    return rep
+
+
+def score_hurdle() -> dict:
+    import random
+    rep = json.loads(OUT_HURDLE.read_text())
+    if "score" in rep:
+        raise SystemExit("already scored once (E-175)")
+    df = read_places(range(SCORE_WINDOW[0], SCORE_WINDOW[1] + 1))
+    cls = county_class()
+    units = wholly_in_one_district()
+    rng = random.Random(175)
+    hit, n = defaultdict(int), defaultdict(int)
+    sh = shares(df, SCORE_WINDOW)
+    for county, g in sh.group_by("county"):
+        rows = g.to_dicts()
+        test = [i for i, r in enumerate(rows) if r["fips_place"] in units]
+        if not test:
+            continue
+        c = cls.get(county[0], "rural")
+        ab = tuple(rep["zero_logit"].get(c, rep["zero_logit"]["all"]))
+        kap = rep["kappa_positive"].get(c, rep["kappa_positive"]["all"])
+        pz = [p_zero(r["p"] * r["cu"], ab) for r in rows]
+        sims = {i: [] for i in test}
+        for _ in range(HURDLE_SIMS):
+            pos = [j for j in range(len(rows)) if rng.random() >= pz[j]]
+            if not pos:
+                pos = list(range(len(rows)))
+            ppos = sum(rows[j]["p"] for j in pos)
+            gs = {j: rng.gammavariate(max(kap * rows[j]["p"] / ppos, 1e-9), 1.0) for j in pos}
+            tot = sum(gs.values())
+            for i in test:
+                sims[i].append(gs.get(i, 0.0) / tot if tot > 0 else (rows[i]["p"] / ppos if i in gs else 0.0))
+        for i in test:
+            xs = sorted(sims[i])
+            lo, hi = xs[int(0.1 * HURDLE_SIMS)], xs[int(0.9 * HURDLE_SIMS) - 1]
+            inside = lo - 1e-12 <= rows[i]["s"] <= hi + 1e-12
+            for key in (c, "all"):
+                n[key] += 1
+                hit[key] += inside
+    cov = {k: round(hit[k] / n[k], 4) for k in n}
+    ok = 0.70 <= cov.get("all", 0) <= 0.90 and all(0.67 <= v <= 0.93 for k, v in cov.items() if k != "all")
+    rep["score"] = {"window": SCORE_WINDOW, "units": "places wholly inside one state House district (2020 blocks)", "n": dict(n),
+                    "coverage_80": cov, "sims_per_county": HURDLE_SIMS, "rule": "pooled 70-90%; each class 67-93% (D-211 state margin)", "pass": bool(ok)}
+    OUT_HURDLE.write_text(json.dumps(rep, indent=1) + "\n")
+    return rep
 
 
 if __name__ == "__main__":

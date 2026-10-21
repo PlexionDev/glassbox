@@ -1,0 +1,52 @@
+{
+ "experiment": "E-175",
+ "decision": "D-241",
+ "fit_windows": [
+  [
+   2010,
+   2014
+  ],
+  [
+   2015,
+   2019
+  ]
+ ],
+ "zero_logit": {
+  "all": [
+   0.665,
+   -0.9166
+  ],
+  "rural": [
+   0.7083,
+   -0.986
+  ],
+  "suburban": [
+   0.8067,
+   -0.9604
+  ],
+  "urban": [
+   1.2636,
+   -0.8014
+  ]
+ },
+ "zero_logit_note": "P(no permits in the window) = 1 / (1 + exp(-(a + b log(expected permits)))), expected permits = population share x county permits",
+ "kappa_positive": {
+  "all": 5.458,
+  "rural": 4.719,
+  "suburban": 8.316,
+  "urban": 12.769
+ },
+ "places": {
+  "all": 34875,
+  "rural": 20824,
+  "suburban": 11499,
+  "urban": 2552
+ },
+ "places_with_permits": {
+  "all": 28706,
+  "rural": 16141,
+  "suburban": 10360,
+  "urban": 2205
+ },
+ "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out"
+}
