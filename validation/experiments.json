@@ -6135,6 +6135,40 @@
    }
   },
   {
+   "id": "E-174",
+   "date": "2026-10-21",
+   "stage": "Turbocharger T3 validation (D-240; coordinator 2026-10-21; national scope approved by Paul 2026-10-21)",
+   "role": "validation",
+   "title": "Turbocharger layer back-tested nationally: building-type mix, pass-through, levels rate response, 2021→2023 rate check, no-apartments check and four tuning retrocasts (renumbered from E-172, held by D-241)",
+   "hypothesis": "The option-economics layer (T1) with Paul's zoning categories and the nested choice (T2), anchored to each county's own pre-origin building-type mix, forecasts the 1, 2 and 3-4 unit mix and level no worse than persistence, and its response to the realized Treasury path improves on the current model's levels and on the builder rule.",
+   "change": "None to production. validation/turbo/t3_prereg.json, cli/turbo-t3.ts, turbo/src/t3.ts, tools/turbo_t3_acs.py (ACS 2011 and 2013-2020 county releases through the checked pipeline, not committed), tools/turbo_t3_stable.py. Origins 2012 and 2014-2021, 45 states (masked states never run; Connecticut not scored; Louisiana and Wisconsin missing at three origins, declared).",
+   "expected": "Registered in validation/turbo/t3_prereg.json (pushed 62cdee79, 2026-10-21T10:11Z, before any score).",
+   "rule": "Adopt only if the primary D-211 gates against persistence pass at county and state level, the rate check passes, the no-apartments checks pass, and Paul approves; pass-through centre by §9.4a.",
+   "registered": "2026-10-21",
+   "before": {
+    "comparator": "persistence (primary); current model (levels); builder rule (rate check)",
+    "county_is80": 3.0724,
+    "county_bias": 0.0967,
+    "county_cov80": 0.8482,
+    "state_is80": 1.889,
+    "levels_county_is80": 3.0388,
+    "rate_mean_is": 0.8722
+   },
+   "after": {
+    "county_is80": 4.3911,
+    "county_bias": -0.1549,
+    "county_cov80": 0.6136,
+    "state_is80": 1.9917,
+    "levels_county_is80": 3.1341,
+    "rate_inside_share": 0.714,
+    "rate_mean_is": 1.4494
+   },
+   "decision": "reject",
+   "note": "Not adopted. Primary gates fail: county 80% interval score 4.39 vs persistence 3.07, bias -0.155 vs 0.097, coverage 61% vs 85% (3-4 units worst: coverage 31%); state level fails on interval score (1.99 vs 1.89) though the missing-middle state rows pass. Pass-through: neither end beats 0.75 (k 1.0 better by 0.7%, inside the 1% margin), centre stays 0.75. Levels rate response vs the current model fails (interval score 3.13 vs 3.04, bias 0.265 vs 0.214). Rate check fails: inside the layer's range in 30 of 42 states (71%; the 42 with stable reporting counties: ME, NH and VT have none) but interval score 1.45 vs the builder rule's 0.87 (layer median change -0.33 vs observed -0.22). No-apartments: pass (by construction: the layer emits no 5+ units on single-family lots). Retrocasts (tuning, informational): better than the current model for Portland (log error -1.34 vs -2.07; interval score 3.52 vs 14.06); California ADUs better on interval score (1.30 vs 3.15) with log errors about equal in size (-0.82 vs +0.77); further for Minneapolis (-2.23 vs -0.35) and Austin (-3.16 vs -0.84). validation/turbo/t3_results.json.",
+   "decisions": "D-240",
+   "closed": "2026-10-21"
+  },
+  {
    "id": "E-175",
    "date": "2026-10-21",
    "stage": "Zero-inflated district split (D-241; Paul 2026-10-21)",
@@ -6298,6 +6332,40 @@
    "decision": "keep",
    "note": "Scored once after the registration push (2026-10-21T11:52:20Z, 0d2022c0); passed every part of the rule; adopted; the label is lifted for runs carrying E-177.",
    "closed": "2026-10-21"
+  },
+  {
+   "id": "E-178",
+   "date": "2026-10-21",
+   "stage": "Turbocharger T3b, the second registered attempt (D-240; Paul 2026-10-21)",
+   "role": "validation",
+   "title": "T3b: the layer re-registered after T3's failure: each county's own building-type history as anchor, a thin-comps brake, a wider spread grid, pass-through over the T0 evidence range (second look, disclosed)",
+   "hypothesis": "Designed after T3's failure was seen, from the diagnosis on development data (docs/TURBO-T3-DIAGNOSIS.md): anchoring on own history and braking legalised 2-4 units where comps are thin removes T3's too-high 2 and 3-4 unit estimates, and a wider spread grid lets the fit weaken the rate response.",
+   "change": "None to production. validation/turbo/t3b_prereg.json, cli/turbo-t3b.ts; brake parameter fixed on the tuning retrocasts before registration (comps_full_per_1000 = 400).",
+   "expected": "Registered in validation/turbo/t3b_prereg.json, pushed before any T3b score.",
+   "rule": "Same as T3 (E-174): adopt only if the primary D-211 gates against persistence pass at county and state level, the rate check passes and the no-apartments checks pass, and Paul approves; if it fails, shelve the layer as a disclosed diagnostic.",
+   "registered": "2026-10-21",
+   "decision": "reject",
+   "decisions": "D-240",
+   "closed": "2026-10-21",
+   "before": {
+    "comparator": "persistence (primary); current model (levels); builder rule (rate check)",
+    "county_is80": 3.0724,
+    "county_bias": 0.0967,
+    "county_cov80": 0.8482,
+    "state_is80": 1.889,
+    "levels_county_is80": 3.0388,
+    "rate_mean_is": 0.8722
+   },
+   "after": {
+    "county_is80": 3.3152,
+    "county_bias": 0.0554,
+    "county_cov80": 0.6499,
+    "state_is80": 1.8945,
+    "levels_county_is80": 3.0754,
+    "rate_inside_share": 0.929,
+    "rate_mean_is": 0.9189
+   },
+   "note": "Not adopted; the layer is shelved as a disclosed diagnostic (Paul, 2026-10-21). Scored once after the pushed registration (d6ed0ad8, 2026-10-21T12:11:16Z); results record code commit 34589be9 and the registration SHA-256. Primary gates against persistence fail at county level (80% interval score 3.32 vs 3.07; coverage 65% vs 85%, 3-4 units 29%; bias passes, 0.055 vs 0.097); at state level the interval score and coverage pass (1.89 vs 1.89; 87% vs 89%) and bias fails (0.165 vs 0.152, 2-SE guard). Levels rate response vs the current model fails (3.08 vs 3.04). Rate check fails: inside the layer's range in 39 of 42 states (93%) but interval score 0.92 vs the builder rule's 0.87. No-apartments: pass (by construction). Retrocasts (tuning; the three 2-4 cases set the brake): Portland -1.05 vs -2.07, Minneapolis +0.65 vs -0.35, Austin -0.51 vs -0.84, California ADUs -0.33 vs +0.77 (log error, layer vs current model); interval scores Portland 3.34 vs 14.06, Minneapolis 3.44 vs 2.40, Austin 3.07 vs 2.36, California ADUs 0.85 vs 3.15. validation/turbo/t3b_results.json."
   }
  ]
 }

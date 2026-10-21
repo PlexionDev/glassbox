@@ -1,0 +1,88 @@
+{
+ "what": "T3 diagnosis on development data (docs/TURBO-T3-DIAGNOSIS.md)",
+ "anchors_and_thin_rule": {
+  "county_origins": 21397,
+  "share_thin_by_type": {
+   "u1": 0.29,
+   "u2": 0.857,
+   "u34": 0.878
+  },
+  "own_history_zero": {
+   "u2": 0.584,
+   "u34": 0.709
+  },
+  "own_zero_but_target_positive": {
+   "u2": 0.9,
+   "u34": 0.917
+  },
+  "thin_u34_median_log_ratio_target_to_own": 0.442,
+  "aggregate_u34_target_vs_own": {
+   "own_per_year": 109732,
+   "target_per_year": 134166,
+   "share_of_1_4_own": 0.022,
+   "share_of_1_4_target": 0.027
+  }
+ },
+ "anchors_applied_origin_2019": {
+  "counties": 2412,
+  "share_origin_within_1pct_of_target": 0.799,
+  "ownerFloored": 20010,
+  "notConverged": 9276,
+  "draws_per_county": 100
+ },
+ "rate_response": {
+  "layer_origin_2019_plus_1pt": {
+   "median_county_log_change": -0.244,
+   "aggregate_log_change": -0.172,
+   "median_county_without_owner_channel": -0.251,
+   "owner_channel_share_of_origin_units": 0.055,
+   "owner_channel_log_change": -0.016
+  },
+  "history_2001_2011": {
+   "slope_log_change_per_point": 0.091,
+   "years": 11,
+   "note": "national 1-4 unit permits; a bust-dominated window, so the slope mixes the rate effect with the cycle"
+  }
+ },
+ "borrowed_single_family_constant": {
+  "portland_rip_2020": {
+   "actual_2_4_units": 315,
+   "layer_median_borrowed_constant": 1328,
+   "layer_median_own_constants": 1328,
+   "constants_median": {
+    "u1": -6.976,
+    "u2": 2.699,
+    "u34": 1.021
+   },
+   "county_own_2_4_permits_3yr": 552,
+   "acs_2_4_unit_homes_per_1000": 92.162,
+   "uncapped": true
+  },
+  "mpls_2040_2019": {
+   "actual_2_4_units": 266,
+   "layer_median_borrowed_constant": 10819,
+   "layer_median_own_constants": 131,
+   "constants_median": {
+    "u1": 2.098,
+    "u2": -0.26,
+    "u34": -0.463
+   },
+   "county_own_2_4_permits_3yr": 149,
+   "acs_2_4_unit_homes_per_1000": 59.158,
+   "uncapped": true
+  },
+  "austin_home_2023": {
+   "actual_2_4_units": 507,
+   "layer_median_borrowed_constant": 23808,
+   "layer_median_own_constants": 380,
+   "constants_median": {
+    "u1": 8.072,
+    "u2": 5.863,
+    "u34": 5.376
+   },
+   "county_own_2_4_permits_3yr": 1075,
+   "acs_2_4_unit_homes_per_1000": 63.771,
+   "uncapped": true
+  }
+ }
+}

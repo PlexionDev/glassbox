@@ -13,7 +13,11 @@ import { countyFeeDraws, drawParameters, get, makeRng, quantile, sample, validat
 import { dropSealed } from "../../cli/sealed.ts";
 import { CELLS, evaluate, ownerChannelDraws, type CountyInputs, type DrawInputs } from "./options.ts";
 
-export interface T1Options { state: string; draws: number; seed: number; shift: number; dataDir: string; landFile: string }
+export interface T1Options { state: string; draws: number; seed: number; shift: number; dataDir: string; landFile: string;
+  /** T3 (E-174): multiplies each county's FHFA land price, to carry the 2024 cross-section back to an origin year. */
+  landScale?: (geoid: string) => number;
+  /** T3 (E-174): counties whose permit rows must not enter the state valuation per unit (the locked demand counties). */
+  excludeFromState?: Set<string> }
 
 export const num = (x: unknown) => (x == null || x === "" ? NaN : Number(x));
 export async function read<T>(dir: string, table: string): Promise<T[]> {
@@ -61,7 +65,7 @@ export async function loadT1Inputs(opt: T1Options) {
     const v = rows.reduce((a, r) => a + (num(r[`value_${t}`]) || 0), 0), u = rows.reduce((a, r) => a + (num(r[`units_${t}`]) || 0), 0);
     return { perUnit: u > 0 ? v / u : NaN, units: u };
   };
-  const stateHard = Object.fromEntries(["1", "2", "34", "5p"].map((t) => [t, perUnit(recent, t).perUnit]));
+  const stateHard = Object.fromEntries(["1", "2", "34", "5p"].map((t) => [t, perUnit(opt.excludeFromState ? recent.filter((r) => !opt.excludeFromState!.has(String(r.geoid))) : recent, t).perUnit]));
   const stateInterior = med([...land.values()].filter((r) => String(r.geoid).startsWith(STATE)).map((r) => num(r.interior_sqft)));
   const stateLandSqft = med([...land.values()].filter((r) => String(r.geoid).startsWith(STATE)).map((r) => num(r.land_value_per_acre) / 43560));
   const stateLot = med([...land.values()].filter((r) => String(r.geoid).startsWith(STATE)).map((r) => num(r.lot_size_sqft)));
@@ -93,7 +97,7 @@ export async function loadT1Inputs(opt: T1Options) {
       medianRent: num(a.median_gross_rent_usd), incomeMedian: num(a.median_household_income_usd), incomeP80: num(a.household_income_p80_usd), ptaxRate: num(a.median_real_estate_taxes_usd) / num(a.median_value_usd),
       hardPerUnit: { u1: hp("1"), u2: hp("2"), u34: hp("34"), u5p: hp("5p") },
       hardPerSqft1: hp("1") / (Number.isFinite(interior) ? interior : stateInterior),
-      landPerSqft: L && Number.isFinite(num(L.land_value_per_acre)) ? num(L.land_value_per_acre) / 43560 : stateLandSqft,
+      landPerSqft: (L && Number.isFinite(num(L.land_value_per_acre)) ? num(L.land_value_per_acre) / 43560 : stateLandSqft) * (opt.landScale ? opt.landScale(geoid) : 1),
       roomLotSqft: Math.max(5000, L && Number.isFinite(num(L.lot_size_sqft)) ? num(L.lot_size_sqft) : stateLot),
     } };
   }).filter((c) => Number.isFinite(c.base.medianValue) && Number.isFinite(c.base.medianRent));
