@@ -325,6 +325,9 @@ class Judge:
         else:
             scen = {s["scenario"]: s for s in c0.get("scenarios", [])}
             marked = {x.get("output"): x.get("reason") for x in c0.get("not_estimated_outputs") or []}  # D-239 markers
+            bl = c0.get("baseline")  # D-241: the baseline is judged like an output (blank checks only; it is not an increment)
+            self.entry(st, "baseline", None, f"{st}_c0", bl, (bl or {}).get("five_year_total"), bl is not None, [],
+                       adds_only=False, absent=bl is None, context=True)
             for b in BENCH:
                 s = scen.get(b)
                 self.entry(st, b, None, f"{st}_c0", s, (s or {}).get("increment_vs_baseline", {}).get("five_year_total"),
@@ -751,6 +754,7 @@ class Judge:
             # D-239 (7): outputs that would show only 'limited' (a grade with no number). In runs: the C2 check. In the
             # lever catalog: levers not estimated anywhere whose catalog grade is limited (documentation shows a grade
             # and the reason they are not modeled, no number).
+            "required_blanks": self.required_blanks(),
             "limited_only": {"run_blocks_c2_flags": sum(f["rule"] == "C2" for f in self.flags),
                              "catalog_levers_not_estimated_graded_limited": sum(1 for x in catalog if x["grade"] == "limited"),
                              "catalog_levers_not_estimated": len(catalog)},
@@ -794,6 +798,32 @@ class Judge:
                       "ratio_min": round(rat[0], 2), "ratio_median": round(rat[len(rat) // 2], 2), "ratio_max": round(rat[-1], 2),
                       "max_over_min": round(rat[-1] / rat[0], 1) if rat[0] > 0 else None}
         return out
+
+    def required_blanks(self) -> dict:
+        """D-241 (Paul 2026-10-20): every blank or not-estimated output of the baseline and the five required benchmarks,
+        by state (target zero). Masked states: has a blank yes / no only. Exact zeros are listed apart (an estimate of
+        zero is not a blank)."""
+        req = ["baseline", "adu_benchmark", "missing_middle_benchmark", "tod_benchmark", "fee_benchmark", "parking_benchmark"]
+        rows, zeros, masked = [], [], {}
+        for f in self.flags:
+            if f["output"] not in req:
+                continue
+            blank = f["category"] in ("blank", "not_estimated", "run_failed")
+            zero = f["rule"] == "D5" and f["detail"].get("all_zero")
+            if is_masked(f["state"]):
+                masked[ABBR[f["state"]]] = masked.get(ABBR[f["state"]], False) or bool(blank)
+                continue
+            if blank:
+                rows.append({"state": ABBR[f["state"]], "output": f["output"], "rule": f["rule"], "severity": f["severity"], **f["detail"]})
+            elif zero:
+                zeros.append({"state": ABBR[f["state"]], "output": f["output"]})
+        for s in STATES:
+            if is_masked(s):
+                masked.setdefault(ABBR[s], False)
+        return {"outputs": req, "blank_or_not_estimated": sorted(rows, key=lambda r: (r["output"], r["state"])),
+                "count": len(rows), "by_output": {o: sum(r["output"] == o for r in rows) for o in req},
+                "exact_zero_estimates": sorted(zeros, key=lambda r: (r["output"], r["state"])),
+                "masked_has_a_blank": {k: ("yes" if v else "no") for k, v in sorted(masked.items())}}
 
     def rule_name(self, rid: str) -> str:
         names = {"A1": "headline blank", "A2": "by-year blank", "A3": "county blank", "A4": "district blank",

@@ -6058,6 +6058,44 @@
    "expected": "Held-out window 2020-2024, places whose 2020 blocks lie wholly inside one state House district (district-level permit data): the share of their county's five-year permits falls inside the 80% interval of Beta(kappa p, kappa (1-p)) for 70-90% of places (before: a point at p, coverage near 0). District ranges widen relative to their size; county and state rows byte-identical.",
    "rule": "KEEP only if (1) the held-out 80% coverage of the district-level units is within 70-90% pooled (the calibration band) and, by D-211, no density class is outside it by more than 3 points (the state margin; coverage of the district rows is the target); (2) every county and state field of the golden runs is byte-identical in both modes (golden field diff) and a test shows it; (3) districts still add to the county and the state draw by draw. REJECT otherwise; no retuning of kappa after the score.",
    "registered": "2026-10-20",
+   "decisions": "D-241",
+   "before": {
+    "district_80_coverage_held_out": 0.0,
+    "note": "district shares fixed at population shares: a point, no allocation range"
+   },
+   "after": {
+    "district_80_coverage_held_out_pooled": 0.5822,
+    "rural": 0.5743,
+    "suburban": 0.5986,
+    "urban": 0.5856,
+    "n_units": 9229,
+    "below_interval": 0.244,
+    "above_interval": 0.169,
+    "zero_permit_units": 0.231,
+    "rule": "pooled 70-90%",
+    "pass": false
+   },
+   "decision": "reject",
+   "note": "Rejected by its registered rule (no retuning after the score). The split stays in the code, applied only after a passing score (cli/run.ts ALLOC gate); production district results unchanged. Misses on both sides and 23% of units with no permits point to zero inflation and heavier tails than one Dirichlet concentration gives; a follow-up needs its own registration.",
+   "closed": "2026-10-20"
+  },
+  {
+   "id": "E-173",
+   "date": "2026-10-20",
+   "stage": "FTA GTFS stops in TOD; no blank district cells (D-241; Paul 2026-10-20)",
+   "role": "validation",
+   "title": "TOD major stops include frequent bus and BRT stops from the GTFS feeds at FTA's NTD weblinks (public domain under FTA's NTD requirement); districts a scenario does not reach show 0 homes instead of a blank",
+   "hypothesis": "Paul (2026-10-20): 'Yes, via FTA only: use the FTA statement that GTFS data submitted to the NTD enters the public domain as the licence basis, only for feeds obtained from FTA/NTD's own distribution ... (1) Give me the list of any blank or not estimated outputs for the baseline and the five required benchmark scenarios, by state; the target there is zero.'",
+   "change": "adapters/national/gtfs_frequent_stops.py reads FTA's GTFS weblinks (data.transportation.gov 2u7n-ub22) and the feeds at those links (bus modes MB, RB, CB, TB); the frequent_bus_stops table enters TOD's major stops through the union-of-circles coverage (D-239). cli/district-increments.ts: a district a scenario does not reach (every county part zero in every draw) shows {p10: 0, p50: 0, p90: 0} with reached: false instead of null.",
+   "commands": [
+    "uv run python -m pipeline.run --only gtfs_frequent_stops",
+    "make golden ACCEPT=E-173",
+    "make golden-ci ACCEPT=E-173",
+    "uv run python tools/judge_sweep.py run && uv run python tools/judge_sweep.py judge"
+   ],
+   "expected": "TOD increments rise only where frequent bus stops reach tracts; every other scenario, the baseline and every county and state field outside TOD unchanged (golden field diff); district cells that were null become 0 with reached false; required-output blanks in the judge sweep fall to zero.",
+   "rule": "KEEP only if the golden field diff shows changes only in TOD fields (state, county, district, rent and long-range fields that read TOD, and the TOD definition), in district cells that were null (now 0), and in run identifiers; make test passes; masked states pass/fail only.",
+   "registered": "2026-10-20",
    "decisions": "D-241"
   }
  ]

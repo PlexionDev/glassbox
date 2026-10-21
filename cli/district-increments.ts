@@ -247,7 +247,8 @@ export function districtIncrements(a: {
         const reached = ps.some((p) => p.share > 0 && totals[k]!.has(p.county) && totals[k]!.get(p.county)!.some((y) => y !== 0));
         if (!reached) {
           ((checks.districts_not_reached as Record<string, string[]>)[`${ch}:${s.id}`] ??= []).push(x.district);
-          sc[s.id] = { reached: false, homes_added_five_year: null };
+          // D-241: a district the scenario does not reach adds exactly 0 homes in every draw; shown as 0, not blank.
+          sc[s.id] = { reached: false, homes_added_five_year: { p10: 0, p50: 0, p90: 0 } };
         } else { const rv = range(v); unrounded.set(`${ch}:${s.id}:${x.district}`, rv); sc[s.id] = { reached: true, homes_added_five_year: r0(rv) }; }
         // Draw d of the balance and draw d of the increment share the baseline draw (both index baseline.countyYearDraws).
         if (base) bal[s.id] = r0(range(Float64Array.from(base, (b, d) => b + v[d]!)));
@@ -291,7 +292,7 @@ export function districtIncrements(a: {
     ],
     checks_note: "relative width = (p90 - p10) / max(1, p50) from the unrounded district draws, districts with a median of at least 1 home; "
       + "district_ranges_not_narrower_than_state = the median district's relative width is at least 0.9 times the state's. Where a scenario's spread comes mostly from statewide parameters shared by every district (single stair, TOD), district relative widths come out close to the state's while each district's absolute width is far smaller; "
-      + "districts not reached = every county part's increment is zero in every draw (no lots, stops or places the scenario reaches), shown without a range",
+      + "districts not reached = every county part's increment is zero in every draw (no lots, stops or places the scenario reaches), shown as 0 homes (D-241)",
     ...(chambersWithout.length ? { chambers_without_districts: chambersWithout.map((ch) => ({ chamber: ch, note: "no districts in this chamber (e.g. a single-chamber legislature or DC's council); not allocated or checked (D-239)" })) } : {}),
     ...(Object.keys(byStatePop).length ? { counties_shared_by_state_population: byStatePop } : {}),
     ...(a.allocation ? { allocation_uncertainty: { experiment: "E-172", decision: "D-241",

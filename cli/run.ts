@@ -534,7 +534,11 @@ const num = (x: unknown) => (x == null ? null : Number(x)); // BigInt → number
 // E-172 (D-241): within-county allocation uncertainty for district results; current runs only (not --as-of).
 // GLASSBOX_DISTRICT_ALLOCATION=off turns it off (the test that county and state rows are unchanged).
 const ALLOC_FILE = "validation/district_allocation.json";
-const ALLOC = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(ALLOC_FILE) ? (JSON.parse(readFileSync(ALLOC_FILE, "utf8")) as { kappa: Record<string, number> }) : undefined;
+// Applied only once its pre-registered score passed (E-172 rule): a failed score leaves district results as before.
+// GLASSBOX_DISTRICT_ALLOCATION=force applies it regardless (diagnostics and the unchanged-rows test only).
+const ALLOC_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(ALLOC_FILE)
+  ? (JSON.parse(readFileSync(ALLOC_FILE, "utf8")) as { kappa: Record<string, number>; score?: { pass?: boolean } }) : undefined;
+const ALLOC = ALLOC_RAW && (ALLOC_RAW.score?.pass === true || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force") ? ALLOC_RAW : undefined;
 
 interface PermitRow {
   geoid: string; state_fips: string; county_name: string; year: number;

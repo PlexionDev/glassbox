@@ -21,7 +21,7 @@ test("allocation: exclusion zeroes districts wholly inside the place, TOD keeps 
   const out = districtIncrements({ shares, outside, exclude, scenarios: [scen("adu_benchmark", true), scen("tod_benchmark", false)], draws: D, baselineBalance2031: base }) as any;
   const row = (id: string) => out.lower.find((r: any) => r.district === id);
   assert.equal(row("2").homes_added_five_year.adu_benchmark.reached, false);
-  assert.equal(row("2").homes_added_five_year.adu_benchmark.homes_added_five_year, null);
+  assert.deepEqual(row("2").homes_added_five_year.adu_benchmark.homes_added_five_year, { p10: 0, p50: 0, p90: 0 }); // D-241: not reached = 0
   assert.equal(row("3").homes_added_five_year.adu_benchmark.reached, true);
   assert.equal(row("2").homes_added_five_year.tod_benchmark.reached, true, "TOD is not reached by the exclusion: ACS shares");
   assert.deepEqual(out.checks.districts_not_reached, { "lower:adu_benchmark": ["2"] });

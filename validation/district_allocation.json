@@ -31,5 +31,32 @@
   "urban": 42
  },
  "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out",
- "source": "https://www2.census.gov/econ/bps/Place/ (annual place files, 2010-2024; public domain)"
+ "source": "https://www2.census.gov/econ/bps/Place/ (annual place files, 2010-2024; public domain)",
+ "score": {
+  "window": [
+   2020,
+   2024
+  ],
+  "units": "places wholly inside one state House district (2020 blocks)",
+  "n": {
+   "suburban": 2638,
+   "all": 9229,
+   "rural": 5826,
+   "urban": 765
+  },
+  "coverage_80": {
+   "suburban": 0.5986,
+   "all": 0.5822,
+   "rural": 0.5743,
+   "urban": 0.5856
+  },
+  "coverage_80_before": {
+   "suburban": 0.0,
+   "all": 0.0,
+   "rural": 0.0,
+   "urban": 0.0
+  },
+  "rule": "pooled 70-90%; each class within 3 points of the band (D-211 state margin)",
+  "pass": false
+ }
 }
