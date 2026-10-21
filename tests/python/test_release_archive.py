@@ -195,29 +195,48 @@ def test_seed_keeps_recorded_dates_and_marks_the_rest_unknown(arch):
     assert ra.seed([co1, co2])["new"] == 0  # seeding again adds nothing
 
 
-def test_resolver_refuses_sealed_releases_except_through_the_seal_helpers(arch, monkeypatch):
+def test_sealed_releases_resolve_only_through_the_seal_helpers(arch, monkeypatch):
+    import inspect
+
     from pipeline import sealed
     case = sorted(ra.sealed_case_ids())[0]
     co = arch / "co"
     sealed_dir, open_dir = co / f"data/raw_asof/bps_place_{case}", co / "data/raw_asof/bps_place_other_case"
-    sealed_dir.mkdir(parents=True)
-    open_dir.mkdir(parents=True)
+    locked_dir = co / "data/raw_asof/g2/locked_set"
+    for d in (sealed_dir, open_dir, locked_dir):
+        d.mkdir(parents=True)
     (sealed_dir / "mw2016a.txt").write_bytes(b"region file")  # the same bytes in an unsealed folder are sealed too
     (open_dir / "mw2016a.txt").write_bytes(b"region file")
     (open_dir / "mw2015a.txt").write_bytes(b"older file")
-    stats = ra.seed([co])
-    assert stats["sealed"] == 1
-    rels = {r["file"]: r for r in ra.load()["releases"]}
-    assert rels["mw2016a.txt"]["sealed"] is True and "sealed" not in rels["mw2015a.txt"]
-    assert ra.as_of("census_bps_place", "2030-01-01", file="mw2015a.txt")["file"] == "mw2015a.txt"
-    for kw in ({"file": "mw2016a.txt"}, {}):
-        with pytest.raises(ra.ArchiveRefused, match="sealed release"):
-            ra.as_of("census_bps_place", "2030-01-01", **kw)
-    with pytest.raises(SystemExit, match="explicit reason"):
-        ra.as_of("census_bps_place", "2030-01-01", file="mw2016a.txt", include_sealed=True)
-    logged = []
-    monkeypatch.setattr(sealed, "log_optout", lambda what, reason: logged.append((what, reason)))
-    r = ra.as_of("census_bps_place", "2030-01-01", file="mw2016a.txt", include_sealed=True, reason="authorised scoring")
-    assert r["sealed"] and logged and logged[0][1] == "authorised scoring"
+    (locked_dir / "x.csv").write_bytes(b"locked")
     assert ra.is_sealed_path(f"/x/permit-d-sealfilter/data/raw_asof/bps_place_{case}/a.txt")
-    assert not ra.is_sealed_path("/x/permit-d-sealfilter/data/raw/census_pl_blocks/a.zip")
+    assert not ra.is_sealed_path("/x/permit-d-sealfilter/data/raw/census_pl_blocks/a.zip")  # the checkout name and "block" do not seal
+    assert ra.seed([co])["sealed"] == 2
+    rels = {r["file"]: r for r in ra.load()["releases"]}
+    assert rels["mw2016a.txt"]["sealed_by"] == [f"case:{case}"] and "sealed" not in rels["mw2015a.txt"]
+    assert rels["locked_set/x.csv"]["sealed_by"] == ["folder:locked_set"]
+    assert ra.as_of("census_bps_place", "2030-01-01", file="mw2015a.txt")["file"] == "mw2015a.txt"
+    for sid, kw in (("census_bps_place", {"file": "mw2016a.txt"}), ("census_bps_place", {}), ("g2", {})):
+        with pytest.raises(ra.ArchiveRefused, match="sealed release"):
+            ra.as_of(sid, "2030-01-01", **kw)
+    # no flag or argument returns a sealed release: the signature has no override, and extra arguments are rejected
+    assert list(inspect.signature(ra.as_of).parameters) == ["source_id", "when", "file", "m"]
+    for bad in ({"include_sealed": True}, {"include_sealed": True, "reason": "x"}, {"unseal": True}, {"force": True}):
+        with pytest.raises(TypeError):
+            ra.as_of("census_bps_place", "2030-01-01", file="mw2016a.txt", **bad)
+    # a supplied manifest with the seal stripped is still refused (the records carry it)
+    stripped = ra.load()
+    for r in stripped["releases"]:
+        r.pop("sealed", None), r.pop("sealed_by", None)
+    monkeypatch.setattr(ra, "DEFAULT_MANIFEST", ra.manifest_path())
+    with pytest.raises(ra.ArchiveRefused, match="sealed release"):
+        ra.as_of("census_bps_place", "2030-01-01", file="mw2016a.txt", m=stripped)
+    # the CLI has no override either
+    monkeypatch.setattr("sys.argv", ["release_archive", "as-of", "census_bps_place", "2030-01-01", "--file", "mw2016a.txt"])
+    assert ra.main() == 2
+    # only the seal helper ends a case seal: once the case leaves validation/sealed_county_years.json (the approved
+    # scoring change), the release resolves; a locked folder's seal never ends here
+    rules = [r for r in sealed.sealed_rules() if r["case_id"] != case]
+    monkeypatch.setattr(sealed, "sealed_rules", lambda: rules)
+    assert sealed.active_seals([f"case:{case}"]) == [] and sealed.active_seals(["folder:locked_set"]) == ["folder:locked_set"]
+    assert ra.as_of("census_bps_place", "2030-01-01", file="mw2016a.txt")["sha256"] == _sha(b"region file")

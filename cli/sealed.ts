@@ -27,6 +27,16 @@ export function dropSealed<T extends { geoid: string; year: unknown }>(rows: T[]
 }
 
 /**
+ * D-087 for archived raw files (pipeline/release_archive.py; same rule as pipeline/sealed.py active_seals): the seals
+ * among `markers` still in force. "case:<id>" holds while the case is listed in validation/sealed_county_years.json;
+ * any other marker (a sealed or locked folder) always holds. No opt-out.
+ */
+export function activeSeals(markers: string[], rules = sealedRules()): string[] {
+  const live = new Set(rules.map((r) => r.case_id));
+  return markers.filter((m) => !m.startsWith("case:") || live.has(m.slice(5))).sort();
+}
+
+/**
  * D-151: an explicit opt-out of the seal needs a reason; it is logged to stderr and outputs/logs/sealed_optouts.jsonl.
  */
 export const OPTOUT_LOG = "outputs/logs/sealed_optouts.jsonl";
