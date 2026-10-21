@@ -63,7 +63,9 @@ def pool_mde(mdes: list[float]) -> float:
     return math.sqrt(sum(m * m for m in mdes)) / len(mdes)
 
 
-def main() -> int:
+def rerun_e107() -> dict[tuple[str, str], dict]:
+    """E-107 re-run (seeded, unchanged), keeping each case's eligible placebo effects and its effect; refuses unless it
+    reproduces validation/experiments/e107/results.json exactly."""
     captured: dict[tuple[str, str], dict] = {}
     public = e107._public
 
@@ -79,6 +81,23 @@ def main() -> int:
     committed = json.loads(RESULTS.read_text())
     if json.loads(json.dumps(doc["cases"])) != committed["cases"] or json.loads(json.dumps(doc["pools"])) != committed["pools"]:
         raise SystemExit("the E-107 re-run does not reproduce validation/experiments/e107/results.json")
+    return captured
+
+
+def main() -> int:
+    out = build(rerun_e107())
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    for r in out["rows"]:
+        print(r["row"], r["effect_share"], r["placebo_p"], r["mde_log"], r["expected_over_mde"], r["powered"], r["separates"], r["centred"],
+              {v: (x["median"], x["ci_90"]) for v, x in r["centring"].items()}, "placebo-MDE ratio", r["expected_over_mde_placebo"])
+    print("a_met", out["a_met"], "c_met", out["c_met"], "powered", out["powered_rows"], "diagnostic", out["c_met_diagnostic"], out["powered_rows_diagnostic"])
+    return 0
+
+
+def build(captured: dict[tuple[str, str], dict]) -> dict:
+    """The E-108c document from the E-107 placebo effects (a re-run's, or the saved ones: P0 make eval-recompute)."""
+    committed = json.loads(RESULTS.read_text())
     diag = {c["case"]: c for c in json.loads(DIAG.read_text())["cases"]}
     rows = []
     for c, x in committed["cases"].items():
@@ -144,13 +163,7 @@ def main() -> int:
            "a_met": all(r["centred"] for r in rule), "c_met": all(r["separates"] for r in powered),
            "c_met_diagnostic": all(r["separates"] for r in powered_diag),
            "powered_rows": [r["row"] for r in powered], "powered_rows_diagnostic": [r["row"] for r in powered_diag], "rows": rows}
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    for r in rows:
-        print(r["row"], r["effect_share"], r["placebo_p"], r["mde_log"], r["expected_over_mde"], r["powered"], r["separates"], r["centred"],
-              {v: (x["median"], x["ci_90"]) for v, x in r["centring"].items()}, "placebo-MDE ratio", r["expected_over_mde_placebo"])
-    print("a_met", out["a_met"], "c_met", out["c_met"], "powered", out["powered_rows"], "diagnostic", out["c_met_diagnostic"], out["powered_rows_diagnostic"])
-    return 0
+    return json.loads(json.dumps(out, ensure_ascii=False))
 
 
 if __name__ == "__main__":

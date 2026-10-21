@@ -30,7 +30,8 @@ def test_make_humming_writes_every_output(made):
 
 def test_schema_is_stable(made):
     doc = json.loads((made / "humming.json").read_text())
-    assert set(doc) == {"description", "decision", "statuses", "criteria", "summary", "inputs"}
+    assert set(doc) == {"description", "decision", "statuses", "criteria", "summary", "inputs", "inputs_notes"}
+    assert set(doc["inputs_notes"]) <= set(doc["inputs"])
     assert doc["decision"] == "D-143" and set(doc["statuses"]) == STATUSES
     crits = doc["criteria"]
     assert [c["id"] for c in crits] == list(range(1, 9))
@@ -41,7 +42,7 @@ def test_schema_is_stable(made):
     c1 = crits[0]
     assert {"definitions", "rows", "retrocast_cases", "plot_files", "plot_data", "not_yet_measurable"} <= set(c1)
     for r in c1["rows"]:
-        assert set(r) == C1_ROW_KEYS
+        assert set(r) - {"standards"} == C1_ROW_KEYS
         assert r["status_80"] in STATUSES and r["status_50"] in STATUSES
     levels = {r["level"] for r in c1["rows"]}
     assert {"county", "state", "city", "held-out state", "retrocast (tuning)", "retrocast (fresh)", "locked test set"} <= levels
@@ -313,3 +314,25 @@ def test_app_parking_note_carries_both_bias_figures():
     assert text in rules["confidence"]["validation"]["mechanisms"]["parking"]["note"]
     for st in ("pa", "nh"):
         assert text in (ROOT / f"app/public/bundles/{st}/answers.json").read_text() or text.replace("–", "\\u2013") in (ROOT / f"app/public/bundles/{st}/answers.json").read_text()
+
+
+def test_d243_both_standards_beside_every_coverage_row(made):
+    """D-243 (Paul, 2026-10-21): every coverage row shows D-211 and protocol v2, labelled; the status as scored is untouched."""
+    doc = json.loads((made / "humming.json").read_text())
+    c1 = doc["criteria"][0]
+    rows = c1["rows"] + c1["eval_breakdowns"]["rows"]
+    for r in rows:
+        if r["coverage_80"] is None and r["coverage_50"] is None:
+            continue
+        st = r["standards"]
+        assert set(st) == {"D-211", "protocol_v2"}
+        if r["coverage_50"] is not None:
+            assert st["protocol_v2"]["50"] == "v2: no target for 50% ranges"
+        if r["coverage_80"] is not None:
+            v = r["coverage_80"]
+            assert st["protocol_v2"]["80"].startswith("pass" if 0.75 <= v <= 0.85 else "fail")
+            assert st["D-211"]["80"].startswith("pass") or not (0.70 <= v <= 0.90)
+    county = doc["criteria"][2]["parts"][1]["standards"]
+    assert county["protocol_v2"] == "v2: margin not declared (registered before D-243)"
+    md = (made / "HUMMING.md").read_text()
+    assert "80%: D-211 / v2" in md and "v2: margin not declared (registered before D-243)" in md
