@@ -23,9 +23,9 @@ const sealRules = sealedRules();
 import { CELLS, evaluate, type Cell, type CountyInputs, type DrawInputs, type OptionId } from "../turbo/src/options.ts";
 import { CHOICE_OPTIONS, capScale, growthQuantiles, type NestScales } from "../turbo/src/choice.ts";
 import { loadT1Inputs, num, ownerHomesForCounty, ownerWantDraws, read, yamlFile } from "../turbo/src/t1-inputs.ts";
-import { SCORED_TYPES, applyLogNoise, calibrate, clusteredMean, intervalScore80, keySeed, logError, noWorse, q7, remapK, unitsByType, type Alpha, type CellDraw, type ScoredType } from "../turbo/src/t3.ts";
+import { SCORED_TYPES, applyLogNoise, calibrateWithOwner, intervalScore80, keySeed, logError, noWorse, q7, unitsByType, type Alpha, type CellDraw, type ScoredType } from "../turbo/src/t3.ts";
 
-const { values } = parseArgs({ options: { pass: { type: "string" }, origin: { type: "string" }, centre: { type: "string" } } });
+const { values } = parseArgs({ options: { pass: { type: "string" }, origin: { type: "string" } } });
 const PREREG = "validation/turbo/t3b_prereg.json";
 const PRE = JSON.parse(readFileSync(PREREG, "utf8")) as {
   national: { origins: number[]; data_dir: string }; draws: number; seed: number; retrocasts_fit_keys: string[];
@@ -153,26 +153,12 @@ function prepCounty(U: Unit, c: Unit["T1"]["counties"][number]) {
   return { pre, targets, cellsAt, ownerAt, cap, lam, single, sfLots, comps };
 }
 
-/** Calibrate with the owner channel limited to vacant lots offered and not built on (T2): owner homes are subtracted
- *  from the 1-unit target; if the fitted vacant do-nothing lots are fewer, the limit is applied and the fit repeated. */
-function calibrateWithOwner(cells: CellDraw[], targets: Alpha, owner: number, s: number, lam: NestScales, allowed: (o: OptionId) => boolean) {
-  let own = owner;
-  let cal = calibrate(cells, { ...targets, u1: targets.u1 - own }, allowed, s, lam);
-  let fixedPoint = false;
-  for (let it = 0; it < 20; it++) { // fixed point: own = min(owner, vacant lots left at the fitted constants)
-    const lim = Math.min(owner, unitsByType(cells, cal.alpha, allowed, s, lam).vacantFree);
-    if (Math.abs(lim - own) <= 1e-4 * Math.max(1, own)) { fixedPoint = true; break; }
-    own = lim;
-    cal = calibrate(cells, { ...targets, u1: targets.u1 - own }, allowed, s, lam);
-  }
-  own = Math.min(owner, unitsByType(cells, cal.alpha, allowed, s, lam).vacantFree); // counted as the horizon counts it
-  return { cal: { ...cal, converged: cal.converged && fixedPoint }, own };
-}
+// calibrateWithOwner: turbo/src/t3.ts (shared with the unit test)
 
 
 // =====================================================================================================================
-// Passes (registered run order; make turbo-t3): medians (per origin, parallel) → fit → draws (per origin, parallel) →
-// ktest → [draws at the chosen centre, if it moved] → score. Intermediate files live in outputs/turbo/t3/ (git-ignored).
+// Passes (registered run order; make turbo-t3b): medians (per origin, parallel) → fit → draws (per origin, parallel) →
+// score. Intermediate files live in outputs/turbo/t3b/ (git-ignored).
 // =====================================================================================================================
 const T3DIR = "outputs/turbo/t3b";
 mkdirSync(T3DIR, { recursive: true });
@@ -186,7 +172,7 @@ async function statesOf(o: number): Promise<string[]> {
   return st;
 }
 /** Per county and draw: calibrated constants at origin, then type units for each year (owner limit, caps). */
-const brakeW = (comps: number, full: number | null) => (full === null ? 1 : Math.min(1, Math.max(0, comps) / full));
+const brakeW = (comps: number, full: number | null) => { if (!Number.isFinite(comps)) throw new Error("comps density is not finite"); return full === null ? 1 : Math.min(1, Math.max(0, comps) / full); };
 /** T3b: 2-4 unit margins move with rates by only w of their change (thin comps damp the response). */
 function damp(h: CellDraw[], o: CellDraw[], w: number): CellDraw[] {
   if (w >= 1) return h;
@@ -287,7 +273,6 @@ async function retroOne(R: (typeof RETRO)[number], fit: { s: number; l: number }
     for (let d = 0; d < DRAWS; d++) {
       const lam = P.lam(fit.l, d);
       const { cal } = calibrateWithOwner(cells0[d]!, P.targets, own0[d]!, fit.s, lam, allowCL);
-      if (!R.county) void w;
       const al = cal.alpha;
       // T3b brake: a legalised 2-4 product moves toward the 1-unit constant only by the comps weight w (diagnosis item 2)
       const aR = "raise" in R && R.raise ? { u1: al.u1, u2: al.u2 + w * Math.max(0, al.u1 - al.u2), u34: al.u34 + w * Math.max(0, al.u1 - al.u34) } : al;
@@ -364,7 +349,7 @@ if (PASS === "brakefit") {
   process.exit(0);
 }
 
-// ---------- pass: medians (origin o): the nine grid points' median three-year type sums, for the nest-scale fit
+// ---------- pass: medians (origin o): every grid point's median three-year type sums, for the nest-scale fit
 if (PASS === "medians") {
   const o = Number(values.origin);
   if (!ORIGINS.includes(o)) throw new Error(`--origin must be one of ${ORIGINS.join(", ")}`);
@@ -425,7 +410,7 @@ if (PASS === "draws") {
       if (locked.has(c.geoid)) continue; const P = prepCounty(U, c); if (!P) { skipped++; continue; }
       const years = yearsOf(o, 5);
       const buf = new Float32Array(SLOTS * DRAWS).fill(NaN);
-      const [g] = runCounty(U, P, c, (d) => remapK(d.k, centre), years, [{ s: f.s, l: f.l }], stats);
+      const [g] = runCounty(U, P, c, (d) => d.k, years, [{ s: f.s, l: f.l }], stats);
       SCORED_TYPES.forEach((_, ti) => buf.set(sum3of(g!.perYear, ti), ti * DRAWS));
       years.forEach((_, yi) => buf.set(Float32Array.from({ length: DRAWS }, (_, d) => g!.perYear[yi]![0]![d]! + g!.perYear[yi]![1]![d]! + g!.perYear[yi]![2]![d]!), (3 + yi) * DRAWS));
       buf.set(g!.orig, 8 * DRAWS);
@@ -441,7 +426,7 @@ if (PASS === "draws") {
   process.exit(0);
 }
 
-// ---------- shared by ktest and score: load the stored draws
+// ---------- shared by score: load the stored draws
 interface Stored { state: string; geoid: string; origin: number; cls: string; single: number; pre: Record<ScoredType | "t14", number>; years: number[]; buf: Float32Array }
 function loadDraws(centre: number): { rows: Stored[]; stats: { ownerFloored: number; notConverged: number; skipped: number } } {
   const rows: Stored[] = []; const stats = { ownerFloored: 0, notConverged: 0, skipped: 0 };
@@ -520,6 +505,13 @@ function stateRows(rows: Scored[], cs: Stored[], arm?: number): Scored[] {
 
 // ---------- pass: score
 if (PASS !== "score") throw new Error(`unknown --pass ${PASS}`);
+// provenance (registered): a clean tree, and every file the layer depends on as at the registration's commit
+const git = (cmd: string) => execSync(`git ${cmd}`, { encoding: "utf8" }).trim();
+if (git("status --porcelain --untracked-files=no")) throw new Error("uncommitted tracked changes: T3b is scored from a committed tree only");
+const REG_COMMIT = git(`log -1 --format=%H -- ${PREREG}`);
+const DEPS = ["cli/turbo-t3b.ts", "turbo/src/t3.ts", "turbo/src/options.ts", "turbo/src/choice.ts", "turbo/src/t1-inputs.ts", "turbo/assumptions/t1_judgment.yaml",
+  "turbo/assumptions/t2_judgment.yaml", "turbo/assumptions/t2_zoning_status.json", "cli/adu-lock.ts", "cli/sealed.ts", "cli/no-inspection.ts"];
+if (git(`diff --name-only ${REG_COMMIT} -- ${DEPS.join(" ")}`)) throw new Error(`a file the layer depends on differs from the registration commit ${REG_COMMIT}`);
 const centre = 0.75;
 const kres = { centre, rule: "T3b: k drawn triangular(0.5, 0.75, 1.0), the T0 evidence range (P5); no k test" };
 const { rows: all, stats } = loadDraws(centre);
@@ -635,7 +627,7 @@ for (const R of RETRO) {
 }
 
 const results = { experiment: "E-178", decision: "D-240", prereg: PREREG, prereg_sha256: createHash("sha256").update(readFileSync(PREREG)).digest("hex"),
-  code_commit: execSync("git rev-parse HEAD", { encoding: "utf8" }).trim(), second_look: "T3b: the second look at T3, designed after T3's failure was seen (docs/TURBO-T3-DIAGNOSIS.md)", draws: DRAWS, seed: SEED, origins: ORIGINS,
+  code_commit: git("rev-parse HEAD"), registration_commit: REG_COMMIT, dependencies_as_registered: DEPS, second_look: "T3b: the second look at T3, designed after T3's failure was seen (docs/TURBO-T3-DIAGNOSIS.md)", draws: DRAWS, seed: SEED, origins: ORIGINS,
   county_origins: all.length, states: new Set(all.map((c) => c.state)).size,
   calibration: { county_origins_without_anchor: stats.skipped, owner_floored_draw_share: +(stats.ownerFloored / (all.length * DRAWS)).toFixed(4), not_converged_draw_share: +(stats.notConverged / (all.length * DRAWS)).toFixed(4) },
   fitted_nest_scales: fitted, pass_through: kres, primary, primary_pass_d211: primaryPass, missing_middle_share_error: shareErr,

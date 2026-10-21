@@ -8,7 +8,7 @@
  "integrity": {
   "masked_states": "WA 53, NC 37, MI 26, MT 30 are not run and not scored (T1-T3 runners refuse them; none is in any unit below); the noise pools leave them out",
   "sealed": "sealed county-years (validation/sealed_county_years.json) are dropped from every permit table read; a row whose window touches one is dropped",
-  "locked": "the locked demand counties (validation/locked_test_set.json locked.demand) are left out of every fit, score and noise pool: their 2010-2019 BPS counts are the denominator of the locked decennial absorption measure (pipeline/demand_validation_decennial.py:37-39); D-240 condition check; they are also left out of the state BPS valuation per unit and of the pooled thin-type shares",
+  "locked": "the locked demand counties (validation/locked_test_set.json locked.demand) are left out of every fit, score and noise pool: their 2010-2019 BPS counts are the denominator of the locked decennial absorption measure (pipeline/demand_validation_decennial.py:37-39); D-240 condition check; they are also left out of the state BPS valuation per unit",
   "fresh_and_sealed_cases": "no fresh case, no Raleigh or Grand Rapids file (validation/retrocasts/raleigh_*, grand_rapids_*, data/asof/grand_rapids_*), no Spokane note, nothing under permit-private",
   "outcomes": "outcome years are read from data/processed/permits_county_annual.parquet only for scoring and for the training rows of later origins",
   "adu_lock": "the California ADU table is read only through cli/adu-lock.ts assertAduTuningRows: the 21 D-051 hold-out counties and the D-082 final-test county-years never enter",
@@ -94,7 +94,7 @@
    "houston_lot_size_2013": "Harris County (48201) is a locked demand county: not scored (D-240 condition check)"
   },
   "nest_scales": "each case uses the fitted scales of its state and origin from the national fit (Austin 2022: fitted the same way, training windows ending by 2022)",
-  "brake_fit_note": "Portland, Minneapolis and Austin fix the brake parameter (development data), so their T3b scores are in-sample for it"
+  "brake_fit_note": "Portland, Minneapolis and Austin fix the brake parameter (development data), so their T3b scores are in-sample for it. Their counties (41051, 27053, 48453) are also rows of the national back-test, whose scored windows at origins 2016-2021 contain the same outcome years; they are 3 of about 2,400 counties per origin and are kept (disclosed). Portland does not respond to the brake, so in practice two cases set it; the chosen 400 beats own-constants-only by 0.026 in mean |log error|; it is fitted for the legalisation constants at T3's scales and reused to damp the back-test's 2-4 unit rate response."
  },
  "retrocasts_fit_keys": [
   "48|2022"
@@ -161,5 +161,6 @@
   "pass_through": "k drawn triangular(0.5, 0.75, 1.0), the T0 evidence range (P5); no k test (T3's k test kept the centre at 0.75).",
   "nest_scales": "fitted per scored state and origin, leave-one-state-out and origin-safe, on the spread_grid × nest_grid, minimising mean |log((y+1)/(median+1))| of the three-year 1, 2 and 3-4 totals on other states' rows of origins o' with o' + 3 ≤ o; origins without training rows (2012, 2014) use s 0.2, λ 0.75"
  },
- "run": "make turbo-t3b: tools/turbo_t3_stable.py all (as T3); medians per origin; fit; draws per origin; score. brakefit runs before registration only"
+ "run": "make turbo-t3b: tools/turbo_t3_stable.py all (as T3); medians per origin; fit; draws per origin; score. brakefit runs before registration only",
+ "provenance": "the score pass refuses a working tree with uncommitted tracked changes, finds the commit that last changed this file, and refuses to score if any file the layer depends on (cli/turbo-t3b.ts, turbo/src/t3.ts, options.ts, choice.ts, t1-inputs.ts, turbo/assumptions/t1_judgment.yaml, t2_judgment.yaml, t2_zoning_status.json, cli/adu-lock.ts, cli/sealed.ts, cli/no-inspection.ts) differs from that commit; the results record the code commit, the registration commit and this file's SHA-256"
 }
