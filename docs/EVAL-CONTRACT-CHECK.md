@@ -17,9 +17,9 @@ No stored score was changed. Each forecast file was saved from a **reproduction*
 | Before P0 | 5 | 22 | 10 | 37 |
 | After P0 | 34 | 3 | 0 | 37 |
 
-`make eval-recompute` checks 88 contract entries (numbers and whole blocks) against their stored values, plus one pass/fail line for each masked state. All match. Of these entries:
+`make eval-recompute` checks 99 contract entries (numbers and whole blocks) against their stored values, plus one pass/fail line for each masked state. All match. Of these entries:
 
-- 83 recompute from saved forecasts.
+- 94 recompute from saved forecasts.
 - 5 are not forecast scores (kind `committed`): humming criteria 5 to 8 and E-177's golden check. They are rebuilt from their committed evidence and counted separately.
 
 The recomputed documents hold only the rebuilt blocks; nothing is copied from a stored file into a compared value. Humming's other inputs are read as committed and listed under each number's provenance: lots, releases, city, card, E-107/E-108c, Sobol, levers and the D-207 breakdowns.

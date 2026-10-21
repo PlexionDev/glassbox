@@ -58,7 +58,8 @@ def sha(p: Path) -> str:
 
 def head() -> str:
     """The commit that runs: the tracked tree must be clean, so the recorded commit is the code that ran."""
-    if subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip():
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
+    if [x for x in dirty if x[3:] != str(MANIFEST.relative_to(ROOT))]:  # the manifest itself is written by the saves
         raise SystemExit("uncommitted tracked changes: commit first, so the manifest's code_commit names the code that ran")
     return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
