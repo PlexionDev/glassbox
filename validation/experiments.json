@@ -6052,10 +6052,26 @@
    "expected": "Registered in validation/turbo/t3_prereg.json (pushed 62cdee79, 2026-10-21T10:11Z, before any score).",
    "rule": "Adopt only if the primary D-211 gates against persistence pass at county and state level, the rate check passes, the no-apartments checks pass, and Paul approves; pass-through centre by §9.4a.",
    "registered": "2026-10-21",
-   "before": {},
-   "after": {},
+   "before": {
+    "comparator": "persistence (primary); current model (levels); builder rule (rate check)",
+    "county_is80": 3.0724,
+    "county_bias": 0.0967,
+    "county_cov80": 0.8482,
+    "state_is80": 1.889,
+    "levels_county_is80": 3.0388,
+    "rate_mean_is": 0.8722
+   },
+   "after": {
+    "county_is80": 4.3911,
+    "county_bias": -0.1549,
+    "county_cov80": 0.6136,
+    "state_is80": 1.9917,
+    "levels_county_is80": 3.1341,
+    "rate_inside_share": 0.714,
+    "rate_mean_is": 1.4494
+   },
    "decision": "reject",
-   "note": "Not adopted. Primary gates fail: county 80% interval score 4.39 vs persistence 3.07, bias -0.155 vs 0.097, coverage 61% vs 85% (3-4 units worst: coverage 31%); state level fails on interval score (1.99 vs 1.89) though the missing-middle state rows pass. Pass-through: neither end beats 0.75 (k 1.0 better by 0.7%, inside the 1% margin), centre stays 0.75. Levels rate response vs the current model fails (interval score 3.13 vs 3.04, bias 0.265 vs 0.214). Rate check fails: inside the layer's range in 30 of 42 states (71%) but interval score 1.45 vs the builder rule's 0.87 (layer median change -0.33 vs observed -0.22). No-apartments: pass (no 5+ on single-family lots). Retrocasts (tuning, informational): layer closer than the current model for Portland (log error -1.34 vs -2.07) and California ADUs (-0.82 vs +0.77), further for Minneapolis (-2.23 vs -0.35) and Austin (-3.16 vs -0.84). validation/turbo/t3_results.json.",
+   "note": "Not adopted. Primary gates fail: county 80% interval score 4.39 vs persistence 3.07, bias -0.155 vs 0.097, coverage 61% vs 85% (3-4 units worst: coverage 31%); state level fails on interval score (1.99 vs 1.89) though the missing-middle state rows pass. Pass-through: neither end beats 0.75 (k 1.0 better by 0.7%, inside the 1% margin), centre stays 0.75. Levels rate response vs the current model fails (interval score 3.13 vs 3.04, bias 0.265 vs 0.214). Rate check fails: inside the layer's range in 30 of 42 states (71%; the 42 with stable reporting counties: ME, NH and VT have none) but interval score 1.45 vs the builder rule's 0.87 (layer median change -0.33 vs observed -0.22). No-apartments: pass (by construction: the layer emits no 5+ units on single-family lots). Retrocasts (tuning, informational): better than the current model for Portland (log error -1.34 vs -2.07; interval score 3.52 vs 14.06); California ADUs better on interval score (1.30 vs 3.15) with log errors about equal in size (-0.82 vs +0.77); further for Minneapolis (-2.23 vs -0.35) and Austin (-3.16 vs -0.84). validation/turbo/t3_results.json.",
    "decisions": "D-240",
    "closed": "2026-10-21"
   }
