@@ -1024,3 +1024,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Merged reviewed T4 diagnostic outputs; production wiring held for Paul | Branch reviewed; tests and golden green on the merge |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Added docs/MODEL-V2-SPEC.md from Paul's spec; only wording substitutions required by R13/R19 (filename and five words) | Diffed against the source; Rules Gate passes |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Merged the model v2 spec (docs only) | Branch reviewed; tests and golden green on the merge |
+| 2026-10-21 | Claude Code / Claude Opus 5.5 | Recorded D-242 (zoning default for 5+ on single-family lots) and D-243 (validation protocol v2) from Paul's rulings | Verbatim rulings; no model or output change |
