@@ -847,7 +847,7 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         # The current-law briefs list every benchmark, missing middle included: the pointer form (its full limits are in
         # the missing-middle brief; the card and power sources are not loaded here).
         out.append(["Missing-middle results likely run high (Model and Assumptions ", Lit("ref", "limit 13"), ", ",
-                    Lit("ref", "limit 33"), "); the missing-middle brief lists the limits."])
+                    Lit("ref", "limit 33"), ", ", Lit("ref", "limit 46"), "); the missing-middle brief lists the limits."])
     if spec.bill == "hb2185":
         # D-228 (red-team H9): the bill's reach, with the hedge the reach guard requires for the cities.
         out.append([c.text("bill", "/bill"), " amends ", Lit("ref", "Title 53"), " and defines a municipality as a city, borough, incorporated town or "
@@ -1024,9 +1024,10 @@ def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
     one-page brief carries a one-line pointer (R16)."""
     if not full:
         return [["Missing-middle results likely run high (Model and Assumptions ", Lit("ref", "limit 13"), ", ",
-                 Lit("ref", "limit 33"), "); the full brief lists the limits."]]
+                 Lit("ref", "limit 33"), ", ", Lit("ref", "limit 46"), "); the full brief lists the limits."]]
     t13, b13 = ma_limit(13)
     t33, _ = ma_limit(33)
+    t46, _ = ma_limit(46)
     lims = [ma_limit(k) for k in (3, 4, 5)]
     j, k = mm_portland_row(c), mm_power_row(c)
     pc, pw = f"/retrocasts/{j}", f"/rows/{k}"
@@ -1041,7 +1042,9 @@ def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
          c.n("power", pw + "/expected_over_mde_placebo", "dp2"), " on the placebo-distribution measure, which governs, and ",
          c.n("power", pw + "/expected_over_mde", "dp2"), " on the diagnostic measure."],
         ["Also simplified (Model and Assumptions ", Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), "): ",
-         *[seg for i, (t, b) in enumerate(lims) for seg in ([*title_segs(t[0].lower() + t[1:]), f" (likely bias: {b})"] + (["; "] if i < 2 else ["."]))]],
+         *[seg for i, (t, b) in enumerate(lims) for seg in ([*title_segs(t[0].lower() + t[1:]), f" (likely bias: {b})"] + (["; "] if i < 2 else ["."]))],
+         " ", t46, " (", Lit("ref", "limit 46"), "): correcting cost alone would raise results, so other defects dominate the overstatement "
+         "(no shared lot inventory, borrowed single-family uptake, existing-stock rents)."],
     ]
 
 
