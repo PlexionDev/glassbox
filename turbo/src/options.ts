@@ -64,6 +64,8 @@ export interface DrawInputs {
   ownerMortgageSpread: number; ownerDownShare: number; ownerPaymentToIncome: number;
   /** Single-family built for rent: rent relative to the county median gross rent. */
   rentRatioSf: number;
+  /** Contractor overhead and profit on an owner-commissioned home, share of hard plus soft cost (Paul, 2026-10-20). */
+  contractorOpShare: number;
 }
 
 export interface OptionResult {
@@ -150,8 +152,8 @@ function rental(o: OptionId, units: number, hardPerUnit: number, rent: number, l
 }
 
 /** A for-sale option: return on cost per year over approval, construction and sale. */
-/** Convention (memo §0): R = profit after every cost, interest included, per year of the equity's holding period
- *  (approval + construction + sale). Interest is the lender's cost; the annualisation is the owner's time. */
+/** Convention (memo §0; confirmed by Paul 2026-10-20): R = profit after every cost, interest included, annualised from
+ *  land purchase to sale. Land is bought at the start of approval, so the period is approval + construction + sale. */
 function forSale(units: number, hardPerUnit: number, valuePerUnit: number, land: number, demolition: number, months: number, c: CountyInputs, d: DrawInputs,
                  extra: Record<string, number> = {}, fees = true): Omit<OptionResult, "option" | "builder" | "feasible" | "H" | "m"> {
   const hard = hardPerUnit * units;
@@ -168,7 +170,7 @@ function forSale(units: number, hardPerUnit: number, valuePerUnit: number, land:
 }
 
 /** memo §6: each factor enters once. Cost lines (in R) and the premium's stated contents (in H) must not overlap. */
-export const COST_FACTORS = ["hard_cost", "parking", "soft_cost", "fees", "land_or_acquisition", "demolition", "approval_carrying", "construction_financing"] as const;
+export const COST_FACTORS = ["hard_cost", "parking", "soft_cost", "fees", "land_or_acquisition", "demolition", "approval_carrying", "construction_financing", "contractor_overhead_profit"] as const;
 export const PREMIUM_CONTENTS = ["market_risk", "construction_risk", "exit_liquidity", "builder_effort"] as const;
 
 export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs): OptionResult {
@@ -202,7 +204,9 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
       // Its cost lines use the same construction terms as a builder (construction loan, soft cost); owner-occupant terms
       // enter the ability to pay (mortgage rate, down payment, payment limit). Insurance is not in the payment (T1 limit).
       const r0 = forSale(1, hc.u1, newValue, lot, demo, d.months.sf, c, d);
-      const k = r0.components, total = k.total_cost!;
+      // Paul (2026-10-20): the owner pays a contractor's overhead and profit on the hard and soft cost.
+      const op = d.contractorOpShare * (r0.components.hard_cost! + r0.components.soft_cost!);
+      const k = { ...r0.components, contractor_overhead_profit: op, total_cost: r0.components.total_cost! + op }, total = k.total_cost;
       const a = ownerAffordShare(total, newValue, c, d);
       const comps = { ...k, owner_annual_payment: a.annualPayment, owner_required_income: a.requiredIncome, owner_afford_share: a.share };
       delete (comps as Record<string, number>).years_to_sale;

@@ -12,7 +12,7 @@ const d: DrawInputs = { treasury: 0.045, treasury0: 0.045, k: 0.75, construction
   parkingPerUnit: 1.5, parkingCostPerSpace: 15000, aduRentRatio: 0.85, aduSqft: 600, aduMonths: 9, approvalMonths: 3,
   premium: { sf_sale: 0.04, sf_rent: 0.05, adu: 0.045, u2_4: 0.05, u5_19: 0.05, u20p: 0.045, rehab: 0.04 },
   months: { sf: 9, u2_4: 12, u5_19: 18, u20p: 24, rehab: 4, sale: 3 }, rentRatio2_4: 1, rentRatio5p: 1.1, newSfValueRatio: 1.3, splitValueRatio: 0.85,
-  demolition: 25000, oldHomePriceRatio: 0.8, lots5_19: 3, lots20p: 6, assemblyPremium: 1.3, elevatorPerUnit: 15000, rehabCost: 60000, rehabUplift: 1.2, smallLotSqft: 4000, hardVsValuation: 1, ownerMortgageSpread: 0.018, ownerDownShare: 0.1, ownerPaymentToIncome: 0.28, rentRatioSf: 1.4 };
+  demolition: 25000, oldHomePriceRatio: 0.8, lots5_19: 3, lots20p: 6, assemblyPremium: 1.3, elevatorPerUnit: 15000, rehabCost: 60000, rehabUplift: 1.2, smallLotSqft: 4000, hardVsValuation: 1, ownerMortgageSpread: 0.018, ownerDownShare: 0.1, ownerPaymentToIncome: 0.28, rentRatioSf: 1.4, contractorOpShare: 0.15 };
 
 test("hurdle: T0 + k (T − T0) + premium (memo §4, Paul's P5)", () => {
   assert.equal(hurdle("duplex", d), 0.045 + 0.05);
@@ -129,4 +129,11 @@ test("pools never mix builder types; single-family built for rent goes through t
   assert.ok(!Object.values(POOLS).some((p) => (p as readonly string[]).includes("new_sf_owner")));
   const a = evaluate("new_sf_rent", { lot: "room", existing: "vacant" }, c, d), b = evaluate("new_sf_rent", { lot: "room", existing: "vacant" }, c, { ...d, rentRatioSf: 1.6 });
   assert.ok(b.components.revenue_noi_per_year! > a.components.revenue_noi_per_year! && a.builder === "rental_investor");
+});
+
+test("owner-commissioned cost includes contractor overhead and profit on hard and soft cost (Paul, 2026-10-20)", () => {
+  const r = evaluate("new_sf_owner", { lot: "room", existing: "vacant" }, c, d), k = r.components;
+  assert.ok(Math.abs(k.contractor_overhead_profit! - 0.15 * (k.hard_cost! + k.soft_cost!)) < 1e-6);
+  const zero = evaluate("new_sf_owner", { lot: "room", existing: "vacant" }, c, { ...d, contractorOpShare: 0 });
+  assert.ok(Math.abs(k.total_cost! - zero.components.total_cost! - k.contractor_overhead_profit!) < 1e-6);
 });

@@ -1,0 +1,21 @@
+{
+ "decision": "D-240",
+ "region": "Northeast",
+ "years": [
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "owner_commissioned_starts_per_year": 22333,
+ "households": 22592216,
+ "income_qualified_households": 4790833,
+ "rate_per_qualified_household_per_year": 0.004662,
+ "treasury_10y": 0.04293212851405622,
+ "owner_terms": {
+  "mortgage_spread": 0.018,
+  "down_share": 0.1,
+  "payment_to_income": 0.28
+ },
+ "method": "owner-commissioned SF starts (contractor-built + owner-built, Census SOC) \u00f7 households able to carry a new home at the county's new-home value (ACS), Northeast",
+ "grade": "derived from published data (Census SOC; ACS); the owner terms are the T1 judgment centres"
+}

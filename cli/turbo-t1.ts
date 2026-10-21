@@ -97,7 +97,7 @@ async function main(): Promise<void> {
     const density = num(a.housing_units) / (area.get(geoid) ?? NaN);
     const cls: FeeClass = density >= 750 ? "urban" : density >= 75 ? "suburban" : "rural";
     const interior = L ? num(L.interior_sqft) : stateInterior;
-    return { geoid, cls, fee: countyFeeDraws(pool, geoid, STATE, cls, z), base: {
+    return { geoid, cls, households: num(a.occupied), fee: countyFeeDraws(pool, geoid, STATE, cls, z), base: {
       geoid, medianValue: num(a.median_value_usd), newHomeValue: Number.isFinite(num(a.median_value_built_2020_later_usd)) ? num(a.median_value_built_2020_later_usd) : null,
       medianRent: num(a.median_gross_rent_usd), incomeMedian: num(a.median_household_income_usd), incomeP80: num(a.household_income_p80_usd), ptaxRate: num(a.median_real_estate_taxes_usd) / num(a.median_value_usd),
       hardPerUnit: { u1: hp("1"), u2: hp("2"), u34: hp("34"), u5p: hp("5p") },
@@ -121,7 +121,7 @@ async function main(): Promise<void> {
     splitValueRatio: g("t1_split_value_ratio")[d]!, demolition: g("t1_demolition_per_project")[d]!, oldHomePriceRatio: g("t1_old_home_price_ratio")[d]!,
     lots5_19: g("t1_lots_5_19")[d]!, lots20p: g("t1_lots_20p")[d]!, assemblyPremium: g("t1_assembly_premium")[d]!, elevatorPerUnit: g("t1_elevator_per_unit")[d]!,
     rehabCost: g("t1_rehab_cost")[d]!, hardVsValuation: g("t1_hard_cost_vs_valuation")[d]!,
-    ownerMortgageSpread: g("t1_owner_mortgage_spread")[d]!, ownerDownShare: g("t1_owner_down_share")[d]!, ownerPaymentToIncome: g("t1_owner_payment_to_income")[d]!, rentRatioSf: g("t1_rent_ratio_sf")[d]!, rehabUplift: g("t1_rehab_value_uplift")[d]!, smallLotSqft: g("t1_small_lot_sqft")[d]!,
+    ownerMortgageSpread: g("t1_owner_mortgage_spread")[d]!, ownerDownShare: g("t1_owner_down_share")[d]!, ownerPaymentToIncome: g("t1_owner_payment_to_income")[d]!, rentRatioSf: g("t1_rent_ratio_sf")[d]!, contractorOpShare: g("t1_contractor_op_share")[d]!, rehabUplift: g("t1_rehab_value_uplift")[d]!, smallLotSqft: g("t1_small_lot_sqft")[d]!,
   });
   const draws = Array.from({ length: DRAWS }, (_, d) => drawAt(d));
 
@@ -169,7 +169,21 @@ async function main(): Promise<void> {
   const FOR_SALE = POOLS.for_sale_builder, RENTAL = POOLS.rental_investor;
   const INVESTOR_ALL: OptionId[] = ["do_nothing", "rehab", "new_sf", "lot_split", "adu", "duplex", "fourplex", "units_5_19", "units_20p"]; // the first slice's options
   const ownerCells = out.flatMap((c) => c.cells.map((cell) => cell.options.find((x) => x.option === "new_sf_owner")!)) as unknown as (Row & { components_of_the_median_R_draw: Record<string, number> })[];
+  // Paul (2026-10-20): the owner channel is capped by households able to pay and plausibly wanting to build:
+  // homes per year = county households × share able to pay (the room-lot vacant cell at its median-return draw) × the
+  // 'wanting to build' rate (validation/turbo/owner_rate.json; t1_owner_want_rate at its draw median).
+  const wantRate = med([...g("t1_owner_want_rate")]);
+  const ownerCounty = out.map((c, ci) => {
+    const vac = c.cells.find((x) => x.lot === "room" && x.existing === "vacant")!.options.find((x) => x.option === "new_sf_owner") as unknown as Row & { components_of_the_median_R_draw: Record<string, number> };
+    const share = vac.components_of_the_median_R_draw.owner_afford_share ?? 0;
+    const cap = counties[ci]!.households * share * wantRate;
+    const valueBeatsCost = c.cells.some((cell) => p50num(cell.options.find((x) => x.option === "new_sf_owner") as unknown as Row) > 0);
+    return { geoid: c.geoid, households: counties[ci]!.households, share_able_to_pay: +share.toFixed(3), homes_per_year_cap: +cap.toFixed(1), value_beats_cost: valueBeatsCost,
+      owner_homes_per_year: valueBeatsCost ? +cap.toFixed(1) : 0 };
+  });
+  const capOk = new Set(ownerCounty.filter((x) => x.owner_homes_per_year >= 1).map((x) => x.geoid));
   const ownerBuild = ownerCells.filter((r) => p50num(r) > 0).length;
+  const ownerBuildCapped = out.reduce((a, c) => a + (capOk.has(c.geoid) ? c.cells.filter((cell) => p50num(cell.options.find((x) => x.option === "new_sf_owner") as unknown as Row) > 0).length : 0), 0);
   const ownerShares = ownerCells.filter((r) => p50num(r) > 0).map((r) => r.components_of_the_median_R_draw.owner_afford_share ?? NaN);
   const split = (JSON.parse(readFileSync("validation/turbo/builder_split.json", "utf8")) as { regions: Record<string, Record<string, Record<string, number>>> }).regions;
   // Census regions by state FIPS (Census Bureau regions and divisions).
@@ -189,12 +203,16 @@ async function main(): Promise<void> {
     for_sale_builder_best_option: tally(FOR_SALE),
     rental_investor_best_option: tally(RENTAL),
     owner_commissioned: { cells: ownerCells.length, cells_where_value_exceeds_cost_at_the_median: ownerBuild,
-      note: "value over cost only; ability to pay is reported beside it and weights this builder type in T2, it does not gate the count",
+      cells_where_value_exceeds_cost_and_the_capped_channel_reaches_one_home_a_year: ownerBuildCapped,
+      statewide_owner_homes_per_year_capped: +ownerCounty.reduce((a, x) => a + x.owner_homes_per_year, 0).toFixed(0),
+      want_rate_per_qualified_household: wantRate,
+      cap_rule: "county households × share able to pay (room-lot vacant cell) × wanting rate; the channel counts only where value beats cost and the cap reaches one home a year",
       share_of_households_able_to_pay_in_those_cells_median: ownerShares.length ? +med(ownerShares).toFixed(3) : null,
       share_able_to_pay_is_taken_at: "each cell's median-return draw" },
     first_slice_view_investor_hurdle_on_every_option: tally(INVESTOR_ALL),
-    cells_where_some_builder_type_builds_note: "a for-sale or rental option beats doing nothing, or an owner-commissioned home's value exceeds its cost (ability to pay not applied)",
-    cells_where_some_builder_type_builds: out.flatMap((c) => c.cells).filter((cell) => cell.options.some((x) => x.feasible && x.option !== "do_nothing" && p50num(x as unknown as Row) > 0)).length,
+    cells_where_some_builder_type_builds_note: "a for-sale or rental option beats doing nothing, or an owner-commissioned home's value exceeds its cost where the county's capped owner channel reaches one home a year",
+    cells_where_some_builder_type_builds_before_the_owner_cap: out.flatMap((c) => c.cells).filter((cell) => cell.options.some((x) => x.feasible && x.option !== "do_nothing" && p50num(x as unknown as Row) > 0)).length,
+    cells_where_some_builder_type_builds: out.flatMap((c) => c.cells.map((cell) => ({ c, cell }))).filter(({ c, cell }) => cell.options.some((x) => x.feasible && x.option !== "do_nothing" && p50num(x as unknown as Row) > 0 && (x.option !== "new_sf_owner" || capOk.has(c.geoid)))).length,
     cells: out.length * CELLS.length,
   };
   const meta = { decision: "D-240", phase: "T1 option economics (not adopted, not read by production)", state_fips: STATE, draws: DRAWS, seed: SEED,
@@ -211,7 +229,7 @@ async function main(): Promise<void> {
     for_sale_convention: "R = profit after every cost, construction and approval interest included, per year of the owner's holding period (approval + construction + sale); interest is the lender's cost, the annualisation is the owner's time (pending Paul's confirmation)",
     rule: "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)" };
   mkdirSync("outputs/turbo", { recursive: true });
-  writeFileSync(`outputs/turbo/t1_${STATE}.json`, JSON.stringify({ ...meta, counties: out }, null, 1) + "\n");
+  writeFileSync(`outputs/turbo/t1_${STATE}.json`, JSON.stringify({ ...meta, counties: out, owner_channel_by_county: ownerCounty }, null, 1) + "\n");
   mkdirSync("validation/turbo", { recursive: true });
   writeFileSync(`validation/turbo/t1_slice_${STATE}.json`, JSON.stringify({ ...meta, by_option: summary, by_builder_type: byBuilder }, null, 1) + "\n");
   console.log(`T1 ${STATE}: ${out.length} counties × ${CELLS.length} cells × ${OPTIONS.length} options, ${DRAWS} draws -> outputs/turbo/t1_${STATE}.json`);

@@ -7,8 +7,8 @@ parameters:
     value: 0.045
     distribution: { type: triangular, min: 0.02, mode: 0.045, max: 0.07 }
     units: decimal over the 10-year Treasury
-    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), pending Paul's review"
-    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), reviewer-approved by Paul 2026-10-20 (not expert confirmation)"
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there); approved by Paul 2026-10-20 as a reviewer's sign-off on judgment ranges, not expert confirmation."
     rationale: "Open question for Paul: the memo says to use the lower half if total cost already includes builder overhead; T1's soft cost (about 20% of hard cost) may include it, and the centre is used until Paul decides."
     evidence: judgment
     last_reviewed: 2026-10-20
@@ -27,9 +27,9 @@ parameters:
     value: 0.0475
     distribution: { type: triangular, min: 0.03, mode: 0.0475, max: 0.07 }
     units: decimal over the 10-year Treasury
-    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), pending Paul's review"
-    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
-    rationale: "Small multifamily has the thinnest comps and buyer pool (memo §6)."
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), reviewer-approved by Paul 2026-10-20 (not expert confirmation)"
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there); approved by Paul 2026-10-20 as a reviewer's sign-off on judgment ranges, not expert confirmation."
+    rationale: "Disclosure: derived from the 20+ unit study (Duca and Ling), not from any study of small multifamily returns; judgment above that anchor for the thinner exit market."
     evidence: judgment
     last_reviewed: 2026-10-20
   - id: t1_premium_5_19
@@ -37,9 +37,9 @@ parameters:
     value: 0.0525
     distribution: { type: triangular, min: 0.03, mode: 0.0525, max: 0.075 }
     units: decimal over the 10-year Treasury
-    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), pending Paul's review"
-    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
-    rationale: "Commercial financing class; exit to small investors (memo §4)."
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), reviewer-approved by Paul 2026-10-20 (not expert confirmation)"
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there); approved by Paul 2026-10-20 as a reviewer's sign-off on judgment ranges, not expert confirmation."
+    rationale: "Disclosure: derived from the 20+ unit study (Duca and Ling), not from any study of small multifamily returns; judgment above that anchor for the thinner exit market."
     evidence: judgment
     last_reviewed: 2026-10-20
   - id: t1_premium_20p
@@ -47,8 +47,8 @@ parameters:
     value: 0.04
     distribution: { type: triangular, min: 0.025, mode: 0.04, max: 0.055 }
     units: decimal over the 10-year Treasury
-    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), pending Paul's review"
-    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there), pending Paul's review; not Paul's numbers."
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P4), reviewer-approved by Paul 2026-10-20 (not expert confirmation)"
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P4, cited sources and grades there); approved by Paul 2026-10-20 as a reviewer's sign-off on judgment ranges, not expert confirmation."
     rationale: "Deeper institutional buyer pool than 5-19 (memo §6)."
     evidence: judgment
     last_reviewed: 2026-10-20
@@ -217,8 +217,8 @@ parameters:
     value: 7500
     distribution: { type: triangular, min: 3750, mode: 7500, max: 15000 }
     units: USD per unit
-    source: "Proposed range (docs/TURBO-T1-RANGES.md, P2.4), pending Paul's review"
-    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P2.4, derived from the Center for Building in North America), pending Paul's review."
+    source: "Proposed range (docs/TURBO-T1-RANGES.md, P2.4), reviewer-approved by Paul 2026-10-20 (not expert confirmation)"
+    citation: "Proposed range in docs/TURBO-T1-RANGES.md (P2.4, minimum derived from the Center for Building in North America, centre and maximum judgment); reviewer-approved by Paul 2026-10-20."
     rationale: "Code step; the BPS 5+ valuation averages walk-ups and elevator buildings."
     evidence: judgment
     last_reviewed: 2026-10-20
@@ -330,5 +330,25 @@ parameters:
     source: "Modeling judgment, pending Paul (P4 does not cover it yet)"
     citation: "Labeled judgment; set equal to the proposed 2-4 unit range (docs/TURBO-T1-RANGES.md) for a small rental with a thin exit market."
     rationale: "Single-family built for rent (Census: built for rent) faces a rental investor's return hurdle (Paul, 2026-10-20)."
+    evidence: judgment
+    last_reviewed: 2026-10-20
+  - id: t1_owner_want_rate
+    label: "Owner-commissioned homes started per income-qualified household per year (the 'wanting to build' rate)"
+    value: 0.004662
+    distribution: { type: triangular, min: 0.0023, mode: 0.004662, max: 0.007 }
+    units: homes per qualified household per year
+    source: "Derived: Census Survey of Construction owner-commissioned starts ÷ ACS income-qualified households, Northeast 2023-2025 (validation/turbo/owner_rate.json)"
+    citation: "tools/turbo_owner_rate.py; the centre is derived from published data, the range (half to one and a half times) is judgment."
+    rationale: "Paul (2026-10-20): cap the owner-commissioned channel by households able, and plausibly wanting, to build."
+    evidence: derived
+    last_reviewed: 2026-10-20
+  - id: t1_contractor_op_share
+    label: "Contractor overhead and profit on an owner-commissioned home, as a share of hard and soft cost"
+    value: 0.15
+    distribution: { type: triangular, min: 0.10, mode: 0.15, max: 0.20 }
+    units: share of hard plus soft cost
+    source: "Modeling judgment, anchored on a published figure (labeled)"
+    citation: "Anchor: Glaeser and Gyourko (NBER w23833) report builders' gross margins of about 17 percent of price (about 20 percent of cost); the range is judgment. The BPS valuation of a contractor-built home may already include part of it (Census: valuations may differ from true cost)."
+    rationale: "Paul (2026-10-20): include contractor overhead and profit in owner-commissioned costs."
     evidence: judgment
     last_reviewed: 2026-10-20

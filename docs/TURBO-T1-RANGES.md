@@ -1,6 +1,8 @@
 # TURBO-T1-RANGES.md: proposed ranges for P2 (code-step costs) and P4 (required return over the Treasury)
 
-**These are proposed ranges for Paul's review, not Paul's numbers.** Paul asked (2026-10-20) that P2 and P4 be researched from published sources, that ranges be proposed, and that anything unsourced be labeled judgment, so that he reviews ranges rather than supplying them from experience. Nothing here is adopted until Paul approves it.
+**Status (2026-10-20): Paul approved these ranges as proposed, as a reviewer's sign-off on judgment ranges, not as expert confirmation of the figures.** They remain proposed ranges with the evidence grades below; items graded judgment stay judgment. **Disclosure:** the 2–4 and 5–19 unit required returns are derived from the 20+ unit study (Duca and Ling), not from any study of small multifamily returns.
+
+Originally: **these are proposed ranges for Paul's review, not Paul's numbers.** Paul asked (2026-10-20) that P2 and P4 be researched from published sources, that ranges be proposed, and that anything unsourced be labeled judgment, so that he reviews ranges rather than supplying them from experience. Nothing here is adopted until Paul approves it.
 
 - Every source was read on 2026-10-20 through the project's source guard (terms basis plus robots.txt). The sources record is `validation/turbo/t1_ranges_sources.json`.
 - A web search was used only to find addresses. No figure or quote comes from search-result text.
