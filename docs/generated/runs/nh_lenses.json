@@ -39,13 +39,13 @@
     {
      "lens": "money",
      "label": "Money",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     },
     {
      "lens": "builder",
      "label": "Builder",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     }
    ],
@@ -53,8 +53,7 @@
     "lens": "market",
     "label": "Market",
     "red_lenses": [
-     "market",
-     "money"
+     "market"
     ],
     "lens_band": "Half or more would be built anyway.",
     "check": "market.substitution"
@@ -227,10 +226,10 @@
      "lens": "money",
      "id": "money.loan_type",
      "label": "Loan type",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Residential mortgage (1–4 homes).",
+     "lens_band": null,
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -271,18 +270,12 @@
      "lens": "money",
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "value": 0.8172882037567739,
      "units": "ratio",
-     "lens_band": "The price is more than 10% above what they can finance.",
+     "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.053,
-      "yellow": 0,
-      "red": 0.947
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "money",
@@ -310,18 +303,12 @@
      "lens": "builder",
      "id": "builder.value_gap",
      "label": "Cost against value",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": -0.12182336286090342,
      "units": "share of value",
-     "lens_band": "Value covers cost.",
+     "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.842,
-      "yellow": 0,
-      "red": 0.158
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "builder",
@@ -349,10 +336,10 @@
      "lens": "builder",
      "id": "builder.code_cost_jump",
      "label": "Building-code cost jump",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Built under the residential code.",
+     "lens_band": null,
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -360,10 +347,10 @@
      "lens": "builder",
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": 0.0009072164948453609,
      "units": "share of the recent pace",
-     "lens_band": "Adds 10% or less to the recent pace.",
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
@@ -432,17 +419,17 @@
      "rules": 0,
      "site": 0,
      "market": 43,
-     "money": 95,
-     "builder": 14,
-     "none": 12
+     "money": 0,
+     "builder": 0,
+     "none": 121
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 3,
-     "money": 20,
-     "builder": 1,
-     "none": 0
+     "market": 9,
+     "money": 0,
+     "builder": 0,
+     "none": 15
     }
    },
    "impact": {
@@ -561,13 +548,13 @@
     {
      "lens": "money",
      "label": "Money",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     },
     {
      "lens": "builder",
      "label": "Builder",
-     "outcome": "yellow",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     }
    ],
@@ -575,8 +562,7 @@
     "lens": "rules",
     "label": "Rules",
     "red_lenses": [
-     "rules",
-     "money"
+     "rules"
     ],
     "lens_band": "More than one space per home.",
     "check": "rules.parking"
@@ -749,10 +735,10 @@
      "lens": "money",
      "id": "money.loan_type",
      "label": "Loan type",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Residential mortgage (1–4 homes).",
+     "lens_band": null,
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -793,18 +779,12 @@
      "lens": "money",
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "value": 0.8234527750103431,
      "units": "ratio",
-     "lens_band": "The price is more than 10% above what they can finance.",
+     "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.078,
-      "yellow": 0,
-      "red": 0.922
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "money",
@@ -832,18 +812,12 @@
      "lens": "builder",
      "id": "builder.value_gap",
      "label": "Cost against value",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": -0.10861486399296985,
      "units": "share of value",
-     "lens_band": "Value covers cost.",
+     "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.832,
-      "yellow": 0,
-      "red": 0.168
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "builder",
@@ -871,10 +845,10 @@
      "lens": "builder",
      "id": "builder.code_cost_jump",
      "label": "Building-code cost jump",
-     "outcome": "yellow",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": null,
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -882,10 +856,10 @@
      "lens": "builder",
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": 0.029649484536082477,
      "units": "share of the recent pace",
-     "lens_band": "Adds 10% or less to the recent pace.",
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
@@ -1038,17 +1012,17 @@
      "rules": 0,
      "site": 0,
      "market": 49,
-     "money": 95,
-     "builder": 20,
-     "none": 0
+     "money": 0,
+     "builder": 0,
+     "none": 115
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 3,
-     "money": 18,
-     "builder": 3,
-     "none": 0
+     "market": 9,
+     "money": 0,
+     "builder": 0,
+     "none": 15
     }
    },
    "impact": {
@@ -1223,24 +1197,22 @@
     {
      "lens": "money",
      "label": "Money",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     },
     {
      "lens": "builder",
      "label": "Builder",
-     "outcome": "yellow",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     }
    ],
    "bottleneck": {
-    "lens": "money",
-    "label": "Money",
-    "red_lenses": [
-     "money"
-    ],
-    "lens_band": "The price is more than 10% above what they can finance.",
-    "check": "money.buyer_affordability"
+    "lens": null,
+    "label": null,
+    "red_lenses": [],
+    "lens_band": null,
+    "check": null
    },
    "checks": [
     {
@@ -1410,10 +1382,10 @@
      "lens": "money",
      "id": "money.loan_type",
      "label": "Loan type",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Residential mortgage (1–4 homes).",
+     "lens_band": null,
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -1454,18 +1426,12 @@
      "lens": "money",
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "value": 0.8026892783860642,
      "units": "ratio",
-     "lens_band": "The price is more than 10% above what they can finance.",
+     "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.015,
-      "yellow": 0,
-      "red": 0.985
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "money",
@@ -1493,18 +1459,12 @@
      "lens": "builder",
      "id": "builder.value_gap",
      "label": "Cost against value",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": -0.1363796444501746,
      "units": "share of value",
-     "lens_band": "Value covers cost.",
+     "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.868,
-      "yellow": 0,
-      "red": 0.132
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "builder",
@@ -1532,10 +1492,10 @@
      "lens": "builder",
      "id": "builder.code_cost_jump",
      "label": "Building-code cost jump",
-     "outcome": "yellow",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": null,
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -1543,292 +1503,32 @@
      "lens": "builder",
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": 0.01241237113402062,
      "units": "share of the recent pace",
-     "lens_band": "Adds 10% or less to the recent pace.",
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
    "options_review": "lens-to-lever mapping proposed, awaiting Paul",
-   "options": [
-    {
-     "lever": "adaptive_reuse",
-     "label": "Gap funding for adaptive reuse (office to residential)",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run for this state"
-    },
-    {
-     "lever": "adu_by_right",
-     "label": "ADUs by right",
-     "status": "modeled",
-     "effect": {
-      "p10": 12,
-      "p50": 22,
-      "p90": 41,
-      "run": "nh",
-      "pointer": "/scenarios/0/increment_vs_baseline/five_year_total",
-      "label": "ADU benchmark"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "ceqa_nepa_reform",
-     "label": "Environmental review reform (CEQA/NEPA-style)",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "commercial_land_by_right",
-     "label": "Housing allowed by right on commercial land",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run for this state"
-    },
-    {
-     "lever": "construction_labor",
-     "label": "Construction labour supply and immigration enforcement (stress scenario)",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "defect_liability",
-     "label": "Construction-defect liability reform (condos)",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "elevator_rules",
-     "label": "Elevator rules for small buildings",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "energy_code_costs",
-     "label": "Energy and building code cost changes",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "homebuyer_assistance",
-     "label": "Homebuyer assistance (demand side)",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "housing_targets_builders_remedy",
-     "label": "Housing targets with enforcement and builder's remedy",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "impact_fees",
-     "label": "Impact and tapping fee cuts",
-     "status": "modeled",
-     "effect": {
-      "p10": 611,
-      "p50": 1167,
-      "p90": 2421,
-      "run": "nh",
-      "pointer": "/scenarios/4/increment_vs_baseline/five_year_total",
-      "label": "Fee benchmark"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "infrastructure_funds",
-     "label": "Infrastructure-first funds (water, sewer, roads to lots)",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "interest_rates_credit",
-     "label": "Interest rates and credit",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "investor_ownership_caps",
-     "label": "Investor ownership caps",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "lihtc_expansion",
-     "label": "LIHTC expansion",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "manufactured_housing",
-     "label": "Manufactured and modular housing (zoning parity and the chassis rule)",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run for this state"
-    },
-    {
-     "lever": "migration_immigration",
-     "label": "Migration and immigration",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "min_lot_size_caps",
-     "label": "Statewide minimum-lot-size caps and starter homes",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run for this state"
-    },
-    {
-     "lever": "missing_middle",
-     "label": "Missing middle in single-family zones",
-     "status": "modeled",
-     "effect": {
-      "p10": 319,
-      "p50": 719,
-      "p90": 1360,
-      "run": "nh",
-      "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "label": "Missing-middle benchmark"
-     },
-     "note": "its own paired run against current law, not added to this result"
-    },
-    {
-     "lever": "modular_building_code",
-     "label": "Statewide modular building code",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "pa_bill_overlays",
-     "label": "Pennsylvania bill overlays (reach, unit caps and parking for middle housing)",
-     "status": "modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "parking_minimums",
-     "label": "Parking minimums removed",
-     "status": "modeled",
-     "effect": null,
-     "note": "this is the result under review"
-    },
-    {
-     "lever": "permit_shot_clocks",
-     "label": "Permit shot clocks and deemed approval",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run for this state"
-    },
-    {
-     "lever": "pre_approved_plans",
-     "label": "Pre-approved plans",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "property_tax_exemptions",
-     "label": "Property-tax exemptions for affordable homes",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "rent_stabilization",
-     "label": "Rent stabilization",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "revolving_funds",
-     "label": "Public revolving funds and social housing",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "short_term_rental_limits",
-     "label": "Short-term rental limits and preemption",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "single_stair",
-     "label": "Single-stair buildings",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run for this state"
-    },
-    {
-     "lever": "split_rate_land_tax",
-     "label": "Split-rate or land value tax",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "tariffs_materials",
-     "label": "Tariffs on building materials (stress scenario)",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "third_party_review",
-     "label": "Third-party plan review and inspection",
-     "status": "partial",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "tif_starter_homes",
-     "label": "Tax increment for starter homes",
-     "status": "not modeled",
-     "effect": null,
-     "note": "no paired run"
-    },
-    {
-     "lever": "vacancy_taxes",
-     "label": "Vacancy taxes",
-     "status": "disclosed only",
-     "effect": null,
-     "note": "no paired run"
-    }
-   ],
+   "options": [],
    "district_bottlenecks": {
     "lower": {
      "rules": 0,
      "site": 0,
      "market": 49,
-     "money": 95,
-     "builder": 20,
-     "none": 0
+     "money": 0,
+     "builder": 0,
+     "none": 115
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 3,
-     "money": 20,
-     "builder": 1,
-     "none": 0
+     "market": 9,
+     "money": 0,
+     "builder": 0,
+     "none": 15
     }
    },
    "impact": {
@@ -2003,13 +1703,13 @@
     {
      "lens": "money",
      "label": "Money",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     },
     {
      "lens": "builder",
      "label": "Builder",
-     "outcome": "yellow",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     }
    ],
@@ -2017,8 +1717,7 @@
     "lens": "rules",
     "label": "Rules",
     "red_lenses": [
-     "rules",
-     "money"
+     "rules"
     ],
     "lens_band": "More than one space per home.",
     "check": "rules.parking"
@@ -2191,10 +1890,10 @@
      "lens": "money",
      "id": "money.loan_type",
      "label": "Loan type",
-     "outcome": "yellow",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Commercial loan (5 or more homes): shorter terms, income-based underwriting.",
+     "lens_band": null,
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -2235,18 +1934,12 @@
      "lens": "money",
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "value": 0.779690630775202,
      "units": "ratio",
-     "lens_band": "The price is more than 10% above what they can finance.",
+     "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0,
-      "yellow": 0,
-      "red": 1
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "money",
@@ -2274,18 +1967,12 @@
      "lens": "builder",
      "id": "builder.value_gap",
      "label": "Cost against value",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": -0.13402455181806874,
      "units": "share of value",
-     "lens_band": "Value covers cost.",
+     "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.847,
-      "yellow": 0,
-      "red": 0.153
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "builder",
@@ -2313,10 +2000,10 @@
      "lens": "builder",
      "id": "builder.code_cost_jump",
      "label": "Building-code cost jump",
-     "outcome": "yellow",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": null,
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -2324,10 +2011,10 @@
      "lens": "builder",
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": 0.002969072164948454,
      "units": "share of the recent pace",
-     "lens_band": "Adds 10% or less to the recent pace.",
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
@@ -2480,17 +2167,17 @@
      "rules": 0,
      "site": 0,
      "market": 30,
-     "money": 33,
+     "money": 0,
      "builder": 0,
-     "none": 101
+     "none": 134
     },
     "upper": {
      "rules": 0,
      "site": 0,
      "market": 7,
-     "money": 8,
+     "money": 0,
      "builder": 0,
-     "none": 9
+     "none": 17
     }
    },
    "impact": {
@@ -2665,13 +2352,13 @@
     {
      "lens": "money",
      "label": "Money",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     },
     {
      "lens": "builder",
      "label": "Builder",
-     "outcome": "yellow",
+     "outcome": "interim, uncolored",
      "basis": "interim basis"
     }
    ],
@@ -2679,8 +2366,7 @@
     "lens": "rules",
     "label": "Rules",
     "red_lenses": [
-     "rules",
-     "money"
+     "rules"
     ],
     "lens_band": "More than one space per home.",
     "check": "rules.parking"
@@ -2853,10 +2539,10 @@
      "lens": "money",
      "id": "money.loan_type",
      "label": "Loan type",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Residential mortgage (1–4 homes).",
+     "lens_band": null,
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -2897,18 +2583,12 @@
      "lens": "money",
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
-     "outcome": "red",
+     "outcome": "interim, uncolored",
      "value": 0.8097116526815626,
      "units": "ratio",
-     "lens_band": "The price is more than 10% above what they can finance.",
+     "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.054,
-      "yellow": 0,
-      "red": 0.946
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "money",
@@ -2936,18 +2616,12 @@
      "lens": "builder",
      "id": "builder.value_gap",
      "label": "Cost against value",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": -0.09190796079620328,
      "units": "share of value",
-     "lens_band": "Value covers cost.",
+     "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
-     "source_kind": "judgment",
-     "homes_share": {
-      "green": 0.777,
-      "yellow": 0,
-      "red": 0.223
-     },
-     "mixed": true
+     "source_kind": "judgment"
     },
     {
      "lens": "builder",
@@ -2975,10 +2649,10 @@
      "lens": "builder",
      "id": "builder.code_cost_jump",
      "label": "Building-code cost jump",
-     "outcome": "yellow",
+     "outcome": "interim, uncolored",
      "value": null,
      "units": "category",
-     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": null,
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -2986,10 +2660,10 @@
      "lens": "builder",
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
-     "outcome": "green",
+     "outcome": "interim, uncolored",
      "value": 0.04812371134020619,
      "units": "share of the recent pace",
-     "lens_band": "Adds 10% or less to the recent pace.",
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
@@ -3149,17 +2823,17 @@
      "rules": 0,
      "site": 0,
      "market": 49,
-     "money": 95,
-     "builder": 20,
-     "none": 0
+     "money": 0,
+     "builder": 0,
+     "none": 115
     },
     "upper": {
      "rules": 0,
      "site": 0,
-     "market": 3,
-     "money": 18,
-     "builder": 3,
-     "none": 0
+     "market": 10,
+     "money": 0,
+     "builder": 0,
+     "none": 14
     }
    },
    "impact": {

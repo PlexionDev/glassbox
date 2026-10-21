@@ -70,7 +70,7 @@ A check gives one of these outcomes:
 - no input;
 - not applicable.
 
-Each outcome comes with a one-line reason. County checks roll up by homes, and a result is marked "mixed" when red counties hold 10% or more of its homes. A lens's status is its worst colored check. Masked states are withheld until the no-inspection rule lifts (D-157).
+Each outcome comes with a one-line reason. While Money and Builder are on interim basis, every check in them is shown "interim, uncolored", with its value, and counts in no tally. County checks roll up by homes, and a result is marked "mixed" when red counties hold 10% or more of its homes. A lens's status is its worst colored check. Masked states are withheld until the no-inspection rule lifts (D-157).
 
 ## Bottleneck and what would change it (V4)
 

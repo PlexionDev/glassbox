@@ -42,7 +42,7 @@ test("no red lens: no bottleneck, and interim lenses are said to be uncolored", 
   const b = findBottleneck(result([lens("rules", "green"), lens("site", "yellow"), lens("market", "green"), lens("money", "interim"), lens("builder", "interim")]));
   assert.equal(b.lens, null);
   assert.match(b.sentence, /No lens is red: no bottleneck\. Money and Builder are on interim basis/);
-  assert.match(b.strip, /^Rules green · Site yellow · Market green · Money interim, not colored · Builder interim, not colored$/);
+  assert.match(b.strip, /^Rules green · Site yellow · Market green · Money interim, uncolored · Builder interim, uncolored$/);
 });
 
 test("lever library: every entry has a name, a status and mechanisms; the change map names real levers and lenses", () => {

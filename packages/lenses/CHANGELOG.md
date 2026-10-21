@@ -31,6 +31,10 @@ The lenses package has its own version, independent of the forecasting model and
   - The circular value-gap sanity case is reported as "by construction", not as agreement.
   - Briefs for a state with no lens document render without the lens results.
   - Effects not found publish no pointer.
+- Fixes (coordinator, after review):
+  - The parking check reads each scenario's own parking rule (`parking_rule` in results.json): the ADU and parking benchmarks require no parking. Other blocks read current law.
+  - Interim inputs are shown uncolored, under the approved rule. While Money and Builder are on interim basis, none of their checks is colored and none counts in a red, green or mixed tally, so neither lens is ever green or red.
+  - The Portland sanity case therefore cannot show Money or Builder red; it now differs.
 - V9: not built. The developer-choice layer is shelved (T3 and T3b failed), so Money and Builder stay on interim basis.
 
 ## 0.2.0 — 2026-10-20 (D-237 amendment)

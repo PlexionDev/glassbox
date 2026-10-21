@@ -39,7 +39,7 @@ export function severity(l: LensResult): number {
   return l.checks.filter((e) => e.view === "colored" && e.color === "red").reduce((m, e) => Math.max(m, e.rollup ? e.rollup.shares.red : 1), 0);
 }
 
-const STATUS_WORD: Record<string, string> = { green: "green", yellow: "yellow", red: "red", interim: "interim, not colored", no_input: "no input", not_assessed: "not assessed" };
+const STATUS_WORD: Record<string, string> = { green: "green", yellow: "yellow", red: "red", interim: "interim, uncolored", no_input: "no input", not_assessed: "not assessed" };
 /** The compact five-lens strip: each lens and its status, in sequence. */
 export function strip(r: Result): string {
   return r.lenses.map((l) => `${l.name} ${STATUS_WORD[l.status] ?? l.status}${l.basis === "full" || l.status === "interim" ? "" : ` (${l.basis})`}`).join(" · ");

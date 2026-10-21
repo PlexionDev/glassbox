@@ -107,7 +107,7 @@ export function validationMarkdown(r: ValidationReport): string {
   L.push(`- A lens shown green with one of its own checks red: ${r.consistency.green_with_red_check} (a lens shows its worst colored check).`);
   L.push(`- Money shown green while its interim debt coverage is below 1 (income does not cover the payment): ${r.consistency.money_green_dscr_below_1.length} results (${list(r.consistency.money_green_dscr_below_1)}).`);
   L.push(`- Builder shown green while its interim margin is below the hurdle (below 0): ${r.consistency.builder_green_margin_below_0.length} results (${list(r.consistency.builder_green_margin_below_0)}).`);
-  L.push("", "The last two counts come from ruling 1 (interim debt coverage, loan to value and margin shown uncolored): Money or Builder can show green from their other checks while the interim figure, likely understated, says the project does not cover its loan or its hurdle. They are reported, not resolved here.", "");
+  L.push("", "Under the approved rule (interim inputs shown uncolored), Money and Builder are never green or red while they are on interim basis, so the last two counts are zero by rule; they stay as a check.", "");
   L.push("## 2. Sanity cases (tuning cases, not blind)", "");
   L.push("| Case | Expected | Result | Agrees |", "| --- | --- | --- | --- |");
   for (const s of r.sanity) L.push(`| ${s.case}${s.run_id ? ` (run ${s.run_id})` : ""} | ${s.expected} | ${s.result} | ${s.agrees === null ? (s.run_id === null && !s.result.startsWith("no run") ? "by construction" : "not run") : s.agrees ? "yes" : "no"} |`);

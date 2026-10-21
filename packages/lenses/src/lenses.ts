@@ -16,8 +16,10 @@
 
 import type { Check, Color, Register } from "./thresholds.ts";
 
-export type View = "colored" | "interim_likely_understated" | "not_assessed" | "not_colored" | "no_input" | "not_applicable";
+export type View = "colored" | "interim_likely_understated" | "interim_uncolored" | "not_assessed" | "not_colored" | "no_input" | "not_applicable";
 export const INTERIM_LABEL = "interim, likely understated";
+/** A check in a lens on interim basis (Money, Builder until the developer-choice layer is adopted): never colored. */
+export const INTERIM_UNCOLORED = "interim, uncolored";
 export interface Product { label: string; homes_per_building: number; replaces_a_home: boolean; residential_code: boolean; lot_reference: string }
 export interface Block { id: string; run: string; block: string; kind: "scenario" | "bill" | "lever"; label: string; product: string; bill?: string;
   /** The scenario's own parking requirement where it sets one (results.json); otherwise rules.parking reads current law. */
@@ -215,10 +217,18 @@ export function rollUp(c: Check, reg: Register, parts: { entry: Entry; weight: n
   return { id: c.id, view: "colored", color: majority, value: mean, reason: `${c.bands[majority]}${tail}`, rollup: { majority, shares: sh, mixed, counties: ok.length } };
 }
 
+/** Approved rule "interim inputs shown uncoloured": every check of a lens on interim basis loses its color and roll-up tally. */
+function uncolor(e: Entry): Entry {
+  const { rollup: _r, ...rest } = e;
+  if (e.view !== "colored") return rest;
+  const v = typeof e.value === "number" ? ` (${fmt(e.value)})` : e.value === null ? "" : ` (${e.value})`;
+  return { ...rest, view: "interim_uncolored", color: null, reason: `${INTERIM_UNCOLORED}: interim basis until the developer-choice layer is adopted${v}` };
+}
+
 function lensStatus(entries: Entry[]): LensResult["status"] {
   const colored = entries.filter((e) => e.view === "colored" && e.color);
   if (colored.length) return colored.reduce((w, e) => (RANK[e.color!] > RANK[w] ? e.color! : w), "green" as Color);
-  if (entries.some((e) => e.view === "interim_likely_understated")) return "interim";
+  if (entries.some((e) => e.view === "interim_likely_understated" || e.view === "interim_uncolored")) return "interim";
   return entries.some((e) => e.view === "no_input") ? "no_input" : "not_assessed";
 }
 
@@ -252,7 +262,8 @@ export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block
   }
   const build = (kinds: string[], countyEntry: (c: Check) => Entry, resultLevel: (c: Check) => Entry) =>
     reg.lenses.map((lens) => {
-      const checks = lens.checks.map((c) => !applies(c, kinds) ? NOT_APPLICABLE(c) : unassessed(c) ? NOT_ASSESSED(c) : LR_CHECKS.has(c.id) && !lrCovers ? noLR(c) : c.level === "county" ? countyEntry(c) : resultLevel(c));
+      const raw = lens.checks.map((c) => !applies(c, kinds) ? NOT_APPLICABLE(c) : unassessed(c) ? NOT_ASSESSED(c) : LR_CHECKS.has(c.id) && !lrCovers ? noLR(c) : c.level === "county" ? countyEntry(c) : resultLevel(c));
+      const checks = basis(lens.id) === "interim basis" ? raw.map(uncolor) : raw;
       return { id: lens.id, name: lens.name, status: lensStatus(checks), basis: basis(lens.id), checks };
     });
   const stateKinds = block.kind === "scenario" ? ["state", "scenario"] : [block.kind];

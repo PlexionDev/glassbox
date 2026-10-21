@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loadInputs, MASKED_STATES, PACKAGE_VERSION, SCHEMAS, STATE_ABBR } from "./inputs.ts";
 import { loadRegister, registerErrors, registerMarkdown, type Register } from "./thresholds.ts";
-import { INTERIM_LABEL, reviewLenses, type Block, type Product, type Result, type Subsidy } from "./lenses.ts";
+import { INTERIM_LABEL, INTERIM_UNCOLORED, reviewLenses, type Block, type Product, type Result, type Subsidy } from "./lenses.ts";
 import { findBottleneck, reviewBottleneck, type Bottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
 import { publicImpact, validateNumbers, type Impact } from "./impact.ts";
 import { consistency, sensitivity, validationMarkdown } from "./validate.ts";
@@ -52,7 +52,7 @@ export function leverLibrary(root: string): Lever[] {
   });
 }
 
-const OUTCOME: Record<string, string> = { interim_likely_understated: INTERIM_LABEL, not_assessed: "not assessed", not_colored: "shown for context, not colored", no_input: "no input" };
+const OUTCOME: Record<string, string> = { interim_likely_understated: INTERIM_LABEL, interim_uncolored: INTERIM_UNCOLORED, not_assessed: "not assessed", not_colored: "shown for context, not colored", no_input: "no input" };
 
 /**
  * The published lens document the briefs and the app read (V6): docs/generated/runs/<abbr>_lenses.json. State-level
@@ -73,7 +73,7 @@ export function publishDoc(fips: string, reg: Register, runs: Record<string, str
     note: "Calculated checks with documented thresholds over the model's and the law package's published outputs; Money and Builder on interim basis until the developer-choice layer is adopted; never a recommendation.",
     results: results.filter((r) => r.geography.level === "state").map((r) => ({
       id: r.id, kind: r.kind, label: r.label, block: r.block,
-      strip: r.lenses.map((l) => ({ lens: l.id, label: l.name, outcome: l.status === "interim" ? INTERIM_LABEL : l.status.replace("_", " "), basis: l.basis })),
+      strip: r.lenses.map((l) => ({ lens: l.id, label: l.name, outcome: l.status === "interim" ? INTERIM_UNCOLORED : l.status.replace("_", " "), basis: l.basis })),
       bottleneck: { lens: r.bottleneck.lens, label: r.bottleneck.name, red_lenses: r.bottleneck.red_lenses.map((x) => x.id),
         lens_band: r.bottleneck.lens ? checks.get(r.lenses.find((l) => l.id === r.bottleneck.lens)!.checks.find((e) => e.view === "colored" && e.color === "red")!.id)!.bands.red : null,
         check: r.bottleneck.lens ? r.lenses.find((l) => l.id === r.bottleneck.lens)!.checks.find((e) => e.view === "colored" && e.color === "red")!.id : null },
