@@ -977,3 +977,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-20 | Claude Code / Claude Opus 5.5 | D-240 T2 review fixes: three-level nest tree (memo §1(c)), out-of-choice-set gap per zoning case, 5+ lot assembly rounded, capacity base recorded as a deviation, wording | turbo choice tests 9/9; T2 slices rerun; full make test |
 | 2026-10-20 | Claude Code / Claude Opus 5.5 | D-240 T2 re-review LOW note: without-ADU totals labeled as medians less the ADU median | full make test |
 | 2026-10-20 | Claude Code / Claude Opus 5.5 | Merged T2 first slice (review APPROVE); goldens unchanged. | Branch reviewed; tests and golden green on the merge |
+| 2026-10-21 | Claude Code / Claude Opus 5.5 | D-240: Paul's capacity-base and locked-county ruling recorded; condition checked against the demand family's two absorption measures (allowed, condition confirmed); T3 leaves locked demand counties out of fits and scores | rules check |
