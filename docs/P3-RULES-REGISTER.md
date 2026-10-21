@@ -32,7 +32,7 @@ New hosts and their terms bases are in pipeline/access_extra.yaml.
 
 **Excluded:**
 - Fannie Mae, whose terms bar AI use.
-- Freddie Mac, which may be stated but not quoted. Its terms and robots were not reviewed in this phase, so nothing is stated from it; the conventional 2-4 unit minimum stays not sourced, an open choice for Paul.
+- Freddie Mac (the standing rule: stated, not quoted). Its terms were reviewed on 2026-10-21 (`terms_reviews.freddie_mac` in the register). They bar any automated means, including scripts and programmatic tools, to access or extract site content, as D-162 found in 2026-10. Its Seller/Servicer Guide host also disallows every path to other robots. So nothing is fetched or stated from Freddie Mac, and the conventional 2-4 unit minimum down payment stays not sourced.
 - ICC code text, which is copyrighted model code. Code scope comes instead from the state statutes that adopt the codes.
 - The Pennsylvania Code and Bulletin site, which the law corpus review holds limited.
 
@@ -89,7 +89,7 @@ Three things are partly sourced or missing for some years:
 ## Thresholds the model uses compared with the register
 
 Wiring:
-- **Shelved choice layer:** turbo/src/t1-inputs.ts records the rules in force at each origin: their ids, the unknown ones, and the rules bearing on 1, 2, 4, 12 and 30-unit options. cli/turbo-t1.ts writes them as `rules_at_origin`; a PA T1 rerun differs from the committed slice only by that key. The committed T1 slices were not regenerated. T2, T3 and T4 receive the same field from the loader but do not write it yet.
+- **Shelved choice layer:** turbo/src/t1-inputs.ts records the rules in force at each origin: their ids, the unknown ones, and the rules bearing on 1, 2, 4, 12 and 30-unit options. They are written as `rules_at_origin`, as metadata only (no number reads them), by T1 (cli/turbo-t1.ts), T2 (cli/turbo-t2.ts, per run) and T3 and T3b (cli/turbo-t3.ts and turbo-t3b.ts, per origin and state in each draws file). A PA T1 or T2 rerun differs from the committed slice only by that key. The committed slices and T3 results were not regenerated.
 - **Baseline back-test:** it reads no code, lending or accessibility rule, so there is nothing to wire.
 
 | Where | Threshold | Agrees | Follow-up |
@@ -113,14 +113,11 @@ Production reads none of these thresholds, so no production number changed.
 
 Each source in the register carries a review cadence (`sources.<id>.review`): FHFA limits each late November, HUD limits each December, the CFR each April, Pennsylvania DLI pages quarterly, and New Hampshire after each session. A review means rerunning `python -m pipeline.rules_register fetch` and then `build`. The release archive keeps every version, so a change shows up as a new dated entry and a diff. The current-year test fails once a year's tables are missing.
 
-## Where the spec's test stands
+## Done when
 
-What is done:
-- The register and its lookup exist.
-- Every code, lending or accessibility threshold the model uses is listed against a dated, cited rule, or against a rule listed as not sourced.
-- T1 records the rules in force at each origin.
-- The annual items fail a test when the current year is missing.
+The spec's "done when" is met for the register and the lookup:
+- every code, lending or accessibility threshold the model uses is listed against a dated, cited rule, or against a rule listed as not sourced;
+- the rules in force at each origin are recorded with the choice layer's outputs;
+- the annual items fail a test when the current year is missing.
 
-What is not done yet:
-- Thresholds do not yet **come from** the register in the model's own numbers, and back-tests do not **use** them. Today no model number reads a code or lending threshold, and the baseline back-test reads none.
-- Making the economics read the register is the P2 and P6 work listed above, together with recording the rules in T2 and T3 outputs.
+Wiring the rules into the model's numbers waits for P6. The thresholds that differ are already P6 inputs under D-244: accessibility at 4 units, the townhouse path, the FHA 3.5% minimum, the financing classes and the owner-occupant 2-4 path. Today no production or back-test number reads a code, lending or accessibility threshold.

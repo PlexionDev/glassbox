@@ -289,8 +289,10 @@ if (PASS === "draws") {
   const chunks: Float32Array[] = [];
   const stats = { ownerFloored: 0, notConverged: 0 };
   let skipped = 0;
+  const rulesAt: Record<string, unknown> = {}; // P3 (D-248): rules in force at the origin, per state; metadata only, no number reads it
   for (const st of await statesOf(o)) {
     const U = await prepUnit(dirOf(o), st, o);
+    rulesAt[st] = U.T1.rules;
     const f = fitted[`${st}|${o}`]!;
     for (const c of U.T1.counties) {
       if (locked.has(c.geoid)) continue; const P = prepCounty(U, c); if (!P) { skipped++; continue; }
@@ -311,7 +313,7 @@ if (PASS === "draws") {
   const all = new Float32Array(chunks.length * SLOTS * DRAWS);
   chunks.forEach((b, i) => all.set(b, i * SLOTS * DRAWS));
   writeFileSync(`${drawsFile(o, centre)}.bin`, Buffer.from(all.buffer));
-  writeFileSync(`${drawsFile(o, centre)}.json`, JSON.stringify({ origin: o, centre, draws: DRAWS, slots: SLOTS, k_arms: kArms, skipped_no_anchor: skipped, ...stats, counties: meta }) + "\n");
+  writeFileSync(`${drawsFile(o, centre)}.json`, JSON.stringify({ origin: o, centre, draws: DRAWS, slots: SLOTS, k_arms: kArms, skipped_no_anchor: skipped, ...stats, rules_at_origin: rulesAt, counties: meta }) + "\n");
   console.log(`  draws ${o} (centre ${centre}): ${meta.length} counties, ${skipped} without anchor`);
   process.exit(0);
 }

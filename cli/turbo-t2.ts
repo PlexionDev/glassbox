@@ -174,6 +174,7 @@ async function main(): Promise<void> {
       out_of_choice_set_note: "recorded category 2 plus, at the unknown-as-relief end, every lot of unknown status: the gap that relief odds from evidence would fill" }];
   }));
   const meta = { decision: "D-240", phase: "T2 first slice: zoning categories, nested choice, capacity (diagnostic; not adopted, not scored, not read by production)",
+    rules_at_origin: T1.rules, // P3 (D-248): rules in force at the origin; metadata only, no number reads it
     state_fips: STATE, draws: DRAWS, seed: SEED, t2_seed: SEED + 2, counties: countyOut.length, permit_years: [lastYear - 2, lastYear],
     zoning: { rule: "Paul's three categories (docs/TURBO-T0-DESIGN.md §5): 1 forbidden, zero odds; 2 relief path, odds from evidence only (none found, so out of the choice set and reported); 3 by right",
       fixed: Object.fromEntries(CHOICE_OPTIONS.map((o) => [o, fixedCategory(o) ?? "varies by place (turbo/assumptions/t2_zoning_status.json)"])),
