@@ -78,3 +78,18 @@ test("noise on log(y + 1), seeded streams, k remap and the vacant-lot count", ()
   assert.ok(v.vacantFree > 0 && v.vacantFree < 300);
   assert.throws(() => unitsByType([{ ...cells[1]!, margins: cells[1]!.margins.map((x, i) => (CHOICE_OPTIONS[i] === "units_5_19" ? 0.5 : x)) }], { u1: 0, u2: 0, u34: 0 }, () => true, 0.2, lam), /5\+ units/);
 });
+
+test("T3 diagnosis item 1: the county anchor is applied: origin flows by type equal the county's own targets, owner channel included", async () => {
+  const { calibrateWithOwner } = await import("../../turbo/src/t3.ts");
+  const lam = { keep: 0.75, build: 0.75, build_1_4: 0.5, build_5p: 0.5 };
+  const vac = [{ ...cells[0]!, vacant: true }, cells[1]!];
+  for (const owner of [0, 5, 500]) {
+    const targets = { u1: 30, u2: 4, u34: 1.2 };
+    const { cal, own } = calibrateWithOwner(vac, targets, owner, 0.2, lam, allowed);
+    const u = unitsByType(vac, cal.alpha, allowed, 0.2, lam);
+    assert.ok(cal.converged, `owner ${owner}`);
+    if (owner < targets.u1) assert.ok(Math.abs((u.u1 + own) / targets.u1 - 1) < 1e-3, `1-unit ${u.u1 + own}`);
+    else assert.ok(u.u1 + own > targets.u1); // T3's floored case: the owner channel alone exceeds the county's 1-unit history, so the anchor cannot hold
+    assert.ok(Math.abs(u.u2 / targets.u2 - 1) < 1e-3 && Math.abs(u.u34 / targets.u34 - 1) < 1e-3);
+  }
+});

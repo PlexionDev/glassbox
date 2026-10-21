@@ -115,3 +115,19 @@ export function remapK(k: number, centre: number, a = 0.5, c0 = 0.75, b = 1.0): 
   const u = k <= c0 ? ((k - a) ** 2) / ((b - a) * (c0 - a)) : 1 - ((b - k) ** 2) / ((b - a) * (b - c0));
   return u < (centre - a) / (b - a) ? a + Math.sqrt(u * (b - a) * (centre - a)) : b - Math.sqrt((1 - u) * (b - a) * (b - centre));
 }
+
+/** T3's anchor (as in cli/turbo-t3.ts, here for tests and T3b): calibrate with the owner channel limited to vacant lots
+ *  offered and not built on, so the origin's 1-unit flow (choice + owner) and the 2 and 3-4 unit flows equal the targets. */
+export function calibrateWithOwner(cells: CellDraw[], targets: Alpha, owner: number, s: number, lam: NestScales, allowed: (o: OptionId) => boolean) {
+  let own = owner;
+  let cal = calibrate(cells, { ...targets, u1: targets.u1 - own }, allowed, s, lam);
+  let fixedPoint = false;
+  for (let it = 0; it < 20; it++) {
+    const lim = Math.min(owner, unitsByType(cells, cal.alpha, allowed, s, lam).vacantFree);
+    if (Math.abs(lim - own) <= 1e-4 * Math.max(1, own)) { fixedPoint = true; break; }
+    own = lim;
+    cal = calibrate(cells, { ...targets, u1: targets.u1 - own }, allowed, s, lam);
+  }
+  own = Math.min(owner, unitsByType(cells, cal.alpha, allowed, s, lam).vacantFree);
+  return { cal: { ...cal, converged: cal.converged && fixedPoint }, own };
+}
