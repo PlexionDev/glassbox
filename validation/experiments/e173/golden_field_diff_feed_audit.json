@@ -1,0 +1,81 @@
+{
+ "modes": {
+  "live": {
+   "run_06.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 1707
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_12.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 2
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_33.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 2
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_39.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 1175
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_42.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 1674
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_48.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 1173
+    },
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_53.json": {
+    "by_cause": {
+     "TOD (frequent bus stops)": 2
+    },
+    "unexplained": 0,
+    "ok": true
+   }
+  },
+  "fixtures": {
+   "run_33.json": {
+    "by_cause": {},
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_42.json": {
+    "by_cause": {},
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   },
+   "run_44.json": {
+    "by_cause": {},
+    "unexplained": 0,
+    "ok": true,
+    "unexplained_examples": []
+   }
+  }
+ }
+}

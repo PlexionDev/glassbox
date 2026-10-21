@@ -21,10 +21,10 @@
   "runs": 310,
   "runs_failed": 0,
   "jobs": 3,
-  "wall_seconds": 1095.1,
-  "wall_minutes": 18.3,
-  "run_seconds_median": 10.5,
-  "run_seconds_total": 3263.3,
+  "wall_seconds": 1055.1,
+  "wall_minutes": 17.6,
+  "run_seconds_median": 9.7,
+  "run_seconds_total": 3145.4,
   "draws": 1000,
   "outputs_judged": 2512,
   "distinct_outputs": 61,
@@ -73,14 +73,14 @@
    "blank": 239,
    "not_estimated": 458,
    "limited": 1741,
-   "implausible": 93,
+   "implausible": 94,
    "run_failed": 0
   },
   "by_category_unmasked_states": {
    "blank": 219,
    "not_estimated": 422,
    "limited": 1605,
-   "implausible": 86,
+   "implausible": 87,
    "run_failed": 0
   },
   "by_output": {
@@ -277,7 +277,7 @@
     "blank": 0,
     "not_estimated": 0,
     "limited": 51,
-    "implausible": 6,
+    "implausible": 7,
     "run_failed": 0
    }
   },
@@ -288,17 +288,17 @@
    "D1": 10,
    "D10": 22,
    "D2": 4,
-   "D5": 25,
+   "D5": 26,
    "D7": 9,
    "D8": 23
   },
   "implausible_by_severity": {
    "high": 27,
-   "medium": 66,
+   "medium": 67,
    "low": 0
   },
   "checks_run": 21040,
-  "checks_failed": 2531
+  "checks_failed": 2532
  },
  "issues": [
   {
@@ -1068,6 +1068,64 @@
    "rank": 10
   },
   {
+   "rule": "D5",
+   "rule_name": "zero-width or all-zero range",
+   "output": "tod_benchmark",
+   "category": "implausible",
+   "severity": "medium",
+   "n_states": 5,
+   "n_flags": 5,
+   "n_high": 0,
+   "variants": [],
+   "states": [
+    "AL",
+    "ID",
+    "ND",
+    "SD"
+   ],
+   "masked": {
+    "MI": "pass",
+    "MT": "fail",
+    "NC": "pass",
+    "WA": "pass"
+   },
+   "examples": [
+    {
+     "state": "AL",
+     "variant": null,
+     "severity": "medium",
+     "all_zero": true
+    },
+    {
+     "state": "ID",
+     "variant": null,
+     "severity": "medium",
+     "all_zero": true
+    },
+    {
+     "state": "ND",
+     "variant": null,
+     "severity": "medium",
+     "all_zero": true
+    },
+    {
+     "state": "SD",
+     "variant": null,
+     "severity": "medium",
+     "all_zero": true
+    }
+   ],
+   "judgment": "all-zero part is a judgment",
+   "likely_cause": "Major stops were rail only. D-239 adds frequent bus and BRT stops (15 minutes or better in both weekday peaks, PRC 21155(b)) from public GTFS feeds whose catalogue entry records an open, non-share-alike licence; of 1,193 US feeds in the Mobility Database catalogue only four qualify and none has a frequent stop under the rule, so no state moves from zero. Most agencies record no licence or a developer agreement that needs acceptance (MTA, WMATA, BART and others), and the Mobility Database mirror host disallows all agents in robots.txt.",
+   "refs": [
+    "adapters/national/gtfs_frequent_stops.py",
+    "cli/run.ts:1167-1182",
+    "model/src/tod.ts:57-111"
+   ],
+   "suggested_fix": "Decision for Paul: accept the FTA statement that 'All GTFS data submitted to the NTD will enter the public domain' (BTS National Transit Map metadata) as the licence basis for NTD reporters' feeds fetched from the NTD-listed URLs (robots still checked), or keep open licences only (frequent bus stays nearly absent).",
+   "rank": 11
+  },
+  {
    "rule": "D7",
    "rule_name": "districts do not sum to the state",
    "output": "lot_size_cap_scenario",
@@ -1132,7 +1190,7 @@
     "cli/district-increments.ts:185-215"
    ],
    "suggested_fix": "None applied. If district ranges should carry allocation uncertainty, draw the district shares (e.g. a Dirichlet around the population shares) in the turbocharger's sub-county layer; or report the width check against each district's own county rather than the state.",
-   "rank": 11
+   "rank": 12
   },
   {
    "rule": "D5",
@@ -1197,7 +1255,7 @@
     "model/src/manufactured.ts:189"
    ],
    "suggested_fix": "Label 'no placements to act on' instead of a zero range.",
-   "rank": 12
+   "rank": 13
   },
   {
    "rule": "D5",
@@ -1248,57 +1306,6 @@
     "model/src/singleStair.ts:63-66"
    ],
    "suggested_fix": "Label 'no covered place'.",
-   "rank": 13
-  },
-  {
-   "rule": "D5",
-   "rule_name": "zero-width or all-zero range",
-   "output": "tod_benchmark",
-   "category": "implausible",
-   "severity": "medium",
-   "n_states": 4,
-   "n_flags": 4,
-   "n_high": 0,
-   "variants": [],
-   "states": [
-    "AL",
-    "ND",
-    "SD"
-   ],
-   "masked": {
-    "MI": "pass",
-    "MT": "fail",
-    "NC": "pass",
-    "WA": "pass"
-   },
-   "examples": [
-    {
-     "state": "AL",
-     "variant": null,
-     "severity": "medium",
-     "all_zero": true
-    },
-    {
-     "state": "ND",
-     "variant": null,
-     "severity": "medium",
-     "all_zero": true
-    },
-    {
-     "state": "SD",
-     "variant": null,
-     "severity": "medium",
-     "all_zero": true
-    }
-   ],
-   "judgment": "all-zero part is a judgment",
-   "likely_cause": "Major stops were rail only. D-239 adds frequent bus and BRT stops (15 minutes or better in both weekday peaks, PRC 21155(b)) from public GTFS feeds whose catalogue entry records an open, non-share-alike licence; of 1,193 US feeds in the Mobility Database catalogue only four qualify and none has a frequent stop under the rule, so no state moves from zero. Most agencies record no licence or a developer agreement that needs acceptance (MTA, WMATA, BART and others), and the Mobility Database mirror host disallows all agents in robots.txt.",
-   "refs": [
-    "adapters/national/gtfs_frequent_stops.py",
-    "cli/run.ts:1167-1182",
-    "model/src/tod.ts:57-111"
-   ],
-   "suggested_fix": "Decision for Paul: accept the FTA statement that 'All GTFS data submitted to the NTD will enter the public domain' (BTS National Transit Map metadata) as the licence basis for NTD reporters' feeds fetched from the NTD-listed URLs (robots still checked), or keep open licences only (frequent bus stays nearly absent).",
    "rank": 14
   },
   {
@@ -5124,7 +5131,7 @@
   },
   "tod_benchmark": {
    "states_estimated": 47,
-   "ratio_cv": 1.7236,
+   "ratio_cv": 1.7925,
    "identical_groups": 0
   },
   "fee_benchmark": {
@@ -6320,6 +6327,10 @@
     "output": "tod_benchmark"
    },
    {
+    "state": "ID",
+    "output": "tod_benchmark"
+   },
+   {
     "state": "ND",
     "output": "tod_benchmark"
    },
@@ -6461,12 +6472,12 @@
   },
   "ID": {
    "masked": false,
-   "flags": 49,
+   "flags": 50,
    "by_category": {
     "limited": 33,
+    "implausible": 2,
     "not_estimated": 10,
-    "blank": 5,
-    "implausible": 1
+    "blank": 5
    }
   },
   "IL": {

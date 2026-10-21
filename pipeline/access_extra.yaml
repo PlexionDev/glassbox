@@ -16,3 +16,6 @@ hosts:
   - host: s3.amazonaws.com
     used_by: adapters/city_permits/houston.py (redirect target of the City of Houston portal file; the adapter refuses any other redirect host)
     terms_basis: "the same file as sources.yaml:city_permits_houston_summary (City of Houston open data); only the portal's pre-signed redirect is fetched"
+  - host: codeload.github.com
+    used_by: "adapters/national/gtfs_frequent_stops.py (D-241 - each transit provider's recorded access and licence, from MobilityData's mobility-database-catalogs repository)"
+    terms_basis: "Catalogue metadata CC0 1.0 (MobilityData repository README); GitHub serves repository archives to anonymous clients; robots.txt checked by the guard"

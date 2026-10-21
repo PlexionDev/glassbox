@@ -149,6 +149,7 @@ def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
             "rows": table.height,
             "columns": table.columns,
             "output_sha256": sha256_of(out),
+            **(adapter.provenance_extra(raw_dir) if hasattr(adapter, "provenance_extra") and not fixtures else {}),  # D-241: per-feed basis
         })
     prov_path = out_dir / "provenance.json"
     if only and prov_path.exists():

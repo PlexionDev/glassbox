@@ -6115,7 +6115,24 @@
    },
    "decision": "keep",
    "note": "",
-   "closed": "2026-10-20"
+   "closed": "2026-10-20",
+   "amendment_2026_10_21": {
+    "by": "Paul (2026-10-21)",
+    "ruling": "accept the FTA links for transit feeds, but skip any feed that requires a login, API key, or click-through licence, and record the basis per feed",
+    "change": "each FTA link is checked against the Mobility Database catalogue (CC0) before download: an API key or login (authentication_type 1 or 2) or a recorded provider licence that is not an open licence (treated as a click-through licence) skips the feed; a download that is not a GTFS zip (a login or terms page) is skipped; per-feed basis (link, host, robots, terms, kept or skipped and why) in validation/gtfs_feed_basis.json and the table's provenance record",
+    "result": {
+     "links": 1155,
+     "kept": 790,
+     "skipped": 365,
+     "skipped_licence": 69,
+     "skipped_key_or_login": 3,
+     "skipped_not_gtfs_zip": 59,
+     "skipped_robots_or_failed": 229,
+     "feeds_with_frequent_stops": 121,
+     "frequent_stops": 26717
+    },
+    "golden_field_diff": "validation/experiments/e173/golden_field_diff_feed_audit.json (against the E-173 goldens: only TOD fields moved; 0 unexplained)"
+   }
   }
  ]
 }

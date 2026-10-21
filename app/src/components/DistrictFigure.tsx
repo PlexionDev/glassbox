@@ -3,6 +3,7 @@
  * the value in the run named by data-run, as R14 anchors brief numbers), with the detached ADUs and the shortage
  * balance without and with the bill where the bundle has them. A district the bill does not reach shows 0 homes (not reached; D-241).
  */
+import { DISTRICT_CAVEAT } from "../../lib/select.ts";
 import type { DistrictDetail, Summary } from "../../lib/contract.ts";
 import { formatCount } from "../../lib/stats.ts";
 
@@ -25,6 +26,7 @@ export function DistrictDetailLines({ d, runId }: { d: DistrictDetail; runId?: s
       {d.detached !== undefined && (d.detached
         ? <p className="text-small">Detached ADUs alone: <RangeText s={d.detached} path={`${row}/homes_added_five_year/adu_benchmark/homes_added_five_year`} run={runId} />.</p>
         : <p className="text-small">Detached ADUs alone: 0 homes (not reached).</p>)}
+      <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong> (homes shared out within each county by population).</p>
       {d.balance_current_law && d.balance_with && (
         <p className="text-small">Shortage balance 2027–2031 (negative = short of homes): current law <RangeText s={d.balance_current_law} path={`${row}/balance_2027_2031/current_law`} run={runId} />; with the bill <RangeText s={d.balance_with} path={`${row}/balance_2027_2031/${esc}`} run={runId} />.</p>
       )}

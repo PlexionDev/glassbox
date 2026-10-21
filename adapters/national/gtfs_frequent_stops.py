@@ -85,6 +85,65 @@ def select(rows: list[dict]) -> tuple[list[dict], list[dict]]:
     return list(keep.values()), skip
 
 
+CATALOGUE_URL = "https://codeload.github.com/MobilityData/mobility-database-catalogs/zip/refs/heads/main"
+CATALOGUE = "mdb_catalogs.zip"
+OPEN_LICENCE = re.compile(r"^https?://(www\.)?(creativecommons\.org/(licenses/by/|publicdomain/(zero|mark)/)|"
+                          r"opendatacommons\.org/licenses/(by|pddl)(/|$)|opendefinition\.org/licenses/(odc-by|odc-pddl|cc-by|cc-zero)(/|$))", re.I)
+REQUIRED = {"stops.txt", "routes.txt", "trips.txt", "stop_times.txt"}
+
+
+def _norm(url: str) -> str:
+    u = urlparse(url.strip())
+    return f"{(u.hostname or '').lower()}{u.path.rstrip('/')}{'?' + u.query if u.query else ''}"
+
+
+def provider_terms(raw_dir: Path) -> tuple[dict[str, dict], dict[str, dict]]:
+    """D-241 (Paul 2026-10-21): what each provider records about access and licence, from the Mobility Database catalogue
+    (CC0): by download URL, and by host where the host serves one provider only. authentication_type 1 or 2 = an API key
+    or login; a urls.license that is not an open licence = a provider licence or developer agreement."""
+    import zipfile as _z
+    z = _z.ZipFile(raw_dir / CATALOGUE)
+    by_url: dict[str, dict] = {}
+    by_host: dict[str, list[dict]] = defaultdict(list)
+    for n in z.namelist():
+        if "/catalogs/sources/gtfs/schedule/" not in n or not n.endswith(".json"):
+            continue
+        d = json.loads(z.read(n))
+        if d.get("location", {}).get("country_code") != "US":
+            continue
+        u = d.get("urls") or {}
+        rec = {"mdb_id": d.get("mdb_source_id"), "provider": d.get("provider"), "auth": u.get("authentication_type"), "licence": u.get("license")}
+        if u.get("direct_download"):
+            by_url[_norm(u["direct_download"])] = rec
+            by_host[(urlparse(u["direct_download"]).hostname or "").lower()].append(rec)
+    hosts = {h: rs[0] for h, rs in by_host.items() if len({r["provider"] for r in rs}) == 1}
+    return by_url, hosts
+
+
+def terms_verdict(url: str, by_url: dict, hosts: dict) -> tuple[str | None, str]:
+    """(skip reason or None, terms result text)."""
+    rec = by_url.get(_norm(url)) or hosts.get((urlparse(url).hostname or "").lower())
+    if rec is None:
+        return None, "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement"
+    if rec.get("auth") in (1, 2):
+        return "requires an API key or login (Mobility Database authentication_type)", f"catalogue mdb-{rec['mdb_id']}: authentication_type {rec['auth']}"
+    lic = (rec.get("licence") or "").strip()
+    if lic and not OPEN_LICENCE.match(lic):
+        return ("provider licence or developer agreement recorded (" + lic[:120] + "): treated as a click-through licence",
+                f"catalogue mdb-{rec['mdb_id']}: licence {lic[:160]}")
+    return None, f"catalogue mdb-{rec['mdb_id']}: " + (f"open licence {lic}" if lic else "no licence recorded") + "; basis: FTA public-domain requirement"
+
+
+def gtfs_ok(path: Path) -> str | None:
+    """None if the file is a GTFS zip with the files the rule reads; else why (a login or terms page, or malformed)."""
+    try:
+        names = {n.split("/")[-1] for n in zipfile.ZipFile(path).namelist()}
+    except zipfile.BadZipFile:
+        return "not a zip file (likely a login or terms page)"
+    miss = REQUIRED - names
+    return f"not a valid GTFS zip (missing {', '.join(sorted(miss))})" if miss else None
+
+
 def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, None]]:
     """Fetch FTA's weblinks, then each selected feed from its link, one at a time: a feed whose host refuses (robots,
     no terms basis after a redirect) or whose download fails is skipped and listed, never stopping the others. The
@@ -99,6 +158,14 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
     if len(links) >= 50000:
         raise ValueError("FTA weblinks reached the $limit=50000 page size: raise the limit in pipeline/sources.yaml so no link is cut")
     keep, skip = select(links)
+    download(CATALOGUE_URL, raw_dir / CATALOGUE)
+    by_url, hosts = provider_terms(raw_dir)
+    kept = []
+    for f in keep:  # D-241: login, API key and click-through licences are skipped before any feed is fetched
+        why, terms = terms_verdict(f["url"], by_url, hosts)
+        f["terms"] = terms
+        (skip.append({**f, "skipped": why}) if why else kept.append(f))
+    keep = kept
     cap = int(source.get("fetch", {}).get("max_feeds", 2000))
     skip += [{**f, "skipped": f"over fetch.max_feeds ({cap})"} for f in keep[cap:]]
     keep = keep[:cap]
@@ -124,11 +191,35 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=2) as pool:  # pipeline.bandwidth caps concurrent downloads (max_concurrent_downloads)
         results = list(pool.map(one, keep))
-    fetched = [ok for ok, _ in results if ok]
-    skip += [bad for _, bad in results if bad]
+    fetched, skip = [], skip + [bad for _, bad in results if bad]
+    for ok, _ in results:
+        if ok:
+            why = gtfs_ok(raw_dir / f"gtfs_{ok['feed_id']}.zip")
+            (skip.append({**ok, "skipped": why}) if why else fetched.append(ok))
+    robots = {}
+    for f in keep:
+        host = urlparse(f["url"]).scheme + "://" + urlparse(f["url"]).netloc
+        if host not in robots:
+            try:
+                robots[host] = "allowed" if source_access.robots_allows(f["url"]) else "disallowed"
+            except Exception as exc:  # noqa: BLE001
+                robots[host] = f"refused: {str(exc)[:120]}"
+    basis = [{"ntd_id": f.get("ntd_id"), "agency": f.get("provider"), "link": f.get("url"), "host": urlparse(f["url"]).hostname if f.get("url") else None,
+              "robots": robots.get(urlparse(f["url"]).scheme + "://" + urlparse(f["url"]).netloc) if f.get("url") else None,
+              "terms": f.get("terms"), "result": "kept" if "skipped" not in f else "skipped", **({"reason": f["skipped"]} if "skipped" in f else {})}
+             for f in fetched + skip]
+    (raw_dir / "feed_basis.json").write_text(json.dumps(sorted(basis, key=lambda b: (b["result"], str(b["link"]))), indent=1) + "\n")
     (raw_dir / "selected_feeds.json").write_text(json.dumps(fetched, indent=1) + "\n")
     (raw_dir / "skipped_feeds.json").write_text(json.dumps(skip, indent=1) + "\n")
     return [(source["url"], WEBLINKS, None)]
+
+
+def provenance_extra(raw_dir: Path) -> dict:
+    """Per-feed basis for the provenance record (D-241): link, host, robots result, terms result, kept or skipped and why."""
+    p = raw_dir / "feed_basis.json"
+    feeds = json.loads(p.read_text()) if p.exists() else []
+    return {"feed_basis": feeds, "feeds_kept": sum(f["result"] == "kept" for f in feeds), "feeds_skipped": sum(f["result"] == "skipped" for f in feeds),
+            "licence_basis": BASIS}
 
 
 def _rows(z: zipfile.ZipFile, name: str):

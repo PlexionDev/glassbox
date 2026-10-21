@@ -1127,6 +1127,7 @@ def tornado_table(c: Ctx, r: str, sens: str, n: int = 5) -> tuple[list, list]:
     return [["Assumption"], ["Evidence"], ["Low setting → homes"], ["High setting → homes"]], rows
 
 
+DISTRICT_CAVEAT = "District ranges likely understate uncertainty"  # D-241 (Paul 2026-10-21)
 DISTRICT_TOP = 10  # rows per chamber in the full brief's district table (largest central increments); every district is in the run file and the app
 
 
@@ -1151,7 +1152,10 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
                           "against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with "
                           "the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the "
                           "largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. "
-                          "Districts the reform does not reach show no range."]))
+                          "Districts the reform does not reach show no homes added."]))
+        if not c.s[r].has(f"{di}/allocation_uncertainty"):  # D-241: until a within-county district split passes its test
+            out.append(("p", [DISTRICT_CAVEAT + ": each county's homes are shared out to its districts by population, with no allowance for where "
+                              "in the county they are built, so district ranges are likely too narrow."]))
         for label, ch in (("State House districts", "lower"), ("State Senate districts", "upper")):
             n = len(pointer_get(c.s[r].data, f"{di}/{ch}"))
             # every pointer the ranking reads is recorded (c.s[r].v), so the pruned extract ranks the same way
