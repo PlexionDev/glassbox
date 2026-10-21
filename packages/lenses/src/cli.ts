@@ -231,7 +231,7 @@ export function main(argv: string[]): number {
     } else sanity.push({ case: "Portland missing middle", expected: "Builder and/or Money red", result: "no run (node cli/run.ts --state 41 --out-dir outputs/lenses/sanity/or)", agrees: null, run_id: null });
     const ca = sanityRun("ca", "06");
     if (ca?.run) {
-      const s = reviewLenses(ca.run, ca.law, reg, { id: "ca.adu_benchmark", run: "ca", block: "adu_benchmark", kind: "scenario", label: "ADU benchmark", product: "adu" }, cfg.products, subsidies)[0]!;
+      const s = reviewLenses(ca.run, ca.law, reg, { id: "ca.adu_benchmark", run: "ca", block: "adu_benchmark", kind: "scenario", label: "ADU benchmark", product: "adu", parking_rule: (cfg.states["42"]?.blocks.find((b) => b.block === "adu_benchmark") as Block | undefined)?.parking_rule }, cfg.products, subsidies)[0]!;
       const green = s.lenses.filter((l) => l.status === "green").length;
       sanity.push({ case: "California ADUs, a strong market (statewide, ADU benchmark)", expected: "mostly green (more than half of the five lenses)", result: `${statuses(s)} (${green} of 5 green)`,
         agrees: green >= 3, run_id: ca.record.run_id ?? null });

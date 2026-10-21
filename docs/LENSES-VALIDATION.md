@@ -19,7 +19,7 @@ Under the approved rule (interim inputs shown uncolored), Money and Builder are 
 | Case | Expected | Result | Agrees |
 | --- | --- | --- | --- |
 | Portland missing middle (Multnomah County, OR, missing-middle benchmark) (run 1ad3c5a122e9) | Builder and/or Money red | Rules not assessed, Site green, Market red, Money interim, Builder interim | no |
-| California ADUs, a strong market (statewide, ADU benchmark) (run eaf189ef81e3) | mostly green (more than half of the five lenses) | Rules red, Site green, Market red, Money interim, Builder interim (1 of 5 green) | no |
+| California ADUs, a strong market (statewide, ADU benchmark) (run eaf189ef81e3) | mostly green (more than half of the five lenses) | Rules green, Site green, Market red, Money interim, Builder interim (2 of 5 green) | no |
 | Value-gap counties (PA and NH county results whose cost-against-value check is red) | Money or Builder red | 0 of 0; Builder is red by construction (a lens shows its worst colored check), so this is not evidence | by construction |
 
 ## 3. Threshold sensitivity
