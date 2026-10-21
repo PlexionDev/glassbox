@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,7 +41,9 @@ def save(log: dict) -> None:
 
 
 def next_id(log: dict) -> str:
-    return f"E-{len(log['experiments']):03d}"
+    """Max existing numeric E-id + 1 (never len-based: ids are not contiguous)."""
+    nums = [int(m.group(1)) for e in log["experiments"] if (m := re.fullmatch(r"E-(\d+)", str(e.get("id", ""))))]
+    return f"E-{max(nums, default=-1) + 1:03d}"
 
 
 def _fmt(m: dict | None) -> str:

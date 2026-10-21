@@ -278,14 +278,20 @@ def _server_sha256(hdrs) -> str | None:
     return None
 
 
-def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_json: dict | None = None) -> dict:
+def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_json: dict | None = None,
+             expect: str | None = None) -> dict:
     """Download `url` to `dest` (POSTing `post_json` if given). Returns {"url", "bytes", "sha256"}.
 
     GETs are conditional when `dest` is the file we last stored for this URL (If-None-Match / If-Modified-Since); a 304
     keeps it. Without validators, a new file identical to `dest` (same SHA-256) leaves `dest` untouched. An interrupted
     GET keeps its .part file and resumes with Range + If-Range when the server gave an ETag or Last-Modified; the
     finished file must have the announced size and match any SHA-256 the server states or we stored for that ETag.
-    POSTs are never conditional or resumed. Every request goes through open_url (bandwidth protection, D-190)."""
+    POSTs are never conditional or resumed. Every request goes through open_url (bandwidth protection, D-190).
+
+    `expect="zip"` (inferred when `dest` or the URL path ends in .zip) requires the PK\\x03\\x04 signature and a non-HTML
+    Content-Type; an HTTP 200 "Request Rejected" page raises RuntimeError and nothing is written to `dest`."""
+    if expect is None and (dest.suffix.lower() == ".zip" or urlparse(url).path.lower().endswith(".zip")):
+        expect = "zip"
     host = urlparse(url).netloc
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
@@ -346,9 +352,17 @@ def download(url: str, dest: Path, retries: int = 4, timeout_s: int = 120, post_
                         bandwidth.set_validators(dest, stored)
                 expect_sha = _server_sha256(resp.headers) or (stored.get("sha256") if partial.get("etag") and
                                                                  partial.get("etag") == stored.get("etag") else None)
+                ctype = (resp.headers.get("Content-Type") or "").split(";")[0].strip().lower()
                 with tmp.open("ab" if resumed else "wb") as out:
                     while chunk := resp.read(1 << 20):
                         out.write(chunk)
+            if expect == "zip":
+                with tmp.open("rb") as f:
+                    magic = f.read(4)
+                if magic != b"PK\x03\x04" or ctype in ("text/html", "application/xhtml+xml"):
+                    tmp.unlink(missing_ok=True)
+                    stored.pop("partial", None)
+                    raise RuntimeError(f"{url}: expected a zip but got Content-Type {ctype or 'unknown'} starting {magic!r}; not saved")
             size = tmp.stat().st_size
             if total is not None and size != total:
                 raise http.client.IncompleteRead(b"", total - size)

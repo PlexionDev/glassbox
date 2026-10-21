@@ -202,7 +202,7 @@ def test_concurrent_downloads_are_limited_and_hosts_spaced(srv, tmp_path, monkey
 
 
 def test_conditional_get_skips_an_unchanged_file_and_fetches_a_changed_one(srv, tmp_path):
-    url, dest = "https://a.test/data.zip", tmp_path / "data.zip"
+    url, dest = "https://a.test/data.bin", tmp_path / "data.bin"
     srv.put(url, BIG, etag='"v1"', last_modified="Mon, 05 Oct 2026 10:00:00 GMT")
     first = http.download(url, dest)
     assert first["sha256"] == hashlib.sha256(BIG).hexdigest() and "if-none-match" not in srv.seen[-1]
@@ -431,3 +431,17 @@ def test_per_host_interval_overrides(tmp_path):
     bad.write_text("per_host_min_interval_overrides: {x.test: -1}\n")
     with pytest.raises(ValueError):
         bandwidth.load_config(bad)
+
+
+def test_zip_download_rejects_an_html_page_served_with_200(srv, tmp_path):
+    url, dest = "https://a.test/data.zip", tmp_path / "data.zip"
+    srv.put(url, b"<html><body>Request Rejected</body></html>")
+    with pytest.raises(RuntimeError, match="expected a zip"):
+        http.download(url, dest, retries=0)
+    assert not dest.exists() and not (tmp_path / "data.zip.part").exists()
+    srv.put("https://a.test/get?f=1", b"<html>Request Rejected</html>")  # explicit expectation, no .zip in the name
+    with pytest.raises(RuntimeError, match="expected a zip"):
+        http.download("https://a.test/get?f=1", tmp_path / "x.bin", retries=0, expect="zip")
+    assert not (tmp_path / "x.bin").exists()
+    srv.put("https://a.test/ok.zip", b"PK\x03\x04" + BIG)
+    assert http.download("https://a.test/ok.zip", tmp_path / "ok.zip")["bytes"] == len(BIG) + 4
