@@ -1,0 +1,19 @@
+{
+ "decision": "D-253",
+ "rule": "Paul (2026-10-21): overlays may set case facts only (reform dates, ordinance rule values, geographic exposure); every model setting (rates, ramps, costs, spreads, uptake, sigma, anchors, elasticities, projection modes) comes from production. A field not listed under facts is a model setting. cli/override-settings.ts and pipeline/override_settings.py read this file; --override-settings is never allowed for a fresh case.",
+ "facts": {
+  "parking_spaces_required_per_unit": "the parking minimum the case's own pre-reform ordinance sets for the building type (an ordinance rule value)"
+ },
+ "settings": [
+  "mm_portland_rate_per_1000", "mm_share_penciling_portland", "mm_ramp_years", "mm_hard_cost_per_unit_portland", "soft_cost_share",
+  "fees_per_unit_portland", "parking_share_dropped", "parking_cost_per_space", "yield_dispersion", "adu_prior_mature_rate_urban",
+  "adu_prior_mature_rate_not_urban"
+ ],
+ "ambiguous_pending_paul": {
+  "place_sf_only_share": "geographic exposure (the single-family lots the reform newly opens), which the ruling allows as a fact, but each case's value multiplies judged factors (Grand Rapids: LDR share of lots, corner share, corners meeting lot standards, all judged; Raleigh: a blind judgment derivation with covenant and duplex-classification judgments), so part of it is a setting",
+  "parking_spaces_required_per_unit@grand_rapids_housing_now_2018": "the two ordinance values (2.0 two-family, 1.5 multiple-family) are facts, but the 1.51 is their weighting by the model's own building mix (mm_units_per_project), a model setting"
+ },
+ "case_file_pins": {
+  "middle_max_units": "fact: the unit cap the ordinance sets (allowed as a scenario definition pin, D-252)"
+ }
+}

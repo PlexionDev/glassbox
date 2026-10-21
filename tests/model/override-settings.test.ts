@@ -1,7 +1,7 @@
 // D-252: a retrocast cannot silently pick up override settings (cli/override-settings.ts).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { OVERRIDE_LABEL, overridingPins, settingsFor } from "../../cli/override-settings.ts";
+import { factsFor, OVERRIDE_LABEL, overridingPins, settingsFor } from "../../cli/override-settings.ts";
 
 test("no overlay and no flag: production settings", () => {
   assert.deepEqual(settingsFor(undefined, undefined), { status: "production" });
@@ -31,4 +31,19 @@ test("a --set pin on an assumption is an override, except scenario definitions a
   assert.deepEqual(overridingPins(["middle_max_units", "horizon_start_year", "not_an_assumption"], defs, all), []);
   assert.deepEqual(overridingPins(["mm_portland_rate_per_1000", "middle_max_units"], defs, all), ["mm_portland_rate_per_1000"]);
   assert.throws(() => settingsFor({ replaced: [], added: [], pinned: ["mm_portland_rate_per_1000"] }, undefined), /pinned with --set: mm_portland_rate_per_1000/);
+});
+
+test("D-253: case facts are not overrides; pending fields and settings still are; a fresh case never takes the flag", () => {
+  const facts = new Set(["parking_spaces_required_per_unit"]);
+  const s = settingsFor({ replaced: ["parking_spaces_required_per_unit"], added: [] }, undefined, "overlay", { facts });
+  assert.deepEqual(s, { status: "production", case_facts: ["parking_spaces_required_per_unit"] });
+  assert.throws(() => settingsFor({ replaced: ["parking_spaces_required_per_unit"], added: ["place_sf_only_share"] }, undefined, "overlay", { facts }), /D-253/);
+  assert.throws(() => settingsFor({ replaced: ["yield_dispersion"], added: [] }, "why", "overlay", { facts, fresh: true }), /never allowed for a fresh case/);
+  assert.throws(() => settingsFor(undefined, "why", "overlay", { fresh: true }), /never allowed for a fresh case/);
+});
+
+test("D-253: pending fields are not facts for their case", () => {
+  assert.ok(factsFor("raleigh_missing_middle_2021").has("parking_spaces_required_per_unit"));
+  assert.ok(!factsFor("grand_rapids_housing_now_2018").has("parking_spaces_required_per_unit"));
+  assert.ok(!factsFor(undefined).has("place_sf_only_share"));
 });
