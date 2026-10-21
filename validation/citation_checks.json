@@ -1,0 +1,52 @@
+{
+ "note": "Written by pipeline/citation_check.py from pipeline/citation_checks.json; pages read in memory, not stored.",
+ "checked": "2026-10-20",
+ "sources": [
+  {
+   "id": "hud_hudclips",
+   "access": "automated",
+   "terms_checked": "2026-10-20"
+  },
+  {
+   "id": "freddiemac_mf",
+   "access": "automated",
+   "terms_checked": "2026-10-20",
+   "terms_page_sha256": "1319c518be4d3fff9fabfc331aabf4aa0dee2eab092a97ce53be68b01bb5e6bb"
+  },
+  {
+   "id": "fanniemae_mf",
+   "access": "not_used",
+   "terms_checked": "2026-10-20",
+   "fetched": false
+  }
+ ],
+ "checks": [
+  {
+   "id": "hud_ml_2025_03_market_rate",
+   "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf",
+   "document": "HUD Mortgagee Letter 2025-03, Multifamily Changes in Debt Service Coverage Ratios (DSCR) and Loan to Value/Loan to Cost Ratios (LTV/LTC), January 8, 2025",
+   "page_sha256": "e98979e34abb354e26d8f9476c5b027a70ed53f2fd5974984e34f13171a4fe98",
+   "patterns": [
+    "Market Rate \\(or LIHTC w/o Rent Advantage\\)\\s+221\\(d\\)\\(4\\)\\s*NC/SR\\s+85%\\s+87%\\s+1\\.176\\s+1\\.15"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": "Market Rate (or LIHTC w/o Rent Advantage)",
+   "finding": "FHA 221(d)(4) new construction, market rate: maximum loan-to-cost 87% and minimum DSCR 1.15 (previously 85% and 1.176)."
+  },
+  {
+   "id": "freddiemac_conventional_forwards",
+   "url": "https://mf.freddiemac.com/docs/product/conventional_forwards.pdf",
+   "document": "Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (dated 09/25)",
+   "page_sha256": "74658276c750bee27b33faa52931aeaeb9d8f96c290b5b17d1eb565173c814ec",
+   "patterns": [
+    "\\(DCR\\)\\s*1\\.25x",
+    "\\(LTV\\)\\s*\\w+\\s*80%"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "Freddie Mac conventional forward commitment (new construction converting to a permanent loan): minimum debt coverage 1.25x, maximum loan-to-value 80%."
+  }
+ ]
+}

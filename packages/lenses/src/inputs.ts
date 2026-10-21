@@ -75,10 +75,10 @@ function maskedRecord(fips: string, bytes: Buffer, path: string, root: string): 
 export function loadInputs(p: InputPaths): LensInputs {
   const root = resolve(p.root ?? join(PKG, "../.."));
   const bytes = readFileSync(p.run);
-  // A masked state is recognised from the first "state_fips" in the bytes, before the file is parsed (D-157). A
-  // nested match can only mark a file masked wrongly, which errs safe; the parsed state is checked again below.
-  const first = /"state_fips"\s*:\s*"(\d{2})"/.exec(bytes.toString("utf8"))?.[1];
-  if (first && MASKED_STATES.includes(first)) return maskedRecord(first, bytes, p.run, root);
+  // A masked state is recognised from any "state_fips" in the bytes, before the file is parsed (D-157): a masked code
+  // anywhere in the file marks it masked (a nested one can only mark a file masked wrongly, which errs safe).
+  const masked = [...bytes.toString("utf8").matchAll(/"state_fips"\s*:\s*"(\d{2})"/g)].map((m) => m[1]!).find((f) => MASKED_STATES.includes(f));
+  if (masked) return maskedRecord(masked, bytes, p.run, root);
   const fips = String((JSON.parse(bytes.toString("utf8")) as { state_fips?: unknown }).state_fips ?? "");
   if (!/^\d{2}$/.test(fips)) throw new Error(`run file ${p.run}: state_fips missing or not a FIPS code`);
   if (MASKED_STATES.includes(fips)) return maskedRecord(fips, bytes, p.run, root);

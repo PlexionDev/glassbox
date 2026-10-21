@@ -19,6 +19,8 @@
 #   make law-health   all 51 jurisdictions: adapter, last snapshot, counts, tier, limit reasons; offline (D-198)
 #   make law-replicate  the stored law corpus against its committed text-hash manifests and raw files; offline (D-201)
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
+#   make lenses       all five lenses for every PA and NH result from the full runs and law outputs (D-237)
+#   make citation-check  the lens register's lending-guide citations checked on the publishers' pages (network)
 #   make test-lenses  the Five Lenses package alone (packages/lenses: typecheck, tests, rules; part of make test; D-237)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
@@ -44,7 +46,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -162,6 +164,20 @@ test-law:
 	npx --no-install tsc --noEmit -p packages/law
 	npm --prefix packages/law test --silent
 	node packages/law/tools/rules.ts
+
+# Five Lenses (D-237): the full runs (pipeline.brief_runs), the law package's reach and loophole outputs, then all
+# five lenses for every PA and NH result -> outputs/lenses/<abbr>.json (not committed).
+lenses:
+	uv run --frozen python -m pipeline.brief_runs --skip-pins
+	node packages/law/src/cli.ts reach
+	node packages/law/src/cli.ts reach --state nh
+	node packages/law/src/cli.ts loopholes
+	node packages/law/src/cli.ts loopholes --state nh
+	node packages/lenses/src/cli.ts compute
+
+# Lending-guide citations of the lens register checked on the publishers' own pages (D-237 amendment; network).
+citation-check:
+	uv run --frozen python -m pipeline.citation_check
 
 # The Five Lenses package alone (packages/lenses, D-237): typecheck, tests (incl. model goldens with and without it), rules.
 test-lenses:

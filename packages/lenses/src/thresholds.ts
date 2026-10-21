@@ -20,7 +20,7 @@ const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const REGISTER_PATH = join(PKG, "thresholds.yaml");
 
 export type Color = "green" | "yellow" | "red";
-export interface Source { type: string; citation: string; verification: string }
+export interface Source { type: string; citation: string; verification: string; guide_checks?: string[] }
 /** A threshold or parameter that must equal a model assumption (value × scale) or a lens parameter. */
 export interface Tie { boundary?: "green" | "red"; file?: string; id?: string; scale?: number; parameter?: string }
 export interface Rule { kind: "numeric" | "categorical" | "not_colored" | "not_assessed"; direction?: "higher_is_better" | "lower_is_better"; green?: number | string[]; red?: number | string[]; yellow?: string[] }
@@ -28,15 +28,15 @@ export interface Check {
   id: string; label: string; applies_to: string[]; level: "county" | "result"; inputs: string[]; formula: string; units: string;
   rule: Rule; bands: Record<Color, string>; source: Source; evidence_grade: string;
   plausible_range: { green?: [number, number]; red?: [number, number]; alternative?: string }; review: string;
-  basis: { needs_turbo: boolean; interim_input: string | null; no_input: string | null };
-  published_in?: ("full_run" | "extract")[]; ties?: Tie[];
+  basis: { needs_turbo: boolean; interim_input: string | null; no_input: string | null; interim_view?: "likely_understated" };
+  published_in?: ("full_run" | "state_extract")[]; ties?: Tie[]; required_from_turbo?: string;
 }
 export interface Lens { id: string; name: string; order: number; question: string; checks: Check[] }
 export interface Parameter { id: string; label: string; value: number; plausible_range: [number, number]; source: Source; evidence_grade: string; review: string; ties?: Tie[] }
 export interface Register {
   version: string; decision: string; status: string; as_of: string; inputs: Record<string, string>; pointers: string;
   source_types: Record<string, string>; evidence_grades: Record<string, string>; review_states: Record<string, string>;
-  colors: string; masked_view: string; rollup: { rule: string; inputs: string[]; inputs_note: string; source: Source; alternatives: string; review: string };
+  colors: string; masked_view: string; ruling?: string; rollup: { rule: string; inputs: string[]; inputs_note: string; source: Source; alternatives: string; review: string; mixed_marker: { red_share_at_least: number }; mixed_note: string };
   parameters: Parameter[]; lenses: Lens[];
 }
 
@@ -44,7 +44,7 @@ export const LENS_ORDER = ["rules", "site", "market", "money", "builder"];
 export const RESULT_KINDS = ["state", "county", "district", "bill", "scenario", "lever"];
 const SOURCE_TYPES = ["published_standard", "lending_convention", "literature", "model_assumption", "judgment"];
 const GRADES = ["sourced", "derived", "judgment"];
-const REVIEWS = ["awaiting_paul", "proposed"];
+const REVIEWS = ["signed_off", "proposed"];
 /** Lenses whose judgment thresholds are builder or lender calls Paul reviews (V2). */
 export const PAUL_LENSES = ["money", "builder"];
 const PRODUCTS = ["adu", "middle", "midrise"];
@@ -112,6 +112,10 @@ export function registerErrors(reg: Register, schemas: Record<string, Schema>): 
     if (s?.type === "literature") req(/\(\d{4}\)/.test(s.citation) && /\d+(\(\d+\))?:\s?\d+/.test(s.citation), `${where}: literature citation needs authors, year, title, journal, volume and pages`);
     if (s?.type === "judgment") req(grade === "judgment", `${where}: a judgment source has evidence grade judgment`);
     req(GRADES.includes(grade), `${where}: evidence grade must be one of ${GRADES.join(", ")}`);
+    if (s?.type === "lending_convention") {
+      req(/https:\/\/\S+/.test(s.citation) && /\(read \d{4}-\d{2}-\d{2}/.test(s.citation), `${where}: a lending-guide citation gives the guide's URL and the date it was read`);
+      req(Array.isArray(s.guide_checks) && s.guide_checks.length > 0, `${where}: a lending-guide citation names its entries in validation/citation_checks.json`);
+    }
   };
   const checkInputs = (inputs: string[], w: string) => {
     for (const inp of inputs) {
@@ -135,6 +139,7 @@ export function registerErrors(reg: Register, schemas: Record<string, Schema>): 
   req(Array.isArray(reg.rollup?.inputs) && reg.rollup.inputs.length > 0, "rollup: no inputs");
   checkInputs(reg.rollup?.inputs ?? [], "rollup");
   req(REVIEWS.includes(reg.rollup?.review), "rollup: review state");
+  req(typeof reg.rollup?.mixed_marker?.red_share_at_least === "number" && reg.rollup.mixed_marker.red_share_at_least > 0 && reg.rollup.mixed_marker.red_share_at_least < 1, "rollup: mixed_marker.red_share_at_least");
   req(JSON.stringify((reg.lenses ?? []).map((l) => l.id)) === JSON.stringify(LENS_ORDER), `lenses must be ${LENS_ORDER.join(", ")} in that order`);
   for (const lens of reg.lenses ?? []) {
     req(typeof lens.question === "string" && lens.question.endsWith("?"), `lens ${lens.id}: question`);
@@ -149,8 +154,8 @@ export function registerErrors(reg: Register, schemas: Record<string, Schema>): 
       req(Array.isArray(c.inputs) && c.inputs.length > 0, `${w}: no inputs`);
       checkInputs(c.inputs ?? [], w);
       const runInputs = (c.inputs ?? []).some((i) => i.startsWith("run:"));
-      req(!runInputs || (Array.isArray(c.published_in) && c.published_in.includes("full_run") && c.published_in.every((x) => x === "full_run" || x === "extract")),
-        `${w}: a check with run inputs says which published run files carry them (published_in: [full_run] or [full_run, extract])`);
+      req(!runInputs || (Array.isArray(c.published_in) && c.published_in.includes("full_run") && c.published_in.every((x) => x === "full_run" || x === "state_extract")),
+        `${w}: a check with run inputs says which published run files carry them (published_in: [full_run] or [full_run, state_extract])`);
       req(runInputs || c.published_in === undefined, `${w}: published_in is for run inputs only`);
       for (const t of c.ties ?? []) req((t.boundary === "green" || t.boundary === "red") && c.rule?.kind === "numeric", `${w}: a tie names the green or red boundary of a numeric rule`);
       for (const t of (c.ties ?? []).filter((x) => x.parameter)) {
@@ -176,7 +181,9 @@ export function registerErrors(reg: Register, schemas: Record<string, Schema>): 
       } else req(typeof c.plausible_range?.alternative === "string", `${w}: needs a plausible_range alternative`);
       source(c.source, w, c.evidence_grade);
       req(REVIEWS.includes(c.review), `${w}: review must be one of ${REVIEWS.join(", ")}`);
-      if (PAUL_LENSES.includes(lens.id) && c.evidence_grade === "judgment" && r.kind !== "not_colored") req(c.review === "awaiting_paul", `${w}: a builder or lender threshold set by judgment is "proposed, awaiting Paul"`);
+      if (PAUL_LENSES.includes(lens.id) && c.evidence_grade === "judgment" && r.kind !== "not_colored") req(c.review === "signed_off", `${w}: a builder or lender threshold set by judgment carries Paul's sign-off (reviewer's approval of a judgment value)`);
+      if (c.basis?.interim_view !== undefined) req(c.basis.interim_view === "likely_understated" && c.basis.needs_turbo && !!c.basis.interim_input && r.kind === "numeric", `${w}: interim_view likely_understated is for a numeric check on an interim input`);
+      if (c.required_from_turbo !== undefined) req(c.basis?.needs_turbo && r.kind === "not_assessed", `${w}: required_from_turbo is for a check not assessed until the turbocharger`);
       const b = c.basis;
       req(b && typeof b.needs_turbo === "boolean", `${w}: basis.needs_turbo`);
       const turboInput = (c.inputs ?? []).some((i) => i.startsWith("turbo:"));
@@ -189,7 +196,7 @@ export function registerErrors(reg: Register, schemas: Record<string, Schema>): 
 
 const md = (s: string) => s.replace(/\s+/g, " ").trim().replace(/\|/g, "\\|");
 const fmt = (n: number | undefined) => (n === undefined ? "" : String(n));
-const REVIEW_TEXT: Record<string, string> = { awaiting_paul: "**proposed, awaiting Paul**", proposed: "proposed" };
+const REVIEW_TEXT: Record<string, string> = { signed_off: "signed off by Paul (2026-10-20): a reviewer's approval of a judgment value, not expert confirmation", proposed: "proposed" };
 
 /** Shares and probabilities are shown as percentages for the reader; the YAML keeps decimals. */
 const isShare = (c: Check) => /^(share|probability)/.test(c.units);
@@ -212,19 +219,19 @@ function rangeText(c: Check): string {
 export function registerMarkdown(reg: Register): string {
   const L: string[] = [];
   const all = reg.lenses.flatMap((l) => l.checks.map((c) => ({ lens: l, c })));
-  const awaiting = all.filter((x) => x.c.review === "awaiting_paul");
-  const awaitingParams = reg.parameters.filter((p) => p.review === "awaiting_paul");
+  const signed = all.filter((x) => x.c.review === "signed_off");
+  const signedParams = reg.parameters.filter((p) => p.review === "signed_off");
   L.push("# Five Lenses threshold register", "");
-  L.push(`*Generated from packages/lenses/thresholds.yaml (${reg.version}, ${reg.decision}, as of ${reg.as_of}) by \`node packages/lenses/src/cli.ts thresholds-md\`; edit the YAML, not this page. Status: ${reg.status}. A register only: no lens is computed yet (LENSES-MOTOR-BUILD.md step V3).*`, "");
-  L.push("Each check the five lenses will compute (Rules, Site, Market, Money, Builder) is listed with its formula over named published fields, its green / yellow / red thresholds, the source of each threshold, its evidence grade, and the plausible range the sensitivity report will move it across. A threshold changes only through a logged decision with its source, never to make a case look better.", "");
-  L.push("## For Paul's review", "");
-  const byLens = (id: string) => awaiting.filter((x) => x.lens.id === id).length;
-  L.push(`${awaiting.length} thresholds (${byLens("money")} Money, ${byLens("builder")} Builder${awaiting.length - byLens("money") - byLens("builder") ? `, ${awaiting.length - byLens("money") - byLens("builder")} Market absorption` : ""}), ${awaitingParams.length} lending parameters and the roll-up rule are set by judgment and marked **proposed, awaiting Paul**. Nothing below is final until you rule on them.`, "");
-  L.push("| Check | Proposed threshold | What it means | Plausible range | Source |", "| --- | --- | --- | --- | --- |");
-  const means = (c: Check) => c.rule.kind === "not_assessed" ? `Not assessed yet. ${md(c.basis.no_input ?? "")}` : `green: ${md(c.bands.green)} yellow: ${md(c.bands.yellow)} red: ${md(c.bands.red)}`;
-  for (const { lens, c } of awaiting) L.push(`| ${lens.name}: ${md(c.label)} (\`${c.id}\`) | ${thresholdText(c)} | ${means(c)} | ${rangeText(c)} | ${md(c.source.citation)} |`);
-  for (const p of awaitingParams) L.push(`| Parameter: ${md(p.label)} (\`${p.id}\`) | ${p.value} | Used in the formulas, not a color line. | ${p.plausible_range[0]}–${p.plausible_range[1]} | ${md(p.source.citation)} |`);
-  if (reg.rollup.review === "awaiting_paul") L.push(`| Roll-up of county checks to a state, district or bill | ${md(reg.rollup.rule)} | How a state or district result gets one color from its counties. | ${md(reg.rollup.alternatives)} | ${md(reg.rollup.source.citation)} |`);
+  L.push(`*Generated from packages/lenses/thresholds.yaml (${reg.version}, ${reg.decision}, as of ${reg.as_of}) by \`node packages/lenses/src/cli.ts thresholds-md\`; edit the YAML, not this page. Status: ${reg.status}. The lenses are computed from this register (packages/lenses/src/lenses.ts, LENSES-MOTOR-BUILD.md step V3).*`, "");
+  L.push("Each check the five lenses compute (Rules, Site, Market, Money, Builder) is listed with its formula over named published fields, its green / yellow / red thresholds, the source of each threshold, its evidence grade, and the plausible range the sensitivity report will move it across. A threshold changes only through a logged decision with its source, never to make a case look better.", "");
+  if (reg.ruling) L.push("## Paul's ruling", "", md(reg.ruling), "");
+  L.push("## Signed-off judgment values", "");
+  L.push(`${signed.length} thresholds, ${signedParams.length} parameters and the roll-up rule are judgment values that Paul signed off on 2026-10-20: a reviewer's approval, not expert confirmation. Where a lender or agency guide bears on a value, the guide is cited and was checked on its own page.`, "");
+  L.push("| Check | Threshold | What it means | Plausible range | Source |", "| --- | --- | --- | --- | --- |");
+  const means = (c: Check) => c.rule.kind === "not_assessed" ? `Not assessed yet. ${md(c.basis.no_input ?? "")}` : `green: ${md(c.bands.green)} yellow: ${md(c.bands.yellow)} red: ${md(c.bands.red)}${c.basis.interim_view ? " Until the turbocharger: shown as \"interim, likely understated\", with no color." : ""}`;
+  for (const { lens, c } of signed) L.push(`| ${lens.name}: ${md(c.label)} (\`${c.id}\`) | ${thresholdText(c)} | ${means(c)} | ${rangeText(c)} | ${md(c.source.citation)} |`);
+  for (const p of signedParams) L.push(`| Parameter: ${md(p.label)} (\`${p.id}\`) | ${p.value} | Used in the formulas, not a color line. | ${p.plausible_range[0]}–${p.plausible_range[1]} | ${md(p.source.citation)} |`);
+  if (reg.rollup.review === "signed_off") L.push(`| Roll-up of county checks to a state, district or bill | ${md(reg.rollup.rule)} ${md(reg.rollup.mixed_note)} | How a state or district result gets one color from its counties. | ${md(reg.rollup.alternatives)} | ${md(reg.rollup.source.citation)} |`);
   L.push("");
   L.push("## How to read it", "");
   L.push(`- **Colors.** ${md(reg.colors)}`);
@@ -234,11 +241,11 @@ export function registerMarkdown(reg: Register): string {
   L.push(`- **Source types.** ${Object.entries(reg.source_types).map(([k, v]) => `\`${k}\`: ${md(v)}`).join(" ")}`);
   L.push(`- **Evidence grades.** ${Object.entries(reg.evidence_grades).map(([k, v]) => `\`${k}\`: ${md(v)}`).join(" ")}`);
   L.push(`- **Run files.** ${md(reg.inputs["published_in"] ?? "")}`);
-  L.push(`- **Interim basis.** A check marked "needs the turbocharger" uses the interim input named in its row until the developer-choice layer is adopted (V9), and says so on every result.`, "");
+  L.push(`- **Interim basis.** A check marked "needs the turbocharger" uses the interim input named in its row until the developer-choice layer is adopted (V9), and says so on every result. Where the register says the interim input runs low (debt coverage, loan against value, builder margin), the result is shown as "interim, likely understated" with its value and no color (ruling 1).`, "");
   const needTurbo = all.filter((x) => x.c.basis.needs_turbo);
   L.push("## Checks that need the turbocharger", "");
-  L.push("| Check | Meanwhile |", "| --- | --- |");
-  for (const { lens, c } of needTurbo) L.push(`| ${lens.name}: ${md(c.label)} (\`${c.id}\`) | ${md(c.basis.interim_input ?? c.basis.no_input ?? "")} |`);
+  L.push("| Check | Meanwhile | Shown as |", "| --- | --- | --- |");
+  for (const { lens, c } of needTurbo) L.push(`| ${lens.name}: ${md(c.label)} (\`${c.id}\`) | ${md(c.basis.interim_input ?? c.basis.no_input ?? "")} | ${c.basis.interim_view ? "interim, likely understated (no color)" : c.rule.kind === "not_assessed" ? `not assessed${c.required_from_turbo ? `; required from the turbocharger ${md(c.required_from_turbo)}` : ""}` : "interim basis (colored)"} |`);
   L.push("");
   for (const lens of reg.lenses) {
     L.push(`## ${lens.order}. ${lens.name}: ${lens.question}`, "");
@@ -253,9 +260,11 @@ export function registerMarkdown(reg: Register): string {
       L.push(`- **Source (${c.source.type.replace(/_/g, " ")}):** ${md(c.source.citation)} *Verification:* ${md(c.source.verification)}`);
       L.push(`- **Evidence grade:** ${c.evidence_grade}`);
       L.push(`- **Plausible range:** ${rangeText(c)}`);
-      if (c.published_in) L.push(`- **Carried by:** ${c.published_in.includes("extract") ? "full run files and the docs/generated/runs extracts" : "full run files only (not the docs/generated/runs extracts)"}`);
+      if (c.published_in) L.push(`- **Carried by:** ${c.published_in.includes("state_extract") ? "full run files and the state extracts (docs/generated/runs/pa.json, nh.json)" : "full run files only (not the docs/generated/runs extracts)"}`);
+      if (c.source.guide_checks) L.push(`- **Guide check:** ${c.source.guide_checks.map((g) => `\`${g}\``).join(", ")} in validation/citation_checks.json`);
+      if (c.required_from_turbo) L.push(`- **Required from the turbocharger:** ${md(c.required_from_turbo)}`);
       for (const t of c.ties ?? []) L.push(`- **Tied to:** the ${t.boundary} line equals ${t.parameter ? `parameter \`${t.parameter}\`` : `the model's \`${t.id}\` (${t.file}${t.scale && t.scale !== 1 ? `, × ${t.scale}` : ""})`}; a test fails if they differ`);
-      L.push(`- **Turbocharger:** ${c.basis.needs_turbo ? `needed; meanwhile ${md(c.basis.interim_input ?? "not assessed")}` : "not needed"}${c.basis.no_input ? `. No input: ${md(c.basis.no_input)}` : ""}`, "");
+      L.push(`- **Turbocharger:** ${c.basis.needs_turbo ? `needed; meanwhile ${md(c.basis.interim_input ?? "not assessed")}${c.basis.interim_view ? ' (shown as "interim, likely understated", no color)' : ""}` : "not needed"}${c.basis.no_input ? `. No input: ${md(c.basis.no_input)}` : ""}`, "");
     }
   }
   L.push("## Parameters", "");
@@ -264,6 +273,6 @@ export function registerMarkdown(reg: Register): string {
   for (const p of reg.parameters) L.push(`| ${md(p.label)} (\`${p.id}\`) | ${p.value}${(p.ties ?? []).map((t) => ` (= the model's \`${t.id}\`${t.scale && t.scale !== 1 ? ` × ${t.scale}` : ""})`).join("")} | ${p.plausible_range[0]}–${p.plausible_range[1]} | ${md(p.source.citation)} *Verification:* ${md(p.source.verification)} | ${p.evidence_grade} | ${REVIEW_TEXT[p.review] ?? p.review} |`);
   L.push("");
   L.push("## Roll-up", "");
-  L.push(`${md(reg.rollup.rule)} ${md(reg.rollup.inputs_note)} Inputs: ${reg.rollup.inputs.map((i) => `\`${i}\``).join(", ")}. Alternatives for the sensitivity report: ${md(reg.rollup.alternatives)} Review: ${REVIEW_TEXT[reg.rollup.review] ?? reg.rollup.review}.`, "");
+  L.push(`${md(reg.rollup.rule)} ${md(reg.rollup.inputs_note)} Inputs: ${reg.rollup.inputs.map((i) => `\`${i}\``).join(", ")}. ${md(reg.rollup.mixed_note)} Alternatives for the sensitivity report: ${md(reg.rollup.alternatives)} Review: ${REVIEW_TEXT[reg.rollup.review] ?? reg.rollup.review}.`, "");
   return L.join("\n");
 }

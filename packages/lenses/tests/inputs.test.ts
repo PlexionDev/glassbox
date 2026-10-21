@@ -100,6 +100,9 @@ test("masked states (D-157): no value read, pass/fail only, record schema-valid"
     const f = join(dir, "run.json");
     writeFileSync(f, `{"run_id": "0123456789ab", "state_fips": "${MASKED_STATES[0]}", "baseline": NOT JSON`);
     assert.equal(loadInputs({ run: f, root: PKG }).record.view, "pass_fail_only");
+    // A masked code after a nested unmasked one is still caught before parsing (the file is not valid JSON).
+    writeFileSync(f, `{"run_id": "0123456789ab", "x": {"state_fips": "42"}, "state_fips": "${MASKED_STATES[1]}", NOT JSON`);
+    assert.equal(loadInputs({ run: f, root: PKG }).record.state_fips, MASKED_STATES[1]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

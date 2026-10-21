@@ -10,7 +10,10 @@ The Five Lenses package (spec: `docs/LENSES-MOTOR-BUILD.md`, D-237) reviews each
 
 The checks are calculated from documented thresholds. They do not forecast, and they never change a model number.
 
-**Status (0.1.0):** steps V1 (skeleton and contracts) and V2 (threshold register) are done. No lens is computed yet; that is step V3.
+**Status (0.2.0):** steps V1, V2 and V3 are done; V4 onward come later.
+- **V1:** skeleton and contracts.
+- **V2:** the threshold register. Paul signed it off on 2026-10-20 with five changes (D-237 amendment).
+- **V3:** the five lenses, computed for PA and NH.
 
 ## Separation rules (LENSES-MOTOR-BUILD.md §4)
 
@@ -31,7 +34,7 @@ The checks are calculated from documented thresholds. They do not forecast, and 
 - **Partial inputs:**
   - Money and Builder are labeled **"interim basis"** until the developer-choice layer is adopted.
   - Rules is labeled **"limited"** when the state has no law-package reach or loophole output.
-  - For a no-inspection state (D-157, `masked-states.json`), no result value is read and every lens shows **pass/fail only**.
+  - For a no-inspection state (D-157, `masked-states.json`), no run file is read and no lens is computed: results show **"withheld until the no-inspection rule lifts (D-157)"**. After the rule lifts, a lens shows pass/fail only.
 - **Model goldens unchanged.** `tests/golden.test.ts` runs the offline golden check in two copies of the repo, one with this package and one without. Both copies must match the committed goldens, and their run files must be byte-identical.
 
 ## Threshold register (V2)
@@ -44,7 +47,24 @@ The checks are calculated from documented thresholds. They do not forecast, and 
 - its evidence grade;
 - its plausible range, used later by the sensitivity report.
 
-Builder and lender thresholds set by judgment are marked **proposed, awaiting Paul**. The readable copy, `docs/LENSES-THRESHOLDS.md`, is generated from the YAML; edit the YAML, never the copy.
+Builder and lender judgment values carry Paul's sign-off of 2026-10-20 (a reviewer's approval, not expert confirmation). The readable copy, `docs/LENSES-THRESHOLDS.md`, is generated from the YAML; edit the YAML, never the copy.
+
+## Lenses (V3)
+
+`src/lenses.ts` computes every check in the register for each block in `results.json`, for the state and for every county and district.
+
+`results.json` lists the full runs, the result blocks and the building type each block uses. The building-type mapping is judgment.
+
+A check gives one of these outcomes:
+
+- a color;
+- "interim, likely understated" (no color);
+- not assessed;
+- not colored;
+- no input;
+- not applicable.
+
+Each outcome comes with a one-line reason. County checks roll up by homes, and a result is marked "mixed" when red counties hold 10% or more of its homes. A lens's status is its worst colored check. Masked states are withheld until the no-inspection rule lifts (D-157).
 
 ## Commands
 
@@ -53,5 +73,6 @@ node packages/lenses/src/cli.ts inputs --run <run file> [--law-reach f] [--law-l
 node packages/lenses/src/cli.ts thresholds-check
 node packages/lenses/src/cli.ts thresholds-md          # regenerates docs/LENSES-THRESHOLDS.md
 node packages/lenses/src/cli.ts status
+node packages/lenses/src/cli.ts compute [--state 42|33]  # -> outputs/lenses/<abbr>.json (make lenses)
 make test-lenses                                       # typecheck, tests, rules (part of make test)
 ```

@@ -2,6 +2,38 @@
 
 The lenses package has its own version, independent of the forecasting model and the law package (LENSES-MOTOR-BUILD.md §4).
 
+## 0.2.0 — 2026-10-20 (D-237 amendment)
+
+- Paul's threshold ruling (2026-10-20) applied:
+  1. interim debt coverage, loan to value and builder margin are shown as "interim, likely understated", with their value and no color;
+  2. equity share 25% (10–30%);
+  3. the roll-up adds a "mixed" marker when red counties hold 10% or more of the homes;
+  4. debt coverage, loan to value and maximum loan cite Freddie Mac's Optigo Conventional Forwards snapshot and HUD Mortgagee Letter 2025-03, both checked on the publisher's page through the source guard (pipeline/citation_check.py, validation/citation_checks.json). Fannie Mae's pages are not used, because its terms bar programmatic and AI use;
+  5. thin comps and the single-family comparison are required from the turbocharger before the next freeze.
+  Approved values carry "signed off" (a reviewer's approval of judgment values, not expert confirmation).
+- Re-review notes:
+  - `published_in` now claims only both state extracts;
+  - a masked state code anywhere in a run file marks it masked before parsing;
+  - whole law-package output files (from the law CLI on its fixtures) are validated.
+- V3: `src/lenses.ts` and `node packages/lenses/src/cli.ts compute` give all five lenses for every block in `results.json`:
+  - PA: 6 benchmark scenarios, 3 bills and 6 levers;
+  - NH: 5 benchmark scenarios;
+  - each for the state, every county and every district, from the published full runs and law outputs.
+  Money and Builder are on interim basis. Tests freeze the documents read and check that the run files are unchanged.
+- Review fixes:
+  - District roll-ups are weighted by the homes the block adds in each county part, and unreached districts have no input.
+  - The "mixed" marker is set whenever red counties hold 10% or more of the homes, and a tie goes to the worse color.
+  - Partly open loopholes count toward homes at stake, and office conversion uses its p50.
+  - When the long-range block does not cover a result, the result says so and its Market basis is limited.
+  - Masked states get pass/fail only through compute.
+  - Fannie Mae's pages are no longer fetched, and the Freddie Mac patterns are value-only.
+- Paul's DSCR ruling (2026-10-20):
+  - red below 1.15 (HUD ML 2025-03, the most lenient published minimum found);
+  - yellow 1.15–1.25;
+  - green at 1.25 or above (Freddie Mac);
+  - graded sourced.
+- Masked states: compute reads nothing and computes no lens. They show "withheld until the no-inspection rule lifts (D-157)" until the fresh cases are scored and Paul lifts the masking.
+
 ## 0.1.0 — 2026-10-20 (D-237)
 
 - V1 skeleton and contracts. The package reads only published outputs, through its own schemas in `schemas/`:
