@@ -1,9 +1,11 @@
 [
  {
-  "mdb_id": 0,
+  "feed_id": 0,
+  "ntd_id": null,
   "provider": "synthetic fixture feed (no agency data)",
   "state": null,
+  "mode": "MB",
   "url": "fixture:gtfs_0.zip",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "licence": "synthetic (no agency data)"
  }
 ]

@@ -1,10 +1,17 @@
-"""Frequent bus and BRT stops from public GTFS feeds with an open licence (D-239; Paul 2026-10-20).
+"""Frequent bus and BRT stops from the GTFS feeds NTD reporters submit to FTA (D-239, D-241; Paul 2026-10-20).
 
-What:   Reads the Mobility Database catalogue (MobilityData's catalogue repository, CC0), keeps the US GTFS schedule
-        feeds that are not deprecated or inactive, need no key, have a direct download URL and whose catalogue entry
-        records an open licence (OPEN_LICENCE below), downloads each from the provider's own URL (each host's
-        robots.txt is checked by pipeline.source_access; the host is registered with the feed's licence as its terms
-        basis), and finds the stops a bus route serves every 15 minutes or better in both weekday peaks.
+What:   Reads FTA's National Transit Database GTFS weblinks (data.transportation.gov dataset 2u7n-ub22, "General Transit
+        Feed Specification Weblinks", licence Public Domain U.S. Government), keeps the bus modes (MB bus, RB bus rapid
+        transit, CB commuter bus, TB trolleybus) with a weblink, downloads each distinct feed from the link FTA publishes
+        (each host's robots.txt is checked by pipeline.source_access; the host is registered with the FTA basis below),
+        and finds the stops a bus route serves every 15 minutes or better in both weekday peaks.
+Basis:  Paul (2026-10-20): "use the FTA statement that GTFS data submitted to the NTD enters the public domain as the
+        licence basis, only for feeds obtained from FTA/NTD's own distribution, with terms and robots checked and the
+        basis recorded." FTA's dataset description (checked 2026-10-20): "As of Report Year (RY) 2023, FTA requires that
+        reporters with fixed route modes create and maintain a public domain general transit feed specification (GTFS)
+        dataset that reflects their fixed route service"; "FTA collects and publishes these links". Scope rule: only
+        feeds at the weblinks FTA publishes in that dataset (FTA does not host the files; the links are its
+        distribution); no other catalogue, mirror or agency portal; links that need a key are skipped.
 Rule:   "Major stop" (D-239, approved by Paul 2026-10-20): a rail station (rail_stops, D-053), or a stop served by a
         bus route (GTFS route_type 3 or 700-799; bus rapid transit runs as bus in GTFS) with a headway of 15 minutes or
         less in the morning (07:00-09:00) and the afternoon (16:00-18:00) peak, in one direction, on the feed's busiest
@@ -12,11 +19,11 @@ Rule:   "Major stop" (D-239, approved by Paul 2026-10-20): a rail station (rail_
         each two-hour peak. Standard: the service interval of California Public Resources Code 21155(b) ("high-quality
         transit corridor": fixed-route bus service with service intervals no longer than 15 minutes during peak commute
         hours); D-053 uses PRC 21064.3 for stations.
-Output: table `frequent_bus_stops`: feed id, provider, licence, stop id and name, lat, lon, the stop's best route's
-        departures in each peak, the service date; one row per feed per ~50 m. Skipped feeds (no open licence, key
-        required, download refused or failed, unreadable) are listed in `skipped_feeds.json` beside the raw files.
-Limits: Most US agencies record no licence in the catalogue, or a developer agreement that needs acceptance; those
-        feeds are skipped, so frequent bus stops are understated where they run. Trips after midnight that belong to the
+Output: table `frequent_bus_stops`: feed id, agency, NTD id, state, stop id and name, lat, lon, the stop's best
+        route's departures in each peak, the service date; one row per feed per ~50 m. Skipped feeds (key required,
+        download refused or failed, unreadable) are listed in `skipped_feeds.json` beside the raw files.
+Limits: Links FTA lists can be stale or refused (robots, redirects to hosts with unreadable robots); those feeds are
+        skipped and listed, so frequent bus stops are understated there. Trips after midnight that belong to the
         previous service day are not counted (no peak is affected); the last stop of a trip (arrival only) is not a
         departure; frequency-based trips (frequencies.txt) are expanded; a trip passing a stop twice in a peak counts once.
         Feed files are recorded in selected_feeds.json (URL, bytes, SHA-256) beside the raw files, not in provenance.json.
@@ -25,6 +32,7 @@ Limits: Most US agencies record no licence in the catalogue, or a developer agre
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -37,73 +45,77 @@ from urllib.parse import urlparse
 import polars as pl
 
 TABLE = "frequent_bus_stops"
+WEBLINKS = "ntd_gtfs_weblinks.json"
+BUS_MODES = {"MB", "RB", "CB", "TB"}
+PEAKS = ((7 * 3600, 9 * 3600), (16 * 3600, 18 * 3600))
+MIN_DEPARTURES = 8  # 2 hours / 15 minutes
+BUS = lambda t: t == 3 or 700 <= t <= 799  # noqa: E731
+KEY_IN_URL = re.compile(r"[?&](api[_-]?key|apikey|key|token|subscription-key)=", re.I)
+BASIS = ("FTA NTD GTFS weblinks (data.transportation.gov 2u7n-ub22, Public Domain U.S. Government): FTA requires reporters "
+         "to 'create and maintain a public domain general transit feed specification (GTFS) dataset' (checked 2026-10-20; D-241)")
 # Fixtures: one synthetic feed (no agency data) whose frequent stop sits at 0 N 0 E, far from every tract, so the
 # offline table has a row and offline TOD results stay rail only.
 FIXTURE_FILES = ["selected_feeds.json", "gtfs_0.zip"]
 
 
 def files(source: dict) -> list[tuple[str, str]]:
-    """The interface every adapter has; the live file list comes from requests() (it reads the catalogue first)."""
-    return [(source["url"], CATALOGUE)]
-CATALOGUE = "mdb_catalogs.zip"
-# Open licences only (standard public licences that allow reuse without signing an agreement).
-# Share-alike licences (CC BY-SA, ODbL) are left out so the processed table can be bundled under the project's terms.
-OPEN_LICENCE = re.compile(r"^https?://(www\.)?(creativecommons\.org/(licenses/by/|publicdomain/(zero|mark)/)|"
-                          r"opendatacommons\.org/licenses/(by|pddl)(/|$)|opendefinition\.org/licenses/(odc-by|odc-pddl|cc-by|cc-zero)(/|$))", re.I)
-PEAKS = ((7 * 3600, 9 * 3600), (16 * 3600, 18 * 3600))
-MIN_DEPARTURES = 8  # 2 hours / 15 minutes
-BUS = lambda t: t == 3 or 700 <= t <= 799  # noqa: E731
+    """The interface every adapter has; the live file list comes from requests() (it reads the weblinks first)."""
+    return [(source["url"], WEBLINKS)]
 
 
-def _catalogue_feeds(raw_dir: Path) -> list[dict]:
-    z = zipfile.ZipFile(raw_dir / CATALOGUE)
-    out = []
-    for n in sorted(z.namelist()):
-        if "/catalogs/sources/gtfs/schedule/" in n and n.endswith(".json"):
-            d = json.loads(z.read(n))
-            if d.get("location", {}).get("country_code") == "US":
-                out.append(d)
-    return out
+def feed_id(url: str) -> int:
+    return int(hashlib.sha256(url.encode()).hexdigest()[:12], 16)
 
 
-def select(feeds: list[dict]) -> tuple[list[dict], list[dict]]:
-    keep, skip = [], []
-    for d in feeds:
-        u = d.get("urls") or {}
-        why = ("status " + d["status"] if d.get("status") in ("deprecated", "inactive") else
-               "key or login required" if u.get("authentication_type") not in (0, None) else
-               "no direct download URL" if not u.get("direct_download") else
-               "no open licence recorded in the catalogue" if not OPEN_LICENCE.search(u.get("license") or "") else None)
-        (skip if why else keep).append({"mdb_id": d["mdb_source_id"], "provider": d.get("provider"), "state": d.get("location", {}).get("subdivision_name"),
-                                        "url": u.get("direct_download"), "licence": u.get("license"), **({"skipped": why} if why else {})})
-    return keep, skip
+def select(rows: list[dict]) -> tuple[list[dict], list[dict]]:
+    """One entry per distinct bus-mode weblink (agencies listed together when they share a feed)."""
+    keep: dict[str, dict] = {}
+    skip = []
+    for r in rows:
+        if r.get("mode") not in BUS_MODES:
+            continue
+        url = ((r.get("weblink") or {}).get("url") or "").strip()
+        base = {"ntd_id": r.get("ntd_id"), "provider": r.get("agency_name"), "state": r.get("state"), "mode": r.get("mode"), "url": url or None}
+        if not url:
+            skip.append({**base, "skipped": "no weblink (alternate format: " + str(r.get("weblink_justification") or "none given")[:120] + ")"})
+        elif KEY_IN_URL.search(url):
+            skip.append({**base, "skipped": "the link carries a key or token"})
+        elif url not in keep:
+            keep[url] = {**base, "feed_id": feed_id(url), "licence": BASIS}
+    return list(keep.values()), skip
 
 
 def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, None]]:
-    """Fetch the catalogue, then each selected feed from its own URL, one at a time: a feed whose host refuses (robots,
+    """Fetch FTA's weblinks, then each selected feed from its link, one at a time: a feed whose host refuses (robots,
     no terms basis after a redirect) or whose download fails is skipped and listed, never stopping the others. The
-    runner then re-checks the catalogue only (a conditional request)."""
-    if raw_dir is None:  # planning without a raw folder (offline checks): the catalogue only, no network
+    runner then re-checks the weblinks file only (a conditional request)."""
+    if raw_dir is None:  # planning without a raw folder (offline checks): the weblinks only, no network
         return [(u, n, None) for u, n in files(source)]
     from pipeline import source_access
     from pipeline.http import download
     raw_dir.mkdir(parents=True, exist_ok=True)
-    download(source["url"], raw_dir / CATALOGUE)
-    keep, skip = select(_catalogue_feeds(raw_dir))
-    cap = int(source.get("fetch", {}).get("max_feeds", 400))
+    download(source["url"], raw_dir / WEBLINKS)
+    keep, skip = select(json.loads((raw_dir / WEBLINKS).read_text()))
+    cap = int(source.get("fetch", {}).get("max_feeds", 2000))
     skip += [{**f, "skipped": f"over fetch.max_feeds ({cap})"} for f in keep[cap:]]
     keep = keep[:cap]
-    fetched = []
     for f in keep:
-        source_access.register_gated([urlparse(f["url"]).hostname], f"sources.yaml:{source['id']} feed mdb-{f['mdb_id']} licence {f['licence']} (Mobility Database catalogue urls.license)")
+        source_access.register_gated([urlparse(f["url"]).hostname], f"sources.yaml:{source['id']} NTD {f['ntd_id']}: {BASIS}")
+
+    def one(f):
         try:
-            rec = download(f["url"], raw_dir / f"gtfs_{f['mdb_id']}.zip")
-            fetched.append({**f, "bytes": rec.get("bytes"), "sha256": rec.get("sha256")})
+            rec = download(f["url"], raw_dir / f"gtfs_{f['feed_id']}.zip")
+            return {**f, "bytes": rec.get("bytes"), "sha256": rec.get("sha256")}, None
         except Exception as exc:  # noqa: BLE001 — any refusal or failure skips this feed only
-            skip.append({**f, "skipped": f"download refused or failed: {str(exc)[:200]}"})
+            return None, {**f, "skipped": f"download refused or failed: {str(exc)[:200]}"}
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=2) as pool:  # pipeline.bandwidth caps concurrent downloads (max_concurrent_downloads)
+        results = list(pool.map(one, keep))
+    fetched = [ok for ok, _ in results if ok]
+    skip += [bad for _, bad in results if bad]
     (raw_dir / "selected_feeds.json").write_text(json.dumps(fetched, indent=1) + "\n")
     (raw_dir / "skipped_feeds.json").write_text(json.dumps(skip, indent=1) + "\n")
-    return [(source["url"], CATALOGUE, None)]
+    return [(source["url"], WEBLINKS, None)]
 
 
 def _rows(z: zipfile.ZipFile, name: str):
@@ -237,7 +249,7 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
     selected = json.loads((raw_dir / "selected_feeds.json").read_text()) if (raw_dir / "selected_feeds.json").exists() else []
     rows, notes = [], []
     for f in selected:
-        p = raw_dir / f"gtfs_{f['mdb_id']}.zip"
+        p = raw_dir / f"gtfs_{f['feed_id']}.zip"
         if not p.exists():
             notes.append({**f, "skipped": "download missing"})
             continue
@@ -245,13 +257,13 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
         if why:
             notes.append({**f, "skipped": why})
         for s in stops:
-            rows.append({"mdb_id": f["mdb_id"], "provider": f["provider"], "licence": f["licence"], **s})
-    (raw_dir / "feed_results.json").write_text(json.dumps({"feeds": len(selected), "with_frequent_stops": len({r["mdb_id"] for r in rows}),
+            rows.append({"feed_id": f["feed_id"], "ntd_id": f.get("ntd_id"), "provider": f["provider"], "state": f.get("state"), "licence": f["licence"], **s})
+    (raw_dir / "feed_results.json").write_text(json.dumps({"feeds": len(selected), "with_frequent_stops": len({r["feed_id"] for r in rows}),
                                                           "not_used": notes}, indent=1) + "\n")
-    schema = {"mdb_id": pl.Int64, "provider": pl.Utf8, "licence": pl.Utf8, "stop_id": pl.Utf8, "stop_name": pl.Utf8, "lat": pl.Float64,
+    schema = {"feed_id": pl.Int64, "ntd_id": pl.Utf8, "provider": pl.Utf8, "state": pl.Utf8, "licence": pl.Utf8, "stop_id": pl.Utf8, "stop_name": pl.Utf8, "lat": pl.Float64,
               "lon": pl.Float64, "am_departures": pl.Int64, "pm_departures": pl.Int64, "service_date": pl.Utf8}
     df = pl.DataFrame(rows, schema=schema)
     if df.height == 0:
         return df
     return (df.with_columns(cell=(pl.col("lat") * 2000).round(0).cast(pl.Int64).cast(pl.Utf8) + "," + (pl.col("lon") * 2000).round(0).cast(pl.Int64).cast(pl.Utf8))
-            .unique(["mdb_id", "cell"], keep="first", maintain_order=True).drop("cell").sort("mdb_id", "stop_id"))
+            .unique(["feed_id", "cell"], keep="first", maintain_order=True).drop("cell").sort("feed_id", "stop_id"))

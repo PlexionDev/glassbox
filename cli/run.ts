@@ -531,6 +531,10 @@ async function read<T>(table: string, columns: string[]): Promise<T[]> {
   return (await parquetReadObjects({ file: await asyncBufferFromFile(`${DATA}/${table}.parquet`), columns })) as unknown as T[];
 }
 const num = (x: unknown) => (x == null ? null : Number(x)); // BigInt → number; null stays null
+// E-172 (D-241): within-county allocation uncertainty for district results; current runs only (not --as-of).
+// GLASSBOX_DISTRICT_ALLOCATION=off turns it off (the test that county and state rows are unchanged).
+const ALLOC_FILE = "validation/district_allocation.json";
+const ALLOC = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(ALLOC_FILE) ? (JSON.parse(readFileSync(ALLOC_FILE, "utf8")) as { kappa: Record<string, number> }) : undefined;
 
 interface PermitRow {
   geoid: string; state_fips: string; county_name: string; year: number;
@@ -1166,11 +1170,11 @@ async function main(): Promise<void> {
   // data not yet cleared — so they are left out of the central case and shown as a variant.
   const allRailStops = await read<{ lat: number; lon: number; street_running: boolean }>("rail_stops", ["lat", "lon", "street_running"]);
   // D-239 (Paul 2026-10-20): major stops also include stops a bus route (BRT included) serves every 15 minutes or
-  // better in both weekday peaks, from public GTFS feeds with an open licence (table frequent_bus_stops, adapter
+  // better in both weekday peaks, from the GTFS feeds NTD reporters submit to FTA (D-241; table frequent_bus_stops, adapter
   // adapters/national/gtfs_frequent_stops.py; PRC 21155(b) service interval). Optional table: absent = rail only.
   const FREQ_TABLE = `${DATA}/frequent_bus_stops.parquet`;
   const freqBusStops = !asOf && existsSync(FREQ_TABLE)
-    ? (await read<{ lat: number; lon: number; mdb_id: number | bigint; provider: string }>("frequent_bus_stops", ["lat", "lon", "mdb_id", "provider"])) : [];
+    ? (await read<{ lat: number; lon: number; feed_id: number | bigint; provider: string }>("frequent_bus_stops", ["lat", "lon", "feed_id", "provider"])) : [];
   const majorStops = allRailStops.filter((s) => !s.street_running);
   const busStops = freqBusStops.map((b) => ({ lat: b.lat, lon: b.lon })); // union of circles, model/src/tod.ts (D-239)
   const todMaxDensity = param(scen, "tod_exclude_tract_density_from").value;
@@ -2674,6 +2678,7 @@ async function main(): Promise<void> {
   if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); runId.update(readFileSync(OC_RENTS)); } // E-091/E-092: likewise, with its query and rent files
   if (insTrend) runId.update(readFileSync(INSURANCE_TREND)); // E-136: the insurance trend (not read as of a past date)
   if (successorRows.length) runId.update("county_successors:").update(readFileSync("validation/county_successors.json")); // D-239
+  if (ALLOC) runId.update("district_allocation:").update(readFileSync(ALLOC_FILE)); // E-172
   // D-229: the district allocation's basis places come from bills/definitions; they enter the run id and reproduce.
   const DISTRICT_BASIS = basisPlaces(stateFips);
   if (DISTRICT_BASIS.length) runId.update(`district-basis|${JSON.stringify(DISTRICT_BASIS)}`);
@@ -2759,7 +2764,12 @@ async function main(): Promise<void> {
       if (!r!.countyYearDraws) { notSplit[id] = "the scenario keeps no county-year draws"; return []; }
       return [{ id, counties: r!.counties, countyYearDraws: r!.countyYearDraws, exclusionApplies: !notReachedByExclusion.has(id) }];
     });
-    const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}) });
+    // E-172 (D-241): within-county allocation uncertainty, kappa by county density class (validation/district_allocation.json).
+    const allocation = ALLOC ? { seed, kappa: (g: string) => {
+      const cls = contexts.find((c) => c.geoid === g)?.densityClass;
+      return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0;
+    } } : undefined;
+    const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}) });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
     const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k);
@@ -3027,10 +3037,10 @@ async function main(): Promise<void> {
       {
         ...scenarioJson(tod),
         major_transit_stop: freqBusStops.length || existsSync(FREQ_TABLE)
-          ? "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; street-running trolley stops excluded), or a stop served by a bus route (BRT included) with a headway of 15 minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from public GTFS feeds whose catalogue entry records an open licence (feeds without one are not used, so frequent bus stops are understated). Stations: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US); bus: adapters/national/gtfs_frequent_stops.py"
+          ? "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; street-running trolley stops excluded), or a stop served by a bus route (BRT included) with a headway of 15 minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from the GTFS feeds NTD reporters submit to FTA (public domain under FTA's NTD requirement; only the weblinks FTA publishes, D-241; skipped links are listed by the adapter). Stations: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US); bus: adapters/national/gtfs_frequent_stops.py"
           : "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
         ...(existsSync(FREQ_TABLE) && !asOf ? { frequent_bus_stops: { in_table: freqBusStops.length,
-          feeds: [...new Set(freqBusStops.map((b) => `${Number(b.mdb_id)}`))].length, table: "frequent_bus_stops (D-239)" } } : {}),
+          feeds: [...new Set(freqBusStops.map((b) => `${b.feed_id}`))].length, table: "frequent_bus_stops (D-239)" } } : {}),
         street_running_station_area_homes_excluded: Math.round(stationHomes(todRadius, allRailStops).reduce((a, b) => a + b, 0) - todHomes.reduce((a, b) => a + b, 0)),
         radius_miles: todRadius,
         excluded_tracts_at_or_above_homes_per_sqmi: todMaxDensity,

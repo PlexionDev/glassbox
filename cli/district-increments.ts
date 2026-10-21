@@ -32,7 +32,30 @@
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
-import { range } from "../model/index.ts";
+import { makeRng, range, streamSeed, type Rng } from "../model/index.ts";
+
+/** Gamma(shape, 1) draw (Marsaglia and Tsang; shape < 1 by the boost U^(1/shape)). */
+function gammaDraw(shape: number, rng: Rng): number {
+  if (!(shape > 0)) return 0;
+  if (shape < 1) return gammaDraw(shape + 1, rng) * Math.pow(1 - rng(), 1 / shape);
+  const d = shape - 1 / 3, c = 1 / Math.sqrt(9 * d);
+  for (;;) {
+    let x: number, v: number;
+    do {
+      const u1 = 1 - rng(), u2 = rng();
+      x = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      v = 1 + c * x;
+    } while (v <= 0);
+    v = v * v * v;
+    const u = 1 - rng();
+    if (Math.log(u) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v;
+  }
+}
+
+/** E-172 (D-241): within-county allocation uncertainty. A county's draws are split over its district parts by
+ *  Dirichlet weights with mean equal to the parts' shares and concentration kappa (validation/district_allocation.json,
+ *  pipeline/district_allocation.py), so the parts still add to the county draw by draw. */
+export interface AllocationUncertainty { kappa: (county: string) => number; seed: number }
 
 export type Chamber = "upper" | "lower";
 export type Shares = Record<Chamber, { district: string; parts: { county: string; share: number; pop?: number }[] }[]>;
@@ -119,6 +142,7 @@ export function districtIncrements(a: {
   /** D-229: basis-place counties this run reaches: the reach share an exclusion would leave (lots, units), and the
    *  inside-place population shares; `outside` must also hold these counties. */
   split?: { reach: Map<string, { lots: number; units: number }>; inside: PlaceShares };
+  allocation?: AllocationUncertainty;
 }): Record<string, unknown> {
   const excludedCounties = new Set(a.exclude.map((e) => e.county));
   const splitCounties = new Set([...(a.split?.reach.keys() ?? [])]);
@@ -178,6 +202,30 @@ export function districtIncrements(a: {
     // a district in an excluded county with no outside share is still listed (share 0) if the ACS shares named it
     const stateSum = a.scenarios.map(() => new Float64Array(a.draws));
     const relWidth = (r: R) => (r.p90 - r.p10) / Math.max(1, Math.abs(r.p50));
+    // E-172: random per-draw weights for each (scenario, district, county) part; absent = the fixed shares.
+    const randomShare: Map<string, Float64Array>[] = a.scenarios.map((s, k) => {
+      const m = new Map<string, Float64Array>();
+      if (!a.allocation) return m;
+      const byCounty = new Map<string, { di: number; share: number }[]>();
+      a.shares[ch].forEach((_, di) => {
+        for (const p of partsOf(di, s.exclusionApplies, s.id)) if (p.share > 0) (byCounty.get(p.county) ?? byCounty.set(p.county, []).get(p.county)!).push({ di, share: p.share });
+      });
+      for (const [county, parts] of byCounty) {
+        const kappa = a.allocation.kappa(county);
+        if (parts.length < 2 || !(kappa > 0) || !totals[k]!.has(county)) continue;
+        const S = parts.reduce((t, p) => t + p.share, 0);
+        const rng = makeRng(streamSeed(a.allocation.seed, `alloc:${ch}:${s.id}:${county}`));
+        const ws = parts.map(() => new Float64Array(a.draws));
+        const g = new Float64Array(parts.length);
+        for (let d = 0; d < a.draws; d++) {
+          let sum = 0;
+          for (let j = 0; j < parts.length; j++) { g[j] = gammaDraw((kappa * parts[j]!.share) / S, rng); sum += g[j]!; }
+          for (let j = 0; j < parts.length; j++) ws[j]![d] = sum > 0 ? (S * g[j]!) / sum : parts[j]!.share;
+        }
+        parts.forEach((p, j) => m.set(`${p.di}|${county}`, ws[j]!));
+      }
+      return m;
+    });
     const rows = a.shares[ch].map((x, di) => {
       const psOf = (k: number) => partsOf(di, a.scenarios[k]!.exclusionApplies, a.scenarios[k]!.id);
       const ps = partsOf(di, true);
@@ -188,7 +236,13 @@ export function districtIncrements(a: {
       a.scenarios.forEach((s, k) => {
         const v = new Float64Array(a.draws);
         const ps = psOf(k);
-        for (const p of ps) { const t = totals[k]!.get(p.county); if (t) for (let d = 0; d < a.draws; d++) v[d]! += p.share * t[d]!; }
+        for (const p of ps) {
+          const t = totals[k]!.get(p.county);
+          if (!t) continue;
+          const w = randomShare[k]!.get(`${di}|${p.county}`);
+          if (w) for (let d = 0; d < a.draws; d++) v[d]! += w[d]! * t[d]!;
+          else for (let d = 0; d < a.draws; d++) v[d]! += p.share * t[d]!;
+        }
         for (let d = 0; d < a.draws; d++) stateSum[k]![d]! += v[d]!;
         const reached = ps.some((p) => p.share > 0 && totals[k]!.has(p.county) && totals[k]!.get(p.county)!.some((y) => y !== 0));
         if (!reached) {
@@ -240,6 +294,8 @@ export function districtIncrements(a: {
       + "districts not reached = every county part's increment is zero in every draw (no lots, stops or places the scenario reaches), shown without a range",
     ...(chambersWithout.length ? { chambers_without_districts: chambersWithout.map((ch) => ({ chamber: ch, note: "no districts in this chamber (e.g. a single-chamber legislature or DC's council); not allocated or checked (D-239)" })) } : {}),
     ...(Object.keys(byStatePop).length ? { counties_shared_by_state_population: byStatePop } : {}),
+    ...(a.allocation ? { allocation_uncertainty: { experiment: "E-172", decision: "D-241",
+      method: "each county's five-year draws split over its district parts by Dirichlet weights with mean equal to the parts' shares and concentration kappa by county density class (validation/district_allocation.json: method of moments on where permits fell among each county's permit-issuing places, Census BPS place files 2010-2019); parts still add to the county draw by draw, so county and state figures are unchanged" } } : {}),
     scenarios: a.scenarios.map((s) => s.id), excluded_places: a.exclude.map((e) => `${e.place}:${e.county}`), checks, lower: out.lower, upper: out.upper,
   };
 }
