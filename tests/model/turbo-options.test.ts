@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { proForma } from "../../model/index.ts";
-import { BUILDER_OF, CELLS, COST_FACTORS, OPTIONS, POOLS, PREMIUM_CONTENTS, evaluate, ownerAffordShare, feasible, hurdle, margin, type CountyInputs, type DrawInputs } from "../../turbo/src/options.ts";
+import { BUILDER_OF, CELLS, COST_FACTORS, OPTIONS, POOLS, PREMIUM_CONTENTS, evaluate, ownerAffordShare, ownerChannelDraws, feasible, hurdle, margin, type CountyInputs, type DrawInputs } from "../../turbo/src/options.ts";
 
 const c: CountyInputs = { geoid: "99001", medianValue: 250000, newHomeValue: 450000, medianRent: 1300, ptaxRate: 0.015,
   hardPerUnit: { u1: 300000, u2: 170000, u34: 160000, u5p: 120000 }, hardPerSqft1: 180, landPerSqft: 4, roomLotSqft: 9000, feePerUnit: 6000, incomeMedian: 80000, incomeP80: 140000 };
@@ -133,7 +133,25 @@ test("pools never mix builder types; single-family built for rent goes through t
 
 test("owner-commissioned cost includes contractor overhead and profit on hard and soft cost (Paul, 2026-10-20)", () => {
   const r = evaluate("new_sf_owner", { lot: "room", existing: "vacant" }, c, d), k = r.components;
-  assert.ok(Math.abs(k.contractor_overhead_profit! - 0.15 * (k.hard_cost! + k.soft_cost!)) < 1e-6);
+  assert.ok(Math.abs(k.contractor_overhead_profit! - 0.15 * k.hard_cost!) < 1e-6);
   const zero = evaluate("new_sf_owner", { lot: "room", existing: "vacant" }, c, { ...d, contractorOpShare: 0 });
-  assert.ok(Math.abs(k.total_cost! - zero.components.total_cost! - k.contractor_overhead_profit!) < 1e-6);
+  const opFin = 0.5 * k.contractor_overhead_profit! * (d.treasury + d.constructionSpread) * (d.months.sf / 12);
+  assert.ok(Math.abs(k.total_cost! - zero.components.total_cost! - k.contractor_overhead_profit! - opFin) < 1e-6, "overhead is financed too");
+});
+
+test("owner channel: households × share able to pay × wanting rate, zero in draws where value does not beat cost; it binds", () => {
+  const draws = [d, d, d];
+  const h = ownerChannelDraws(100000, [true, false, true], 400000, c, draws, [0.005, 0.005, 0.0025]);
+  const share = ownerAffordShare(400000, 400000, c, d).share;
+  assert.ok(Math.abs(h[0]! - 100000 * share * 0.005) < 1e-9);
+  assert.equal(h[1], 0);
+  assert.ok(Math.abs(h[2]! - h[0]! / 2) < 1e-9, "halving the wanting rate halves the channel: the cap sets the quantity");
+  assert.ok(h[0]! < 100000 * 0.005, "fewer homes than every wanting household: ability to pay binds");
+});
+
+test("for-sale returns are annualised from land purchase (start of approval) to sale", () => {
+  for (const o of ["new_sf", "lot_split"] as const) {
+    const r = evaluate(o, { lot: "room", existing: "occupied_later" }, c, d);
+    assert.ok(Math.abs(r.components.years_to_sale! - (d.approvalMonths + d.months.sf + d.months.sale) / 12) < 1e-12, o);
+  }
 });

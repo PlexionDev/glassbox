@@ -204,9 +204,12 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
       // Its cost lines use the same construction terms as a builder (construction loan, soft cost); owner-occupant terms
       // enter the ability to pay (mortgage rate, down payment, payment limit). Insurance is not in the payment (T1 limit).
       const r0 = forSale(1, hc.u1, newValue, lot, demo, d.months.sf, c, d);
-      // Paul (2026-10-20): the owner pays a contractor's overhead and profit on the hard and soft cost.
-      const op = d.contractorOpShare * (r0.components.hard_cost! + r0.components.soft_cost!);
-      const k = { ...r0.components, contractor_overhead_profit: op, total_cost: r0.components.total_cost! + op }, total = k.total_cost;
+      // Paul (2026-10-20): the owner pays a contractor's overhead and profit, on the hard cost (soft costs such as design
+      // are paid directly); the construction loan carries it too.
+      const op = d.contractorOpShare * r0.components.hard_cost!;
+      const opFinancing = 0.5 * op * (d.treasury + d.constructionSpread) * (d.months.sf / 12);
+      const k = { ...r0.components, contractor_overhead_profit: op, construction_financing: r0.components.construction_financing! + opFinancing,
+        total_cost: r0.components.total_cost! + op + opFinancing }, total = k.total_cost;
       const a = ownerAffordShare(total, newValue, c, d);
       const comps = { ...k, owner_annual_payment: a.annualPayment, owner_required_income: a.requiredIncome, owner_afford_share: a.share };
       delete (comps as Record<string, number>).years_to_sale;
@@ -251,3 +254,11 @@ export const POOLS: Record<"for_sale_builder" | "rental_investor", readonly Opti
   for_sale_builder: ["do_nothing", "rehab", "new_sf", "lot_split"],
   rental_investor: ["do_nothing", "new_sf_rent", "adu", "duplex", "fourplex", "units_5_19", "units_20p"],
 };
+
+/** Paul (2026-10-20): the owner-commissioned channel is capped by households able, and plausibly wanting, to build.
+ *  Per draw: homes a year = households × share able to pay for the new home (ownerAffordShare on the home's value, the
+ *  basis the wanting rate was calibrated on; tools/turbo_owner_rate.py) × the wanting rate, and only in a draw where an
+ *  owner-commissioned home's value beats its cost on some vacant lot of the county. */
+export function ownerChannelDraws(households: number, valueBeatsCost: boolean[], value: number, c: CountyInputs, draws: DrawInputs[], want: ArrayLike<number>): Float64Array {
+  return Float64Array.from(draws, (d, i) => (valueBeatsCost[i] ? households * ownerAffordShare(value, value, c, d).share * want[i]! : 0));
+}

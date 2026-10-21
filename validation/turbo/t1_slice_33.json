@@ -39,7 +39,7 @@
   "feePerUnit": "pooled county fee (assumptions/fees_pooled.json, E-101) at each draw",
   "treasury": "10-year Treasury, 2025 annual average (treasury_yields_annual), plus --treasury-shift 0"
  },
- "judgment_file": "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges pending Paul; P2 and P4 use the proposed, cited ranges of docs/TURBO-T1-RANGES.md pending his review)",
+ "judgment_file": "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges; P2 and P4 use the cited ranges of docs/TURBO-T1-RANGES.md, approved by Paul 2026-10-20 as a reviewer's sign-off on judgment ranges, not expert confirmation)",
  "not_in_t1": [
   "zoning categories and relief odds (T2)",
   "choice shares and capacity (T2)",
@@ -54,7 +54,7 @@
   "an occupied lot's price does not depend on its size band"
  ],
  "quantile_methods": "R and H: interpolated p10/p50/p90; m: the value at rank floor(p × draws), so a no-margin draw can be reported as such",
- "for_sale_convention": "R = profit after every cost, construction and approval interest included, per year of the owner's holding period (approval + construction + sale); interest is the lender's cost, the annualisation is the owner's time (pending Paul's confirmation)",
+ "for_sale_convention": "R = profit after every cost, construction and approval interest included, annualised from land purchase (start of approval) to sale (confirmed by Paul 2026-10-20)",
  "rule": "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)",
  "by_option": {
   "do_nothing": {
@@ -80,7 +80,7 @@
   },
   "new_sf_owner": {
    "county_cells": 60,
-   "median_of_cell_median_margin": -0.423,
+   "median_of_cell_median_margin": -0.412,
    "share_of_cells_with_no_margin_at_the_median": 0,
    "share_of_cells_with_median_margin_above_0": 0.117,
    "median_share_of_draws_with_positive_margin": 0
@@ -159,21 +159,21 @@
   "owner_commissioned": {
    "cells": 60,
    "cells_where_value_exceeds_cost_at_the_median": 7,
-   "cells_where_value_exceeds_cost_and_the_capped_channel_reaches_one_home_a_year": 7,
-   "statewide_owner_homes_per_year_capped": 397,
-   "want_rate_per_qualified_household": 0.00469748323692136,
-   "cap_rule": "county households × share able to pay (room-lot vacant cell) × wanting rate; the channel counts only where value beats cost and the cap reaches one home a year",
-   "share_of_households_able_to_pay_in_those_cells_median": 0.22,
-   "share_able_to_pay_is_taken_at": "each cell's median-return draw"
+   "owner_channel_homes_per_year_statewide": {
+    "p10": 251,
+    "p50": 406.8,
+    "p90": 561.5
+   },
+   "counties_where_value_beats_cost_in_most_draws": 4,
+   "cap_rule": "per draw: county households × share able to pay for the new home (on its value, as the wanting rate was calibrated) × wanting rate, in draws where an owner's value beats cost on some vacant lot; a quantity that replaces 'build wherever value beats cost' (the cell count above is value over cost only)"
   },
   "first_slice_view_investor_hurdle_on_every_option": {
    "do_nothing": 49,
    "new_sf": 7,
    "lot_split": 4
   },
-  "cells_where_some_builder_type_builds_note": "a for-sale or rental option beats doing nothing, or an owner-commissioned home's value exceeds its cost where the county's capped owner channel reaches one home a year",
-  "cells_where_some_builder_type_builds_before_the_owner_cap": 11,
   "cells_where_some_builder_type_builds": 11,
+  "cells_where_some_builder_type_builds_note": "a for-sale or rental option beats doing nothing, or an owner-commissioned home's value exceeds its cost; the owner channel's size is owner_commissioned.owner_channel_homes_per_year_statewide",
   "cells": 60
  }
 }

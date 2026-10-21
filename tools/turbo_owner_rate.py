@@ -18,6 +18,7 @@ from pathlib import Path
 from statistics import NormalDist
 
 import polars as pl
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "validation/turbo/owner_rate.json"
@@ -33,19 +34,26 @@ def afford_share(cost: float, value: float, ptax: float, inc_med: float, inc_p80
     return 1 - NormalDist().cdf((math.log(need) - mu) / sd)
 
 
+def _centre(pid: str) -> float:
+    doc = yaml.safe_load((ROOT / "turbo/assumptions/t1_judgment.yaml").read_text())
+    return float(next(p for p in doc["parameters"] if p["id"] == pid)["value"])
+
+
 def build() -> dict:
+    spread, down, limit, ratio = (_centre(x) for x in ("t1_owner_mortgage_spread", "t1_owner_down_share", "t1_owner_payment_to_income", "t1_new_sf_value_ratio"))
     acs = pl.read_parquet(ROOT / "data/processed/acs5_housing.parquet")
     acs = acs.filter(pl.col("geoid").str.len_chars() == 5).filter(pl.col("geoid").str.slice(0, 2).is_in(NORTHEAST))
     ty = pl.read_parquet(ROOT / "data/processed/treasury_yields_annual.parquet").filter(~pl.col("partial_year")).sort("year")
     treasury = float(ty["ust_10y_pct"].drop_nulls()[-1]) / 100
-    qualified, households = 0.0, 0.0
+    qualified, households, skipped = 0.0, 0.0, []
     for r in acs.iter_rows(named=True):
         med, p80, occ, val = r.get("median_household_income_usd"), r.get("household_income_p80_usd"), r.get("occupied"), r.get("median_value_usd")
         if not (med and p80 and occ and val) or p80 <= med:
+            skipped.append(r["geoid"])
             continue
-        new = r.get("median_value_built_2020_later_usd") or 1.3 * val
+        new = r.get("median_value_built_2020_later_usd") or ratio * val
         ptax = (r.get("median_real_estate_taxes_usd") or 0) / val
-        qualified += occ * afford_share(new, new, ptax, med, p80, treasury)
+        qualified += occ * afford_share(new, new, ptax, med, p80, treasury, spread, down, limit)
         households += occ
     split = json.loads((ROOT / "validation/turbo/builder_split.json").read_text())["regions"]["Northeast"]
     yrs = sorted(split)[-3:]
@@ -53,9 +61,11 @@ def build() -> dict:
     return {"decision": "D-240", "region": "Northeast", "years": yrs, "owner_commissioned_starts_per_year": round(owner_starts),
             "households": round(households), "income_qualified_households": round(qualified),
             "rate_per_qualified_household_per_year": round(owner_starts / qualified, 6),
-            "treasury_10y": treasury, "owner_terms": {"mortgage_spread": 0.018, "down_share": 0.1, "payment_to_income": 0.28},
+            "treasury_10y": treasury, "owner_terms": {"mortgage_spread": spread, "down_share": down, "payment_to_income": limit, "new_value_ratio_where_unpublished": ratio},
+            "counties_read": acs.height, "counties_skipped_missing_income_or_value": skipped,
+            "basis": "ability to pay is judged on the new home's value; T1's owner channel applies the same basis (turbo/src/options.ts ownerChannelDraws), so households × share × rate summed over the region reproduces the SOC starts by construction",
             "method": "owner-commissioned SF starts (contractor-built + owner-built, Census SOC) ÷ households able to carry a new home at the county's new-home value (ACS), Northeast",
-            "grade": "derived from published data (Census SOC; ACS); the owner terms are the T1 judgment centres"}
+            "grade": "derived from published data (Census SOC; ACS), with judgment in the owner terms (T1 centres, read from turbo/assumptions/t1_judgment.yaml) and a log-normal income fit through the ACS median and 80th percentile; SOC starts are rounded to thousands (about ±1.5 thousand on 22 thousand, roughly 7%)"}
 
 
 def main() -> int:

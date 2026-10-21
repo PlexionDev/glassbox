@@ -6,7 +6,7 @@
  *         (data/frozen/fhfa_land/fhfa_land_county.parquet: version 4.0, June 2024, acquired through pipeline.run and the source
  *         guard, its SHA-256 checked against data/frozen/manifest.json before use), the pooled fee table
  *         (assumptions/fees_pooled.json) and the parameters (production assumption files for shared terms, and
- *         turbo/assumptions/t1_judgment.yaml for the labeled judgment ranges pending Paul). For each county, lot cell and
+ *         turbo/assumptions/t1_judgment.yaml for the labeled judgment ranges and the reviewed P2/P4 ranges). For each county, lot cell and
  *         option it evaluates turbo/src/options.ts over the draws and writes, per option, R, H and m (p10 / p50 / p90),
  *         the share of draws with a positive margin, and every component at its draw median (Show-the-math).
  * Integrity: masked states (validation/no_inspection.json) are refused before anything is read; sealed county-years
@@ -23,7 +23,7 @@ import { parse as parseYaml } from "yaml";
 import { countyFeeDraws, drawParameters, get, makeRng, quantile, sample, validateAssumptions, type AssumptionFile, type FeeClass, type FeePool } from "../model/index.ts";
 import { isMasked } from "./no-inspection.ts";
 import { dropSealed } from "./sealed.ts";
-import { CELLS, OPTIONS, POOLS, evaluate, type CountyInputs, type DrawInputs, type OptionId } from "../turbo/src/options.ts";
+import { CELLS, OPTIONS, POOLS, evaluate, ownerChannelDraws, type CountyInputs, type DrawInputs, type OptionId } from "../turbo/src/options.ts";
 
 const { values } = parseArgs({ options: { state: { type: "string" }, draws: { type: "string", default: "400" }, seed: { type: "string", default: "20261020" },
   "treasury-shift": { type: "string", default: "0" }, "land-file": { type: "string", default: "data/frozen/fhfa_land/fhfa_land_county.parquet" }, "data-dir": { type: "string", default: "data/processed" } } });
@@ -169,22 +169,21 @@ async function main(): Promise<void> {
   const FOR_SALE = POOLS.for_sale_builder, RENTAL = POOLS.rental_investor;
   const INVESTOR_ALL: OptionId[] = ["do_nothing", "rehab", "new_sf", "lot_split", "adu", "duplex", "fourplex", "units_5_19", "units_20p"]; // the first slice's options
   const ownerCells = out.flatMap((c) => c.cells.map((cell) => cell.options.find((x) => x.option === "new_sf_owner")!)) as unknown as (Row & { components_of_the_median_R_draw: Record<string, number> })[];
-  // Paul (2026-10-20): the owner channel is capped by households able to pay and plausibly wanting to build:
-  // homes per year = county households × share able to pay (the room-lot vacant cell at its median-return draw) × the
-  // 'wanting to build' rate (validation/turbo/owner_rate.json; t1_owner_want_rate at its draw median).
-  const wantRate = med([...g("t1_owner_want_rate")]);
-  const ownerCounty = out.map((c, ci) => {
-    const vac = c.cells.find((x) => x.lot === "room" && x.existing === "vacant")!.options.find((x) => x.option === "new_sf_owner") as unknown as Row & { components_of_the_median_R_draw: Record<string, number> };
-    const share = vac.components_of_the_median_R_draw.owner_afford_share ?? 0;
-    const cap = counties[ci]!.households * share * wantRate;
-    const valueBeatsCost = c.cells.some((cell) => p50num(cell.options.find((x) => x.option === "new_sf_owner") as unknown as Row) > 0);
-    return { geoid: c.geoid, households: counties[ci]!.households, share_able_to_pay: +share.toFixed(3), homes_per_year_cap: +cap.toFixed(1), value_beats_cost: valueBeatsCost,
-      owner_homes_per_year: valueBeatsCost ? +cap.toFixed(1) : 0 };
+  // Paul (2026-10-20): the owner channel is capped by households able to pay and plausibly wanting to build, per draw
+  // (turbo/src/options.ts ownerChannelDraws): homes a year = households × share able to pay for the new home × wanting rate,
+  // in draws where the owner's value beats cost on some vacant lot. It is a quantity, not a cell count.
+  const want = g("t1_owner_want_rate");
+  const vacantCells = CELLS.filter((x) => x.existing === "vacant");
+  const stateDraws = new Float64Array(DRAWS);
+  const ownerCounty = counties.map((c) => {
+    const beats = draws.map((d, i) => vacantCells.some((cell) => (evaluate("new_sf_owner", cell, { ...c.base, feePerUnit: c.fee[i]! } as CountyInputs, d).m ?? -1) > 0));
+    const value = c.base.newHomeValue ?? c.base.medianValue * fixed("t1_new_sf_value_ratio");
+    const homes = ownerChannelDraws(c.households, beats, value, { ...c.base, feePerUnit: 0 } as CountyInputs, draws, want);
+    homes.forEach((v, i) => { stateDraws[i]! += v; });
+    return { geoid: c.geoid, households: c.households, share_of_draws_value_beats_cost: +(beats.filter(Boolean).length / beats.length).toFixed(3),
+      owner_homes_per_year: q([...homes]) };
   });
-  const capOk = new Set(ownerCounty.filter((x) => x.owner_homes_per_year >= 1).map((x) => x.geoid));
   const ownerBuild = ownerCells.filter((r) => p50num(r) > 0).length;
-  const ownerBuildCapped = out.reduce((a, c) => a + (capOk.has(c.geoid) ? c.cells.filter((cell) => p50num(cell.options.find((x) => x.option === "new_sf_owner") as unknown as Row) > 0).length : 0), 0);
-  const ownerShares = ownerCells.filter((r) => p50num(r) > 0).map((r) => r.components_of_the_median_R_draw.owner_afford_share ?? NaN);
   const split = (JSON.parse(readFileSync("validation/turbo/builder_split.json", "utf8")) as { regions: Record<string, Record<string, Record<string, number>>> }).regions;
   // Census regions by state FIPS (Census Bureau regions and divisions).
   const REGION: Record<string, string> = Object.fromEntries([
@@ -195,6 +194,7 @@ async function main(): Promise<void> {
   ]);
   const region = REGION[STATE];
   if (!region) throw new Error(`state ${STATE}: no Census region`);
+  if (region !== "Northeast") throw new Error(`state ${STATE}: the owner wanting-to-build rate is derived for the Northeast only (validation/turbo/owner_rate.json); derive it for the ${region} first`);
   const yrs = Object.keys(split[region]!).sort().slice(-3);
   const avg = (k: string) => +(yrs.reduce((a, y) => a + split[region]![y]![k]!, 0) / yrs.length).toFixed(3);
   const byBuilder = {
@@ -203,21 +203,17 @@ async function main(): Promise<void> {
     for_sale_builder_best_option: tally(FOR_SALE),
     rental_investor_best_option: tally(RENTAL),
     owner_commissioned: { cells: ownerCells.length, cells_where_value_exceeds_cost_at_the_median: ownerBuild,
-      cells_where_value_exceeds_cost_and_the_capped_channel_reaches_one_home_a_year: ownerBuildCapped,
-      statewide_owner_homes_per_year_capped: +ownerCounty.reduce((a, x) => a + x.owner_homes_per_year, 0).toFixed(0),
-      want_rate_per_qualified_household: wantRate,
-      cap_rule: "county households × share able to pay (room-lot vacant cell) × wanting rate; the channel counts only where value beats cost and the cap reaches one home a year",
-      share_of_households_able_to_pay_in_those_cells_median: ownerShares.length ? +med(ownerShares).toFixed(3) : null,
-      share_able_to_pay_is_taken_at: "each cell's median-return draw" },
+      owner_channel_homes_per_year_statewide: q([...stateDraws]),
+      counties_where_value_beats_cost_in_most_draws: ownerCounty.filter((x) => x.share_of_draws_value_beats_cost >= 0.5).length,
+      cap_rule: "per draw: county households × share able to pay for the new home (on its value, as the wanting rate was calibrated) × wanting rate, in draws where an owner's value beats cost on some vacant lot; a quantity that replaces 'build wherever value beats cost' (the cell count above is value over cost only)" },
     first_slice_view_investor_hurdle_on_every_option: tally(INVESTOR_ALL),
-    cells_where_some_builder_type_builds_note: "a for-sale or rental option beats doing nothing, or an owner-commissioned home's value exceeds its cost where the county's capped owner channel reaches one home a year",
-    cells_where_some_builder_type_builds_before_the_owner_cap: out.flatMap((c) => c.cells).filter((cell) => cell.options.some((x) => x.feasible && x.option !== "do_nothing" && p50num(x as unknown as Row) > 0)).length,
-    cells_where_some_builder_type_builds: out.flatMap((c) => c.cells.map((cell) => ({ c, cell }))).filter(({ c, cell }) => cell.options.some((x) => x.feasible && x.option !== "do_nothing" && p50num(x as unknown as Row) > 0 && (x.option !== "new_sf_owner" || capOk.has(c.geoid)))).length,
+    cells_where_some_builder_type_builds: out.flatMap((c) => c.cells).filter((cell) => cell.options.some((x) => x.feasible && x.option !== "do_nothing" && p50num(x as unknown as Row) > 0)).length,
+    cells_where_some_builder_type_builds_note: "a for-sale or rental option beats doing nothing, or an owner-commissioned home's value exceeds its cost; the owner channel's size is owner_commissioned.owner_channel_homes_per_year_statewide",
     cells: out.length * CELLS.length,
   };
   const meta = { decision: "D-240", phase: "T1 option economics (not adopted, not read by production)", state_fips: STATE, draws: DRAWS, seed: SEED,
     treasury_10y_origin: T0, treasury_shift: SHIFT, permit_years: [lastYear - 2, lastYear], counties: out.length, cells_per_county: CELLS.length,
-    options: OPTIONS, sources, judgment_file: "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges pending Paul; P2 and P4 use the proposed, cited ranges of docs/TURBO-T1-RANGES.md pending his review)",
+    options: OPTIONS, sources, judgment_file: "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges; P2 and P4 use the cited ranges of docs/TURBO-T1-RANGES.md, approved by Paul 2026-10-20 as a reviewer's sign-off on judgment ranges, not expert confirmation)",
     not_in_t1: ["zoning categories and relief odds (T2)", "choice shares and capacity (T2)", "value bands (ACS value distribution not in the processed data)",
       "extra hazard insurance beyond the operating share", "financing terms by class (1-4 residential vs 5+ commercial): one construction spread for every product (P4)",
       "code steps other than the elevator (IBC at 3+ units, sprinklers, accessibility at 4+): assumed inside the BPS valuation per unit of the 3-4 and 5+ types, not added (P2)",
@@ -226,7 +222,7 @@ async function main(): Promise<void> {
       "dollar years differ by source (ACS 2020-2024, BPS last three years, FHFA 2024 pooled); not deflated to one year",
       "an occupied lot's price does not depend on its size band"],
     quantile_methods: "R and H: interpolated p10/p50/p90; m: the value at rank floor(p × draws), so a no-margin draw can be reported as such",
-    for_sale_convention: "R = profit after every cost, construction and approval interest included, per year of the owner's holding period (approval + construction + sale); interest is the lender's cost, the annualisation is the owner's time (pending Paul's confirmation)",
+    for_sale_convention: "R = profit after every cost, construction and approval interest included, annualised from land purchase (start of approval) to sale (confirmed by Paul 2026-10-20)",
     rule: "R = rental yield on cost (model/src/proforma.ts) or for-sale return on cost per year; H = T0 + k (T − T0) + p_j; m = ln(R / H), none when R ≤ 0 (docs/TURBO-T0-DESIGN.md §0, §4)" };
   mkdirSync("outputs/turbo", { recursive: true });
   writeFileSync(`outputs/turbo/t1_${STATE}.json`, JSON.stringify({ ...meta, counties: out, owner_channel_by_county: ownerCounty }, null, 1) + "\n");

@@ -14,8 +14,12 @@
  "owner_terms": {
   "mortgage_spread": 0.018,
   "down_share": 0.1,
-  "payment_to_income": 0.28
+  "payment_to_income": 0.28,
+  "new_value_ratio_where_unpublished": 1.3
  },
+ "counties_read": 218,
+ "counties_skipped_missing_income_or_value": [],
+ "basis": "ability to pay is judged on the new home's value; T1's owner channel applies the same basis (turbo/src/options.ts ownerChannelDraws), so households \u00d7 share \u00d7 rate summed over the region reproduces the SOC starts by construction",
  "method": "owner-commissioned SF starts (contractor-built + owner-built, Census SOC) \u00f7 households able to carry a new home at the county's new-home value (ACS), Northeast",
- "grade": "derived from published data (Census SOC; ACS); the owner terms are the T1 judgment centres"
+ "grade": "derived from published data (Census SOC; ACS), with judgment in the owner terms (T1 centres, read from turbo/assumptions/t1_judgment.yaml) and a log-normal income fit through the ACS median and 80th percentile; SOC starts are rounded to thousands (about \u00b11.5 thousand on 22 thousand, roughly 7%)"
 }
