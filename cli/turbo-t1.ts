@@ -31,7 +31,7 @@ const DRAWS = Number(values.draws), SEED = Number(values.seed), SHIFT = Number(v
 const DATA = values["data-dir"]!, LAND_FILE = values["land-file"]!;
 
 async function main(): Promise<void> {
-  const { g, lastYear, T0, sources, counties, draws } = await loadT1Inputs({ state: STATE, draws: DRAWS, seed: SEED, shift: SHIFT, dataDir: DATA, landFile: LAND_FILE });
+  const { g, lastYear, T0, sources, counties, draws, rules } = await loadT1Inputs({ state: STATE, draws: DRAWS, seed: SEED, shift: SHIFT, dataDir: DATA, landFile: LAND_FILE });
 
   const q = (xs: number[]) => { const s = xs.filter(Number.isFinite).sort((a, b) => a - b);
     return s.length ? { p10: +quantile(s, 0.1).toPrecision(4), p50: +quantile(s, 0.5).toPrecision(4), p90: +quantile(s, 0.9).toPrecision(4) } : null; };
@@ -112,6 +112,7 @@ async function main(): Promise<void> {
     cells: out.length * CELLS.length,
   };
   const meta = { decision: "D-240", phase: "T1 option economics (not adopted, not read by production)", state_fips: STATE, draws: DRAWS, seed: SEED,
+    rules_at_origin: rules, // P3 (D-248): recorded, not read by any number
     treasury_10y_origin: T0, treasury_shift: SHIFT, permit_years: [lastYear - 2, lastYear], counties: out.length, cells_per_county: CELLS.length,
     options: OPTIONS, sources, judgment_file: "turbo/assumptions/t1_judgment.yaml (labeled judgment ranges; P2 and P4 use the cited ranges of docs/TURBO-T1-RANGES.md, approved by Paul 2026-10-20 as a reviewer's sign-off on judgment ranges, not expert confirmation)",
     not_in_t1: ["zoning categories and relief odds (T2)", "choice shares and capacity (T2)", "value bands (ACS value distribution not in the processed data)",

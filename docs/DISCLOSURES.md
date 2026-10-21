@@ -79,6 +79,10 @@ While checking the terms of Freddie Mac's Primary Mortgage Market Survey as a po
 
 - **TOD provenance fix (D-247, 2026-10-21):** the transit scenario counts frequent bus stops from the GTFS table as well as rail stations. A missing table used to give rail-only results silently, with nothing in the run file to show it. Every run now records the table's checksum or its absence, a run without it stops, and a run deliberately made without it is labelled and never published. No published number changed (golden diff none: validation/d247/golden_diff.json).
 
+# Dated Rules Register (D-248)
+
+The building-code, accessibility and lending rules the model relies on are listed with their effective dates and official citations in validation/rules_register.json (docs/P3-RULES-REGISTER.md). Sources are U.S. Government, Pennsylvania and New Hampshire official texts, fetched through the source guard and kept in the release archive. Fannie Mae materials are excluded (their terms bar AI use); Freddie Mac materials were not used; model-code (ICC) text was not fetched. Four rules have no allowed source and are listed as not sourced.
+
 # Dependency Licenses
 
 All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push. The table below lists the main direct dependencies only; the SBOM lists every package with its license.
