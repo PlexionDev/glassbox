@@ -9,8 +9,8 @@
  *         came from and the JSON Pointer that holds it, so the number validator can re-read it (validateNumbers).
  * Why:    §1: homes, districts, public cost per added home, beneficiaries and the honest limits, all validated numbers.
  * Inputs: the run document of the result, its key in results.json, the block and the lens result (for the bases).
- * Limits: "who benefits" is not filled: no published field says which households a result's homes serve, and the
- *         wording is a policy judgment left to Paul. A cost only counts as public money when the run labels it so.
+ * Limits: "who benefits", and public cost where the run publishes no public money (a fee cut included), are shown as
+ *         "not estimated in this version". A cost only counts as public money when the run labels it so.
  */
 
 import type { Block, Result } from "./lenses.ts";
@@ -46,7 +46,8 @@ export function blockPointer(run: Doc, block: string): string | null {
   return i >= 0 ? `/scenarios/${i}` : null;
 }
 
-export const BENEFICIARIES_NOTE = "not shown: the run publishes no field saying which households (renters, older owners, first-time buyers) a result's homes serve, and that wording awaits Paul's ruling";
+export const BENEFICIARIES_NOTE = "not estimated in this version";
+export const PUBLIC_COST_NOT_ESTIMATED = "not estimated in this version";
 
 export function publicImpact(run: Doc, block: Block, lens: Result): Impact {
   const bp = blockPointer(run, block.block);
@@ -77,7 +78,7 @@ export function publicImpact(run: Doc, block: Block, lens: Result): Impact {
     districts: districts && districts.length ? districts : null,
     districts_note: districts && districts.length ? "districts where the median adds at least one home; the five with the most homes are listed as places, not ranked for action" : "the run publishes no district split for this block",
     public_cost_per_added_home: pmRange ? { range: pmRange, definition: String(pm?.["definition"] ?? "") } : null,
-    public_cost_note: pmRange ? "public money per home that needs some, as the run publishes it (USD)" : "the run publishes no public money for this result",
+    public_cost_note: pmRange ? "public money per home that needs some, as the run publishes it (USD)" : PUBLIC_COST_NOT_ESTIMATED,
     beneficiaries: null, beneficiaries_note: BENEFICIARIES_NOTE,
     limits,
   };

@@ -96,8 +96,8 @@ Each effect carries the JSON Pointer it was read from. The effect is the lever's
 
 - **Homes added:** against current law over five years (P10, P50, P90), with current law's own five-year homes.
 - **Where:** for each chamber, the districts where the median adds homes, and the five with the most homes. These are listed as places, not ranked for action.
-- **Public cost per added home:** only where the run itself publishes public money (office conversion today). Otherwise the summary says the run publishes none.
-- **Who benefits:** not shown. No published field says which households a result's homes serve, and that wording awaits Paul's ruling.
+- **Public cost per added home:** only where the run itself publishes public money (office conversion today). Otherwise, the fee cut included, "not estimated in this version".
+- **Who benefits:** "not estimated in this version".
 - **Limits:** the limits and notes the run states for the block, plus each lens that is not on full basis.
 
 Every number carries its run and JSON Pointer. `compute` re-reads each one from its run (`validateNumbers`) and fails on any difference.

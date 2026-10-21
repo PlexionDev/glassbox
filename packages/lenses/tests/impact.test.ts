@@ -26,9 +26,10 @@ test("homes against current law, the run's limits and the lenses' bases; no publ
   const t = RUN.scenarios.find((x: any) => x.scenario === "adu_benchmark").increment_vs_baseline.five_year_total;
   assert.deepEqual([i.homes_added!.p10.value, i.homes_added!.p50.value, i.homes_added!.p90.value], [t.p10, t.p50, t.p90]);
   assert.equal(i.public_cost_per_added_home, null);
-  assert.equal(i.public_cost_note, "the run publishes no public money for this result");
+  assert.equal(i.public_cost_note, "not estimated in this version");
   assert.equal(i.beneficiaries, null);
   assert.equal(i.beneficiaries_note, BENEFICIARIES_NOTE);
+  assert.equal(BENEFICIARIES_NOTE, "not estimated in this version");
   assert.ok(i.limits.includes("Money: interim basis.") && i.limits.includes("Rules: limited."));
   assert.deepEqual(validateNumbers(i, { t: RUN }), []);
   assert.ok(numbers(i).length >= 3);
