@@ -1,0 +1,9 @@
+{
+  "source_id": "acs_pums_1yr_insp",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"acs_pums_1yr_insp","file":"csv_hus_2022.zip","url":null,"downloaded_at":null,"download_date":null,"date_basis":"unknown","archived_at":"2026-10-21T17:52:47+00:00","sha256":"1f4da07a86d149bc85f786346e86730e0c7b73512ce7e1299d77ec15befd12a7","bytes":248018621,"archive_path":"acs_pums_1yr_insp/2026-10-21_date-unknown/csv_hus_2022.zip","release_label":null,"publisher_last_modified":null,"terms_basis":"not recorded","note":"archived 2026-10-21, original download date unknown"},
+    {"source_id":"acs_pums_1yr_insp","file":"csv_hus_2024.zip","url":null,"downloaded_at":null,"download_date":null,"date_basis":"unknown","archived_at":"2026-10-21T17:52:47+00:00","sha256":"8281008e53de98f0ef81e7a2ee5a8725991dda1ecfd2713ead73246425e515d0","bytes":251500587,"archive_path":"acs_pums_1yr_insp/2026-10-21_date-unknown/csv_hus_2024.zip","release_label":null,"publisher_last_modified":null,"terms_basis":"not recorded","note":"archived 2026-10-21, original download date unknown"},
+    {"source_id":"acs_pums_1yr_insp","file":"download.log","url":null,"downloaded_at":null,"download_date":null,"date_basis":"unknown","archived_at":"2026-10-21T17:52:47+00:00","sha256":"31a8c8eab127a2b3b702db0d3f8bbb8d8316b2323f8c2da1df9a7e99990d18b3","bytes":376,"archive_path":"acs_pums_1yr_insp/2026-10-21_date-unknown/download.log","release_label":null,"publisher_last_modified":null,"terms_basis":"not recorded","note":"archived 2026-10-21, original download date unknown"}
+  ]
+}

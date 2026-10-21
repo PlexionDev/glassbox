@@ -11,6 +11,8 @@ Inputs: validation/sealed_county_years.json; data/processed/permits_county_annua
         D-151: every aggregate of county-years (national, regional, state) excludes sealed county-years by default:
         `aggregate`, `national_totals`, `state_totals`, `regional_totals`; opting out needs include_sealed=True with a
         reason and is logged (`log_optout`, outputs/logs/sealed_optouts.jsonl).
+        Archived raw files (pipeline/release_archive.py) fetched into a sealed case's folder resolve only while
+        `active_seals` reports no seal in force (no opt-out).
 Usage:  from pipeline.sealed import read_county_permits; df = read_county_permits(columns=[...])
 """
 
@@ -59,6 +61,14 @@ def assert_unsealed_years(geoid: str, years, what: str) -> None:
     bad = [y for y in years if is_sealed(geoid, y)]
     if bad:
         raise SystemExit(f"{what}: sealed county-years would enter an aggregate ({geoid}, {len(bad)} years; validation/sealed_county_years.json, D-087)")
+
+
+def active_seals(markers) -> list[str]:
+    """D-087 for archived raw files (pipeline/release_archive.py): the seals among `markers` still in force. "case:<id>"
+    is in force while the case is listed in validation/sealed_county_years.json (only the approved change to that file,
+    at fresh-case scoring, lifts it); any other marker (a sealed or locked folder) is always in force. No opt-out."""
+    live = {r["case_id"] for r in sealed_rules()}
+    return sorted(m for m in markers if not m.startswith("case:") or m[5:] in live)
 
 
 OPTOUT_LOG = ROOT / "outputs/logs/sealed_optouts.jsonl"

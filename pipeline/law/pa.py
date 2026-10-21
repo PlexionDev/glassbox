@@ -24,6 +24,7 @@ import re
 import sys
 from pathlib import Path
 
+from pipeline import release_archive
 from pipeline.law import access, clauses, guard, text
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -412,6 +413,7 @@ def cmd_acquire(date: str) -> int:
         (raw / f"{spec['slug']}.html").write_bytes(page_bytes)
         page = page_bytes.decode("utf-8", "replace")
         retrieved = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        release_archive.record("palegis", f"{spec['slug']}.html", data=page_bytes, url=url, downloaded_at=retrieved)  # Paul, 2026-10-21
         prov["downloads"].append({"source_id": "palegis", "url": url, "path": f"{spec['slug']}.html", "bytes": len(page_bytes),
                                   "sha256": hashlib.sha256(page_bytes).hexdigest(), "retrieved_at": retrieved})
         meta = parse_bill_page(page, spec["number"], curated)

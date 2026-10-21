@@ -1,0 +1,7 @@
+{
+  "source_id": "wi_leg",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"wi_leg","file":"WS-62.23_0.html","url":"https://docs.legis.wisconsin.gov/statutes/statutes/62/i/23","downloaded_at":"2026-10-18T20:46:22+00:00","download_date":"2026-10-18","date_basis":"recorded in provenance.json","archived_at":"2026-10-21T17:52:14+00:00","sha256":"2120ccbe8d3363a3a46f90f92e2e429f295fd2db177ef2096e6a5727f9894970","bytes":118891,"archive_path":"wi_leg/2026-10-18/WS-62.23_0.html","release_label":null,"publisher_last_modified":null,"terms_basis":"#e613990240"}
+  ]
+}

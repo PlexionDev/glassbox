@@ -1,0 +1,7 @@
+{
+  "source_id": "census_tracts_2010",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_tracts_2010","file":"Gaz_tracts_national.zip","url":"https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_tracts_national.zip","downloaded_at":"2026-10-16T16:40:46+00:00","download_date":"2026-10-16","date_basis":"recorded in permit-cv/data/asof/smoke_pittsburgh_2016/provenance.json","archived_at":"2026-10-21T17:51:47+00:00","sha256":"d1f4f1037e7d96d073a5b7c155289b7a974483b638f045d568848bde5219ad3b","bytes":2475122,"archive_path":"census_tracts_2010/2026-10-16/Gaz_tracts_national.zip","release_label":"#97fa6463fc","publisher_last_modified":null,"terms_basis":"#755e8d1633"}
+  ]
+}

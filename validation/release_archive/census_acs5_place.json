@@ -1,0 +1,7 @@
+{
+  "source_id": "census_acs5_place",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_acs5_place","file":"acsdt5y2024-b25024.dat","url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat","downloaded_at":"2026-10-15T17:47:37+00:00","download_date":"2026-10-15","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:18+00:00","sha256":"26ff26c645d1abc55c3b47998931cea45af40600a6e8d36228d3ed7493add2ef","bytes":47866463,"archive_path":"census_acs5_place/2026-10-15/acsdt5y2024-b25024.dat","release_label":"#58f6bdeff7","publisher_last_modified":null,"terms_basis":"#755e8d1633"}
+  ]
+}

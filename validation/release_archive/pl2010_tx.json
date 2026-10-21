@@ -1,0 +1,7 @@
+{
+  "source_id": "pl2010_tx",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"pl2010_tx","file":"tx2010.pl.zip","url":"https://www2.census.gov/census_2010/01-Redistricting_File--PL_94-171/Texas/tx2010.pl.zip","downloaded_at":"2026-10-16T13:42:52+00:00","download_date":"2026-10-16","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:45+00:00","sha256":"bb7bfb6d6cde0415be961ab15976842824884cf4b422bca6a15d9aeca9549d71","bytes":77616647,"archive_path":"pl2010_tx/2026-10-16/tx2010.pl.zip","release_label":null,"publisher_last_modified":null,"terms_basis":"#755e8d1633"}
+  ]
+}

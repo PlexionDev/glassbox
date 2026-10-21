@@ -1,0 +1,7 @@
+{
+  "source_id": "pnnl_climate_zones_county",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"pnnl_climate_zones_county","file":"pnnl33270_county_climate_zones.pdf","url":"https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-33270.pdf","downloaded_at":"2026-10-15T23:59:53+00:00","download_date":"2026-10-15","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:21+00:00","sha256":"f014409ed1e1c5a19a6495356335653833e1634705cc93009506dba77a54d961","bytes":5202581,"archive_path":"pnnl_climate_zones_county/2026-10-15/pnnl33270_county_climate_zones.pdf","release_label":"#5be341c38c","publisher_last_modified":null,"terms_basis":"#49a683371a"}
+  ]
+}

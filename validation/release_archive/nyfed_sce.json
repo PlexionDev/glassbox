@@ -1,0 +1,8 @@
+{
+  "source_id": "nyfed_sce",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"nyfed_sce","file":"frbny-sce-data.xlsx","url":"https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/frbny-sce-data.xlsx","downloaded_at":"2026-10-18T17:48:08+00:00","download_date":"2026-10-18","date_basis":"recorded in permit-d-sent/data/sentiment/nyfed_sce/2026-10-18/manifest.json","archived_at":"2026-10-21T17:52:09+00:00","sha256":"6512ecdeea161d2d96cc61e7d01bcbc5912495a245800d22f80187249b270280","bytes":1100751,"archive_path":"nyfed_sce/2026-10-18/frbny-sce-data.xlsx","release_label":null,"publisher_last_modified":null,"terms_basis":"#c6288dcccd"},
+    {"source_id":"nyfed_sce","file":"frbny_sce_housing_chartdata.xlsx","url":"https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/frbny_sce_housing_chartdata.xlsx","downloaded_at":"2026-10-18T17:48:09+00:00","download_date":"2026-10-18","date_basis":"recorded in permit-d-sent/data/sentiment/nyfed_sce/2026-10-18/manifest.json","archived_at":"2026-10-21T17:52:09+00:00","sha256":"37a1851685cca95ff8c518f20aac4fe6c62e344e160001018361a911b34e56bf","bytes":200294,"archive_path":"nyfed_sce/2026-10-18/frbny_sce_housing_chartdata.xlsx","release_label":null,"publisher_last_modified":null,"terms_basis":"#c6288dcccd"}
+  ]
+}

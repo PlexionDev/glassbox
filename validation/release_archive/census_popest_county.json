@@ -1,0 +1,8 @@
+{
+  "source_id": "census_popest_county",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_popest_county","file":"cc-est2025-syasex-extract.csv.gz","url":null,"downloaded_at":null,"download_date":null,"date_basis":"unknown","archived_at":"2026-10-21T17:53:01+00:00","sha256":"2f169e565bf2770302e33fbb4a29fcca8b68b5057502a21e90f0d092dcdefc06","bytes":217650,"archive_path":"census_popest_county/2026-10-21_date-unknown/cc-est2025-syasex-extract.csv.gz","release_label":"#8d5a6a926c","publisher_last_modified":null,"terms_basis":"#eb4d258e90","note":"archived 2026-10-21, original download date unknown"},
+    {"source_id":"census_popest_county","file":"cc-est2025-syasex.csv","url":"https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/cc-est2025-syasex.csv","downloaded_at":"2026-10-15T20:07:58+00:00","download_date":"2026-10-15","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:21+00:00","sha256":"a9eb599babd5ba951fa968b9445574124a321ef9bfb8e17331135d1260eaee12","bytes":105011827,"archive_path":"census_popest_county/2026-10-15/cc-est2025-syasex.csv","release_label":"#8d5a6a926c","publisher_last_modified":null,"terms_basis":"#755e8d1633"}
+  ]
+}

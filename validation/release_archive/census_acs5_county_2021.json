@@ -1,0 +1,8 @@
+{
+  "source_id": "census_acs5_county_2021",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_acs5_county_2021","file":"acsdt5y2021-b25002.dat","url":"https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25002.dat","downloaded_at":"2026-10-15T19:51:43+00:00","download_date":"2026-10-15","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:20+00:00","sha256":"418926a0abea9bef6378a502aa0b77de019638dfe7af697c32df9a99ac45fca4","bytes":23594989,"archive_path":"census_acs5_county_2021/2026-10-15/acsdt5y2021-b25002.dat","release_label":"#58f6bdeff7","publisher_last_modified":null,"terms_basis":"#755e8d1633"},
+    {"source_id":"census_acs5_county_2021","file":"acsdt5y2021-b25004.dat","url":"https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25004.dat","downloaded_at":"2026-10-15T19:51:43+00:00","download_date":"2026-10-15","date_basis":"recorded in permit/data/processed/provenance.json","archived_at":"2026-10-21T17:51:20+00:00","sha256":"0a6ebcf71d078820e3883ad3b480db4c15ab868e797fa677e1a1645169b91589","bytes":35668330,"archive_path":"census_acs5_county_2021/2026-10-15/acsdt5y2021-b25004.dat","release_label":"#58f6bdeff7","publisher_last_modified":null,"terms_basis":"#755e8d1633"}
+  ]
+}
