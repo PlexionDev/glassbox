@@ -187,7 +187,7 @@ RULES: list[dict] = [
      "what": "Minimum down payments for conventional (Fannie Mae, Freddie Mac) 2-4 unit purchase mortgages",
      "value": None, "sources": [],
      "model_steps": ["owner-occupant 2-4 path (P6.6)"],
-     "notes": "Fannie Mae materials are excluded (their terms bar AI use). Freddie Mac may be stated, not quoted, but its seller guide's terms and robots were not reviewed in this phase, so nothing is stated from it (an open choice for Paul). Only the FHA minimum is sourced."},
+     "notes": "Fannie Mae materials are excluded (their terms bar AI use). Freddie Mac was reviewed on 2026-10-21 (terms_reviews.freddie_mac): its website terms bar any automated means (scripts or programmatic tools) to access or extract content, and its Seller/Servicer Guide host disallows every path to other robots, so nothing is fetched or stated from it. Only the FHA minimum is sourced."},
     {"id": "construction_vs_permanent_loan_terms", "topic": "lending", "jurisdiction": US, "effective_date": None, "end_date": None, "status": "not sourced",
      "what": "Construction-loan terms (rate, draw, term) kept separate from permanent-loan terms (rate, amortization, loan-to-value)",
      "value": None, "sources": [],
@@ -229,6 +229,19 @@ RULES: list[dict] = [
      "value": None, "sources": [], "links": ["assumptions/local_implementation/42.json (D-109)"],
      "model_steps": ["ADU scenario current-law share"]},
 ]
+
+# Terms reviews of sources considered and not used (the review pages were read once, not archived or used as sources).
+TERMS_REVIEWS = {
+    "freddie_mac": {
+        "checked": "2026-10-21",
+        "terms_url": "https://www.freddiemac.com/terms", "terms_page_sha256": "4633dc6856ca68dbd519cfbb61383fd9ce07a405b72fd8461c15f096f0e96047",
+        "terms_finding": "The terms bar any automated means, including scripts or other programmatic tools, to access, extract, copy or collect content from a Freddie Mac website.",
+        "terms_quote": "You may not use any automated means",
+        "robots": {"https://guide.freddiemac.com/robots.txt": "disallows every path for all other user agents (sha256 1aedde808de09f1eafa4a777ee1f66ca42d39fa1260083fecf9252053edb716f)",
+                   "https://www.freddiemac.com/robots.txt": "allows general paths", "https://sf.freddiemac.com/robots.txt": "allows general paths"},
+        "outcome": "not used: the terms bar scripted access, so the conventional 2-4 unit minimum down payment stays not sourced (rule gse_2_4_minimum_down_payment)",
+    },
+}
 
 # ------------------------------------------------------------------------------- thresholds the model uses, vs the register
 MODEL_THRESHOLDS: list[dict] = [
@@ -399,8 +412,9 @@ def build() -> dict:
         "lookup": "turbo/src/rules.ts rulesInForce(register, {jurisdiction, date}) and loanLimit(register, {program, geoid, year, units})",
         "statuses": {"sourced": "every anchor phrase verified in the cited official text", "partly sourced": "the date or the scope is sourced; the part named in value is not",
                      "not sourced": "no allowed source; listed, nothing substituted", "linked": "kept in another register or package, linked here"},
-        "excluded_sources": ["Fannie Mae (terms bar AI use)", "Freddie Mac (may be stated, not quoted; not reviewed in P3, so nothing stated)", "ICC code text (copyrighted model codes)",
+        "excluded_sources": ["Fannie Mae (terms bar AI use)", "Freddie Mac (terms bar automated access; reviewed 2026-10-21, see terms_reviews)", "ICC code text (copyrighted model codes)",
                              "Pennsylvania Code and Bulletin site (held limited by the law corpus review)"],
+        "terms_reviews": TERMS_REVIEWS,
         "rules": rules, "not_sourced": [r["id"] for r in rules if r["status"] == "not sourced"],
         "model_thresholds": MODEL_THRESHOLDS,
         "loan_limits": limits, "sources": srcs,

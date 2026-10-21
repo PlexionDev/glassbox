@@ -81,7 +81,7 @@ While checking the terms of Freddie Mac's Primary Mortgage Market Survey as a po
 
 # Dated Rules Register (D-248)
 
-The building-code, accessibility and lending rules the model relies on are listed with their effective dates and official citations in validation/rules_register.json (docs/P3-RULES-REGISTER.md). Sources are U.S. Government, Pennsylvania and New Hampshire official texts, fetched through the source guard and kept in the release archive. Fannie Mae materials are excluded (their terms bar AI use); Freddie Mac materials were not used; model-code (ICC) text was not fetched. Four rules have no allowed source and are listed as not sourced.
+The building-code, accessibility and lending rules the model relies on are listed with their effective dates and official citations in validation/rules_register.json (docs/P3-RULES-REGISTER.md). Sources are U.S. Government, Pennsylvania and New Hampshire official texts, fetched through the source guard and kept in the release archive. Fannie Mae materials are excluded (their terms bar AI use); Freddie Mac's terms bar automated access (reviewed again 2026-10-21; its terms page was read once and not archived), so no Freddie Mac material is used; model-code (ICC) text was not fetched. Four rules have no allowed source and are listed as not sourced.
 
 # Dependency Licenses
 
