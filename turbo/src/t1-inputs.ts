@@ -15,7 +15,9 @@ import { CELLS, evaluate, ownerChannelDraws, type CountyInputs, type DrawInputs 
 
 export interface T1Options { state: string; draws: number; seed: number; shift: number; dataDir: string; landFile: string;
   /** T3 (E-172): multiplies each county's FHFA land price, to carry the 2024 cross-section back to an origin year. */
-  landScale?: (geoid: string) => number }
+  landScale?: (geoid: string) => number;
+  /** T3 (E-172): counties whose permit rows must not enter the state valuation per unit (the locked demand counties). */
+  excludeFromState?: Set<string> }
 
 export const num = (x: unknown) => (x == null || x === "" ? NaN : Number(x));
 export async function read<T>(dir: string, table: string): Promise<T[]> {
@@ -63,7 +65,7 @@ export async function loadT1Inputs(opt: T1Options) {
     const v = rows.reduce((a, r) => a + (num(r[`value_${t}`]) || 0), 0), u = rows.reduce((a, r) => a + (num(r[`units_${t}`]) || 0), 0);
     return { perUnit: u > 0 ? v / u : NaN, units: u };
   };
-  const stateHard = Object.fromEntries(["1", "2", "34", "5p"].map((t) => [t, perUnit(recent, t).perUnit]));
+  const stateHard = Object.fromEntries(["1", "2", "34", "5p"].map((t) => [t, perUnit(opt.excludeFromState ? recent.filter((r) => !opt.excludeFromState!.has(String(r.geoid))) : recent, t).perUnit]));
   const stateInterior = med([...land.values()].filter((r) => String(r.geoid).startsWith(STATE)).map((r) => num(r.interior_sqft)));
   const stateLandSqft = med([...land.values()].filter((r) => String(r.geoid).startsWith(STATE)).map((r) => num(r.land_value_per_acre) / 43560));
   const stateLot = med([...land.values()].filter((r) => String(r.geoid).startsWith(STATE)).map((r) => num(r.lot_size_sqft)));

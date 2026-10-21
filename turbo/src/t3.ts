@@ -15,14 +15,14 @@ export const TYPE_OF: Partial<Record<OptionId, ScoredType>> = { new_sf: "u1", ne
 
 /** One lot cell at one draw: lots deciding this year, and each choice option's margin (null: infeasible or no margin)
  *  and units (in CHOICE_OPTIONS order). */
-export interface CellDraw { deciding: number; margins: (number | null)[]; units: number[] }
+export interface CellDraw { deciding: number; margins: (number | null)[]; units: number[]; vacant?: boolean }
 export type Alpha = Record<ScoredType, number>;
 
 /** Units by type from the nested choice at one draw, with each type's constant added to its options' utility
  *  (V = m / s + α, so the margin passed on is m + s α); `extra` gives a constant to an option outside the scored types (an ADU). */
 export function unitsByType(cells: CellDraw[], alpha: Alpha, allowed: (o: OptionId) => boolean, s: number, lam: NestScales,
-                            extra: Partial<Record<OptionId, number>> = {}): Record<ScoredType | "adu", number> {
-  const out = { u1: 0, u2: 0, u34: 0, adu: 0 };
+                            extra: Partial<Record<OptionId, number>> = {}): Record<ScoredType | "adu" | "vacantFree", number> {
+  const out = { u1: 0, u2: 0, u34: 0, adu: 0, vacantFree: 0 };
   for (const c of cells) {
     if (!(c.deciding > 0)) continue;
     const m: Partial<Record<OptionId, number | null>> = {};
@@ -31,7 +31,9 @@ export function unitsByType(cells: CellDraw[], alpha: Alpha, allowed: (o: Option
     for (const [o, p] of Object.entries(P) as [OptionId, number][]) {
       const t = TYPE_OF[o];
       const u = c.deciding * p * c.units[CHOICE_OPTIONS.indexOf(o)]!;
+      if (o === "units_5_19" || o === "units_20p") { if (p > 0) throw new Error("5+ units chosen on a single-family lot (category 1)"); continue; }
       if (t) out[t] += u; else if (o === "adu") out.adu += u;
+      if (c.vacant && o === "do_nothing") out.vacantFree += c.deciding * p; // vacant lots offered and not built on (T2's owner-channel limit)
     }
   }
   return out;
@@ -93,5 +95,23 @@ export function noWorse(cand: number[], comp: number[], cluster: string[], margi
   const { mean, se, clusters } = clusteredMean(d, cluster);
   const base = comp.reduce((a, b) => a + b, 0) / Math.max(1, comp.length);
   const limit = relative ? margin * Math.abs(base) : margin;
-  return { delta: mean, se, limit, pass: mean <= limit && !(mean > 2 * se), clusters };
+  // with one cluster the SE is undefined: the guard cannot be checked, so the gate fails (flagged by clusters < 2)
+  return { delta: mean, se, limit, pass: mean <= limit && Number.isFinite(se) && !(mean > 2 * se), clusters };
+}
+
+/** A log error e defined on log(y + 1) applied to a level x: (x + 1) e^e − 1, floored at 0. */
+export const applyLogNoise = (x: number, e: number) => Math.max(0, (x + 1) * Math.exp(e) - 1);
+
+/** Deterministic seed from a row key (common random numbers: every arm of a row draws the same noise picks). */
+export function keySeed(key: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+/** The drawn pass-through k keeps its rank when the triangular centre moves: k' = F_new^-1(F_old(k)), range 0.5-1.0. */
+export function remapK(k: number, centre: number, a = 0.5, c0 = 0.75, b = 1.0): number {
+  if (centre === c0) return k;
+  const u = k <= c0 ? ((k - a) ** 2) / ((b - a) * (c0 - a)) : 1 - ((b - k) ** 2) / ((b - a) * (b - c0));
+  return u < (centre - a) / (b - a) ? a + Math.sqrt(u * (b - a) * (centre - a)) : b - Math.sqrt((1 - u) * (b - a) * (b - centre));
 }

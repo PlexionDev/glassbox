@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { CHOICE_OPTIONS } from "../../turbo/src/choice.ts";
-import { calibrate, clusteredMean, intervalScore80, logError, noWorse, unitsByType, type CellDraw } from "../../turbo/src/t3.ts";
+import { applyLogNoise, calibrate, clusteredMean, intervalScore80, keySeed, logError, noWorse, remapK, unitsByType, type CellDraw } from "../../turbo/src/t3.ts";
 
 const allowed = (o: string) => o !== "adu" && o !== "units_5_19" && o !== "units_20p";
 const m = (x: Partial<Record<string, number | null>>) => CHOICE_OPTIONS.map((o) => (o in x ? x[o]! : null));
@@ -60,4 +60,18 @@ test("the registration names no masked state and is committed before results", (
     const order = spawnSync("git", ["merge-base", "--is-ancestor", r.stdout.trim().split("\n").at(-1)!, results.stdout.trim().split("\n").at(-1)!], { encoding: "utf8" });
     assert.equal(order.status, 0);
   }
+});
+
+test("noise on log(y + 1), seeded streams, k remap and the vacant-lot count", () => {
+  assert.ok(Math.abs(applyLogNoise(0, Math.log(3)) - 2) < 1e-12);
+  assert.equal(applyLogNoise(5, -10), 0);
+  assert.equal(keySeed("a|b"), keySeed("a|b"));
+  assert.notEqual(keySeed("a|b"), keySeed("a|c"));
+  for (const k of [0.5, 0.6, 0.75, 0.9, 1.0]) assert.ok(Math.abs(remapK(k, 0.75) - k) < 1e-12);
+  assert.ok(Math.abs(remapK(0.75, 0.875) - 0.75) > 0.01 && remapK(0.75, 0.875) > 0.75 && remapK(0.75, 0.625) < 0.75);
+  assert.ok(Math.abs(remapK(0.5, 0.875) - 0.5) < 1e-12 && Math.abs(remapK(1, 0.625) - 1) < 1e-12);
+  const lam = { keep: 0.75, build: 0.75, build_1_4: 0.5, build_5p: 0.5 };
+  const v = unitsByType([{ ...cells[1]!, vacant: true }], { u1: 0, u2: 0, u34: 0 }, allowed, 0.2, lam);
+  assert.ok(v.vacantFree > 0 && v.vacantFree < 300);
+  assert.throws(() => unitsByType([{ ...cells[1]!, margins: cells[1]!.margins.map((x, i) => (CHOICE_OPTIONS[i] === "units_5_19" ? 0.5 : x)) }], { u1: 0, u2: 0, u34: 0 }, () => true, 0.2, lam), /5\+ units/);
 });
