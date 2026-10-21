@@ -215,7 +215,7 @@ const PASS = values.pass ?? "dry";
 
 // ---------- pass: dry (code check before registration; one state, origin calibration only, no outcome compared)
 if (PASS === "dry") {
-  const o = ORIGINS.at(-1)!, U = await prepUnit(dirOf(o), "33", o);
+  const o = values.origin ? Number(values.origin) : ORIGINS.at(-1)!, U = await prepUnit(dirOf(o), "33", o);
   const stats = { ownerFloored: 0, notConverged: 0 };
   let first: { origin14_median: number; target14: number } | null = null, n = 0;
   for (const c of U.T1.counties) {

@@ -241,12 +241,12 @@ turbo-t2:
 # Needs the national ACS vintages: uv run --frozen python tools/turbo_t3_acs.py 2009 ... 2020 (Paul, 2026-10-21).
 turbo-t3:
 	uv run --frozen python tools/turbo_t3_stable.py all
-	seq 2010 2021 | xargs -P 6 -I{} node cli/turbo-t3.ts --pass medians --origin {}
+	echo 2012 2014 2015 2016 2017 2018 2019 2020 2021 | tr ' ' '\n' | xargs -P 6 -I{} node cli/turbo-t3.ts --pass medians --origin {}
 	node cli/turbo-t3.ts --pass fit
-	seq 2010 2021 | xargs -P 6 -I{} node cli/turbo-t3.ts --pass draws --origin {} --centre 0.75
+	echo 2012 2014 2015 2016 2017 2018 2019 2020 2021 | tr ' ' '\n' | xargs -P 6 -I{} node cli/turbo-t3.ts --pass draws --origin {} --centre 0.75
 	node cli/turbo-t3.ts --pass ktest
 	c=$$(node -e "console.log(JSON.parse(require('fs').readFileSync('outputs/turbo/t3/centre.json','utf8')).centre)"); \
-	  if [ "$$c" != "0.75" ]; then seq 2010 2021 | xargs -P 6 -I{} node cli/turbo-t3.ts --pass draws --origin {} --centre $$c || exit 1; fi
+	  if [ "$$c" != "0.75" ]; then echo 2012 2014 2015 2016 2017 2018 2019 2020 2021 | tr ' ' '\n' | xargs -P 6 -I{} node cli/turbo-t3.ts --pass draws --origin {} --centre $$c || exit 1; fi
 	node cli/turbo-t3.ts --pass score
 
 # Tuning program instrumentation (docs/TUNING-PROGRAM.md §1).

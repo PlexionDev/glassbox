@@ -14,7 +14,7 @@
   "non_county_rows": "permit rows whose geoid ends in 000 (state remainder rows) are left out of every pool and fit"
  },
  "data_limits_declared": [
-  "Origins start at 2010: the first ACS 5-year release (2005-2009) is the earliest county source of values, rents and incomes, so the memo's 1991 start is not possible for the economics; outcomes run to 2025, so the last origin with a three-year window is 2022, and 2021 is the last whose ACS (2020) is in the approved download.",
+  "Origins run 2012-2021 where the approved ACS releases could be built (vintages_not_built lists the gaps); the first ACS 5-year release (2005-2009) is the earliest county source of values, rents and incomes, so the memo's 1991 start is not possible for the economics.",
   "FHFA land prices exist as one 2024 cross-section: each county's land price is carried back to the origin year by its FHFA county house price index, HPI(origin) / HPI(2023) (data/processed/hpi_county_annual, current vintage), a declared look-ahead in land levels.",
   "The pooled county fee table (assumptions/fees_pooled.json) is today's; fees are a small cost line.",
   "The sequence-based ACS reader (adapters/national/census_acs_seq.py) does not read the 1940-1949 year-built band for any vintage 2009-2020: the pre-1950 cell uses the pre-1940 share at every origin.",
@@ -31,10 +31,10 @@
   "constants": "one constant per BPS type (1 unit: new single-family for sale and for rent, lot split; 2 units: duplex; 3-4 units: fourplex), fitted per county and per draw so current-law units by type at the origin margins equal the county's own mean of o-2..o (training rows only; memo §8). Owner-commissioned homes (T1's capped channel) count as 1-unit and are subtracted from the 1-unit target first; where they exceed it the 1-unit constant is floored (counted and reported). A type with fewer than 20 homes in the three years takes, as its target, the county's 1-4 unit mean × that type's pooled share among the same state's counties of the same density class over o-2..o. Targets are floored at 0.05 a year. Constants are not refitted through the horizon. Calibration iterates each constant by λ_sub × log(target ÷ fitted) until every type is within 0.01% (at most 150 steps); draws that do not converge are counted, reported and kept. Options with no margin (R ≤ 0) or infeasible on the cell get no share (T2).",
   "caps": "T2's demand cap (recent three-year 1-4 mean × latent-demand draw) and builder-capacity cap, with the capacity growth quantile fitted on BPS rows up to the origin year only (2000 to o; sealed, locked, masked out)",
   "pass_through": "k drawn triangular(0.5, centre, 1.0); centre 0.75 for the fit and the k test, then the centre chosen by the k test for the primary score and the rate check",
-  "nest_scales": "fitted per scored state and origin, leave-one-state-out and origin-safe: grid s in {0.1, 0.2, 0.4} × λ in {0.5, 0.75, 1.0} (sub-nest ratio drawn from t2_subnest_lambda_ratio), minimising the mean absolute log error log((y+1)/(median+1)) of the three-year 1, 2 and 3-4 unit totals on training rows: other states' county rows of origins o' with o' + 3 ≤ o. Origins 2010-2012 have no earlier rows and keep the judgment centres (s 0.2, λ 0.75)."
+  "nest_scales": "fitted per scored state and origin, leave-one-state-out and origin-safe: grid s in {0.1, 0.2, 0.4} × λ in {0.5, 0.75, 1.0} (sub-nest ratio drawn from t2_subnest_lambda_ratio), minimising the mean absolute log error log((y+1)/(median+1)) of the three-year 1, 2 and 3-4 unit totals on training rows: other states' county rows of origins o' with o' + 3 ≤ o. Origins 2012 and 2014 have no training rows ending by them (o' + 3 ≤ o) and keep the judgment centres (s 0.2, λ 0.75)."
  },
  "primary_mix_backtest": {
-  "rows": "county × origin × type (1, 2, 3-4 units) and the 1-4 total: the three-year sum o+1..o+3 (BPS imputed estimates); every national origin 2010-2021",
+  "rows": "county × origin × type (1, 2, 3-4 units) and the 1-4 total: the three-year sum o+1..o+3 (BPS imputed estimates); every national origin built (2012, 2014-2021)",
   "comparator": "persistence: 3 × the county's mean of o-2..o for that type (memo §9.6; the current model has no 1/2/3-4 split)",
   "ranges": "both the layer and persistence get the same county noise: centred log errors of persistence at the same horizon, type and size band (pre-origin mean a year under 2, 2 to under 20, 20 or more), from BPS county rows 2000-2025 of other states, windows o'-2..o'+3 ending by o, sealed, locked and masked rows out. Noise e is defined on log(y + 1), so it is applied as (x + 1) e^e − 1, floored at 0. Layer: each draw with 20 noise picks from the row's own seeded stream (common random numbers across arms); persistence: its point with the noise quantiles. State level: state sums, with state-level noise built the same way.",
   "metrics": "80% interval score on log(units + 1) (E-058, D-211), signed log error (bias), 80% coverage; WIS (D-207, K = 2) reported; share of the 2 and 3-4 unit types in 1-4 units reported; D-191 (one state-clustered SE) beside every gate; the 1-4 total rows and the stable-reporter subset (E-155: stable over o-2..o+3) reported, not gating",
@@ -44,17 +44,14 @@
  },
  "pass_through_test": {
   "origins": [
-   2010,
-   2011,
    2012,
-   2013,
    2014,
    2015,
    2016,
    2017,
    2018
   ],
-  "why": "origins 2010-2018: outcome windows end by 2021 (start years before 2022 only, memo §9.4a)",
+  "why": "origins up to 2018: outcome windows end by 2021 (start years before 2022 only, memo §9.4a)",
   "arms": "k fixed at 0.5, 0.75 and 1.0, at each state-origin's fitted nest scales",
   "beats": "an arm beats 0.75 if its pooled county 80% interval score (primary rows of those origins) is lower by more than 1% (the D-211 county margin for interval scores, registered here as the building-type margin under D-207's procedure) and the paired improvement exceeds 2 state-clustered SEs",
   "rule": "neither end beats 0.75: centre 0.75; exactly one end beats it: centre moves halfway to that end (0.625 or 0.875); both: centre 0.75. Range stays 0.5-1.0."
@@ -69,7 +66,7 @@
  },
  "levels_rate_response_arm": {
   "what": "memo §8: the layer's own response to the realized Treasury path applied to the current model's level, against the current model (rates held neutral)",
-  "rows": "the current model's committed back-test rows outputs/g0/bt_rows.json (five-year county totals, leave-one-origin-out ranges; origins 2010-2014, 2016, 2018, 2019) for the national counties at those origins, masked states and locked demand counties out",
+  "rows": "the current model's committed back-test rows outputs/g0/bt_rows.json (five-year county totals, leave-one-origin-out ranges; origins 2012, 2014, 2016, 2018, 2019 where both exist) for the national counties at those origins, masked states and locked demand counties out",
   "candidate": "current model p10, p50, p90 × r, r = median over draws of the layer's 1-4 units over o+1..o+5 at the realized Treasury ÷ 5 × its origin-calibrated units",
   "gates_d211": "vs the current model: interval score 1% (county) and 3% (state), |bias| 0.02, coverage 2 and 3 points, 2-SE guard; D-191 beside",
   "note": "bt_rows totals include 5+ units; r is applied to the whole total (declared)"
@@ -109,13 +106,10 @@
   "5+ units and the 5+ share are outside the layer"
  ],
  "renumbered": "E-174 (drafted as E-172, which D-241's district-allocation experiment holds; E-173 is also taken on origin)",
- "scope_widened_before_any_score": "2026-10-21: Paul approved the ACS 2009-2020 county download (\"Approve the ACS 2009–2020 county download (about 6 GB, through the checked pipeline, within the bandwidth limits, not committed) so T3 tests nationally\"). The back-test, the pass-through test, the levels arm and the rate check are widened from the as-of-folder states to every state except the masked ones, with rolling origins 2010-2021, before any score and before the first push. The design is otherwise as reviewed; retrocasts keep their own as-of folders.",
+ "scope_widened_before_any_score": "2026-10-21: Paul approved the ACS 2009-2020 county download (\"Approve the ACS 2009–2020 county download (about 6 GB, through the checked pipeline, within the bandwidth limits, not committed) so T3 tests nationally\"). The back-test, the pass-through test, the levels arm and the rate check are widened from the as-of-folder states to every state except the masked ones, with rolling origins 2010-2021, before any score and before the first push. The design is otherwise as reviewed; retrocasts keep their own as-of folders. The origins actually built (2012, 2014-2021) and the gaps are recorded under national.vintages_not_built, also before any score.",
  "national": {
   "origins": [
-   2010,
-   2011,
    2012,
-   2013,
    2014,
    2015,
    2016,
@@ -129,7 +123,12 @@
   "acs": "origin o uses the ACS 5-year release of vintage o - 1 (released by Census before o's annual county permits in May o + 1: December of year o for most releases, March 2022 for 2016-2020); sequence-based Summary File state files for 2009-2020, all states except the masked ones, built by tools/turbo_t3_acs.py through pipeline.retrocast.build_acs (pipeline.http, terms-and-robots guard, bandwidth caps); data/t3_acs/manifest.json records each raw file's URL, bytes, SHA-256 and date (git-ignored, not committed)",
   "tables": "per origin: acs5_housing (that vintage), county_land_area, permits_county_annual (years <= o), treasury_yields_annual (full years <= o); T0 = Treasury of year o",
   "states": "every state and DC except WA 53, NC 37, MI 26, MT 30 (never run: D-157); Connecticut not scored (county geography mismatch, declared)",
-  "build_checks": "tools/turbo_t3_acs.py refuses a vintage unless all 47 requested states are present, at least 2,800 counties are built and the key columns are filled for at least 98% of counties; the runner refuses an origin whose ACS vintage is not o - 1"
+  "build_checks": "tools/turbo_t3_acs.py refuses a vintage unless all 47 requested states are present, at least 2,800 counties are built and the key columns are filled for at least 98% of counties; the runner refuses an origin whose ACS vintage is not o - 1",
+  "vintages_not_built": {
+   "2009, 2010, 2012 (origins 2010, 2011, 2013)": "these releases publish their sequence-to-table lookup only as XLS or SAS files (documentation/5_year/user_tools/, listed 2026-10-21), which the checked reader (adapters/national/census_acs_seq.py) does not read; not built, so those origins are not scored",
+   "Louisiana in 2011 and 2013 (origins 2012, 2014)": "Census's server refuses one sequence file each (HTTP 403: 20115la0060000.zip, 20135la0063000.zip, repeated over several runs); Louisiana is not run at those origins",
+   "Wisconsin in 2017 (origin 2018)": "Census's server answers one sequence file (20175wi0063000.zip) with a 'Request Rejected' page, repeated over several runs; Wisconsin is not run at that origin"
+  }
  },
  "retrocasts_fit_keys": [
   "48|2022"
