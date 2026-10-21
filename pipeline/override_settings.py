@@ -46,6 +46,28 @@ def case_overrides(case_id: str, prod: set[str]) -> dict:
     return {"replaced": sorted(i for i in ids if i in prod), "added": sorted(i for i in ids if i not in prod)}
 
 
+CLASSES = ROOT / "validation/overlay_field_classes.json"
+SCORED_BEFORE_D252 = {"ca_adu_2017", "mpls_2040_2019", "nh_adu_2017", "portland_rip_2020", "houston_lot_size_2013", "austin_home_2023"}
+SMOKE = {"smoke_pittsburgh_2016"}  # harness check only: never pre-registered or scored
+
+
+def overlay_classes(case_id: str) -> dict[str, list[str]]:
+    """D-253: each field of a case's overlay as fact, setting or pending (ambiguous, for Paul). Field names only."""
+    c = json.loads(CLASSES.read_text())
+    pending = set(c["ambiguous_pending_paul"])
+    o = yaml.safe_load((ROOT / f"validation/retrocasts/{case_id}/overlay.yaml").read_text()) or {}
+    out: dict[str, list[str]] = {"fact": [], "setting": [], "pending": []}
+    for q in o.get("parameters") or []:
+        i = q["id"]
+        if i in pending or f"{i}@{case_id}" in pending:
+            out["pending"].append(i)
+        elif i in c["facts"]:
+            out["fact"].append(i)
+        else:
+            out["setting"].append(i)
+    return out
+
+
 def labels() -> None:
     card = json.loads(CARD.read_text())
     prod = production_ids()

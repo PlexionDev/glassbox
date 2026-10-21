@@ -20,7 +20,7 @@
  *         [--place <7-digit place> --place-county <5-digit county>] — built and driven by `python -m pipeline.retrocast`.
  */
 
-import { overridingPins, settingsFor, type Settings } from "./override-settings.ts";
+import { factsFor, overridingPins, settingsFor, type Settings } from "./override-settings.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
@@ -689,7 +689,11 @@ async function main(): Promise<void> {
   // D-252: a retrocast runs on production settings only; an overlay setting or a --set pin on an assumption (other than
   // the challenge's scenario definitions and the start year) is an override, allowed only with --override-settings.
   const pinnedOverrides = REFIT ? overridingPins([...pinsAll.keys()], new Set(bench.parameters.map((q) => q.id)), new Set(files.flatMap((f) => f.parameters.map((q) => q.id)))) : [];
-  SETTINGS = settingsFor(OVERLAY_IDS || pinnedOverrides.length ? { replaced: OVERLAY_IDS?.replaced ?? [], added: OVERLAY_IDS?.added ?? [], pinned: pinnedOverrides } : undefined, values["override-settings"], REFIT ? `--refit ${REFIT}` : "this run");
+  // D-253: overlay case facts are not overrides; a fresh case never takes --override-settings.
+  const caseId = asOf?.case_id as string | undefined;
+  const freshIds = (JSON.parse(readFileSync("validation/retrocasts/fresh_cases.json", "utf8")) as { cases: { id: string }[] }).cases.map((c) => c.id);
+  SETTINGS = settingsFor(OVERLAY_IDS || pinnedOverrides.length ? { replaced: OVERLAY_IDS?.replaced ?? [], added: OVERLAY_IDS?.added ?? [], pinned: pinnedOverrides } : undefined, values["override-settings"], REFIT ? `--refit ${REFIT}` : "this run",
+    { facts: factsFor(caseId), fresh: !!caseId && freshIds.includes(caseId) });
   const damping = param(base, "trend_damping");
   const productionDraws = v(base, "draws");
   const draws = values.draws ? Number(values.draws) : values.live ? LIVE_DRAWS : productionDraws;
