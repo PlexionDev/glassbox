@@ -5990,6 +5990,26 @@
    "rule": "KEEP only if no existing golden field changes in either mode and make test passes; REJECT otherwise.",
    "registered": "2026-10-20",
    "decision": "pending"
+  },
+  {
+   "id": "E-171",
+   "date": "2026-10-20",
+   "stage": "Judge-sweep fixes, Paul's adjustments (D-239; Paul 2026-10-20)",
+   "role": "validation",
+   "title": "TOD major stops include frequent bus and BRT (15-minute peaks, open-licence GTFS); Alaska county successors from the Census tract relationship files; 'limited' only beside a number",
+   "hypothesis": "Paul (2026-10-20): '(2) For transit-oriented density, define major stops to include frequent bus and BRT routes from public GTFS feeds (terms checked), not only rail, and document the definition. (3) Fix dropped counties (e.g., crosswalk Connecticut planning regions) rather than only disclosing them. ... (7) Make sure limited is always an evidence grade shown beside a real answer, never in place of one.' Approved plan (Paul 2026-10-20): the 15-minute-or-better headway standard, the Census relationship files for Connecticut and Alaska, and the test.",
+   "change": "adapters/national/gtfs_frequent_stops.py + pipeline/sources.yaml gtfs_frequent_stops: Mobility Database catalogue (GitHub, CC0), US feeds with an open licence recorded, downloaded from providers (robots and terms guard), stops with a bus route at 15 minutes or better in both weekday peaks -> table frequent_bus_stops; cli/run.ts adds them to TOD major stops (optional table) and documents the definition. pipeline/county_successors.py -> validation/county_successors.json (Census 2000-2010 tract relationship housing parts; 2010-2020 tract relationship land parts x ACS tract housing); cli/run.ts maps retired county codes to current counties for years the current county has no row. Connecticut needs no crosswalk (already on planning regions every year). tools/judge_sweep.py limited_without_number + tests/python/test_limited_beside_number.py.",
+   "commands": [
+    "uv run python -m pipeline.run --only gtfs_frequent_stops",
+    "uv run python -m pipeline.county_successors",
+    "make golden ACCEPT=E-171",
+    "make golden-ci ACCEPT=E-171",
+    "uv run python tools/judge_sweep.py run && uv run python tools/judge_sweep.py judge"
+   ],
+   "expected": "Golden states (no Alaska, no frequent-bus feed in a golden state): no numeric field changes; the TOD definition string changes; new fields only. Alaska's baseline changes (successor counties fitted). TOD changes only where an open-licence feed has frequent stops.",
+   "rule": "KEEP only if every changed golden field is listed with its cause (field diff), make test passes, and no masked state is shown except pass/fail.",
+   "registered": "2026-10-20",
+   "decisions": "D-239"
   }
  ]
 }

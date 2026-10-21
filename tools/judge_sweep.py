@@ -242,6 +242,37 @@ def walk_ranges(x, path, hits_order: list, hits_null: list) -> None:
         hits_null.append(path)
 
 
+def limited_without_number(run) -> list[str]:
+    """D-239 (Paul 2026-10-20): 'limited' is an evidence grade shown beside a real number, never in place of one. Paths
+    of every block that says 'limited' (evidence_grade, or a status / result / headline field) without a finite
+    p10/p50/p90 range anywhere inside it."""
+    out: list[str] = []
+
+    def has_number(x) -> bool:
+        if isinstance(x, dict):
+            if rng_ok(x):
+                return True
+            return any(has_number(v) for v in x.values())
+        if isinstance(x, list):
+            return any(has_number(v) for v in x)
+        return False
+
+    def walk(x, path):
+        if isinstance(x, dict):
+            says = x.get("evidence_grade") == "limited" or any(isinstance(x.get(k), str) and x[k].strip().lower() == "limited"
+                                                               for k in ("status", "result", "headline", "estimate"))
+            if says and not has_number(x):
+                out.append(path or "/")
+            for k, v in x.items():
+                walk(v, f"{path}/{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f"{path}/{i}")
+
+    walk(run, "")
+    return out
+
+
 def pattern(path: str) -> str:
     return re.sub(r"/\d+(?=/|$)", "/[]", path)
 
@@ -293,11 +324,12 @@ class Judge:
             self.flag(st, "run", None, "run_failed", "E1", "high", {"run": f"{st}_c0", "why": (self.rows.get(f"{st}_c0") or {}).get("error", "no run file")})
         else:
             scen = {s["scenario"]: s for s in c0.get("scenarios", [])}
+            marked = {x.get("output"): x.get("reason") for x in c0.get("not_estimated_outputs") or []}  # D-239 markers
             for b in BENCH:
                 s = scen.get(b)
                 self.entry(st, b, None, f"{st}_c0", s, (s or {}).get("increment_vs_baseline", {}).get("five_year_total"),
-                           s is not None, spec[b]["lever"], adds_only=True, absent=s is None, kind=spec[b].get("kind"),
-                           district=b)
+                           s is not None, spec[b]["lever"], adds_only=True, absent=s is None and b not in marked, kind=spec[b].get("kind"),
+                           district=b, why_not=marked.get(b))
             a = c0.get("adu_all_types_scenario")
             self.entry(st, "adu_all_types_scenario", None, f"{st}_c0", a,
                        (a or {}).get("increment_vs_baseline", {}).get("five_year_total"), a is not None, ["adu_by_right"],
@@ -548,6 +580,11 @@ class Judge:
                       {"null_path_patterns": sorted(pats)[:20], "n_patterns": len(pats), "under_headline_field": head})
         for top, pats in order.items():
             self.flag(st, f"run:{top}", None, "implausible", "D4", "high", {"out_of_order_path_patterns": sorted(pats)[:20], "n_patterns": len(pats)})
+        bare = sorted({pattern(p) for k in keys if self.runs.get(k) is not None for p in limited_without_number(self.runs[k])})
+        if bare:
+            self.flag(st, "run:limited", None, "limited", "C2", "high", {"limited_without_a_number": bare[:20], "n_patterns": len(bare)})
+        elif any(self.runs.get(k) is not None for k in keys):
+            self.ok(st, "run:limited", None, "C2")
         if any(self.runs.get(k) is not None for k in keys):  # pass only when a run file was read and nothing was flagged
             if not nulls:
                 self.ok(st, "run", None, "A5")
@@ -754,7 +791,7 @@ class Judge:
 
     def rule_name(self, rid: str) -> str:
         names = {"A1": "headline blank", "A2": "by-year blank", "A3": "county blank", "A4": "district blank",
-                 "A5": "null leaves in the run", "B1": "not estimated", "C1": "evidence limited", "E1": "run failed"}
+                 "A5": "null leaves in the run", "B1": "not estimated", "C1": "evidence limited", "C2": "'limited' without a number (D-239)", "E1": "run failed"}
         return names.get(rid) or self.rules_by_id.get(rid, {}).get("name", rid)
 
     def judgment(self, rid: str):

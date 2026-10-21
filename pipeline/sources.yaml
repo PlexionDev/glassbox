@@ -1000,6 +1000,35 @@ sources:
       routes are listed for the demo states only; agencies that do not report
       to the NTD are missing.
 
+  - id: gtfs_frequent_stops
+    name: Frequent bus and BRT stops (15-minute peak headways) from public GTFS feeds with an open licence
+    publisher: Transit agencies (GTFS), via the Mobility Database catalogue and mirror (MobilityData)
+    adapter: adapters.national.gtfs_frequent_stops
+    url: https://codeload.github.com/MobilityData/mobility-database-catalogs/zip/refs/heads/main
+    files: "mdb_catalogs.zip (the catalogue repository, CC0; files.mobilitydatabase.org disallows all agents in robots.txt, so its CSV and mirror are not used); then one GTFS zip per selected US feed from the provider's own urls.direct_download (gtfs_<mdb id>.zip), each host's robots.txt checked"
+    fetch:
+      max_feeds: 400
+    license: "Catalogue metadata CC0 1.0 (MobilityData); each feed under its provider's licence, used only where the catalogue's urls.license names an open licence on the adapter's list (public domain, CC0, PDDL, CC BY, ODC-By, ODbL, Open Government licences); every other feed is skipped and listed"
+    license_status: conditional-documented
+    conditions: >-
+      Attribute each feed's provider and licence (listed in the table's provenance and in NOTICE); ODbL feeds are used
+      only as aggregate counts of homes near stops, never redistributed as stop data.
+    terms_url: https://mobilitydatabase.org/terms-and-conditions
+    version: "Catalogue and feed versions as fetched; each feed's mirror date recorded per row"
+    access_date: 2026-10-20
+    access_method: http_download
+    cleaning: >-
+      For each selected feed: the busiest weekday service date in the feed's calendar (calendar.txt / calendar_dates.txt),
+      bus routes (GTFS route_type 3 and the 700-series bus types; BRT runs as bus in GTFS), and per route, direction and
+      stop the departures in the morning (07:00-09:00) and afternoon (16:00-18:00) peaks. A stop is a frequent stop when
+      some route serving it has a headway of 15 minutes or less (at least 8 departures in each two-hour peak, one
+      direction) in both peaks (D-239; the California Public Resources Code 21155(b) "high-quality transit corridor"
+      service interval, as D-053 uses PRC 21064.3).
+    limitations: >-
+      Only feeds whose catalogue entry records an open licence are used; agencies without a recorded licence (many US
+      agencies) are skipped, so frequent bus stops are understated where those agencies run (coverage is listed per
+      state). Scheduled, not observed, service; one representative weekday; BRT is not told apart from other frequent bus.
+
   - id: census_tract_housing
     name: Census tracts — land area and internal point (Gazetteer) with housing units (ACS 5-year B25001)
     publisher: U.S. Census Bureau
