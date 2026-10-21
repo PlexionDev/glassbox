@@ -148,8 +148,8 @@
      "tag": "P2 model change (registered experiment)"
     },
     {
-     "text": "Base: model/src/benchmarks.ts (header, lines 13-15) says eligible lots are single-family detached homes, the same base California's rate is measured on. The calibration divides by raw single-family detached homes, but counties apply the level to lotsWithRoom (eligible lots x room share / California's room share), a different base. The case file puts the ratio near 1 in California; elsewhere the two bases differ by the room-share ratio.",
-     "tag": "bug fix candidate (code differs from its own documentation; not applied, Paul to decide)"
+     "text": "Base: the calibration divides by single-family detached homes, but counties apply the level to lotsWithRoom (eligible lots x room share / California's room share). D-252: the model/src/benchmarks.ts header now says so; disclosed as Model and Assumptions limit 47 (today's results likely a little low: about 2% from the calibration base, -1% to +12% by state if applied to detached homes; validation/p2_adu_base/diagnosis.json); the code fix is a P2 experiment, to be registered when scheduled.",
+     "tag": "P2 model change (registered experiment)"
     }
    ]
   },

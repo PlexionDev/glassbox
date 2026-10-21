@@ -20,6 +20,7 @@
  *         [--place <7-digit place> --place-county <5-digit county>] — built and driven by `python -m pipeline.retrocast`.
  */
 
+import { settingsFor, type Settings } from "./override-settings.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
@@ -219,6 +220,9 @@ const { values } = parseArgs({ options: {
   // Per-case refit folder: overlay.yaml (assumption entries replacing or adding to assumptions/*.yaml) and
   // baseline_range_errors.json (range widths from back-tests that end before the cutoff).
   refit: { type: "string" },
+  // D-252: a refit overlay that replaces or adds a setting runs only with this flag (a reason); the run is stamped
+  // "override settings, not production" and can never be scored, published or recorded as a validation result.
+  "override-settings": { type: "string" },
   // City-level run: a place's own permit history for its baseline; lot-based scenarios scaled by the place's share
   // of its county's single-family detached homes (ACS, same vintage).
   place: { type: "string" },
@@ -521,6 +525,7 @@ if (values["place-structure"] === "1" && values["place-components"] !== "lot_siz
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
 if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
+let SETTINGS: Settings = { status: "production" }; // D-252: set when the assumptions load
 const RANGE_ERRORS_PATH = REFIT ? `${REFIT}/baseline_range_errors.json` : "validation/baseline_range_errors.json";
 if (REFIT && !existsSync(RANGE_ERRORS_PATH)) throw new Error(`--refit ${REFIT}: ${RANGE_ERRORS_PATH} missing (python -m pipeline.retrocast refit <case>)`);
 // Tables that exist only in as-of builds (or only matter there) and shape the forecast: hashed into the run ID too.
@@ -605,13 +610,16 @@ function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
     const errors = validateAssumptions(overlay, overlayPath);
     if (errors.length) throw new Error(errors.join("\n"));
     const added: AssumptionFile = { ...overlay, parameters: [] };
+    const replacedIds: string[] = [];
     for (const q of overlay.parameters) {
       const f = files.find((x) => x.parameters.some((y) => y.id === q.id));
-      if (f) f.parameters = f.parameters.map((y) => (y.id === q.id ? q : y));
+      if (f) { f.parameters = f.parameters.map((y) => (y.id === q.id ? q : y)); replacedIds.push(q.id); }
       else added.parameters.push(q);
     }
     if (added.parameters.length) files.push(added);
-  }
+    SETTINGS = settingsFor({ replaced: replacedIds, added: added.parameters.map((q) => q.id) }, values["override-settings"], overlayPath);
+  } else SETTINGS = settingsFor(undefined, values["override-settings"], "this run");
+  if (SETTINGS.status !== "production") console.error(`OVERRIDE SETTINGS (D-252): ${SETTINGS.status}; reason: ${SETTINGS.reason}`);
   return { files, texts };
 }
 
@@ -2829,6 +2837,7 @@ async function main(): Promise<void> {
   })();
   const out = {
     run_id: id,
+    settings: SETTINGS,
     reproduce: {
       command,
       model_code_sha256: codeHash.digest("hex").slice(0, 16),

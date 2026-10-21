@@ -1,0 +1,116 @@
+{
+ "decision": "D-252",
+ "label": "override settings, not production",
+ "what": "The scored tuning retrocasts ran with refit overlays that replaced production settings or added settings production does not have. Their verdicts stand; labels only. From D-252 every new retrocast runs on production settings.",
+ "cases": {
+  "ca_adu_2017": {
+   "label": "override settings, not production",
+   "replaced": [
+    "adu_all_in_cost_per_sqft_ca",
+    "adu_ramp_years",
+    "adu_uptake_home_value_elasticity",
+    "yield_dispersion"
+   ],
+   "added": [
+    "adu_prior_mature_rate_not_urban",
+    "adu_prior_mature_rate_urban"
+   ],
+   "verdict": "stands (labels only)"
+  },
+  "mpls_2040_2019": {
+   "label": "override settings, not production",
+   "replaced": [
+    "fees_per_unit_portland",
+    "mm_hard_cost_per_unit_portland",
+    "mm_portland_rate_per_1000",
+    "mm_ramp_years",
+    "mm_share_penciling_portland",
+    "parking_cost_per_space",
+    "parking_share_dropped",
+    "soft_cost_share",
+    "yield_dispersion"
+   ],
+   "added": [
+    "place_sf_only_share"
+   ],
+   "verdict": "stands (labels only)"
+  },
+  "nh_adu_2017": {
+   "label": "override settings, not production",
+   "replaced": [
+    "adu_all_in_cost_per_sqft_ca",
+    "adu_ramp_years",
+    "adu_transfer_factor_outside_ca",
+    "adu_uptake_home_value_elasticity",
+    "yield_dispersion"
+   ],
+   "added": [
+    "adu_prior_mature_rate_not_urban",
+    "adu_prior_mature_rate_urban"
+   ],
+   "verdict": "stands (labels only)"
+  },
+  "portland_rip_2020": {
+   "label": "override settings, not production",
+   "replaced": [
+    "fees_per_unit_portland",
+    "mm_hard_cost_per_unit_portland",
+    "mm_portland_rate_per_1000",
+    "mm_ramp_years",
+    "mm_share_penciling_portland",
+    "mm_units_per_project",
+    "parking_cost_per_space",
+    "parking_share_dropped",
+    "soft_cost_share",
+    "yield_dispersion"
+   ],
+   "added": [
+    "place_sf_only_share"
+   ],
+   "verdict": "stands (labels only)"
+  },
+  "houston_lot_size_2013": {
+   "label": "override settings, not production",
+   "replaced": [
+    "yield_dispersion"
+   ],
+   "added": [
+    "adu_prior_mature_rate_not_urban",
+    "adu_prior_mature_rate_urban",
+    "ls_construction_months",
+    "ls_delay_years",
+    "ls_eligible_share",
+    "ls_fees_per_home",
+    "ls_fees_per_home_reference",
+    "ls_hard_cost_per_home_reference",
+    "ls_homes_per_split_lot",
+    "ls_land_to_median_value",
+    "ls_max_homes_per_split_lot",
+    "ls_parking_spaces_per_home",
+    "ls_place_eligible_share",
+    "ls_ramp_years",
+    "ls_reference_rate_per_1000",
+    "ls_rent_to_median_ratio",
+    "ls_share_penciling_reference",
+    "ls_substitution_share"
+   ],
+   "verdict": "stands (labels only)"
+  },
+  "austin_home_2023": {
+   "label": "override settings, not production",
+   "replaced": [
+    "fees_per_unit_portland",
+    "mm_hard_cost_per_unit_portland",
+    "mm_portland_rate_per_1000",
+    "mm_ramp_years",
+    "mm_share_penciling_portland",
+    "soft_cost_share",
+    "yield_dispersion"
+   ],
+   "added": [
+    "place_sf_only_share"
+   ],
+   "verdict": "stands (labels only)"
+  }
+ }
+}

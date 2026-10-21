@@ -68,6 +68,7 @@ from pathlib import Path
 import polars as pl
 import yaml
 
+from pipeline.override_settings import refuse as refuse_override
 from pipeline.http import download, sha256_of
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -922,7 +923,9 @@ def prereg(case_id: str) -> None:
         p = subprocess.run(c, cwd=ROOT, capture_output=True, text=True)
         if p.returncode not in (0, 2):  # 2 = napkin check outside its band (reported, not fatal)
             raise SystemExit(f"as-of run failed:\n{p.stderr or p.stdout}")
-        return json.loads((out / f"run_{case['state']}.json").read_text())
+        r = json.loads((out / f"run_{case['state']}.json").read_text())
+        refuse_override(r, "pre-registered")  # D-252: production settings only
+        return r
 
     run = run_model([], run_dir)
     def key(f: dict) -> str:
@@ -935,14 +938,7 @@ def prereg(case_id: str) -> None:
     also_quantiles = {k: v["quantiles"] for k, v in also_q.items() if "quantiles" in v}
     diagnostic = None
     if case.get("diagnostic_overlay"):
-        if not (dest / case["diagnostic_overlay"]).exists():
-            raise SystemExit(f"{case_id}: diagnostic overlay {case['diagnostic_overlay']} missing")
-        _check_overlay(case_id, case["diagnostic_overlay"])
-        drun = run_model(["--overlay", case["diagnostic_overlay"]], run_dir / "diagnostic")
-        diagnostic = {"label": "diagnostic, not scored", "what": case.get("diagnostic_note", ""), "overlay": case["diagnostic_overlay"],
-                      "run_id": drun["run_id"], "command": drun["reproduce"]["command"], "as_of": drun["as_of"],
-                      **split_quantiles(extract(drun, case["forecast"])),
-                      "report_also": {k: split_quantiles(extract(drun, f))["forecast_80pct"] for k, f in zip(also, case.get("report_also", []))}}
+        raise SystemExit(f"{case_id}: a diagnostic overlay overrides production settings; from D-252 a pre-registration runs on production settings only")
     if fresh:
         f = case["forecast"]
         if f.get("years"):
@@ -957,7 +953,7 @@ def prereg(case_id: str) -> None:
         **({"disclosure": case["disclosure"]} if case.get("disclosure") else {}),
         **(fresh or {}),
         **({"headline_score": case["headline_score"]} if case.get("headline_score") else {}),
-        "case_id": case_id, "label": case["label"], "reform": case["reform"], "reform_date": case["reform_date"], "as_of_date": case["as_of_date"],
+        "case_id": case_id, "label": case["label"], "settings_status": run["settings"]["status"], "reform": case["reform"], "reform_date": case["reform_date"], "as_of_date": case["as_of_date"],
         **directional_label(case["forecast"]),
         **({"place_counties": {k: case["place"][k] for k in ("primary_county", "other_counties", "primary_county_home_share", "primary_county_share_source")}}
            if (case.get("place") or {}).get("primary_county") else {}),
@@ -1219,6 +1215,8 @@ def score(case_id: str) -> None:
     if score_path.exists() or _git("log", "--all", "--format=%H", "--", str(score_path.relative_to(ROOT))):
         raise SystemExit(f"{case_id}: already scored (a case is scored once)")
     pre = json.loads(pre_path.read_text())
+    if pre.get("settings_status") != "production":  # D-252: only production-settings forecasts are scored
+        raise SystemExit(f"{case_id}: the pre-registration's settings are {pre.get('settings_status') or 'not recorded (before D-252)'!r}; only production settings are scored (D-252)")
     if pre["case_file_sha256"] != _case_sha(case_id):
         raise SystemExit(f"{case_id}: the case file changed after pre-registration")
     if subprocess.run(["git", "merge-base", "--is-ancestor", pre["code_commit"], "HEAD"], cwd=ROOT).returncode != 0:

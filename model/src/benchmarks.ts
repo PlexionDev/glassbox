@@ -10,9 +10,12 @@
  *   California legalized ADUs statewide in 2017; once mature it permitted
  *   r_CA ADUs per single-family detached home per year. A county's mature
  *   rate is r_CA × P_county / P_CA, where P is the share of would-be ADUs
- *   that pencil (proforma.ts) at that place's rents and costs. Eligible lots
- *   are single-family detached homes (ACS B25024), the same base California's
- *   rate is measured on. Uptake ramps up over `adu_ramp_years`; a share of
+ *   that pencil (proforma.ts) at that place's rents and costs. The California
+ *   level is measured per single-family detached home (ACS B25024) in the
+ *   calibration, but applied per eligible lot with room (lotsWithRoom: eligible
+ *   lots × room share ÷ California's room share; ADU types that need no yard
+ *   room use eligible lots), so the two bases differ (D-252; Model and
+ *   Assumptions limit 47). Uptake ramps up over `adu_ramp_years`; a share of
  *   these ADUs would have been built anyway (`adu_substitution_share`).
  *   Benchmark rules: one detached ADU of ≥ 600 sq ft, no parking required.
  *
