@@ -70,5 +70,18 @@
   "sims_per_county": 1000,
   "rule": "pooled 70-90%; each class 67-93% (D-211 state margin)",
   "pass": true
+ },
+ "score_void": {
+  "by": "Paul (2026-10-21)",
+  "errata": [
+   "HURDLE_SIMS was 1000 against the registered 2000 simulated county splits (pipeline/district_allocation.py)",
+   "shares() took each place's maximum population over the held-out years 2020-2024 for the starting shares (test-year data in the predictor)",
+   "with closed intervals and a point mass at zero, places with no permits counted as hits whenever the interval reached zero; zero-permit hits were not reported apart",
+   "the gate used the state margin (3 points by class) instead of D-211's county margin (2 points) with the 2-SE guard",
+   "when every part drew zero, the code split by a Dirichlet over all parts where the registration says fixed shares (cli/district-increments.ts, pipeline/district_allocation.py)",
+   "the district label lifted on any run with allocation_uncertainty, not only on the adopted experiment (pipeline/briefs.py, packages/law/src/render.ts)",
+   "no test that districts add to their county in every draw (only the state check)"
+  ],
+  "successor": "E-176"
  }
 }

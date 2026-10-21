@@ -43,7 +43,8 @@ def test_county_and_state_rows_unchanged(tmp_path):
     # the gate: by default the split applies only after a passing score (E-172 failed), so default = off
     rep = json.loads((ROOT / "validation/district_allocation.json").read_text())
     hp = ROOT / "validation/district_allocation_hurdle.json"
-    hurdle_passed = hp.exists() and json.loads(hp.read_text()).get("score", {}).get("pass") is True
+    hrep = json.loads(hp.read_text()) if hp.exists() else {}
+    hurdle_passed = hrep.get("score", {}).get("pass") is True and not hrep.get("score_void")  # E-175: void
     default = runs["default"]
     if hurdle_passed:  # E-175 passed: the hurdle split applies by default
         assert default["district_increments"]["allocation_uncertainty"]["experiment"] == "E-175"

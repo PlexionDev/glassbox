@@ -543,8 +543,9 @@ const ALLOC_E172 = ALLOC_RAW && (ALLOC_RAW.score?.pass === true || process.env.G
 // GLASSBOX_DISTRICT_ALLOCATION=force-hurdle applies it regardless (diagnostics and the unchanged-rows test only).
 const HURDLE_FILE = "validation/district_allocation_hurdle.json";
 const HURDLE_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(HURDLE_FILE)
-  ? (JSON.parse(readFileSync(HURDLE_FILE, "utf8")) as { kappa_positive: Record<string, number>; zero_logit: Record<string, [number, number]>; score?: { pass?: boolean } }) : undefined;
-const HURDLE = HURDLE_RAW && (HURDLE_RAW.score?.pass === true || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-hurdle") ? HURDLE_RAW : undefined;
+  ? (JSON.parse(readFileSync(HURDLE_FILE, "utf8")) as { kappa_positive: Record<string, number>; zero_logit: Record<string, [number, number]>; score?: { pass?: boolean }; score_void?: unknown }) : undefined;
+// E-175's score is void (Paul 2026-10-21; errata in the file): never applied by default.
+const HURDLE = HURDLE_RAW && ((HURDLE_RAW.score?.pass === true && !HURDLE_RAW.score_void) || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-hurdle") ? HURDLE_RAW : undefined;
 const ALLOC = HURDLE ? { kappa: HURDLE.kappa_positive, zero_logit: HURDLE.zero_logit } as { kappa: Record<string, number>; zero_logit?: Record<string, [number, number]> }
   : ALLOC_E172 as { kappa: Record<string, number>; zero_logit?: Record<string, [number, number]> } | undefined;
 const ALLOC_SOURCE = HURDLE ? HURDLE_FILE : ALLOC_FILE;

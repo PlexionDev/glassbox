@@ -13,7 +13,7 @@ CAVEAT = "District ranges likely understate uncertainty"
 def _split_passed() -> bool:
     for f in ("validation/district_allocation.json", "validation/district_allocation_hurdle.json"):
         p = ROOT / f
-        if p.exists() and json.loads(p.read_text()).get("score", {}).get("pass") is True:
+        if p.exists() and json.loads(p.read_text()).get("score", {}).get("pass") is True and not json.loads(p.read_text()).get("score_void"):
             return True
     return False
 
