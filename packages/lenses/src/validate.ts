@@ -110,7 +110,7 @@ export function validationMarkdown(r: ValidationReport): string {
   L.push("", "The last two counts come from ruling 1 (interim debt coverage, loan to value and margin shown uncolored): Money or Builder can show green from their other checks while the interim figure, likely understated, says the project does not cover its loan or its hurdle. They are reported, not resolved here.", "");
   L.push("## 2. Sanity cases (tuning cases, not blind)", "");
   L.push("| Case | Expected | Result | Agrees |", "| --- | --- | --- | --- |");
-  for (const s of r.sanity) L.push(`| ${s.case}${s.run_id ? ` (run ${s.run_id})` : ""} | ${s.expected} | ${s.result} | ${s.agrees === null ? "not run" : s.agrees ? "yes" : "no"} |`);
+  for (const s of r.sanity) L.push(`| ${s.case}${s.run_id ? ` (run ${s.run_id})` : ""} | ${s.expected} | ${s.result} | ${s.agrees === null ? (s.run_id === null && !s.result.startsWith("no run") ? "by construction" : "not run") : s.agrees ? "yes" : "no"} |`);
   L.push("");
   L.push("## 3. Threshold sensitivity", "");
   L.push(`Each numeric threshold and each parameter is moved to both ends of its documented range (thresholds.yaml), one at a time; the table counts the ${r.sensitivity.results} results whose lens colors change, whose bottleneck changes, and the state-level results (benchmark scenarios, bills, levers) whose colors change. Categorical checks are not varied (each states its alternative mapping in the register). No cut-off for calling a threshold fragile is set: that is a threshold judgment awaiting Paul.`, "");

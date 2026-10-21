@@ -74,13 +74,13 @@ export function pairedEffect(run: Doc, runKey: string, block: Block, geo: Result
   }
   if (geo.level === "county") {
     const i = ((data?.counties as Doc[] | undefined) ?? []).findIndex((c) => String(c.geoid) === geo.id);
-    return { ...base, homes: i >= 0 ? range(data.counties[i].five_year_total) : null, pointer: `${bPtr}/counties/${i}/five_year_total` };
+    return { ...base, homes: i >= 0 ? range(data.counties[i].five_year_total) : null, pointer: i >= 0 ? `${bPtr}/counties/${i}/five_year_total` : "" };
   }
   const dkey = block.block === "adu_all_types_scenario" ? "adu_all_types" : block.block;
   const list = (run["district_increments"]?.[geo.chamber!] as Doc[] | undefined) ?? [];
   const i = list.findIndex((d) => String(d.district) === geo.id);
   const h = i >= 0 ? list[i]!.homes_added_five_year?.[dkey] : undefined;
-  return { ...base, homes: h?.reached === false ? { p10: 0, p50: 0, p90: 0 } : range(h?.homes_added_five_year), pointer: `/district_increments/${geo.chamber}/${i}/homes_added_five_year/${dkey}`,
+  return { ...base, homes: h?.reached === false ? { p10: 0, p50: 0, p90: 0 } : range(h?.homes_added_five_year), pointer: i >= 0 ? `/district_increments/${geo.chamber}/${i}/homes_added_five_year/${dkey}` : "",
     ...(h?.reached === false ? { note: "the lever's run does not reach this district" } : {}) };
 }
 

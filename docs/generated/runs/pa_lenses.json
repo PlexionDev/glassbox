@@ -71,7 +71,7 @@
     "red_lenses": [
      "rules"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -82,7 +82,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -93,7 +93,7 @@
      "outcome": "green",
      "value": 0.9664876165636872,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -110,7 +110,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Adds homes without demolishing one.",
+     "lens_band": "Adds homes without demolishing one.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -121,7 +121,7 @@
      "outcome": "green",
      "value": -0.006923588039867115,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -138,7 +138,7 @@
      "outcome": "green",
      "value": -155.0904392764858,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -155,7 +155,7 @@
      "outcome": "green",
      "value": 0.9731997046880767,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -172,7 +172,7 @@
      "outcome": "green",
      "value": 0.016869767441860466,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -189,7 +189,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "balance range",
-     "band": "The range spans zero.",
+     "lens_band": "The range spans zero.",
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment",
      "homes_share": {
@@ -206,7 +206,7 @@
      "outcome": "green",
      "value": null,
      "units": "flag",
-     "band": "No likely surplus in the 2030s.",
+     "lens_band": "No likely surplus in the 2030s.",
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption",
      "homes_share": {
@@ -223,7 +223,7 @@
      "outcome": "green",
      "value": 0.11803713527851459,
      "units": "share",
-     "band": "Under a quarter would be built anyway.",
+     "lens_band": "Under a quarter would be built anyway.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -234,7 +234,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -245,7 +245,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -256,7 +256,7 @@
      "outcome": "interim, likely understated",
      "value": 0.46771439764190276,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -267,7 +267,7 @@
      "outcome": "interim, likely understated",
      "value": 0.6973591214009984,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -278,7 +278,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -289,7 +289,7 @@
      "outcome": "yellow",
      "value": 0.9769612842328328,
      "units": "ratio",
-     "band": "Within 10%.",
+     "lens_band": "Within 10%.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -306,7 +306,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -317,7 +317,7 @@
      "outcome": "interim, likely understated",
      "value": -5.313677716579539,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -328,7 +328,7 @@
      "outcome": "green",
      "value": -0.07018687699519366,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -345,7 +345,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -356,7 +356,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -367,7 +367,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Built under the residential code.",
+     "lens_band": "Built under the residential code.",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -378,11 +378,12 @@
      "outcome": "green",
      "value": 0.026305379746835444,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -768,7 +769,7 @@
      "rules",
      "market"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -779,7 +780,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -790,7 +791,7 @@
      "outcome": "green",
      "value": 1.0503334568358647,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -807,7 +808,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Replaces an existing home (net new homes are fewer than homes built).",
+     "lens_band": "Replaces an existing home (net new homes are fewer than homes built).",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -818,7 +819,7 @@
      "outcome": "green",
      "value": -0.005437569470174146,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -835,7 +836,7 @@
      "outcome": "green",
      "value": -299.8062245276028,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -852,7 +853,7 @@
      "outcome": "green",
      "value": 0.9633065950351981,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -869,7 +870,7 @@
      "outcome": "green",
      "value": 0.017675157465728054,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -886,7 +887,7 @@
      "outcome": "red",
      "value": null,
      "units": "balance range",
-     "band": "A surplus across the range (p10 at or above zero).",
+     "lens_band": "A surplus across the range (p10 at or above zero).",
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment",
      "homes_share": {
@@ -903,7 +904,7 @@
      "outcome": "green",
      "value": null,
      "units": "flag",
-     "band": "No likely surplus in the 2030s.",
+     "lens_band": "No likely surplus in the 2030s.",
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption",
      "homes_share": {
@@ -920,7 +921,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -931,7 +932,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -942,7 +943,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -953,7 +954,7 @@
      "outcome": "interim, likely understated",
      "value": 0.4559485455691564,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -964,7 +965,7 @@
      "outcome": "interim, likely understated",
      "value": 0.7445412012897088,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -975,7 +976,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -986,7 +987,7 @@
      "outcome": "yellow",
      "value": 0.9780253117522895,
      "units": "ratio",
-     "band": "Within 10%.",
+     "lens_band": "Within 10%.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -1003,7 +1004,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -1014,7 +1015,7 @@
      "outcome": "interim, likely understated",
      "value": -5.43773296899059,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -1025,7 +1026,7 @@
      "outcome": "green",
      "value": -0.007278598663637802,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -1042,7 +1043,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -1053,7 +1054,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -1064,7 +1065,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -1075,11 +1076,12 @@
      "outcome": "green",
      "value": 0.04545094936708861,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -1465,7 +1467,7 @@
      "market",
      "money"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -1476,7 +1478,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -1487,7 +1489,7 @@
      "outcome": "green",
      "value": 0.953868781317108,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -1504,7 +1506,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Replaces an existing home (net new homes are fewer than homes built).",
+     "lens_band": "Replaces an existing home (net new homes are fewer than homes built).",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -1515,7 +1517,7 @@
      "outcome": "green",
      "value": -0.005652066929133862,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -1532,7 +1534,7 @@
      "outcome": "green",
      "value": -278.00836614173227,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -1549,7 +1551,7 @@
      "outcome": "green",
      "value": 0.9604320866141731,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -1566,7 +1568,7 @@
      "outcome": "green",
      "value": 0.02470733267716535,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -1583,7 +1585,7 @@
      "outcome": "red",
      "value": null,
      "units": "balance range",
-     "band": "A surplus across the range (p10 at or above zero).",
+     "lens_band": "A surplus across the range (p10 at or above zero).",
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment",
      "homes_share": {
@@ -1600,7 +1602,7 @@
      "outcome": "green",
      "value": null,
      "units": "flag",
-     "band": "No likely surplus in the 2030s.",
+     "lens_band": "No likely surplus in the 2030s.",
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption",
      "homes_share": {
@@ -1617,7 +1619,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -1628,7 +1630,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -1639,7 +1641,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -1650,7 +1652,7 @@
      "outcome": "interim, likely understated",
      "value": 0.4277314584532445,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -1661,7 +1663,7 @@
      "outcome": "interim, likely understated",
      "value": 0.7028416265211728,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -1672,7 +1674,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -1683,7 +1685,7 @@
      "outcome": "red",
      "value": 0.846241554957199,
      "units": "ratio",
-     "band": "The price is more than 10% above what they can finance.",
+     "lens_band": "The price is more than 10% above what they can finance.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -1700,7 +1702,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -1711,7 +1713,7 @@
      "outcome": "interim, likely understated",
      "value": -5.488235903874856,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -1722,7 +1724,7 @@
      "outcome": "green",
      "value": -0.06287714814202595,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -1739,7 +1741,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -1750,7 +1752,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -1761,7 +1763,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -1772,11 +1774,12 @@
      "outcome": "green",
      "value": 0.017974683544303798,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -2169,7 +2172,7 @@
      "market",
      "money"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -2180,7 +2183,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -2191,7 +2194,7 @@
      "outcome": "green",
      "value": 0.9500176165064685,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -2208,7 +2211,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Replaces an existing home (net new homes are fewer than homes built).",
+     "lens_band": "Replaces an existing home (net new homes are fewer than homes built).",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -2219,7 +2222,7 @@
      "outcome": "green",
      "value": 0.000056784532311437995,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -2236,7 +2239,7 @@
      "outcome": "green",
      "value": -52.49468733670092,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -2253,7 +2256,7 @@
      "outcome": "green",
      "value": 0.9830236892527434,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -2270,7 +2273,7 @@
      "outcome": "green",
      "value": 0.026203962724264066,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -2287,7 +2290,7 @@
      "outcome": "red",
      "value": null,
      "units": "balance range",
-     "band": "A surplus across the range (p10 at or above zero).",
+     "lens_band": "A surplus across the range (p10 at or above zero).",
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment",
      "homes_share": {
@@ -2304,7 +2307,7 @@
      "outcome": "green",
      "value": null,
      "units": "flag",
-     "band": "No likely surplus in the 2030s.",
+     "lens_band": "No likely surplus in the 2030s.",
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption",
      "homes_share": {
@@ -2321,7 +2324,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -2332,7 +2335,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -2343,7 +2346,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Commercial loan (5 or more homes): shorter terms, income-based underwriting.",
+     "lens_band": "Commercial loan (5 or more homes): shorter terms, income-based underwriting.",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -2354,7 +2357,7 @@
      "outcome": "interim, likely understated",
      "value": 0.4583625723039211,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -2365,7 +2368,7 @@
      "outcome": "interim, likely understated",
      "value": 0.5994883399773518,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -2376,7 +2379,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -2387,7 +2390,7 @@
      "outcome": "red",
      "value": 0.7620678455273913,
      "units": "ratio",
-     "band": "The price is more than 10% above what they can finance.",
+     "lens_band": "The price is more than 10% above what they can finance.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -2404,7 +2407,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -2415,7 +2418,7 @@
      "outcome": "interim, likely understated",
      "value": -5.245391168563449,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -2426,7 +2429,7 @@
      "outcome": "green",
      "value": -0.20068221336353076,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -2443,7 +2446,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -2454,7 +2457,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -2465,7 +2468,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -2476,11 +2479,12 @@
      "outcome": "green",
      "value": 0.09040348101265823,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -2866,7 +2870,7 @@
      "market",
      "money"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -2877,7 +2881,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -2888,7 +2892,7 @@
      "outcome": "green",
      "value": 1.0046403243198403,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -2905,7 +2909,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Replaces an existing home (net new homes are fewer than homes built).",
+     "lens_band": "Replaces an existing home (net new homes are fewer than homes built).",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -2916,7 +2920,7 @@
      "outcome": "green",
      "value": -0.005530869829683706,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -2933,7 +2937,7 @@
      "outcome": "green",
      "value": -302.7013381995134,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -2950,7 +2954,7 @@
      "outcome": "green",
      "value": 0.9640888077858879,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -2967,7 +2971,7 @@
      "outcome": "green",
      "value": 0.02134560523114354,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -2984,7 +2988,7 @@
      "outcome": "red",
      "value": null,
      "units": "balance range",
-     "band": "A surplus across the range (p10 at or above zero).",
+     "lens_band": "A surplus across the range (p10 at or above zero).",
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment",
      "homes_share": {
@@ -3001,7 +3005,7 @@
      "outcome": "green",
      "value": null,
      "units": "flag",
-     "band": "No likely surplus in the 2030s.",
+     "lens_band": "No likely surplus in the 2030s.",
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption",
      "homes_share": {
@@ -3018,7 +3022,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -3029,7 +3033,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -3040,7 +3044,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -3051,7 +3055,7 @@
      "outcome": "interim, likely understated",
      "value": 0.43331191419952464,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -3062,7 +3066,7 @@
      "outcome": "interim, likely understated",
      "value": 0.7385193394178293,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -3073,7 +3077,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -3084,7 +3088,7 @@
      "outcome": "red",
      "value": 0.910252465645736,
      "units": "ratio",
-     "band": "The price is more than 10% above what they can finance.",
+     "lens_band": "The price is more than 10% above what they can finance.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -3101,7 +3105,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -3112,7 +3116,7 @@
      "outcome": "interim, likely understated",
      "value": -5.522907195621667,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -3123,7 +3127,7 @@
      "outcome": "green",
      "value": -0.01530656984848073,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -3140,7 +3144,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -3151,7 +3155,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -3162,7 +3166,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -3173,11 +3177,12 @@
      "outcome": "green",
      "value": 0.05848101265822785,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -3569,7 +3574,7 @@
      "rules",
      "market"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -3580,7 +3585,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -3591,7 +3596,7 @@
      "outcome": "green",
      "value": 1.045873295882716,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -3608,7 +3613,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Replaces an existing home (net new homes are fewer than homes built).",
+     "lens_band": "Replaces an existing home (net new homes are fewer than homes built).",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -3619,7 +3624,7 @@
      "outcome": "green",
      "value": -0.005490580256217038,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -3636,7 +3641,7 @@
      "outcome": "green",
      "value": -336.4431047475509,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -3653,7 +3658,7 @@
      "outcome": "green",
      "value": 0.9664355689525245,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -3670,7 +3675,7 @@
      "outcome": "green",
      "value": 0.01814604370761115,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -3687,7 +3692,7 @@
      "outcome": "red",
      "value": null,
      "units": "balance range",
-     "band": "A surplus across the range (p10 at or above zero).",
+     "lens_band": "A surplus across the range (p10 at or above zero).",
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment",
      "homes_share": {
@@ -3704,7 +3709,7 @@
      "outcome": "green",
      "value": null,
      "units": "flag",
-     "band": "No likely surplus in the 2030s.",
+     "lens_band": "No likely surplus in the 2030s.",
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption",
      "homes_share": {
@@ -3721,7 +3726,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -3732,7 +3737,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -3743,7 +3748,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -3754,7 +3759,7 @@
      "outcome": "interim, likely understated",
      "value": 0.43767867458221876,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -3765,7 +3770,7 @@
      "outcome": "interim, likely understated",
      "value": 0.7656580519068733,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -3776,7 +3781,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -3787,7 +3792,7 @@
      "outcome": "green",
      "value": 0.9696047927394118,
      "units": "ratio",
-     "band": "Local new-home buyers can finance the price.",
+     "lens_band": "Local new-home buyers can finance the price.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -3804,7 +3809,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -3815,7 +3820,7 @@
      "outcome": "interim, likely understated",
      "value": -5.539759207518887,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -3826,7 +3831,7 @@
      "outcome": "green",
      "value": 0.020878146823152855,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -3843,7 +3848,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -3854,7 +3859,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -3865,7 +3870,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -3876,11 +3881,12 @@
      "outcome": "green",
      "value": 0.01252373417721519,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -4272,7 +4278,7 @@
      "rules",
      "site"
     ],
-    "band": "No decision deadline.",
+    "lens_band": "No decision deadline.",
     "check": "rules.decision_deadline"
    },
    "checks": [
@@ -4283,7 +4289,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "status",
-     "band": "Some projects can still be sent to hearings.",
+     "lens_band": "Some projects can still be sent to hearings.",
      "source": "Labeled judgment: the mapping of the law package's statuses to colors.",
      "source_kind": "judgment"
     },
@@ -4294,7 +4300,7 @@
      "outcome": "red",
      "value": null,
      "units": "status",
-     "band": "No decision deadline.",
+     "lens_band": "No decision deadline.",
      "source": "Labeled judgment: the mapping of the law package's statuses to colors.",
      "source_kind": "judgment"
     },
@@ -4305,7 +4311,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "reach rows",
-     "band": "Whether it reaches some places is a question for counsel.",
+     "lens_band": "Whether it reaches some places is a question for counsel.",
      "source": "Labeled judgment: the mapping of the law package's reach rows to colors.",
      "source_kind": "judgment"
     },
@@ -4316,7 +4322,7 @@
      "outcome": "yellow",
      "value": 0.011552550014088475,
      "units": "share of the bill's added homes",
-     "band": "Loopholes remain open, with homes at stake under 10% of the bill's added homes or not estimated.",
+     "lens_band": "Loopholes remain open, with homes at stake under 10% of the bill's added homes or not estimated.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -4327,7 +4333,7 @@
      "outcome": "green",
      "value": null,
      "units": "status",
-     "band": "The bill limits parking requirements.",
+     "lens_band": "The bill limits parking requirements.",
      "source": "Labeled judgment: the mapping of the law package's statuses to colors.",
      "source_kind": "judgment"
     },
@@ -4338,7 +4344,7 @@
      "outcome": "green",
      "value": 0.9622084264052936,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -4355,7 +4361,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Adds homes without demolishing one.",
+     "lens_band": "Adds homes without demolishing one.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -4366,7 +4372,7 @@
      "outcome": "red",
      "value": null,
      "units": "status",
-     "band": "Not limited.",
+     "lens_band": "Not limited.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -4377,7 +4383,7 @@
      "outcome": "green",
      "value": -0.006855429941760881,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -4394,7 +4400,7 @@
      "outcome": "green",
      "value": -157.584789311408,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -4411,7 +4417,7 @@
      "outcome": "green",
      "value": 0.9706675231243578,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -4428,7 +4434,7 @@
      "outcome": "green",
      "value": 0.01722432339842412,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -4445,7 +4451,7 @@
      "outcome": "no input",
      "value": null,
      "units": "balance range",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment"
     },
@@ -4456,7 +4462,7 @@
      "outcome": "no input",
      "value": null,
      "units": "flag",
-     "band": null,
+     "lens_band": null,
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption"
     },
@@ -4467,7 +4473,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -4478,7 +4484,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -4489,7 +4495,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -4500,7 +4506,7 @@
      "outcome": "interim, likely understated",
      "value": 0.4630926086320113,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -4511,7 +4517,7 @@
      "outcome": "interim, likely understated",
      "value": 0.7015615444960732,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -4522,7 +4528,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -4533,7 +4539,7 @@
      "outcome": "yellow",
      "value": 0.971182874801954,
      "units": "ratio",
-     "band": "Within 10%.",
+     "lens_band": "Within 10%.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -4550,7 +4556,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -4561,7 +4567,7 @@
      "outcome": "interim, likely understated",
      "value": -5.341521515690624,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -4572,7 +4578,7 @@
      "outcome": "green",
      "value": -0.06458384114514758,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -4589,7 +4595,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -4600,7 +4606,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -4611,7 +4617,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Built under the residential code.",
+     "lens_band": "Built under the residential code.",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -4622,11 +4628,12 @@
      "outcome": "green",
      "value": 0.056155063291139236,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -5020,7 +5027,7 @@
     "red_lenses": [
      "rules"
     ],
-    "band": "Leaves some classes of local government out.",
+    "lens_band": "Leaves some classes of local government out.",
     "check": "rules.reach"
    },
    "checks": [
@@ -5031,7 +5038,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "status",
-     "band": "Some projects can still be sent to hearings.",
+     "lens_band": "Some projects can still be sent to hearings.",
      "source": "Labeled judgment: the mapping of the law package's statuses to colors.",
      "source_kind": "judgment"
     },
@@ -5042,7 +5049,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "status",
-     "band": "A deadline with a weaker remedy, or for some projects only.",
+     "lens_band": "A deadline with a weaker remedy, or for some projects only.",
      "source": "Labeled judgment: the mapping of the law package's statuses to colors.",
      "source_kind": "judgment"
     },
@@ -5053,7 +5060,7 @@
      "outcome": "red",
      "value": null,
      "units": "reach rows",
-     "band": "Leaves some classes of local government out.",
+     "lens_band": "Leaves some classes of local government out.",
      "source": "Labeled judgment: the mapping of the law package's reach rows to colors.",
      "source_kind": "judgment"
     },
@@ -5064,7 +5071,7 @@
      "outcome": "yellow",
      "value": 0.02350396539293439,
      "units": "share of the bill's added homes",
-     "band": "Loopholes remain open, with homes at stake under 10% of the bill's added homes or not estimated.",
+     "lens_band": "Loopholes remain open, with homes at stake under 10% of the bill's added homes or not estimated.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -5075,7 +5082,7 @@
      "outcome": "green",
      "value": null,
      "units": "status",
-     "band": "The bill limits parking requirements.",
+     "lens_band": "The bill limits parking requirements.",
      "source": "Labeled judgment: the mapping of the law package's statuses to colors.",
      "source_kind": "judgment"
     },
@@ -5086,7 +5093,7 @@
      "outcome": "green",
      "value": 0.9663135960472683,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -5103,7 +5110,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Adds homes without demolishing one.",
+     "lens_band": "Adds homes without demolishing one.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -5114,7 +5121,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "status",
-     "band": "Partly limited.",
+     "lens_band": "Partly limited.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -5125,7 +5132,7 @@
      "outcome": "green",
      "value": -0.006873708180066565,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -5142,7 +5149,7 @@
      "outcome": "green",
      "value": -156.91329479768785,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -5159,7 +5166,7 @@
      "outcome": "green",
      "value": 0.9720204939569101,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -5176,7 +5183,7 @@
      "outcome": "green",
      "value": 0.016899859870380105,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -5193,7 +5200,7 @@
      "outcome": "no input",
      "value": null,
      "units": "balance range",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment"
     },
@@ -5204,7 +5211,7 @@
      "outcome": "no input",
      "value": null,
      "units": "flag",
-     "band": null,
+     "lens_band": null,
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption"
     },
@@ -5215,7 +5222,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -5226,7 +5233,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -5237,7 +5244,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -5248,7 +5255,7 @@
      "outcome": "interim, likely understated",
      "value": 0.46482224073805206,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -5259,7 +5266,7 @@
      "outcome": "interim, likely understated",
      "value": 0.7013231518083107,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -5270,7 +5277,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -5281,7 +5288,7 @@
      "outcome": "yellow",
      "value": 0.9750788976587951,
      "units": "ratio",
-     "band": "Within 10%.",
+     "lens_band": "Within 10%.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -5298,7 +5305,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -5309,7 +5316,7 @@
      "outcome": "interim, likely understated",
      "value": -5.333980102055096,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -5320,7 +5327,7 @@
      "outcome": "green",
      "value": -0.06490168074933338,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -5337,7 +5344,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -5348,7 +5355,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -5359,7 +5366,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Built under the residential code.",
+     "lens_band": "Built under the residential code.",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -5370,11 +5377,12 @@
      "outcome": "green",
      "value": 0.054865506329113925,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -5769,7 +5777,7 @@
      "market",
      "money"
     ],
-    "band": "A surplus across the range (p10 at or above zero).",
+    "lens_band": "A surplus across the range (p10 at or above zero).",
     "check": "market.five_year_balance"
    },
    "checks": [
@@ -5780,7 +5788,7 @@
      "outcome": "no input",
      "value": null,
      "units": "status",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment: the mapping of the law package's statuses to colors.",
      "source_kind": "judgment"
     },
@@ -5791,7 +5799,7 @@
      "outcome": "no input",
      "value": null,
      "units": "status",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment: the mapping of the law package's statuses to colors.",
      "source_kind": "judgment"
     },
@@ -5802,7 +5810,7 @@
      "outcome": "no input",
      "value": null,
      "units": "reach rows",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment: the mapping of the law package's reach rows to colors.",
      "source_kind": "judgment"
     },
@@ -5813,7 +5821,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share of the bill's added homes",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -5824,7 +5832,7 @@
      "outcome": "no input",
      "value": null,
      "units": "status",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment: the mapping of the law package's statuses to colors.",
      "source_kind": "judgment"
     },
@@ -5835,7 +5843,7 @@
      "outcome": "green",
      "value": 1.0499781799807064,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -5852,7 +5860,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Replaces an existing home (net new homes are fewer than homes built).",
+     "lens_band": "Replaces an existing home (net new homes are fewer than homes built).",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -5863,7 +5871,7 @@
      "outcome": "no input",
      "value": null,
      "units": "status",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -5874,7 +5882,7 @@
      "outcome": "green",
      "value": -0.0054237830554152,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -5891,7 +5899,7 @@
      "outcome": "green",
      "value": -302.8901802257032,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -5908,7 +5916,7 @@
      "outcome": "green",
      "value": 0.9622410308236481,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -5925,7 +5933,7 @@
      "outcome": "green",
      "value": 0.017710712481051036,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -5942,7 +5950,7 @@
      "outcome": "red",
      "value": null,
      "units": "balance range",
-     "band": "A surplus across the range (p10 at or above zero).",
+     "lens_band": "A surplus across the range (p10 at or above zero).",
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment",
      "homes_share": {
@@ -5959,7 +5967,7 @@
      "outcome": "green",
      "value": null,
      "units": "flag",
-     "band": "No likely surplus in the 2030s.",
+     "lens_band": "No likely surplus in the 2030s.",
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption",
      "homes_share": {
@@ -5976,7 +5984,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -5987,7 +5995,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -5998,7 +6006,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -6009,7 +6017,7 @@
      "outcome": "interim, likely understated",
      "value": 0.4550744391511852,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -6020,7 +6028,7 @@
      "outcome": "interim, likely understated",
      "value": 0.748815008988581,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -6031,7 +6039,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -6042,7 +6050,7 @@
      "outcome": "red",
      "value": 0.9791285202260855,
      "units": "ratio",
-     "band": "The price is more than 10% above what they can finance.",
+     "lens_band": "The price is more than 10% above what they can finance.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -6059,7 +6067,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -6070,7 +6078,7 @@
      "outcome": "interim, likely understated",
      "value": -5.448274929057423,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -6081,7 +6089,7 @@
      "outcome": "green",
      "value": -0.0015798227873256249,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -6098,7 +6106,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -6109,7 +6117,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -6120,7 +6128,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -6131,11 +6139,12 @@
      "outcome": "green",
      "value": 0.04902689873417722,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "capital_gains_home_exclusion",
@@ -6402,7 +6411,7 @@
      "rules",
      "money"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -6413,7 +6422,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -6424,7 +6433,7 @@
      "outcome": "green",
      "value": 1.0151683282823594,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -6441,7 +6450,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Replaces an existing home (net new homes are fewer than homes built).",
+     "lens_band": "Replaces an existing home (net new homes are fewer than homes built).",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -6452,7 +6461,7 @@
      "outcome": "green",
      "value": 0.0004788745473116859,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -6469,7 +6478,7 @@
      "outcome": "green",
      "value": -104.50506082273192,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -6486,7 +6495,7 @@
      "outcome": "green",
      "value": 0.9618334107159436,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -6503,7 +6512,7 @@
      "outcome": "green",
      "value": 0.020709369486489,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -6520,7 +6529,7 @@
      "outcome": "no input",
      "value": null,
      "units": "balance range",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment"
     },
@@ -6531,7 +6540,7 @@
      "outcome": "no input",
      "value": null,
      "units": "flag",
-     "band": null,
+     "lens_band": null,
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption"
     },
@@ -6542,7 +6551,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -6553,7 +6562,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -6564,7 +6573,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Commercial loan (5 or more homes): shorter terms, income-based underwriting.",
+     "lens_band": "Commercial loan (5 or more homes): shorter terms, income-based underwriting.",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -6575,7 +6584,7 @@
      "outcome": "interim, likely understated",
      "value": 0.4424251150964016,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -6586,7 +6595,7 @@
      "outcome": "interim, likely understated",
      "value": 0.7401741979309076,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -6597,7 +6606,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -6608,7 +6617,7 @@
      "outcome": "red",
      "value": 0.9145925932578634,
      "units": "ratio",
-     "band": "The price is more than 10% above what they can finance.",
+     "lens_band": "The price is more than 10% above what they can finance.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -6625,7 +6634,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -6636,7 +6645,7 @@
      "outcome": "interim, likely understated",
      "value": -5.498102536637809,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -6647,7 +6656,7 @@
      "outcome": "green",
      "value": -0.013101726489570285,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -6664,7 +6673,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -6675,7 +6684,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -6686,7 +6695,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -6697,11 +6706,12 @@
      "outcome": "green",
      "value": 0.08528481012658228,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -7089,7 +7099,7 @@
      "rules",
      "money"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -7100,7 +7110,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -7111,7 +7121,7 @@
      "outcome": "green",
      "value": 0.7912772585669782,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -7128,7 +7138,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Adds homes without demolishing one.",
+     "lens_band": "Adds homes without demolishing one.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -7139,7 +7149,7 @@
      "outcome": "green",
      "value": -0.006785714285714292,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -7156,7 +7166,7 @@
      "outcome": "green",
      "value": -133.83333333333334,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -7173,7 +7183,7 @@
      "outcome": "green",
      "value": 0.9445476190476191,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -7190,7 +7200,7 @@
      "outcome": "green",
      "value": 0.03185476190476191,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -7207,7 +7217,7 @@
      "outcome": "no input",
      "value": null,
      "units": "balance range",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment"
     },
@@ -7218,7 +7228,7 @@
      "outcome": "no input",
      "value": null,
      "units": "flag",
-     "band": null,
+     "lens_band": null,
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption"
     },
@@ -7229,7 +7239,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -7240,7 +7250,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -7251,7 +7261,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -7262,7 +7272,7 @@
      "outcome": "interim, likely understated",
      "value": 0.4125140837571622,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -7273,7 +7283,7 @@
      "outcome": "interim, likely understated",
      "value": 0.6707339159031362,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -7284,7 +7294,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -7295,7 +7305,7 @@
      "outcome": "red",
      "value": 0.7412861643559291,
      "units": "ratio",
-     "band": "The price is more than 10% above what they can finance.",
+     "lens_band": "The price is more than 10% above what they can finance.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -7312,7 +7322,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -7323,7 +7333,7 @@
      "outcome": "interim, likely understated",
      "value": -5.517838505560833,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -7334,7 +7344,7 @@
      "outcome": "green",
      "value": -0.10568811212915165,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -7351,7 +7361,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -7362,7 +7372,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -7373,7 +7383,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Built under the residential code.",
+     "lens_band": "Built under the residential code.",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -7384,11 +7394,12 @@
      "outcome": "green",
      "value": 0.0003560126582278481,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -7734,7 +7745,7 @@
     "red_lenses": [
      "rules"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -7745,7 +7756,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -7756,7 +7767,7 @@
      "outcome": "green",
      "value": 0.9610182157984413,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -7773,7 +7784,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Adds homes without demolishing one.",
+     "lens_band": "Adds homes without demolishing one.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -7784,7 +7795,7 @@
      "outcome": "green",
      "value": -0.006375736160188459,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -7801,7 +7812,7 @@
      "outcome": "green",
      "value": -207.4122497055359,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -7818,7 +7829,7 @@
      "outcome": "green",
      "value": 0.9633003533568907,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -7835,7 +7846,7 @@
      "outcome": "green",
      "value": 0.018093639575971737,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -7852,7 +7863,7 @@
      "outcome": "no input",
      "value": null,
      "units": "balance range",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment"
     },
@@ -7863,7 +7874,7 @@
      "outcome": "no input",
      "value": null,
      "units": "flag",
-     "band": null,
+     "lens_band": null,
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption"
     },
@@ -7874,7 +7885,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -7885,7 +7896,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -7896,7 +7907,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -7907,7 +7918,7 @@
      "outcome": "interim, likely understated",
      "value": 0.43191929122968326,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -7918,7 +7929,7 @@
      "outcome": "interim, likely understated",
      "value": 0.7798710045165888,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -7929,7 +7940,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -7940,7 +7951,7 @@
      "outcome": "green",
      "value": 0.9781608262174462,
      "units": "ratio",
-     "band": "Local new-home buyers can finance the price.",
+     "lens_band": "Local new-home buyers can finance the price.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -7957,7 +7968,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -7968,7 +7979,7 @@
      "outcome": "interim, likely understated",
      "value": -5.593759686344932,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -7979,7 +7990,7 @@
      "outcome": "green",
      "value": 0.0398291693441785,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -7996,7 +8007,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -8007,7 +8018,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -8018,7 +8029,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Built under the residential code.",
+     "lens_band": "Built under the residential code.",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -8029,11 +8040,12 @@
      "outcome": "green",
      "value": 0.007919303797468354,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -8421,7 +8433,7 @@
      "rules",
      "money"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -8432,7 +8444,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -8443,7 +8455,7 @@
      "outcome": "green",
      "value": 0.9602782634032635,
      "units": "ratio to the reference place",
-     "band": "At least 80% of the reference place's lot room.",
+     "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment",
      "homes_share": {
@@ -8460,7 +8472,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Replaces an existing home (net new homes are fewer than homes built).",
+     "lens_band": "Replaces an existing home (net new homes are fewer than homes built).",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -8471,7 +8483,7 @@
      "outcome": "green",
      "value": 0.0003653846153845794,
      "units": "share of hard cost",
-     "band": "Under 2% of hard cost.",
+     "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment",
      "homes_share": {
@@ -8488,7 +8500,7 @@
      "outcome": "green",
      "value": -95.84615384615384,
      "units": "USD per home per year",
-     "band": "Under $500 a year.",
+     "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
      "source_kind": "judgment",
      "homes_share": {
@@ -8505,7 +8517,7 @@
      "outcome": "green",
      "value": 0.9676538461538462,
      "units": "share",
-     "band": "92% or more absorbed.",
+     "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -8522,7 +8534,7 @@
      "outcome": "green",
      "value": 0.024553846153846155,
      "units": "share",
-     "band": "At or below 4% (balanced or tight).",
+     "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
@@ -8539,7 +8551,7 @@
      "outcome": "no input",
      "value": null,
      "units": "balance range",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment"
     },
@@ -8550,7 +8562,7 @@
      "outcome": "no input",
      "value": null,
      "units": "flag",
-     "band": null,
+     "lens_band": null,
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption"
     },
@@ -8561,7 +8573,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -8572,7 +8584,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -8583,7 +8595,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Commercial loan (5 or more homes): shorter terms, income-based underwriting.",
+     "lens_band": "Commercial loan (5 or more homes): shorter terms, income-based underwriting.",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -8594,7 +8606,7 @@
      "outcome": "interim, likely understated",
      "value": 0.43205665460790915,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -8605,7 +8617,7 @@
      "outcome": "interim, likely understated",
      "value": 0.6862490930340245,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -8616,7 +8628,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -8627,7 +8639,7 @@
      "outcome": "red",
      "value": 0.8355636187920945,
      "units": "ratio",
-     "band": "The price is more than 10% above what they can finance.",
+     "lens_band": "The price is more than 10% above what they can finance.",
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment",
      "homes_share": {
@@ -8644,7 +8656,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -8655,7 +8667,7 @@
      "outcome": "interim, likely understated",
      "value": -5.446219835025388,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -8666,7 +8678,7 @@
      "outcome": "green",
      "value": -0.08500120928796745,
      "units": "share of value",
-     "band": "Value covers cost.",
+     "lens_band": "Value covers cost.",
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment",
      "homes_share": {
@@ -8683,7 +8695,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -8694,7 +8706,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -8705,7 +8717,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -8716,11 +8728,12 @@
      "outcome": "green",
      "value": 0.0013924050632911392,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -9106,7 +9119,7 @@
     "red_lenses": [
      "rules"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -9117,7 +9130,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9128,7 +9141,7 @@
      "outcome": "no input",
      "value": null,
      "units": "ratio to the reference place",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment"
     },
@@ -9139,7 +9152,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Adds homes without demolishing one.",
+     "lens_band": "Adds homes without demolishing one.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9150,7 +9163,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share of hard cost",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment"
     },
@@ -9161,7 +9174,7 @@
      "outcome": "no input",
      "value": null,
      "units": "USD per home per year",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9172,7 +9185,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption"
     },
@@ -9183,7 +9196,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption"
     },
@@ -9194,7 +9207,7 @@
      "outcome": "no input",
      "value": null,
      "units": "balance range",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment"
     },
@@ -9205,7 +9218,7 @@
      "outcome": "no input",
      "value": null,
      "units": "flag",
-     "band": null,
+     "lens_band": null,
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption"
     },
@@ -9216,7 +9229,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9227,7 +9240,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -9238,7 +9251,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Residential mortgage (1–4 homes).",
+     "lens_band": "Residential mortgage (1–4 homes).",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -9249,7 +9262,7 @@
      "outcome": "no input",
      "value": null,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -9260,7 +9273,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -9271,7 +9284,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -9282,7 +9295,7 @@
      "outcome": "no input",
      "value": null,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment"
     },
@@ -9293,7 +9306,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -9304,7 +9317,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -9315,7 +9328,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share of value",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment"
     },
@@ -9326,7 +9339,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9337,7 +9350,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -9348,7 +9361,7 @@
      "outcome": "green",
      "value": null,
      "units": "category",
-     "band": "Built under the residential code.",
+     "lens_band": "Built under the residential code.",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -9359,11 +9372,12 @@
      "outcome": "green",
      "value": 0.00009493670886075949,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",
@@ -9709,7 +9723,7 @@
     "red_lenses": [
      "rules"
     ],
-    "band": "More than one space per home.",
+    "lens_band": "More than one space per home.",
     "check": "rules.parking"
    },
    "checks": [
@@ -9720,7 +9734,7 @@
      "outcome": "red",
      "value": 1.5,
      "units": "spaces per home",
-     "band": "More than one space per home.",
+     "lens_band": "More than one space per home.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9731,7 +9745,7 @@
      "outcome": "no input",
      "value": null,
      "units": "ratio to the reference place",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
      "source_kind": "judgment"
     },
@@ -9742,7 +9756,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Replaces an existing home (net new homes are fewer than homes built).",
+     "lens_band": "Replaces an existing home (net new homes are fewer than homes built).",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9753,7 +9767,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share of hard cost",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
      "source_kind": "judgment"
     },
@@ -9764,7 +9778,7 @@
      "outcome": "no input",
      "value": null,
      "units": "USD per home per year",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9775,7 +9789,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption"
     },
@@ -9786,7 +9800,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
      "source_kind": "model assumption"
     },
@@ -9797,7 +9811,7 @@
      "outcome": "no input",
      "value": null,
      "units": "balance range",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the balance and its range are the model's (E-094, D-130).",
      "source_kind": "judgment"
     },
@@ -9808,7 +9822,7 @@
      "outcome": "no input",
      "value": null,
      "units": "flag",
-     "band": null,
+     "lens_band": null,
      "source": "The model's E-094 flag rule (assumptions/reporting/long_range.yaml).",
      "source_kind": "model assumption"
     },
@@ -9819,7 +9833,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9830,7 +9844,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percent",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -9841,7 +9855,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Commercial loan (5 or more homes): shorter terms, income-based underwriting.",
+     "lens_band": "Commercial loan (5 or more homes): shorter terms, income-based underwriting.",
      "source": "Labeled judgment. The 1–4 / 5+ split is the usual residential / multifamily line; no underwriting guide is cited yet.",
      "source_kind": "judgment"
     },
@@ -9852,7 +9866,7 @@
      "outcome": "no input",
      "value": null,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-20). Green line = the agency conventional minimum, supported by Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), minimum debt coverage 1.25x, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require).",
      "source_kind": "lending convention"
     },
@@ -9863,7 +9877,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share of appraised value",
-     "band": null,
+     "lens_band": null,
      "source": "Red line = the agency conventional maximum: Freddie Mac Multifamily, Optigo Conventional Forwards product snapshot (09/25), maximum loan-to-value 80%, https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (read 2026-10-20; stated, not quoted, as Freddie Mac's terms require). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-20). The green line is max_ltv (judgment, below the maximums).",
      "source_kind": "lending convention"
     },
@@ -9874,7 +9888,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "count",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; threshold to be set with its input.",
      "source_kind": "judgment"
     },
@@ -9885,7 +9899,7 @@
      "outcome": "no input",
      "value": null,
      "units": "ratio",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
      "source_kind": "judgment"
     },
@@ -9896,7 +9910,7 @@
      "outcome": "shown for context, not colored",
      "value": null,
      "units": "list",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (neutrality, LENSES-MOTOR-BUILD.md §5).",
      "source_kind": "judgment"
     },
@@ -9907,7 +9921,7 @@
      "outcome": "no input",
      "value": null,
      "units": "percentage points",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
      "source_kind": "judgment"
     },
@@ -9918,7 +9932,7 @@
      "outcome": "no input",
      "value": null,
      "units": "share of value",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
      "source_kind": "judgment"
     },
@@ -9929,7 +9943,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "category",
-     "band": null,
+     "lens_band": null,
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     },
@@ -9940,7 +9954,7 @@
      "outcome": "not assessed",
      "value": null,
      "units": "months",
-     "band": null,
+     "lens_band": null,
      "source": "Gyourko, J., Hartley, J.S. and Krimmel, J. (2021), The local residential land use regulatory environment across U.S. housing markets: Evidence from a new Wharton index, Journal of Urban Economics 124:103337 (average approval times by regulation level, 2018 survey).",
      "source_kind": "literature"
     },
@@ -9951,7 +9965,7 @@
      "outcome": "yellow",
      "value": null,
      "units": "category",
-     "band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
+     "lens_band": "Three or more homes in one building, other than townhouses: commercial code (sprinklers, accessibility, design by a licensed professional).",
      "source": "International Code Council, International Residential Code (2021), Section R101.2 (scope: detached one- and two-family dwellings and townhouses).",
      "source_kind": "published standard"
     },
@@ -9962,11 +9976,12 @@
      "outcome": "green",
      "value": 0,
      "units": "share of the recent pace",
-     "band": "Adds 10% or less to the recent pace.",
+     "lens_band": "Adds 10% or less to the recent pace.",
      "source": "Labeled judgment.",
      "source_kind": "judgment"
     }
    ],
+   "options_review": "lens-to-lever mapping proposed, awaiting Paul",
    "options": [
     {
      "lever": "adu_by_right",

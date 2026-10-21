@@ -60,7 +60,7 @@ const OUTCOME: Record<string, string> = { interim_likely_understated: INTERIM_LA
  * the bottleneck, the options with their paired-run effects, the public impact summary, and per chamber how many
  * districts have each lens as their bottleneck.
  */
-export function publishDoc(fips: string, reg: Register, runs: Record<string, string>, results: (Result & { bottleneck: Bottleneck; impact?: Impact })[]) {
+export function publishDoc(fips: string, reg: Register, runs: Record<string, string>, results: (Result & { bottleneck: Bottleneck; impact?: Impact })[], changesReview = "proposed, awaiting Paul") {
   const checks = new Map(reg.lenses.flatMap((l) => l.checks.map((c) => [c.id, c] as const)));
   const counts = (blockId: string, chamber: "lower" | "upper") => {
     const out: Record<string, number> = { rules: 0, site: 0, market: 0, money: 0, builder: 0, none: 0 };
@@ -75,15 +75,15 @@ export function publishDoc(fips: string, reg: Register, runs: Record<string, str
       id: r.id, kind: r.kind, label: r.label, block: r.block,
       strip: r.lenses.map((l) => ({ lens: l.id, label: l.name, outcome: l.status === "interim" ? INTERIM_LABEL : l.status.replace("_", " "), basis: l.basis })),
       bottleneck: { lens: r.bottleneck.lens, label: r.bottleneck.name, red_lenses: r.bottleneck.red_lenses.map((x) => x.id),
-        band: r.bottleneck.lens ? checks.get(r.lenses.find((l) => l.id === r.bottleneck.lens)!.checks.find((e) => e.view === "colored" && e.color === "red")!.id)!.bands.red : null,
+        lens_band: r.bottleneck.lens ? checks.get(r.lenses.find((l) => l.id === r.bottleneck.lens)!.checks.find((e) => e.view === "colored" && e.color === "red")!.id)!.bands.red : null,
         check: r.bottleneck.lens ? r.lenses.find((l) => l.id === r.bottleneck.lens)!.checks.find((e) => e.view === "colored" && e.color === "red")!.id : null },
       checks: r.lenses.flatMap((l) => l.checks.filter((e) => e.view !== "not_applicable").map((e) => {
         const c = checks.get(e.id)!;
         return { lens: l.id, id: e.id, label: c.label, outcome: e.view === "colored" ? e.color : OUTCOME[e.view], value: typeof e.value === "number" ? e.value : null, units: c.units,
-          band: e.view === "colored" && e.color ? c.bands[e.color] : null, source: c.source.citation, source_kind: c.source.type.replace(/_/g, " "),
+          lens_band: e.view === "colored" && e.color ? c.bands[e.color] : null, source: c.source.citation, source_kind: c.source.type.replace(/_/g, " "),
           ...(e.rollup && e.view === "colored" ? { homes_share: e.rollup.shares, mixed: e.rollup.mixed } : {}) };
       })),
-      options: r.bottleneck.options.map((o) => ({ lever: o.lever, label: o.name, status: o.status.replace(/_/g, " "),
+      options_review: `lens-to-lever mapping ${changesReview}`, options: r.bottleneck.options.map((o) => ({ lever: o.lever, label: o.name, status: o.status.replace(/_/g, " "),
         effect: o.effect?.homes ? { ...o.effect.homes, run: o.effect.run, pointer: o.effect.pointer, label: o.effect.label } : null, note: o.effect_note })),
       district_bottlenecks: { lower: counts(r.id, "lower"), upper: counts(r.id, "upper") },
       impact: r.impact ?? null,
@@ -188,7 +188,7 @@ export function main(argv: string[]): number {
       writeFileSync(out, JSON.stringify(doc) + "\n");
       if (values.publish) {
         const pub = join(root, "docs/generated/runs", `${st.abbr.toLowerCase()}_lenses.json`);
-        writeFileSync(pub, JSON.stringify(publishDoc(fips, reg, Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record.run_id ?? ""])), results), null, 1) + "\n");
+        writeFileSync(pub, JSON.stringify(publishDoc(fips, reg, Object.fromEntries(Object.entries(loaded).map(([k, v]) => [k, v.record.run_id ?? ""])), results, changes.review), null, 1) + "\n");
         console.log(`${st.abbr}: published ${pub}`);
       }
       const counts = { scenario: 0, bill: 0, lever: 0, county: 0, district: 0 } as Record<string, number>;
@@ -239,9 +239,9 @@ export function main(argv: string[]): number {
     const vg = base.filter((r) => r.geography.level === "county" && r.lenses.flatMap((l) => l.checks).some((c) => c.id === "builder.value_gap" && c.color === "red"));
     const vgHit = vg.filter((r) => ["money", "builder"].some((id) => r.lenses.find((l) => l.id === id)!.status === "red"));
     sanity.push({ case: "Value-gap counties (PA and NH county results whose cost-against-value check is red)", expected: "Money or Builder red",
-      result: `${vgHit.length} of ${vg.length} (Builder red by construction: a lens shows its worst colored check)`, agrees: vg.length ? vgHit.length === vg.length : null, run_id: null });
+      result: `${vgHit.length} of ${vg.length}; Builder is red by construction (a lens shows its worst colored check), so this is not evidence`, agrees: null, run_id: null });
     const sens = sensitivity(reg, review);
-    const usability = base.filter((r) => r.geography.level === "state").map((r) => { const b = reviewBottleneck(r, [], JSON.parse(readFileSync(join(PKG, "changes.json"), "utf8")) as ChangesMap, new Map()); return { id: r.id, label: r.label, strip: b.strip, sentence: b.sentence.split(" 0 levers")[0]!.trim() }; });
+    const usability = base.filter((r) => r.geography.level === "state").map((r) => { const b = findBottleneck(r); return { id: r.id, label: r.label, strip: b.strip, sentence: b.sentence }; });
     const report = { kind: "glassbox.lens_validation", lenses_package_version: PACKAGE_VERSION, register: reg.version,
       runs: Object.fromEntries(sets.flatMap((x) => Object.entries(x.loaded).map(([k, v]) => [k, v.record.run_id ?? null]))),
       recompute_identical, consistency: { results: cons.results, green_with_red_check: cons.green_with_red_check.length, money_green_dscr_below_1: cons.money_green_dscr_below_1, builder_green_margin_below_0: cons.builder_green_margin_below_0 },

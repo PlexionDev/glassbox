@@ -349,14 +349,14 @@ function limitsFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): string[] {
 export function lensesFor(abbr: string, c: ChoiceConfig): { strip: string; bottleneck: string } | null {
   const f = join(ROOT, "docs/generated/runs", `${abbr.toLowerCase()}_lenses.json`);
   if (!existsSync(f)) return null;
-  type LensDoc = { results: { id: string; kind: string; block: string; strip: { label: string; outcome: string }[]; bottleneck: { lens: string | null; label: string | null; band: string | null } }[] };
+  type LensDoc = { results: { id: string; kind: string; block: string; strip: { label: string; outcome: string; basis: string }[]; bottleneck: { lens: string | null; label: string | null; lens_band: string | null } }[] };
   const doc = JSON.parse(readFileSync(f, "utf8")) as LensDoc;
   const r = c.kind === "bill" ? doc.results.find((x) => x.kind === "bill" && !!c.bill && x.id.endsWith(`.${c.bill}`))
-    : doc.results.find((x) => x.kind === "scenario" && x.block === c.scenario);
+    : doc.results.find((x) => (x.kind === "scenario" || x.kind === "lever") && x.block === c.scenario);
   if (!r) return null;
   const b = r.bottleneck;
-  return { strip: r.strip.map((x) => `${x.label} ${x.outcome}`).join(" · "),
-    bottleneck: b.lens ? `Bottleneck: ${b.label} — ${b.band}` : "No lens is red: no bottleneck." };
+  return { strip: r.strip.map((x) => `${x.label} ${x.outcome}${x.basis === "full" || x.outcome.startsWith("interim") ? "" : ` (${x.basis === "interim basis" ? "interim" : x.basis})`}`).join(" · "),
+    bottleneck: b.lens ? `Bottleneck: ${b.label} — ${b.lens_band}` : "No lens is red: no bottleneck." };
 }
 
 export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<string, { run: AnyRec; json: string }>, created: string, districtsFolder: string | null, labels: LabelInputs): AnswersFile {

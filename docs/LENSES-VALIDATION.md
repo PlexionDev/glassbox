@@ -20,7 +20,7 @@ The last two counts come from ruling 1 (interim debt coverage, loan to value and
 | --- | --- | --- | --- |
 | Portland missing middle (Multnomah County, OR, missing-middle benchmark) (run 1ad3c5a122e9) | Builder and/or Money red | Rules not assessed, Site green, Market red, Money red, Builder green | yes |
 | California ADUs, a strong market (statewide, ADU benchmark) (run eaf189ef81e3) | mostly green (more than half of the five lenses) | Rules red, Site green, Market red, Money red, Builder green (2 of 5 green) | no |
-| Value-gap counties (PA and NH county results whose cost-against-value check is red) | Money or Builder red | 683 of 683 (Builder red by construction: a lens shows its worst colored check) | yes |
+| Value-gap counties (PA and NH county results whose cost-against-value check is red) | Money or Builder red | 683 of 683; Builder is red by construction (a lens shows its worst colored check), so this is not evidence | by construction |
 
 ## 3. Threshold sensitivity
 

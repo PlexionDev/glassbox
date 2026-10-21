@@ -23,6 +23,14 @@ The lenses package has its own version, independent of the forecasting model and
   - Threshold sensitivity across every documented range. No fragility cut-off is set; that awaits Paul.
   - Usability material is ready for Paul's check.
 - V8 (machinery): `all-states` and `make lenses-all-states` give the five benchmark reforms for every state and DC, at state level, with coverage per lens. No-inspection states are withheld before their path is formed. V8 is complete only after masking is lifted.
+- Review fixes (code-reviewer pass):
+  - The strips in the briefs and the app keep "(interim)" or "(limited)" beside a lens that is not on full basis.
+  - The full brief says the lens-to-lever mapping is proposed and awaits review (`options_review`).
+  - The band text is published as `lens_band`, so the brief check's quote exemption cannot cover another source's field.
+  - A lever choice in the app finds its lever result.
+  - The circular value-gap sanity case is reported as "by construction", not as agreement.
+  - Briefs for a state with no lens document render without the lens results.
+  - Effects not found publish no pointer.
 - V9: not built. The developer-choice layer is shelved (T3 and T3b failed), so Money and Builder stay on interim basis.
 
 ## 0.2.0 — 2026-10-20 (D-237 amendment)

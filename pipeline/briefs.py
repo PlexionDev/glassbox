@@ -1542,8 +1542,8 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
         # R16 (one page): the one-page brief points to the full brief, which carries the summary line and the table.
         durability_check(c)
         # D-237 (V6): the five-lens strip shares this pointer line, so the page stays within its one-page limit (R16).
-        doc.add("p", ["In the full brief: where ", c.text("bill", "/bill"), " and ", c.text("bill2", "/bill"), " differ on durability "
-                      "(loophole scan; not legal advice), and the five-lens checks. ", *lens_brief_line(c, spec)])
+        doc.add("p", ["Full brief: durability where ", c.text("bill", "/bill"), " and ", c.text("bill2", "/bill"), " differ (loophole "
+                      "scan; not legal advice). ", *lens_brief_line(c, spec)])
     if spec.bill == "hb2185":
         mm = ptr("scenarios", scen_index(c, "compare", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
         doc.add("p", ["The run allows up to ", c.n("bill", "/overlay/set/middle_max_units", "exact"), " homes per building and "
@@ -2059,6 +2059,9 @@ def lens_strip(c: Ctx, i: int) -> list[Seg]:
     for k in range(len(c.s["lens"].v(f"/results/{i}/strip"))):
         b = f"/results/{i}/strip/{k}"
         out += ([" · "] if k else []) + [c.text("lens", b + "/label"), " ", c.text("lens", b + "/outcome")]
+        basis = c.s["lens"].v(b + "/basis")
+        if basis != "full" and not c.s["lens"].v(b + "/outcome").startswith("interim"):
+            out += [" (interim)"] if basis == "interim basis" else [" (", c.text("lens", b + "/basis"), ")"]
     return out
 
 
@@ -2069,12 +2072,14 @@ def lens_bottleneck(c: Ctx, i: int, band: bool = True) -> list[Seg]:
     out: list[Seg] = ["Bottleneck: ", c.text("lens", b + "/label")]
     if not band:
         return out + ["."]
-    return out + [" — ", c.text("lens", b + "/band")] + ([] if c.s["lens"].v(b + "/band").endswith(".") else ["."])
+    return out + [" — ", c.text("lens", b + "/lens_band")] + ([] if c.s["lens"].v(b + "/lens_band").endswith(".") else ["."])
 
 
 def lens_brief_line(c: Ctx, spec: Spec, short: bool = False) -> list[Seg]:
     """One line for the one-page brief: the strip and the bottleneck lens; the checks are in the full brief (R16).
     `short`: the bottleneck lens only, where the page has no room for the strip (HB 2185)."""
+    if "lens" not in c.s:
+        return []
     if spec.kind == "state":
         return ["Five lenses (is it allowed, can the site handle it, does the market want it, can it be funded, will anyone "
                 "build it): each benchmark reform's checks and bottleneck are in the full brief."]
@@ -2096,6 +2101,8 @@ LENS_INTRO = ("Each result is reviewed through the five tests a housing project 
 def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
     """Full-brief section: the strip, the bottleneck, every check with its threshold text and source, and the levers
     that address the bottleneck with their own paired-run effects (never ranked)."""
+    if "lens" not in c.s:
+        return [("p", ["No lens results are published for this state."])]
     idx = lens_results(c, spec)
     out: list[tuple] = [("p", [LENS_INTRO + " Thresholds, sources and formulas: ", Link("threshold register", "../../LENSES-THRESHOLDS.md"), "."])]
     if spec.kind == "state":
@@ -2110,7 +2117,7 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
             unread.append([c.text("lens", b + "/label"), " (", c.text("lens", b + "/outcome"), ")"])
             continue
         value: list[Seg] = [c.n("lens", b + "/value", "sig2")] if isinstance(x["value"], (int, float)) else ["—"]
-        mean: list[Seg] = [c.text("lens", b + "/band")] if x["band"] else ["—"]
+        mean: list[Seg] = [c.text("lens", b + "/lens_band")] if x["lens_band"] else ["—"]
         if "homes_share" in x:
             mean += [" (homes: green ", c.n("lens", b + "/homes_share/green", "pct"), ", yellow ", c.n("lens", b + "/homes_share/yellow", "pct"),
                      ", red ", c.n("lens", b + "/homes_share/red", "pct"), "; mixed)" if x["mixed"] else ")"]
@@ -2123,6 +2130,7 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
         opts = c.s["lens"].v(f"/results/{i}/options")
         with_run = [k for k, o in enumerate(opts) if o["effect"]]
         out.append(("h3", ["What would change it: levers that address ", c.text("lens", b + "/label"), " (listed, never ranked)"]))
+        out.append(("p", ["Which lever-library mechanisms address each lens is a proposed mapping awaiting review (", c.text("lens", f"/results/{i}/options_review"), ")."]))
         if with_run:
             orows = []
             for k in with_run:
@@ -2163,7 +2171,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["dur"] = DUR
     if spec.bill == "hb2185":
         rels["reach"] = REACH
-    rels["lens"] = LENS_DOCS[spec.state]
+    if spec.state in LENS_DOCS:
+        rels["lens"] = LENS_DOCS[spec.state]
     if spec.kind == "lever":
         rels["pins"] = f"{RUNS}/{PINS}.json"
     if spec.kind != "state":
