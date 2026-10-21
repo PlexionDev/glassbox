@@ -1,0 +1,38 @@
+{
+ "experiment": "E-170",
+ "decision": "D-239",
+ "before": "integration branch 6362657 (cli/golden.ts outputs)",
+ "after": "stageG/sweepfix",
+ "allowed_new_fields": [
+  "not_estimated_outputs*",
+  "excluded_counties_summary*",
+  "district_increments.counties_shared_by_state_population*",
+  "district_increments.chambers_without_districts*",
+  "commercial_by_right_scenario.counties_not_estimated*"
+ ],
+ "modes": {
+  "live": {
+   "exit": 0,
+   "lines": [
+    "run_06.json: 102418 existing fields, changed 0 (listed fields moved 0), removed 0, new 3 (disallowed 0) -> OK",
+    "run_12.json: 126945 existing fields, changed 0 (listed fields moved 0), removed 0, new 3 (disallowed 0) -> OK",
+    "run_33.json: 96035 existing fields, changed 0 (listed fields moved 0), removed 0, new 3 (disallowed 0) -> OK",
+    "run_39.json: 130064 existing fields, changed 0 (listed fields moved 0), removed 0, new 3 (disallowed 0) -> OK",
+    "run_42.json: 185248 existing fields, changed 0 (listed fields moved 0), removed 0, new 0 (disallowed 0) -> OK",
+    "run_48.json: 272978 existing fields, changed 0 (listed fields moved 0), removed 0, new 6 (disallowed 0) -> OK",
+    "run_53.json: 77986 existing fields, changed 0 (listed fields moved 0), removed 0, new 3 (disallowed 0) -> OK",
+    "    (no-inspection state, D-157: field list not shown)",
+    "{\"files\": 7, \"all_ok\": true}"
+   ]
+  },
+  "fixtures": {
+   "exit": 0,
+   "lines": [
+    "run_33.json: 96059 existing fields, changed 0 (listed fields moved 0), removed 0, new 3 (disallowed 0) -> OK",
+    "run_42.json: 184578 existing fields, changed 0 (listed fields moved 0), removed 0, new 0 (disallowed 0) -> OK",
+    "run_44.json: 4609 existing fields, changed 0 (listed fields moved 0), removed 0, new 3 (disallowed 0) -> OK",
+    "{\"files\": 3, \"all_ok\": true}"
+   ]
+  }
+ }
+}

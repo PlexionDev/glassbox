@@ -748,6 +748,12 @@ class Judge:
                                                               if e["output"] == o and e["variant"] == v and "hist_ratio" in e and not is_masked(e["state"])}
                                   for o, v in sorted({(e["output"], e["variant"]) for e in self.entries if "hist_ratio" in e}, key=str)},
             "historical_diagnostics": self.hist_diagnostics(),
+            # D-239 (7): outputs that would show only 'limited' (a grade with no number). In runs: the C2 check. In the
+            # lever catalog: levers not estimated anywhere whose catalog grade is limited (documentation shows a grade
+            # and the reason they are not modeled, no number).
+            "limited_only": {"run_blocks_c2_flags": sum(f["rule"] == "C2" for f in self.flags),
+                             "catalog_levers_not_estimated_graded_limited": sum(1 for x in catalog if x["grade"] == "limited"),
+                             "catalog_levers_not_estimated": len(catalog)},
             "states": states_out,
         }
 
@@ -885,6 +891,13 @@ def markdown(rep: dict) -> str:
               "buildings, or in 1-unit buildings for ADUs; BPS, sealed county-years dropped). A rank correlation near zero between "
               "the historical share and the scenario's share of the baseline means the scenario does not follow what the state "
               "has built. State-by-state ratios are in the JSON (historical_ratios)."]
+    lo = rep.get("limited_only") or {}
+    if lo:
+        L += ["", "## 'Limited' only beside a number (D-239)", "",
+              f"- Run blocks that say 'limited' with no number (check C2): {A('/limited_only/run_blocks_c2_flags', lo['run_blocks_c2_flags'])}.",
+              f"- Catalog levers not estimated anywhere and graded limited (documented with a reason, no number): "
+              f"{A('/limited_only/catalog_levers_not_estimated_graded_limited', lo['catalog_levers_not_estimated_graded_limited'])} of "
+              f"{A('/limited_only/catalog_levers_not_estimated', lo['catalog_levers_not_estimated'])}."]
     L += ["", "## What points at the developer-choice layer", "",
           "- **Competing project types on the same lot.** ADUs, missing middle, lot-size caps and the single-stair small-lot "
           "channel each count the same single-family lots independently (model/src/benchmarks.ts:206-210, 502, 688); none "

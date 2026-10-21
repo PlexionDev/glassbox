@@ -1,7 +1,7 @@
 {
  "decision": "D-239",
  "built": "2026-10-20",
- "method": "County successor crosswalk for permit series broken by county changes (D-239; Paul 2026-10-20).\n\nWhat:   For a state whose county codes changed (Alaska: Skagway-Hoonah-Angoon 2007, Wrangell-Petersburg and Prince of\n        Wales-Outer Ketchikan 2008, Wade Hampton renamed Kusilvak 2015, Valdez-Cordova split 2019), the share of each\n        old county's homes now in each current county, from the Census Bureau's official tract relationship files:\n          2000 -> 2010: trf_txt/<st><fips>trf.txt, housing units in each tract part (HUPT, 2010 Census);\n          2010 -> 2020: rel2020/tract/tab20_tract20_tract10_st<fips>.txt (land area of each part), weighted by the\n                        2020 tract's ACS 2020-2024 housing units (data/processed/tract_housing.parquet) x the part's share\n                        of the 2020 tract's land.\n        The two steps are chained, so a 2000 code maps to current (2020) counties. Only old codes that are no longer\n        current counties are listed; parts under 1% of an old county's homes (slivers of the area weighting) are dropped\n        and the rest renormalised.",
+ "method": "County successor crosswalk for permit series broken by county changes (D-239; Paul 2026-10-20).\n\nWhat:   For a state whose county codes changed (Alaska: Skagway-Hoonah-Angoon 2007, Wrangell-Petersburg and Prince of\n        Wales-Outer Ketchikan 2008, Wade Hampton renamed Kusilvak 2015, Valdez-Cordova split 2019), the share of each\n        old county now in each current county (homes for 2000-2010, people for 2010-2020), from the Census Bureau's official relationship files:\n          2000 -> 2010: trf_txt/<st><fips>trf.txt, housing units in each tract part (HUPT, 2010 Census);\n          2010 -> 2020: rel2020/t10t20/TAB2010_TAB2020_ST<fips>.zip (2010-2020 block relationship, land area of\n                        each part), weighted by the 2020 block's census population (data/processed/districts/\n                        sld_block_assignment.parquet) x the part's share of the 2020 block's land (blocks are small,\n                        so land moved without people carries almost no weight; reviewer finding, D-239).\n        The two steps are chained, so a 2000 code maps to current (2020) counties. Only old codes that are no longer\n        current counties are listed; parts under 1% of an old county's homes (slivers of the area weighting) are dropped\n        and the rest renormalised.",
  "states": {
   "02": {
    "successors": {
@@ -11,20 +11,19 @@
      "02275": 0.020251
     },
     "02232": {
-     "02105": 0.541977,
-     "02195": 0.193214,
-     "02230": 0.26481
+     "02105": 0.73526,
+     "02230": 0.26474
     },
     "02261": {
-     "02063": 0.616115,
-     "02066": 0.383885
+     "02063": 0.73029,
+     "02066": 0.26971
     },
     "02270": {
      "02158": 1.0
     },
     "02280": {
-     "02195": 0.443311,
-     "02198": 0.150318,
+     "02195": 0.501115,
+     "02198": 0.092514,
      "02275": 0.406371
     }
    },
@@ -35,12 +34,12 @@
      "bytes": 45154
     },
     {
-     "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st02.txt",
-     "sha256": "0b279eedffeac5973f068c8a5465f6ce6c807267e174ba761d39cd1527c922f6",
-     "bytes": 57436
+     "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/t10t20/TAB2010_TAB2020_ST02.zip",
+     "sha256": "930a490a9967a793de02774a0a0d366bff457f412863a32d67419b95ea5a78c0",
+     "bytes": 714823
     }
    ],
-   "weights": "2000->2010: HUPT (2010 Census housing units in each tract part); 2010->2020: ACS 2020-2024 housing units of the 2020 tract x the part's share of its land"
+   "weights": "2000->2010: HUPT (2010 Census housing units in each tract part); 2010->2020: 2020 census population of the 2020 block x the part's share of its land (2010-2020 block relationship)"
   }
  }
 }

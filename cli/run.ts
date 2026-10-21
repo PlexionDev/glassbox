@@ -662,6 +662,7 @@ async function main(): Promise<void> {
   const successors: Record<string, Record<string, number>> = (!asOf && existsSync("validation/county_successors.json"))
     ? (JSON.parse(readFileSync("validation/county_successors.json", "utf8")).states?.[stateFips]?.successors ?? {}) : {};
   const successorRows: { old: string; new: string; year: number; share: number }[] = [];
+  const overlapSkipped: { old: string; new: string; year: number }[] = [];
   const records: PermitRecord[] = (() => {
     const own = mine.filter((r) => !successors[r.geoid]);
     const has = new Set(own.map((r) => `${r.geoid}:${Number(r.year)}`));
@@ -670,7 +671,7 @@ async function main(): Promise<void> {
     for (const r of mine.filter((x) => successors[x.geoid])) {
       for (const [g, w] of Object.entries(successors[r.geoid]!)) {
         const y = Number(r.year), k = `${g}:${y}`;
-        if (has.has(k)) continue;
+        if (has.has(k)) { overlapSkipped.push({ old: r.geoid, new: g, year: y }); continue; } // the current county's own row wins
         const u = num(r.units_total);
         const prev = mapped.get(k);
         mapped.set(k, { geoid: g, name: names.get(g) ?? g, year: y, units: u == null ? (prev?.units ?? null) : (prev?.units ?? 0) + u * w });
@@ -700,7 +701,7 @@ async function main(): Promise<void> {
     const all = inYrs.reduce((t, r) => t + (num(r.units_total) ?? 0), 0);
     const dropped = inYrs.filter((r) => ex.has(r.geoid)).reduce((t, r) => t + (num(r.units_total) ?? 0), 0);
     return { counties: excluded.length, years: yrs, units_permitted_in_dropped_counties: dropped, share_of_state_units: all > 0 ? Number((dropped / all).toFixed(4)) : null,
-      reason: "dropped from the baseline and from every scenario: a county with a missing year in the fit window (usually a geography change, e.g. Connecticut's 2022 planning regions replacing its counties, or Alaska borough changes) is not fitted, so its permits are not in the state totals (model/src/baseline.ts alignCounties; D-239 disclosure, no crosswalk applied)" };
+      reason: "dropped from the baseline and from every scenario: a county with a missing year in the fit window is not fitted, so its permits are not in the state totals (model/src/baseline.ts alignCounties). Retired county codes are first mapped to their current counties (county_successors_applied, D-239); what remains are years in which Census BPS has no row for the county (e.g. Alaska's 2013 transition year, counties without permit-issuing places in some years)" };
   })() : undefined;
   // Persistence of shocks, estimated from this state's counties (mean reversion).
   const fit0 = v(base, "fit_window_years");
@@ -1170,10 +1171,11 @@ async function main(): Promise<void> {
   const FREQ_TABLE = `${DATA}/frequent_bus_stops.parquet`;
   const freqBusStops = !asOf && existsSync(FREQ_TABLE)
     ? (await read<{ lat: number; lon: number; mdb_id: number | bigint; provider: string }>("frequent_bus_stops", ["lat", "lon", "mdb_id", "provider"])) : [];
-  const majorStops = [...allRailStops.filter((s) => !s.street_running), ...freqBusStops.map((b) => ({ lat: b.lat, lon: b.lon, street_running: false }))];
+  const majorStops = allRailStops.filter((s) => !s.street_running);
+  const busStops = freqBusStops.map((b) => ({ lat: b.lat, lon: b.lon })); // union of circles, model/src/tod.ts (D-239)
   const todMaxDensity = param(scen, "tod_exclude_tract_density_from").value;
   const stationHomes = (radius: number, stops = majorStops, maxDensity = todMaxDensity) => {
-    const m = stationAreas(tractRows, stops, radius, maxDensity);
+    const m = stationAreas(tractRows, stops, radius, maxDensity, busStops);
     return contexts.map((c) => m.get(c.geoid)?.housingUnits ?? 0);
   };
   const todRadius = v(bench, "tod_radius_miles");
@@ -2503,7 +2505,7 @@ async function main(): Promise<void> {
         // Districts
         const dCounts: Record<string, Record<string, number>> = {};
         for (const ch of ["upper", "lower"] as const) {
-          if (!shares[ch].length) continue; // D-239: no districts in this chamber (DC, Nebraska): nothing to allocate or check
+          if (!shares[ch].length) { dCounts[`${ch}_districts`] = tally([]); continue; } // D-239: no districts in this chamber (DC, Nebraska): nothing to allocate or check
           const sumDist = new Float64Array(draws);
           const fs = shares[ch].map((x, di) => {
             for (const p of x.parts) if (!comp.has(p.county) && p.share > 0) missingParts.add(`${ch} ${x.district}: ${p.county}`);
@@ -2594,7 +2596,8 @@ async function main(): Promise<void> {
   const sensKeyFor = (mainDraws: number) => {
     const h = createHash("sha256").update(BASELINE_METHOD).update(stateFips).update(texts).update(TRACKER_TEXT).update(String(seed));
     for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`));
-    for (const tb of [...TABLES, "frequent_bus_stops"]) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
+    for (const tb of [...TABLES, ...(asOf ? [] : ["frequent_bus_stops"])]) if (existsSync(`${DATA}/${tb}.parquet`)) h.update(readFileSync(`${DATA}/${tb}.parquet`));
+    if (successorRows.length) h.update("county_successors:").update(readFileSync("validation/county_successors.json")); // D-239
     if (existsSync(RANGE_ERRORS_PATH)) h.update(readFileSync(RANGE_ERRORS_PATH));
     if (ECON && ECONOMY !== "typical") h.update(`economy=${ECONOMY}|${readFileSync(ECON_FILE, "utf8")}`); // E-135: an expansion or downturn panel never stands in for production's (typical = production key)
     h.update("sigma-shape-D-226-v2|"); // the panel's sigma-shape dimension (D-226)
@@ -2670,6 +2673,7 @@ async function main(): Promise<void> {
   if (MHL) { runId.update(readFileSync(MHL_PARAMS)); runId.update(readFileSync(MH_SHIPMENTS)); } // E-087: likewise, with its shipments file
   if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); runId.update(readFileSync(OC_RENTS)); } // E-091/E-092: likewise, with its query and rent files
   if (insTrend) runId.update(readFileSync(INSURANCE_TREND)); // E-136: the insurance trend (not read as of a past date)
+  if (successorRows.length) runId.update("county_successors:").update(readFileSync("validation/county_successors.json")); // D-239
   // D-229: the district allocation's basis places come from bills/definitions; they enter the run id and reproduce.
   const DISTRICT_BASIS = basisPlaces(stateFips);
   if (DISTRICT_BASIS.length) runId.update(`district-basis|${JSON.stringify(DISTRICT_BASIS)}`);
@@ -2763,9 +2767,11 @@ async function main(): Promise<void> {
     const why = "districts do not add to the state total draw by draw, so this output's district figures are withheld (D-239)";
     for (const key of failed) {
       const [ch, id] = key.split(":") as ["lower" | "upper", string];
-      for (const row of (out[ch] as { homes_added_five_year: Record<string, unknown> }[])) row.homes_added_five_year[id] = { reached: null, homes_added_five_year: null, failed: why };
+      for (const row of (out[ch] as { homes_added_five_year: Record<string, unknown>; balance_2027_2031?: Record<string, unknown> }[])) {
+        row.homes_added_five_year[id] = { reached: null, homes_added_five_year: null, failed: why };
+        if (row.balance_2027_2031 && id in row.balance_2027_2031) row.balance_2027_2031[id] = null; // the balance carries the same increment
+      }
     }
-    if (failed.length) process.stderr.write(`warning: district increments failed for ${failed.join(", ")} (output withheld; the run continues)\n`);
     return { ...out, ...(failed.length ? { failed_outputs: failed.map((k) => ({ output: k, reason: why })) } : {}), ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) };
   })();
   const out = {
@@ -2986,7 +2992,8 @@ async function main(): Promise<void> {
     excluded_counties: excluded,
     ...(successorRows.length ? { county_successors_applied: { decision: "D-239", file: "validation/county_successors.json",
       method: "permits of a county code that no longer exists, shared over its current counties by the Census tract relationship files' housing shares, for years in which the current county has no row of its own",
-      mapped: Object.entries(successors).map(([old, to]) => ({ old, to, years: [...new Set(successorRows.filter((x) => x.old === old).map((x) => x.year))].sort((a, b) => a - b) })).filter((x) => x.years.length) } } : {}),
+      mapped: Object.entries(successors).map(([old, to]) => ({ old, to, years: [...new Set(successorRows.filter((x) => x.old === old).map((x) => x.year))].sort((a, b) => a - b) })).filter((x) => x.years.length),
+      ...(overlapSkipped.length ? { not_mapped_current_county_has_own_row: overlapSkipped } : {}) } } : {}),
     ...(excludedSummary ? { excluded_counties_summary: excludedSummary } : {}),
     ...(!feesLocal ? { not_estimated_outputs: [{ output: "fee_companion_documented_fees", status: "not estimated",
       reason: "not estimated: no documented local fee data for this state's towns (model/src/fees.ts hasDocumentedFees). The fee benchmark itself (the contest definition: a 50% cut of $50,000 per unit in total fees) needs no local fee data and is estimated in every state; this local-fee companion is added only where documented fees exist (D-239)" }] } : {}),

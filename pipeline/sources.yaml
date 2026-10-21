@@ -1002,19 +1002,18 @@ sources:
 
   - id: gtfs_frequent_stops
     name: Frequent bus and BRT stops (15-minute peak headways) from public GTFS feeds with an open licence
-    publisher: Transit agencies (GTFS), via the Mobility Database catalogue and mirror (MobilityData)
+    publisher: Transit agencies (GTFS), listed in the Mobility Database catalogue (MobilityData)
     adapter: adapters.national.gtfs_frequent_stops
     url: https://codeload.github.com/MobilityData/mobility-database-catalogs/zip/refs/heads/main
     files: "mdb_catalogs.zip (the catalogue repository, CC0; files.mobilitydatabase.org disallows all agents in robots.txt, so its CSV and mirror are not used); then one GTFS zip per selected US feed from the provider's own urls.direct_download (gtfs_<mdb id>.zip), each host's robots.txt checked"
     fetch:
       max_feeds: 400
-    license: "Catalogue metadata CC0 1.0 (MobilityData); each feed under its provider's licence, used only where the catalogue's urls.license names an open licence on the adapter's list (public domain, CC0, PDDL, CC BY, ODC-By, ODbL, Open Government licences); every other feed is skipped and listed"
+    license: "Catalogue metadata CC0 1.0 (MobilityData); each feed under its provider's licence, used only where the catalogue's urls.license is one of the adapter's open, non-share-alike licences (CC0 / public-domain mark, ODC PDDL, CC BY, ODC-By); every other feed is skipped and listed"
     license_status: conditional-documented
     conditions: >-
-      Attribute each feed's provider and licence (listed in the table's provenance and in NOTICE); ODbL feeds are used
-      only as aggregate counts of homes near stops, never redistributed as stop data.
+      Attribute each feed's provider and licence (the table carries both per row; NOTICE lists the providers used).
     terms_url: https://mobilitydatabase.org/terms-and-conditions
-    version: "Catalogue and feed versions as fetched; each feed's mirror date recorded per row"
+    version: "Catalogue and feed versions as fetched (SHA-256 per feed in selected_feeds.json); each stop's service date recorded per row"
     access_date: 2026-10-20
     access_method: http_download
     cleaning: >-

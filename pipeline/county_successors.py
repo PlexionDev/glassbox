@@ -2,11 +2,12 @@
 
 What:   For a state whose county codes changed (Alaska: Skagway-Hoonah-Angoon 2007, Wrangell-Petersburg and Prince of
         Wales-Outer Ketchikan 2008, Wade Hampton renamed Kusilvak 2015, Valdez-Cordova split 2019), the share of each
-        old county's homes now in each current county, from the Census Bureau's official tract relationship files:
+        old county now in each current county (homes for 2000-2010, people for 2010-2020), from the Census Bureau's official relationship files:
           2000 -> 2010: trf_txt/<st><fips>trf.txt, housing units in each tract part (HUPT, 2010 Census);
-          2010 -> 2020: rel2020/tract/tab20_tract20_tract10_st<fips>.txt (land area of each part), weighted by the
-                        2020 tract's ACS 2020-2024 housing units (data/processed/tract_housing.parquet) x the part's share
-                        of the 2020 tract's land.
+          2010 -> 2020: rel2020/t10t20/TAB2010_TAB2020_ST<fips>.zip (2010-2020 block relationship, land area of
+                        each part), weighted by the 2020 block's census population (data/processed/districts/
+                        sld_block_assignment.parquet) x the part's share of the 2020 block's land (blocks are small,
+                        so land moved without people carries almost no weight; reviewer finding, D-239).
         The two steps are chained, so a 2000 code maps to current (2020) counties. Only old codes that are no longer
         current counties are listed; parts under 1% of an old county's homes (slivers of the area weighting) are dropped
         and the rest renormalised.
@@ -38,7 +39,7 @@ OUT = ROOT / "validation/county_successors.json"
 RAW = ROOT / "data/raw/census_county_successors"
 STATE_ABBR = {"02": "ak"}
 URL_00_10 = "https://www2.census.gov/geo/docs/maps-data/data/rel/trf_txt/{abbr}{st}trf.txt"
-URL_10_20 = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st{st}.txt"
+URL_10_20 = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/t10t20/TAB2010_TAB2020_ST{st}.zip"
 
 
 def weights_00_10(path: Path) -> dict[str, dict[str, float]]:
@@ -51,17 +52,20 @@ def weights_00_10(path: Path) -> dict[str, dict[str, float]]:
     return hu
 
 
-def weights_10_20(path: Path, tract_hu: dict[str, float]) -> dict[str, dict[str, float]]:
-    """2010 county -> 2020 county -> ACS housing units, by each part's share of its 2020 tract's land."""
-    rows = list(csv.DictReader(io.StringIO(path.read_text(encoding="utf-8-sig")), delimiter="|"))
-    hu: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+def weights_10_20(path: Path, block_pop: dict[str, float]) -> dict[str, dict[str, float]]:
+    """2010 county -> 2020 county -> 2020 census population, by each block part's share of its 2020 block's land."""
+    import zipfile
+    z = zipfile.ZipFile(path)
+    rows = csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding="utf-8-sig"), delimiter="|")
+    w: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     for r in rows:
-        t20, t10 = r["GEOID_TRACT_20"], r["GEOID_TRACT_10"]
-        land20 = float(r["AREALAND_TRACT_20"] or 0)
-        part = float(r["AREALAND_PART"] or 0)
+        c10, c20 = r["STATE_2010"] + r["COUNTY_2010"], r["STATE_2020"] + r["COUNTY_2020"]
+        b20 = c20 + r["TRACT_2020"] + r["BLK_2020"]
+        land20 = float(r["AREALAND_2020"] or 0)
+        part = float(r["AREALAND_INT"] or 0)
         share = part / land20 if land20 > 0 else 0.0
-        hu[t10[:5]][t20[:5]] += share * tract_hu.get(t20, 0.0)
-    return hu
+        w[c10][c20] += share * block_pop.get(b20, 0.0)
+    return w
 
 
 def normalise(m: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
@@ -75,15 +79,15 @@ def normalise(m: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
 
 def build(states: list[str]) -> dict:
     RAW.mkdir(parents=True, exist_ok=True)
-    tracts = pl.read_parquet(ROOT / "data/processed/tract_housing.parquet", columns=["tract", "housing_units"])
-    tract_hu = dict(zip(tracts["tract"], tracts["housing_units"].fill_null(0.0)))
+    blocks = pl.read_parquet(ROOT / "data/processed/districts/sld_block_assignment.parquet", columns=["block", "pop"])
     out: dict = {"decision": "D-239", "built": date.today().isoformat(), "method": __doc__.split("Use:")[0].strip(), "states": {}}
     for st in states:
-        f1, f2 = RAW / f"{STATE_ABBR[st]}{st}trf.txt", RAW / f"tab20_tract20_tract10_st{st}.txt"
+        f1, f2 = RAW / f"{STATE_ABBR[st]}{st}trf.txt", RAW / f"TAB2010_TAB2020_ST{st}.zip"
         download(URL_00_10.format(abbr=STATE_ABBR[st], st=st), f1)
         download(URL_10_20.format(st=st), f2)
         a = normalise(weights_00_10(f1))
-        b = normalise(weights_10_20(f2, tract_hu))
+        bs = blocks.filter(pl.col("block").str.starts_with(st))
+        b = normalise(weights_10_20(f2, dict(zip(bs["block"], bs["pop"].cast(pl.Float64).fill_null(0.0)))))
         current = {g for row in b.values() for g in row}
         chained: dict[str, dict[str, float]] = {}
         for old, row in a.items():  # 2000 -> 2010 -> 2020
@@ -106,7 +110,7 @@ def build(states: list[str]) -> dict:
         out["states"][st] = {"successors": changed,
                              "sources": [{"url": URL_00_10.format(abbr=STATE_ABBR[st], st=st), "sha256": sha256_of(f1), "bytes": f1.stat().st_size},
                                          {"url": URL_10_20.format(st=st), "sha256": sha256_of(f2), "bytes": f2.stat().st_size}],
-                             "weights": "2000->2010: HUPT (2010 Census housing units in each tract part); 2010->2020: ACS 2020-2024 housing units of the 2020 tract x the part's share of its land"}
+                             "weights": "2000->2010: HUPT (2010 Census housing units in each tract part); 2010->2020: 2020 census population of the 2020 block x the part's share of its land (2010-2020 block relationship)"}
     return out
 
 

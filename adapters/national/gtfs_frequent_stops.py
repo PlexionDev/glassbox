@@ -16,7 +16,10 @@ Output: table `frequent_bus_stops`: feed id, provider, licence, stop id and name
         departures in each peak, the service date; one row per feed per ~50 m. Skipped feeds (no open licence, key
         required, download refused or failed, unreadable) are listed in `skipped_feeds.json` beside the raw files.
 Limits: Most US agencies record no licence in the catalogue, or a developer agreement that needs acceptance; those
-        feeds are skipped, so frequent bus stops are understated where they run (coverage per state in the run).
+        feeds are skipped, so frequent bus stops are understated where they run. Trips after midnight that belong to the
+        previous service day are not counted (no peak is affected); the last stop of a trip (arrival only) is not a
+        departure; frequency-based trips (frequencies.txt) are expanded; a trip passing a stop twice in a peak counts once.
+        Feed files are recorded in selected_feeds.json (URL, bytes, SHA-256) beside the raw files, not in provenance.json.
 """
 
 from __future__ import annotations
@@ -34,11 +37,19 @@ from urllib.parse import urlparse
 import polars as pl
 
 TABLE = "frequent_bus_stops"
-FIXTURE_FILES = ["selected_feeds.json"]  # fixtures: no feeds (an empty table; TOD stays rail only offline)
+# Fixtures: one synthetic feed (no agency data) whose frequent stop sits at 0 N 0 E, far from every tract, so the
+# offline table has a row and offline TOD results stay rail only.
+FIXTURE_FILES = ["selected_feeds.json", "gtfs_0.zip"]
+
+
+def files(source: dict) -> list[tuple[str, str]]:
+    """The interface every adapter has; the live file list comes from requests() (it reads the catalogue first)."""
+    return [(source["url"], CATALOGUE)]
 CATALOGUE = "mdb_catalogs.zip"
 # Open licences only (standard public licences that allow reuse without signing an agreement).
-OPEN_LICENCE = re.compile(r"creativecommons\.org/(licenses/by(-sa)?/|publicdomain/)|opendatacommons\.org/licenses/(by|odbl|pddl)|"
-                          r"opendefinition\.org/licenses/(odc-by|odc-odbl|odc-pddl|cc-by|cc-zero)", re.I)
+# Share-alike licences (CC BY-SA, ODbL) are left out so the processed table can be bundled under the project's terms.
+OPEN_LICENCE = re.compile(r"^https?://(www\.)?(creativecommons\.org/(licenses/by/|publicdomain/(zero|mark)/)|"
+                          r"opendatacommons\.org/licenses/(by|pddl)(/|$)|opendefinition\.org/licenses/(odc-by|odc-pddl|cc-by|cc-zero)(/|$))", re.I)
 PEAKS = ((7 * 3600, 9 * 3600), (16 * 3600, 18 * 3600))
 MIN_DEPARTURES = 8  # 2 hours / 15 minutes
 BUS = lambda t: t == 3 or 700 <= t <= 799  # noqa: E731
@@ -72,13 +83,16 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
     """Fetch the catalogue, then each selected feed from its own URL, one at a time: a feed whose host refuses (robots,
     no terms basis after a redirect) or whose download fails is skipped and listed, never stopping the others. The
     runner then re-checks the catalogue only (a conditional request)."""
+    if raw_dir is None:  # planning without a raw folder (offline checks): the catalogue only, no network
+        return [(u, n, None) for u, n in files(source)]
     from pipeline import source_access
     from pipeline.http import download
-    raw_dir = raw_dir or Path("data/raw") / source["id"]
     raw_dir.mkdir(parents=True, exist_ok=True)
     download(source["url"], raw_dir / CATALOGUE)
     keep, skip = select(_catalogue_feeds(raw_dir))
-    keep = keep[: int(source.get("fetch", {}).get("max_feeds", 400))]
+    cap = int(source.get("fetch", {}).get("max_feeds", 400))
+    skip += [{**f, "skipped": f"over fetch.max_feeds ({cap})"} for f in keep[cap:]]
+    keep = keep[:cap]
     fetched = []
     for f in keep:
         source_access.register_gated([urlparse(f["url"]).hostname], f"sources.yaml:{source['id']} feed mdb-{f['mdb_id']} licence {f['licence']} (Mobility Database catalogue urls.license)")
@@ -159,17 +173,45 @@ def frequent_stops(path: Path) -> tuple[list[dict], str | None]:
     if n == 0:
         return [], "no bus trips on any weekday"
     active = {t for s in on[day] for t in trips_of_service.get(s, ())}
-    counts: dict[tuple, list[int]] = defaultdict(lambda: [0, 0])
+    # frequencies.txt (frequency-based trips): each trip's stop times are a template, repeated every headway_secs
+    # from start_time to end_time (offsets from the trip's first departure).
+    freq: dict[str, list[tuple[int, int, int]]] = defaultdict(list)
+    for r in _rows(z, "frequencies.txt"):
+        a, b = _secs(r.get("start_time") or ""), _secs(r.get("end_time") or "")
+        try:
+            h = int(r.get("headway_secs") or 0)
+        except ValueError:
+            h = 0
+        if r.get("trip_id") in active and a is not None and b is not None and h > 0:
+            freq[r["trip_id"]].append((a, b, h))
+    # One pass over stop_times: per active trip, (sequence, stop, time); the last stop of a trip (arrival only) is dropped.
+    per_trip: dict[str, list[tuple[int, str, int]]] = defaultdict(list)
     for r in _rows(z, "stop_times.txt"):
         t = r.get("trip_id")
         if t not in active:
             continue
-        s = _secs(r.get("departure_time") or r.get("arrival_time") or "")
-        if s is None:
+        sec = _secs(r.get("departure_time") or r.get("arrival_time") or "")
+        try:
+            seq = int(r.get("stop_sequence") or "")
+        except ValueError:
+            seq = sec if sec is not None else 0  # no sequence: order the trip's stops by time
+        if sec is not None:
+            per_trip[t].append((seq, r["stop_id"], sec))
+    # Distinct departures per (stop, route, direction) and peak: a loop trip passing a stop twice in a peak counts once.
+    seen: dict[tuple, list[set]] = defaultdict(lambda: [set(), set()])
+    for t, rows in per_trip.items():
+        rows.sort()
+        rows = rows[:-1] if len(rows) > 1 else rows
+        if not rows:
             continue
-        for k, (a, b) in enumerate(PEAKS):
-            if a <= s < b:
-                counts[(r["stop_id"],) + trip_key[t]][k] += 1
+        starts = [rows[0][2]] if t not in freq else [x for a, b, h in freq[t] for x in range(a, b, h)]
+        for st0 in starts:
+            shift = st0 - rows[0][2]
+            for _seq, stop, sec in rows:
+                for k, (a, b) in enumerate(PEAKS):
+                    if a <= sec + shift < b:
+                        seen[(stop,) + trip_key[t]][k].add((t, st0))
+    counts = {key: [len(v[0]), len(v[1])] for key, v in seen.items()}
     best: dict[str, tuple[int, int]] = {}
     for (stop, _route, _dir), (am, pm) in counts.items():
         if am >= MIN_DEPARTURES and pm >= MIN_DEPARTURES:

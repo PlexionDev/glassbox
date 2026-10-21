@@ -147,7 +147,8 @@ export function runCommercialByRight(args: {
       };
       factors[i]![d] = factorFor(terms.byRight);
       factorsNoM4[i]![d] = factorFor(false);
-      const perYear = Math.max(0, parcels[i]![d]!) * rate[d]! * factors[i]![d]! * (c.absorptionDraws?.[d] ?? 1) * (1 - subst[d]!) * (c.reformReach?.lots ?? 1);
+      // D-239: a county with no parcels (no ACS count) adds exactly 0, even if its other inputs are missing (no 0 x NaN).
+      const perYear = !(parcels[i]![d]! > 0) ? 0 : parcels[i]![d]! * rate[d]! * factors[i]![d]! * (c.absorptionDraws?.[d] ?? 1) * (1 - subst[d]!) * (c.reformReach?.lots ?? 1);
       for (let h = 0; h < years.length; h++) yd[h]![d] = perYear * ramp(h + 1, rampY[d]!);
     }
     return yd;
