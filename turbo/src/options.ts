@@ -249,7 +249,11 @@ export function evaluate(o: OptionId, cell: Cell, c: CountyInputs, d: DrawInputs
   return { option: o, builder: BUILDER_OF[o], feasible: true, ...r, H, m: margin(r.R, H) };
 }
 
-/** Option pools whose margins are comparable (memo §0): never rank across builder types. */
+/** Option pools by builder type (memo §0). T1's best-option tallies (cli/turbo-t1.ts) rank margins within a pool only.
+ *  As built, T2's nested choice (choice.ts NESTS: for-sale, rental and ADU options share the 1-4 nest) and T4's winner
+ *  (gap.ts winner over NOT_FORBIDDEN) rank margins across builder types, although for-sale R (profit on cost per year)
+ *  and rental R (yield on cost) are different measures (docs/P1-TRACE-AUDIT.md item 2). P1 fix 2a (D-245) corrects this
+ *  comment only; changing the nests is P1 fix 2b, a model change for P6. */
 export const POOLS: Record<"for_sale_builder" | "rental_investor", readonly OptionId[]> = {
   for_sale_builder: ["do_nothing", "rehab", "new_sf", "lot_split"],
   rental_investor: ["do_nothing", "new_sf_rent", "adu", "duplex", "fourplex", "units_5_19", "units_20p"],

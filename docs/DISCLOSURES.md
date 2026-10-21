@@ -70,6 +70,10 @@ This product uses the Federal Emergency Management Agency's OpenFEMA API, but is
 
 While checking the terms of Freddie Mac's Primary Mortgage Market Survey as a possible market-rate source for E-129 (2026-10-17), the pipeline's downloader (`pipeline.http`, project User-Agent) fetched the PMMS web page, the Freddie Mac terms page and the PMMS historical weekly workbook once each. Freddie Mac's Terms and Conditions (updated 2026-09-11) bar automated access to its site content without express permission and bar redistributing, publishing or commercially exploiting its Data without a written license. The workbook was deleted unopened, no PMMS value entered any file, fit or result, and PMMS is not a source of this project. E-129 uses FHFA's National Mortgage Database aggregate statistics (federal, public domain) instead.
 
+# Model v2 Bug Fixes and Vintage Labels (D-245)
+
+- **P1 fix 2a (2026-10-21):** a code comment in turbo/src/options.ts claimed that option margins are never ranked across builder types. The shelved choice layer's nests and the T4 diagnostic do rank them. The comment was corrected; no output changed (golden diff none: validation/d245/golden_diff_fix2a.json).
+
 # Dependency Licenses
 
 All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push. The table below lists the main direct dependencies only; the SBOM lists every package with its license.
