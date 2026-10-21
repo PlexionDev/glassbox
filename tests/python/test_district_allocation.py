@@ -42,11 +42,16 @@ def test_county_and_state_rows_unchanged(tmp_path):
     assert sum(w_on[k] > w_off[k] for k in w_off) >= len(w_off) / 2
     # the gate: by default the split applies only after a passing score (E-172 failed), so default = off
     rep = json.loads((ROOT / "validation/district_allocation.json").read_text())
+    hp = ROOT / "validation/district_allocation_hurdle.json"
+    hurdle_passed = hp.exists() and json.loads(hp.read_text()).get("score", {}).get("pass") is True
     default = runs["default"]
-    if rep.get("score", {}).get("pass") is True:
+    if hurdle_passed:  # E-175 passed: the hurdle split applies by default
+        assert default["district_increments"]["allocation_uncertainty"]["experiment"] == "E-175"
+    elif rep.get("score", {}).get("pass") is True:
         assert "allocation_uncertainty" in default["district_increments"]
     else:
         assert json.dumps(default["district_increments"], sort_keys=True) == json.dumps(off["district_increments"], sort_keys=True)
+    assert json.dumps(strip(default), sort_keys=True) == json.dumps(strip(off), sort_keys=True)
 
 
 

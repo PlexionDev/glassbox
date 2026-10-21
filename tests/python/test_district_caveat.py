@@ -11,8 +11,17 @@ CAVEAT = "District ranges likely understate uncertainty"
 
 
 def _split_passed() -> bool:
-    p = ROOT / "validation/district_allocation.json"
-    return p.exists() and json.loads(p.read_text()).get("score", {}).get("pass") is True
+    for f in ("validation/district_allocation.json", "validation/district_allocation_hurdle.json"):
+        p = ROOT / f
+        if p.exists() and json.loads(p.read_text()).get("score", {}).get("pass") is True:
+            return True
+    return False
+
+
+def test_label_lifted_only_by_a_run_with_a_passing_split():
+    # the generators lift the label only when the run carries district_increments.allocation_uncertainty
+    assert 'has(f"{di}/allocation_uncertainty")' in (ROOT / "pipeline/briefs.py").read_text()
+    assert "district_increments?.allocation_uncertainty" in (ROOT / "packages/law/src/render.ts").read_text()
 
 
 def test_constant_defined_once_per_package():

@@ -48,5 +48,27 @@
   "suburban": 10360,
   "urban": 2205
  },
- "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out"
+ "excluded": "sealed counties and places dropped unread; no-inspection states (WA, NC, MI, MT) left out; county code 000 rows left out",
+ "score": {
+  "window": [
+   2020,
+   2024
+  ],
+  "units": "places wholly inside one state House district (2020 blocks)",
+  "n": {
+   "suburban": 2638,
+   "all": 9229,
+   "rural": 5826,
+   "urban": 765
+  },
+  "coverage_80": {
+   "suburban": 0.7392,
+   "all": 0.7823,
+   "rural": 0.809,
+   "urban": 0.7281
+  },
+  "sims_per_county": 1000,
+  "rule": "pooled 70-90%; each class 67-93% (D-211 state margin)",
+  "pass": true
+ }
 }

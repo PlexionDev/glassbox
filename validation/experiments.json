@@ -6149,7 +6149,24 @@
    "expected": "Held-out window 2020-2024, the same units as E-172 (places whose 2020 blocks lie wholly inside one state House district): 80% intervals from 2,000 simulated county splits per county (the point mass at zero included) cover the place's share of its county's permits for 70-90% of places.",
    "rule": "KEEP only if (1) the held-out 80% coverage is within 70-90% pooled and every density class within 67-93% (D-211 state margin of 3 points); (2) every county and state field of the golden runs is byte-identical in both modes (golden field diff) and a test shows it; (3) districts still add to the county and the state draw by draw. REJECT otherwise; scored once; no retuning after the score.",
    "registered": "2026-10-21",
-   "decisions": "D-241"
+   "decisions": "D-241",
+   "before": {
+    "district_80_coverage_held_out_e172": 0.5822
+   },
+   "after": {
+    "district_80_coverage_held_out_pooled": 0.7823,
+    "rural": 0.809,
+    "suburban": 0.7392,
+    "urban": 0.7281,
+    "n_units": 9229,
+    "golden_county_and_state_fields_changed": 0,
+    "districts_sum_to_state_per_draw": "all true (masked state pass)",
+    "field_diff": "validation/experiments/e175/golden_field_diff.json",
+    "pass": true
+   },
+   "decision": "keep",
+   "note": "Kept by its registered rule, scored once. The hurdle split now applies to district results; county and state figures unchanged.",
+   "closed": "2026-10-21"
   }
  ]
 }
