@@ -1111,3 +1111,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Recorded D-258 (nothing public without written request) and D-259 (P6 cutoff gate and order) | Verbatim rulings; repo visibility checked PRIVATE |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Merged D-258 and D-259 | Branch reviewed; tests and golden green on the merge |
 | 2026-10-21 | Claude Code / Claude Opus 5.5 | Merged phase3/cross-validation (0917c277, D-258 and D-259) into stageV/fresh-adu; D-257 kept | Full checks rerun before push |
+| 2026-10-21 | Claude Code / Claude Opus 5.5 | Merged fresh-case ADU and parking rulings and drafts | Branch reviewed; tests and golden green on the merge |
