@@ -9,7 +9,7 @@
 
 **Who this is for:** legislators, legislative staff, state housing agencies and analysts. Plain-language summaries come first in each section; technical detail follows.
 
-**How to read a number:** every result is an **80% range** (P10 to P90) with a middle estimate (P50). About 1 in 5 real outcomes should fall outside an 80% range. Every result is **relative to current law**, over **five years, 2027–2031**, and counts **homes authorized by building permits**.
+**How to read a number:** every result is an **80% range** (P10 to P90) with a middle estimate (P50). About 1 in 5 real outcomes should fall outside an 80% range if the model's structure is right; the ranges are parametric only, so more may fall outside (limit 53). Every result is **relative to current law**, over **five years, 2027–2031**, and counts **homes authorized by building permits**.
 
 ---
 
@@ -57,7 +57,7 @@ Run IDs: Pennsylvania <!-- gen:overview_run_id_pa start -->
 
 **Users.** Legislative staff, state housing agencies and analysts who compare housing reforms before a vote or a rule change (docs/MODEL_AND_ASSUMPTIONS.md, "Intended Users").
 
-**Geography.** County estimates summed to the state. District figures share county estimates out within each county by where homes were built in recent years, with a range from how far that rule missed before (E-181, D-269; districts D-081); the district shortage balance still shares by population. The model runs for all 50 states and DC on national data (validation/scorecard.md, all-states health: every scenario runs in 51 of 51 with no impossible values). Pennsylvania and New Hampshire are the demo states (CLAUDE.md §2, D-047).
+**Geography.** County estimates summed to the state. District figures share county estimates out within each county by where homes were built in recent years, with a range from how far that rule missed before (E-181, D-269; districts D-081); the rule was tested on all permits given the actual county totals, not on the homes a reform adds, so district ranges for added homes are likely too narrow (limit 57); the district shortage balance still shares by population. The model runs for all 50 states and DC on national data (validation/scorecard.md, all-states health: every scenario runs in 51 of 51 with no impossible values). Pennsylvania and New Hampshire are the demo states (CLAUDE.md §2, D-047).
 
 **Horizon and outcome.** Five years, 2027–2031 (D-019): the latest full permit year is 2025, and no pending Pennsylvania bill can take effect before 2027. The outcome is **net new housing units authorized by building permits** (Census Building Permits Survey), chosen because it is consistent nationally, published monthly with a long history, and the closest observable signal to a policy change (CLAUDE.md §4.1; D-061 for net homes). Permits are not completions: some permitted homes are built late or never.
 
@@ -225,7 +225,7 @@ Each run draws 5,000 futures with a fixed seed (baseline.yaml:draws, seed). Ever
 
 - **Net homes**: new homes permitted plus long-term vacant homes returned to use (a census trend, not a reform effect; limit 21; D-061).
 - **Manufactured homes placed (not in permit counts)**: a separate line, never mixed into permits (E-088, D-124).
-- **Value gap and binding constraint** for every county: whether the value gap (cost above what a new home sells for), demand or zoning is the binding limit (D-061).
+- **Value gap and binding constraint** for every county: whether the value gap (cost above what a new home sells for), demand or zoning is the binding limit (D-061). The value gap is **uncalibrated**: a descriptive indicator, not fitted to observed building, and only weakly associated with it on the locked counties (validation/final_value_gap_validation.json).
 - **Indirect rent and price effects**: a literature-based range, graded **limited**, for counties and the state only. Five years of added homes are 0.01–0.4% of existing homes in PA and NH, so median rent effects are about −0.002% to −0.03%, under $1 a month (E-081, D-117; limit 27).
 - **Long-range context to 2040**, outside the five-year horizon and labelled as such (E-094, D-130).
 
@@ -239,14 +239,14 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 
 ## 4.9 Context and a companion package (not part of any estimate)
 
-- **Market context (sentiment family, D-193).** Four public sentiment and intentions sources (New York Fed consumer expectations, Wikipedia page views, Indeed job postings, Census Household Pulse) were each tested alone as a signal under pre-registration (E-146 to E-150) and none was adopted; production is unchanged. Their readings appear in a "Market context" tab of the state and district views, labelled "Context only — not used in the forecast", with data dates and attribution. They are **context only**.
-- **Legal system, a separate package (D-186).** `packages/law/` (code) and `pipeline/law/` (acquisition) collect official statute and bill texts, assemble starter bill text from a clause library, scan bills for loopholes and check reach and conflicts. The package exchanges two JSON documents with the model (a lever-settings document that becomes an ordinary `cli/run.ts` command, and a run-bundle reference) and never changes a model input, a model number or a golden output. Its reach and loophole findings describe text, not legal advice.
+- **Market context (sentiment family, D-193).** Four public sentiment and intentions sources (New York Fed consumer expectations, Wikipedia page views, Indeed job postings, Census Household Pulse) were each tested alone as a signal under pre-registration (E-146 to E-150) and none was adopted; production is unchanged. Their readings appear in a "Market context" tab of the state and district views, labelled "Context only — not used in the forecast", with data dates and attribution. They are **context only**. The Household Pulse reading is one survey cycle (ended September 2024), shown without its standard error and leaving out adults who did not answer; Wikipedia views fell in every state shown over the last year, a platform-wide decline rather than a local signal (docs/DATA_PROVENANCE.md, "Market context readings").
+- **Legal system, a separate package (D-186).** `packages/law/` (code) and `pipeline/law/` (acquisition) collect official statute and bill texts, assemble starter bill text from a clause library, scan bills for limiting practices (local practices that can blunt a permission) and check reach and conflicts. The package exchanges two JSON documents with the model (a lever-settings document that becomes an ordinary `cli/run.ts` command, and a run-bundle reference) and never changes a model input, a model number or a golden output. Its reach and limiting-practice findings describe text, not legal advice.
 
 ---
 
 # 5. Limitations and Known Edge Cases
 
-**In plain terms.** The model is simpler than the real world. The list below gives the limits that matter most for reading a result, each with the way it likely leans: **over** (too high), **under** (too low) or **unknown**. The full register of 36 numbered limits, the lever limits table and the clause-by-clause bill tables are in docs/MODEL_AND_ASSUMPTIONS.md, "Limitations and Known Edge Cases".
+**In plain terms.** The model is simpler than the real world. The list below gives the limits that matter most for reading a result, each with the way it likely leans: **over** (too high), **under** (too low) or **unknown**. The full register of 62 numbered limits, the lever limits table and the clause-by-clause bill tables are in docs/MODEL_AND_ASSUMPTIONS.md, "Limitations and Known Edge Cases".
 
 **What the tool does not measure.** Rents and prices are only an indirect, literature-based range; displacement, tenure, neighborhood and fiscal effects are not estimated. More permits is not the same as more affordable homes: a reform that adds homes may or may not lower rents or prices for a given household. **Supply alone is not an affordability policy**: the tool counts homes only, and questions about who can afford them need other tools and other data.
 
@@ -282,6 +282,17 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 | **City ranges are too narrow for low-volume cities** (about 63% inside the 80% range) | ranges too narrow | limit 22; E-056 |
 | **Older-owner release ranges: in band on eight held-out states pooled (D-188); the 75+ 50% range a little wide in FL, OH, MN, AZ only** (since E-145, in four fresh states, Vermont, Nebraska, Oklahoma and New Mexico: 65–74 80% range covers 76% of counties, 75+ 50% range 49%; in Florida, Ohio, Minnesota and Arizona, scored leave-one-state-out: 79% and 62%, the 75+ 50% range a little wide against 40–60%; pooled over all eight, which sets the humming status (D-188): 77% and 56%) | unknown | limit 18; E-128, E-132, E-144, E-145 (D-187) |
 | **The 2025 federal housing-credit expansion is not in the baseline** | under (subsidized homes from 2026) | limit 34; E-116, D-149 |
+| **No past reform has been scored on production's own settings**: the six retrocasts ran with override settings; rerunning the city cases on production settings is deferred | unknown | limit 52; D-252, D-273 |
+| **Ranges are parametric only**: structural alternatives (the held missing-middle re-tune, carrying the baseline's full past bias forward) can fall outside them | ranges too narrow | limit 53; D-273 |
+| **σ decides the cost-change results and fails its literature check**: the model's central response to cost, and the middle 90% of its draws, lie below every long-run estimate; disclosed, not re-centred | under against the literature, over where fees fall on land; net uncertain | limit 54; K1, D-273 |
+| **The parking result rests on cost-per-space draws whose median is about twice the stated central cost**; disclosed, not re-centred | over where spaces dropped are surface parking | limit 55; D-230, D-273 |
+| **No 2–4 unit building clears the return hurdle in any Pennsylvania county in the developer-choice layer**, so that layer (T4) stays internal and production's missing middle rests on Portland's rate | unknown (production) | limit 56; P1 item 10 |
+| **District shares were tested on all permits, not on the homes a reform adds** (E-181) | district ranges too narrow | limit 57; D-269 |
+| **The baseline's range mapping is inconsistent** (errors measured on log(homes + 1), applied without the + 1); its test is deferred | ranges too narrow in very small counties | limit 58; D-273 |
+| **The transit-oriented rate leans on Auckland's strong-market upzoning**, with null results setting only the lower end and no entitlement delay | over | limit 59 |
+| **Two Pennsylvania zoning layers (Snyder, Union) are used with terms not yet read** | unknown | limit 60 |
+| **The Site lens reads lot size only**: no slope, wetland or other terrain test | over (hilly, wet places) | limit 61 |
+| **The fresh-case difference-in-differences gate tends toward "inconclusive"**: kept as registered | toward "inconclusive" | limit 62; D-083, D-084, D-273 |
 
 **Manufactured homes** are implied from shipments, not counted by state, because Census has published placements by state only through 2013. On 2009–2013 the method matched published state placements within a median 6.5% (limit 28; E-090).
 
@@ -327,7 +338,7 @@ Several top inputs are judgment values (share of projects that pay today; land s
 
 ## 7.1 Baseline back-test [updates at freeze]
 
-Eight start years (2010–2014, 2016, 2018, 2019), 23,732 county forecasts in 50 states, scored out of sample with errors clustered by state (E-058, D-085; validation/baseline_benchmarks.json; docs/REPLICATION.md):
+Eight start years (2010–2014, 2016, 2018, 2019), 23,732 county forecasts in 50 states, each scored on the five years after its start, with errors clustered by state (E-058, D-085; not a clean out-of-sample test: the rows are revised-history diagnostics in the P4 audit, and they were looked at again in later tuning, E-117; validation/baseline_benchmarks.json; docs/REPLICATION.md):
 
 - **Accuracy**: the model beats the last-5-year average, last year × 5, a drift and a 10-year trend, and ties the last-3-year average × 5 (mean absolute log error 0.533 against 0.534).
 <!-- gen:overview_range start -->
@@ -348,7 +359,7 @@ An outside economist can replicate this table from public data in about 4 minute
 
 ## 7.3 Retrocasts of past reforms [updates at freeze]
 
-Each case was back-tested on revised historical data at the reform date, using data from before the reform only; some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (P4 vintage audit, D-245). Each was pre-registered, pushed and timestamped before scoring (D-083; validation/calibration_card.json). All six are **tuning cases**: the designers saw their outcomes, so they are in-sample.
+Each case was back-tested on revised historical data at the reform date, using data from before the reform only; some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (P4 vintage audit, D-245). Each was pre-registered and pushed before scoring (D-083; validation/calibration_card.json). New Hampshire, Portland, Houston and Austin also carry OpenTimestamps proofs made before scoring; they were still pending at scoring and were upgraded to Bitcoin attestations on 2026-10-22. California ADUs and Minneapolis were registered before the timestamp step existed and have no timestamp proof: their only proof is the pushed commit. All six are **tuning cases**: the designers saw their outcomes, so they are in-sample.
 
 | Case | Quantity | Forecast 80% range (middle) | Actual | Reading |
 | --- | --- | --- | --- | --- |

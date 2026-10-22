@@ -41,6 +41,13 @@ Forecast pre-registrations (D-083) are tagged in git and also timestamped with *
 - **Tool:** `opentimestamps-client` (PyPI, LGPL-3.0). It is run as an external command through `uvx`, the same way git and gpg are run. It is **not** a dependency of Glassbox: it is not in `pyproject.toml`, `uv.lock` or the SBOM, it is not shipped, and it is not needed to set up, build, test or run the model or the app.
 - **Who uses it:** only the project maintainer, at the moment of pre-registration (`python -m pipeline.retrocast timestamp <case>`). Scoring records whether the proof verifies. The test suite mocks the tool and makes no network calls.
 - **Verifying a proof:** see D-083 for the third-party steps (`ots verify prereg.json.ots`).
+- **Proof status (2026-10-22, D-273):**
+  - Retrocasts with proofs: New Hampshire ADU, Portland RIP, Houston lot size and Austin HOME. Each proof was made before scoring and was still pending at scoring. Each was upgraded to a Bitcoin attestation on 2026-10-22 (not yet checked against a Bitcoin node).
+  - Retrocasts with no proof: California ADU and Minneapolis. Both were pre-registered before the timestamp step existed, and the pushed commit is their only proof.
+  - Literature-benchmark forecasts with Bitcoin-attested proofs: T2, T3 (forecast and ratio), T5, T9 and S8.
+  - Literature benchmark T10 has a specification only; there is no forecast yet, so a proof is pending.
+  - Registrations proved by pushed commits only, with no timestamp proof: E-155 (G1), T3 and T3b (shelved layer) and E-181.
+  - Fresh cases (Raleigh, Grand Rapids): drafts only. Their proofs are pending until pre-registration at the freeze.
 
 # Sealed Retrocast Cases: Literature Sightings
 
@@ -141,7 +148,28 @@ The two fresh cases (Raleigh, Grand Rapids) will be forecast without the ADU com
 
 # Retrocasts: Override Settings, Not Production (D-252)
 
-The six scored retrocasts (California ADUs, Minneapolis, New Hampshire, Portland, Houston, Austin) ran with retrocast override settings, not production settings. Minneapolis, Portland and Austin replaced the missing-middle rate (a projection-based mode of 4, or a year-one-based mode of 5, against production's 2), its anchor share, ramp, hard cost, soft cost, fees and σ, and added a city single-family-only share; California and New Hampshire replaced ADU cost, ramp, home-value elasticity and σ and added pre-2017 ADU rates; Houston added every lot-size setting. The full list per case is in validation/retrocasts/override_settings_labels.json and each calibration-card entry. Earlier verdicts stand, with labels only. From D-252 a retrocast runs on production settings only: an overlay that changes a setting, or a --set pin on a setting other than the challenge's scenario definitions and the start year, stops the run unless the explicit `--override-settings "<reason>"` flag is given, which stamps the run "override settings, not production"; such a run is refused for pre-registration, scoring, the briefs and any validation record.
+The six scored retrocasts (California ADUs, Minneapolis, New Hampshire, Portland, Houston, Austin) ran with retrocast override settings, not production settings. Minneapolis, Portland and Austin replaced the missing-middle rate (a projection-based mode of 4, or a year-one-based mode of 5, against production's 2), its anchor share, ramp, hard cost, soft cost, fees and σ, and added a city single-family-only share; California and New Hampshire replaced ADU cost, ramp, home-value elasticity and σ and added pre-2017 ADU rates; Houston added every lot-size setting. The full list per case is in validation/retrocasts/override_settings_labels.json and each calibration-card entry. Earlier verdicts stand, with labels only. From D-252 a retrocast runs on production settings only: an overlay that changes a setting, or a --set pin on a setting other than the challenge's scenario definitions and the start year, stops the run unless the explicit `--override-settings "<reason>"` flag is given, which stamps the run "override settings, not production"; such a run is refused for pre-registration, scoring, the briefs and any validation record. Rerunning the city retrocasts on production settings is deferred (Paul, 2026-10-22; D-273). So no past reform has yet been scored on the settings the published results use (Model and Assumptions limit 52), and every "How tested" line in the briefs now says so.
+
+# Pre-Freeze Disclosures and Deferred Checks (D-273)
+
+These are disclosures only. No model number changed.
+
+- **Fresh-case rule.** Raleigh and Grand Rapids are to be scored under the original fresh-case rule (D-083), with validation protocol v2 shown beside it (D-243).
+  - The difference-in-differences gate (D-084) is kept as registered, and its design tends toward "inconclusive". Its pre-trend test compares the largest pre-reform swing over a long window, often spanning the 2005–2009 bust, with half the smallest post-reform effect. Few cases pass that test (limit 62).
+- **Retrocasts on production settings.** Rerunning the city retrocasts on production settings is deferred (limit 52; see the retrocast section above).
+- **σ.** σ, the spread of project returns, decides the fee, parking and other cost-lever results, and it fails its literature check. The model's central response to cost, and the middle 90% of its draws, lie below the lowest of four long-run US estimates; only single low-σ draws reach them. σ is fitted across California counties and is not estimated as a cause. It is disclosed, not re-centred (limit 54).
+- **Parking cost.** The parking result reflects cost-per-space draws whose median, about $20,600, is about twice the stated central of $10,000. The cost is disclosed, not re-centred (limit 55).
+- **Ranges.** Ranges are parametric only: they come from assumption ranges inside one model structure. Structural alternatives can fall outside them, such as the held missing-middle re-tune (E-074) and carrying the baseline's full past bias forward (limit 53).
+- **Missing middle.** In the P1 trace audit, no 2–4 unit building cleared the return hurdle in any Pennsylvania county, even where such buildings are permitted. This is why the developer-choice layer (T4) stays internal and is not used in any published result (limit 56).
+- **District allocation.** E-181 was validated on all permits, given the actual county totals, not on reform increments. District ranges for the homes a reform adds are likely too narrow (limit 57).
+- **Baseline range mapping.** Errors are measured on log(homes + 1) but applied to the median without the + 1. Testing the consistent mapping is deferred (limit 58).
+- **Zoning layers with terms pending.** Two Pennsylvania layers, Snyder and Union counties, are used as zoning siblings although their terms are still marked pending (limit 60).
+- **Site lens.** The Site lens reads lot size only. Terrain is not assessed (limit 61).
+- **Transit-oriented prior.** The transit-oriented rate's range rests mainly on Auckland. Null results set only its lower end, and its ramp has no entitlement delay, so it likely leans high (limit 59).
+- **Survey readings.** Market-context readings from surveys are shown without standard errors (docs/DATA_PROVENANCE.md, "Market context readings").
+- **Fiscal effects.** Local fiscal effects (tax revenue, school and service costs) are not estimated. Every brief now says so.
+- **Forecast ledger.** `validation/forecast_ledger.jsonl` is an append-only record of each published forecast's run ID, date, file SHA-256 and model code hash (`python -m pipeline.forecast_ledger`, checked by `make test`).
+- **Wording.** The law package's durability scan is described in the briefs as a scan for "limiting practices", local practices that can blunt a permission. Labels quoted verbatim from the law package's and lens register's records keep their recorded wording.
 
 # Dependency Licenses
 
