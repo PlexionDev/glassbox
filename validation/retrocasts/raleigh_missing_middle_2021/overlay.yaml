@@ -13,37 +13,10 @@
 version: retrocast-refit-raleigh_missing_middle_2021
 # D-253 (Paul, 2026-10-21): facts allowed, settings blocked. The 11 general values were model settings and are removed;
 # every model setting comes from production (the comments above describe the D-210 overlay, whose settings are gone).
-# Pending Paul (fact or setting): see docs/FRESH-CASE-OVERLAY-FIELDS.md.
-status: "pending: Paul reviews the field classes (docs/FRESH-CASE-OVERLAY-FIELDS.md, D-253); model settings removed, every setting now comes from production"
+# D-255 (Paul, 2026-10-21): final classification in docs/FRESH-CASE-OVERLAY-FIELDS.md; the single-family-only share is a
+# setting (production's value), and only case facts production can consume stay here.
+status: "pending: D-255 final classification for Paul (docs/FRESH-CASE-OVERLAY-FIELDS.md); the pre-cutoff ADU rate cannot yet be computed strictly as published, so no pre-registration"
 parameters:
-  - id: place_sf_only_share
-    label: Raleigh single-family lots where TC-5-20 newly allows a 2-unit building by right (blind derivation from the ordinance text, proposed)
-    value: 0.6
-    distribution: { type: triangular, min: 0.24, mode: 0.6, max: 0.96 }
-    units: share of single-family lots
-    source: >-
-      Blind derivation (2026-10-19) by a separate reviewer barred from this repository and from outcomes, from the
-      TC-5-20 ordinance as presented for adoption (City Council, 2021-07-06; redline of the UDO, whose struck text
-      gives the pre-reform rules), the Planning Commission certified recommendation CR# 13018 with its staff report
-      (2021-05-25) and the 2030 Comprehensive Plan land-use section (2019). Channel: two-unit living becomes permitted
-      by right on any lot that meets the detached-house minimums, or is a lawful lot of record, in R-2, R-4, R-6 and
-      R-10 (not R-1); before, R-2 and R-4 allowed it only in conservation developments and the 6 and 10 units-per-acre
-      caps needed about 14,500 sq ft (R-6) or 8,700 sq ft (R-10) for two units. Factors (all judged; the 2016 parcel
-      count in the Comprehensive Plan only frames them): single-family lots zoned R-2 to R-10 rather than R-1, planned or mixed-use districts 0.75-0.92 (0.85);
-      not blocked by conditional-use zoning conditions 0.65-0.92 (0.80); meeting the dimensional standards or a lot of
-      record 0.85-0.99 (0.95); not already able to hold two units 0.92-0.98 (0.95). Blind P10 / P50 / P90 = 40% / 60% /
-      80%, fitted here as a triangular distribution with those quantiles (min 0.24, mode 0.60, max 0.96; P10 0.40,
-      P90 0.80); the fitted maximum lies above the product of the factor maxima (0.82) and the minimum below the
-      product of the minima (0.38), the price of matching the reviewer's 80% range with a triangle.
-    citation: validation/retrocasts/raleigh_missing_middle_2021/blind_overlay_derivation.md (sources listed there)
-    rationale: >-
-      Counts duplexes as 2-unit buildings (Census BPS counts a building with two units as a 2-unit building unless its
-      units have ground-to-roof walls and separate utilities, when each is a 1-unit attached house; the share of
-      side-by-side duplexes tabulated that way is unknown, which would make the model run high against the measure).
-      Private covenants are not zoning and are not counted (would lower the share). No pre-2021 count of lots by
-      zoning district was found, so the range is wide.
-    evidence: judgment
-    last_reviewed: 2026-10-19
   - id: parking_spaces_required_per_unit
     label: Parking spaces Raleigh's zoning required per home before TC-11-21 (single- and two-unit living)
     value: 2

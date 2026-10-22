@@ -1,6 +1,9 @@
 // D-252: a retrocast cannot silently pick up override settings (cli/override-settings.ts).
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { factsFor, OVERRIDE_LABEL, overridingPins, settingsFor } from "../../cli/override-settings.ts";
 
 test("no overlay and no flag: production settings", () => {
@@ -43,7 +46,12 @@ test("D-253: case facts are not overrides; pending fields and settings still are
 });
 
 test("D-253: pending fields are not facts for their case", () => {
-  assert.ok(factsFor("raleigh_missing_middle_2021").has("parking_spaces_required_per_unit"));
-  assert.ok(!factsFor("grand_rapids_housing_now_2018").has("parking_spaces_required_per_unit"));
-  assert.ok(!factsFor(undefined).has("place_sf_only_share"));
+  const dir = mkdtempSync(join(tmpdir(), "classes-"));
+  const f = join(dir, "classes.json");
+  writeFileSync(f, JSON.stringify({ facts: { parking_spaces_required_per_unit: "x", zone_list: "y" }, ambiguous_pending_paul: { "parking_spaces_required_per_unit@case_b": "z", zone_list: "w" } }));
+  assert.ok(factsFor("case_a", f).has("parking_spaces_required_per_unit"));
+  assert.ok(!factsFor("case_b", f).has("parking_spaces_required_per_unit"));
+  assert.ok(!factsFor(undefined, f).has("zone_list"));
+  // D-255: the repository's classes are final (nothing pending); the single-family-only share is a setting.
+  assert.ok(!factsFor("raleigh_missing_middle_2021").has("place_sf_only_share"));
 });
