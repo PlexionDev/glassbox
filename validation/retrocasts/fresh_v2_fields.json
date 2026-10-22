@@ -1,6 +1,6 @@
 {
  "description": "Protocol v2 fields of the two fresh-case pre-registrations (docs/VALIDATION-PROTOCOL-V2.md section 11: `make prereg-fresh` writes registration files, so they carry the v2 fields). pipeline/prereg_fresh.py `v2_fields` builds each case's `registration_v2` object from this file, the case file, the as-of record and validation/protocol_v2.json; `make prereg-fresh` refuses before any model run unless it passes pipeline.protocol_v2 check_registration. Settings only: no forecast, outcome or sealed value is here or read to build it.",
- "decision": "D-270; verdict rule per Paul's ruling of 2026-10-22 (recorded as D-273): D-083 decides, protocol v2 shown beside it (D-243); experiment ids and label await Paul's ruling",
+ "decision": "D-270; experiment ids and label approved (Paul, 2026-10-22, D-275); verdict rule per Paul's ruling of 2026-10-22 (D-273): D-083 decides, protocol v2 shown beside it (D-243)",
  "common": {
   "label": "historical_forecast",
   "label_basis": "the forecast uses only inputs cut at the as-of date (pipeline.retrocast build); no realized path after it is supplied",

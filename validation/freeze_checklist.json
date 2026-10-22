@@ -7,57 +7,65 @@
    "item": 1,
    "text": "Stage D's open items are closed",
    "status": "done",
-   "evidence": "TUNING-PROGRAM.md marks it done: E-055, E-048, E-069, bias disclosed; E-105 diagnosed, not adopted (D-142) ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225)",
-   "freeze3_review": "Holds for freeze-3 (D-270): baseline bias still disclosed (limit 23, D-202); nothing since D-225 reopens Stage D. Paul's re-confirmation requested (A1)."
+   "evidence": "TUNING-PROGRAM.md marks it done: E-055, E-048, E-069, bias disclosed; E-105 diagnosed, not adopted (D-142) ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225) ; confirmed for freeze-3 (Paul, 2026-10-22, D-275)",
+   "freeze3_review": "Confirmed for freeze-3 by Paul (2026-10-22, D-275: \"A1: confirm items 1–8\"); review notes in docs/FREEZE-3-PLAN.md section 1.",
+   "freeze3": "confirmed"
   },
   {
    "item": 2,
    "text": "E-056 is decided",
    "status": "done",
-   "evidence": "TUNING-PROGRAM.md marks it done ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225)",
-   "freeze3_review": "Holds for freeze-3 (D-270): unchanged. Re-confirmation requested (A1)."
+   "evidence": "TUNING-PROGRAM.md marks it done ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225) ; confirmed for freeze-3 (Paul, 2026-10-22, D-275)",
+   "freeze3_review": "Confirmed for freeze-3 by Paul (2026-10-22, D-275: \"A1: confirm items 1–8\"); review notes in docs/FREEZE-3-PLAN.md section 1.",
+   "freeze3": "confirmed"
   },
   {
    "item": 3,
    "text": "The tuning cases are scored: California, Minneapolis, New Hampshire, Houston, Portland, Austin",
    "status": "done",
-   "evidence": "TUNING-PROGRAM.md marks it done; validation/calibration_card.json ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225)",
-   "freeze3_review": "Holds for freeze-3 (D-270): verdicts stand; D-252 only labelled the earlier retrocasts and added the production-settings guard. Re-confirmation requested (A1)."
+   "evidence": "TUNING-PROGRAM.md marks it done; validation/calibration_card.json ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225) ; confirmed for freeze-3 (Paul, 2026-10-22, D-275)",
+   "freeze3_review": "Confirmed for freeze-3 by Paul (2026-10-22, D-275: \"A1: confirm items 1–8\"); review notes in docs/FREEZE-3-PLAN.md section 1.",
+   "freeze3": "confirmed"
   },
   {
    "item": 4,
    "text": "The County Business Patterns test is run",
    "status": "done",
-   "evidence": "TUNING-PROGRAM.md marks it done: E-070 held, Stage F closed (D-097) ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225)",
-   "freeze3_review": "Holds for freeze-3 (D-270): unchanged (E-070, D-097). Re-confirmation requested (A1)."
+   "evidence": "TUNING-PROGRAM.md marks it done: E-070 held, Stage F closed (D-097) ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225) ; confirmed for freeze-3 (Paul, 2026-10-22, D-275)",
+   "freeze3_review": "Confirmed for freeze-3 by Paul (2026-10-22, D-275: \"A1: confirm items 1–8\"); review notes in docs/FREEZE-3-PLAN.md section 1.",
+   "freeze3": "confirmed"
   },
   {
    "item": 5,
    "text": "The lever library is in place (D-103), and every D-priority lever is in the limits register with its bias direction (D-104)",
    "status": "done",
-   "evidence": "TUNING-PROGRAM.md marks it done (D-103, D-104) ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225)",
-   "freeze3_review": "Holds for freeze-3 (D-270): limits 47-51 added since (D-252, D-266, D-268). Re-confirmation requested (A1)."
+   "evidence": "TUNING-PROGRAM.md marks it done (D-103, D-104) ; reconfirmed after 2026-10-19 changes (Paul sign-off, D-225) ; confirmed for freeze-3 (Paul, 2026-10-22, D-275)",
+   "freeze3_review": "Confirmed for freeze-3 by Paul (2026-10-22, D-275: \"A1: confirm items 1–8\"); review notes in docs/FREEZE-3-PLAN.md section 1.",
+   "freeze3": "confirmed"
   },
   {
    "item": 6,
    "text": "P1 levers 1-5 implemented (commercial land, lot-size caps, shot clocks with third-party review, single-stair, manufactured/modular), each statute-verified, pre-registered, reviewed, evidence-graded, cross-checked where data allow and golden-checked",
    "status": "done",
-   "evidence": "Paul sign-off 2026-10-19 (D-225); evidence validation/freeze_checklist_proposal.md item 6: D-111, D-114, D-116, D-119, D-121, D-122 to D-126; statute checks pass",
-   "freeze3_review": "Holds for freeze-3 (D-270): D-239 (commercial land without ACS) and D-247 (TOD frequent-bus provenance) are disclosed fixes, golden-checked when made and re-checked under item 9. Re-confirmation requested (A1)."
+   "evidence": "Paul sign-off 2026-10-19 (D-225); evidence validation/freeze_checklist_proposal.md item 6: D-111, D-114, D-116, D-119, D-121, D-122 to D-126; statute checks pass ; confirmed for freeze-3 (Paul, 2026-10-22, D-275)",
+   "freeze3_review": "Confirmed for freeze-3 by Paul (2026-10-22, D-275: \"A1: confirm items 1–8\"); review notes in docs/FREEZE-3-PLAN.md section 1.",
+   "freeze3": "confirmed"
   },
   {
    "item": 7,
    "text": "The missing-middle re-tune on the scored tuning cases is run and decided (adopted only if it beats the current model leave-one-case-out; includes the Austin SF-3 double count)",
    "status": "done",
-   "evidence": "Paul sign-off 2026-10-19 (D-225): done by decision; E-074 passed leave-one-case-out with the Austin SF-3 fix and is held as a validity deviation (D-113); measure mismatch post-freeze; disclosures closed (D-222, D-223)",
-   "freeze3_review": "Holds for freeze-3 (D-270): E-074 held (D-113); the cost fix went to P6 (D-251), disclosed future work (D-266). Re-confirmation requested (A1)."
+   "evidence": "Paul sign-off 2026-10-19 (D-225): done by decision; E-074 passed leave-one-case-out with the Austin SF-3 fix and is held as a validity deviation (D-113); measure mismatch post-freeze; disclosures closed (D-222, D-223) ; confirmed for freeze-3 (Paul, 2026-10-22, D-275)",
+   "freeze3_review": "Confirmed for freeze-3 by Paul (2026-10-22, D-275: \"A1: confirm items 1–8\"); review notes in docs/FREEZE-3-PLAN.md section 1.",
+   "freeze3": "confirmed"
   },
   {
    "item": 8,
    "text": "The model-changing weakness fixes are done: W1 evidence base, W2 permit-level truth, W4 Pennsylvania implementation tracker, W6 rent and price module or an explicit 'not estimated'",
    "status": "done",
-   "evidence": "Paul sign-off 2026-10-19 (D-225): W1 done by decision (sigma centre kept; K1 range widening E-166 pre-registered, D-224, result recorded either way); W2 done where available (D-107); W4 done (D-109); W6 done (D-117, D-222 lever 'not estimated')",
-   "freeze3_review": "Holds for freeze-3 (D-270): D-256 (mortgage spread from FHFA's National Mortgage Database) is a disclosed source fix within W1; W2, W4, W6 unchanged. Re-confirmation requested (A1)."
+   "evidence": "Paul sign-off 2026-10-19 (D-225): W1 done by decision (sigma centre kept; K1 range widening E-166 pre-registered, D-224, result recorded either way); W2 done where available (D-107); W4 done (D-109); W6 done (D-117, D-222 lever 'not estimated') ; confirmed for freeze-3 (Paul, 2026-10-22, D-275)",
+   "freeze3_review": "Confirmed for freeze-3 by Paul (2026-10-22, D-275: \"A1: confirm items 1–8\"); review notes in docs/FREEZE-3-PLAN.md section 1.",
+   "freeze3": "confirmed"
   },
   {
    "item": 9,
