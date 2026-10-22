@@ -416,3 +416,18 @@ def test_empty_rows_and_sealed_scoreboard_b_estimates():
     assert any("scoreboard B" in e for e in P.check_registration(reg))
     reg = good_reg() | {"blind_test": "yes"}
     assert any("blind_test" in e for e in P.check_registration(reg))
+
+
+def test_scan_checks_a_fresh_pre_registrations_nested_v2_block(tmp_path):
+    """D-270: prereg.json keeps D-083's top-level label "fresh"; its v2 registration is `registration_v2`."""
+    root = make_repo(tmp_path)
+    d = root / "validation/retrocasts/fresh_case"
+    d.mkdir(parents=True)
+    (d / "prereg.json").write_text(json.dumps({"label": "fresh", "case_id": "fresh_case"}))
+    assert any("fresh_case/prereg.json" in e for e in P.scan(root))  # no nested block: checked whole, fails
+    reg = good_reg()
+    (d / "prereg.json").write_text(json.dumps({"label": "fresh", "case_id": "fresh_case", "registration_v2": reg}))
+    assert P.scan(root) == []
+    bad = {**reg, "label": "fresh"}
+    (d / "prereg.json").write_text(json.dumps({"label": "fresh", "registration_v2": bad}))
+    assert any("fresh_case/prereg.json" in e and "label" in e for e in P.scan(root))

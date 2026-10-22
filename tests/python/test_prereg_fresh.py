@@ -450,7 +450,7 @@ def test_fresh_overlays_hold_only_consumable_case_facts():
     assert gr["parameters"] == []
     rec = json.loads((R.ROOT / "validation/overlay_field_classes.json").read_text())["recorded_case_facts_not_consumed"][F.CASE_IDS[1]]
     assert (rec["parking_two_family_per_unit"]["value"], rec["parking_multiple_family_per_unit"]["value"]) == (2.0, 1.5)
-    assert ra.get("status") and gr.get("status")  # both stay pending: pre-registration refused until Paul's final review
+    assert "status" not in ra and "status" not in gr  # both approved as they stand, case facts only (D-275)
 
 
 def test_refuses_without_a_committed_effect_estimation_spec(syn):
@@ -498,3 +498,49 @@ def test_a_candidate_tag_is_not_a_freeze_and_may_share_the_freeze_commit(syn):
     summary, calls = _run(repo)  # the real tag plus a candidate on the same commit
     assert calls.prereg == list(F.CASE_IDS)
     assert R.freeze_tag_of(_git(repo, "rev-parse", "model-freeze-synthetic^{commit}"), repo) == "model-freeze-synthetic"
+
+
+# --- Protocol v2 fields (P7 section 11; D-270) ----------------------------------------------------------------------
+def test_each_pre_registration_carries_v2_fields_that_pass_p7s_check(syn):
+    from pipeline import protocol_v2 as P2
+    repo = syn()
+    _run(repo)
+    for c in F.CASE_IDS:
+        doc = json.loads((repo / f"validation/retrocasts/{c}/prereg.json").read_text())
+        assert doc["label"] == "fresh"  # D-083's label stays at the top level; the v2 registration is nested
+        reg = P2.registration_of(doc)
+        assert reg is doc["registration_v2"] and P2.check_registration(reg) == []
+        assert reg["blind_test"] == "P9" and reg["gate"] == "report_only" and reg["adequacy"]["pass_possible"] is None
+        assert reg["holdout"]["episodes"][0]["id"] == c and reg["holdout"]["episodes"][0]["status"] == "sealed"
+        assert all(y > reg["holdout"]["episodes"][0]["reform_year"] for y in reg["holdout"]["episodes"][0]["post_years"])
+
+
+def test_refuses_before_any_model_run_when_the_v2_fields_fail(syn):
+    repo = syn()
+    p = repo / F.V2_FIELDS
+    spec = json.loads(p.read_text())
+    spec["common"]["gate"] = "noninferiority"  # v2 gating: against D-273 (D-083 decides) and unreachable under P7
+    p.write_text(json.dumps(spec))
+    _commit_and_tag(repo, "model-freeze-9")
+    _refused(repo, "protocol v2 registration check fails", "model-freeze-9")
+
+
+def test_the_real_cases_v2_fields_pass_without_reading_a_value():
+    """Settings, case files and the committed as-of records' table statuses only."""
+    from pipeline import protocol_v2 as P2
+    for c in F.CASE_IDS:
+        rec = json.loads((R.CASE_OUT / c / F.RECORD).read_text())
+        reg = F.v2_fields(R.load_case(c), rec["tables"], "2026-10-22", None)
+        assert F.v2_problems(reg, c) == []
+        assert reg["test_set"]["state_fips"][0] in P2.load_protocol()["sealing"]["masked_state_fips"]  # hence blind_test P9
+        not_rt = [t for t, v in rec["tables"].items() if v["status"] != "real_time"]
+        assert reg["vintage_label"] == ("revised-history diagnostic" if not_rt else "strict")
+        assert reg["draft"]["sha256"] == F.sha256_file(R.ROOT / reg["draft"]["path"])
+
+
+def test_v2_never_gates_d083_decides():
+    """Paul 2026-10-22 (D-273): D-083's rule is the verdict; v2 is reported beside it."""
+    rec = json.loads((R.CASE_OUT / F.CASE_IDS[0] / F.RECORD).read_text())
+    reg = F.v2_fields(R.load_case(F.CASE_IDS[0]), rec["tables"], "2026-10-22", None)
+    assert reg["gate"] == "report_only" and reg["gating"] == [] and "D-083" in reg["verdict"]
+    assert any("never gating" in e for e in F.v2_problems({**reg, "gating": ["A"]}, F.CASE_IDS[0]))

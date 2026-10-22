@@ -144,7 +144,7 @@ Recorded on 2026-10-22 under Paul's ruling: an item that needs reform-episode ev
 | Mismatch 8 | Lot-split counts on one stage and exposure base | Not started |
 | Mismatch 9 | Florida's homes under construction converted to permits | Not started |
 | Mismatch 10 | Houston's reference rate measured, not judged | Not started |
-| P5 response benchmark and P6 developer-choice layer | The response comparison itself | P5's register is frozen (D-264); the P6 cutoff (D-259) stands |
+| P5 response benchmark and P6 developer-choice layer | The response comparison itself | P5's register is frozen (D-264); shelved for freeze-3, replacing the P6 cutoff of D-259 (D-275) |
 
 ## Decisions for Paul
 1. **Zoning default for 5+ on ordinary single-family lots:** keep "forbidden by default" (current ruling) or change to "relief path, very low evidence-based odds" per the outside review.

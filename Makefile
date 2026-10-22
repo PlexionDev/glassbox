@@ -8,6 +8,7 @@
 #   make validate     cross-validation on the tuning sets: hide-one-county / hide-one-state errors, maps of misses (D-057)
 #   make final-accuracy   score the locked ~20% test set once, the ADU set (D-082) included; refuses before the freeze tag (D-057, D-229)
 #   make freeze-regenerate  at the freeze tag only: remake every published run, brief and bundle and check their code hash (D-229)
+#   make freeze-regenerate-dry-run  the same on HEAD without a tag (rehearsal; D-270)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a), the D-157 no-inspection scan of the records and the law package's rules
 #   make law-data     the Pennsylvania law corpus for the law package (official texts, about 5 MB; D-186)
 #   make law-starter  Pennsylvania ADU and missing-middle starter bills: Word, PDF with an impact appendix from one run each (D-192)
@@ -49,7 +50,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -258,6 +259,11 @@ final-accuracy:
 # check that their code hash is the tag's (validation/freeze_regeneration.json). Refuses before the tag.
 freeze-regenerate:
 	uv run --frozen python -m pipeline.freeze_regenerate
+
+# Rehearsal of the same steps and checks without a tag (D-270): record in outputs/freeze_regenerate/dry_run.json;
+# restore the remade files afterwards (git checkout -- docs app/public/bundles && git clean -fd -- docs/generated app/public/bundles).
+freeze-regenerate-dry-run:
+	uv run --frozen python -m pipeline.freeze_regenerate --dry-run
 
 # Turbocharger T1 (D-240): option economics for PA and NH (economics only; nothing adopted, production untouched).
 turbo-t1:

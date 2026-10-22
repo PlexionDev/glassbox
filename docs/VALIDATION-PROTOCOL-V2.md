@@ -282,7 +282,7 @@ It never reads an outcome, a forecast or a score. A test (`test_adequacy_reads_s
   - A test set whose `state_fips` includes a masked state fails, unless it is a P9 blind test.
   - A holdout naming one fails unless the registration is a P9 blind test of the model freeze (`blind_test: "P9"`).
 - **How the thresholds were set.** Every threshold here was set from sampling arguments and episode structure. None of those cases' values was read: no output, outcome or forecast of any masked state or sealed case was opened for this protocol.
-- **The fresh-case pre-registrations are covered too.** `make prereg-fresh` writes validation/retrocasts/<case>/prereg.json, which is a new registration file. The scan checks it, so at freeze time those registrations must carry the v2 fields.
+- **The fresh-case pre-registrations are covered too.** `make prereg-fresh` writes validation/retrocasts/<case>/prereg.json, which is a new registration file. The scan checks it, so at freeze time those registrations must carry the v2 fields. They carry them in a `registration_v2` object, because the file's top-level `label` is D-083's "fresh"; the scan checks that object, and a file without it is checked whole (D-270). The fields come from validation/retrocasts/fresh_v2_fields.json, and `make prereg-fresh` refuses before any model run unless they pass.
 
 ## 12. Registration fields
 
