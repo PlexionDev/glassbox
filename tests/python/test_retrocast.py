@@ -2,6 +2,7 @@
 
 import datetime as dt
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -716,3 +717,55 @@ def test_timestamp_verify_records_the_upgrade_step(tmp_path, monkeypatch):
     R.timestamp_verify("c")
     rec = json.loads((case / R.TIMESTAMP_RECORD).read_text())
     assert rec["ots"]["status_at_creation"] == "pending" and rec["ots"]["upgrade"]["status"] == "bitcoin_attested_unchecked"
+
+
+# --- D-275 (A3): the fresh-case run without the ADU component ---------------------------------------------------------
+def test_run_command_adds_the_no_adu_option_only_for_a_fresh_case_with_a_truncated_adu_table():
+    tmp_path = R.ROOT / "outputs/tests/no_adu_cmd"
+    tmp_path.mkdir(parents=True, exist_ok=True)
+
+    def cmd(label, status):
+        (tmp_path / "asof_manifest.json").write_text(json.dumps({"tables": {"ca_adu_county_year": {"status": status}}}))
+        case = {"id": "raleigh_missing_middle_2021", "label": label, "state": "37", "as_of_date": "2020-12-31", "horizon_start_year": 2021, "forecast": {"geography": "state", "measure": "baseline"}}
+        return R.run_command(case, tmp_path, R.ROOT / "outputs/x", R.CASE_OUT / "x")
+    assert "--fresh-without-adu" in cmd("fresh", "truncated_current")
+    assert "--fresh-without-adu" not in cmd("fresh", "real_time")
+    assert "--fresh-without-adu" not in cmd("tuning", "truncated_current")
+
+
+def test_the_no_adu_option_changes_no_scored_2_4_unit_total():
+    """On a tuning case whose outcomes are open (Minneapolis, place 2-4 unit structure): the same as-of run with and
+    without the ADU component gives byte-identical scored blocks (place.structure_2_4) and every other scenario;
+    only the ADU outputs move (to zero), and the run is stamped. Fresh cases are never run here."""
+    import subprocess
+    case_id = "mpls_2040_2019"
+    data = R.ROOT / "data/asof" / case_id
+    if not (data / "asof_manifest.json").exists():
+        pytest.skip("Minneapolis as-of folder not built (make data)")
+    out = R.ROOT / "outputs/tests/no_adu"
+    base = ["node", "cli/run.ts", "--state", "27", "--as-of", "2019-11-07", "--data-dir", str(data.relative_to(R.ROOT)),
+            "--refit", f"validation/retrocasts/{case_id}", "--sensitivity", "skip", "--set", "horizon_start_year=2020",
+            "--place", "2743000", "--place-county", "27053", "--place-structure", "2-4", "--set", "middle_max_units=3",
+            "--draws", "200", "--override-settings", "no-ADU equivalence test (D-275)"]
+    runs = {}
+    for name, extra, env in (("with", [], {}), ("without", ["--fresh-without-adu"], {"GLASSBOX_NO_ADU_EQUIVALENCE_TEST": case_id})):
+        p = subprocess.run([*base, *extra, "--out-dir", str((out / name).relative_to(R.ROOT))], cwd=R.ROOT, capture_output=True, text=True,
+                           env={**os.environ, **env})
+        assert p.returncode == 0, p.stderr[-500:]
+        runs[name] = json.loads((out / name / "run_27.json").read_text())
+    a, b = runs["with"], runs["without"]
+    assert a["place"]["structure_2_4"] == b["place"]["structure_2_4"]  # the scored with-reform 2-4 unit total and its parts
+    assert {k: v for k, v in a["place"]["scenarios"].items() if k != "adu_benchmark"} == {k: v for k, v in b["place"]["scenarios"].items() if k != "adu_benchmark"}
+    sa, sb = ({s["scenario"]: s for s in r["scenarios"]} for r in (a, b))
+    assert {k: v for k, v in sa.items() if not k.startswith("adu")} == {k: v for k, v in sb.items() if not k.startswith("adu")}
+    assert sb["adu_benchmark"]["increment_vs_baseline"]["five_year_total"]["p90"] == 0
+    assert b["as_of"]["adu_component"]["status"] == "omitted" and "equivalence_test" in b["as_of"]["adu_component"]
+    assert "adu_component" not in a["as_of"] and "--fresh-without-adu" in b["reproduce"]["command"] and a["run_id"] != b["run_id"]
+    assert sb["adu_benchmark"]["omitted"].startswith("omitted") and "omitted" not in sa["adu_benchmark"]
+    assert b["place"]["scenarios"]["adu_benchmark"]["omitted"] and "not read" in b["as_of"]["tables_not_real_time"]["ca_adu_county_year"]
+
+
+def test_the_no_adu_option_refuses_outside_its_one_use():
+    import subprocess
+    p = subprocess.run(["node", "cli/run.ts", "--state", "42", "--fresh-without-adu", "--sensitivity", "skip"], cwd=R.ROOT, capture_output=True, text=True)
+    assert p.returncode != 0 and "only for an as-of retrocast run" in p.stderr

@@ -186,6 +186,12 @@ def place_county(place: dict) -> str:
     return place.get("primary_county") or place["county"]
 
 
+def _asof_table_status(data: Path, table: str) -> str | None:
+    """A table's status in an as-of folder's manifest (None without a manifest or the table)."""
+    man = data / "asof_manifest.json"
+    return ((json.loads(man.read_text()).get("tables") or {}).get(table) or {}).get("status") if man.exists() else None
+
+
 def run_command(case: dict, data: Path, run_dir: Path, dest: Path) -> list[str]:
     """The as-of model run behind a pre-registration."""
     cmd = ["node", "cli/run.ts", "--state", case["state"], "--as-of", case["as_of_date"], "--data-dir", str(data.relative_to(ROOT)),
@@ -200,6 +206,9 @@ def run_command(case: dict, data: Path, run_dir: Path, dest: Path) -> list[str]:
             cmd += ["--place-structure", case["place"]["structure"]]
         if case["place"].get("components"):
             cmd += ["--place-components", ",".join(case["place"]["components"])]
+    fresh_ids = {c["id"] for c in json.loads(FRESH.read_text()).get("cases", [])} if FRESH.exists() else set()
+    if case.get("label") == "fresh" and case.get("id") in fresh_ids and _asof_table_status(data, "ca_adu_county_year") == "truncated_current":
+        cmd += ["--fresh-without-adu"]  # D-275 (A3): D-255 bars the pre-cutoff ADU rate; the scored total has no ADU term
     for k, val in (case.get("pins") or {}).items():  # case-level settings, e.g. the benchmark's unit cap
         cmd += ["--set", f"{k}={val}"]
     if case["forecast"].get("years"):

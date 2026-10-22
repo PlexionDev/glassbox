@@ -33,6 +33,7 @@ import { basisPlaces, districtIncrements, placeSplitShares, type E181County } fr
 import type { Grid } from "./district-split-e181.ts";
 import { impliedResponse as feeResponse } from "./fee-response.ts";
 import { noticeFor, suppressTerminal } from "./no-inspection.ts";
+import { freshWithoutAdu, noAduStamp } from "./fresh-no-adu.ts";
 import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
 import {
   alignCounties,
@@ -239,6 +240,9 @@ const { values } = parseArgs({ options: {
   // Which components a city's with-reform 2–4 total includes (default both): a reform without a parking change
   // (Grand Rapids) leaves parking out.
   "place-components": { type: "string", default: "missing_middle,parking" },
+  // D-275 (A3): a fresh case whose as-of California ADU table is truncated_current (D-255) runs without the ADU
+  // component (cli/fresh-no-adu.ts); stamped in the run's provenance and part of the run ID.
+  "fresh-without-adu": { type: "boolean", default: false },
   // Sobol panel (E-061, D-086): write first- and total-order indices for the parking and fee scenarios to this path and
   // exit (production settings only; precomputed by cli/sobol.ts, never computed live).
   sobol: { type: "string" },
@@ -718,6 +722,8 @@ async function main(): Promise<void> {
   const caseId = REFIT ? basename(REFIT.replace(/\/+$/, "")) : undefined;
   if (caseId && asOf && asOf.case_id !== caseId) throw new Error(`--refit ${REFIT}: case ${caseId} is not the as-of build's case ${asOf.case_id} (D-253)`);
   const freshIds = REFIT ? (JSON.parse(readFileSync("validation/retrocasts/fresh_cases.json", "utf8")) as { cases: { id: string }[] }).cases.map((c) => c.id) : [];
+  const NO_ADU = freshWithoutAdu({ flag: !!values["fresh-without-adu"], asOf: !!asOf, caseId, freshIds,
+    aduTableStatus: asOf?.tables["ca_adu_county_year"]?.status, equivalenceTest: process.env.GLASSBOX_NO_ADU_EQUIVALENCE_TEST });
   const caseFacts = REFIT ? new Set([...factsFor(caseId)].filter((id) => OVERLAY_RULE_FIXED.has(id))) : new Set<string>();
   SETTINGS = settingsFor(OVERLAY_IDS || pinnedOverrides.length ? { replaced: OVERLAY_IDS?.replaced ?? [], added: OVERLAY_IDS?.added ?? [], pinned: pinnedOverrides } : undefined, values["override-settings"], REFIT ? `--refit ${REFIT}` : "this run",
     { facts: caseFacts, fresh: !!caseId && freshIds.includes(caseId) });
@@ -1297,7 +1303,7 @@ async function main(): Promise<void> {
     return [rows[0]!.county_name.replace(/ County$/, ""), { geoid: g, scaler: Number.isFinite(v1) && v1 > 0 ? v1 / refValuation1 : 1 }];
   }));
   const rateFor = (y: number) => (rates.find((r) => Number(r.year) === y)?.ust_10y_pct ?? rateRow.ust_10y_pct!) / 100;
-  const aduCalibration: AduCalibration[] = assertAduTuningRows((await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
+  const aduCalibration: AduCalibration[] = NO_ADU.on ? [] : assertAduTuningRows((await read<{ county_name: string; year: number; adu_permits: unknown }>("ca_adu_county_year", ["county_name", "year", "adu_permits"]))
     // As of a past date: whatever county-years the as-of build kept (it drops every year after the cutoff).
     .filter((r) => (asOf ? true : [2022, 2023].includes(Number(r.year))) && !lockedUptake.has(r.county_name)), "run.ts ADU calibration")
     .flatMap((r) => calRow(r.county_name, Number(r.adu_permits ?? 0), Number(r.year)));
@@ -1314,6 +1320,9 @@ async function main(): Promise<void> {
   const usePrior = !!refitAdded && Object.values(priorIds).every((id) => refitAdded.parameters.some((q) => q.id === id));
   if (usePrior && aduCalibration.length) throw new Error("refit gives ADU prior rates but the as-of data still has California ADU permits; use one or the other");
   if (usePrior) for (const name of caByName.keys()) if (!lockedUptake.has(name)) aduCalibration.push(...calRow(name, 0, lastYear));
+  // D-275 (A3): without the ADU component, zero-permit rows for the tuning counties give an uptake level of zero.
+  if (NO_ADU.on && usePrior) throw new Error("--fresh-without-adu: the overlay gives ADU prior rates; use one or the other");
+  if (NO_ADU.on) for (const name of caByName.keys()) if (!lockedUptake.has(name)) aduCalibration.push(...calRow(name, 0, lastYear));
   // E-054 (D-076): the benchmark's level is fitted on the detached share of California's ADU permits. The share is
   // post-2017 survey evidence, so an as-of run applies it only if the case's overlay sets it (pre-cutoff evidence);
   // the other-types variant likewise runs as of a past date only when the overlay sets its shares.
@@ -1322,7 +1331,7 @@ async function main(): Promise<void> {
   const detachedShareFor = (p: Draws) => (typesAllowed ? normalizedAduShares(p).adu_detached_share_ca : undefined);
   // D-255: a fresh case's pre-cutoff ADU rate must come from data as published before its cutoff; an as-of build whose
   // California ADU table is today's file cut at the date (truncated-current, later revisions inside) is refused.
-  if (asOf && caseId && freshIds.includes(caseId) && aduCalibration.length && asOf.tables["ca_adu_county_year"]?.status !== "real_time")
+  if (!NO_ADU.on && asOf && caseId && freshIds.includes(caseId) && aduCalibration.length && asOf.tables["ca_adu_county_year"]?.status !== "real_time")
     throw new Error(`${caseId}: the as-of California ADU table is '${asOf.tables["ca_adu_county_year"]?.status ?? "missing"}', not as published before the cutoff; the pre-cutoff ADU rate cannot be computed strictly (D-255)`);
   if (aduCalibration.length === 0) throw new Error(asOf ? "no California ADU permits before the cutoff: the refit overlay needs adu_prior_mature_rate_urban and _not_urban" : "no California ADU calibration rows — run `make data`");
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
@@ -2788,7 +2797,7 @@ async function main(): Promise<void> {
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
-  const drawFlags = (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
+  const drawFlags = (NO_ADU.on ? " --fresh-without-adu" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "");
@@ -2918,8 +2927,9 @@ async function main(): Promise<void> {
     assumptions_versions: files.map((f) => f.version),
     state_fips: stateFips,
     ...(asOf ? { as_of: { case_id: asOf.case_id, date: asOf.as_of_date, refit: REFIT, last_year: asOf.last_year,
-      tables_not_real_time: Object.fromEntries(Object.entries(asOf.tables).filter(([, t]) => t.status !== "real_time").map(([k, t]) => [k, `${t.status}: ${t.note}`])),
+      tables_not_real_time: Object.fromEntries(Object.entries(asOf.tables).filter(([, t]) => t.status !== "real_time").map(([k, t]) => [k, `${t.status}: ${t.note}${NO_ADU.on && k === "ca_adu_county_year" ? " (not read: --fresh-without-adu, D-275)" : ""}`])),
       not_run: "demographics (projection inputs postdate the cutoff)",
+      ...(NO_ADU.on ? { adu_component: noAduStamp(NO_ADU) } : {}),
       refit_assumptions: Object.fromEntries(overlayIds.map((id) => [id, "replaced or added by the refit overlay"])),
       fits_used_as_is: [
         "assumptions/*.yaml apart from the overlay's ids: tuned through Stage B, partly on data after the cutoff",
@@ -3293,6 +3303,13 @@ async function main(): Promise<void> {
     if (mfd) tag("manufactured_housing_scenario", mfd.terms.channel === "chassis" ? "the chassis channel (demand absorption; its value-gap cost inputs stay at today's rates, as the run's value-gap block does)"
       : "only the chassis entry in other_variants (marked stress_path); this variant reads the baseline and does not take the stress");
     if (oc) tag("office_conversion_scenario", "every variant and cross-check in this block (rates, credit, demand absorption)");
+  }
+  // D-275 (A3, review): without the ADU component every ADU block says so beside its zeros (not an estimate).
+  if (NO_ADU.on) {
+    const omitted = "omitted (--fresh-without-adu, D-275): zero by construction, not an estimate";
+    const o = out as unknown as { scenarios?: { scenario?: string; omitted?: string }[]; place?: { scenarios?: Record<string, Record<string, unknown>> } };
+    for (const sc of o.scenarios ?? []) if (sc.scenario?.startsWith("adu")) sc.omitted = omitted;
+    for (const [k, v] of Object.entries(o.place?.scenarios ?? {})) if (k.startsWith("adu")) v.omitted = omitted;
   }
   mkdirSync(OUT_DIR, { recursive: true });
   const path = `${OUT_DIR}/run_${stateFips}.json`;
