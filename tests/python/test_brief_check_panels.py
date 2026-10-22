@@ -48,7 +48,7 @@ def test_baseline_only_extract_is_checked(tmp_path):
 
 def test_bundle_build_refuses_a_borrowed_panel():
     src = (ROOT / "app/scripts/build-bundles.ts").read_text()
-    assert "run.sensitivity.computed_for !== run.reproduce?.panel_flags" in src and "built by another run" in src
+    assert "run.sensitivity.computed_for === undefined || run.sensitivity.computed_for !== run.reproduce?.panel_flags" in src and "built by another run" in src
 
 
 def test_run_without_panel_flags_fails(tmp_path):
