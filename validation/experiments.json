@@ -6166,7 +6166,13 @@
    "decision": "reject",
    "note": "Not adopted. Primary gates fail: county 80% interval score 4.39 vs persistence 3.07, bias -0.155 vs 0.097, coverage 61% vs 85% (3-4 units worst: coverage 31%); state level fails on interval score (1.99 vs 1.89) though the missing-middle state rows pass. Pass-through: neither end beats 0.75 (k 1.0 better by 0.7%, inside the 1% margin), centre stays 0.75. Levels rate response vs the current model fails (interval score 3.13 vs 3.04, bias 0.265 vs 0.214). Rate check fails: inside the layer's range in 30 of 42 states (71%; the 42 with stable reporting counties: ME, NH and VT have none) but interval score 1.45 vs the builder rule's 0.87 (layer median change -0.33 vs observed -0.22). No-apartments: pass (by construction: the layer emits no 5+ units on single-family lots). Retrocasts (tuning, informational): better than the current model for Portland (log error -1.34 vs -2.07; interval score 3.52 vs 14.06); California ADUs better on interval score (1.30 vs 3.15) with log errors about equal in size (-0.82 vs +0.77); further for Minneapolis (-2.23 vs -0.35) and Austin (-3.16 vs -0.84). validation/turbo/t3_results.json.",
    "decisions": "D-240",
-   "closed": "2026-10-21"
+   "closed": "2026-10-21",
+   "test_labels": {
+    "rate_check": "conditional_hindcast",
+    "why": "the 2021→2023 rate check gave the layer the realized Treasury yields after its 2019 origin, through 2023 (validation/turbo/t3_prereg.json rate_check.layer); protocol v2 labels (validation/protocol_v2.json `labels`)",
+    "decision": "D-260",
+    "verdict": "label only; the registered verdict (reject) and every number are unchanged"
+   }
   },
   {
    "id": "E-175",
@@ -6365,7 +6371,13 @@
     "rate_inside_share": 0.929,
     "rate_mean_is": 0.9189
    },
-   "note": "Not adopted; the layer is shelved as a disclosed diagnostic (Paul, 2026-10-21). Scored once after the pushed registration (d6ed0ad8, 2026-10-21T12:11:16Z); results record code commit 34589be9 and the registration SHA-256. Primary gates against persistence fail at county level (80% interval score 3.32 vs 3.07; coverage 65% vs 85%, 3-4 units 29%; bias passes, 0.055 vs 0.097); at state level the interval score and coverage pass (1.89 vs 1.89; 87% vs 89%) and bias fails (0.165 vs 0.152, 2-SE guard). Levels rate response vs the current model fails (3.08 vs 3.04). Rate check fails: inside the layer's range in 39 of 42 states (93%) but interval score 0.92 vs the builder rule's 0.87. No-apartments: pass (by construction). Retrocasts (tuning; the three 2-4 cases set the brake): Portland -1.05 vs -2.07, Minneapolis +0.65 vs -0.35, Austin -0.51 vs -0.84, California ADUs -0.33 vs +0.77 (log error, layer vs current model); interval scores Portland 3.34 vs 14.06, Minneapolis 3.44 vs 2.40, Austin 3.07 vs 2.36, California ADUs 0.85 vs 3.15. validation/turbo/t3b_results.json."
+   "note": "Not adopted; the layer is shelved as a disclosed diagnostic (Paul, 2026-10-21). Scored once after the pushed registration (d6ed0ad8, 2026-10-21T12:11:16Z); results record code commit 34589be9 and the registration SHA-256. Primary gates against persistence fail at county level (80% interval score 3.32 vs 3.07; coverage 65% vs 85%, 3-4 units 29%; bias passes, 0.055 vs 0.097); at state level the interval score and coverage pass (1.89 vs 1.89; 87% vs 89%) and bias fails (0.165 vs 0.152, 2-SE guard). Levels rate response vs the current model fails (3.08 vs 3.04). Rate check fails: inside the layer's range in 39 of 42 states (93%) but interval score 0.92 vs the builder rule's 0.87. No-apartments: pass (by construction). Retrocasts (tuning; the three 2-4 cases set the brake): Portland -1.05 vs -2.07, Minneapolis +0.65 vs -0.35, Austin -0.51 vs -0.84, California ADUs -0.33 vs +0.77 (log error, layer vs current model); interval scores Portland 3.34 vs 14.06, Minneapolis 3.44 vs 2.40, Austin 3.07 vs 2.36, California ADUs 0.85 vs 3.15. validation/turbo/t3b_results.json.",
+   "test_labels": {
+    "rate_check": "conditional_hindcast",
+    "why": "the 2021→2023 rate check gave the layer the realized Treasury yields after its 2019 origin, through 2023 (validation/turbo/t3b_prereg.json rate_check.layer); protocol v2 labels (validation/protocol_v2.json `labels`)",
+    "decision": "D-260",
+    "verdict": "label only; the registered verdict (reject) and every number are unchanged"
+   }
   }
  ]
 }

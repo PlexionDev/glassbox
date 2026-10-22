@@ -14,6 +14,9 @@ Usage:  uv run python -m pipeline.experiments render
         uv run python -m pipeline.experiments close E-012 --before '{...}' --after '{...}' \
             --decision keep --note ... [--decisions D-063]
         uv run python -m pipeline.experiments add ...   (open and close in one step, for tuning moves)
+        Protocol v2 (D-243, D-260): from E-179 on, `prereg`, and `add` with role validation or test or with
+        --expected/--rule, need --registration <file>,
+        which must pass pipeline/protocol_v2.py `check` for the id being assigned (validation/protocol_v2.json).
 """
 
 from __future__ import annotations
@@ -92,6 +95,7 @@ def main() -> int:
         p.add_argument("--expected", default="")
         p.add_argument("--rule", default="")
         p.add_argument("--decisions", default="")
+        p.add_argument("--registration", default="", help="protocol v2 registration file (validation/protocol_v2.json)")
         if name == "add":
             p.add_argument("--before", default="{}")
             p.add_argument("--after", default="{}")
@@ -115,6 +119,18 @@ def main() -> int:
              "role": a.role, "change": a.change, "decisions": a.decisions}
         if a.expected or a.rule:
             e |= {"expected": a.expected, "rule": a.rule, "registered": today}
+        from pipeline import protocol_v2 as P
+
+        v2 = int(e["id"][2:]) >= int(P.load_protocol()["first_v2_experiment"][2:])
+        if v2 and (a.cmd == "prereg" or a.role in ("validation", "test") or a.registration or a.expected or a.rule):
+            if not a.registration:
+                raise SystemExit("protocol v2: a registered experiment needs --registration <file> (validation/protocol_v2.json)")
+            reg = json.loads(Path(a.registration).read_text())
+            errs = (["registration is for " + str(reg.get("experiment")) + ", the next id is " + e["id"]]
+                    if reg.get("experiment") != e["id"] else []) + P.check_registration(reg)
+            if errs:
+                raise SystemExit("protocol v2 check failed:\n  " + "\n  ".join(errs))
+            e |= {"protocol": P.PROTOCOL_PATH, "registration": Path(a.registration).resolve().relative_to(ROOT).as_posix()}
         if a.cmd == "add":
             e |= {"before": json.loads(a.before), "after": json.loads(a.after), "decision": a.decision, "note": a.note}
         else:

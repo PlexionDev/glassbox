@@ -82,6 +82,7 @@ Newly legal products get a separate **entry hazard** estimated from newly eligib
 - **Done when:** baseline preservation (exact null recovery), nonnegativity, and aggregation checks pass; the layer is registered and scored under P7 against P5.
 
 ## P7 — Validation protocol v2 (prospective; applies to experiments registered from now on)
+**Status (D-260, 2026-10-21):** written in full and in force: docs/VALIDATION-PROTOCOL-V2.md, rules in validation/protocol_v2.json, checks in pipeline/protocol_v2.py (make test scans every new registration).
 **Two scoreboards:**
 - **A. Observed permitting:** all years, plus pre-specified reform, rate-shock and cost-shock subsets; every building type and county class; weighted interval score with decomposition (width, under/over penalties), median error, share below P10 / above P90, zeros.
 - **B. Additional permits caused by reforms:** compare modeled effects with independently estimated effects (group-time difference-in-differences or synthetic control), modeling the estimate as true effect + identification bias + sampling error; test sensitivity to counterfactual-trend violations.

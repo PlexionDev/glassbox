@@ -1,0 +1,332 @@
+# VALIDATION-PROTOCOL-V2.md: how experiments registered from now on are judged
+
+**Status (2026-10-21, D-260): in force.** This is P7 of docs/MODEL-V2-SPEC.md, written in full before any P5 or P6 score (D-259). Paul approved its thresholds in D-243. It applies to every experiment registered after D-243, from E-179 on.
+
+**What stays the same.**
+- Nothing here reinterprets a past experiment.
+- T3, T3b, E-074, E-177 and every earlier verdict stand under D-211 or D-191.
+- No production number, golden or verdict changes.
+- The one change to a past record is a label (§2.2).
+
+**Files.**
+- `validation/protocol_v2.json`: the machine-readable rules. Every registration references it by path, version and SHA-256.
+- `pipeline/protocol_v2.py`: the shared helpers, in four groups:
+  - scoring;
+  - dependence-aware uncertainty;
+  - verdicts;
+  - the evidence-adequacy check and the registration check.
+- `tests/python/test_protocol_v2.py` (in `make test`): known-answer tests, plus a scan of the repository. The scan fails if any registration made from now on does not pass the check.
+- `pipeline/experiments.py prereg` refuses to open an experiment without `--registration <file>` that passes the check. The same applies to `add` with role validation or test.
+
+Commands:
+```
+uv run --frozen python -m pipeline.protocol_v2 adequacy <draft.json> --write   # before registering: is a PASS possible?
+uv run --frozen python -m pipeline.protocol_v2 check <registration.json>
+uv run --frozen python -m pipeline.protocol_v2 scan                            # every registration in the repository
+```
+
+## 1. Results and the two standards
+
+- **Results.** Each test ends PASS, FAIL or INSUFFICIENT EVIDENCE. A test with several required parts combines them:
+  - FAIL if any part fails;
+  - otherwise INSUFFICIENT EVIDENCE if any part lacks evidence;
+  - otherwise PASS.
+- **Both standards on the scorecard (D-243).** Every v2 result carries the D-211 reading beside it (`scorecard_entry`):
+  - D-211: the fixed practical margin plus the 2-SE guard on the candidate's own paired change, state-clustered; band 70-90% for coverage;
+  - protocol v2: the confidence-bound rule and the 75-85% target.
+- Each standard is labelled. Only the v2 result decides an experiment registered under v2.
+
+## 2. Labels
+
+### 2.1 The three labels
+
+Every registration declares one label:
+
+| Label | Meaning | May claim |
+|---|---|---|
+| **historical forecast** | Only information available at the issue date (origin or as-of date) | Forecast accuracy |
+| **conditional hindcast** | One or more realized paths after the issue date are supplied (for example actual Treasury yields); each is listed in `supplied_paths` | What the forecast would have been given those paths; never accuracy at forecasting them |
+| **pure sensitivity test** | A what-if with no scored comparison to outcomes | Numbers only: no scoreboard result, no adoption verdict (gate `report_only`) |
+
+Rules that go with the labels:
+- **Vintage label.** Each result also carries the P4 vintage label (docs/P4-VINTAGE-AUDIT.md):
+  - **strict** only if every input at every origin was published by its information date;
+  - otherwise **revised-history diagnostic**.
+  - Today no origin in the repository is strict, so every v2 result will carry the revised-history label until P4's follow-ups land.
+- **Pairing.** A candidate and its benchmark are scored under the same label and the same supplied paths.
+
+### 2.2 The earlier 2021→2023 rate test is relabelled a conditional hindcast
+
+- **The test.** T3 (E-174) and T3b (E-178) each ran a "rate check": the state change in 1-4 unit permits from 2021 to 2023.
+- **Why it is a conditional hindcast.** From a 2019 origin, the layer was given the realized Treasury yields through 2023.
+- **What changed.** Both records in validation/experiments.json gain a `test_labels` field (`rate_check: conditional_hindcast`, D-260).
+- **What did not change.** This is a label only:
+  - both verdicts stay "reject";
+  - no number, result file or registration changed;
+  - docs/EXPERIMENTS.md renders the same.
+
+## 3. Scoreboard A: observed permitting
+
+**Outcome.** Census BPS units authorized, by building type (1, 2, 3-4, 5+ units) and in total, for counties and states. Each is scored as a five-year total over origin+1..origin+5 and as each horizon year. The scale is log(units + 1).
+
+**Subsets (pre-specified):**
+- all years;
+- building type: the all-years rows by building type (the building-mix no-harm test);
+- reform: the rows of held-out reform episodes (§5); this is the primary response comparison;
+- rate shock: origins with a rate-shock year in their first two outcome years;
+- cost shock: the same, for cost-shock years.
+
+**Shock years, fixed now from the input series (not from permits):**
+- **Rate shock:** 1994, 2022 and 2023. Rule: the annual mean 10-year Treasury yield rose 1.0 point or more on the year before.
+- **Cost shock:** 2021 and 2022. Rule: the BLS PPI for residential construction inputs rose 10% or more.
+  - The repository's PPI starts in 2015, so cost shocks before 2016 cannot be identified. The cost-shock subset is 2016 on.
+
+**Groups.**
+- Every building type.
+- Every county class: rural, suburban, urban, using the production thresholds of 75 and 750 homes per square mile.
+
+**Metrics.**
+- **Weighted interval score** (Bracher et al. 2021) over the median and the 50% and 80% ranges, with its decomposition, which adds up to the score:
+  - width;
+  - under-penalty (actual above the range: forecast too low);
+  - over-penalty (actual below: forecast too high).
+- Median log error (+ means the forecast is too low).
+- Share below P10 and share above P90.
+- 80% coverage.
+- Zeros: the count and share of actual zeros, coverage among them, and the share of rows whose median is 0.
+- The contract's 80% interval score is reported beside, for the D-211 reading.
+
+**What the repository can supply today.**
+
+| Need | Available | Where |
+|---|---|---|
+| Outcomes by building type | yes, 1990-2025 | data/processed/permits_county_annual.parquet (2000-2025) and the as-of early file (1990-1999): origins 1990-2020 have five observed outcome years |
+| Saved forecasts | yes, for past tests | data/eval: back-tests (origins 2005-2020 in cycle_bias; 2010-2014, 2016, 2018, 2019 in backtest_loo; all types in total), T3/T3b by building type (origins 2012, 2014-2021) |
+| County class | yes | ACS homes and Gazetteer land area (as-of homes for strict tests) |
+| Rate-shock subset | yes | Treasury 1990-2025 |
+| Cost-shock subset | 2016 on only | PPI 2015-2026 |
+| Reform subset | **not yet** | No frozen episode register. The repository's catalog (protocol_v2.json `reform_episode_catalog`, from the E-107 reform list and the fresh-case file) yields 5 clean held-out candidates (Hawaii 2015, Buffalo 2017, Vermont 2020, Utah 2021, Bloomington 2021) and 2 qualified ones (Oregon 2018 without Multnomah; Connecticut 2021, which needs a planning-region bridge) |
+
+## 4. Scoreboard B: additional permits caused by reforms
+
+**Compare.** For each held-out reform episode, the model's effect (scenario minus current law, paired draws) is set against an independent estimate of the same effect: same units, same building types, same post years. Two kinds of estimate count:
+- group-time difference-in-differences (Callaway and Sant'Anna 2021) with never-treated or not-yet-treated donors;
+- synthetic control.
+
+**Measurement model.**
+- Each estimate is modelled as true effect + identification bias + sampling error:
+  - **sampling error** ~ Normal(0, se²);
+  - **identification bias** ~ Uniform(−M·δ, +M·δ), where δ is the largest absolute pre-reform placebo effect and M is the trend-violation multiple (relative magnitudes, Rambachan and Roth 2023).
+- The model is scored on the estimate through the distribution model draw + bias draw + error draw (`score_b_episode`).
+- Metrics: interval score with its decomposition, error, and whether the estimate falls inside the 80% range.
+- Episodes have equal weights.
+
+**Sensitivity to counterfactual-trend violations.**
+- Scored at M = 0, 0.5, 1 and 2.
+- The result at M = 1 is scoreboard B's result.
+- If M = 0.5 or M = 2 gives a different result, scoreboard B is INSUFFICIENT EVIDENCE.
+- M = 0 (exact parallel trends) is reported only.
+
+**Which estimates are eligible:**
+- held-out episodes only, never a tuning case;
+- at least 3 pre-reform years, or 5 for synthetic control;
+- at least 9 placebo or donor units;
+- synthetic control converged, with pre-period RMSPE of 0.10 or less;
+- a synthetic control and a DiD on the same donors count as one estimate;
+- the D-084 label is shown beside each estimate; it does not drop the estimate.
+
+**What the repository can supply today: none.**
+- The only independent effect estimates are E-107 and the Stage C estimates (synthetic control and one-cohort DiD), for the six tuning retrocasts. All six:
+  - are tuning cases;
+  - are labelled "inconclusive — no attribution";
+  - share donors between the two estimators.
+- No group-time DiD over held-out episodes exists.
+- Raleigh and Grand Rapids are sealed.
+- **So scoreboard B is INSUFFICIENT EVIDENCE until held-out estimates are built.** The estimator code exists (pipeline/effect_estimation.py), but only for one cohort.
+
+## 5. Holdout rules
+
+- **Whole reform episodes.** Every affected place or county, every building type and every post year of an episode is held out together. None of its post-reform rows is used in development.
+- **States and markets.**
+  - A statewide reform holds out its whole state.
+  - A city or county reform holds out its county, or its CBSA where the registration says the market is metropolitan.
+  - Donors and fits for an episode never read held-out rows.
+- **Development episodes stay development data.** An episode used to fit, tune or choose anything can never be held out. The six tuning retrocasts are in this group, and so are Austin's 2015 ADU changes, which lie in that case's development data.
+- **Post years.**
+  - At least 3 observed post years, starting the year after the effective year.
+  - A repealed law's episode is cut at the repeal year.
+- **Equal episode weights** in the primary response comparison.
+
+## 6. Dependence-aware uncertainty and the minimum counts
+
+**Block resampling by origin.**
+- Moving blocks of at least 5 consecutive origins, circular, carrying every row at those origins so cross-section dependence is kept.
+- Reform episodes are resampled in two stages: 5-year calendar blocks of reform year, then episodes within each drawn block.
+- 2,000 draws, with the seed declared in the registration.
+
+**Paired loss differences.** Candidate and benchmark are compared row by row on the same rows.
+
+**Leave-one-macro-episode-out.**
+- For each macro episode the outcome windows touch, drop every row whose window overlaps it, then recompute.
+- The macro calendar is fixed now from NBER business-cycle dates and the Treasury path, not fitted to permits:
+  - 1990-1991, 1992-2000, 2001, 2002-2005;
+  - 2006-2011, 2012-2019, 2020-2021, 2022 on.
+
+**Confidence.** One-sided 95%: an upper bound on deterioration, a lower bound on gain.
+
+**Independent periods.** The number of origins that can be chosen with every pair at least max(5, horizon) years apart.
+
+**Minimum counts (below these the result is INSUFFICIENT EVIDENCE):**
+
+| Evidence | Minimum |
+|---|---|
+| Time series (no-harm tests, all-years and shock subsets) | **4 independent periods**, 3 macro episodes covered, 10 states, 200 rows; every touched macro episode must leave some rows when left out |
+| Reform-episode comparison (primary response) | **8 held-out episodes**, 5 states, 2 five-year origin blocks, 2 macro episodes covered |
+| Calibration group ("adequately supported") | **100 scored rows, 10 clusters** (states, or episodes), 3 independent periods |
+| Scoreboard B | **6 episodes** with eligible estimates, 4 states |
+
+Why these numbers. They were fixed from sampling arguments before any v2 score, never from outcomes:
+- At 80% coverage, the binomial standard error is about 4 points at 100 independent rows. So a 75-85% band cannot be judged from fewer rows, and the rows must be spread over at least 10 clusters.
+- Cluster bootstraps and cluster standard errors are unreliable below about 8-10 clusters.
+- A block bootstrap needs at least 4 non-overlapping periods to say anything about dependence over time.
+
+## 7. Non-inferiority
+
+**Rule.**
+- **PASS** if the one-sided 95% upper bound on deterioration (block bootstrap of paired losses) is below the pre-declared margin.
+- **FAIL** otherwise.
+- **INSUFFICIENT EVIDENCE** below the minimum counts.
+
+**How deterioration is measured** (each test names its `metric` and `level`):
+- wis: relative, mean candidate ÷ mean benchmark − 1;
+- bias: absolute, the candidate's |median log error| minus the benchmark's (log points);
+- coverage: absolute, the candidate's distance of 80% coverage from 80% minus the benchmark's (percentage points).
+- D-211's 2-SE guard is state-clustered: for wis, the clustered SE of per-row differences; for bias and coverage, the standard deviation of a state-cluster bootstrap of the statistic.
+- A non-inferiority result is also INSUFFICIENT EVIDENCE whenever its rows span fewer than 4 independent periods.
+
+**Margins.**
+- Each non-inferiority test names a margin in the registration's `margins`, with its value and scale (relative for wis, absolute for bias and coverage).
+- The cap follows from the test's metric and level; the registration cannot choose it. The D-211 practical margins are the caps:
+  - interval scores 1% (county), 3% (state) and 5% (retrocasts);
+  - bias 0.02;
+  - coverage 2 points (county) and 3 points (state).
+- A larger margin needs `justification` and `approved_by`.
+- The D-211 reading (margin plus 2-SE guard) is computed beside.
+
+## 8. Calibration target
+
+- **Target.** 80% ranges cover 75-85% in every pre-specified group that is adequately supported (§6).
+- **Groups below the minimum** report INSUFFICIENT EVIDENCE and do not count toward the gate.
+- **Gate:**
+  - **PASS** if the pooled test set and every supported group are inside the band;
+  - **FAIL** if any supported group is outside it;
+  - **INSUFFICIENT EVIDENCE** if the pooled set itself is not supported.
+- There is no 50% target.
+
+## 9. The response-layer adoption gate (P6 against P5, and any later response layer)
+
+All six components must PASS:
+
+1. **Primary gain.** The primary response score improves on P5 by 5% or more: 1 − candidate ÷ P5 ≥ 0.05. The primary response score is scoreboard A's weighted interval score on the held-out reform episodes, with equal episode weights.
+2. **Gain above zero.** The one-sided 95% lower bound on the gain is above 0 (two-stage episode bootstrap), and the gain stays above 0 when each macro episode is left out.
+3. **No harm to ordinary totals.** Non-inferiority on scoreboard A all-years totals. The check requires four tests: county WIS, state WIS, county bias and county coverage.
+4. **No harm to building mix.** Non-inferiority on scoreboard A building-type rows (county WIS).
+5. **Calibration** across the pre-specified groups: building type, county class and the reform subset.
+6. **No place-specific exceptions.** `place_specific_exceptions` is an empty list (D-136).
+
+Scoreboard B gates only when the registration lists it in `gating`. Otherwise it is reported.
+
+## 10. Evidence-adequacy check (before registration)
+
+**What it reads.** `adequacy` uses only counts, origins, the horizon, the last observed outcome year and the episode structure:
+- ids, states, reform years, post years and status;
+- row and cluster counts per group.
+
+It never reads an outcome, a forecast or a score. A test (`test_adequacy_reads_structure_only`) confirms that adding outcome fields to a draft does not change the result.
+
+**What it reports.**
+- For each component the registration's gate requires, whether its minimum counts can be met. Each shock subset with a non-inferiority test is counted on its own origins, rows and states (`test_set.subsets`). Leave-one-macro-episode-out must be feasible, for origins and for episodes' post windows.
+- `pass_possible` (true / false; null for report-only tests).
+
+**How it is enforced.**
+- The registration stores this result.
+- The check recomputes it and fails the registration:
+  - if the stored result differs from the recomputation;
+  - if a PASS is impossible, because such a test could only end INSUFFICIENT EVIDENCE.
+- This is the lesson of P2 item 7 (D-251): three in-sample city retrocasts with overlapping windows, which can never pass. A test reproduces that shape.
+
+**What it says about today's test sets (counts only):**
+
+| Test set | Independent periods (min 4) | Episodes (min 8) | A PASS possible? |
+|---|---|---|---|
+| cycle_bias origins 2005-2020, five-year | 4 | — | time-series part: yes |
+| backtest_loo origins 2010-2014, 2016, 2018, 2019 | 2 | — | no |
+| backtest_rolling origins 2016, 2018, 2019 | 1 | — | no |
+| T3/T3b origins 2012, 2014-2021, three-year | 2 | — | no |
+| The six tuning retrocasts | — | 0 eligible (all tuning) | no |
+| P2 item 7 (three in-sample city retrocasts) | — | 0 eligible | no |
+| By-type origins 1995-2020, five-year (data exist) | 6 | — | time-series part: yes |
+| **A P5/P6 response comparison on today's catalog** | (origins 1995-2020: 6) | **7** (5 clean + 2 qualified; 7 states; 2 blocks) | **no: one episode short of 8**, and only if both qualified episodes hold |
+
+**Consequence for P5 and P6.** Before either can be registered with a reachable PASS, the P5/P6 work needs a frozen episode register with at least 8 eligible held-out episodes. The register is built from legal dates and statute scope only, before any outcome is read. In practice it needs more than 8, since qualified episodes may drop out. The repository's catalog is not complete: it is the E-107 donor-exclusion list.
+
+## 11. Sealing
+
+- **Never used for development or for calibrating this protocol:**
+  - sealed and locked data (validation/locked_test_set.json, validation/sealed_county_years.json);
+  - Raleigh and Grand Rapids;
+  - the Montana reserve cases and Spokane's sealed places;
+  - the masked states WA, NC, MI and MT (D-157).
+- **The check enforces it.**
+  - A development set naming a masked state, a sealed case or a catalog episode in a masked state fails.
+  - A test set whose `state_fips` includes a masked state fails, unless it is a P9 blind test.
+  - A holdout naming one fails unless the registration is a P9 blind test of the model freeze (`blind_test: "P9"`).
+- **How the thresholds were set.** Every threshold here was set from sampling arguments and episode structure. None of those cases' values was read: no output, outcome or forecast of any masked state or sealed case was opened for this protocol.
+- **The fresh-case pre-registrations are covered too.** `make prereg-fresh` writes validation/retrocasts/<case>/prereg.json, which is a new registration file. The scan checks it, so at freeze time those registrations must carry the v2 fields.
+
+## 12. Registration fields
+
+The fields are listed in protocol_v2.json `registration_schema`. A short example (a response-layer registration; values illustrative):
+
+```json
+{
+ "protocol": "validation/protocol_v2.json", "protocol_version": "2.0", "protocol_sha256": "<sha256 of protocol_v2.json>",
+ "experiment": "E-1xx", "registered": "2026-11-01",
+ "label": "conditional_hindcast", "supplied_paths": ["10-year Treasury annual means after each origin"],
+ "vintage_label": "revised-history diagnostic",
+ "gate": "response_layer", "scoreboards": ["A", "B"], "gating": ["A"], "candidate": "P6 narrow", "benchmark": "P5",
+ "test_set": {"outcome": "BPS units by building type", "origins": [1995, 1996, "...", 2020], "horizon_years": 5,
+              "last_outcome_year": 2025, "rows": 0, "state_fips": ["01", "04", "..."],
+              "groups": {"1": {"rows": 0, "clusters": 0}, "rural": {"rows": 0, "clusters": 0}}},
+ "holdout": {"unit": "reform_episode", "states": ["15", "50"],
+             "episodes": [{"id": "hi_adu_2015", "states": ["15"], "reform_year": 2015, "post_years": [2016, 2017, 2018, 2019, 2020], "status": "candidate", "market": "state"}]},
+ "margins": {"wis_county": {"value": 0.01, "scale": "relative"}, "wis_state": {"value": 0.03, "scale": "relative"},
+             "bias": {"value": 0.02, "scale": "absolute"}, "cov_county": {"value": 2, "scale": "absolute"}},
+ "noninferiority": [{"id": "totals_c", "metric": "wis", "subset": "all_years", "level": "county", "margin": "wis_county"},
+                    {"id": "totals_s", "metric": "wis", "subset": "all_years", "level": "state", "margin": "wis_state"},
+                    {"id": "bias", "metric": "bias", "subset": "all_years", "level": "county", "margin": "bias"},
+                    {"id": "cov", "metric": "coverage", "subset": "all_years", "level": "county", "margin": "cov_county"},
+                    {"id": "mix", "metric": "wis", "subset": "building_type", "level": "county", "margin": "wis_county"}],
+ "seed": 0, "development": {"episodes": ["ca_adu_2017"], "states": []}, "place_specific_exceptions": [],
+ "adequacy": "<written by `pipeline.protocol_v2 adequacy --write`>"
+}
+```
+
+**What makes the check fail:**
+- no reference to protocol_v2.json, or a wrong version or SHA-256;
+- no label or vintage label;
+- a conditional hindcast without supplied paths;
+- a sensitivity test with a gate;
+- no holdout, or a response-layer holdout that is not whole episodes;
+- a tuning case held out;
+- a sealed or masked case or state in development, or a masked state in the test set;
+- a held-out episode whose reform year or status differs from the catalog, or whose post years are not after the reform year;
+- a non-inferiority test without a declared margin, with the wrong scale, or with a margin above the cap its metric and level set, without approval;
+- a response layer without the five no-harm tests, or with a place-specific exception;
+- a stale adequacy result, or an adequacy result that says a PASS is impossible.
+
+## 13. Limits
+
+- **The episode catalog is not a register.** P5 and P6 must freeze their own episode lists before outcomes are read.
+- **Calendar boundaries are judgment.** The macro calendar and the shock rules were fixed from general history and the input series. Other reasonable boundaries exist; they are fixed here so they cannot be chosen after a result is seen.
+- **Earlier experiments are not rescored.** The "point estimate" v2 readings shown beside them (docs/HUMMING.md, make eval-recompute) remain readings, not v2 verdicts.
