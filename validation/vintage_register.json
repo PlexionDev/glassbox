@@ -8818,7 +8818,7 @@
      "source": "source:hcd_apr_adu_county",
      "status": "revised-history",
      "reason": "today's file cut at the as-of date: later revisions inside",
-     "fix": "California only: the table is in the build but no North Carolina or Michigan figure reads it (no effect on these cases)"
+     "fix": "California rows only, but the ADU calibration reads them in every as-of run (cli/run.ts) and its level applies to these cases' counties; a fresh-case as-of run refuses this revised-history table (D-255)"
     },
     {
      "table": "climate_zone_county",
@@ -8983,14 +8983,14 @@
    ],
    "parameters": {
     "overlay": {
-     "n": 13,
-     "as_published": 4,
-     "revised_history": 9
+     "n": 1,
+     "as_published": 0,
+     "revised_history": 1
     },
     "production_yaml_not_overlaid": {
-     "n": 172,
+     "n": 181,
      "as_published": 0,
-     "revised_history": 172
+     "revised_history": 181
     }
    },
    "fits_used_as_is": [
@@ -9065,7 +9065,7 @@
      "source": "source:hcd_apr_adu_county",
      "status": "revised-history",
      "reason": "today's file cut at the as-of date: later revisions inside",
-     "fix": "California only: the table is in the build but no North Carolina or Michigan figure reads it (no effect on these cases)"
+     "fix": "California rows only, but the ADU calibration reads them in every as-of run (cli/run.ts) and its level applies to these cases' counties; a fresh-case as-of run refuses this revised-history table (D-255)"
     },
     {
      "table": "climate_zone_county",
@@ -9230,14 +9230,14 @@
    ],
    "parameters": {
     "overlay": {
-     "n": 13,
-     "as_published": 2,
-     "revised_history": 11
+     "n": 0,
+     "as_published": 0,
+     "revised_history": 0
     },
     "production_yaml_not_overlaid": {
-     "n": 172,
+     "n": 182,
      "as_published": 0,
-     "revised_history": 172
+     "revised_history": 182
     }
    },
    "fits_used_as_is": [

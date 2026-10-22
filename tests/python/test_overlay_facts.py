@@ -1,0 +1,90 @@
+"""D-253 (Paul, 2026-10-21): "facts allowed, settings blocked". Overlays may set case facts only; every model setting
+comes from production. Field names and classes only: no overlay value, outcome or sealed note is read here."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import yaml
+
+from pipeline import override_settings as ov
+
+ROOT = Path(__file__).resolve().parents[2]
+CLASSES = json.loads(ov.CLASSES.read_text())
+FRESH = [c["id"] for c in json.loads((ROOT / "validation/retrocasts/fresh_cases.json").read_text())["cases"]]
+
+
+def case_folders() -> list[str]:
+    return sorted(p.name for p in (ROOT / "validation/retrocasts").iterdir() if p.is_dir() and ov.overlay_files(p.name))
+
+
+def test_no_overlay_sets_a_model_setting():
+    """Fresh cases and every future retrocast, every refit overlay file: a field that is not a case fact fails; a pending
+    field fails unless its overlay is marked pending under D-253 (which blocks pre-registration). The cases scored before
+    D-252 (validation/retrocasts/override_settings_labels.json) and the smoke case (never scored) are the only exceptions."""
+    assert len(ov.SCORED_BEFORE_D252) == 6
+    bad = {}
+    for c in case_folders():
+        if c in ov.SCORED_BEFORE_D252 | ov.SMOKE:
+            continue
+        for f in ov.overlay_files(c):
+            k = ov.overlay_classes(c, f)
+            v = k["setting"] + ([] if ov.overlay_pending_marked(f) else k["pending"])
+            if v:
+                bad[str(f.relative_to(ROOT))] = v
+    assert not bad, f"overlays set model settings (D-253): {bad}"
+
+
+def test_a_fact_must_read_as_a_rule_value(tmp_path):
+    f = tmp_path / "overlay.yaml"
+    f.write_text("version: retrocast-refit-x\nparameters:\n  - id: parking_spaces_required_per_unit\n    value: 1.5\n"
+                 "    distribution: { type: uniform, min: 1, max: 2 }\n    evidence: judgment\n")
+    assert ov.overlay_classes("x", f)["setting"] == ["parking_spaces_required_per_unit"]
+
+
+def test_fresh_overlays_pass_as_classified():
+    # D-255: final classification, nothing pending; the overlays keep only facts production consumes.
+    expected_pending = {"raleigh_missing_middle_2021": [], "grand_rapids_housing_now_2018": []}
+    expected_facts = {"raleigh_missing_middle_2021": ["parking_spaces_required_per_unit"], "grand_rapids_housing_now_2018": []}
+    for c in FRESH:
+        k = ov.overlay_classes(c)
+        assert k["setting"] == [], (c, k)
+        assert sorted(k["pending"]) == sorted(expected_pending[c]), (c, k)
+        assert sorted(k["fact"]) == expected_facts[c], (c, k)
+        status = str((yaml.safe_load((ROOT / f"validation/retrocasts/{c}/overlay.yaml").read_text()) or {}).get("status", ""))
+        assert status.startswith("pending"), f"{c}: the overlay stays pending (blocks pre-registration) until Paul's final review and the ADU vintage question"
+
+
+def test_every_overlay_field_is_classified_in_the_field_table():
+    doc = (ROOT / "docs/FRESH-CASE-OVERLAY-FIELDS.md").read_text()
+    for c in FRESH:
+        for i in sum(ov.overlay_classes(c).values(), []):
+            assert f"`{i}`" in doc, (c, i)
+    for i in CLASSES["settings"]:
+        assert i not in CLASSES["facts"]
+
+
+def test_fresh_cases_never_take_the_override_flag():
+    src = (ROOT / "cli/override-settings.ts").read_text()
+    assert "never allowed for a fresh case" in src and "fresh: !!caseId && freshIds.includes(caseId)" in (ROOT / "cli/run.ts").read_text()
+
+
+def test_classification_is_final_and_unconsumed_facts_are_recorded():
+    assert CLASSES["ambiguous_pending_paul"] == {}
+    assert "place_sf_only_share" in CLASSES["settings"]
+    gr = CLASSES["recorded_case_facts_not_consumed"]["grand_rapids_housing_now_2018"]
+    assert gr["parking_two_family_per_unit"]["value"] == 2.0 and gr["parking_multiple_family_per_unit"]["value"] == 1.5
+    for f in ("parking_two_family_per_unit", "parking_multiple_family_per_unit"):
+        assert "Table 5.10.04.C" in gr[f]["source"]
+
+
+def test_fresh_case_refuses_a_revised_history_adu_table():
+    """D-255: a fresh case's pre-cutoff ADU rate must be computed from data as published; cli/run.ts refuses a fresh-case
+    as-of run whose California ADU table is not real-time (fresh as-of builds are never run here, so the check is on
+    the guard's presence and its condition)."""
+    src = (ROOT / "cli/run.ts").read_text()
+    i = src.index("D-255: a fresh case's pre-cutoff ADU rate")
+    block = src[i:i + 700]
+    assert 'freshIds.includes(caseId)' in block and 'status !== "real_time"' in block and "throw new Error" in block
+    assert src.index("D-255: a fresh case's pre-cutoff ADU rate") < src.index('if (aduCalibration.length === 0) throw new Error(asOf')

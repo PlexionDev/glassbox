@@ -21,6 +21,7 @@ Usage:  uv run python -m pipeline.litbench {build|refit|t2|t9|t3|t5|s8} [test]
 
 from __future__ import annotations
 
+from pipeline.override_settings import refuse as refuse_override
 import argparse
 import datetime as dt
 import hashlib
@@ -78,6 +79,7 @@ def run_model(args: list[str], out_dir: Path, state: str) -> dict:
     cmd = ["node", "cli/run.ts", "--state", state, "--sensitivity", "skip", "--out-dir", str(out_dir.relative_to(ROOT)), *args]
     subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True)
     run = json.loads((out_dir / f"run_{state}.json").read_text())
+    refuse_override(run, "recorded as a literature-benchmark forecast")  # D-252: production settings only
     run["_command"] = " ".join(cmd)
     return run
 

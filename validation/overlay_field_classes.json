@@ -1,0 +1,38 @@
+{
+ "decision": "D-253, final under D-255",
+ "rule": "Paul (2026-10-21): overlays may set case facts only (reform dates, ordinance rule values, geographic exposure); every model setting (rates, ramps, costs, spreads, uptake, sigma, anchors, elasticities, projection modes) comes from production. A field not listed under facts is a model setting. cli/override-settings.ts and pipeline/override_settings.py read this file; --override-settings is never allowed for a fresh case. D-255: the single-family-only share is a setting (production's value); a case fact stays in an overlay only where production consumes it as it would for any place.",
+ "facts": {
+  "parking_spaces_required_per_unit": "the parking minimum the case's own pre-reform ordinance sets for the building type (an ordinance rule value)"
+ },
+ "settings": [
+  "mm_portland_rate_per_1000",
+  "mm_share_penciling_portland",
+  "mm_ramp_years",
+  "mm_hard_cost_per_unit_portland",
+  "soft_cost_share",
+  "fees_per_unit_portland",
+  "parking_share_dropped",
+  "parking_cost_per_space",
+  "yield_dispersion",
+  "adu_prior_mature_rate_urban",
+  "adu_prior_mature_rate_not_urban",
+  "place_sf_only_share"
+ ],
+ "ambiguous_pending_paul": {},
+ "case_file_pins": {
+  "middle_max_units": "fact: the unit cap the ordinance sets (allowed as a scenario definition pin, D-252)"
+ },
+ "recorded_case_facts_not_consumed": {
+  "grand_rapids_housing_now_2018": {
+   "parking_two_family_per_unit": {
+    "value": 2.0,
+    "source": "Chapter 61 Zoning Ordinance, Table 5.10.04.C, edition last amended 2018-10-23, All Other Zone Districts: two-family dwelling (D-210)"
+   },
+   "parking_multiple_family_per_unit": {
+    "value": 1.5,
+    "source": "Chapter 61 Zoning Ordinance, Table 5.10.04.C, edition last amended 2018-10-23, All Other Zone Districts: multiple-family dwelling (D-210)"
+   },
+   "why_not_consumed": "production prices one parking requirement per home for every building size (model/src/benchmarks.ts:638, 654, 658); it has no per-building-type requirement to weight by its own building mix, so neither value is in the overlay and no new path is built (D-255)"
+  }
+ }
+}

@@ -1,0 +1,332 @@
+"""P2.2 uptake parameter contracts and P2.3 target reconciliation (docs/MODEL-V2-SPEC.md §P2; Paul 2026-10-21).
+
+What:   Writes validation/p2/uptake_contracts.json and validation/p2/target_reconciliation.json from the records below.
+        Documentation only: no model number reads either file. tests/python/test_p2_contracts.py checks that every
+        uptake or participation parameter (the selection rule in SELECTION) has a complete contract, that every
+        contract names a parameter that exists, and that every reconciliation covers all six dimensions.
+Data:   assumption YAML text and committed validation records only; no masked-state output, no sealed case file
+        (Raleigh, Grand Rapids, Spokane, Montana), no locked or D-082 row.
+Usage:  uv run --frozen python tools/p2_contracts_build.py
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "validation/p2"
+
+FIELDS = {
+    "numerator": "what is counted (homes, buildings, ADUs, splits, projects, parcels) and from which source",
+    "denominator": "the base the count is divided by (lots, homes, households, parcels, projects), or 'none' for a share of a flow",
+    "exposure_period": "the years and stage after the reform the rate was measured over (mature year, first years, a window)",
+    "unit": "the unit of the parameter as the model applies it",
+    "legal_scope": "the law and the places the evidence comes from, against the scope the model applies it to",
+    "activity": "gross (all activity under the law, including what would have happened anyway) or caused-additional (the effect of the law), or 'share' when the parameter is not a rate",
+    "applied_as": "how the model uses it (code location)",
+}
+
+SELECTION = {
+    "rule": "An uptake or participation parameter sets (a) the rate or share of eligible sites, homes, households, parcels, projects or stock that act in a period after a reform; (b) the anchor share that pencils, which a borrowed rate is divided by; (c) a transfer factor or variation term on such a rate; or (d) the share of the activity already in the baseline (substitution). Ramp lengths, costs, rents, units per project and eligibility shares (lot sizes, zoning) are not uptake parameters.",
+    "id_patterns": ["_rate_per_1000", "share_penciling", "pencil_share", "transfer_factor", "uptake", "substitution_share", "take_share",
+                    "adoption_share", "pace_per_year", "five_year_share_of_stock", "want_rate", "split_rate", "prior_mature_rate",
+                    "owner_rule_blocks", "units_started", "place_noise_sd", "midrise_share", "buyer_response_factor",
+                    "partial_credit", "unknown_in_force", "opt_in_share", "owner_occupancy_share", "shrink_take", "transfer_type_share", "turnover_"],
+    "files": ["assumptions/**/*.yaml", "turbo/assumptions/*.yaml", "validation/retrocasts/<tuning case>/overlay.yaml (the six tuning cases; sealed cases never opened)"],
+}
+
+M = lambda text, tag: {"text": text, "tag": tag}  # noqa: E731
+P2 = "P2 model change (registered experiment)"
+P6 = "P6 model change (registered experiment)"
+DISC = "disclosure only (no number changes)"
+BUG = "bug fix candidate (code differs from its own documentation; not applied, Paul to decide)"
+
+CONTRACTS = [
+    # --- missing middle
+    {"id": "mm_portland_rate_per_1000", "where": "assumptions/scenarios.yaml (production); the three missing-middle tuning overlays replace it (see overlays)", "scenario": "missing middle; HB 2185",
+     "numerator": "middle-housing units permitted in Portland's single-dwelling zones: attached houses, duplexes to fourplexes, affordable sixplexes and cottage clusters, excluding ADUs (City of Portland BPS progress report, Jan 2025; validation/evidence/k06_missing_middle.json)",
+     "denominator": "single-dwelling lots by zone (R2.5 26K, R5 74K, R7 32K, R10 13K, R20 3K; about 148K), all lots, not lots with room",
+     "exposure_period": "the report's annual average, window not stated, probably Jan 2018 to Jun 2024: about 3.5 pre-reform years and 3 post-reform years (RIP1 Aug 2021, RIP2 Jul 2022)",
+     "unit": "homes per 1,000 eligible lots per year (model: mature rate, reached after mm_ramp_years)",
+     "legal_scope": "Portland before and after the Residential Infill Project (2-4 homes by right, 6 with the affordability bonus, parking minimums removed); applied to every county of every state and to HB 2185",
+     "activity": "gross (all middle units permitted in the window, including pre-reform years)",
+     "applied_as": "uptake per penciling lot = rate / 1000 / homes per project / mm_share_penciling_portland (model/src/benchmarks.ts runMissingMiddleBenchmark)",
+     "overlays": {
+        "mpls_2040_2019, portland_rip_2020": "mode 4 (1-12), a judgment below Johnson Economics' 2018 projection for Portland's revised RIP proposal (about 10 per 1,000 lots a year of net new units over a baseline): a projection, not an observed rate; closer to caused-additional than gross. Whether it includes ADU configurations is disputed in the records (overlay says likely; the Portland case file says the memo did not factor ADUs in)",
+        "austin_home_2023": "mode 5 (2-12), from RIP's year-one count (271 middle units, duplexes to sixplexes, on 81 lots, Aug 2021 to Jul 2022) over about 118,500 parcels (2.3 per 1,000), converted to a mature rate through the model's ramp: gross, middle-only",
+     },
+     "mismatches": [
+        M("Classification: the numerator counts attached houses (1-unit in Census), cottage clusters (detached) and sixplexes (5+ in Census); the model applies it to homes in 2-6 home buildings and the retrocasts score BPS units in 2-4 unit buildings. A bridge from Portland's categories to Census structure types is needed (E-074, D-113: refitting the rate to the 2-4 measure was held as a validity deviation, so a bridge, not a refit).", P2),
+        M("Exposure and effect: the averaging window probably mixes about 3.5 pre-reform years with 3 post-reform years, so the rate is partly no-reform activity and understates the post-reform level; the model treats it as the reform's mature additional rate less a 0-10% judgment substitution.", P2),
+        M("Borrowed without local history: the same rate per lot applies in every state whatever its own record of 2-4 unit building (Maryland about 14x its historical 2-4 volume; also Virginia, Delaware, West Virginia; validation/sweep/judge_sweep.json); a newly legal product needs an entry hazard (MODEL-V2-SPEC P5).", P6),
+        M("Portland's own demand absorption (0.918) is not divided out before the county's absorption multiplies the borrowed rate (P1 audit item 9, fix 4).", P2),
+        M("Overlay rates differ in kind from production's (projection of net new units vs gross observed counts vs a year-one count); retrocast scores therefore test the overlays' rates, not production's.", DISC),
+     ]},
+    {"id": "mm_share_penciling_portland", "where": "assumptions/scenarios.yaml (and the three missing-middle tuning overlays)", "scenario": "missing middle; HB 2185",
+     "numerator": "Portland single-dwelling lots where middle housing pays off (judgment)", "denominator": "Portland single-dwelling lots",
+     "exposure_period": "the reference date of the Portland rate", "unit": "share of eligible lots", "legal_scope": "Portland after RIP",
+     "activity": "share (the anchor of the pencil test; not a rate)",
+     "applied_as": "divides the Portland rate (uptake per penciling lot) and anchors each county's share that pencils by its yield relative to Portland's (pencilAfterCostRatio, shiftForConditions)",
+     "mismatches": [M("Not identified from data: the rate and the anchor cancel at Portland's own returns, so the anchor enters only through the yield-ratio shift; uptake and the share that pencils are not separately identified from counts (MODEL-V2-SPEC P6.7).", P6)]},
+    {"id": "mm_substitution_share", "where": "assumptions/scenarios.yaml", "scenario": "missing middle; HB 2185",
+     "numerator": "middle homes that would have been built under current law (judgment)", "denominator": "middle homes the scenario adds (gross)",
+     "exposure_period": "the five-year horizon", "unit": "share", "legal_scope": "Pennsylvania municipalities that already allow duplexes or conversions (no statewide count)",
+     "activity": "share of gross that is not caused-additional",
+     "applied_as": "increment x (1 - share) (model/src/scenario.ts adoptionIncrement)",
+     "mismatches": [M("Pennsylvania judgment applied in every state; with a gross borrowed rate (above) the subtraction should come from each place's pre-reform 2-4 activity on the same lots.", P2)]},
+    # --- ADU
+    {"id": "adu_calibrated_level (computed)", "where": "model/src/benchmarks.ts runAduBenchmark (calibration), cli/run.ts (California tuning counties)", "scenario": "ADU; HB 2186; SB 1346",
+     "numerator": "ADU permits reported to HCD (Annual Progress Reports, Table A2) in California tuning counties, 2022-2023, x the detached share (adu_detached_share_ca) when the run models detached ADUs only",
+     "denominator": "sum over the same counties of (share of lots where an ADU pencils x single-family detached homes x (home value / reference)^beta)",
+     "exposure_period": "2022-2023: years 2-3 after California's 2020 ADU laws and years 5-6 after its 2017 laws", "unit": "ADU permits per penciling single-family home per year, per county type",
+     "legal_scope": "California's 2017 and 2020 ADU laws (by right, owner-occupancy rules suspended, JADUs and conversions allowed, more than one unit per lot in some cases); applied to the benchmark (one detached ADU of 600 sq ft or more per lot) and to Pennsylvania bills",
+     "activity": "gross (all ADU permits; adu_substitution_share then removes the pre-reform rate)",
+     "applied_as": "A_type = sum permits / sum (P_pencil x homes x value factor); county ADUs = A_type x P_pencil x lots x value factor x transfer factor (outside California) x ramp x absorption",
+     "mismatches": [
+        M("Legal scope: California's 2020 laws allow more than the benchmark (conversions, JADUs, no owner-occupancy rule, up to two units on some lots); the level borrows the stronger package's activity.", P2),
+        M("Ledger: HCD ADU permits include conversions and additions, which are outside the Census new-construction permit universe the baseline and the scored outcomes use (MODEL-V2-SPEC P2.4, three ledgers).", P2),
+        M("Unit: the detached share scales the numerator to detached ADUs, but the denominator is every penciling single-family home, so a lot that could take a garage conversion and not a detached unit is still in the base.", P6),
+        M("The calibration's tuning counties' own demand absorption is not divided out before each county's absorption multiplies the level (P1 audit fix 4).", P2),
+        M("Base: the calibration divides by single-family detached homes, but counties apply the level to lotsWithRoom (eligible lots x room share / California's room share). D-252: the model/src/benchmarks.ts header now says so; disclosed as Model and Assumptions limit 47 (state totals likely low: about 3% from the calibration base, -1% to +12% by state if applied to detached homes, counties within about 3% either way; validation/p2_adu_base/diagnosis.json); the code fix is a P2 experiment, to be registered when scheduled.", P2),
+     ]},
+    {"id": "adu_detached_share_ca", "where": "assumptions/scenarios.yaml", "scenario": "ADU (detached benchmark)", "numerator": "detached ADUs among California ADU permits", "denominator": "all California ADU permits",
+     "exposure_period": "new ADUs reported in a 2021 owner survey (Chapple, Ganetsos and Lopez; n = 724), not a permit census", "unit": "share", "legal_scope": "California, post-2017 laws (never applied in as-of runs)", "activity": "share",
+     "applied_as": "scales the calibration numerator (calibrationShare) so the level counts detached ADUs only", "mismatches": []},
+    {"id": "adu_transfer_factor_outside_ca", "where": "assumptions/scenarios.yaml (and the New Hampshire tuning overlay)", "scenario": "ADU outside California",
+     "numerator": "observed ADUs of every type (Oregon city reports; New Hampshire town accessory apartments), years 4-6 after each state's law", "denominator": "California-level ADUs the model estimates for the same places and years",
+     "exposure_period": "years 4-6 after each state's law", "unit": "ratio", "legal_scope": "Oregon (HB 2001 era city rules) and New Hampshire (RSA 674:71-73); applied to every state but California",
+     "activity": "gross (counts of all ADUs, against gross California levels)",
+     "applied_as": "multiplies the California level outside California (partially pooled by county type, E-100)",
+     "mismatches": [M("Unit: fitted on all-type counts and applied to the detached benchmark, which assumes Oregon and New Hampshire build California's detached share (stated in the parameter).", DISC)]},
+    {"id": "adu_uptake_home_value_elasticity", "where": "assumptions/scenarios.yaml (and the ADU tuning overlays)", "scenario": "ADU",
+     "numerator": "ADU permits by California tuning county, 2022-2023", "denominator": "the model's county estimate without the value term", "exposure_period": "2022-2023",
+     "unit": "elasticity of uptake to home value relative to the reference", "legal_scope": "California 2020 laws", "activity": "gross",
+     "applied_as": "uptake x (median value / reference)^beta, in the calibration and in every county", "mismatches": []},
+    {"id": "adu_place_noise_sd", "where": "assumptions/scenarios.yaml", "scenario": "ADU",
+     "numerator": "residual log variation of county ADU permits (hide-one-county)", "denominator": "none (a standard deviation)", "exposure_period": "2022-2023",
+     "unit": "standard deviation of log uptake", "legal_scope": "California tuning counties", "activity": "gross",
+     "applied_as": "a lognormal multiplier per county and draw", "mismatches": []},
+    {"id": "adu_substitution_share", "where": "assumptions/scenarios.yaml", "scenario": "ADU",
+     "numerator": "ADUs permitted before reform (Los Angeles 2015-2016; California 2016)", "denominator": "the mature post-reform rate (3.2 per 1,000 single-family homes)",
+     "exposure_period": "pre-reform years 2015-2016", "unit": "share", "legal_scope": "California before its 2017 laws",
+     "activity": "share of gross that is not caused-additional",
+     "applied_as": "increment x (1 - share)",
+     "mismatches": [M("Denominator year: the 2024 count of Los Angeles detached homes divides 2015-2016 permits (stated in the parameter; small).", DISC)]},
+    {"id": "adu_owner_rule_blocks_share", "where": "assumptions/scenarios.yaml", "scenario": "ADU (state laws with owner-occupancy rules)",
+     "numerator": "renter-occupied detached lots where an owner-occupancy rule stops an ADU (judgment)", "denominator": "renter-occupied single-family detached lots (ACS B25032)",
+     "exposure_period": "the five-year horizon", "unit": "share", "legal_scope": "states whose ADU law lets towns require owner occupancy", "activity": "share",
+     "applied_as": "removes that share of renter-occupied lots from eligibility under such a law", "mismatches": []},
+    {"id": "adu_prior_mature_rate_urban", "where": "validation/retrocasts/{ca_adu_2017,nh_adu_2017,houston_lot_size_2013}/overlay.yaml (retrocasts only)", "scenario": "ADU retrocasts",
+     "numerator": "ADU permits (Portland after its 2010 fee waiver; Santa Cruz; Seattle)", "denominator": "single-family homes in those cities",
+     "exposure_period": "year 3 of Portland's ramp, scaled to a mature rate by R/3; Santa Cruz about year 6", "unit": "ADU permits per single-family detached home per year (mature)",
+     "legal_scope": "city programmes before state laws; applied to state laws in the retrocasts", "activity": "gross",
+     "applied_as": "replaces the California calibration numerator in as-of runs", "mismatches": [M("Exposure: a year-3 reading converted to a mature rate through the model's own ramp, so the ramp length and the rate are not separately identified.", P6)]},
+    {"id": "adu_prior_mature_rate_not_urban", "where": "validation/retrocasts/{ca_adu_2017,nh_adu_2017,houston_lot_size_2013}/overlay.yaml (retrocasts only)", "scenario": "ADU retrocasts",
+     "numerator": "ADU permits in non-urban places (overlay sources)", "denominator": "single-family homes", "exposure_period": "as for the urban prior", "unit": "ADU permits per single-family detached home per year (mature)",
+     "legal_scope": "city programmes; applied to state laws in the retrocasts", "activity": "gross",
+     "applied_as": "as the urban prior", "mismatches": [M("As the urban prior.", P6)]},
+    # --- TOD
+    {"id": "tod_five_year_share_of_stock", "where": "assumptions/scenarios.yaml", "scenario": "TOD",
+     "numerator": "additional dwelling permits caused by Auckland's 2016 upzoning (Greenaway-McGrevy and Phillips 2023), with Los Angeles's transit incentives as the zero end",
+     "denominator": "Auckland's 2016 citywide dwelling stock", "exposure_period": "five years after the 2016 reform", "unit": "added homes over five years as a share of station-area homes",
+     "legal_scope": "Auckland Unitary Plan (citywide upzoning, not transit-specific); applied to station areas",
+     "activity": "caused-additional (a difference-in-differences effect)",
+     "applied_as": "station-area homes x share x anchor-relative market factor (model/src/benchmarks.ts runTodBenchmark)",
+     "mismatches": [M("Scope: a citywide share applied to station-area stock, where upzoned capacity per home is different; no per-station evidence (stated in the parameter).", P6)]},
+    {"id": "tod_anchor_pencil_share", "where": "assumptions/scenarios.yaml", "scenario": "TOD", "numerator": "mid-rise projects that pencil in Montgomery County, MD (judgment)",
+     "denominator": "mid-rise projects there", "exposure_period": "2023", "unit": "share of projects", "legal_scope": "Montgomery County market", "activity": "share",
+     "applied_as": "the market factor's anchor", "mismatches": [M("The Auckland effect is anchored to a Maryland market; the anchor's market and the effect's market differ.", P6)]},
+    # --- cost-change levers
+    {"id": "share_penciling_now", "where": "assumptions/scenarios.yaml", "scenario": "fees, parking, approval clocks, single-stair, manufactured homes, lot-size caps",
+     "numerator": "potential projects that pencil under current costs (judgment)", "denominator": "potential projects (not defined as a count)",
+     "exposure_period": "today", "unit": "share", "legal_scope": "statewide, every state", "activity": "share",
+     "applied_as": "with sigma, sets the output response to a cost change (shiftForConditions, pencilAfterCostRatio)",
+     "mismatches": [M("Denominator undefined: 'potential projects' has no count, so the share cannot be checked against permits; one statewide value for every county (limit 7).", P6)]},
+    # --- lot size
+    {"id": "ls_reference_rate_per_1000", "where": "validation/retrocasts/houston_lot_size_2013/overlay.yaml (retrocast only)", "scenario": "minimum lot size (Houston retrocast)",
+     "numerator": "small-lot homes per year (judgment: no pre-2013 rate was found; informed by inner-Loop subdividing since 1999 and Houston's 1-unit permits 1998-2011)",
+     "denominator": "the model's eligible single-family lots (ACS detached homes on the validated parcel basis, not rescaled by lot room) x ls_place_eligible_share",
+     "exposure_period": "judgment for the mature post-reform years", "unit": "homes per 1,000 eligible lots per year", "legal_scope": "Houston (no zoning; Chapter 42 lot-size rules), outside the Loop",
+     "activity": "gross (as applied; the value is a judgment, not a measured count)",
+     "applied_as": "as mm_portland_rate_per_1000, through runMinLotSizeScenario",
+     "mismatches": [M("No measured numerator: a judgment rate with a judgment substitution share.", P2)]},
+    {"id": "ls_share_penciling_reference", "where": "validation/retrocasts/houston_lot_size_2013/overlay.yaml (retrocast only)", "scenario": "minimum lot size (Houston retrocast)",
+     "numerator": "eligible Houston lots where a split pencils (judgment)", "denominator": "eligible lots", "exposure_period": "Houston reference", "unit": "share of eligible lots",
+     "legal_scope": "Houston", "activity": "share", "applied_as": "as mm_share_penciling_portland, through runMinLotSizeScenario", "mismatches": []},
+    {"id": "ls_substitution_share", "where": "validation/retrocasts/houston_lot_size_2013/overlay.yaml (retrocast only)", "scenario": "minimum lot size (Houston retrocast)",
+     "numerator": "small-lot homes possible under the old rules (smaller lots with open space)", "denominator": "small-lot homes the reform adds (gross)", "exposure_period": "the forecast window",
+     "unit": "share", "legal_scope": "Houston", "activity": "share of gross that is not caused-additional", "applied_as": "increment x (1 - share)", "mismatches": []},
+    {"id": "lsc_lot_shrink_take", "where": "assumptions/levers/lot_size_caps.yaml", "scenario": "lot-size caps lever (subdivision channel)", "numerator": "the lot shrink builders take in covered new subdivisions (judgment)",
+     "denominator": "the possible lot shrink", "exposure_period": "five-year horizon", "unit": "share", "legal_scope": "covered new subdivisions", "activity": "share",
+     "applied_as": "scales the land saving per home", "mismatches": [M("Carries places whose minimum is already at or below the cap (no binding share in this channel; stated in the parameter).", DISC)]},
+    {"id": "local_adu_partial_credit", "where": "assumptions/scenarios.yaml", "scenario": "ADU (Pennsylvania local rules, W4)", "numerator": "benchmark ADUs a 'partial' town already allows (judgment)",
+     "denominator": "the benchmark's ADU output on that town's lots", "exposure_period": "current law", "unit": "share", "legal_scope": "tracked Pennsylvania towns (assumptions/local_implementation/42.json)",
+     "activity": "share of gross that is not caused-additional", "applied_as": "current-law credit subtracted town by town (localLawShare)", "mismatches": []},
+    {"id": "local_adu_unknown_in_force", "where": "assumptions/scenarios.yaml", "scenario": "ADU (Pennsylvania local rules, W4)", "numerator": "benchmark ADUs already allowed where a town's rules are unknown (judgment)",
+     "denominator": "the benchmark's ADU output on those lots", "exposure_period": "current law", "unit": "share", "legal_scope": "untracked Pennsylvania towns",
+     "activity": "share of gross that is not caused-additional", "applied_as": "as local_adu_partial_credit", "mismatches": []},
+    {"id": "nh_adu_owner_occupancy_share", "where": "assumptions/scenarios.yaml", "scenario": "ADU (New Hampshire current law)", "numerator": "zoning jurisdictions requiring owner occupancy (179 of 227, 2024)",
+     "denominator": "zoning jurisdictions (a proxy for single-family lots)", "exposure_period": "2024 survey", "unit": "share of single-family lots (proxied by towns)", "legal_scope": "New Hampshire, RSA 674:72",
+     "activity": "share", "applied_as": "share of lots where the owner rule applies under current law",
+     "mismatches": [M("Unit: towns stand in for lots (stated in the parameter).", DISC)]},
+    {"id": "ac_ks_opt_in_share", "where": "assumptions/levers/approval_clocks.yaml", "scenario": "approval clocks lever (Kansas variant)", "numerator": "new 1-unit homes in subdivisions that opt in to third-party review (judgment)",
+     "denominator": "new 1-unit homes", "exposure_period": "five-year horizon", "unit": "share", "legal_scope": "Kansas SB 418", "activity": "share", "applied_as": "share of the flow the clause reaches", "mismatches": []},
+    {"id": "adu_transfer_type_share", "where": "assumptions/scenarios.yaml", "scenario": "ADU outside California", "numerator": "the part of the transfer factor's prior variance a county type shares across states (setting)",
+     "denominator": "the prior variance of ln(transfer factor)", "exposure_period": "as the transfer factor", "unit": "share of variance", "legal_scope": "every state but California", "activity": "share",
+     "applied_as": "partial pooling of the transfer factor (model/src/aduPool.ts)", "mismatches": []},
+    {"id": "t2_turnover_occupied", "where": "turbo/assumptions/t2_judgment.yaml (developer-choice layer; not read by production)", "scenario": "developer-choice layer", "numerator": "occupied single-family lots whose owner faces a keep-or-build decision in a year (judgment)",
+     "denominator": "occupied single-family lots", "exposure_period": "per year", "unit": "share of lots per year", "legal_scope": "current law", "activity": "share",
+     "applied_as": "deciding lots (the do-nothing normalisation)", "mismatches": [M("No greenfield or subdivision inventory beside it (P1 audit fix 12).", P6)]},
+    {"id": "t2_turnover_vacant", "where": "turbo/assumptions/t2_judgment.yaml (developer-choice layer; not read by production)", "scenario": "developer-choice layer", "numerator": "vacant lots whose owner decides whether to build in a year (judgment)",
+     "denominator": "vacant lots", "exposure_period": "per year", "unit": "share of lots per year", "legal_scope": "current law", "activity": "share",
+     "applied_as": "deciding lots", "mismatches": [M("As t2_turnover_occupied.", P6)]},
+    {"id": "lsc_split_rate (computed)", "where": "validation/split_rate_evidence.json (E-102 to E-104); model/src/lotSizeCap.ts", "scenario": "lot-size caps lever",
+     "numerator": "Houston lot splits (two areas) and first-year SB 9 applications in 13 California cities (E-099 pool)", "denominator": "eligible lot-years", "exposure_period": "each place's post-reform years, at maturity",
+     "unit": "splits per 1,000 eligible lot-years at maturity, before demand absorption", "legal_scope": "Houston Chapter 42; California SB 9 (2022)",
+     "activity": "gross",
+     "applied_as": "similarity-weighted pooled rate per county, shifted by lsc_split_rate_z",
+     "mismatches": [M("Mixed stages and exposure bases: SB 9 counts are first-year applications (E-099), Houston's are lot splits over many years; the pooled rate is applied as permitted homes at maturity (E-099 review disclosure 6 lists the exposure-base difference).", P2)]},
+    {"id": "lsc_split_rate_z", "where": "assumptions/levers/lot_size_caps.yaml", "scenario": "lot-size caps lever", "numerator": "none (a standard normal draw of the pooled rate)",
+     "denominator": "none", "exposure_period": "as the pooled rate", "unit": "standard normal", "legal_scope": "as the pooled rate", "activity": "gross",
+     "applied_as": "position of the pooled split rate in its uncertainty, shared by every county in a draw", "mismatches": []},
+    {"id": "lsc_share_penciling_split", "where": "assumptions/levers/lot_size_caps.yaml", "scenario": "lot-size caps lever", "numerator": "eligible lots where a split pencils at Houston's homes per lot (judgment)",
+     "denominator": "eligible lots", "exposure_period": "Houston reference", "unit": "share of eligible lots", "legal_scope": "Houston", "activity": "share",
+     "applied_as": "anchor for the homes-per-lot shift (M2) and the rate and cost shift", "mismatches": []},
+    {"id": "lsc_substitution_share", "where": "assumptions/levers/lot_size_caps.yaml", "scenario": "lot-size caps lever", "numerator": "split-lot homes possible under old rules (variances, cluster options)",
+     "denominator": "split-lot homes the lever adds (gross)", "exposure_period": "five-year horizon", "unit": "share", "legal_scope": "towns whose minimum is above the cap",
+     "activity": "share of gross that is not caused-additional", "applied_as": "increment x (1 - share)", "mismatches": []},
+    # --- commercial by right
+    {"id": "cbr_fl_units_started", "where": "assumptions/levers/commercial_by_right.yaml", "scenario": "commercial land by right lever",
+     "numerator": "homes in Live Local Act buildings under construction (tracker), first 2.75 years", "denominator": "Florida commercial parcels (cbr_fl_commercial_parcels), over the ramp-weighted years observed",
+     "exposure_period": "2023-07-01 to 2026-03-31 (cbr_fl_years_observed)", "unit": "homes (rate = homes / ramp sum / parcels)", "legal_scope": "Florida Live Local Act (commercial, industrial and mixed-use land); applied to commercial parcels elsewhere",
+     "activity": "gross (cbr_substitution_share removes rezonings that would have happened)",
+     "applied_as": "model/src/commercialLand.ts: rate = started / cumulativeRamp(years observed) / parcels",
+     "mismatches": [M("Stage: homes under construction (starts), applied as permits; starts lag permits, so the count understates permits in the same window.", P2),
+                    M("Scope: projects on industrial and mixed-use land are in the numerator while only commercial parcels are in the denominator (stated in the parameter).", DISC),
+                    M("Florida's own demand absorption is not divided out before each county's absorption multiplies the borrowed rate (the pattern of P1 audit fix 4).", P2)]},
+    {"id": "cbr_anchor_pencil_share", "where": "assumptions/levers/commercial_by_right.yaml", "scenario": "commercial land by right lever", "numerator": "mid-rise projects on commercial land that pencil in Florida (judgment)",
+     "denominator": "such projects", "exposure_period": "Live Local years", "unit": "share of projects", "legal_scope": "Florida", "activity": "share", "applied_as": "market factor anchor", "mismatches": []},
+    {"id": "cbr_substitution_share", "where": "assumptions/levers/commercial_by_right.yaml", "scenario": "commercial land by right lever", "numerator": "Live Local homes that would have been built through a rezoning anyway (judgment)",
+     "denominator": "gross Live Local homes", "exposure_period": "five-year horizon", "unit": "share", "legal_scope": "Florida", "activity": "share of gross that is not caused-additional",
+     "applied_as": "x (1 - share)", "mismatches": []},
+    # --- manufactured homes, single stair, office conversion
+    {"id": "mh_take_share_rural", "where": "assumptions/levers/manufactured_housing.yaml", "scenario": "manufactured homes lever", "numerator": "newly penciling single-family homes taken up as manufactured homes (judgment)",
+     "denominator": "newly penciling single-family homes", "exposure_period": "five-year horizon", "unit": "share", "legal_scope": "rural counties of the state", "activity": "share",
+     "applied_as": "share of the pencil-test uplift taken as manufactured homes", "mismatches": []},
+    {"id": "mh_take_share_suburban", "where": "assumptions/levers/manufactured_housing.yaml", "scenario": "manufactured homes lever", "numerator": "as rural", "denominator": "as rural",
+     "exposure_period": "five-year horizon", "unit": "share", "legal_scope": "suburban counties", "activity": "share", "applied_as": "as rural", "mismatches": []},
+    {"id": "mh_take_share_urban", "where": "assumptions/levers/manufactured_housing.yaml", "scenario": "manufactured homes lever", "numerator": "as rural", "denominator": "as rural",
+     "exposure_period": "five-year horizon", "unit": "share", "legal_scope": "urban counties", "activity": "share", "applied_as": "as rural", "mismatches": []},
+    {"id": "mh_chassis_adoption_share", "where": "assumptions/levers/manufactured_housing.yaml", "scenario": "manufactured homes lever (chassis channel)",
+     "numerator": "manufactured-home shipments taking the chassis-free option (judgment; anchors: permanent-foundation and real-estate-titled shares, Census MHS 2021-2025)", "denominator": "manufactured-home shipments",
+     "exposure_period": "once HUD's standards allow it (no measured adoption)", "unit": "share of shipments", "legal_scope": "national HUD code", "activity": "share",
+     "applied_as": "share of shipments that get the chassis saving", "mismatches": []},
+    {"id": "mh_buyer_response_factor", "where": "assumptions/levers/manufactured_housing.yaml", "scenario": "manufactured homes lever (chassis channel)",
+     "numerator": "buyers' response to a lower price (judgment)", "denominator": "the builders' pencil response used as its stand-in", "exposure_period": "five-year horizon",
+     "unit": "ratio", "legal_scope": "national", "activity": "share", "applied_as": "scales the stand-in response", "mismatches": []},
+    {"id": "ss_midrise_share", "where": "assumptions/levers/single_stair.yaml", "scenario": "single-stair lever", "numerator": "today's small-apartment homes on lots and in markets where a 4-6 story building pencils (judgment)",
+     "denominator": "today's small-apartment flow", "exposure_period": "today", "unit": "share", "legal_scope": "the state", "activity": "share",
+     "applied_as": "share of the flow that sees the cost saving", "mismatches": []},
+    {"id": "ss_local_option_adoption_share", "where": "assumptions/levers/single_stair.yaml", "scenario": "single-stair lever (local-option variants)", "numerator": "small-apartment building in places that adopt a local option (judgment)",
+     "denominator": "small-apartment building in the state", "exposure_period": "five-year horizon", "unit": "share", "legal_scope": "TN, TX and ID variants", "activity": "share",
+     "applied_as": "share of the flow the rule reaches", "mismatches": []},
+    {"id": "oc_pace_per_year", "where": "assumptions/levers/office_conversion.yaml", "scenario": "office conversion",
+     "numerator": "convertible stock that pencils and starts conversion in a year (judgment, anchored on Pittsburgh's URA programme: about 325 funded homes, 2023 to Sep 2025)",
+     "denominator": "convertible stock that would pencil", "exposure_period": "per year", "unit": "share per year", "legal_scope": "Pittsburgh and Philadelphia downtowns",
+     "activity": "gross", "applied_as": "limits the unfunded market's pace",
+     "mismatches": [M("Scope: anchored on programme-funded conversions and applied to the unfunded market (stated in the parameter).", DISC)]},
+    # --- developer-choice layer (shelved; diagnostic)
+    {"id": "t1_owner_want_rate", "where": "turbo/assumptions/t1_judgment.yaml (T1/T2/T3 layer; not read by production)", "scenario": "developer-choice layer owner channel",
+     "numerator": "owner-commissioned single-family starts (Census SOC, Northeast 2023-2025)", "denominator": "ACS income-qualified households", "exposure_period": "2023-2025 (one current vintage)",
+     "unit": "homes per qualified household per year", "legal_scope": "current law, Northeast", "activity": "gross",
+     "applied_as": "owner channel quantity, then gated by value-beats-cost and the vacant-lot flow (turbo/src/options.ts, cli/turbo-t2.ts)",
+     "mismatches": [M("Double filtering: a realised rate (starts / able households) is gated twice more (P1 audit item 9, fix 3).", P6),
+                    M("Stage: starts, compared in T3 with permits.", P6)]},
+]
+
+TOP = {"description": "P2.2 uptake parameter contracts (docs/MODEL-V2-SPEC.md P2 item 2; docs/P2-CONTRACTS.md). For every uptake or participation parameter: numerator, denominator, exposure period, unit, legal scope, and whether it measures gross or caused-additional activity, with each mismatch tagged as a P2 or P6 model change (registered experiment) or a disclosure. Documentation only: no model number reads this file.",
+       "fields": FIELDS, "selection": SELECTION}
+
+# --- P2.3 reconciliation
+DIMS = ["unit", "stage", "period", "scope", "classification", "effect"]
+R = lambda model, target, match, note="", tag=None: {"model": model, "target": target, "match": match, **({"note": note} if note else {}), **({"tag": tag} if tag else {})}  # noqa: E731
+
+CASES = [
+    {"id": "mpls_2040_2019", "kind": "tuning retrocast", "record": "validation/retrocasts/cases/mpls_2040_2019.json; overlay.yaml; score.json",
+     "unit": R("homes (units) in new buildings", "units in 2-4 unit buildings", True),
+     "stage": R("permits", "permits (Census BPS place files)", True),
+     "period": R("five years 2020-2024", "2020-2024", True),
+     "scope": R("Hennepin County increment x the city's share of the county's detached homes (0.277)", "City of Minneapolis", False,
+                "Allocation by detached homes, not by the city's share of the county's 2-4 activity (P1 audit; P2.7).", P2),
+     "classification": R("homes in 2-3 home buildings", "BPS 2-4 unit buildings; three detached homes on one lot, conversions and additions excluded", False,
+                         "Forms the 2040 plan enabled outside new 2-4 unit buildings are not in the target.", P2),
+     "effect": R("with-reform total: city 2-4 baseline + increment from the overlay rate (a projection of net new units, mode 4) less 0-10% substitution", "all 2-4 permits (gross)", False,
+                 "The overlay rate is already net of a baseline; subtracting substitution again removes some activity twice (small). The additional effect is not identified (effect gate D-084 inconclusive).", P2)},
+    {"id": "portland_rip_2020", "kind": "tuning retrocast", "record": "validation/retrocasts/cases/portland_rip_2020.json; overlay.yaml; score.json; D-099",
+     "unit": R("homes in new buildings", "units in 2-4 unit buildings", True),
+     "stage": R("permits", "permits (BPS)", True),
+     "period": R("2021-2025", "2021-2025", True),
+     "scope": R("Multnomah increment x the city's share of the county's detached homes", "City of Portland (99.6% in Multnomah)", False,
+                "Allocation by detached homes, not by activity (P2.7); small here because the city is most of the county's detached stock.", P2),
+     "classification": R("homes in 2-4 home buildings from the overlay rate (Johnson Economics projection, mode 4)", "BPS 2-4 unit buildings; house plus ADUs, attached houses, cottage clusters, conversions and additions excluded", False,
+                         "RIP's common forms are not 2-4 unit buildings.", P2),
+     "effect": R("with-reform total: baseline (median 707) + missing middle (median 1,259) + parking (median 32); total median 2,508", "all 2-4 permits: 315", False,
+                 "Both parts run high: the increment is the larger part (about 4x the outcome on its own) and the no-reform city 2-4 level alone is above the outcome; the measured 2-4 series moved down after the reform (humming criterion 5, descriptive).", P2)},
+    {"id": "austin_home_2023", "kind": "tuning retrocast", "record": "validation/retrocasts/cases/austin_home_2023.json; overlay.yaml; score.json",
+     "unit": R("homes", "units in 2-4 unit buildings", True),
+     "stage": R("permits", "permits (BPS)", True),
+     "period": R("2024-2025 of a five-year forecast whose ranges are calibrated to five-year totals", "2024-2025", False,
+                 "Two of five years with a ramp; directional only (registered).", DISC),
+     "scope": R("Travis County increment shared to the city by detached homes (D-102 primary-county form)", "Austin city (93.8% of its homes in Travis)", False,
+                "Allocation by detached homes, not by activity (P2.7).", P2),
+     "classification": R("homes in 2-3 home buildings from the overlay rate (RIP year-one middle units, mode 5)", "BPS 2-4 unit buildings; three detached homes on one lot, house plus ADU and Phase 2 small-lot homes count as 1-unit", False,
+                         "HOME's common forms are 1-unit in Census; the measure sees only duplex and triplex buildings.", P2),
+     "effect": R("with-reform total, gross increment net of 0-10% substitution", "all 2-4 permits", False,
+                 "SF-3 lots already allowed two homes, so a HOME triplex replacing a duplex adds one home: much HOME activity was already legal (E-074 SF-3 mapping).", P2)},
+    {"id": "ca_adu_2017", "kind": "tuning retrocast", "record": "validation/retrocasts/cases/ca_adu_2017.json; score.json (the HCD county table is not opened, D-082)",
+     "unit": R("ADUs (gross, before substitution, after demand absorption)", "ADU permits (HCD Annual Progress Reports, Table A2, ADU category)", True),
+     "stage": R("permits", "permits issued in the report year", True),
+     "period": R("2018-2019 of a forecast from 2017", "2018-2019", True, "Directional: the 2020 laws change the reform from 2020."),
+     "scope": R("statewide, every county", "statewide sum of jurisdictions that reported", False,
+                "The target sums the jurisdictions' Annual Progress Reports; a jurisdiction that did not report is missing from it (not checked here; D-082: the county table is not opened).", DISC),
+     "classification": R("benchmark ADUs (one detached unit of 600 sq ft or more) at rates from pre-2017 city priors (counts of every ADU type, except Seattle's detached cottages)", "every ADU type including conversions and JADUs where reported", False,
+                         "The model applies all-type priors to a detached prototype and scores an all-type target, so the detached restriction acts on the economics, not the count; conversions sit outside the Census new-construction ledger (P2.4).", P2),
+     "effect": R("gross", "gross", True)},
+    {"id": "nh_adu_2017", "kind": "tuning retrocast", "record": "validation/retrocasts/cases/nh_adu_2017.json; score.json",
+     "unit": R("ADUs (county gross x the towns' share of detached homes)", "ADU permits issued, Londonderry and Pelham (town reports)", True),
+     "stage": R("permits", "permits issued", True), "period": R("2018-2019", "2018-2019", True),
+     "scope": R("Rockingham and Hillsborough increments shared to two towns by detached homes", "two towns", False, "Allocation by detached homes, not by ADU activity.", P2),
+     "classification": R("detached ADUs", "accessory apartments of every type", False, "Attached and interior units in the target.", DISC),
+     "effect": R("gross", "gross", True)},
+    {"id": "houston_lot_size_2013", "kind": "tuning retrocast", "record": "validation/retrocasts/cases/houston_lot_size_2013.json; score.json",
+     "unit": R("homes", "units in 1-unit buildings", True), "stage": R("permits", "permits (BPS place files)", True),
+     "period": R("2014-2018", "2014-2018", True), "scope": R("Harris County increment shared to the city by detached homes", "City of Houston (98.3% in Harris)", False, "Allocation by detached homes, not by activity (P2.7).", P2),
+     "classification": R("small-lot homes added to the city 1-unit baseline", "all 1-unit buildings, detached or attached (townhouses count as 1-unit)", True,
+                         "Small-lot homes are 1-unit in Census, so the measure fits the product."),
+     "effect": R("with-reform total (baseline + increment)", "all 1-unit permits", True, "The total is dominated by the baseline; the increment is not identified (D-084).")},
+    {"id": "maryland_mm_sweep", "kind": "reform estimate (production benchmark, judge sweep D1)", "record": "validation/sweep/judge_sweep.json historical_ratios.missing_middle_benchmark.MD; judge_rules.json D1",
+     "unit": R("net homes added in 2-6 home buildings (each project less the home it replaces, less substitution)", "baseline five-year homes x the state's historical share of units in 2-4 unit buildings (0.93%), gross units", False,
+               "The comparator counts gross units in 2-4 unit buildings; the benchmark counts net homes and also 5-6 unit buildings. Virginia, Delaware and West Virginia show the same pattern (judge sweep D1).", DISC),
+     "stage": R("permits", "permits (BPS)", True),
+     "period": R("five years 2026-2030", "historical share 1990-2025 applied to the five-year baseline", True),
+     "scope": R("every single-family-only lot with room in every county, Portland's rate per lot", "the state's own record", False,
+                "Nothing ties the increment to the state's own 2-4 record: a state that builds few 2-4 buildings gets Portland's per-lot rate (about 14x its 2-4 volume).", P6),
+     "classification": R("middle homes as Census multi-unit buildings", "BPS 2-4 unit buildings; townhouses, common in Maryland, count as 1-unit", False,
+                         "Maryland builds many middle-density homes as townhouses, which Census counts as 1-unit, so its 2-4 share understates its middle activity; part of the ratio is definitional (judge sweep D1 cause).", P2),
+     "effect": R("caused-additional increment", "a gross historical flow used as a plausibility band", False,
+                 "A reform effect compared with a gross no-reform flow; the D1 band is a judgment check, not an estimate.", DISC)},
+]
+SEALED = ["raleigh_missing_middle_2021", "grand_rapids_housing_now_2018", "spokane_boca_2022", "montana_sb323_duplexes_2023"]
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "uptake_contracts.json").write_text(json.dumps({**TOP, "contracts": CONTRACTS}, indent=1, ensure_ascii=False) + "\n")
+    (OUT / "target_reconciliation.json").write_text(json.dumps({
+        "description": "P2.3 target reconciliation (docs/MODEL-V2-SPEC.md P2 item 3; docs/P2-CONTRACTS.md): for every scored retrocast and reform estimate, the model's quantity against the target on unit, stage, period, scope, classification and effect; each mismatch tagged. Documentation only: no score or number changes.",
+        "dimensions": DIMS, "sealed_not_opened": SEALED, "cases": CASES}, indent=1, ensure_ascii=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

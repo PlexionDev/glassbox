@@ -118,7 +118,8 @@
    "pushed": "2026-10-16T16:55:58Z",
    "decision": "D-075",
    "benchmark_change_after_scoring": "The ADU benchmark definition was tightened after this case was scored: its level is now fitted on detached permits only (E-054, D-076), and future ADU cases are scored on detached-only outcomes where the data allow. This case stands as pre-registered: gross all-type ADUs on both the forecast and the outcome side.",
-   "effect_estimation": "Inconclusive — no attribution (D-084 gate; D-080 amended): the model's ADU increment can be neither confirmed nor rejected, and no model-vs-effect comparison is drawn. On BPS 1-unit permits the difference-in-differences fails its pre-trend check (California's pre-reform path diverges from other states by up to 0.31 log points, against a limit of 0.05) and sits mid-placebo (p 0.52); the synthetic control fits the pre-period well but does not stand out from its placebos (p 0.84) and its fake-2013 placebo is larger than the real one. Point values over 2018–19 run from +3,500 to +16,100 depending on estimator and base years. The two estimators share donors and series, so they are not independent checks. BPS counts ADUs only partly."
+   "effect_estimation": "Inconclusive — no attribution (D-084 gate; D-080 amended): the model's ADU increment can be neither confirmed nor rejected, and no model-vs-effect comparison is drawn. On BPS 1-unit permits the difference-in-differences fails its pre-trend check (California's pre-reform path diverges from other states by up to 0.31 log points, against a limit of 0.05) and sits mid-placebo (p 0.52); the synthetic control fits the pre-period well but does not stand out from its placebos (p 0.84) and its fake-2013 placebo is larger than the real one. Point values over 2018–19 run from +3,500 to +16,100 depending on estimator and base years. The two estimators share donors and series, so they are not independent checks. BPS counts ADUs only partly.",
+   "settings": "override settings, not production (D-252): replaced adu_all_in_cost_per_sqft_ca, adu_ramp_years, adu_uptake_home_value_elasticity, yield_dispersion; added adu_prior_mature_rate_not_urban, adu_prior_mature_rate_urban"
   },
   {
    "case": "mpls_2040_2019",
@@ -190,7 +191,8 @@
    "prereg_commit": "2c83b57f35a4d6b8a996982074cf617f69c70057",
    "pushed": "2026-10-16T19:50:21Z",
    "decisions": "D-072, D-078",
-   "effect_estimation": "Inconclusive — no attribution (D-084 gate; D-080 amended): the miss cannot be split between the city baseline and the reform increment, and no model-vs-effect comparison is drawn. The synthetic control (99 Northeast cities; Maine and Vermont left out) fits Minneapolis's pre-period poorly (pre-RMSPE 0.24, limit 0.10); the difference-in-differences fails its pre-trend check (up to 3.1 log points against a limit of 0.34); neither stands out from its placebos (p 0.51 and 0.32), and a count-scale check shows the same pre-trend. Actual minus counterfactual over 2020–24 runs from 134 to 201 depending on estimator and base years; these are unattributed point values. The estimators share donors and series, so they are not independent checks. Separately, from the forecast alone: the components' medians sum to 291 while the with-reform median is 378, so part of the scored gap is the forecast distribution's skew."
+   "effect_estimation": "Inconclusive — no attribution (D-084 gate; D-080 amended): the miss cannot be split between the city baseline and the reform increment, and no model-vs-effect comparison is drawn. The synthetic control (99 Northeast cities; Maine and Vermont left out) fits Minneapolis's pre-period poorly (pre-RMSPE 0.24, limit 0.10); the difference-in-differences fails its pre-trend check (up to 3.1 log points against a limit of 0.34); neither stands out from its placebos (p 0.51 and 0.32), and a count-scale check shows the same pre-trend. Actual minus counterfactual over 2020–24 runs from 134 to 201 depending on estimator and base years; these are unattributed point values. The estimators share donors and series, so they are not independent checks. Separately, from the forecast alone: the components' medians sum to 291 while the with-reform median is 378, so part of the scored gap is the forecast distribution's skew.",
+   "settings": "override settings, not production (D-252): replaced fees_per_unit_portland, mm_hard_cost_per_unit_portland, mm_portland_rate_per_1000, mm_ramp_years, mm_share_penciling_portland, parking_cost_per_space, parking_share_dropped, soft_cost_share, yield_dispersion; added place_sf_only_share"
   },
   {
    "case": "nh_adu_2017",
@@ -245,7 +247,8 @@
    "prereg_commit": "5338df082c83df472194ff458c0311d92f216315",
    "pushed": "2026-10-17T14:37:27Z",
    "decisions": "D-101, D-052",
-   "effect_estimation": "Not run (D-084 gate not reachable): the law is statewide, so there are no untreated New Hampshire towns; no comparison series of town ADU permits for 2014–2019 exists in the data; BPS permits do not separate ADUs. Descriptively (no attribution): the two towns' permits were 14 in 2016 and 15 and 16 in 2018 and 2019."
+   "effect_estimation": "Not run (D-084 gate not reachable): the law is statewide, so there are no untreated New Hampshire towns; no comparison series of town ADU permits for 2014–2019 exists in the data; BPS permits do not separate ADUs. Descriptively (no attribution): the two towns' permits were 14 in 2016 and 15 and 16 in 2018 and 2019.",
+   "settings": "override settings, not production (D-252): replaced adu_all_in_cost_per_sqft_ca, adu_ramp_years, adu_transfer_factor_outside_ca, adu_uptake_home_value_elasticity, yield_dispersion; added adu_prior_mature_rate_not_urban, adu_prior_mature_rate_urban"
   },
   {
    "case": "portland_rip_2020",
@@ -328,7 +331,8 @@
     "expected_over_mde_diagnostic": 2.95,
     "basis": "placebo-distribution MDE governs criterion 7, the diagnostic MDE shown beside it (Paul, 2026-10-18; E-108c, D-143, D-147)",
     "links": "MODEL_AND_ASSUMPTIONS limit 33; E-074 missing-middle hold (D-113 amendment); post-freeze missing-middle revisit (docs/TUNING-PROGRAM.md)"
-   }
+   },
+   "settings": "override settings, not production (D-252): replaced fees_per_unit_portland, mm_hard_cost_per_unit_portland, mm_portland_rate_per_1000, mm_ramp_years, mm_share_penciling_portland, mm_units_per_project, parking_cost_per_space, parking_share_dropped, soft_cost_share, yield_dispersion; added place_sf_only_share"
   },
   {
    "case": "houston_lot_size_2013",
@@ -398,7 +402,8 @@
    "prereg_commit": "a819f275183ad4504817b12a5155ff154671f0db",
    "pushed": "2026-10-17T14:58:19Z",
    "decisions": "D-098, E-071",
-   "effect_estimation": "Inconclusive — no attribution (D-084 gate): no model-vs-effect comparison is drawn. Donors: 505 South-region cities with ≥ 200 1-unit permits a year (1992–2011) and full 1992–2018 records. The synthetic control fits Houston's pre-period almost exactly (pre-RMSPE about 0.00 on the index scale — with far more donors than fit years this is overfitting, not evidence) but does not stand out from its placebos (p 0.35 and 0.56); the difference-in-differences fails its pre-trend check (max |pre ATT| 1.26 and 1.21 log points against limits of 0.03 and 0.01; post ATTs change sign) and sits mid-placebo (p 0.78 and 0.68). Leave-one-donor-out signs are stable. Actual minus counterfactual over 2014–18 runs from +3,300 to +4,600 across estimators and bases; these are unattributed point values. The estimators share donors and series, so they are not independent checks."
+   "effect_estimation": "Inconclusive — no attribution (D-084 gate): no model-vs-effect comparison is drawn. Donors: 505 South-region cities with ≥ 200 1-unit permits a year (1992–2011) and full 1992–2018 records. The synthetic control fits Houston's pre-period almost exactly (pre-RMSPE about 0.00 on the index scale — with far more donors than fit years this is overfitting, not evidence) but does not stand out from its placebos (p 0.35 and 0.56); the difference-in-differences fails its pre-trend check (max |pre ATT| 1.26 and 1.21 log points against limits of 0.03 and 0.01; post ATTs change sign) and sits mid-placebo (p 0.78 and 0.68). Leave-one-donor-out signs are stable. Actual minus counterfactual over 2014–18 runs from +3,300 to +4,600 across estimators and bases; these are unattributed point values. The estimators share donors and series, so they are not independent checks.",
+   "settings": "override settings, not production (D-252): replaced yield_dispersion; added adu_prior_mature_rate_not_urban, adu_prior_mature_rate_urban, ls_construction_months, ls_delay_years, ls_eligible_share, ls_fees_per_home, ls_fees_per_home_reference, ls_hard_cost_per_home_reference, ls_homes_per_split_lot, ls_land_to_median_value, ls_max_homes_per_split_lot, ls_parking_spaces_per_home, ls_place_eligible_share, ls_ramp_years, ls_reference_rate_per_1000, ls_rent_to_median_ratio, ls_share_penciling_reference, ls_substitution_share"
   },
   {
    "case": "austin_home_2023",
@@ -465,7 +470,8 @@
     },
     "donors": "287 South-region cities, sealed rows dropped unread (D-102)",
     "file": "validation/retrocasts/austin_home_2023/effect_estimation.json"
-   }
+   },
+   "settings": "override settings, not production (D-252): replaced fees_per_unit_portland, mm_hard_cost_per_unit_portland, mm_portland_rate_per_1000, mm_ramp_years, mm_share_penciling_portland, soft_cost_share, yield_dispersion; added place_sf_only_share"
   }
  ],
  "fresh_cases_pending": [

@@ -20,9 +20,10 @@
  *         [--place <7-digit place> --place-county <5-digit county>] — built and driven by `python -m pipeline.retrocast`.
  */
 
+import { factsFor, overridingPins, settingsFor, type Settings } from "./override-settings.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { basename, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { assertAduTuningRows } from "./adu-lock.ts";
@@ -219,6 +220,9 @@ const { values } = parseArgs({ options: {
   // Per-case refit folder: overlay.yaml (assumption entries replacing or adding to assumptions/*.yaml) and
   // baseline_range_errors.json (range widths from back-tests that end before the cutoff).
   refit: { type: "string" },
+  // D-252: a refit overlay that replaces or adds a setting runs only with this flag (a reason); the run is stamped
+  // "override settings, not production" and can never be scored, published or recorded as a validation result.
+  "override-settings": { type: "string" },
   // City-level run: a place's own permit history for its baseline; lot-based scenarios scaled by the place's share
   // of its county's single-family detached homes (ACS, same vintage).
   place: { type: "string" },
@@ -529,6 +533,9 @@ if (values["place-structure"] === "1" && values["place-components"] !== "lot_siz
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
 if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
+let SETTINGS: Settings = { status: "production" }; // D-252: set once the assumptions and pins are read
+let OVERLAY_IDS: { replaced: string[]; added: string[] } | undefined;
+let OVERLAY_RULE_FIXED = new Set<string>();
 const RANGE_ERRORS_PATH = REFIT ? `${REFIT}/baseline_range_errors.json` : "validation/baseline_range_errors.json";
 if (REFIT && !existsSync(RANGE_ERRORS_PATH)) throw new Error(`--refit ${REFIT}: ${RANGE_ERRORS_PATH} missing (python -m pipeline.retrocast refit <case>)`);
 // Tables that exist only in as-of builds (or only matter there) and shape the forecast: hashed into the run ID too.
@@ -613,13 +620,17 @@ function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
     const errors = validateAssumptions(overlay, overlayPath);
     if (errors.length) throw new Error(errors.join("\n"));
     const added: AssumptionFile = { ...overlay, parameters: [] };
+    const replacedIds: string[] = [];
     for (const q of overlay.parameters) {
       const f = files.find((x) => x.parameters.some((y) => y.id === q.id));
-      if (f) f.parameters = f.parameters.map((y) => (y.id === q.id ? q : y));
+      if (f) { f.parameters = f.parameters.map((y) => (y.id === q.id ? q : y)); replacedIds.push(q.id); }
       else added.parameters.push(q);
     }
     if (added.parameters.length) files.push(added);
-  }
+    OVERLAY_IDS = { replaced: replacedIds, added: added.parameters.map((q) => q.id) };
+    // D-253: a case fact must also read as one: a rule value, fixed (not a judged or ranged value under a fact's name).
+    OVERLAY_RULE_FIXED = new Set(overlay.parameters.filter((q) => q.evidence === "rule" && q.distribution?.type === "fixed").map((q) => q.id));
+  } else if (overlayPath && values.overlay !== "overlay.yaml") throw new Error(`--overlay ${values.overlay}: not found in --refit ${REFIT}`);
   return { files, texts };
 }
 
@@ -686,6 +697,17 @@ async function main(): Promise<void> {
   // `--set` also reaches fixed baseline settings (E-032 stress tests): a pinned baseline id overrides its value.
   const pinsAll = new Map((values.set ?? []).map((s) => { const [id, x] = s.split("="); if (!id || x === undefined || !Number.isFinite(Number(x))) throw new Error(`--set ${s}: use id=number`); return [id, Number(x)] as const; }));
   const v = (f: AssumptionFile, id: string) => (pinsAll.has(id) && f.parameters.some((q) => q.id === id) ? pinsAll.get(id)! : param(f, id).value);
+  // D-252: a retrocast runs on production settings only; an overlay setting or a --set pin on an assumption (other than
+  // the challenge's scenario definitions and the start year) is an override, allowed only with --override-settings.
+  const pinnedOverrides = REFIT ? overridingPins([...pinsAll.keys()], new Set(bench.parameters.map((q) => q.id)), new Set(files.flatMap((f) => f.parameters.map((q) => q.id)))) : [];
+  // D-253: overlay case facts are not overrides; a fresh case never takes --override-settings. The case is the --refit
+  // folder's name (and must be the as-of build's case); no refit, no case.
+  const caseId = REFIT ? basename(REFIT.replace(/\/+$/, "")) : undefined;
+  if (caseId && asOf && asOf.case_id !== caseId) throw new Error(`--refit ${REFIT}: case ${caseId} is not the as-of build's case ${asOf.case_id} (D-253)`);
+  const freshIds = REFIT ? (JSON.parse(readFileSync("validation/retrocasts/fresh_cases.json", "utf8")) as { cases: { id: string }[] }).cases.map((c) => c.id) : [];
+  const caseFacts = REFIT ? new Set([...factsFor(caseId)].filter((id) => OVERLAY_RULE_FIXED.has(id))) : new Set<string>();
+  SETTINGS = settingsFor(OVERLAY_IDS || pinnedOverrides.length ? { replaced: OVERLAY_IDS?.replaced ?? [], added: OVERLAY_IDS?.added ?? [], pinned: pinnedOverrides } : undefined, values["override-settings"], REFIT ? `--refit ${REFIT}` : "this run",
+    { facts: caseFacts, fresh: !!caseId && freshIds.includes(caseId) });
   const damping = param(base, "trend_damping");
   const productionDraws = v(base, "draws");
   const draws = values.draws ? Number(values.draws) : values.live ? LIVE_DRAWS : productionDraws;
@@ -1285,6 +1307,10 @@ async function main(): Promise<void> {
   // All four shares or none as of a past date (no double count); the four are normalised to sum to 1 in each draw.
   const typesAllowed = aduSharesApply(!!asOf, overlayIds);
   const detachedShareFor = (p: Draws) => (typesAllowed ? normalizedAduShares(p).adu_detached_share_ca : undefined);
+  // D-255: a fresh case's pre-cutoff ADU rate must come from data as published before its cutoff; an as-of build whose
+  // California ADU table is today's file cut at the date (truncated-current, later revisions inside) is refused.
+  if (asOf && caseId && freshIds.includes(caseId) && aduCalibration.length && asOf.tables["ca_adu_county_year"]?.status !== "real_time")
+    throw new Error(`${caseId}: the as-of California ADU table is '${asOf.tables["ca_adu_county_year"]?.status ?? "missing"}', not as published before the cutoff; the pre-cutoff ADU rate cannot be computed strictly (D-255)`);
   if (aduCalibration.length === 0) throw new Error(asOf ? "no California ADU permits before the cutoff: the refit overlay needs adu_prior_mature_rate_urban and _not_urban" : "no California ADU calibration rows — run `make data`");
   const byConfidence = (["high", "medium", "low"] as const).map((k) => `${eligibility.filter((e) => e.confidence === k).length} ${k}`).join(", ");
 
@@ -2751,11 +2777,12 @@ async function main(): Promise<void> {
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "");
   runId.update(drawFlags);
+  const ovFlag = SETTINGS.status !== "production" ? ` --override-settings ${JSON.stringify(SETTINGS.reason)}` : ""; // D-252
   const command = asOf
-    ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}`
+    ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`
     : provenance.mode === "fixtures"
-    ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}`
-    : `make setup && make data-live && node cli/run.ts --state ${stateFips}${drawFlags}`;  // live runs: data-live (D-218 frozen BLS inputs)
+    ? `make setup && make data FIXTURES=1 && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`
+    : `make setup && make data-live && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`;  // live runs: data-live (D-218 frozen BLS inputs)
   // As of a past date the demographic tables are not built (asof_manifest.json says so).
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
@@ -2841,6 +2868,7 @@ async function main(): Promise<void> {
   const out = {
     run_id: id,
     reproduce: {
+      settings: SETTINGS, // D-252: "production", or the override stamp
       command,
       panel_flags: PANEL_FLAGS,
       model_code_sha256: codeHash.digest("hex").slice(0, 16),

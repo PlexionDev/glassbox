@@ -3,7 +3,7 @@
 
 # Pennsylvania: ADU benchmark, homes likely to be permitted relative to current law, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">fb778ab8faca</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
+Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">b18086eaccf5</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
 
 ## Bottom line
 
@@ -159,6 +159,7 @@ Count of districts and counties short of homes over the five years (central rele
 
 - The estimate counts homes likely to be permitted, not homes completed or capacity on paper.
 - County and place ADU ranges are still too narrow on the low side; the county-to-county variation term (<span class="k" data-lit="ref">E-065</span>) was adopted after seeing results, so its scores are exploratory, not confirmatory.
+- The California ADU rate is measured per detached home but applied to lots with room for an ADU (Model and Assumptions <span class="k" data-lit="ref">limit 47</span>): state totals are likely low (about three percent, up to about a tenth in Pennsylvania under the alternative fix), counties within about plus or minus three percent; the code fix waits for a registered experiment.
 - Sensitivity: alternative σ shape (<span class="k" data-lit="ref">E-166</span>, not adopted). Where σ's draws sit, not only its stated centre, moves this result: with σ drawn from the lognormal tested in <span class="k" data-lit="ref">E-166</span> instead of the production triangle, the statewide median moves by <span class="n" data-src="e166" data-path="/rows/0/p50_change_pct" data-rule="dp1">−22.3</span>% (detached ADUs, Pennsylvania), <span class="n" data-src="e166" data-path="/rows/7/p50_change_pct" data-rule="dp1">−4.5</span>% (detached ADUs, New Hampshire). The lognormal's median is the triangle's mode, <span class="n" data-src="med" data-path="/parameters/197/stated_central" data-rule="sig2">0.57</span>; the triangle's draws have a median of <span class="n" data-src="med" data-path="/parameters/197/draw_median" data-rule="sig2">0.89</span>, so much of the move is where σ's draws sit. A sensitivity result, not a forecast (Model and Assumptions <span class="k" data-lit="ref">limit 43</span>).
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them.
 
@@ -210,7 +211,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">fb778ab8faca</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">4ad150e3b5c8b2ef</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
+Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">b18086eaccf5</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">d986c6a7b92e24af</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

@@ -1,0 +1,305 @@
+{
+ "description": "P2.3 target reconciliation (docs/MODEL-V2-SPEC.md P2 item 3; docs/P2-CONTRACTS.md): for every scored retrocast and reform estimate, the model's quantity against the target on unit, stage, period, scope, classification and effect; each mismatch tagged. Documentation only: no score or number changes.",
+ "dimensions": [
+  "unit",
+  "stage",
+  "period",
+  "scope",
+  "classification",
+  "effect"
+ ],
+ "sealed_not_opened": [
+  "raleigh_missing_middle_2021",
+  "grand_rapids_housing_now_2018",
+  "spokane_boca_2022",
+  "montana_sb323_duplexes_2023"
+ ],
+ "cases": [
+  {
+   "id": "mpls_2040_2019",
+   "kind": "tuning retrocast",
+   "record": "validation/retrocasts/cases/mpls_2040_2019.json; overlay.yaml; score.json",
+   "unit": {
+    "model": "homes (units) in new buildings",
+    "target": "units in 2-4 unit buildings",
+    "match": true
+   },
+   "stage": {
+    "model": "permits",
+    "target": "permits (Census BPS place files)",
+    "match": true
+   },
+   "period": {
+    "model": "five years 2020-2024",
+    "target": "2020-2024",
+    "match": true
+   },
+   "scope": {
+    "model": "Hennepin County increment x the city's share of the county's detached homes (0.277)",
+    "target": "City of Minneapolis",
+    "match": false,
+    "note": "Allocation by detached homes, not by the city's share of the county's 2-4 activity (P1 audit; P2.7).",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "classification": {
+    "model": "homes in 2-3 home buildings",
+    "target": "BPS 2-4 unit buildings; three detached homes on one lot, conversions and additions excluded",
+    "match": false,
+    "note": "Forms the 2040 plan enabled outside new 2-4 unit buildings are not in the target.",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "effect": {
+    "model": "with-reform total: city 2-4 baseline + increment from the overlay rate (a projection of net new units, mode 4) less 0-10% substitution",
+    "target": "all 2-4 permits (gross)",
+    "match": false,
+    "note": "The overlay rate is already net of a baseline; subtracting substitution again removes some activity twice (small). The additional effect is not identified (effect gate D-084 inconclusive).",
+    "tag": "P2 model change (registered experiment)"
+   }
+  },
+  {
+   "id": "portland_rip_2020",
+   "kind": "tuning retrocast",
+   "record": "validation/retrocasts/cases/portland_rip_2020.json; overlay.yaml; score.json; D-099",
+   "unit": {
+    "model": "homes in new buildings",
+    "target": "units in 2-4 unit buildings",
+    "match": true
+   },
+   "stage": {
+    "model": "permits",
+    "target": "permits (BPS)",
+    "match": true
+   },
+   "period": {
+    "model": "2021-2025",
+    "target": "2021-2025",
+    "match": true
+   },
+   "scope": {
+    "model": "Multnomah increment x the city's share of the county's detached homes",
+    "target": "City of Portland (99.6% in Multnomah)",
+    "match": false,
+    "note": "Allocation by detached homes, not by activity (P2.7); small here because the city is most of the county's detached stock.",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "classification": {
+    "model": "homes in 2-4 home buildings from the overlay rate (Johnson Economics projection, mode 4)",
+    "target": "BPS 2-4 unit buildings; house plus ADUs, attached houses, cottage clusters, conversions and additions excluded",
+    "match": false,
+    "note": "RIP's common forms are not 2-4 unit buildings.",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "effect": {
+    "model": "with-reform total: baseline (median 707) + missing middle (median 1,259) + parking (median 32); total median 2,508",
+    "target": "all 2-4 permits: 315",
+    "match": false,
+    "note": "Both parts run high: the increment is the larger part (about 4x the outcome on its own) and the no-reform city 2-4 level alone is above the outcome; the measured 2-4 series moved down after the reform (humming criterion 5, descriptive).",
+    "tag": "P2 model change (registered experiment)"
+   }
+  },
+  {
+   "id": "austin_home_2023",
+   "kind": "tuning retrocast",
+   "record": "validation/retrocasts/cases/austin_home_2023.json; overlay.yaml; score.json",
+   "unit": {
+    "model": "homes",
+    "target": "units in 2-4 unit buildings",
+    "match": true
+   },
+   "stage": {
+    "model": "permits",
+    "target": "permits (BPS)",
+    "match": true
+   },
+   "period": {
+    "model": "2024-2025 of a five-year forecast whose ranges are calibrated to five-year totals",
+    "target": "2024-2025",
+    "match": false,
+    "note": "Two of five years with a ramp; directional only (registered).",
+    "tag": "disclosure only (no number changes)"
+   },
+   "scope": {
+    "model": "Travis County increment shared to the city by detached homes (D-102 primary-county form)",
+    "target": "Austin city (93.8% of its homes in Travis)",
+    "match": false,
+    "note": "Allocation by detached homes, not by activity (P2.7).",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "classification": {
+    "model": "homes in 2-3 home buildings from the overlay rate (RIP year-one middle units, mode 5)",
+    "target": "BPS 2-4 unit buildings; three detached homes on one lot, house plus ADU and Phase 2 small-lot homes count as 1-unit",
+    "match": false,
+    "note": "HOME's common forms are 1-unit in Census; the measure sees only duplex and triplex buildings.",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "effect": {
+    "model": "with-reform total, gross increment net of 0-10% substitution",
+    "target": "all 2-4 permits",
+    "match": false,
+    "note": "SF-3 lots already allowed two homes, so a HOME triplex replacing a duplex adds one home: much HOME activity was already legal (E-074 SF-3 mapping).",
+    "tag": "P2 model change (registered experiment)"
+   }
+  },
+  {
+   "id": "ca_adu_2017",
+   "kind": "tuning retrocast",
+   "record": "validation/retrocasts/cases/ca_adu_2017.json; score.json (the HCD county table is not opened, D-082)",
+   "unit": {
+    "model": "ADUs (gross, before substitution, after demand absorption)",
+    "target": "ADU permits (HCD Annual Progress Reports, Table A2, ADU category)",
+    "match": true
+   },
+   "stage": {
+    "model": "permits",
+    "target": "permits issued in the report year",
+    "match": true
+   },
+   "period": {
+    "model": "2018-2019 of a forecast from 2017",
+    "target": "2018-2019",
+    "match": true,
+    "note": "Directional: the 2020 laws change the reform from 2020."
+   },
+   "scope": {
+    "model": "statewide, every county",
+    "target": "statewide sum of jurisdictions that reported",
+    "match": false,
+    "note": "The target sums the jurisdictions' Annual Progress Reports; a jurisdiction that did not report is missing from it (not checked here; D-082: the county table is not opened).",
+    "tag": "disclosure only (no number changes)"
+   },
+   "classification": {
+    "model": "benchmark ADUs (one detached unit of 600 sq ft or more) at rates from pre-2017 city priors (counts of every ADU type, except Seattle's detached cottages)",
+    "target": "every ADU type including conversions and JADUs where reported",
+    "match": false,
+    "note": "The model applies all-type priors to a detached prototype and scores an all-type target, so the detached restriction acts on the economics, not the count; conversions sit outside the Census new-construction ledger (P2.4).",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "effect": {
+    "model": "gross",
+    "target": "gross",
+    "match": true
+   }
+  },
+  {
+   "id": "nh_adu_2017",
+   "kind": "tuning retrocast",
+   "record": "validation/retrocasts/cases/nh_adu_2017.json; score.json",
+   "unit": {
+    "model": "ADUs (county gross x the towns' share of detached homes)",
+    "target": "ADU permits issued, Londonderry and Pelham (town reports)",
+    "match": true
+   },
+   "stage": {
+    "model": "permits",
+    "target": "permits issued",
+    "match": true
+   },
+   "period": {
+    "model": "2018-2019",
+    "target": "2018-2019",
+    "match": true
+   },
+   "scope": {
+    "model": "Rockingham and Hillsborough increments shared to two towns by detached homes",
+    "target": "two towns",
+    "match": false,
+    "note": "Allocation by detached homes, not by ADU activity.",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "classification": {
+    "model": "detached ADUs",
+    "target": "accessory apartments of every type",
+    "match": false,
+    "note": "Attached and interior units in the target.",
+    "tag": "disclosure only (no number changes)"
+   },
+   "effect": {
+    "model": "gross",
+    "target": "gross",
+    "match": true
+   }
+  },
+  {
+   "id": "houston_lot_size_2013",
+   "kind": "tuning retrocast",
+   "record": "validation/retrocasts/cases/houston_lot_size_2013.json; score.json",
+   "unit": {
+    "model": "homes",
+    "target": "units in 1-unit buildings",
+    "match": true
+   },
+   "stage": {
+    "model": "permits",
+    "target": "permits (BPS place files)",
+    "match": true
+   },
+   "period": {
+    "model": "2014-2018",
+    "target": "2014-2018",
+    "match": true
+   },
+   "scope": {
+    "model": "Harris County increment shared to the city by detached homes",
+    "target": "City of Houston (98.3% in Harris)",
+    "match": false,
+    "note": "Allocation by detached homes, not by activity (P2.7).",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "classification": {
+    "model": "small-lot homes added to the city 1-unit baseline",
+    "target": "all 1-unit buildings, detached or attached (townhouses count as 1-unit)",
+    "match": true,
+    "note": "Small-lot homes are 1-unit in Census, so the measure fits the product."
+   },
+   "effect": {
+    "model": "with-reform total (baseline + increment)",
+    "target": "all 1-unit permits",
+    "match": true,
+    "note": "The total is dominated by the baseline; the increment is not identified (D-084)."
+   }
+  },
+  {
+   "id": "maryland_mm_sweep",
+   "kind": "reform estimate (production benchmark, judge sweep D1)",
+   "record": "validation/sweep/judge_sweep.json historical_ratios.missing_middle_benchmark.MD; judge_rules.json D1",
+   "unit": {
+    "model": "net homes added in 2-6 home buildings (each project less the home it replaces, less substitution)",
+    "target": "baseline five-year homes x the state's historical share of units in 2-4 unit buildings (0.93%), gross units",
+    "match": false,
+    "note": "The comparator counts gross units in 2-4 unit buildings; the benchmark counts net homes and also 5-6 unit buildings. Virginia, Delaware and West Virginia show the same pattern (judge sweep D1).",
+    "tag": "disclosure only (no number changes)"
+   },
+   "stage": {
+    "model": "permits",
+    "target": "permits (BPS)",
+    "match": true
+   },
+   "period": {
+    "model": "five years 2026-2030",
+    "target": "historical share 1990-2025 applied to the five-year baseline",
+    "match": true
+   },
+   "scope": {
+    "model": "every single-family-only lot with room in every county, Portland's rate per lot",
+    "target": "the state's own record",
+    "match": false,
+    "note": "Nothing ties the increment to the state's own 2-4 record: a state that builds few 2-4 buildings gets Portland's per-lot rate (about 14x its 2-4 volume).",
+    "tag": "P6 model change (registered experiment)"
+   },
+   "classification": {
+    "model": "middle homes as Census multi-unit buildings",
+    "target": "BPS 2-4 unit buildings; townhouses, common in Maryland, count as 1-unit",
+    "match": false,
+    "note": "Maryland builds many middle-density homes as townhouses, which Census counts as 1-unit, so its 2-4 share understates its middle activity; part of the ratio is definitional (judge sweep D1 cause).",
+    "tag": "P2 model change (registered experiment)"
+   },
+   "effect": {
+    "model": "caused-additional increment",
+    "target": "a gross historical flow used as a plausibility band",
+    "match": false,
+    "note": "A reform effect compared with a gross no-reform flow; the D1 band is a judgment check, not an estimate.",
+    "tag": "disclosure only (no number changes)"
+   }
+  }
+ ]
+}

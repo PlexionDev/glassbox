@@ -29,6 +29,7 @@ from pathlib import Path
 
 import yaml
 
+from pipeline.override_settings import refuse as refuse_override
 from pipeline.no_inspection import is_masked
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,7 +94,9 @@ def node_run(state: str, flags: list[str], out_dir: Path, extra: list[str] | Non
     res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if res.returncode != 0:
         raise SystemExit(f"run failed: {' '.join(cmd)}\n{res.stderr[-2000:]}")
-    return json.loads((out_dir / f"run_{state}.json").read_text())
+    run = json.loads((out_dir / f"run_{state}.json").read_text())
+    refuse_override(run, "published")  # D-252: published runs use production settings only
+    return run
 
 
 def quantile(dist: dict, u: float) -> float:
