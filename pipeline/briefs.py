@@ -1155,7 +1155,7 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
     have_inc = scenario is not None and c.s[r].has(f"{di}/scenarios") and scenario in c.s[r].v(f"{di}/scenarios")
     if scenario is not None and not have_inc and c.s[r].has(f"{di}/not_split/{escape_token(scenario)}"):
         return [("p", ["District results are not split for this lever: ", c.text(r, f"{di}/not_split/{escape_token(scenario)}"), "."])]
-    if scenario is not None and not have_inc and not c.s[r].has(f"{lr}/{escape_token(scenario)}"):
+    if scenario is not None and not have_inc:  # D-271: no district split, no district section (the balance counts are not assessed)
         return [("p", ["District results are not available for this lever: the run's district results cover the benchmark "
                        "scenarios, the ADU bills and the levers the run splits by district (district_increments)."])]
     if have_inc:
@@ -1170,9 +1170,7 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
                "only the population outside that place). Each range is therefore a county figure allocated from counties by population, not an "
                "estimate placed where eligible lots or transit stops are. ")
         out.append(("p", ["Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, "
-                          + how + "Balance = net household growth "
-                          "against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with "
-                          "the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the "
+                          + how + "The districts with the "
                           "largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. "
                           "Districts the reform does not reach show no homes added."]))
         adopted = bool(ADOPTED_DISTRICT_SPLIT) and c.s[r].has(f"{di}/allocation_uncertainty/experiment") \
@@ -1197,31 +1195,23 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
                 if det:
                     d2 = f"{b}/homes_added_five_year/adu_benchmark/homes_added_five_year"
                     row.append([*c.rng(r, d2)] if c.s[r].has(d2) and c.s[r].v(d2) else ["—"])
-                bal = lambda k: [c.n(r, f"{b}/balance_2027_2031/{k}/p50")] if c.s[r].has(f"{b}/balance_2027_2031/{k}") else ["—"]
-                row += [bal("current_law"), bal(escape_token(main))]
                 if reach:
                     row.append(reach_cell(c, ch, c.s[r].v(b + "/district")))
                 rows.append(row)
             heads = [[label[:-1].replace("districts", "district")], ["Homes added, ", Lit("interval", "80%"), " range"]] + ([["Detached ADUs alone"]] if det else []) + \
-                    [["Balance, current law (central)"], ["Balance, with this reform (central)"]] + ([["Reach"]] if reach else [])
+                    ([["Reach"]] if reach else [])
             out.append(("table", heads, rows, set(range(1, len(heads) - (1 if reach else 0)))))
         if reach:
             out += reach_district_blocks(c)
-    rows = []
-    for label, key in (("State House districts", "lower_districts"), ("State Senate districts", "upper_districts"), ("Counties", "counties")):
-        base_b = f"{lr}/baseline/central/{key}"
-        row = [[label], [c.n(r, base_b + "/short_term_shortage", "int"), " of ", c.n(r, base_b + "/areas", "int")]]
-        if scenario and c.s[r].has(f"{lr}/{escape_token(scenario)}"):
-            base_s = f"{lr}/{escape_token(scenario)}/central/{key}"
-            row.append([c.n(r, base_s + "/short_term_shortage", "int"), " of ", c.n(r, base_s + "/areas", "int")])
-        rows.append(row)
-    heads = [["Area"], ["Short of homes, current law"]] + ([["Short of homes, with this reform"]] if scenario and c.s[r].has(f"{lr}/{escape_token(scenario)}") else [])
-    split_note = (" These counts share each county's figure over all its districts by population, including places the bill does not "
-                  "reach; the district table above does not." if have_inc and c.s[r].has("/excluded_places/places") and c.s[r].v("/excluded_places/places") else "")
-    out += [("p", ["Count of districts and counties short of homes over the five years (central release speed); a reform adds few homes "
-                   "next to household growth in most districts, so these counts can be the same with and without it." + split_note]),
-            ("table", heads, rows, {1, 2})]
+    # D-246, D-271: the five-year balance of homes against households is not assessed, so no district balance and no
+    # count of areas short of homes is shown, only the measure's name and why.
+    out.append(("p", BALANCE_NOT_ASSESSED))
     return out
+
+
+BALANCE_NOT_ASSESSED: list[Seg] = ["Shortage balance by district and county (household growth against new homes over the five years): not assessed. "
+                                   "The five-year market balance failed its registered sanity check (", Lit("ref", "D-246"), "), so no balance and no "
+                                   "count of districts or counties short of homes is shown."]
 
 
 def reach_cell(c: Ctx, ch: str, district: str) -> list[Seg]:
@@ -1304,6 +1294,17 @@ def lever_check(block: str) -> str:
     if oos not in LEVER_CHECK_WORDS:
         raise SystemExit(f"humming criterion eight: no wording for out_of_sample {oos!r} ({block})")
     return LEVER_CHECK_WORDS[oos].replace("{extra}", LEVER_EXTRA.get(block, ""))
+
+
+def back_tested(spec: Spec) -> bool:
+    """D-271 (Paul, 2026-10-22): the result's method was back-tested: the current-law baseline (state brief), or a
+    scenario whose mechanism has retrocasts in the app's display rules (as tested_how reads them). Odds are shown only
+    then; every other result shows its range alone."""
+    if spec.kind == "state":
+        return True
+    rules = load_json(ROOT / DISPLAY_RULES)["confidence"]["validation"]
+    mech = rules["scenario_mechanism"].get(spec.scenario if spec.kind != "lever" else spec.block)
+    return bool(mech and rules["mechanisms"].get(mech, {}).get("retrocasts"))
 
 
 def tested_how(spec: Spec) -> list[Seg]:
@@ -1394,15 +1395,19 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
 
     subject = subject_phrase(c, spec)
     opener = "Relative to no conversion programme" if spec.block == "office_conversion_scenario" else "Relative to current law"
+    tested = back_tested(spec)
     if c.s[r].v(base + "/p50") == 0:
-        head = [opener + ", the estimate is no added homes in at least ", c.odds(r, base + "/quantiles/p50", "odds_qle"),
-                " simulated futures. The ", Lit("interval", "80%"), " range is ", *c.rng(r, base), f" homes in {st} over ",
+        # D-271: odds wording only for a back-tested result
+        lead = [opener + ", the estimate is no added homes in at least ", c.odds(r, base + "/quantiles/p50", "odds_qle"),
+                " simulated futures. "] if tested else [opener + ", the central estimate is no added homes. "]
+        head = [*lead, "The ", Lit("interval", "80%"), " range is ", *c.rng(r, base), f" homes in {st} over ",
                 *years(c), " ", *subject, " (not building permits)."]
     else:
         head = headline(c, r, base, subject, noun, opener)
     # D-228 (Paul, C1): missing-middle results carry no odds line (the model's percentiles overstate certainty where the
     # results likely run high); the held E-074 median is shown beside the headline instead, as an alternative not adopted.
-    odds = mm_alternative(c) if spec.scenario == "missing_middle_benchmark" else odds_line(c, r, base, measure)
+    # D-271 (Paul, 2026-10-22): no odds line for a result that is not back-tested; the range above stands alone.
+    odds = mm_alternative(c) if spec.scenario == "missing_middle_benchmark" else odds_line(c, r, base, measure) if tested else []
     ctx_line = baseline_context(c, r, base) if spec.kind != "lever" or spec.block not in ("manufactured_housing_scenario", "office_conversion_scenario") else \
         ["These homes are outside the building-permit count; current-law permits over the same years are ", *c.rng("run", "/baseline/five_year_total"), "."]
     meta = meta_line(c, spec)
@@ -1417,7 +1422,8 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
         brief.add("p", mm_caution(c), "caution")
     if spec.scenario == "fee_benchmark":
         brief.add("p", fee_basis(c, r))
-    brief.add("p", odds)
+    if odds:
+        brief.add("p", odds)
     if spec.bill == "hb2185":
         brief.add("p", reach_uncertain_share(c))
     brief.add("p", ctx_line)
@@ -2102,10 +2108,20 @@ def lens_strip(c: Ctx, i: int) -> list[Seg]:
     return out
 
 
+def lenses_interim(c: Ctx, i: int) -> bool:
+    """D-271: true while any lens of the result is on interim basis or uncolored; then no red lens is not "no bottleneck"."""
+    return any(x["basis"] != "full" or x["outcome"].startswith("interim") or x["outcome"] == "not assessed"
+               for x in c.s["lens"].v(f"/results/{i}/strip"))
+
+
+def no_bottleneck(c: Ctx, i: int) -> str:
+    return "not assessed (interim lenses)" if lenses_interim(c, i) else "none"
+
+
 def lens_bottleneck(c: Ctx, i: int, band: bool = True) -> list[Seg]:
     b = f"/results/{i}/bottleneck"
     if c.s["lens"].v(b + "/lens") is None:
-        return ["Bottleneck: none (no lens is red)."]
+        return ["Bottleneck: not assessed (interim lenses)."] if lenses_interim(c, i) else ["Bottleneck: none (no lens is red)."]
     out: list[Seg] = ["Bottleneck: ", c.text("lens", b + "/label")]
     if not band:
         return out + ["."]
@@ -2122,7 +2138,7 @@ def lens_brief_line(c: Ctx, spec: Spec, short: bool = False) -> list[Seg]:
                 "build it): each benchmark reform's checks and bottleneck are in the full brief."]
     i = lens_results(c, spec)[0]
     b = f"/results/{i}/bottleneck"
-    tail: list[Seg] = ["none"] if c.s["lens"].v(b + "/lens") is None else [c.text("lens", b + "/label")]
+    tail: list[Seg] = [no_bottleneck(c, i)] if c.s["lens"].v(b + "/lens") is None else [c.text("lens", b + "/label")]
     if short:
         return ["Five lenses: bottleneck ", *tail, "; strip and checks in the full brief."]
     return ["Five lenses: ", *lens_strip(c, i), "; bottleneck ", *tail, " (full brief)."]
@@ -2199,7 +2215,8 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
             out.append(("p", ["Other levers in the library that address it, with no paired run: ",
                               *join([c.text("lens", f"/results/{i}/options/{k}/label") for k in rest], "; "), "."]))
     d = f"/results/{i}/district_bottlenecks"
-    lens_names = (("rules", "Rules"), ("site", "Site"), ("market", "Market"), ("money", "Money"), ("builder", "Builder"), ("none", "no bottleneck"))
+    lens_names = (("rules", "Rules"), ("site", "Site"), ("market", "Market"), ("money", "Money"), ("builder", "Builder"),
+                  ("none", "no red lens, bottleneck not assessed (interim lenses)" if lenses_interim(c, i) else "no bottleneck"))
     for ch, name in (("lower", "House"), ("upper", "Senate")):
         if sum(c.s["lens"].v(f"{d}/{ch}").values()):
             segs: list[Seg] = [f"{name} districts by bottleneck: "]

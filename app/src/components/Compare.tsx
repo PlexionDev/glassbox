@@ -1,6 +1,6 @@
 /** Scenario comparison: two to four bills or reforms side by side, each a range relative to current law. */
 import { useEffect, useMemo, useState } from "react";
-import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, confidenceLabel, formatChance, odds, periodLabel, reproduceLine, whyLine, type Choice, type Economy } from "../../lib/answers.ts";
+import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, confidenceLabel, formatChance, odds, periodLabel, showsOdds, reproduceLine, whyLine, type Choice, type Economy } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { AboutLabels } from "./AboutLabels.tsx";
 import { RangeText, openAboutLabels } from "./AnswerCard.tsx";
@@ -86,7 +86,9 @@ export function Compare() {
                   <p><RangeText q={r.five_year} choice={c} what={`${c.label}, added homes ${periodLabel(answers.forecast_years)}`} onShowMath={openMath} /> added homes{c.cost_only ? " (cost saving only)" : ""}, relative to current law.</p>
                   {c.headline_caution && <p className="text-small answer-caution">{c.headline_caution}</p>}
                   {c.reach_note && <p className="text-small">{c.reach_note}</p>}
-                  {c.alternative_estimate ? <p className="text-small">{c.alternative_estimate}</p> : <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>}
+                  {c.alternative_estimate && <p className="text-small">{c.alternative_estimate}</p>}
+                  {c.back_tested === false && <p className="text-small">No odds: this result's method has not been back-tested on past reforms (D-271).</p>}
+                  {showsOdds(c) && <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>}
                   <p className="text-small">Confidence: {k.level} (lowest of range width {k.inputs[0]!.grade}, data tier {k.inputs[1]!.grade}, checks against past reforms {k.inputs[2]!.grade}). <a href="#about-labels" onClick={openAboutLabels}>About these labels</a></p>
                   {c.separate_lines.map((l) => <p key={l.id} className="text-small separate-line">{l.in_headline ? (econ !== "typical" ? "Part of the typical-economy figure" : "Included") : "Separate line, not added"}: {l.label}: <RangeText q={l.five_year} choice={c} what={l.label} onShowMath={openMath} steps={l.steps} /> added homes, relative to current law.</p>)}
                   <p className="text-small">{whyLine(c) ?? "No precomputed sensitivity panel for this reform."}</p>

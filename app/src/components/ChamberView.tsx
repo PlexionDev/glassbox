@@ -4,9 +4,10 @@
  */
 import { Fragment, useMemo, useState } from "react";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
-import { DISTRICT_CAVEAT, showDistrictCaveat, chambersPresent, detailFor, districtIds, districtName, statFor } from "../../lib/select.ts";
+import { DISTRICT_CAVEAT, showDistrictCaveat, chambersPresent, detailFor, differenceFor, differencesOf, districtIds, districtName, statFor } from "../../lib/select.ts";
 import { formatCount, summarize } from "../../lib/stats.ts";
 import { RangeBar } from "./RangeBar.tsx";
+import { NotAssessedLines } from "./DistrictFigure.tsx";
 
 const CHAMBER_LABEL: Record<Chamber, string> = { house: "House", senate: "Senate" };
 
@@ -15,6 +16,9 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
   const [chamber, setChamber] = useState<Chamber>(chambers[0] ?? "house");
   const [sortBy, setSortBy] = useState<string>("district");
   const scenarios = bundle.manifest.scenarios;
+  const diffs = differencesOf(bundle);
+  // without a paired difference, two bills still get the plain difference of their medians (labelled as such)
+  const medianDiff = diffs.length === 0 && scenarios.length === 2;
 
   const rows = useMemo(() => {
     const r = districtIds(bundle, chamber).map((id) => ({
@@ -81,7 +85,8 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
             <tr>
               <th scope="col" rowSpan={2}>District</th>
               {scenarios.map((s) => <th scope="colgroup" colSpan={3} key={s.id}>{s.bill}</th>)}
-              {scenarios.length === 2 && <th scope="col" rowSpan={2}>Difference in medians ({scenarios[1]?.bill} minus {scenarios[0]?.bill})</th>}
+              {diffs.map((x) => <th scope="col" rowSpan={2} key={x.id}>{x.label}, paired draws: 80% range (median)</th>)}
+              {medianDiff && <th scope="col" rowSpan={2}>Difference in medians ({scenarios[1]?.bill} minus {scenarios[0]?.bill})</th>}
             </tr>
             <tr>
               {scenarios.map((s) => (
@@ -110,7 +115,11 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                     </Fragment>
                   );
                 })}
-                {scenarios.length === 2 && (() => {
+                {diffs.map((x) => {
+                  const st = differenceFor(bundle, x.id, chamber, r.id);
+                  return <td className="num" key={x.id}>{st ? <>{formatCount(st.p10)} to {formatCount(st.p90)} ({formatCount(st.p50)})</> : "—"}</td>;
+                })}
+                {medianDiff && (() => {
                   const d = r.stats[scenarios[1]!.id]!.p50 - r.stats[scenarios[0]!.id]!.p50;
                   return <td className="num">{d > 0 ? "+" : ""}{formatCount(d)}</td>;
                 })()}
@@ -120,7 +129,9 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
         </table>
       </div>
       {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
-      <p className="text-note">Medians of different districts do not add to the state median. Select a district on the map page for the detached ADUs alone and its shortage balance without and with the bill. Homes likely permitted are shown by district, not by party or vote; district figures are county figures shared out within each county by where homes were built in recent years.</p>
+      {diffs.map((x) => <p className="text-note" key={x.id}>{x.label}: {x.method} Runs {x.run_ids.join(" and ")}.</p>)}
+      <NotAssessedLines items={bundle.manifest.not_assessed} />
+      <p className="text-note">Medians of different districts do not add to the state median. Select a district on the map page for the detached ADUs alone. Homes likely permitted are shown by district, not by party or vote; how county figures are shared out to districts is in the note above.</p>
     </>
   );
 }

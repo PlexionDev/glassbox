@@ -291,16 +291,39 @@ test("long-range file (E-094): notes load for the districts where the rule fires
   assert.equal((await loadBundle(memReader(none))).longRange, null);
 });
 
-test("D-205 summaries: the run's per-draw check and district detail (signed balances) are read; a failed check is refused", async () => {
+test("D-205 summaries: the run's per-draw check and district detail are read; a failed check is refused", async () => {
   const f = summariesFiles();
   const dr = f["draws.json"] as any;
   dr.per_draw_check = { run_id: "abc", passed: true, source: "/district_increments/checks/districts_sum_to_state_per_draw" };
-  dr.detail = { house: { "01": { hb2186: { reached: true, source: "/district_increments/lower/0/homes_added_five_year/adu_all_types", balance_current_law: { p10: -9, p50: -5, p90: -1 }, balance_with: { p10: -8, p50: -4, p90: 0 } } } } };
+  dr.detail = { house: { "01": { hb2186: { reached: true, source: "/district_increments/lower/0/homes_added_five_year/adu_all_types", detached: { p10: 1, p50: 2, p90: 3 } } } } };
   const b = await loadBundle(memReader(f));
   assert.ok(b.warnings.some((w) => w.includes("checked that districts add to the state total")));
-  dr.detail.house["01"].hb2186.balance_with = { p10: 0, p50: -4, p90: 1 };
+  dr.detail.house["01"].hb2186.detached = { p10: 3, p50: 2, p90: 1 };
   await rejects(loadBundle(memReader(f)), "draws_invalid");
   delete dr.detail;
   dr.per_draw_check.passed = false;
   await rejects(loadBundle(memReader(f)), "draws_invalid");
+});
+
+test("D-246, D-271: a bundle carrying the not-assessed district shortage balance as a figure is refused", async () => {
+  const f = summariesFiles();
+  const dr = f["draws.json"] as any;
+  dr.detail = { house: { "01": { hb2186: { reached: true, source: "/district_increments/lower/0/homes_added_five_year/adu_all_types", balance_current_law: { p10: -9, p50: -5, p90: -1 } } } } };
+  await rejects(loadBundle(memReader(f)), "draws_invalid");
+});
+
+test("D-271: paired differences must cover every district of every chamber and may be negative", async () => {
+  const f = summariesFiles();
+  const m = f["manifest.json"] as any;
+  const dr = f["draws.json"] as any;
+  m.differences = [{ id: "a_minus_b", a: m.scenarios[0].id, b: m.scenarios[1]?.id ?? m.scenarios[0].id, label: "A minus B", run_ids: ["r1", "r2"], method: "paired draws" }];
+  await rejects(loadBundle(memReader(f)), "missing_series");
+  const byCh: any = {};
+  for (const [ch, byD] of Object.entries(dr.districts as Record<string, Record<string, unknown>>)) byCh[ch] = Object.fromEntries(Object.keys(byD).map((d) => [d, { p10: -5, p50: 0, p90: 4 }]));
+  dr.differences = { a_minus_b: byCh };
+  const b = await loadBundle(memReader(f));
+  assert.equal(b.draws.mode, "summaries");
+  const ch = Object.keys(byCh)[0]!;
+  delete byCh[ch][Object.keys(byCh[ch])[0]!];
+  await rejects(loadBundle(memReader(f)), "missing_series");
 });

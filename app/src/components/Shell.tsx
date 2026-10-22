@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
+import { readParam, stateQuery } from "./url.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const LINKS: [string, string][] = [["", "Guided answer"], ["compare/", "Compare reforms"], ["chamber/", "Chamber view"], ["map/", "District map"]];
 
 export function Shell({ children }: { children: ReactNode }) {
+  // D-271: keep the state named in the address on every page link, so New Hampshire pages link to New Hampshire
+  const q = stateQuery(readParam("state"));
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -11,7 +14,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <a href={BASE} className="site-brand">Glassbox Housing</a>
         <nav aria-label="Main" className="site-nav-links">
           {LINKS.map(([path, label]) => (
-            <a key={path} href={`${BASE}${path}`} aria-current={window.location.pathname === `${BASE}${path}` ? "page" : undefined}>{label}</a>
+            <a key={path} href={`${BASE}${path}${q}`} aria-current={window.location.pathname === `${BASE}${path}` ? "page" : undefined}>{label}</a>
           ))}
         </nav>
       </header>

@@ -12,3 +12,14 @@ export function writeParams(values: Record<string, string | null>): void {
   const q = p.toString();
   window.history.replaceState(null, "", `${window.location.pathname}${q ? `?${q}` : ""}`);
 }
+
+/** D-271: the bundle folder for a state named in the address (?state=NH -> "nh"); Pennsylvania when none or not a
+ *  two-letter code. */
+export function stateFolder(state: string | null): string {
+  return (state && /^[A-Za-z]{2}$/.test(state) ? state : "PA").toLowerCase();
+}
+
+/** D-271: the query string that carries the state to another page ("" when none is named). */
+export function stateQuery(state: string | null): string {
+  return state && /^[A-Za-z]{2}$/.test(state) ? `?state=${state.toUpperCase()}` : "";
+}

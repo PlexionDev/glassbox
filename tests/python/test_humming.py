@@ -330,9 +330,38 @@ def test_d243_both_standards_beside_every_coverage_row(made):
             assert st["protocol_v2"]["50"] == "v2: no target for 50% ranges"
         if r["coverage_80"] is not None:
             v = r["coverage_80"]
-            assert st["protocol_v2"]["80"].startswith("pass" if 0.75 <= v <= 0.85 else "fail")
+            # D-271: protocol v2's own result: PASS / FAIL only where the row meets v2's evidence minimum
+            assert st["protocol_v2"]["80"].startswith(("pass" if 0.75 <= v <= 0.85 else "fail", "insufficient evidence"))
             assert st["D-211"]["80"].startswith("pass") or not (0.70 <= v <= 0.90)
     county = doc["criteria"][2]["parts"][1]["standards"]
     assert county["protocol_v2"] == "v2: margin not declared (registered before D-243)"
     md = (made / "HUMMING.md").read_text()
     assert "80%: D-211 / v2" in md and "v2: margin not declared (registered before D-243)" in md
+
+
+def test_d271_v2_column_is_protocol_v2s_own_result(made):
+    """D-271: the v2 column is pipeline/protocol_v2.calibration's result for the row, with v2's evidence minimum (100 rows,
+    10 clusters, 3 independent periods): a row below it, or with a count not recorded, is INSUFFICIENT EVIDENCE, never
+    "pass" on the point estimate alone."""
+    from pipeline import humming as H, protocol_v2 as P
+    doc = json.loads((made / "humming.json").read_text())
+    c1 = doc["criteria"][0]
+    rows = [r for r in c1["rows"] + c1["eval_breakdowns"]["rows"] if r.get("standards") and r["coverage_80"] is not None]
+    assert rows
+    for r in rows:
+        v2 = r["standards"]["protocol_v2"]["80"]
+        assert v2.split(":")[0] in ("pass", "fail", "insufficient evidence"), v2
+    # the gating county row rests on three start years (2016, 2018, 2019): one independent five-year period
+    gate = next(r for r in c1["rows"] if r["level"] == "county" and r["horizon"] == "five-year total" and r["breakdown"] == "all" and r["gating"])
+    assert gate["standards"]["protocol_v2"]["80"].startswith("insufficient evidence")
+    assert P.independent_periods([2016, 2018, 2019], 5, 5) == 1
+    md = (made / "HUMMING.md").read_text()
+    assert "[D-211 pass / v2 insufficient evidence]" in md
+    # the reading follows protocol_v2.calibration exactly
+    ok = {"rows": 500, "clusters": 20, "origins": [2000, 2005, 2010, 2015]}
+    assert H.v2_calibration(0.80, ok).startswith("pass")
+    assert H.v2_calibration(0.90, ok).startswith("fail")
+    assert H.v2_calibration(0.80, {**ok, "clusters": 9}).startswith("insufficient evidence")
+    assert H.v2_calibration(0.80, {**ok, "origins": [2016, 2018, 2019]}).startswith("insufficient evidence")
+    assert H.v2_calibration(0.80, {**ok, "origins": None}).startswith("insufficient evidence: support not recorded")
+    assert H.v2_calibration(0.80, None).startswith("insufficient evidence")
