@@ -29,7 +29,8 @@ import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "h
 import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
-import { basisPlaces, districtIncrements, placeSplitShares } from "./district-increments.ts";
+import { basisPlaces, districtIncrements, placeSplitShares, type E181County } from "./district-increments.ts";
+import type { Grid } from "./district-split-e181.ts";
 import { impliedResponse as feeResponse } from "./fee-response.ts";
 import { noticeFor, suppressTerminal } from "./no-inspection.ts";
 import { HAZARD_TABLES, loadHazardProfiles, missingHazardTables, unknownProfile, type ProfileMap } from "./hazard-profiles.ts";
@@ -570,6 +571,18 @@ const E177_FILE = "validation/district_allocation_e177.json";
 const E177_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(E177_FILE)
   ? (JSON.parse(readFileSync(E177_FILE, "utf8")) as { experiment: string; kappa_positive: Record<string, number>; zero_logit: Record<string, [number, number]>; score?: { pass?: boolean }; adopted?: boolean; score_void?: unknown }) : undefined;
 const E177 = E177_RAW && E177_RAW.experiment === "E-177" && ((E177_RAW.score?.pass === true && !E177_RAW.score_void && E177_RAW.adopted === true) || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-e177") ? E177_RAW : undefined;
+// E-181 (D-269): the split by construction location; applied only when its file records a pass and adopted: true, or when
+// forced for tests and diagnostics (GLASSBOX_DISTRICT_ALLOCATION=force-e181); its inputs are one file per state.
+const E181_FILE = "validation/district_allocation_e181.json";
+const E181_STATE_FILE = `validation/district_allocation_e181/${stateFips}.json`;
+const E181_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(E181_FILE)
+  ? (JSON.parse(readFileSync(E181_FILE, "utf8")) as { experiment: string; score?: { pass?: boolean }; adopted?: boolean; score_void?: unknown }) : undefined;
+// a forced experiment (force, force-e176, force-e177; tests and diagnostics) takes precedence over the adopted E-181
+const E181_FORCE = process.env.GLASSBOX_DISTRICT_ALLOCATION ?? "";
+const E181_ON = !!E181_RAW && E181_RAW.experiment === "E-181" && ((E181_RAW.score?.pass === true && !E181_RAW.score_void && E181_RAW.adopted === true && (E181_FORCE === "" || E181_FORCE === "force-e181")) || E181_FORCE === "force-e181");
+if (E181_ON && !existsSync(E181_STATE_FILE)) throw new Error(`E-181 is on but ${E181_STATE_FILE} is missing (pipeline.district_allocation_e181 production)`);
+const E181_STATE = E181_ON
+  ? (JSON.parse(readFileSync(E181_STATE_FILE, "utf8")) as { grids: Record<string, Grid[]>; counties: Record<string, E181County> }) : undefined;
 // A forced experiment (tests, diagnostics) takes precedence; otherwise the adopted one.
 const FORCE = process.env.GLASSBOX_DISTRICT_ALLOCATION ?? "";
 const PICK = FORCE === "force-e176" ? "E-176" : FORCE === "force" ? "E-172" : E177 ? "E-177" : E176 ? "E-176" : "E-172";
@@ -2753,7 +2766,10 @@ async function main(): Promise<void> {
   if (OCV) { runId.update(readFileSync(OC_PARAMS)); runId.update(readFileSync(OC_STOCK)); runId.update(readFileSync(OC_RENTS)); } // E-091/E-092: likewise, with its query and rent files
   if (insTrend) runId.update(readFileSync(INSURANCE_TREND)); // E-136: the insurance trend (not read as of a past date)
   if (successorRows.length) runId.update("county_successors:").update(readFileSync("validation/county_successors.json")); // D-239
-  if (ALLOC) runId.update("district_allocation:").update(readFileSync(ALLOC_SOURCE)); // E-172, E-176, E-177
+  if (E181_ON) { // E-181: the result file, the state's inputs and the split function enter the run ID
+    runId.update("district_allocation_e181:").update(readFileSync(E181_FILE)).update(readFileSync("cli/district-split-e181.ts"));
+    if (existsSync(E181_STATE_FILE)) runId.update(readFileSync(E181_STATE_FILE));
+  } else if (ALLOC) runId.update("district_allocation:").update(readFileSync(ALLOC_SOURCE)); // E-172, E-176, E-177
   // D-229: the district allocation's basis places come from bills/definitions; they enter the run id and reproduce.
   const DISTRICT_BASIS = basisPlaces(stateFips);
   if (DISTRICT_BASIS.length) runId.update(`district-basis|${JSON.stringify(DISTRICT_BASIS)}`);
@@ -2845,7 +2861,18 @@ async function main(): Promise<void> {
     });
     // E-172 (D-241): within-county allocation uncertainty, kappa by county density class (validation/district_allocation.json).
     const clsOf = (g: string) => contexts.find((c) => c.geoid === g)?.densityClass;
-    const allocation = ALLOC ? { seed, kappa: (g: string) => { const cls = clsOf(g); return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0; },
+    // E-181 (D-269): once adopted, its split replaces E-177's, and the county baseline draws are split the same way
+    // (district baseline homes permitted, all building types).
+    const E181_BASELINE = "baseline_homes_permitted";
+    // E-181: the state file's D-229 components must be the run's basis places (bills/definitions)
+    if (E181_ON) for (const bp of basis) { const cu = E181_STATE!.counties[bp.county];
+      if (cu && !Object.values(cu.parts.lower ?? {}).some((x) => (x.in ?? 0) > 0)) throw new Error(`E-181: county ${bp.county} has basis place ${bp.place} but no inside parts in ${E181_STATE_FILE}`); }
+    if (E181_ON) for (const [g, cu] of Object.entries(E181_STATE!.counties)) if (Object.values(cu.parts.lower ?? {}).some((x) => x.in !== undefined) && !basis.some((bp) => bp.county === g))
+      throw new Error(`E-181: county ${g} has inside parts in ${E181_STATE_FILE} but no basis place in bills/definitions`);
+    if (E181_ON && baseline.countyYearDraws) scen.push({ id: E181_BASELINE, counties: contexts.map((c) => ({ geoid: c.geoid })), countyYearDraws: baseline.countyYearDraws, exclusionApplies: false });
+    const allocation = E181_ON ? { seed, kappa: () => 0, experiment: "E-181",
+      e181: { counties: new Map(Object.entries(E181_STATE?.counties ?? {})), grids: (cls: string) => (E181_STATE?.grids[cls] ?? E181_STATE?.grids.all)! } }
+      : ALLOC ? { seed, kappa: (g: string) => { const cls = clsOf(g); return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0; },
       ...(ALLOC.zero_logit ? { experiment: ALLOC.experiment, zeroLogit: (g: string) => { const cls = clsOf(g); return ((cls && ALLOC.zero_logit![cls]) ?? ALLOC.zero_logit!.all)!; } } : {}) } : undefined;
     const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}) });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
@@ -2863,6 +2890,13 @@ async function main(): Promise<void> {
         if (row.balance_2027_2031 && id in row.balance_2027_2031) row.balance_2027_2031[id] = null; // the balance carries the same increment
       }
     }
+    if (E181_ON) for (const ch of ["lower", "upper"] as const) for (const row of (out[ch] as { homes_added_five_year: Record<string, { homes_added_five_year: unknown } | undefined>; balance_2027_2031?: Record<string, unknown>; baseline_homes_permitted_five_year?: unknown }[])) {
+      // E-181: the baseline is reported as its own district field, not as a scenario or a balance column
+      row.baseline_homes_permitted_five_year = row.homes_added_five_year[E181_BASELINE]?.homes_added_five_year ?? null;
+      delete row.homes_added_five_year[E181_BASELINE];
+      if (row.balance_2027_2031) delete row.balance_2027_2031[E181_BASELINE];
+    }
+    if (E181_ON) (out as { scenarios: string[] }).scenarios = (out as { scenarios: string[] }).scenarios.filter((x) => x !== E181_BASELINE);
     return { ...out, ...(failed.length ? { failed_outputs: failed.map((k) => ({ output: k, reason: why })) } : {}), ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) };
   })();
   const out = {

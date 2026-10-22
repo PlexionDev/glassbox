@@ -33,6 +33,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { makeRng, range, streamSeed, type Rng } from "../model/index.ts";
+import { componentSplit, type Grid } from "./district-split-e181.ts";
 
 /** Gamma(shape, 1) draw (Marsaglia and Tsang; shape < 1 by the boost U^(1/shape)). */
 function gammaDraw(shape: number, rng: Rng): number {
@@ -62,6 +63,33 @@ export interface AllocationUncertainty {
    *  every part draws zero, the fixed shares (registered). Absent = the plain Dirichlet (E-172). */
   zeroLogit?: (county: string) => [number, number];
   experiment?: string;
+  /** E-181 (D-269), applied only once adopted (registered `change`): each county's draw split over its district parts
+   *  by componentSplit (cli/district-split-e181.ts, the scored function) with the parts' mean shares from where homes
+   *  were built and the measured-error grids of the county's density class (validation/district_allocation_e181/<state>.json).
+   *  A county without place rows splits its district parts' fixed shares the same way. */
+  e181?: { counties: Map<string, E181County>; grids: (cls: string) => Grid[] };
+}
+
+/** E-181: per chamber, each district part's mean share, by D-229 component ("all"; or "out" and "in" in a basis county). */
+export interface E181County { class: string; parts: Record<Chamber, Record<string, Partial<Record<"all" | "out" | "in", number>>>> }
+
+/** E-181: the uniform of one district part in draw d, keyed by chamber, county, component, district and draw (registered
+ *  common random numbers: shared by every scenario and bill of a run). */
+export const e181Uniform = (seed: number, ch: Chamber, county: string, comp: string, district: string, d: number): number =>
+  makeRng(streamSeed(seed, `e181:${ch}:${county}:${comp}:${district}:${d}`))();
+
+/** E-181: the components of a county's split for one scenario: which mean shares, and each component's mass.
+ *  all: every part, mass 1; excluded (the run leaves the basis places out): the outside parts, mass 1; split (the run
+ *  reaches them): outside parts with mass f and inside parts with mass 1 - f, f the run's reach share (D-229). */
+export function e181Components(c: Record<string, Partial<Record<"all" | "out" | "in", number>>>, mode: "all" | "excluded" | "split", f: number):
+  { comp: "all" | "out" | "in"; districts: string[]; m: number[]; mass: number }[] {
+  const pick = (k: "all" | "out" | "in", sum?: boolean) => {
+    const ds = Object.keys(c).sort().filter((d) => (sum ? (c[d]!.all ?? 0) + (c[d]!.out ?? 0) + (c[d]!.in ?? 0) : c[d]![k] ?? 0) > 0);
+    return { districts: ds, m: ds.map((d) => (sum ? (c[d]!.all ?? 0) + (c[d]!.out ?? 0) + (c[d]!.in ?? 0) : c[d]![k]!)) };
+  };
+  if (mode === "excluded") return [{ comp: "out", ...pick("out"), mass: 1 }];
+  if (mode === "split") return [{ comp: "out", ...pick("out"), mass: f }, { comp: "in", ...pick("in"), mass: 1 - f }];
+  return [{ comp: "all", ...pick("all", true), mass: 1 }];
 }
 
 export type Chamber = "upper" | "lower";
@@ -210,10 +238,68 @@ export function districtIncrements(a: {
     // a district in an excluded county with no outside share is still listed (share 0) if the ACS shares named it
     const stateSum = a.scenarios.map(() => new Float64Array(a.draws));
     const relWidth = (r: R) => (r.p90 - r.p10) / Math.max(1, Math.abs(r.p50));
+    // E-181 (D-269): per (district, county) weights w with w x the county draw = the part's homes: the county's homes
+    // (its parts' fixed-share total S x the draw) split over its district parts by componentSplit (the scored function),
+    // the components and masses of D-229; weights add to S in every draw (districts add to the county and the state).
+    const e181Shares = (s: ScenarioDraws, k: number): Map<string, Float64Array> => {
+      const e = a.allocation!.e181!, seed = a.allocation!.seed;
+      const m = new Map<string, Float64Array>();
+      const diOf = new Map(a.shares[ch].map((x, di) => [x.district, di]));
+      const parts = new Map<string, { di: number; share: number }[]>();
+      a.shares[ch].forEach((_, di) => {
+        for (const p of partsOf(di, s.exclusionApplies, s.id)) if (p.share > 0) (parts.get(p.county) ?? parts.set(p.county, []).get(p.county)!).push({ di, share: p.share });
+      });
+      for (const [county, ps] of parts) {
+        const tot = totals[k]!.get(county);
+        if (!tot) continue;
+        const S = ps.reduce((t, p) => t + p.share, 0);
+        const fixed = new Map(ps.map((p) => [p.di, p.share]));
+        const cu = e.counties.get(county);
+        // the county's district parts in this chamber: from the E-181 file, or (no place rows) the fixed shares; a part
+        // the file names that is not among this run's district parts of the county is left out of the split
+        const table = cu ? Object.fromEntries(Object.entries(cu.parts[ch] ?? {}).filter(([dd]) => fixed.has(diOf.get(dd) ?? -1)))
+          : Object.fromEntries(ps.map((p) => [a.shares[ch][p.di]!.district, { all: p.share }]));
+        let mode: "all" | "excluded" | "split" = "all", f = 1;
+        if (s.exclusionApplies && excludedCounties.has(county)) mode = "excluded";
+        else if (s.exclusionApplies && splitCounties.has(county)) {
+          const hasOut = Object.values(table).some((x) => (x.out ?? 0) > 0), hasIn = Object.values(table).some((x) => (x.in ?? 0) > 0);
+          f = !hasOut ? 0 : !hasIn ? 1 : a.split!.reach.get(county)![REACH_BASIS[s.id] ?? "units"];
+          mode = "split";
+        }
+        const cs = e181Components(table, mode, f);
+        const all = cs.flatMap((c) => c.districts.map((dd) => ({ di: diOf.get(dd)!, dd, comp: c.comp })));
+        const mVec = cs.flatMap((c) => c.m);
+        let o = 0;
+        const comps = cs.map((c) => { const idx = c.districts.map((_, i) => o + i); o += c.districts.length; return { idx, mass: c.mass }; });
+        const grids = e.grids(cu ? cu.class : "all");
+        const w = new Map<number, Float64Array>(ps.map((p) => [p.di, new Float64Array(a.draws)]));
+        const u = new Array<number>(all.length);
+        for (let d = 0; d < a.draws; d++) {
+          const H = S * tot[d]!;
+          for (let j = 0; j < all.length; j++) u[j] = e181Uniform(seed, ch, county, all[j]!.comp, all[j]!.dd, d);
+          const y = componentSplit(H, mVec, comps, grids, u);
+          const val = new Map<number, number>();
+          let placed = 0;
+          y.forEach((yj, j) => { val.set(all[j]!.di, (val.get(all[j]!.di) ?? 0) + yj); placed += yj; });
+          // homes no part takes (a component with no parts in this run, or a zero county draw): the fixed shares
+          const rest = H - placed;
+          for (const [di, arr] of w) {
+            const v = (val.get(di) ?? 0) + (rest * fixed.get(di)!) / S;
+            arr[d] = tot[d] !== 0 ? v / tot[d]! : fixed.get(di)!;
+          }
+        }
+        let ok = true;
+        for (let d = 0; d < a.draws; d++) { let t = 0; for (const arr of w.values()) t += arr[d]!; if (Math.abs(t - S) > 1e-9 * Math.max(1, S)) ok = false; }
+        countySumOk[`${ch}:${s.id}`] = (countySumOk[`${ch}:${s.id}`] ?? true) && ok;
+        for (const [di, arr] of w) m.set(`${di}|${county}`, arr);
+      }
+      return m;
+    };
     // E-172, E-176: random per-draw weights for each (scenario, district, county) part; absent = the fixed shares.
     const randomShare: Map<string, Float64Array>[] = a.scenarios.map((s, k) => {
       const m = new Map<string, Float64Array>();
       if (!a.allocation) return m;
+      if (a.allocation.e181) return e181Shares(s, k);
       const byCounty = new Map<string, { di: number; share: number }[]>();
       a.shares[ch].forEach((_, di) => {
         for (const p of partsOf(di, s.exclusionApplies, s.id)) if (p.share > 0) (byCounty.get(p.county) ?? byCounty.set(p.county, []).get(p.county)!).push({ di, share: p.share });
@@ -355,7 +441,10 @@ export function districtIncrements(a: {
       + "districts not reached = every county part's increment is zero in every draw (no lots, stops or places the scenario reaches), shown as 0 homes (D-241)",
     ...(chambersWithout.length ? { chambers_without_districts: chambersWithout.map((ch) => ({ chamber: ch, note: "no districts in this chamber (e.g. a single-chamber legislature or DC's council); not allocated or checked (D-239)" })) } : {}),
     ...(Object.keys(byStatePop).length ? { counties_shared_by_state_population: byStatePop } : {}),
-    ...(a.allocation?.zeroLogit ? { allocation_uncertainty: { experiment: a.allocation.experiment ?? "E-176", decision: "D-241",
+    ...(a.allocation?.e181 ? { allocation_uncertainty: { experiment: "E-181", decision: "D-269",
+      method: "each county's five-year draws split over its district parts by componentSplit (cli/district-split-e181.ts, the function E-181 scored): each part's mean share from where homes were built (Census BPS place files, 2021-2025 with a 2016-2025 prior; each place's share spread over the district parts of its 2020 blocks by population, townships and county permit offices by the population outside the placed places), its expected homes moved by an allocation error drawn from the errors measured one window earlier (2021-2025 against the rule at 2020), by county density class and expected-homes band, then rescaled to the county draw; in a county holding a place some bill excludes (D-229), the outside and inside parts are split separately with the run's reach share as their masses; common random numbers per chamber, county, component, district and draw, shared by every scenario and bill of a run; a county with no place rows splits its district parts' fixed shares the same way (validation/district_allocation_e181/<state>.json). Parts add to the county draw by draw (checks.districts_sum_to_county_per_draw), so county and state figures are unchanged",
+      districts_sum_to_county_per_draw: countySumOk } }
+    : a.allocation?.zeroLogit ? { allocation_uncertainty: { experiment: a.allocation.experiment ?? "E-176", decision: "D-241",
       method: "each county's five-year draws split over its district parts by a hurdle: a part gets none of the county's homes with a probability that falls with its expected count (logistic on the log of share x the county draw), the rest split by Dirichlet weights over the parts that get some (mean their renormalised shares, concentration by county density class), and the fixed population shares when every part draws zero (validation/district_allocation_e176.json, Census BPS place files 2010-2019, start-year population shares); parts add to the county draw by draw (checks.districts_sum_to_county_per_draw), so county and state figures are unchanged. Common random numbers per district part, shared by every scenario and bill of a run; in a county holding a place some bill excludes (D-229), the outside and inside components are split separately and combined by the reach share (E-177's registered method; E-176 scored the single split)",
       districts_sum_to_county_per_draw: countySumOk } }
       : a.allocation ? { allocation_uncertainty: { experiment: "E-172", decision: "D-241",

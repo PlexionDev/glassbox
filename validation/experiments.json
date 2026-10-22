@@ -6337,7 +6337,8 @@
    },
    "decision": "keep",
    "note": "Scored once after the registration push (2026-10-21T11:52:20Z, 0d2022c0); passed every part of the rule; adopted; the label is lifted for runs carrying E-177.",
-   "closed": "2026-10-21"
+   "closed": "2026-10-21",
+   "superseded_by": "E-181 (D-269, Paul 2026-10-22): district results use E-181's split from its adoption; E-177's score and record stand"
   },
   {
    "id": "E-178",
@@ -6390,6 +6391,167 @@
    "decisions": "D-267, D-268",
    "decision": "not registered",
    "note": "Not registered: the P7 adequacy check failed (held-out reform episodes 7 of 8; pass_possible false). Never scored. Disclosed future work (Model and Assumptions limit 51)."
+  },
+  {
+   "id": "E-181",
+   "date": "2026-10-22",
+   "stage": "P2.7 district allocation by construction location (D-269; Paul 2026-10-22)",
+   "title": "District allocation by construction location (P2 item 7): mean shares from where homes were built, by building type, and measured allocation errors; judged on test (i), allocation given the actual county totals, against E-177 at the county margins",
+   "hypothesis": "Paul (2026-10-22): 'P2.7: approve all three recommendations: exclude 2020-24 from the held-out data; judge it on test (i), allocation given true county totals, and disclose that; use county margins for place rows (interval score within 1%, coverage within 2 points).' Allocating a county's homes by where homes were built before, with errors measured one window earlier, is no worse than E-177's population-based split on independently observed place permits.",
+   "role": "validation",
+   "change": "See the registration's change (validation/registrations/e181_registration.json): applied to district results only on adoption. Scorer pipeline/district_allocation_e181.py; split cli/district-split-e181.ts; design docs/P2-DISTRICTS.md.",
+   "decisions": "D-269",
+   "expected": "Held-out origins 1999-2014 (outcome years 2000-2019), places wholly inside one state House district: WIS no more than 1% worse than E-177 on all-types and building-type rows, and 80% coverage no more than 2 points further from 80% (one-sided 95% upper bounds).",
+   "rule": "PASS (adopt) only if the three protocol v2 non-inferiority tests pass (WIS all types and by building type, margin 1%; coverage all types, margin 2 points) and every hard condition holds (D-229 on the Pennsylvania bill runs at p10/p50/p90; districts add to county and state per draw; county and state golden fields byte-identical). Otherwise FAIL and E-177 stays. Scored once; nothing changed after the score.",
+   "registered": "2026-10-22",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e181_registration.json",
+   "decision": "keep",
+   "amendment_before_score": {
+    "date": "2026-10-22",
+    "why": "coordinator (2026-10-22): the production split must be the code that is scored, written before the score (E-176's failure); the registration (validation/registrations/e181_registration.json) is unchanged",
+    "what": [
+     "the scorer's candidate now calls componentSplit (cli/district-split-e181.ts), the function the district results call; same uniforms in the same order, so the development run reproduces exactly (validation/p2/e181_development.json unchanged; a reviewer also compared the old and new candidateDraw on 2,000 random tasks: identical)",
+     "production wiring as the registered change (a)-(e), applied only once E-181 records a pass and adopted: true: cli/district-increments.ts (e181Components, e181Uniform, the E-181 branch of the per-draw weights) and cli/run.ts (gate, inputs, run ID, basis-place agreement check, the district baseline field); componentSplit runs over each county's district parts with their mean shares (each place's mean share spread over its 2020 blocks' district parts by population; townships and county permit offices by the population outside the placed places), D-229 components with the run's reach share as masses, uniforms keyed by chamber, county, component, district and draw",
+     "inputs validation/district_allocation_e181/<state>.json, built by pipeline.district_allocation_e181 production with the scorer's own mean_shares and residual_grids (production_grids: all types, by density class, in band order)",
+     "finalize step (pipeline.district_allocation_e181 finalize RUNS_DIR GOLDEN_DIFF GOLDEN_RUN_DIR...): D-229 on the Pennsylvania bill runs, per-draw sums on those runs and on every golden run made with the split, golden field diff naming E-181",
+     "tests: the production path and the scorer give identical district allocations draw by draw on a fixture with a different grid per band (tests/model/district-split-e181.test.ts); D-229 components; finalize checks every hard condition; the production grids are the scorer's (tests/python)",
+     "this supersedes the registration's disclosure that finalize and production would be written after the score"
+    ],
+    "does_not_change": "the registered method (componentSplit is the scored function; part-level split and keying as the registered change (a) and (d)), data, held-out years, gate, margins, seed or constants",
+    "choices_the_change_text_left_open": [
+     "a district part the block file names for a county that is not among the run's ACS district parts of that county is left out of the split (district-map vintage differences: e.g. Mississippi upper and Virginia lower chambers); the homes go to the other parts",
+     "a county with no place rows splits its district parts' fixed population shares with the same function and the all-class grids: every county of a masked state (place files not read) and of Connecticut (BPS county codes do not match the block file's planning regions)",
+     "homes no part takes (a zero county draw, or a component with no part in the run) go by the fixed shares",
+     "the grids' density class is the scorer's (ACS county class), not the run's",
+     "production keeps counties with a single place in the 2025 file (the scorer needs 2 or more for a test; a one-place county's mean shares are that place's block spread plus nothing else)"
+    ],
+    "review": "code-reviewer pass on the first draft: place-level split and keying departed from the registered part-level text (fixed: part-level, as registered); homes lost where a block-file district is not one of the county's ACS parts (fixed); finalize scope and golden-diff provenance (fixed); missing state file and basis-place agreement now stop the run"
+   },
+   "after": {
+    "scored_commit": "d8902ee71772fdc9c756912b3a03cb1c536adf3c",
+    "registration_sha256": "4cc6047406a4a1b8df735ae050ec3ed745af7a0e5c53d104281cecf7871fa935",
+    "rows": 271199,
+    "noninferiority": {
+     "totals_wis": {
+      "result": "PASS",
+      "deterioration": -0.4851,
+      "upper_bound_95": -0.435,
+      "margin": 0.01,
+      "d211": "pass"
+     },
+     "mix_wis": {
+      "result": "PASS",
+      "deterioration": -0.3119,
+      "upper_bound_95": -0.294,
+      "margin": 0.01,
+      "d211": "pass"
+     },
+     "totals_cov": {
+      "result": "PASS",
+      "deterioration": -0.9814,
+      "upper_bound_95": 0.2387,
+      "margin": 2,
+      "d211": "pass"
+     }
+    },
+    "test_i": "PASS",
+    "wis_all_types": {
+     "candidate": 0.485,
+     "e177": 0.943
+    },
+    "coverage_80_all_types": {
+     "candidate": 0.794,
+     "e177": 0.784
+    },
+    "coverage_80_by_class_candidate": {
+     "rural": 0.795,
+     "suburban": 0.79,
+     "urban": 0.804
+    },
+    "test_ii_reported": {
+     "wis": "INSUFFICIENT EVIDENCE",
+     "coverage": "INSUFFICIENT EVIDENCE"
+    },
+    "hard_conditions": {
+     "d229_districts_sb1346_over_hb2186": 0,
+     "districts_compared": 253,
+     "sums_per_draw_ok": true,
+     "sums_per_draw_by_run": [
+      {
+       "run": "Pennsylvania bill run (HB 2186)",
+       "state": "Pennsylvania",
+       "result": "pass"
+      },
+      {
+       "run": "Pennsylvania bill run (SB 1346)",
+       "state": "Pennsylvania",
+       "result": "pass"
+      },
+      {
+       "run": "golden, fixtures",
+       "state": "New Hampshire",
+       "result": "pass"
+      },
+      {
+       "run": "golden, fixtures",
+       "state": "Pennsylvania",
+       "result": "pass"
+      },
+      {
+       "run": "golden, fixtures",
+       "state": "Rhode Island",
+       "result": "not applicable"
+      },
+      {
+       "run": "golden, live",
+       "state": "California",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Florida",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "New Hampshire",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Ohio",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Pennsylvania",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Texas",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Washington (masked state, D-157: pass/fail only)",
+       "result": "pass"
+      }
+     ],
+     "golden_county_state_identical": true
+    },
+    "pass": true,
+    "checker_fix": {
+     "first_attempt": "pass false: the Rhode Island fixture golden run (run_44.json), which has no district results (no district data in the fixtures, the same before E-181), was read as a failed per-draw sum; every other run passed",
+     "second_attempt": "runs with no district results skipped; required at least one passing golden run",
+     "final": "Paul (2026-10-22): every run with district results must pass both per-draw checks (sum to county, sum to state) in every draw; runs with no district results 'not applicable'; fails if any run with districts fails or none has districts; the hard-condition check rerun only, not the score",
+     "no_scored_number_changed": true,
+     "code_review_refinement": "after the code review of the tightened check: runs keyed by full path (two folders with the same name cannot overwrite each other) and at least one golden folder, each with a run, required, as the registered condition covers the golden runs; the check rerun; result unchanged"
+    }
+   },
+   "note": "Scored once at d8902ee7 (registration pushed 2026-10-22T14:31:38Z at 96a5c053; pre-score amendment pushed 15:10:44Z at d8902ee7): test (i) PASS on all three non-inferiority tests; hard conditions hold under the tightened checker (Paul 2026-10-22). Adopted (Paul 2026-10-22): replaces E-177's split in district results; label tied to E-181; goldens and briefs regenerated.",
+   "closed": "2026-10-22"
   }
  ]
 }

@@ -140,7 +140,7 @@ const PA_REACH_LIMIT = "The run leaves out Philadelphia and Pittsburgh: the Plan
 /** D-241: the label every district table carries until a within-county district split passes its test. */
 export const DISTRICT_CAVEAT = "District ranges likely understate uncertainty";
 /** D-241: the experiment id of the adopted within-county district split ("" = none); the label is lifted only for it. */
-export const ADOPTED_DISTRICT_SPLIT: string = "E-177";
+export const ADOPTED_DISTRICT_SPLIT: string = "E-181";
 
 /** Rows per chamber in the appendix's district table (largest central increments); every district is in the bundle and the run file. */
 export const APPENDIX_DISTRICT_TOP = 10;
@@ -164,7 +164,10 @@ function districtSection(run: any, bundle: RunBundleRef | undefined, bill: Start
   // D-241 (Paul 2026-10-21): until a within-county district split passes its test, every district table carries this label.
   const adopted = ADOPTED_DISTRICT_SPLIT !== "" && run?.district_increments?.allocation_uncertainty?.experiment === ADOPTED_DISTRICT_SPLIT;
   const caveat = adopted ? "" : `<p><strong>${DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built, so district ranges are likely too narrow.</p>\n`;
-  return `${caveat}<p>Homes the bill adds in each legislative district over the five years: each county's added homes, draw by draw, shared out to its districts by population (in counties with a place the bill does not reach, only the population outside that place), so each range is the district's own; districts with the largest central figures are shown, and every district is in the run file. Balance: net household growth against new homes plus vacant homes returned to use over the same five years (negative means short of homes).</p>
+  const e181 = run?.district_increments?.allocation_uncertainty?.experiment === "E-181";
+  const how = e181 ? "shared out to its districts by where homes were built in the county in recent years, with a range from how far that rule missed before (in counties with a place the bill does not reach, only the districts outside that place)"
+    : "shared out to its districts by population (in counties with a place the bill does not reach, only the population outside that place)";
+  return `${caveat}<p>Homes the bill adds in each legislative district over the five years: each county's added homes, draw by draw, ${how}, so each range is the district's own; districts with the largest central figures are shown, and every district is in the run file. Balance: net household growth against new homes plus vacant homes returned to use over the same five years (negative means short of homes).</p>
 ${table("lower", "State House districts")}
 ${table("upper", "State Senate districts")}`;
 }
@@ -207,7 +210,7 @@ ${context(run, bill)}
 <h2>Districts</h2>
 ${districtSection(run, bundle, bill)}
 <h2>Limits</h2>
-<ul><li>District figures are county figures shared out by population, not placed where lots or transit are; district medians do not add to the state median, though each draw does.</li>
+<ul><li>${run?.district_increments?.allocation_uncertainty?.experiment === "E-181" ? "District figures are county figures shared out by where homes were built before, not by where eligible lots or transit stops are" : "District figures are county figures shared out by population, not placed where lots or transit are"}; district medians do not add to the state median, though each draw does.</li>
 <li>${h(reachLimit).replace(/D-\d{3}|§ 107/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
 ${localStandards(bill)}
 ${modelLimit(bill.bill)}

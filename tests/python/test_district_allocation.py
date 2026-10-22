@@ -43,7 +43,7 @@ def test_county_and_state_rows_unchanged(tmp_path):
     # the gate: by default a split applies only after its passing score (E-172 failed; E-176 passed and is adopted)
     rep = json.loads((ROOT / "validation/district_allocation.json").read_text())
     adopted = None  # a split applies by default only when its file records adopted: true (D-241)
-    for exp, f in (("E-177", "validation/district_allocation_e177.json"), ("E-176", "validation/district_allocation_e176.json")):
+    for exp, f in (("E-181", "validation/district_allocation_e181.json"), ("E-177", "validation/district_allocation_e177.json"), ("E-176", "validation/district_allocation_e176.json")):
         fp = ROOT / f
         r = json.loads(fp.read_text()) if fp.exists() else {}
         if r.get("score", {}).get("pass") is True and not r.get("score_void") and r.get("adopted") is True:

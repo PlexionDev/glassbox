@@ -1,0 +1,459 @@
+{
+ "experiment": "E-181",
+ "decision": "D-269",
+ "what": "P2.7 (E-181, D-269): counts of independently observed permit locations, and the P7 adequacy check (no registration).\n\nWhat:   Census BPS annual place files 1990-2025 (data/raw/census_bps_place_national; fetched through pipeline.http and\n        recorded in the release archive). Structure only: identifiers, county code, months reported, and whether the\n        file carries FIPS place and population fields. No units, buildings or value column is read.\nSeals:  sealed counties, sealed places (matched by FIPS place, or by the BPS 6-digit ID through the 2010+ files where\n        a year has no FIPS place field), sealed states and masked states (D-157) are dropped on identifiers.\nThen:   pipeline.protocol_v2.adequacy for P2.7 test (i) (actual county totals supplied) and test (ii) (county forecasts\n        from the saved cycle_bias back-test, origins 2005-2020), with the 2020-2024 window kept or excluded.",
+ "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+ "places_wholly_in_one_house_district_2020_blocks": 27506,
+ "per_year": {
+  "1990": {
+   "rows_kept": 15975,
+   "rows_dropped_sealed_or_masked": 1609,
+   "rows_12_months_reported": 13529,
+   "counties_2plus_places": 2035,
+   "states": 45,
+   "places_in_counties_2plus": 15291,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "1991": {
+   "rows_kept": 17386,
+   "rows_dropped_sealed_or_masked": 1669,
+   "rows_12_months_reported": 14290,
+   "counties_2plus_places": 2129,
+   "states": 45,
+   "places_in_counties_2plus": 16766,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "1992": {
+   "rows_kept": 17669,
+   "rows_dropped_sealed_or_masked": 1649,
+   "rows_12_months_reported": 15100,
+   "counties_2plus_places": 2141,
+   "states": 45,
+   "places_in_counties_2plus": 17058,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "1993": {
+   "rows_kept": 18102,
+   "rows_dropped_sealed_or_masked": 1648,
+   "rows_12_months_reported": 14509,
+   "counties_2plus_places": 2178,
+   "states": 45,
+   "places_in_counties_2plus": 17522,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "1994": {
+   "rows_kept": 17867,
+   "rows_dropped_sealed_or_masked": 1610,
+   "rows_12_months_reported": 14220,
+   "counties_2plus_places": 2145,
+   "states": 45,
+   "places_in_counties_2plus": 17267,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "1995": {
+   "rows_kept": 17733,
+   "rows_dropped_sealed_or_masked": 1567,
+   "rows_12_months_reported": 14018,
+   "counties_2plus_places": 2129,
+   "states": 45,
+   "places_in_counties_2plus": 17123,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "1996": {
+   "rows_kept": 17702,
+   "rows_dropped_sealed_or_masked": 1553,
+   "rows_12_months_reported": 14158,
+   "counties_2plus_places": 2129,
+   "states": 45,
+   "places_in_counties_2plus": 17090,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "1997": {
+   "rows_kept": 17643,
+   "rows_dropped_sealed_or_masked": 1543,
+   "rows_12_months_reported": 14217,
+   "counties_2plus_places": 2126,
+   "states": 45,
+   "places_in_counties_2plus": 17031,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "1998": {
+   "rows_kept": 17624,
+   "rows_dropped_sealed_or_masked": 1538,
+   "rows_12_months_reported": 13977,
+   "counties_2plus_places": 2124,
+   "states": 45,
+   "places_in_counties_2plus": 17011,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "1999": {
+   "rows_kept": 17577,
+   "rows_dropped_sealed_or_masked": 1531,
+   "rows_12_months_reported": 13909,
+   "counties_2plus_places": 2122,
+   "states": 45,
+   "places_in_counties_2plus": 16963,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "2000": {
+   "rows_kept": 17602,
+   "rows_dropped_sealed_or_masked": 1530,
+   "rows_12_months_reported": 14161,
+   "counties_2plus_places": 2122,
+   "states": 45,
+   "places_in_counties_2plus": 16989,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "2001": {
+   "rows_kept": 17587,
+   "rows_dropped_sealed_or_masked": 1524,
+   "rows_12_months_reported": 13846,
+   "counties_2plus_places": 2121,
+   "states": 45,
+   "places_in_counties_2plus": 16972,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "2002": {
+   "rows_kept": 17967,
+   "rows_dropped_sealed_or_masked": 1519,
+   "rows_12_months_reported": 14069,
+   "counties_2plus_places": 2178,
+   "states": 45,
+   "places_in_counties_2plus": 17396,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "2003": {
+   "rows_kept": 18562,
+   "rows_dropped_sealed_or_masked": 1546,
+   "rows_12_months_reported": 13899,
+   "counties_2plus_places": 2225,
+   "states": 45,
+   "places_in_counties_2plus": 18022,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "2004": {
+   "rows_kept": 18539,
+   "rows_dropped_sealed_or_masked": 1548,
+   "rows_12_months_reported": 13703,
+   "counties_2plus_places": 2219,
+   "states": 45,
+   "places_in_counties_2plus": 17995,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "2005": {
+   "rows_kept": 18161,
+   "rows_dropped_sealed_or_masked": 1538,
+   "rows_12_months_reported": 13740,
+   "counties_2plus_places": 2175,
+   "states": 45,
+   "places_in_counties_2plus": 17591,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "2006": {
+   "rows_kept": 18085,
+   "rows_dropped_sealed_or_masked": 1529,
+   "rows_12_months_reported": 13899,
+   "counties_2plus_places": 2167,
+   "states": 45,
+   "places_in_counties_2plus": 17507,
+   "file_has_fips_place": false,
+   "file_has_population": false
+  },
+  "2007": {
+   "rows_kept": 18103,
+   "rows_dropped_sealed_or_masked": 1547,
+   "rows_12_months_reported": 13860,
+   "counties_2plus_places": 2174,
+   "states": 45,
+   "places_in_counties_2plus": 17529,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2008": {
+   "rows_kept": 18132,
+   "rows_dropped_sealed_or_masked": 1541,
+   "rows_12_months_reported": 14450,
+   "counties_2plus_places": 2174,
+   "states": 45,
+   "places_in_counties_2plus": 17557,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2009": {
+   "rows_kept": 18072,
+   "rows_dropped_sealed_or_masked": 1533,
+   "rows_12_months_reported": 14745,
+   "counties_2plus_places": 2168,
+   "states": 45,
+   "places_in_counties_2plus": 17491,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2010": {
+   "rows_kept": 18046,
+   "rows_dropped_sealed_or_masked": 1581,
+   "rows_12_months_reported": 14537,
+   "counties_2plus_places": 2166,
+   "states": 45,
+   "places_in_counties_2plus": 17462,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2011": {
+   "rows_kept": 18135,
+   "rows_dropped_sealed_or_masked": 1583,
+   "rows_12_months_reported": 14522,
+   "counties_2plus_places": 2173,
+   "states": 45,
+   "places_in_counties_2plus": 17558,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2012": {
+   "rows_kept": 18277,
+   "rows_dropped_sealed_or_masked": 1581,
+   "rows_12_months_reported": 14594,
+   "counties_2plus_places": 2181,
+   "states": 45,
+   "places_in_counties_2plus": 17705,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2013": {
+   "rows_kept": 18950,
+   "rows_dropped_sealed_or_masked": 1588,
+   "rows_12_months_reported": 15034,
+   "counties_2plus_places": 2224,
+   "states": 45,
+   "places_in_counties_2plus": 18402,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2014": {
+   "rows_kept": 18902,
+   "rows_dropped_sealed_or_masked": 1585,
+   "rows_12_months_reported": 14845,
+   "counties_2plus_places": 2221,
+   "states": 45,
+   "places_in_counties_2plus": 18351,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2015": {
+   "rows_kept": 18643,
+   "rows_dropped_sealed_or_masked": 1479,
+   "rows_12_months_reported": 14820,
+   "counties_2plus_places": 2196,
+   "states": 45,
+   "places_in_counties_2plus": 18074,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2016": {
+   "rows_kept": 18634,
+   "rows_dropped_sealed_or_masked": 1471,
+   "rows_12_months_reported": 14763,
+   "counties_2plus_places": 2195,
+   "states": 45,
+   "places_in_counties_2plus": 18064,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2017": {
+   "rows_kept": 18658,
+   "rows_dropped_sealed_or_masked": 1467,
+   "rows_12_months_reported": 14218,
+   "counties_2plus_places": 2196,
+   "states": 45,
+   "places_in_counties_2plus": 18089,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2018": {
+   "rows_kept": 18651,
+   "rows_dropped_sealed_or_masked": 1468,
+   "rows_12_months_reported": 14273,
+   "counties_2plus_places": 2194,
+   "states": 45,
+   "places_in_counties_2plus": 18077,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2019": {
+   "rows_kept": 18619,
+   "rows_dropped_sealed_or_masked": 1463,
+   "rows_12_months_reported": 15019,
+   "counties_2plus_places": 2191,
+   "states": 45,
+   "places_in_counties_2plus": 18041,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2020": {
+   "rows_kept": 18635,
+   "rows_dropped_sealed_or_masked": 1463,
+   "rows_12_months_reported": 13964,
+   "counties_2plus_places": 2194,
+   "states": 45,
+   "places_in_counties_2plus": 18062,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2021": {
+   "rows_kept": 18617,
+   "rows_dropped_sealed_or_masked": 1461,
+   "rows_12_months_reported": 14774,
+   "counties_2plus_places": 2187,
+   "states": 45,
+   "places_in_counties_2plus": 18037,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2022": {
+   "rows_kept": 18593,
+   "rows_dropped_sealed_or_masked": 1459,
+   "rows_12_months_reported": 14973,
+   "counties_2plus_places": 2183,
+   "states": 45,
+   "places_in_counties_2plus": 18009,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2023": {
+   "rows_kept": 18464,
+   "rows_dropped_sealed_or_masked": 1460,
+   "rows_12_months_reported": 14721,
+   "counties_2plus_places": 2165,
+   "states": 45,
+   "places_in_counties_2plus": 17872,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2024": {
+   "rows_kept": 18519,
+   "rows_dropped_sealed_or_masked": 1465,
+   "rows_12_months_reported": 14336,
+   "counties_2plus_places": 2169,
+   "states": 45,
+   "places_in_counties_2plus": 17932,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  },
+  "2025": {
+   "rows_kept": 18609,
+   "rows_dropped_sealed_or_masked": 1461,
+   "rows_12_months_reported": 14412,
+   "counties_2plus_places": 2177,
+   "states": 45,
+   "places_in_counties_2plus": 18028,
+   "file_has_fips_place": true,
+   "file_has_population": true
+  }
+ },
+ "adequacy": {
+  "test_i_2020_24_kept": {
+   "origins": [
+    1994,
+    2020
+   ],
+   "last_outcome_year": 2025,
+   "independent_periods": 6,
+   "macro_episodes_touched": [
+    "M1992",
+    "M2001",
+    "M2002",
+    "M2006",
+    "M2012",
+    "M2020",
+    "M2022"
+   ],
+   "pass_possible": true,
+   "short": {}
+  },
+  "test_i_2020_24_excluded": {
+   "origins": [
+    1994,
+    2014
+   ],
+   "last_outcome_year": 2019,
+   "independent_periods": 5,
+   "macro_episodes_touched": [
+    "M1992",
+    "M2001",
+    "M2002",
+    "M2006",
+    "M2012"
+   ],
+   "pass_possible": true,
+   "short": {}
+  },
+  "test_ii_2020_24_kept": {
+   "origins": [
+    2005,
+    2020
+   ],
+   "last_outcome_year": 2025,
+   "independent_periods": 4,
+   "macro_episodes_touched": [
+    "M2006",
+    "M2012",
+    "M2020",
+    "M2022"
+   ],
+   "pass_possible": true,
+   "short": {}
+  },
+  "test_ii_2020_24_excluded": {
+   "origins": [
+    2005,
+    2014
+   ],
+   "last_outcome_year": 2019,
+   "independent_periods": 2,
+   "macro_episodes_touched": [
+    "M2006",
+    "M2012"
+   ],
+   "pass_possible": false,
+   "short": {
+    "time_series": {
+     "independent_periods": {
+      "have": 2,
+      "need": 4
+     },
+     "macro_episodes_covered": {
+      "have": 2,
+      "need": 3
+     }
+    },
+    "calibration_pooled": {
+     "independent_periods": {
+      "have": 2,
+      "need": 3
+     }
+    }
+   }
+  }
+ },
+ "notes": [
+  "files before 2008 carry no FIPS place and no population field: history-based shares use the BPS 6-digit ID",
+  "rows not reported for 12 months carry imputed figures, not observed locations",
+  "no registration: Paul rules on the holdout, place-level margins and test (ii) first"
+ ]
+}
