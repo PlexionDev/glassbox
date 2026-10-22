@@ -450,7 +450,7 @@ def test_fresh_overlays_hold_only_consumable_case_facts():
     assert gr["parameters"] == []
     rec = json.loads((R.ROOT / "validation/overlay_field_classes.json").read_text())["recorded_case_facts_not_consumed"][F.CASE_IDS[1]]
     assert (rec["parking_two_family_per_unit"]["value"], rec["parking_multiple_family_per_unit"]["value"]) == (2.0, 1.5)
-    assert ra.get("status") and gr.get("status")  # both stay pending: pre-registration refused until Paul's final review
+    assert "status" not in ra and "status" not in gr  # both approved as they stand, case facts only (D-275)
 
 
 def test_refuses_without_a_committed_effect_estimation_spec(syn):
