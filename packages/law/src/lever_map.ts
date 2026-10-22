@@ -57,6 +57,9 @@ export const SPLITS: Record<string, Record<string, (s: Record<string, any>) => s
 
 /** Rows of one carried provision. */
 function carried(state: string, kind: string, id: string, s: Record<string, any>): LeverRow[] {
+  // D-276: the floor clause states what the run already assumes (the permission applies in every reached municipality
+  // at once, over conflicting local rules); whether a court reads it so is a question for counsel.
+  if (id === "floor_clause") return [row(id, kind === "adu" ? "adu_by_right" : "missing_middle", "default", "Floor clause: minimum standards, more permissive local rules allowed, more restrictive local provisions void to the extent of the conflict; the run applies the permission everywhere it reaches at once, as the clause states (D-276; template wording, a question for counsel).")];
   if (kind === "adu" && state === "PA") {
     const sizeOk = s.min_floor_area_cap_sqft <= 600 && s.max_floor_area_floor_sqft >= 600;
     const clock = s.deadline_days === 14;

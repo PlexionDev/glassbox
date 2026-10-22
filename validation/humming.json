@@ -12,7 +12,7 @@
    "name": "Calibration",
    "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
    "status": "not met",
-   "summary": "county five-year 80%: 0.780 vs 80% target (band 70–90%) [D-211 pass / v2 pass]; state five-year 80%: 0.940 vs 80% target (band 70–90%) [D-211 fail / v2 fail]; state all: 80 0.94 (gap +0.04); state all: 50 0.617 (gap +0.017)",
+   "summary": "county five-year 80%: 0.780 vs 80% target (band 70–90%) [D-211 pass / v2 insufficient evidence]; state five-year 80%: 0.940 vs 80% target (band 70–90%) [D-211 fail / v2 insufficient evidence]; state all: 80 0.94 (gap +0.04); state all: 50 0.617 (gap +0.017)",
    "not_yet_measurable": [
     "locked test set locked test set: not yet scored (D-057, D-082) 50%",
     "locked test set locked test set: not yet scored (D-057, D-082) 80%",
@@ -28,7 +28,7 @@
     "gating": "rows marked gating set the status; the rest are breakdowns, each shown against the same bands; the city back-test's 50% coverage (measurable since E-108) is reported and does not gate (D-146)",
     "held_out_only": "back-test status: origins 2016, 2018 and 2019 with rolling-origin widths (only outcomes observed by each origin; G0, D-206); the all-origin row, whose 2010-2014 widths use later outcomes, is shown beside it; lot checks hold out the unit; releases: eight held-out states pooled (FL, OH, MN, AZ leave-one-state-out; VT, NE, OK, NM never in the fit), D-188; the tuning retrocasts are in-sample (designers saw their outcomes), so they are shown separately and do not set the status; the fresh retrocasts set it once scored"
    },
-   "standards": "D-243: both standards beside the status as scored (unchanged). D-211: inside the band (80% 70-90%, 50% 40-60%), or outside it by no more than the D-211 coverage margin (2 points county, 3 points state and held-out state; D-211 sets none for other levels) AND by no more than 2 SEs, SE = width of the 95% state-cluster interval / 3.92. Protocol v2 (P7): 80% ranges cover 75-85%, judged here on the point estimate; P7's evidence-sufficiency rule is not yet declared; v2 sets no 50% target.",
+   "standards": "D-243: both standards beside the status as scored (unchanged). D-211: inside the band (80% 70-90%, 50% 40-60%), or outside it by no more than the D-211 coverage margin (2 points county, 3 points state and held-out state; D-211 sets none for other levels) AND by no more than 2 SEs, SE = width of the 95% state-cluster interval / 3.92. Protocol v2 (P7, pipeline/protocol_v2.calibration): 80% ranges cover 75-85% on the point estimate, judged only where the row meets v2's calibration minimum (100 rows, 10 clusters, 3 independent periods, validation/protocol_v2.json); below it, or where a count is not recorded, the result is INSUFFICIENT EVIDENCE (D-271); v2 sets no 50% target.",
    "rows": [
     {
      "level": "county",
@@ -69,7 +69,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 8900 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -113,7 +113,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 2967 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -157,7 +157,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 2989 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -201,7 +201,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 2944 of 100; clusters 49 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -245,7 +245,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 7037 of 100; clusters 47 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -289,7 +289,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 1624 of 100; clusters 46 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -333,7 +333,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 239 of 100; clusters 25 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -377,7 +377,7 @@
        "50": "fail: outside the band by 0.083 (margin 0.02, 2 SEs 0.031)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.036 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 8900 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -421,7 +421,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 8900 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -465,7 +465,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 8900 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -509,7 +509,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 8900 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -553,7 +553,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 8900 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -597,7 +597,7 @@
        "50": "pass: outside the band by 0.017, within the 3-point margin and 2 SEs (0.095)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.090 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 149 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -641,7 +641,7 @@
        "50": "fail: outside the band by 0.040 (margin 0.03, 2 SEs 0.143)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.090 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 50 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -685,7 +685,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.090 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 50 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -729,7 +729,7 @@
        "50": "pass: outside the band by 0.012, within the 3-point margin and 2 SEs (0.136)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.089 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 49 of 100; clusters 49 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -773,7 +773,7 @@
        "50": "fail: outside the band by 0.118 (margin 0.03, 2 SEs 0.077)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.123 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 149 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -817,7 +817,7 @@
        "50": "fail: outside the band by 0.125 (margin 0.03, 2 SEs 0.071)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.130 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 149 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -861,7 +861,7 @@
        "50": "fail: outside the band by 0.064 (margin 0.03, 2 SEs 0.081)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.096 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 149 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -905,7 +905,7 @@
        "50": "fail: outside the band by 0.038 (margin 0.03, 2 SEs 0.084)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.083 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 149 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -949,7 +949,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.043 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 149 of 100; clusters 50 of 10; independent periods 1 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -993,7 +993,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.023 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 23732 of 100; clusters 50 of 10; independent periods 2 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1037,7 +1037,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.001 (point estimate)",
+       "80": "insufficient evidence: below the calibration minimum (rows 395 of 100; clusters 50 of 10; independent periods 2 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1069,7 +1069,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 502 of 100; clusters not recorded of 10; independent periods 3 of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1113,7 +1113,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 128 of 100; clusters 32 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1154,7 +1154,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 193 of 100; clusters 9 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1195,7 +1195,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 199 of 100; clusters 9 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1236,7 +1236,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 193 of 100; clusters 9 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1277,7 +1277,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 474 of 100; clusters 8 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1318,7 +1318,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 257 of 100; clusters 4 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1359,7 +1359,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 217 of 100; clusters 4 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1400,7 +1400,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 474 of 100; clusters 8 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1441,7 +1441,7 @@
        "50": "pass: outside the band by 0.015, within the 3-point margin and 2 SEs (0.077)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.033 (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 257 of 100; clusters 4 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1482,7 +1482,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 217 of 100; clusters 4 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1526,7 +1526,7 @@
        "50": "fail: outside the band (no D-211 coverage margin for this level)"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 6 of 100; clusters 6 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1570,7 +1570,7 @@
        "50": "fail: outside the band (no D-211 coverage margin for this level)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.150 (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 2 of 100; clusters 2 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1614,7 +1614,7 @@
        "50": "fail: outside the band (no D-211 coverage margin for this level)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.150 (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 1 of 100; clusters 1 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1658,7 +1658,7 @@
        "50": "fail: outside the band (no D-211 coverage margin for this level)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.083 (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 3 of 100; clusters 3 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1702,7 +1702,7 @@
        "50": "fail: outside the band (no D-211 coverage margin for this level)"
       },
       "protocol_v2": {
-       "80": "pass: inside the 75-85% target (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 4 of 100; clusters 4 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1746,7 +1746,7 @@
        "50": "fail: outside the band (no D-211 coverage margin for this level)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.150 (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 1 of 100; clusters 1 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1790,7 +1790,7 @@
        "50": "fail: outside the band (no D-211 coverage margin for this level)"
       },
       "protocol_v2": {
-       "80": "fail: outside the 75-85% target by 0.150 (point estimate)",
+       "80": "insufficient evidence: support not recorded (rows 1 of 100; clusters 1 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -2121,7 +2121,7 @@
         "50": "pass: outside the band by 0.012, within the 2-point margin and 2 SEs (0.025)"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.002 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 21640 of 100; clusters 46 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2157,7 +2157,7 @@
         "50": "pass: inside the band"
        },
        "protocol_v2": {
-        "80": "pass: inside the 75-85% target (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 21640 of 100; clusters 46 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2193,7 +2193,7 @@
         "50": "pass: inside the band"
        },
        "protocol_v2": {
-        "80": "pass: inside the 75-85% target (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 21640 of 100; clusters 46 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2229,7 +2229,7 @@
         "50": "pass: inside the band"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.023 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 21640 of 100; clusters 46 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2265,7 +2265,7 @@
         "50": "pass: inside the band"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.038 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 21640 of 100; clusters 46 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2301,7 +2301,7 @@
         "50": "fail: outside the band by 0.190 (margin 0.02, 2 SEs 0.026)"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.353 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 3398 of 100; clusters 32 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2337,7 +2337,7 @@
         "50": "pass: outside the band by 0.017, within the 2-point margin and 2 SEs (0.035)"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.027 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 4595 of 100; clusters 37 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2373,7 +2373,7 @@
         "50": "pass: inside the band"
        },
        "protocol_v2": {
-        "80": "pass: inside the 75-85% target (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 8707 of 100; clusters 45 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2409,7 +2409,7 @@
         "50": "pass: inside the band"
        },
        "protocol_v2": {
-        "80": "pass: inside the 75-85% target (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 4940 of 100; clusters 46 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2445,7 +2445,7 @@
         "50": "pass: inside the band"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.010 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 17212 of 100; clusters 43 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2481,7 +2481,7 @@
         "50": "pass: outside the band by 0.005, within the 2-point margin and 2 SEs (0.051)"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.085 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 3822 of 100; clusters 43 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2517,7 +2517,7 @@
         "50": "fail: outside the band by 0.065 (margin 0.02, 2 SEs 0.044)"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.136 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 606 of 100; clusters 23 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2553,7 +2553,7 @@
         "50": "fail: outside the band by 0.176 (margin 0.02, 2 SEs 0.028)"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.187 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 13483 of 100; clusters 45 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2589,7 +2589,7 @@
         "50": "pass: inside the band"
        },
        "protocol_v2": {
-        "80": "fail: outside the 75-85% target by 0.021 (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 27048 of 100; clusters 46 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -2625,7 +2625,7 @@
         "50": "pass: inside the band"
        },
        "protocol_v2": {
-        "80": "pass: inside the 75-85% target (point estimate)",
+        "80": "insufficient evidence: below the calibration minimum (rows 2725 of 100; clusters 46 of 10; independent periods 2 of 3)",
         "50": "v2: no target for 50% ranges"
        }
       }
@@ -4984,7 +4984,7 @@
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "9a46700044a1a74bff664582e531692a057472fa8d4f5f214f84a6ca680777a8",
+  "validation/calibration_card.json": "e103dc5534b21dad56a06226570a97bbfcc93dc20207aca250d2a712cb9b9a51",
   "validation/retrocasts/fresh_cases.json": "92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c",
   "validation/sensitivity_sobol.json": "d5ffbcfb1f4dd8d4f332be32084832f5b4670875cc415de48e2e5ec25b622e71",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",

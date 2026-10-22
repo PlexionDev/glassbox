@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { answerSentence, chanceAbove, confidenceLabel, confidenceSentence, derivedSteps, formatChance, oddsSentences, oddsThreshold, parseAnswers, whyLine, type AnswersFile, type Quant } from "../../app/lib/answers.ts";
+import { answerSentence, chanceAbove, confidenceLabel, confidenceSentence, derivedSteps, formatChance, oddsSentences, oddsThreshold, parseAnswers, showsOdds, whyLine, type AnswersFile, type Quant } from "../../app/lib/answers.ts";
 
 const BUNDLES = join(import.meta.dirname, "..", "..", "app", "public", "bundles");
 const grid: Quant = { p10: 20, p50: 50, p90: 80, quantiles: Object.fromEntries(Array.from({ length: 19 }, (_, i) => [`p${String((i + 1) * 5).padStart(2, "0")}`, (i + 1) * 5])) };
@@ -29,16 +29,18 @@ for (const st of ["pa", "nh"]) {
       assert.match(s, /80% range [\d,]+ to [\d,]+, median [\d,]+/);
       assert.match(s, /relative to current law/);
       assert.doesNotMatch(s, /will build/i);
-      const o = oddsSentences(a, c, "typical")!;
-      assert.match(o.any, /^Chance it adds any homes \(more than zero over \d{4}–\d{4}, relative to current law\): (about|over|under) \d+%\.$/);
-      assert.match(o.meaningful, /^Chance it clears the meaningful threshold: (about|over|under) \d+%\. The threshold is at least [\d,]+ more homes over \d{4}–\d{4} than under current law, which is 1% of the [\d,]+ homes likely to be permitted under current law, or about 5% of one average year's permits\.$/);
+      // D-228, D-271: odds lines only for a back-tested result with no held alternative estimate
+      const o = oddsSentences(a, c, "typical");
+      assert.equal(o === null, !showsOdds(c));
+      if (o) assert.match(o.any, /^Chance it adds any homes \(more than zero over \d{4}–\d{4}, relative to current law\): (about|over|under) \d+%\.$/);
+      if (o) assert.match(o.meaningful, /^Chance it clears the meaningful threshold: (about|over|under) \d+%\. The threshold is at least [\d,]+ more homes over \d{4}–\d{4} than under current law, which is 1% of the [\d,]+ homes likely to be permitted under current law, or about 5% of one average year's permits\.$/);
       assert.match(confidenceSentence(a, c, "typical")!, /^Confidence: (high|medium|low), the lowest of three grades/);
       assert.equal(confidenceLabel(a, c, "typical")!.inputs.length, 3);
       // D-228 (Paul, C1): missing-middle choices carry the held alternative estimate and no odds steps in Show the math.
       const steps = derivedSteps(a, c, "typical");
-      assert.equal(steps.length, c.alternative_estimate ? 4 : 7);
-      if (c.alternative_estimate) assert.ok(!steps.some((x) => /chance|threshold/i.test(x.label)));
-      for (const e of ["expansion", "downturn"] as const) if (c.conditions[e]) assert.ok(oddsSentences(a, c, e)!.meaningful.includes(`in ${e === "expansion" ? "an" : "a"} ${e} economy`));
+      assert.equal(steps.length, showsOdds(c) ? 7 : 4);
+      if (!showsOdds(c)) assert.ok(!steps.some((x) => /chance|threshold/i.test(x.label)));
+      for (const e of ["expansion", "downturn"] as const) if (c.conditions[e] && showsOdds(c)) assert.ok(oddsSentences(a, c, e)!.meaningful.includes(`in ${e === "expansion" ? "an" : "a"} ${e} economy`));
       assert.match(a.runs[c.run]!.command, /node cli\/run\.ts --state \d\d/);
       assert.match(a.runs[c.run]!.run_id, /^[0-9a-f]{12}$/);
     }
@@ -57,7 +59,7 @@ test("PA SB 1346 keeps its 14-day clause on a separate line and flags its sensit
   assert.match(clock.steps[0]!.source!, /approval_clock_scenario/);
   assert.equal(clock.in_headline, undefined); // the 14-day clause is never inside the headline
   const manifest = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "manifest.json"), "utf8")) as { note: string };
-  assert.match(manifest.note, /Districts wholly inside those municipalities are shown as not reached \(no range\), not as zero/);
+  assert.match(manifest.note, /Districts wholly inside those municipalities show 0 homes \(not reached by the bill, D-241\)/);
   const draws = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "draws.json"), "utf8"));
   assert.equal(draws.per_draw_check.passed, true);
   assert.equal(draws.detail.house["181"].sb1346.reached, false, "a Philadelphia House district: SB 1346 shows no range (D-205)");
@@ -107,7 +109,7 @@ test("committed bundles carry the three economies (E-134) and the economy block'
         assert.equal(d.stress_label, "downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship");
         assert.ok(d.five_year.p50 <= t.five_year.p50, `${st} ${c.id} downturn stress not higher`);
         // the chance of any added homes does not change by grid resolution alone (review, D-174)
-        assert.equal(oddsSentences(a, c, "expansion")!.any, oddsSentences(a, c, "typical")!.any);
+        if (showsOdds(c)) assert.equal(oddsSentences(a, c, "expansion")!.any, oddsSentences(a, c, "typical")!.any);
       }
       else assert.ok(d.five_year.p50 < t.five_year.p50 && t.five_year.p50 < x.five_year.p50, `${st} ${c.id} increments ordered`);
     }
@@ -141,8 +143,8 @@ test("hand-patched bundle text is what the generator renders (D-204): choice des
     if (c) assert.equal(ch.description, c.description, `${ch.id}: the bundle's description is the config's, as build-bundles copies it`);
   }
   const sd = pa.districts.scenarios.find((x: { choice: string }) => x.choice === "sb1346");
-  const note = exclusionNote(sd, ["4260000:42101", "4261000:42003"], { "42101": { homes_reached: 0 }, "42003": { homes_reached: 0.8 } }, pa.districts.names);
-  const manifest = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "manifest.json"), "utf8")) as { note: string };
+  const manifest = JSON.parse(readFileSync(join(BUNDLES, "pa", "districts", "manifest.json"), "utf8")) as { note: string; allocation_experiment?: string };
+  const note = exclusionNote(sd, ["4260000:42101", "4261000:42003"], { "42101": { homes_reached: 0 }, "42003": { homes_reached: 0.8 } }, pa.districts.names, manifest.allocation_experiment);
   assert.ok(manifest.note.startsWith(note), "the committed district note is what exclusionNote renders from the config");
   assert.match(note, /whether "home rule municipality" brings them in is a question for counsel/);
 });

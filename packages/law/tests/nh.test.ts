@@ -44,7 +44,8 @@ for (const kind of ["adu", "missing_middle"] as Kind[]) {
 test("NH form: title, enacting clause, numbered sections, one amending line each, effective date per RSA 14:9-a", () => {
   const b = buildNHStarterBill("adu", {}, SNAPS);
   assert.equal(b.title, "relative to accessory dwelling units.");
-  assert.deepEqual(b.parts.map((p) => p.label), ["1", "2", "3", "4"]);
+  assert.deepEqual(b.parts.map((p) => p.label), ["1", "2", "3", "4", "5"]);
+  assert.equal(b.parts[3]!.lead, "New Paragraph; Accessory Dwelling Units; Minimum Standards. Amend RSA 674:72 by inserting after paragraph XIII the following new paragraph:");
   assert.match(b.parts[0]!.lead, /^Accessory Dwelling Units; Parking\. Amend RSA 674:72, IV to read as follows:$/);
   assert.match(b.parts[2]!.lead, /Amend RSA 674:72 by inserting after paragraph XII the following new paragraph:$/);
   assert.equal(b.parts.at(-1)!.lead, "Effective Date. This act shall take effect 60 days after its passage.");
@@ -67,7 +68,8 @@ test("amended paragraphs keep current law verbatim, mark removed words, and add 
   assert.equal(norm(vi.marks!.find((m) => m.mark === "removed")!.text), norm(paragraphOf(sec.text, "VI")!.replace(/^VI\. /, "")));
   const lib = new Map(SNAPS.flatMap((s: any) => s.records.clause).map((c: any) => [c.id, norm(c.text)]));
   assert.ok(lib.get(b.provenance[1]!.clause)!.includes(norm(vi.marks!.find((m) => m.mark === "added")!.text)), "the added words are the clause's");
-  assert.deepEqual(b.provenance.map((r) => [r.provision, r.state, r.tier]), [["no_added_parking", "NH", "same state, enacted"], ["owner_occupancy_ban", "ME", "other state, enacted; transplanted from the Maine Revised Statutes (LD 1829) into RSA 674"], ["local_limits", "MT", "other state, enacted; transplanted from the Montana Code Annotated into RSA 674"]]);
+  assert.deepEqual(b.provenance.map((r) => [r.provision, r.state, r.tier]), [["no_added_parking", "NH", "same state, enacted"], ["owner_occupancy_ban", "ME", "other state, enacted; transplanted from the Maine Revised Statutes (LD 1829) into RSA 674"], ["local_limits", "MT", "other state, enacted; transplanted from the Montana Code Annotated into RSA 674"],
+    ["floor_clause", "NH", "template wording (project decision D-276); not official text; question for counsel"]]);
   const xiii = b.parts[2]!.paras[0]!.text;
   assert.match(xiii, /^XIII\. A municipality may not: \(a\) require that a lot .*; \(b\) assess impact fees .*; or \(c\) require a restrictive covenant .* This subparagraph \(c\) may not be construed/);
   for (const r of b.provenance) for (const a of r.adaptations) assert.ok(a.rule && typeof a.before === "string" && typeof a.after === "string");
@@ -118,9 +120,9 @@ test("durability scan of the NH starter bills: open, partly open and closed, cit
   const t = nhTargets(SNAPS, lib);
   const st = (k: number) => Object.fromEntries(t[k]!.findings.map((f) => [f.category, f.status]));
   assert.deepEqual(st(0), { fees: "closed", design_size: "partly open", owner_occupancy: "closed", parking: "closed", review_type: "open", decision_deadline: "open", utility: "open", str_deed: "closed",
-    reclassification: "open", non_adoption: "open", reasonable_regulation: "closed", coverage: "closed" });
+    reclassification: "open", non_adoption: "closed", reasonable_regulation: "closed", coverage: "closed" });
   assert.deepEqual(st(1), { fees: "open", design_size: "closed", owner_occupancy: "closed", parking: "closed", review_type: "partly open", decision_deadline: "partly open", utility: "open", str_deed: "open",
-    reclassification: "open", non_adoption: "partly open", reasonable_regulation: "closed", coverage: "closed" });
+    reclassification: "open", non_adoption: "closed", reasonable_regulation: "closed", coverage: "closed" });
   assert.match(t[1]!.notAssessed!, /^Not assessed for middle housing/);
   assert.match(t[1]!.findings.find((x) => x.category === "decision_deadline")!.detail, /Site plan review \(RSA 674:43\)/);
   const f = (k: number, c: string) => t[k]!.findings.find((x) => x.category === c)!;
@@ -205,4 +207,11 @@ test("NH §4e (D-201): RSA 674:73 conforming amendment flagged; reverse cross-re
   assert.match(checks.find((x) => /reverse cross-references/.test(x.check))!.detail, /RSA 674:73 cites RSA 674:72, IV through IX/);
   const none = buildNHStarterBill("adu", { include_no_added_parking: false, include_impact_fee_ban: false, include_covenant_ban: false }, SNAPS);
   assert.equal(checkNHStarterBill(none, NH).find((x) => /674:73/.test(x.check))!.status, "pass", "only VI changed: inside IV through IX");
+});
+
+
+test("floor clause (D-276): NH reach check states it; the durability scan closes non-adoption by it", () => {
+  const lib = library(SNAPS);
+  const t = nhTargets(SNAPS, lib);
+  for (const k of [0, 1]) assert.match(t[k]!.findings.find((x) => x.category === "non_adoption")!.detail, /^Addressed by RSA 674:(72, XIV|86, V)/);
 });

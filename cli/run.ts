@@ -2834,6 +2834,10 @@ async function main(): Promise<void> {
       .filter(([r]) => r).map(([, id]) => id as string))
     .filter((id) => !(id in EXCLUSION_NOT_APPLIED));
   // D-205: per-district increments for every scenario of this run (state House = lower, state Senate = upper).
+  // D-271: GLASSBOX_DISTRICT_DRAWS=<scenario ids> writes those scenarios' district draws beside the run file
+  // (district_draws_<fips>.json), so two runs on the same draws can be compared draw by draw; no figure changes.
+  const DISTRICT_DRAWS = new Set((process.env.GLASSBOX_DISTRICT_DRAWS ?? "").split(",").filter(Boolean));
+  const districtDraws: { ch: "lower" | "upper"; id: string; d: string; v: Float32Array }[] = [];
   const districtIncrementsOut = asOf ? undefined : await (async () => {
     const shares = await districtCountyShares(DATA, stateFips);
     if (!shares.upper.length && !shares.lower.length) return undefined;
@@ -2883,7 +2887,8 @@ async function main(): Promise<void> {
       e181: { counties: new Map(Object.entries(E181_STATE?.counties ?? {})), grids: (cls: string) => (E181_STATE?.grids[cls] ?? E181_STATE?.grids.all)! } }
       : ALLOC ? { seed, kappa: (g: string) => { const cls = clsOf(g); return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0; },
       ...(ALLOC.zero_logit ? { experiment: ALLOC.experiment, zeroLogit: (g: string) => { const cls = clsOf(g); return ((cls && ALLOC.zero_logit![cls]) ?? ALLOC.zero_logit!.all)!; } } : {}) } : undefined;
-    const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}) });
+    const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}),
+      ...(DISTRICT_DRAWS.size ? { drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } } : {}) });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
     const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k)
@@ -3314,6 +3319,11 @@ async function main(): Promise<void> {
   mkdirSync(OUT_DIR, { recursive: true });
   const path = `${OUT_DIR}/run_${stateFips}.json`;
   writeFileSync(path, JSON.stringify(out, null, 2) + "\n");
+  if (DISTRICT_DRAWS.size) {
+    const series: Record<string, Record<string, Record<string, number[]>>> = {};
+    for (const x of districtDraws) ((series[x.ch] ??= {})[x.id] ??= {})[x.d] = Array.from(x.v, (y) => Math.round(y * 1000) / 1000);
+    writeFileSync(`${OUT_DIR}/district_draws_${stateFips}.json`, JSON.stringify({ run_id: id, draws, scenarios: [...DISTRICT_DRAWS], series }) + "\n");
+  }
   mark("assemble and write output");
   writeFileSync(`${OUT_DIR}/profile_${stateFips}.json`, JSON.stringify({
     state_fips: stateFips, run_id: id, draws, sensitivity_draws: SENSITIVITY_DRAWS,

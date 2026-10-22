@@ -4,7 +4,7 @@
  * What: for each configured state, reads outputs/app-runs/<abbr>-<run>/run_<fips>.json (one folder per run the
  *       state's choices need) and writes app/public/bundles/<abbr>/answers.json (guided answer, comparison,
  *       Show the math, precomputed sensitivity panel, reproduce blocks) and, where configured, a district bundle
- *       (contract.ts: manifest.json, draws.json in summaries mode, long-range.json). Writes bundles/index.json.
+ *       (contract.ts: manifest.json, draws.json in summaries mode; no long-range file, D-271). Writes bundles/index.json.
  *       Copies numbers from the runs; the only arithmetic is the district allocation (below), stated on screen.
  * Why:  the app shows numbers from committed bundles only: no server, no runtime fetch outside its own origin
  *       (D-094, PRIVACY RULES §00). Adding a state is a configuration change (Paul, 2026-10-18).
@@ -27,9 +27,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Chamber, DistrictDetail, ScenarioDef, Summary } from "../lib/contract.ts";
 import { ECONOMIES, dataGrade, validationGrade, type AnswersFile, type AssumptionRow, type Choice, type DisplayRules, type Economy, type LeverRow, type MathStep, type Quant, type RetrocastRow, type RunRef, type SeparateLine, type StateIndex } from "../lib/answers.ts";
-import { longRangeFromRun, type RunDistrict, type RunWithLongRange } from "./long-range-lib.ts";
+import { type RunDistrict, type RunWithLongRange } from "./long-range-lib.ts";
 import { loadMaskedStates } from "./no-inspection-check.ts";
 import { CODE_PATHS, freezeTagAtHead, treeClean } from "../../cli/freeze-tag.ts";
+import { range } from "../../model/src/stats.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -49,7 +50,9 @@ export interface StateConfig {
   /** shapes: folder written by `uv run python -m districts.app_shapes --state <abbr>` (D-081 boundaries, simplified). */
   districts?: { run: string; shapes?: string; names?: Record<string, string>;
     /** reach_reading: the reading the bill's reach rests on, stated with the exclusion (D-204: SB 1346's counsel caveat). */
-    scenarios: { choice: string; bill: string; chamber_of_origin?: Chamber; reach_reading?: string }[] };
+    scenarios: { choice: string; bill: string; chamber_of_origin?: Chamber; reach_reading?: string }[];
+    /** D-271: per-district paired differences (choice a minus choice b) from the two runs' district draws. */
+    differences?: { id: string; a: string; b: string }[] };
 }
 export interface BundlesConfig {
   runs_dir: string; out_dir: string; default_choices: ChoiceConfig[]; states: StateConfig[];
@@ -348,6 +351,13 @@ function limitsFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): string[] {
   return out;
 }
 
+/** D-271: a result is back-tested when its mechanism has retrocasts in the display rules (the calibration card's cases). */
+export function backTested(rules: DisplayRules, mechanism: string): boolean {
+  const m = rules.confidence.validation.mechanisms[mechanism];
+  if (!m) throw new Error(`display rules: no validation entry for mechanism ${mechanism}`);
+  return m.retrocasts.length > 0;
+}
+
 /** D-237 (V6): a choice's Five Lenses strip and bottleneck line, from the published lens results (read as data). */
 export function lensesFor(abbr: string, c: ChoiceConfig): { strip: string; bottleneck: string } | null {
   const f = join(ROOT, "docs/generated/runs", `${abbr.toLowerCase()}_lenses.json`);
@@ -359,7 +369,12 @@ export function lensesFor(abbr: string, c: ChoiceConfig): { strip: string; bottl
   if (!r) return null;
   const b = r.bottleneck;
   return { strip: r.strip.map((x) => `${x.label} ${x.outcome}${x.basis === "full" || x.outcome.startsWith("interim") ? "" : ` (${x.basis === "interim basis" ? "interim" : x.basis})`}${x.fragile ? " (fragile)" : ""}`).join(" · "),
-    bottleneck: b.lens ? `Bottleneck: ${b.label} — ${b.lens_band}` : "No lens is red: no bottleneck." };
+    bottleneck: b.lens ? `Bottleneck: ${b.label} — ${b.lens_band}` : lensesInterim(r.strip) ? "Bottleneck: not assessed (interim lenses)." : "No lens is red: no bottleneck." };
+}
+
+/** D-271: while any lens is on interim basis (or uncolored), "no red lens" does not mean "no bottleneck". */
+export function lensesInterim(strip: { outcome: string; basis: string }[]): boolean {
+  return strip.some((x) => x.basis !== "full" || x.outcome.startsWith("interim") || x.outcome === "not assessed");
 }
 
 export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<string, { run: AnyRec; json: string }>, created: string, districtsFolder: string | null, labels: LabelInputs): AnswersFile {
@@ -394,6 +409,8 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       // D-228 (Paul, 2026-10-19): beside the HB 2185 headline, the share from municipalities where its reach is uncertain
       // (docs/generated/runs/pa_hb2185_reach_uncertain.json, made by pipeline/reach_uncertain.py).
       lenses: lensesFor(s.abbr, c),
+      // D-271 (Paul, 2026-10-22): odds are shown only for results whose method was back-tested (retrocasts for its mechanism).
+      back_tested: backTested(labels.rules, mechanism),
       reach_note: c.bill === "hb2185" ? (JSON.parse(readFileSync(join(ROOT, "docs/generated/runs/pa_hb2185_reach_uncertain.json"), "utf8")) as { app_text: string }).app_text : null,
       conditions: economyResults(r.run, c.scenario),
       by_year: ((sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? []).map((y) => q3(y)!),
@@ -479,7 +496,7 @@ export type RunDistrictIncrements = { decision: string; scenarios: string[]; che
   lower: RunDistrictInc[]; upper: RunDistrictInc[]; limits: string[] };
 
 /** One choice's district figures from its own run's district_increments: the district's own percentiles (D-205), the
- *  detached ADUs alone for an all-types headline, the balance without and with the bill, and the run-file pointer. */
+ *  detached ADUs alone for an all-types headline, and the run-file pointer (the balance is not assessed, D-246). */
 export function districtFigures(run: AnyRec, scenario: string): { districts: Record<Chamber, Record<string, Summary>>; detail: Record<Chamber, Record<string, DistrictDetail>>; perDraw: boolean } {
   const di = run.district_increments as RunDistrictIncrements | undefined;
   if (!di) throw new Error(`run ${run.run_id}: no district_increments (D-205); rerun it with the current cli/run.ts`);
@@ -496,9 +513,9 @@ export function districtFigures(run: AnyRec, scenario: string): { districts: Rec
       if (!h) throw new Error(`run ${run.run_id}: ${runCh} district ${d.district} has no ${scenario}`);
       const det = detachedId ? d.homes_added_five_year[detachedId] : undefined;
       districts[appCh][d.district] = h.reached && h.homes_added_five_year ? h.homes_added_five_year : { p10: 0, p50: 0, p90: 0 };
+      // D-246: the shortage balance is not assessed, so it is not carried (the manifest says why).
       detail[appCh][d.district] = { reached: h.reached, source: `/district_increments/${runCh}/${i}/homes_added_five_year/${esc(scenario)}`,
-        ...(detachedId ? { detached: det?.reached ? det.homes_added_five_year : null } : {}),
-        balance_current_law: d.balance_2027_2031?.current_law ?? null, balance_with: d.balance_2027_2031?.[scenario] ?? null };
+        ...(detachedId ? { detached: det?.reached ? det.homes_added_five_year : null } : {}) };
     });
   }
   return { districts, detail, perDraw };
@@ -506,16 +523,85 @@ export function districtFigures(run: AnyRec, scenario: string): { districts: Rec
 
 /** The district view's note for a bill that excludes places: its reach reading (D-204) stated with the exclusion, and
  *  what the district figures do there (D-205: districts wholly inside show "not reached", partly inside get the outside share). */
-export function exclusionNote(sd: { bill: string; reach_reading?: string }, places: string[], counties: Record<string, AnyRec>, names: Record<string, string>): string {
+export function exclusionNote(sd: { bill: string; reach_reading?: string }, places: string[], counties: Record<string, AnyRec>, names: Record<string, string>, experiment?: string): string {
   const nm = (code: string): string => names[code.split(":")[0]!] ?? code;
   const none = Object.entries(counties).filter(([, v]) => v.homes_reached === 0).map(([g]) => g);
   const munis = [...new Set(places.map((p) => p.split(":")[0]!))];
   return `${sd.bill} does not reach ${munis.length} municipalities (${munis.map(nm).join(", ")})${sd.reach_reading ? `: ${sd.reach_reading}` : ""}.`
     + `${none.length ? ` No homes in ${none.map(nm).join(", ")} are reached under that reading.` : ""}`
-    + " Districts wholly inside those municipalities are shown as not reached (no range), not as zero; districts partly inside them get only their share of the population outside.";
+    + " Districts wholly inside those municipalities show 0 homes (not reached by the bill, D-241); districts partly inside them get only a share of the homes outside, "
+    + (experiment === "E-181" ? "split by where homes were built outside those municipalities (E-181)." : "split by the population outside those municipalities.");
 }
 
-export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null) {
+/** The run's within-county district split (district_increments.allocation_uncertainty), or null when it has none. */
+export function allocationOf(run: AnyRec): { experiment: string; decision?: string } | null {
+  const a = (run.district_increments as AnyRec | undefined)?.allocation_uncertainty as AnyRec | undefined;
+  return a?.experiment ? { experiment: String(a.experiment), ...(a.decision ? { decision: String(a.decision) } : {}) } : null;
+}
+
+/** D-271: the district note, from the split the runs carry. A split with no wording here stops the build rather than
+ *  publish a note that describes another method. */
+export function districtNote(alloc: { experiment: string; decision?: string } | null): string {
+  const tail = "so each range is the district's own and districts add to the state total in every draw; district medians do not add to the state median.";
+  if (!alloc) return `District figures (D-205): each county's added homes, draw by draw, shared out to its districts by population (ACS), ${tail} Homes are spread over a county's people, not placed where lots or transit are.`;
+  if (alloc.experiment === "E-181") return `District figures (D-205; split ${alloc.experiment}${alloc.decision ? `, ${alloc.decision}` : ""}): each county's added homes, draw by draw, shared out to its districts by where homes were built in the county in recent years (Census building permits by place), with a range from how far that rule missed in an earlier period, ${tail} Homes are placed by where building happened before, not where eligible lots or transit stops are.`;
+  throw new Error(`no district note for the within-county split ${alloc.experiment}: add its wording to districtNote (app/scripts/build-bundles.ts)`);
+}
+
+/** D-246: the district shortage balance is shown as "not assessed", never as a figure or a count. */
+export const NOT_ASSESSED_BALANCE = {
+  measure: "District shortage balance 2027–2031 (household growth against new homes)",
+  reason: "Not assessed: the five-year market balance failed its registered sanity check (D-246), so no district balance and no count of districts short of homes is shown.",
+};
+
+export type DistrictDrawsDoc = { run_id: string; draws: number; scenarios: string[]; series: Record<"upper" | "lower", Record<string, Record<string, number[]>>> };
+
+/** D-271: one paired difference (choice a minus choice b) per district, from the two runs' district draws
+ *  (cli/run.ts GLASSBOX_DISTRICT_DRAWS). Refused unless each file is its run's and reproduces the run's district ranges,
+ *  and the two runs share their baseline (the same draws). */
+export function pairedDifference(s: StateConfig, x: { id: string; a: string; b: string }, runs: Record<string, { run: AnyRec }>, answers: AnswersFile,
+  drawsFor: (runKey: string) => DistrictDrawsDoc | null) {
+  const side = (id: string) => {
+    const ch = answers.choices.find((c) => c.id === id);
+    if (!ch) throw new Error(`${s.abbr} difference ${x.id}: no choice ${id}`);
+    const run = runs[ch.run]!.run;
+    const doc = drawsFor(ch.run);
+    if (!doc) throw new Error(`${s.abbr} difference ${x.id}: run ${ch.run} has no district draws file (rerun it with GLASSBOX_DISTRICT_DRAWS=${ch.scenario}, or build with --run)`);
+    if (doc.run_id !== run.run_id) throw new Error(`${s.abbr} difference ${x.id}: district draws file is from run ${doc.run_id}, not ${run.run_id}`);
+    const di = run.district_increments as RunDistrictIncrements;
+    for (const runCh of ["upper", "lower"] as const) for (const d of di[runCh]) {
+      const v = doc.series[runCh]?.[ch.scenario]?.[d.district];
+      if (!v || v.length !== doc.draws) throw new Error(`${s.abbr} difference ${x.id}: no ${ch.scenario} draws for ${runCh} district ${d.district} in run ${ch.run}`);
+      const want = d.homes_added_five_year[ch.scenario]?.homes_added_five_year;
+      const got = range(v);
+      if (want && (["p10", "p50", "p90"] as const).some((k) => Math.abs(Math.round(got[k]) - want[k]) > 1))
+        throw new Error(`${s.abbr} difference ${x.id}: run ${ch.run}'s district draws do not reproduce ${runCh} ${d.district}`);
+    }
+    return { ch, run, doc };
+  };
+  const A = side(x.a), B = side(x.b);
+  for (const runCh of ["upper", "lower"] as const) {
+    const ka = Object.keys(A.doc.series[runCh]?.[A.ch.scenario] ?? {}).sort().join(","), kb = Object.keys(B.doc.series[runCh]?.[B.ch.scenario] ?? {}).sort().join(",");
+    if (ka !== kb) throw new Error(`${s.abbr} difference ${x.id}: the two runs' ${runCh} districts differ`);
+  }
+  if (A.doc.draws !== B.doc.draws || JSON.stringify(A.run.baseline?.five_year_total) !== JSON.stringify(B.run.baseline?.five_year_total))
+    throw new Error(`${s.abbr} difference ${x.id}: the two runs do not share their draws (draw count or baseline differs)`);
+  const districts = { house: {}, senate: {} } as Record<Chamber, Record<string, Summary>>;
+  for (const [runCh, appCh] of [["upper", "senate"], ["lower", "house"]] as const) {
+    for (const [d, va] of Object.entries(A.doc.series[runCh]![A.ch.scenario]!)) {
+      const vb = B.doc.series[runCh]![B.ch.scenario]![d]!;
+      const r = range(Float64Array.from(va, (y, i) => y - vb[i]!));
+      districts[appCh][d] = { p10: Math.round(r.p10), p50: Math.round(r.p50), p90: Math.round(r.p90) };
+    }
+  }
+  const billOf = (id: string) => s.districts!.scenarios.find((sc) => sc.choice === id)?.bill ?? id;
+  return { id: x.id, a: x.a, b: x.b, label: `${billOf(x.a)} minus ${billOf(x.b)}`, run_ids: [String(A.run.run_id), String(B.run.run_id)],
+    method: `Draw by draw, the district's homes under ${billOf(x.a)} minus its homes under ${billOf(x.b)}, both runs on the same draws (same seed and baseline); 80% range and median of the ${A.doc.draws} paired differences. Positive: more homes under ${billOf(x.a)}.`,
+    districts };
+}
+
+export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null,
+  drawsFor: (runKey: string) => DistrictDrawsDoc | null = () => null) {
   const d = s.districts!;
   const geo = runs[d.run]!.run as AnyRec & RunWithLongRange;
   const lr = geo.long_range_context?.districts as Record<"upper" | "lower", RunDistrict[]> | undefined;
@@ -548,9 +634,15 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     const ch = answers.choices.find((c) => c.id === sd.choice)!;
     const ex = runs[ch.run]!.run.excluded_places as AnyRec | undefined;
     if (!ex?.counties || !Array.isArray(ex.places)) return "";
-    return exclusionNote(sd, ex.places as string[], ex.counties as Record<string, AnyRec>, d.names ?? {});
+    return exclusionNote(sd, ex.places as string[], ex.counties as Record<string, AnyRec>, d.names ?? {}, allocationOf(runs[ch.run]!.run)?.experiment);
   }).filter(Boolean).join(" ");
   const ref = answers.runs[d.run]!;
+  // D-271: the note says how districts were split, from the runs' own allocation block (one split for every run, or none)
+  const allocs = d.scenarios.map((sd) => allocationOf(runs[answers.choices.find((c) => c.id === sd.choice)!.run]!.run));
+  const ids = new Set(allocs.map((x) => x?.experiment ?? ""));
+  if (ids.size > 1) throw new Error(`${s.abbr} districts: the runs behind the bundle carry different district splits (${[...ids].map((x) => x || "none").join(", ")})`);
+  const alloc = allocs[0] ?? null;
+  const differences = (d.differences ?? []).map((x) => pairedDifference(s, x, runs, answers, drawsFor));
   const gap = shapes ? shareGap(lr, shapes.countyShares) : null;
   // A district-id or vintage mismatch would show as a large gap: refuse rather than publish shapes for other districts.
   if (gap && gap.max > SHARE_GAP_LIMIT) throw new Error(`${s.abbr}: the run's district shares differ from the D-081 crosswalk by ${(100 * gap.max).toFixed(1)} share points (${gap.at}), over the ${100 * SHARE_GAP_LIMIT}-point limit`);
@@ -560,13 +652,17 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   const manifest = {
     schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: (treeClean(ROOT, CODE_PATHS) ? freezeTagAtHead(ROOT) : null) ?? "not frozen (development run before the model freeze)", // D-229: the tag once frozen, code unchanged from it
     created, state: s.name, state_fips: s.fips, draws: null, scenarios,
-    files: { draws: "draws.json", long_range: "long-range.json", ...(shapes ? { geometry: "shapes.json", districts: "districts.json" } : {}) },
+    // D-271: no long-range file: its district statuses rest on the five-year balance, which is not assessed (D-246)
+    files: { draws: "draws.json", ...(shapes ? { geometry: "shapes.json", districts: "districts.json" } : {}) },
     // D-241: the district split every run behind the bundle carries (all the same, or none)
-    ...(() => { const ids = new Set(d.scenarios.map((sd) => ((runs[answers.choices.find((c) => c.id === sd.choice)!.run]!.run.district_increments as AnyRec | undefined)?.allocation_uncertainty as AnyRec | undefined)?.experiment as string | undefined));
-      return ids.size === 1 && [...ids][0] ? { allocation_experiment: [...ids][0] } : {}; })(),
-    note: (overlayNote ? overlayNote + " " : "") + "District figures (D-205): each county's added homes, draw by draw, shared out to its districts by population (ACS), so each range is the district's own and districts add to the state total in every draw; district medians do not add to the state median. Homes are spread over a county's people, not placed where lots or transit are. " + shapeNote,
+    ...(alloc ? { allocation_experiment: alloc.experiment } : {}),
+    note: (overlayNote ? overlayNote + " " : "") + districtNote(alloc) + " " + shapeNote,
+    // D-246: measures shown as "not assessed", never as a value
+    not_assessed: [NOT_ASSESSED_BALANCE],
+    ...(differences.length ? { differences: differences.map(({ districts: _d, ...x }) => x) } : {}),
   };
-  return { manifest, draws: { mode: "summaries", state_total, districts, detail, per_draw_check: { run_id: [...runIds].join(", "), passed: perDraw, source: "/district_increments/checks/districts_sum_to_state_per_draw" } }, longRange: longRangeFromRun(geo, null, `${s.abbr} run ${d.run}`) };
+  return { manifest, draws: { mode: "summaries", state_total, districts, detail, per_draw_check: { run_id: [...runIds].join(", "), passed: perDraw, source: "/district_increments/checks/districts_sum_to_state_per_draw" },
+    ...(differences.length ? { differences: Object.fromEntries(differences.map((x) => [x.id, x.districts])) } : {}) } };
 }
 
 // ------------------------------------------------------------------ main
@@ -587,7 +683,9 @@ function main(): void {
       const folder = runFolder(cfg, s, key);
       const file = join(folder, `run_${s.fips}.json`);
       if (!existsSync(file) && args.includes("--run")) {
-        const r = spawnSync("node", ["cli/run.ts", "--state", s.fips, ...extra, "--out-dir", folder], { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });
+        // D-271: a run behind a paired district difference also writes its district draws
+        const paired = (s.districts?.differences ?? []).flatMap((x) => [x.a, x.b]).map((id) => choicesFor(cfg, s).find((c) => c.id === id)).filter((c) => c?.run === key).map((c) => c!.scenario);
+        const r = spawnSync("node", ["cli/run.ts", "--state", s.fips, ...extra, "--out-dir", folder], { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, ...(paired.length ? { GLASSBOX_DISTRICT_DRAWS: paired.join(",") } : {}) } });
         if (r.status !== 0) throw new Error(`${s.abbr} run ${key} failed`);
       }
       if (!existsSync(file)) throw new Error(`${s.abbr} run ${key}: ${file} missing (run with --run, or: node cli/run.ts --state ${s.fips} ${extra.join(" ")} --out-dir ${folder})`);
@@ -610,12 +708,15 @@ function main(): void {
       const haveShapes = !!sd && existsSync(join(sd, "shapes.json")) && existsSync(join(sd, "districts.json")) && existsSync(join(sd, "county_shares.json"));
       if (sd && !haveShapes) console.warn(`${s.abbr}: no district shapes in ${s.districts.shapes} (make districts, then uv run python -m districts.app_shapes --state ${s.abbr}); the map page will say so`);
       const shapes = haveShapes ? { dir: sd!, countyShares: (JSON.parse(readFileSync(join(sd!, "county_shares.json"), "utf8")) as { chambers: Record<Chamber, Record<string, Record<string, number>>> }).chambers } : null;
-      const b = buildDistricts(s, runs, answers, created, shapes);
+      const drawsFor = (key: string): DistrictDrawsDoc | null => {
+        const f = join(runFolder(cfg, s, key), `district_draws_${s.fips}.json`);
+        return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) as DistrictDrawsDoc : null;
+      };
+      const b = buildDistricts(s, runs, answers, created, shapes, drawsFor);
       mkdirSync(join(dir, "districts"), { recursive: true });
       if (shapes) for (const f of ["shapes.json", "districts.json"]) copyFileSync(join(shapes.dir, f), join(dir, "districts", f));
       writeFileSync(join(dir, "districts", "manifest.json"), JSON.stringify(b.manifest) + "\n");
       writeFileSync(join(dir, "districts", "draws.json"), JSON.stringify(b.draws) + "\n");
-      writeFileSync(join(dir, "districts", "long-range.json"), JSON.stringify(b.longRange) + "\n");
     }
     rmSync(final, { recursive: true, force: true });
     renameSync(dir, final);

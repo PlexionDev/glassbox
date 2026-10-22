@@ -2,13 +2,13 @@
  * "About these labels": the odds and confidence display rules (app/display_rules.json, D-174) printed from the
  * bundle, with the cutoffs, and, for the chosen result, each input's grade and why.
  */
-import { confidenceLabel, thresholdText, type AnswersFile, type Choice, type Economy } from "../../lib/answers.ts";
+import { confidenceLabel, showsOdds, thresholdText, type AnswersFile, type Choice, type Economy } from "../../lib/answers.ts";
 
 export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile; choice?: Choice; economy?: Economy }) {
   const r = answers.display_rules;
   const c = r.confidence;
   const k = choice && economy ? confidenceLabel(answers, choice, economy) : null;
-  const t = choice && economy ? thresholdText(answers, choice, economy) : null;
+  const t = choice && economy && showsOdds(choice) ? thresholdText(answers, choice, economy) : null;
   return (
     <details className="panel about-labels" id="about-labels">
       <summary>About these labels</summary>
@@ -18,7 +18,7 @@ export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile
         <dt>{r.odds.any.label}</dt><dd>{capitalise(r.odds.any.plain)}.</dd>
         <dt>{r.odds.meaningful.label}</dt><dd>The chance of {r.odds.meaningful.plain}.{t && <> For this result: {t}.</>} {r.odds.meaningful.why}</dd>
       </dl>
-      <p className="text-note">{r.odds.reading}</p>
+      <p className="text-note">{r.odds.reading} Odds are shown only for results whose method was back-tested on past reforms; other results show their range alone (D-271).</p>
       <h3>Confidence: high, medium or low</h3>
       <p>{c.combine_plain}</p>
       <div className="table-wrap">

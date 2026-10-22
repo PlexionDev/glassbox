@@ -9,7 +9,7 @@ export function showDistrictCaveat(m: { allocation_experiment?: string }): boole
 }
 
 /** Selectors: turn a validated bundle into the rows the pages show. */
-import { CHAMBERS, type Bundle, type Chamber, type DistrictDetail, type DistrictScenarioStat, type LongRangeDistrict, type Summary } from "./contract.ts";
+import { CHAMBERS, type Bundle, type Chamber, type DifferenceDef, type DistrictDetail, type DistrictScenarioStat, type LongRangeDistrict, type Summary } from "./contract.ts";
 import { summarize } from "./stats.ts";
 
 export function districtIds(b: Bundle, chamber: Chamber): string[] {
@@ -57,4 +57,27 @@ export function longRangeFor(b: Bundle, chamber: Chamber, id: string): LongRange
 /** D-205: a district's detail for one scenario (reached, detached line, balance, run-file pointer), or null when the bundle has none. */
 export function detailFor(b: Bundle, chamber: Chamber, id: string, scenario: string): DistrictDetail | null {
   return b.draws.mode === "summaries" ? b.draws.detail?.[chamber]?.[id]?.[scenario] ?? null : null;
+}
+
+/** D-271: the bundle's paired differences (one bill minus another, draw by draw), or none. */
+export function differencesOf(b: Bundle): DifferenceDef[] {
+  return b.draws.mode === "summaries" && b.draws.differences ? (b.manifest.differences ?? []) : [];
+}
+
+/** D-271: a district's paired-difference summary, or null when the bundle has none for it. */
+export function differenceFor(b: Bundle, id: string, chamber: Chamber, district: string): Summary | null {
+  return b.draws.mode === "summaries" ? b.draws.differences?.[id]?.[chamber]?.[district] ?? null : null;
+}
+
+/** D-271: one colour scale per chamber for every bill and every measure (low end, median, high end, width), so
+ *  shades compare across views: from the lowest P10 to the highest P90 of any bill in the chamber (districts the bill
+ *  does not reach excluded). */
+export function chamberScale(b: Bundle, chamber: Chamber): [number, number] {
+  let lo = Infinity, hi = -Infinity;
+  for (const id of districtIds(b, chamber)) for (const s of b.manifest.scenarios) {
+    if (detailFor(b, chamber, id, s.id)?.reached === false) continue;
+    const st = statFor(b, chamber, id, s.id);
+    lo = Math.min(lo, st.p10, 0); hi = Math.max(hi, st.p90);
+  }
+  return Number.isFinite(lo) && Number.isFinite(hi) ? [lo, hi] : [0, 0];
 }

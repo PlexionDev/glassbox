@@ -6,12 +6,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MlMap, GeoJSONSource, MapMouseEvent } from "maplibre-gl";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
-import { DISTRICT_CAVEAT, showDistrictCaveat, MAP_MEASURES, chambersPresent, detailFor, districtIds, districtName, longRangeFor, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
+import { DISTRICT_CAVEAT, showDistrictCaveat, MAP_MEASURES, chamberScale, chambersPresent, detailFor, differenceFor, differencesOf, districtIds, districtName, measureValue, statFor, type MapMeasure } from "../../lib/select.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { mapColors } from "../theme/map-colors.ts";
 import { MarketContext, MarketContextError, hasMarketContext, usePulse } from "./MarketContext.tsx";
 import { Tabs } from "./Tabs.tsx";
-import { DistrictDetailLines, RangeText } from "./DistrictFigure.tsx";
+import { DistrictDetailLines, NotAssessedLines, RangeText } from "./DistrictFigure.tsx";
 
 function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -29,6 +29,7 @@ function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
 export function DistrictMap({ bundle }: { bundle: Bundle }) {
   const chambers = chambersPresent(bundle);
   const scenarios = bundle.manifest.scenarios;
+  const diffs = differencesOf(bundle);
   const [chamber, setChamber] = useState<Chamber>(chambers[0] ?? "house");
   const [scenario, setScenario] = useState(scenarios[0]?.id ?? "");
   const [measure, setMeasure] = useState<MapMeasure>("p50");
@@ -39,17 +40,24 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   const map = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
 
+  // D-271: the shading is one bill or a paired difference ("diff:<id>", one bill minus another, draw by draw).
+  const diff = scenario.startsWith("diff:") ? diffs.find((x) => `diff:${x.id}` === scenario) ?? null : null;
   // D-205, D-241: a district the bill does not reach adds 0 homes in every draw; it is hatched as "not reached" and labelled 0 homes.
-  const notReached = useMemo(() => new Set(districtIds(bundle, chamber).filter((id) => detailFor(bundle, chamber, id, scenario)?.reached === false)), [bundle, chamber, scenario]);
+  const notReached = useMemo(() => new Set(diff ? [] : districtIds(bundle, chamber).filter((id) => detailFor(bundle, chamber, id, scenario)?.reached === false)), [bundle, chamber, scenario, diff]);
   const values = useMemo(() => {
     const v: Record<string, number> = {};
-    for (const id of districtIds(bundle, chamber)) if (!notReached.has(id)) v[id] = measureValue(statFor(bundle, chamber, id, scenario), measure);
+    for (const id of districtIds(bundle, chamber)) if (!notReached.has(id)) {
+      const st = diff ? differenceFor(bundle, diff.id, chamber, id) : statFor(bundle, chamber, id, scenario);
+      if (st) v[id] = measureValue(st, measure);
+    }
     return v;
-  }, [bundle, chamber, scenario, measure, notReached]);
+  }, [bundle, chamber, scenario, measure, notReached, diff]);
+  // D-271: every bill and measure in a chamber shares one scale, so shades compare across views; a difference has its own, labelled.
   const [lo, hi] = useMemo(() => {
+    if (!diff) return chamberScale(bundle, chamber);
     const a = Object.values(values);
     return a.length ? [Math.min(...a), Math.max(...a)] as const : [0, 0] as const;
-  }, [values]);
+  }, [bundle, chamber, values, diff]);
 
   const geo = useMemo(() => {
     if (!bundle.geometry) return null;
@@ -127,12 +135,10 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   useEffect(() => setTab("estimate"), [selected]);
 
   const sc = scenarios.find((s) => s.id === scenario);
-  const unit = sc?.unit ?? "homes";
+  const viewLabel = diff ? diff.label : sc?.bill ?? "";
+  const unit = sc?.unit ?? scenarios[0]?.unit ?? "homes";
   const measureLabel = MAP_MEASURES.find((m) => m.id === measure)?.label ?? "";
   const detail = selected ? scenarios.map((s) => ({ s, st: statFor(bundle, chamber, selected, s.id) })) : null;
-  // Long-range context (E-094): shown only where the pre-registered rule fires for this district.
-  const lr = selected ? longRangeFor(bundle, chamber, selected) : null;
-  const reformNotes = lr?.notes_with_reform ? Object.keys(lr.notes_with_reform) : [];
 
   return (
     <>
@@ -146,6 +152,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
         <label>Bill{" "}
           <select value={scenario} onChange={(e) => setScenario(e.target.value)}>
             {scenarios.map((s) => <option key={s.id} value={s.id}>{s.bill}{s.stand_in ? ` (${s.stand_in})` : ""}</option>)}
+            {diffs.map((x) => <option key={x.id} value={`diff:${x.id}`}>{x.label} (paired difference)</option>)}
           </select>
         </label>
         <label>Shade by{" "}
@@ -158,18 +165,21 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
       <div className="map-grid">
         {bundle.geometry ? (
           <div>
-            <div ref={el} className="map-canvas" role="img" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${sc?.bill ?? ""}${notReached.size ? `; ${notReached.size} districts the bill does not reach are hatched` : ""}. A table with the same numbers follows.`} />
+            <div ref={el} className="map-canvas" role="img" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${viewLabel}${notReached.size ? `; ${notReached.size} districts the bill does not reach are hatched` : ""}. A table with the same numbers follows.`} />
             <div className="map-legend" aria-hidden="true">
               <span>{formatCount(lo)}</span>
               <span className="map-ramp" />
               <span>{formatCount(hi)}</span>
-              <span className="text-small"> {unit}, {measureLabel.toLowerCase()}</span>
+              <span className="text-small"> {unit}, {measureLabel.toLowerCase()}{diff ? `, ${diff.label}` : ""}</span>
               {notReached.size > 0 && <><span className="map-not-reached" /><span className="text-small">0 homes (not reached by the bill)</span></>}
             </div>
+            <p className="text-small">{diff
+              ? `Colour scale for this difference only (its lowest to its highest district value); it is not comparable with the bill views. ${diff.method}`
+              : `One colour scale for every bill and every measure in the ${chamber === "house" ? "House" : "Senate"}: ${formatCount(lo)} to ${formatCount(hi)} ${unit}, so the same shade means the same number across views.`}</p>
             {showDistrictCaveat(bundle.manifest) && <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built.</p>}
           </div>
         ) : (
-          <p className="notice">District shapes are not in this bundle (they come from the districts build, <code>make districts</code>, which has not run here), so the map is not drawn. The table below holds every district; select one to see its range and long-range note.</p>
+          <p className="notice">District shapes are not in this bundle (they come from the districts build, <code>make districts</code>, which has not run here), so the map is not drawn. The table below holds every district; select one to see its range.</p>
         )}
         <aside className="panel">
           {detail && selected ? (() => {
@@ -190,17 +200,12 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
                   })()}
                 </div>
               ))}
-              {lr?.note && (
-                <div className="long-range" role="note" aria-label="Long-range context">
-                  <p><strong>Short-term shortage, possible long-term surplus</strong></p>
-                  <p className="text-small">{lr.note}</p>
-                </div>
-              )}
-              {!lr?.note && reformNotes.length > 0 && (
-                <div className="long-range" role="note" aria-label="Long-range context">
-                  <p className="text-small"><strong>Long-range context, outside the 5-year horizon:</strong> under {reformNotes.join(", ")} (generic reform benchmarks, not the bills above), this district shows a short-term shortage and a likely surplus of homes added over household growth in the 2030s. Ranges are wide; today's backlog is not counted.</p>
-                </div>
-              )}
+              {diffs.map((x) => {
+                const st = differenceFor(bundle, x.id, chamber, selected);
+                return st && <p key={x.id}><strong>{x.label}</strong> (paired draws): 80% range {formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)}) {unit}. <span className="text-small">{x.method} Runs {x.run_ids.join(" and ")}.</span></p>;
+              })}
+              {/* D-246: the shortage balance (and the long-range shortage note built on it) is not assessed; named, not shown */}
+              <NotAssessedLines items={bundle.manifest.not_assessed} />
               {bundle.manifest.fixture && <p className="text-small">Fixture numbers, not model output.</p>}
             </div>
             );
@@ -226,7 +231,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
 
       <div className="table-wrap">
         <table className="data-table">
-          <caption>{chamber === "house" ? "House" : "Senate"} districts, {sc?.bill}: {measureLabel.toLowerCase()}</caption>
+          <caption>{chamber === "house" ? "House" : "Senate"} districts, {viewLabel}: {measureLabel.toLowerCase()}</caption>
           <thead><tr><th scope="col">District</th><th scope="col">Value ({unit})</th></tr></thead>
           <tbody>
             {districtIds(bundle, chamber).map((id) => (

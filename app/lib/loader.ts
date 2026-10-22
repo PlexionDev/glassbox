@@ -157,7 +157,24 @@ export function validateDraws(m: Manifest, raw: unknown): { draws: DrawsFile | S
       if (!isObj(raw.detail)) return bad("detail must be an object");
       for (const [ch, byD] of Object.entries(raw.detail)) for (const [d, per] of Object.entries(isObj(byD) ? byD : {})) for (const [sid, x] of Object.entries(isObj(per) ? per : {})) {
         if (!isObj(x) || typeof x.reached !== "boolean" || typeof x.source !== "string") return bad(`detail.${ch}.${d}.${sid} needs reached and source`);
-        for (const k of ["detached", "balance_current_law", "balance_with"]) if (x[k] !== undefined && x[k] !== null) checkSummary(x[k], `detail/${ch}/${d}/${sid}/${k}`, k.startsWith("balance"));
+        if (x.detached !== undefined && x.detached !== null) checkSummary(x.detached, `detail/${ch}/${d}/${sid}/detached`);
+        // D-246, D-271: the shortage balance is not assessed; a bundle that carries it as a figure is refused
+        for (const k of ["balance_current_law", "balance_with"]) if (x[k] !== undefined && x[k] !== null) return bad(`detail.${ch}.${d}.${sid}.${k}: the district shortage balance is not assessed (D-246) and cannot be shown as a figure`);
+      }
+    }
+    // D-271: paired differences (one bill minus another), one summary per district in every chamber; may be negative
+    const diffs = m.differences ?? [];
+    const rawDiffs = raw.differences as Record<string, unknown> | undefined;
+    for (const x of diffs) {
+      const byCh = rawDiffs?.[x.id];
+      if (!isObj(byCh)) throw new BundleError("missing_series", `differences/${x.id}: missing`);
+      for (const ch of chambersIn) {
+        const byD = byCh[ch];
+        if (!isObj(byD)) throw new BundleError("missing_series", `differences/${x.id}/${ch}: missing`);
+        for (const d of Object.keys((raw.districts as Record<string, Record<string, unknown>>)[ch]!)) {
+          if (byD[d] === undefined) throw new BundleError("missing_series", `differences/${x.id}/${ch}/${d}: missing`);
+          checkSummary(byD[d], `differences/${x.id}/${ch}/${d}`, true);
+        }
       }
     }
     warnings.push(pd?.passed
