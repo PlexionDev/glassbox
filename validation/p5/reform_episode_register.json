@@ -1,0 +1,809 @@
+{
+ "id": "p5_reform_episode_register",
+ "version": "1.0",
+ "decision": "D-263",
+ "rule": "validation/p5/episode_register_rule.json",
+ "rule_version": "1.1",
+ "built": "2026-10-21",
+ "outcome_blind": "No permit count, forecast, score or effect estimate was read while building this register. Web search summaries used to locate official URLs sometimes carried outcome statements; they are listed in `contamination` and changed no status.",
+ "sources": "validation/p5/episode_sources.json (hosts, terms and robots); validation/p5/episode_sources_provenance.json (archived files: URL, SHA-256, bytes, time)",
+ "contamination": [
+  "Honolulu: a search summary quoted a 2025 news count of ADUs built since 2015 (not BPS permits). hi_adu_2015 is excluded under rule 10 regardless.",
+  "Hartford: a search summary quoted a 2022 city parking study's statement that removing minimums had its intended effects on residential development. hartford_parking_2016 is excluded under rule 10.",
+  "Boston: a search summary quoted city ADU permit counts for 2024-2025. No Boston episode is in the register."
+ ],
+ "episodes": [
+  {
+   "id": "dc_zr16_adu_2016",
+   "status": "eligible",
+   "protocol_status": "candidate",
+   "family": "adu",
+   "jurisdiction": "District of Columbia",
+   "state": "DC",
+   "states": [
+    "11"
+   ],
+   "market": "state",
+   "affected_area": "every R zone of the District (accessory apartment by right in a principal dwelling or accessory building, except R-19 and R-20, where it is a special exception); county 11001",
+   "held_out_area": {
+    "counties": [
+     "11001"
+    ]
+   },
+   "adopted": "2016-03-04",
+   "adopted_what": "Zoning Commission Order 08-06A, notice of final rulemaking published at 63 DCR 2447",
+   "effective": "2016-09-06",
+   "reform_year": 2016,
+   "post_years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "legal_change": "2016 Zoning Regulations, 11 DCMR Subtitle U § 253.2: one accessory apartment by right in R zones; under the 1958 Regulations (§ 202.10, as amended to 2016-09-05) an accessory apartment was a special exception (Board of Zoning Adjustment), by internal conversion only",
+   "sources": [
+    {
+     "doc": "DC-11DCMR-U",
+     "source_id": "dc_oz",
+     "url": "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/Subtitle%20U_11.pdf",
+     "sha256": "40513ab9486e86bd3cdc7981cf2c071da7a7fb75da50da686da02237fa3147ae",
+     "bytes": 752011,
+     "retrieved_at": "2026-10-22T01:49:55+00:00"
+    },
+    {
+     "doc": "DC-11DCMR-A",
+     "source_id": "dc_oz",
+     "url": "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/Title%2011%20DCMR%202016%20Zoning%20Regulations_33.pdf",
+     "sha256": "2fcefbb3e803105bb374f9f441b6a219fa77a364efb9be368ddd345ef0fa8456",
+     "bytes": 9776426,
+     "retrieved_at": "2026-10-22T01:50:02+00:00"
+    },
+    {
+     "doc": "DC-ZR58-AS-AMENDED",
+     "source_id": "dc_oz",
+     "url": "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/Final%20ZR58%20as%20amended.pdf",
+     "sha256": "ec53c044f4613896694f2db3b091f238e7f2a23110188d7690b636bf2d1295bb",
+     "bytes": 3728179,
+     "retrieved_at": "2026-10-22T01:54:22+00:00"
+    }
+   ],
+   "locked_overlap": [
+    "eligible_lots:11001",
+    "demand:11001"
+   ]
+  },
+  {
+   "id": "vt_act179_2020",
+   "status": "eligible",
+   "protocol_status": "candidate",
+   "family": "adu",
+   "jurisdiction": "Vermont (statewide)",
+   "state": "VT",
+   "states": [
+    "50"
+   ],
+   "market": "state",
+   "affected_area": "every Vermont municipality (24 V.S.A. § 4412 applies notwithstanding any bylaw), except flood hazard and fluvial erosion area bylaws",
+   "held_out_area": {
+    "state": "50"
+   },
+   "adopted": "2020-10-12",
+   "adopted_what": "Act 179 (S.237), signed by the Governor",
+   "effective": "2020-10-12",
+   "reform_year": 2020,
+   "post_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "legal_change": "no bylaw may exclude as a permitted use one ADU within or appurtenant to a single-family dwelling; the owner-occupancy condition and the efficiency/one-bedroom limit are removed (size: 30% of habitable floor area or 900 sq ft, whichever is greater), so ADUs become permitted uses on lots where they were not",
+   "note": "Vermont's 2023 HOME Act lies inside the window (catalog note)",
+   "sources": [
+    {
+     "doc": "VT-ACT179-2020",
+     "source_id": "vt_leg",
+     "url": "https://legislature.vermont.gov/Documents/2020/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf",
+     "sha256": "9e7c0c124fa1668ab91641af88cf2dd9100bc0cd10bc628cf8ab4b642255b48a",
+     "bytes": 89121,
+     "retrieved_at": "2026-10-22T01:51:20+00:00"
+    }
+   ],
+   "locked_overlap": [
+    "lot_room:50001",
+    "lot_room:50005",
+    "lot_room:50007",
+    "demand:50019"
+   ]
+  },
+  {
+   "id": "ut_hb82_2021",
+   "status": "eligible",
+   "protocol_status": "candidate",
+   "family": "adu",
+   "jurisdiction": "Utah (statewide)",
+   "state": "UT",
+   "states": [
+    "49"
+   ],
+   "market": "state",
+   "affected_area": "every municipality and county, in areas zoned primarily for residential use; a municipality may still bar internal ADUs in districts covering up to 25% of its residential area (67% with a large university campus)",
+   "held_out_area": {
+    "state": "49"
+   },
+   "adopted": "2021",
+   "adopted_what": "H.B. 82 (2021 General Session), Single-Family Housing Modifications, enrolled; the signature date is not in the archived enrolled text",
+   "effective": "2021-10-01",
+   "reform_year": 2021,
+   "post_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "legal_change": "Utah Code 10-9a-530 and 17-27a-526 (Section 16(2): effective 2021-10-01): an internal accessory dwelling unit is a permitted use in any area zoned primarily for residential use",
+   "sources": [
+    {
+     "doc": "UT-HB82-2021",
+     "source_id": "ut_leg",
+     "url": "https://le.utah.gov/~2021/bills/hbillenr/HB0082.htm",
+     "sha256": "ad45976a123f37d099b14c28a513e0192aefad3a2f50425c7e92fe014532de14",
+     "bytes": 141025,
+     "retrieved_at": "2026-10-22T01:49:50+00:00"
+    }
+   ],
+   "locked_overlap": [
+    "eligible_lots:49053",
+    "eligible_lots:49057",
+    "lot_room:49045",
+    "demand:49005",
+    "demand:49019",
+    "demand:49021",
+    "demand:49029",
+    "demand:49035"
+   ]
+  },
+  {
+   "id": "bloomington_plexes_2021",
+   "status": "eligible",
+   "protocol_status": "candidate",
+   "family": "missing_middle",
+   "jurisdiction": "City of Bloomington, Indiana",
+   "state": "IN",
+   "states": [
+    "18"
+   ],
+   "market": "county",
+   "affected_area": "the R1, R2 and R3 districts of the City of Bloomington (Monroe County 18105)",
+   "held_out_area": {
+    "counties": [
+     "18105"
+    ]
+   },
+   "adopted": "2021-05-13",
+   "adopted_what": "Ordinance 21-23, passed 6-3 by the Common Council; presented to the Mayor 2021-07-07 (the signature day is illegible in the archived copy)",
+   "effective": "2021",
+   "effective_what": "Section VI: in force from passage and approval by the Mayor (2021)",
+   "reform_year": 2021,
+   "post_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "legal_change": "amends Title 20 (UDO) uses dwelling duplex, triplex and fourplex: duplex a conditional use in R1, R2 and R3 (AM 02), with a 150-foot buffer and at most 15 duplexes a year (AM 03); before, the 2020 UDO did not allow plexes in R1-R3",
+   "sources": [
+    {
+     "doc": "BLOOMINGTON-ORD-21-23",
+     "source_id": "bloomington",
+     "url": "https://bloomington.in.gov/council/legislation/Ordinance/2021/21-23",
+     "sha256": "5731de0040c5764cc90f6f5fd1453c38af5b9bee9be9333a5a3c54b4e79c6114",
+     "bytes": 20212,
+     "retrieved_at": "2026-10-22T01:50:06+00:00"
+    },
+    {
+     "doc": "BLOOMINGTON-ORD-21-23-FILE",
+     "source_id": "bloomington",
+     "url": "https://bloomington.in.gov/onboard/legislationFiles/5630",
+     "sha256": "78237373da0d890b67a49f8cf7682384c43073f519ee90e93c7da84868fc4106",
+     "bytes": 1324821,
+     "retrieved_at": "2026-10-22T01:52:50+00:00"
+    }
+   ],
+   "locked_overlap": [
+    "lot_room:18105"
+   ]
+  },
+  {
+   "id": "saint_paul_parking_2021",
+   "status": "eligible",
+   "protocol_status": "candidate",
+   "family": "parking",
+   "jurisdiction": "City of Saint Paul, Minnesota",
+   "state": "MN",
+   "states": [
+    "27"
+   ],
+   "market": "county",
+   "affected_area": "the whole City of Saint Paul (Ramsey County 27123)",
+   "held_out_area": {
+    "counties": [
+     "27123"
+    ]
+   },
+   "adopted": "2021-08-18",
+   "adopted_what": "Ordinance 21-27, adopted by the City Council; signed by the Mayor's Office 2021-09-01",
+   "effective": "2021-10-01",
+   "effective_what": "City of Saint Paul parking study page (official): 'Ordinance 21-27 took effect on October 1, 2021'",
+   "reform_year": 2021,
+   "post_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "legal_change": "Legislative Code § 63.201 as amended: 'There are no requirements for a minimum number of parking spaces' (maximums kept for large surface lots; travel demand management for larger projects)",
+   "note": "Saint Paul's 2024 1-4 unit change (catalog, too recent) lies inside the window; Minneapolis (Hennepin, a tuning case) is in the same metropolitan area: held out at county level only",
+   "sources": [
+    {
+     "doc": "STPAUL-ORD-21-27",
+     "source_id": "stpaul",
+     "url": "https://stpaul.legistar.com/LegislationDetail.aspx?ID=5065168&GUID=CFAA053F-3EF2-442D-9D9B-5B5F1D5186D0",
+     "sha256": "f2934463cc376094c5b1bf9b55af1b4fa2820038713f634005b216e58b55d1d7",
+     "bytes": 134532,
+     "retrieved_at": "2026-10-22T01:50:10+00:00"
+    },
+    {
+     "doc": "STPAUL-ORD-21-27-TEXT",
+     "source_id": "stpaul",
+     "url": "https://stpaul.legistar.com/ViewReport.ashx?M=R&N=Master&GID=125&ID=5065168&GUID=CFAA053F-3EF2-442D-9D9B-5B5F1D5186D0&Extra=WithText&Title=Legislation+Details+(With+Text)",
+     "sha256": "b85cdab2ba3b46ee1d88db38b95a23bc34b2f17e7f77112a4ef6017700de89b8",
+     "bytes": 679332,
+     "retrieved_at": "2026-10-22T01:53:45+00:00"
+    },
+    {
+     "doc": "STPAUL-PARKING-STUDY-PAGE",
+     "source_id": "stpaul",
+     "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/completed-projects/parking-study",
+     "sha256": "e093d287d172a16ede077f8d3879246ece8e385729215941c0e69612841bb447",
+     "bytes": 199859,
+     "retrieved_at": "2026-10-22T01:53:45+00:00"
+    }
+   ],
+   "locked_overlap": [
+    "demand:27123"
+   ]
+  },
+  {
+   "id": "tucson_casitas_2022",
+   "status": "eligible",
+   "protocol_status": "candidate",
+   "family": "adu",
+   "jurisdiction": "City of Tucson, Arizona",
+   "state": "AZ",
+   "states": [
+    "04"
+   ],
+   "market": "county",
+   "affected_area": "every residential lot with one or two homes in the City of Tucson (Pima County 04019)",
+   "held_out_area": {
+    "counties": [
+     "04019"
+    ]
+   },
+   "adopted": "2021-12-07",
+   "adopted_what": "Unified Development Code amendment (Ordinance 11890 per the city's casita worksheet), adopted by Mayor and Council after a reconsideration hearing; first adopted 2021-10-19",
+   "effective": "2022-01-07",
+   "effective_what": "City of Tucson ADU code amendment page (official): casitas permitted 'as of January 7, 2022'",
+   "reform_year": 2022,
+   "post_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "legal_change": "one ADU (casita) allowed on any residential lot with one or two homes, up to 10% of lot area (1,000 sq ft cap, 650 sq ft floor); before, a backyard unit could not have a kitchen",
+   "note": "the ordinance carries a five-year sunset (after the window); amendments of 2024-10-22 (effective 2024-11-21, required by Arizona HB 2720) lie inside the window",
+   "sources": [
+    {
+     "doc": "TUCSON-CASITA-WORKSHEET",
+     "source_id": "tucson",
+     "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/city-services/planning-development-services/documents/casita_worksheet_22.01.06_web.pdf",
+     "sha256": "029e5f866c2f740f2101ea7527838aa443d71ce2248e82a3a14ed3cd49178cd4",
+     "bytes": 1051251,
+     "retrieved_at": "2026-10-22T01:50:15+00:00"
+    },
+    {
+     "doc": "TUCSON-ADU-CODE-AMENDMENT",
+     "source_id": "tucson",
+     "url": "https://www.tucsonaz.gov/Departments/Planning-Development-Services/Planning-Initiatives/Accessory-Dwelling-Units-Code-Amendment",
+     "sha256": "480e12574d09963b57a3a6d6a5dbfa33c29260251d8702de3e5c37c229e1b230",
+     "bytes": 185666,
+     "retrieved_at": "2026-10-22T01:50:17+00:00"
+    }
+   ],
+   "locked_overlap": [
+    "demand:04019"
+   ]
+  },
+  {
+   "id": "hi_adu_2015",
+   "status": "excluded",
+   "protocol_status": "candidate",
+   "family": "adu",
+   "jurisdiction": "City and County of Honolulu, Hawaii",
+   "state": "HI",
+   "states": [
+    "15"
+   ],
+   "market": "county",
+   "affected_area": "residential and country districts of the City and County of Honolulu (15003)",
+   "adopted": "2015-09-02",
+   "effective": "2015-09-14",
+   "reform_year": 2015,
+   "legal_change": "Ordinance 15-41 (Bill 20 (2015) CD1): ADUs a permitted use; HRS 46-4(c) leaves this to county option",
+   "rule": "10",
+   "reason": "no archivable official source: hnldoc.ehawaii.gov robots.txt redirects off the host (unreadable); www4.honolulu.gov and www.honolulu.gov robots.txt disallow every path. Dates from the council's committee report and notices as seen in web search results, not archived"
+  },
+  {
+   "id": "buffalo_green_code_2017",
+   "status": "excluded",
+   "protocol_status": "candidate",
+   "family": "parking",
+   "jurisdiction": "City of Buffalo, New York",
+   "state": "NY",
+   "states": [
+    "36"
+   ],
+   "market": "county",
+   "affected_area": "City of Buffalo (Erie County 36029)",
+   "adopted": "2016-12-27",
+   "effective": "2017-04-03",
+   "reform_year": 2017,
+   "legal_change": "Unified Development Ordinance (Green Code, Chapter 496): no minimum parking requirements, citywide",
+   "rule": "10",
+   "reason": "no archivable official source: www.buffalony.gov answers robots.txt with HTTP 403 (unreadable). Dates as stated on city pages in web search results, not archived"
+  },
+  {
+   "id": "or_sb1051_2018",
+   "status": "excluded",
+   "protocol_status": "candidate_qualified",
+   "family": "adu",
+   "jurisdiction": "Oregon (statewide)",
+   "state": "OR",
+   "states": [
+    "41"
+   ],
+   "market": "state",
+   "reform_year": 2018,
+   "rule": "5",
+   "reason": "locked set: '41:Oregon (statewide)' is a locked unit of the sibling_zoning family (validation/locked_test_set.json); also Multnomah 41051 is a tuning case"
+  },
+  {
+   "id": "ct_pa21_29_2021",
+   "status": "excluded",
+   "protocol_status": "candidate_qualified",
+   "family": "adu",
+   "jurisdiction": "Connecticut (statewide)",
+   "state": "CT",
+   "states": [
+    "09"
+   ],
+   "market": "state",
+   "reform_year": 2021,
+   "rule": "10",
+   "reason": "no archivable official source: cga.ct.gov fails TLS certificate verification for the pipeline. Unverified from official text: the Office of Legislative Research summary (seen in web search results) says municipalities could opt out until 2023-01-01, which would make the effective date under rule 'dates.effective' 2023 (too recent)"
+  },
+  {
+   "id": "gainesville_nr_2022",
+   "status": "excluded",
+   "protocol_status": "too_recent",
+   "family": "missing_middle",
+   "states": [
+    "12"
+   ],
+   "reform_year": 2022,
+   "rule": "8",
+   "reason": "repealed 2023: one post year"
+  },
+  {
+   "id": "me_ld2003_2023",
+   "status": "excluded",
+   "protocol_status": "too_recent",
+   "family": "missing_middle",
+   "states": [
+    "23"
+   ],
+   "reform_year": 2023,
+   "rule": "8",
+   "reason": "fewer than 3 post years through 2025 (catalog year, not re-verified)"
+  },
+  {
+   "id": "arlington_eho_2023",
+   "status": "excluded",
+   "protocol_status": "too_recent",
+   "family": "missing_middle",
+   "states": [
+    "51"
+   ],
+   "reform_year": 2023,
+   "rule": "8",
+   "reason": "fewer than 3 post years through 2025 (catalog year, not re-verified)"
+  },
+  {
+   "id": "alexandria_zfh_2023",
+   "status": "excluded",
+   "protocol_status": "too_recent",
+   "family": "missing_middle",
+   "states": [
+    "51"
+   ],
+   "reform_year": 2023,
+   "rule": "8",
+   "reason": "fewer than 3 post years through 2025 (catalog year, not re-verified)"
+  },
+  {
+   "id": "saint_paul_1to4_2024",
+   "status": "excluded",
+   "protocol_status": "too_recent",
+   "family": "missing_middle",
+   "states": [
+    "27"
+   ],
+   "reform_year": 2024,
+   "rule": "8",
+   "reason": "fewer than 3 post years through 2025 (catalog year, not re-verified)"
+  },
+  {
+   "id": "ri_adu_2024",
+   "status": "excluded",
+   "protocol_status": "too_recent",
+   "family": "adu",
+   "states": [
+    "44"
+   ],
+   "reform_year": 2024,
+   "rule": "8",
+   "reason": "fewer than 3 post years through 2025 (catalog year, not re-verified)"
+  },
+  {
+   "id": "co_hb24_1152_2024",
+   "status": "excluded",
+   "protocol_status": "too_recent",
+   "family": "adu",
+   "states": [
+    "08"
+   ],
+   "reform_year": 2024,
+   "rule": "8",
+   "reason": "fewer than 3 post years through 2025 (catalog year, not re-verified)"
+  },
+  {
+   "id": "az_hb2720_2025",
+   "status": "excluded",
+   "protocol_status": "too_recent",
+   "family": "adu",
+   "states": [
+    "04"
+   ],
+   "reform_year": 2025,
+   "rule": "8",
+   "reason": "fewer than 3 post years through 2025 (catalog year, not re-verified)"
+  },
+  {
+   "id": "ma_aha_2025",
+   "status": "excluded",
+   "protocol_status": "too_recent",
+   "family": "adu",
+   "states": [
+    "25"
+   ],
+   "reform_year": 2025,
+   "rule": "8",
+   "reason": "fewer than 3 post years through 2025 (catalog year, not re-verified)"
+  },
+  {
+   "id": "ca_adu_2017",
+   "status": "tuning",
+   "protocol_status": "tuning",
+   "family": "adu",
+   "states": [
+    "06"
+   ],
+   "reform_year": 2017,
+   "rule": "3",
+   "reason": "one of the six tuning retrocasts: development data forever"
+  },
+  {
+   "id": "nh_adu_2017",
+   "status": "tuning",
+   "protocol_status": "tuning",
+   "family": "adu",
+   "states": [
+    "33"
+   ],
+   "reform_year": 2017,
+   "rule": "3",
+   "reason": "one of the six tuning retrocasts: development data forever"
+  },
+  {
+   "id": "mpls_2040_2019",
+   "status": "tuning",
+   "protocol_status": "tuning",
+   "family": "missing_middle",
+   "states": [
+    "27"
+   ],
+   "reform_year": 2019,
+   "rule": "3",
+   "reason": "one of the six tuning retrocasts: development data forever"
+  },
+  {
+   "id": "portland_rip_2020",
+   "status": "tuning",
+   "protocol_status": "tuning",
+   "family": "missing_middle",
+   "states": [
+    "41"
+   ],
+   "reform_year": 2020,
+   "rule": "3",
+   "reason": "one of the six tuning retrocasts: development data forever"
+  },
+  {
+   "id": "houston_lot_size_2013",
+   "status": "tuning",
+   "protocol_status": "tuning",
+   "family": "minimum_lot",
+   "states": [
+    "48"
+   ],
+   "reform_year": 2013,
+   "rule": "3",
+   "reason": "one of the six tuning retrocasts: development data forever"
+  },
+  {
+   "id": "austin_home_2023",
+   "status": "tuning",
+   "protocol_status": "tuning",
+   "family": "missing_middle",
+   "states": [
+    "48"
+   ],
+   "reform_year": 2023,
+   "rule": "3",
+   "reason": "one of the six tuning retrocasts: development data forever"
+  },
+  {
+   "id": "raleigh_missing_middle_2021",
+   "status": "sealed",
+   "protocol_status": "sealed",
+   "family": "missing_middle",
+   "states": [
+    "37"
+   ],
+   "reform_year": 2021,
+   "rule": "2",
+   "reason": "sealed case: never development; P9 blind test only; nothing about it was read for this register"
+  },
+  {
+   "id": "grand_rapids_housing_now_2018",
+   "status": "sealed",
+   "protocol_status": "sealed",
+   "family": "missing_middle",
+   "states": [
+    "26"
+   ],
+   "reform_year": 2018,
+   "rule": "2",
+   "reason": "sealed case: never development; P9 blind test only; nothing about it was read for this register"
+  },
+  {
+   "id": "spokane_boca_2022",
+   "status": "sealed",
+   "protocol_status": "sealed",
+   "family": "missing_middle",
+   "states": [
+    "53"
+   ],
+   "reform_year": 2022,
+   "rule": "2",
+   "reason": "sealed case: never development; P9 blind test only; nothing about it was read for this register"
+  },
+  {
+   "id": "montana_sb528_adu_2023",
+   "status": "sealed",
+   "protocol_status": "sealed",
+   "family": "adu",
+   "states": [
+    "30"
+   ],
+   "reform_year": 2023,
+   "rule": "2",
+   "reason": "sealed case: never development; P9 blind test only; nothing about it was read for this register"
+  },
+  {
+   "id": "montana_sb323_duplexes_2023",
+   "status": "sealed",
+   "protocol_status": "sealed",
+   "family": "missing_middle",
+   "states": [
+    "30"
+   ],
+   "reform_year": 2023,
+   "rule": "2",
+   "reason": "sealed case: never development; P9 blind test only; nothing about it was read for this register"
+  },
+  {
+   "id": "wa_seattle_adu_2019",
+   "status": "sealed",
+   "protocol_status": "sealed",
+   "family": "adu",
+   "states": [
+    "53"
+   ],
+   "reform_year": 2019,
+   "rule": "1",
+   "reason": "masked state (D-157): never development; P9 blind test only; nothing about it was read for this register"
+  },
+  {
+   "id": "wa_hb1110_2023",
+   "status": "sealed",
+   "protocol_status": "sealed",
+   "family": "missing_middle",
+   "states": [
+    "53"
+   ],
+   "reform_year": 2023,
+   "rule": "1",
+   "reason": "masked state (D-157): never development; P9 blind test only; nothing about it was read for this register"
+  },
+  {
+   "id": "charlotte_udo_2023",
+   "status": "sealed",
+   "protocol_status": "sealed",
+   "family": "missing_middle",
+   "states": [
+    "37"
+   ],
+   "reform_year": 2023,
+   "rule": "1",
+   "reason": "masked state (D-157): never development; P9 blind test only; nothing about it was read for this register"
+  },
+  {
+   "id": "chicago_adu_2021",
+   "status": "excluded",
+   "family": "adu",
+   "jurisdiction": "City of Chicago, Illinois",
+   "state": "IL",
+   "states": [
+    "17"
+   ],
+   "market": "county",
+   "adopted": "2020-12-16",
+   "effective": "2021-05-01",
+   "reform_year": 2021,
+   "rule": "7",
+   "reason": "not an episode under the family rule: the ADU ordinance applies in five pilot areas only, not the whole city (city announcement as seen in web search results; not archived)"
+  },
+  {
+   "id": "somerville_zoning_2019",
+   "status": "excluded",
+   "family": "missing_middle",
+   "jurisdiction": "City of Somerville, Massachusetts",
+   "state": "MA",
+   "states": [
+    "25"
+   ],
+   "market": "county",
+   "adopted": "2019-12-12",
+   "effective": "2019-12-12",
+   "reform_year": 2019,
+   "rule": "10",
+   "reason": "no permissive official source: the city's disclaimer limits site content to individual, non-commercial use (treated as limited, as pipeline/law/sources.json treats sc_leg); scope of the 2019 code's residential changes not read"
+  },
+  {
+   "id": "cambridge_parking_2022",
+   "status": "excluded",
+   "family": "parking",
+   "jurisdiction": "City of Cambridge, Massachusetts",
+   "state": "MA",
+   "states": [
+    "25"
+   ],
+   "market": "county",
+   "adopted": "2022-10-24",
+   "reform_year": 2022,
+   "rule": "10",
+   "reason": "no permissive official source: the city's disclaimer limits site contents to individual, non-commercial use"
+  },
+  {
+   "id": "anchorage_parking_2023",
+   "status": "excluded",
+   "family": "parking",
+   "jurisdiction": "Municipality of Anchorage, Alaska",
+   "state": "AK",
+   "states": [
+    "02"
+   ],
+   "market": "county",
+   "adopted": "2022-11-22",
+   "effective": "2023-01-23",
+   "reform_year": 2023,
+   "rule": "8",
+   "reason": "effective 2023-01-23 (Assembly fact sheet as seen in web search results, not archived): fewer than 3 post years"
+  },
+  {
+   "id": "kansas_city_adu_2022",
+   "status": "excluded",
+   "family": "adu",
+   "jurisdiction": "Kansas City, Missouri",
+   "state": "MO",
+   "states": [
+    "29"
+   ],
+   "market": "county",
+   "adopted": "2022-09-15",
+   "reform_year": 2022,
+   "rule": "10",
+   "reason": "terms unreadable: the city's Legal Notice and robots.txt on www.kcmo.gov answer HTTP 403 to scripts and to a web reader; clerk.kcmo.gov has no terms page"
+  },
+  {
+   "id": "montgomery_md_adu_2019",
+   "status": "excluded",
+   "family": "adu",
+   "jurisdiction": "Montgomery County, Maryland",
+   "state": "MD",
+   "states": [
+    "24"
+   ],
+   "market": "county",
+   "adopted": "2019-07-23",
+   "reform_year": 2019,
+   "rule": "10",
+   "reason": "no permissive official source: the county's User Rights page allows non-commercial, personal use only"
+  },
+  {
+   "id": "hartford_parking_2016",
+   "status": "excluded",
+   "family": "parking",
+   "jurisdiction": "City of Hartford, Connecticut",
+   "state": "CT",
+   "states": [
+    "09"
+   ],
+   "market": "county",
+   "rule": "10",
+   "reason": "no official text located that states when minimum parking requirements were removed (the 2016 regulations are 'effective January 19, 2016'; the 2020 regulations file answers HTTP 404); effective year unsettled (2016 or 2017)"
+  },
+  {
+   "id": "salt_lake_city_adu_2018",
+   "status": "excluded",
+   "family": "adu",
+   "jurisdiction": "Salt Lake City, Utah",
+   "state": "UT",
+   "states": [
+    "49"
+   ],
+   "market": "county",
+   "reform_year": 2018,
+   "rule": "9",
+   "reason": "overlaps ut_hb82_2021 (statewide, kept); not researched further"
+  },
+  {
+   "id": "evanston_adu",
+   "status": "excluded",
+   "family": "adu",
+   "jurisdiction": "City of Evanston, Illinois",
+   "state": "IL",
+   "states": [
+    "17"
+   ],
+   "market": "county",
+   "rule": "10",
+   "reason": "no official text found stating when ADUs became a permitted use"
+  }
+ ],
+ "freeze": null
+}

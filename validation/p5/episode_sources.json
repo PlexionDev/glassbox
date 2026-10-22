@@ -1,0 +1,301 @@
+{
+ "note": "Official hosts behind validation/p5/reform_episode_register.json, in the law corpus source schema (pipeline/law/sources.json); terms and robots reviewed and recorded before any download; pipeline/law/access.py Gate re-checks both at run time.",
+ "sources": [
+  {
+   "id": "vt_leg",
+   "publisher": "Vermont General Assembly (legislature.vermont.gov)",
+   "what": "Official statute text: 24 V.S.A. ch. 117 (municipal and regional planning and development)",
+   "hosts": [
+    "legislature.vermont.gov"
+   ],
+   "home": "https://legislature.vermont.gov/",
+   "access": "automated",
+   "terms_url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
+   "terms_checked": "2026-10-21",
+   "terms_summary": "Disclaimers: unauthorized attempts to upload or change information are barred; nothing restricts reading or reusing the statute text; robots asks for a 30-second crawl delay, which the run honours. Excerpt re-anchored 2026-10-18 (the page's header carries the date and session status).",
+   "robots_url": "https://legislature.vermont.gov/robots.txt",
+   "robots_checked": "2026-10-21",
+   "robots_result": "Checked 2026-10-18: legislature.vermont.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 30.",
+   "terms_anchor": "Unauthorized Use",
+   "terms_end": "If there is an unauthorized intrusion",
+   "terms_page_sha256": "bf6730f01a89ddf7876881a78a4597fef08396641b4d90a633bbfd63bd925482",
+   "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+   "docs": [
+    {
+     "id": "VT-ACT179-2020",
+     "file": "ACT179_As_Enacted.pdf",
+     "url": "https://legislature.vermont.gov/Documents/2020/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ut_leg",
+   "publisher": "Utah State Legislature (le.utah.gov)",
+   "hosts": [
+    "le.utah.gov"
+   ],
+   "access": "automated",
+   "terms_url": "https://le.utah.gov/documents/disclaimer.htm",
+   "robots_url": "https://le.utah.gov/robots.txt",
+   "docs": [
+    {
+     "id": "UT-HB82-2021",
+     "file": "HB0082_enrolled.htm",
+     "url": "https://le.utah.gov/~2021/bills/hbillenr/HB0082.htm"
+    }
+   ],
+   "terms_anchor": "Terms of Use The information made available",
+   "terms_end": "6. Privacy",
+   "terms_checked": "2026-10-21",
+   "robots_checked": "2026-10-21",
+   "terms_summary": "Terms of Use (read 2026-10-21): anyone may view, copy or distribute for personal use; commercial use or publication needs proper attribution of source, which the register gives. robots: '*' group with path rules that do not cover /~2021/bills/, Crawl-delay 10.",
+   "terms_page_sha256": "c510bdb9984c0d57946aae36ac78c5a3aa879c8dc00d25a33c6facd027b3996a",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "ct_cga",
+   "publisher": "Connecticut General Assembly (cga.ct.gov)",
+   "hosts": [
+    "cga.ct.gov",
+    "prdext3.cga.ct.gov"
+   ],
+   "access": "limited",
+   "terms_url": "none",
+   "robots_url": "https://cga.ct.gov/robots.txt",
+   "docs": [],
+   "limited_reason": "cga.ct.gov and prdext3.cga.ct.gov fail TLS certificate verification for the pipeline (incomplete chain: 'unable to get local issuer certificate', 2026-10-21); nothing can be fetched through pipeline.http, so nothing is archived",
+   "terms_checked": "2026-10-21",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "honolulu_council",
+   "publisher": "Honolulu City Council legislative documents (hnldoc.ehawaii.gov)",
+   "hosts": [
+    "www4.honolulu.gov",
+    "www.honolulu.gov"
+   ],
+   "access": "limited",
+   "terms_url": "none",
+   "robots_url": "https://www4.honolulu.gov/robots.txt",
+   "docs": [],
+   "limited_reason": "hnldoc.ehawaii.gov answers robots.txt with a redirect off the host (HTTP 301): robots unreadable, nothing downloaded (law gate rule); www4.honolulu.gov and www.honolulu.gov robots.txt disallow '/' for every agent (2026-10-21)",
+   "terms_checked": "2026-10-21",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "dc_oz",
+   "publisher": "District of Columbia Office of Zoning (dcoz.dc.gov)",
+   "hosts": [
+    "dcoz.dc.gov",
+    "dc.gov"
+   ],
+   "access": "automated",
+   "terms_url": "https://dc.gov/page/terms-and-conditions-use",
+   "robots_url": "https://dcoz.dc.gov/robots.txt",
+   "docs": [
+    {
+     "id": "DC-11DCMR-U",
+     "file": "Subtitle_U_11.pdf",
+     "url": "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/Subtitle%20U_11.pdf"
+    },
+    {
+     "id": "DC-11DCMR-A",
+     "file": "Title_11_DCMR_2016_Subtitle_A_33.pdf",
+     "url": "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/Title%2011%20DCMR%202016%20Zoning%20Regulations_33.pdf"
+    },
+    {
+     "id": "DC-ZR58-AS-AMENDED",
+     "file": "Final_ZR58_as_amended.pdf",
+     "url": "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/Final%20ZR58%20as%20amended.pdf"
+    }
+   ],
+   "terms_anchor": "Copyright Pursuant to federal law",
+   "terms_end": "Certain Data",
+   "terms_checked": "2026-10-21",
+   "robots_checked": "2026-10-21",
+   "terms_summary": "DC.gov Terms and Conditions of Use (read 2026-10-21): content licensed under Creative Commons Attribution 3.0 except third-party content. dcoz.dc.gov's own terms page answers 403 to scripts, so the terms are read on dc.gov (same District site terms).",
+   "terms_page_sha256": "efb776690d38761c2f6bf74a7b6af91ee00e21638dc9dd407de41237970a4f78",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "buffalo",
+   "publisher": "City of Buffalo (buffalony.gov)",
+   "hosts": [
+    "buffalony.gov"
+   ],
+   "access": "limited",
+   "terms_url": "none",
+   "robots_url": "https://buffalony.gov/robots.txt",
+   "docs": [],
+   "limited_reason": "www.buffalony.gov answers robots.txt with HTTP 403 (buffalony.gov redirects there): robots unreadable, nothing downloaded (2026-10-21)",
+   "terms_checked": "2026-10-21",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "somerville",
+   "publisher": "City of Somerville (somervillema.gov)",
+   "hosts": [
+    "www.somervillema.gov"
+   ],
+   "access": "limited",
+   "terms_url": "none",
+   "robots_url": "https://www.somervillema.gov/robots.txt",
+   "docs": [],
+   "limited_reason": "Disclaimer (www.somervillema.gov/disclaimer, read 2026-10-21 by web reader): site content is for individual, non-commercial use; commercial reproduction needs written consent. Treated as limited, as the law corpus treats such terms (pipeline/law/sources.json sc_leg)",
+   "terms_checked": "2026-10-21",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "bloomington",
+   "publisher": "City of Bloomington, Indiana (bloomington.in.gov)",
+   "hosts": [
+    "bloomington.in.gov"
+   ],
+   "access": "automated",
+   "terms_url": "https://bloomington.in.gov/web",
+   "robots_url": "https://bloomington.in.gov/robots.txt",
+   "docs": [
+    {
+     "id": "BLOOMINGTON-ORD-21-23",
+     "file": "ordinance_2021_21-23.html",
+     "url": "https://bloomington.in.gov/council/legislation/Ordinance/2021/21-23"
+    },
+    {
+     "id": "BLOOMINGTON-ORD-21-23-FILE",
+     "file": "ordinance_21-23_file_5630.pdf",
+     "url": "https://bloomington.in.gov/onboard/legislationFiles/5630"
+    }
+   ],
+   "terms_anchor": "Data Disclaimer",
+   "terms_end": "Feedback",
+   "terms_checked": "2026-10-21",
+   "robots_checked": "2026-10-21",
+   "terms_summary": "About This Site (read 2026-10-21): warranty disclaimer for data; the city publishes its software as open source; no restriction on reading or reusing public records.",
+   "terms_page_sha256": "6d19fd39d30705155d9b6cedc1249c8bd5b3c073f389070379b31552b6ff1f4d",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "stpaul",
+   "publisher": "City of Saint Paul (stpaul.gov)",
+   "hosts": [
+    "www.stpaul.gov",
+    "stpaul.legistar.com"
+   ],
+   "access": "automated",
+   "terms_url": "https://www.stpaul.gov/website-policies",
+   "robots_url": "https://www.stpaul.gov/robots.txt",
+   "docs": [
+    {
+     "id": "STPAUL-ORD-21-27",
+     "file": "legistar_ord_21-27.html",
+     "url": "https://stpaul.legistar.com/LegislationDetail.aspx?ID=5065168&GUID=CFAA053F-3EF2-442D-9D9B-5B5F1D5186D0"
+    },
+    {
+     "id": "STPAUL-ORD-21-27-TEXT",
+     "file": "legistar_ord_21-27_with_text.pdf",
+     "url": "https://stpaul.legistar.com/ViewReport.ashx?M=R&N=Master&GID=125&ID=5065168&GUID=CFAA053F-3EF2-442D-9D9B-5B5F1D5186D0&Extra=WithText&Title=Legislation+Details+(With+Text)"
+    },
+    {
+     "id": "STPAUL-PARKING-STUDY-PAGE",
+     "file": "parking_study_page.html",
+     "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/completed-projects/parking-study"
+    }
+   ],
+   "terms_anchor": "Privacy Policy This policy applies",
+   "terms_end": "Acceptance of Policy",
+   "terms_checked": "2026-10-21",
+   "robots_checked": "2026-10-21",
+   "terms_summary": "Website Policies (last edited 2018-11-01; read 2026-10-21): accessibility and privacy only; no terms restricting reading or reusing public records.",
+   "terms_page_sha256": "471e2869093dfce9c01e12c7177cf2cfeec60bec93cc060117ab0cec96798862",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "tucson",
+   "publisher": "City of Tucson (tucsonaz.gov)",
+   "hosts": [
+    "www.tucsonaz.gov"
+   ],
+   "access": "automated",
+   "terms_url": "https://www.tucsonaz.gov/Government/City-Information/Web-Policies",
+   "robots_url": "https://www.tucsonaz.gov/robots.txt",
+   "docs": [
+    {
+     "id": "TUCSON-CASITA-WORKSHEET",
+     "file": "casita_worksheet_22.01.06_web.pdf",
+     "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/city-services/planning-development-services/documents/casita_worksheet_22.01.06_web.pdf"
+    },
+    {
+     "id": "TUCSON-ADU-CODE-AMENDMENT",
+     "file": "adu_code_amendment.html",
+     "url": "https://www.tucsonaz.gov/Departments/Planning-Development-Services/Planning-Initiatives/Accessory-Dwelling-Units-Code-Amendment"
+    }
+   ],
+   "terms_anchor": "Terms of Use This website is governed",
+   "terms_end": "Links to Other Websites",
+   "terms_checked": "2026-10-21",
+   "robots_checked": "2026-10-21",
+   "terms_summary": "Web Policies, Terms of Use (read 2026-10-21): lawful use only; no restriction on reading or reusing public records.",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+   "terms_page_sha256": "bc60b90a63d4159411a5640db7e74c7a3c30e6ba2d0a1b8d670281f3c00858de"
+  },
+  {
+   "id": "kcmo_clerk",
+   "publisher": "Kansas City, Missouri City Clerk (clerk.kcmo.gov)",
+   "hosts": [
+    "clerk.kcmo.gov",
+    "www.kcmo.gov"
+   ],
+   "access": "limited",
+   "terms_url": "https://www.kcmo.gov/talk-to-us/legal-notice",
+   "robots_url": "https://clerk.kcmo.gov/robots.txt",
+   "docs": [],
+   "limited_reason": "clerk.kcmo.gov has no terms page; the city's Legal Notice (www.kcmo.gov/talk-to-us/legal-notice) is the site terms, and www.kcmo.gov answers both robots.txt and the notice with HTTP 403 to scripts and web readers (2026-10-21): terms unreadable, limited",
+   "terms_checked": "2026-10-21",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "hartford",
+   "publisher": "City of Hartford (hartfordct.gov)",
+   "hosts": [
+    "www.hartfordct.gov"
+   ],
+   "access": "limited",
+   "terms_url": "none",
+   "robots_url": "https://www.hartfordct.gov/robots.txt",
+   "docs": [],
+   "terms_checked": "2026-10-21",
+   "robots_checked": "2026-10-21",
+   "terms_summary": "No terms-of-use page: the home page footer links only contact, social media and government offices, with a copyright line (checked 2026-10-21); zoning regulations are a public record, cited.",
+   "terms_page_sha256": null,
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+   "limited_reason": "no official text located on www.hartfordct.gov that states when minimum parking requirements were removed (the 2016 regulations' how-to pages give 'effective January 19, 2016' only; the 2020 regulations file linked from a city plan answers HTTP 404, 2026-10-21)"
+  },
+  {
+   "id": "montgomery_md",
+   "publisher": "Montgomery County, Maryland (montgomerycountymd.gov)",
+   "hosts": [
+    "www.montgomerycountymd.gov",
+    "assets.montgomerycountymd.gov"
+   ],
+   "access": "limited",
+   "terms_url": "https://www.montgomerycountymd.gov/government/policies/user-rights",
+   "terms_checked": "2026-10-21",
+   "limited_reason": "User Rights (read 2026-10-21 through web search summary): material may be printed or downloaded for non-commercial, personal use only; reuse needs written permission. Limited, as for sc_leg",
+   "docs": [],
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "cambridge_ma",
+   "publisher": "City of Cambridge, Massachusetts (cambridgema.gov)",
+   "hosts": [
+    "www.cambridgema.gov"
+   ],
+   "access": "limited",
+   "terms_url": "https://www.cambridgema.gov/disclaimer",
+   "terms_checked": "2026-10-21",
+   "limited_reason": "Disclaimer (read 2026-10-21 through web search summary): site contents for individual, non-commercial use; commercial copying needs written consent. Limited, as for sc_leg",
+   "docs": [],
+   "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  }
+ ]
+}

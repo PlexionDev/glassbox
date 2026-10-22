@@ -1,0 +1,8 @@
+{
+  "source_id": "bloomington",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"bloomington","file":"ordinance_2021_21-23.html","url":"https://bloomington.in.gov/council/legislation/Ordinance/2021/21-23","downloaded_at":"2026-10-22T01:50:06+00:00","download_date":"2026-10-22","date_basis":"recorded at acquisition","archived_at":"2026-10-22T01:50:06.363025+00:00","sha256":"5731de0040c5764cc90f6f5fd1453c38af5b9bee9be9333a5a3c54b4e79c6114","bytes":20212,"archive_path":"bloomington/2026-10-22/ordinance_2021_21-23.html","release_label":null,"publisher_last_modified":null,"terms_basis":"#08eac76133"},
+    {"source_id":"bloomington","file":"ordinance_21-23_file_5630.pdf","url":"https://bloomington.in.gov/onboard/legislationFiles/5630","downloaded_at":"2026-10-22T01:52:50+00:00","download_date":"2026-10-22","date_basis":"recorded at acquisition","archived_at":"2026-10-22T01:52:51.005731+00:00","sha256":"78237373da0d890b67a49f8cf7682384c43073f519ee90e93c7da84868fc4106","bytes":1324821,"archive_path":"bloomington/2026-10-22/ordinance_21-23_file_5630.pdf","release_label":null,"publisher_last_modified":null,"terms_basis":"#08eac76133"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source_id": "stpaul",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"stpaul","file":"legistar_ord_21-27.html","url":"https://stpaul.legistar.com/LegislationDetail.aspx?ID=5065168&GUID=CFAA053F-3EF2-442D-9D9B-5B5F1D5186D0","downloaded_at":"2026-10-22T01:50:10+00:00","download_date":"2026-10-22","date_basis":"recorded at acquisition","archived_at":"2026-10-22T01:50:11.086612+00:00","sha256":"f2934463cc376094c5b1bf9b55af1b4fa2820038713f634005b216e58b55d1d7","bytes":134532,"archive_path":"stpaul/2026-10-22/legistar_ord_21-27.html","release_label":null,"publisher_last_modified":null,"terms_basis":"#9d94dee314"},
+    {"source_id":"stpaul","file":"legistar_ord_21-27_with_text.pdf","url":"https://stpaul.legistar.com/ViewReport.ashx?M=R&N=Master&GID=125&ID=5065168&GUID=CFAA053F-3EF2-442D-9D9B-5B5F1D5186D0&Extra=WithText&Title=Legislation+Details+(With+Text)","downloaded_at":"2026-10-22T01:53:45+00:00","download_date":"2026-10-22","date_basis":"recorded at acquisition","archived_at":"2026-10-22T01:53:45.305045+00:00","sha256":"b85cdab2ba3b46ee1d88db38b95a23bc34b2f17e7f77112a4ef6017700de89b8","bytes":679332,"archive_path":"stpaul/2026-10-22/legistar_ord_21-27_with_text.pdf","release_label":null,"publisher_last_modified":null,"terms_basis":"#9d94dee314"},
+    {"source_id":"stpaul","file":"parking_study_page.html","url":"https://www.stpaul.gov/departments/planning-and-economic-development/planning/completed-projects/parking-study","downloaded_at":"2026-10-22T01:53:45+00:00","download_date":"2026-10-22","date_basis":"recorded at acquisition","archived_at":"2026-10-22T01:53:45.895485+00:00","sha256":"e093d287d172a16ede077f8d3879246ece8e385729215941c0e69612841bb447","bytes":199859,"archive_path":"stpaul/2026-10-22/parking_study_page.html","release_label":null,"publisher_last_modified":null,"terms_basis":"#9d94dee314"}
+  ]
+}

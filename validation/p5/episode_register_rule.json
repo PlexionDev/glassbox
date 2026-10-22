@@ -1,7 +1,7 @@
 {
  "id": "p5_episode_register_rule",
  "version": "1.1",
- "decision": "D-262",
+ "decision": "D-263",
  "written": "2026-10-21",
  "what": "The inclusion rule for the frozen reform-episode register that P5 and P6 hold out (docs/MODEL-V2-SPEC.md P5, P7; docs/VALIDATION-PROTOCOL-V2.md sections 5, 6, 10, 13). Committed before any episode is classified. The register itself is validation/p5/reform_episode_register.json.",
  "outcome_blind": "Legal facts only. While candidates are found, classified and frozen, no permit count, forecast, score, effect estimate or study of any reform's effect is read. Search queries ask for legal text, dates and scope only; a web search is used only to locate an official URL, never as the source of a fact.",
@@ -60,12 +60,17 @@
  ],
  "qualified": "an episode stays eligible with protocol_status candidate_qualified when it needs a declared qualification that is a holdout or geography rule, not an outcome rule (a county removed for a tuning overlap, a declared bridge for a change in BPS geography); the qualification is written before freezing",
  "freeze": "the register is committed and pushed to origin before any P5 fit or score; the push time is recorded in the register's freeze record and in docs/DECISIONS.md. After freezing it is append-only: any change is a new register version under a new decision, and a registration names the version it uses",
- "adequacy": "after freezing, pipeline.protocol_v2 adequacy is run on a draft holding the eligible episodes (validation/p5/adequacy_draft.json); the minimum counts are those of protocol_v2.json and are not changed (Paul, D-262)",
+ "adequacy": "after freezing, pipeline.protocol_v2 adequacy is run on a draft holding the eligible episodes (validation/p5/adequacy_draft.json); the minimum counts are those of protocol_v2.json and are not changed (Paul, D-263)",
  "amendments": [
   {
    "version": "1.1",
    "date": "2026-10-21",
    "why": "Made after the legal research had begun and before any outcome was read (none was read at any point). (a) Post years: version 1.0 said 'through 2025' for every episode; the protocol scores five-year totals from each origin and its example episode uses five post years, so the window is now the five years after the reform year, cut at 2025. This was noticed from the episode structure only: with every window running to 2025, leave-one-macro-episode-out could never be met. (b) Rule 9 applies only among episodes that pass every other rule (1.0 left the order ambiguous). (c) Dates may come from an official page of the same government where the archived ordinance leaves them blank. None of these changes moves an episode between eligible and excluded except through those rules as written here."
+  },
+  {
+   "version": "1.1",
+   "date": "2026-10-21",
+   "why": "decision number corrected: version 1.0 named D-262, which another helper's standing rule took first (D-262: no history rewrites); this register's decision is D-263, checked by hand"
   }
  ]
 }

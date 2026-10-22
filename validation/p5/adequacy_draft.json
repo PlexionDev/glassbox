@@ -1,0 +1,157 @@
+{
+ "what": "Adequacy draft for the P5/P6 primary response comparison on the frozen register (validation/p5/reform_episode_register.json v1.0): the held-out reform-episode component only (gate noninferiority on the reform subset isolates it). Not a registration; a P5 registration must also meet the time-series and calibration components.",
+ "gate": "noninferiority",
+ "noninferiority": [
+  {
+   "id": "reform_primary",
+   "metric": "wis",
+   "subset": "reform",
+   "level": "county",
+   "margin": "wis_county"
+  }
+ ],
+ "test_set": {
+  "outcome": "BPS units by building type",
+  "origins": [],
+  "horizon_years": 5,
+  "last_outcome_year": 2025,
+  "rows": 0,
+  "state_fips": [],
+  "groups": {}
+ },
+ "holdout": {
+  "unit": "reform_episode",
+  "states": [
+   "04",
+   "11",
+   "18",
+   "27",
+   "49",
+   "50"
+  ],
+  "episodes": [
+   {
+    "id": "dc_zr16_adu_2016",
+    "states": [
+     "11"
+    ],
+    "reform_year": 2016,
+    "post_years": [
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "status": "candidate",
+    "market": "state"
+   },
+   {
+    "id": "vt_act179_2020",
+    "states": [
+     "50"
+    ],
+    "reform_year": 2020,
+    "post_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "status": "candidate",
+    "market": "state"
+   },
+   {
+    "id": "ut_hb82_2021",
+    "states": [
+     "49"
+    ],
+    "reform_year": 2021,
+    "post_years": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "status": "candidate",
+    "market": "state"
+   },
+   {
+    "id": "bloomington_plexes_2021",
+    "states": [
+     "18"
+    ],
+    "reform_year": 2021,
+    "post_years": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "status": "candidate",
+    "market": "county"
+   },
+   {
+    "id": "saint_paul_parking_2021",
+    "states": [
+     "27"
+    ],
+    "reform_year": 2021,
+    "post_years": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "status": "candidate",
+    "market": "county"
+   },
+   {
+    "id": "tucson_casitas_2022",
+    "states": [
+     "04"
+    ],
+    "reform_year": 2022,
+    "post_years": [
+     2023,
+     2024,
+     2025
+    ],
+    "status": "candidate",
+    "market": "county"
+   }
+  ]
+ },
+ "adequacy": {
+  "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+  "independent_periods": 0,
+  "macro_episodes_touched": [],
+  "components": [
+   {
+    "component": "reform_episodes",
+    "can_meet_minimums": false,
+    "counts": {
+     "held_out_episodes": {
+      "have": 6,
+      "need": 8
+     },
+     "states": {
+      "have": 6,
+      "need": 5
+     },
+     "origin_blocks": {
+      "have": 2,
+      "need": 2
+     },
+     "macro_episodes_covered": {
+      "have": 3,
+      "need": 2
+     }
+    },
+    "notes": []
+   }
+  ],
+  "pass_possible": false
+ }
+}

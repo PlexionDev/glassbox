@@ -1,0 +1,342 @@
+{
+ "what": "official texts behind validation/p5/reform_episode_register.json",
+ "runs": [
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "ut_leg",
+      "access": "automated",
+      "checked_at": "2026-10-22T01:49:41+00:00",
+      "robots_url": "https://le.utah.gov/robots.txt",
+      "robots_sha256": "8a66833d4dac302d52b965debc25158d9cc19e4d1e4fe31084a4faa26782838d",
+      "robots_sha256_by_host": {
+       "le.utah.gov": "8a66833d4dac302d52b965debc25158d9cc19e4d1e4fe31084a4faa26782838d"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+      "terms_url": "https://le.utah.gov/documents/disclaimer.htm",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "c510bdb9984c0d57946aae36ac78c5a3aa879c8dc00d25a33c6facd027b3996a",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "a24170f273ac559f5e51e88a08dad3068d9ca8d56f951c74f3f5fc4e019a6f83"
+     },
+     "files": [
+      {
+       "doc": "UT-HB82-2021",
+       "source_id": "ut_leg",
+       "url": "https://le.utah.gov/~2021/bills/hbillenr/HB0082.htm",
+       "path": "HB0082_enrolled.htm",
+       "bytes": 141025,
+       "sha256": "ad45976a123f37d099b14c28a513e0192aefad3a2f50425c7e92fe014532de14",
+       "retrieved_at": "2026-10-22T01:49:50+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "dc_oz",
+      "access": "automated",
+      "checked_at": "2026-10-22T01:49:53+00:00",
+      "robots_url": "https://dcoz.dc.gov/robots.txt",
+      "robots_sha256": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d",
+      "robots_sha256_by_host": {
+       "dcoz.dc.gov": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d",
+       "dc.gov": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+      "terms_url": "https://dc.gov/page/terms-and-conditions-use",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "efb776690d38761c2f6bf74a7b6af91ee00e21638dc9dd407de41237970a4f78",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "c776abff06e2e965b992778fd5abd8ddcba8ded9050ae905fc55ae2ea2ddeffa"
+     },
+     "files": [
+      {
+       "doc": "DC-11DCMR-U",
+       "source_id": "dc_oz",
+       "url": "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/Subtitle%20U_11.pdf",
+       "path": "Subtitle_U_11.pdf",
+       "bytes": 752011,
+       "sha256": "40513ab9486e86bd3cdc7981cf2c071da7a7fb75da50da686da02237fa3147ae",
+       "retrieved_at": "2026-10-22T01:49:55+00:00"
+      },
+      {
+       "doc": "DC-11DCMR-A",
+       "source_id": "dc_oz",
+       "url": "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/Title%2011%20DCMR%202016%20Zoning%20Regulations_33.pdf",
+       "path": "Title_11_DCMR_2016_Subtitle_A_33.pdf",
+       "bytes": 9776426,
+       "sha256": "2fcefbb3e803105bb374f9f441b6a219fa77a364efb9be368ddd345ef0fa8456",
+       "retrieved_at": "2026-10-22T01:50:02+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "bloomington",
+      "access": "automated",
+      "checked_at": "2026-10-22T01:50:04+00:00",
+      "robots_url": "https://bloomington.in.gov/robots.txt",
+      "robots_sha256": "c842f22675c7e1f3bab64bb544815897ed1a030e1fdb17811230307d7cae64be",
+      "robots_sha256_by_host": {
+       "bloomington.in.gov": "c842f22675c7e1f3bab64bb544815897ed1a030e1fdb17811230307d7cae64be"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+      "terms_url": "https://bloomington.in.gov/web",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "6d19fd39d30705155d9b6cedc1249c8bd5b3c073f389070379b31552b6ff1f4d",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "d665e18994688e5892db3f9c28aea130282627338f49f60476ba108d60efdfb9"
+     },
+     "files": [
+      {
+       "doc": "BLOOMINGTON-ORD-21-23",
+       "source_id": "bloomington",
+       "url": "https://bloomington.in.gov/council/legislation/Ordinance/2021/21-23",
+       "path": "ordinance_2021_21-23.html",
+       "bytes": 20212,
+       "sha256": "5731de0040c5764cc90f6f5fd1453c38af5b9bee9be9333a5a3c54b4e79c6114",
+       "retrieved_at": "2026-10-22T01:50:06+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "stpaul",
+      "access": "automated",
+      "checked_at": "2026-10-22T01:50:09+00:00",
+      "robots_url": "https://www.stpaul.gov/robots.txt",
+      "robots_sha256": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e",
+      "robots_sha256_by_host": {
+       "www.stpaul.gov": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e",
+       "stpaul.legistar.com": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+      "terms_url": "https://www.stpaul.gov/website-policies",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "471e2869093dfce9c01e12c7177cf2cfeec60bec93cc060117ab0cec96798862",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "b42fa5e5173dd2fba1d88aca8ad6649b475a8cd11ef77aaf7760be5d8719f962"
+     },
+     "files": [
+      {
+       "doc": "STPAUL-ORD-21-27",
+       "source_id": "stpaul",
+       "url": "https://stpaul.legistar.com/LegislationDetail.aspx?ID=5065168&GUID=CFAA053F-3EF2-442D-9D9B-5B5F1D5186D0",
+       "path": "legistar_ord_21-27.html",
+       "bytes": 134532,
+       "sha256": "f2934463cc376094c5b1bf9b55af1b4fa2820038713f634005b216e58b55d1d7",
+       "retrieved_at": "2026-10-22T01:50:10+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "tucson",
+      "access": "automated",
+      "checked_at": "2026-10-22T01:50:14+00:00",
+      "robots_url": "https://www.tucsonaz.gov/robots.txt",
+      "robots_sha256": "3d2e98643f81e26c17a2f63658231ba86cbed2d7f128119560e45273937248d1",
+      "robots_sha256_by_host": {
+       "www.tucsonaz.gov": "3d2e98643f81e26c17a2f63658231ba86cbed2d7f128119560e45273937248d1"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+      "terms_url": "https://www.tucsonaz.gov/Government/City-Information/Web-Policies",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "bc60b90a63d4159411a5640db7e74c7a3c30e6ba2d0a1b8d670281f3c00858de",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "9ac8321543acde3a99a9db07bee3335e80e95b4e57669ee1277b0b73187853e4"
+     },
+     "files": [
+      {
+       "doc": "TUCSON-CASITA-WORKSHEET",
+       "source_id": "tucson",
+       "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/city-services/planning-development-services/documents/casita_worksheet_22.01.06_web.pdf",
+       "path": "casita_worksheet_22.01.06_web.pdf",
+       "bytes": 1051251,
+       "sha256": "029e5f866c2f740f2101ea7527838aa443d71ce2248e82a3a14ed3cd49178cd4",
+       "retrieved_at": "2026-10-22T01:50:15+00:00"
+      },
+      {
+       "doc": "TUCSON-ADU-CODE-AMENDMENT",
+       "source_id": "tucson",
+       "url": "https://www.tucsonaz.gov/Departments/Planning-Development-Services/Planning-Initiatives/Accessory-Dwelling-Units-Code-Amendment",
+       "path": "adu_code_amendment.html",
+       "bytes": 185666,
+       "sha256": "480e12574d09963b57a3a6d6a5dbfa33c29260251d8702de3e5c37c229e1b230",
+       "retrieved_at": "2026-10-22T01:50:17+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "vt_leg",
+      "access": "automated",
+      "checked_at": "2026-10-22T01:50:51+00:00",
+      "robots_url": "https://legislature.vermont.gov/robots.txt",
+      "robots_sha256": "2ba9caf3b2812a1b3cf9730942eab5cebaa6093150c6bbf63ae0e1e1c08b3c47",
+      "robots_sha256_by_host": {
+       "legislature.vermont.gov": "2ba9caf3b2812a1b3cf9730942eab5cebaa6093150c6bbf63ae0e1e1c08b3c47"
+      },
+      "robots_result": "Checked 2026-10-18: legislature.vermont.gov: '*' group with path rules that do not cover the statute pages, Crawl-delay: 30.",
+      "terms_url": "https://legislature.vermont.gov/home/site-resources/disclaimers",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "bf6730f01a89ddf7876881a78a4597fef08396641b4d90a633bbfd63bd925482",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "c34f87fe6adb0d592148b72bf5b1935ad3eaf4fdee03bf09a5e16ff66a7858c9"
+     },
+     "files": [
+      {
+       "doc": "VT-ACT179-2020",
+       "source_id": "vt_leg",
+       "url": "https://legislature.vermont.gov/Documents/2020/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf",
+       "path": "ACT179_As_Enacted.pdf",
+       "bytes": 89121,
+       "sha256": "9e7c0c124fa1668ab91641af88cf2dd9100bc0cd10bc628cf8ab4b642255b48a",
+       "retrieved_at": "2026-10-22T01:51:20+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "bloomington",
+      "access": "automated",
+      "checked_at": "2026-10-22T01:52:49+00:00",
+      "robots_url": "https://bloomington.in.gov/robots.txt",
+      "robots_sha256": "c842f22675c7e1f3bab64bb544815897ed1a030e1fdb17811230307d7cae64be",
+      "robots_sha256_by_host": {
+       "bloomington.in.gov": "c842f22675c7e1f3bab64bb544815897ed1a030e1fdb17811230307d7cae64be"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+      "terms_url": "https://bloomington.in.gov/web",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "6d19fd39d30705155d9b6cedc1249c8bd5b3c073f389070379b31552b6ff1f4d",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "d665e18994688e5892db3f9c28aea130282627338f49f60476ba108d60efdfb9"
+     },
+     "files": [
+      {
+       "doc": "BLOOMINGTON-ORD-21-23-FILE",
+       "source_id": "bloomington",
+       "url": "https://bloomington.in.gov/onboard/legislationFiles/5630",
+       "path": "ordinance_21-23_file_5630.pdf",
+       "bytes": 1324821,
+       "sha256": "78237373da0d890b67a49f8cf7682384c43073f519ee90e93c7da84868fc4106",
+       "retrieved_at": "2026-10-22T01:52:50+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "stpaul",
+      "access": "automated",
+      "checked_at": "2026-10-22T01:53:40+00:00",
+      "robots_url": "https://www.stpaul.gov/robots.txt",
+      "robots_sha256": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e",
+      "robots_sha256_by_host": {
+       "www.stpaul.gov": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e",
+       "stpaul.legistar.com": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+      "terms_url": "https://www.stpaul.gov/website-policies",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "471e2869093dfce9c01e12c7177cf2cfeec60bec93cc060117ab0cec96798862",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "b42fa5e5173dd2fba1d88aca8ad6649b475a8cd11ef77aaf7760be5d8719f962"
+     },
+     "files": [
+      {
+       "doc": "STPAUL-ORD-21-27-TEXT",
+       "source_id": "stpaul",
+       "url": "https://stpaul.legistar.com/ViewReport.ashx?M=R&N=Master&GID=125&ID=5065168&GUID=CFAA053F-3EF2-442D-9D9B-5B5F1D5186D0&Extra=WithText&Title=Legislation+Details+(With+Text)",
+       "path": "legistar_ord_21-27_with_text.pdf",
+       "bytes": 679332,
+       "sha256": "b85cdab2ba3b46ee1d88db38b95a23bc34b2f17e7f77112a4ef6017700de89b8",
+       "retrieved_at": "2026-10-22T01:53:45+00:00"
+      },
+      {
+       "doc": "STPAUL-PARKING-STUDY-PAGE",
+       "source_id": "stpaul",
+       "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/completed-projects/parking-study",
+       "path": "parking_study_page.html",
+       "bytes": 199859,
+       "sha256": "e093d287d172a16ede077f8d3879246ece8e385729215941c0e69612841bb447",
+       "retrieved_at": "2026-10-22T01:53:45+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "dc_oz",
+      "access": "automated",
+      "checked_at": "2026-10-22T01:54:18+00:00",
+      "robots_url": "https://dcoz.dc.gov/robots.txt",
+      "robots_sha256": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d",
+      "robots_sha256_by_host": {
+       "dcoz.dc.gov": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d",
+       "dc.gov": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+      "terms_url": "https://dc.gov/page/terms-and-conditions-use",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "efb776690d38761c2f6bf74a7b6af91ee00e21638dc9dd407de41237970a4f78",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "c776abff06e2e965b992778fd5abd8ddcba8ded9050ae905fc55ae2ea2ddeffa"
+     },
+     "files": [
+      {
+       "doc": "DC-ZR58-AS-AMENDED",
+       "source_id": "dc_oz",
+       "url": "https://dcoz.dc.gov/sites/default/files/dc/sites/dcoz/publication/attachments/Final%20ZR58%20as%20amended.pdf",
+       "path": "Final_ZR58_as_amended.pdf",
+       "bytes": 3728179,
+       "sha256": "ec53c044f4613896694f2db3b091f238e7f2a23110188d7690b636bf2d1295bb",
+       "retrieved_at": "2026-10-22T01:54:22+00:00"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

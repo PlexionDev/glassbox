@@ -13,6 +13,9 @@ The law package has its own version, independent of the forecasting model (LAW-M
 
 ## Unreleased
 
+- P5 reform-episode register sources (D-263): `pipeline/law/p5_episodes.py` fetches the official texts behind
+  validation/p5/reform_episode_register.json through the law gate (hosts in validation/p5/episode_sources.json, terms
+  and robots reviewed first) and archives them. Acquisition only; the package code and its outputs are unchanged.
 - Red-team fixes (D-228): the missing-middle appendix headline shows the held E-074 median beside it as an alternative
   estimate, not adopted (Paul's ruling C1; `model-limits.json` `alternative_estimate`). The building-code-threshold
   row takes its bias from `model-limits.json` (limit 3: unknown, was over), so the lever map and Model and Assumptions
