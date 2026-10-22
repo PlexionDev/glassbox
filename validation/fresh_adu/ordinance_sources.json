@@ -1,0 +1,71 @@
+{
+ "decision": "D-261",
+ "fetched_at_utc": "2026-10-22T01:43:45+00:00",
+ "cases": {
+  "raleigh_missing_middle_2021": {
+   "terms": {
+    "url": "https://raleighnc.gov/engage-city/services/web-legal-notices",
+    "status": 200,
+    "sha256": "5548dd897049131796c20ad6c1199efa0739f8ea6bbf6f2a23384a73a3a321c3",
+    "bytes": 99862
+   },
+   "robots": {
+    "raleighnc.gov": {
+     "status": 200,
+     "sha256": "5736296d4ebfd937de3f6f210816015b60152e96b44edabb901fde70605997b5",
+     "bytes": 2228
+    },
+    "cityofraleigh0drupal.blob.core.usgovcloudapi.net": {
+     "status": 400
+    },
+    "udo.raleighnc.gov": {
+     "status": 200,
+     "sha256": "32dd3c545591306e38d66910263d668f127b1098f4370d716b53982abb56bd1c",
+     "bytes": 3134
+    }
+   },
+   "docs": {
+    "TC-5-20 (ordinance 263-TC-451) text change as presented to City Council": {
+     "url": "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR22/TC-05-20.pdf",
+     "refused": "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/robots.txt: robots unreadable (HTTP 400)"
+    }
+   },
+   "probes": {
+    "https://udo.raleighnc.gov/revisions-history": {
+     "sha256": "a21499ad2ff6c81c6726364a2f4a27143d92d2db8c9acc73ce4ed0e8c264cf08",
+     "bytes": 241036
+    },
+    "https://udo.raleighnc.gov/revisions-history?field_ordinance_number_value=263-TC-451": {
+     "sha256": "e2da5dc16f36bfef14ee8b19f94806a6c622ebbb1aaff20b5b97b0486db3c487",
+     "bytes": 192377
+    },
+    "https://udo.raleighnc.gov/book/export/html/196": {
+     "sha256": "41357ee83e6280370748dbca7eff7d28b24f229e52f7269f14389974631e1634",
+     "bytes": 10215
+    }
+   }
+  },
+  "grand_rapids_housing_now_2018": {
+   "terms": {
+    "url": "https://www.grandrapidsmi.gov/privacy-policy/",
+    "status": 200,
+    "sha256": "a4b0c8c6a358eb71d40bfab4d1ffb7bea93cd43778e7d505d585b1375a339298",
+    "bytes": 46902
+   },
+   "robots": {
+    "www.grandrapidsmi.gov": {
+     "status": 200,
+     "sha256": "c523f2599474a4228e26c41e83fcae675b122d5a33eb77377451eba6bb5a3f4c",
+     "bytes": 190
+    }
+   },
+   "docs": {
+    "City Commission agenda action request, 2018-12-18, with the ADU zoning text amendment": {
+     "url": "https://www.grandrapidsmi.gov/media/crwjbapb/agenda-action-request-dec-2018.pdf",
+     "sha256": "3f97ce70dad93716758fe979c33690498d8ef18afbf6b83a2e178eeb6ab33296",
+     "bytes": 1005104
+    }
+   }
+  }
+ }
+}

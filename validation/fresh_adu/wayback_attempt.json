@@ -35,5 +35,11 @@
   "note": "The declared queries (pipeline/fresh_adu_wayback.py QUERIES) were never sent. The attempt was not spent on data: if Paul supplies a reading of the terms that allows this use, the same declared queries can be sent once.",
   "known_limits_of_declared_queries": "limit 500 rows per query with no pagination (the hcd.ca.gov domain query could truncate); queries 2 and 3 use today's resource id, which may not match the 2019-2020 resources"
  },
- "times": "all timestamps UTC (2026-10-22T00:2x UTC is 2026-10-21 evening, Eastern time)"
+ "times": "all timestamps UTC (2026-10-22T00:2x UTC is 2026-10-21 evening, Eastern time)",
+ "ruling_d261": {
+  "decision": "D-261",
+  "ruling": "skip the Internet Archive; score Raleigh without the ADU component (the scored 2-4 unit total never included ADUs, so dropping it changes no scored number)",
+  "basis_for_not_proceeding": "the coordinator's browser reading of archive.org/about/terms on 2026-10-21: access 'granted for scholarship and research purposes only'; terms last updated 2014-12-31; no clause on automated access or AI",
+  "wayback_queries_ever_sent": 0
+ }
 }
