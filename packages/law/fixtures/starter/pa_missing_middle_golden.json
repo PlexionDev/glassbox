@@ -522,7 +522,7 @@
     {
      "jurisdiction": "PA",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "57be4288842aa7645b41f9e030fab369aca13982fc3e6f022a58d950f1492d9a"
+     "snapshot_sha256": "d8a8dae5746c69c7e19a38f9984388b40d585d7926208b60dee1c1d5c6ecddc1"
     },
     {
      "jurisdiction": "NH",
@@ -563,7 +563,7 @@
    {
     "jurisdiction": "PA",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "57be4288842aa7645b41f9e030fab369aca13982fc3e6f022a58d950f1492d9a"
+    "snapshot_sha256": "d8a8dae5746c69c7e19a38f9984388b40d585d7926208b60dee1c1d5c6ecddc1"
    },
    {
     "jurisdiction": "NH",
@@ -687,7 +687,7 @@
       "status": "mapped",
       "to": "Municipality",
       "section": "107",
-      "note": "the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)"
+      "note": "the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)"
      },
      {
       "term": "Quadplex housing",
@@ -744,7 +744,7 @@
   {
    "check": "cross-act transplants: definitions and scope",
    "status": "flag",
-   "detail": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: \"Application\" is mapped to \"Application for development\" by a logged note only: the text of decision_deadline still says \"application\" (question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)); \"Quadplex housing\" carried over; \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\"."
+   "detail": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: \"Application\" is mapped to \"Application for development\" by a logged note only: the text of decision_deadline still says \"application\" (question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)); \"Quadplex housing\" carried over; \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\"."
   },
   {
    "check": "added subsections are free in the amended section",
@@ -797,6 +797,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "c47904d8a65667645966e58aabe488ddda0d9488dd66b78c4ecfd068f057ffdd",
- "html_sha256": "4fb95ddca5f2f6e66cd94864df0cdc4b7f5100e1d5bea0aa8399baf9debd26df"
+ "docx_sha256": "666c49413f22d7c884f9765e7c58e7ffc24cc1a178bbd2b976515ed5d48cf994",
+ "html_sha256": "996d76b0e303b5be05a2f05a0e74e215347aa5b977aecff487fb680815dfa15c"
 }

@@ -51,7 +51,7 @@
   "missing_middle": {
    "name": "Duplex, triplex and quadplex housing",
    "source_definitions": {"reform_type": "missing_middle", "function": "define", "text": "^§ 601\\. Definitions"},
-   "term_map": {"Municipality": {"to": "Municipality", "section": "107", "note": "the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)"},
+   "term_map": {"Municipality": {"to": "Municipality", "section": "107", "note": "the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)"},
                 "Application": {"to": "Application for development", "section": "107", "note": "the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel"}},
    "title_tail": "in general provisions, further providing for definitions; and, in zoning, providing for {types_title}.",
    "defaults": {"max_units": 4, "include_population_thresholds": false, "min_unit_floor_area_sqft": 500, "include_owner_residency_ban": true,

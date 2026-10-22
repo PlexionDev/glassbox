@@ -72,7 +72,7 @@ INCONCLUSIVE = "inconclusive — no attribution"
 # and at most donor_cap_fit_year_share of the fit years, nearest by pre-period index path (fewer donors than fit years,
 # so an exact fit needs a degenerate design); (2) a design is flagged degenerate, and condition (a) fails, when its
 # fit window is shorter than min_fit_years, it uses as many donors as fit years, or its pre-RMSPE is below rmspe_floor
-# (an interpolating fit); (3) every ratio divides by max(pre-RMSPE, rmspe_floor); (4) the placebo eligibility cut is
+# (an interpolating fit; effective donors are reported, and the cap keeps them at most half the fit years); (3) every ratio divides by max(pre-RMSPE, rmspe_floor); (4) the placebo eligibility cut is
 # max(placebo_prefit_mult × the treated pre-RMSPE, placebo_cut_floor), as E-107, so an interpolating treated fit cannot
 # empty the placebo set. Only runs that pass sc_guard use it; the tuning cases run as before.
 SC_GUARD = {"donor_cap": 10, "donor_cap_fit_year_share": 0.5, "min_fit_years": 10, "rmspe_floor": 0.01, "placebo_cut_floor": 0.10}
@@ -156,8 +156,7 @@ def sc_design(core: dict, fit: list[int], guard: dict = SC_GUARD) -> dict:
     eff = 1 / sum(v * v for v in core["w"].values()) if core["w"] else 0.0
     why = ([f"fit window {n_fit} years, under {guard['min_fit_years']}"] if n_fit < guard["min_fit_years"] else []) + \
           ([f"{n_donors} donors for {n_fit} fit years"] if n_donors >= n_fit else []) + \
-          ([f"pre-RMSPE {core['rmspe_pre']:.2g} below {guard['rmspe_floor']}: an interpolating fit"] if core["rmspe_pre"] < guard["rmspe_floor"] else []) + \
-          ([f"{eff:.1f} effective donors, above {guard['donor_cap_fit_year_share']} of the fit years"] if eff > guard["donor_cap_fit_year_share"] * n_fit else [])
+          ([f"pre-RMSPE {core['rmspe_pre']:.2g} below {guard['rmspe_floor']}: an interpolating fit"] if core["rmspe_pre"] < guard["rmspe_floor"] else [])
     return {"degenerate": bool(why), "reasons": why, "donors": n_donors, "fit_years": n_fit, "effective_donors": round(eff, 2)}
 
 

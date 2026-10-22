@@ -196,12 +196,13 @@ def build_donors(case_id: str) -> dict:
     tkeys = keys_of.get(geoid)
     if not tkeys:
         raise Refused(f"{case_id}: the treated place {geoid} has no BPS key in the pre-period files")
-    treated = {y: sum(series.get(k, {}).get(y, 0.0) for k in tkeys) for y in pre}
+    treated = treated_series(series, tkeys, pre, case_id)
     drop = set(tkeys)
     drop |= {k for k in series if k[:2] in DONOR_RULES["excluded_states"]}
     tuning = _tuning_places()
     drop |= {k for g in tuning for k in keys_of.get(g, set())}
-    drop |= {k for r in reforms for g, ks in keys_of.items() if g[:2] == r["state"] and (not r.get("fips_place") or g[2:] == r["fips_place"]) for k in ks}
+    drop |= {k for r in reforms if not r.get("fips_place") for k in series if k[:2] == r["state"]}  # statewide: every key of the state
+    drop |= {k for r in reforms if r.get("fips_place") for k in keys_of.get(r["state"] + r["fips_place"], set())}
     rows = pool(treated, series, pre, drop=drop)
     donors = {r["key"]: series[r["key"]] for r in rows}
     record = {"case_id": case_id, "decision": "D-274", "rules": {**DONOR_RULES, "excluded_states": sorted(DONOR_RULES["excluded_states"])},
@@ -223,29 +224,46 @@ def write_donors(case_id: str) -> dict:
     return {"path": str(out.relative_to(R.ROOT)), "sha256": sha256_file(out), "donors": len(rec["pool"])}
 
 
-def check_donor_record(rec: dict, case_id: str) -> None:
-    """The donor list is this case's, under the current spec, and from pre-period years only."""
-    if rec.get("case_id") != case_id or rec.get("spec_sha256") != sha256_file(SPEC):
-        raise Refused(f"{case_id}: {DONOR_FILE} was not built for this case under the current {SPEC.name}")
+def check_donor_record(rec: dict, case: dict) -> None:
+    """The donor list is this case's, under the current spec and exclusion list, for the case's current definition
+    (reform year, windows, place), and from pre-period years only."""
+    case_id = case["id"]
+    if rec.get("case_id") != case_id or rec.get("spec_sha256") != sha256_file(SPEC) or rec.get("exclusions_sha256") != sha256_file(EXCLUSIONS):
+        raise Refused(f"{case_id}: {DONOR_FILE} was not built for this case under the current {SPEC.name} and {EXCLUSIONS.name}")
+    ry, pre, scored = reform_window(case)
+    if [rec.get("reform_year"), rec.get("pre_period"), rec.get("scored_years"), (rec.get("treated") or {}).get("geoid")] != [ry, [pre[0], pre[-1]], [scored[0], scored[-1]], case["place"]["geoid"]]:
+        raise Refused(f"{case_id}: {DONOR_FILE} does not match the case file's reform year, windows or place")
     if not rec.get("pool") or rec["pre_period"][1] >= rec["reform_year"]:
         raise Refused(f"{case_id}: {DONOR_FILE} is empty or reaches past the pre-period")
+
+
+def treated_series(series: dict[str, dict[int, float]], keys, years: list[int], case_id: str) -> dict[int, float]:
+    """The treated place's series over `years`; refuses a year in which none of its BPS keys has a row (never a zero)."""
+    gaps = [y for y in years if not any(y in series.get(k, {}) for k in keys)]
+    if gaps:
+        raise Refused(f"{case_id}: the treated place has no BPS row in {gaps}: not filled with zeros")
+    return {y: sum(series.get(k, {}).get(y, 0.0) for k in keys) for y in years}
 
 
 def estimate(case_id: str) -> dict:
     from adapters.national import census_bps_place as bp
     case = R.load_case(case_id)
     rec = json.loads((R.CASE_OUT / case_id / DONOR_FILE).read_text())
-    check_donor_record(rec, case_id)
+    check_donor_record(rec, case)
     ry, pre, scored = reform_window(case)
     series, _, files = region_series(case, bp._region(case["state"]), pre + scored, after_score=True)
     keys = [r["key"] for r in rec["pool"]]
     missing = [k for k in keys if not all(y in series.get(k, {}) for y in pre + scored)]
     donors = {k: series[k] for k in keys if k not in missing}  # a donor without a full record is dropped and listed
-    treated = {y: sum(series.get(k, {}).get(y, 0.0) for k in rec["treated"]["bps_keys"]) for y in pre + scored}
+    treated = treated_series(series, rec["treated"]["bps_keys"], pre + scored, case_id)
+    if missing:  # the blend registered with the donor list cannot be run as registered
+        raise Refused(f"{case_id}: donors without a full record over the pre-period and scored years: {', '.join(missing)}; the registered donor list cannot be run as registered")
     res = estimate_from_series(treated, donors, pre, scored, ry)
     used = {k: v["synthetic_control"]["design"]["donors_used"] for k, v in res["variants"].items()}
+    if used != rec["synthetic_control_donors"]:
+        raise Refused(f"{case_id}: the synthetic-control donors differ from those registered with the donor list")
     return {"case": case_id, "donors": {"file": DONOR_FILE, "sha256": sha256_file(R.CASE_OUT / case_id / DONOR_FILE), "dropped_incomplete": missing,
-                                        "synthetic_control_donors_as_registered": used == rec["synthetic_control_donors"]},
+                                        "synthetic_control_donors_as_registered": True},
             "files": files, **res}
 
 
@@ -257,8 +275,11 @@ def main() -> int:
     if cmd == "donors":
         print(json.dumps(write_donors(case_id), indent=1))
         return 0
+    out = R.CASE_OUT / case_id / "effect_estimation.json"
+    if out.exists():
+        raise Refused(f"{out.relative_to(R.ROOT)} exists: the fresh-case effect is estimated once")
     res = estimate(case_id)
-    (R.CASE_OUT / case_id / "effect_estimation.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    out.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"case": case_id, "label": res["result_label"], "failed": res["gate"]["failed_conditions"]}, indent=1))
     return 0
 

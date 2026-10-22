@@ -126,3 +126,18 @@ def test_variants_and_window():
     v = F.variants(ry, pre)
     assert v["main"]["base"] == [2018, 2019, 2020] and v["anticipation_free"]["base"] == [2017, 2018, 2019]
     assert v["main"]["sc_fit"][-1] == 2020 and v["anticipation_free"]["sc_fit"][-1] == 2019
+
+
+def test_treated_series_refuses_a_missing_year_and_the_record_is_tied_to_the_case():
+    series = {"k1": {2000: 3.0, 2001: 4.0}, "k2": {2001: 1.0}}
+    assert F.treated_series(series, ["k1", "k2"], [2000, 2001], "c") == {2000: 3.0, 2001: 5.0}
+    with pytest.raises(SystemExit, match="no BPS row in \\[2002\\]"):
+        F.treated_series(series, ["k1"], [2000, 2001, 2002], "c")
+    case = {"id": "c", "reform_date": "2018-12-18", "outcome": {"years": [2019, 2023]}, "place": {"geoid": "9900100"}}
+    rec = {"case_id": "c", "spec_sha256": F.sha256_file(F.SPEC), "exclusions_sha256": F.sha256_file(F.EXCLUSIONS), "reform_year": 2018,
+           "pre_period": [2000, 2017], "scored_years": [2019, 2023], "treated": {"geoid": "9900100"}, "pool": [{"key": "x"}]}
+    F.check_donor_record(rec, case)
+    with pytest.raises(SystemExit, match="does not match the case file"):
+        F.check_donor_record(rec, {**case, "reform_date": "2019-03-01"})
+    with pytest.raises(SystemExit, match="exclusion"):
+        F.check_donor_record({**rec, "exclusions_sha256": "0" * 64}, case)

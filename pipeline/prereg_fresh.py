@@ -434,7 +434,7 @@ def gate_effect_spec() -> dict:
 EFFECT_DONORS = "effect_donors.json"
 
 
-def gate_effect_donors(case_id: str, spec: dict) -> dict:
+def gate_effect_donors(case_id: str, spec: dict, case: dict | None = None) -> dict:
     """D-274: the case's donor list (pipeline/fresh_effect.py donors, pre-period rows only) is committed, unchanged,
     built under the committed effect spec and from pre-period years only; its SHA-256 and commit are recorded."""
     rel = f"validation/retrocasts/{case_id}/{EFFECT_DONORS}"
@@ -448,6 +448,11 @@ def gate_effect_donors(case_id: str, spec: dict) -> dict:
         raise Refused(f"{case_id}: {rel} was not built for this case under the committed effect spec (D-274)")
     if not rec.get("pool") or not rec.get("synthetic_control_donors") or int(rec["pre_period"][1]) >= int(rec["reform_year"]):
         raise Refused(f"{case_id}: {rel} is empty or reaches past the pre-period (D-274)")
+    if case is not None and int(rec["reform_year"]) != dt.date.fromisoformat(case["reform_date"]).year:
+        raise Refused(f"{case_id}: {rel} was built for another reform year than the case file's (D-274)")
+    excl = _root() / "validation/retrocasts/fresh_donor_exclusions.json"
+    if "exclusions_sha256" in rec and (not excl.exists() or rec["exclusions_sha256"] != sha256_file(excl)):
+        raise Refused(f"{case_id}: {rel} was built under another reform exclusion list (D-274)")
     return {"path": rel, "sha256": sha256_file(path), "commit": _git("log", "-1", "--format=%H", "--", rel)}
 
 
@@ -611,7 +616,7 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
     branch = _git("symbolic-ref", "--short", "HEAD")
     R.ASOF_ROOT = asof_root()
     cases = [gate_case(c) for c in CASE_IDS]
-    donors = {c: gate_effect_donors(c, effect_spec) for c in CASE_IDS}
+    donors = {c["id"]: gate_effect_donors(c["id"], effect_spec, c) for c in cases}
     records = {c["id"]: gate_asof(c) for c in cases}
     for c in cases:
         gate_refit(c, records[c["id"]])
