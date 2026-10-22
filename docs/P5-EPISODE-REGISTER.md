@@ -1,6 +1,6 @@
 # P5-EPISODE-REGISTER.md: the frozen reform-episode register for P5 and P6
 
-**Status (2026-10-21, D-263): frozen before any P5 fit or score.** Built outcome-blind from legal facts and official sources only. No permit count, forecast, score or effect estimate was read at any point.
+**Status (2026-10-21, D-263): frozen before any P5 fit or score** (commit 6ca7d62b, pushed 2026-10-22T02:12:18Z; validation/p5/register_freeze.json). Built outcome-blind from legal facts and official sources only. No permit count, forecast, score or effect estimate was read at any point.
 
 **Files.**
 - `validation/p5/episode_register_rule.json`: the inclusion rule. Version 1.0 was committed and pushed before any episode was classified; version 1.1 (amendments listed in the file) was committed before the register was frozen.
