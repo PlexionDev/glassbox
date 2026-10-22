@@ -39,6 +39,7 @@ Trace one forecast draw end to end (eligibility → baseline → costs → reven
 - **Done when:** a written audit with each item resolved, and a list of fixes, each tagged bug fix (disclosed) or model change (registered experiment).
 
 ## P2 — Production accounting repairs (each a registered experiment unless a pure bug fix)
+**Status (D-266, 2026-10-22):** classified under Paul's ruling of 2026-10-22. Items 2 and 3 are done as documentation (docs/P2-CONTRACTS.md). Item 6 and the capacity limiter (P1 fix 14) are closed as disclosures (Model and Assumptions limits 48 and 49), and today's summed package results are disclosed as limit 50. Item 1, item 4, the ADU rate base (D-252), parking by building type (D-257) and P2-CONTRACTS mismatches 1, 2, 3, 4, 8, 9 and 10 are future work (§ Future work): each needs reform-episode evidence to be adopted. Items 5 and 7 can be judged on observed permits and wait for Paul.
 1. **Shared site inventory.** One parcel/cohort inventory shared by ADU, missing middle, lot-size, single-stair, TOD and parking levers. Evaluate complete project plans (or sequential lawful actions such as lot split then ADU), deplete/transform inventory across years.
    Tests: repeating a policy adds nothing; order of compatible policies doesn't matter; incompatible projects can't consume the same site; lawful combinations remain possible; package effects come from the combined run, not summed standalone effects.
 2. **Uptake parameter contracts.** Every uptake/participation parameter documents numerator, denominator, exposure period, unit (buildings, units, parcels, applications), legal scope, and whether it measures gross activity or causal additional activity. If only a combined permit rate per eligible site is identified, estimate that directly.
@@ -125,6 +126,24 @@ Shelve it as a numerical forecasting component (keep as an explanatory scenario 
 | 8 | P7 protocol v2 | In force for all new experiments (written before P5/P6 scoring) |
 | 9 | P8 explanations | Only after validation, or labeled diagnostic |
 | 10 | P9 freeze-3 + blind tests | Tagged; blind tests scored once |
+
+## Future work (disclosed, D-266)
+Recorded on 2026-10-22 under Paul's ruling: an item that needs reform-episode evidence to be adopted stops here and is disclosed. **Why each stops:** its adoption gate is a comparison on held-out reform episodes, and the frozen episode register (D-264) holds 7 eligible episodes against protocol v2's minimum of 8, so no registration could reach a PASS (VALIDATION-PROTOCOL-V2 §10). No minimum is lowered.
+
+| Item | What it would change | Status of the work |
+|---|---|---|
+| P2.1 shared site inventory (P1 fix 12) | Package effects from one combined run; lots shared across ADU, missing middle, lot splits, single-stair, TOD and parking | Design note with judgment calls J1-J5 and a tested candidate ledger, not wired: docs/P2-1-INVENTORY-DESIGN.md and model/p2/siteInventory.ts on branch stageV/p2-inventory (fca99c80). Limit 50 |
+| ADU rate base (D-252, P2-CONTRACTS mismatch 16) | California's level applied to the base it was measured on | Diagnosis committed (validation/p2_adu_base). Limit 47 |
+| Parking by building type (D-257, mismatch 17) | Ordinance parking by building size | Facts recorded for Grand Rapids, unused |
+| P2.4 three ledgers (with mismatch 6) | New construction, conversions and additions, and demolitions kept apart | Not started |
+| Mismatch 1 | Portland's middle-housing categories bridged to Census structure types | Not started |
+| Mismatch 2 | Portland's rate split into pre- and post-reform years | Not started |
+| Mismatch 3 | Substitution from each place's own pre-reform activity | Not started |
+| Mismatch 4 (P1 fix 4) | Borrowed rates divided by the reference place's own absorption | Not started |
+| Mismatch 8 | Lot-split counts on one stage and exposure base | Not started |
+| Mismatch 9 | Florida's homes under construction converted to permits | Not started |
+| Mismatch 10 | Houston's reference rate measured, not judged | Not started |
+| P5 response benchmark and P6 developer-choice layer | The response comparison itself | P5's register is frozen (D-264); the P6 cutoff (D-259) stands |
 
 ## Decisions for Paul
 1. **Zoning default for 5+ on ordinary single-family lots:** keep "forbidden by default" (current ruling) or change to "relief path, very low evidence-based odds" per the outside review.
