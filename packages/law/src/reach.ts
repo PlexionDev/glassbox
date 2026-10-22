@@ -73,6 +73,10 @@ function targetText(t: Target, pa: Snap): { name: string; text: string; statute:
   return { name: `${t.number} ${spec.version}`, text: norm(ver.text), statute: spec.statute, kind: spec.kind, reading: spec.reading };
 }
 
+/** D-276: a starter's express floor clause, as the preemption line states it (template wording, for counsel). */
+const FLOOR = /void to the extent of the conflict/i;
+const floorNote = (text: string) => FLOOR.test(text) ? " The bill carries an express floor clause (its provisions are minimum standards; more permissive local rules are allowed; a conflicting local provision is void to the extent of the conflict; template wording, D-276): whether it displaces conflicting local rules, including under home rule charters, is a question for counsel." : "";
+
 function sectionText(pa: Snap, code: string, section: string): string {
   const s = (pa.records["statute_section"] ?? []).find((x) => x.code === code && x.section === section);
   if (!s) throw new Error(`${code} ${section} is not in the snapshot`);
@@ -138,7 +142,7 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
     if (withIt.length) throw new Error(`enacted New Hampshire bills with preemption language (${withIt.join(", ")}): revise the RSA convention`);
     return { target: tt.name, statute: tt.statute, reading: tt.reading, reach: reachOut(), conflicts, not_triggered: notTriggered, topics_without_rule: topics, not_checked: notChecked,
       preemption: { present, expected: false, status: present ? "present" : "absent, not expected", confidence: "low",
-        detail: `${present ? "Express preemption language is present." : "No express preemption language."} ${pc.rsa_convention.note}` }, notice: NOTICE };
+        detail: `${present ? "Express preemption language is present." : "No express preemption language."} ${pc.rsa_convention.note}${floorNote(tt.text)}` }, notice: NOTICE };
   }
   for (const [sec, q] of Object.entries(pc.title53_convention.quote_by_section)) {
     if (!sectionText(pa, "53 Pa.C.S.", sec).includes(norm(q as string))) throw new Error(`53 Pa.C.S. ${sec}: preemption quote not found`);
@@ -152,7 +156,7 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
     ? { present, expected, status: present ? "present" as const : "absent" as const, confidence: "low",
         detail: `${present ? "Express preemption language is present." : `No express preemption of local ordinances${/may not supersede/i.test(tt.text) ? " (the bill's 'may not supersede' refers to deed restrictions and covenants)" : ""}.`} ${String(pc.title53_convention.note).replace("{bill}", tt.name.split(" PN ")[0]!)}` }
     : { present, expected, status: present ? "present" as const : "absent, not expected" as const, confidence: "low",
-        detail: `${present ? "Express preemption language is present." : "No express preemption language."} ${pc.mpc_convention.note}` };
+        detail: `${present ? "Express preemption language is present." : "No express preemption language."} ${pc.mpc_convention.note}${floorNote(tt.text)}` };
   return { target: tt.name, statute: tt.statute, reading: tt.reading,
     reach: reachOut(), conflicts, not_triggered: notTriggered, topics_without_rule: topics, not_checked: notChecked, preemption, notice: NOTICE };
 }
