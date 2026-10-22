@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 520,
+  "inputs_registered": 521,
   "inputs_used_by_tests": 395,
   "used_dated": 395,
   "used_undated": 0,
-  "registered_dated": 520,
+  "registered_dated": 521,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -13884,11 +13884,11 @@
    "id": "param:t1_owner_mortgage_spread",
    "kind": "parameter",
    "file": "turbo/assumptions/t1_judgment.yaml",
-   "evidence_grade": "judgment",
+   "evidence_grade": "derived",
    "url": null,
-   "set_in_repository": "2026-10-20",
+   "set_in_repository": "2026-10-21",
    "archive": "turbo/assumptions/t1_judgment.yaml (git history)",
-   "release_date": "2026-10-20",
+   "release_date": "2026-10-21",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
   "param:t1_owner_payment_to_income": {
@@ -14355,10 +14355,10 @@
    "file": "assumptions/value_gap.yaml",
    "evidence_grade": "derived",
    "url": null,
-   "set_in_repository": "2026-10-15",
+   "set_in_repository": "2026-10-21",
    "archive": "assumptions/value_gap.yaml (git history)",
    "cited_year_without_url": 2026,
-   "release_date": "2026-10-15",
+   "release_date": "2026-10-21",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
   },
   "param:vg_new_home_premium": {
@@ -15005,6 +15005,17 @@
    "access_date": "2026-10-17",
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_date": "2024-06-20",
+   "release_basis": "stated in the version string (pipeline/sources.yaml)"
+  },
+  "source:fhfa_nmdb_new_national_q": {
+   "id": "source:fhfa_nmdb_new_national_q",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.fhfa.gov/document/d/nmdb/nmdb-new-mortgage-statistics-national-census-areas-quarterly.zip",
+   "version": "Quarterly, 1998Q1–2025Q4 (CSV dated 2026-09-24 in the zip; server Last-Modified 2026-09-28); downloaded 2026-10-21",
+   "access_date": "2026-10-21",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_date": "2026-09-28",
    "release_basis": "stated in the version string (pipeline/sources.yaml)"
   },
   "source:gtfs_frequent_stops": {

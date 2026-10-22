@@ -1,0 +1,1452 @@
+{
+ "description": "Mortgage rate minus the 10-year Treasury yield, re-derived from FHFA's National Mortgage Database (D-256). Method and rule: pipeline/mortgage_spread.py.",
+ "decision": "D-256",
+ "rate_series": {
+  "source": "FHFA National Mortgage Database, new residential mortgage statistics, national, quarterly",
+  "series": "AVE_INTRATE (average contract interest rate at origination)",
+  "market": "All Mortgages (Home Purchase)",
+  "note": "NMDB publishes no rate by loan term: the average includes 30-year and 15-year fixed-rate and adjustable-rate loans (shares per quarter below).",
+  "url": "https://www.fhfa.gov/document/d/nmdb/nmdb-new-mortgage-statistics-national-census-areas-quarterly.zip",
+  "file": "nmdb_new_national_q.zip",
+  "sha256": "6f1a55e488fea88d3388c5272be78b2cfe1a0b347077d62d44912733af8f52bc",
+  "bytes": 21127364,
+  "csv_in_zip": "nmdb-new-mortgage-statistics-national-census-areas-quarterly.csv",
+  "csv_date_in_zip": "2026-09-24",
+  "archive": [
+   {
+    "download_date": "2026-10-21",
+    "archive_path": "fhfa_nmdb_new_national_q/2026-10-21/nmdb_new_national_q.zip",
+    "sha256": "6f1a55e488fea88d3388c5272be78b2cfe1a0b347077d62d44912733af8f52bc",
+    "publisher_last_modified": "Mon, 28 Sep 2026 18:47:54 GMT",
+    "checks": null
+   }
+  ],
+  "first_quarter_in_file": "1998Q1",
+  "last_quarter_in_file": "2025Q4",
+  "license": "Public domain (U.S. Government work, 17 U.S.C. 105)"
+ },
+ "yield_series": {
+  "source": "U.S. Treasury daily par yield curve rates, 10-year (the constant-maturity yields of the Federal Reserve's H.15 release)",
+  "folder": "data/raw/treasury_daily_yields",
+  "frequency": "mean of the quarter's trading days",
+  "files": [
+   {
+    "file": "daily_treasury_yield_curve_2000.csv",
+    "sha256": "a8cde4c7a757ac74f7b6257d3778db73a215483002317e19ee9e3f3c524a8a24",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2001.csv",
+    "sha256": "bc48181de2b452d19b159bc12354653f64ce3b119d7072dbf4aa92fa6998799c",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2002.csv",
+    "sha256": "33f84b7c6f50bf3ea0ca4703cb51c8d469bbb93dad92f181d42132b7e2359bf7",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2003.csv",
+    "sha256": "0c255188cf596e5bc42a4e00b9a60649df01fb95a58a3382d7586da83e5cc0e0",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2004.csv",
+    "sha256": "0f0561773c7a3220fe1eded9a7ba0645790e9239fd3cf569158171fedf2dc969",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2005.csv",
+    "sha256": "ecf2ab3d1ca1b6ee8e916fee90474028c2d1221b8d236131621ad58020db0552",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2006.csv",
+    "sha256": "cdbdcd8b32735caa453e00280232ff70c7012c055b7daf7b8cf1d9aaa8c66bfe",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2007.csv",
+    "sha256": "297f6be4059a605b1ec0f266eb7b8467c3d40504a0dd53341746223276e6e6d8",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2008.csv",
+    "sha256": "686db01584dd45f67addc243ee0c42339d491171a0e947c8f88ecac78ee0e9ea",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2009.csv",
+    "sha256": "3c9294cfa71136e1d5330b09a00bf996ecf86c865d593d7ee954d11984a5bdb1",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2010.csv",
+    "sha256": "f973bd3988989d3e408655cbc7fed89faefbaa8a1c111ec313241fb47fc75e2d",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2011.csv",
+    "sha256": "224eaf29d6fe7cbccc746c7a8c845f189cf91424bab43f46ca386a74e98d81f7",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2012.csv",
+    "sha256": "9c889b6e3cb87f40f3760bddb69f05f7525800ac480ef5712b2cf318765fa184",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2013.csv",
+    "sha256": "1e1a98426d9274afcc68467962f9238104db775b8765e48f45ac7488b33ff338",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2014.csv",
+    "sha256": "8d560698e03e4c0d8d22ff8be7f5f7c5c0d472b1e33a22b6a75373a57e84aa0f",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2015.csv",
+    "sha256": "b7665d1ce46d6ed6d08fbda34aae1831de38e274e3c7caed81904042aac9b5bc",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2016.csv",
+    "sha256": "b4d0a8d86e2734bc64d84d9a9824434d841737621582daeac58f13c7129f325c",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2017.csv",
+    "sha256": "56074da7c32103a28cf4ba2bdf5eaa12f98fd49852047aef1a6eb16e64bd6e83",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2018.csv",
+    "sha256": "e8375524a7a8d3e8091bbe7690d0378b9365be09efff5b18b8eefddc25f718d3",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2019.csv",
+    "sha256": "83fc47c17325e222c45fd3a1eb26c69ae01f62d33b793030b4b8b350ca0a290b",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2020.csv",
+    "sha256": "edcf1c8be9622f3cd92eb7de1847aefc3977e2118e2ff9af67f46614a5c306a7",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2021.csv",
+    "sha256": "1be57e49c63a99f6002431a1030c8fbe539b71066c3eaf14f9f58ddc34492cea",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2022.csv",
+    "sha256": "c33cb2758e5e34c2c23b7ab759d18681091860f3f9e5960112859f64f31cd814",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2023.csv",
+    "sha256": "edb7f3904e11dcaa502cdcc03ad9b1b16c893802d166ce9bc5fa1118251249d4",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2024.csv",
+    "sha256": "6775840b76cd7fd41121f61d6f6c60184eca6b2ba49954ec7372c463cbeef34d",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   },
+   {
+    "file": "daily_treasury_yield_curve_2025.csv",
+    "sha256": "cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5",
+    "archived_download_dates": [
+     "2026-10-16"
+    ]
+   }
+  ],
+  "license": "Public domain (U.S. Government work)"
+ },
+ "window": {
+  "first": "2000Q1",
+  "last": "2025Q4"
+ },
+ "coverage": {
+  "model_years": {
+   "production_and_t1": 2025,
+   "asof_cases": {
+    "austin_home_2023": 2022,
+    "ca_adu_2017": 2015,
+    "grand_rapids_housing_now_2018": 2017,
+    "houston_lot_size_2013": 2012,
+    "mpls_2040_2019": 2018,
+    "nh_adu_2017": 2015,
+    "portland_rip_2020": 2019,
+    "smoke_pittsburgh_2016": 2015
+   },
+   "t3_origins": [
+    2012,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ]
+  },
+  "years_used": [
+   2012,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2025
+  ],
+  "covered": true,
+  "note": "The current calendar year's Treasury average is partial and no run uses it (every reader takes the last complete year); no quarter is carried forward. The spread is one pooled 2000-2025 constant, not a real-time value as of each retrocast or T3 origin (those runs use quarters published after their origins, as the old value did)."
+ },
+ "precision": "NMDB publishes AVE_INTRATE to 0.1 point (max_decimals_in_rate), so each quarter's spread carries up to 0.05 point of rounding. The median (2.04) lies 0.01 below the 2.05 cut that would round the central value to 2.1: the rule gives 2.0, and 2.1 is within the input's precision. Stated as a limit (docs/DISCLOSURES.md, D-256).",
+ "max_decimals_in_rate": 1,
+ "statistics_pp": {
+  "quarters": 104,
+  "mean": 2.07,
+  "median": 2.04,
+  "p05": 1.61,
+  "p95": 2.63,
+  "peak": {
+   "quarter": "2008Q4",
+   "spread_pp": 3.07
+  },
+  "last_four_quarters": [
+   {
+    "quarter": "2025Q1",
+    "spread_pp": 2.05
+   },
+   {
+    "quarter": "2025Q2",
+    "spread_pp": 2.04
+   },
+   {
+    "quarter": "2025Q3",
+    "spread_pp": 2.04
+   },
+   {
+    "quarter": "2025Q4",
+    "spread_pp": 2.0
+   }
+  ]
+ },
+ "rule": "min = 5th percentile, mode = median, max = 95th percentile of the quarterly spreads, each rounded to 0.1 point (half up); central value = mode; percentiles by linear interpolation (type 7). T1 owner spread: the same numbers in decimal form.",
+ "triangular_pp": {
+  "min": 1.6,
+  "mode": 2.0,
+  "max": 2.6
+ },
+ "previous_pp": {
+  "min": 1.5,
+  "mode": 1.8,
+  "max": 2.6,
+  "note": "derived from a restricted survey series (withdrawn, D-256)"
+ },
+ "quarters": [
+  {
+   "year": 2000,
+   "quarter": 1,
+   "nmdb_rate_pct": 8.4,
+   "ust_10y_pct": 6.4684,
+   "trading_days": 63,
+   "spread_pp": 1.9316,
+   "pct_term_frm_30": 69.3,
+   "pct_term_frm_15": 17.4,
+   "pct_arm": 13.4
+  },
+  {
+   "year": 2000,
+   "quarter": 2,
+   "nmdb_rate_pct": 8.5,
+   "ust_10y_pct": 6.1849,
+   "trading_days": 63,
+   "spread_pp": 2.3151,
+   "pct_term_frm_30": 69.7,
+   "pct_term_frm_15": 17.5,
+   "pct_arm": 12.7
+  },
+  {
+   "year": 2000,
+   "quarter": 3,
+   "nmdb_rate_pct": 8.4,
+   "ust_10y_pct": 5.8898,
+   "trading_days": 63,
+   "spread_pp": 2.5102,
+   "pct_term_frm_30": 74.8,
+   "pct_term_frm_15": 16.4,
+   "pct_arm": 8.8
+  },
+  {
+   "year": 2000,
+   "quarter": 4,
+   "nmdb_rate_pct": 8.1,
+   "ust_10y_pct": 5.5706,
+   "trading_days": 62,
+   "spread_pp": 2.5294,
+   "pct_term_frm_30": 78.2,
+   "pct_term_frm_15": 14.9,
+   "pct_arm": 7.0
+  },
+  {
+   "year": 2001,
+   "quarter": 1,
+   "nmdb_rate_pct": 7.4,
+   "ust_10y_pct": 5.0442,
+   "trading_days": 62,
+   "spread_pp": 2.3558,
+   "pct_term_frm_30": 77.3,
+   "pct_term_frm_15": 16.5,
+   "pct_arm": 6.2
+  },
+  {
+   "year": 2001,
+   "quarter": 2,
+   "nmdb_rate_pct": 7.3,
+   "ust_10y_pct": 5.2762,
+   "trading_days": 63,
+   "spread_pp": 2.0238,
+   "pct_term_frm_30": 74.3,
+   "pct_term_frm_15": 18.7,
+   "pct_arm": 7.0
+  },
+  {
+   "year": 2001,
+   "quarter": 3,
+   "nmdb_rate_pct": 7.3,
+   "ust_10y_pct": 4.9957,
+   "trading_days": 61,
+   "spread_pp": 2.3043,
+   "pct_term_frm_30": 74.4,
+   "pct_term_frm_15": 17.4,
+   "pct_arm": 8.2
+  },
+  {
+   "year": 2001,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.9,
+   "ust_10y_pct": 4.7621,
+   "trading_days": 62,
+   "spread_pp": 2.1379,
+   "pct_term_frm_30": 74.6,
+   "pct_term_frm_15": 17.6,
+   "pct_arm": 7.8
+  },
+  {
+   "year": 2002,
+   "quarter": 1,
+   "nmdb_rate_pct": 7.1,
+   "ust_10y_pct": 5.0792,
+   "trading_days": 60,
+   "spread_pp": 2.0208,
+   "pct_term_frm_30": 70.5,
+   "pct_term_frm_15": 17.3,
+   "pct_arm": 12.1
+  },
+  {
+   "year": 2002,
+   "quarter": 2,
+   "nmdb_rate_pct": 7.0,
+   "ust_10y_pct": 5.1061,
+   "trading_days": 64,
+   "spread_pp": 1.8939,
+   "pct_term_frm_30": 69.8,
+   "pct_term_frm_15": 16.5,
+   "pct_arm": 13.6
+  },
+  {
+   "year": 2002,
+   "quarter": 3,
+   "nmdb_rate_pct": 6.6,
+   "ust_10y_pct": 4.2723,
+   "trading_days": 64,
+   "spread_pp": 2.3277,
+   "pct_term_frm_30": 68.7,
+   "pct_term_frm_15": 16.7,
+   "pct_arm": 14.6
+  },
+  {
+   "year": 2002,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.2,
+   "ust_10y_pct": 4.0048,
+   "trading_days": 62,
+   "spread_pp": 2.1952,
+   "pct_term_frm_30": 69.2,
+   "pct_term_frm_15": 16.8,
+   "pct_arm": 13.9
+  },
+  {
+   "year": 2003,
+   "quarter": 1,
+   "nmdb_rate_pct": 6.0,
+   "ust_10y_pct": 3.92,
+   "trading_days": 61,
+   "spread_pp": 2.08,
+   "pct_term_frm_30": 67.7,
+   "pct_term_frm_15": 17.1,
+   "pct_arm": 15.2
+  },
+  {
+   "year": 2003,
+   "quarter": 2,
+   "nmdb_rate_pct": 5.7,
+   "ust_10y_pct": 3.6206,
+   "trading_days": 63,
+   "spread_pp": 2.0794,
+   "pct_term_frm_30": 66.6,
+   "pct_term_frm_15": 17.9,
+   "pct_arm": 15.6
+  },
+  {
+   "year": 2003,
+   "quarter": 3,
+   "nmdb_rate_pct": 5.8,
+   "ust_10y_pct": 4.2277,
+   "trading_days": 64,
+   "spread_pp": 1.5723,
+   "pct_term_frm_30": 63.9,
+   "pct_term_frm_15": 16.8,
+   "pct_arm": 19.3
+  },
+  {
+   "year": 2003,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.1,
+   "ust_10y_pct": 4.2852,
+   "trading_days": 62,
+   "spread_pp": 1.8148,
+   "pct_term_frm_30": 61.7,
+   "pct_term_frm_15": 13.5,
+   "pct_arm": 24.8
+  },
+  {
+   "year": 2004,
+   "quarter": 1,
+   "nmdb_rate_pct": 6.0,
+   "ust_10y_pct": 4.01,
+   "trading_days": 62,
+   "spread_pp": 1.99,
+   "pct_term_frm_30": 57.7,
+   "pct_term_frm_15": 12.7,
+   "pct_arm": 29.6
+  },
+  {
+   "year": 2004,
+   "quarter": 2,
+   "nmdb_rate_pct": 6.0,
+   "ust_10y_pct": 4.5971,
+   "trading_days": 62,
+   "spread_pp": 1.4029,
+   "pct_term_frm_30": 52.0,
+   "pct_term_frm_15": 13.2,
+   "pct_arm": 34.7
+  },
+  {
+   "year": 2004,
+   "quarter": 3,
+   "nmdb_rate_pct": 6.2,
+   "ust_10y_pct": 4.3014,
+   "trading_days": 64,
+   "spread_pp": 1.8986,
+   "pct_term_frm_30": 50.4,
+   "pct_term_frm_15": 12.0,
+   "pct_arm": 37.5
+  },
+  {
+   "year": 2004,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.2,
+   "ust_10y_pct": 4.1758,
+   "trading_days": 62,
+   "spread_pp": 2.0242,
+   "pct_term_frm_30": 50.0,
+   "pct_term_frm_15": 10.4,
+   "pct_arm": 39.6
+  },
+  {
+   "year": 2005,
+   "quarter": 1,
+   "nmdb_rate_pct": 6.2,
+   "ust_10y_pct": 4.3036,
+   "trading_days": 61,
+   "spread_pp": 1.8964,
+   "pct_term_frm_30": 48.8,
+   "pct_term_frm_15": 10.1,
+   "pct_arm": 41.1
+  },
+  {
+   "year": 2005,
+   "quarter": 2,
+   "nmdb_rate_pct": 6.3,
+   "ust_10y_pct": 4.1586,
+   "trading_days": 64,
+   "spread_pp": 2.1414,
+   "pct_term_frm_30": 48.6,
+   "pct_term_frm_15": 10.5,
+   "pct_arm": 40.9
+  },
+  {
+   "year": 2005,
+   "quarter": 3,
+   "nmdb_rate_pct": 6.3,
+   "ust_10y_pct": 4.2152,
+   "trading_days": 64,
+   "spread_pp": 2.0848,
+   "pct_term_frm_30": 52.1,
+   "pct_term_frm_15": 10.0,
+   "pct_arm": 37.9
+  },
+  {
+   "year": 2005,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.8,
+   "ust_10y_pct": 4.4882,
+   "trading_days": 61,
+   "spread_pp": 2.3118,
+   "pct_term_frm_30": 52.6,
+   "pct_term_frm_15": 9.1,
+   "pct_arm": 38.2
+  },
+  {
+   "year": 2006,
+   "quarter": 1,
+   "nmdb_rate_pct": 7.0,
+   "ust_10y_pct": 4.5771,
+   "trading_days": 62,
+   "spread_pp": 2.4229,
+   "pct_term_frm_30": 54.8,
+   "pct_term_frm_15": 8.8,
+   "pct_arm": 36.4
+  },
+  {
+   "year": 2006,
+   "quarter": 2,
+   "nmdb_rate_pct": 7.1,
+   "ust_10y_pct": 5.0727,
+   "trading_days": 63,
+   "spread_pp": 2.0273,
+   "pct_term_frm_30": 57.2,
+   "pct_term_frm_15": 10.1,
+   "pct_arm": 32.8
+  },
+  {
+   "year": 2006,
+   "quarter": 3,
+   "nmdb_rate_pct": 7.2,
+   "ust_10y_pct": 4.8935,
+   "trading_days": 63,
+   "spread_pp": 2.3065,
+   "pct_term_frm_30": 58.4,
+   "pct_term_frm_15": 10.1,
+   "pct_arm": 31.5
+  },
+  {
+   "year": 2006,
+   "quarter": 4,
+   "nmdb_rate_pct": 7.1,
+   "ust_10y_pct": 4.6306,
+   "trading_days": 62,
+   "spread_pp": 2.4694,
+   "pct_term_frm_30": 61.9,
+   "pct_term_frm_15": 8.2,
+   "pct_arm": 29.9
+  },
+  {
+   "year": 2007,
+   "quarter": 1,
+   "nmdb_rate_pct": 6.9,
+   "ust_10y_pct": 4.679,
+   "trading_days": 62,
+   "spread_pp": 2.221,
+   "pct_term_frm_30": 70.1,
+   "pct_term_frm_15": 8.0,
+   "pct_arm": 21.9
+  },
+  {
+   "year": 2007,
+   "quarter": 2,
+   "nmdb_rate_pct": 6.7,
+   "ust_10y_pct": 4.8461,
+   "trading_days": 64,
+   "spread_pp": 1.8539,
+   "pct_term_frm_30": 75.8,
+   "pct_term_frm_15": 10.1,
+   "pct_arm": 14.0
+  },
+  {
+   "year": 2007,
+   "quarter": 3,
+   "nmdb_rate_pct": 7.0,
+   "ust_10y_pct": 4.7384,
+   "trading_days": 63,
+   "spread_pp": 2.2616,
+   "pct_term_frm_30": 77.7,
+   "pct_term_frm_15": 11.2,
+   "pct_arm": 11.1
+  },
+  {
+   "year": 2007,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.7,
+   "ust_10y_pct": 4.2666,
+   "trading_days": 62,
+   "spread_pp": 2.4334,
+   "pct_term_frm_30": 82.4,
+   "pct_term_frm_15": 9.9,
+   "pct_arm": 7.8
+  },
+  {
+   "year": 2008,
+   "quarter": 1,
+   "nmdb_rate_pct": 6.3,
+   "ust_10y_pct": 3.6652,
+   "trading_days": 61,
+   "spread_pp": 2.6348,
+   "pct_term_frm_30": 82.8,
+   "pct_term_frm_15": 12.1,
+   "pct_arm": 5.1
+  },
+  {
+   "year": 2008,
+   "quarter": 2,
+   "nmdb_rate_pct": 6.2,
+   "ust_10y_pct": 3.8816,
+   "trading_days": 64,
+   "spread_pp": 2.3184,
+   "pct_term_frm_30": 83.0,
+   "pct_term_frm_15": 13.1,
+   "pct_arm": 3.9
+  },
+  {
+   "year": 2008,
+   "quarter": 3,
+   "nmdb_rate_pct": 6.5,
+   "ust_10y_pct": 3.8622,
+   "trading_days": 64,
+   "spread_pp": 2.6378,
+   "pct_term_frm_30": 84.0,
+   "pct_term_frm_15": 12.2,
+   "pct_arm": 3.8
+  },
+  {
+   "year": 2008,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.3,
+   "ust_10y_pct": 3.2347,
+   "trading_days": 62,
+   "spread_pp": 3.0653,
+   "pct_term_frm_30": 87.7,
+   "pct_term_frm_15": 10.9,
+   "pct_arm": 1.4
+  },
+  {
+   "year": 2009,
+   "quarter": 1,
+   "nmdb_rate_pct": 5.4,
+   "ust_10y_pct": 2.7362,
+   "trading_days": 61,
+   "spread_pp": 2.6638,
+   "pct_term_frm_30": 88.5,
+   "pct_term_frm_15": 10.5,
+   "pct_arm": 1.0
+  },
+  {
+   "year": 2009,
+   "quarter": 2,
+   "nmdb_rate_pct": 5.2,
+   "ust_10y_pct": 3.3208,
+   "trading_days": 63,
+   "spread_pp": 1.8792,
+   "pct_term_frm_30": 87.5,
+   "pct_term_frm_15": 11.3,
+   "pct_arm": 1.2
+  },
+  {
+   "year": 2009,
+   "quarter": 3,
+   "nmdb_rate_pct": 5.5,
+   "ust_10y_pct": 3.5178,
+   "trading_days": 64,
+   "spread_pp": 1.9822,
+   "pct_term_frm_30": 86.8,
+   "pct_term_frm_15": 11.1,
+   "pct_arm": 2.1
+  },
+  {
+   "year": 2009,
+   "quarter": 4,
+   "nmdb_rate_pct": 5.2,
+   "ust_10y_pct": 3.464,
+   "trading_days": 62,
+   "spread_pp": 1.736,
+   "pct_term_frm_30": 88.0,
+   "pct_term_frm_15": 9.3,
+   "pct_arm": 2.7
+  },
+  {
+   "year": 2010,
+   "quarter": 1,
+   "nmdb_rate_pct": 5.2,
+   "ust_10y_pct": 3.7179,
+   "trading_days": 61,
+   "spread_pp": 1.4821,
+   "pct_term_frm_30": 85.9,
+   "pct_term_frm_15": 10.8,
+   "pct_arm": 3.3
+  },
+  {
+   "year": 2010,
+   "quarter": 2,
+   "nmdb_rate_pct": 5.1,
+   "ust_10y_pct": 3.4925,
+   "trading_days": 64,
+   "spread_pp": 1.6075,
+   "pct_term_frm_30": 84.8,
+   "pct_term_frm_15": 10.4,
+   "pct_arm": 4.8
+  },
+  {
+   "year": 2010,
+   "quarter": 3,
+   "nmdb_rate_pct": 4.7,
+   "ust_10y_pct": 2.7845,
+   "trading_days": 64,
+   "spread_pp": 1.9155,
+   "pct_term_frm_30": 82.8,
+   "pct_term_frm_15": 13.1,
+   "pct_arm": 4.2
+  },
+  {
+   "year": 2010,
+   "quarter": 4,
+   "nmdb_rate_pct": 4.5,
+   "ust_10y_pct": 2.8784,
+   "trading_days": 62,
+   "spread_pp": 1.6216,
+   "pct_term_frm_30": 83.2,
+   "pct_term_frm_15": 12.9,
+   "pct_arm": 3.9
+  },
+  {
+   "year": 2011,
+   "quarter": 1,
+   "nmdb_rate_pct": 4.9,
+   "ust_10y_pct": 3.4574,
+   "trading_days": 62,
+   "spread_pp": 1.4426,
+   "pct_term_frm_30": 82.4,
+   "pct_term_frm_15": 12.3,
+   "pct_arm": 5.4
+  },
+  {
+   "year": 2011,
+   "quarter": 2,
+   "nmdb_rate_pct": 4.8,
+   "ust_10y_pct": 3.2014,
+   "trading_days": 63,
+   "spread_pp": 1.5986,
+   "pct_term_frm_30": 81.3,
+   "pct_term_frm_15": 12.9,
+   "pct_arm": 5.8
+  },
+  {
+   "year": 2011,
+   "quarter": 3,
+   "nmdb_rate_pct": 4.5,
+   "ust_10y_pct": 2.4142,
+   "trading_days": 64,
+   "spread_pp": 2.0858,
+   "pct_term_frm_30": 81.3,
+   "pct_term_frm_15": 13.8,
+   "pct_arm": 4.9
+  },
+  {
+   "year": 2011,
+   "quarter": 4,
+   "nmdb_rate_pct": 4.2,
+   "ust_10y_pct": 2.0467,
+   "trading_days": 61,
+   "spread_pp": 2.1533,
+   "pct_term_frm_30": 83.6,
+   "pct_term_frm_15": 12.8,
+   "pct_arm": 3.7
+  },
+  {
+   "year": 2012,
+   "quarter": 1,
+   "nmdb_rate_pct": 4.1,
+   "ust_10y_pct": 2.04,
+   "trading_days": 62,
+   "spread_pp": 2.06,
+   "pct_term_frm_30": 83.4,
+   "pct_term_frm_15": 13.4,
+   "pct_arm": 3.2
+  },
+  {
+   "year": 2012,
+   "quarter": 2,
+   "nmdb_rate_pct": 4.0,
+   "ust_10y_pct": 1.8258,
+   "trading_days": 64,
+   "spread_pp": 2.1742,
+   "pct_term_frm_30": 83.0,
+   "pct_term_frm_15": 13.3,
+   "pct_arm": 3.8
+  },
+  {
+   "year": 2012,
+   "quarter": 3,
+   "nmdb_rate_pct": 3.8,
+   "ust_10y_pct": 1.6413,
+   "trading_days": 63,
+   "spread_pp": 2.1587,
+   "pct_term_frm_30": 83.7,
+   "pct_term_frm_15": 13.3,
+   "pct_arm": 3.0
+  },
+  {
+   "year": 2012,
+   "quarter": 4,
+   "nmdb_rate_pct": 3.6,
+   "ust_10y_pct": 1.707,
+   "trading_days": 61,
+   "spread_pp": 1.893,
+   "pct_term_frm_30": 84.8,
+   "pct_term_frm_15": 12.5,
+   "pct_arm": 2.7
+  },
+  {
+   "year": 2013,
+   "quarter": 1,
+   "nmdb_rate_pct": 3.6,
+   "ust_10y_pct": 1.951,
+   "trading_days": 60,
+   "spread_pp": 1.649,
+   "pct_term_frm_30": 84.7,
+   "pct_term_frm_15": 12.8,
+   "pct_arm": 2.5
+  },
+  {
+   "year": 2013,
+   "quarter": 2,
+   "nmdb_rate_pct": 3.7,
+   "ust_10y_pct": 1.9863,
+   "trading_days": 64,
+   "spread_pp": 1.7138,
+   "pct_term_frm_30": 84.0,
+   "pct_term_frm_15": 13.1,
+   "pct_arm": 2.9
+  },
+  {
+   "year": 2013,
+   "quarter": 3,
+   "nmdb_rate_pct": 4.4,
+   "ust_10y_pct": 2.7066,
+   "trading_days": 64,
+   "spread_pp": 1.6934,
+   "pct_term_frm_30": 82.5,
+   "pct_term_frm_15": 13.6,
+   "pct_arm": 3.9
+  },
+  {
+   "year": 2013,
+   "quarter": 4,
+   "nmdb_rate_pct": 4.5,
+   "ust_10y_pct": 2.7442,
+   "trading_days": 62,
+   "spread_pp": 1.7558,
+   "pct_term_frm_30": 83.2,
+   "pct_term_frm_15": 13.2,
+   "pct_arm": 3.6
+  },
+  {
+   "year": 2014,
+   "quarter": 1,
+   "nmdb_rate_pct": 4.5,
+   "ust_10y_pct": 2.7654,
+   "trading_days": 61,
+   "spread_pp": 1.7346,
+   "pct_term_frm_30": 83.2,
+   "pct_term_frm_15": 12.0,
+   "pct_arm": 4.8
+  },
+  {
+   "year": 2014,
+   "quarter": 2,
+   "nmdb_rate_pct": 4.4,
+   "ust_10y_pct": 2.621,
+   "trading_days": 63,
+   "spread_pp": 1.779,
+   "pct_term_frm_30": 82.6,
+   "pct_term_frm_15": 11.9,
+   "pct_arm": 5.5
+  },
+  {
+   "year": 2014,
+   "quarter": 3,
+   "nmdb_rate_pct": 4.3,
+   "ust_10y_pct": 2.4995,
+   "trading_days": 64,
+   "spread_pp": 1.8005,
+   "pct_term_frm_30": 83.7,
+   "pct_term_frm_15": 11.4,
+   "pct_arm": 4.9
+  },
+  {
+   "year": 2014,
+   "quarter": 4,
+   "nmdb_rate_pct": 4.2,
+   "ust_10y_pct": 2.276,
+   "trading_days": 62,
+   "spread_pp": 1.924,
+   "pct_term_frm_30": 83.9,
+   "pct_term_frm_15": 11.5,
+   "pct_arm": 4.6
+  },
+  {
+   "year": 2015,
+   "quarter": 1,
+   "nmdb_rate_pct": 4.0,
+   "ust_10y_pct": 1.9689,
+   "trading_days": 61,
+   "spread_pp": 2.0311,
+   "pct_term_frm_30": 85.0,
+   "pct_term_frm_15": 11.6,
+   "pct_arm": 3.4
+  },
+  {
+   "year": 2015,
+   "quarter": 2,
+   "nmdb_rate_pct": 4.0,
+   "ust_10y_pct": 2.1644,
+   "trading_days": 64,
+   "spread_pp": 1.8356,
+   "pct_term_frm_30": 85.7,
+   "pct_term_frm_15": 10.9,
+   "pct_arm": 3.4
+  },
+  {
+   "year": 2015,
+   "quarter": 3,
+   "nmdb_rate_pct": 4.2,
+   "ust_10y_pct": 2.2231,
+   "trading_days": 64,
+   "spread_pp": 1.9769,
+   "pct_term_frm_30": 85.4,
+   "pct_term_frm_15": 10.9,
+   "pct_arm": 3.7
+  },
+  {
+   "year": 2015,
+   "quarter": 4,
+   "nmdb_rate_pct": 4.1,
+   "ust_10y_pct": 2.1905,
+   "trading_days": 62,
+   "spread_pp": 1.9095,
+   "pct_term_frm_30": 85.8,
+   "pct_term_frm_15": 10.9,
+   "pct_arm": 3.2
+  },
+  {
+   "year": 2016,
+   "quarter": 1,
+   "nmdb_rate_pct": 4.1,
+   "ust_10y_pct": 1.9143,
+   "trading_days": 61,
+   "spread_pp": 2.1857,
+   "pct_term_frm_30": 86.5,
+   "pct_term_frm_15": 11.0,
+   "pct_arm": 2.5
+  },
+  {
+   "year": 2016,
+   "quarter": 2,
+   "nmdb_rate_pct": 3.9,
+   "ust_10y_pct": 1.7502,
+   "trading_days": 64,
+   "spread_pp": 2.1498,
+   "pct_term_frm_30": 86.8,
+   "pct_term_frm_15": 10.6,
+   "pct_arm": 2.6
+  },
+  {
+   "year": 2016,
+   "quarter": 3,
+   "nmdb_rate_pct": 3.8,
+   "ust_10y_pct": 1.5644,
+   "trading_days": 64,
+   "spread_pp": 2.2356,
+   "pct_term_frm_30": 86.9,
+   "pct_term_frm_15": 10.4,
+   "pct_arm": 2.7
+  },
+  {
+   "year": 2016,
+   "quarter": 4,
+   "nmdb_rate_pct": 3.9,
+   "ust_10y_pct": 2.1387,
+   "trading_days": 61,
+   "spread_pp": 1.7613,
+   "pct_term_frm_30": 87.4,
+   "pct_term_frm_15": 10.1,
+   "pct_arm": 2.4
+  },
+  {
+   "year": 2017,
+   "quarter": 1,
+   "nmdb_rate_pct": 4.3,
+   "ust_10y_pct": 2.4466,
+   "trading_days": 62,
+   "spread_pp": 1.8534,
+   "pct_term_frm_30": 86.3,
+   "pct_term_frm_15": 10.3,
+   "pct_arm": 3.5
+  },
+  {
+   "year": 2017,
+   "quarter": 2,
+   "nmdb_rate_pct": 4.3,
+   "ust_10y_pct": 2.261,
+   "trading_days": 63,
+   "spread_pp": 2.039,
+   "pct_term_frm_30": 86.2,
+   "pct_term_frm_15": 9.9,
+   "pct_arm": 3.9
+  },
+  {
+   "year": 2017,
+   "quarter": 3,
+   "nmdb_rate_pct": 4.2,
+   "ust_10y_pct": 2.2414,
+   "trading_days": 63,
+   "spread_pp": 1.9586,
+   "pct_term_frm_30": 86.8,
+   "pct_term_frm_15": 9.7,
+   "pct_arm": 3.4
+  },
+  {
+   "year": 2017,
+   "quarter": 4,
+   "nmdb_rate_pct": 4.2,
+   "ust_10y_pct": 2.3715,
+   "trading_days": 62,
+   "spread_pp": 1.8285,
+   "pct_term_frm_30": 87.7,
+   "pct_term_frm_15": 9.3,
+   "pct_arm": 3.0
+  },
+  {
+   "year": 2018,
+   "quarter": 1,
+   "nmdb_rate_pct": 4.5,
+   "ust_10y_pct": 2.7585,
+   "trading_days": 61,
+   "spread_pp": 1.7415,
+   "pct_term_frm_30": 86.2,
+   "pct_term_frm_15": 8.4,
+   "pct_arm": 5.4
+  },
+  {
+   "year": 2018,
+   "quarter": 2,
+   "nmdb_rate_pct": 4.8,
+   "ust_10y_pct": 2.9206,
+   "trading_days": 64,
+   "spread_pp": 1.8794,
+   "pct_term_frm_30": 87.4,
+   "pct_term_frm_15": 8.3,
+   "pct_arm": 4.3
+  },
+  {
+   "year": 2018,
+   "quarter": 3,
+   "nmdb_rate_pct": 4.8,
+   "ust_10y_pct": 2.9238,
+   "trading_days": 63,
+   "spread_pp": 1.8762,
+   "pct_term_frm_30": 87.6,
+   "pct_term_frm_15": 8.5,
+   "pct_arm": 3.9
+  },
+  {
+   "year": 2018,
+   "quarter": 4,
+   "nmdb_rate_pct": 5.0,
+   "ust_10y_pct": 3.0411,
+   "trading_days": 61,
+   "spread_pp": 1.9589,
+   "pct_term_frm_30": 86.1,
+   "pct_term_frm_15": 8.8,
+   "pct_arm": 5.1
+  },
+  {
+   "year": 2019,
+   "quarter": 1,
+   "nmdb_rate_pct": 4.8,
+   "ust_10y_pct": 2.653,
+   "trading_days": 61,
+   "spread_pp": 2.147,
+   "pct_term_frm_30": 87.1,
+   "pct_term_frm_15": 8.6,
+   "pct_arm": 4.4
+  },
+  {
+   "year": 2019,
+   "quarter": 2,
+   "nmdb_rate_pct": 4.4,
+   "ust_10y_pct": 2.3389,
+   "trading_days": 63,
+   "spread_pp": 2.0611,
+   "pct_term_frm_30": 88.2,
+   "pct_term_frm_15": 8.6,
+   "pct_arm": 3.2
+  },
+  {
+   "year": 2019,
+   "quarter": 3,
+   "nmdb_rate_pct": 4.0,
+   "ust_10y_pct": 1.798,
+   "trading_days": 64,
+   "spread_pp": 2.202,
+   "pct_term_frm_30": 88.1,
+   "pct_term_frm_15": 8.9,
+   "pct_arm": 3.0
+  },
+  {
+   "year": 2019,
+   "quarter": 4,
+   "nmdb_rate_pct": 4.0,
+   "ust_10y_pct": 1.7919,
+   "trading_days": 62,
+   "spread_pp": 2.2081,
+   "pct_term_frm_30": 87.6,
+   "pct_term_frm_15": 8.8,
+   "pct_arm": 3.6
+  },
+  {
+   "year": 2020,
+   "quarter": 1,
+   "nmdb_rate_pct": 3.8,
+   "ust_10y_pct": 1.365,
+   "trading_days": 62,
+   "spread_pp": 2.435,
+   "pct_term_frm_30": 88.1,
+   "pct_term_frm_15": 8.1,
+   "pct_arm": 3.7
+  },
+  {
+   "year": 2020,
+   "quarter": 2,
+   "nmdb_rate_pct": 3.5,
+   "ust_10y_pct": 0.6876,
+   "trading_days": 63,
+   "spread_pp": 2.8124,
+   "pct_term_frm_30": 90.2,
+   "pct_term_frm_15": 7.7,
+   "pct_arm": 2.1
+  },
+  {
+   "year": 2020,
+   "quarter": 3,
+   "nmdb_rate_pct": 3.2,
+   "ust_10y_pct": 0.6506,
+   "trading_days": 64,
+   "spread_pp": 2.5494,
+   "pct_term_frm_30": 90.1,
+   "pct_term_frm_15": 8.0,
+   "pct_arm": 1.8
+  },
+  {
+   "year": 2020,
+   "quarter": 4,
+   "nmdb_rate_pct": 3.0,
+   "ust_10y_pct": 0.8645,
+   "trading_days": 62,
+   "spread_pp": 2.1355,
+   "pct_term_frm_30": 90.7,
+   "pct_term_frm_15": 7.2,
+   "pct_arm": 2.1
+  },
+  {
+   "year": 2021,
+   "quarter": 1,
+   "nmdb_rate_pct": 3.0,
+   "ust_10y_pct": 1.3359,
+   "trading_days": 61,
+   "spread_pp": 1.6641,
+   "pct_term_frm_30": 90.4,
+   "pct_term_frm_15": 7.8,
+   "pct_arm": 1.9
+  },
+  {
+   "year": 2021,
+   "quarter": 2,
+   "nmdb_rate_pct": 3.2,
+   "ust_10y_pct": 1.5908,
+   "trading_days": 64,
+   "spread_pp": 1.6092,
+   "pct_term_frm_30": 89.5,
+   "pct_term_frm_15": 8.7,
+   "pct_arm": 1.8
+  },
+  {
+   "year": 2021,
+   "quarter": 3,
+   "nmdb_rate_pct": 3.1,
+   "ust_10y_pct": 1.3248,
+   "trading_days": 64,
+   "spread_pp": 1.7752,
+   "pct_term_frm_30": 89.8,
+   "pct_term_frm_15": 8.2,
+   "pct_arm": 2.0
+  },
+  {
+   "year": 2021,
+   "quarter": 4,
+   "nmdb_rate_pct": 3.2,
+   "ust_10y_pct": 1.5334,
+   "trading_days": 62,
+   "spread_pp": 1.6666,
+   "pct_term_frm_30": 90.6,
+   "pct_term_frm_15": 7.1,
+   "pct_arm": 2.3
+  },
+  {
+   "year": 2022,
+   "quarter": 1,
+   "nmdb_rate_pct": 3.6,
+   "ust_10y_pct": 1.9511,
+   "trading_days": 62,
+   "spread_pp": 1.6489,
+   "pct_term_frm_30": 89.4,
+   "pct_term_frm_15": 7.2,
+   "pct_arm": 3.3
+  },
+  {
+   "year": 2022,
+   "quarter": 2,
+   "nmdb_rate_pct": 4.8,
+   "ust_10y_pct": 2.9326,
+   "trading_days": 62,
+   "spread_pp": 1.8674,
+   "pct_term_frm_30": 88.1,
+   "pct_term_frm_15": 7.2,
+   "pct_arm": 4.7
+  },
+  {
+   "year": 2022,
+   "quarter": 3,
+   "nmdb_rate_pct": 5.3,
+   "ust_10y_pct": 3.1011,
+   "trading_days": 64,
+   "spread_pp": 2.1989,
+   "pct_term_frm_30": 88.3,
+   "pct_term_frm_15": 6.9,
+   "pct_arm": 4.8
+  },
+  {
+   "year": 2022,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.2,
+   "ust_10y_pct": 3.8267,
+   "trading_days": 61,
+   "spread_pp": 2.3733,
+   "pct_term_frm_30": 85.2,
+   "pct_term_frm_15": 6.7,
+   "pct_arm": 8.1
+  },
+  {
+   "year": 2023,
+   "quarter": 1,
+   "nmdb_rate_pct": 6.1,
+   "ust_10y_pct": 3.6463,
+   "trading_days": 62,
+   "spread_pp": 2.4537,
+   "pct_term_frm_30": 85.8,
+   "pct_term_frm_15": 7.2,
+   "pct_arm": 7.0
+  },
+  {
+   "year": 2023,
+   "quarter": 2,
+   "nmdb_rate_pct": 6.2,
+   "ust_10y_pct": 3.5957,
+   "trading_days": 63,
+   "spread_pp": 2.6043,
+   "pct_term_frm_30": 87.7,
+   "pct_term_frm_15": 7.2,
+   "pct_arm": 5.1
+  },
+  {
+   "year": 2023,
+   "quarter": 3,
+   "nmdb_rate_pct": 6.6,
+   "ust_10y_pct": 4.1497,
+   "trading_days": 63,
+   "spread_pp": 2.4503,
+   "pct_term_frm_30": 86.0,
+   "pct_term_frm_15": 7.2,
+   "pct_arm": 6.8
+  },
+  {
+   "year": 2023,
+   "quarter": 4,
+   "nmdb_rate_pct": 7.1,
+   "ust_10y_pct": 4.4471,
+   "trading_days": 62,
+   "spread_pp": 2.6529,
+   "pct_term_frm_30": 84.8,
+   "pct_term_frm_15": 6.0,
+   "pct_arm": 9.1
+  },
+  {
+   "year": 2024,
+   "quarter": 1,
+   "nmdb_rate_pct": 6.5,
+   "ust_10y_pct": 4.1564,
+   "trading_days": 61,
+   "spread_pp": 2.3436,
+   "pct_term_frm_30": 87.5,
+   "pct_term_frm_15": 5.7,
+   "pct_arm": 6.8
+  },
+  {
+   "year": 2024,
+   "quarter": 2,
+   "nmdb_rate_pct": 6.7,
+   "ust_10y_pct": 4.4487,
+   "trading_days": 63,
+   "spread_pp": 2.2513,
+   "pct_term_frm_30": 85.9,
+   "pct_term_frm_15": 5.8,
+   "pct_arm": 8.3
+  },
+  {
+   "year": 2024,
+   "quarter": 3,
+   "nmdb_rate_pct": 6.4,
+   "ust_10y_pct": 3.9547,
+   "trading_days": 64,
+   "spread_pp": 2.4453,
+   "pct_term_frm_30": 88.5,
+   "pct_term_frm_15": 5.7,
+   "pct_arm": 5.8
+  },
+  {
+   "year": 2024,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.2,
+   "ust_10y_pct": 4.2755,
+   "trading_days": 62,
+   "spread_pp": 1.9245,
+   "pct_term_frm_30": 89.2,
+   "pct_term_frm_15": 6.0,
+   "pct_arm": 4.8
+  },
+  {
+   "year": 2025,
+   "quarter": 1,
+   "nmdb_rate_pct": 6.5,
+   "ust_10y_pct": 4.4536,
+   "trading_days": 61,
+   "spread_pp": 2.0464,
+   "pct_term_frm_30": 86.6,
+   "pct_term_frm_15": 6.1,
+   "pct_arm": 7.4
+  },
+  {
+   "year": 2025,
+   "quarter": 2,
+   "nmdb_rate_pct": 6.4,
+   "ust_10y_pct": 4.3618,
+   "trading_days": 62,
+   "spread_pp": 2.0382,
+   "pct_term_frm_30": 87.0,
+   "pct_term_frm_15": 6.4,
+   "pct_arm": 6.6
+  },
+  {
+   "year": 2025,
+   "quarter": 3,
+   "nmdb_rate_pct": 6.3,
+   "ust_10y_pct": 4.2611,
+   "trading_days": 64,
+   "spread_pp": 2.0389,
+   "pct_term_frm_30": 86.8,
+   "pct_term_frm_15": 6.5,
+   "pct_arm": 6.6
+  },
+  {
+   "year": 2025,
+   "quarter": 4,
+   "nmdb_rate_pct": 6.1,
+   "ust_10y_pct": 4.1,
+   "trading_days": 62,
+   "spread_pp": 2.0,
+   "pct_term_frm_30": 86.8,
+   "pct_term_frm_15": 6.2,
+   "pct_arm": 7.1
+  }
+ ]
+}

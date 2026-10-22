@@ -202,9 +202,9 @@
   "unknown_as_relief": {
    "permits_by_bps_type_per_year": {
     "u1": {
-     "p10": 3639,
-     "p50": 6344,
-     "p90": 9885
+     "p10": 3613,
+     "p50": 6340,
+     "p90": 9862
     },
     "u2": {
      "p10": 0,
@@ -228,28 +228,28 @@
     }
    },
    "total_per_year": {
-    "p10": 3704,
-    "p50": 6415,
-    "p90": 10040
+    "p10": 3663,
+    "p50": 6401,
+    "p90": 10015
    },
    "net_homes_added_per_year": {
-    "p10": 3560,
+    "p10": 3552,
     "p50": 6261,
-    "p90": 9768
+    "p90": 9761
    },
    "owner_commissioned_after_lot_limit": {
-    "p10": 819,
-    "p50": 1447,
-    "p90": 2286
+    "p10": 811,
+    "p50": 1427,
+    "p90": 2237
    },
    "before_caps_per_year": {
-    "p10": 3926,
-    "p50": 7286,
-    "p90": 12934
+    "p10": 3894,
+    "p50": 7270,
+    "p90": 12917
    },
    "share_of_county_draws_demand_cap_binds": 0.066,
    "share_of_county_draws_capacity_cap_binds": 0.019,
-   "share_of_county_draws_owner_lot_limit_binds": 0.119,
+   "share_of_county_draws_owner_lot_limit_binds": 0.118,
    "category_2_without_odds_share_of_sf_lots": {
     "adu": 0.1219,
     "lot_split": 0,
@@ -267,19 +267,19 @@
   "unknown_as_by_right": {
    "permits_by_bps_type_per_year": {
     "u1": {
-     "p10": 3105,
-     "p50": 6086,
+     "p10": 3098,
+     "p50": 6061,
      "p90": 10141
     },
     "u2": {
      "p10": 13,
-     "p50": 144,
-     "p90": 809
+     "p50": 145,
+     "p90": 810
     },
     "u34": {
      "p10": 125,
-     "p50": 1086,
-     "p90": 4765
+     "p50": 1087,
+     "p90": 4774
     },
     "u5p": {
      "p10": 0,
@@ -287,34 +287,34 @@
      "p90": 0
     },
     "adu": {
-     "p10": 1089,
-     "p50": 3292,
-     "p90": 6387
+     "p10": 1090,
+     "p50": 3294,
+     "p90": 6388
     }
    },
    "total_per_year": {
-    "p10": 7145,
-    "p50": 11799,
-    "p90": 17365
+    "p10": 7115,
+    "p50": 11794,
+    "p90": 17345
    },
    "net_homes_added_per_year": {
-    "p10": 7023,
-    "p50": 11573,
-    "p90": 16710
+    "p10": 7008,
+    "p50": 11544,
+    "p90": 16706
    },
    "owner_commissioned_after_lot_limit": {
-    "p10": 530,
-    "p50": 1109,
-    "p90": 1997
+    "p10": 526,
+    "p50": 1100,
+    "p90": 1979
    },
    "before_caps_per_year": {
-    "p10": 9902,
-    "p50": 20393,
-    "p90": 35341
+    "p10": 9881,
+    "p50": 20381,
+    "p90": 35328
    },
    "share_of_county_draws_demand_cap_binds": 0.189,
    "share_of_county_draws_capacity_cap_binds": 0.056,
-   "share_of_county_draws_owner_lot_limit_binds": 0.119,
+   "share_of_county_draws_owner_lot_limit_binds": 0.118,
    "category_2_without_odds_share_of_sf_lots": {
     "adu": 0.1219,
     "lot_split": 0,

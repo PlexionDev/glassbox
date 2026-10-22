@@ -247,9 +247,9 @@
    "cells": 402,
    "cells_where_value_exceeds_cost_at_the_median": 21,
    "owner_channel_homes_per_year_statewide": {
-    "p10": 1656,
-    "p50": 2709,
-    "p90": 5021
+    "p10": 1639,
+    "p50": 2640,
+    "p90": 4881
    },
    "counties_where_value_beats_cost_in_most_draws": 12,
    "cap_rule": "per draw: county households × share able to pay for the new home (on its value, as the wanting rate was calibrated) × wanting rate, in draws where an owner's value beats cost on some vacant lot; a quantity that replaces 'build wherever value beats cost' (the cell count above is value over cost only)"

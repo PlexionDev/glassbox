@@ -6,7 +6,8 @@
  *         dropped), and compares its SHA-256 and a short headline summary with the committed golden file
  *         validation/golden/<mode>/run_<fips>.json. Any difference fails, listing the headline numbers that
  *         moved, unless it is accepted with `--accept E-NNN`, which must name an experiment in
- *         validation/experiments.json (the log explains every change to outputs).
+ *         validation/experiments.json (the log explains every change to outputs), or, for a disclosed fix that is not an
+ *         experiment, `--accept D-NNN`, which must name a row of docs/DECISIONS.md.
  * Why:    Tuning changes must never move results silently; same seed = same result is checked on every run.
  * Modes:  fixtures — PA, NH, RI on the committed offline samples (CI, empty environment);
  *         live — PA, NH plus five sample states (CA, TX, FL, OH, WA) on full data (local, `make data-live`).
@@ -55,8 +56,14 @@ function main(): void {
     return;
   }
   if (values.accept) {
-    const log = JSON.parse(readFileSync("validation/experiments.json", "utf8")) as { experiments: { id: string }[] };
-    if (!log.experiments.some((e) => e.id === values.accept)) throw new Error(`--accept ${values.accept}: no such experiment in validation/experiments.json`);
+    // An experiment (E-NNN in validation/experiments.json) or, for a disclosed fix that is not an experiment (D-256), a
+    // decision (D-NNN with its own row in docs/DECISIONS.md).
+    if (/^D-\d{3}$/.test(values.accept)) {
+      if (!readFileSync("docs/DECISIONS.md", "utf8").split("\n").some((l) => l.startsWith(`| ${values.accept} |`))) throw new Error(`--accept ${values.accept}: no such decision in docs/DECISIONS.md`);
+    } else {
+      const log = JSON.parse(readFileSync("validation/experiments.json", "utf8")) as { experiments: { id: string }[] };
+      if (!log.experiments.some((e) => e.id === values.accept)) throw new Error(`--accept ${values.accept}: no such experiment in validation/experiments.json`);
+    }
   }
   mkdirSync(DIR, { recursive: true });
   if (mode === "fixtures") execFileSync("uv", ["run", "--frozen", "python", "-m", "pipeline.run", "--fixtures", "--data-dir", DATA_DIR], { stdio: "ignore" });
