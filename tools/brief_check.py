@@ -79,7 +79,7 @@ LITERALS: dict[str, object] = {
             # D-251: missing-middle cost scaling disclosed as a known limit
             "limit 46",
             # D-252: ADU rate base disclosed as a known limit
-            "limit 47"},
+            "limit 47", "limit 51"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3–6", "2–4"},
