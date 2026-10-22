@@ -12,5 +12,60 @@
  "pushed_to": "origin refs/heads/stageV/p5",
  "pushed_utc": "2026-10-22T02:12:18Z",
  "pushed_et": "2026-10-21 22:12:18 ET",
- "adequacy": {"held_out_episodes": [6, 8], "states": [6, 5], "origin_blocks": [2, 2], "macro_episodes_covered": [3, 2], "pass_possible": false}
+ "adequacy": {
+  "held_out_episodes": [
+   6,
+   8
+  ],
+  "states": [
+   6,
+   5
+  ],
+  "origin_blocks": [
+   2,
+   2
+  ],
+  "macro_episodes_covered": [
+   3,
+   2
+  ],
+  "pass_possible": false
+ },
+ "v2": {
+  "register": "validation/p5/reform_episode_register_v2.json",
+  "register_version": "2.0",
+  "decision": "D-264",
+  "register_sha256": "9f4c047c7f24cf585ff5532f092c18936c02d1b48965f7784d963d722aaf1a86",
+  "scope": "validation/p5/episode_register_v2_scope.json",
+  "scope_commit": "78ce9366",
+  "scope_pushed_utc": "2026-10-22T02:39:13Z",
+  "freeze_commit": "c7a8dc3ed2993d81edceeaf673c5157d30484c58",
+  "pushed_to": "origin refs/heads/stageV/p5",
+  "pushed_utc": "2026-10-22T02:58:28Z",
+  "pushed_et": "2026-10-21 22:58:28 ET",
+  "search_time_utc": [
+   "2026-10-22T02:39Z",
+   "2026-10-22T02:57Z"
+  ],
+  "adequacy": {
+   "held_out_episodes": [
+    7,
+    8
+   ],
+   "states": [
+    7,
+    5
+   ],
+   "origin_blocks": [
+    2,
+    2
+   ],
+   "macro_episodes_covered": [
+    3,
+    2
+   ],
+   "pass_possible": false
+  },
+  "result": "reform comparison INSUFFICIENT EVIDENCE (D-264); Nov 13 rule applies"
+ }
 }
