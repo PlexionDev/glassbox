@@ -114,3 +114,17 @@ The production path was written before the score, so the scored function is the 
 - **Eligible lots.** Within a component, construction history stands in for eligible lots, which the repository does not hold below the county.
 - **Building types in production.** Production county draws are not by building type, so the district baseline uses the all-types rule.
 - **The benchmark's advantages.** Its parameters were fitted on 2010–2019, inside the held-out years, and before 2007 its population shares come from later files.
+
+## 7. Pennsylvania before/after (adoption, 2026-10-22)
+
+**What the figures are.** ADU homes only: the HB 2186 run's `adu_all_types` scenario (accessory dwelling units of every kind: detached, attached and internal), five-year homes added over current law. They are not all housing types. Each figure is a median with its 80% range (p10–p90). E-177 is the population-based split; E-181 is by construction location. Both runs use the same command.
+
+| District | E-177 | E-181 |
+|---|---|---|
+| House 026 (largest move) | 61 (5–294) | 107 (19–400) |
+| House 087 | 40 (7–129) | 37 (5–138) |
+| House 156 | 64 (6–314) | 51 (8–213) |
+| House 019 | 14 (0–51) | 6 (0–44) |
+| Senate 019 (largest Senate move) | 336 (110–990) | 269 (65–850) |
+
+**House:** 156 of 203 medians moved; the median 80% width went from 74 to 65 homes. **Senate:** 45 of 50 medians moved; the median width went from 216 to 215.
