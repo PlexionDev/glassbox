@@ -18,7 +18,10 @@
   "status_at_creation": "pending",
   "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers",
   "upgrade_and_verify": "uv run python -m pipeline.retrocast timestamp-verify austin_home_2023",
-  "upgrade": "uvx --from opentimestamps-client==0.7.2 ots upgrade validation/retrocasts/austin_home_2023/prereg.json.ots",
+  "upgrade": {
+   "status": "bitcoin_attested_unchecked",
+   "checked_at": "2026-10-22T17:24:16+00:00"
+  },
   "verify": "uvx --from opentimestamps-client==0.7.2 ots verify validation/retrocasts/austin_home_2023/prereg.json.ots",
   "info": "uvx --from opentimestamps-client==0.7.2 ots info validation/retrocasts/austin_home_2023/prereg.json.ots"
  },
