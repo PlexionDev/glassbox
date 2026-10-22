@@ -18,7 +18,12 @@ What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag o
         freeze branch. The moved-aside folders stay in outputs/freeze_regenerate/previous for comparison.
 Why:    Published files made before the tag carry a pre-tag code hash (red-team H6), so nobody could tell from them
         which model produced the numbers.
+        Dry run (--dry-run; D-270): the same steps and checks on HEAD with no freeze tag, to rehearse the freeze without
+        creating a tag: the tag check is replaced by a clean-tree check, the bundle tag check is skipped (no tag exists),
+        and the record goes to outputs/freeze_regenerate/dry_run.json, never validation/. The published folders are
+        remade in place: restore them afterwards (`git checkout -- docs/generated/runs app/public/bundles`).
 Usage:  make freeze-regenerate   (only at the freeze; about an hour)
+        make freeze-regenerate-dry-run   (rehearsal; no tag)
 """
 
 from __future__ import annotations
@@ -30,10 +35,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline.freeze_tag import require_freeze_tag
+from pipeline.freeze_tag import require_freeze_tag, tree_clean
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORD = ROOT / "validation/freeze_regeneration.json"
+DRY_RECORD = ROOT / "outputs/freeze_regenerate/dry_run.json"
 PUBLISHED = ("docs/generated/runs", "app/public/bundles")
 STALE = ("outputs/briefs/runs", "outputs/app-runs")
 PREVIOUS = ROOT / "outputs/freeze_regenerate/previous"
@@ -95,8 +101,13 @@ def verify(expected: str, root: Path = ROOT, dirs=PUBLISHED, tag: str | None = N
             "not_regenerated": missing, "pass": checked > 0 and not bad and not untagged and not missing}
 
 
-def main(run=subprocess.run) -> int:
-    tag = require_freeze_tag("make freeze-regenerate")
+def main(run=subprocess.run, dry_run: bool = False) -> int:
+    if dry_run:  # rehearsal without a tag (D-270): everything else as at the freeze
+        if not tree_clean(ROOT):
+            raise SystemExit("freeze-regenerate --dry-run: refused: tracked files differ from HEAD (commit or discard them)")
+        tag = None
+    else:
+        tag = require_freeze_tag("make freeze-regenerate")
     commit = run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     for d in STALE:
         shutil.rmtree(ROOT / d, ignore_errors=True)
@@ -112,14 +123,20 @@ def main(run=subprocess.run) -> int:
         (ROOT / d).mkdir(parents=True, exist_ok=True)
     for cmd in STEPS:
         run(cmd, cwd=ROOT, check=True)
-    res = {"decision": "D-229", "freeze_tag": tag, "commit": commit, **verify(model_code_hash(), tag=tag, before=before)}
-    RECORD.write_text(json.dumps(res, indent=1) + "\n")
+    res = {"decision": "D-229", "freeze_tag": tag, "commit": commit, **verify(model_code_hash(), ROOT, tag=tag, before=before)}
+    record = RECORD
+    if dry_run:
+        res |= {"dry_run": True, "decision": "D-229; dry run D-270", "bundle_tag_check": "skipped: no tag exists in a dry run"}
+        record = DRY_RECORD
+        record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(json.dumps(res, indent=1) + "\n")
     if not res["pass"]:
         raise SystemExit(f"freeze regeneration: {len(res['mismatched'])} published code hashes differ from the tag's model "
-                         f"({res['expected_model_code_sha256']}); see {RECORD.relative_to(ROOT)}")
-    print(f"freeze regeneration at {tag}: {res['hashes_checked']} code hashes match {res['expected_model_code_sha256']}")
+                         f"({res['expected_model_code_sha256']}), {len(res['not_regenerated'])} not remade, {len(res['not_tagged'])} "
+                         f"not tagged; see {record.relative_to(ROOT)}")
+    print(f"freeze regeneration at {tag or 'HEAD (dry run, no tag)'}: {res['hashes_checked']} code hashes match {res['expected_model_code_sha256']}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(dry_run="--dry-run" in sys.argv[1:]))

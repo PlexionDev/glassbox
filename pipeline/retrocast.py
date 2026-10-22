@@ -913,6 +913,12 @@ def prereg(case_id: str) -> None:
     permit_truth = permit_truth_plan(case)  # D-107: before the model runs, so a case on the wrong outcome refuses early
     data = ASOF_ROOT / case_id
     man = json.loads((data / "asof_manifest.json").read_text())
+    if fresh:  # D-270: the protocol v2 registration (P7 section 11), checked before the model runs
+        from pipeline.prereg_fresh import v2_fields, v2_problems
+        fresh["registration_v2"] = v2_fields(case, man["tables"], dt.datetime.now(dt.timezone.utc).date().isoformat(), fresh["freeze_tag"])
+        errs = v2_problems(fresh["registration_v2"], case_id)
+        if errs:
+            raise SystemExit(f"{case_id}: protocol v2 registration check fails: {'; '.join(errs)}")
     run_dir = ROOT / "outputs/retrocasts" / case_id
     cmd = run_command(case, data, run_dir, dest)
 

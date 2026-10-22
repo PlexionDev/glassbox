@@ -115,3 +115,38 @@ def test_every_quoted_run_id_is_generated_and_matches_its_run_file():
     assert found
     names = [c[c.index("-m") + 1] if "-m" in c else c[-1] for c in FR.STEPS]
     assert names.index("pipeline.doc_blocks") < names.index("tools/brief_check.py")
+
+
+def test_dry_run_rehearses_without_a_tag_and_never_writes_the_freeze_record(monkeypatch, tmp_path):
+    """D-270: no tag needed or created; the record goes to outputs/, the bundle tag check is skipped."""
+    monkeypatch.setattr(F, "freeze_tag_at_head", lambda root=None: (_ for _ in ()).throw(AssertionError("tag looked up")))
+    monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
+    monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
+    monkeypatch.setattr(G, "RECORD", tmp_path / "validation/freeze_regeneration.json")
+    monkeypatch.setattr(G, "DRY_RECORD", tmp_path / "outputs/freeze_regenerate/dry_run.json")
+    monkeypatch.setattr(G, "model_code_hash", lambda root=None: "aaaa")
+    ran = []
+
+    def fake_run(cmd, **k):
+        if cmd[:2] == ["git", "rev-parse"]:
+            return subprocess.CompletedProcess(cmd, 0, "c0ffee\n", "")
+        if cmd[:2] == ["git", "ls-files"]:
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        ran.append(cmd)
+        if cmd == G.STEPS[-1]:
+            b = tmp_path / "app/public/bundles/pa"
+            b.mkdir(parents=True, exist_ok=True)
+            (b / "manifest.json").write_text(json.dumps({"model_version": "aaaa", "freeze_tag": "not frozen"}))
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+    assert G.main(run=fake_run, dry_run=True) == 0
+    assert ran == list(G.STEPS)
+    rec = json.loads((tmp_path / "outputs/freeze_regenerate/dry_run.json").read_text())
+    assert rec["dry_run"] and rec["freeze_tag"] is None and rec["pass"]
+    assert not (tmp_path / "validation/freeze_regeneration.json").exists()
+
+
+def test_dry_run_refuses_a_dirty_tree(monkeypatch):
+    monkeypatch.setattr(G, "tree_clean", lambda root=None: False)
+    with pytest.raises(SystemExit, match="dry-run: refused"):
+        G.main(run=lambda *a, **k: (_ for _ in ()).throw(AssertionError("ran")), dry_run=True)
