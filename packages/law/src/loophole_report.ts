@@ -10,7 +10,7 @@
  */
 
 import type { Estimate, Finding, LibraryEntry, BillNo } from "./loopholes.ts";
-import { ALL_TYPES, CLOCK, highBiases, statusText } from "./loopholes.ts";
+import { ALL_TYPES, CLOCK, highBiases, MIDDLE_NOT_ASSESSED, statusText } from "./loopholes.ts";
 
 const h = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const get = (o: any, ptr: string) => ptr.split("/").slice(1).reduce((a, k) => (a == null ? undefined : a[k]), o);
@@ -102,6 +102,9 @@ ${estimatesBody ? `<section>${estimatesBody}</section>` : "<p>Homes at stake: im
 ${per("HB 2186")}
 <h2>SB 1346 (PN 1747)</h2>
 ${per("SB 1346")}
+${findings["HB 2185"] ? `<h2>HB 2185 (PN 2841)</h2>
+<p>${h(MIDDLE_NOT_ASSESSED)} No model run gives these findings an estimate.</p>
+${per("HB 2185")}` : ""}
 </body></html>
 `;
 }

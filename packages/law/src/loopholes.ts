@@ -1,5 +1,6 @@
 /**
- * Loophole finder (durability report; LAW-MOTOR-BUILD.md §5; L5; D-194). Pennsylvania ADU bills for now.
+ * Loophole finder (durability report; LAW-MOTOR-BUILD.md §5; L5; D-194). Pennsylvania ADU bills, and HB 2185 (middle
+ * housing; general categories only, no estimate; D-274).
  *
  * What:   library()    the twelve-category library (data/loopholes.json) resolved against the law snapshots: every case
  *                      and closing clause must exist and contain its quote; output in the §3c loophole record shape;
@@ -94,7 +95,9 @@ export function loopholeRecords(lib: LibraryEntry[], date: string): any[] {
 // --------------------------------------------------------------------------- scan (§5b)
 
 export const BILLS = { "HB 2186": { version: "PN 3373", statute: "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373" },
-  "SB 1346": { version: "PN 1747", statute: "MPC as amended by SB 1346 PN 1747" } } as const;
+  "SB 1346": { version: "PN 1747", statute: "MPC as amended by SB 1346 PN 1747" },
+  // Middle housing (D-274): scanned for the general categories only (MIDDLE_NOT_ASSESSED); no model lever gives it an estimate.
+  "HB 2185": { version: "PN 2841", statute: "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841" } } as const;
 export type BillNo = keyof typeof BILLS;
 export interface Finding { category: string; status: "open" | "partly open" | "closed"; detail: string; bill_clause: string | null; section?: string }
 
@@ -107,7 +110,7 @@ export interface ScanTarget { name: string; clauses: { id: string; text: string;
 
 export function scan(bill: BillNo, snaps: Snap[], lib: LibraryEntry[]): Finding[] {
   const pa = snaps[0]!;
-  if (pa.jurisdiction.abbr !== "PA") throw new Error("the loophole scan of HB 2186 and SB 1346 needs the Pennsylvania snapshot first");
+  if (pa.jurisdiction.abbr !== "PA") throw new Error("the loophole scan of HB 2186, SB 1346 and HB 2185 needs the Pennsylvania snapshot first");
   const ver = BILLS[bill].version;
   const clauses = (pa.records["clause"] ?? []).filter((c) => c.source.endsWith(`:${bill.replace(" ", "")}`) && c.source_version === ver);
   if (!clauses.length) throw new Error(`${bill} ${ver}: no clauses in the snapshot`);
@@ -315,10 +318,11 @@ const tag = (category: string, pending: any, runs: { hb2186: any; sb1346: any },
 };
 
 /** Homes at stake for the open, modeled loopholes; checks that each run file is the one its lever settings describe. */
-export function estimates(findings: Record<BillNo, Finding[]>, runs: { hb2186: any; sb1346: any }, lib: LibraryEntry[], pending = PENDING): Estimate[] {
+export function estimates(findings: Partial<Record<BillNo, Finding[]>>, runs: { hb2186: any; sb1346: any }, lib: LibraryEntry[], pending = PENDING): Estimate[] {
   const out: Estimate[] = [];
-  for (const bill of Object.keys(findings) as BillNo[]) {
-    for (const f of findings[bill]) {
+  // The runs are the two ADU bills'; HB 2185's findings (middle housing) have no model lever and no estimate (D-274).
+  for (const bill of (Object.keys(findings) as BillNo[]).filter((b) => b !== "HB 2185")) {
+    for (const f of findings[bill]!) {
       const m = lib.find((e) => e.id === f.category)!.model;
       // Modeled only where the loophole is fully open (a partly open coverage row, such as counties, is not the
       // cities' exclusion the run models).
@@ -330,13 +334,13 @@ export function estimates(findings: Record<BillNo, Finding[]>, runs: { hb2186: a
         if (!r) throw new Error("run file has no approval_clock_scenario");
         out.push({ bill, category: f.category, kind: "clock_increment", run_ids: [src.run_id], p10: r.p10, p50: r.p50, p90: r.p90,
           note: "Homes a 14-day deemed approval adds (the clock's own increment, summed draw by draw): the homes at stake while review time stays open. Two limits push it low for HB 2186: the model applies the clock only where the MPC reaches (the reach check states the Planning Code reading and its question for counsel), and only to detached ADUs (the benchmark), not the other ADU types.",
-          ...tag(f.category, pending, runs, findings[bill], lib) });
+          ...tag(f.category, pending, runs, findings[bill]!, lib) });
       }
       if (m.kind === "exclusion") {
         const a = get(runs.hb2186, ALL_TYPES), b = get(runs.sb1346, ALL_TYPES);
         out.push({ bill, category: f.category, kind: "difference_of_runs", run_ids: [runs.hb2186.run_id, runs.sb1346.run_id], p10: a.p10 - b.p10, p50: a.p50 - b.p50, p90: a.p90 - b.p90,
           note: "All-types ADU increment with every municipality reached minus the same under the Planning Code's reach, as the reach check reads it with its question for counsel (the pair differs, for this block, only by the exclusion: SB 1346's clock does not change it). The range has no stated coverage level. The middle value is the difference of the two medians; the range is the difference of the 10th and 90th percentiles of the two runs, which share their draws (an approximation: the run files hold quantiles, not draws). Rowhouse and twin lots are not eligible ADU lots in the model, which pushes the figure low, most in Philadelphia.",
-          ...tag(f.category, pending, runs, findings[bill], lib) });
+          ...tag(f.category, pending, runs, findings[bill]!, lib) });
       }
     }
   }

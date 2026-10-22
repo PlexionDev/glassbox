@@ -16,7 +16,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_law_appendix_limits_match_the_model_limits_text():
     doc = json.loads((ROOT / "packages/law/model-limits.json").read_text())
-    entry = doc["missing_middle"]
+    for kind in ("missing_middle", "procedure"):  # 'procedure' (D-274): limit 12 for the lever map's procedural rows
+        _check_entry(doc[kind])
+
+
+def _check_entry(entry: dict) -> None:
     for n, bias in entry["limits"].items():
         title, found = briefs.ma_limit(int(n))
         assert title, n

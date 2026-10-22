@@ -18,7 +18,10 @@
   "status_at_creation": "pending",
   "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers",
   "upgrade_and_verify": "uv run python -m pipeline.retrocast timestamp-verify nh_adu_2017",
-  "upgrade": "uvx --from opentimestamps-client==0.7.2 ots upgrade validation/retrocasts/nh_adu_2017/prereg.json.ots",
+  "upgrade": {
+   "status": "bitcoin_attested_unchecked",
+   "checked_at": "2026-10-22T17:24:21+00:00"
+  },
   "verify": "uvx --from opentimestamps-client==0.7.2 ots verify validation/retrocasts/nh_adu_2017/prereg.json.ots",
   "info": "uvx --from opentimestamps-client==0.7.2 ots info validation/retrocasts/nh_adu_2017/prereg.json.ots"
  },

@@ -115,7 +115,7 @@ law-starter-nh:
 	done
 	uv run --frozen python -m pipeline.law.pdfcheck outputs/law/starter/nh/adu outputs/law/starter/nh/missing_middle
 
-# Pennsylvania durability report (packages/law, L5; D-194): loophole library, scan of HB 2186 and SB 1346, two model runs
+# Pennsylvania durability report (packages/law, L5; D-194): loophole library, scan of HB 2186 and SB 1346 (and of HB 2185, general categories only, no estimate; D-274), two model runs
 # through the documented interface (about 1 min each), homes at stake checked by the R14 validator -> outputs/law/loopholes/.
 # The stored law corpus reproduces its committed text-hash manifests (packages/law/manifests/): raw files against
 # their recorded SHA-256, stored texts against the manifests, and generic adapters rebuilt from raw/ into a scratch
@@ -141,7 +141,7 @@ law-loopholes-nh:
 	node packages/law/src/cli.ts loopholes --state nh --run outputs/law/loopholes/nh/adu/run/run_33.json
 	uv run --frozen python tools/brief_check.py --root outputs/law/loopholes/nh/r14
 
-# Reach and conflict check (packages/law, L6, D-195; L7, D-197): Pennsylvania's HB 2186, SB 1346 and two starter bills ->
+# Reach and conflict check (packages/law, L6, D-195; L7, D-197): Pennsylvania's HB 2186, SB 1346, HB 2185 and two starter bills ->
 # outputs/law/reach/; New Hampshire's two starter bills -> outputs/law/reach/nh/. From the law snapshots only (no model run).
 law-reach:
 	node packages/law/src/cli.ts reach

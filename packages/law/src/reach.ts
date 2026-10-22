@@ -1,9 +1,9 @@
 /**
  * Reach and conflict check (LAW-MOTOR-BUILD.md §6; L6, D-195; New Hampshire L7, D-197).
  *
- * What:   checkTarget(target, snaps) for a bill version (HB 2186 PN 3373, SB 1346 PN 1747) or a starter bill (L4):
+ * What:   checkTarget(target, snaps) for a bill version (HB 2186 PN 3373, SB 1346 PN 1747, HB 2185 PN 2841) or a starter bill (L4):
  *           reach        which local government classes the amended statute covers (the snapshot's reach map:
- *                        Title 53 reading for HB 2186, D-175; the MPC for SB 1346 and the starter bills, D-093),
+ *                        Title 53 reading for HB 2186, D-175, and HB 2185, D-228; the MPC for SB 1346 and the starter bills, D-093),
  *                        with the excluded classes and the home-rule questions for counsel flagged;
  *           conflicts    other statute sections in the snapshot that keep a rule in force which the bill's text may
  *                        contradict (data/pa_conflicts.json; each quote found verbatim in the snapshot), unless the
@@ -45,6 +45,7 @@ export const projectReading = (decision: string) => `project reading (${decision
 export const BILL_STATUTE: Record<string, { version: string; statute: string; kind: "title53" | "mpc"; reading: string }> = {
   "HB 2186": { version: "PN 3373", statute: "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373", kind: "title53", reading: `Title 53 definition, ${projectReading("D-175")}` },
   "SB 1346": { version: "PN 1747", statute: "MPC as amended by SB 1346 PN 1747", kind: "mpc", reading: `MPC definition, ${projectReading("D-093")}` },
+  "HB 2185": { version: "PN 2841", statute: "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841", kind: "title53", reading: `Title 53 definition, ${projectReading("D-228")}` },
 };
 
 export type Target = { kind: "bill"; number: keyof typeof BILL_STATUTE } | { kind: "starter"; bill: StarterBill };
@@ -149,7 +150,7 @@ export function checkTarget(t: Target, snaps: Snap[]): CheckResult {
   const expected = tt.kind === "title53";
   const preemption = expected
     ? { present, expected, status: present ? "present" as const : "absent" as const, confidence: "low",
-        detail: `${present ? "Express preemption language is present." : "No express preemption of local ordinances (the bill's 'may not supersede' refers to deed restrictions and covenants)."} ${pc.title53_convention.note}` }
+        detail: `${present ? "Express preemption language is present." : `No express preemption of local ordinances${/may not supersede/i.test(tt.text) ? " (the bill's 'may not supersede' refers to deed restrictions and covenants)" : ""}.`} ${String(pc.title53_convention.note).replace("{bill}", tt.name.split(" PN ")[0]!)}` }
     : { present, expected, status: present ? "present" as const : "absent, not expected" as const, confidence: "low",
         detail: `${present ? "Express preemption language is present." : "No express preemption language."} ${pc.mpc_convention.note}` };
   return { target: tt.name, statute: tt.statute, reading: tt.reading,

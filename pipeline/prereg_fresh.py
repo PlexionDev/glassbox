@@ -17,7 +17,8 @@ What:   Raleigh (raleigh_missing_middle_2021) and Grand Rapids (grand_rapids_hou
           run --model T   the freeze-time command (`make prereg-fresh MODEL=T`). Refuses, before any model run,
                           unless T is an annotated model-freeze-* tag on HEAD, checklist items 5-9 are marked done
                           (validation/freeze_checklist.json) and item 10 is not, the tree is clean, each case's
-                          definition is approved (no "proposed" status), neither case was ever pre-registered, each
+                          definition is approved (no "proposed" status), each case's effect donor list is committed
+                          under the committed effect spec (D-274), neither case was ever pre-registered, each
                           as-of folder matches its committed record and holds no sealed row, and each refit matches
                           its record and the code it came from is unchanged, and each case's protocol v2 fields
                           (validation/retrocasts/fresh_v2_fields.json; prereg.json `registration_v2`) pass P7's
@@ -501,6 +502,31 @@ def gate_v2(case: dict, rec: dict, freeze_tag: str | None, registered: str) -> d
     return reg
 
 
+EFFECT_DONORS = "effect_donors.json"
+
+
+def gate_effect_donors(case_id: str, spec: dict, case: dict | None = None) -> dict:
+    """D-274: the case's donor list (pipeline/fresh_effect.py donors, pre-period rows only) is committed, unchanged,
+    built under the committed effect spec and from pre-period years only; its SHA-256 and commit are recorded."""
+    rel = f"validation/retrocasts/{case_id}/{EFFECT_DONORS}"
+    path = _root() / rel
+    if not path.exists():
+        raise Refused(f"{case_id}: no {rel}: build the donor list from pre-period rows (`uv run python -m pipeline.fresh_effect donors {case_id}`) and commit it before pre-registering (D-274)")
+    if not _git("ls-files", rel) or _git("status", "--porcelain", "--", rel):
+        raise Refused(f"{case_id}: {rel}: commit it (unchanged) before pre-registering (D-274)")
+    rec = json.loads(path.read_text())
+    if rec.get("case_id") != case_id or rec.get("spec_sha256") != spec["sha256"]:
+        raise Refused(f"{case_id}: {rel} was not built for this case under the committed effect spec (D-274)")
+    if not rec.get("pool") or not rec.get("synthetic_control_donors") or int(rec["pre_period"][1]) >= int(rec["reform_year"]):
+        raise Refused(f"{case_id}: {rel} is empty or reaches past the pre-period (D-274)")
+    if case is not None and int(rec["reform_year"]) != dt.date.fromisoformat(case["reform_date"]).year:
+        raise Refused(f"{case_id}: {rel} was built for another reform year than the case file's (D-274)")
+    excl = _root() / "validation/retrocasts/fresh_donor_exclusions.json"
+    if "exclusions_sha256" in rec and (not excl.exists() or rec["exclusions_sha256"] != sha256_file(excl)):
+        raise Refused(f"{case_id}: {rel} was built under another reform exclusion list (D-274)")
+    return {"path": rel, "sha256": sha256_file(path), "commit": _git("log", "-1", "--format=%H", "--", rel)}
+
+
 def gate_clean() -> None:
     dirty = _git("status", "--porcelain")
     if dirty:
@@ -645,7 +671,8 @@ def email_text(model: str, tag_commit: str, branch: str, pushed_at: str, regs: l
                   f"  Path: {r['path']}",
                   f"  P10 / P50 / P90: {q['p10']} / {q['p50']} / {q['p90']}",
                   f"  SHA-256: {r['sha256']}"] + ([f"  Effect-estimation spec: {r['effect_spec']['path']} (SHA-256 {r['effect_spec']['sha256']}, commit {r['effect_spec']['commit']})"]
-                                                    if r.get("effect_spec") else []) + [""]
+                                                    if r.get("effect_spec") else []) \
+            + ([f"  Effect donor list: {r['effect_donors']['path']} (SHA-256 {r['effect_donors']['sha256']}, commit {r['effect_donors']['commit']})"] if r.get("effect_donors") else []) + [""]
     return "\n".join(lines)
 
 
@@ -660,6 +687,7 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
     branch = _git("symbolic-ref", "--short", "HEAD")
     R.ASOF_ROOT = asof_root()
     cases = [gate_case(c) for c in CASE_IDS]
+    donors = {c["id"]: gate_effect_donors(c["id"], effect_spec, c) for c in cases}
     records = {c["id"]: gate_asof(c) for c in cases}
     for c in cases:
         gate_refit(c, records[c["id"]])
@@ -698,7 +726,7 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
         if problems:
             raise Refused(f"{case_id}: pre-registration check failed ({', '.join(problems)}); nothing committed")
         regs.append({"case_id": case_id, "path": str(p.relative_to(_root())), "sha256": sha256_file(p), "forecast_80pct": pre["forecast_80pct"],
-                     "effect_spec": effect_spec})
+                     "effect_spec": effect_spec, "effect_donors": donors[case_id]})
     shutil.rmtree(hold)
     day = now().date().isoformat()
     _ai_log_row(day, f"Pre-registered {', '.join(CASE_IDS)} from {model} with `make prereg-fresh`", "freeze gates passed; prereg.json fresh fields checked")
@@ -724,6 +752,7 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
     summary = {"model": model, "branch": branch, "prereg_commit": commit, "pushed_at": pushed_at, "proof_commit": proof_commit,
                "timestamped": stamped, "email": str(email.relative_to(_root())), "email_sha256": sha256_file(email),
                "prereg_sha256": {r["case_id"]: r["sha256"] for r in regs}, "effect_spec": regs[0]["effect_spec"] if regs else None,
+               "effect_donors": {r["case_id"]: r["effect_donors"] for r in regs},
                "ots": "recorded pending; scoring requires the upgraded proof committed and pushed (timestamp-verify; D-229)"}
     print(json.dumps(summary, indent=1))
     print(f"The email text ({summary['email']}) holds the forecast ranges for Paul only; do not print it (D-157).")
@@ -758,6 +787,7 @@ def status() -> list[dict]:
     rows.append({"what": "pass/fail rule fixed with its four conditions (D-083)", "ready": bool(rule.get("interval_score_80_better_than_distribution")), "detail": ""})
     for case_id in CASE_IDS:
         check(f"{case_id}: case file present, definition approved, never pre-registered", lambda: gate_case(case_id) and "ok")
+        check(f"{case_id}: effect donor list committed, pre-period only (D-274)", lambda: gate_effect_donors(case_id, gate_effect_spec())["sha256"][:12])
         path = R.CASES / f"{case_id}.json"
         if not path.exists():
             continue
@@ -824,6 +854,7 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
     specs = {CASE_IDS[0]: ("2020-12-31", "2021-08-05", "9900100", "99001", 2021, 2021), CASE_IDS[1]: ("2018-12-17", "2018-12-18", "9900200", "99002", 2019, 2018)}
     (v / "retrocasts/fresh_effect_spec.json").write_text(json.dumps({"common": {k: "synthetic" for k in EFFECT_SPEC_KEYS},
                                                                     "cases": {c: {"region": "synthetic"} for c in CASE_IDS}}, indent=1))
+    spec_sha = sha256_file(v / "retrocasts/fresh_effect_spec.json")
     (v / "retrocasts/fresh_cases.json").write_text(json.dumps({
         "cases": [{"id": c, "exposure": {"rows": [], "note": "synthetic"}} for c in CASE_IDS], "pass_fail_rule": rule,
         "sealed_places": [{"case_id": c, "geoid": s[2], "first_sealed_year": s[5]} for c, s in specs.items()]}, indent=1))
@@ -842,6 +873,10 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
         for i, name in enumerate(REFIT_FILES):
             (d / name).write_text(json.dumps({"synthetic": i}) + "\n")
         (d / "overlay.yaml").write_text(f"version: retrocast-refit-{c}\nparameters: []\n")
+        ry = int(reform[:4])
+        (d / EFFECT_DONORS).write_text(json.dumps({"case_id": c, "spec_sha256": spec_sha, "pre_period": [2000, ry - 1], "reform_year": ry,
+                                                   "pool": [{"key": "99synthetic", "pre_mean": 10.0, "log_distance": 0.0}],
+                                                   "synthetic_control_donors": {"main": ["99synthetic"]}}, indent=1) + "\n")
     git("add", ".")
     git("commit", "-q", "-m", "synthetic base")
     # As-of folders (git-ignored) and their records, committed.

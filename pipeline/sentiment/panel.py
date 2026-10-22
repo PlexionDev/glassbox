@@ -120,7 +120,7 @@ def build() -> dict:
         p = pulse_last.get(f)
         if p and p["yes"] + p["no"] > 0:
             row["readings"]["behind_on_housing_payments"] = {"value": r(100 * p["no"] / (p["yes"] + p["no"])), "date": f"{p['dates'][0]} to {p['dates'][1]}",
-                                                             "note": "survey ended September 2024", "source": "census_household_pulse"}
+                                                             "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out", "source": "census_household_pulse"}
         last, cur, ch = views_12m(wiki["series"].get(f"state:{f}", {}), wlast)
         if cur is not None:
             row["readings"]["article_views"] = {"value": cur, "change_pct": r(ch), "date": f"12 months to {last}", "source": "wikimedia_pageviews"}
@@ -156,7 +156,7 @@ def build() -> dict:
     if pulse_last.get("US"):
         p = pulse_last["US"]
         nat["behind_on_housing_payments"] = {"value": r(100 * p["no"] / (p["yes"] + p["no"])), "date": f"{p['dates'][0]} to {p['dates'][1]}",
-                                             "note": "survey ended September 2024", "source": "census_household_pulse"}
+                                             "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out", "source": "census_household_pulse"}
     sources = {}
     for sid in USED:
         vdir = DATA / sid / json.loads((DATA / sid / "latest.json").read_text())["vintage"]
@@ -174,7 +174,7 @@ def build() -> dict:
                 "job_postings": "Indeed Job Postings Index, seasonally adjusted, 1 Feb 2020 = 100; change in index points over about one year",
                 "expected_home_price_change": "median expected change in home prices over the next 12 months, percent (SCE, monthly)",
                 "behind_on_housing_payments": "percent of adults in renter or mortgaged-owner households not caught up on last month's payment (computed from HPS Housing Tables 1a and 1b)",
-                "article_views": "English Wikipedia page views of the article, last 12 complete months; change versus the 12 months before, percent",
+                "article_views": "English Wikipedia page views of the article, last 12 complete months; change versus the 12 months before, percent. Views fell in every state shown over this window, a platform-wide decline rather than a local signal",
                 "probability_of_buying_3y": "median reported percent chance of buying a home within three years (SCE Housing Survey)"},
             "national": nat, "states": states, "metros": metros, "sources": sources,
             "district_metros": {"rule": f"a district shows a metro only when at least {int(CLEAN_SHARE * 100)}% of its population lies in one metro's counties "
