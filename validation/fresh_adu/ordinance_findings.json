@@ -17,9 +17,10 @@
    "source": "https://www.grandrapidsmi.gov/media/crwjbapb/agenda-action-request-dec-2018.pdf (SHA-256 3f97ce70dad93716758fe979c33690498d8ef18afbf6b83a2e178eeb6ab33296; a compiled agenda packet, comparison pages dated 2018-12-20)"
   },
   "raleigh_missing_middle_2021": {
-   "changed_adu_rules": "not settled",
-   "why": "the official TC-5-20 ordinance documents are on hosts the source guard refuses (blob storage robots.txt HTTP 400) or that refuse the project's script (raleighnc.gov, HTTP 403), and the UDO site's pages do not show TC-5-20's changes; nothing was substituted. A web-search summary of the TC-05-20 council document mentions an ADU paragraph; that is unverified and not used. Settling it needs a person's browser reading of the adopted ordinance (263-TC-451) and of TC-20-21, which is in the scored bundle.",
-   "for_the_browser_reader": "a web-search summary (unverified, not used) said the TC-05-20 council document has an ADU paragraph (one ADU per lot regardless of district density) and that TC-20-21 allowed ADUs on townhouse lots and two ADUs near planned frequent transit; check these against the adopted texts"
+   "changed_adu_rules": "partly",
+   "how": "Ordinance (2021) 263 TC 451, TC-5-20 Missing Middle Housing, adopted 2021-07-06, effective 2021-08-05 (underlined new, struck deleted): Section 2 amends UDO 1.5.2.F.2 so one accessory dwelling unit per lot with a Detached House (single-unit living) or an Attached House (two-unit living) is permitted regardless of underlying density and, newly, regardless of minimum lot size, minimum lot area per dwelling unit or minimum site area per dwelling unit designations; Section 3 strikes the duplicate ADU sentence from 1.5.2.B (Lot Area), consolidated into 1.5.2.F.2. No other ADU text in the ordinance (whole document searched). ADUs were legalised earlier and separately: TC-3-17 (917-TC-412, effective 2019-05-20) and TC-16-19 (117-TC-432, effective 2020-07-22), both before the as-of date 2020-12-31. TC-20-21 (in the scored bundle) not read.",
+   "source": "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR22/TC-05-20-ORD.pdf, SHA-256 c2fe012c9d02a8e3a215b65e51095fa691378ae6ae477899deacf01148bd0ce3, 581,738 bytes, fetched 2026-10-22 by the coordinator by hand with Paul's written approval after the source guard refused the host (robots.txt unreadable); archived in the release archive; the section text was re-read from this file here (pdftotext)",
+   "superseded": "D-261's 'not settled'"
   }
  }
 }
