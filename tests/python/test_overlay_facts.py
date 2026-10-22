@@ -119,7 +119,7 @@ def test_archive_search_refuses_before_any_fetch(tmp_path, monkeypatch):
 def test_d261_ordinance_findings_recorded_in_both_drafts():
     f = json.loads((ROOT / "validation/fresh_adu/ordinance_findings.json").read_text())["findings"]
     assert f["grand_rapids_housing_now_2018"]["changed_adu_rules"] == "partly"
-    assert f["raleigh_missing_middle_2021"]["changed_adu_rules"] == "partly"  # D-266
+    assert f["raleigh_missing_middle_2021"]["changed_adu_rules"] == "partly"  # D-265
     assert "1.5.2.F.2" in (ROOT / "validation/fresh_adu/raleigh_missing_middle_2021_prereg_DRAFT.md").read_text()
     src = json.loads((ROOT / "validation/fresh_adu/ordinance_sources.json").read_text())["cases"]
     assert "refused" in src["raleigh_missing_middle_2021"]["docs"]["TC-5-20 (ordinance 263-TC-451) text change as presented to City Council"]
