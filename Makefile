@@ -261,7 +261,7 @@ freeze-regenerate:
 	uv run --frozen python -m pipeline.freeze_regenerate
 
 # Rehearsal of the same steps and checks without a tag (D-270): record in outputs/freeze_regenerate/dry_run.json;
-# restore the published folders afterwards (git checkout -- docs/generated/runs app/public/bundles).
+# restore the remade files afterwards (git checkout -- docs app/public/bundles && git clean -fd -- docs/generated app/public/bundles).
 freeze-regenerate-dry-run:
 	uv run --frozen python -m pipeline.freeze_regenerate --dry-run
 

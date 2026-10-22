@@ -150,3 +150,12 @@ def test_dry_run_refuses_a_dirty_tree(monkeypatch):
     monkeypatch.setattr(G, "tree_clean", lambda root=None: False)
     with pytest.raises(SystemExit, match="dry-run: refused"):
         G.main(run=lambda *a, **k: (_ for _ in ()).throw(AssertionError("ran")), dry_run=True)
+
+
+def test_district_shapes_are_remade_before_the_bundles():
+    """D-270: the dry run found the district bundles' shapes.json and districts.json not remade (they come from
+    outputs/app-districts, which no step wrote)."""
+    i = G.STEPS.index(["node", "app/scripts/build-bundles.ts", "--run"])
+    shapes = [k for k, c in enumerate(G.STEPS) if "districts.app_shapes" in c]
+    states = {G.STEPS[k][G.STEPS[k].index("--state") + 1] for k in shapes}
+    assert shapes and max(shapes) < i and states == {"PA", "NH"}

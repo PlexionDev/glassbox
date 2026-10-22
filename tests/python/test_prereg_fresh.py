@@ -500,7 +500,7 @@ def test_refuses_before_any_model_run_when_the_v2_fields_fail(syn):
     repo = syn()
     p = repo / F.V2_FIELDS
     spec = json.loads(p.read_text())
-    spec["common"]["gate"] = "noninferiority"  # a gated single case: P7 needs declared tests and a reachable PASS
+    spec["common"]["gate"] = "noninferiority"  # v2 gating: against D-273 (D-083 decides) and unreachable under P7
     p.write_text(json.dumps(spec))
     _commit_and_tag(repo, "model-freeze-9")
     _refused(repo, "protocol v2 registration check fails", "model-freeze-9")
@@ -517,3 +517,11 @@ def test_the_real_cases_v2_fields_pass_without_reading_a_value():
         not_rt = [t for t, v in rec["tables"].items() if v["status"] != "real_time"]
         assert reg["vintage_label"] == ("revised-history diagnostic" if not_rt else "strict")
         assert reg["draft"]["sha256"] == F.sha256_file(R.ROOT / reg["draft"]["path"])
+
+
+def test_v2_never_gates_d083_decides():
+    """Paul 2026-10-22 (D-273): D-083's rule is the verdict; v2 is reported beside it."""
+    rec = json.loads((R.CASE_OUT / F.CASE_IDS[0] / F.RECORD).read_text())
+    reg = F.v2_fields(R.load_case(F.CASE_IDS[0]), rec["tables"], "2026-10-22", None)
+    assert reg["gate"] == "report_only" and reg["gating"] == [] and "D-083" in reg["verdict"]
+    assert any("never gating" in e for e in F.v2_problems({**reg, "gating": ["A"]}, F.CASE_IDS[0]))

@@ -458,7 +458,7 @@ def v2_fields(case: dict, tables: dict, registered: str, freeze_tag: str | None)
         "experiment": own["experiment"], "registered": registered, "decision": spec["decision"], "blind_test": common["blind_test"],
         "label": common["label"], "label_basis": common["label_basis"], "supplied_paths": [],
         "vintage_label": "revised-history diagnostic" if not_rt else "strict", "vintage_basis": {"rule": common["vintage_rule"], "tables_not_real_time": not_rt},
-        "gate": common["gate"], "gate_basis": common["gate_basis"], "scoreboards": common["scoreboards"], "gating": common["gating"],
+        "verdict": common["verdict"], "gate": common["gate"], "gate_basis": common["gate_basis"], "scoreboards": common["scoreboards"], "gating": common["gating"],
         "candidate": common["candidate"] + (f" ({freeze_tag})" if freeze_tag else ""), "benchmark": common["benchmark"],
         "test_set": {"outcome": f"{case['outcome']['source']}; quantity {case['forecast']['measure']} at {case['forecast']['geography']} level",
                      "origins": [int(case["as_of_date"][:4])], "horizon_years": last - first + 1, "scored_years": list(range(first, last + 1)),
@@ -478,9 +478,12 @@ def v2_fields(case: dict, tables: dict, registered: str, freeze_tag: str | None)
 
 
 def v2_problems(reg: dict, case_id: str) -> list[str]:
-    """P7's registration check, plus the case binding (the held-out episode is this case)."""
+    """P7's registration check, plus the case binding (the held-out episode is this case) and the ruling that D-083's rule
+    decides while v2 is reported beside it (D-273)."""
     from pipeline import protocol_v2 as P2
     errs = P2.check_registration(reg, P2.load_protocol(_root()))
+    if reg.get("gate") != "report_only" or reg.get("gating"):  # Paul 2026-10-22 (D-273): D-083 decides, v2 shown beside
+        errs.append("the fresh cases' v2 fields are reported beside the D-083 verdict, never gating (gate report_only, gating [])")
     eps = (reg.get("holdout") or {}).get("episodes") or [{}]
     if len(eps) != 1 or eps[0].get("id") != case_id:
         errs.append(f"the held-out episode must be {case_id}")

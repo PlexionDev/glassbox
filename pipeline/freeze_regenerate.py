@@ -9,7 +9,8 @@ What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag o
           3. the published run extracts and the briefs with their PDFs (pipeline.briefs --extract), the generated blocks of
              the hand-written documents, run IDs included (pipeline.doc_blocks; D-234), all checked by R14/R16
              (tools/brief_check.py), and the nested-reach test on the remade bill runs (it may not be skipped);
-          4. the app bundles (app/scripts/build-bundles.ts --run), after removing the old app runs.
+          4. the app bundles (app/scripts/build-bundles.ts --run), after removing the old app runs, with the district
+             shapes and tables they copy remade first (districts.app_shapes, PA and NH; D-270).
         The published folders (docs/generated/runs, app/public/bundles) are moved aside first, so every published file
         must be remade at the tag: one that is not fails the step (it would be a stale file). Then every
         model_code_sha256 in them must equal the hash of model/src at the tag (the same hash cli/run.ts writes) and
@@ -21,7 +22,8 @@ Why:    Published files made before the tag carry a pre-tag code hash (red-team 
         Dry run (--dry-run; D-270): the same steps and checks on HEAD with no freeze tag, to rehearse the freeze without
         creating a tag: the tag check is replaced by a clean-tree check, the bundle tag check is skipped (no tag exists),
         and the record goes to outputs/freeze_regenerate/dry_run.json, never validation/. The published folders are
-        remade in place: restore them afterwards (`git checkout -- docs/generated/runs app/public/bundles`).
+        remade in place, and so are the briefs (docs/generated) and the generated blocks of the hand-written documents: restore
+        them afterwards (`git checkout -- docs app/public/bundles && git clean -fd -- docs/generated app/public/bundles`).
 Usage:  make freeze-regenerate   (only at the freeze; about an hour)
         make freeze-regenerate-dry-run   (rehearsal; no tag)
 """
@@ -55,6 +57,10 @@ STEPS = (
     [sys.executable, "-m", "pipeline.doc_blocks"],  # D-234: the hand-written documents' generated blocks, run IDs included
     [sys.executable, "tools/brief_check.py"],
     ["env", "GLASSBOX_REQUIRE_BILL_RUNS=1", "node", "--test", "tests/model/district-increments.test.ts"],
+    # D-270 (found by the dry run): the district bundles copy shapes.json and districts.json from outputs/app-districts,
+    # which no step made, so a fresh freeze worktree could not remake them; remade here from data/processed/districts.
+    [sys.executable, "-m", "districts.app_shapes", "--state", "PA"],
+    [sys.executable, "-m", "districts.app_shapes", "--state", "NH"],
     ["node", "app/scripts/build-bundles.ts", "--run"],
 )
 

@@ -1,12 +1,15 @@
 {
  "description": "Protocol v2 fields of the two fresh-case pre-registrations (docs/VALIDATION-PROTOCOL-V2.md section 11: `make prereg-fresh` writes registration files, so they carry the v2 fields). pipeline/prereg_fresh.py `v2_fields` builds each case's `registration_v2` object from this file, the case file, the as-of record and validation/protocol_v2.json; `make prereg-fresh` refuses before any model run unless it passes pipeline.protocol_v2 check_registration. Settings only: no forecast, outcome or sealed value is here or read to build it.",
- "decision": "D-270 (proposed; Paul's ruling needed on the experiment ids, the gate and the label before the freeze-3 tag)",
+ "decision": "D-270; verdict rule per Paul's ruling of 2026-10-22 (recorded as D-273): D-083 decides, protocol v2 shown beside it (D-243); experiment ids and label await Paul's ruling",
  "common": {
   "label": "historical_forecast",
   "label_basis": "the forecast uses only inputs cut at the as-of date (pipeline.retrocast build); no realized path after it is supplied",
+  "verdict": "the D-083 four-condition rule (`pass_fail_rule` in prereg.json) is the deciding verdict; these v2 fields and scores are reported beside it and never gate (Paul, 2026-10-22, D-273; D-243). The effect-estimation specification, its difference-in-differences gate included, stays as registered (validation/retrocasts/fresh_effect_spec.json)",
   "gate": "report_only",
-  "gate_basis": "one held-out reform episode per case is below protocol v2's reform-episode minimum (8 episodes in 5 states), so no v2 scoreboard verdict can be a PASS; the verdict is the pre-registered D-083 four-condition rule (`pass_fail_rule`), reported beside the v2 scores (weighted interval score and its decomposition, median log error, 80% coverage) as a single-case result",
-  "scoreboards": ["A"],
+  "gate_basis": "report_only by ruling (D-273): D-083 decides; v2 is shown beside it. Also, one held-out reform episode per case is below protocol v2's reform-episode minimum (8 episodes in 5 states), so no v2 scoreboard verdict could be a PASS",
+  "scoreboards": [
+   "A"
+  ],
   "gating": [],
   "blind_test": "P9",
   "candidate": "production at the model-freeze-3 tag, as-of run with the case's approved overlay (case facts only, D-253, D-255)",
@@ -18,8 +21,14 @@
    "experiment": "E-182",
    "draft": "validation/fresh_adu/raleigh_missing_middle_2021_prereg_DRAFT.md",
    "place_specific_exceptions": [
-    {"category": "statute_scope", "what": "overlay case facts from the ordinance: pre-reform parking minimum 2 spaces per home (UDO Sec. 7.1.2.C; D-210); unit cap 2 homes (TC-5-20, case pin middle_max_units; D-252)"},
-    {"category": "data_gap", "what": "ADU component omitted: the scored 2-4 unit total has no ADU term, so no scored number changes (D-261); TC-5-20 changed ADU rules only partly (Sections 2 and 3; D-265)"}
+    {
+     "category": "statute_scope",
+     "what": "overlay case facts from the ordinance: pre-reform parking minimum 2 spaces per home (UDO Sec. 7.1.2.C; D-210); unit cap 2 homes (TC-5-20, case pin middle_max_units; D-252)"
+    },
+    {
+     "category": "data_gap",
+     "what": "ADU component omitted: the scored 2-4 unit total has no ADU term, so no scored number changes (D-261); TC-5-20 changed ADU rules only partly (Sections 2 and 3; D-265)"
+    }
    ],
    "disclosures": [
     "Omitting the ADU response would likely bias the forecast low; as built, the low bias is limited to ADU activity Census records as new 2-4 unit buildings (D-257, D-261)",
@@ -30,8 +39,14 @@
    "experiment": "E-183",
    "draft": "validation/fresh_adu/grand_rapids_housing_now_2018_prereg_DRAFT.md",
    "place_specific_exceptions": [
-    {"category": "statute_scope", "what": "unit cap 4 homes (Housing NOW! bundle, case pin middle_max_units; D-252)"},
-    {"category": "data_gap", "what": "ADU component omitted: no California ADU permit data was published before 2018-12-17 (D-257); the scored 2-4 unit total has no ADU term (D-261)"}
+    {
+     "category": "statute_scope",
+     "what": "unit cap 4 homes (Housing NOW! bundle, case pin middle_max_units; D-252)"
+    },
+    {
+     "category": "data_gap",
+     "what": "ADU component omitted: no California ADU permit data was published before 2018-12-17 (D-257); the scored 2-4 unit total has no ADU term (D-261)"
+    }
    ],
    "disclosures": [
     "Omitting the ADU response would likely bias the forecast low; as built, the low bias is limited to ADU activity Census records as new 2-4 unit buildings (D-257, D-261)",
