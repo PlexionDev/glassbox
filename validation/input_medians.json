@@ -2768,13 +2768,13 @@
   {
    "id": "vg_mortgage_spread_over_10y",
    "file": "assumptions/value_gap.yaml",
-   "label": "30-year mortgage rate minus the 10-year Treasury yield",
+   "label": "Mortgage rate on new home-purchase loans minus the 10-year Treasury yield",
    "units": "percentage points",
    "distribution": "triangular",
-   "stated_central": 1.8,
-   "distribution_centre": 1.8,
-   "draw_median": 1.936675,
-   "shift_pct": 7.6
+   "stated_central": 2.0,
+   "distribution_centre": 2.0,
+   "draw_median": 2.052277,
+   "shift_pct": 2.6
   },
   {
    "id": "vg_front_end_dti",

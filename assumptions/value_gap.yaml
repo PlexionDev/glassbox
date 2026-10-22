@@ -28,17 +28,17 @@ parameters:
     last_reviewed: 2026-10-15
 
   - id: vg_mortgage_spread_over_10y
-    label: "30-year mortgage rate minus the 10-year Treasury yield"
-    value: 1.8
-    distribution: { type: triangular, min: 1.5, mode: 1.8, max: 2.6 }
+    label: "Mortgage rate on new home-purchase loans minus the 10-year Treasury yield"
+    value: 2.0
+    distribution: { type: triangular, min: 1.6, mode: 2.0, max: 2.6 }
     units: percentage points
-    source: "Freddie Mac Primary Mortgage Market Survey (via FRED, MORTGAGE30US) and Federal Reserve H.15; Glassbox calculation"
+    source: "FHFA National Mortgage Database, new residential mortgage statistics (average contract rate, all home-purchase loans, national, quarterly) and U.S. Treasury daily 10-year par yields; Glassbox calculation (pipeline/mortgage_spread.py, validation/mortgage_spread.json)"
     citation: >-
-      Monthly 2000-01 to 2026-10: mean 1.89, median 1.77, 5th–95th percentile 1.46–2.65 points; 2023 peak 2.84; recent months 1.87–2.10. Freddie Mac data used with attribution; only derived statistics are published (the series is not re-hosted).
+      Quarterly 2000Q1 to 2025Q4 (104 quarters): mean 2.07, median 2.04, 5th–95th percentile 1.61–2.63 points; 2008Q4 peak 3.07; 2025 quarters 2.00–2.05. Rule: min = 5th percentile, mode = median, max = 95th percentile, each rounded to 0.1 point. NMDB gives no rate by loan term, so the average includes 15-year fixed and adjustable-rate loans. Re-derived from federal public-domain data on 2026-10-21 (D-256; docs/DISCLOSURES.md).
     rationale: >-
       Mortgage rate = the run's 10-year Treasury + this spread; it sets what a median-income household can afford.
     evidence: derived
-    last_reviewed: 2026-10-15
+    last_reviewed: 2026-10-21
 
   - id: vg_front_end_dti
     label: "Share of income a household spends on housing payments (front-end debt-to-income)"

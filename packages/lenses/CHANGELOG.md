@@ -2,6 +2,10 @@
 
 The lenses package has its own version, independent of the forecasting model and the law package (LENSES-MOTOR-BUILD.md §4).
 
+## 0.5.0 addendum — 2026-10-21 (D-256)
+
+- Citation wording only; no threshold or value changed: `lender_spread` (2.0, judgment) now cites, for scale, the model's mortgage spread re-derived from FHFA's National Mortgage Database (2.0 points; D-256). The D-250 note below that no allowed second source was found for it is superseded.
+
 ## 0.5.0 addendum — 2026-10-21 (D-250)
 
 - Citation wording only; no threshold, value or color changed:

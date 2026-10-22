@@ -9579,7 +9579,7 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "b18086eaccf5",
+ "run_id": "5cf10b70ed46",
  "scenarios": [
   {
    "counties": [
@@ -12975,7 +12975,7 @@
     "p50": 138036
    }
   ],
-  "cache": "outputs/cache/sensitivity_42_41025d3fedfe6ce3.json",
+  "cache": "outputs/cache/sensitivity_42_d3d00208a92ba332.json",
   "computed_for": "[[\"allow-rail-only-tod\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
   "scenarios": {
    "adu": {
@@ -14081,8 +14081,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9088610,
-  "full_run_sha256": "8d316895affdef501a2ff0c1b0e770f4dde6d4d7eef50e7899be505a8516f58c",
+  "full_run_bytes": 9088614,
+  "full_run_sha256": "371db19634524a77671b11af4e7b8c8d4288fe41f397dd273f3ee62a39ec4675",
   "remake": "make briefs-runs"
  }
 }
