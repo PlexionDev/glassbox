@@ -6390,6 +6390,22 @@
    "decisions": "D-267, D-268",
    "decision": "not registered",
    "note": "Not registered: the P7 adequacy check failed (held-out reform episodes 7 of 8; pass_possible false). Never scored. Disclosed future work (Model and Assumptions limit 51)."
+  },
+  {
+   "id": "E-181",
+   "date": "2026-10-22",
+   "stage": "P2.7 district allocation by construction location (D-269; Paul 2026-10-22)",
+   "title": "District allocation by construction location (P2 item 7): mean shares from where homes were built, by building type, and measured allocation errors; judged on test (i), allocation given the actual county totals, against E-177 at the county margins",
+   "hypothesis": "Paul (2026-10-22): 'P2.7: approve all three recommendations: exclude 2020-24 from the held-out data; judge it on test (i), allocation given true county totals, and disclose that; use county margins for place rows (interval score within 1%, coverage within 2 points).' Allocating a county's homes by where homes were built before, with errors measured one window earlier, is no worse than E-177's population-based split on independently observed place permits.",
+   "role": "validation",
+   "change": "See the registration's change (validation/registrations/e181_registration.json): applied to district results only on adoption. Scorer pipeline/district_allocation_e181.py; split cli/district-split-e181.ts; design docs/P2-DISTRICTS.md.",
+   "decisions": "D-269",
+   "expected": "Held-out origins 1999-2014 (outcome years 2000-2019), places wholly inside one state House district: WIS no more than 1% worse than E-177 on all-types and building-type rows, and 80% coverage no more than 2 points further from 80% (one-sided 95% upper bounds).",
+   "rule": "PASS (adopt) only if the three protocol v2 non-inferiority tests pass (WIS all types and by building type, margin 1%; coverage all types, margin 2 points) and every hard condition holds (D-229 on the Pennsylvania bill runs at p10/p50/p90; districts add to county and state per draw; county and state golden fields byte-identical). Otherwise FAIL and E-177 stays. Scored once; nothing changed after the score.",
+   "registered": "2026-10-22",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e181_registration.json",
+   "decision": "pending"
   }
  ]
 }

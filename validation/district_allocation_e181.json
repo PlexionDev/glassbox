@@ -1,0 +1,8 @@
+{
+ "experiment": "E-181",
+ "decision": "D-269",
+ "registration": "validation/registrations/e181_registration.json",
+ "method": "pipeline/district_allocation_e181.py; cli/district-split-e181.ts residualSplit; cli/district-allocation-e181.ts",
+ "constants": {"A": 5.0, "B": 1.0, "spread": 1.1, "band_edges": [1, 5, 25, 125], "min_bin": 50, "sims": 2000, "seed": 181, "min_total": 20},
+ "adopted": false
+}

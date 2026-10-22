@@ -1,0 +1,237 @@
+{
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.0",
+ "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+ "experiment": "E-181",
+ "decision": "D-269",
+ "registered": "2026-10-22",
+ "title": "P2.7: district allocation by construction location (MODEL-V2-SPEC P2 item 7), test (i): allocation given the actual county totals",
+ "ruling": "Paul (2026-10-22), verbatim: \"P2.7: approve all three recommendations: exclude 2020-24 from the held-out data; judge it on test (i), allocation given true county totals, and disclose that; use county margins for place rows (interval score within 1%, coverage within 2 points). Register only after the P7 feasibility check passes, push the registration before scoring, and score once.\"",
+ "label": "conditional_hindcast",
+ "supplied_paths": [
+  "the actual five-year county totals (the sum of the BPS permits of the county's places in the split, over the outcome window), by building type"
+ ],
+ "vintage_label": "revised-history diagnostic",
+ "vintage_note": "BPS place files as published now; the 2007 file is the first with FIPS place and population: for windows starting before 2007 the FIPS place code and (benchmark only) the population come from the 2007-2024 files through the BPS 6-digit ID (population: the earliest positive value)",
+ "gate": "noninferiority",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "scoreboard_note": "scoreboard A's metrics (WIS on log(units + 1), 80% coverage) on place rows inside counties: each tested place's five-year BPS permits, by building type (1, 2, 3-4, 5+) and in all",
+ "candidate": "E-181: mean shares from where homes were built (by building type, five-year history with a ten-year prior, A = 5, B = 1) and measured allocation errors one window earlier (percentile grids by type, county density class and expected-homes band, widened 10%), split by cli/district-split-e181.ts residualSplit (pipeline/district_allocation_e181.py)",
+ "benchmark": "E-177 (adopted): hurdle and Dirichlet split on start-year population shares, parameters of validation/district_allocation_e177.json unchanged; on building-type rows the same E-177 split (fitted on all types) is applied to the type's county total, the hurdle on p x the type total",
+ "test_set": {
+  "outcome": "BPS annual place files: each tested place's permits (units) over the five outcome years, by building type and in all, given the county total",
+  "origins": [
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014
+  ],
+  "horizon_years": 5,
+  "last_outcome_year": 2019,
+  "rows": 82811,
+  "state_fips": [
+   "01",
+   "02",
+   "04",
+   "05",
+   "06",
+   "08",
+   "09",
+   "10",
+   "12",
+   "13",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "27",
+   "28",
+   "29",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "54",
+   "55",
+   "56"
+  ],
+  "rows_note": "tested places (all-types rows) summed over the origins, counted from identifiers, 12-month reports and populations only; the scored rows are those in counties whose window total is 20 or more (a filter on the supplied total), so fewer; building-type rows come in addition",
+  "groups": {},
+  "units": "places (FIPS place code) whose 2020 census blocks with people lie wholly inside one state House district, with a 12-month report in each outcome year, in counties with 2 or more places of the split; the split runs over the county's places in the window's start-year file that link to a 2007-2024 row and have a population",
+  "unlinked_note": "keyed by origin (the start-year file is origin + 1): start-year rows of places with no 2007-2024 row (identifiers only); they cannot be placed, and are left out of the split, of the county total and of the test (both methods)",
+  "unlinked_start_year_rows_by_origin": {
+   "1999": 499,
+   "2000": 475,
+   "2001": 456,
+   "2002": 460,
+   "2003": 399,
+   "2004": 95,
+   "2005": 16
+  }
+ },
+ "holdout": {
+  "unit": "origin_block",
+  "episodes": [],
+  "states": [],
+  "years": "origins 1999-2014: outcome years 2000-2019; inputs from 1990 (the error grids of origins 1999-2003 are measured at origins 1994-1998, whose ten-year prior is cut at 1990: 5-9 years)",
+  "excluded": "2020-2024 is development data, not held out (Paul, 2026-10-22): E-172, E-175, E-176 and E-177 were scored on it and E-177's method was chosen after seeing it"
+ },
+ "development": {
+  "episodes": [],
+  "states": [],
+  "years": [
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "what": "the development run (origin 2019, outcome years 2020-2024; validation/p2/e181_development.json) chose the error model and its spread; it reads 2005-2019 place permits as inputs, as the rule does at any origin; no held-out window was scored. Its variants and their numbers are listed there and in docs/P2-DISTRICTS.md"
+ },
+ "margins": {
+  "wis_county": {
+   "value": 0.01,
+   "scale": "relative"
+  },
+  "cov_county": {
+   "value": 2,
+   "scale": "absolute"
+  }
+ },
+ "noninferiority": [
+  {
+   "id": "totals_wis",
+   "metric": "wis",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "wis_county",
+   "rows": "place rows, all building types"
+  },
+  {
+   "id": "mix_wis",
+   "metric": "wis",
+   "subset": "building_type",
+   "level": "county",
+   "margin": "wis_county",
+   "rows": "place rows by building type (1, 2, 3-4, 5+)"
+  },
+  {
+   "id": "totals_cov",
+   "metric": "coverage",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "cov_county",
+   "rows": "place rows, all building types"
+  }
+ ],
+ "level_note": "place rows are judged at the county margins (Paul, 2026-10-22): interval score within 1%, coverage within 2 points",
+ "reported_not_gated": {
+  "bias": "change in |median log error|, place rows, all building types (cap 0.02)",
+  "calibration": "80% coverage pooled, by building type and by county density class, both methods (no calibration gate: Paul's gate is the three margins above)",
+  "test_ii": "the full county-plus-district forecast: the same places and splits with the county total drawn from the saved production back-test (data/eval/cycle_bias, origins 2005-2014, all building types; a lognormal on log(units + 1) through its median and 80% range, times the places' share of the county's permits in the five years up to the origin). Not gated: Paul (2026-10-22) judges P2.7 on test (i), and those saved forecasts give 2 independent periods (all building types only), under the 4 a PASS needs"
+ },
+ "hard_conditions": [
+  "D-229: in the Pennsylvania bill runs at production settings with the E-181 split applied, zero State House or Senate districts where SB 1346's ADU all-types homes exceed HB 2186's, at p10, p50 and p90 (tests/model/district-increments.test.ts)",
+  "per draw, every county's district parts add to the county draw and the districts add to the state draw, in every run (checks.districts_sum_to_state_per_draw, allocation_uncertainty.districts_sum_to_county_per_draw)",
+  "the golden runs' county and state fields byte-identical with the split applied, in both golden modes (field diff)"
+ ],
+ "rule": "PASS (adopt) only if all three non-inferiority tests PASS under protocol v2 (one-sided 95% upper bound of the deterioration, moving-block bootstrap over origins, below the margin) AND every hard condition holds. Otherwise FAIL: E-177 stays. Scored once; nothing changed after the score.",
+ "change": "On adoption only (validation/district_allocation_e181.json records pass and adopted: true; cli/run.ts): the district split of every county draw (each scenario's increment, both chambers) becomes cli/district-split-e181.ts residualSplit, with (a) mean shares of each district part from where homes were built: each BPS place's mean share (all types; history 2021-2025 with the 2016-2025 prior, A = 5, B = 1) spread over the district parts of its 2020 blocks with people by block population, and the county's remaining share (townships and other places with no FIPS place code in the block file, county permit offices) spread by the 2020 population of the county's blocks outside those places; (b) errors measured on the rule at origin 2020 (outcome years 2021-2025), all types, by county density class and band, widened 10%; (c) affected municipalities and eligible opportunities: in a D-229 basis county the outside and inside components are split separately with their masses fixed at the run's reach share (single-family detached homes outside the basis places for lot-based scenarios, all homes otherwise; ACS B25024), as under E-177, and a run that excludes places splits only over the parts it reaches; within a component, construction history stands in for eligible lots, which the repository does not hold below the county (disclosed); (d) common random numbers: each part's uniform keyed by chamber, county, component, district and draw, shared by every scenario and bill of a run; (e) a new district field, baseline homes permitted over the five years (p10, p50, p90), the county baseline draws split the same way (all building types: county draws are not by type). County and state figures do not change. The label lifted under E-177 stays lifted, with ADOPTED_DISTRICT_SPLIT = E-181.",
+ "place_specific_exceptions": [
+  {
+   "category": "statute_scope",
+   "what": "D-229 basis places (Pittsburgh 4261000 in Allegheny 42003, Philadelphia 4260000 in 42101): in those counties each method splits the outside and inside components separately, each component's mass fixed at the method's own shares (candidate: the sum of its mean shares m over the component; benchmark: the sum of start-year population shares, as in E-177); a one-place component gets its mass. In production the masses are the run's reach share (registered change)"
+  }
+ ],
+ "seed": 181,
+ "sims_per_task": 2000,
+ "disclosures": [
+  "test (i) supplies the actual county totals: it tests the allocation alone, not the county forecast (Paul, 2026-10-22)",
+  "2020-2024 excluded from the held-out data and used for development",
+  "the benchmark's parameters were fitted on 2010-2019 (E-176), inside the held-out years: an in-sample advantage for the benchmark only",
+  "for windows starting before 2007 the benchmark's population shares come from the place's earliest positive 2007+ population (later information, again favouring the benchmark)",
+  "BPS figures of places that did not report all 12 months are imputed by Census; tested places reported all 12 months in every outcome year, while county totals include imputed figures",
+  "townships and other minor civil divisions have no FIPS place code in the BPS files and the block file has no county-subdivision field, so they are never tested places; in production their share is spread by population",
+  "the county density class is the model's (ACS 2020-2024), used alike for both methods; counties missing from it (old county codes) count as rural",
+  "the development run (origin 2019) read 2005-2019 place permits as its inputs (history and the error window); those years are outcome years of held-out origins 2000-2014; no held-out window was scored or looked at",
+  "the error grids of origins 1999-2003 use a shortened ten-year prior (from 1990)",
+  "the finalize step (D-229 on the Pennsylvania bill runs, per-draw sums, golden field diff) and the production split in cli/district-increments.ts and cli/run.ts are written after the score, held to the registered `change` text; any choice the text leaves open is listed in the result record; the hard conditions are mechanical checks"
+ ],
+ "commands": [
+  "uv run --frozen python -m pipeline.district_allocation_e181 score (once; refuses on uncommitted scorer or registration changes, or a HEAD not on origin/stageV/p2-districts; records the commit and the registration SHA-256)",
+  "finalize (written after the score, as disclosed): D-229 on the Pennsylvania bill runs, per-draw sums, golden field diff"
+ ],
+ "adequacy": {
+  "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+  "independent_periods": 4,
+  "macro_episodes_touched": [
+   "M1992",
+   "M2001",
+   "M2002",
+   "M2006",
+   "M2012"
+  ],
+  "components": [
+   {
+    "component": "time_series",
+    "can_meet_minimums": true,
+    "counts": {
+     "independent_periods": {
+      "have": 4,
+      "need": 4
+     },
+     "macro_episodes_covered": {
+      "have": 5,
+      "need": 3
+     },
+     "states": {
+      "have": 43,
+      "need": 10
+     },
+     "rows": {
+      "have": 82811,
+      "need": 200
+     }
+    },
+    "notes": []
+   }
+  ],
+  "pass_possible": true
+ }
+}
