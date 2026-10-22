@@ -1,6 +1,6 @@
 {
  "id": "p5_episode_register_rule",
- "version": "1.0",
+ "version": "1.1",
  "decision": "D-262",
  "written": "2026-10-21",
  "what": "The inclusion rule for the frozen reform-episode register that P5 and P6 hold out (docs/MODEL-V2-SPEC.md P5, P7; docs/VALIDATION-PROTOCOL-V2.md sections 5, 6, 10, 13). Committed before any episode is classified. The register itself is validation/p5/reform_episode_register.json.",
@@ -23,14 +23,15 @@
   "adopted": "the date the law was signed, or the ordinance adopted (final passage)",
   "effective": "the date the permission applies to applications in the affected area: the statutory or ordinance effective date, or the compliance deadline where a state mandate gives localities until a later date, whichever is later",
   "reform_year": "the calendar year of the effective date",
-  "post_years": "reform_year + 1 through 2025 (the last observed BPS year), cut at a repeal year; at least 3 (protocol_v2.json holdout.min_post_years), so reform_year <= 2022",
+  "post_years": "reform_year + 1 through min(reform_year + 5, 2025): the five outcome years a five-year forecast issued at the reform year scores (scoreboard A's five-year horizon; the protocol's own example episode), cut at a repeal year; at least 3 (protocol_v2.json holdout.min_post_years), so reform_year <= 2022",
   "earliest": "reform_year >= 1995, so a baseline fitted to the outcome series (from 1990) has at least five pre-reform years"
  },
  "affected_area": "the places where the legal change applies, from the law's own scope text; held-out area (protocol section 5): a statewide reform holds out its whole state (market state); a city or county reform holds out its county (market county). A city-county consolidated government is its county.",
  "sources": {
   "allowed": "official text only: the legislature's or the government's own site (session law, enrolled bill, chaptered act, ordinance as adopted, official code with history notes), fetched by script only through pipeline.law.access.Gate (terms excerpt hash and robots checked in the same run, AI-agent rules honoured) and pipeline.http (pipeline/source_access.py guard), and archived byte for byte with its SHA-256 (pipeline/release_archive.py)",
   "banned": "the restricted sources of RULES-GATE R12 (tools/rules config restricted_patterns; named in docs/P5-EPISODE-REGISTER.md), the Freddie Mac rule (D-250), Fannie Mae materials, and any host whose terms or robots bar automated access. Private code publishers are not official sources here.",
-  "no_source": "an episode whose official text cannot be archived under these rules is excluded, with the reason"
+  "no_source": "an episode whose official text cannot be archived under these rules is excluded, with the reason",
+  "dates_from": "dates come from the archived official text; where the adopted ordinance text leaves a date blank or does not state it, an official government page or document of the same government that states it (council record, city page, staff document) is used and named as such"
  },
  "where_candidates_come_from": [
   "validation/protocol_v2.json reform_episode_catalog (ids, reform years and statuses kept as the catalog states them)",
@@ -53,11 +54,18 @@
   "6. sealed county-years (validation/sealed_county_years.json) inside the held-out area and post years: excluded",
   "7. not an episode (see not_an_episode) or outside the six families: excluded",
   "8. too recent (reform_year > 2022) or too early (reform_year < 1995): excluded, protocol_status too_recent where the catalog says so",
-  "9. overlap between candidates (same held-out area, overlapping post years): a statewide episode is kept over a local one; among episodes of the same level the earlier is kept; the other is excluded",
+  "9. overlap between candidates (same held-out area, overlapping post years), applied among the episodes that pass every other rule (an excluded episode displaces none): a statewide episode is kept over a local one; among episodes of the same level the earlier is kept; the other is excluded",
   "10. no archivable official source: excluded",
   "11. the effective year from the law's text differs from the protocol catalog's reform_year for a catalog id: excluded until the catalog is corrected by decision (the registration check compares with the catalog)"
  ],
  "qualified": "an episode stays eligible with protocol_status candidate_qualified when it needs a declared qualification that is a holdout or geography rule, not an outcome rule (a county removed for a tuning overlap, a declared bridge for a change in BPS geography); the qualification is written before freezing",
  "freeze": "the register is committed and pushed to origin before any P5 fit or score; the push time is recorded in the register's freeze record and in docs/DECISIONS.md. After freezing it is append-only: any change is a new register version under a new decision, and a registration names the version it uses",
- "adequacy": "after freezing, pipeline.protocol_v2 adequacy is run on a draft holding the eligible episodes (validation/p5/adequacy_draft.json); the minimum counts are those of protocol_v2.json and are not changed (Paul, D-262)"
+ "adequacy": "after freezing, pipeline.protocol_v2 adequacy is run on a draft holding the eligible episodes (validation/p5/adequacy_draft.json); the minimum counts are those of protocol_v2.json and are not changed (Paul, D-262)",
+ "amendments": [
+  {
+   "version": "1.1",
+   "date": "2026-10-21",
+   "why": "Made after the legal research had begun and before any outcome was read (none was read at any point). (a) Post years: version 1.0 said 'through 2025' for every episode; the protocol scores five-year totals from each origin and its example episode uses five post years, so the window is now the five years after the reform year, cut at 2025. This was noticed from the episode structure only: with every window running to 2025, leave-one-macro-episode-out could never be met. (b) Rule 9 applies only among episodes that pass every other rule (1.0 left the order ambiguous). (c) Dates may come from an official page of the same government where the archived ordinance leaves them blank. None of these changes moves an episode between eligible and excluded except through those rules as written here."
+  }
+ ]
 }
