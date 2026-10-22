@@ -2,7 +2,7 @@
  * Floor clause of the starter bills (Paul's ruling, 2026-10-22; D-276).
  *
  * What:   addFloorClause() adds one express clause to each starter bill's operative section: the section sets minimum
- *         standards, a local ordinance may be more permissive, and a conflicting local provision is void to the extent
+ *         standards, a local ordinance may be more permissive, and a more restrictive local provision is void to the extent
  *         of the conflict. Pennsylvania: a new lettered subsection of the section the bill adds (MPC § 603.2 or
  *         § 603.3), in that section's own form (a 'Heading.--' lead where its other subsections have one). New
  *         Hampshire: a new numbered paragraph of the amended RSA section (a new part inserting it after the last
@@ -20,8 +20,8 @@ export const FLOOR_CAVEAT = "The floor clause (minimum standards; a more permiss
 
 /** The clause text in each state's form. */
 export function floorText(state: "PA" | "NH", label: string, heading: boolean): string {
-  if (state === "PA") return `(${label}) ${heading ? "Minimum standards.--" : ""}The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that conflicts with this section is void to the extent of the conflict.`;
-  return `${label}. The provisions of this section are minimum requirements. A municipality may adopt an ordinance or regulation that is more permissive than this section. Any municipal ordinance or regulation that conflicts with this section shall be void to the extent of the conflict.`;
+  if (state === "PA") return `(${label}) ${heading ? "Minimum standards.--" : ""}The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that is more restrictive than this section is void to the extent of the conflict.`;
+  return `${label}. The provisions of this section are minimum requirements. A municipality may adopt an ordinance or regulation that is more permissive than this section. Any municipal ordinance or regulation that is more restrictive than this section shall be void to the extent of the conflict.`;
 }
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];

@@ -110,7 +110,7 @@
       "new": true
      },
      {
-      "text": "V. The provisions of this section are minimum requirements. A municipality may adopt an ordinance or regulation that is more permissive than this section. Any municipal ordinance or regulation that conflicts with this section shall be void to the extent of the conflict.",
+      "text": "V. The provisions of this section are minimum requirements. A municipality may adopt an ordinance or regulation that is more permissive than this section. Any municipal ordinance or regulation that is more restrictive than this section shall be void to the extent of the conflict.",
       "clause": "template:floor_clause (D-276)",
       "provision": "floor_clause",
       "new": true
@@ -453,7 +453,7 @@
      "id": "floor_clause",
      "lever": "missing_middle",
      "mapping": "default",
-     "description": "Floor clause: minimum standards, more permissive local rules allowed, conflicting local provisions void to the extent of the conflict; the run applies the permission everywhere it reaches at once, as the clause states (D-276; template wording, a question for counsel)."
+     "description": "Floor clause: minimum standards, more permissive local rules allowed, more restrictive local provisions void to the extent of the conflict; the run applies the permission everywhere it reaches at once, as the clause states (D-276; template wording, a question for counsel)."
     },
     {
      "id": "nh_reach",
@@ -814,6 +814,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "d52b210a394989521786fd4b1a0f137691ca0645205ff995766a9c94f4f06ce0",
- "html_sha256": "fa7a83a50211a9b208007306b1084ab27db1df80dff4e68698e2ae7a854e95bb"
+ "docx_sha256": "6661aa14f03ccdb4d64f2652ca100271d74ee385f24349c60ee6b14e87026c85",
+ "html_sha256": "99c670c4ec4cafbe36dcd32705c0c3f9382a1eb02701f6cf77a605c8be1a0de1"
 }

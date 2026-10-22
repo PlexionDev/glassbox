@@ -105,7 +105,7 @@
     "lead": "New Paragraph; Accessory Dwelling Units; Minimum Standards. Amend RSA 674:72 by inserting after paragraph XIII the following new paragraph:",
     "paras": [
      {
-      "text": "XIV. The provisions of this section are minimum requirements. A municipality may adopt an ordinance or regulation that is more permissive than this section. Any municipal ordinance or regulation that conflicts with this section shall be void to the extent of the conflict.",
+      "text": "XIV. The provisions of this section are minimum requirements. A municipality may adopt an ordinance or regulation that is more permissive than this section. Any municipal ordinance or regulation that is more restrictive than this section shall be void to the extent of the conflict.",
       "clause": "template:floor_clause (D-276)",
       "provision": "floor_clause",
       "new": true
@@ -236,7 +236,7 @@
      "id": "floor_clause",
      "lever": "adu_by_right",
      "mapping": "default",
-     "description": "Floor clause: minimum standards, more permissive local rules allowed, conflicting local provisions void to the extent of the conflict; the run applies the permission everywhere it reaches at once, as the clause states (D-276; template wording, a question for counsel)."
+     "description": "Floor clause: minimum standards, more permissive local rules allowed, more restrictive local provisions void to the extent of the conflict; the run applies the permission everywhere it reaches at once, as the clause states (D-276; template wording, a question for counsel)."
     },
     {
      "id": "adu_types",
@@ -537,6 +537,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "2b8ab44aedf15227ea255338d68ebe38e170c627c5e388eab983e0f7428e9988",
- "html_sha256": "80f0493444fdedd150d11f1cebb5002968fe8799583a7c680d8ccafe060b1bec"
+ "docx_sha256": "938c7dcd4e195852782c085d94009ff11d2c714f5361615dad381d33ef842994",
+ "html_sha256": "860c15a5e2e8a95033765db083647b3885fdb5926d7e1c4b8fcfc59126250ae7"
 }

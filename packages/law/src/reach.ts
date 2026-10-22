@@ -75,7 +75,7 @@ function targetText(t: Target, pa: Snap): { name: string; text: string; statute:
 
 /** D-276: a starter's express floor clause, as the preemption line states it (template wording, for counsel). */
 const FLOOR = /void to the extent of the conflict/i;
-const floorNote = (text: string) => FLOOR.test(text) ? " The bill carries an express floor clause (its provisions are minimum standards; more permissive local rules are allowed; a conflicting local provision is void to the extent of the conflict; template wording, D-276): whether it displaces conflicting local rules, including under home rule charters, is a question for counsel." : "";
+const floorNote = (text: string) => FLOOR.test(text) ? " The bill carries an express floor clause (its provisions are minimum standards; more permissive local rules are allowed; a more restrictive local provision is void to the extent of the conflict; template wording, D-276): whether it displaces conflicting local rules, including under home rule charters, is a question for counsel." : "";
 
 function sectionText(pa: Snap, code: string, section: string): string {
   const s = (pa.records["statute_section"] ?? []).find((x) => x.code === code && x.section === section);

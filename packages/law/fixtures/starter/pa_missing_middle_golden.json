@@ -135,7 +135,7 @@
       "new": true
      },
      {
-      "text": "(e) Minimum standards.--The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that conflicts with this section is void to the extent of the conflict.",
+      "text": "(e) Minimum standards.--The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that is more restrictive than this section is void to the extent of the conflict.",
       "clause": "template:floor_clause (D-276)",
       "provision": "floor_clause",
       "new": true
@@ -445,7 +445,7 @@
      "id": "floor_clause",
      "lever": "missing_middle",
      "mapping": "default",
-     "description": "Floor clause: minimum standards, more permissive local rules allowed, conflicting local provisions void to the extent of the conflict; the run applies the permission everywhere it reaches at once, as the clause states (D-276; template wording, a question for counsel)."
+     "description": "Floor clause: minimum standards, more permissive local rules allowed, more restrictive local provisions void to the extent of the conflict; the run applies the permission everywhere it reaches at once, as the clause states (D-276; template wording, a question for counsel)."
     },
     {
      "id": "mpc_reach",
@@ -820,6 +820,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "a4f176de3a63a998c91bc40712fb4002cb6bb8acce78acc6c8f803dace56f2f4",
- "html_sha256": "13901ae10aafc5ba01f393bc1aaa9d322a71ad3b8cde26101545be23cd946f05"
+ "docx_sha256": "9c4be78030f4be0353e737f65a60453c41286735c2776e86ce063e07fcc54305",
+ "html_sha256": "d7e3a02de49339eab907b7ab43141dd02622cf26a3c38791af270fdbd58f71a5"
 }
