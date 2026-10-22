@@ -114,3 +114,15 @@ def test_archive_search_refuses_before_any_fetch(tmp_path, monkeypatch):
     monkeypatch.setattr(fw, "fetch_bytes", lambda *a, **k: (_ for _ in ()).throw(AssertionError("fetched")))
     with pytest.raises(SystemExit, match="no CDX query is sent"):
         fw.search()
+
+
+def test_d261_ordinance_findings_recorded_in_both_drafts():
+    src = json.loads((ROOT / "validation/fresh_adu/ordinance_sources.json").read_text())
+    f = src["findings"]
+    assert f["grand_rapids_housing_now_2018"]["changed_adu_rules"] == "yes"
+    assert f["raleigh_missing_middle_2021"]["changed_adu_rules"] in ("yes", "no", "partly", "not settled")
+    assert json.loads((ROOT / "validation/fresh_adu/wayback_attempt.json").read_text())["ruling_d261"]["wayback_queries_ever_sent"] == 0
+    for c in FRESH:
+        t = (ROOT / f"validation/fresh_adu/{c}_prereg_DRAFT.md").read_text()
+        assert "D-261" in t and "never included an ADU term" in t
+    assert "5.9.03" in (ROOT / "validation/fresh_adu/grand_rapids_housing_now_2018_prereg_DRAFT.md").read_text()

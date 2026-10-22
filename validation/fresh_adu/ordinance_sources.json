@@ -1,0 +1,67 @@
+{
+ "decision": "D-261",
+ "fetched_at_utc": "2026-10-22T01:29:49+00:00",
+ "cases": {
+  "raleigh_missing_middle_2021": {
+   "terms": {
+    "url": "https://raleighnc.gov/engage-city/services/web-legal-notices",
+    "status": 403,
+    "note": "refused to a script; read separately (see the record's terms_reading)"
+   },
+   "robots": {
+    "raleighnc.gov": {
+     "status": 200,
+     "sha256": "5736296d4ebfd937de3f6f210816015b60152e96b44edabb901fde70605997b5",
+     "bytes": 2228
+    },
+    "cityofraleigh0drupal.blob.core.usgovcloudapi.net": {
+     "status": 400
+    }
+   },
+   "docs": {},
+   "refused": "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/robots.txt: robots unreadable (HTTP 400)"
+  },
+  "grand_rapids_housing_now_2018": {
+   "terms": {
+    "url": "https://www.grandrapidsmi.gov/privacy-policy/",
+    "status": 200,
+    "sha256": "a4b0c8c6a358eb71d40bfab4d1ffb7bea93cd43778e7d505d585b1375a339298",
+    "bytes": 46902
+   },
+   "robots": {
+    "www.grandrapidsmi.gov": {
+     "status": 200,
+     "sha256": "c523f2599474a4228e26c41e83fcae675b122d5a33eb77377451eba6bb5a3f4c",
+     "bytes": 190
+    }
+   },
+   "docs": {
+    "City Commission agenda action request, 2018-12-18, with the ADU zoning text amendment": {
+     "url": "https://www.grandrapidsmi.gov/media/crwjbapb/agenda-action-request-dec-2018.pdf",
+     "sha256": "3f97ce70dad93716758fe979c33690498d8ef18afbf6b83a2e178eeb6ab33296",
+     "bytes": 1005104
+    }
+   }
+  }
+ },
+ "terms_reading": {
+  "raleigh": "raleighnc.gov/engage-city/services/web-legal-notices refuses scripts (HTTP 403); read with Claude Code's WebFetch on 2026-10-21: 'To the extent allowed by law commercial use of the material on the web site is prohibited ... without the written permission of the City of Raleigh'; no clause on automated access; no policy date. Use here: non-commercial reading of ordinance text, section numbers cited, nothing redistributed.",
+  "grand_rapids": "www.grandrapidsmi.gov/privacy-policy/ (Copyright & Disclaimer, read by script): commercial reuse, transmission, duplication or distribution without written permission is prohibited; no clause on automated access. Use here: non-commercial reading, section numbers cited, nothing redistributed."
+ },
+ "raleigh_probes": {
+  "cityofraleigh0drupal.blob.core.usgovcloudapi.net": "robots.txt answers HTTP 400, which the guard treats as unreadable: the TC-05-20 document there was refused and not fetched (the refusal stands)",
+  "raleighnc.gov": "robots.txt read (200); the adopted text changes page and the terms page answer 403 to the project User-Agent",
+  "udo.raleighnc.gov": "robots.txt read; the revision history (unfiltered and filtered by ordinance 263-TC-451) and Sec. 2.6.3 (current text) were read; neither shows what TC-5-20 changed: the history's first page lists later revisions and the ordinance filter returned no entries, and Sec. 2.6.3 is today's text, amended after 2021"
+ },
+ "findings": {
+  "grand_rapids_housing_now_2018": {
+   "changed_adu_rules": "yes",
+   "how": "Ordinance 2018-69 (agenda action request of 2018-12-18, the ordinance text as presented for adoption, 'Ordinance No. 2018-__', Section 7) amends Chapter 61 Sec. 5.9.03 Accessory Dwelling Units in its entirety: an ADU may be built on any lot meeting the district's minimum lot size (5.9.03.B; the HAC table: 'Eliminate lot area requirement of 5,000 sq ft'), higher accessory-structure and detached-ADU heights (5.9.03.D, up to 25 ft) and a doubled floor area for a second-floor unit (5.9.03.E), and a size limit of 40% of the primary dwelling, 400-850 sq ft (5.9.03.G; HAC: from 25% to 40%). Unchanged in it: one ADU per detached single-family lot, owner occupancy, two bedrooms, two occupants, and the special land use approval in the use table (S); administrative approval was left for 'More Work' (the bundle's Ordinance 2019-11, not read here).",
+   "source": "https://www.grandrapidsmi.gov/media/crwjbapb/agenda-action-request-dec-2018.pdf (SHA-256 in this file)"
+  },
+  "raleigh_missing_middle_2021": {
+   "changed_adu_rules": "not settled",
+   "why": "the official TC-5-20 ordinance documents are on hosts the source guard refuses (blob storage robots.txt HTTP 400) or that refuse the project's script (raleighnc.gov, HTTP 403), and the UDO site's pages do not show TC-5-20's changes; nothing was substituted. A web-search summary of the TC-05-20 council document mentions an ADU paragraph; that is unverified and not used. Settling it needs a person's browser reading of the adopted ordinance (263-TC-451) and of TC-20-21, which is in the scored bundle."
+  }
+ }
+}
