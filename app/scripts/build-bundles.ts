@@ -277,6 +277,9 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
 
 function assumptionsFor(run: AnyRec, key: string | undefined): AssumptionRow[] {
   if (!key) return [];
+  // D-254: never publish a panel another run built (the cache records the flags of the run that built it).
+  if (run.sensitivity?.cache && (run.sensitivity.computed_for === undefined || run.sensitivity.computed_for !== run.reproduce?.panel_flags))
+    throw new Error(`${run.run_id}: its sensitivity panel was built by another run (${run.sensitivity.computed_for ?? "unknown"}); delete outputs/cache and rebuild`);
   const s = run.sensitivity?.scenarios?.[key] as AnyRec | undefined;
   if (!s?.tornado) return [];
   const share = new Map<string, number>(((s.variance?.shares as AnyRec[] | undefined) ?? []).map((x) => [x.id, x.share]));

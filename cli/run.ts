@@ -443,6 +443,14 @@ if (ECON && ((values.set ?? []).some((x) => DOWNTURN_STRESS_IDS.includes(x.split
 const underEconomy = (c: Economy) => `under ${c === "expansion" ? "an" : "a"} ${c} economy`;
 const UNDER = underEconomy(ECONOMY); // every CLI result carries it (E-134)
 const LIVE_DRAWS = 1000; // live recompute; published ranges use the production count (baseline.yaml draws)
+// D-254: run flags already in the sensitivity cache key in their own form (state, draws, pins, shocks, economy), or that
+// cannot change the panel (where files go, the cache mode, live serving). Every other flag is hashed into the key.
+const SENS_KEY_ACCOUNTED = new Set(["state", "draws", "sensitivity-draws", "set", "demand-shock", "credit-shock", "economy", "out-dir", "data-dir", "sensitivity", "live"]);
+// D-254: the run flags a sensitivity panel depends on, in one canonical form. A panel records the flags of the run that
+// built it (computed_for); every run records its own (reproduce.panel_flags). R14 (tools/brief_check.py) requires the two
+// to agree in every published run, so a panel built by another run can never be published again.
+const PANEL_FLAGS = JSON.stringify(Object.entries(values).filter(([k, v]) => !["out-dir", "data-dir", "sensitivity", "live"].includes(k) && v !== undefined && !(k === "economy" && v === "typical"))
+  .sort(([a], [b]) => (a < b ? -1 : 1)));
 const SENS_MODE = values.live && values.sensitivity === "auto" ? "cache-only" : values.sensitivity!;
 if (!["auto", "compute", "cache-only", "skip"].includes(SENS_MODE)) throw new Error(`--sensitivity ${SENS_MODE}: use auto, compute, cache-only or skip`);
 const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
@@ -2670,6 +2678,9 @@ async function main(): Promise<void> {
     if (ECON && ECONOMY !== "typical") h.update(`economy=${ECONOMY}|${readFileSync(ECON_FILE, "utf8")}`); // E-135: an expansion or downturn panel never stands in for production's (typical = production key)
     h.update("sigma-shape-D-226-v2|"); // the panel's sigma-shape dimension (D-226)
     h.update(`${mainDraws}|${SENSITIVITY_DRAWS}|${pins.map(([id, x]) => `${id}=${x}`).join(",")}|${demandShock.jobs},${demandShock.lf}|${creditShock.join(",")}`);
+    // D-254: every other run flag enters the key, so a run with --exclude-places, --approval-clock, --adu-headline or any
+    // other scenario flag never writes or reads the production panel (an SB 1346 bill run had filled it for E-177's briefs).
+    h.update(`flags|${JSON.stringify(Object.entries(values).filter(([k]) => !SENS_KEY_ACCOUNTED.has(k)).sort(([a], [b]) => (a < b ? -1 : 1)))}`);
     return h.digest("hex").slice(0, 16);
   };
   const sensPath = `outputs/cache/sensitivity_${stateFips}_${sensKeyFor(values.live && !values.draws ? productionDraws : draws)}.json`;
@@ -2726,7 +2737,7 @@ async function main(): Promise<void> {
   } else if (SENS_MODE === "auto" || SENS_MODE === "compute") {
     sensitivity = computeSensitivity();
     mkdirSync("outputs/cache", { recursive: true });
-    writeFileSync(sensPath, JSON.stringify(sensitivity) + "\n");
+    writeFileSync(sensPath, JSON.stringify({ ...sensitivity, computed_for: PANEL_FLAGS }) + "\n");
   } else {
     sensitivity = { method: "sensitivity panel", status: SENS_MODE === "skip" ? "skipped (--sensitivity skip)" : `not built for this assumptions version: run \`make sensitivity\` (expected ${sensPath})` };
   }
@@ -2859,6 +2870,7 @@ async function main(): Promise<void> {
     reproduce: {
       settings: SETTINGS, // D-252: "production", or the override stamp
       command,
+      panel_flags: PANEL_FLAGS,
       model_code_sha256: codeHash.digest("hex").slice(0, 16),
       ...(DISTRICT_BASIS.length ? { district_basis_places: DISTRICT_BASIS.map((b) => `${b.place}:${b.county}`) } : {}),
       assumptions_versions: [...files.map((f) => f.version), ...(cbrFile ? [cbrFile.version] : []), ...(lscFile ? [lscFile.version] : [])],

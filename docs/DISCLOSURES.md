@@ -76,6 +76,21 @@ On 2026-10-20 the lending-guide citation check (`pipeline/citation_check.py`) re
 
 Each figure has an allowed second source (12 CFR 43.17 and 12 CFR Part 34, Subpart D, Appendix A) except the mortgage-spread statistic, for which none was found.
 
+# Sensitivity Panels Republished: Cache Key Fix (D-254)
+
+**What was wrong.** The model keeps each sensitivity panel (tornado bars and variance shares) in a build-time cache keyed to the code, assumptions, tables, draws, pins and shocks, but not to the other run flags. Runs with different flags therefore shared one key, and whichever ran first built the panel the others published:
+- **Current-law run, E-177 regeneration (e273f9dc, 2026-10-21).** The SB 1346 bill run (`--exclude-places` Philadelphia and Pittsburgh) built the Pennsylvania panel first, and the current-law run, its full briefs, the Policy Scenario Comparison and the app's current-law, fee and missing-middle choices published it. With the two cities outside reform reach the scenario results were lower: parking at the low cost setting 710 instead of 1,152 homes, development fees 10,105 instead of 13,067, missing middle 3,955 instead of 4,081, ADU 2,363 instead of 2,399. Baseline rows and transit bars were unaffected.
+- **HB 2186 run, every regeneration from 8e8e4c3a (2026-10-18) to e273f9dc.** It published a panel built by another run (the SB 1346 run's, or the current-law run's).
+- **The app's choice runs.** They read whatever panel the shared key held.
+
+The SB 1346 run's own panel did not change. Headline forecasts and scenario increments were never affected: they are computed in each run, not cached.
+
+**Why the number check did not catch it.** R14 checks that every number in a brief matches the committed run file it cites. The briefs and the run files agreed; the run files carried the borrowed panel, and nothing checked which run built it.
+
+**Fix (2026-10-21).** Every run flag now enters the cache key except those the key already covers (state, draws, pins, shocks, economy) and those that only say where files go or how the cache is used (cli/run.ts). Each panel records the flags of the run that built it and each run records its own; R14 (tools/brief_check.py) fails any published run whose panel was built by another run, and the app bundle build refuses one (tests/python/test_brief_check_panels.py, tests/model/sensitivity-key.test.ts). The published runs, briefs, comparison and app bundles were regenerated at the base commit with a fresh cache; goldens are unchanged. The current-law panel now equals the one published before E-177 (c12cd97b). The same regeneration refreshes the dated-rules metadata of the T1 and T2 slices (D-248) and records the frequent-bus-stop table in each run's provenance (D-247). Every published sensitivity number that moved by more than 10% or more than 100 homes is listed, old and new, in validation/d254/large_shifts.json with its cause: 264 from the E-177 regeneration, 24 from the HB 2186 run's borrowed panels since 2026-10-18, 75 from the app's choice runs.
+
+**Known limit.** For flags that name a file (`--baseline-anchor`, `--baseline-cycle-drift`, `--baseline-metro`, `--baseline-split`, the lock-in stress parameters) the key holds the path, not the file's contents, and the place table that `--exclude-places` reads is not in the key; editing such a file without a new path can still reuse a panel. Deleting outputs/cache before a regeneration avoids it.
+
 # Model v2 Bug Fixes and Vintage Labels (D-245)
 
 - **P1 fix 2a (2026-10-21):** a code comment in turbo/src/options.ts claimed that option margins are never ranked across builder types. The shelved choice layer's nests and the T4 diagnostic do rank them. The comment was corrected; no output changed (golden diff none: validation/d245/golden_diff_fix2a.json).

@@ -3,7 +3,7 @@
 
 # Pennsylvania <span class="n" data-src="bill" data-path="/bill" data-rule="str">HB 2185</span>: homes likely to be permitted relative to current law, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Bill brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">db5045871be6</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span> · bill status as of <span class="n" data-src="bill" data-path="/status/as_of" data-rule="str">2026-10-16</span>: <span class="n" data-src="bill" data-path="/status/last_action" data-rule="str">Referred to House Local Government, Feb. 2, 2026</span>
+Bill brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">767a5932748e</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span> · bill status as of <span class="n" data-src="bill" data-path="/status/as_of" data-rule="str">2026-10-16</span>: <span class="n" data-src="bill" data-path="/status/last_action" data-rule="str">Referred to House Local Government, Feb. 2, 2026</span>
 
 ## Bottom line
 
@@ -285,7 +285,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">db5045871be6</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">4ad150e3b5c8b2ef</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market</span></code>.
+Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">767a5932748e</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">d986c6a7b92e24af</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

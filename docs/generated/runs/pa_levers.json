@@ -11829,8 +11829,12 @@
  },
  "outcome": "housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not",
  "reproduce": {
+  "settings": {
+   "status": "production"
+  },
   "command": "make setup && make data-live && node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
-  "model_code_sha256": "4ad150e3b5c8b2ef",
+  "panel_flags": "[[\"allow-rail-only-tod\",false],[\"approval-clock\",\"wy_hb2\"],[\"commercial-by-right\",\"tx\"],[\"lihtc-line\",false],[\"lot-size-cap\",\"tx_sb15\"],[\"manufactured\",\"road301\"],[\"middle-parking\",\"required\"],[\"office-conversion\",\"cap_pdcp\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"single-stair\",\"mt_sb213\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
+  "model_code_sha256": "d986c6a7b92e24af",
   "district_basis_places": [
    "4260000:42101",
    "4261000:42003"
@@ -12023,9 +12027,16 @@
     "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
    }
   ],
+  "optional_tables": {
+   "frequent_bus_stops": {
+    "present": true,
+    "read": true,
+    "sha256": "0632a202394f7b913cef16de21314fa7379bf93d48900212dc72b0d467bcc126"
+   }
+  },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "cbeee760edfc",
+ "run_id": "f7e2ee7269d1",
  "single_stair_scenario": {
   "channels_five_year": {
    "cost": {
@@ -12766,8 +12777,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9798380,
-  "full_run_sha256": "1d35eca9a4271687fae27c5a99c2279f8a1fdaef9c074a9143db598c7efb7f4a",
+  "full_run_bytes": 9799050,
+  "full_run_sha256": "6087125cba5fc51670d6849de09aa1024a19936e616199cc85bcf364d95f48d2",
   "remake": "make briefs-runs"
  }
 }
