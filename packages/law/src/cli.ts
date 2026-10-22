@@ -44,6 +44,7 @@ import { clockIndependence, estimates, library, loopholeRecords, MIDDLE_NOT_ASSE
 import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, starterEstimatesExtract, starterEstimatesHtml, starterReportHtml, verifyExtract, verifyStarterExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
 import { checkTarget, mpcReading, reachHtml, type CheckResult } from "./reach.ts";
+import { FLOOR_CAVEAT } from "./floor.ts";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -271,10 +272,10 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
 
 /** A starter bill for the home state (§4): Pennsylvania (L4) or New Hampshire (L7). */
 export function starterFor(home: Home, kind: Kind, settings: Record<string, number | boolean>, snaps: any[]): { bill: StarterBill; checks: ReturnType<typeof checkStarterBill>; reachLimit?: string; notes?: string[] } {
-  if (home === "NH") { const bill = buildNHStarterBill(kind, settings, snaps); return { bill, checks: checkNHStarterBill(bill, snaps[0]), reachLimit: NH_TEMPLATES.act.appendix_reach_limit, notes: NH_TEMPLATES.act.appendix_notes?.[kind] ? [NH_TEMPLATES.act.appendix_notes[kind]] : [] }; }
+  if (home === "NH") { const bill = buildNHStarterBill(kind, settings, snaps); return { bill, checks: checkNHStarterBill(bill, snaps[0]), reachLimit: NH_TEMPLATES.act.appendix_reach_limit, notes: [...(NH_TEMPLATES.act.appendix_notes?.[kind] ? [NH_TEMPLATES.act.appendix_notes[kind]] : []), FLOOR_CAVEAT] }; }
   const bill = buildStarterBill(kind, settings, snaps);
   // The appendix states the MPC reading from the reach rows, with its question for counsel (D-204).
-  return { bill, checks: checkStarterBill(bill, snaps[0]), reachLimit: `The run leaves out Philadelphia and Pittsburgh: ${mpcReading(snaps[0])} (reach check).` };
+  return { bill, checks: checkStarterBill(bill, snaps[0]), reachLimit: `The run leaves out Philadelphia and Pittsburgh: ${mpcReading(snaps[0])} (reach check).`, notes: [FLOOR_CAVEAT] };
 }
 
 /** Output folder of a starter bill: outputs/law/starter/<kind> (Pennsylvania, as since L4) or .../nh/<kind>. */
@@ -372,7 +373,7 @@ function loopholesNH(v: Record<string, any>): number {
     body = page.body;
   }
   const html = starterReportHtml(lib, targets, body, ests, home.snapshot_date, "New Hampshire",
-    `Scanned: the two New Hampshire starter bills (default settings). New Hampshire ADU bills in bills/definitions: none. ${lawInputsLine(lawInputs(snaps))}`);
+    `Scanned: the two New Hampshire starter bills (default settings). New Hampshire ADU bills in bills/definitions: none. ${FLOOR_CAVEAT} ${lawInputsLine(lawInputs(snaps))}`);
   const words = textFailures(html.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " "), "durability report", true);
   if (words.length) throw new Error(words.join("; "));
   writeFileSync(join(out, "report.html"), html);

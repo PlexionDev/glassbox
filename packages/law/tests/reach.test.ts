@@ -125,3 +125,12 @@ test("reach coverage (D-201): every class not reached, conditional and optional 
   assert.match(cov.detail, /Not reached: county; municipality without a zoning ordinance\./);
   assert.match(cov.detail, /Reached only on a condition: municipality with zoning, only on a lot or parcel where a residential building is a permitted use/);
 });
+
+
+test("floor clause (D-276): the starters' reach checks state it, with the counsel caveat; the bills' do not", () => {
+  for (const r of RES) {
+    const starter = r.target.startsWith("Starter bill");
+    assert.equal(/express floor clause/.test(r.preemption.detail), starter, r.target);
+    if (starter) assert.match(r.preemption.detail, /void to the extent of the conflict; template wording, D-276\): whether it displaces conflicting local rules, including under home rule charters, is a question for counsel\./);
+  }
+});
