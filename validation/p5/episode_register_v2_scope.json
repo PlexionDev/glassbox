@@ -1,0 +1,17 @@
+{
+ "id": "p5_episode_register_v2_scope",
+ "decision": "D-264",
+ "written": "2026-10-21",
+ "what": "Scope and criteria of the one-time expansion search for register version 2 (Paul, D-264). Committed and pushed before the search begins. The inclusion rule is unchanged: validation/p5/episode_register_rule.json version 1.1 (approved by Paul, D-264).",
+ "time_box": "one pass of about 3 hours of search, starting 2026-10-22T02:39Z; candidates not settled by then are recorded as not researched",
+ "outcome_blind": "as rule 1.1: legal facts and dates only; no permit count, forecast, score or effect estimate is read; any outcome text met in a web search summary is logged under `contamination` in the register and changes no status",
+ "priorities": [
+  "enacted reforms with reform_year 2015-2020 (five complete post-reform years 2016-2025 inside the data), in the six families, outside masked states, tuning areas, sealed cases and the locked Oregon unit",
+  "episodes dropped in version 1 for robots or security failures (Hawaii 2015, Buffalo 2017, Connecticut 2021): other official sources (state code sites, legislative archives, official gazettes, the government's own legislative systems), fetched only through the source guard and the law gate with robots and terms checked; a refusal is recorded, never bypassed",
+  "episodes excluded in version 1 for no official text with dates (Hartford, Evanston): one more search for the official text"
+ ],
+ "exclusions_stay": "masked states (WA, NC, MI, MT), the six tuning cases and their areas, the sealed cases, and Oregon (locked sibling-zoning unit)",
+ "version_rule": "version 2 keeps every version 1 record; an episode changes status only by the rule 1.1 tests applied to newly archived official text, and each change names its reason",
+ "post_window_check": "before freezing, the years present for each eligible episode's held-out area are read from the permit table's coverage metadata only (the distinct year values per held-out county or state; no count or value column is read; masked states and sealed county-years are filtered out before reading) and recorded per episode",
+ "partial_windows": "protocol v2 (docs/VALIDATION-PROTOCOL-V2.md section 5; protocol_v2.json holdout.min_post_years) requires at least 3 observed post years; it does not require five. An episode with 3 or 4 observed post years stays eligible under the protocol as written and is recorded with its observed post years; the protocol is not changed"
+}
