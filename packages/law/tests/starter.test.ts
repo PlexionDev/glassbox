@@ -410,10 +410,10 @@ test("drafting (D-274): administrative approval left out is not modeled, bias ov
 test("floor clause (D-276): each starter states minimum standards, more permissive local rules allowed, conflicts void; caveat carried", () => {
   const NHS = loadSnapshots(true, "NH");
   const want = [
-    [buildStarterBill("adu", {}, SNAPS), "(p) The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that conflicts with this section is void to the extent of the conflict."],
-    [buildStarterBill("missing_middle", {}, SNAPS), "(e) Minimum standards.--The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that conflicts with this section is void to the extent of the conflict."],
+    [buildStarterBill("adu", {}, SNAPS), "(p) The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that is more restrictive than this section is void to the extent of the conflict."],
+    [buildStarterBill("missing_middle", {}, SNAPS), "(e) Minimum standards.--The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that is more restrictive than this section is void to the extent of the conflict."],
     [buildStarterBill("adu", { include_adoption_default: true }, SNAPS), "(q) The provisions"],
-    [buildNHStarterBill("adu", {}, NHS), "XIV. The provisions of this section are minimum requirements. A municipality may adopt an ordinance or regulation that is more permissive than this section. Any municipal ordinance or regulation that conflicts with this section shall be void to the extent of the conflict."],
+    [buildNHStarterBill("adu", {}, NHS), "XIV. The provisions of this section are minimum requirements. A municipality may adopt an ordinance or regulation that is more permissive than this section. Any municipal ordinance or regulation that is more restrictive than this section shall be void to the extent of the conflict."],
     [buildNHStarterBill("missing_middle", {}, NHS), "V. The provisions of this section are minimum requirements."],
   ] as const;
   for (const [b, text] of want) {
@@ -442,4 +442,17 @@ test("floor clause (D-276): the impact appendix carries the counsel caveat, its 
   const { html } = appendixHtml(built.bill, run, "docs/generated/runs/x.json", built.reachLimit, built.notes);
   assert.match(html, /The floor clause \(minimum standards; a more permissive local rule allowed; a conflicting local provision void to the extent of the conflict\) is template wording added by project decision <span class="k" data-lit="ref">D-276<\/span>/);
   assert.match(html, /is a question for legislative counsel/);
+});
+
+
+test("floor clause amendment (D-276, 2026-10-22): the last sentence voids only a more restrictive local provision, in every starter", () => {
+  const NHS = loadSnapshots(true, "NH");
+  const PA_LAST = "A provision of a municipal ordinance that is more restrictive than this section is void to the extent of the conflict.";
+  const NH_LAST = "Any municipal ordinance or regulation that is more restrictive than this section shall be void to the extent of the conflict.";
+  const bills = [buildStarterBill("adu", {}, SNAPS), buildStarterBill("missing_middle", {}, SNAPS), buildNHStarterBill("adu", {}, NHS), buildNHStarterBill("missing_middle", {}, NHS)];
+  for (const b of bills) {
+    const t = b.parts.flatMap((p) => p.paras).find((x) => x.provision === "floor_clause")!.text;
+    assert.ok(t.endsWith(b.jurisdiction.abbr === "PA" ? ` ${PA_LAST}` : ` ${NH_LAST}`), t);
+    assert.ok(!/conflicts with this section/.test(t), "a more permissive local rule is not read as conflicting");
+  }
 });
