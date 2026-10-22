@@ -10,11 +10,12 @@
  *                                                  model_command.txt, Word file; with --run, the impact appendix
  *                                                  (R14-checkable tree under <out>/<kind>/r14) and bill.html for the PDF
  *         loopholes [--fixture] [--run-hb run.json --run-sb run.json] [--out dir]
- *                                                  durability report for HB 2186 and SB 1346 (§5): library, scan,
+ *                                                  durability report for HB 2186 and SB 1346 (§5), with HB 2185 scanned
+ *                                                  for the general categories (D-274): library, scan,
  *                                                  lever settings of the two estimate runs; with both runs, homes at
  *                                                  stake (R14-checkable tree under <out>/r14) and report.html
- *         reach [--fixture] [--out dir]           reach, conflict and preemption check (§6) for HB 2186, SB 1346 and the
- *                                                  two starter bills -> reach.json, reach.html
+ *         reach [--fixture] [--out dir]           reach, conflict and preemption check (§6) for HB 2186, SB 1346, HB 2185
+ *                                                  and the two starter bills -> reach.json, reach.html
  *         run-model <out>/<kind>                   one model run from the bill's lever-settings document (subprocess)
  *         pdf <out>/<kind>                         print bill.html and the appendix with a local permissive Chromium
  *         snapshot [<snapshot.json>] [--state nh]  check a law snapshot (schema, citations, provenance, coverage tier) and
@@ -390,7 +391,7 @@ function loopholes(v: Record<string, any>): number {
   const tracker = join(REPO, "assumptions/local_implementation/42.json");
   const prev = prevalencePA(existsSync(tracker) ? readJson(tracker) : null);
   const lib = library(snaps).map((e) => (prev[e.id] ? { ...e, prevalence_pa: prev[e.id] } : e));
-  const findings = { "HB 2186": scan("HB 2186", snaps, lib), "SB 1346": scan("SB 1346", snaps, lib) } as Record<BillNo, Finding[]>;
+  const findings = { "HB 2186": scan("HB 2186", snaps, lib), "SB 1346": scan("SB 1346", snaps, lib), "HB 2185": scan("HB 2185", snaps, lib) } as Record<BillNo, Finding[]>;
   const out = v.out ?? join(REPO, "outputs/law/loopholes");
   const docs = runSettings(pa, snaps);
   for (const [k, doc] of Object.entries(docs)) { mkdirSync(join(out, k), { recursive: true }); writeFileSync(join(out, k, "lever_settings.json"), JSON.stringify(doc, null, 1) + "\n"); }
@@ -450,9 +451,9 @@ const MASKED = ["53", "37", "26", "30"];
 /** An R14 page with its law inputs in the head (not visible text, so no digit outside an anchor; D-201). */
 const withInputs = (html: string, snaps: any[]) => html.replace("<head>", `<head><meta name="glassbox-law-inputs" content='${JSON.stringify(lawInputs(snaps)).replace(/'/g, "&#39;")}'>`);
 
-/** Reach and conflict results for the two bills and the two starter bills (default settings). */
+/** Reach and conflict results for the three bills and the two starter bills (default settings). */
 export function reachResults(snaps: any[]): CheckResult[] {
-  return [checkTarget({ kind: "bill", number: "HB 2186" }, snaps), checkTarget({ kind: "bill", number: "SB 1346" }, snaps),
+  return [checkTarget({ kind: "bill", number: "HB 2186" }, snaps), checkTarget({ kind: "bill", number: "SB 1346" }, snaps), checkTarget({ kind: "bill", number: "HB 2185" }, snaps),
     checkTarget({ kind: "starter", bill: buildStarterBill("adu", {}, snaps) }, snaps), checkTarget({ kind: "starter", bill: buildStarterBill("missing_middle", {}, snaps) }, snaps)];
 }
 

@@ -347,3 +347,18 @@ def test_d271_interim_lenses_never_read_no_bottleneck():
     doc["results"][0]["strip"] = strip[:1]
     c = briefs.Ctx({"lens": briefs.Src("lens", "docs/generated/runs/x_lenses.json", doc)})
     assert briefs.lens_bottleneck(c, 0) == ["Bottleneck: none (no lens is red)."]
+
+
+def test_d271_print_body_text_is_at_least_10pt():
+    """Paul (A5, 2026-10-22): page limits are met by cutting text, not by shrinking type: the printed body text of every
+    document, the one-page briefs included, is no smaller than 10pt."""
+    import re
+    css = briefs.CSS
+    base = re.search(r"\bbody \{[^}]*font: ([\d.]+)pt", css)
+    assert base and float(base.group(1)) >= 10, "base body size"
+    sizes = {}
+    for media in re.findall(r"@media print \{(.*?\})\s*\}", css, re.S):
+        for sel, size in re.findall(r"(body(?:\.\w+)?) \{[^}]*?font-size: ([\d.]+)pt", media):
+            sizes[sel] = float(size)
+    assert sizes.get("body.brief", 0) >= 10, f"one-page brief print body: {sizes}"
+    assert all(v >= 10 for v in sizes.values()), sizes

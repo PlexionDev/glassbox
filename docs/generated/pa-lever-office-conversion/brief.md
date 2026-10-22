@@ -21,18 +21,10 @@ Five lenses: <span class="n" data-src="lens" data-path="/results/14/strip/0/labe
 
 - Homes from office conversion are a separate line: they are not new-construction permits and are never added to permit counts.
 - Covers downtown Pittsburgh and Center City Philadelphia only; other downtowns are not estimated.
-- Supply alone is not an affordability policy: the tool counts homes, not who can afford them.
+- Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Local fiscal effects are not estimated.
 
 Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> Treasury is held at <span class="n" data-src="run" data-path="/treasury_10y_used/pct" data-rule="dp1">4.3</span>% (its <span class="n" data-src="run" data-path="/treasury_10y_used/year" data-rule="exact">2025</span> average) and construction costs grow at the pace of home values (a gap of <span class="n" data-src="run" data-path="/conditions/cost_to_value_drift_pct" data-rule="exact">0</span>% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle.
 
-### Decisive assumption
-
-The lever input that moves the high end of the range most when pinned at its low and high settings, others varying (pinned reruns, <span class="n" data-src="pins" data-path="/draws" data-rule="int">1,000</span> simulated futures each, the lever run on its own, so the reference differs slightly from the headline; evidence: <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/evidence" data-rule="str">derived</span>).
-
-| Assumption and setting | Homes, high end of the range |
-| --- | ---: |
-| <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/label" data-rule="str">Gross square feet of converted building per home</span> at its low setting (<span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/low_value" data-rule="sig2">1,000</span>) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/result_at_low" data-rule="sig2">840</span> |
-| <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/label" data-rule="str">Gross square feet of converted building per home</span> at its high setting (<span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/high_value" data-rule="sig2">1,200</span>) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/result_at_high" data-rule="sig2">120</span> |
-| all settings varying (reference) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/reference/value" data-rule="sig2">580</span> |
+Decisive assumption: <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/label" data-rule="str">Gross square feet of converted building per home</span>, from <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/result_at_low" data-rule="sig2">840</span> homes at its low setting (<span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/low_value" data-rule="sig2">1,000</span>) to <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/result_at_high" data-rule="sig2">120</span> at its high setting (<span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/high_value" data-rule="sig2">1,200</span>); panel in the full brief.
 
 Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">ad74a5a32c3b</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">d986c6a7b92e24af</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>. Show the math, editable assumptions and sources: [full brief](full.md).
