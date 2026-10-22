@@ -13,7 +13,7 @@
   "snapshot_date": "2026-10-18",
   "settings": {
    "max_units": 4,
-   "include_population_thresholds": true,
+   "include_population_thresholds": false,
    "min_unit_floor_area_sqft": 500,
    "include_owner_residency_ban": true,
    "include_no_parking_minimums": true,
@@ -43,17 +43,6 @@
      },
      {
       "text": "\"Duplex housing,\" a residential building with two dwelling units separated by a horizontal or vertical wall.",
-      "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
-      "provision": "definitions",
-      "new": true
-     },
-     {
-      "text": "* * *",
-      "clause": null,
-      "new": false
-     },
-     {
-      "text": "\"Dwelling unit,\" a single unit providing complete, independent living facilities for one or more individuals, including permanent facilities for cooking, eating, living, sanitation and sleeping.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 601",
       "provision": "definitions",
       "new": true
@@ -95,6 +84,17 @@
       "text": "* * *",
       "clause": null,
       "new": false
+     },
+     {
+      "text": "\"Dwelling unit,\" a residential living unit that provides complete independent living facilities for one or more persons and includes permanent provisions for living, sleeping, eating, cooking and sanitation.",
+      "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+      "provision": "shared_definitions",
+      "new": true
+     },
+     {
+      "text": "* * *",
+      "clause": null,
+      "new": false
      }
     ]
    },
@@ -117,25 +117,19 @@
       "new": true
      },
      {
-      "text": "(b) Applicability.--This section shall apply to all of the following: (1) Duplex housing in a municipality with a population of at least 5,000 residents as of the most recent Federal decennial census or in a municipality zoning district with a density that exceeds 300 residents per square mile calculated as the total population as of the most recent Federal decennial census divided by the land area of the municipality as reported by the United States Census Bureau. (2) Duplex housing or triplex housing in a municipality with a population of at least 10,000 residents as of the most recent Federal decennial census or in a municipality zoning district with a density that exceeds 400 residents per square mile calculated as the total population as of the most recent Federal decennial census divided by the land area of the municipality as reported by the United States Census Bureau. (3) Duplex housing, triplex housing or quadplex housing in a municipality with a population of at least 20,000 residents as of the most recent Federal decennial census or in a municipality zoning district with a density that exceeds 500 residents per square mile calculated as the total population as of the most recent Federal decennial census divided by the land area of the municipality as reported by the United States Census Bureau.",
-      "clause": "PA:2025-2026:HB2185:PN 2841 § 602",
-      "provision": "population_thresholds",
-      "new": true
-     },
-     {
-      "text": "(c) Prohibited regulations.--A municipality may not adopt or enforce a zoning, subdivision or design regulation that: (1) is more restrictive for duplex housing, triplex housing or quadplex housing than for a single-family residence; (2) is more restrictive for a structure with two to four dwelling units than for a similarly sized structure with one dwelling unit; (3) has the effect of physically precluding construction of duplex housing, triplex housing or quadplex housing; (4) has the effect of precluding the use of a new or existing structure for two to four dwelling units if the structure could otherwise be used for one dwelling unit; (5) has the effect of precluding any individual dwelling unit from containing not less than 500 square feet of floor area; (6) requires the property owner to reside at the property; or (7) requires a minimum number of parking spaces to be provided.",
+      "text": "(b) Prohibited regulations.--A municipality may not adopt or enforce a zoning, subdivision or design regulation that: (1) is more restrictive for duplex housing, triplex housing or quadplex housing than for a single-family residence; (2) is more restrictive for a structure with two to four dwelling units than for a similarly sized structure with one dwelling unit; (3) has the effect of physically precluding construction of duplex housing, triplex housing or quadplex housing; (4) has the effect of precluding the use of a new or existing structure for two to four dwelling units if the structure could otherwise be used for one dwelling unit; (5) has the effect of precluding any individual dwelling unit from containing not less than 500 square feet of floor area; (6) requires the property owner to reside at the property; or (7) requires a minimum number of parking spaces to be provided.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
       "provision": "prohibited_regulations",
       "new": true
      },
      {
-      "text": "(d) Time for decision.--A municipality shall approve or deny an application under this section within 60 days after receipt of a completed application. If a municipality denies an application, the municipality shall provide the applicant with a written list of defective or deficient items and a description of how the applicant may remedy the items. If a municipality does not approve or deny a completed application within 60 days, the application shall be deemed approved.",
+      "text": "(c) Time for decision.--A municipality shall approve or deny an application under this section within 60 days after receipt of a completed application. If a municipality denies an application, the municipality shall provide the applicant with a written list of defective or deficient items and a description of how the applicant may remedy the items. If a municipality does not approve or deny a completed application within 60 days, the application shall be deemed approved.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
       "provision": "decision_deadline",
       "new": true
      },
      {
-      "text": "(e) Construction.--Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable to other projects in the municipality related to sewer and water access, building codes, storm water mitigation or historic preservation.",
+      "text": "(d) Construction.--Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable to other projects in the municipality related to sewer and water access, building codes, storm water mitigation or historic preservation.",
       "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
       "provision": "construction",
       "new": true
@@ -170,11 +164,6 @@
      },
      {
       "rule": "mpc_definition_form",
-      "before": "\"Dwelling unit.\" A single unit providing complete, independent living facilities for one or more individuals, including permanent facilities for cooking, eating, living, sanitation and sleeping.",
-      "after": "\"Dwelling unit,\" a single unit providing complete, independent living facilities for one or more individuals, including permanent facilities for cooking, eating, living, sanitation and sleeping."
-     },
-     {
-      "rule": "mpc_definition_form",
       "before": "\"Triplex housing.\" A residential building with three dwelling units separated by a horizontal or vertical wall.",
       "after": "\"Triplex housing,\" a residential building with three dwelling units separated by a horizontal or vertical wall."
      },
@@ -190,7 +179,26 @@
      }
     ],
     "fills": [],
-    "source_extract": "\"Duplex housing.\" A residential building with two dwelling units separated by a horizontal or vertical wall. \"Dwelling unit.\" A single unit providing complete, independent living facilities for one or more individuals, including permanent facilities for cooking, eating, living, sanitation and sleeping. \"Triplex housing.\" A residential building with three dwelling units separated by a horizontal or vertical wall. \"Quadplex housing.\" A residential building with four dwelling units separated by a horizontal or vertical wall. \"Single-family residence.\" A structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit."
+    "source_extract": "\"Duplex housing.\" A residential building with two dwelling units separated by a horizontal or vertical wall. \"Triplex housing.\" A residential building with three dwelling units separated by a horizontal or vertical wall. \"Quadplex housing.\" A residential building with four dwelling units separated by a horizontal or vertical wall. \"Single-family residence.\" A structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit."
+   },
+   {
+    "provision": "shared_definitions",
+    "clause": "PA:2025-2026:SB1346:PN 1747 Section 107",
+    "source": "PA:2025-2026:SB1346",
+    "source_version": "PN 1747",
+    "state": "PA",
+    "year": 2026,
+    "enacted": false,
+    "tier": "same state, introduced bill",
+    "adaptations": [
+     {
+      "rule": "pdf_split_word",
+      "before": "co mplete",
+      "after": "complete"
+     }
+    ],
+    "fills": [],
+    "source_extract": "\"Dwelling unit,\" a residential living unit that provides complete independent living facilities for one or more persons and includes permanent provisions for living, sleeping, eating, cooking and sanitation."
    },
    {
     "provision": "by_right_use",
@@ -208,27 +216,6 @@
     "source_extract": "(a) Permitted use by right.--A zoning ordinance of a municipality shall allow duplex housing, triplex housing or quadplex housing as a permitted use by right on any lot on which a single-family residence is permitted by right in the municipality. Zoning, subdivision and design regulations of a municipality that apply to duplex housing, triplex housing or quadplex housing shall be objective and may not be more restrictive than zoning, subdivision and design regulations applicable to single-family residences."
    },
    {
-    "provision": "population_thresholds",
-    "clause": "PA:2025-2026:HB2185:PN 2841 § 602",
-    "source": "PA:2025-2026:HB2185",
-    "source_version": "PN 2841",
-    "state": "PA",
-    "year": 2026,
-    "enacted": false,
-    "tier": "same state, introduced bill; transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC",
-    "transplant": "from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC",
-    "part": "d",
-    "adaptations": [
-     {
-      "rule": "reletter_after_omitted_part",
-      "before": "(d)",
-      "after": "(b)"
-     }
-    ],
-    "fills": [],
-    "source_extract": "(d) Applicability.--This section shall apply to all of the following: (1) Duplex housing in a municipality with a population of at least 5,000 residents as of the most recent Federal decennial census or in a municipality zoning district with a density that exceeds 300 residents per square mile calculated as the total population as of the most recent Federal decennial census divided by the land area of the municipality as reported by the United States Census Bureau. (2) Duplex housing or triplex housing in a municipality with a population of at least 10,000 residents as of the most recent Federal decennial census or in a municipality zoning district with a density that exceeds 400 residents per square mile calculated as the total population as of the most recent Federal decennial census divided by the land area of the municipality as reported by the United States Census Bureau. (3) Duplex housing, triplex housing or quadplex housing in a municipality with a population of at least 20,000 residents as of the most recent Federal decennial census or in a municipality zoning district with a density that exceeds 500 residents per square mile calculated as the total population as of the most recent Federal decennial census divided by the land area of the municipality as reported by the United States Census Bureau."
-   },
-   {
     "provision": "prohibited_regulations",
     "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
     "source": "PA:2025-2026:HB2185",
@@ -243,7 +230,7 @@
      {
       "rule": "reletter_after_omitted_part",
       "before": "(a)",
-      "after": "(c)"
+      "after": "(b)"
      }
     ],
     "fills": [
@@ -271,7 +258,7 @@
      {
       "rule": "reletter_after_omitted_part",
       "before": "(e)",
-      "after": "(d)"
+      "after": "(c)"
      },
      {
       "rule": "reference_to_new_section",
@@ -304,7 +291,7 @@
      {
       "rule": "reletter_after_omitted_part",
       "before": "(g)",
-      "after": "(e)"
+      "after": "(d)"
      }
     ],
     "fills": [],
@@ -331,6 +318,12 @@
      "description": "Building types counted by the missing-middle run."
     },
     {
+     "id": "shared_definitions",
+     "lever": "missing_middle",
+     "mapping": "structural",
+     "description": "The dwelling-unit definition shared with the ADU starter bill (one definition in the act's definitions section): the homes the run counts."
+    },
+    {
      "id": "by_right_use",
      "lever": "missing_middle",
      "mapping": "set",
@@ -351,13 +344,6 @@
      "bias": "over",
      "reason": "Rules no stricter than for single-family homes: local rules are not model inputs, so where towns keep rules the parity test allows the estimate overstates.",
      "category": "design_size"
-    },
-    {
-     "id": "population_thresholds",
-     "lever": "missing_middle",
-     "mapping": "not_modeled",
-     "bias": "over",
-     "reason": "Population and density thresholds need town-level inputs the model does not have; small towns are overstated."
     },
     {
      "id": "prohibited_regulations_item_1",
@@ -415,8 +401,8 @@
      "id": "decision_deadline",
      "lever": "permit_shot_clocks",
      "mapping": "not_modeled",
-     "bias": "under",
-     "reason": "The decision deadline: no approval-clock variant covers middle housing, so approvals it speeds are not counted."
+     "bias": "unknown",
+     "reason": "The decision deadline: review procedure is not a model setting, and the middle-housing rate carries the procedures of its reference places (Model and Assumptions, limit twelve), so the direction of the bias is not known."
     },
     {
      "id": "written_deficiency_list",
@@ -429,8 +415,8 @@
      "id": "deemed_approval",
      "lever": "permit_shot_clocks",
      "mapping": "not_modeled",
-     "bias": "under",
-     "reason": "Deemed approval after the deadline is not modeled for middle housing: the homes it adds are not counted."
+     "bias": "unknown",
+     "reason": "Deemed approval after the deadline: review procedure is not a model setting, and the middle-housing rate carries the procedures of its reference places (Model and Assumptions, limit twelve), so the direction of the bias is not known."
     },
     {
      "id": "construction",
@@ -461,6 +447,14 @@
      "setting": "include_proof_of_concurrency"
     },
     {
+     "id": "population_thresholds",
+     "lever": "missing_middle",
+     "mapping": "default",
+     "description": "Left out: the permission applies wherever single-family homes are allowed, as the run applies it.",
+     "included": false,
+     "setting": "include_population_thresholds"
+    },
+    {
      "id": "permitting_parity",
      "lever": "missing_middle",
      "mapping": "not_modeled",
@@ -483,10 +477,12 @@
     {
      "id": "administrative_approval",
      "lever": "permit_shot_clocks",
-     "mapping": "default",
-     "description": "Left out: towns keep their approval steps; the run has no approval-time effect for middle housing.",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out: towns may keep a hearing or board approval for these buildings; the missing-middle rate carries its reference places' by-right approval, so the estimate overstates.",
      "included": false,
-     "setting": "include_administrative_approval"
+     "setting": "include_administrative_approval",
+     "category": "review_type"
     },
     {
      "id": "prohibited_exactions",
@@ -526,7 +522,7 @@
     {
      "jurisdiction": "PA",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "8c7000f0f49171452a0bacec5b3be1850d6a98492fa4e254787d5aeb0e8e1f92"
+     "snapshot_sha256": "d8a8dae5746c69c7e19a38f9984388b40d585d7926208b60dee1c1d5c6ecddc1"
     },
     {
      "jurisdiction": "NH",
@@ -567,7 +563,7 @@
    {
     "jurisdiction": "PA",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "8c7000f0f49171452a0bacec5b3be1850d6a98492fa4e254787d5aeb0e8e1f92"
+    "snapshot_sha256": "d8a8dae5746c69c7e19a38f9984388b40d585d7926208b60dee1c1d5c6ecddc1"
    },
    {
     "jurisdiction": "NH",
@@ -620,6 +616,15 @@
     "note": "lets a municipality require proof of infrastructure capacity before a permit"
    },
    {
+    "provision": "population_thresholds",
+    "clause": "PA:2025-2026:HB2185:PN 2841 § 602",
+    "source": "HB 2185 PN 2841 § 602(d)",
+    "part": "d",
+    "effect": "limits",
+    "setting": "include_population_thresholds",
+    "note": "applies the permission only above population or density thresholds"
+   },
+   {
     "provision": "permitting_parity",
     "clause": "PA:2025-2026:HB2185:PN 2841 § 603",
     "source": "HB 2185 PN 2841 § 603(b)",
@@ -667,7 +672,7 @@
       "status": "mapped",
       "to": "Application for development",
       "section": "107",
-      "note": "the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development'; question for counsel"
+      "note": "the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel"
      },
      {
       "term": "Duplex housing",
@@ -682,7 +687,7 @@
       "status": "mapped",
       "to": "Municipality",
       "section": "107",
-      "note": "the MPC's own definition applies in place of the source's; it lists no city of the first or second class (reach check)"
+      "note": "the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)"
      },
      {
       "term": "Quadplex housing",
@@ -734,12 +739,12 @@
   {
    "check": "source parts carried, or left out with their effect and setting logged",
    "status": "pass",
-   "detail": "Not carried: HB 2185 PN 2841 § 602(b) (limits; setting include_planning_agency_review off); HB 2185 PN 2841 § 602(c) (limits; setting include_proof_of_concurrency off); HB 2185 PN 2841 § 603(b) (expands; setting include_permitting_parity off); HB 2185 PN 2841 § 603(c) (expands; setting include_reasonable_accommodations off); HB 2185 PN 2841 § 603(d) (expands; setting include_administrative_approval off); HB 2185 PN 2841 § 603(f) (expands; setting include_prohibited_exactions off)."
+   "detail": "Not carried: HB 2185 PN 2841 § 602(b) (limits; setting include_planning_agency_review off); HB 2185 PN 2841 § 602(c) (limits; setting include_proof_of_concurrency off); HB 2185 PN 2841 § 602(d) (limits; setting include_population_thresholds off); HB 2185 PN 2841 § 603(b) (expands; setting include_permitting_parity off); HB 2185 PN 2841 § 603(c) (expands; setting include_reasonable_accommodations off); HB 2185 PN 2841 § 603(d) (expands; setting include_administrative_approval off); HB 2185 PN 2841 § 603(f) (expands; setting include_prohibited_exactions off)."
   },
   {
    "check": "cross-act transplants: definitions and scope",
    "status": "flag",
-   "detail": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: population_thresholds: \"this section\" in PN 2841 § 602 referred to that section only; in the new section it also covers parts from PN 2841 § 603 (scope widened: question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development'; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's; it lists no city of the first or second class (reach check)); \"Quadplex housing\" carried over; \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\"."
+   "detail": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: \"Application\" is mapped to \"Application for development\" by a logged note only: the text of decision_deadline still says \"application\" (question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)); \"Quadplex housing\" carried over; \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\"."
   },
   {
    "check": "added subsections are free in the amended section",
@@ -750,6 +755,16 @@
    "check": "terms used are defined (in the bill, the target act or a logged mapping)",
    "status": "pass",
    "detail": "7 source-defined terms used, each defined or mapped."
+  },
+  {
+   "check": "act-wide use of newly defined terms",
+   "status": "pass",
+   "detail": "No other section in the 2026-10-18 snapshot of the MPC uses \"Duplex housing\", \"Triplex housing\", \"Quadplex housing\", \"Single-family residence\", \"Dwelling unit\" (the snapshot may hold an extract of the act)."
+  },
+  {
+   "check": "population and density thresholds match the run",
+   "status": "pass",
+   "detail": "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does."
   },
   {
    "check": "conflict treatment or adoption default for each mandate",
@@ -764,7 +779,7 @@
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "24 rows (6 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), population_thresholds (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias under), written_deficiency_list (bias unknown), deemed_approval (bias under), permitting_parity (bias over), reasonable_accommodations (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)"
+   "detail": "25 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias unknown), written_deficiency_list (bias unknown), deemed_approval (bias unknown), permitting_parity (bias over), reasonable_accommodations (bias over), administrative_approval (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)"
   },
   {
    "check": "reach check run",
@@ -782,6 +797,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "aef5f63e6dfbb9f2b8753d49e2cf5442bca972d878cbee93749a76ba833e67b9",
- "html_sha256": "41d05720ba3838c06504d5b4db60bc45a826e59fae5dd76f82c78392cba7cd34"
+ "docx_sha256": "666c49413f22d7c884f9765e7c58e7ffc24cc1a178bbd2b976515ed5d48cf994",
+ "html_sha256": "996d76b0e303b5be05a2f05a0e74e215347aa5b977aecff487fb680815dfa15c"
 }

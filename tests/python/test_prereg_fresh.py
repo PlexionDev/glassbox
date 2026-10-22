@@ -465,6 +465,25 @@ def test_refuses_without_a_committed_effect_estimation_spec(syn):
     _refused(repo, "incomplete", model=_commit_and_tag(repo))
 
 
+def test_refuses_without_a_committed_pre_period_donor_list(syn):
+    """D-274: each case's donor list is committed, built under the committed effect spec, from pre-period years only."""
+    case = F.CASE_IDS[0]
+    rel = f"validation/retrocasts/{case}/{F.EFFECT_DONORS}"
+    repo = syn()
+    (repo / rel).unlink()
+    _refused(repo, "no validation/retrocasts/.*effect_donors.json", model=_commit_and_tag(repo))
+    repo = syn()
+    rec = json.loads((repo / rel).read_text())
+    rec["spec_sha256"] = "0" * 64
+    (repo / rel).write_text(json.dumps(rec))
+    _refused(repo, "not built for this case under the committed effect spec", model=_commit_and_tag(repo))
+    repo = syn()
+    rec = json.loads((repo / rel).read_text())
+    rec["pre_period"][1] = rec["reform_year"]
+    (repo / rel).write_text(json.dumps(rec))
+    _refused(repo, "reaches past the pre-period", model=_commit_and_tag(repo))
+
+
 def test_the_real_effect_spec_covers_both_cases_and_every_required_field():
     spec = json.loads((Path(__file__).resolve().parents[2] / F.EFFECT_SPEC).read_text())
     assert set(F.CASE_IDS) <= set(spec["cases"]) and all(k in spec["common"] for k in F.EFFECT_SPEC_KEYS)

@@ -205,7 +205,7 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 
 ## Reach and conflict check (L6: Pennsylvania)
 
-`make law-reach` checks HB 2186, SB 1346 and the two starter bills from the law snapshot (no model run) and writes
+`make law-reach` checks HB 2186, SB 1346, HB 2185 (D-274) and the two starter bills from the law snapshot (no model run) and writes
 `outputs/law/reach/`:
 
 - **Reach:** the local government classes the amended statute covers, from the reach map. For SB 1346 and the starter

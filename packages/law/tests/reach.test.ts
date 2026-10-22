@@ -74,7 +74,33 @@ test("wording: not legal advice, neutral, no banned words", () => {
   assert.deepEqual(textFailures(html.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " "), "reach", true), []);
 });
 
-for (const [t, f] of [["HB 2186", "pa_hb2186_reach_golden.json"], ["SB 1346", "pa_sb1346_reach_golden.json"]] as const) {
+test("HB 2185 (D-274): Title 53 reading, § 602 and § 603 scopes kept apart in the cities' caveats; no-zoning and county-zoned places uncertain", () => {
+  const r = by("HB 2185");
+  assert.match(r.reading, /Title 53 definition, project reading \(D-228\), not a court decision/);
+  for (const c of ["city of the first class", "city of the second class"]) {
+    const row = r.reach.rows.find((x) => x.local_government_class === c)!;
+    assert.deepEqual([row.covered, row.modeled_reading, row.decision], ["uncertain", "y", "D-228"]);
+  }
+  assert.equal(r.reach.counsel.length, 2);
+  for (const c of r.reach.counsel) {
+    // A caveat must not describe the bill as applying in every municipality: § 602 applies above § 602(d)'s thresholds only.
+    assert.ok(!/applying to every|applies? (?:in|to) every (?:city|municipality)/i.test(c), c);
+    assert.match(c, /§ 602\(d\)/); assert.match(c, /§ 603/); assert.match(c, /separate question for counsel/);
+  }
+  for (const c of ["municipality without a zoning ordinance", "municipality zoned only by a county ordinance"]) {
+    const row = r.reach.rows.find((x) => x.local_government_class === c)!;
+    assert.deepEqual([row.covered, row.modeled_reading, row.decision], ["uncertain", "y", "D-274"], c);
+  }
+  assert.deepEqual(r.reach.excluded, ["county"]);
+  const home = r.reach.rows.find((x) => x.local_government_class === "home rule municipality")!;
+  assert.ok(!/not a city or borough/.test(home.basis), "the same logic for every former class");
+  assert.ok(r.conflicts.some((c) => c.id === "mpc_land_development_leasehold" && c.status === "flagged"), "the plex land-development path is flagged");
+  assert.equal(r.preemption.status, "absent");
+  assert.match(r.preemption.detail, /HB 2185 neither amends Chapter 3/);
+  assert.ok(!/may not supersede/.test(r.preemption.detail), "no HB 2186 wording in HB 2185's result");
+});
+
+for (const [t, f] of [["HB 2186", "pa_hb2186_reach_golden.json"], ["SB 1346", "pa_sb1346_reach_golden.json"], ["HB 2185", "pa_hb2185_reach_golden.json"]] as const) {
   test(`golden reach and conflict output: ${t}`, () => {
     const now = JSON.stringify(by(t), null, 1) + "\n";
     const golden = join(PKG, "fixtures/reach", f);
