@@ -27,6 +27,11 @@ export function limitBias(kind: string, limit: string): Bias {
 
 export const CATEGORY_BIAS: Record<string, string | undefined> = Object.fromEntries(LIB.categories.map((c: any) => [c.id, c.bias]));
 
+/** Review procedure carried by a bill (hearing or none, administrative approval, a decision deadline the model does not
+ *  run): one bias source, Model and Assumptions limit 12 through model-limits.json (D-274; the clause tables give the same). */
+const PROCEDURE_BIAS = (): Bias => limitBias("procedure", "12");
+const PROCEDURE_TEXT = (what: string, rate: string) => `${what}: review procedure is not a model setting, and the ${rate} rate carries the procedures of its reference places (Model and Assumptions, limit twelve), so the direction of the bias is not known.`;
+
 type Mapping = "set" | "option" | "default" | "structural" | "not_modeled";
 export type Bias = "over" | "under" | "unknown";
 export interface LeverRow { id: string; lever: string; mapping: Mapping; bias?: Bias; text: string; category?: string; included?: false; setting?: string }
@@ -63,12 +68,12 @@ function carried(state: string, kind: string, id: string, s: Record<string, any>
         nm("reasonable_regulation", "adu_by_right", "over", "'Subject to reasonable regulation': local rules within that limit are not model inputs, so where towns use them the estimate overstates.", "reasonable_regulation")],
       ministerial_deadline: clock
         ? [row(id, "permit_shot_clocks", "option", "14-day decision deadline: --approval-clock pa_sb1346 (E-080), reported separately."),
-          nm("no_hearing", "permit_shot_clocks", "under", "Ministerial review with no hearing is not modeled beyond the deemed-approval clock: approvals it speeds are not counted."),
+          nm("no_hearing", "permit_shot_clocks", PROCEDURE_BIAS(), PROCEDURE_TEXT("Ministerial review with no hearing", "ADU")),
           row("deemed_approval", "permit_shot_clocks", "option", "14-day deemed approval: the approval clock's own increment (--approval-clock pa_sb1346), reported separately."),
           nm("review_fee", "impact_fees", "over", "A fee to reimburse review costs is allowed: fees above typical levels are not priced, so where towns set them high the estimate overstates.", "fees"),
           nm("no_permit_renewals", "permit_shot_clocks", "unknown", "No permit renewals: not a model input; its effect on approvals is not estimated.")]
         : [nm(id, "permit_shot_clocks", "under", "A deadline other than the modeled clause's has no approval-clock variant: the homes it adds are not counted."),
-          nm("no_hearing", "permit_shot_clocks", "under", "Ministerial review with no hearing is not modeled: approvals it speeds are not counted."),
+          nm("no_hearing", "permit_shot_clocks", PROCEDURE_BIAS(), PROCEDURE_TEXT("Ministerial review with no hearing", "ADU")),
           nm("deemed_approval", "permit_shot_clocks", "under", "A deemed approval on a deadline other than the modeled clause's is not modeled: the homes it adds are not counted."),
           nm("review_fee", "impact_fees", "over", "A fee to reimburse review costs is allowed: fees above typical levels are not priced, so where towns set them high the estimate overstates.", "fees"),
           nm("no_permit_renewals", "permit_shot_clocks", "unknown", "No permit renewals: not a model input; its effect on approvals is not estimated.")],
@@ -107,17 +112,18 @@ function carried(state: string, kind: string, id: string, s: Record<string, any>
   // Missing middle (Pennsylvania and New Hampshire).
   const m: Record<string, LeverRow[]> = {
     definitions: [row(id, "missing_middle", "structural", "Building types counted by the missing-middle run.")],
+    shared_definitions: [row(id, "missing_middle", "structural", "The dwelling-unit definition shared with the ADU starter bill (one definition in the act's definitions section): the homes the run counts.")],
     by_right_use: [row(id, "missing_middle", "set", `Up to ${s.max_units} homes per building where single-family homes are allowed: --set middle_max_units=${s.max_units}.`),
       nm("objective_standards", "missing_middle", "over", "Objective standards are required but are not model inputs: local standards that stay in force are not priced, so where they bind the estimate overstates.", "design_size"),
       nm("parity_with_single_family", "missing_middle", "over", "Rules no stricter than for single-family homes: local rules are not model inputs, so where towns keep rules the parity test allows the estimate overstates.", "design_size")],
     planning_agency_review: [nm(id, "infrastructure_funds", "over", "Planning-agency review may require infrastructure improvements as a condition: not a model input, so where it applies the estimate overstates.", "utility")],
     proof_of_concurrency: [nm(id, "infrastructure_funds", "over", "Proof of infrastructure capacity before a permit: not a model input, so where capacity is short the estimate overstates.", "utility")],
-    population_thresholds: [nm(id, "missing_middle", "over", "Population and density thresholds need town-level inputs the model does not have; small towns are overstated.")],
-    administrative_approval: [nm(id, "permit_shot_clocks", "under", "Administrative approval of a complying application: no approval-clock variant covers middle housing, so approvals it speeds are not counted."),
-      nm("no_hearing", "permit_shot_clocks", "under", "No added meeting, hearing or board approval: not modeled for middle housing, so approvals it speeds are not counted.")],
-    decision_deadline: [nm(id, "permit_shot_clocks", "under", "The decision deadline: no approval-clock variant covers middle housing, so approvals it speeds are not counted."),
+    population_thresholds: [nm(id, "missing_middle", "over", "Population and density thresholds need town-level inputs the model does not have, and the run applies the permission in every municipality: sparse municipalities below the thresholds are overstated.")],
+    administrative_approval: [nm(id, "permit_shot_clocks", PROCEDURE_BIAS(), PROCEDURE_TEXT("Administrative approval of a complying application", "middle-housing")),
+      nm("no_hearing", "permit_shot_clocks", PROCEDURE_BIAS(), PROCEDURE_TEXT("No added meeting, hearing or board approval", "middle-housing"))],
+    decision_deadline: [nm(id, "permit_shot_clocks", PROCEDURE_BIAS(), PROCEDURE_TEXT("The decision deadline", "middle-housing")),
       nm("written_deficiency_list", "permit_shot_clocks", "unknown", "A written list of deficiencies on denial: not a model input; its effect is not estimated."),
-      nm("deemed_approval", "permit_shot_clocks", "under", "Deemed approval after the deadline is not modeled for middle housing: the homes it adds are not counted.")],
+      nm("deemed_approval", "permit_shot_clocks", PROCEDURE_BIAS(), PROCEDURE_TEXT("Deemed approval after the deadline", "middle-housing"))],
     permitting_parity: [nm(id, "missing_middle", "over", "Permitting and licensing no stricter than for a single-family home: local permitting rules are not model inputs, so where towns keep rules the parity test allows the estimate overstates.", "design_size")],
     reasonable_accommodations: [nm(id, "missing_middle", "over", "Reasonable accommodations: not a model input; local rules that stay in force are not priced, so where they bind the estimate overstates.", "design_size")],
     prohibited_exactions: [nm(id, "impact_fees", "under", "Limits on park land, park fees, transportation studies and impact fees are not model inputs; lower exactions are not credited, so the estimate understates.")],
@@ -148,7 +154,7 @@ function omittedRow(kind: string, id: string, setting: string | null): LeverRow 
     population_thresholds: row(id, "missing_middle", "default", "Left out: the permission applies wherever single-family homes are allowed, as the run applies it."),
     permitting_parity: nm(id, "missing_middle", "over", "Left out: towns may keep stricter permitting for these buildings; not a model input, so the estimate overstates.", "design_size"),
     reasonable_accommodations: nm(id, "missing_middle", "over", "Left out: no duty of reasonable accommodation; local rules are not model inputs, so the estimate overstates.", "design_size"),
-    administrative_approval: row(id, "permit_shot_clocks", "default", "Left out: towns keep their approval steps; the run has no approval-time effect for middle housing."),
+    administrative_approval: nm(id, "permit_shot_clocks", "over", "Left out: towns may keep a hearing or board approval for these buildings; the missing-middle rate carries its reference places' by-right approval, so the estimate overstates.", "review_type"),
     prohibited_exactions: nm(id, "impact_fees", "over", "Left out: towns may require park land, park fees, studies or impact fees; fees above typical levels are not priced, so the estimate overstates.", "fees"),
     construction: nm(id, "missing_middle", "unknown", "Left out: the bill no longer says generally applicable sewer and water, building-code, storm-water and historic-preservation rules stay in force; whether a town may still apply them is a question for counsel, and its effect is not estimated."),
     prohibited_regulations_item_6: nm(id, "missing_middle", "over", "Left out: towns may require the owner to live on the property; not a model input, so the estimate overstates.", "owner_occupancy"),
@@ -179,10 +185,16 @@ export function leverRows(state: string, kind: string, carriedIds: string[], omi
 }
 
 /** §4e gaps of a lever-settings document against its bill (empty = complete). */
-export function leverGaps(kind: string, carriedIds: string[], omitted: { provision: string }[], s: Record<string, any>, rows: { id: string; mapping: string; bias?: string; category?: string }[]): string[] {
+export function leverGaps(kind: string, carriedIds: string[], omitted: { provision: string; effect?: string }[], s: Record<string, any>, rows: { id: string; mapping: string; bias?: string; category?: string; lever?: string; included?: false }[]): string[] {
   const have = new Set(rows.map((r) => r.id));
   const want = [...carriedIds.flatMap((id) => SPLITS[kind]?.[id]?.(s) ?? [id]), ...omitted.map((o) => o.provision)];
   const errs = want.filter((id) => !have.has(id)).map((id) => `${id} has no lever row`);
+  // D-274: leaving out a procedural step that expands the permission keeps the towns' own review, which the model's
+  // rates do not carry: its row is not modeled, with a loophole category (and so that category's bias).
+  for (const o of omitted.filter((x) => x.effect === "expands")) {
+    const r = rows.find((x) => x.id === o.provision && x.included === false);
+    if (r && r.lever === "permit_shot_clocks" && (r.mapping !== "not_modeled" || !r.category)) errs.push(`${o.provision}: a procedural step left out must be not modeled with a loophole category`);
+  }
   for (const r of rows) {
     const cat = r.category ? CATEGORY_BIAS[r.category] : undefined;
     if (r.category && r.mapping === "not_modeled" && cat && r.bias !== cat) errs.push(`${r.id}: bias ${r.bias}, but loophole category ${r.category} gives ${cat}`);

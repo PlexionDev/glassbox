@@ -17,6 +17,7 @@ import { leverRows } from "../src/lever_map.ts";
 import { docx } from "../src/docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "../src/render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, EDIT_DISCLAIMER, HEADER_FOOTER, type Kind } from "../src/starter.ts";
+import { buildNHStarterBill } from "../src/starter_nh.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -158,11 +159,12 @@ test("missing middle: § 603(g) carried by default; every omitted source part lo
   assert.match(text, /sewer and water access, building codes, storm water mitigation or historic preservation/);
   assert.deepEqual(b.omitted.map((o) => [o.source, o.effect, o.setting]), [
     ["HB 2185 PN 2841 § 602(b)", "limits", "include_planning_agency_review"], ["HB 2185 PN 2841 § 602(c)", "limits", "include_proof_of_concurrency"],
+    ["HB 2185 PN 2841 § 602(d)", "limits", "include_population_thresholds"],
     ["HB 2185 PN 2841 § 603(b)", "expands", "include_permitting_parity"], ["HB 2185 PN 2841 § 603(c)", "expands", "include_reasonable_accommodations"],
     ["HB 2185 PN 2841 § 603(d)", "expands", "include_administrative_approval"], ["HB 2185 PN 2841 § 603(f)", "expands", "include_prohibited_exactions"]]);
   const off = buildStarterBill("missing_middle", { include_construction_clause: false }, SNAPS);
   assert.equal(checkStarterBill(off, SNAPS[0]).find((c) => c.check.startsWith("source parts"))!.status, "flag", "a construction clause turned off is flagged");
-  const on = buildStarterBill("missing_middle", { include_planning_agency_review: true, include_proof_of_concurrency: true }, SNAPS);
+  const on = buildStarterBill("missing_middle", { include_planning_agency_review: true, include_proof_of_concurrency: true, include_population_thresholds: true }, SNAPS);
   assert.ok(!on.omitted.some((o) => o.effect === "limits"));
 });
 
@@ -224,11 +226,12 @@ test("every template provision has a lever row with a bias: toggles left out, it
   const mm = buildStarterBill("missing_middle", {}, SNAPS);
   const r = (id: string) => mm.lever_settings.provisions.find((p) => p.id === id)!;
   for (const id of ["objective_standards", "parity_with_single_family", "deemed_approval", "building_code_threshold", ...[1, 2, 3, 4, 5, 6, 7].map((n) => `prohibited_regulations_item_${n}`)]) assert.ok(r(id), id);
-  assert.equal(r("deemed_approval").bias, "under", "a deemed approval the model does not run is biased under");
+  const procedure = (MODEL_LIMITS.procedure as { limits: Record<string, string | null> }).limits["12"];
+  assert.equal(r("deemed_approval").bias, procedure, "a deemed approval the model does not run takes limit 12's bias (D-274)");
   assert.deepEqual([(r("prohibited_exactions") as any).included, r("prohibited_exactions").bias, (r("prohibited_exactions") as any).category], [false, "over", "fees"]);
   const adu = buildStarterBill("adu", {}, SNAPS);
   const a = (id: string) => adu.lever_settings.provisions.find((p) => p.id === id)!;
-  assert.equal(a("half_house_cap").bias, "over"); assert.equal(a("covenant_carve_out").bias, "over"); assert.equal(a("no_hearing").bias, "under");
+  assert.equal(a("half_house_cap").bias, "over"); assert.equal(a("covenant_carve_out").bias, "over"); assert.equal(a("no_hearing").bias, procedure);
   const slow = buildStarterBill("adu", { deadline_days: 30, include_owner_occupancy_ban: false }, SNAPS);
   const z = (id: string) => slow.lever_settings.provisions.find((p) => p.id === id)!;
   assert.deepEqual([z("deemed_approval").mapping, z("deemed_approval").bias], ["not_modeled", "under"]);
@@ -295,7 +298,7 @@ test("§4e (D-201): added subsection free, used-but-undefined terms, reverse cro
   assert.equal(c(full)(/added subsections/).status, "fail");
   assert.match(c(SNAPS[0])(/reverse cross-references/).detail, /MPC 503 cites section 107/);
   const T = JSON.parse(readFileSync(join(PKG, "data/pa_starter.json"), "utf8"));
-  T.bills.missing_middle.sections[0].provisions[0].definitions = T.bills.missing_middle.sections[0].provisions[0].definitions.filter((d: string) => d !== "Dwelling unit");
+  T.bills.missing_middle.sections[0].provisions = T.bills.missing_middle.sections[0].provisions.filter((p: any) => p.id !== "shared_definitions");
   const mm = buildStarterBill("missing_middle", {}, SNAPS, T);
   assert.match(c(SNAPS[0], mm)(/terms used are defined/).detail, /Used but not defined: Dwelling unit/);
   assert.equal(c(SNAPS[0], buildStarterBill("missing_middle", {}, SNAPS))(/terms used are defined/).status, "pass");
@@ -355,4 +358,48 @@ test("impact appendix (D-222): the missing-middle starter bill states the model'
   assert.ok(!adu.includes("Missing-middle results likely run high") && !adu.includes("Likely high:"));
   // D-228 (C1): the held E-074 alternative estimate sits beside the headline, labelled as not adopted.
   assert.match(mm, /Alternative estimate \(<span class="k" data-lit="ref">E-074<\/span>, held, not adopted\)/);
+});
+
+test("drafting (D-274): one 'Dwelling unit' definition across the Pennsylvania starters; the act-wide term-use scan lists other uses", () => {
+  const defsOf = (b: any) => Object.fromEntries(b.parts.filter((p: any) => p.target === "MPC 107").flatMap((p: any) => p.paras).map((x: any) => /^"([^"]+)," /.exec(x.text)).filter(Boolean).map((m: any) => [m[1], m.input]));
+  const adu = defsOf(buildStarterBill("adu", {}, SNAPS)), mm = defsOf(buildStarterBill("missing_middle", {}, SNAPS));
+  // Two starters that amend the same definitions section never define one term two ways.
+  for (const term of Object.keys(adu).filter((t) => t in mm)) assert.equal(mm[term], adu[term], term);
+  assert.ok("Dwelling unit" in mm && "Dwelling unit" in adu);
+  const b = buildStarterBill("missing_middle", {}, SNAPS);
+  const chk = (snap: any) => checkStarterBill(b, snap).find((x) => x.check === "act-wide use of newly defined terms")!;
+  assert.equal(chk(SNAPS[0]).status, "pass");
+  const more = structuredClone(SNAPS[0]); more.records.statute_section.find((x: any) => x.code === "MPC" && x.section === "604").text += " Each dwelling unit counts toward density.";
+  assert.equal(chk(more).status, "flag");
+  assert.match(chk(more).detail, /"Dwelling unit" is used in MPC 604/);
+});
+
+test("drafting (D-274): thresholds off by default so the text matches the run; carried, they are flagged for counsel", () => {
+  const off = buildStarterBill("missing_middle", {}, SNAPS);
+  assert.equal(off.settings.include_population_thresholds, false);
+  assert.equal(checkStarterBill(off, SNAPS[0]).find((x) => x.check.startsWith("population and density"))!.status, "pass");
+  const on = buildStarterBill("missing_middle", { include_population_thresholds: true }, SNAPS);
+  const c = checkStarterBill(on, SNAPS[0]).find((x) => x.check.startsWith("population and density"))!;
+  assert.equal(c.status, "flag"); assert.match(c.detail, /district or a municipal test is a question for counsel/);
+  assert.equal(on.lever_settings.provisions.find((p) => p.id === "population_thresholds")!.bias, "over");
+});
+
+test("drafting (D-274): mappings logged both ways; a renamed mapped term left in the operative text is flagged", () => {
+  const b = buildStarterBill("missing_middle", {}, SNAPS);
+  const t = checkStarterBill(b, SNAPS[0]).find((x) => x.check.startsWith("cross-act transplants"))!;
+  assert.equal(t.status, "flag");
+  assert.match(t.detail, /"Application" is mapped to "Application for development" by a logged note only: the text of decision_deadline still says "application"/);
+  assert.match(t.detail, /classes gained, counties of the second through eighth class/);
+  assert.match(t.detail, /classes lost, cities of the first and second class/);
+});
+
+test("drafting (D-274): administrative approval left out is not modeled, bias over (review_type), in both states; §4e fails a default row", () => {
+  for (const b of [buildStarterBill("missing_middle", {}, SNAPS), buildNHStarterBill("missing_middle", {}, loadSnapshots(true, "NH"))]) {
+    const r = b.lever_settings.provisions.find((p) => p.id === "administrative_approval") as any;
+    assert.deepEqual([r.included, r.mapping, r.bias, r.category], [false, "not_modeled", "over", "review_type"], b.jurisdiction.abbr);
+  }
+  const b = buildStarterBill("missing_middle", {}, SNAPS);
+  const bad = structuredClone(b); const r = bad.lever_settings.provisions.find((p) => p.id === "administrative_approval") as any;
+  Object.assign(r, { mapping: "default", description: "x" }); delete r.bias; delete r.reason; delete r.category;
+  assert.match(checkStarterBill(bad, SNAPS[0]).find((c) => c.check.startsWith("each provision"))!.detail, /administrative_approval: a procedural step left out must be not modeled with a loophole category/);
 });

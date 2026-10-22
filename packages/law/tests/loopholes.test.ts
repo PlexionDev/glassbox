@@ -106,6 +106,21 @@ test("golden loophole findings and library are byte-stable (fixture snapshots)",
   assert.equal(now, readFileSync(golden, "utf8"));
 });
 
+test("HB 2185 (D-274): scanned for the general categories, golden findings; no estimate from the ADU runs", () => {
+  const f = scan("HB 2185", SNAPS, LIB);
+  assert.equal(f.length, LIB.length);
+  const now = JSON.stringify({ findings: f }, null, 1) + "\n";
+  const golden = join(PKG, "fixtures/loopholes/pa_hb2185_loopholes_golden.json");
+  if (process.env.GLASSBOX_LAW_ACCEPT_GOLDEN === "1") writeFileSync(golden, now);
+  assert.equal(now, readFileSync(golden, "utf8"));
+  assert.match(f.find((x) => x.category === "coverage")!.detail, /project reading \(D-228\)/);
+  const all = { ...FIND, "HB 2185": f } as Record<BillNo, Finding[]>;
+  assert.ok(estimates(all, RUNS, LIB).every((e) => e.bill !== "HB 2185"));
+  const report = reportHtml(LIB, all, null, [], "2026-10-18");
+  assert.match(report, /<h2>HB 2185 \(PN 2841\)<\/h2>\n<p>Not assessed for middle housing/);
+  assert.deepEqual(textFailures(report.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " "), "report", true), []);
+});
+
 test("masked states (D-157) and runs from another command are refused", () => {
   const dir = mkdtempSync(join(tmpdir(), "glassbox-loop-"));
   try {

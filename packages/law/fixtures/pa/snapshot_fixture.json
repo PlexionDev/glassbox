@@ -2278,7 +2278,7 @@
     "examples": [
      "Philadelphia"
     ],
-    "home_rule_caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying to every city, borough, incorporated town and township meets that test is for counsel.",
+    "home_rule_caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
     "caveat_citation": {
      "code": "FCCHRA",
      "section": "18",
@@ -2311,7 +2311,7 @@
     "examples": [
      "Pittsburgh"
     ],
-    "home_rule_caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying to every city, borough, incorporated town and township meets that test is for counsel.",
+    "home_rule_caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
     "caveat_citation": {
      "code": "53 Pa.C.S.",
      "section": "2962",
@@ -2357,7 +2357,7 @@
     "local_government_class": "home rule municipality",
     "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
     "covered": "uncertain",
-    "basis": "Not named in HB 2185's \"Municipality\" (unlike HB 2186's); a home rule municipality that is not a city or borough is reached only if it still counts as the borough, town or township it was. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+    "basis": "Not named in HB 2185's \"Municipality\" (unlike HB 2186's), which names cities, boroughs, incorporated towns and townships: a home rule municipality is reached only if it still counts as the class it held before its charter, and the snapshot holds no source that settles this for any former class (city, borough, incorporated town or township alike). The run includes it (project reading); whether the bill reaches it is a question for counsel.",
     "citation": {
      "code": "bill",
      "section": "HB 2185 PN 2841",
@@ -2381,7 +2381,7 @@
     "local_government_class": "optional plan municipality; optional charter municipality",
     "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
     "covered": "uncertain",
-    "basis": "Not named in HB 2185's \"Municipality\"; one that is not a city or borough is reached only if it still counts as its former class. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+    "basis": "Not named in HB 2185's \"Municipality\"; one is reached only if it still counts as the class it held before adopting its plan or charter, and the snapshot holds no source that settles this for any former class. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
     "citation": {
      "code": "bill",
      "section": "HB 2185 PN 2841",
@@ -2421,6 +2421,54 @@
      "document_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611",
      "confidence_note": "reach read from the cited definition"
     }
+   },
+   {
+    "id": "PA:hb2185_no_zoning",
+    "jurisdiction": "PA",
+    "local_government_class": "municipality without a zoning ordinance",
+    "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+    "covered": "uncertain",
+    "basis": "Section 602(a) binds 'A zoning ordinance of a municipality': where a municipality has no zoning ordinance, section 602 has no ordinance to change, while section 603's limits on subdivision and design regulations name no ordinance type. The run applies the bill in every municipality (project reading); whether and how the bill reaches these places is a question for counsel.",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2185 PN 2841",
+     "quote": "A zoning ordinance of a"
+    },
+    "decision": "D-274",
+    "modeled_reading": "y",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2185/PN2841",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "project_reading",
+     "document_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611",
+     "confidence_note": "reach uncertain on the cited definition; the model runs the project reading (D-274), not a court decision"
+    }
+   },
+   {
+    "id": "PA:hb2185_county_zoning",
+    "jurisdiction": "PA",
+    "local_government_class": "municipality zoned only by a county ordinance",
+    "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+    "covered": "uncertain",
+    "basis": "HB 2185's \"Municipality\" lists no county, and section 602(a) binds the zoning ordinance of a municipality, so where only a county zoning ordinance applies the bill may not reach the rules in force. The run applies the bill in every municipality (project reading); whether the bill reaches these places is a question for counsel.",
+    "citation": {
+     "code": "bill",
+     "section": "HB 2185 PN 2841",
+     "quote": "A zoning ordinance of a"
+    },
+    "decision": "D-274",
+    "modeled_reading": "y",
+    "provenance": {
+     "snapshot_date": "2026-10-18",
+     "source_id": "palegis",
+     "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2185/PN2841",
+     "terms_ref": "pipeline/law/sources.json#palegis",
+     "confidence": "project_reading",
+     "document_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611",
+     "confidence_note": "reach uncertain on the cited definition; the model runs the project reading (D-274), not a court decision"
+    }
    }
   ],
   "loophole": []
@@ -2446,7 +2494,7 @@
    },
    "reach_map": {
     "status": "present",
-    "note": "24 rows: MPC, SB 1346, HB 2186 and HB 2185 by local government class, first- and second-class cities included"
+    "note": "26 rows: MPC, SB 1346, HB 2186 and HB 2185 by local government class, first- and second-class cities included"
    }
   },
   "reading": "D-186: Pennsylvania counts as Full once L3 adds its enacted reforms, with drafting rules from 1 Pa.C.S. plus conventions observed in official enacted bills, and the LRB drafting manual disclosed as limited (robots file blocks automated access). D-186: use 101 Pa. Code Subparts C and D (B as reference) from pacodeandbulletin.gov if its robots and terms allow, else this fallback; re-checked 2026-10-18: robots disallows all agents, so the fallback applies."

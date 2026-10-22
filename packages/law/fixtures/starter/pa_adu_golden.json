@@ -599,8 +599,8 @@
      "id": "no_hearing",
      "lever": "permit_shot_clocks",
      "mapping": "not_modeled",
-     "bias": "under",
-     "reason": "Ministerial review with no hearing is not modeled beyond the deemed-approval clock: approvals it speeds are not counted."
+     "bias": "unknown",
+     "reason": "Ministerial review with no hearing: review procedure is not a model setting, and the ADU rate carries the procedures of its reference places (Model and Assumptions, limit twelve), so the direction of the bias is not known."
     },
     {
      "id": "deemed_approval",
@@ -758,7 +758,7 @@
     {
      "jurisdiction": "PA",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "8c7000f0f49171452a0bacec5b3be1850d6a98492fa4e254787d5aeb0e8e1f92"
+     "snapshot_sha256": "57be4288842aa7645b41f9e030fab369aca13982fc3e6f022a58d950f1492d9a"
     },
     {
      "jurisdiction": "NH",
@@ -799,7 +799,7 @@
    {
     "jurisdiction": "PA",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "8c7000f0f49171452a0bacec5b3be1850d6a98492fa4e254787d5aeb0e8e1f92"
+    "snapshot_sha256": "57be4288842aa7645b41f9e030fab369aca13982fc3e6f022a58d950f1492d9a"
    },
    {
     "jurisdiction": "NH",
@@ -901,6 +901,11 @@
    "detail": "2 source-defined terms used, each defined or mapped."
   },
   {
+   "check": "act-wide use of newly defined terms",
+   "status": "pass",
+   "detail": "No other section in the 2026-10-18 snapshot of the MPC uses \"Accessory dwelling unit\", \"Dwelling unit\", \"Recreational vehicle\" (the snapshot may hold an extract of the act)."
+  },
+  {
    "check": "conflict treatment or adoption default for each mandate",
    "status": "flag",
    "detail": "Mandates (by_right_use, ordinance_required, ministerial_deadline) with no conflict-treatment clause (non-complying local rules void or superseded) and no adoption default (what applies where a town does not act): question for counsel. Setting include_adoption_default carries one from enacted text."
@@ -913,7 +918,7 @@
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "27 rows (2 for provisions left out); not modeled: covenant_carve_out (bias over), reasonable_regulation (bias over), no_hearing (bias under), review_fee (bias over), no_permit_renewals (bias unknown), written_denial (bias unknown), half_house_cap (bias over), height (bias over), setbacks (bias over), passageway (bias over), nonconformity_sprinklers (bias under), utility_fee_relief (bias under), adoption_default (bias over)"
+   "detail": "27 rows (2 for provisions left out); not modeled: covenant_carve_out (bias over), reasonable_regulation (bias over), no_hearing (bias unknown), review_fee (bias over), no_permit_renewals (bias unknown), written_denial (bias unknown), half_house_cap (bias over), height (bias over), setbacks (bias over), passageway (bias over), nonconformity_sprinklers (bias under), utility_fee_relief (bias under), adoption_default (bias over)"
   },
   {
    "check": "reach check run",
@@ -931,6 +936,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "e06e2ec4e389ed64819e396ce44835c2224ac236a3b0ee648d22bb2cd20fff61",
- "html_sha256": "0ea5fdfac4ecc259f185e0c943ed9795cbbdcb3a15c410b62ff8498069829f30"
+ "docx_sha256": "ea51264b66178e47b36ce574f815685868df45f6376135176e719b30f757a476",
+ "html_sha256": "7d9aff89731329ae0263ee207948259ae198166ddfe40d7e67711b796d4c6b0f"
 }

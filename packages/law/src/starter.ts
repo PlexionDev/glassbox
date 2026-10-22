@@ -211,6 +211,14 @@ export function transplantCheck(bill: StarterBill, home: Snap, code: string, def
         const sec = (home.records["statute_section"] ?? []).find((s) => s.code === code && s.section === r.section);
         if (!sec || !norm(sec.text).includes(defForm(r.to!))) fails.push(`"${r.term}" is mapped to "${r.to}" (${code} ${r.section}), which the snapshot does not define`);
         else notes.push(`"${r.term}" mapped to ${code} ${r.section} "${r.to}" (${r.note})`);
+        // D-274: a mapping that renames the term is logged only; operative text that still says the source's word is
+        // read by the target act's definition of that word, if any, not by the note: flag it for counsel.
+        const rest = r.to!.toLowerCase().startsWith(r.term.toLowerCase()) ? r.to!.slice(r.term.length).trim() : null;
+        if (r.to!.toLowerCase() !== r.term.toLowerCase()) {
+          const left = new RegExp(`\\b${esc(r.term)}s?\\b${rest ? `(?! ${esc(rest)})` : ""}`, "i");
+          const where = bill.parts.flatMap((p) => p.paras.filter((x) => x.clause && rows.some((y) => y.provision === x.provision) && !/^"[^"]+,"/.test(x.text) && left.test(x.text)).map((x) => x.provision!));
+          if (where.length) flags.push(`"${r.term}" is mapped to "${r.to}" by a logged note only: the text of ${[...new Set(where)].join(", ")} still says "${left.exec(bill.parts.flatMap((p) => p.paras).find((x) => x.provision === where[0] && left.test(x.text))!.text)![0]}" (question for counsel)`);
+        }
       }
       if (r.status === "carried") notes.push(`"${r.term}" carried over`);
     }
@@ -559,6 +567,35 @@ export function reverseXrefCheck(bill: StarterBill, home: Snap, code: string, ci
     detail: hits.length ? `${hits.join("; ")}: confirm each still reads correctly with the bill.` : `No other section in the ${home.snapshot_date} snapshot cites ${targets.join(", ")}.` };
 }
 
+/** §4e (D-274): an act-wide term-use scan. A term the bill newly defines in the act's general definitions section
+ *  governs every use of that term in the act, so every other section of the snapshot that uses it is listed for counsel
+ *  (the check flags when any exists; the snapshot may hold an extract of the act). */
+export function termUseCheck(bill: StarterBill, home: Snap, code: string, defsSection: string): Check {
+  const defPart = bill.parts.filter((p) => p.target === `${code} ${defsSection}`);
+  const terms = [...new Set(defPart.flatMap((p) => p.paras.map((x) => /^"([^"]+),"/.exec(x.text)?.[1]).filter(Boolean) as string[]))];
+  const own = new Set(bill.parts.map((p) => p.target));
+  const hits: string[] = [];
+  for (const term of terms) {
+    const rx = new RegExp(`\\b${esc(term)}s?\\b`, "i");
+    const secs = (home.records["statute_section"] ?? []).filter((x) => x.code === code && !own.has(`${code} ${x.section}`) && rx.test(norm(x.text))).map((x) => `${code} ${x.section}`);
+    if (secs.length) hits.push(`"${term}" is used in ${secs.join(", ")}`);
+  }
+  return { check: "act-wide use of newly defined terms", status: hits.length ? "flag" : "pass",
+    detail: !terms.length ? `The bill adds no definition to ${code} ${defsSection}.`
+      : hits.length ? `${hits.join("; ")}: a definition added to ${code} ${defsSection} applies there too; confirm each still reads correctly (question for counsel).`
+      : `No other section in the ${home.snapshot_date} snapshot of the ${code} uses ${terms.map((t) => `"${t}"`).join(", ")} (the snapshot may hold an extract of the act).` };
+}
+
+/** §4e (D-274): the population and density thresholds, read the way the run reads them. Carried, they withhold the
+ *  permission below the thresholds while the run applies it in every municipality, and their density test names a
+ *  zoning district but computes density over the whole municipality: both are flagged for counsel. */
+export function thresholdCheck(bill: StarterBill): Check {
+  const on = bill.provenance.some((r) => r.provision === "population_thresholds");
+  return { check: "population and density thresholds match the run", status: on ? "flag" : "pass",
+    detail: on ? "The text applies the permission only above population or density thresholds; the run applies it in every municipality (lever row population_thresholds, bias over). The density test names a municipality zoning district but divides the municipality's whole population by its land area: whether it is a district or a municipal test is a question for counsel."
+      : "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does." };
+}
+
 const MANDATE = /\b(?:shall|must) (?:allow|permit|adopt|be a permitted use|make|approve)\b|\bshall be a permitted use\b/i;
 const CONFLICT = /\b(?:are|is|shall be) void\b|\bsupersede[sd]?\b[^.]{0,60}\b(?:local|ordinances?|regulations?)\b|\bpreempt|\binvalidat/i;
 const DEFAULT = /\b(?:has not adopted|does not adopt|fails to adopt)\b[^.]{0,200}\b(?:shall|until)\b/i;
@@ -626,6 +663,8 @@ export function checkStarterBill(bill: StarterBill, home: Snap): Check[] {
   out.push(subsectionCheck(bill, home, "MPC"));
   const mpc107 = (home.records["statute_section"] ?? []).find((s) => s.code === "MPC" && s.section === "107");
   out.push(undefinedTermsCheck(bill, mpc107 ? definedTerms(mpc107.text) : []));
+  out.push(termUseCheck(bill, home, "MPC", "107"));
+  if (bill.bill === "missing_middle") out.push(thresholdCheck(bill));
   out.push(conflictTreatmentCheck(bill, bill.bill === "adu" ? "include_adoption_default" : undefined));
   out.push(reverseXrefCheck(bill, home, "MPC", (t) => new RegExp(`\\bsection ${esc(t)}(?![.\\d])(?:\\([a-z0-9]+\\))*`, "i")));
   out.push(leverCheck(bill));

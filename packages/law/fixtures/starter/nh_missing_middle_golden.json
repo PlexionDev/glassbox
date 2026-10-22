@@ -409,8 +409,8 @@
      "id": "decision_deadline",
      "lever": "permit_shot_clocks",
      "mapping": "not_modeled",
-     "bias": "under",
-     "reason": "The decision deadline: no approval-clock variant covers middle housing, so approvals it speeds are not counted."
+     "bias": "unknown",
+     "reason": "The decision deadline: review procedure is not a model setting, and the middle-housing rate carries the procedures of its reference places (Model and Assumptions, limit twelve), so the direction of the bias is not known."
     },
     {
      "id": "written_deficiency_list",
@@ -423,8 +423,8 @@
      "id": "deemed_approval",
      "lever": "permit_shot_clocks",
      "mapping": "not_modeled",
-     "bias": "under",
-     "reason": "Deemed approval after the deadline is not modeled for middle housing: the homes it adds are not counted."
+     "bias": "unknown",
+     "reason": "Deemed approval after the deadline: review procedure is not a model setting, and the middle-housing rate carries the procedures of its reference places (Model and Assumptions, limit twelve), so the direction of the bias is not known."
     },
     {
      "id": "construction",
@@ -485,10 +485,12 @@
     {
      "id": "administrative_approval",
      "lever": "permit_shot_clocks",
-     "mapping": "default",
-     "description": "Left out: towns keep their approval steps; the run has no approval-time effect for middle housing.",
+     "mapping": "not_modeled",
+     "bias": "over",
+     "reason": "Left out: towns may keep a hearing or board approval for these buildings; the missing-middle rate carries its reference places' by-right approval, so the estimate overstates.",
      "included": false,
-     "setting": "include_administrative_approval"
+     "setting": "include_administrative_approval",
+     "category": "review_type"
     },
     {
      "id": "prohibited_exactions",
@@ -532,7 +534,7 @@
     {
      "jurisdiction": "PA",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "8c7000f0f49171452a0bacec5b3be1850d6a98492fa4e254787d5aeb0e8e1f92"
+     "snapshot_sha256": "57be4288842aa7645b41f9e030fab369aca13982fc3e6f022a58d950f1492d9a"
     },
     {
      "jurisdiction": "ME",
@@ -573,7 +575,7 @@
    {
     "jurisdiction": "PA",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "8c7000f0f49171452a0bacec5b3be1850d6a98492fa4e254787d5aeb0e8e1f92"
+    "snapshot_sha256": "57be4288842aa7645b41f9e030fab369aca13982fc3e6f022a58d950f1492d9a"
    },
    {
     "jurisdiction": "ME",
@@ -771,7 +773,7 @@
   {
    "check": "each provision maps to a lever or is not modeled with a bias",
    "status": "pass",
-   "detail": "24 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias under), written_deficiency_list (bias unknown), deemed_approval (bias under), permitting_parity (bias over), reasonable_accommodations (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)"
+   "detail": "24 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias unknown), written_deficiency_list (bias unknown), deemed_approval (bias unknown), permitting_parity (bias over), reasonable_accommodations (bias over), administrative_approval (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)"
   },
   {
    "check": "reach check run",
@@ -789,6 +791,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "1c763825c6b176633e47ddda054da4667da5bf708458ba0e7c3a9949f3fd4a18",
- "html_sha256": "93bc22d8c8458c02531b031315546d48ed3f2550711bde1a989534d35e34e1c1"
+ "docx_sha256": "892889975cefc2785435dc49e2628b8dc6e47576dafc65a8d4a73786678b1bc3",
+ "html_sha256": "e6f9518242f4e6c360a48d8cd436c626b1e743c33323f49f29e9843d029df05c"
 }
