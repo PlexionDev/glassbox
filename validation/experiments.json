@@ -6378,6 +6378,18 @@
     "decision": "D-260",
     "verdict": "label only; the registered verdict (reject) and every number are unchanged"
    }
+  },
+  {
+   "id": "E-180",
+   "date": "2026-10-22",
+   "stage": "P2.5 current-law bridge (D-267, D-268)",
+   "role": "not registered",
+   "title": "Current-law bridge: current law = historical anchor + the not-yet-anchored remainder of enacted laws rolling out at the forecast date; bill effect = proposed minus current law",
+   "hypothesis": "Adding each enacted law's remaining ramp-up to the anchor improves the current-law forecast on the rows where a law is rolling out, without harm elsewhere (scoreboard A).",
+   "change": "None. Design note docs/P2-BRIDGE.md; adequacy draft validation/p2_bridge/adequacy_draft.json.",
+   "decisions": "D-267, D-268",
+   "decision": "not registered",
+   "note": "Not registered: the P7 adequacy check failed (held-out reform episodes 7 of 8; pass_possible false). Never scored. Disclosed future work (Model and Assumptions limit 48)."
   }
  ]
 }
