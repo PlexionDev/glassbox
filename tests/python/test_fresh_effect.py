@@ -108,7 +108,9 @@ def test_exclusions_refuse_a_draft_or_an_unchecked_entry_and_apply_the_window():
 def test_the_committed_exclusion_list_is_a_draft_until_checked():
     import json
     doc = json.loads(F.EXCLUSIONS.read_text())
-    assert "status" in doc and all(r["verified"] is False for r in doc["reforms"])
+    assert "status" in doc  # a draft: the donor build refuses it, whatever its entries say
+    # an entry is marked verified only with a citation and an archived official source (D-274 follow-up)
+    assert all(r["citation"] and r.get("sources") and all(s["sha256"] for s in r["sources"]) for r in doc["reforms"] if r["verified"] is True)
     with pytest.raises(SystemExit):
         F.excluded_reforms(doc, list(range(2000, 2018)), [2019])
 

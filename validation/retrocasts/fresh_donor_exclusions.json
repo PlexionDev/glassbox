@@ -14,14 +14,74 @@
    "verified": false
   },
   {
-   "id": "saint_paul_1_4_units_2024",
+   "id": "saint_paul_1_4_units_phase1_2022",
    "state": "27",
    "fips_place": "58000",
-   "what": "Saint Paul, Minnesota: one to four homes on residential lots (2024 zoning amendments)",
-   "in_force_from": 2024,
+   "what": "Saint Paul, Minnesota: 1-4 Unit Housing Study Phase 1 (small housing, accessory dwelling units, small parcels)",
+   "adopted": "2022-01-19",
+   "effective": "2022-03-05",
+   "in_force_from": 2022,
    "in_force_to": null,
-   "citation": "",
-   "verified": false
+   "citation": "City Council Ordinance 22-1 (adopted 2022-01-19, effective 2022-03-05), per the City of Saint Paul 1-4 Unit Housing Study page; ordinance text archived",
+   "sources": [
+    {
+     "label": "City Council Ordinance 22-1 (1-4 Unit Housing Study Phase 1)",
+     "url": "https://www.stpaul.gov/sites/default/files/2022-01/CC%20Ordinance%2022-1%201-4%20Unit%20Housing%20Study%20Phase%201.pdf",
+     "sha256": "d1b88c3da7076351cc5513f92839e0e3a310a8b5cbdc521f6c066e19e125fe20"
+    },
+    {
+     "label": "City Council Ordinance 23-43 (1-6 unit housing)",
+     "url": "https://www.stpaul.gov/sites/default/files/2023-11/CC_Ordinance_23-43.pdf",
+     "sha256": "b13ec851c3c03a00eeb41d539b8b6e8d1c9d7cf32be7defeab53aa3f39ff8520"
+    },
+    {
+     "label": "City page: 1-4 Unit Housing Study (adoption and effective dates)",
+     "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/completed-projects/1-4-unit-housing-study",
+     "sha256": "891469541655745d56f7faad7601d1a929b5cc6fc757de3de499bd986824057b"
+    },
+    {
+     "label": "City page: 1-6 unit housing (Ordinance 23-43 dates)",
+     "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/current-activities/1-6-unit-housing",
+     "sha256": "4914b3460f9bd3aacdb37bd95cc44dacf080caace41631c624ce9a0303a36044"
+    }
+   ],
+   "verified": true,
+   "note": "corrects the draft's 2024 date (red-team donor review); in the Grand Rapids window (windows: Grand Rapids (Midwest) 2016-2023, Raleigh (South) 2018-2025 (pre-period's last 3 years plus scored years))"
+  },
+  {
+   "id": "saint_paul_1_6_units_phase2_2023",
+   "state": "27",
+   "fips_place": "58000",
+   "what": "Saint Paul, Minnesota: 1-6 unit housing in lower-density residential districts (1-4 Unit Housing Study Phase 2)",
+   "adopted": "2023-10-18",
+   "effective": "2023-11-26",
+   "in_force_from": 2023,
+   "in_force_to": null,
+   "citation": "City Council Ordinance 23-43 (adopted 2023-10-18, effective 2023-11-26), per the City of Saint Paul 1-6 unit housing and 1-4 Unit Housing Study pages; ordinance text archived",
+   "sources": [
+    {
+     "label": "City Council Ordinance 22-1 (1-4 Unit Housing Study Phase 1)",
+     "url": "https://www.stpaul.gov/sites/default/files/2022-01/CC%20Ordinance%2022-1%201-4%20Unit%20Housing%20Study%20Phase%201.pdf",
+     "sha256": "d1b88c3da7076351cc5513f92839e0e3a310a8b5cbdc521f6c066e19e125fe20"
+    },
+    {
+     "label": "City Council Ordinance 23-43 (1-6 unit housing)",
+     "url": "https://www.stpaul.gov/sites/default/files/2023-11/CC_Ordinance_23-43.pdf",
+     "sha256": "b13ec851c3c03a00eeb41d539b8b6e8d1c9d7cf32be7defeab53aa3f39ff8520"
+    },
+    {
+     "label": "City page: 1-4 Unit Housing Study (adoption and effective dates)",
+     "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/completed-projects/1-4-unit-housing-study",
+     "sha256": "891469541655745d56f7faad7601d1a929b5cc6fc757de3de499bd986824057b"
+    },
+    {
+     "label": "City page: 1-6 unit housing (Ordinance 23-43 dates)",
+     "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/current-activities/1-6-unit-housing",
+     "sha256": "4914b3460f9bd3aacdb37bd95cc44dacf080caace41631c624ce9a0303a36044"
+    }
+   ],
+   "verified": true,
+   "note": "replaces the draft's saint_paul_1_4_units_2024 entry together with phase 1"
   },
   {
    "id": "gainesville_2022",
@@ -31,7 +91,8 @@
    "in_force_from": 2022,
    "in_force_to": 2023,
    "citation": "",
-   "verified": false
+   "verified": false,
+   "note": "not verified: no official ordinance text located yet (city clerk or Legistar record needed); dates as drafted"
   },
   {
    "id": "cincinnati_connected_communities_2024",
@@ -41,7 +102,87 @@
    "in_force_from": 2024,
    "in_force_to": null,
    "citation": "",
-   "verified": false
+   "verified": false,
+   "note": "outside both windows: in force from 2024, after the Grand Rapids window ends (2023), and Cincinnati (Midwest) is not in Raleigh's South-region donor pool, so this entry excludes no donor; kept for the record. Not verified: the city's Connected Communities page answered 404 to the guarded fetch"
+  },
+  {
+   "id": "arlington_va_eho_2023",
+   "state": "51",
+   "fips_place": "03000",
+   "what": "Arlington County, Virginia: Expanded Housing Options (multiple homes on single-family lots, annual permit cap 58)",
+   "adopted": "2023-03-22",
+   "effective": "2023-07-01",
+   "in_force_from": 2023,
+   "in_force_to": null,
+   "citation": "Arlington County Board adoption of Expanded Housing Options, 2023-03-22, effective 2023-07-01 (County news release); trial ruling reversed by the Virginia Court of Appeals 2025-06-24, reinstating the ordinance as adopted (County Board statement 2025-06-25)",
+   "sources": [
+    {
+     "label": "County news release: County Board Adopts Expanded Housing Options (2023-03-22)",
+     "url": "https://www.arlingtonva.us/About-Arlington/Newsroom/Articles/2023/County-Board-Adopts-Expanded-Housing-Options",
+     "sha256": "bcc57817fc6342df863de59f96a222f330225d6b63ad06e43f6668d0688daab9"
+    },
+    {
+     "label": "County Board statement on the EHO appeal decision (2025-06-25)",
+     "url": "https://www.arlingtonva.us/About-Arlington/Newsroom/Articles/2025/County-Board-Statement-regarding-the-Recent-EHO-Trial-Appeal-Decision",
+     "sha256": "3cd370608341357307f664a346255e14d1aa15bcc99f19cffb0f6b9c2a844dad"
+    }
+   ],
+   "verified": true,
+   "note": "in the Raleigh window; Arlington is a county-level permit office (BPS); the place code given is the Arlington CDP, and whether it matches a BPS place record is the matching question left for Paul (D-270 follow-up). The circuit court's 2024 voiding is reported in secondary sources and was not read here; the entry keeps 2023 on"
+  },
+  {
+   "id": "alexandria_va_zoning_for_housing_2023",
+   "state": "51",
+   "fips_place": "01000",
+   "what": "Alexandria, Virginia: Zoning for Housing/Housing for All (up to four homes in single-family zones among the text amendments)",
+   "adopted": "2023-11-28",
+   "effective": null,
+   "in_force_from": 2023,
+   "in_force_to": null,
+   "citation": "City Council approval of the Zoning for Housing/Housing for All text and master plan amendments, 2023-11-28 (City of Alexandria Zoning for Housing page)",
+   "sources": [
+    {
+     "label": "City page: Zoning for Housing/Housing for All (Council action 2023-11-28)",
+     "url": "https://www.alexandriava.gov/go/4303",
+     "sha256": "6836ecd2f7635df69b22825cc8f2d1f5be84776770fec547356799a988976a61"
+    }
+   ],
+   "verified": true,
+   "note": "in the Raleigh window; the effective date is not stated on the page read (taken as 2023); litigation reported in secondary sources not read here"
+  },
+  {
+   "id": "bloomington_in_plexes_2021",
+   "state": "18",
+   "fips_place": "05860",
+   "what": "Bloomington, Indiana: duplexes, triplexes and fourplexes in the Unified Development Ordinance (duplexes conditional in R1-R3, 150-foot buffer, at most 15 a year)",
+   "adopted": "2021-05-13",
+   "effective": null,
+   "in_force_from": 2021,
+   "in_force_to": null,
+   "citation": "Common Council Ordinance 21-23, passed and adopted 2021-05-13 (amendments AM 02 of 2021-05-05 and AM 03 of 2021-05-06), presented to the Mayor 2021-07-07 (signed ordinance and synopsis, Common Council legislation file)",
+   "sources": [
+    {
+     "label": "Common Council legislation file: Ordinance 21-23",
+     "url": "https://bloomington.in.gov/onboard/legislationFiles/5630",
+     "sha256": "78237373da0d890b67a49f8cf7682384c43073f519ee90e93c7da84868fc4106"
+    }
+   ],
+   "verified": true,
+   "note": "in the Grand Rapids window"
+  },
+  {
+   "id": "chicago_adu_2021",
+   "state": "17",
+   "fips_place": "14000",
+   "what": "Chicago, Illinois: Additional Dwelling Units ordinance (pilot areas)",
+   "adopted": "2020-12-16",
+   "effective": "2021-05-01",
+   "in_force_from": 2021,
+   "in_force_to": null,
+   "citation": "",
+   "verified": false,
+   "note": "in the Grand Rapids window per secondary sources (adopted 2020-12-16, in force 2021-05-01); not verified: chicago.gov answered HTTP 403 to robots.txt, so the source guard refused it (recorded, not bypassed)"
   }
- ]
+ ],
+ "status_note": "2026-10-22 (D-274 follow-up): entries checked against official texts through the source guard where it allowed (validation/retrocasts/fresh_donor_exclusion_sources.json; release archive). Verified: Saint Paul (two), Arlington, Alexandria, Bloomington. Not verified: Gainesville (no official text located), Chicago (guard refused), Cincinnati (page 404; outside both windows). Texas SB 15 and the matching and missing-year behaviour are unchanged, pending Paul. The file stays a draft."
 }
