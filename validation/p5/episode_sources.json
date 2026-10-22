@@ -199,6 +199,11 @@
      "id": "STPAUL-PARKING-STUDY-PAGE",
      "file": "parking_study_page.html",
      "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/completed-projects/parking-study"
+    },
+    {
+     "id": "STPAUL-ADU-PAGE",
+     "file": "adu_page.html",
+     "url": "https://www.stpaul.gov/departments/safety-inspections/building-and-construction/construction-permits-and-inspections/building-permits-inspections/accessory-dwelling-units"
     }
    ],
    "terms_anchor": "Privacy Policy This policy applies",
@@ -296,6 +301,66 @@
    "limited_reason": "Disclaimer (read 2026-10-21 through web search summary): site contents for individual, non-commercial use; commercial copying needs written consent. Limited, as for sc_leg",
    "docs": [],
    "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json"
+  },
+  {
+   "id": "buffalo_iqm2",
+   "publisher": "City of Buffalo Common Council legislative portal (buffalony.iqm2.com, Granicus iQM2)",
+   "hosts": [
+    "buffalony.iqm2.com"
+   ],
+   "access": "limited",
+   "terms_url": "https://buffalony.iqm2.com/Citizens/LegalNotice.aspx",
+   "robots_url": "https://buffalony.iqm2.com/robots.txt",
+   "docs": [],
+   "limited_reason": "robots allow the project agent (Crawl-delay 60) and the portal has no terms page of its own, but the City of Buffalo's site terms cannot be read (www.buffalony.gov answers HTTP 403 to scripts and to a web reader, 2026-10-22): terms unreadable, limited, as for kcmo_clerk",
+   "terms_checked": "2026-10-22"
+  },
+  {
+   "id": "fl_leg",
+   "publisher": "Florida Legislature, Online Sunshine (leg.state.fl.us)",
+   "what": "Official statute text: F.S. ch. 163 part II (growth policy; county and municipal planning; land development regulation)",
+   "hosts": [
+    "www.leg.state.fl.us"
+   ],
+   "home": "https://www.leg.state.fl.us/",
+   "access": "automated",
+   "terms_url": "none",
+   "terms_checked": "2026-10-18",
+   "terms_summary": "No terms-of-use page found: the home page (www.leg.state.fl.us redirects on the same host to /Welcome/index.cfm, reviewed 2026-10-18) links no terms, disclaimer, legal-notice or site-policy page. Official statute text, a public record; quoted with citation.",
+   "robots_url": "https://www.leg.state.fl.us/robots.txt",
+   "robots_checked": "2026-10-18",
+   "robots_result": "Checked 2026-10-18: www.leg.state.fl.us: '*' group with path rules that do not cover the statute pages.",
+   "terms_page_sha256": null,
+   "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host (or the host's robots Crawl-delay), project User-Agent only, redirects not followed",
+   "docs": [
+    {
+     "id": "FL-163.31801-CURRENT",
+     "file": "0163.31801.html",
+     "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199%2F0163%2FSections%2F0163.31801.html"
+    }
+   ]
+  },
+  {
+   "id": "fl_dos_laws",
+   "publisher": "Florida Department of State, Laws of Florida (laws.flrules.org)",
+   "hosts": [
+    "laws.flrules.org"
+   ],
+   "access": "automated",
+   "terms_url": "none",
+   "robots_url": "https://laws.flrules.org/robots.txt",
+   "docs": [
+    {
+     "id": "FL-CH-2021-63",
+     "file": "laws_of_florida_2021-63.pdf",
+     "url": "https://laws.flrules.org/2021/63"
+    }
+   ],
+   "terms_page_sha256": null,
+   "terms_checked": "2026-10-22",
+   "robots_checked": "2026-10-22",
+   "terms_summary": "No terms-of-use page: laws.flrules.org/2021/63 serves the session-law PDF directly with no page around it; the Department of State's Laws of Florida site links no terms (checked 2026-10-22). Official session law, a public record, cited.",
+   "robots_result": "checked at run time by pipeline/law/access.py Gate"
   }
  ]
 }

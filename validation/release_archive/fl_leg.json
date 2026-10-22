@@ -2,6 +2,7 @@
   "source_id": "fl_leg",
   "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
   "releases": [
+    {"source_id":"fl_leg","file":"0163.31801.html","url":"https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199%2F0163%2FSections%2F0163.31801.html","downloaded_at":"2026-10-22T02:43:47+00:00","download_date":"2026-10-22","date_basis":"recorded at acquisition","archived_at":"2026-10-22T02:43:47.660525+00:00","sha256":"2372b45d446635570f163d8a4bfb3100aead3c564526053f868d12a6a253c883","bytes":40620,"archive_path":"fl_leg/2026-10-22/0163.31801.html","release_label":null,"publisher_last_modified":null,"terms_basis":"#cb50e0cc93"},
     {"source_id":"fl_leg","file":"FS-163_0.html","url":"https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0163/0163.html","downloaded_at":"2026-10-18T20:35:02+00:00","download_date":"2026-10-18","date_basis":"recorded in provenance.json","archived_at":"2026-10-21T17:52:12+00:00","sha256":"b78fe49419e061deedeaed0d374b76cdd1eb9c77ceedd6324b0c3cd87c6afbe8","bytes":1274008,"archive_path":"fl_leg/2026-10-18/FS-163_0.html","release_label":null,"publisher_last_modified":null,"terms_basis":"#f03f3810df"}
   ]
 }

@@ -8,14 +8,15 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REG = json.loads((ROOT / "validation/p5/reform_episode_register.json").read_text())
+import pytest
+
+REGS = {v: json.loads((ROOT / f"validation/p5/{v}").read_text()) for v in ("reform_episode_register.json", "reform_episode_register_v2.json")}
 RULE = json.loads((ROOT / "validation/p5/episode_register_rule.json").read_text())
 PROTO = json.loads((ROOT / "validation/protocol_v2.json").read_text())
 LOCKED = json.loads((ROOT / "validation/locked_test_set.json").read_text())["locked"]
 SEALED_CY = json.loads((ROOT / "validation/sealed_county_years.json").read_text())["counties"]
 PROV = json.loads((ROOT / "validation/p5/episode_sources_provenance.json").read_text())
 
-ELIGIBLE = [e for e in REG["episodes"] if e["status"] == "eligible"]
 CATALOG = {e["id"]: e for e in PROTO["reform_episode_catalog"]["episodes"]}
 MASKED = set(PROTO["sealing"]["masked_state_fips"])
 TUNING_AREAS = {"06", "33", "27053", "41051", "48201", "48453"}  # rule 4: CA and NH statewide; the four tuning counties
@@ -31,16 +32,26 @@ def touches(a, b):
     return a.startswith(b) or b.startswith(a)
 
 
-def test_rule_version_named():
+@pytest.fixture(params=sorted(REGS))
+def REG(request):
+    return REGS[request.param]
+
+
+@pytest.fixture
+def ELIGIBLE(REG):
+    return [e for e in REG["episodes"] if e["status"] == "eligible"]
+
+
+def test_rule_version_named(REG, ELIGIBLE):
     assert REG["rule"] == "validation/p5/episode_register_rule.json" and REG["rule_version"] == RULE["version"]
 
 
-def test_statuses_known():
+def test_statuses_known(REG, ELIGIBLE):
     assert {e["status"] for e in REG["episodes"]} <= set(RULE["statuses"])
     assert len({e["id"] for e in REG["episodes"]}) == len(REG["episodes"])
 
 
-def test_every_catalog_episode_classified_with_catalog_year():
+def test_every_catalog_episode_classified_with_catalog_year(REG, ELIGIBLE):
     ids = {e["id"]: e for e in REG["episodes"]}
     for cid, c in CATALOG.items():
         assert cid in ids, cid
@@ -48,7 +59,7 @@ def test_every_catalog_episode_classified_with_catalog_year():
         assert ids[cid]["protocol_status"] == c["status"], cid
 
 
-def test_tuning_and_sealed_never_eligible():
+def test_tuning_and_sealed_never_eligible(REG, ELIGIBLE):
     sealed = set(PROTO["sealing"]["sealed_cases"])
     for e in REG["episodes"]:
         c = CATALOG.get(e["id"], {})
@@ -58,7 +69,7 @@ def test_tuning_and_sealed_never_eligible():
             assert e["status"] == "sealed"
 
 
-def test_eligible_dates_and_post_years():
+def test_eligible_dates_and_post_years(REG, ELIGIBLE):
     for e in ELIGIBLE:
         ry = e["reform_year"]
         assert 1995 <= ry <= 2022, e["id"]
@@ -69,7 +80,7 @@ def test_eligible_dates_and_post_years():
         assert e["family"] in RULE["families"]
 
 
-def test_eligible_areas_clear_of_masked_tuning_sealed_and_each_other():
+def test_eligible_areas_clear_of_masked_tuning_sealed_and_each_other(REG, ELIGIBLE):
     for e in ELIGIBLE:
         assert not MASKED & set(e["states"]), e["id"]
         for a in areas(e):
@@ -82,7 +93,7 @@ def test_eligible_areas_clear_of_masked_tuning_sealed_and_each_other():
                 assert not set(e["post_years"]) & set(f["post_years"]), (e["id"], f["id"])
 
 
-def test_locked_overlap_recorded_and_no_reform_family_lock():
+def test_locked_overlap_recorded_and_no_reform_family_lock(REG, ELIGIBLE):
     for e in ELIGIBLE:
         want = []
         for fam, units in LOCKED.items():
@@ -94,9 +105,19 @@ def test_locked_overlap_recorded_and_no_reform_family_lock():
         assert not [x for x in want if x.split(":")[0] in ("sibling_zoning", "adu_uptake", "fees")], e["id"]
 
 
-def test_eligible_sources_archived():
+def test_eligible_sources_archived(REG, ELIGIBLE):
     got = {(f["doc"], f["sha256"]) for r in PROV["runs"] for s in r["sources"] for f in s["files"]}
     for e in ELIGIBLE:
         assert e["sources"], e["id"]
         for s in e["sources"]:
             assert (s["doc"], s["sha256"]) in got, (e["id"], s["doc"])
+
+
+def test_v2_keeps_every_v1_record_and_records_post_windows():
+    v1, v2 = REGS["reform_episode_register.json"], REGS["reform_episode_register_v2.json"]
+    assert {e["id"] for e in v1["episodes"]} <= {e["id"] for e in v2["episodes"]}
+    for e in v2["episodes"]:
+        if e["status"] == "eligible":
+            w = e["post_window"]
+            assert w["observed_in_permit_table"] == e["post_years"]
+            assert w["complete"] == (len(e["post_years"]) == 5)

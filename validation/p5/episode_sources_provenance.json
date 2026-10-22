@@ -337,6 +337,107 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "stpaul",
+      "access": "automated",
+      "checked_at": "2026-10-22T02:41:52+00:00",
+      "robots_url": "https://www.stpaul.gov/robots.txt",
+      "robots_sha256": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e",
+      "robots_sha256_by_host": {
+       "www.stpaul.gov": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e",
+       "stpaul.legistar.com": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate; recorded in validation/p5/episode_sources_provenance.json",
+      "terms_url": "https://www.stpaul.gov/website-policies",
+      "terms_checked": "2026-10-21",
+      "terms_page_sha256": "471e2869093dfce9c01e12c7177cf2cfeec60bec93cc060117ab0cec96798862",
+      "terms_unchanged": true,
+      "terms_whole_page_sha256": "b42fa5e5173dd2fba1d88aca8ad6649b475a8cd11ef77aaf7760be5d8719f962"
+     },
+     "files": [
+      {
+       "doc": "STPAUL-ADU-PAGE",
+       "source_id": "stpaul",
+       "url": "https://www.stpaul.gov/departments/safety-inspections/building-and-construction/construction-permits-and-inspections/building-permits-inspections/accessory-dwelling-units",
+       "path": "adu_page.html",
+       "bytes": 265465,
+       "sha256": "fee2543dcb9ad453c6c730aac9a5234054528324ab42c9f7b977962e1aadad82",
+       "retrieved_at": "2026-10-22T02:41:53+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "fl_leg",
+      "access": "automated",
+      "checked_at": "2026-10-22T02:43:45+00:00",
+      "robots_url": "https://www.leg.state.fl.us/robots.txt",
+      "robots_sha256": "3b05c51a4308d53e9960e87d40cfbffe1d3ca3a466414f4ca2bf64ccfcfb39b1",
+      "robots_sha256_by_host": {
+       "www.leg.state.fl.us": "3b05c51a4308d53e9960e87d40cfbffe1d3ca3a466414f4ca2bf64ccfcfb39b1"
+      },
+      "robots_result": "Checked 2026-10-18: www.leg.state.fl.us: '*' group with path rules that do not cover the statute pages.",
+      "terms_url": "none",
+      "terms_checked": "2026-10-18",
+      "terms_page_sha256": null,
+      "terms_unchanged": "no_terms_page"
+     },
+     "files": [
+      {
+       "doc": "FL-163.31801-CURRENT",
+       "source_id": "fl_leg",
+       "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199%2F0163%2FSections%2F0163.31801.html",
+       "path": "0163.31801.html",
+       "bytes": 40620,
+       "sha256": "2372b45d446635570f163d8a4bfb3100aead3c564526053f868d12a6a253c883",
+       "retrieved_at": "2026-10-22T02:43:47+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "sources": [
+    {
+     "check": {
+      "id": "fl_dos_laws",
+      "access": "automated",
+      "checked_at": "2026-10-22T02:44:07+00:00",
+      "robots_url": "https://laws.flrules.org/robots.txt",
+      "robots_sha256": "8ff1aed945be7f2a97942f68c0bc3f574d2b66d73ccec61ae9a73fe83f66167d",
+      "robots_sha256_by_host": {
+       "laws.flrules.org": "8ff1aed945be7f2a97942f68c0bc3f574d2b66d73ccec61ae9a73fe83f66167d"
+      },
+      "robots_result": "checked at run time by pipeline/law/access.py Gate",
+      "terms_url": "none",
+      "terms_checked": "2026-10-22",
+      "terms_page_sha256": null,
+      "terms_unchanged": "no_terms_page"
+     },
+     "files": [
+      {
+       "doc": "FL-CH-2021-63",
+       "source_id": "fl_dos_laws",
+       "url": "https://laws.flrules.org/2021/63",
+       "path": "laws_of_florida_2021-63.pdf",
+       "bytes": 47287,
+       "sha256": "305d1b44a7fda6021e4fc75baa70a526ad0f1d73e571176dc9a0f349dbf65e0c",
+       "retrieved_at": "2026-10-22T02:44:18+00:00"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
