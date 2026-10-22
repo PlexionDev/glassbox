@@ -117,12 +117,35 @@ def test_archive_search_refuses_before_any_fetch(tmp_path, monkeypatch):
 
 
 def test_d261_ordinance_findings_recorded_in_both_drafts():
-    src = json.loads((ROOT / "validation/fresh_adu/ordinance_sources.json").read_text())
-    f = src["findings"]
-    assert f["grand_rapids_housing_now_2018"]["changed_adu_rules"] == "yes"
+    f = json.loads((ROOT / "validation/fresh_adu/ordinance_findings.json").read_text())["findings"]
+    assert f["grand_rapids_housing_now_2018"]["changed_adu_rules"] == "partly"
     assert f["raleigh_missing_middle_2021"]["changed_adu_rules"] in ("yes", "no", "partly", "not settled")
+    src = json.loads((ROOT / "validation/fresh_adu/ordinance_sources.json").read_text())["cases"]
+    assert "refused" in src["raleigh_missing_middle_2021"]["docs"]["TC-5-20 (ordinance 263-TC-451) text change as presented to City Council"]
     assert json.loads((ROOT / "validation/fresh_adu/wayback_attempt.json").read_text())["ruling_d261"]["wayback_queries_ever_sent"] == 0
     for c in FRESH:
         t = (ROOT / f"validation/fresh_adu/{c}_prereg_DRAFT.md").read_text()
         assert "D-261" in t and "never included an ADU term" in t
     assert "5.9.03" in (ROOT / "validation/fresh_adu/grand_rapids_housing_now_2018_prereg_DRAFT.md").read_text()
+
+
+
+def test_ordinance_fetch_records_a_guard_refusal_and_fetches_nothing_after_it(tmp_path, monkeypatch):
+    from pipeline import fresh_adu_ordinances as fo
+    from pipeline import source_access
+    calls = []
+
+    def fake(url, **k):
+        calls.append(url)
+        if url.endswith(".pdf"):
+            raise source_access.AccessRefused(f"{url}: robots unreadable (HTTP 400)")
+        return b"%PDF-1.4 x" if url.endswith(".pdf") else b"terms text"
+    monkeypatch.setattr(fo, "fetch_bytes", fake)
+    monkeypatch.setattr(fo, "_text", lambda b: "")
+    monkeypatch.setattr(fo, "OUT", tmp_path / "sources.json")
+    monkeypatch.setattr(fo, "TEXT", tmp_path)
+    monkeypatch.setattr(fo, "CITIES", {"x": {"hosts": ["blocked.test"], "terms": "https://blocked.test/terms",
+                                             "docs": {"d": "https://blocked.test/doc.pdf"}}})
+    fo.main()
+    rec = json.loads((tmp_path / "sources.json").read_text())["cases"]["x"]
+    assert "refused" in rec["docs"]["d"] and "sha256" not in rec["docs"]["d"]
