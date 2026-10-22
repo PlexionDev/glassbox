@@ -6426,7 +6426,62 @@
      "production keeps counties with a single place in the 2025 file (the scorer needs 2 or more for a test; a one-place county's mean shares are that place's block spread plus nothing else)"
     ],
     "review": "code-reviewer pass on the first draft: place-level split and keying departed from the registered part-level text (fixed: part-level, as registered); homes lost where a block-file district is not one of the county's ACS parts (fixed); finalize scope and golden-diff provenance (fixed); missing state file and basis-place agreement now stop the run"
-   }
+   },
+   "after": {
+    "scored_commit": "d8902ee71772fdc9c756912b3a03cb1c536adf3c",
+    "registration_sha256": "4cc6047406a4a1b8df735ae050ec3ed745af7a0e5c53d104281cecf7871fa935",
+    "rows": 271199,
+    "noninferiority": {
+     "totals_wis": {
+      "result": "PASS",
+      "deterioration": -0.4851,
+      "upper_bound_95": -0.435,
+      "margin": 0.01,
+      "d211": "pass"
+     },
+     "mix_wis": {
+      "result": "PASS",
+      "deterioration": -0.3119,
+      "upper_bound_95": -0.294,
+      "margin": 0.01,
+      "d211": "pass"
+     },
+     "totals_cov": {
+      "result": "PASS",
+      "deterioration": -0.9814,
+      "upper_bound_95": 0.2387,
+      "margin": 2,
+      "d211": "pass"
+     }
+    },
+    "test_i": "PASS",
+    "wis_all_types": {
+     "candidate": 0.485,
+     "e177": 0.943
+    },
+    "coverage_80_all_types": {
+     "candidate": 0.794,
+     "e177": 0.784
+    },
+    "coverage_80_by_class_candidate": {
+     "rural": 0.795,
+     "suburban": 0.79,
+     "urban": 0.804
+    },
+    "test_ii_reported": {
+     "wis": "INSUFFICIENT EVIDENCE",
+     "coverage": "INSUFFICIENT EVIDENCE"
+    },
+    "hard_conditions": {
+     "d229_districts_sb1346_over_hb2186": 0,
+     "districts_compared": 253,
+     "sums_per_draw_ok": true,
+     "golden_county_state_identical": true
+    },
+    "pass": true,
+    "post_score_erratum": "the finalize checker counted the golden fixture run for Rhode Island (run_44.json), which has no district results at all (no district data in the fixtures; the same before E-181), as a failed per-draw sum. Fixed after the score (2026-10-22): a run with no district results is recorded as such and not counted as a failure; every run with district results must still pass. Nothing in the score, the gate or the split changed; disclosed"
+   },
+   "note": "Scored once at d8902ee7 (registration pushed 2026-10-22T14:31:38Z at 96a5c053; pre-score amendment pushed 15:10:44Z at d8902ee7). Test (i) PASS on all three non-inferiority tests; hard conditions hold (finalize, after a disclosed post-score checker fix: a golden fixture run with no district results had been counted as a failed sum). Adoption pending the coordinator's go-ahead."
   }
  ]
 }

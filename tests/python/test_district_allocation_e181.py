@@ -103,6 +103,7 @@ def test_finalize_checks_every_hard_condition(tmp_path, monkeypatch):
     monkeypatch.setattr(E, "OUT", out)
     assert E.finalize(str(tmp_path), str(gd))["score"]["pass"] is False  # no golden run folder checked
     out.write_text(json.dumps({"score": {"test_i_result": "PASS"}}))
+    (golden / "run_44.json").write_text(json.dumps({"state_fips": "44"}))  # a run with no district results
     assert E.finalize(str(tmp_path), str(gd), str(golden))["score"]["pass"] is True
     with pytest.raises(SystemExit, match="already finalized"):
         E.finalize(str(tmp_path), str(gd), str(golden))

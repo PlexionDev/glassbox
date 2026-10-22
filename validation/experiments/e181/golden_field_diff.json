@@ -1,0 +1,32 @@
+{
+ "experiment": "E-181",
+ "decision": "D-269",
+ "before": "production as committed (E-177 adopted)",
+ "after": "E-181 split applied (forced for the check; GLASSBOX_DISTRICT_ALLOCATION=force-e181)",
+ "command": "tools/golden_field_diff.py BEFORE AFTER --allow 'district_increments*' --allow-changed 'district_increments*'",
+ "modes": {
+  "live": {
+   "exit": 0,
+   "lines": [
+    "run_06.json: 102474 existing fields, changed 0 (listed fields moved 3528), removed 0, new 370 (disallowed 0) -> OK",
+    "run_12.json: 127100 existing fields, changed 0 (listed fields moved 4286), removed 0, new 490 (disallowed 0) -> OK",
+    "run_33.json: 96307 existing fields, changed 0 (listed fields moved 2742), removed 0, new 574 (disallowed 0) -> OK",
+    "run_39.json: 130297 existing fields, changed 0 (listed fields moved 2810), removed 0, new 406 (disallowed 0) -> OK",
+    "run_42.json: 185506 existing fields, changed 0 (listed fields moved 6879), removed 0, new 769 (disallowed 0) -> OK",
+    "run_48.json: 273159 existing fields, changed 0 (listed fields moved 5226), removed 0, new 553 (disallowed 0) -> OK",
+    "run_53.json: 78114 existing fields, changed 0 (listed fields moved 2783), removed 0, new 304 (disallowed 0) -> OK",
+    "    (no-inspection state, D-157: field list not shown)",
+    "{\"files\": 7, \"all_ok\": true}"
+   ]
+  },
+  "fixtures": {
+   "exit": 0,
+   "lines": [
+    "run_33.json: 96338 existing fields, changed 0 (listed fields moved 2668), removed 0, new 574 (disallowed 0) -> OK",
+    "run_42.json: 184836 existing fields, changed 0 (listed fields moved 6858), removed 0, new 769 (disallowed 0) -> OK",
+    "run_44.json: 4615 existing fields, changed 0 (listed fields moved 0), removed 0, new 0 (disallowed 0) -> OK",
+    "{\"files\": 3, \"all_ok\": true}"
+   ]
+  }
+ }
+}

@@ -489,10 +489,13 @@ def finalize(runs_dir: str, golden_diff: str, *golden_runs: str) -> dict:
     for gdir in golden_runs:
         for f in sorted(Path(gdir).glob("run_*.json")):
             di = json.loads(f.read_text()).get("district_increments") or {}
+            if not di:  # a run with no district results (a fixture state without district data): nothing to add up
+                golden_sums[f"{gdir}/{f.name}"] = "no district results"
+                continue
             au = di.get("allocation_uncertainty") or {}
             golden_sums[f"{gdir}/{f.name}"] = bool(au.get("experiment") == "E-181" and all((di.get("checks") or {}).get("districts_sum_to_state_per_draw", {"none": False}).values())
                                                    and all((au.get("districts_sum_to_county_per_draw") or {"none": False}).values()))
-    sums = sums and bool(golden_sums) and all(golden_sums.values())
+    sums = sums and any(v is True for v in golden_sums.values()) and all(v is True or v == "no district results" for v in golden_sums.values())
     sc["d229"] = {"runs_dir": runs_dir, "districts_compared": compared, "districts_where_sb1346_exceeds_hb2186": exceed,
                   "count": len(exceed), "runs_carry_e181": carries}
     sc["sums_per_draw_ok"] = sums
