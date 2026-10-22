@@ -103,3 +103,14 @@ def test_d257_drafts_and_the_archive_attempt():
             assert need in t, (c, need)
         assert not (ROOT / f"validation/retrocasts/{c}/prereg.json").exists()
     assert "not used" in (ROOT / "validation/fresh_adu/grand_rapids_housing_now_2018_prereg_DRAFT.md").read_text()
+
+
+def test_archive_search_refuses_before_any_fetch(tmp_path, monkeypatch):
+    from pipeline import fresh_adu_wayback as fw
+    import pytest
+    rec = tmp_path / "attempt.json"
+    rec.write_text(json.dumps({"terms": {"readable_by_script": False}, "terms_assessment": {"allows": None}}))
+    monkeypatch.setattr(fw, "OUT", rec)
+    monkeypatch.setattr(fw, "fetch_bytes", lambda *a, **k: (_ for _ in ()).throw(AssertionError("fetched")))
+    with pytest.raises(SystemExit, match="no CDX query is sent"):
+        fw.search()

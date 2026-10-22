@@ -79,8 +79,9 @@ def terms() -> None:
 
 def search() -> None:
     rec = _load()
-    if not (rec.get("terms") or {}).get("readable_by_script") or (rec.get("terms_assessment") or {}).get("allows") is not True:
-        raise SystemExit("the Internet Archive's terms were not read and found to allow this use: no CDX query is sent (D-257)")
+    ta = rec.get("terms_assessment") or {}
+    if ta.get("allows") is not True or not ta.get("assessed_by") or not ta.get("decision"):
+        raise SystemExit("the Internet Archive's terms were not read and found to allow this use (terms_assessment.allows, assessed_by, decision): no CDX query is sent (D-257)")
     _gate()
     found, queries = [], []
     with bandwidth.source(SOURCE):

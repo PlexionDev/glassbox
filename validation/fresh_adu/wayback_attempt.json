@@ -22,14 +22,18 @@
  "terms_assessment": {
   "allows": null,
   "readable_by_script": false,
-  "what": "The Internet Archive's terms of use page is served to a script as a JavaScript-only shell with no terms text (archive.org/about/terms, and archive.org/about/terms.php, which answers the same 1,951-byte shell; a Wayback capture of terms.php, web.archive.org/web/2026id_/..., is the same shell, SHA-256 e9d13930d0641d41e5a9a68de475b5fb340749c2569c04b07fee959fa1679e70). The terms could not be checked, so the attempt stopped at the terms step: no CDX query and no capture request was sent.",
+  "what": "The Internet Archive's terms of use page is served to a script as a JavaScript-only shell with no terms text (archive.org/about/terms, and archive.org/about/terms.php, which answers the same 1,951-byte shell; a Wayback capture of terms.php, web.archive.org/web/2026id_/..., is the same shell, SHA-256 e9d13930d0641d41e5a9a68de475b5fb340749c2569c04b07fee959fa1679e70). The terms could not be checked, so the attempt stopped at the terms step: no CDX query and no data capture was requested (the only Wayback request was for a capture of the terms page itself).",
   "robots": "archive.org robots.txt read (238 bytes); web.archive.org robots.txt answers 404 (no rules, pipeline/source_access.py)",
-  "also": "The same page was read once with Claude Code's WebFetch tool to read the terms (documentation, not data; outside pipeline.http): it returned the page title only."
+  "also": "The same page was read once with Claude Code's WebFetch tool to read the terms (documentation, not data; outside pipeline.http): it returned the page title only.",
+  "ad_hoc_fetches": "Besides terms() (TERMS_URL and the two robots files), two terms reads were made by hand through pipeline.http in this session: archive.org/about/terms.php and web.archive.org/web/2026id_/https://archive.org/about/terms.php; the release archive's basis label for that registration reads 'D-257 terms read' although no terms text was obtained.",
+  "open_for_paul": "Does a person's browser reading of archive.org/about/terms count as 'terms checked'? If so, the declared queries can be sent once (the attempt was not spent on data). The answer does not change any scored number: the scored total has no ADU term."
  },
  "result": {
   "captures_found": null,
   "cdx_queries_sent": 0,
   "raleigh_adu": "no ADU component (Paul, D-257: 'if they aren't available, score without the ADU component')",
-  "note": "The declared queries (pipeline/fresh_adu_wayback.py QUERIES) were never sent. The attempt was not spent on data: if Paul supplies a reading of the terms that allows this use, the same declared queries can be sent once."
- }
+  "note": "The declared queries (pipeline/fresh_adu_wayback.py QUERIES) were never sent. The attempt was not spent on data: if Paul supplies a reading of the terms that allows this use, the same declared queries can be sent once.",
+  "known_limits_of_declared_queries": "limit 500 rows per query with no pagination (the hcd.ca.gov domain query could truncate); queries 2 and 3 use today's resource id, which may not match the 2019-2020 resources"
+ },
+ "times": "all timestamps UTC (2026-10-22T00:2x UTC is 2026-10-21 evening, Eastern time)"
 }
