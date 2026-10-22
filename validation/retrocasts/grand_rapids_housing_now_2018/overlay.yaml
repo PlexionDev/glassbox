@@ -7,5 +7,5 @@ version: retrocast-refit-grand_rapids_housing_now_2018
 # every model setting comes from production (the comments above describe the D-210 overlay, whose settings are gone).
 # D-255 (Paul, 2026-10-21): final classification in docs/FRESH-CASE-OVERLAY-FIELDS.md; the single-family-only share is a
 # setting (production's value), and only case facts production can consume stay here.
-status: "pending: D-255 final classification for Paul (docs/FRESH-CASE-OVERLAY-FIELDS.md); the pre-cutoff ADU rate cannot yet be computed strictly as published, so no pre-registration"
+status: "pending: pre-registration only after model-freeze-3 (MODEL-V2-SPEC P9); no ADU component (D-257); draft in validation/fresh_adu/"
 parameters: []

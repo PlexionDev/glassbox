@@ -1,0 +1,9 @@
+{
+  "source_id": "fresh_adu_wayback",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fresh_adu_wayback","file":"archive.org/about/terms","url":"https://archive.org/about/terms","downloaded_at":"2026-10-22T00:20:05.452378+00:00","download_date":"2026-10-22","date_basis":"recorded at acquisition","archived_at":"2026-10-22T00:20:05.452467+00:00","sha256":"7fd0001d8ff3c6122db5e3d3ef32ea3f47615ba046cebfd3a1d9d02e53b7b4ec","bytes":1951,"archive_path":"fresh_adu_wayback/2026-10-22/archive.org/about/terms","release_label":null,"publisher_last_modified":null,"terms_basis":"#fe970853de","checks":[]},
+    {"source_id":"fresh_adu_wayback","file":"archive.org/about/terms.php","url":"https://archive.org/about/terms.php","downloaded_at":"2026-10-22T00:19:55.929277+00:00","download_date":"2026-10-22","date_basis":"recorded at acquisition","archived_at":"2026-10-22T00:19:55.929377+00:00","sha256":"7fd0001d8ff3c6122db5e3d3ef32ea3f47615ba046cebfd3a1d9d02e53b7b4ec","bytes":1951,"archive_path":"fresh_adu_wayback/2026-10-22/archive.org/about/terms.php","release_label":null,"publisher_last_modified":null,"terms_basis":"#fe970853de"},
+    {"source_id":"fresh_adu_wayback","file":"web.archive.org/web/2026id_/https_//archive.org/about/terms.php","url":"https://web.archive.org/web/2026id_/https://archive.org/about/terms.php","downloaded_at":"2026-10-22T00:20:57.362384+00:00","download_date":"2026-10-22","date_basis":"recorded at acquisition","archived_at":"2026-10-22T00:20:57.362471+00:00","sha256":"e9d13930d0641d41e5a9a68de475b5fb340749c2569c04b07fee959fa1679e70","bytes":1951,"archive_path":"fresh_adu_wayback/2026-10-22/web.archive.org/web/2026id_/https_/archive.org/about/terms.php","release_label":null,"publisher_last_modified":null,"terms_basis":"D-257 terms read"}
+  ]
+}

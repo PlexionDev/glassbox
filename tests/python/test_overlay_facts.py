@@ -88,3 +88,29 @@ def test_fresh_case_refuses_a_revised_history_adu_table():
     block = src[i:i + 700]
     assert 'freshIds.includes(caseId)' in block and 'status !== "real_time"' in block and "throw new Error" in block
     assert src.index("D-255: a fresh case's pre-cutoff ADU rate") < src.index('if (aduCalibration.length === 0) throw new Error(asOf')
+
+
+def test_d257_drafts_and_the_archive_attempt():
+    """D-257: both drafts carry the required disclosures; the Internet Archive attempt sent no data query unless its
+    terms were read and found to allow it."""
+    att = json.loads((ROOT / "validation/fresh_adu/wayback_attempt.json").read_text())
+    if not att["terms"]["readable_by_script"]:
+        assert att["result"]["cdx_queries_sent"] == 0 and "search" not in att
+    for c in FRESH:
+        t = (ROOT / f"validation/fresh_adu/{c}_prereg_DRAFT.md").read_text()
+        for need in ("DRAFT, not a pre-registration", "ADU component: omitted", "Did the reform include ADUs?", "bias the forecast low",
+                     "Every model setting comes from production", "model-freeze-3"):
+            assert need in t, (c, need)
+        assert not (ROOT / f"validation/retrocasts/{c}/prereg.json").exists()
+    assert "not used" in (ROOT / "validation/fresh_adu/grand_rapids_housing_now_2018_prereg_DRAFT.md").read_text()
+
+
+def test_archive_search_refuses_before_any_fetch(tmp_path, monkeypatch):
+    from pipeline import fresh_adu_wayback as fw
+    import pytest
+    rec = tmp_path / "attempt.json"
+    rec.write_text(json.dumps({"terms": {"readable_by_script": False}, "terms_assessment": {"allows": None}}))
+    monkeypatch.setattr(fw, "OUT", rec)
+    monkeypatch.setattr(fw, "fetch_bytes", lambda *a, **k: (_ for _ in ()).throw(AssertionError("fetched")))
+    with pytest.raises(SystemExit, match="no CDX query is sent"):
+        fw.search()

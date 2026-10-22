@@ -54,6 +54,7 @@
     "fema_nri_county": {"shards":["release_archive/fema_nri_county.json"],"releases":2,"files":2,"stored_bytes":25033297,"undated":1,"first":"2026-10-16","last":"2026-10-21"},
     "fhfa_hpi_county": {"shards":["release_archive/fhfa_hpi_county.json"],"releases":2,"files":1,"stored_bytes":5473593,"undated":1,"first":"2026-10-16","last":"2026-10-21"},
     "fl_leg": {"shards":["release_archive/fl_leg.json"],"releases":1,"files":1,"stored_bytes":1274008,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
+    "fresh_adu_wayback": {"shards":["release_archive/fresh_adu_wayback.json"],"releases":3,"files":3,"stored_bytes":5853,"undated":0,"first":"2026-10-22","last":"2026-10-22"},
     "g2": {"shards":["release_archive/g2.json"],"releases":25,"files":25,"stored_bytes":600808255,"undated":10,"first":"2026-10-19","last":"2026-10-21"},
     "hcd_apr_adu_county": {"shards":["release_archive/hcd_apr_adu_county.json"],"releases":2,"files":1,"stored_bytes":46828,"undated":0,"first":"2026-10-15","last":"2026-10-17"},
     "hi_leg": {"shards":["release_archive/hi_leg.json"],"releases":1,"files":1,"stored_bytes":19736,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
@@ -226,6 +227,7 @@
     "f643eab008": "sources.yaml:bts_ntm_rail_stops (Creative Commons Attribution 3.0 United States (CC-BY-3.0 US); agency GTFS submitted to the NTD enters the public domain (FTA); conditional-documented; terms https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Agencies/FeatureServer/0)",
     "f72e3aa728": "sources.yaml:bls_qcew_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.bls.gov/cew/additional-resources/open-data/)",
     "f9b7cd7be3": "pipeline/law/sources.json:wv_leg (access automated; terms none, checked 2026-10-18; robots https://code.wvlegislature.gov/robots.txt)",
+    "fe970853de": "Internet Archive (D-257 one attempt; terms of use and robots read first, hashes in validation/fresh_adu/wayback_attempt.json)",
     "ff2cc780a3": "pipeline/law/sources.json:la_leg (access automated; terms none, checked 2026-10-18; robots https://legis.la.gov/robots.txt)"
   },
   "skipped": [
