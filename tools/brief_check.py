@@ -80,6 +80,8 @@ LITERALS: dict[str, object] = {
             "limit 46",
             # D-252: ADU rate base disclosed as a known limit
             "limit 47", "limit 51",
+            # D-271: the district shortage balance shown as not assessed (D-246)
+            "D-246",
             # D-273: retrocast override settings, deferred checks and the pre-freeze disclosures (limits 52-59)
             "D-252", "D-273", "D-083", "D-084", "limit 52", "limit 53", "limit 54", "limit 55", "limit 56", "limit 57", "limit 58", "limit 59"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")

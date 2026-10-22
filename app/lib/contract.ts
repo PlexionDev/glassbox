@@ -72,6 +72,20 @@ export interface Manifest {
   note?: string;
   /** D-241: the within-county district split every run of this bundle carries (district_increments.allocation_uncertainty.experiment); absent = none. */
   allocation_experiment?: string;
+  /** D-246, D-271: measures shown as "not assessed" with the reason, never as a value. */
+  not_assessed?: { measure: string; reason: string }[];
+  /** D-271: paired differences per district (choice a minus choice b, draw by draw); figures in draws.differences[id]. */
+  differences?: DifferenceDef[];
+}
+
+export interface DifferenceDef {
+  id: string;
+  /** Scenario ids of the two sides (a minus b). */
+  a: string;
+  b: string;
+  label: string;
+  run_ids: string[];
+  method: string;
 }
 
 export interface Summary {
@@ -100,9 +114,6 @@ export interface DistrictDetail {
   reached: boolean;
   /** For an all-ADU-types headline: the detached ADUs alone, as their own line. */
   detached?: Summary | null;
-  /** The district's shortage balance 2027–2031 (negative = short of homes), under current law and with the bill. */
-  balance_current_law?: Summary | null;
-  balance_with?: Summary | null;
   /** JSON Pointer into the run file holding this district's row (the source of every figure here). */
   source: string;
 }
@@ -115,6 +126,8 @@ export interface SummariesFile {
   per_draw_check?: { run_id: string; passed: boolean; source: string };
   /** D-205: chamber -> district -> scenario -> detail. */
   detail?: Partial<Record<Chamber, Record<string, Record<string, DistrictDetail>>>>;
+  /** D-271: difference id -> chamber -> district -> paired-difference summary (may be negative). */
+  differences?: Record<string, Partial<Record<Chamber, Record<string, Summary>>>>;
 }
 
 export interface DistrictRow {

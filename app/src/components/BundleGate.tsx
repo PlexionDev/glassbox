@@ -6,9 +6,18 @@
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import type { Bundle } from "../../lib/contract.ts";
 import { BundleError, fetchReader, loadBundle } from "../../lib/loader.ts";
+import { readParam, stateFolder } from "./url.ts";
 
-/** Pennsylvania House and Senate (built by app/scripts/build-bundles.ts); the synthetic fixture stays for tests. */
-export const BUNDLE_URL = `${import.meta.env.BASE_URL}bundles/pa/districts`;
+/** D-271: the district bundle of the state named in the page address (?state=NH), Pennsylvania when none is named
+ *  (built by app/scripts/build-bundles.ts); the synthetic fixture stays for tests. */
+export const BUNDLE_URL = `${import.meta.env.BASE_URL}bundles/${stateFolder(readParam("state"))}/districts`;
+
+/** D-271: the district pages' heading and opening line, from the bundle (state and bills), not fixed to Pennsylvania. */
+export function districtIntro(b: Bundle): string {
+  const bills = b.manifest.scenarios.map((s) => s.bill);
+  const named = bills.length > 1 ? `${bills.slice(0, -1).join(", ")} and ${bills[bills.length - 1]}` : bills[0] ?? "";
+  return `Added homes likely to be permitted over 2027–2031 under ${named}, by legislative district, relative to current law. Homes likely permitted are shown by district, never by party or vote; how county figures are shared out to districts is in the note below the table.`;
+}
 
 export function BundleGate({ children, url = BUNDLE_URL }: { children: (b: Bundle) => ReactNode; url?: string }) {
   const [bundle, setBundle] = useState<Bundle | null>(null);

@@ -118,6 +118,9 @@ export interface Choice {
   headline_caution?: string | null;
   /** D-228 (C1): an alternative estimate not adopted, shown beside the headline; when present, no odds lines are shown. */
   alternative_estimate?: string | null;
+  /** D-271 (Paul, 2026-10-22): false when the result's method has no back-test (no retrocast for its mechanism); then
+   *  no odds or chances are shown, only the ranges. */
+  back_tested?: boolean;
   /** D-228: HB 2185 only, the share of its statewide estimate from municipalities where its reach is uncertain. */
   reach_note?: string | null;
   /** D-237 (V6): the Five Lenses strip (each lens and its outcome, in order) and the bottleneck line, copied from the
@@ -373,8 +376,14 @@ export function answerSentence(a: AnswersFile, c: Choice, e: Economy): string | 
   return p ? partsText(p) : null;
 }
 
+/** D-228, D-271: odds are shown only for a back-tested result with no held alternative estimate. */
+export function showsOdds(c: Choice): boolean {
+  return c.back_tested !== false && !c.alternative_estimate;
+}
+
 /** The two odds lines, in plain words, with the threshold written out. */
 export function oddsSentences(a: AnswersFile, c: Choice, e: Economy): { any: string; meaningful: string } | null {
+  if (!showsOdds(c)) return null;
   const o = odds(a, c, e);
   if (!o) return null;
   const rules = a.display_rules.odds;
@@ -417,7 +426,8 @@ export function derivedSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] 
   const read = (ch: ReturnType<typeof chanceAbove>) => `${formatChance(ch)}, read from ${grid} with straight-line steps between grid points${ch.bound === "exact" ? "" : "; beyond the grid only a bound is given"}`;
   const rg = rangeGrade(rules, r.five_year);
   // D-228 (Paul, C1): no odds for missing-middle results; the held alternative estimate is shown instead.
-  const oddsSteps: MathStep[] = c.alternative_estimate ? [] : [
+  // D-271 (Paul, 2026-10-22): no odds for a result that is not back-tested.
+  const oddsSteps: MathStep[] = !showsOdds(c) ? [] : [
     { label: `${rules.odds.any.label} (display rule: the chance the result is above zero)`, value: read(o.any), source: src },
     { label: `Meaningful threshold (display rule: ${Math.round(share * 1000) / 10}% of the current-law median over the five years)`, value: `${Math.round(share * 1000) / 10}% × ${formatCount(o.baseline_median)} = ${formatCount(o.threshold)}`, source: e === "typical" ? "baseline.five_year_total.p50" : `economy_conditions.conditions.${e}.baseline_five_year.p50` },
     { label: rules.odds.meaningful.label, value: read(o.meaningful), source: src },

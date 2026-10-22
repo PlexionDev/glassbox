@@ -32,16 +32,6 @@ Five lenses (is it allowed, can the site handle it, does the market want it, can
 
 Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> Treasury is held at <span class="n" data-src="run" data-path="/treasury_10y_used/pct" data-rule="dp1">4.3</span>% (its <span class="n" data-src="run" data-path="/treasury_10y_used/year" data-rule="exact">2025</span> average) and construction costs grow at the pace of home values (a gap of <span class="n" data-src="run" data-path="/conditions/cost_to_value_drift_pct" data-rule="exact">0</span>% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle.
 
-### Decisive assumptions
-
-Current-law homes over five years when one setting changes, others varying. The largest swings are shown.
-
-| Setting | Central estimate, homes |
-| --- | ---: |
-| <span class="n" data-src="run" data-path="/sensitivity/baseline/5/assumption" data-rule="str">trend persistence φ = 1</span> | <span class="n" data-src="run" data-path="/sensitivity/baseline/5/p50" data-rule="sig2">190,000</span> |
-| <span class="n" data-src="run" data-path="/sensitivity/baseline/6/assumption" data-rule="str">10-year Treasury −1 point</span> | <span class="n" data-src="run" data-path="/sensitivity/baseline/6/p50" data-rule="sig2">150,000</span> |
-| <span class="n" data-src="run" data-path="/sensitivity/baseline/8/assumption" data-rule="str">costs vs home values −2%/yr</span> | <span class="n" data-src="run" data-path="/sensitivity/baseline/8/p50" data-rule="sig2">150,000</span> |
-| <span class="n" data-src="run" data-path="/sensitivity/baseline/9/assumption" data-rule="str">costs vs home values +2%/yr</span> | <span class="n" data-src="run" data-path="/sensitivity/baseline/9/p50" data-rule="sig2">120,000</span> |
-| as configured (this run) | <span class="n" data-src="run" data-path="/sensitivity/baseline/10/p50" data-rule="sig2">140,000</span> |
+Decisive assumption: with <span class="n" data-src="run" data-path="/sensitivity/baseline/5/assumption" data-rule="str">trend persistence φ = 1</span> the current-law central estimate is <span class="n" data-src="run" data-path="/sensitivity/baseline/5/p50" data-rule="sig2">190,000</span> homes, against <span class="n" data-src="run" data-path="/sensitivity/baseline/10/p50" data-rule="sig2">140,000</span> as configured; the other settings are in the full brief.
 
 Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">5ec1d7789ce6</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">d986c6a7b92e24af</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>. Show the math, editable assumptions and sources: [full brief](full.md).
