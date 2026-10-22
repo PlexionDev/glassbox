@@ -101,10 +101,14 @@ def test_finalize_checks_every_hard_condition(tmp_path, monkeypatch):
     out = tmp_path / "e181.json"
     out.write_text(json.dumps({"score": {"test_i_result": "PASS"}}))
     monkeypatch.setattr(E, "OUT", out)
-    assert E.finalize(str(tmp_path), str(gd))["score"]["pass"] is False  # no golden run folder checked
-    out.write_text(json.dumps({"score": {"test_i_result": "PASS"}}))
     (golden / "run_44.json").write_text(json.dumps({"state_fips": "44"}))  # a run with no district results
-    assert E.finalize(str(tmp_path), str(gd), str(golden))["score"]["pass"] is True
+    assert E.finalize(str(tmp_path), str(gd))["score"]["pass"] is False  # no golden run folder: the condition is not met
+    out.write_text(json.dumps({"score": {"test_i_result": "PASS"}}))
+    (tmp_path / "empty").mkdir()
+    assert E.finalize(str(tmp_path), str(gd), str(golden), str(tmp_path / "empty"))["score"]["pass"] is False  # a folder with no run
+    out.write_text(json.dumps({"score": {"test_i_result": "PASS"}}))
+    rep = E.finalize(str(tmp_path), str(gd), str(golden))["score"]
+    assert rep["pass"] is True and rep["sums_per_draw_by_run"][str(golden / "run_44.json")] == "not applicable"
     with pytest.raises(SystemExit, match="already finalized"):
         E.finalize(str(tmp_path), str(gd), str(golden))
     out.write_text(json.dumps({"score": {"test_i_result": "PASS"}}))
@@ -118,3 +122,31 @@ def test_production_grids_are_the_all_types_grids_by_class_in_band_order():
     g = E.production_grids(grids)
     for c in ("rural", "suburban", "urban", "all"):
         assert g[c] == [grids[f"{E.PROD_ORIGIN}|all|{c}|{b}"] for b in range(5)]
+
+
+def _run(state_ok=True, county_ok=True, exp="E-181"):
+    return {"district_increments": {"checks": {"districts_sum_to_state_per_draw": {"lower:x": True, "upper:x": state_ok}},
+                                    "allocation_uncertainty": {"experiment": exp, "districts_sum_to_county_per_draw": {"lower:x": True, "upper:x": county_ok}}}}
+
+
+def test_sum_check_all_runs_pass():
+    r = {f"run_{i}": E.run_sum_check(_run()) for i in range(3)}
+    assert set(r.values()) == {"pass"} and E.sums_check(r) is True
+
+
+def test_sum_check_one_run_fails():
+    r = {"a": E.run_sum_check(_run()), "b": E.run_sum_check(_run(county_ok=False)), "c": E.run_sum_check(_run(state_ok=False))}
+    assert r == {"a": "pass", "b": "fail", "c": "fail"} and E.sums_check(r) is False
+    assert E.run_sum_check(_run(exp="E-177")) == "fail"
+    assert E.run_sum_check({"district_increments": {"checks": {}, "allocation_uncertainty": {"experiment": "E-181"}}}) == "fail"
+
+
+def test_sum_check_no_run_with_districts():
+    r = {"a": E.run_sum_check({"state_fips": "44"}), "b": E.run_sum_check({"district_increments": None})}
+    assert set(r.values()) == {"not applicable"} and E.sums_check(r) is False
+    assert E.sums_check({}) is False
+
+
+def test_sum_check_passing_runs_with_not_applicable_runs():
+    r = {"a": E.run_sum_check(_run()), "b": E.run_sum_check({"state_fips": "44"}), "c": E.run_sum_check(_run())}
+    assert r == {"a": "pass", "b": "not applicable", "c": "pass"} and E.sums_check(r) is True

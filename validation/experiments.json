@@ -6337,7 +6337,8 @@
    },
    "decision": "keep",
    "note": "Scored once after the registration push (2026-10-21T11:52:20Z, 0d2022c0); passed every part of the rule; adopted; the label is lifted for runs carrying E-177.",
-   "closed": "2026-10-21"
+   "closed": "2026-10-21",
+   "superseded_by": "E-181 (D-269, Paul 2026-10-22): district results use E-181's split from its adoption; E-177's score and record stand"
   },
   {
    "id": "E-178",
@@ -6405,7 +6406,7 @@
    "registered": "2026-10-22",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e181_registration.json",
-   "decision": "pending",
+   "decision": "keep",
    "amendment_before_score": {
     "date": "2026-10-22",
     "why": "coordinator (2026-10-22): the production split must be the code that is scored, written before the score (E-176's failure); the registration (validation/registrations/e181_registration.json) is unchanged",
@@ -6476,12 +6477,81 @@
      "d229_districts_sb1346_over_hb2186": 0,
      "districts_compared": 253,
      "sums_per_draw_ok": true,
+     "sums_per_draw_by_run": [
+      {
+       "run": "Pennsylvania bill run (HB 2186)",
+       "state": "Pennsylvania",
+       "result": "pass"
+      },
+      {
+       "run": "Pennsylvania bill run (SB 1346)",
+       "state": "Pennsylvania",
+       "result": "pass"
+      },
+      {
+       "run": "golden, fixtures",
+       "state": "New Hampshire",
+       "result": "pass"
+      },
+      {
+       "run": "golden, fixtures",
+       "state": "Pennsylvania",
+       "result": "pass"
+      },
+      {
+       "run": "golden, fixtures",
+       "state": "Rhode Island",
+       "result": "not applicable"
+      },
+      {
+       "run": "golden, live",
+       "state": "California",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Florida",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "New Hampshire",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Ohio",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Pennsylvania",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Texas",
+       "result": "pass"
+      },
+      {
+       "run": "golden, live",
+       "state": "Washington (masked state, D-157: pass/fail only)",
+       "result": "pass"
+      }
+     ],
      "golden_county_state_identical": true
     },
     "pass": true,
-    "post_score_erratum": "the finalize checker counted the golden fixture run for Rhode Island (run_44.json), which has no district results at all (no district data in the fixtures; the same before E-181), as a failed per-draw sum. Fixed after the score (2026-10-22): a run with no district results is recorded as such and not counted as a failure; every run with district results must still pass. Nothing in the score, the gate or the split changed; disclosed"
+    "checker_fix": {
+     "first_attempt": "pass false: the Rhode Island fixture golden run (run_44.json), which has no district results (no district data in the fixtures, the same before E-181), was read as a failed per-draw sum; every other run passed",
+     "second_attempt": "runs with no district results skipped; required at least one passing golden run",
+     "final": "Paul (2026-10-22): every run with district results must pass both per-draw checks (sum to county, sum to state) in every draw; runs with no district results 'not applicable'; fails if any run with districts fails or none has districts; the hard-condition check rerun only, not the score",
+     "no_scored_number_changed": true,
+     "code_review_refinement": "after the code review of the tightened check: runs keyed by full path (two folders with the same name cannot overwrite each other) and at least one golden folder, each with a run, required, as the registered condition covers the golden runs; the check rerun; result unchanged"
+    }
    },
-   "note": "Scored once at d8902ee7 (registration pushed 2026-10-22T14:31:38Z at 96a5c053; pre-score amendment pushed 15:10:44Z at d8902ee7). Test (i) PASS on all three non-inferiority tests; hard conditions hold (finalize, after a disclosed post-score checker fix: a golden fixture run with no district results had been counted as a failed sum). Adoption pending the coordinator's go-ahead."
+   "note": "Scored once at d8902ee7 (registration pushed 2026-10-22T14:31:38Z at 96a5c053; pre-score amendment pushed 15:10:44Z at d8902ee7): test (i) PASS on all three non-inferiority tests; hard conditions hold under the tightened checker (Paul 2026-10-22). Adopted (Paul 2026-10-22): replaces E-177's split in district results; label tied to E-181; goldens and briefs regenerated.",
+   "closed": "2026-10-22"
   }
  ]
 }

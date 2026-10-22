@@ -1144,7 +1144,7 @@ def tornado_table(c: Ctx, r: str, sens: str, n: int = 5) -> tuple[list, list]:
 
 DISTRICT_CAVEAT = "District ranges likely understate uncertainty"  # D-241 (Paul 2026-10-21)
 # The experiment id of the adopted within-county district split ("" = none adopted); set only when its one score passed.
-ADOPTED_DISTRICT_SPLIT = "E-177"
+ADOPTED_DISTRICT_SPLIT = "E-181"
 DISTRICT_TOP = 10  # rows per chamber in the full brief's district table (largest central increments); every district is in the run file and the app
 
 
@@ -1162,10 +1162,15 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
         scen_ids = c.s[r].v(f"{di}/scenarios")
         main = "adu_all_types" if all_types and "adu_all_types" in scen_ids else scenario
         det = all_types and main == "adu_all_types"
-        out.append(("p", ["Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, shared "
-                          "out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, "
-                          "only the population outside that place). Each range is therefore a county figure allocated from counties by population, not an "
-                          "estimate placed where eligible lots or transit stops are. Balance = net household growth "
+        e181 = c.s[r].has(f"{di}/allocation_uncertainty/experiment") and c.s[r].v(f"{di}/allocation_uncertainty/experiment") == "E-181"
+        how = ("shared out to its districts by where homes were built in the county in recent years, with a range from how far that rule missed "
+               "before (in counties with a place the bill does not reach, only the districts outside that place). Each range is therefore a "
+               "county figure allocated by construction history, not an estimate placed where eligible lots or transit stops are. ") if e181 else (
+               "shared out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, "
+               "only the population outside that place). Each range is therefore a county figure allocated from counties by population, not an "
+               "estimate placed where eligible lots or transit stops are. ")
+        out.append(("p", ["Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, "
+                          + how + "Balance = net household growth "
                           "against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with "
                           "the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the "
                           "largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. "
@@ -1235,7 +1240,7 @@ def reach_district_blocks(c: Ctx) -> list[tuple]:
     out: list[tuple] = [("p", ["Reach uncertain (a third state, distinct from not reached): districts where at least ",
                                c.n("reach", "/district_threshold", "pct", dp=0), " of the people (latest census) live in Philadelphia or "
                                "Pittsburgh, whose reach under the bill is uncertain (project reading; a question for counsel). Their ranges "
-                               "are the bill run's, allocated from counties by population like every district (pipeline/reach_uncertain.py); the share of each district's people in "
+                               "are the bill run's, shared out within counties like every district (pipeline/reach_uncertain.py); the share of each district's people in "
                                "the two cities is in the run file. Home rule, optional plan and optional charter municipalities that are "
                                "not cities or boroughs are not flagged here: no official list of municipal forms is in the project's data."])]
     for label, ch in (("State House district", "lower"), ("State Senate district", "upper")):

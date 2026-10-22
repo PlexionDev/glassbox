@@ -18,7 +18,7 @@
   "seed": 181,
   "min_total": 20
  },
- "adopted": false,
+ "adopted": true,
  "score_started": {
   "commit": "d8902ee71772fdc9c756912b3a03cb1c536adf3c",
   "registration_sha256": "4cc6047406a4a1b8df735ae050ec3ed745af7a0e5c53d104281cecf7871fa935"
@@ -774,7 +774,51 @@
    },
    "golden_county_state_identical": true,
    "pass": false,
-   "erratum": "the finalize checker counted the golden fixture run for Rhode Island (run_44.json), which has no district results at all (no district data in the fixtures; the same before E-181), as a failed per-draw sum. Fixed after the score (2026-10-22): a run with no district results is recorded as such and not counted as a failure; every run with district results must still pass. Nothing in the score, the gate or the split changed; disclosed"
+   "erratum": "the finalize checker counted the golden fixture run for Rhode Island (run_44.json), which has no district results at all (no district data in the fixtures; the same before E-181), as a failed per-draw sum. Fixed after the score (2026-10-22): a run with no district results is recorded as such and not counted as a failure; every run with district results must still pass. Nothing in the score, the gate or the split changed; disclosed",
+   "diagnostic": {
+    "said": "pass false: sums_per_draw_ok false, because outputs/e181_golden/after_fixtures/run_44.json (Rhode Island, fixture mode) was recorded as a failed per-draw sum; every other run passed; D-229 0 of 253, golden fields identical",
+    "why": "run_44.json has no district results at all (the fixtures carry no Rhode Island district data; the same before E-181), so it has no per-draw check to pass; the checker read the missing checks as a failure",
+    "no_scored_number_changed": true
+   }
+  },
+  "finalize_second_attempt": {
+   "d229": {
+    "runs_dir": "outputs/e181_d229",
+    "districts_compared": 253,
+    "districts_where_sb1346_exceeds_hb2186": [],
+    "count": 0,
+    "runs_carry_e181": true
+   },
+   "sums_per_draw_ok": true,
+   "sums_per_draw_golden_runs": {
+    "outputs/e181_golden/after_fixtures/run_33.json": true,
+    "outputs/e181_golden/after_fixtures/run_42.json": true,
+    "outputs/e181_golden/after_fixtures/run_44.json": "no district results",
+    "outputs/e181_golden/after_live/run_06.json": true,
+    "outputs/e181_golden/after_live/run_12.json": true,
+    "outputs/e181_golden/after_live/run_33.json": true,
+    "outputs/e181_golden/after_live/run_39.json": true,
+    "outputs/e181_golden/after_live/run_42.json": true,
+    "outputs/e181_golden/after_live/run_48.json": true,
+    "outputs/e181_golden/after_live/run_53.json": true
+   },
+   "golden_county_state_identical": true,
+   "pass": true,
+   "checker": "a run with no district results recorded as 'no district results' and skipped; required at least one passing golden run and every other run passing",
+   "superseded_because": "Paul (2026-10-22): tighten the check: every run that has district results must pass both per-draw checks (sum to county and sum to state) in every draw; runs with no district results recorded as 'not applicable'; fail if any run with districts fails or if no run has districts; the Pennsylvania bill runs and every golden run are listed by run"
+  },
+  "checker_fix": {
+   "ruling": "Paul (2026-10-22), verbatim: \"Accept and adopt E-181, with the checker fix recorded alongside its diagnostic. Before adopting, tighten the check so every run that has district results must pass the sum-to-county test in every draw (not just at least one), with runs that have no districts recorded as \\\"not applicable,\\\" and show me which states' runs passed. Then E-181 replaces E-177: regenerate goldens and briefs, and send me a short Pennsylvania district before/after.\"",
+   "what_changed": "pipeline/district_allocation_e181.py run_sum_check / sums_check: per run 'pass' (carries E-181, both per-draw checks true for every chamber and scenario), 'fail', or 'not applicable' (no district results); the check passes only if every run with district results passes and at least one has district results; tests for all pass, one fails, none with districts, and passing runs with not-applicable runs",
+   "no_scored_number_changed": true,
+   "rerun": "the hard-condition check only (finalize); the score was not rerun",
+   "code_review_refinement": {
+    "what": "after the code review of the tightened check: runs keyed by full path (two folders with the same name cannot overwrite each other) and at least one golden folder, each with a run, required, as the registered condition covers the golden runs; the check rerun; result unchanged",
+    "previous_result": {
+     "pass": true,
+     "sums_per_draw_ok": true
+    }
+   }
   },
   "d229": {
    "runs_dir": "outputs/e181_d229",
@@ -784,19 +828,85 @@
    "runs_carry_e181": true
   },
   "sums_per_draw_ok": true,
-  "sums_per_draw_golden_runs": {
-   "outputs/e181_golden/after_fixtures/run_33.json": true,
-   "outputs/e181_golden/after_fixtures/run_42.json": true,
-   "outputs/e181_golden/after_fixtures/run_44.json": "no district results",
-   "outputs/e181_golden/after_live/run_06.json": true,
-   "outputs/e181_golden/after_live/run_12.json": true,
-   "outputs/e181_golden/after_live/run_33.json": true,
-   "outputs/e181_golden/after_live/run_39.json": true,
-   "outputs/e181_golden/after_live/run_42.json": true,
-   "outputs/e181_golden/after_live/run_48.json": true,
-   "outputs/e181_golden/after_live/run_53.json": true
+  "sums_per_draw_by_run": {
+   "outputs/e181_d229/pa_hb2186/run_42.json": "pass",
+   "outputs/e181_d229/pa_sb1346/run_42.json": "pass",
+   "outputs/e181_golden/after_fixtures/run_33.json": "pass",
+   "outputs/e181_golden/after_fixtures/run_42.json": "pass",
+   "outputs/e181_golden/after_fixtures/run_44.json": "not applicable",
+   "outputs/e181_golden/after_live/run_06.json": "pass",
+   "outputs/e181_golden/after_live/run_12.json": "pass",
+   "outputs/e181_golden/after_live/run_33.json": "pass",
+   "outputs/e181_golden/after_live/run_39.json": "pass",
+   "outputs/e181_golden/after_live/run_42.json": "pass",
+   "outputs/e181_golden/after_live/run_48.json": "pass",
+   "outputs/e181_golden/after_live/run_53.json": "pass"
   },
   "golden_county_state_identical": true,
-  "pass": true
- }
+  "pass": true,
+  "sums_per_draw_by_state": [
+   {
+    "run": "Pennsylvania bill run (HB 2186)",
+    "state": "Pennsylvania",
+    "result": "pass"
+   },
+   {
+    "run": "Pennsylvania bill run (SB 1346)",
+    "state": "Pennsylvania",
+    "result": "pass"
+   },
+   {
+    "run": "golden, fixtures",
+    "state": "New Hampshire",
+    "result": "pass"
+   },
+   {
+    "run": "golden, fixtures",
+    "state": "Pennsylvania",
+    "result": "pass"
+   },
+   {
+    "run": "golden, fixtures",
+    "state": "Rhode Island",
+    "result": "not applicable"
+   },
+   {
+    "run": "golden, live",
+    "state": "California",
+    "result": "pass"
+   },
+   {
+    "run": "golden, live",
+    "state": "Florida",
+    "result": "pass"
+   },
+   {
+    "run": "golden, live",
+    "state": "New Hampshire",
+    "result": "pass"
+   },
+   {
+    "run": "golden, live",
+    "state": "Ohio",
+    "result": "pass"
+   },
+   {
+    "run": "golden, live",
+    "state": "Pennsylvania",
+    "result": "pass"
+   },
+   {
+    "run": "golden, live",
+    "state": "Texas",
+    "result": "pass"
+   },
+   {
+    "run": "golden, live",
+    "state": "Washington (masked state, D-157: pass/fail only)",
+    "result": "pass"
+   }
+  ]
+ },
+ "adopted_on": "2026-10-22",
+ "adopted_by": "Paul (2026-10-22): accept and adopt E-181 (D-269); replaces E-177"
 }

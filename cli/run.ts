@@ -577,7 +577,9 @@ const E181_FILE = "validation/district_allocation_e181.json";
 const E181_STATE_FILE = `validation/district_allocation_e181/${stateFips}.json`;
 const E181_RAW = !asOf && process.env.GLASSBOX_DISTRICT_ALLOCATION !== "off" && existsSync(E181_FILE)
   ? (JSON.parse(readFileSync(E181_FILE, "utf8")) as { experiment: string; score?: { pass?: boolean }; adopted?: boolean; score_void?: unknown }) : undefined;
-const E181_ON = !!E181_RAW && E181_RAW.experiment === "E-181" && ((E181_RAW.score?.pass === true && !E181_RAW.score_void && E181_RAW.adopted === true) || process.env.GLASSBOX_DISTRICT_ALLOCATION === "force-e181");
+// a forced experiment (force, force-e176, force-e177; tests and diagnostics) takes precedence over the adopted E-181
+const E181_FORCE = process.env.GLASSBOX_DISTRICT_ALLOCATION ?? "";
+const E181_ON = !!E181_RAW && E181_RAW.experiment === "E-181" && ((E181_RAW.score?.pass === true && !E181_RAW.score_void && E181_RAW.adopted === true && (E181_FORCE === "" || E181_FORCE === "force-e181")) || E181_FORCE === "force-e181");
 if (E181_ON && !existsSync(E181_STATE_FILE)) throw new Error(`E-181 is on but ${E181_STATE_FILE} is missing (pipeline.district_allocation_e181 production)`);
 const E181_STATE = E181_ON
   ? (JSON.parse(readFileSync(E181_STATE_FILE, "utf8")) as { grids: Record<string, Grid[]>; counties: Record<string, E181County> }) : undefined;

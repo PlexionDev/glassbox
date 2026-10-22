@@ -456,13 +456,37 @@ def production() -> dict:
     return {"states": len(states), "counties": sum(len(v["counties"]) for v in states.values())}
 
 
+NOT_APPLICABLE = "not applicable"
+
+
+def run_sum_check(run: dict) -> str:
+    """One run's per-draw sums (Paul, 2026-10-22): "pass" only if it carries E-181 and both per-draw checks (districts add
+    to their county, and to the state) hold for every chamber and scenario; "not applicable" for a run with no district
+    results; otherwise "fail". Only booleans are inspected: no value of any state is used or printed."""
+    di = run.get("district_increments") or {}
+    if not di:
+        return NOT_APPLICABLE
+    au = di.get("allocation_uncertainty") or {}
+    state = (di.get("checks") or {}).get("districts_sum_to_state_per_draw") or {}
+    county = au.get("districts_sum_to_county_per_draw") or {}
+    ok = au.get("experiment") == "E-181" and bool(state) and bool(county) and all(state.values()) and all(county.values())
+    return "pass" if ok else "fail"
+
+
+def sums_check(results: dict[str, str]) -> bool:
+    """Every run with district results passes, and at least one run has district results."""
+    with_districts = [v for v in results.values() if v != NOT_APPLICABLE]
+    return bool(with_districts) and all(v == "pass" for v in with_districts)
+
+
 def finalize(runs_dir: str, golden_diff: str, *golden_runs: str) -> dict:
     """The registered hard conditions, once, after the score: D-229 on the Pennsylvania bill runs made with the E-181
     split (SB 1346 <= HB 2186 at p10, p50 and p90 in every State House and Senate district), both runs carry E-181,
     districts add to their county and to the state in every draw, and the golden field diff (county and state fields
     byte-identical, both modes, with the split applied: the diff record names E-181). The per-draw sums are also checked in
     every run_*.json of the golden run folders made with the split (golden_runs; booleans only, so a masked state's
-    values are never read). Sets score.pass = test (i) PASS and every hard condition; never sets adopted."""
+    values are never read; a run with no district results is "not applicable"; every run with district results must
+    pass, and at least one must have district results). Sets score.pass = test (i) PASS and every hard condition; never sets adopted."""
     rep = json.loads(OUT.read_text())
     sc = rep["score"]
     if "pass" in sc:
@@ -481,25 +505,19 @@ def finalize(runs_dir: str, golden_diff: str, *golden_runs: str) -> dict:
             compared += 1
             exceed += [f"{ch} {r['district']} {q}" for q in ("p10", "p50", "p90") if b[q] > a_[q]]
     carries = all((x.get("allocation_uncertainty") or {}).get("experiment") == "E-181" for x in (hb, sb))
-    sums = all(all(x["checks"]["districts_sum_to_state_per_draw"].values())
-               and all(((x.get("allocation_uncertainty") or {}).get("districts_sum_to_county_per_draw") or {"none": False}).values()) for x in (hb, sb))
     gd = json.loads(Path(golden_diff).read_text())
     golden_ok = gd.get("experiment") == "E-181" and set(gd["modes"]) == {"live", "fixtures"} and all(m.get("exit") == 0 for m in gd["modes"].values())
-    golden_sums = {}
-    for gdir in golden_runs:
-        for f in sorted(Path(gdir).glob("run_*.json")):
-            di = json.loads(f.read_text()).get("district_increments") or {}
-            if not di:  # a run with no district results (a fixture state without district data): nothing to add up
-                golden_sums[f"{gdir}/{f.name}"] = "no district results"
-                continue
-            au = di.get("allocation_uncertainty") or {}
-            golden_sums[f"{gdir}/{f.name}"] = bool(au.get("experiment") == "E-181" and all((di.get("checks") or {}).get("districts_sum_to_state_per_draw", {"none": False}).values())
-                                                   and all((au.get("districts_sum_to_county_per_draw") or {"none": False}).values()))
-    sums = sums and any(v is True for v in golden_sums.values()) and all(v is True or v == "no district results" for v in golden_sums.values())
+    files = [Path(runs_dir) / "pa_hb2186/run_42.json", Path(runs_dir) / "pa_sb1346/run_42.json"]
+    golden_files = [f for gdir in golden_runs for f in sorted(Path(gdir).glob("run_*.json"))]
+    missing = [g for g in golden_runs if not any(Path(g).glob("run_*.json"))]
+    files += golden_files
+    golden_sums = {str(f): run_sum_check(json.loads(f.read_text())) for f in files}  # full paths: no two runs share a key
+    # the registered condition covers the golden runs: at least one golden folder, each with a run
+    sums = sums_check(golden_sums) and bool(golden_runs) and not missing
     sc["d229"] = {"runs_dir": runs_dir, "districts_compared": compared, "districts_where_sb1346_exceeds_hb2186": exceed,
                   "count": len(exceed), "runs_carry_e181": carries}
     sc["sums_per_draw_ok"] = sums
-    sc["sums_per_draw_golden_runs"] = golden_sums
+    sc["sums_per_draw_by_run"] = golden_sums
     sc["golden_county_state_identical"] = golden_ok
     sc["pass"] = bool(sc["test_i_result"] == "PASS" and not exceed and compared == 253 and carries and sums and golden_ok)
     OUT.write_text(json.dumps(rep, indent=1) + "\n")

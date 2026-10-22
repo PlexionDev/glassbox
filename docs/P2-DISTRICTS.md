@@ -1,6 +1,6 @@
 # P2-DISTRICTS.md: district allocation by construction location (P2 item 7, E-181, D-269)
 
-**Status (2026-10-22): registered, with a disclosed pre-score amendment (§5); not scored.** Registration: validation/registrations/e181_registration.json (protocol v2). Production is unchanged until E-181 passes and is adopted; E-177 stays in force until then.
+**Status (2026-10-22): scored once, test (i) PASS; adopted (Paul, 2026-10-22). E-181 replaces E-177 in district results.** Results are in validation/district_allocation_e181.json and the E-181 record, including the hard-condition checker fix and its diagnostic. Registration: validation/registrations/e181_registration.json (protocol v2).
 
 ## 1. What P2.7 asks
 

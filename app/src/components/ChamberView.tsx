@@ -120,7 +120,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
         </table>
       </div>
       {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
-      <p className="text-note">Medians of different districts do not add to the state median. Select a district on the map page for the detached ADUs alone and its shortage balance without and with the bill. Homes likely permitted are shown by district, not by party or vote; district figures are county figures allocated by population.</p>
+      <p className="text-note">Medians of different districts do not add to the state median. Select a district on the map page for the detached ADUs alone and its shortage balance without and with the bill. Homes likely permitted are shown by district, not by party or vote; district figures are county figures shared out within each county by where homes were built in recent years.</p>
     </>
   );
 }

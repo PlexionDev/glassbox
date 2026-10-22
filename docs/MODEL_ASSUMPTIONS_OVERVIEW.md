@@ -32,15 +32,15 @@
 | Fee companion (50% cut of documented or pooled local fees) | <span class="n" data-src="run" data-path="/scenarios/5/increment_vs_baseline/five_year_total/p10" data-rule="int">738</span>–<span class="n" data-src="run" data-path="/scenarios/5/increment_vs_baseline/five_year_total/p90" data-rule="int">3,579</span> (<span class="n" data-src="run" data-path="/scenarios/5/increment_vs_baseline/five_year_total/p50" data-rule="int">1,583</span>) | — | Fee levels rest on a small evidence base (limit 30) |
 
 Run IDs: Pennsylvania <!-- gen:overview_run_id_pa start -->
-<code><span class="n" data-src="run" data-path="/run_id" data-rule="str">5cf10b70ed46</span></code>
+<code><span class="n" data-src="run" data-path="/run_id" data-rule="str">5ec1d7789ce6</span></code>
 <!-- gen:overview_run_id_pa end -->, New Hampshire <!-- gen:overview_run_id_nh start -->
-<code><span class="n" data-src="nh" data-path="/run_id" data-rule="str">3b6f0530ec8b</span></code>
+<code><span class="n" data-src="nh" data-path="/run_id" data-rule="str">7303d8358b2f</span></code>
 <!-- gen:overview_run_id_nh end -->; the bill runs below add HB 2186 <!-- gen:overview_run_id_hb2186 start -->
-<code><span class="n" data-src="hb2186" data-path="/run_id" data-rule="str">2c0b02fec6db</span></code>
+<code><span class="n" data-src="hb2186" data-path="/run_id" data-rule="str">07058352104d</span></code>
 <!-- gen:overview_run_id_hb2186 end -->, SB 1346 <!-- gen:overview_run_id_sb1346 start -->
-<code><span class="n" data-src="sb1346" data-path="/run_id" data-rule="str">bba4d4dca634</span></code>
+<code><span class="n" data-src="sb1346" data-path="/run_id" data-rule="str">e906f1daa6dd</span></code>
 <!-- gen:overview_run_id_sb1346 end --> and HB 2185 <!-- gen:overview_run_id_hb2185 start -->
-<code><span class="n" data-src="hb2185" data-path="/run_id" data-rule="str">03771df78728</span></code>
+<code><span class="n" data-src="hb2185" data-path="/run_id" data-rule="str">801cd6c9fc6a</span></code>
 <!-- gen:overview_run_id_hb2185 end -->. Since the first draft, E-136 (county property-tax rates and homeowners insurance brought forward to 2024 in the pencil test; D-176) lowered the ADU, missing-middle and transit-oriented results in both states; baselines, parking, fees and net homes did not move (D-176 records the before and after).
 
 **Note on the parking and fee results.** These two increments are computed as a change applied to the no-reform baseline's homes, so they inherit its low bias: in back-tests over expansion years (start years <span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/0" data-rule="exact">2010</span>–<span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/4" data-rule="exact">2014</span>, <span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/5" data-rule="exact">2016</span> and <span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/6" data-rule="exact">2018</span>–<span class="n" data-src="cycle" data-path="/windows/e058_existing/start_years/7" data-rule="exact">2019</span>, the <span class="k" data-lit="ref">E-058</span> back-test's) the median county's five-year total ran about <span class="n" data-src="cycle" data-path="/windows/e058_existing/overall/median_signed_log_error" data-rule="pct_under_log">17%</span> under the actual after the centring correction (<span class="k" data-lit="ref">E-117</span>); over the full housing cycle (start years <span class="n" data-src="cycle" data-path="/windows/full_cycle/start_years/0" data-rule="exact">2005</span>–<span class="n" data-src="cycle" data-path="/windows/full_cycle/start_years/15" data-rule="exact">2020</span>), which includes the <span class="n" data-src="cycle" data-path="/windows/bust/start_years/0" data-rule="exact">2005</span>–<span class="n" data-src="cycle" data-path="/windows/bust/start_years/4" data-rule="exact">2009</span> bust when it ran high, it ran neither under nor over the actual: about <span class="n" data-src="cycle" data-path="/windows/full_cycle/overall/median_signed_log_error" data-rule="pct_under_log">0%</span> (validation/baseline_cycle_bias.json, <span class="k" data-lit="ref">E-108b</span>). In an expansion like the 2010s they are likely understated by a similar share; the headline figures use the typical economy, today's baseline, so they are likely understated if the coming years resemble the expansion years (limit 23, D-150). The ADU, missing-middle and transit-oriented increments come from eligible lots and uptake, not from the baseline level, so the gap does not carry into them directly.
@@ -57,7 +57,7 @@ Run IDs: Pennsylvania <!-- gen:overview_run_id_pa start -->
 
 **Users.** Legislative staff, state housing agencies and analysts who compare housing reforms before a vote or a rule change (docs/MODEL_AND_ASSUMPTIONS.md, "Intended Users").
 
-**Geography.** County estimates summed to the state. District figures share county and place estimates out by population (D-081). The model runs for all 50 states and DC on national data (validation/scorecard.md, all-states health: every scenario runs in 51 of 51 with no impossible values). Pennsylvania and New Hampshire are the demo states (CLAUDE.md §2, D-047).
+**Geography.** County estimates summed to the state. District figures share county estimates out within each county by where homes were built in recent years, with a range from how far that rule missed before (E-181, D-269; districts D-081); the district shortage balance still shares by population. The model runs for all 50 states and DC on national data (validation/scorecard.md, all-states health: every scenario runs in 51 of 51 with no impossible values). Pennsylvania and New Hampshire are the demo states (CLAUDE.md §2, D-047).
 
 **Horizon and outcome.** Five years, 2027–2031 (D-019): the latest full permit year is 2025, and no pending Pennsylvania bill can take effect before 2027. The outcome is **net new housing units authorized by building permits** (Census Building Permits Survey), chosen because it is consistent nationally, published monthly with a long history, and the closest observable signal to a policy change (CLAUDE.md §4.1; D-061 for net homes). Permits are not completions: some permitted homes are built late or never.
 
@@ -234,7 +234,7 @@ Each run draws 5,000 futures with a fixed seed (baseline.yaml:draws, seed). Ever
 Further reforms run only with a flag, each with its own evidence grade and likely bias: housing on commercial land, minimum-lot-size caps, permit shot clocks and third-party review, single-stair buildings, manufactured and modular housing, and office-to-residential conversion (docs/MODEL_AND_ASSUMPTIONS.md, "Optional lever scenarios"; D-111 to D-128). They are not covered by the calibration card.
 
 **Single-stair buildings**: the result shown is the **cost channel only**: Pennsylvania, under the `mt_sb213` statute variant (a rule from another state applied to Pennsylvania), about <span class="n" data-src="levers" data-path="/single_stair_scenario/increment_vs_baseline/five_year_total/p50" data-rule="int">176</span> added homes over five years (80% range <span class="n" data-src="levers" data-path="/single_stair_scenario/increment_vs_baseline/five_year_total/p10" data-rule="int">78</span>–<span class="n" data-src="levers" data-path="/single_stair_scenario/increment_vs_baseline/five_year_total/p90" data-rule="int">427</span>; run <!-- gen:overview_run_id_levers start -->
-<code><span class="n" data-src="levers" data-path="/run_id" data-rule="str">51d2029e0f5c</span></code>
+<code><span class="n" data-src="levers" data-path="/run_id" data-rule="str">ad74a5a32c3b</span></code>
 <!-- gen:overview_run_id_levers end -->) [updates at freeze]. The site-feasibility (small-lot) channel is shown separately as a **"possible additional effect, evidence limited"** (about <span class="n" data-src="levers" data-path="/single_stair_scenario/possible_additional_effect/five_year/p50" data-rule="int">551</span>, <span class="n" data-src="levers" data-path="/single_stair_scenario/possible_additional_effect/five_year/p10" data-rule="int">232</span>–<span class="n" data-src="levers" data-path="/single_stair_scenario/possible_additional_effect/five_year/p90" data-rule="int">1,126</span>); it may overlap the missing-middle and lot-size levers on the same lots and is never added to the headline (D-122, D-126).
 
 ## 4.9 Context and a companion package (not part of any estimate)
@@ -409,7 +409,7 @@ The calibration card (validation/calibration_card.json) collects the retrocast t
 
 **Not to be used for** (docs/MODEL_AND_ASSUMPTIONS.md, "Uses the tool must not be put to"):
 
-1. **Counting votes or scoring legislators.** District figures are county and place estimates shared out by population (D-081); they say nothing about a member's position or record.
+1. **Counting votes or scoring legislators.** District figures are county estimates shared out within counties (E-181, D-269; districts D-081); they say nothing about a member's position or record.
 2. **Single-number fiscal or budget scoring.** The tool does not estimate revenue, fees forgone or infrastructure costs, and its results are ranges.
 3. **Places, reform types or conditions outside the tested range**: transit-oriented density, very small places, or economic conditions unlike recent years have less support than their ranges suggest.
 4. **Reading missing-middle results at face value**: they ran high in the city retrocasts (likely over).
