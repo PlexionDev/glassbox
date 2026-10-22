@@ -22,7 +22,7 @@ Test:   test (i): the actual five-year county total (the places of the split) is
         Held-out origins 1999-2014 (outcome years 2000-2019); 2020-2024 is development data (Paul, 2026-10-22).
 Seals:  sealed counties (every year), sealed places (by FIPS place, or by 6-digit ID through the link) and masked states
         dropped on identifiers before any value is read.
-Usage:  uv run --frozen python -m pipeline.district_allocation_e181 dev | score | counts
+Usage:  uv run --frozen python -m pipeline.district_allocation_e181 dev | score | counts | production | finalize RUNS_DIR GOLDEN_DIFF GOLDEN_RUN_DIR...
 """
 
 from __future__ import annotations
@@ -384,9 +384,129 @@ def counts() -> dict:
     return out
 
 
+PROD_DIR = ROOT / "validation/district_allocation_e181"
+PROD_ORIGIN = 2025  # mean shares from 2021-2025 (prior 2016-2025); errors measured at origin 2020 (outcome years 2021-2025)
+
+
+def production_grids(grids: dict[str, list[float]]) -> dict[str, list[list[float]]]:
+    """The all-types grids at PROD_ORIGIN by density class, one per band in band order (cli/district-split-e181.ts band())."""
+    return {c: [grids[f"{PROD_ORIGIN}|all|{c}|{k}"] for k in range(len(BAND_EDGES) + 1)] for c in ("rural", "suburban", "urban", "all")}
+
+
+def production() -> dict:
+    """The inputs the district results use once E-181 is adopted (registered `change` (a), (b)), built by the scorer's
+    own functions: per county and chamber, each district part's mean share from where homes were built: the mean share
+    of every place of the 2025 file (linked, with a population; Data.mean_shares at PROD_ORIGIN, all building types)
+    spread over the district parts of its 2020 blocks with people by block population (a place with a FIPS place code in
+    the block file), or by the population of the county's blocks outside those places (townships, county permit
+    offices); in a D-229 basis county kept apart for the outside and inside places ("out", "in"; otherwise "all"); and the
+    all-types error grids by density class (residual_grids at PROD_ORIGIN). One file per state."""
+    import polars as pl
+    d = Data(range(PROD_ORIGIN - 14, PROD_ORIGIN + 1))
+    cls = county_class()
+    grids = residual_grids(d, PROD_ORIGIN, cls)
+    b = pl.read_parquet(ROOT / "data/processed/districts/sld_block_assignment.parquet", columns=["county", "place", "pop", "sldl_district", "sldu_district"])
+    b = b.filter(pl.col("pop") > 0)
+    blocks: dict[str, list[tuple]] = defaultdict(list)
+    for county, place, pop, lo, up in b.iter_rows():
+        blocks[county].append((place if place and not place.endswith("99999") else None, pop, lo, up))
+    by_county = defaultdict(list)
+    for r in d.rows[PROD_ORIGIN]:
+        if r["linked"] and r["pop"] > 0:
+            by_county[r["county"]].append(r)
+
+    def frac(bl):
+        out = {}
+        for ch, k in (("lower", 2), ("upper", 3)):
+            tot = defaultdict(float)
+            for x in bl:
+                if x[k] and x[k] != "ZZZ":
+                    tot[x[k]] += x[1]
+            s_ = sum(tot.values())
+            out[ch] = {dd: round(v / s_, 6) for dd, v in sorted(tot.items())} if s_ > 0 else {}
+        return out
+
+    states: dict[str, dict] = defaultdict(lambda: {"counties": {}})
+    for county, places in sorted(by_county.items()):
+        bl = blocks.get(county)
+        if not bl:
+            continue
+        places = sorted(places, key=lambda r: r["id6"])
+        m = d.mean_shares(places, PROD_ORIGIN, "all")
+        have = {x[0] for x in bl if x[0]}
+        placed = {p["fips"] for p in places if p["fips"] in have}
+        rest = [x for x in bl if x[0] not in placed] or bl
+        basis = E177_BASIS.get(county, set())
+        parts: dict[str, dict[str, dict[str, float]]] = {"lower": defaultdict(lambda: defaultdict(float)), "upper": defaultdict(lambda: defaultdict(float))}
+        for p, mj in zip(places, m):
+            own = [x for x in bl if x[0] == p["fips"]] if p["fips"] in placed else rest
+            comp = ("in" if p["fips"] in basis else "out") if basis else "all"
+            for ch, fr in frac(own).items():
+                for dd, f in fr.items():
+                    parts[ch][dd][comp] += mj * f
+        states[county[:2]]["counties"][county] = {"class": cls.get(county, "rural"), "places": len(places),
+            "parts": {ch: {dd: {k: round(v, 9) for k, v in sorted(c.items())} for dd, c in sorted(v_.items())} for ch, v_ in parts.items()}}
+    PROD_DIR.mkdir(parents=True, exist_ok=True)
+    g = production_grids(grids)
+    for st in sorted({c[:2] for c in blocks}):  # every state of the block file: a state with no place rows gets the grids only
+        states[st]  # noqa: B018 (creates the entry)
+    for st, v in sorted(states.items()):
+        (PROD_DIR / f"{st}.json").write_text(json.dumps({"experiment": "E-181", "origin": PROD_ORIGIN, "spread": SPREAD, "band_edges": BAND_EDGES,
+                                                         "grids": g, **v}, separators=(",", ":")) + "\n")
+    return {"states": len(states), "counties": sum(len(v["counties"]) for v in states.values())}
+
+
+def finalize(runs_dir: str, golden_diff: str, *golden_runs: str) -> dict:
+    """The registered hard conditions, once, after the score: D-229 on the Pennsylvania bill runs made with the E-181
+    split (SB 1346 <= HB 2186 at p10, p50 and p90 in every State House and Senate district), both runs carry E-181,
+    districts add to their county and to the state in every draw, and the golden field diff (county and state fields
+    byte-identical, both modes, with the split applied: the diff record names E-181). The per-draw sums are also checked in
+    every run_*.json of the golden run folders made with the split (golden_runs; booleans only, so a masked state's
+    values are never read). Sets score.pass = test (i) PASS and every hard condition; never sets adopted."""
+    rep = json.loads(OUT.read_text())
+    sc = rep["score"]
+    if "pass" in sc:
+        raise SystemExit("E-181 already finalized")
+    hb = json.loads((Path(runs_dir) / "pa_hb2186/run_42.json").read_text())["district_increments"]
+    sb = json.loads((Path(runs_dir) / "pa_sb1346/run_42.json").read_text())["district_increments"]
+    exceed, compared = [], 0
+    for ch in ("lower", "upper"):
+        H = {r["district"]: r for r in hb[ch]}
+        for r in sb[ch]:
+            b = (r["homes_added_five_year"].get("adu_all_types") or {}).get("homes_added_five_year")
+            a_ = (H[r["district"]]["homes_added_five_year"].get("adu_all_types") or {}).get("homes_added_five_year")
+            if not (a_ and b):
+                exceed.append(f"{ch} {r['district']}: a bill has no adu_all_types figure")
+                continue
+            compared += 1
+            exceed += [f"{ch} {r['district']} {q}" for q in ("p10", "p50", "p90") if b[q] > a_[q]]
+    carries = all((x.get("allocation_uncertainty") or {}).get("experiment") == "E-181" for x in (hb, sb))
+    sums = all(all(x["checks"]["districts_sum_to_state_per_draw"].values())
+               and all(((x.get("allocation_uncertainty") or {}).get("districts_sum_to_county_per_draw") or {"none": False}).values()) for x in (hb, sb))
+    gd = json.loads(Path(golden_diff).read_text())
+    golden_ok = gd.get("experiment") == "E-181" and set(gd["modes"]) == {"live", "fixtures"} and all(m.get("exit") == 0 for m in gd["modes"].values())
+    golden_sums = {}
+    for gdir in golden_runs:
+        for f in sorted(Path(gdir).glob("run_*.json")):
+            di = json.loads(f.read_text()).get("district_increments") or {}
+            au = di.get("allocation_uncertainty") or {}
+            golden_sums[f"{gdir}/{f.name}"] = bool(au.get("experiment") == "E-181" and all((di.get("checks") or {}).get("districts_sum_to_state_per_draw", {"none": False}).values())
+                                                   and all((au.get("districts_sum_to_county_per_draw") or {"none": False}).values()))
+    sums = sums and bool(golden_sums) and all(golden_sums.values())
+    sc["d229"] = {"runs_dir": runs_dir, "districts_compared": compared, "districts_where_sb1346_exceeds_hb2186": exceed,
+                  "count": len(exceed), "runs_carry_e181": carries}
+    sc["sums_per_draw_ok"] = sums
+    sc["sums_per_draw_golden_runs"] = golden_sums
+    sc["golden_county_state_identical"] = golden_ok
+    sc["pass"] = bool(sc["test_i_result"] == "PASS" and not exceed and compared == 253 and carries and sums and golden_ok)
+    OUT.write_text(json.dumps(rep, indent=1) + "\n")
+    return rep
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["dev", "score", "counts"])
+    ap.add_argument("cmd", choices=["dev", "score", "counts", "production", "finalize"])
+    ap.add_argument("args", nargs="*", help="finalize: RUNS_DIR GOLDEN_DIFF_JSON")
     a = ap.parse_args()
     if a.cmd == "dev":
         rep = dev()
@@ -394,6 +514,11 @@ def main() -> int:
     elif a.cmd == "score":
         rep = score()
         print(json.dumps({k: v["result"] for k, v in rep["score"]["noninferiority"].items()}, indent=1), rep["score"]["test_i_result"])
+    elif a.cmd == "finalize":
+        rep = finalize(*a.args)
+        print(json.dumps({k: rep["score"][k] for k in ("d229", "sums_per_draw_ok", "golden_county_state_identical", "pass")}, indent=1))
+    elif a.cmd == "production":
+        print(json.dumps(production()))
     else:
         print(json.dumps(counts(), indent=1))
     return 0

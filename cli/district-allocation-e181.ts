@@ -16,7 +16,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { makeRng, streamSeed, type Rng } from "../model/index.ts";
-import { BANDS, gamma, residualSplit, type Grid } from "./district-split-e181.ts";
+import { BANDS, componentSplit, gamma, type Grid } from "./district-split-e181.ts";
 
 export interface Task {
   key: string; N: number; m: number[]; grid: string; p: number[]; zl: [number, number]; kp: number;
@@ -33,21 +33,20 @@ export function quantiles(draws: Float64Array): number[] {
 
 /** Components: the whole county, or (D-229 basis counties) the outside and inside groups, each with its mass fixed at
  *  its share of the weights w. */
-function groups(t: Task, w: number[]): { idx: number[]; mass: number }[] {
+export function groups(t: Task, w: number[]): { idx: number[]; mass: number }[] {
   const all = w.reduce((a, x) => a + x, 0);
   const comps = t.comps && t.comps.length ? t.comps : [w.map((_, j) => j)];
   return comps.map((idx) => ({ idx, mass: idx.reduce((a, j) => a + w[j]!, 0) / all }));
 }
 
-/** Candidate: one draw of the county total N over the parts, component by component. */
+/** Candidate: one draw of the county total N over the parts, component by component (componentSplit, the function the
+ *  district results call); one uniform per part, drawn in component order. */
 export function candidateDraw(t: Task, N: number, grids: Record<string, Grid>, rng: Rng): number[] {
-  const out = new Array<number>(t.m.length).fill(0);
   const gs = Array.from({ length: BANDS }, (_, b) => grids[`${t.grid}|${b}`]!);
-  for (const g of groups(t, t.m)) {
-    const y = residualSplit(g.mass * N, g.idx.map((j) => t.m[j]!), gs, g.idx.map(() => rng()));
-    g.idx.forEach((j, i) => { out[j] = y[i]!; });
-  }
-  return out;
+  const comps = groups(t, t.m);
+  const u = new Array<number>(t.m.length).fill(0);
+  for (const g of comps) for (const j of g.idx) u[j] = rng();
+  return componentSplit(N, t.m, comps, gs, u);
 }
 
 /** Benchmark: E-177 (pipeline/district_allocation.py _simulate_county and _sim_components), shares x N. */

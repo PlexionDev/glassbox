@@ -1,6 +1,6 @@
 # P2-DISTRICTS.md: district allocation by construction location (P2 item 7, E-181, D-269)
 
-**Status (2026-10-22): registered, not scored.** Registration: validation/registrations/e181_registration.json (protocol v2). Production is unchanged until E-181 passes and is adopted; E-177 stays in force until then.
+**Status (2026-10-22): registered, with a disclosed pre-score amendment (§5); not scored.** Registration: validation/registrations/e181_registration.json (protocol v2). Production is unchanged until E-181 passes and is adopted; E-177 stays in force until then.
 
 ## 1. What P2.7 asks
 
@@ -88,14 +88,22 @@ Adequacy check: pass_possible is true (4 independent periods, 5 macro episodes, 
 - calibration by building type and by county density class;
 - test (ii). It uses the saved production back-test (all building types, origins 2005–2014), which gives only 2 independent periods.
 
-## 5. Production, only on adoption
+## 5. Production, only on adoption (pre-score amendment, 2026-10-22)
 
-The registration's `change` lists the production steps:
-- **Mean shares by part.** Each place's history-based share is spread over the district parts of its 2020 blocks by population. Townships and county permit offices are spread by the population outside the places.
-- **Errors.** Measured at origin 2020.
-- **Affected municipalities.** The D-229 components handle them, with masses at the reach share (ACS B25024). In the test, each method fixes the component masses at its own shares.
-- **Common random numbers** per part.
-- **New field.** District baseline homes permitted.
+The production path was written before the score, so the scored function is the one production calls: `componentSplit` in cli/district-split-e181.ts. A fixture test asserts that the scorer and the district results give identical allocations draw by draw. The registration is unchanged; the amendment is recorded in validation/experiments.json (E-181 `amendment_before_score`).
+
+- **Inputs.** validation/district_allocation_e181/<state>.json, built by `pipeline.district_allocation_e181 production` with the scorer's own `mean_shares` and `residual_grids`:
+  - mean shares at origin 2025: 2021–2025, with a 2016–2025 prior;
+  - errors measured at origin 2020, outcome years 2021–2025, all building types, by density class.
+- **The split.** Each county's homes are split over its district parts by `componentSplit`, as registered.
+  - Each part's mean share comes from its places: each place's mean share is spread over the district parts of its 2020 blocks by population.
+  - Townships and county permit offices are spread by the population outside the placed places.
+- **Affected municipalities.** In D-229 basis counties the outside and inside places are split separately, with the run's reach share as their masses. A run that excludes the places splits only the outside ones.
+- **Common random numbers** per chamber, county, component, district and draw, shared by every scenario and bill.
+- **No place rows.** A county without them splits its district parts' population shares with the same function. That covers every county of a masked state and of Connecticut, whose BPS county codes do not match the planning regions.
+- **District-map mismatch.** A part the block file names but the run's shares lack is left out of the split, and its homes go to the other parts.
+- **New district field.** `baseline_homes_permitted_five_year`, from the county baseline draws, split the same way.
+- **Finalize.** `pipeline.district_allocation_e181 finalize RUNS_DIR GOLDEN_DIFF` runs the registered hard conditions.
 
 ## 6. Limits (disclosed)
 

@@ -83,3 +83,37 @@ def test_registered_constants_match_the_code():
     res = json.loads(E.OUT.read_text())
     assert res["constants"]["spread"] == E.SPREAD and res["constants"]["band_edges"] == list(E.BAND_EDGES)
     assert res["constants"]["A"] == E.A_PRIOR and res["constants"]["B"] == E.B_PRIOR and res["constants"]["min_bin"] == E.MIN_BIN
+
+
+def test_finalize_checks_every_hard_condition(tmp_path, monkeypatch):
+    def run(hb_q, sb_q, exp="E-181"):
+        rows = lambda q, n: [{"district": f"{i}", "homes_added_five_year": {"adu_all_types": {"homes_added_five_year": q}}} for i in range(n)]
+        return lambda q: {"district_increments": {"lower": rows(q, 203), "upper": rows(q, 50), "checks": {"districts_sum_to_state_per_draw": {"a": True}},
+                                                  "allocation_uncertainty": {"experiment": exp, "districts_sum_to_county_per_draw": {"a": True}}}}
+    for name, q in (("pa_hb2186", {"p10": 1, "p50": 2, "p90": 3}), ("pa_sb1346", {"p10": 1, "p50": 2, "p90": 3})):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "run_42.json").write_text(json.dumps(run(q, q)(q)))
+    gd = tmp_path / "gd.json"
+    gd.write_text(json.dumps({"experiment": "E-181", "modes": {"live": {"exit": 0}, "fixtures": {"exit": 0}}}))
+    golden = tmp_path / "golden"
+    golden.mkdir()
+    (golden / "run_42.json").write_text((tmp_path / "pa_hb2186" / "run_42.json").read_text())
+    out = tmp_path / "e181.json"
+    out.write_text(json.dumps({"score": {"test_i_result": "PASS"}}))
+    monkeypatch.setattr(E, "OUT", out)
+    assert E.finalize(str(tmp_path), str(gd))["score"]["pass"] is False  # no golden run folder checked
+    out.write_text(json.dumps({"score": {"test_i_result": "PASS"}}))
+    assert E.finalize(str(tmp_path), str(gd), str(golden))["score"]["pass"] is True
+    with pytest.raises(SystemExit, match="already finalized"):
+        E.finalize(str(tmp_path), str(gd), str(golden))
+    out.write_text(json.dumps({"score": {"test_i_result": "PASS"}}))
+    (tmp_path / "pa_sb1346" / "run_42.json").write_text(json.dumps(run(None, None)({"p10": 1, "p50": 3, "p90": 3})))
+    assert E.finalize(str(tmp_path), str(gd), str(golden))["score"]["pass"] is False
+
+
+def test_production_grids_are_the_all_types_grids_by_class_in_band_order():
+    grids = {f"{E.PROD_ORIGIN}|{t}|{c}|{b}": [float(len(t) * 100 + len(c) * 10 + b)] for t in E.TYPES for c in ("rural", "suburban", "urban", "all") for b in range(5)}
+    grids |= {f"{E.PROD_ORIGIN}|all|{c}|{b}": [1000.0 + 10 * i + b] for i, c in enumerate(("rural", "suburban", "urban", "all")) for b in range(5)}
+    g = E.production_grids(grids)
+    for c in ("rural", "suburban", "urban", "all"):
+        assert g[c] == [grids[f"{E.PROD_ORIGIN}|all|{c}|{b}"] for b in range(5)]

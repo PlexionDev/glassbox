@@ -57,3 +57,15 @@ export function residualSplit(T: number, m: number[], grids: Grid[], u: number[]
   const Z = z.reduce((t, x) => t + x, 0);
   return Z > 0 ? z.map((x) => (T * x) / Z) : m.map((x) => (T * x) / S);
 }
+
+/** One draw of a county's homes N over its units by component: component c gets mass_c x N, split over its units by
+ *  residualSplit with the units' mean shares m and uniforms u (both indexed like the units). The scorer (masses = the
+ *  component's share of m) and the district results (masses = the run's reach share, D-229) both call this. */
+export function componentSplit(N: number, m: number[], comps: { idx: number[]; mass: number }[], grids: Grid[], u: number[]): number[] {
+  const out = new Array<number>(m.length).fill(0);
+  for (const c of comps) {
+    const y = residualSplit(c.mass * N, c.idx.map((j) => m[j]!), grids, c.idx.map((j) => u[j]!));
+    c.idx.forEach((j, i) => { out[j] = y[i]!; });
+  }
+  return out;
+}

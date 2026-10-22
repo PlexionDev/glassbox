@@ -6405,7 +6405,28 @@
    "registered": "2026-10-22",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e181_registration.json",
-   "decision": "pending"
+   "decision": "pending",
+   "amendment_before_score": {
+    "date": "2026-10-22",
+    "why": "coordinator (2026-10-22): the production split must be the code that is scored, written before the score (E-176's failure); the registration (validation/registrations/e181_registration.json) is unchanged",
+    "what": [
+     "the scorer's candidate now calls componentSplit (cli/district-split-e181.ts), the function the district results call; same uniforms in the same order, so the development run reproduces exactly (validation/p2/e181_development.json unchanged; a reviewer also compared the old and new candidateDraw on 2,000 random tasks: identical)",
+     "production wiring as the registered change (a)-(e), applied only once E-181 records a pass and adopted: true: cli/district-increments.ts (e181Components, e181Uniform, the E-181 branch of the per-draw weights) and cli/run.ts (gate, inputs, run ID, basis-place agreement check, the district baseline field); componentSplit runs over each county's district parts with their mean shares (each place's mean share spread over its 2020 blocks' district parts by population; townships and county permit offices by the population outside the placed places), D-229 components with the run's reach share as masses, uniforms keyed by chamber, county, component, district and draw",
+     "inputs validation/district_allocation_e181/<state>.json, built by pipeline.district_allocation_e181 production with the scorer's own mean_shares and residual_grids (production_grids: all types, by density class, in band order)",
+     "finalize step (pipeline.district_allocation_e181 finalize RUNS_DIR GOLDEN_DIFF GOLDEN_RUN_DIR...): D-229 on the Pennsylvania bill runs, per-draw sums on those runs and on every golden run made with the split, golden field diff naming E-181",
+     "tests: the production path and the scorer give identical district allocations draw by draw on a fixture with a different grid per band (tests/model/district-split-e181.test.ts); D-229 components; finalize checks every hard condition; the production grids are the scorer's (tests/python)",
+     "this supersedes the registration's disclosure that finalize and production would be written after the score"
+    ],
+    "does_not_change": "the registered method (componentSplit is the scored function; part-level split and keying as the registered change (a) and (d)), data, held-out years, gate, margins, seed or constants",
+    "choices_the_change_text_left_open": [
+     "a district part the block file names for a county that is not among the run's ACS district parts of that county is left out of the split (district-map vintage differences: e.g. Mississippi upper and Virginia lower chambers); the homes go to the other parts",
+     "a county with no place rows splits its district parts' fixed population shares with the same function and the all-class grids: every county of a masked state (place files not read) and of Connecticut (BPS county codes do not match the block file's planning regions)",
+     "homes no part takes (a zero county draw, or a component with no part in the run) go by the fixed shares",
+     "the grids' density class is the scorer's (ACS county class), not the run's",
+     "production keeps counties with a single place in the 2025 file (the scorer needs 2 or more for a test; a one-place county's mean shares are that place's block spread plus nothing else)"
+    ],
+    "review": "code-reviewer pass on the first draft: place-level split and keying departed from the registered part-level text (fixed: part-level, as registered); homes lost where a block-file district is not one of the county's ACS parts (fixed); finalize scope and golden-diff provenance (fixed); missing state file and basis-place agreement now stop the run"
+   }
   }
  ]
 }
