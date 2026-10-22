@@ -1,0 +1,47 @@
+{
+ "decision": "D-274",
+ "status": "draft: no entry below has been checked against its official text yet. Check each (citation, place, dates), set verified true, add any other reform in a donor region found in official texts, and remove this status before any donor list is built (python -m pipeline.fresh_effect refuses a draft). Built without reading any outcome.",
+ "rule": "A place is left out of the donor pool when a reform listed here (its own middle-housing, ADU or lot-size reform, or a statewide law reaching it) is in force in any of the pre-period's last 3 years or the scored years (fresh_effect_spec.json donors.exclude). fips_place null means every place in the state. Tuning-case places are left out separately, whatever their dates, and whole states with a sealed, fresh or reserve case (37, 26, 53, 30) too.",
+ "reforms": [
+  {
+   "id": "tx_sb15_2025",
+   "state": "48",
+   "fips_place": null,
+   "what": "Texas lot-size limits for new subdivisions in large cities (SB 15, 89th Legislature)",
+   "in_force_from": 2025,
+   "in_force_to": null,
+   "citation": "",
+   "verified": false
+  },
+  {
+   "id": "saint_paul_1_4_units_2024",
+   "state": "27",
+   "fips_place": "58000",
+   "what": "Saint Paul, Minnesota: one to four homes on residential lots (2024 zoning amendments)",
+   "in_force_from": 2024,
+   "in_force_to": null,
+   "citation": "",
+   "verified": false
+  },
+  {
+   "id": "gainesville_2022",
+   "state": "12",
+   "fips_place": "25175",
+   "what": "Gainesville, Florida: single-family-only zoning ended in 2022 and restored in 2023",
+   "in_force_from": 2022,
+   "in_force_to": 2023,
+   "citation": "",
+   "verified": false
+  },
+  {
+   "id": "cincinnati_connected_communities_2024",
+   "state": "39",
+   "fips_place": "15000",
+   "what": "Cincinnati, Ohio: Connected Communities (middle housing near corridors, 2024)",
+   "in_force_from": 2024,
+   "in_force_to": null,
+   "citation": "",
+   "verified": false
+  }
+ ]
+}

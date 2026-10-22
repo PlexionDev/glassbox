@@ -10,9 +10,9 @@
    "sibling-blend synthetic control (non-negative weights summing to 1, fitted to the treated place's pre-reform series indexed to its own pre-reform mean)",
    "Callaway–Sant'Anna difference-in-differences, one treated cohort, never-treated donors, outcome log(1 + units), ATT by event time turned into units through the treated place's own level"
   ],
-  "code": "pipeline/effect_estimation.py at the freeze commit (run_variant, gate); no estimator, gate value or donor rule changes after pre-registration",
+  "code": "pipeline/effect_estimation.py at the freeze commit (run_variant with sc_guard = SC_GUARD, gate) and pipeline/fresh_effect.py (donor list, runner); no estimator, gate value, guard value or donor rule changes after pre-registration",
   "outcome_series": "the case's scored permit series as defined in its case file (validation/retrocasts/cases/<case>.json: place, forecast.measure, outcome), annual",
-  "pre_period": "2000 through the year before the reform year, from the case's as-of build (validation/retrocasts/<case>/asof_archive.json)",
+  "pre_period": "2000 through the year before the reform year, from the BPS place files of the case's Census region (the donors' source); the synthetic control is fitted over the whole pre-period in the main variant and over the pre-period less its last year in the anticipation variant",
   "scored_years": "the case file's scored years (outcome block); the effect is the sum over those years of treated minus counterfactual units",
   "base_years": {
    "main": "mean of the last 3 pre-reform years",
@@ -23,23 +23,26 @@
    "include": "complete annual records over the pre-period and the scored years; pre-period mean of the scored series at least 5 units a year",
    "exclude": [
     "every sealed place and every place in a state with a sealed, fresh or reserve case (North Carolina, Michigan, Washington, Montana)",
-    "places with their own middle-housing, ADU or lot-size reform in force during the pre-period's last 3 years or the scored years, listed from official texts before any outcome is loaded"
+    "places with their own middle-housing, ADU or lot-size reform in force during the pre-period's last 3 years or the scored years, from validation/retrocasts/fresh_donor_exclusions.json: each entry checked against its official text, and the list approved, before any donor list is built",
+    "every tuning-case place (validation/retrocasts/cases/*.json, label tuning), whatever its reform dates"
    ],
    "cap": "the 60 donors whose pre-period mean (log scale) is closest to the treated city's, ties by place code",
-   "fixed": "the donor list and its SHA-256 are written at pre-registration from pre-period data only; post-period donor rows are outcomes and are loaded only after the score gate opens"
+   "fixed": "the donor list (pool and each variant's synthetic-control donors) and its SHA-256 are written before pre-registration from pre-period data only (python -m pipeline.fresh_effect donors <case> -> validation/retrocasts/<case>/effect_donors.json); make prereg-fresh refuses without it; post-period donor rows are outcomes and are loaded only after the score gate opens",
+   "synthetic_control_subset": "each variant's synthetic control blends at most min(10, half the fit years) donors of the pool, nearest the treated city by pre-period index path (root mean squared difference of the series indexed to their own fit-years means), ties by key; each space placebo's blend is chosen the same way from the other donors"
   },
   "placebos": {
-   "space": "each donor treated in turn (at most 60), restricted to placebos whose pre-fit is at most 2 times the treated unit's, at least 9 eligible",
-   "time": "a fake reform 4 years before the real one, inside the pre-period",
+   "space": "each donor treated in turn (at most 60), restricted to placebos whose pre-fit is at most max(2 times the treated unit's, 0.10) (the E-107 floor), at least 9 eligible",
+   "time": "a fake reform 4 years before the real one, inside the pre-period, fitted on the years before it with the same donor rule and guard; reported only (no decision rule)",
    "leave_one_donor_out": "every donor with positive synthetic-control weight (above 0.001), and every donor for the DiD"
   },
   "robustness": "count-scale line: ratio of pooled counts and the two-period Poisson DiD (small counts bend log(1 + y))",
-  "gate": "the D-084 gate (pipeline/effect_estimation.py GATE): synthetic control converged with pre-RMSPE (index scale) at most 0.10; DiD post ATTs share one sign and max |pre-trend ATT| at most 0.5 times the smallest |post ATT|; placebo rank p at most 0.10 for both estimators; the scored-years effect keeps its sign when each donor is left out; every condition in both base variants",
+  "gate": "the D-084 gate (pipeline/effect_estimation.py GATE) with the synthetic-control guard: synthetic control converged with pre-RMSPE (index scale) at most 0.10 and not degenerate; DiD post ATTs share one sign and max |pre-trend ATT| at most 0.5 times the smallest |post ATT|; placebo rank p at most 0.10 for both estimators; the scored-years effect keeps its sign when each donor is left out; every condition in both base variants",
   "labels": {
    "pass": "estimated effect",
    "fail": "inconclusive — no attribution (never 'zero effect', never 'consistent with the model')"
   },
-  "model_comparison": "only under 'estimated effect': the model's scored-years increment (with-reform minus no-reform median, from the pre-registered run) beside the estimated effect and its placebo range; reported, not a pass/fail"
+  "model_comparison": "only under 'estimated effect': the model's scored-years increment (with-reform minus no-reform median, from the pre-registered run) beside the estimated effect and its placebo range; reported, not a pass/fail",
+  "synthetic_control_guard": "pipeline/effect_estimation.py SC_GUARD: fewer donors than fit years by construction; every post/pre ratio divides by max(pre-RMSPE, 0.01); a design is degenerate, and condition (a) fails, when its fit window is under 10 years, it has as many donors as fit years, its pre-RMSPE is below 0.01 (an interpolating fit) or its effective donors exceed half the fit years. A pre-fit error of zero therefore cannot pass (a)."
  },
  "cases": {
   "raleigh_missing_middle_2021": {
@@ -52,5 +55,6 @@
    "reform": "the case file's reform_date as approved before pre-registration",
    "notes": "Kent County only"
   }
- }
+ },
+ "amended": "D-274 (2026-10-22), before any fresh-case pre-registration: the synthetic-control guard, the fit windows, the tuning-place exclusion and the code that builds the donor list (red-team pre-freeze-3 H3). The DiD gate (b) is unchanged."
 }
