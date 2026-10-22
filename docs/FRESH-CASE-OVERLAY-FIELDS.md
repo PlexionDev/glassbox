@@ -62,3 +62,9 @@
 
 - `cli/override-settings.ts` (`factsFor`, `settingsFor`) and `cli/run.ts`: overlay fields listed as facts, less those pending for the case, and set as a rule value with a fixed distribution, are not overrides; they are recorded as `case_facts` in the run's `reproduce.settings`. Any other field is a model setting and stops the run. The case is the `--refit` folder's name and must match the as-of build's case. `--override-settings` is never allowed for a fresh case (`validation/retrocasts/fresh_cases.json` ids).
 - Tests: `tests/python/test_overlay_facts.py` fails if any overlay sets a model setting (fresh cases and every future retrocast). The six cases scored before D-252, which are labelled "override settings, not production", and the smoke case are the exceptions. The same file checks that the two fresh overlays pass as classified: final, nothing pending, and the unconsumed Grand Rapids facts recorded. `tests/model/override-settings.test.ts` covers the run-time rule.
+
+## D-257 (Paul, 2026-10-21)
+
+- **ADU rate:** Grand Rapids is forecast without the ADU component (no pre-cutoff data exists). For Raleigh, one attempt to obtain the as-published 2018-2019 files from the Internet Archive stopped at the terms step: the terms page is a JavaScript-only shell to a script, so the terms could not be checked and no data query was sent (validation/fresh_adu/wayback_attempt.json). Raleigh is therefore also forecast without the ADU component.
+- **Grand Rapids parking:** production's default requirement; 2.0 and 1.5 recorded as unused ordinance facts and disclosed; a per-building-type requirement is its own registered experiment (docs/P2-CONTRACTS.md item 17).
+- **Drafts:** validation/fresh_adu/raleigh_missing_middle_2021_prereg_DRAFT.md and grand_rapids_housing_now_2018_prereg_DRAFT.md. Not pre-registered, not timestamped; pre-registration only after model-freeze-3.
