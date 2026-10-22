@@ -11,7 +11,10 @@ What:   The D-083 fresh cases (Raleigh, Grand Rapids) are scored on their foreca
                            the pre-period's last 3 years or the scored years; the pool_cap places nearest the treated
                            city in pre-period mean (log scale), ties by key. Each variant's synthetic-control blend is
                            the nearest donors of that pool by pre-period index path, below the number of fit years
-                           (pipeline/effect_estimation.py SC_GUARD). Written to validation/retrocasts/<case>/
+                           (pipeline/effect_estimation.py SC_GUARD). Before the cap, a city missing any scored year is
+                           dropped, from year coverage only (identifier columns of the scored-year files, sealed rows
+                           skipped, no value read), and an exclusion or tuning entry of the region that matches no
+                           permit record refuses the build (D-277). Written to validation/retrocasts/<case>/
                            effect_donors.json with its SHA-256 (no outcome year is read, so no outcome is in it).
           estimate <case>  both estimators (two base variants, the D-084 gate with the synthetic-control guard), the
                            in-time placebo (reported) and the label. Refuses until the case's outcome gate is open
@@ -21,8 +24,9 @@ What:   The D-083 fresh cases (Raleigh, Grand Rapids) are scored on their foreca
         structure, reform date, scored years) and the exclusion list.
 Why:    The red-team review (H3) found the spec's estimator, donor list and overfit guard missing from the code; without
         them an exact pre-fit could pass condition (a) and set the label by design.
-Never:  reads a BPS file for a year at or after the reform year before the case is scored, or a file holding any
-        unscored sealed year (it refuses instead); prints no forecast or outcome value.
+Never:  reads a value from a BPS file for a year at or after the reform year before the case is scored (the coverage
+        check reads identifier columns only, with sealed rows skipped), or a pre-period file holding any unscored sealed
+        year (it refuses instead); prints no forecast or outcome value.
 Usage:  uv run python -m pipeline.fresh_effect {donors|estimate} <case>
 """
 
@@ -44,6 +48,9 @@ DONOR_FILE = "effect_donors.json"
 FIRST_YEAR = 2000
 DONOR_RULES = {"version": "fresh-donors-1", "min_pre_mean": 5.0, "pool_cap": 60, "recent_pre_years": 3,
                "excluded_states": {"37": "North Carolina", "26": "Michigan", "53": "Washington", "30": "Montana"}}
+# D-277 (ruling 3): the estimate is blocked only if fewer comparison cities than this remain: the spec's placebo minimum
+# (at least 9 eligible space placebos, pipeline/effect_estimation.py GATE placebo_min_eligible).
+MIN_DONORS = E.GATE["placebo_min_eligible"]
 MEASURES = {"2-4": ("units_2", "units_34"), "1": ("units_1",), "5+": ("units_5p",)}
 
 
@@ -68,12 +75,50 @@ def excluded_reforms(doc: dict, pre: list[int], scored: list[int], recent: int =
     window = set(pre[-recent:]) | set(scored)
     out = []
     for r in doc.get("reforms", []):
-        if not (r.get("verified") is True and r.get("citation")):
-            raise Refused(f"{EXCLUSIONS.name}: {r.get('id')}: not checked against its official text")
+        if not ((r.get("verified") is True and r.get("citation")) or ruled_conservative(r)):
+            raise Refused(f"{EXCLUSIONS.name}: {r.get('id')}: not checked against its official text (and no ruling to exclude it unverified)")
         until = r.get("in_force_to") or 9999
         if any(int(r["in_force_from"]) <= y <= int(until) for y in window):
             out.append(r)
     return out
+
+
+CONSERVATIVE = "unverified reform, excluded conservatively"
+RULED_CONSERVATIVE = frozenset({"chicago_adu_2021", "gainesville_2022"})  # the two entries ruling 4 names
+
+
+def ruled_conservative(r: dict) -> bool:
+    """D-277 (Paul, 2026-10-22, ruling 4): an entry whose reform could not be checked against its official text is still
+    excluded when the ruling says so; it carries the ruling and the label, and is disclosed."""
+    return (r.get("id") in RULED_CONSERVATIVE and r.get("verified") is False and r.get("label") == CONSERVATIVE
+            and str(r.get("ruling", "")).startswith("D-277"))
+
+
+def entry_places(r: dict) -> list[str] | None:
+    """The 5-digit FIPS place codes an entry names (`fips_place` or `fips_places`); None = the whole state."""
+    if r.get("fips_places"):
+        return list(r["fips_places"])
+    return [r["fips_place"]] if r.get("fips_place") else None
+
+
+def unmatched_entries(entries: list[dict], tuning: dict[str, str], series: dict, keys_of: dict[str, set[str]], region, region_of) -> list[str]:
+    """D-277 (ruling 2): every exclusion entry and tuning place in the case's region must match a permit record of the
+    region's pre-period files (a place code that matches nothing would let the place through silently)."""
+    bad = []
+    for r in entries:
+        if region_of(r["state"]) != region:
+            continue
+        if r.get("bps_keys"):  # a county-level permit office, resolved from its county FIPS code (bps_key_basis)
+            bad += [f"{r['id']} (BPS key {k})" for k in r["bps_keys"] if k not in series]
+            continue
+        places = entry_places(r)
+        if places is None:
+            if not any(k[:2] == r["state"] for k in series):
+                bad.append(f"{r['id']} (state {r['state']})")
+            continue
+        bad += [f"{r['id']} ({r['state']}{fp})" for fp in places if not keys_of.get(r["state"] + fp)]
+    bad += [f"tuning place {g} ({c})" for g, c in sorted(tuning.items()) if region_of(g[:2]) == region and not keys_of.get(g)]
+    return bad
 
 
 def pool(treated_pre: dict[int, float], candidates: dict[str, dict[int, float]], pre: list[int], *, drop: set[str],
@@ -168,6 +213,62 @@ def region_series(case: dict, region: tuple[str, str], years: list[int], *, afte
     return series, keys_of, [{"url": x.get("url"), "sha256": x.get("sha256")} for x in recs]
 
 
+def keys_from_lines(lines, drop, require: tuple[str, ...] = (), dropped: dict | None = None) -> set[str]:
+    """Coverage only (D-277, ruling 3): the BPS keys (state + BPS ID) with a row in one place file, read from the
+    identifier columns alone (survey year, state, BPS ID, FIPS place); no value column is parsed. Rows of a sealed place
+    in its sealed years, and rows sharing a sealed row's BPS ID, are skipped; a seal in force that matches no row
+    refuses the file (pipeline.retrocast D-102 rule)."""
+    import csv
+    reader = csv.reader(lines)
+    header = next(reader, None) or []
+    if "FIPS Place" not in header:
+        raise Refused("a BPS place file without a FIPS Place column: sealed rows cannot be identified, so it is not read")
+    fc = header.index("FIPS Place")
+    ids = []
+    for rec in reader:
+        if len(rec) >= 30 and rec[0].strip().isdigit():
+            y = int(rec[0])
+            ids.append((y if 1900 <= y <= 2100 else 1900 + y // 100, rec[1].strip().zfill(2), rec[2].strip(), rec[fc].strip().zfill(5)))
+    if len({i[0] for i in ids}) > 1:
+        raise Refused("a BPS place file with more than one survey year: sealed rows cannot be dated, so it is not read")
+    sealed = {(st, bid): drop(y, st, fp) for y, st, bid, fp in ids if drop(y, st, fp) is not None}
+    missing = sorted(set(require) - set(sealed.values()))
+    if missing:
+        raise Refused(f"no row matched the seal of {', '.join(missing)}: the file is not read")
+    if dropped is not None:
+        for y, st, bid, fp in ids:
+            if (st, bid) in sealed:
+                dropped[sealed[(st, bid)]] = dropped.get(sealed[(st, bid)], 0) + 1
+    return {st + bid for y, st, bid, fp in ids if (st, bid) not in sealed}
+
+
+def scored_year_coverage(case: dict, region: tuple[str, str], scored: list[int]) -> tuple[set[str], list[dict]]:
+    """D-277 (ruling 3): the BPS keys with a row in every scored year, from year coverage only: each scored-year region
+    file is read into memory, its identifier columns only (keys_from_lines), every sealed place's rows dropped on their
+    identifiers. No value of any year is read, so no outcome is. Returns (keys, one record per file: url, sha256)."""
+    import io
+    from adapters.national import census_bps_place as bp
+    seals = [x for x in R.place_seals() if bp._region(x["state"]) == region]
+    drop = R._seal_drop(seals)
+    covered: set[str] | None = None
+    files = []
+    for y in scored:
+        url = f"https://www2.census.gov/econ/bps/Place/{region[0]}%20Region/{region[1]}{y}a.txt"
+        data = R._fetch_bytes(url)
+        sha = hashlib.sha256(data).hexdigest()
+        in_force = tuple(sorted({x["case_id"] for x in seals if y >= x["from"]}))
+        dropped: dict[str, int] = {}
+        try:
+            keys = keys_from_lines(io.StringIO(data.decode("latin-1"), newline=""), drop, in_force, dropped)
+        finally:
+            del data  # held in memory only; the release archive keeps the bytes as fetched (hashed, never parsed there)
+        files.append({"url": url, "sha256": sha, "storage": "memory", "keys_kept": len(keys), "sealed_rows_dropped": dropped})
+        covered = keys if covered is None else covered & keys
+    # D-102 audit trail: every read of a region file holding sealed years is logged (identifiers only, never a value).
+    R.log_sealed_read(case["id"], "D-277", "coverage only: comparison cities with a row in every scored year (identifier columns; no value read)", region[0], files)
+    return covered or set(), [{"url": f["url"], "sha256": f["sha256"]} for f in files]
+
+
 def _tuning_places() -> dict[str, str]:
     out = {}
     for f in sorted(R.CASES.glob("*.json")):
@@ -189,9 +290,13 @@ def build_donors(case_id: str) -> dict:
         raise Refused(f"{case_id}: not a case of {SPEC.name}")
     case = R.load_case(case_id)
     ry, pre, scored = reform_window(case)
-    reforms = excluded_reforms(json.loads(EXCLUSIONS.read_text()), pre, scored)
+    doc = json.loads(EXCLUSIONS.read_text())
+    reforms = excluded_reforms(doc, pre, scored)
     region = bp._region(case["state"])
     series, keys_of, files = region_series(case, region, pre)
+    bad = unmatched_entries(doc.get("reforms", []), _tuning_places(), series, keys_of, region, bp._region)
+    if bad:
+        raise Refused(f"{case_id}: exclusion or tuning entries match no permit record in the {region[0]} region files: {'; '.join(bad)} (D-277)")
     geoid = case["place"]["geoid"]
     tkeys = keys_of.get(geoid)
     if not tkeys:
@@ -201,15 +306,24 @@ def build_donors(case_id: str) -> dict:
     drop |= {k for k in series if k[:2] in DONOR_RULES["excluded_states"]}
     tuning = _tuning_places()
     drop |= {k for g in tuning for k in keys_of.get(g, set())}
-    drop |= {k for r in reforms if not r.get("fips_place") for k in series if k[:2] == r["state"]}  # statewide: every key of the state
-    drop |= {k for r in reforms if r.get("fips_place") for k in keys_of.get(r["state"] + r["fips_place"], set())}
-    rows = pool(treated, series, pre, drop=drop)
+    drop |= {k for r in reforms if r.get("bps_keys") for k in r["bps_keys"]}  # county-level permit offices (D-277)
+    drop |= {k for r in reforms if not r.get("bps_keys") and not entry_places(r) for k in series if k[:2] == r["state"]}  # statewide: every key of the state
+    drop |= {k for r in reforms if entry_places(r) for fp in entry_places(r) for k in keys_of.get(r["state"] + fp, set())}
+    # D-277 (ruling 3): a comparison city missing any scored year is dropped before the cap, from year coverage only.
+    covered, coverage_files = scored_year_coverage(case, region, scored)
+    uncovered = {k for k in series if k not in drop and k not in covered}
+    rows = pool(treated, series, pre, drop=drop | uncovered)
+    if len(rows) < MIN_DONORS:
+        raise Refused(f"{case_id}: {len(rows)} comparison cities remain, fewer than the spec's minimum of {MIN_DONORS} (D-277)")
     donors = {r["key"]: series[r["key"]] for r in rows}
     record = {"case_id": case_id, "decision": "D-274", "rules": {**DONOR_RULES, "excluded_states": sorted(DONOR_RULES["excluded_states"])},
               "spec_sha256": sha256_file(SPEC), "exclusions_sha256": sha256_file(EXCLUSIONS), "region": region[0],
               "pre_period": [pre[0], pre[-1]], "reform_year": ry, "scored_years": [scored[0], scored[-1]],
               "treated": {"geoid": geoid, "bps_keys": sorted(tkeys)},
-              "excluded": {"tuning_places": sorted(tuning), "reforms": [r["id"] for r in reforms]},
+              "excluded": {"tuning_places": sorted(tuning), "reforms": [r["id"] for r in reforms],
+                           "missing_a_scored_year": len(uncovered),
+                           "coverage_check": "year coverage only (identifier columns of the scored-year files; no value read; D-277)"},
+              "minimum_donors": MIN_DONORS, "coverage_files": coverage_files,
               "pool": rows, "synthetic_control_donors": sc_subsets(treated, donors, pre, ry), "files": files,
               "note": "Built from pre-period rows only; post-period rows are outcomes, read only after the score (spec donors.fixed)."}
     return record
@@ -256,14 +370,17 @@ def estimate(case_id: str) -> dict:
     missing = [k for k in keys if not all(y in series.get(k, {}) for y in pre + scored)]
     donors = {k: series[k] for k in keys if k not in missing}  # a donor without a full record is dropped and listed
     treated = treated_series(series, rec["treated"]["bps_keys"], pre + scored, case_id)
-    if missing:  # the blend registered with the donor list cannot be run as registered
-        raise Refused(f"{case_id}: donors without a full record over the pre-period and scored years: {', '.join(missing)}; the registered donor list cannot be run as registered")
+    if len(donors) < MIN_DONORS:  # D-277 (ruling 3): blocked only if fewer than the minimum remain
+        raise Refused(f"{case_id}: {len(donors)} donors with a full record remain, fewer than the spec's minimum of {MIN_DONORS} (D-277)")
     res = estimate_from_series(treated, donors, pre, scored, ry)
     used = {k: v["synthetic_control"]["design"]["donors_used"] for k, v in res["variants"].items()}
-    if used != rec["synthetic_control_donors"]:
-        raise Refused(f"{case_id}: the synthetic-control donors differ from those registered with the donor list")
+    # D-277: with no donor dropped, each blend must be the registered one; with a donor dropped for a missing year, each
+    # blend must be the one the registered rule chooses from the remaining donors (pre-period rows only).
+    expected = rec["synthetic_control_donors"] if not missing else sc_subsets({y: treated[y] for y in pre}, {k: {y: v[y] for y in pre} for k, v in donors.items()}, pre, ry)
+    if used != expected:
+        raise Refused(f"{case_id}: the synthetic-control donors differ from those the registered rule gives")
     return {"case": case_id, "donors": {"file": DONOR_FILE, "sha256": sha256_file(R.CASE_OUT / case_id / DONOR_FILE), "dropped_incomplete": missing,
-                                        "synthetic_control_donors_as_registered": True},
+                                        "synthetic_control_donors_as_registered": used == rec["synthetic_control_donors"]},
             "files": files, **res}
 
 

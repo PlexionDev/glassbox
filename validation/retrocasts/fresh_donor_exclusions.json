@@ -1,17 +1,78 @@
 {
  "decision": "D-274",
- "status": "draft: no entry below has been checked against its official text yet. Check each (citation, place, dates), set verified true, add any other reform in a donor region found in official texts, and remove this status before any donor list is built (python -m pipeline.fresh_effect refuses a draft). Built without reading any outcome.",
  "rule": "A place is left out of the donor pool when a reform listed here (its own middle-housing, ADU or lot-size reform, or a statewide law reaching it) is in force in any of the pre-period's last 3 years or the scored years (fresh_effect_spec.json donors.exclude). fips_place null means every place in the state. Tuning-case places are left out separately, whatever their dates, and whole states with a sealed, fresh or reserve case (37, 26, 53, 30) too.",
  "reforms": [
   {
    "id": "tx_sb15_2025",
    "state": "48",
    "fips_place": null,
-   "what": "Texas lot-size limits for new subdivisions in large cities (SB 15, 89th Legislature)",
+   "what": "Texas SB 15 (89th Legislature): residential lot-size and density limits in municipalities of more than 150,000 people wholly or partly in a county of more than 300,000 (Local Government Code ch. 211, new subchapter); the covered cities only (D-277)",
    "in_force_from": 2025,
    "in_force_to": null,
-   "citation": "",
-   "verified": false
+   "citation": "SB 15, 89th Legislature, Regular Session, enrolled text (capitol.texas.gov SB00015F): applies to a municipality that has a population of more than 150,000 and is wholly or partly located in a county with a population of more than 300,000; 'This Act takes effect September 1, 2025.' Population: Gov. Code 311.005(3), the most recent federal decennial census; read from the Census Bureau's April 1, 2020 estimates base (SUB-EST2023_48), a proxy for the census count (api.census.gov is refused by the source guard); the covered list would change only if a city or county sat between the two figures at a threshold",
+   "verified": true,
+   "fips_places": [
+    "04000",
+    "05000",
+    "10768",
+    "17000",
+    "19000",
+    "24000",
+    "27000",
+    "27684",
+    "29000",
+    "30464",
+    "35000",
+    "37000",
+    "39148",
+    "45000",
+    "45744",
+    "47892",
+    "56000",
+    "58016",
+    "65000"
+   ],
+   "adopted": null,
+   "effective": "2025-09-01",
+   "covered_cities": [
+    "Arlington city",
+    "Austin city",
+    "Brownsville city",
+    "Corpus Christi city",
+    "Dallas city",
+    "El Paso city",
+    "Fort Worth city",
+    "Frisco city",
+    "Garland city",
+    "Grand Prairie city",
+    "Houston city",
+    "Irving city",
+    "Killeen city",
+    "Lubbock city",
+    "McKinney city",
+    "Mesquite city",
+    "Pasadena city",
+    "Plano city",
+    "San Antonio city"
+   ],
+   "sources": [
+    {
+     "label": "SB 15 (89th Legislature, Regular Session), enrolled text",
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00015F.htm",
+     "sha256": "5e2962595fec4258a1a968fa8ba2bca7ca92053ed23cd67a8d20acb389fee02d"
+    },
+    {
+     "label": "SB 15 enrolled bill analysis",
+     "url": "https://capitol.texas.gov/tlodocs/89R/analysis/html/SB00015F.htm",
+     "sha256": "e65f34b0c449a7f5b91b8c972a68d46628f375c0414b62f5c65f456b97a7d092"
+    },
+    {
+     "label": "Census Bureau subcounty population estimates, Texas (SUB-EST2023_48: places, place parts by county, counties)",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_48.csv",
+     "sha256": "ec1e408e7ceaa5caa80265645d19f583b91122c66dc18c085bf9e47071bd0882"
+    }
+   ],
+   "note": "narrowed from every Texas place to the 19 covered cities (Paul, 2026-10-22, D-277 ruling 1). Closest to a threshold: Mesquite (estimates base 150,225; the census count is also above 150,000 but was not read here) and Lubbock County (310,633). Only in Raleigh's window (2018-2025)."
   },
   {
    "id": "saint_paul_1_4_units_phase1_2022",
@@ -92,18 +153,9 @@
    "in_force_to": 2023,
    "citation": "",
    "verified": false,
-   "note": "not verified: no official ordinance text located yet (city clerk or Legistar record needed); dates as drafted"
-  },
-  {
-   "id": "cincinnati_connected_communities_2024",
-   "state": "39",
-   "fips_place": "15000",
-   "what": "Cincinnati, Ohio: Connected Communities (middle housing near corridors, 2024)",
-   "in_force_from": 2024,
-   "in_force_to": null,
-   "citation": "",
-   "verified": false,
-   "note": "outside both windows: in force from 2024, after the Grand Rapids window ends (2023), and Cincinnati (Midwest) is not in Raleigh's South-region donor pool, so this entry excludes no donor; kept for the record. Not verified: the city's Connected Communities page answered 404 to the guarded fetch"
+   "note": "not verified: no official ordinance text located yet (city clerk or Legistar record needed); dates as drafted",
+   "label": "unverified reform, excluded conservatively",
+   "ruling": "D-277 (Paul, 2026-10-22, ruling 4): keep excluded despite the unverified reform, and disclose"
   },
   {
    "id": "arlington_va_eho_2023",
@@ -128,7 +180,11 @@
     }
    ],
    "verified": true,
-   "note": "in the Raleigh window; Arlington is a county-level permit office (BPS); the place code given is the Arlington CDP, and whether it matches a BPS place record is the matching question left for Paul (D-270 follow-up). The circuit court's 2024 voiding is reported in secondary sources and was not read here; the entry keeps 2023 on"
+   "note": "in the Raleigh window; matched to its county-level permit record (bps_keys)",
+   "bps_keys": [
+    "51109000"
+   ],
+   "bps_key_basis": "Arlington has no FIPS-place permit record: the BPS place files report it as Arlington County, a county-level permit office (state 51, county FIPS 013, FIPS place 00000), BPS ID 109000, in the pre-period years read (identifier columns only); resolved from the county FIPS code (D-277 ruling 2)"
   },
   {
    "id": "alexandria_va_zoning_for_housing_2023",
@@ -168,7 +224,11 @@
     }
    ],
    "verified": true,
-   "note": "in the Grand Rapids window"
+   "note": "in the Grand Rapids window",
+   "bps_keys": [
+    "18479000"
+   ],
+   "bps_key_basis": "Bloomington has no record of its own in any pre-period BPS place file (2000-2017, by name or FIPS place 05860); Monroe County's county-level permit record (state 18, county FIPS 105, FIPS place 00000), BPS ID 479000, is the record that can hold its permits, resolved from the county FIPS code and excluded (D-277 ruling 2); that Monroe County issues the city's permits was not checked against an official text"
   },
   {
    "id": "chicago_adu_2021",
@@ -181,8 +241,24 @@
    "in_force_to": null,
    "citation": "",
    "verified": false,
-   "note": "in the Grand Rapids window per secondary sources (adopted 2020-12-16, in force 2021-05-01); not verified: chicago.gov answered HTTP 403 to robots.txt, so the source guard refused it (recorded, not bypassed)"
+   "note": "in the Grand Rapids window per secondary sources (adopted 2020-12-16, in force 2021-05-01); not verified: chicago.gov answered HTTP 403 to robots.txt, so the source guard refused it (recorded, not bypassed)",
+   "label": "unverified reform, excluded conservatively",
+   "ruling": "D-277 (Paul, 2026-10-22, ruling 4): keep excluded despite the unverified reform, and disclose"
   }
  ],
- "status_note": "2026-10-22 (D-274 follow-up): entries checked against official texts through the source guard where it allowed (validation/retrocasts/fresh_donor_exclusion_sources.json; release archive). Verified: Saint Paul (two), Arlington, Alexandria, Bloomington. Not verified: Gainesville (no official text located), Chicago (guard refused), Cincinnati (page 404; outside both windows). Texas SB 15 and the matching and missing-year behaviour are unchanged, pending Paul. The file stays a draft."
+ "status_note": "Approved for the donor build (D-277, Paul 2026-10-22): every entry is verified against its official text or ruled (Chicago and Gainesville: unverified reform, excluded conservatively, disclosed); Texas SB 15 narrowed to the cities it covers; Cincinnati recorded but not applied (outside both windows). Official texts: validation/retrocasts/fresh_donor_exclusion_sources.json and the release archive.",
+ "recorded_not_applied": [
+  {
+   "id": "cincinnati_connected_communities_2024",
+   "state": "39",
+   "fips_place": "15000",
+   "what": "Cincinnati, Ohio: Connected Communities (middle housing near corridors, 2024)",
+   "in_force_from": 2024,
+   "in_force_to": null,
+   "citation": "",
+   "verified": false,
+   "note": "outside both windows: in force from 2024, after the Grand Rapids window ends (2023), and Cincinnati (Midwest) is not in Raleigh's South-region donor pool, so this entry excludes no donor; kept for the record. Not verified: the city's Connected Communities page answered 404 to the guarded fetch",
+   "why_not_applied": "in force from 2024, outside both cases' windows (Grand Rapids 2016-2023; Cincinnati is not in Raleigh's South region), so it can exclude no donor; not verified (the city's page answered 404 to the guarded fetch); kept on record, not read by the donor build"
+  }
+ ]
 }
