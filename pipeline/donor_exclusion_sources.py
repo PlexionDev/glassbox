@@ -38,6 +38,23 @@ SOURCES = {
             "City page: 1-6 unit housing (Ordinance 23-43 dates)": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/current-activities/1-6-unit-housing",
         },
     },
+    "texas_sb15": {
+        "hosts": ["capitol.texas.gov"],
+        "terms": ["https://capitol.texas.gov/AboutUs/Privacy.aspx", "https://capitol.texas.gov/Resources/Policies.aspx", "https://capitol.texas.gov/AboutUs/Policies.aspx"],
+        "docs": {
+            "SB 15 (89th Legislature, Regular Session), enrolled text": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00015F.htm",
+            "SB 15 enrolled bill analysis": "https://capitol.texas.gov/tlodocs/89R/analysis/html/SB00015F.htm",
+        },
+    },
+    "census_2020_texas": {  # SB 15's population tests (Gov. Code 311.005(3): the most recent federal decennial census)
+        # api.census.gov is refused by the source guard (its robots.txt is an HTML page), so the Population Estimates
+        # file on www2.census.gov is read: its ESTIMATESBASE2020 column is the April 1, 2020 base built from the census.
+        "hosts": ["www.census.gov", "www2.census.gov"],
+        "terms": ["https://www.census.gov/data/developers/about/terms-of-service.html"],
+        "docs": {
+            "Census Bureau subcounty population estimates, Texas (SUB-EST2023_48: places, place parts by county, counties)": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_48.csv",
+        },
+    },
     "arlington_va": {
         "hosts": ["www.arlingtonva.us"],
         "terms": ["https://www.arlingtonva.us/Home/Terms-Conditions"],

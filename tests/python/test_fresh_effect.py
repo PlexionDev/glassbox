@@ -105,14 +105,80 @@ def test_exclusions_refuse_a_draft_or_an_unchecked_entry_and_apply_the_window():
     assert [r["id"] for r in F.excluded_reforms({"reforms": rs}, pre, scored)] == ["recent", "scored"]
 
 
-def test_the_committed_exclusion_list_is_a_draft_until_checked():
+def test_the_committed_exclusion_list_is_approved_and_every_entry_verified_or_ruled():
+    """D-277: no draft status; each entry verified against its official text (citation and archived source) or ruled
+    "unverified reform, excluded conservatively"; Texas SB 15 names its covered cities only."""
     import json
     doc = json.loads(F.EXCLUSIONS.read_text())
-    assert "status" in doc  # a draft: the donor build refuses it, whatever its entries say
-    # an entry is marked verified only with a citation and an archived official source (D-274 follow-up)
-    assert all(r["citation"] and r.get("sources") and all(s["sha256"] for s in r["sources"]) for r in doc["reforms"] if r["verified"] is True)
-    with pytest.raises(SystemExit):
-        F.excluded_reforms(doc, list(range(2000, 2018)), [2019])
+    assert "status" not in doc
+    for r in doc["reforms"]:
+        if r["verified"] is True:
+            assert r["citation"] and r.get("sources") and all(s["sha256"] for s in r["sources"])
+        else:
+            assert F.ruled_conservative(r), r["id"]
+    tx = next(r for r in doc["reforms"] if r["id"] == "tx_sb15_2025")
+    assert tx["fips_place"] is None and len(tx["fips_places"]) == len(set(tx["fips_places"])) == 19
+    assert {r["id"] for r in doc["reforms"] if not r["verified"]} == {"chicago_adu_2021", "gainesville_2022"}
+    F.excluded_reforms(doc, list(range(2000, 2018)), [2019])  # accepted
+
+
+def test_unverified_entries_pass_only_under_the_ruling():
+    pre, scored = list(range(2000, 2018)), [2019]
+    base = {"id": "x", "in_force_from": 2016, "verified": False, "citation": ""}
+    with pytest.raises(SystemExit, match="not checked"):
+        F.excluded_reforms({"reforms": [base]}, pre, scored)
+    with pytest.raises(SystemExit, match="not checked"):
+        F.excluded_reforms({"reforms": [{**base, "label": F.CONSERVATIVE}]}, pre, scored)  # label without the ruling
+    ruled = {**base, "label": F.CONSERVATIVE, "ruling": "D-277 (Paul): keep excluded"}
+    with pytest.raises(SystemExit, match="not checked"):  # the ruling names two entries only
+        F.excluded_reforms({"reforms": [ruled]}, pre, scored)
+    ok = {**ruled, "id": "chicago_adu_2021"}
+    assert [r["id"] for r in F.excluded_reforms({"reforms": [ok]}, pre, scored)] == ["chicago_adu_2021"]
+
+
+def test_an_entry_or_tuning_place_matching_no_permit_record_refuses():
+    """D-277 ruling 2: entries of the case's region must match a BPS key; other regions are not checked here."""
+    region = ("South", "so")
+    region_of = lambda st: ("South", "so") if st in ("48", "51") else ("Midwest", "mw")
+    series = {"48001": {}, "51002": {}}
+    keys_of = {"4835000": {"48001"}, "5101000": {"51002"}}
+    good = [{"id": "tx", "state": "48", "fips_places": ["35000"]}, {"id": "va", "state": "51", "fips_place": "01000"},
+            {"id": "mw", "state": "27", "fips_place": "99999"}, {"id": "st", "state": "48", "fips_place": None}]
+    assert F.unmatched_entries(good, {"4835000": "tuning"}, series, keys_of, region, region_of) == []
+    bad = F.unmatched_entries([{"id": "arl", "state": "51", "fips_place": "03000"}, {"id": "tx", "state": "48", "fips_places": ["35000", "05000"]},
+                               {"id": "whole", "state": "12", "fips_place": None}], {"5199999": "tuning_x"}, series, keys_of, region,
+                              lambda st: ("South", "so"))
+    assert bad == ["arl (5103000)", "tx (4805000)", "whole (state 12)", "tuning place 5199999 (tuning_x)"]
+    county = [{"id": "arl", "state": "51", "fips_place": "03000", "bps_keys": ["51002"]}, {"id": "mon", "state": "51", "bps_keys": ["51999"]}]
+    assert F.unmatched_entries(county, {}, series, keys_of, region, region_of) == ["mon (BPS key 51999)"]
+
+
+def _bps_lines(rows, header=True):
+    cols = ["Survey Date", "State Code", "6-Digit ID", "County Code", "Census Place Code", "FIPS Place"] + [f"c{i}" for i in range(30)]
+    out = [",".join(cols)] if header else []
+    for y, st, bid, fp in rows:
+        out.append(",".join([str(y), st, bid, "001", "0001", fp] + ["7"] * 30))
+    return out
+
+
+def test_scored_year_coverage_reads_identifiers_only_and_skips_sealed_rows():
+    """D-277 ruling 3: keys present in a scored-year file, sealed place rows (and rows sharing their BPS ID) skipped; a
+    seal in force that matches no row refuses the file; value columns are never parsed (garbage there is harmless)."""
+    drop = lambda y, st, fp: "sealed_case" if (st, fp) == ("37", "55000") and y >= 2021 else None
+    lines = _bps_lines([(2022, "37", "000100", "55000"), (2022, "37", "000100", "00000"), (2022, "51", "000200", "01000"), (2022, "48", "000300", "35000")])
+    lines = [ln if i == 0 else ln.replace(",7,7,7", ",x,y,z", 1) for i, ln in enumerate(lines)]  # unparsable values
+    assert F.keys_from_lines(lines, drop, ("sealed_case",)) == {"51000200", "48000300"}
+    with pytest.raises(SystemExit, match="no row matched"):
+        F.keys_from_lines(_bps_lines([(2022, "51", "000200", "01000")]), drop, ("sealed_case",))
+    with pytest.raises(SystemExit, match="FIPS Place"):
+        F.keys_from_lines(["Survey Date,State Code,6-Digit ID"], drop)
+
+
+def test_the_minimum_is_the_placebo_minimum_and_the_spec_states_it():
+    import json
+    assert F.MIN_DONORS == E.GATE["placebo_min_eligible"] == 9
+    donors = json.loads(F.SPEC.read_text())["common"]["donors"]
+    assert "fewer than 9" in donors["minimum"] and "year coverage only" in donors["include"] and "D-277" in donors["matching"]
 
 
 def test_region_series_refuses_outcome_years_before_any_download():
@@ -143,3 +209,53 @@ def test_treated_series_refuses_a_missing_year_and_the_record_is_tied_to_the_cas
         F.check_donor_record(rec, {**case, "reform_date": "2019-03-01"})
     with pytest.raises(SystemExit, match="exclusion"):
         F.check_donor_record({**rec, "exclusions_sha256": "0" * 64}, case)
+
+
+def test_keys_from_lines_agrees_with_the_adapter_parse_and_refuses_two_years():
+    """The coverage reader keeps exactly the keys the adapter's sealed-row parse keeps."""
+    from adapters.national import census_bps_place as bp
+    drop = lambda y, st, fp: "sealed_case" if (st, fp) == ("37", "55000") and y >= 2021 else None
+    lines = _bps_lines([(2022, "37", "000100", "55000"), (2022, "37", "000100", "00000"), (2022, "51", "000200", "01000"), (2022, "37", "000900", "12345")])
+    header = ["Survey Date,State Code,6-Digit ID,County Code,Census Place Code,FIPS Place," + ",".join(f"c{i}" for i in range(30))]
+    adapter = {r["state_fips"] + r["bps_id"] for r in bp.parse_rows(lines, drop, {}, ("sealed_case",))}
+    dropped = {}
+    assert F.keys_from_lines(lines, drop, ("sealed_case",), dropped) == adapter == {"51000200", "37000900"} and dropped == {"sealed_case": 2}
+    with pytest.raises(SystemExit, match="more than one survey year"):
+        F.keys_from_lines(header + _bps_lines([(2021, "51", "000200", "01000"), (2022, "51", "000300", "01000")], header=False), drop)
+
+
+def test_scored_year_coverage_intersects_years_applies_seals_by_year_and_logs(monkeypatch):
+    """Keys with a row in every scored year; a seal applies from its first sealed year; the read is logged (D-102)."""
+    files = {2021: [(2021, "51", "000200", "01000"), (2021, "51", "000300", "02000"), (2021, "37", "000100", "55000")],
+             2022: [(2022, "51", "000200", "01000"), (2022, "37", "000100", "55000")]}
+    monkeypatch.setattr(F.R, "_fetch_bytes", lambda url: "\n".join(_bps_lines(files[int(url[-9:-5])])).encode("latin-1"))
+    monkeypatch.setattr(F.R, "place_seals", lambda: [{"case_id": "sealed_case", "state": "37", "fips_place": "55000", "from": 2021},
+                                                     {"case_id": "west_case", "state": "53", "fips_place": None, "from": 2019}])
+    logged = []
+    monkeypatch.setattr(F.R, "log_sealed_read", lambda *a: logged.append(a))
+    keys, recs = F.scored_year_coverage({"id": "c"}, ("South", "so"), [2021, 2022])
+    assert keys == {"51000200"} and len(recs) == 2 and all(set(r) == {"url", "sha256"} for r in recs)
+    assert logged and logged[0][1] == "D-277" and all(f["sealed_rows_dropped"] == {"sealed_case": 1} for f in logged[0][4])
+
+
+def test_build_donors_drops_cities_missing_a_scored_year_before_the_cap_and_refuses_below_the_minimum(monkeypatch):
+    """Synthetic series only: the coverage check and the unmatched check are stubbed; no file is read."""
+    pre = list(range(2000, 2018))
+    series = {f"26{j:06d}": {y: 20.0 + j for y in pre} for j in range(1, 13)}  # excluded state 26: never donors
+    series |= {f"39{j:06d}": {y: 20.0 + j for y in pre} for j in range(1, 13)}
+    series["39999999"] = {y: 25.0 for y in pre}  # the treated place's key
+    keys_of = {"2647000": {"39999999"}}
+    monkeypatch.setattr(F, "region_series", lambda case, region, years: (series, keys_of, []))
+    monkeypatch.setattr(F, "excluded_reforms", lambda doc, pre, scored: [])
+    monkeypatch.setattr(F, "unmatched_entries", lambda *a: [])
+    monkeypatch.setattr(F, "_tuning_places", lambda: {})
+    monkeypatch.setattr(F.R, "load_case", lambda c: {"id": c, "state": "26", "reform_date": "2018-12-18", "outcome": {"years": [2019, 2023]},
+                                                     "place": {"geoid": "2647000", "structure": "2-4"}})
+    covered = {f"39{j:06d}" for j in range(1, 13)} - {"39000003"}
+    monkeypatch.setattr(F, "scored_year_coverage", lambda case, region, scored: (covered, []))
+    rec = F.build_donors("grand_rapids_housing_now_2018")
+    keys = {r["key"] for r in rec["pool"]}
+    assert "39000003" not in keys and len(keys) == 11 and rec["excluded"]["missing_a_scored_year"] == 1
+    monkeypatch.setattr(F, "scored_year_coverage", lambda case, region, scored: (set(list(covered)[:8]), []))
+    with pytest.raises(SystemExit, match="fewer than the spec's minimum of 9"):
+        F.build_donors("grand_rapids_housing_now_2018")

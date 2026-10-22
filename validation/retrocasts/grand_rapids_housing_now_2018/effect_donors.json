@@ -1,0 +1,476 @@
+{
+ "case_id": "grand_rapids_housing_now_2018",
+ "decision": "D-274",
+ "rules": {
+  "version": "fresh-donors-1",
+  "min_pre_mean": 5.0,
+  "pool_cap": 60,
+  "recent_pre_years": 3,
+  "excluded_states": [
+   "26",
+   "30",
+   "37",
+   "53"
+  ]
+ },
+ "spec_sha256": "6876e6fc35c94c10b86313548837af54f95ee5140ea45e4a4528fb8985d7aaf0",
+ "exclusions_sha256": "621e01dc7b7e997cc3c1adfcee2ec06c3f3ad3c78810ec72b0ffdfd7f6058e05",
+ "region": "Midwest",
+ "pre_period": [
+  2000,
+  2017
+ ],
+ "reform_year": 2018,
+ "scored_years": [
+  2019,
+  2023
+ ],
+ "treated": {
+  "geoid": "2634000",
+  "bps_keys": [
+   "26361500"
+  ]
+ },
+ "excluded": {
+  "tuning_places": [
+   "2743000",
+   "4159000",
+   "4805000",
+   "4835000"
+  ],
+  "reforms": [
+   "saint_paul_1_4_units_phase1_2022",
+   "saint_paul_1_6_units_phase2_2023",
+   "gainesville_2022",
+   "arlington_va_eho_2023",
+   "alexandria_va_zoning_for_housing_2023",
+   "bloomington_in_plexes_2021",
+   "chicago_adu_2021"
+  ],
+  "missing_a_scored_year": 678,
+  "coverage_check": "year coverage only (identifier columns of the scored-year files; no value read; D-277)"
+ },
+ "minimum_donors": 9,
+ "coverage_files": [
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2019a.txt",
+   "sha256": "2ec288cccf38bafaff3cba25251885d30e3b44b74ed5350455b1381baad56d16"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2020a.txt",
+   "sha256": "d67622413333bffe569c6b2d2028c8216e8adbdf4abadb4d2c0080107c5edd0e"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2021a.txt",
+   "sha256": "6030cc815ccb0db4ef17269c20e4dda92acce23fee9c5313f2055617e381fbf3"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2022a.txt",
+   "sha256": "e988cb362e494ff918e84f22bdd87bae9bead44bcb0feac08aaa8a7341b41a99"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2023a.txt",
+   "sha256": "b1497c70bace0f7da7bf8bdae2aad5a25a0e57dc684fe9181676942e57170d6a"
+  }
+ ],
+ "pool": [
+  {
+   "key": "29315000",
+   "pre_mean": 11.056,
+   "log_distance": 0.005013
+  },
+  {
+   "key": "55917000",
+   "pre_mean": 11.056,
+   "log_distance": 0.005013
+  },
+  {
+   "key": "18258500",
+   "pre_mean": 11.0,
+   "log_distance": 0.01005
+  },
+  {
+   "key": "20037000",
+   "pre_mean": 11.0,
+   "log_distance": 0.01005
+  },
+  {
+   "key": "29689000",
+   "pre_mean": 11.0,
+   "log_distance": 0.01005
+  },
+  {
+   "key": "38757500",
+   "pre_mean": 11.0,
+   "log_distance": 0.01005
+  },
+  {
+   "key": "55422500",
+   "pre_mean": 11.0,
+   "log_distance": 0.01005
+  },
+  {
+   "key": "18584500",
+   "pre_mean": 11.278,
+   "log_distance": 0.014889
+  },
+  {
+   "key": "17613000",
+   "pre_mean": 10.889,
+   "log_distance": 0.020203
+  },
+  {
+   "key": "17194800",
+   "pre_mean": 11.389,
+   "log_distance": 0.024693
+  },
+  {
+   "key": "18114500",
+   "pre_mean": 11.444,
+   "log_distance": 0.029559
+  },
+  {
+   "key": "17179800",
+   "pre_mean": 10.778,
+   "log_distance": 0.030459
+  },
+  {
+   "key": "29544000",
+   "pre_mean": 10.778,
+   "log_distance": 0.030459
+  },
+  {
+   "key": "55311000",
+   "pre_mean": 10.778,
+   "log_distance": 0.030459
+  },
+  {
+   "key": "19148300",
+   "pre_mean": 11.5,
+   "log_distance": 0.034401
+  },
+  {
+   "key": "19162400",
+   "pre_mean": 11.556,
+   "log_distance": 0.039221
+  },
+  {
+   "key": "31265000",
+   "pre_mean": 10.667,
+   "log_distance": 0.040822
+  },
+  {
+   "key": "39632500",
+   "pre_mean": 10.667,
+   "log_distance": 0.040822
+  },
+  {
+   "key": "18831700",
+   "pre_mean": 10.611,
+   "log_distance": 0.046044
+  },
+  {
+   "key": "29540500",
+   "pre_mean": 10.611,
+   "log_distance": 0.046044
+  },
+  {
+   "key": "55788500",
+   "pre_mean": 10.611,
+   "log_distance": 0.046044
+  },
+  {
+   "key": "20552700",
+   "pre_mean": 11.667,
+   "log_distance": 0.04879
+  },
+  {
+   "key": "39382000",
+   "pre_mean": 11.667,
+   "log_distance": 0.04879
+  },
+  {
+   "key": "18503000",
+   "pre_mean": 10.5,
+   "log_distance": 0.05657
+  },
+  {
+   "key": "20191500",
+   "pre_mean": 11.778,
+   "log_distance": 0.058269
+  },
+  {
+   "key": "38851000",
+   "pre_mean": 11.778,
+   "log_distance": 0.058269
+  },
+  {
+   "key": "38198000",
+   "pre_mean": 10.444,
+   "log_distance": 0.061875
+  },
+  {
+   "key": "55356500",
+   "pre_mean": 10.444,
+   "log_distance": 0.061875
+  },
+  {
+   "key": "55439500",
+   "pre_mean": 10.444,
+   "log_distance": 0.061875
+  },
+  {
+   "key": "39191500",
+   "pre_mean": 11.833,
+   "log_distance": 0.062975
+  },
+  {
+   "key": "46581500",
+   "pre_mean": 11.833,
+   "log_distance": 0.062975
+  },
+  {
+   "key": "18498000",
+   "pre_mean": 11.889,
+   "log_distance": 0.067659
+  },
+  {
+   "key": "29410000",
+   "pre_mean": 11.889,
+   "log_distance": 0.067659
+  },
+  {
+   "key": "17524500",
+   "pre_mean": 10.333,
+   "log_distance": 0.072571
+  },
+  {
+   "key": "18687500",
+   "pre_mean": 10.333,
+   "log_distance": 0.072571
+  },
+  {
+   "key": "29682500",
+   "pre_mean": 10.333,
+   "log_distance": 0.072571
+  },
+  {
+   "key": "27811600",
+   "pre_mean": 12.0,
+   "log_distance": 0.076961
+  },
+  {
+   "key": "55522000",
+   "pre_mean": 12.0,
+   "log_distance": 0.076961
+  },
+  {
+   "key": "29061500",
+   "pre_mean": 12.056,
+   "log_distance": 0.08158
+  },
+  {
+   "key": "20440200",
+   "pre_mean": 10.167,
+   "log_distance": 0.088831
+  },
+  {
+   "key": "38258000",
+   "pre_mean": 12.167,
+   "log_distance": 0.090754
+  },
+  {
+   "key": "55076000",
+   "pre_mean": 10.111,
+   "log_distance": 0.094311
+  },
+  {
+   "key": "55696000",
+   "pre_mean": 10.111,
+   "log_distance": 0.094311
+  },
+  {
+   "key": "55053000",
+   "pre_mean": 10.056,
+   "log_distance": 0.09982
+  },
+  {
+   "key": "29407000",
+   "pre_mean": 12.278,
+   "log_distance": 0.099845
+  },
+  {
+   "key": "29103500",
+   "pre_mean": 12.333,
+   "log_distance": 0.10436
+  },
+  {
+   "key": "55270500",
+   "pre_mean": 12.333,
+   "log_distance": 0.10436
+  },
+  {
+   "key": "55219000",
+   "pre_mean": 10.0,
+   "log_distance": 0.105361
+  },
+  {
+   "key": "55327000",
+   "pre_mean": 10.0,
+   "log_distance": 0.105361
+  },
+  {
+   "key": "55846000",
+   "pre_mean": 10.0,
+   "log_distance": 0.105361
+  },
+  {
+   "key": "55962500",
+   "pre_mean": 12.389,
+   "log_distance": 0.108854
+  },
+  {
+   "key": "29477000",
+   "pre_mean": 12.444,
+   "log_distance": 0.113329
+  },
+  {
+   "key": "55941600",
+   "pre_mean": 12.444,
+   "log_distance": 0.113329
+  },
+  {
+   "key": "17073300",
+   "pre_mean": 9.889,
+   "log_distance": 0.116534
+  },
+  {
+   "key": "17461800",
+   "pre_mean": 9.889,
+   "log_distance": 0.116534
+  },
+  {
+   "key": "18494000",
+   "pre_mean": 9.889,
+   "log_distance": 0.116534
+  },
+  {
+   "key": "17595300",
+   "pre_mean": 9.833,
+   "log_distance": 0.122168
+  },
+  {
+   "key": "17598600",
+   "pre_mean": 9.833,
+   "log_distance": 0.122168
+  },
+  {
+   "key": "55377500",
+   "pre_mean": 12.556,
+   "log_distance": 0.122218
+  },
+  {
+   "key": "20423100",
+   "pre_mean": 9.778,
+   "log_distance": 0.127833
+  }
+ ],
+ "synthetic_control_donors": {
+  "main": [
+   "17461800",
+   "17598600",
+   "18498000",
+   "20440200",
+   "29315000",
+   "29407000",
+   "46581500",
+   "55356500",
+   "55522000"
+  ],
+  "anticipation_free": [
+   "17461800",
+   "17598600",
+   "18498000",
+   "29315000",
+   "29407000",
+   "46581500",
+   "55356500",
+   "55522000"
+  ]
+ },
+ "files": [
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2000a.txt",
+   "sha256": "567a5a65d073aae83049e9148c8737d96867357e5c20f5dce8d8a002df39df5d"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2001a.txt",
+   "sha256": "7e05265f02db80164a910a199a8b72a6b7ca36ed7008edbfbced6801031302d1"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2002a.txt",
+   "sha256": "c2696b57bf65d5803b6282d365e860aa7a4dd2f8ef973f58f2cb5ec5ed6acd39"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2003a.txt",
+   "sha256": "2fa2ef91e3ba615a2c3ce2355b87e524e5203faa100a8b5bda1e09a3e022d81b"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2004a.txt",
+   "sha256": "8b23b6d5c3edd5bc8f2349fe2bfa0b14a947ad7952bfd2ff17f14f1a87449436"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2005a.txt",
+   "sha256": "02785b0d9bc33985cd80bd4bf7bfb27194faa8df98ce4cc8ef8aea33c28adada"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2006a.txt",
+   "sha256": "660b4586310cd6ac57932c8b94fc10928194f027da2f5a9cbac431c66a46ed76"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2007a.txt",
+   "sha256": "96b96aa9734a1d05a42114fd232dd71afb79f05a100295c950c29b330a16f740"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2008a.txt",
+   "sha256": "4d8724bd6bd80b30070f12473c05eba7c2192d86ab4f8e3be3ba0ad0f6194550"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2009a.txt",
+   "sha256": "e56a6a6af26d1e5b81d66e2039f860e0e47038ad04130f57513e4163512068b6"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2010a.txt",
+   "sha256": "982487ff56d550f0154af1b594b6834536713d04f085ab408948a0bb47e2ac60"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2011a.txt",
+   "sha256": "528a9232aaa22798374ef88f41ef0aeaa1f6062ead72219d500d1216c8bf77c8"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2012a.txt",
+   "sha256": "722d54776215cf1cf32f11f4982db2ee6ad64e3ff9ca4acce110268ab1fb63d5"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2013a.txt",
+   "sha256": "9e25952b022f148d25426e154516ee7205824fabbfab629e337f00d4f0310c2a"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2014a.txt",
+   "sha256": "bfd2b1579ea84e0641ca2e4d7bdbd3d46dcb5887fd25f1192d8449c2e23579fe"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2015a.txt",
+   "sha256": "f8cea1f73b4f7b6a7fc0e1349ff6284f05a398b177485b4e4918ce81d76cb8b3"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2016a.txt",
+   "sha256": "f9c6d29381576d893934f3d80a40384e102a8a5e5cd91344c7444d0f42695717"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2017a.txt",
+   "sha256": "af637041a5a59533b29860075e396abd44e1d5170ce297e257e9ab41bc6de7ad"
+  }
+ ],
+ "note": "Built from pre-period rows only; post-period rows are outcomes, read only after the score (spec donors.fixed)."
+}

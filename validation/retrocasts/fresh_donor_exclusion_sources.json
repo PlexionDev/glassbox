@@ -117,9 +117,54 @@
     "sha256": "e938380ffd8493cba48864bb270abb76f4fd4ae1346ac4bc248116f9795372bb",
     "bytes": 73016
    }
+  },
+  "texas_sb15": {
+   "terms_attempts": [
+    {
+     "url": "https://capitol.texas.gov/AboutUs/Privacy.aspx",
+     "status": 404
+    }
+   ],
+   "docs": {
+    "SB 15 (89th Legislature, Regular Session), enrolled text": {
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00015F.htm",
+     "status": 200,
+     "sha256": "5e2962595fec4258a1a968fa8ba2bca7ca92053ed23cd67a8d20acb389fee02d",
+     "bytes": 49572
+    },
+    "SB 15 enrolled bill analysis": {
+     "url": "https://capitol.texas.gov/tlodocs/89R/analysis/html/SB00015F.htm",
+     "status": 200,
+     "sha256": "e65f34b0c449a7f5b91b8c972a68d46628f375c0414b62f5c65f456b97a7d092",
+     "bytes": 23142
+    }
+   },
+   "terms": {
+    "url": "https://capitol.texas.gov/Resources/Policies.aspx",
+    "status": 200,
+    "sha256": "ea842b049a5d6eb5769d1e76d0c512401a779d46f1e6acfe73760e0f4df56c75",
+    "bytes": 14307
+   }
+  },
+  "census_2020_texas": {
+   "terms_attempts": [],
+   "docs": {
+    "Census Bureau subcounty population estimates, Texas (SUB-EST2023_48: places, place parts by county, counties)": {
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_48.csv",
+     "status": 200,
+     "sha256": "ec1e408e7ceaa5caa80265645d19f583b91122c66dc18c085bf9e47071bd0882",
+     "bytes": 252412
+    }
+   },
+   "terms": {
+    "url": "https://www.census.gov/data/developers/about/terms-of-service.html",
+    "status": 200,
+    "sha256": "1620391d5dbd38f43b4f135573d6a22ffb8e4d6faf3047bdffb93e54612fcca2",
+    "bytes": 302319
+   }
   }
  },
- "fetched_at_utc": "2026-10-22T19:24:55+00:00",
+ "fetched_at_utc": "2026-10-22T19:52:04+00:00",
  "terms_readings": {
   "saint_paul": "website policies page: privacy and accessibility; no clause on automated access or reuse",
   "arlington_va": "Terms & Conditions: browsing and downloading for non-commercial, personal use; no reuse or derivative works without written permission; no clause on automated access. Use here: non-commercial reading of dates, cited",
