@@ -362,3 +362,15 @@ def test_d271_print_body_text_is_at_least_10pt():
             sizes[sel] = float(size)
     assert sizes.get("body.brief", 0) >= 10, f"one-page brief print body: {sizes}"
     assert all(v >= 10 for v in sizes.values()), sizes
+
+
+def test_pa_frequent_bus_sentence_needs_both_agencies_skipped(monkeypatch, tmp_path):
+    """D-279: the Pennsylvania sentence is refused once SEPTA's or PRT's feed is kept in the feed basis."""
+    import json
+    from pipeline import briefs as B
+    B.pa_bus_feeds_excluded()  # the committed basis: both skipped
+    (tmp_path / "validation").mkdir()
+    (tmp_path / "validation/gtfs_feed_basis.json").write_text(json.dumps([{"ntd_id": "30022", "result": "kept"}, {"ntd_id": "30019", "result": "skipped"}]))
+    monkeypatch.setattr(B, "ROOT", tmp_path)
+    with pytest.raises(B.BriefError, match="Pittsburgh Regional Transit"):
+        B.pa_bus_feeds_excluded()

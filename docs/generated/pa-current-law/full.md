@@ -89,6 +89,7 @@ Shortage balance by district and county (household growth against new homes over
 - Ranges are parametric only, inside one model structure; structural alternatives can fall outside them (Model and Assumptions <span class="k" data-lit="ref">limit 53</span>).
 - In the trace audit of the developer-choice layer, no duplex or fourplex cleared the return hurdle in any Pennsylvania county, even where such buildings are being permitted; production's missing-middle result rests on Portland's observed rate rather than on local returns, and the layer's results stay internal until it is rebuilt (Model and Assumptions <span class="k" data-lit="ref">limit 56</span>).
 - Baseline ranges are measured as errors on the log of homes plus one but applied to the median without the added one, which shrinks ranges where the median is near zero; testing the consistent mapping is deferred (Model and Assumptions <span class="k" data-lit="ref">limit 58</span>, <span class="k" data-lit="ref">D-273</span>).
+- Frequent-bus stops are not included for Pennsylvania (SEPTA and Pittsburgh Regional Transit feeds unavailable under an open licence); transit-oriented results count rail and other stops only (<span class="k" data-lit="ref">D-279</span>).
 - Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Local fiscal effects (tax revenue, school and service costs) are not estimated.
 - County medians do not add up to the state median: each is the middle of its own range; state figures are summed draw by draw.
 
