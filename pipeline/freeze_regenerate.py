@@ -1,7 +1,8 @@
 """Freeze-time regeneration (D-229): every published run, brief and bundle remade at the freeze tag, and checked.
 
 What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag on HEAD) and the working tree is clean.
-        Then remakes, from that commit only (the production sensitivity cache first: `make sensitivity`):
+        Then checks that the law corpus can build the durability report (law_preflight; `make law-data` acquires it),
+        and remakes, from that commit only (the production sensitivity cache first: `make sensitivity`):
           1. the brief runs (pipeline.brief_runs: every run the briefs cite, and the lever pin panel), after removing
              the old full runs so none survives from an earlier commit, and the HB 2185 reach-uncertain file
              (pipeline.reach_uncertain --reuse; D-234: it was missing, so the published copy could not be remade);
@@ -107,6 +108,21 @@ def verify(expected: str, root: Path = ROOT, dirs=PUBLISHED, tag: str | None = N
             "not_regenerated": missing, "pass": checked > 0 and not bad and not untagged and not missing}
 
 
+# Preflight (D-270, found by the freeze-3 dry run): the durability step (make law-loopholes) reads the acquired law corpus
+# (data/law/<st>/latest.json), which must carry the reach rows of every encoded bill (HB 2185: 53 Pa.C.S. Chapter 6,
+# D-274); a fresh worktree or an old corpus has none. The check runs before any published folder is moved.
+LAW_PREFLIGHT = ["node", "packages/law/src/cli.ts", "loopholes"]
+
+
+def law_preflight(run=subprocess.run) -> None:
+    p = run(LAW_PREFLIGHT, cwd=ROOT, capture_output=True, text=True)
+    if p.returncode != 0:
+        why = ((p.stderr or "") + (p.stdout or "")).strip().splitlines()[-1:] or ["no message"]
+        raise SystemExit(f"freeze-regenerate: refused before any published file was moved: the law corpus (data/law) cannot build the "
+                         f"durability report ({why[0]}). Acquire it with `make law-data` (the law package's own acquisition, through "
+                         "the source guard), then rerun")
+
+
 def main(run=subprocess.run, dry_run: bool = False) -> int:
     if dry_run:  # rehearsal without a tag (D-270): everything else as at the freeze
         if not tree_clean(ROOT):
@@ -115,6 +131,7 @@ def main(run=subprocess.run, dry_run: bool = False) -> int:
     else:
         tag = require_freeze_tag("make freeze-regenerate")
     commit = run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    law_preflight(run)
     for d in STALE:
         shutil.rmtree(ROOT / d, ignore_errors=True)
     # The published files as committed at the tag (not the folders, which an interrupted attempt may have half-remade).

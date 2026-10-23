@@ -9,6 +9,9 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
           overview_sobol     the parking and fee Sobol table (validation/sensitivity_sobol.json), naming its
                              configuration and flagging a panel whose total-order index exceeds 1 (not converged);
           overview_run_id_*  each run ID the Overview quotes (pa, nh, the three bills, levers), from its run file (D-234);
+          overview_run_figures (a pass, not a marked block; D-270): every number the Overview anchors to a published run
+                             file (pa, nh, the three bills, levers), rewritten from that run with its anchor's own rule,
+                             so a figure typed by hand cannot go stale when the runs are remade;
           ma_retrocasts      the retrocast summary (validation/calibration_card.json): every scored case, inside or
                              outside its 80% range, and the ratio of the central estimate to the outcome.
 Why:    Red-team triage of freeze candidate 1: typed figures in these documents had gone stale. Generated text cannot.
@@ -192,6 +195,25 @@ BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.i
           MA: {"ma_retrocasts": ma_retrocasts}}
 
 
+RUN_SOURCES = ("run", "nh", "hb2186", "sb1346", "hb2185", "levers")
+ANCHOR = re.compile(r'<span class="n" data-src="(?P<src>[a-z0-9_]+)" data-path="(?P<path>[^"]*)" data-rule="(?P<rule>[a-z0-9_]+)"'
+                    r'(?: data-path2="(?P<path2>[^"]*)")?(?: data-dp="(?P<dp>\d+)")?>(?P<text>[^<]*)</span>')
+
+
+def overview_run_figures(text: str, c: Ctx) -> str:
+    """D-270: every Overview anchor into a published run file, its text regenerated from the run (same rule, same dp)."""
+    import html as _html
+
+    def one(m: re.Match) -> str:
+        if m["src"] not in RUN_SOURCES:
+            return m.group(0)
+        num = c.n(m["src"], _html.unescape(m["path"]), m["rule"], path2=_html.unescape(m["path2"]) if m["path2"] else None,
+                  dp=int(m["dp"]) if m["dp"] else 0)
+        cell = "&#124;" in m["text"]
+        return md([num], cell=cell).removeprefix("<code>").removesuffix("</code>") if not num.code else md([num], cell=cell)
+    return ANCHOR.sub(one, text)
+
+
 def render(path: Path, c: Ctx) -> str:
     text = path.read_text()
     for name, fn in BLOCKS[path].items():
@@ -200,6 +222,8 @@ def render(path: Path, c: Ctx) -> str:
             raise SystemExit(f"{path.name}: block {name} not found")
         body = fn(c)
         text = pat.sub(lambda m: m.group(1) + body + m.group(3), text)
+    if path == OVERVIEW:
+        text = overview_run_figures(text, c)
     return text
 
 

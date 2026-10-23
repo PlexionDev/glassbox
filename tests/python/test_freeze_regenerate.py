@@ -131,7 +131,7 @@ def test_dry_run_rehearses_without_a_tag_and_never_writes_the_freeze_record(monk
     def fake_run(cmd, **k):
         if cmd[:2] == ["git", "rev-parse"]:
             return subprocess.CompletedProcess(cmd, 0, "c0ffee\n", "")
-        if cmd[:2] == ["git", "ls-files"]:
+        if cmd[:2] == ["git", "ls-files"] or cmd == G.LAW_PREFLIGHT:
             return subprocess.CompletedProcess(cmd, 0, "", "")
         ran.append(cmd)
         if cmd == G.STEPS[-1]:
@@ -159,3 +159,20 @@ def test_district_shapes_are_remade_before_the_bundles():
     shapes = [k for k, c in enumerate(G.STEPS) if "districts.app_shapes" in c]
     states = {G.STEPS[k][G.STEPS[k].index("--state") + 1] for k in shapes}
     assert shapes and max(shapes) < i and states == {"PA", "NH"}
+
+
+def test_a_law_corpus_without_the_bills_reach_rows_refuses_before_anything_moves(monkeypatch, tmp_path):
+    """D-270: the durability step needs the acquired law corpus; a missing or old one fails loudly, first."""
+    monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
+    monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
+
+    def fake_run(cmd, **k):
+        if cmd[:2] == ["git", "rev-parse"]:
+            return subprocess.CompletedProcess(cmd, 0, "c0ffee\n", "")
+        if cmd == G.LAW_PREFLIGHT:
+            return subprocess.CompletedProcess(cmd, 1, "", "loopholes: no reach rows for 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841\n")
+        raise AssertionError(f"ran {cmd}")
+    with pytest.raises(SystemExit, match="make law-data.*|law corpus") as e:
+        G.main(run=fake_run, dry_run=True)
+    assert "no reach rows" in str(e.value) and not (tmp_path / "outputs/freeze_regenerate").exists()
