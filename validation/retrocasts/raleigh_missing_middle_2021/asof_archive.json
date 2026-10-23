@@ -2,8 +2,8 @@
  "description": "As-of inputs of a fresh case (pipeline/prereg_fresh.py): every table as it stood on the as-of date, with its SHA-256. A rebuild reproduces the tables byte for byte; the archive (git-ignored, outputs/asof_archive) is byte-reproducible from a folder, and differs between rebuilds only in provenance.json's fetch times. `make prereg-fresh` refuses if the folder it pre-registers from differs from these tables.",
  "case_id": "raleigh_missing_middle_2021",
  "as_of_date": "2020-12-31",
- "built_on": "2026-10-20",
- "build_code_commit": "6497c37cee26b6733a40f223d90f00c229d98fb4",
+ "built_on": "2026-10-23",
+ "build_code_commit": "c36183dedbd358002b79382c18466543fae14544",
  "build_command": "GLASSBOX_ASOF_DIR=outputs/asof uv run python -m pipeline.retrocast build raleigh_missing_middle_2021",
  "acs_vintage": 2019,
  "last_year": {
@@ -515,8 +515,8 @@
  ],
  "archive": {
   "file": "raleigh_missing_middle_2021_asof_2020-12-31.tar.gz",
-  "sha256": "fbce3a8612e4babb592e7fa02a895074113105edd2c21e39c2a61dc1732a8c6b",
-  "bytes": 6493816,
+  "sha256": "2be355de2e0bbe873292a63107f045a16eee994592d739e8ea907f0983a8f640",
+  "bytes": 6493818,
   "location": "outputs/asof_archive/raleigh_missing_middle_2021_asof_2020-12-31.tar.gz"
  },
  "checks": {
@@ -567,7 +567,7 @@
    "place_2_4_range_errors.json": "matches committed"
   },
   "ok": true,
-  "code_commit": "6497c37cee26b6733a40f223d90f00c229d98fb4",
+  "code_commit": "c36183dedbd358002b79382c18466543fae14544",
   "code_paths": [
    "cli",
    "model",
@@ -581,7 +581,7 @@
   ],
   "code_dirty": false,
   "case_file_sha256": "e3e85355e4be0f9c",
-  "overlay_sha256": "cb837123e9d0b5f0620adc06381b2db7bbca7bd58fbebcbba688d1cee0969d3d",
+  "overlay_sha256": "6eeacfde1c0553d62d96cd7c37f69741a733da35926eca0a8cf080418d9de66e",
   "as_of_tables_digest": "9ab4bff22de87e1070f8c5d3677b9aa824d98c934643abb8a119db61d7525194"
  }
 }

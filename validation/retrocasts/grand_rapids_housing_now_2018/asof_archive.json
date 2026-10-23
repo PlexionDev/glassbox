@@ -2,8 +2,8 @@
  "description": "As-of inputs of a fresh case (pipeline/prereg_fresh.py): every table as it stood on the as-of date, with its SHA-256. A rebuild reproduces the tables byte for byte; the archive (git-ignored, outputs/asof_archive) is byte-reproducible from a folder, and differs between rebuilds only in provenance.json's fetch times. `make prereg-fresh` refuses if the folder it pre-registers from differs from these tables.",
  "case_id": "grand_rapids_housing_now_2018",
  "as_of_date": "2018-12-17",
- "built_on": "2026-10-20",
- "build_code_commit": "6497c37cee26b6733a40f223d90f00c229d98fb4",
+ "built_on": "2026-10-23",
+ "build_code_commit": "c36183dedbd358002b79382c18466543fae14544",
  "build_command": "GLASSBOX_ASOF_DIR=outputs/asof uv run python -m pipeline.retrocast build grand_rapids_housing_now_2018",
  "acs_vintage": 2016,
  "last_year": {
@@ -507,8 +507,8 @@
  ],
  "archive": {
   "file": "grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz",
-  "sha256": "54aaae537a3c8f55cb2274ad182a1176c1af081a015f3dc9c830eaecbee2dc8d",
-  "bytes": 6261773,
+  "sha256": "d6d23929aa2bb7b478e5e9756a91d849475e9ccb490ab9d3c35a8b5021245d8d",
+  "bytes": 6261776,
   "location": "outputs/asof_archive/grand_rapids_housing_now_2018_asof_2018-12-17.tar.gz"
  },
  "checks": {
@@ -561,7 +561,7 @@
    "place_2_4_range_errors.json": "matches committed"
   },
   "ok": true,
-  "code_commit": "6497c37cee26b6733a40f223d90f00c229d98fb4",
+  "code_commit": "c36183dedbd358002b79382c18466543fae14544",
   "code_paths": [
    "cli",
    "model",
@@ -575,7 +575,7 @@
   ],
   "code_dirty": false,
   "case_file_sha256": "cb246e887aa2ff73",
-  "overlay_sha256": "f5b9e6b50f9650497174f3ed24bcbb0e6020381947e66e5df32d77e25d64748b",
+  "overlay_sha256": "4a957555c8cfe65291249bfb30b95fba089c3725652ea416778bbd43396a0a3b",
   "as_of_tables_digest": "4ecf0946f544eafe6a1ae48a58971b378cd541d2f758c52d2fb3adfd18e0cbe5"
  }
 }

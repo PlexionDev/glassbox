@@ -258,3 +258,19 @@ def test_ai_agent_rule_at_the_second_follow_level_stops_the_jurisdiction(tmp_pat
     (tmp_path / "ref.json").write_text('{"states": []}')
     with pytest.raises(PermissionError, match="AI-agent rule"):
         J.acquire_one(j, {"sources": [src]}, G(), "2026-10-19")
+
+
+def test_a_source_the_guard_refuses_is_recorded_as_not_acquired_not_as_a_failure(tmp_path, monkeypatch):
+    """D-270: a crawl delay or a terms change the guard refuses (with no earlier snapshot to demote) is not a failed run."""
+    from pipeline import source_access
+    from pipeline.law import access
+    monkeypatch.setattr(J, "STATUS", tmp_path / "acquire_status.json")
+    monkeypatch.setattr(J, "ROOT", tmp_path)
+
+    def refused(j, *a, **k):
+        raise source_access.AccessRefused("robots Crawl-delay 120 s is longer than a run can honour") if j["abbr"] == "AK" else access.TermsChanged("terms changed since review")
+    monkeypatch.setattr(J, "acquire_one", refused)
+    assert J.cmd_acquire("2026-10-23", {"AK", "AZ"}) == 0
+    st = json.loads((tmp_path / "acquire_status.json").read_text())["jurisdictions"]
+    assert st["AK"]["refused_by_guard"].startswith("AccessRefused") and st["AZ"]["refused_by_guard"].startswith("TermsChanged")
+    assert not st["AK"]["ok"] and st["AK"]["detail"].startswith("not acquired")

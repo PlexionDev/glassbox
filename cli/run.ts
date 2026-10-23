@@ -2760,6 +2760,9 @@ async function main(): Promise<void> {
     sensitivity = computeSensitivity();
     mkdirSync("outputs/cache", { recursive: true });
     writeFileSync(sensPath, JSON.stringify({ ...sensitivity, computed_for: PANEL_FLAGS }) + "\n");
+    // D-270 (reproducibility): in auto mode the run reads back what it just cached, so its JSON is the same whether the
+    // panel was computed in this run or loaded from an earlier one (the run JSON's hash otherwise depended on cache state).
+    if (SENS_MODE === "auto") sensitivity = { ...JSON.parse(readFileSync(sensPath, "utf8")), cache: sensPath };
   } else {
     sensitivity = { method: "sensitivity panel", status: SENS_MODE === "skip" ? "skipped (--sensitivity skip)" : `not built for this assumptions version: run \`make sensitivity\` (expected ${sensPath})` };
   }

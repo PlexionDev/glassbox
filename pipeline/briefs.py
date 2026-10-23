@@ -1450,8 +1450,9 @@ def method_tested() -> list[tuple]:
 
 
 def editable() -> list[tuple]:
-    return [("p", ["Editable assumptions: every parameter is in assumptions/ with its value, range, source and evidence label. "
-                   "Pin one with --set <id>=<value> on the command above and rerun; the run ID changes with any edit."])]
+    # D-270 (R16): the same facts in fewer words
+    return [("p", ["Editable assumptions: every parameter (value, range, source, evidence label) is in assumptions/; pin one with "
+                   "--set <id>=<value> on the command above and rerun (the run ID changes)."])]
 
 
 def subject_phrase(c: Ctx, spec: Spec) -> list[Seg]:
@@ -2161,11 +2162,9 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         ["Uncertainty outside the model's structure: every range is parametric only, so another reasonable structure can land outside it (",
          Lit("ref", "limit 53"), "). The parking result rests on cost-per-space draws whose median is about twice the stated central cost (",
          Lit("ref", "limit 55"), "); like σ, it is disclosed, not re-centred."],
-        ["How the literature compares: results against published studies are labelled literature benchmark, and designers knew the "
-         "published conclusion. ", Lit("ref", "T2"), " (Chicago transit-oriented upzoning) is the transit scenario's first test; ", Lit("ref", "T9"),
-         " (supply elasticities by metro) is uninformative by construction, since the model's response is nearly the same in every metro."],
-        ["County and place detail for ADUs: those ranges are too narrow on the low side, and the county-to-county term (",
-         Lit("ref", "E-065"), ") was adopted after seeing results, so its scores are exploratory, not confirmatory."],
+        # D-270 (R16, Paul: 10pt body text): the literature-benchmark caveat and the ADU county-detail limit are in the
+        # full briefs that show those results (TOD and ADU), so the comparison points to them instead of repeating them
+        ["How the literature compares, and ADU county detail: stated in the transit-oriented and ADU full briefs."],
         ["Where homes move from: building is counted where it happens and is not netted against places that do not reform; "
          "fiscal effects, displacement and who lives in the new homes are not estimated."],
         *mm_limits_note(c, True, portland=False),  # D-271 (A5): the table's caution already states the Portland figures
@@ -2325,12 +2324,15 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
     d = f"/results/{i}/district_bottlenecks"
     lens_names = (("rules", "Rules"), ("site", "Site"), ("market", "Market"), ("money", "Money"), ("builder", "Builder"),
                   ("none", "no red lens, bottleneck not assessed (interim lenses)" if lenses_interim(c, i) else "no bottleneck"))
+    # D-270 (R16): both chambers in one paragraph (it was one per chamber), same figures
+    segs: list[Seg] = []
     for ch, name in (("lower", "House"), ("upper", "Senate")):
         if sum(c.s["lens"].v(f"{d}/{ch}").values()):
-            segs: list[Seg] = [f"{name} districts by bottleneck: "]
+            segs += (["; "] if segs else ["Districts by bottleneck: "]) + [f"{name}: "]
             for k, (key, label) in enumerate(lens_names):
                 segs += ([", "] if k else []) + [f"{label} ", c.n("lens", f"{d}/{ch}/{key}", "int")]
-            out.append(("p", segs + ["."]))
+    if segs:
+        out.append(("p", segs + ["."]))
     return out
 
 

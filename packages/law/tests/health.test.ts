@@ -69,3 +69,18 @@ test("health check reports a demotion (changed robots or terms on re-pull) with 
   try { assert.equal(health(tmp, CFG_PATH), 0, out.join("\n")); } finally { console.log = log; console.error = err; }
   assert.ok(out.join("\n").includes("DEMOTED WY: demoted on 2099-01-01 from partial: robots.txt of wyoleg.gov changed since review"));
 });
+
+test("a source the guard refused at acquisition is shown as not acquired, not as a failure (D-270)", { skip: !CFG && "no pipeline/law beside the package" }, () => {
+  const tmp = mkdtempSync(join(tmpdir(), "glassbox-law-refused-"));
+  mkdirSync(join(tmp, "data/law/_review"), { recursive: true });
+  writeFileSync(join(tmp, "data/law/_review/acquire_status.json"), JSON.stringify({ jurisdictions: {
+    AL: { attempt_date: "2026-10-23", ok: false, detail: "not acquired: AccessRefused: crawl delay", refused_by_guard: "AccessRefused: crawl delay" },
+    AK: { attempt_date: "2026-10-23", ok: false, detail: "acquire failed: HTTP 503" } } }));
+  const log = console.log, err = console.error; const out: string[] = [];
+  console.log = (s: string) => out.push(s); console.error = (s: string) => out.push(s);
+  try { health(tmp, CFG_PATH); } finally { console.log = log; console.error = err; }
+  const text = out.join("\n");
+  assert.ok(text.includes("NOT ACQUIRED AL: not acquired: refused by the source guard (AccessRefused: crawl delay, 2026-10-23)"), text.slice(0, 400));
+  assert.ok(!text.includes("FAIL AL:"));
+  assert.ok(text.includes("FAIL AK: no stored snapshot"));  // a failure that is not a refusal still fails
+});
