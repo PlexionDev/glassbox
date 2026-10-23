@@ -96,9 +96,11 @@ test("H10: while lenses are interim, no red lens reads 'not assessed (interim le
     const lens = json(join(ROOT, "docs", "generated", "runs", `${st}_lenses.json`));
     const a = json(join(B, st, "answers.json"));
     for (const c of a.choices) if (c.lenses) assert.notEqual(c.lenses.bottleneck, "No lens is red: no bottleneck.", `${st} ${c.id}`);
-    if (lens.results.some((r: any) => !r.bottleneck.lens && lensesInterim(r.strip))) {
-      assert.ok(a.choices.some((c: any) => c.lenses?.bottleneck === "Bottleneck: not assessed (interim lenses)."), `${st}: the interim wording is used`);
-    }
+    // D-270: every shown choice without a red lens uses the interim wording (the HB 2185 choice gained a bottleneck once
+    // the law corpus carried its reach rows, so no shown choice may need the wording at all)
+    const interim = lens.results.some((r: any) => !r.bottleneck.lens && lensesInterim(r.strip));
+    for (const c of a.choices) if (c.lenses && !/^Bottleneck: (Rules|Site|Market|Money|Builder) — /.test(c.lenses.bottleneck))
+      assert.equal(c.lenses.bottleneck, interim ? "Bottleneck: not assessed (interim lenses)." : c.lenses.bottleneck, `${st} ${c.id}: the interim wording is used`);
   }
   for (const d of ["pa-hb2185", "pa-current-law", "nh-current-law", "pa-adu"]) for (const kind of ["brief.md", "full.md"]) {
     const t = readFileSync(join(ROOT, "docs", "generated", d, kind), "utf8");
