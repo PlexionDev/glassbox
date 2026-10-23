@@ -212,3 +212,35 @@ def test_archived_copies_pick_the_newest_matching_copy(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "load", lambda path=None: {"releases": rel})
     got = G.archived_copies({"https://h.example/f.zip", "https://h.example/g.zip"})
     assert got["https://h.example/f.zip"][1]["download_date"] == "2026-10-22" and "https://h.example/g.zip" not in got  # bytes no longer match
+
+
+def test_official_channel_needs_an_explicit_open_licence_and_takes_the_newest_bus_file(monkeypatch):
+    """D-279: WPRDC's PRT GTFS Archive is used only with an explicit open licence on its dataset page."""
+    from datetime import date
+    from adapters.national import gtfs_frequent_stops as G
+    from pipeline import http
+    base = "https://data.wprdc.org/dataset/d0/resource/a{}/download/gtfs_{}_{}_{}.zip"
+    files = "".join(f'<a href="{base.format(i, p, d, k)}">x</a>' for i, (p, d, k) in enumerate(
+        [("2506", "20250616", "clever"), ("1000", "20260825", "clever"), ("1000", "20260901", "hastusclever"), ("1100", "20991231", "clever")]))
+    pages = {"open": "<p>License Creative Commons Attribution</p>" + files, "sa": "<p>License Creative Commons Attribution Share-Alike</p>" + files, "none": files}
+    ch = G.OFFICIAL_CHANNELS["30022"]
+    for kind, want in [("open", "2026-08-25"), ("sa", None), ("none", None)]:
+        monkeypatch.setattr(http, "fetch_bytes", lambda u, timeout=120, k=kind: pages[k].encode())
+        got = G.official_copy(ch, today=date(2026, 10, 23))
+        assert got.get("file_date") == want and len(got["terms_sha256"]) == 64, (kind, got)
+        if want:
+            assert got["licence"] == "Creative Commons Attribution" and got["download_url"].endswith("gtfs_1000_20260825_clever.zip")
+        else:
+            assert "refused" in got
+
+
+def test_official_channel_with_a_click_through_agreement_is_refused(monkeypatch):
+    """D-279 review: WPRDC's dataset page carries a click-through Data Use Agreement, a D-278 bar."""
+    from datetime import date
+    from adapters.national import gtfs_frequent_stops as G
+    from pipeline import http
+    page = ("<p>Data Use Agreement You must agree to the terms below to access the site.</p><p>License Creative Commons Attribution</p>"
+            '<a href="https://data.wprdc.org/dataset/d0/resource/a1/download/gtfs_1000_20261021_clever.zip">x</a>')
+    monkeypatch.setattr(http, "fetch_bytes", lambda u, timeout=120: page.encode())
+    got = G.official_copy(G.OFFICIAL_CHANNELS["30022"], today=date(2026, 10, 23))
+    assert "download_url" not in got and "agreement" in got["refused"]
