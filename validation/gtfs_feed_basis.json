@@ -408,9 +408,7 @@
     "https://www.wichitatransit.org/",
     "https://bus.wichitatransit.org/"
    ],
-   "unread_start_pages": {
-    "https://www.wichitatransit.org/": "HTTP Error 403: Forbidden"
-   }
+   "unread_start_pages": {}
   },
   "result": "kept"
  },
@@ -5323,6 +5321,296 @@
   "result": "kept"
  },
  {
+  "ntd_id": "50384",
+  "agency": "Brown County",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/browncounty-mn-us/brown_county.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.co.brown.mn.us"
+   ],
+   "unread_start_pages": {}
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 a31a83112162fb1c72634888060eb7995591c2db56169c18455da44e258ccbbb",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/browncounty-mn-us/brown_county.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "55314",
+  "agency": "Central Community Transit Joint Powers Board",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/cctbus-mn-us/cct_bus.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.cctbus.org"
+   ],
+   "unread_start_pages": {}
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 5f25afad83dac15e2b9c1f5755b841514de9959cbaf0d81facd188f0a806c049",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/cctbus-mn-us/cct_bus.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "50397",
+  "agency": "Hubbard County",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/hubbardcounty-mn-us/heartland_express.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": "https://www.hubbardcountyheartlandexpress.com/terms-of-use",
+   "terms_sha256": "a87e0eda02448238db230a2c7e4dc02a9bdbe09e78f380d5f2770bac3e0a9783",
+   "read_on": "2026-10-22",
+   "finding": "provider terms read: no explicit open statement and none of the D-278 bars",
+   "pages_read": [
+    {
+     "url": "https://www.hubbardcountyheartlandexpress.com/terms-of-use",
+     "sha256": "a87e0eda02448238db230a2c7e4dc02a9bdbe09e78f380d5f2770bac3e0a9783"
+    }
+   ],
+   "start_pages": [
+    "https://www.hubbardcountyheartlandexpress.com/"
+   ]
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 88f3381373008ef67959affb33f413c1a99dada14c27e1dd590b1892a72209e5",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/hubbardcounty-mn-us/heartland_express.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "50489",
+  "agency": "Paul Bunyan Transit",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/paulbunyantransit-mn-us/paul_bunyan.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.paulbunyantransit.com"
+   ],
+   "unread_start_pages": {}
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 4c58c0bf6c5abb752768b0c57663a7b7e7218d8d763726417a34b4ca5804f74f",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/paulbunyantransit-mn-us/paul_bunyan.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "50334",
+  "agency": "Prairie Five CAC, Inc.",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairiefive-mn-us/prairie_five.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.prairiefive.org/programs/prairie-five-rides-transportation-program/"
+   ],
+   "unread_start_pages": {}
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 86ed2317fd767d99ec70f719b6645a4a7380e36f90828da03f1412e1e49cf5b6",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairiefive-mn-us/prairie_five.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "55320",
+  "agency": "Faribault-Martin Counties Joint Powers",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairielakes-mn-us/prairie_lakes.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.PLTransit.com"
+   ],
+   "unread_start_pages": {}
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 a9ced70454913aa5b149bdfd9822dd77e8ada7701be4c9337349745c62e25b6b",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairielakes-mn-us/prairie_lakes.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "50471",
+  "agency": "Southwestern MN Opportunity Council, Inc.",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairielandtransit-mn-us/prarieland_transit.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.smoc.us/id70.html"
+   ],
+   "unread_start_pages": {
+    "https://www.smoc.us/id70.html": "HTTP Error 404: Not Found"
+   }
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 8f3e8cedd34fdc125d8f01f7b7b39a5f59e6a951d95cadd95c9a90f9ce904064",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairielandtransit-mn-us/prarieland_transit.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "50450",
+  "agency": "Cedar Valley Services, Inc.",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/smart-mn-us/smart.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.smartbusmn.org"
+   ],
+   "unread_start_pages": {}
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 f3ba064726c3fc7fcf6ef5cc1b8d01a92967ce6344bea7e100d423b6ac9a6d59",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/smart-mn-us/smart.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "50510",
+  "agency": "Three Rivers Community Action, Inc.",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/threerivers-mn-us/hiawathaland_transit.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.threeriverscap.org/hiawathaland-transit/"
+   ],
+   "unread_start_pages": {}
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 de524cfef283ec0c2193701bc82e29cbbd93b96446103561401c7346e018f8e7",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/threerivers-mn-us/hiawathaland_transit.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "50474",
+  "agency": "Tri-County Action Program, Inc.",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/tricap-mn-us/tricap.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": "https://tricap.org/terms-2/",
+   "terms_sha256": "33592439255a78946639176feb69f5c9a561d4c5e7e422472039705653235bf0",
+   "read_on": "2026-10-23",
+   "finding": "provider terms read: no explicit open statement and none of the D-278 bars",
+   "pages_read": [
+    {
+     "url": "https://tricap.org/terms-2/",
+     "sha256": "33592439255a78946639176feb69f5c9a561d4c5e7e422472039705653235bf0"
+    }
+   ],
+   "start_pages": [
+    "https://tricap.org/transportation/"
+   ]
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 7d7bcce230651acd1c2075e435c44c12e8fa63266efe1bf77cc19d366e4441eb",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/tricap-mn-us/tricap.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "55326",
+  "agency": "United Community Action Partnership, Inc.",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/unitedcap-mn-us/united_community.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.communitytransitswmn.org"
+   ],
+   "unread_start_pages": {
+    "https://www.communitytransitswmn.org": "https://www.communitytransitswmn.org/robots.txt: robots unavailable (URLError); try again later"
+   }
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 1c5397da9f45fa64314c212bc5723cc7455e4bb3f3a9f171acbd351875183c8f",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/unitedcap-mn-us/united_community.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
+  "ntd_id": "50349",
+  "agency": "Winona, City of",
+  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/winona-static/winona_transit_fixed.zip",
+  "host": "hub-mndot-prod.camsys-apps.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.cityofwinona.com/175/Winona-Transit-Service"
+   ],
+   "unread_start_pages": {
+    "https://www.cityofwinona.com/175/Winona-Transit-Service": "http://www.winonamn.gov/robots.txt: https only"
+   }
+  },
+  "copy": "archived copy, fetched 2026-10-23, sha256 bf9be3699231d41bf53cd11afe7f2991db8b4e6603ba05ae726dee89e8e78c04",
+  "transient_error": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/winona-static/winona_transit_fixed.zip: HTTP 500",
+  "result": "kept"
+ },
+ {
   "ntd_id": "50186",
   "agency": "Lawrence County Port Authority",
   "link": "https://ilcao.org/wp-content/uploads/2026/06/Fw_-Zip-File.zip",
@@ -6056,9 +6344,7 @@
    "start_pages": [
     "https://www.murfreesborotn.gov/248/Public-Transit---Rover-Bus-System"
    ],
-   "unread_start_pages": {
-    "https://www.murfreesborotn.gov/248/Public-Transit---Rover-Bus-System": "https://www.murfreesborotn.gov/robots.txt: robots unreadable (HTTP 403)"
-   }
+   "unread_start_pages": {}
   },
   "result": "kept"
  },
@@ -7289,29 +7575,6 @@
     "https://www.baywaytransit.org"
    ],
    "unread_start_pages": {}
-  },
-  "result": "kept"
- },
- {
-  "ntd_id": "30199",
-  "agency": "New River Transit Authority",
-  "link": "https://passio3.com/beckley/passioTransit/gtfs/google_transit.zip",
-  "host": "passio3.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.newrivertransitauthority.org/"
-   ],
-   "unread_start_pages": {
-    "https://www.newrivertransitauthority.org/": "https://www.newrivertransitauthority.org/robots.txt: robots unreadable (HTTP 403)"
-   }
   },
   "result": "kept"
  },
@@ -9727,7 +9990,7 @@
     "https://www.gainesville.org/hall-area-transit"
    ],
    "unread_start_pages": {
-    "https://www.gainesville.org/hall-area-transit": "https://www.gainesville.org/robots.txt: robots unreadable (HTTP 403)"
+    "https://www.gainesville.org/hall-area-transit": "HTTP Error 403: Forbidden"
    }
   },
   "result": "kept"
@@ -14978,7 +15241,7 @@
     "https://webapps.fo.umich.edu/"
    ],
    "unread_start_pages": {
-    "https://webapps.fo.umich.edu/": "HTTP Error 403: Forbidden"
+    "https://webapps.fo.umich.edu/": "HTTP Error 404: Not Found"
    }
   },
   "result": "kept"
@@ -15633,6 +15896,32 @@
     "https://www.hollywoodfl.org/"
    ],
    "unread_start_pages": {}
+  },
+  "result": "kept"
+ },
+ {
+  "ntd_id": "90267",
+  "agency": "City of Huntington Park",
+  "link": "https://www.hpca.gov/documentcenter/view/11702",
+  "host": "www.hpca.gov",
+  "robots": "allowed",
+  "terms": "catalogue mdb-2648: no licence recorded; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": "https://www.hpca.gov/231/City-Transportation",
+   "terms_sha256": "8cff254cbea66a65fa8ad2106079134b4ad60a589fc8079e13ce992d085fee68",
+   "read_on": "2026-10-22",
+   "finding": "provider terms read: no explicit open statement and none of the D-278 bars",
+   "pages_read": [
+    {
+     "url": "https://www.hpca.gov/231/City-Transportation",
+     "sha256": "8cff254cbea66a65fa8ad2106079134b4ad60a589fc8079e13ce992d085fee68"
+    }
+   ],
+   "start_pages": [
+    "https://www.hpca.gov/231/City-Transportation",
+    "https://www.hpca.gov/"
+   ]
   },
   "result": "kept"
  },
@@ -16842,7 +17131,7 @@
   "agency": "Area 10 Council on Aging of Monroe County",
   "link": "https://area10agency.org/wp-content/uploads/2024/01/Area10RTGTFS.zip",
   "host": "area10agency.org",
-  "robots": "disallowed",
+  "robots": "refused: https://area10agency.org/robots.txt: robots unreadable (HTTP 429)",
   "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
   "provider_terms": {
    "basis": "FTA public-domain basis",
@@ -16862,7 +17151,7 @@
    ]
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://area10agency.org/wp-content/uploads/2024/01/Area10RTGTFS.zip: disallowed by https://area10agency.org/robots.txt for the project User-Agent"
+  "reason": "download refused or failed: https://area10agency.org/robots.txt: robots unreadable (HTTP 429)"
  },
  {
   "ntd_id": "90211",
@@ -16918,7 +17207,7 @@
    ]
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://baldwinpark.tectransit.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://baldwinpark.tectransit.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "30023",
@@ -17074,7 +17363,7 @@
     },
     {
      "url": "https://www.butlercountyrta.com/gtfs-download/",
-     "sha256": "d9619e030fccdc36ebe23202fe2e06ba4dbcbd450432f43f5456177a884c6d98"
+     "sha256": "2f0a44e0290199060782cb859922023da8740a240780fb287e9252eb524829eb"
     },
     {
      "url": "https://www.butlercountyrta.com/gtfs-download/",
@@ -18182,7 +18471,7 @@
    "unread_start_pages": {}
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://fl-pembrokepines.civicplus.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://fl-pembrokepines.civicplus.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "42000",
@@ -19996,7 +20285,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://gtfs.vta.org/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://gtfs.vta.org/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "50571",
@@ -20157,284 +20446,6 @@
   "reason": "download refused or failed: https://hosted-gtfs-feeds.s3.amazonaws.com/robots.txt: robots unreadable (HTTP 403)"
  },
  {
-  "ntd_id": "50384",
-  "agency": "Brown County",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/browncounty-mn-us/brown_county.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.co.brown.mn.us"
-   ],
-   "unread_start_pages": {}
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/browncounty-mn-us/brown_county.zip: HTTP 500"
- },
- {
-  "ntd_id": "55314",
-  "agency": "Central Community Transit Joint Powers Board",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/cctbus-mn-us/cct_bus.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.cctbus.org"
-   ],
-   "unread_start_pages": {}
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/cctbus-mn-us/cct_bus.zip: HTTP 500"
- },
- {
-  "ntd_id": "50397",
-  "agency": "Hubbard County",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/hubbardcounty-mn-us/heartland_express.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": "https://www.hubbardcountyheartlandexpress.com/terms-of-use",
-   "terms_sha256": "a87e0eda02448238db230a2c7e4dc02a9bdbe09e78f380d5f2770bac3e0a9783",
-   "read_on": "2026-10-22",
-   "finding": "provider terms read: no explicit open statement and none of the D-278 bars",
-   "pages_read": [
-    {
-     "url": "https://www.hubbardcountyheartlandexpress.com/terms-of-use",
-     "sha256": "a87e0eda02448238db230a2c7e4dc02a9bdbe09e78f380d5f2770bac3e0a9783"
-    }
-   ],
-   "start_pages": [
-    "https://www.hubbardcountyheartlandexpress.com/"
-   ]
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/hubbardcounty-mn-us/heartland_express.zip: HTTP 500"
- },
- {
-  "ntd_id": "50489",
-  "agency": "Paul Bunyan Transit",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/paulbunyantransit-mn-us/paul_bunyan.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.paulbunyantransit.com"
-   ],
-   "unread_start_pages": {}
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/paulbunyantransit-mn-us/paul_bunyan.zip: HTTP 500"
- },
- {
-  "ntd_id": "50334",
-  "agency": "Prairie Five CAC, Inc.",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairiefive-mn-us/prairie_five.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.prairiefive.org/programs/prairie-five-rides-transportation-program/"
-   ],
-   "unread_start_pages": {}
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairiefive-mn-us/prairie_five.zip: HTTP 500"
- },
- {
-  "ntd_id": "55320",
-  "agency": "Faribault-Martin Counties Joint Powers",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairielakes-mn-us/prairie_lakes.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.PLTransit.com"
-   ],
-   "unread_start_pages": {}
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairielakes-mn-us/prairie_lakes.zip: HTTP 500"
- },
- {
-  "ntd_id": "50471",
-  "agency": "Southwestern MN Opportunity Council, Inc.",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairielandtransit-mn-us/prarieland_transit.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.smoc.us/id70.html"
-   ],
-   "unread_start_pages": {
-    "https://www.smoc.us/id70.html": "HTTP Error 404: Not Found"
-   }
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/prairielandtransit-mn-us/prarieland_transit.zip: HTTP 500"
- },
- {
-  "ntd_id": "50450",
-  "agency": "Cedar Valley Services, Inc.",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/smart-mn-us/smart.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.smartbusmn.org"
-   ],
-   "unread_start_pages": {}
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/smart-mn-us/smart.zip: HTTP 500"
- },
- {
-  "ntd_id": "50510",
-  "agency": "Three Rivers Community Action, Inc.",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/threerivers-mn-us/hiawathaland_transit.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.threeriverscap.org/hiawathaland-transit/"
-   ],
-   "unread_start_pages": {}
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/threerivers-mn-us/hiawathaland_transit.zip: HTTP 500"
- },
- {
-  "ntd_id": "50474",
-  "agency": "Tri-County Action Program, Inc.",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/tricap-mn-us/tricap.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": "https://tricap.org/terms-2/",
-   "terms_sha256": "33592439255a78946639176feb69f5c9a561d4c5e7e422472039705653235bf0",
-   "read_on": "2026-10-23",
-   "finding": "provider terms read: no explicit open statement and none of the D-278 bars",
-   "pages_read": [
-    {
-     "url": "https://tricap.org/terms-2/",
-     "sha256": "33592439255a78946639176feb69f5c9a561d4c5e7e422472039705653235bf0"
-    }
-   ],
-   "start_pages": [
-    "https://tricap.org/transportation/"
-   ]
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/tricap-mn-us/tricap.zip: HTTP 500"
- },
- {
-  "ntd_id": "55326",
-  "agency": "United Community Action Partnership, Inc.",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/unitedcap-mn-us/united_community.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.communitytransitswmn.org"
-   ],
-   "unread_start_pages": {
-    "https://www.communitytransitswmn.org": "https://www.communitytransitswmn.org/robots.txt: robots unavailable (URLError); try again later"
-   }
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/unitedcap-mn-us/united_community.zip: HTTP 500"
- },
- {
-  "ntd_id": "50349",
-  "agency": "Winona, City of",
-  "link": "https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/winona-static/winona_transit_fixed.zip",
-  "host": "hub-mndot-prod.camsys-apps.com",
-  "robots": "allowed",
-  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": null,
-   "terms_sha256": null,
-   "read_on": "2026-10-23",
-   "finding": "no provider terms found",
-   "pages_read": [],
-   "start_pages": [
-    "https://www.cityofwinona.com/175/Winona-Transit-Service"
-   ],
-   "unread_start_pages": {
-    "https://www.cityofwinona.com/175/Winona-Transit-Service": "http://www.winonamn.gov/robots.txt: https only"
-   }
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://hub-mndot-prod.camsys-apps.com/static/v1/gtfs/winona-static/winona_transit_fixed.zip: HTTP 500"
- },
- {
   "ntd_id": "70018",
   "agency": "City of Iowa City",
   "link": "https://ictransit.syncromatics.com/gtfs",
@@ -20481,7 +20492,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://idahorides.treasurevalleytransit.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://idahorides.treasurevalleytransit.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "50282",
@@ -20530,7 +20541,7 @@
    ]
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://infopoint.sunline.org/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://infopoint.sunline.org/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "90216",
@@ -20552,7 +20563,7 @@
    "unread_start_pages": {}
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://iportal.sacrt.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://iportal.sacrt.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "90019",
@@ -20862,7 +20873,7 @@
    ]
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://itransitnw.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://itransitnw.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "00019",
@@ -21261,7 +21272,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://metro.kingcounty.gov/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://metro.kingcounty.gov/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "20004",
@@ -21604,7 +21615,7 @@
    ]
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://myride.bft.org/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://myride.bft.org/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "40130",
@@ -21652,7 +21663,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://myride.minotnd.gov/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://myride.minotnd.gov/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "41013",
@@ -21677,7 +21688,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://myride.paducahtransit.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://myride.paducahtransit.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "40270",
@@ -21942,6 +21953,30 @@
   "terms": "catalogue mdb-3408: licence https://proxy.busone.app/cotral/readme",
   "result": "skipped",
   "reason": "provider licence or developer agreement recorded (https://proxy.busone.app/cotral/readme): treated as a click-through licence"
+ },
+ {
+  "ntd_id": "30199",
+  "agency": "New River Transit Authority",
+  "link": "https://passio3.com/beckley/passioTransit/gtfs/google_transit.zip",
+  "host": "passio3.com",
+  "robots": "allowed",
+  "terms": "no provider terms recorded in the Mobility Database catalogue; basis: FTA public-domain requirement",
+  "provider_terms": {
+   "basis": "FTA public-domain basis",
+   "terms_url": null,
+   "terms_sha256": null,
+   "read_on": "2026-10-23",
+   "finding": "no provider terms found",
+   "pages_read": [],
+   "start_pages": [
+    "https://www.newrivertransitauthority.org/"
+   ],
+   "unread_start_pages": {
+    "https://www.newrivertransitauthority.org/": "https://www.newrivertransitauthority.org/robots.txt: robots unreadable (HTTP 403)"
+   }
+  },
+  "result": "skipped",
+  "reason": "not a zip file (likely a login or terms page)"
  },
  {
   "ntd_id": "90286",
@@ -22529,7 +22564,7 @@
    ]
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://remote.busride.org/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://remote.busride.org/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "50059",
@@ -23759,7 +23794,7 @@
     "https://www.greenvillenc.gov/government/public-works/great-bus-system"
    ],
    "unread_start_pages": {
-    "https://www.greenvillenc.gov/government/public-works/great-bus-system": "https://www.greenvillenc.gov/robots.txt: robots unreadable (HTTP 403)"
+    "https://www.greenvillenc.gov/government/public-works/great-bus-system": "HTTP Error 404: Not Found"
    }
   },
   "result": "skipped",
@@ -24639,7 +24674,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://westchester-gmv.itoworld.com/robots.txt: robots unavailable (HTTP 503); try again later"
+  "reason": "download failed (transient, no archived copy): https://westchester-gmv.itoworld.com/robots.txt: robots unavailable (HTTP 503); try again later"
  },
  {
   "ntd_id": "10098",
@@ -24747,7 +24782,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://www.arlingtontransit.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://www.arlingtontransit.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "50413",
@@ -24935,7 +24970,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://www.carson.org/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://www.carson.org/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "20002",
@@ -25127,7 +25162,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://www.corvallistransit.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://www.corvallistransit.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "50016",
@@ -25290,7 +25325,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://www.ecrider.org/wp-content/uploads/Okaloosa-GTFS.zip: HTTP 500"
+  "reason": "download failed (transient, no archived copy): https://www.ecrider.org/wp-content/uploads/Okaloosa-GTFS.zip: HTTP 500"
  },
  {
   "ntd_id": "30068",
@@ -25547,33 +25582,6 @@
   "reason": "download refused or failed: https://www.heleonbus.hawaiicounty.gov/robots.txt: robots unreadable (HTTP 403)"
  },
  {
-  "ntd_id": "90267",
-  "agency": "City of Huntington Park",
-  "link": "https://www.hpca.gov/documentcenter/view/11702",
-  "host": "www.hpca.gov",
-  "robots": "allowed",
-  "terms": "catalogue mdb-2648: no licence recorded; basis: FTA public-domain requirement",
-  "provider_terms": {
-   "basis": "FTA public-domain basis",
-   "terms_url": "https://www.hpca.gov/231/City-Transportation",
-   "terms_sha256": "8cff254cbea66a65fa8ad2106079134b4ad60a589fc8079e13ce992d085fee68",
-   "read_on": "2026-10-22",
-   "finding": "provider terms read: no explicit open statement and none of the D-278 bars",
-   "pages_read": [
-    {
-     "url": "https://www.hpca.gov/231/City-Transportation",
-     "sha256": "8cff254cbea66a65fa8ad2106079134b4ad60a589fc8079e13ce992d085fee68"
-    }
-   ],
-   "start_pages": [
-    "https://www.hpca.gov/231/City-Transportation",
-    "https://www.hpca.gov/"
-   ]
-  },
-  "result": "skipped",
-  "reason": "download refused or failed: https://www.hpca.gov/Error.aspx?aspxerrorpath=/documentcenter/view/11702: disallowed by https://www.hpca.gov/robots.txt for the project User-Agent"
- },
- {
   "ntd_id": "70005",
   "agency": "Kansas City Area Transportation Authority",
   "link": "https://www.kc-metro.com/gtf/google_transit.zip",
@@ -25595,7 +25603,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://www.kc-metro.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://www.kc-metro.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "40028",
@@ -26003,7 +26011,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://www.norta.com/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://www.norta.com/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "40120",
@@ -26161,7 +26169,7 @@
    }
   },
   "result": "skipped",
-  "reason": "download refused or failed: https://www.palmtran.org/robots.txt: robots unavailable (URLError); try again later"
+  "reason": "download failed (transient, no archived copy): https://www.palmtran.org/robots.txt: robots unavailable (URLError); try again later"
  },
  {
   "ntd_id": "90032",

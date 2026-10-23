@@ -147,15 +147,15 @@ The two fresh cases (Raleigh, Grand Rapids) will be forecast without the ADU com
 
 | | Before (D-241) | After (D-278) |
 |---|---|---|
-| Feeds kept | 790 | 697 |
-| Feeds with frequent stops | 121 | 88 |
-| Frequent stops | 26,717 | 10,112 |
+| Feeds kept | 790 | 709 |
+| Feeds with frequent stops | 121 | 89 |
+| Frequent stops | 26,717 | 10,113 |
 | Pennsylvania TOD, five-year median | 11,427 | 11,427 |
 | New Hampshire TOD, five-year median | 72 | 60 |
 
 **What moved.** Only the TOD benchmark. 19 of the 47 states open to inspection moved, all down; the largest change is Texas (16,598 to 7,977). The four no-inspection states pass the all-states health check (values withheld, D-157). Goldens were re-accepted under D-272 (validation/d272/golden_diff.json).
 
-**Limits.** The terms are read by pattern matching on page text, not by a lawyer, so a page can be misread either way; it leans towards skipping when a bar's words sit near the data. Pages that render only in a browser read as empty, so their terms count as not found and the feed is kept on FTA's basis. The feeds were downloaded again on 2026-10-22 and 23, so feed versions differ from those behind the D-241 table; feeds whose host failed on the day (12 on MnDOT's feed hub, HTTP 500) are skipped until the next rebuild. Copies of the terms pages read on 2026-10-22 by the first lookups are in the git-ignored release archive and were reused; some of their manifest rows were not kept (two more, for a page whose address names a restricted source, were removed), and the per-feed hashes in validation/gtfs_feed_basis.json are the record.
+**Limits.** The terms are read by pattern matching on page text, not by a lawyer, so a page can be misread either way; it leans towards skipping when a bar's words sit near the data. Pages that render only in a browser read as empty, so their terms count as not found and the feed is kept on FTA's basis. The feeds were downloaded again on 2026-10-22 and 23, so feed versions differ from those behind the D-241 table; a feed whose host fails with a transient error (5xx, timeout, dropped connection) uses its newest archived copy, recorded with its date and SHA-256 (12 feeds); 20 such feeds had no archived copy and are skipped until a later rebuild. Pennsylvania's TOD is unchanged because Pennsylvania had no frequent bus stop before or after (its TOD comes from rail stations). Copies of the terms pages read on 2026-10-22 by the first lookups are in the git-ignored release archive and were reused; some of their manifest rows were not kept (two more, for a page whose address names a restricted source, were removed), and the per-feed hashes in validation/gtfs_feed_basis.json are the record.
 
 # Retrocasts: Override Settings, Not Production (D-252)
 

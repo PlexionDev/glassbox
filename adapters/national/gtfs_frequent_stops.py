@@ -34,6 +34,9 @@ Limits: Links FTA lists can be stale or refused (robots, redirects to hosts with
         previous service day are not counted (no peak is affected); the last stop of a trip (arrival only) is not a
         departure; frequency-based trips (frequencies.txt) are expanded; a trip passing a stop twice in a peak counts once.
         Feed files are recorded in selected_feeds.json (URL, bytes, SHA-256) beside the raw files, not in provenance.json.
+        A transient download failure (5xx, 429, timeout, connection, robots unavailable) of a feed the terms keep uses
+        the newest archived copy (release archive), recorded per feed as "archived copy, fetched <date>, sha256"; a
+        refusal stays skipped (D-272).
 """
 
 from __future__ import annotations
@@ -233,6 +236,8 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
         with bandwidth.source(label):
             return _one(f)
 
+    copies = archived_copies({f["url"] for f in keep})
+
     def _one(f):
         try:
             rec = download(f["url"], raw_dir / f"gtfs_{f['feed_id']}.zip")
@@ -240,7 +245,18 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
         except bandwidth.BandwidthStop:  # a bandwidth cap, pause or schedule stop ends the acquisition, never a skip
             raise
         except Exception as exc:  # noqa: BLE001 — any refusal or failure skips this feed only
-            return None, {**f, "skipped": f"download refused or failed: {str(exc)[:200]}"}
+            if not transient(exc):  # a refusal (robots, the AI-agent rule, terms basis) or a lasting error stays skipped
+                return None, {**f, "skipped": f"download refused or failed: {str(exc)[:200]}"}
+            # A transient error (5xx, 429, timeout, connection) on a feed whose terms say keep (D-272): the latest copy
+            # this pipeline archived, so the table does not depend on the day's outages.
+            got = copies.get(f["url"])
+            if got is None:
+                return None, {**f, "skipped": f"download failed (transient, no archived copy): {str(exc)[:200]}"}
+            path, rel = got
+            dest = raw_dir / f"gtfs_{f['feed_id']}.zip"
+            dest.write_bytes(path.read_bytes())
+            return {**f, "bytes": rel["bytes"], "sha256": rel["sha256"],
+                    "copy": f"archived copy, fetched {rel['download_date']}, sha256 {rel['sha256']}", "transient_error": str(exc)[:200]}, None
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=2) as pool:  # pipeline.bandwidth caps concurrent downloads (max_concurrent_downloads)
         results = list(pool.map(one, keep))
@@ -262,12 +278,47 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
               "terms": f.get("terms"), **({"provider_terms": {k: f["provider_terms"][k] for k in ("basis", "terms_url", "terms_sha256", "read_on", "finding", "pages_read", "start_pages", "unread_start_pages")
                                                              if k in f["provider_terms"]}}
                                           if f.get("provider_terms") else {}),
+              **({"copy": f["copy"], "transient_error": f.get("transient_error")} if f.get("copy") else {}),
               "result": "kept" if "skipped" not in f else "skipped", **({"reason": f["skipped"]} if "skipped" in f else {})}
              for f in fetched + skip]
     (raw_dir / "feed_basis.json").write_text(json.dumps(sorted(basis, key=lambda b: (b["result"], str(b["link"]))), indent=1) + "\n")
     (raw_dir / "selected_feeds.json").write_text(json.dumps(fetched, indent=1) + "\n")
     (raw_dir / "skipped_feeds.json").write_text(json.dumps(skip, indent=1) + "\n")
     return [(source["url"], WEBLINKS, None)]
+
+
+TRANSIENT = re.compile(r"HTTP (5\d\d|429)\b|timed out|robots unavailable|URLError|RemoteDisconnected|Connection|IncompleteRead|"
+                       r"no complete download|temporarily", re.I)
+
+
+def transient(exc: Exception) -> bool:
+    """A failure that a later day would not repeat: 5xx or 429, a timeout, a dropped connection, robots.txt unavailable
+    (pipeline.source_access.RobotsUnavailable). Refusals (AccessRefused: robots, the AI-agent rule, terms basis, https
+    only, Crawl-delay) and other HTTP errors (404 and the rest of 4xx) are not transient."""
+    from pipeline import source_access
+    if isinstance(exc, source_access.RobotsUnavailable):
+        return True
+    if isinstance(exc, source_access.AccessRefused):
+        return False
+    cause = exc.__cause__
+    if isinstance(cause, source_access.AccessRefused):
+        return False
+    return bool(TRANSIENT.search(str(exc)))
+
+
+def archived_copies(urls: set[str]) -> dict[str, tuple[Path, dict]]:
+    """url -> (file, release) of the newest copy of each feed in the release archive whose bytes still match their
+    recorded SHA-256 (pipeline/release_archive.py)."""
+    from pipeline import release_archive
+    root, out = release_archive.archive_dir(), {}
+    for r in release_archive.load().get("releases", []):
+        if r.get("url") not in urls or not r.get("archive_path") or not r.get("sha256"):
+            continue
+        path = root / r["archive_path"]
+        cur = out.get(r["url"])
+        if path.is_file() and (cur is None or (r.get("downloaded_at") or "") > (cur[1].get("downloaded_at") or "")):
+            out[r["url"]] = (path, r)
+    return {u: (p, r) for u, (p, r) in out.items() if hashlib.sha256(p.read_bytes()).hexdigest() == r["sha256"]}
 
 
 def provenance_extra(raw_dir: Path) -> dict:

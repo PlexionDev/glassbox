@@ -185,3 +185,30 @@ def test_third_review_negations_that_are_the_requirement_stay_bars():
         assert T.decide([page(text)])["result"] == "skipped", text
     assert T.decide([page("GTFS data: an API key is not required.")])["result"] == "kept"
     assert T.decide([page("Commercial use of the GTFS data is prohibited.")])["result"] == "kept"  # non-commercial alone (D-278)
+
+
+def test_transient_download_failures_are_told_apart_from_refusals():
+    from adapters.national import gtfs_frequent_stops as G
+    from pipeline import source_access as A
+    assert G.transient(RuntimeError("https://h.example/f.zip: HTTP 500"))
+    assert G.transient(RuntimeError("https://h.example/f.zip: <urlopen error timed out>"))
+    assert G.transient(A.RobotsUnavailable("https://h.example/robots.txt: robots unavailable (HTTP 503); try again later"))
+    assert not G.transient(A.AccessRefused("https://h.example/f.zip: disallowed by https://h.example/robots.txt"))
+    assert not G.transient(A.AccessRefused("https://h.example/robots.txt: robots unreadable (HTTP 403)"))
+    assert not G.transient(RuntimeError("https://h.example/f.zip: HTTP 404"))
+
+
+def test_archived_copies_pick_the_newest_matching_copy(tmp_path, monkeypatch):
+    import hashlib
+    from adapters.national import gtfs_frequent_stops as G
+    from pipeline import release_archive as R
+    old, new, bad = tmp_path / "a", tmp_path / "b", tmp_path / "c"
+    old.write_bytes(b"old"), new.write_bytes(b"new"), bad.write_bytes(b"changed")
+    sha = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
+    rel = [{"url": "https://h.example/f.zip", "archive_path": "a", "sha256": sha(b"old"), "downloaded_at": "2026-10-21T00:00:00", "download_date": "2026-10-21", "bytes": 3},
+           {"url": "https://h.example/f.zip", "archive_path": "b", "sha256": sha(b"new"), "downloaded_at": "2026-10-22T00:00:00", "download_date": "2026-10-22", "bytes": 3},
+           {"url": "https://h.example/g.zip", "archive_path": "c", "sha256": sha(b"orig"), "downloaded_at": "2026-10-22T00:00:00", "download_date": "2026-10-22", "bytes": 4}]
+    monkeypatch.setattr(R, "archive_dir", lambda: tmp_path)
+    monkeypatch.setattr(R, "load", lambda path=None: {"releases": rel})
+    got = G.archived_copies({"https://h.example/f.zip", "https://h.example/g.zip"})
+    assert got["https://h.example/f.zip"][1]["download_date"] == "2026-10-22" and "https://h.example/g.zip" not in got  # bytes no longer match
