@@ -18,7 +18,10 @@
   "status_at_creation": "pending",
   "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers",
   "upgrade_and_verify": "uv run python -m pipeline.retrocast timestamp-verify houston_lot_size_2013",
-  "upgrade": "uvx --from opentimestamps-client==0.7.2 ots upgrade validation/retrocasts/houston_lot_size_2013/prereg.json.ots",
+  "upgrade": {
+   "status": "bitcoin_attested_unchecked",
+   "checked_at": "2026-10-22T17:24:18+00:00"
+  },
   "verify": "uvx --from opentimestamps-client==0.7.2 ots verify validation/retrocasts/houston_lot_size_2013/prereg.json.ots",
   "info": "uvx --from opentimestamps-client==0.7.2 ots info validation/retrocasts/houston_lot_size_2013/prereg.json.ots"
  },

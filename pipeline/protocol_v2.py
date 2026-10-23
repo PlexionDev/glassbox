@@ -744,13 +744,23 @@ def registration_files(root: Path = ROOT, protocol: dict | None = None) -> list[
     return sorted(out)
 
 
+NESTED_KEY = "registration_v2"
+
+
+def registration_of(doc):
+    """The v2 registration a file carries: the whole file, or, for a fresh-case pre-registration (prereg.json, whose
+    top-level `label` is D-083's "fresh"), its `registration_v2` object (D-270). A file without that object is checked
+    whole, so nesting cannot hide a file from the check."""
+    return doc[NESTED_KEY] if isinstance(doc, dict) and isinstance(doc.get(NESTED_KEY), dict) else doc
+
+
 def scan(root: Path = ROOT) -> list[str]:
     """Errors across the repository: every covered registration file and every v2 experiment entry."""
     p = load_protocol(root)
     errs = []
     for rel in registration_files(root, p):
         try:
-            reg = json.loads((root / rel).read_text())
+            reg = registration_of(json.loads((root / rel).read_text()))
         except json.JSONDecodeError:
             errs.append(f"{rel}: not valid JSON")
             continue
@@ -771,7 +781,7 @@ def scan(root: Path = ROOT) -> list[str]:
         if not path.exists():
             errs.append(f"{e['id']}: registration {rel} not found")
             continue
-        reg = json.loads(path.read_text())
+        reg = registration_of(json.loads(path.read_text()))
         if reg.get("experiment") != e["id"]:
             errs.append(f"{e['id']}: registration {rel} is for {reg.get('experiment')}")
         if rel not in registration_files(root, p):
@@ -799,7 +809,7 @@ def main() -> int:
             path.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
         return 0 if res["pass_possible"] is not False else 1
     if args.cmd == "check":
-        errs = check_registration(json.loads(Path(args.registration).read_text()))
+        errs = check_registration(registration_of(json.loads(Path(args.registration).read_text())))
     else:
         errs = scan()
     for e in errs:

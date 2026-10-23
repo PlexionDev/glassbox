@@ -211,7 +211,7 @@ ${context(run, bill)}
 ${districtSection(run, bundle, bill)}
 <h2>Limits</h2>
 <ul><li>${run?.district_increments?.allocation_uncertainty?.experiment === "E-181" ? "District figures are county figures shared out by where homes were built before, not by where eligible lots or transit stops are" : "District figures are county figures shared out by population, not placed where lots or transit are"}; district medians do not add to the state median, though each draw does.</li>
-<li>${h(reachLimit).replace(/D-\d{3}|§ 107/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x)}</li>`).join("")}
+<li>${h(reachLimit).replace(/D-\d{3}|§ 107/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>${notes.map((x) => `\n<li>${h(x).replace(/D-\d{3}/g, (m) => `<span class="k" data-lit="ref">${m}</span>`)}</li>`).join("")}
 ${localStandards(bill)}
 ${modelLimit(bill.bill)}
 <li>Fiscal effects (local tax revenue, service and infrastructure costs) are not estimated.</li>

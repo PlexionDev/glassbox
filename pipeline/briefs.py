@@ -429,6 +429,8 @@ a { color: var(--accent); }
 body.brief { font-size: 9.6pt; line-height: 1.34; }
 body.brief main { padding-top: 10px; }
 body.brief h2 { margin-top: 8px; }
+@media print { body.brief { font-size: 10pt; line-height: 1.28; } body.brief table { font-size: 9pt; } body.brief .meta { font-size: 8.6pt; }
+  body.brief p { margin: 3px 0; } body.brief .panel { margin: 5px 0; padding: 4px 8px; } }
 @page { size: Letter; margin: 0.45in 0.5in; }
 @media print { main { max-width: none; padding: 0; } a { color: inherit; } .panel { break-inside: avoid; } }
 @media (max-width: 600px) { table { font-size: 8.5pt; } }
@@ -783,6 +785,36 @@ def decisive_panel(c: Ctx, spec: Spec, r: str, i: int | None, median: bool = Tru
                                                ("table", heads, rows, {1}), *(input_median_line(c, tid) if median else [])])
 
 
+def decisive_line(c: Ctx, spec: Spec, r: str, i: int | None) -> list[Seg]:
+    """D-271 (Paul, A5): the one-page brief's decisive assumption in one line, with the same anchored numbers; the
+    panel (table, why, input median) stays in the full brief, so the one page fits at a readable type size."""
+    if spec.kind == "state":
+        base = "/sensitivity/baseline"
+        rows_all = c.s[r].v(base)
+        conf = next(j for j, x in enumerate(rows_all) if x["assumption"] == "as configured")
+        top = max((j for j in range(len(rows_all)) if j != conf), key=lambda j: abs(rows_all[j]["p50"] - rows_all[conf]["p50"]))
+        return ["Decisive assumption: with ", c.text(r, f"{base}/{top}/assumption"), " the current-law central estimate is ",
+                c.n(r, f"{base}/{top}/p50"), " homes, against ", c.n(r, f"{base}/{conf}/p50"), " as configured; the other settings are in the full brief."]
+    if spec.kind == "lever":
+        lv = f"/levers/{spec.block}"
+        top = f"{lv}/pins/0"
+        return ["Decisive assumption: ", c.text("pins", top + "/label"), ", from ", c.n("pins", top + "/result_at_low"), " homes at its low setting (",
+                c.n("pins", top + "/low_value"), ") to ", c.n("pins", top + "/result_at_high"), " at its high setting (", c.n("pins", top + "/high_value"), "); panel in the full brief."]
+    if c.s[r].has(ptr("scenarios", i, "decisive_assumption", "five_year_total_p50_at")):
+        label = ("ADU uptake relative to California (transfer factor)" if spec.scenario == "adu_benchmark"
+                 else "Spread of project returns within a county (σ)")
+        base = ptr("scenarios", i, "decisive_assumption", "five_year_total_p50_at")
+        keys = list(c.s[r].v(base).keys())
+        whose = " (detached ADUs only)" if spec.headline_block == "adu_all_types_scenario" else ""
+        out: list[Seg] = [f"Decisive assumption: {label}; homes{whose} "]
+        for k, key in enumerate(keys):
+            out += ([", "] if k else []) + [c.n(r, base + "/" + escape_token(key)), " at ", c.n(r, base + "/" + escape_token(key), "keynum")]
+        return out + ["; why and panel in the full brief."]
+    t = ptr("sensitivity", "scenarios", SCEN[spec.scenario]["sens"], "tornado") + "/0"
+    return ["Decisive assumption: ", c.text(r, t + "/label"), "; ", c.n(r, t + "/result_at_low"), " homes at its low setting (",
+            c.n(r, t + "/low_value"), ") and ", c.n(r, t + "/result_at_high"), " at its high setting (", c.n(r, t + "/high_value"), "); panel in the full brief."]
+
+
 def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
     out: list[list[Seg]] = []
     if spec.kind == "lever" and spec.block == "manufactured_housing_scenario":
@@ -822,6 +854,8 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
             out.append(k1_note(c))
         elif spec.scenario in ("parking_benchmark", "fee_benchmark"):  # one-page fee and parking briefs: a pointer (R16 checked on the PDFs)
             out.append(["Long-run studies put the response higher; see the full brief."])
+    if full and spec.scenario == "parking_benchmark" and "med" in c.s:
+        out.append(parking_cost_note(c))
     if full and spec.id in SIGMA_SHAPE_ROWS:
         out.append(sigma_shape_note(c, spec.id))
     if spec.headline_block == "adu_all_types_scenario":
@@ -838,7 +872,7 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         own = dur_bill(spec)[0]
         hi = [j for j, x in enumerate(c.s["dur"].v("/too_high")) if x["bill"] == own]
         if hi and full:
-            out.append(["Not priced by the model, so the estimate is likely too high where towns use them (loopholes the bill leaves open, from the "
+            out.append(["Not priced by the model, so the estimate is likely too high where towns use them (local practices that limit the permission and that the bill leaves open, from the "
                         "durability scan): ", *join([c.text("dur", f"/too_high/{j}/label") for j in hi], "; "), "."])
         # The one-page brief is at its page limit (R16): the list is in the full brief's limits only.
     if spec.bill == "hb2186":
@@ -873,7 +907,29 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
                     "). It may overlap the missing-middle and lot-size levers on the same lots and is not added to their results."])
     if spec.kind == "lever" and c.s[r].has(f"/{spec.block}/what_if"):
         out.append(["Scope: ", c.text(r, f"/{spec.block}/what_if"), "."])
-    out.append(["Supply alone is not an affordability policy: the tool counts homes, not who can afford them."])
+    if full:
+        # D-273: ranges come from assumption ranges inside one model structure (limit 53).
+        out.append(["Ranges are parametric only, inside one model structure; structural alternatives can fall outside them "
+                    "(Model and Assumptions ", Lit("ref", "limit 53"), ")."])
+    if full and spec.state == "42" and (spec.scenario == "missing_middle_benchmark" or spec.bill == "hb2185" or spec.kind == "state"):
+        # D-273: the P1 trace audit's reality check (item ten), and why the developer-choice layer stays internal (limit 56).
+        out.append(["In the trace audit of the developer-choice layer, no duplex or fourplex cleared the return hurdle in any "
+                    "Pennsylvania county, even where such buildings are being permitted; production's missing-middle result rests on "
+                    "Portland's observed rate rather than on local returns, and the layer's results stay internal until it is rebuilt "
+                    "(Model and Assumptions ", Lit("ref", "limit 56"), ")."])
+    if full and spec.kind == "state":
+        # D-273: the baseline range mapping (limit 58); its test is deferred (Paul, 2026-10-22).
+        out.append(["Baseline ranges are measured as errors on the log of homes plus one but applied to the median without the added one, "
+                    "which shrinks ranges where the median is near zero; testing the consistent mapping is deferred (Model and Assumptions ",
+                    Lit("ref", "limit 58"), ", ", Lit("ref", "D-273"), ")."])
+    if full and spec.scenario == "tod_benchmark":
+        # D-273: the transit-oriented prior (limit 59).
+        out.append(["The transit-oriented rate's range rests mainly on Auckland's citywide upzoning (a strong market, not transit-specific) "
+                    "and gives little weight to the null results from Los Angeles's transit incentives and Chicago; the effect ramps in "
+                    "with no delay for entitlement or land prices, so the result likely leans high (Model and Assumptions ", Lit("ref", "limit 59"), ")."])
+    out.append(["Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Local fiscal effects "
+                "are not estimated." if not full else "Supply alone is not an affordability policy: the tool counts homes, not who can afford "
+                "them. Local fiscal effects (tax revenue, school and service costs) are not estimated."])
     return out
 
 
@@ -1027,7 +1083,7 @@ def mm_alternative_plain(posthoc: dict, fips: str) -> str:
             f"on any bill; beside a bill it is context, not that bill's own figure. No odds are shown for missing-middle results.")
 
 
-def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
+def mm_limits_note(c: Ctx, full: bool, portland: bool = True) -> list[list[Seg]]:
     """D-222: the missing-middle limits wherever its results are shown (full brief, Policy Scenario Comparison); the
     one-page brief carries a one-line pointer (R16)."""
     if not full:
@@ -1041,17 +1097,18 @@ def mm_limits_note(c: Ctx, full: bool) -> list[list[Seg]]:
     pc, pw = f"/retrocasts/{j}", f"/rows/{k}"
     return [
         [f"Missing-middle results likely run high (lever bias: {mm_lever_bias()}; Model and Assumptions ", Lit("ref", "limit 13"), "): ", t13,
-         f" (likely bias: {b13}). In the city retrocasts Portland's outcome, ", c.n("card", pc + "/actual", "int"),
+         f" (likely bias: {b13})", *([". In the city retrocasts Portland's outcome, ", c.n("card", pc + "/actual", "int"),
          " units in ", Lit("lim", "2–4"), " unit buildings, fell below its ", Lit("interval", "80%"), " range (central ",
          c.n("card", pc + "/forecast_80pct/p50", "int"), "; ", Lit("ref", "D-099"), "); part of the gap is measurement, since that count "
-         "misses much of what the model counts as middle housing (", Lit("ref", "E-074"), ", ", Lit("ref", "D-113"), ")."],
+         "misses much of what the model counts as middle housing (", Lit("ref", "E-074"), ", ", Lit("ref", "D-113"), ")."] if portland else
+         ["; the Portland retrocast figures are in the ranking table (", Lit("ref", "D-113"), ")."])],
         [t33, " (", Lit("ref", "limit 33"), "; ", Lit("ref", "E-107"), ", ", Lit("ref", "E-108c"), "): measured change ",
          c.n("power", pw + "/effect_share", "dp2"), " of the pre-period level of permits for ", Lit("lim", "2–4"), " unit buildings; expected effect over the minimum detectable effect ",
          c.n("power", pw + "/expected_over_mde_placebo", "dp2"), " on the placebo-distribution measure, which governs, and ",
          c.n("power", pw + "/expected_over_mde", "dp2"), " on the diagnostic measure."],
         ["Also simplified (Model and Assumptions ", Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), "): ",
          *[seg for i, (t, b) in enumerate(lims) for seg in ([*title_segs(t[0].lower() + t[1:]), f" (likely bias: {b})"] + (["; "] if i < 2 else ["."]))],
-         " ", t46, " (", Lit("ref", "limit 46"), "): correcting cost alone would raise results, so other defects dominate the overstatement "
+         " ", t46, " (", Lit("ref", "limit 46"), "): correcting it alone would raise results; other defects dominate the overstatement "
          "(no shared lot inventory, borrowed single-family uptake, existing-stock rents)."],
     ]
 
@@ -1062,8 +1119,20 @@ def k1_note(c: Ctx) -> list[Seg]:
     return ["The long-run literature (", c.n("k1", g + "/result/n", "int"), " US studies) puts the response of construction higher than the "
             "model's: a median of ", c.n("k1", g + "/result/median", "dp2"), " percent more homes for each percent of cost "
             "removed, against the model's median over its draws of ", c.n("k1", g + "/glassbox_range/median", "dp2"), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
-            " estimates, with different methods and only one reporting standard errors; they measure the response to price, not to "
-            "development cost; and fees partly fall back on land prices, which offsets part of the effect (", Lit("ref", "K7"), ")."]
+            " estimates, by different methods, one with standard errors; they measure the response to price, not to development cost; "
+            "fees partly fall back on land prices (", Lit("ref", "K7"), "). "
+            "σ, the spread of project returns, is the decisive input here and fails this check: its central value and the middle "
+            "nine-tenths of the model's responses lie below the lowest published estimate; σ is fitted across California counties, not "
+            "estimated as a cause; disclosed, not re-centred (Model and Assumptions ", Lit("ref", "limit 54"), ", ", Lit("ref", "D-273"), ")."]
+
+
+def parking_cost_note(c: Ctx) -> list[Seg]:
+    """D-273 (Paul, 2026-10-22: disclose, not re-centre): the parking headline reflects the median of the cost-per-space draws,
+    about twice the stated central cost (limit 55)."""
+    b = f"/parameters/{c.s['med'].v('/index')['parking_cost_per_space']}"
+    return ["The parking result reflects cost-per-space draws whose median, $", c.n("med", b + "/draw_median", "sig2"), ", is about twice the "
+            "stated central cost of a space, $", c.n("med", b + "/stated_central", "sig2"), "; at the stated central cost the result would be "
+            "much smaller. Disclosed, not re-centred (Model and Assumptions ", Lit("ref", "limit 55"), ")."]
 
 
 COST_CHANGE = ("parking_benchmark", "fee_benchmark", "approval_clock_scenario", "single_stair_scenario",
@@ -1073,7 +1142,8 @@ COST_CHANGE = ("parking_benchmark", "fee_benchmark", "approval_clock_scenario", 
 def over_side_note(fee: bool) -> list[Seg]:
     """D-228 (Paul, 2026-10-19: fee limits in both directions): what could make the cost-change results run high, shown
     beside the required understatement note."""
-    out: list[Seg] = ["They may also run high: no saving is taken up by land prices (Model and Assumptions limit forty-four)"]
+    out: list[Seg] = ["They may also run high: in an economy like the bust years, when the baseline ran high, they are likely overstated; "
+                      "no saving is taken up by land prices (Model and Assumptions limit forty-four); no regional household-growth limit caps them, only the county demand factor (Model and Assumptions limit eight)"]
     if fee:
         out += ["; and the fee benchmark's ", Lit("def", "$50,000"), " per home is above most documented Pennsylvania fees "
                 "(the documented-fee figure is beside the result)"]
@@ -1155,7 +1225,7 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
     have_inc = scenario is not None and c.s[r].has(f"{di}/scenarios") and scenario in c.s[r].v(f"{di}/scenarios")
     if scenario is not None and not have_inc and c.s[r].has(f"{di}/not_split/{escape_token(scenario)}"):
         return [("p", ["District results are not split for this lever: ", c.text(r, f"{di}/not_split/{escape_token(scenario)}"), "."])]
-    if scenario is not None and not have_inc and not c.s[r].has(f"{lr}/{escape_token(scenario)}"):
+    if scenario is not None and not have_inc:  # D-271: no district split, no district section (the balance counts are not assessed)
         return [("p", ["District results are not available for this lever: the run's district results cover the benchmark "
                        "scenarios, the ADU bills and the levers the run splits by district (district_increments)."])]
     if have_inc:
@@ -1165,14 +1235,14 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
         e181 = c.s[r].has(f"{di}/allocation_uncertainty/experiment") and c.s[r].v(f"{di}/allocation_uncertainty/experiment") == "E-181"
         how = ("shared out to its districts by where homes were built in the county in recent years, with a range from how far that rule missed "
                "before (in counties with a place the bill does not reach, only the districts outside that place). Each range is therefore a "
-               "county figure allocated by construction history, not an estimate placed where eligible lots or transit stops are. ") if e181 else (
+               "county figure allocated by construction history, not an estimate placed where eligible lots or transit stops are. The rule was "
+               "tested on all homes permitted, not on the homes a reform adds, so these ranges are likely too narrow (Model and "
+               "Assumptions limit fifty-seven). ") if e181 else (
                "shared out to its districts by population (the district balance's shares; in counties with a place the bill does not reach, "
                "only the population outside that place). Each range is therefore a county figure allocated from counties by population, not an "
                "estimate placed where eligible lots or transit stops are. ")
         out.append(("p", ["Homes the reform adds over the five forecast years in each legislative district: each county's added homes, draw by draw, "
-                          + how + "Balance = net household growth "
-                          "against new homes plus vacant homes returned to use over the same five years (negative = short of homes), under current law and with "
-                          "the reform; it is a count of homes and households, and it does not reflect tenure, prices or existing backlog. The districts with the "
+                          + how + "The districts with the "
                           "largest central figures are shown; every district is in the run file, and the app's district map covers the two ADU bills only. "
                           "Districts the reform does not reach show no homes added."]))
         adopted = bool(ADOPTED_DISTRICT_SPLIT) and c.s[r].has(f"{di}/allocation_uncertainty/experiment") \
@@ -1197,31 +1267,23 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
                 if det:
                     d2 = f"{b}/homes_added_five_year/adu_benchmark/homes_added_five_year"
                     row.append([*c.rng(r, d2)] if c.s[r].has(d2) and c.s[r].v(d2) else ["—"])
-                bal = lambda k: [c.n(r, f"{b}/balance_2027_2031/{k}/p50")] if c.s[r].has(f"{b}/balance_2027_2031/{k}") else ["—"]
-                row += [bal("current_law"), bal(escape_token(main))]
                 if reach:
                     row.append(reach_cell(c, ch, c.s[r].v(b + "/district")))
                 rows.append(row)
             heads = [[label[:-1].replace("districts", "district")], ["Homes added, ", Lit("interval", "80%"), " range"]] + ([["Detached ADUs alone"]] if det else []) + \
-                    [["Balance, current law (central)"], ["Balance, with this reform (central)"]] + ([["Reach"]] if reach else [])
+                    ([["Reach"]] if reach else [])
             out.append(("table", heads, rows, set(range(1, len(heads) - (1 if reach else 0)))))
         if reach:
             out += reach_district_blocks(c)
-    rows = []
-    for label, key in (("State House districts", "lower_districts"), ("State Senate districts", "upper_districts"), ("Counties", "counties")):
-        base_b = f"{lr}/baseline/central/{key}"
-        row = [[label], [c.n(r, base_b + "/short_term_shortage", "int"), " of ", c.n(r, base_b + "/areas", "int")]]
-        if scenario and c.s[r].has(f"{lr}/{escape_token(scenario)}"):
-            base_s = f"{lr}/{escape_token(scenario)}/central/{key}"
-            row.append([c.n(r, base_s + "/short_term_shortage", "int"), " of ", c.n(r, base_s + "/areas", "int")])
-        rows.append(row)
-    heads = [["Area"], ["Short of homes, current law"]] + ([["Short of homes, with this reform"]] if scenario and c.s[r].has(f"{lr}/{escape_token(scenario)}") else [])
-    split_note = (" These counts share each county's figure over all its districts by population, including places the bill does not "
-                  "reach; the district table above does not." if have_inc and c.s[r].has("/excluded_places/places") and c.s[r].v("/excluded_places/places") else "")
-    out += [("p", ["Count of districts and counties short of homes over the five years (central release speed); a reform adds few homes "
-                   "next to household growth in most districts, so these counts can be the same with and without it." + split_note]),
-            ("table", heads, rows, {1, 2})]
+    # D-246, D-271: the five-year balance of homes against households is not assessed, so no district balance and no
+    # count of areas short of homes is shown, only the measure's name and why.
+    out.append(("p", BALANCE_NOT_ASSESSED))
     return out
+
+
+BALANCE_NOT_ASSESSED: list[Seg] = ["Shortage balance by district and county (household growth against new homes over the five years): not assessed. "
+                                   "The five-year market balance failed its registered sanity check (", Lit("ref", "D-246"), "), so no balance and no "
+                                   "count of districts or counties short of homes is shown."]
 
 
 def reach_cell(c: Ctx, ch: str, district: str) -> list[Seg]:
@@ -1306,14 +1368,38 @@ def lever_check(block: str) -> str:
     return LEVER_CHECK_WORDS[oos].replace("{extra}", LEVER_EXTRA.get(block, ""))
 
 
-def tested_how(spec: Spec) -> list[Seg]:
+def back_tested(spec: Spec) -> bool:
+    """D-271 (Paul, 2026-10-22): the result's method was back-tested: the current-law baseline (state brief), or a
+    scenario whose mechanism has retrocasts in the app's display rules (as tested_how reads them). Odds are shown only
+    then; every other result shows its range alone."""
+    if spec.kind == "state":
+        return True
+    rules = load_json(ROOT / DISPLAY_RULES)["confidence"]["validation"]
+    mech = rules["scenario_mechanism"].get(spec.scenario if spec.kind != "lever" else spec.block)
+    return bool(mech and rules["mechanisms"].get(mech, {}).get("retrocasts"))
+
+
+def override_clause(which: str, full: bool = True, city: bool = False) -> list[Seg]:
+    """D-273 (from D-252): the scored retrocasts ran with override settings, not production's; rerunning them on production
+    settings is deferred and disclosed (Paul, 2026-10-22). The one-page Brief carries the short form (R16)."""
+    if not full:
+        return [which, " used override settings, not production's (", Lit("ref", "D-252"), ")."]
+    if city:  # Paul (2026-10-22): rerunning the city retrocasts on production settings is deferred
+        return [which, " ran with retrocast override settings, not production's (", Lit("ref", "D-252"), "); rerunning the city cases on "
+                "production settings is deferred (", Lit("ref", "D-273"), "), so no past reform has been scored on production's own settings."]
+    return [which, " ran with retrocast override settings, not production's (", Lit("ref", "D-252"), "), so no past reform has been "
+            "scored on production's own settings."]
+
+
+def tested_how(spec: Spec, full: bool = True) -> list[Seg]:
     """D-228: how this scenario's method was tested, from the records: the retrocasts the app's display rules map to its
     mechanism (app/display_rules.json, the calibration card's cases), or a plain "not back-tested"."""
     if spec.kind == "state":
         return ["How tested: the current-law baseline is back-tested on revised historical data for past years in every state "
                 "(docs/HUMMING.md). Of the five reforms, the ADU and missing-middle methods were back-tested the same way around past "
                 "reforms and scored on what followed, every one used in tuning (calibration card); the parking, transit and fee methods are "
-                "not back-tested. Revised historical data means some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), ")."]
+                "not back-tested. Revised historical data means some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). ",
+                *override_clause("The ADU and missing-middle retrocasts", full, city=True)]
     rules = load_json(ROOT / DISPLAY_RULES)["confidence"]["validation"]
     key = spec.scenario if spec.kind != "lever" else spec.block
     mech = rules["scenario_mechanism"].get(key)
@@ -1321,11 +1407,12 @@ def tested_how(spec: Spec) -> list[Seg]:
     if cases:
         names = [RETRO_NAMES[k] for k in cases]
         return ["How tested: back-tested on revised historical data around past reforms and scored on what followed (", ", ".join(names),
-                "); every one was used in tuning, so none is an independent test (calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), ")."]
+                "); every one was used in tuning, so none is an independent test (calibration card); some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). ",
+                *override_clause("Those retrocasts", full, city=mech == "missing_middle")]
     if spec.block == "lot_size_cap_scenario":
         return ["How tested: the split channel's mechanism was back-tested on revised historical data around Houston's minimum lot size "
                 "(a case used in tuning, so not an independent test; calibration card; some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project, vintage audit, ", Lit("ref", "D-245"),
-                "); the new-subdivision channel is not back-tested. ", lever_check(spec.block)]
+                "); the new-subdivision channel is not back-tested. ", *override_clause("The Houston retrocast", full), " ", lever_check(spec.block)]
     if spec.kind == "lever":
         return ["How tested: not back-tested; no past reform isolates this lever. ", lever_check(spec.block)]
     return ["How tested: not back-tested; no past reform has been scored for this scenario."]
@@ -1336,13 +1423,16 @@ def method_tested() -> list[tuple]:
                    "that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); "
                    "some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). Results "
                    "against published studies are labelled literature benchmark; designers knew the published conclusion "
-                   "(docs/LITERATURE-BENCHMARKS.md)."])]
+                   "(docs/LITERATURE-BENCHMARKS.md). The fresh cases (Raleigh, Grand Rapids) are to be scored under the original "
+                   "fresh-case rule (", Lit("ref", "D-083"), "), with validation protocol two shown beside it; their difference-in-differences "
+                   "gate (", Lit("ref", "D-084"), ") is kept as registered, and its design tends toward \"inconclusive\": its pre-trend test compares the largest "
+                   "pre-reform swing over a long window, often spanning a housing bust, with half the smallest post-reform effect, which "
+                   "few cases pass (", Lit("ref", "D-273"), ")."])]
 
 
 def editable() -> list[tuple]:
-    return [("p", ["Editable assumptions: every parameter sits in assumptions/ with its value, range, source and evidence "
-                   "label (sourced, derived, judgment, rule or setting). Pin one with the flag --set <id>=<value> added to the "
-                   "command above, then rerun; the run ID changes with any edit."])]
+    return [("p", ["Editable assumptions: every parameter is in assumptions/ with its value, range, source and evidence label. "
+                   "Pin one with --set <id>=<value> on the command above and rerun; the run ID changes with any edit."])]
 
 
 def subject_phrase(c: Ctx, spec: Spec) -> list[Seg]:
@@ -1394,20 +1484,24 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
 
     subject = subject_phrase(c, spec)
     opener = "Relative to no conversion programme" if spec.block == "office_conversion_scenario" else "Relative to current law"
+    tested = back_tested(spec)
     if c.s[r].v(base + "/p50") == 0:
-        head = [opener + ", the estimate is no added homes in at least ", c.odds(r, base + "/quantiles/p50", "odds_qle"),
-                " simulated futures. The ", Lit("interval", "80%"), " range is ", *c.rng(r, base), f" homes in {st} over ",
+        # D-271: odds wording only for a back-tested result
+        lead = [opener + ", the estimate is no added homes in at least ", c.odds(r, base + "/quantiles/p50", "odds_qle"),
+                " simulated futures. "] if tested else [opener + ", the central estimate is no added homes. "]
+        head = [*lead, "The ", Lit("interval", "80%"), " range is ", *c.rng(r, base), f" homes in {st} over ",
                 *years(c), " ", *subject, " (not building permits)."]
     else:
         head = headline(c, r, base, subject, noun, opener)
     # D-228 (Paul, C1): missing-middle results carry no odds line (the model's percentiles overstate certainty where the
     # results likely run high); the held E-074 median is shown beside the headline instead, as an alternative not adopted.
-    odds = mm_alternative(c) if spec.scenario == "missing_middle_benchmark" else odds_line(c, r, base, measure)
+    # D-271 (Paul, 2026-10-22): no odds line for a result that is not back-tested; the range above stands alone.
+    odds = mm_alternative(c) if spec.scenario == "missing_middle_benchmark" else odds_line(c, r, base, measure) if tested else []
     ctx_line = baseline_context(c, r, base) if spec.kind != "lever" or spec.block not in ("manufactured_housing_scenario", "office_conversion_scenario") else \
         ["These homes are outside the building-permit count; current-law permits over the same years are ", *c.rng("run", "/baseline/five_year_total"), "."]
     meta = meta_line(c, spec)
     panel = decisive_panel(c, spec, r, i)
-    panel_brief = decisive_panel(c, spec, r, i, median=False)  # D-230: the input median is in the full brief (R16 one page)
+    panel_brief = ("p", decisive_line(c, spec, r, i))  # D-271 (A5): one line on the one-page brief; the panel is in the full brief
     limits = limits_for(c, spec, r, False)
 
     brief = Doc(title, rels, "brief")
@@ -1417,12 +1511,13 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
         brief.add("p", mm_caution(c), "caution")
     if spec.scenario == "fee_benchmark":
         brief.add("p", fee_basis(c, r))
-    brief.add("p", odds)
+    if odds:
+        brief.add("p", odds)
     if spec.bill == "hb2185":
         brief.add("p", reach_uncertain_share(c))
     brief.add("p", ctx_line)
     brief.add("p", ["Why: " + why])
-    brief.add("p", tested_how(spec))
+    brief.add("p", tested_how(spec, full=False))
     extra_brief_lines(c, spec, brief)
     if spec.bill not in ("hb2186", "sb1346", "hb2185"):  # bill briefs carry it inside their pointer line (R16)
         brief.add("p", lens_brief_line(c, spec))
@@ -1468,7 +1563,7 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     for b in lens_blocks(c, spec):
         full.add(*b)
     if spec.bill in ("hb2186", "sb1346"):
-        full.add("h2", ["Durability: loopholes side by side"])
+        full.add("h2", ["Durability: limiting practices side by side"])
         full.add("p", durability_line(c, spec))
         for b in durability_blocks(c, spec):
             full.add(*b)
@@ -1577,8 +1672,8 @@ def extra_brief_lines(c: Ctx, spec: Spec, doc: Doc) -> None:
         # R16 (one page): the one-page brief points to the full brief, which carries the summary line and the table.
         durability_check(c)
         # D-237 (V6): the five-lens strip shares this pointer line, so the page stays within its one-page limit (R16).
-        doc.add("p", ["Full brief: durability where ", c.text("bill", "/bill"), " and ", c.text("bill2", "/bill"), " differ (loophole "
-                      "scan; not legal advice). ", *lens_brief_line(c, spec)])
+        doc.add("p", ["Full brief: durability where ", c.text("bill", "/bill"), " and ", c.text("bill2", "/bill"), " differ (scan "
+                      "of limiting practices; not legal advice). ", *lens_brief_line(c, spec)])
     if spec.bill == "hb2185":
         mm = ptr("scenarios", scen_index(c, "compare", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
         doc.add("p", ["The run allows up to ", c.n("bill", "/overlay/set/middle_max_units", "exact"), " homes per building and "
@@ -1626,7 +1721,7 @@ def durability_line(c: Ctx, spec: Spec) -> list[Seg]:
         if "caveat" in d:
             seg += ["; ", c.text("dur", b + "/caveat")]
         items += (["; "] if items else []) + seg
-    return ["Durability, where the two ADU bills differ (loophole scan of both bills' text; not legal advice): ", *(items or ["no difference"]),
+    return ["Durability, where the two ADU bills differ (scan of both bills' text for limiting practices; not legal advice): ", *(items or ["no difference"]),
             ". Side-by-side table and homes at stake below."]
 
 
@@ -1643,7 +1738,7 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
                 cell += [" (", c.text("dur", f"/rows/{j}/{k}/section"), ")"]
             cells.append(cell)
         rows.append([[c.text("dur", f"/rows/{j}/label")], *cells, [c.text("dur", f"/rows/{j}/grade")]])
-    heads = [["Loophole"], [c.text("dur", "/bills/0/bill"), " ", c.text("dur", "/bills/0/version")], [c.text("dur", "/bills/1/bill"), " ", c.text("dur", "/bills/1/version")], ["Evidence grade"]]
+    heads = [["Limiting practice"], [c.text("dur", "/bills/0/bill"), " ", c.text("dur", "/bills/0/version")], [c.text("dur", "/bills/1/bill"), " ", c.text("dur", "/bills/1/version")], ["Evidence grade"]]
     est = []
     for j, e in enumerate(c.s["dur"].v("/estimates")):
         b = f"/estimates/{j}"
@@ -1655,12 +1750,12 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
         est.append([c.text("dur", b + "/bill"), ", ", c.text("dur", b + "/label"), ": ", c.n("dur", b + "/p50"), " homes at stake over five years (",
                     *label, c.n("dur", b + "/p10"), "–", c.n("dur", b + "/p90"), "); ", c.text("dur", b + "/status"), " (pushes it ", *why, ")",
                     "; run ", *join([c.text("dur", f"{b}/runs/{k}/run_id") for k in range(len(e["runs"]))], " and "), "."])
-    return [("p", ["Each bill's text was scanned for the loophole types in the law package's library: practices other states' legislatures "
+    return [("p", ["Each bill's text was scanned for the limiting-practice types in the law package's library: practices other states' legislatures "
                    "have since prohibited (snapshot ", c.text("dur", "/as_of"), "). The evidence grade is shown for each: an enacted prohibition "
-                   "shows that a legislature acted against a practice, not how often towns used it. A loophole is closed or partly open where the "
+                   "shows that a legislature acted against a practice, not how often towns used it. A practice is closed or partly open where the "
                    "bill's own text addresses it; the section is shown. This describes effects and tradeoffs; it is not legal advice."]),
             ("table", heads, rows, set()),
-            ("p", ["Homes at stake where a loophole stays open (model estimates from the bills' own runs):"]),
+            ("p", ["Homes at stake where a practice stays open (model estimates from the bills' own runs):"]),
             ("ul", est)]
 
 
@@ -1806,13 +1901,13 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     brief.add("p", odds)
     brief.add("p", ["Why: each county's recent permit level is carried forward with its own past swings, under the stated "
                     "economy; each reform adds homes from eligible sites, the share that pays off and uptake seen after real reforms."])
-    brief.add("p", tested_how(spec))
+    brief.add("p", tested_how(spec, full=False))
     brief.add("table", *table)
     brief.add("p", lens_brief_line(c, spec))
     brief.add("h2", ["Limits next to the number"])
     brief.add("ul", limits)
     brief.add("p", conditions_line(c))
-    brief.add(*panel)
+    brief.add("p", decisive_line(c, spec, r, None))  # D-271 (A5): one line; the panel is in the full brief
     brief.add("p", reproduce_line(c, "full.html"), "meta")
 
     full = Doc(title, rels, "full")
@@ -1843,7 +1938,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     for b in lens_blocks(c, spec):
         full.add(*b)
     if spec.bill in ("hb2186", "sb1346"):
-        full.add("h2", ["Durability: loopholes side by side"])
+        full.add("h2", ["Durability: limiting practices side by side"])
         full.add("p", durability_line(c, spec))
         for b in durability_blocks(c, spec):
             full.add(*b)
@@ -1891,9 +1986,9 @@ ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth"]
 PSC_NOTES = {
     "adu_benchmark": "Uptake outside California is the least certain input.",
     "missing_middle_benchmark": "Ran high in the city retrocasts, so it likely leans over.",
-    "tod_benchmark": "No back-test of its own; rail and light-rail stations only, so frequent-bus corridors are left out.",
-    "parking_benchmark": "Likely understated in an expansion: it inherits the baseline's low bias (note below).",
-    "fee_benchmark": "Likely understated in an expansion: it inherits the baseline's low bias (note below).",
+    "tod_benchmark": "No back-test of its own; rail and light-rail stations only, so frequent-bus corridors are left out. Its rate rests mainly on Auckland, so it likely leans high.",
+    "parking_benchmark": "Likely understated in an expansion and overstated in a downturn: it inherits the baseline's bias (note below).",
+    "fee_benchmark": "Likely understated in an expansion and overstated in a downturn: it inherits the baseline's bias (note below).",
 }
 
 
@@ -1956,7 +2051,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
             hashes += ([", " if hashes else ""] + [c.n(k, mh, "str", code=True)])
     doc.add("p", ["Glassbox · runs ", c.n("run", "/run_id", "str", code=True), " (Pennsylvania) and ", c.n("nh", "/run_id", "str", code=True),
                   " (New Hampshire), model code ", c.n("run", mh, "str", code=True), *([" (bill runs: earlier code ", *hashes, ")"] if hashes else []),
-                  " · outcome: ", c.text("run", "/outcome"), " · figures are replaced by the frozen model's at the "
+                  " · reproduce: each full brief's command · outcome: ", c.text("run", "/outcome"), " · figures are replaced by the frozen model's at the "
                   "Model Freeze [updates at freeze]"], "meta")
     doc.add("p", ["Relative to current law, " + name(order[0]) + " has the largest central estimate in Pennsylvania and " + name(order[-1])
                   + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect."], "headline")
@@ -1984,16 +2079,16 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("p", ["Ranked by the Pennsylvania central estimate. " + (
         "New Hampshire's order is the same." if order_nh == order else
         "In New Hampshire the order is " + ", ".join(name(k).removeprefix("the ") for k in order_nh) + ".")
-        + " Confidence follows the app's published label rules: the lowest of range width, data quality and checks against past reforms."])
+        + " Confidence: the lowest of range width, data quality and checks against past reforms (the app's label rules)."])
     doc.add("p", ["Note on the parking and fee results. ", *understatement_note(c), " ", *over_side_note(True)])
     doc.add("p", k1_note(c))
     shp: list[Seg] = []
     for k, (run, scen) in enumerate([("pa", "fee_benchmark"), ("pa", "parking_benchmark"), ("pa", "adu_benchmark"), ("pa_hb2186", "adu_all_types_scenario"),
                                      ("pa", "missing_middle_benchmark"), ("pa_hb2185", "missing_middle_benchmark"), ("pa", "tod_benchmark")]):
         shp += [", " if k else "", SHAPE_WHAT[scen] if run not in ("pa_hb2185", "pa_hb2186") else c.text(f"bill_{run[3:]}", "/bill"), " "] + shape_change(c, run, scen)
-    doc.add("p", ["Decisive assumption, sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). Where σ's draws sit, not only its "
-                  "stated centre, moves the medians: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " instead of the production triangle, "
-                  "Pennsylvania's medians move by ", *shp, ". A sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."])
+    # D-271 (Paul, A5): the comparison's paragraphs are trimmed to meet its page limit at the earlier type size
+    doc.add("p", ["Sensitivity, σ shape (", Lit("ref", "E-166"), ", not adopted): with σ drawn from a lognormal instead of the production "
+                  "triangle, Pennsylvania's medians move by ", *shp, "; a sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."])
     doc.add("h3", ["Pennsylvania bills"])
     adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
     mm = ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
@@ -2020,45 +2115,44 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                   "), outside every figure above."])
 
     doc.add("h2", ["What Drives the Differences"])
-    doc.add("p", ["Two kinds of reform. The ADU, missing-middle and transit-oriented benchmarks open new sites: their results depend on "
-                  "how many lots qualify, the share of projects that pay off there and the uptake seen after real reforms elsewhere. "
-                  "The parking and fee benchmarks lower costs for homes current law already allows, so they scale with the baseline."])
+    doc.add("p", ["Two kinds of reform: the ADU, missing-middle and transit-oriented benchmarks open new sites; the parking and fee "
+                  "benchmarks lower costs for homes current law already allows, so they scale with the baseline."])
     doc.add("ul", [[SCEN[k]["title"], ": ", SCEN[k]["why"]] for k in order])
-    doc.add("p", [*conditions_line(c), " Under the downturn economy the ADU, missing-middle and transit-oriented results include the "
-                  "recession stress path (", Lit("ref", "E-043"), "), a stress assumption, not a fitted relationship."])
+    doc.add("p", [*conditions_line(c)])  # D-271 (A5): the downturn economy is not shown here; its note is in the app and briefs
 
     doc.add("h2", ["Which Assumptions Matter Most"])
-    doc.add("p", ["For each benchmark, the input whose low and high settings move the Pennsylvania central estimate most, with the "
-                  "other inputs varying:"])
+    doc.add("p", ["The input that moves each Pennsylvania central estimate most at its low and high settings (others varying):"])
     trow = []
     for k in order:
         t = ptr("sensitivity", "scenarios", SCEN[k]["sens"], "tornado", 0)
         trow.append([[SCEN[k]["title"]], [c.text("run", t + "/label")], [c.n("run", t + "/result_at_low")], [c.n("run", t + "/result_at_high")]])
     doc.add("table", [["Benchmark"], ["Decisive input"], ["Central at its low setting"], ["Central at its high setting"]], trow, {2, 3})
-    doc.add("p", [("Changing one decisive input alone can reverse these neighbours in the ranking: " + "; ".join(swaps) + ". "
+    doc.add("p", [("One decisive input alone can swap neighbours in the ranking: " + "; ".join(swaps) + ". "
                    if swaps else "No single decisive input reverses neighbours in the ranking on its own. ")
-                  + "Each input's evidence label (sourced, derived or judgment) and its other swings are in the full briefs."])
+                  + "Evidence labels and other swings: full briefs."])
 
     doc.add("h2", ["What the Tool Cannot Say"])
     doc.add("ul", [
         ["Supply alone is not an affordability policy: the tool counts homes likely to be permitted, not who can afford them; rent "
          "and price effects are only an indirect range borrowed from published studies."],
-        ["Whether these reforms work as estimated: no scored retrocast's reform effect yet separates from its placebos (",
-         Lit("ref", "limit 32"), "), and the cases scored so far were used in tuning. Fresh cases are scored at the freeze [updates at freeze]."],
-        ["How the literature compares, beyond a check: results against published studies are each labelled literature benchmark; "
-         "designers knew the published conclusion. ", Lit("ref", "T2"), " (Chicago transit-oriented upzoning) is the transit-upzoning "
-         "scenario's first test; ", Lit("ref", "T9"), " (supply elasticities by metro) is uninformative by construction: the model's supply response is nearly the same in every metro, so its flag says little about the published elasticities."],
+        ["Whether these reforms work as estimated: no scored retrocast's effect yet separates from its placebos (",
+         Lit("ref", "limit 32"), "); the scored cases were used in tuning and ran with override settings, rerun on production's "
+         "deferred (", Lit("ref", "D-273"), "). Fresh cases are scored at the freeze [updates at freeze] under the original rule, protocol "
+         "two beside it; their difference-in-differences gate tends toward \"inconclusive\"."],
+        ["Uncertainty outside the model's structure: every range is parametric only, so another reasonable structure can land outside it (",
+         Lit("ref", "limit 53"), "). The parking result rests on cost-per-space draws whose median is about twice the stated central cost (",
+         Lit("ref", "limit 55"), "); like σ, it is disclosed, not re-centred."],
+        ["How the literature compares: results against published studies are labelled literature benchmark, and designers knew the "
+         "published conclusion. ", Lit("ref", "T2"), " (Chicago transit-oriented upzoning) is the transit scenario's first test; ", Lit("ref", "T9"),
+         " (supply elasticities by metro) is uninformative by construction, since the model's response is nearly the same in every metro."],
         ["County and place detail for ADUs: those ranges are too narrow on the low side, and the county-to-county term (",
          Lit("ref", "E-065"), ") was adopted after seeing results, so its scores are exploratory, not confirmatory."],
         ["Where homes move from: building is counted where it happens and is not netted against places that do not reform; "
          "fiscal effects, displacement and who lives in the new homes are not estimated."],
-        ["The economy ahead: Glassbox compares policies under a chosen economy; it does not forecast the housing cycle."],
-        *mm_limits_note(c, True),
-        ["Votes or legislators: results describe places, never a member's position or record. Permits are not completions."],
+        *mm_limits_note(c, True, portland=False),  # D-271 (A5): the table's caution already states the Portland figures
+        ["Votes: results describe places, never a member's position or record."],
     ])
-    doc.add("p", ["Every figure here is an anchor to a committed run, bill or validation file, checked by the Rules Gate. Reproduce: ",
-                  c.n("run", "/reproduce/command", "str", code=True), " and ", c.n("nh", "/reproduce/command", "str", code=True),
-                  ". Full briefs for each reform, bill and lever: docs/generated/."], "meta")
+    # D-271 (A5): the reproduce commands are in each full brief and the header names the runs, so no closing line here
     return doc
 
 
@@ -2102,10 +2196,20 @@ def lens_strip(c: Ctx, i: int) -> list[Seg]:
     return out
 
 
+def lenses_interim(c: Ctx, i: int) -> bool:
+    """D-271: true while any lens of the result is on interim basis or uncolored; then no red lens is not "no bottleneck"."""
+    return any(x["basis"] != "full" or x["outcome"].startswith("interim") or x["outcome"] == "not assessed"
+               for x in c.s["lens"].v(f"/results/{i}/strip"))
+
+
+def no_bottleneck(c: Ctx, i: int) -> str:
+    return "not assessed (interim lenses)" if lenses_interim(c, i) else "none"
+
+
 def lens_bottleneck(c: Ctx, i: int, band: bool = True) -> list[Seg]:
     b = f"/results/{i}/bottleneck"
     if c.s["lens"].v(b + "/lens") is None:
-        return ["Bottleneck: none (no lens is red)."]
+        return ["Bottleneck: not assessed (interim lenses)."] if lenses_interim(c, i) else ["Bottleneck: none (no lens is red)."]
     out: list[Seg] = ["Bottleneck: ", c.text("lens", b + "/label")]
     if not band:
         return out + ["."]
@@ -2122,7 +2226,7 @@ def lens_brief_line(c: Ctx, spec: Spec, short: bool = False) -> list[Seg]:
                 "build it): each benchmark reform's checks and bottleneck are in the full brief."]
     i = lens_results(c, spec)[0]
     b = f"/results/{i}/bottleneck"
-    tail: list[Seg] = ["none"] if c.s["lens"].v(b + "/lens") is None else [c.text("lens", b + "/label")]
+    tail: list[Seg] = [no_bottleneck(c, i)] if c.s["lens"].v(b + "/lens") is None else [c.text("lens", b + "/label")]
     if short:
         return ["Five lenses: bottleneck ", *tail, "; strip and checks in the full brief."]
     return ["Five lenses: ", *lens_strip(c, i), "; bottleneck ", *tail, " (full brief)."]
@@ -2132,7 +2236,8 @@ LENS_INTRO = ("Each result is reviewed through the five tests a housing project 
               "the site handle it (Site), does the market want it (Market), can it be funded (Money), and will anyone choose to "
               "build it (Builder). Each check is calculated from published model and law outputs against a documented "
               "threshold; none is a forecast or a recommendation. Money and Builder are on interim basis until the "
-              "developer-choice layer is adopted. The bottleneck is the earliest red lens, or the most severe where several are red.")
+              "developer-choice layer is adopted. The Site test reads lot size only: slope, wetlands and other terrain limits are not "
+              "assessed. The bottleneck is the earliest red lens, or the most severe where several are red.")
 
 
 def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
@@ -2199,7 +2304,8 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
             out.append(("p", ["Other levers in the library that address it, with no paired run: ",
                               *join([c.text("lens", f"/results/{i}/options/{k}/label") for k in rest], "; "), "."]))
     d = f"/results/{i}/district_bottlenecks"
-    lens_names = (("rules", "Rules"), ("site", "Site"), ("market", "Market"), ("money", "Money"), ("builder", "Builder"), ("none", "no bottleneck"))
+    lens_names = (("rules", "Rules"), ("site", "Site"), ("market", "Market"), ("money", "Money"), ("builder", "Builder"),
+                  ("none", "no red lens, bottleneck not assessed (interim lenses)" if lenses_interim(c, i) else "no bottleneck"))
     for ch, name in (("lower", "House"), ("upper", "Senate")):
         if sum(c.s["lens"].v(f"{d}/{ch}").values()):
             segs: list[Seg] = [f"{name} districts by bottleneck: "]

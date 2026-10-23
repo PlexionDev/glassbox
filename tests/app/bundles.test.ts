@@ -71,7 +71,7 @@ test("share gap between the run's district shares and the block crosswalk", () =
   assert.deepEqual(shareGap(lr, { senate: { "001": { "42001": 0.52, "42003": 0.01 } }, house: {} }), { max: 0.020000000000000018, pairs: 2, at: "senate 001, county 42001" });
 });
 
-test("district figures (D-205) come from the run's district_increments: own percentiles, detached line, balance, pointer, not-reached", () => {
+test("district figures (D-205) come from the run's district_increments: own percentiles, detached line, pointer, not-reached; no balance (D-246)", () => {
   const r = (a: number, b: number, c: number) => ({ p10: a, p50: b, p90: c });
   const row = (d: string, all: ReturnType<typeof r> | null, det: ReturnType<typeof r> | null) => ({ district: d,
     homes_added_five_year: { adu_all_types: { reached: !!all, homes_added_five_year: all }, adu_benchmark: { reached: !!det, homes_added_five_year: det } },
@@ -84,7 +84,8 @@ test("district figures (D-205) come from the run's district_increments: own perc
   assert.deepEqual(f.districts.house["181"], r(0, 0, 0));
   assert.equal(f.detail.house["181"]!.reached, false);
   assert.deepEqual(f.detail.house["001"]!.detached, r(1, 2, 3));
-  assert.deepEqual(f.detail.senate["01"]!.balance_with, r(-8, -4, 0));
+  assert.equal("balance_with" in f.detail.senate["01"]!, false, "the not-assessed balance is not carried (D-246)");
+  assert.equal("balance_current_law" in f.detail.senate["01"]!, false);
   assert.equal(f.detail.house["001"]!.source, "/district_increments/lower/0/homes_added_five_year/adu_all_types");
   assert.equal(f.perDraw, true);
   assert.equal(districtFigures(run, "adu_benchmark").perDraw, false, "a scenario the run did not check is not marked checked");

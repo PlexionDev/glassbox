@@ -12,7 +12,7 @@
   "job_postings": "Indeed Job Postings Index, seasonally adjusted, 1 Feb 2020 = 100; change in index points over about one year",
   "expected_home_price_change": "median expected change in home prices over the next 12 months, percent (SCE, monthly)",
   "behind_on_housing_payments": "percent of adults in renter or mortgaged-owner households not caught up on last month's payment (computed from HPS Housing Tables 1a and 1b)",
-  "article_views": "English Wikipedia page views of the article, last 12 complete months; change versus the 12 months before, percent",
+  "article_views": "English Wikipedia page views of the article, last 12 complete months; change versus the 12 months before, percent. Views fell in every state shown over this window, a platform-wide decline rather than a local signal",
   "probability_of_buying_3y": "median reported percent chance of buying a home within three years (SCE Housing Survey)"
  },
  "national": {
@@ -67,7 +67,7 @@
   "behind_on_housing_payments": {
    "value": 9.5,
    "date": "2024-08-20 to 2024-09-16",
-   "note": "survey ended September 2024",
+   "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
    "source": "census_household_pulse"
   }
  },
@@ -93,7 +93,7 @@
     "behind_on_housing_payments": {
      "value": 11.1,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -125,7 +125,7 @@
     "behind_on_housing_payments": {
      "value": 8.9,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -157,7 +157,7 @@
     "behind_on_housing_payments": {
      "value": 6.4,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -189,7 +189,7 @@
     "behind_on_housing_payments": {
      "value": 8.2,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -221,7 +221,7 @@
     "behind_on_housing_payments": {
      "value": 9.7,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -253,7 +253,7 @@
     "behind_on_housing_payments": {
      "value": 8.3,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -285,7 +285,7 @@
     "behind_on_housing_payments": {
      "value": 7.8,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -317,7 +317,7 @@
     "behind_on_housing_payments": {
      "value": 13.4,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -349,7 +349,7 @@
     "behind_on_housing_payments": {
      "value": 4.8,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -381,7 +381,7 @@
     "behind_on_housing_payments": {
      "value": 11.9,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -413,7 +413,7 @@
     "behind_on_housing_payments": {
      "value": 12.0,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -445,7 +445,7 @@
     "behind_on_housing_payments": {
      "value": 9.6,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -477,7 +477,7 @@
     "behind_on_housing_payments": {
      "value": 4.1,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -509,7 +509,7 @@
     "behind_on_housing_payments": {
      "value": 11.8,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -541,7 +541,7 @@
     "behind_on_housing_payments": {
      "value": 9.9,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -573,7 +573,7 @@
     "behind_on_housing_payments": {
      "value": 6.1,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -605,7 +605,7 @@
     "behind_on_housing_payments": {
      "value": 5.1,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -637,7 +637,7 @@
     "behind_on_housing_payments": {
      "value": 5.4,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -669,7 +669,7 @@
     "behind_on_housing_payments": {
      "value": 8.4,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -701,7 +701,7 @@
     "behind_on_housing_payments": {
      "value": 9.5,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -733,7 +733,7 @@
     "behind_on_housing_payments": {
      "value": 9.7,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -765,7 +765,7 @@
     "behind_on_housing_payments": {
      "value": 7.8,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -797,7 +797,7 @@
     "behind_on_housing_payments": {
      "value": 5.9,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -829,7 +829,7 @@
     "behind_on_housing_payments": {
      "value": 17.7,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -861,7 +861,7 @@
     "behind_on_housing_payments": {
      "value": 4.7,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -893,7 +893,7 @@
     "behind_on_housing_payments": {
      "value": 7.1,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -925,7 +925,7 @@
     "behind_on_housing_payments": {
      "value": 7.1,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -957,7 +957,7 @@
     "behind_on_housing_payments": {
      "value": 6.8,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -989,7 +989,7 @@
     "behind_on_housing_payments": {
      "value": 12.8,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1021,7 +1021,7 @@
     "behind_on_housing_payments": {
      "value": 8.6,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1053,7 +1053,7 @@
     "behind_on_housing_payments": {
      "value": 12.9,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1085,7 +1085,7 @@
     "behind_on_housing_payments": {
      "value": 6.3,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1117,7 +1117,7 @@
     "behind_on_housing_payments": {
      "value": 7.4,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1149,7 +1149,7 @@
     "behind_on_housing_payments": {
      "value": 7.4,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1181,7 +1181,7 @@
     "behind_on_housing_payments": {
      "value": 6.8,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1213,7 +1213,7 @@
     "behind_on_housing_payments": {
      "value": 10.5,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1245,7 +1245,7 @@
     "behind_on_housing_payments": {
      "value": 11.0,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1277,7 +1277,7 @@
     "behind_on_housing_payments": {
      "value": 8.2,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1309,7 +1309,7 @@
     "behind_on_housing_payments": {
      "value": 7.2,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1341,7 +1341,7 @@
     "behind_on_housing_payments": {
      "value": 11.2,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1373,7 +1373,7 @@
     "behind_on_housing_payments": {
      "value": 12.4,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1405,7 +1405,7 @@
     "behind_on_housing_payments": {
      "value": 8.0,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1437,7 +1437,7 @@
     "behind_on_housing_payments": {
      "value": 6.7,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1469,7 +1469,7 @@
     "behind_on_housing_payments": {
      "value": 10.9,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1501,7 +1501,7 @@
     "behind_on_housing_payments": {
      "value": 7.8,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1533,7 +1533,7 @@
     "behind_on_housing_payments": {
      "value": 6.4,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {
@@ -1565,7 +1565,7 @@
     "behind_on_housing_payments": {
      "value": 7.9,
      "date": "2024-08-20 to 2024-09-16",
-     "note": "survey ended September 2024",
+     "note": "one survey cycle, the last (survey ended September 2024); shown without a standard error; adults who did not report are left out",
      "source": "census_household_pulse"
     },
     "article_views": {

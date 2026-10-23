@@ -4,7 +4,7 @@
 
 Glassbox estimates how many homes a housing reform is likely to add over five years — as a range with odds, never a single number — shows the calculation behind every number, lets you see and change every assumption, and is tested against places where the answer is known. Pennsylvania is the showcase state; the method runs for any state on national data.
 
-> **Status:** Phase 2 (Core model) is complete; Phase 3 (Evidence: cross-validation, retrocasts) and the hazard-cost layer are in progress. Phased plan: [CLAUDE.md](CLAUDE.md) §8. The web app arrives in the Experience phase.
+> **Status (2026-10-22):** Phases 1-2 are complete. Phase 3 (Evidence) is closing toward the model freeze, and the legislative layer (Pennsylvania bills, district results), the briefs and the web app (`app/`) are built on the pre-freeze model. Every published figure is replaced by the frozen model's at the freeze. Phased plan: [CLAUDE.md](CLAUDE.md) §8. Known limits and disclosures are in [docs/MODEL_AND_ASSUMPTIONS.md](docs/MODEL_AND_ASSUMPTIONS.md) (limits 1-62) and [docs/DISCLOSURES.md](docs/DISCLOSURES.md).
 
 This README follows the structure of the [Social Science Data Editors' template README](https://social-science-data-editors.github.io/template_README/) for replication packages (D-060).
 
@@ -14,7 +14,7 @@ The code in this repository builds every input table from public sources (`pipel
 
 - **Outcome measure:** housing units authorized by building permits (Census Building Permits Survey), by county, summed to the state, annually for five years (2027–2031).
 - **Baseline:** what is likely to be permitted under current law, with an 80% range (P10–P90).
-- **Scenarios:** the five challenge benchmarks — ADUs, missing middle, transit-oriented density, parking-requirement reduction, development-fee reduction — plus a fee companion on documented local fees (Pennsylvania and Texas today, E-101); Pennsylvania bills follow in Phase 4.
+- **Scenarios:** the five challenge benchmarks — ADUs, missing middle, transit-oriented density, parking-requirement reduction, development-fee reduction — plus a fee companion on documented local fees (Pennsylvania and Texas today, E-101), four pending Pennsylvania bills run from their printed text (HB 2186, SB 1346, HB 2185, HB 2155), and optional policy levers.
 
 ## Data availability and provenance statements
 
@@ -87,7 +87,8 @@ Peak memory is under 4 GB except the optional wildfire raster step (~4 GB).
 | `tests/` | Python and TypeScript tests; fixtures in `data/sample/` |
 | `tools/` | The Rules Gate |
 | `docs/` | Model & assumptions, provenance, disclosures, decisions log, AI-use log |
-| `districts/`, `bills/`, `app/` | Legislative districts, bill encodings, web app (later phases) |
+| `districts/`, `bills/`, `app/` | Legislative districts, bill encodings, web app (static Vite + React build; see [app/README.md](app/README.md)) |
+| `packages/law/`, `packages/lenses/` | Legal package (bill text, reach, durability scan) and the Five Lenses review; neither changes a model number |
 
 ### License for code
 
@@ -101,6 +102,8 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 4. `make app` — run Pennsylvania and New Hampshire; results in `outputs/run_42.json` and `outputs/run_33.json`. Any state: `node cli/run.ts --state <FIPS>`.
 5. `make validate` — cross-validation on the tuning sets: hide-one-county and hide-one-state errors, maps of misses.
 6. `make rules-check` — the Rules Gate: secrets, licenses, data, personal data, provenance, copy guide ([RULES-GATE.md](RULES-GATE.md)).
+7. `make briefs` — the one-page and full briefs and the Policy Scenario Comparison from the committed run files, every number checked against its run (R14).
+8. `make golden-ci` and `make eval-recompute` — the golden-run check on fixtures, and every scorecard number recomputed from the saved forecasts (the latter needs `data/eval/`, which is not committed).
 
 `make all` runs steps 1–4 offline. `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same targets.
 
@@ -142,14 +145,17 @@ Glassbox limits bandwidth in both directions (D-190).
 | Fee validation | `pipeline/fee_validation.py` | `validation/fee_validation.json` |
 | Maps of misses | `pipeline/miss_maps.py` | `validation/maps/*.svg` |
 | Locked test set accuracy (run once) | `pipeline/final_accuracy.py` | `validation/final_accuracy.json` |
+| Briefs and the Policy Scenario Comparison | `pipeline/briefs.py` | `docs/generated/`, `docs/POLICY_SCENARIO_COMPARISON.md` |
+| Humming criteria and calibration card | `pipeline/humming.py` | `validation/humming.json`, `docs/HUMMING.md`, `validation/calibration_card.json` |
+| Forecast ledger (append-only: run ID, date, hash of each published forecast) | `pipeline/forecast_ledger.py` | `validation/forecast_ledger.jsonl` |
 
 ## How certain are the results?
 
-Each estimate carries its tested error (D-057). **ADU uptake is the least certain estimate in the model:** hiding one California county and estimating it from the others misses its ADU permits by a factor of about 1.67 in a typical county (about 3.21 at the 90th percentile; validation/sigma_calibration.json, `hide_one_county`, 34 tuning counties, 2022–2023, all ADU types), with separate uptake levels for urban and other counties and a home-value term; in both types the model runs too high more often than too low. County ADU results therefore carry wide ranges; statewide totals are steadier because county misses partly cancel. Other tested errors: eligible lots about 6% typical; borrowed zoning shares about ±0.3 (on a 0–1 share), so borrowed places are labeled low confidence.
+Each estimate carries its tested error (D-057). **ADU uptake is the least certain estimate in the model:** hiding one California county and estimating it from the others misses its ADU permits by a factor of about 1.67 in a typical county (about 3.21 at the 90th percentile; validation/sigma_calibration.json, `hide_one_county`, 34 tuning counties, 2022–2023, all ADU types), with separate uptake levels for urban and other counties and a home-value term; in both types the model runs too high more often than too low. County ADU results therefore carry wide ranges; statewide totals are steadier because county misses partly cancel. Ranges are parametric only: they come from assumption ranges inside one model structure, so outcomes can fall outside them more often than one in five (limit 53). No past reform has yet been scored on production's own settings (limit 52). Other tested errors (validation/scorecard.md): eligible lots about 4.9% typical; borrowed zoning shares about ±0.24 (on a 0–1 share), so borrowed places are labeled low confidence.
 
 ## Documentation
 
-[Model & Assumptions Overview](docs/MODEL_AND_ASSUMPTIONS.md) · [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md) · [Data Provenance](docs/DATA_PROVENANCE.md) · [Disclosures](docs/DISCLOSURES.md) · [Decisions](docs/DECISIONS.md) · [AI-use log](docs/AI-USE-LOG.md) · [Presentation Guide](docs/PRESENTATION_GUIDE.md)
+[Model & Assumptions Overview](docs/MODEL_ASSUMPTIONS_OVERVIEW.md) (technical companion: [docs/MODEL_AND_ASSUMPTIONS.md](docs/MODEL_AND_ASSUMPTIONS.md)) · [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md) · [Data Provenance](docs/DATA_PROVENANCE.md) · [Disclosures](docs/DISCLOSURES.md) · [Decisions](docs/DECISIONS.md) · [AI-use log](docs/AI-USE-LOG.md) · [Presentation Guide](docs/PRESENTATION_GUIDE.md)
 
 ## Team
 

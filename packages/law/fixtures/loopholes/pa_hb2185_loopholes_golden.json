@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "category": "fees",
+   "status": "closed",
+   "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+   "section": "§ 603(4)",
+   "detail": "Addressed by PN 2841 § 603(4)."
+  },
+  {
+   "category": "design_size",
+   "status": "closed",
+   "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 602",
+   "section": "§ 602(a)",
+   "detail": "Addressed by PN 2841 § 602(a)."
+  },
+  {
+   "category": "owner_occupancy",
+   "status": "closed",
+   "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+   "section": "§ 603(6)",
+   "detail": "Addressed by PN 2841 § 603(6)."
+  },
+  {
+   "category": "parking",
+   "status": "closed",
+   "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+   "section": "§ 603(7)",
+   "detail": "Addressed by PN 2841 § 603(7)."
+  },
+  {
+   "category": "review_type",
+   "status": "partly open",
+   "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+   "section": "§ 603(d)",
+   "detail": "Addressed by PN 2841 § 603(d). Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
+  },
+  {
+   "category": "decision_deadline",
+   "status": "partly open",
+   "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+   "section": "§ 603(e)",
+   "detail": "Addressed by PN 2841 § 603(e). Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
+  },
+  {
+   "category": "utility",
+   "status": "open",
+   "bill_clause": null,
+   "detail": "Not addressed in the bill's text."
+  },
+  {
+   "category": "str_deed",
+   "status": "open",
+   "bill_clause": null,
+   "detail": "Not addressed in the bill's text."
+  },
+  {
+   "category": "reclassification",
+   "status": "open",
+   "bill_clause": null,
+   "detail": "Not addressed in the bill's text."
+  },
+  {
+   "category": "non_adoption",
+   "status": "partly open",
+   "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 602",
+   "section": "§ 602(a)",
+   "detail": "Partly addressed by PN 2841 § 602(a): the permission is stated directly (a permitted use by right), but nothing says what becomes of a local rule that conflicts or of a town that does not act."
+  },
+  {
+   "category": "reasonable_regulation",
+   "status": "closed",
+   "bill_clause": null,
+   "detail": "Closed: no open-ended allowance for local regulation in the text."
+  },
+  {
+   "category": "coverage",
+   "status": "partly open",
+   "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+   "section": "§ 601 (definition of municipality)",
+   "detail": "Reaches every city class in the project reading (D-228), not a court decision; home-rule question for counsel. Not reached: county."
+  }
+ ]
+}

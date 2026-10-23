@@ -49,15 +49,16 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {choice.headline_caution && <p className="answer-line answer-caution">{choice.headline_caution}</p>}
         {choice.alternative_estimate && <p className="answer-line">{choice.alternative_estimate}</p>}
         {choice.reach_note && <p className="answer-line">{choice.reach_note}</p>}
-        {o && !choice.alternative_estimate && <p className="answer-line">{o.any}</p>}
-        {o && !choice.alternative_estimate && <p className="answer-line">{o.meaningful}</p>}
+        {o && <p className="answer-line">{o.any}</p>}
+        {o && <p className="answer-line">{o.meaningful}</p>}
+        {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
         <p className="answer-line">{confidenceSentence(answers, choice, economy)} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
         {choice.lenses && <p className="answer-line">Five lenses (is it allowed, can the site handle it, does the market want it, can it be funded, will anyone build it): {choice.lenses.strip}. {choice.lenses.bottleneck}</p>}
       </div>
       {r.stress_label && <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions: {r.stress_label} (E-135).</p>}
       {typicalOnly && (r.same_as_typical
-        ? <p className="text-note">This reform's added homes do not depend on current-law homes, so its range is the same under every economy; only the current-law comparison and the meaningful threshold (and so its chance) move. The year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy.</p>
-        : <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions the five-year statewide range, the current-law comparison, the odds and the confidence label change; the year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy. Statewide ranges under expansion and downturn were not checked against the back-test and are likely too narrow (E-134).</p>)}
+        ? <p className="text-note">This reform's added homes do not depend on current-law homes, so its range is the same under every economy; only the current-law comparison and the meaningful threshold{o ? " (and so its chance)" : ""} move. The year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy.</p>
+        : <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions the five-year statewide range, the current-law comparison,{o ? " the odds" : ""} and the confidence label change; the year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy. Statewide ranges under expansion and downturn were not checked against the back-test and are likely too narrow (E-134).</p>)}
       {why && <p className="answer-why">{why}</p>}
       {choice.cost_only && <p className="text-note">Cost-only headline: counts homes that pencil because of the cost saving; the site-feasibility effect is reported on its own line below and not added.</p>}
 

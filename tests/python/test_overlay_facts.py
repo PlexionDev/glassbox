@@ -53,7 +53,7 @@ def test_fresh_overlays_pass_as_classified():
         assert sorted(k["pending"]) == sorted(expected_pending[c]), (c, k)
         assert sorted(k["fact"]) == expected_facts[c], (c, k)
         status = str((yaml.safe_load((ROOT / f"validation/retrocasts/{c}/overlay.yaml").read_text()) or {}).get("status", ""))
-        assert status.startswith("pending"), f"{c}: the overlay stays pending (blocks pre-registration) until Paul's final review and the ADU vintage question"
+        assert status == "", f"{c}: approved as it stands, case facts only (Paul, 2026-10-22, D-275): no status line"
 
 
 def test_every_overlay_field_is_classified_in_the_field_table():

@@ -81,6 +81,8 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 
 `make law-starter` builds two starter bills and their exports in `outputs/law/starter/<kind>/` (git-ignored):
 
+**Floor clause (D-276).** Every starter bill (Pennsylvania ADU and missing middle; New Hampshire ADU and missing middle) carries one express clause in its operative section: its provisions are minimum standards, a more permissive local ordinance is allowed, and a more restrictive local provision is void to the extent of the conflict (amended 2026-10-22, D-276). It is written in each state's form (a new MPC subsection; a new RSA paragraph), is the only operative text that is template wording rather than official text of a library clause (provenance `template:floor_clause (D-276)`), and carries the counsel caveat in the header, the impact appendix, the reach check and the New Hampshire durability report (src/floor.ts).
+
 | Bill | Amends (sections in the snapshot) | Adds | Main source clauses (preference tier) |
 | ---- | -------------------------------- | ---- | ------------------------------------- |
 | ADU | MPC § 107 (definitions), § 603 (subsection (m)) | MPC § 603.2 | SB 1346 PN 1747 (same state, introduced bill: no enacted Pennsylvania ADU language exists) |
@@ -205,7 +207,7 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
 
 ## Reach and conflict check (L6: Pennsylvania)
 
-`make law-reach` checks HB 2186, SB 1346 and the two starter bills from the law snapshot (no model run) and writes
+`make law-reach` checks HB 2186, SB 1346, HB 2185 (D-274) and the two starter bills from the law snapshot (no model run) and writes
 `outputs/law/reach/`:
 
 - **Reach:** the local government classes the amended statute covers, from the reach map. For SB 1346 and the starter

@@ -10,11 +10,12 @@
  *                                                  model_command.txt, Word file; with --run, the impact appendix
  *                                                  (R14-checkable tree under <out>/<kind>/r14) and bill.html for the PDF
  *         loopholes [--fixture] [--run-hb run.json --run-sb run.json] [--out dir]
- *                                                  durability report for HB 2186 and SB 1346 (§5): library, scan,
+ *                                                  durability report for HB 2186 and SB 1346 (§5), with HB 2185 scanned
+ *                                                  for the general categories (D-274): library, scan,
  *                                                  lever settings of the two estimate runs; with both runs, homes at
  *                                                  stake (R14-checkable tree under <out>/r14) and report.html
- *         reach [--fixture] [--out dir]           reach, conflict and preemption check (§6) for HB 2186, SB 1346 and the
- *                                                  two starter bills -> reach.json, reach.html
+ *         reach [--fixture] [--out dir]           reach, conflict and preemption check (§6) for HB 2186, SB 1346, HB 2185
+ *                                                  and the two starter bills -> reach.json, reach.html
  *         run-model <out>/<kind>                   one model run from the bill's lever-settings document (subprocess)
  *         pdf <out>/<kind>                         print bill.html and the appendix with a local permissive Chromium
  *         snapshot [<snapshot.json>] [--state nh]  check a law snapshot (schema, citations, provenance, coverage tier) and
@@ -43,6 +44,7 @@ import { clockIndependence, estimates, library, loopholeRecords, MIDDLE_NOT_ASSE
 import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, starterEstimatesExtract, starterEstimatesHtml, starterReportHtml, verifyExtract, verifyStarterExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
 import { checkTarget, mpcReading, reachHtml, type CheckResult } from "./reach.ts";
+import { FLOOR_CAVEAT } from "./floor.ts";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -270,10 +272,10 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
 
 /** A starter bill for the home state (§4): Pennsylvania (L4) or New Hampshire (L7). */
 export function starterFor(home: Home, kind: Kind, settings: Record<string, number | boolean>, snaps: any[]): { bill: StarterBill; checks: ReturnType<typeof checkStarterBill>; reachLimit?: string; notes?: string[] } {
-  if (home === "NH") { const bill = buildNHStarterBill(kind, settings, snaps); return { bill, checks: checkNHStarterBill(bill, snaps[0]), reachLimit: NH_TEMPLATES.act.appendix_reach_limit, notes: NH_TEMPLATES.act.appendix_notes?.[kind] ? [NH_TEMPLATES.act.appendix_notes[kind]] : [] }; }
+  if (home === "NH") { const bill = buildNHStarterBill(kind, settings, snaps); return { bill, checks: checkNHStarterBill(bill, snaps[0]), reachLimit: NH_TEMPLATES.act.appendix_reach_limit, notes: [...(NH_TEMPLATES.act.appendix_notes?.[kind] ? [NH_TEMPLATES.act.appendix_notes[kind]] : []), FLOOR_CAVEAT] }; }
   const bill = buildStarterBill(kind, settings, snaps);
   // The appendix states the MPC reading from the reach rows, with its question for counsel (D-204).
-  return { bill, checks: checkStarterBill(bill, snaps[0]), reachLimit: `The run leaves out Philadelphia and Pittsburgh: ${mpcReading(snaps[0])} (reach check).` };
+  return { bill, checks: checkStarterBill(bill, snaps[0]), reachLimit: `The run leaves out Philadelphia and Pittsburgh: ${mpcReading(snaps[0])} (reach check).`, notes: [FLOOR_CAVEAT] };
 }
 
 /** Output folder of a starter bill: outputs/law/starter/<kind> (Pennsylvania, as since L4) or .../nh/<kind>. */
@@ -371,7 +373,7 @@ function loopholesNH(v: Record<string, any>): number {
     body = page.body;
   }
   const html = starterReportHtml(lib, targets, body, ests, home.snapshot_date, "New Hampshire",
-    `Scanned: the two New Hampshire starter bills (default settings). New Hampshire ADU bills in bills/definitions: none. ${lawInputsLine(lawInputs(snaps))}`);
+    `Scanned: the two New Hampshire starter bills (default settings). New Hampshire ADU bills in bills/definitions: none. ${FLOOR_CAVEAT} ${lawInputsLine(lawInputs(snaps))}`);
   const words = textFailures(html.replace(/"[^"]*"/g, " ").replace(/<[^>]+>/g, " "), "durability report", true);
   if (words.length) throw new Error(words.join("; "));
   writeFileSync(join(out, "report.html"), html);
@@ -390,7 +392,7 @@ function loopholes(v: Record<string, any>): number {
   const tracker = join(REPO, "assumptions/local_implementation/42.json");
   const prev = prevalencePA(existsSync(tracker) ? readJson(tracker) : null);
   const lib = library(snaps).map((e) => (prev[e.id] ? { ...e, prevalence_pa: prev[e.id] } : e));
-  const findings = { "HB 2186": scan("HB 2186", snaps, lib), "SB 1346": scan("SB 1346", snaps, lib) } as Record<BillNo, Finding[]>;
+  const findings = { "HB 2186": scan("HB 2186", snaps, lib), "SB 1346": scan("SB 1346", snaps, lib), "HB 2185": scan("HB 2185", snaps, lib) } as Record<BillNo, Finding[]>;
   const out = v.out ?? join(REPO, "outputs/law/loopholes");
   const docs = runSettings(pa, snaps);
   for (const [k, doc] of Object.entries(docs)) { mkdirSync(join(out, k), { recursive: true }); writeFileSync(join(out, k, "lever_settings.json"), JSON.stringify(doc, null, 1) + "\n"); }
@@ -450,9 +452,9 @@ const MASKED = ["53", "37", "26", "30"];
 /** An R14 page with its law inputs in the head (not visible text, so no digit outside an anchor; D-201). */
 const withInputs = (html: string, snaps: any[]) => html.replace("<head>", `<head><meta name="glassbox-law-inputs" content='${JSON.stringify(lawInputs(snaps)).replace(/'/g, "&#39;")}'>`);
 
-/** Reach and conflict results for the two bills and the two starter bills (default settings). */
+/** Reach and conflict results for the three bills and the two starter bills (default settings). */
 export function reachResults(snaps: any[]): CheckResult[] {
-  return [checkTarget({ kind: "bill", number: "HB 2186" }, snaps), checkTarget({ kind: "bill", number: "SB 1346" }, snaps),
+  return [checkTarget({ kind: "bill", number: "HB 2186" }, snaps), checkTarget({ kind: "bill", number: "SB 1346" }, snaps), checkTarget({ kind: "bill", number: "HB 2185" }, snaps),
     checkTarget({ kind: "starter", bill: buildStarterBill("adu", {}, snaps) }, snaps), checkTarget({ kind: "starter", bill: buildStarterBill("missing_middle", {}, snaps) }, snaps)];
 }
 

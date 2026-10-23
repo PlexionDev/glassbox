@@ -56,6 +56,7 @@ from statistics import median
 import yaml
 
 from pipeline import cycle_bias
+from pipeline import protocol_v2
 
 ROOT = Path(__file__).resolve().parent.parent
 V = ROOT / "validation"
@@ -217,16 +218,39 @@ def cov_txt(v, k: str) -> str:
 # D-243 (Paul, 2026-10-21): "past verdicts stand, and the scorecard shows both standards going forward". Every coverage
 # and non-inferiority result is shown under both, side by side and labelled; the status columns stay as scored.
 D211_COV_MARGIN = {"county": 0.02, "state": 0.03, "held-out state": 0.03}  # D-211 coverage margins (county, state; held-out states read as state)
-V2_TARGET_80 = (0.75, 0.85)  # protocol v2 (P7): 80% ranges cover 75-85%
 V2_NOT_DECLARED = "v2: margin not declared (registered before D-243)"
 STANDARDS_NOTE = ("D-243: both standards beside the status as scored (unchanged). D-211: inside the band (80% 70-90%, 50% 40-60%), or "
                   "outside it by no more than the D-211 coverage margin (2 points county, 3 points state and held-out state; D-211 sets none for other levels) AND by no more than "
-                  "2 SEs, SE = width of the 95% state-cluster interval / 3.92. Protocol v2 (P7): 80% ranges cover 75-85%, judged here on "
-                  "the point estimate; P7's evidence-sufficiency rule is not yet declared; v2 sets no 50% target.")
+                  "2 SEs, SE = width of the 95% state-cluster interval / 3.92. Protocol v2 (P7, pipeline/protocol_v2.calibration): 80% ranges "
+                  "cover 75-85% on the point estimate, judged only where the row meets v2's calibration minimum (100 rows, 10 clusters, "
+                  "3 independent periods, validation/protocol_v2.json); below it, or where a count is not recorded, the result is "
+                  "INSUFFICIENT EVIDENCE (D-271); v2 sets no 50% target.")
 
 
-def coverage_standards(level: str, cov: dict, ci: dict) -> dict:
-    """D-243: one coverage row under D-211 and protocol v2 (cov, ci keyed '80' and '50'); no verdict changes."""
+def v2_calibration(cov80: float, support: dict | None) -> str:
+    """D-271: protocol v2's own calibration result for one row (pipeline/protocol_v2.calibration with the row as the pooled
+    set): PASS / FAIL only where the row meets v2's minimum counts, INSUFFICIENT EVIDENCE otherwise or where a count
+    (rows, clusters, origins for independent periods) is not recorded."""
+    p = protocol_v2.load_protocol(ROOT)
+    mins = p["minimum_counts"]["calibration_group"]
+    sp = support or {}
+    origins = sp.get("origins")
+    periods = protocol_v2.independent_periods(origins, sp.get("horizon", 5), p["dependence"]["block_years"]) if origins else None
+    have = {"rows": sp.get("rows"), "clusters": sp.get("clusters"), "independent_periods": periods}
+    counts = "; ".join(f"{k.replace('_', ' ')} {'not recorded' if v is None else v} of {mins[k]}" for k, v in have.items())
+    if any(v is None for v in have.values()):
+        return f"insufficient evidence: support not recorded ({counts})"
+    r = protocol_v2.calibration({"pooled": {"coverage_80": cov80, **have}}, p)["result"]
+    lo, hi = p["calibration"]["target_80"]
+    if r == protocol_v2.INSUFFICIENT:
+        return f"insufficient evidence: below the calibration minimum ({counts})"
+    return (f"pass: inside the {round(lo * 100)}-{round(hi * 100)}% target" if r == protocol_v2.PASS else
+            f"fail: outside the {round(lo * 100)}-{round(hi * 100)}% target by {max(lo - cov80, cov80 - hi):.3f}") + f" (point estimate; {counts})"
+
+
+def coverage_standards(level: str, cov: dict, ci: dict, support: dict | None = None) -> dict:
+    """D-243: one coverage row under D-211 and protocol v2 (cov, ci keyed '80' and '50'); no verdict changes. D-271: the
+    v2 reading is protocol v2's own (v2_calibration), with its evidence minimum; support = rows, clusters, origins."""
     out = {"D-211": {}, "protocol_v2": {}}
     for k in ("80", "50"):
         v = cov.get(k)
@@ -250,19 +274,18 @@ def coverage_standards(level: str, cov: dict, ci: dict) -> dict:
             d = f"fail: outside the band by {dist:.3f} (margin {m:.2f}, 2 SEs {2 * se:.3f})"
         out["D-211"][k] = d
         if k == "80":
-            out["protocol_v2"][k] = ("pass: inside the 75-85% target" if V2_TARGET_80[0] <= v <= V2_TARGET_80[1] else
-                                     f"fail: outside the 75-85% target by {max(V2_TARGET_80[0] - v, v - V2_TARGET_80[1]):.3f}") + " (point estimate)"
+            out["protocol_v2"][k] = v2_calibration(v, support)
         else:
             out["protocol_v2"][k] = "v2: no target for 50% ranges"
     return out
 
 
 def std_short(st: dict, k: str = "80") -> str:
-    """'D-211 pass / v2 fail' for one coverage level."""
+    """'D-211 pass / v2 insufficient evidence' for one coverage level."""
     d, v = st["D-211"].get(k), st["protocol_v2"].get(k)
     if d is None:
         return "-"
-    return f"D-211 {d.split(':')[0]} / v2 {v.split(':')[0] if v and v.startswith(('pass', 'fail')) else 'no target'}"
+    return f"D-211 {d.split(':')[0]} / v2 {v.split(':')[0] if v and v.startswith(('pass', 'fail', 'insufficient evidence')) else 'no target'}"
 
 
 def band_status(value, lo, hi) -> tuple[str, float | None]:
@@ -607,8 +630,22 @@ def eval_rows(ev: dict) -> list[dict]:
     names = {"horizon": "horizon", "county_size": "county size (permits in the five years before the start year)",
              "county_type": "county type", "cycle_phase": "cycle phase"}
     return [{"breakdown": names[d], "bin": r["bin"], **{k: v for k, v in r.items() if k != "bin"}, "status": REPORTED,
-             "standards": coverage_standards("county", {"80": r["coverage_80"], "50": r["coverage_50"]}, {"80": r["ci95_80"], "50": r["ci95_50"]})}
+             "standards": coverage_standards("county", {"80": r["coverage_80"], "50": r["coverage_50"]}, {"80": r["ci95_80"], "50": r["ci95_50"]},
+                                             {"rows": r["n_obs"], "clusters": r["n_independent_cases_states"], "origins": E058_ORIGINS})}
             for d, rows in ev["breakdowns"].items() for r in rows]
+
+
+E058_ORIGINS = [2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019]  # the E-058 held-out start years (validation/baseline_humming_rows.json settings)
+
+
+def row_origins(r: dict, hr_roll: dict, hr: dict) -> list[int] | None:
+    """D-271: the start years behind a coverage row, where the source records them (None otherwise)."""
+    one = r["breakdown"].removeprefix("origin: ")
+    if r["source"] in (SRC_ROLLING, SRC_OLD):
+        return [int(one)] if one.isdigit() else list((hr_roll if r["source"] == SRC_ROLLING else hr)["settings"]["origins"])
+    if r["source"].startswith(E159):
+        return list(range(2010, 2021))
+    return None
 
 
 def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
@@ -633,7 +670,8 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
     rows = bt_rows + [city_backtest_row(e056, cq)] + loo_rows(lots) + release_rows(rel) + retro + [fresh_row, locked_row]
     for r in rows:  # D-243: both standards beside the status as scored
         if r["coverage_80"] is not None or r["coverage_50"] is not None:
-            r["standards"] = coverage_standards(r["level"], {"80": r["coverage_80"], "50": r["coverage_50"]}, {"80": r["ci95_80"], "50": r["ci95_50"]})
+            r["standards"] = coverage_standards(r["level"], {"80": r["coverage_80"], "50": r["coverage_50"]}, {"80": r["ci95_80"], "50": r["ci95_50"]},
+                                                {"rows": r["n_obs"], "clusters": r["n_independent_cases"], "origins": row_origins(r, hr_roll, hr)})
     gates = lambda r, k: r["gating"] if k == "80" else r["gating_50"]
     st = roll_up([r["status_" + k] for r in rows for k in ("80", "50") if gates(r, k)])
     misses = [f"{r['level']} {r['breakdown']}: {k} {r['coverage_' + k]} (gap {r['gap_' + k]:+})" for r in rows for k in ("80", "50")

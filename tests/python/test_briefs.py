@@ -278,8 +278,10 @@ def test_district_table_renders_and_skips_unreached(with_balance, excluded):
     html = "\n".join(briefs.blocks_html(blocks, "test"))  # template text is checked here (no digits, no banned words)
     assert "/district_increments/lower/0/homes_added_five_year/adu_all_types/homes_added_five_year/p10" in html
     assert "/district_increments/lower/1/homes_added" not in html, "a district the bill does not reach gets no row"
-    assert ("/balance_2027_2031/current_law/p50" in html) == with_balance
-    assert ("including places the bill does not reach" in html) == excluded
+    # D-246, D-271: the district balance and the counts of areas short of homes are not assessed: never a figure,
+    # whether or not the run carries them; the measure is named with the reason
+    assert "/balance_2027_2031/" not in html and "short_term_shortage" not in html and "Short of homes" not in html
+    assert "Shortage balance by district and county" in html and "not assessed" in html and 'data-lit="ref">D-246' in html
 
 
 def test_district_quote_field_only_for_district_ids():
@@ -322,3 +324,41 @@ def test_run_command_body_strips_the_live_data_prefix():
     cmd = "node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types"
     assert run_command_body("make setup && make data-live && " + cmd) == cmd
     assert run_command_body(cmd) == cmd
+
+
+def test_d271_odds_only_for_back_tested_results():
+    """Paul (2026-10-22): "Drop '19 in 20' wherever a result isn't back-tested; keep the ranges." The flag follows the
+    same records as the "How tested" line: every spec whose line says "not back-tested" gets no odds."""
+    for spec in briefs.specs():
+        how = "".join(x if isinstance(x, str) else getattr(x, "text", "") for x in briefs.tested_how(spec))
+        if briefs.back_tested(spec):
+            assert "How tested: back-tested" in how or "current-law baseline is back-tested" in how, spec
+        else:
+            assert "not back-tested" in how, spec
+
+
+def test_d271_interim_lenses_never_read_no_bottleneck():
+    strip = [{"lens": "rules", "label": "Rules", "outcome": "green", "basis": "full"},
+             {"lens": "money", "label": "Money", "outcome": "interim, uncolored", "basis": "interim basis"}]
+    doc = {"results": [{"strip": strip, "bottleneck": {"lens": None, "label": None, "lens_band": None}}]}
+    c = briefs.Ctx({"lens": briefs.Src("lens", "docs/generated/runs/x_lenses.json", doc)})
+    assert briefs.lens_bottleneck(c, 0) == ["Bottleneck: not assessed (interim lenses)."]
+    assert briefs.no_bottleneck(c, 0) == "not assessed (interim lenses)"
+    doc["results"][0]["strip"] = strip[:1]
+    c = briefs.Ctx({"lens": briefs.Src("lens", "docs/generated/runs/x_lenses.json", doc)})
+    assert briefs.lens_bottleneck(c, 0) == ["Bottleneck: none (no lens is red)."]
+
+
+def test_d271_print_body_text_is_at_least_10pt():
+    """Paul (A5, 2026-10-22): page limits are met by cutting text, not by shrinking type: the printed body text of every
+    document, the one-page briefs included, is no smaller than 10pt."""
+    import re
+    css = briefs.CSS
+    base = re.search(r"\bbody \{[^}]*font: ([\d.]+)pt", css)
+    assert base and float(base.group(1)) >= 10, "base body size"
+    sizes = {}
+    for media in re.findall(r"@media print \{(.*?\})\s*\}", css, re.S):
+        for sel, size in re.findall(r"(body(?:\.\w+)?) \{[^}]*?font-size: ([\d.]+)pt", media):
+            sizes[sel] = float(size)
+    assert sizes.get("body.brief", 0) >= 10, f"one-page brief print body: {sizes}"
+    assert all(v >= 10 for v in sizes.values()), sizes

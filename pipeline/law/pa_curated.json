@@ -461,7 +461,7 @@
     "section": "HB 2185 PN 2841",
     "quote": "A city, borough, incorporated town or"
    },
-   "home_rule_caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying to every city, borough, incorporated town and township meets that test is for counsel.",
+   "home_rule_caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
    "caveat_citation": {
     "code": "FCCHRA",
     "section": "18",
@@ -484,7 +484,7 @@
     "section": "HB 2185 PN 2841",
     "quote": "A city, borough, incorporated town or"
    },
-   "home_rule_caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying to every city, borough, incorporated town and township meets that test is for counsel.",
+   "home_rule_caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
    "caveat_citation": {
     "code": "53 Pa.C.S.",
     "section": "2962",
@@ -510,7 +510,7 @@
    "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
    "local_government_class": "home rule municipality",
    "covered": "uncertain",
-   "basis": "Not named in HB 2185's \"Municipality\" (unlike HB 2186's); a home rule municipality that is not a city or borough is reached only if it still counts as the borough, town or township it was. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+   "basis": "Not named in HB 2185's \"Municipality\" (unlike HB 2186's), which names cities, boroughs, incorporated towns and townships: a home rule municipality is reached only if it still counts as the class it held before its charter, and the snapshot holds no source that settles this for any former class (city, borough, incorporated town or township alike). The run includes it (project reading); whether the bill reaches it is a question for counsel.",
    "citation": {
     "code": "bill",
     "section": "HB 2185 PN 2841",
@@ -525,7 +525,7 @@
    "local_government_class": "optional plan municipality; optional charter municipality",
    "covered": "uncertain",
    "optional": true,
-   "basis": "Not named in HB 2185's \"Municipality\"; one that is not a city or borough is reached only if it still counts as its former class. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+   "basis": "Not named in HB 2185's \"Municipality\"; one is reached only if it still counts as the class it held before adopting its plan or charter, and the snapshot holds no source that settles this for any former class. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
    "citation": {
     "code": "bill",
     "section": "HB 2185 PN 2841",
@@ -545,6 +545,34 @@
     "section": "HB 2185 PN 2841",
     "quote": "A city, borough, incorporated town or"
    }
+  },
+  {
+   "id": "hb2185_no_zoning",
+   "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "local_government_class": "municipality without a zoning ordinance",
+   "covered": "uncertain",
+   "basis": "Section 602(a) binds 'A zoning ordinance of a municipality': where a municipality has no zoning ordinance, section 602 has no ordinance to change, while section 603's limits on zoning, subdivision and design regulations and on permitting and licensing are not tied to a zoning ordinance. The run applies the bill in every municipality (project reading); whether and how the bill reaches these places is a question for counsel.",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2185 PN 2841",
+    "quote": "A zoning ordinance of a"
+   },
+   "decision": "D-274",
+   "modeled_reading": "y"
+  },
+  {
+   "id": "hb2185_county_zoning",
+   "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "local_government_class": "municipality zoned only by a county ordinance",
+   "covered": "uncertain",
+   "basis": "HB 2185's \"Municipality\" lists no county, and section 602(a) binds the zoning ordinance of a municipality, so where only a county zoning ordinance applies the bill may not reach the rules in force. The run applies the bill in every municipality (project reading); whether the bill reaches these places is a question for counsel.",
+   "citation": {
+    "code": "bill",
+    "section": "HB 2185 PN 2841",
+    "quote": "A zoning ordinance of a"
+   },
+   "decision": "D-274",
+   "modeled_reading": "y"
   }
  ],
  "enacted_acts": {

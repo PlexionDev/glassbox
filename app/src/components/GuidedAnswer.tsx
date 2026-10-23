@@ -120,7 +120,7 @@ export function GuidedAnswer() {
             <AnswerCard answers={answers} choice={choice} economy={econ} onShowMath={openMath} />
             <AboutLabels answers={answers} choice={choice} economy={econ} />
             <Assumptions key={choice.id} choice={choice} run={answers.runs[choice.run]!} onShowMath={(label, value, extra) => openMath(choice, label, value, extra)} />
-            <p className="text-note">Compare this with other reforms side by side on the <a href={`${import.meta.env.BASE_URL}compare/?state=${answers.state_abbr}&picks=${choice.id}`}>comparison page</a>{answers.districts && <>, or see every House and Senate district in the <a href={`${import.meta.env.BASE_URL}chamber/`}>chamber view</a></>}.</p>
+            <p className="text-note">Compare this with other reforms side by side on the <a href={`${import.meta.env.BASE_URL}compare/?state=${answers.state_abbr}&picks=${choice.id}`}>comparison page</a>{answers.districts && <>, or see every House and Senate district in the <a href={`${import.meta.env.BASE_URL}chamber/?state=${answers.state_abbr}`}>chamber view</a> or on the <a href={`${import.meta.env.BASE_URL}map/?state=${answers.state_abbr}`}>district map</a></>}.</p>
           </>
         );
         // Market context (D-193): a second tab with the state's current readings; no tab for a state without them (masked states, D-157).

@@ -36,6 +36,8 @@ Output: validation/retrocasts/<case>/effect_estimation.json and event_study.svg
           (2020, the adoption year, left out); donors: West-region cities through the D-102 loader, OR/WA/CA/MT left out.
         houston_lot_size_2013 — Houston units in 1-unit buildings (D-098): 1992–2011 from the as-of build, 2014–2018 from the
           score record; donors: South-region cities with ≥ 200 1-unit permits a year (no sealed year in 1992–2018).
+        Fresh cases (Raleigh, Grand Rapids): pipeline/fresh_effect.py runs run_variant with the synthetic-control guard
+          (SC_GUARD, D-274): donors capped below the fit years, degenerate designs fail condition (a).
 Usage:  uv run python -m pipeline.effect_estimation {ca_adu_2017|mpls_2040_2019|portland_rip_2020|houston_lot_size_2013|austin_home_2023}
 """
 
@@ -63,6 +65,17 @@ GATE = {"sc_rmspe_pre_max": 0.10, "did_pre_over_post_max": 0.5, "placebo_p_max":
         "placebo_min_eligible": 9}
 EFFECT = "estimated effect"
 INCONCLUSIVE = "inconclusive — no attribution"
+
+# Synthetic-control guard (D-274; the fresh-case spec, validation/retrocasts/fresh_effect_spec.json). With as many donors
+# as fit years a convex blend can match the treated pre-period exactly, so a pre-fit error of zero says nothing about
+# fit and turns the post/pre ratio into a solver artifact. Under the guard: (1) the blend uses at most donor_cap donors
+# and at most donor_cap_fit_year_share of the fit years, nearest by pre-period index path (fewer donors than fit years,
+# so an exact fit needs a degenerate design); (2) a design is flagged degenerate, and condition (a) fails, when its
+# fit window is shorter than min_fit_years, it uses as many donors as fit years, or its pre-RMSPE is below rmspe_floor
+# (an interpolating fit; effective donors are reported, and the cap keeps them at most half the fit years); (3) every ratio divides by max(pre-RMSPE, rmspe_floor); (4) the placebo eligibility cut is
+# max(placebo_prefit_mult × the treated pre-RMSPE, placebo_cut_floor), as E-107, so an interpolating treated fit cannot
+# empty the placebo set. Only runs that pass sc_guard use it; the tuning cases run as before.
+SC_GUARD = {"donor_cap": 10, "donor_cap_fit_year_share": 0.5, "min_fit_years": 10, "rmspe_floor": 0.01, "placebo_cut_floor": 0.10}
 
 
 # ---------------------------------------------------------------- estimators (pure Python, small problems)
@@ -118,8 +131,38 @@ def index_series(s: dict[int, float], pre: list[int]) -> dict[int, float] | None
     return {y: v / m for y, v in s.items()} if m > 0 else None
 
 
-def synth_core(treated: dict[int, float], donors: dict[str, dict[int, float]], pre: list[int], post: list[int]) -> dict:
-    """Raw synthetic-control fit (unrounded). Raises ValueError when the treated series has no positive pre mean."""
+def sc_donor_cap(n_fit_years: int, guard: dict = SC_GUARD) -> int:
+    """Most donors a guarded blend may use: below the number of fit years (D-274)."""
+    return max(1, min(guard["donor_cap"], int(n_fit_years * guard["donor_cap_fit_year_share"])))
+
+
+def nearest_path_donors(treated: dict[int, float], pool: dict[str, dict[int, float]], fit: list[int], k: int) -> dict[str, dict[int, float]]:
+    """The k donors whose pre-period index paths (each series over its own fit-years mean) are closest to the treated
+    unit's (root mean squared difference over the fit years), ties by key. Fit years only: no later year is read."""
+    ti = index_series({y: treated[y] for y in fit}, fit)
+    if ti is None:
+        raise ValueError("treated series has no positive pre-period mean")
+    dist = []
+    for key in sorted(pool):
+        di = index_series({y: pool[key][y] for y in fit}, fit)
+        if di is not None:
+            dist.append((math.sqrt(sum((ti[y] - di[y]) ** 2 for y in fit) / len(fit)), key))
+    return {key: pool[key] for _, key in sorted(dist)[:k]}
+
+
+def sc_design(core: dict, fit: list[int], guard: dict = SC_GUARD) -> dict:
+    """D-274: whether a guarded synthetic-control design is degenerate, and why (an empty list: not degenerate)."""
+    n_donors, n_fit = len(core["keys"]), len(fit)
+    eff = 1 / sum(v * v for v in core["w"].values()) if core["w"] else 0.0
+    why = ([f"fit window {n_fit} years, under {guard['min_fit_years']}"] if n_fit < guard["min_fit_years"] else []) + \
+          ([f"{n_donors} donors for {n_fit} fit years"] if n_donors >= n_fit else []) + \
+          ([f"pre-RMSPE {core['rmspe_pre']:.2g} below {guard['rmspe_floor']}: an interpolating fit"] if core["rmspe_pre"] < guard["rmspe_floor"] else [])
+    return {"degenerate": bool(why), "reasons": why, "donors": n_donors, "fit_years": n_fit, "effective_donors": round(eff, 2)}
+
+
+def synth_core(treated: dict[int, float], donors: dict[str, dict[int, float]], pre: list[int], post: list[int], rmspe_floor: float = 0.0) -> dict:
+    """Raw synthetic-control fit (unrounded). Raises ValueError when the treated series has no positive pre mean.
+    rmspe_floor (the guard, D-274): the post/pre ratio divides by max(pre-RMSPE, rmspe_floor)."""
     ti = index_series(treated, pre)
     if ti is None:
         raise ValueError("treated series has no positive pre-period mean")
@@ -131,8 +174,9 @@ def synth_core(treated: dict[int, float], donors: dict[str, dict[int, float]], p
     level = sum(treated[y] for y in pre) / len(pre)
     rmspe_pre = math.sqrt(sum((ti[y] - cf[y]) ** 2 for y in pre) / len(pre))
     rmspe_post = math.sqrt(sum((ti[y] - cf[y]) ** 2 for y in post) / len(post))
+    den = max(rmspe_pre, rmspe_floor)
     return {"keys": keys, "w": dict(zip(keys, w)), "ti": ti, "cf": cf, "level": level, "rmspe_pre": rmspe_pre,
-            "rmspe_post": rmspe_post, "ratio": rmspe_post / rmspe_pre if rmspe_pre > 0 else None, "fw": fw}
+            "rmspe_post": rmspe_post, "ratio": rmspe_post / den if den > 0 else None, "fw": fw}
 
 
 def _effect(treated: dict[int, float], core: dict, years: list[int]) -> float:
@@ -228,21 +272,26 @@ def _sd(xs: list[float]) -> float:
 def run_variant(*, sc_treated: dict[int, float], sc_donors: dict[str, dict[int, float]], sc_pre: list[int], sc_post: list[int],
                 did_treated: dict[str, dict[int, float]], did_controls: dict[str, dict[int, float]],
                 did_groups: dict[str, list[str]], did_years: list[int], did_pre: list[int], base: list[int],
-                scored: list[int], did_stat: str) -> dict:
+                scored: list[int], did_stat: str, sc_guard: dict | None = None) -> dict:
     """Both estimators for one base/fit-window choice, with every quantity the D-084 gate reads.
 
     did_groups: donor groups left out / treated in turn for the DiD placebos and leave-one-out (California: states,
     Minneapolis: single cities). did_stat: the DiD placebo statistic, "effect_share" (effect ÷ counterfactual over the
     scored years) or "mean_post_att" (mean ATT over the scored years). did_pre: the pre-reform years; the pre-trend is
-    every one of them outside the base."""
+    every one of them outside the base. sc_guard (D-274, SC_GUARD): sc_donors is the pool; the treated blend and each
+    placebo's blend use the nearest donors by pre-period path under the cap, with the floors and the degenerate-design
+    flag described at SC_GUARD. None (the tuning cases): every donor in every blend, as before."""
     # synthetic control
-    core = synth_core(sc_treated, sc_donors, sc_pre, sc_post)
+    floor = sc_guard["rmspe_floor"] if sc_guard else 0.0
+    pick = (lambda t, pool: nearest_path_donors(t, pool, sc_pre, sc_donor_cap(len(sc_pre), sc_guard))) if sc_guard else (lambda t, pool: pool)
+    core = synth_core(sc_treated, pick(sc_treated, sc_donors), sc_pre, sc_post, floor)
+    design = sc_design(core, sc_pre, sc_guard) if sc_guard else None
     sc_eff = _effect(sc_treated, core, scored)
     plac, failed = [], {"error": 0, "no_ratio": 0, "not_converged": 0}
     for k in sorted(sc_donors):
         rest = {j: v for j, v in sc_donors.items() if j != k}
         try:
-            ck = synth_core(sc_donors[k], rest, sc_pre, sc_post)
+            ck = synth_core(sc_donors[k], pick(sc_donors[k], rest), sc_pre, sc_post, floor)
         except (ZeroDivisionError, ValueError):
             failed["error"] += 1
             continue
@@ -252,7 +301,7 @@ def run_variant(*, sc_treated: dict[int, float], sc_donors: dict[str, dict[int, 
             failed["not_converged"] += 1
         else:
             plac.append((ck["rmspe_pre"], ck["ratio"]))
-    cut = GATE["placebo_prefit_mult"] * core["rmspe_pre"]
+    cut = max(GATE["placebo_prefit_mult"] * core["rmspe_pre"], sc_guard["placebo_cut_floor"] if sc_guard else 0.0)
     elig = [r for p, r in plac if p <= cut]
     ratio = core["ratio"] if core["ratio"] is not None else float("inf")
     sc_p_raw = (1 + sum(1 for r in elig if r >= ratio)) / (1 + len(elig))
@@ -261,7 +310,7 @@ def run_variant(*, sc_treated: dict[int, float], sc_donors: dict[str, dict[int, 
     loo = {}
     for k, wk in sorted(core["w"].items()):
         if wk > W_MIN:
-            ck = synth_core(sc_treated, {j: v for j, v in sc_donors.items() if j != k}, sc_pre, sc_post)
+            ck = synth_core(sc_treated, {j: v for j, v in sc_donors.items() if j != k and (not sc_guard or j in core["w"])}, sc_pre, sc_post, floor)
             loo[k] = {"weight": round(wk, 4), "effect_scored_units": round(_effect(sc_treated, ck, scored), 1), "converged": ck["fw"]["converged"]}
     loo_eff = [v["effect_scored_units"] for v in loo.values()]
     sc_loo_stable = _sign(sc_eff) != 0 and all(_sign(v) == _sign(sc_eff) for v in loo_eff)
@@ -274,6 +323,8 @@ def run_variant(*, sc_treated: dict[int, float], sc_donors: dict[str, dict[int, 
                             "prefit_cut_rmspe": round(cut, 4), "p_restricted": sc_p, "p_unrestricted": sc_p_all},
           "leave_one_donor_out": {"donors": loo, "effect_range": [min(loo_eff, default=None), max(loo_eff, default=None)],
                                   "sign_stable": sc_loo_stable}}
+    if design is not None:
+        sc["design"] = design | {"guard": dict(sc_guard), "donors_used": sorted(core["keys"])}
     # difference-in-differences
     def stat(r: dict) -> float:
         if did_stat == "effect_share":
@@ -313,8 +364,9 @@ def run_variant(*, sc_treated: dict[int, float], sc_donors: dict[str, dict[int, 
                       "p_restricted": d_p, "p_unrestricted": pctile([s for _, s in dplac], d_stat)},
           "leave_one_donor_out": {"n": len(dloo), "effect_range": [min(dloo, default=None), max(dloo, default=None)], "sign_stable": d_loo_stable}}
     cond = {
-        "a_synthetic_prefit": {"pass": core["fw"]["converged"] and core["rmspe_pre"] <= GATE["sc_rmspe_pre_max"],
-                               "value": round(core["rmspe_pre"], 4), "threshold": GATE["sc_rmspe_pre_max"], "converged": core["fw"]["converged"]},
+        "a_synthetic_prefit": {"pass": core["fw"]["converged"] and core["rmspe_pre"] <= GATE["sc_rmspe_pre_max"] and not (design and design["degenerate"]),
+                               "value": round(core["rmspe_pre"], 4), "threshold": GATE["sc_rmspe_pre_max"], "converged": core["fw"]["converged"],
+                               **({"degenerate_design": design["reasons"]} if design and design["degenerate"] else {})},
         "b_did_pretrend": {"pass": same_sign and max_pre <= GATE["did_pre_over_post_max"] * min_post,
                            "value": round(max_pre, 4), "threshold": round(GATE["did_pre_over_post_max"] * min_post, 4), "post_same_sign": same_sign},
         "c_placebo_rank": {"pass": len(elig) >= GATE["placebo_min_eligible"] and sc_p_raw <= GATE["placebo_p_max"]

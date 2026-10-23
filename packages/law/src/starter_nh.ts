@@ -20,6 +20,7 @@ import { readFileSync } from "node:fs";
 import { checkLeverSettings, lawInputs, MODEL_PIN, PACKAGE_VERSION, type LeverSettings } from "./contract.ts";
 import { textFailures } from "../tools/rules.ts";
 import { leverRows } from "./lever_map.ts";
+import { addFloorNH, FLOOR_CLAUSE_ID } from "./floor.ts";
 import { AI_USE, applyXrefs, conflictTreatmentCheck, definedTerms, leverCheck, reverseXrefCheck, sourceDefinitions, toProvision, undefinedTermsCheck, chooseClause, cleanExtraction, excerpt, fill, HEADER_FOOTER, items, omittedCheck, omittedRow, partLabel, RANGES, rule, sourcePartsGaps, sourceText, tierLabel, transplantCheck, transplantsOf, typesHeading, typesSlot, typesTitle,
   type Adaptation, type Check, type Fill, type Kind, type Omitted, type Para, type Part, type ProvRow, type Snap, type StarterBill } from "./starter.ts";
 
@@ -221,6 +222,7 @@ export function buildNHStarterBill(kind: Kind, settingsIn: Partial<Record<string
   }
   n += 1;
   parts.push({ id: "effective", label: `${n}`, kind: "effective", target: "", lead: `Effective Date. This act shall take effect ${settings.effective_days} days after its passage.`, paras: [] });
+  addFloorNH(parts, prov, Number(home.snapshot_date.slice(0, 4)), fmt(t.name));  // D-276
   const bill: StarterBill = { schema_version: 1, kind: "glassbox.starter_bill", law_package_version: PACKAGE_VERSION, bill: kind, name: t.name, jurisdiction: home.jurisdiction,
     snapshot_date: home.snapshot_date, settings, title: fmt(t.title), parts, provenance: prov,
     lever_settings: undefined as unknown as LeverSettings, ai_use: AI_USE, edited: false, header_footer: HEADER_FOOTER, law_inputs: lawInputs(snaps),
@@ -282,7 +284,9 @@ export function checkNHStarterBill(bill: StarterBill, home: Snap): Check[] {
         if (!marks || rebuilt.replace(/\s+/g, " ").trim() !== paragraphOf(cur.text, para)) bad.push(`${p.target}, ${para} (the marked text does not rebuild current law)`);
         else if (!marks.some((m) => m.mark !== "kept")) bad.push(`${p.target}, ${para} (amended to read as it does now)`);
       }
-      if (after && (!paragraphOf(cur.text, after) || (newPara && paragraphOf(cur.text, newPara)))) bad.push(`${p.target}: paragraph ${after} missing or ${newPara} already present`);
+      // The paragraph it follows is in current law, or is one an earlier part of the bill inserts (the floor clause, D-276).
+      const addedBefore = bill.parts.slice(0, bill.parts.indexOf(p)).some((q) => q.target === p.target && q.paras.some((x) => x.text.startsWith(`${after}. `)));
+      if (after && ((!paragraphOf(cur.text, after) && !addedBefore) || (newPara && paragraphOf(cur.text, newPara)))) bad.push(`${p.target}: paragraph ${after} missing or ${newPara} already present`);
     } else {
       for (const s of secs) if (section(home, s)) bad.push(`RSA ${s} (added, but already in the snapshot)`);
       const after = /after section (\S+)/.exec(p.lead)?.[1];
@@ -322,7 +326,7 @@ export function checkNHStarterBill(bill: StarterBill, home: Snap): Check[] {
   out.push({ check: "reach check run", status: !reach.length ? "fail" : excl.length ? "flag" : "pass",
     detail: `An amendment of the planning and zoning title reaches ${reach.filter((r) => r.covered === "y").map((r) => r.local_government_class).join("; ")}.`
       + (excl.length ? ` Not reached: ${excl.map((r) => r.local_government_class).join("; ")}.` : ` ${none?.no_excluded_class ?? "No class excluded."}`) });
-  const gen = [bill.title, ...bill.parts.flatMap((p) => [p.lead, ...p.paras.filter((x) => x.clause === null || x.edited).map((x) => x.text)]), bill.ai_use, HEADER_FOOTER, bill.disclaimer ?? ""].join("\n");
+  const gen = [bill.title, ...bill.parts.flatMap((p) => [p.lead, ...p.paras.filter((x) => x.clause === null || x.edited || x.clause === FLOOR_CLAUSE_ID).map((x) => x.text)]), bill.ai_use, HEADER_FOOTER, bill.disclaimer ?? ""].join("\n");
   const words = textFailures(gen, "generated text", true);
   out.push({ check: "banned words and neutrality (generated wording)", status: words.length ? "fail" : "pass", detail: words.length ? words.join("; ") : "none found" });
   out.push({ check: "number validator (appendix numbers match the run bundle)", status: "pending", detail: "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)" });

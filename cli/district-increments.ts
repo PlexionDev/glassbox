@@ -178,6 +178,9 @@ export function districtIncrements(a: {
    *  inside-place population shares; `outside` must also hold these counties. */
   split?: { reach: Map<string, { lots: number; units: number }>; inside: PlaceShares };
   allocation?: AllocationUncertainty;
+  /** Optional: receives each district's five-year draws (after the split; not rounded) for paired comparisons across
+   *  runs on the same draws (build-bundles, D-271). Read only; never changes a figure. */
+  drawsSink?: (ch: Chamber, scenario: string, district: string, v: Float64Array) => void;
 }): Record<string, unknown> {
   const excludedCounties = new Set(a.exclude.map((e) => e.county));
   const splitCounties = new Set([...(a.split?.reach.keys() ?? [])]);
@@ -390,6 +393,7 @@ export function districtIncrements(a: {
           else for (let d = 0; d < a.draws; d++) v[d]! += p.share * t[d]!;
         }
         for (let d = 0; d < a.draws; d++) stateSum[k]![d]! += v[d]!;
+        a.drawsSink?.(ch, s.id, x.district, v);
         const reached = ps.some((p) => p.share > 0 && totals[k]!.has(p.county) && totals[k]!.get(p.county)!.some((y) => y !== 0));
         if (!reached) {
           ((checks.districts_not_reached as Record<string, string[]>)[`${ch}:${s.id}`] ??= []).push(x.district);

@@ -1,0 +1,176 @@
+{
+ "decision": "D-274",
+ "what": "official texts read for the donor exclusion list (legal facts only)",
+ "cities": {
+  "saint_paul": {
+   "terms_attempts": [],
+   "docs": {
+    "City Council Ordinance 22-1 (1-4 Unit Housing Study Phase 1)": {
+     "url": "https://www.stpaul.gov/sites/default/files/2022-01/CC%20Ordinance%2022-1%201-4%20Unit%20Housing%20Study%20Phase%201.pdf",
+     "status": 200,
+     "sha256": "d1b88c3da7076351cc5513f92839e0e3a310a8b5cbdc521f6c066e19e125fe20",
+     "bytes": 197208
+    },
+    "City Council Ordinance 23-43 (1-6 unit housing)": {
+     "url": "https://www.stpaul.gov/sites/default/files/2023-11/CC_Ordinance_23-43.pdf",
+     "status": 200,
+     "sha256": "b13ec851c3c03a00eeb41d539b8b6e8d1c9d7cf32be7defeab53aa3f39ff8520",
+     "bytes": 842192
+    },
+    "City page: 1-4 Unit Housing Study (adoption and effective dates)": {
+     "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/completed-projects/1-4-unit-housing-study",
+     "status": 200,
+     "sha256": "891469541655745d56f7faad7601d1a929b5cc6fc757de3de499bd986824057b",
+     "bytes": 212733
+    },
+    "City page: 1-6 unit housing (Ordinance 23-43 dates)": {
+     "url": "https://www.stpaul.gov/departments/planning-and-economic-development/planning/current-activities/1-6-unit-housing",
+     "status": 200,
+     "sha256": "4914b3460f9bd3aacdb37bd95cc44dacf080caace41631c624ce9a0303a36044",
+     "bytes": 208308
+    }
+   },
+   "terms": {
+    "url": "https://www.stpaul.gov/website-policies",
+    "status": 200,
+    "sha256": "5edaf64cb8f60c09a440bf10a91fddecf2edadd42e1bc34fc160ea7d3b4128c7",
+    "bytes": 123792
+   }
+  },
+  "arlington_va": {
+   "terms_attempts": [],
+   "docs": {
+    "County news release: County Board Adopts Expanded Housing Options (2023-03-22)": {
+     "url": "https://www.arlingtonva.us/About-Arlington/Newsroom/Articles/2023/County-Board-Adopts-Expanded-Housing-Options",
+     "status": 200,
+     "sha256": "bcc57817fc6342df863de59f96a222f330225d6b63ad06e43f6668d0688daab9",
+     "bytes": 117298
+    },
+    "County Board statement on the EHO appeal decision (2025-06-25)": {
+     "url": "https://www.arlingtonva.us/About-Arlington/Newsroom/Articles/2025/County-Board-Statement-regarding-the-Recent-EHO-Trial-Appeal-Decision",
+     "status": 200,
+     "sha256": "3cd370608341357307f664a346255e14d1aa15bcc99f19cffb0f6b9c2a844dad",
+     "bytes": 113441
+    }
+   },
+   "terms": {
+    "url": "https://www.arlingtonva.us/Home/Terms-Conditions",
+    "status": 200,
+    "sha256": "59f6684a814ba639c6a8e9f5f0b06344ee763ce730fbf2b38ef16c1b94cb37f2",
+    "bytes": 120357
+   }
+  },
+  "alexandria_va": {
+   "terms_attempts": [],
+   "docs": {
+    "City page: Zoning for Housing/Housing for All (Council action 2023-11-28)": {
+     "url": "https://www.alexandriava.gov/go/4303",
+     "status": 200,
+     "sha256": "6836ecd2f7635df69b22825cc8f2d1f5be84776770fec547356799a988976a61",
+     "bytes": 206993
+    }
+   },
+   "terms": {
+    "url": "https://www.alexandriava.gov/Legal",
+    "status": 200,
+    "sha256": "2e7d01b8b5538c95face24a702530e9da28cad58b5675b2c22174cd70be7dd0b",
+    "bytes": 46810
+   }
+  },
+  "bloomington_in": {
+   "terms_attempts": [],
+   "docs": {
+    "Common Council legislation file: Ordinance 21-23": {
+     "url": "https://bloomington.in.gov/onboard/legislationFiles/5630",
+     "status": 200,
+     "sha256": "78237373da0d890b67a49f8cf7682384c43073f519ee90e93c7da84868fc4106",
+     "bytes": 1324821
+    }
+   },
+   "terms": {
+    "url": "https://bloomington.in.gov/web",
+    "status": 200,
+    "sha256": "957f09c958623d5f40f18911051aa39f954bc32357119a051167c229ac38107a",
+    "bytes": 21377
+   }
+  },
+  "chicago": {
+   "terms_attempts": [],
+   "docs": {},
+   "refused": "https://www.chicago.gov/robots.txt: robots unreadable (HTTP 403)"
+  },
+  "cincinnati": {
+   "terms_attempts": [],
+   "docs": {
+    "City page: Connected Communities": {
+     "url": "https://www.cincinnati-oh.gov/planning/connected-communities/",
+     "status": 404
+    },
+    "City page: Connected Communities (alternate path)": {
+     "url": "https://www.cincinnati-oh.gov/connected-communities",
+     "status": 404
+    }
+   },
+   "terms": {
+    "url": "https://www.cincinnati-oh.gov/cityofcincinnati/privacy-security/",
+    "status": 200,
+    "sha256": "e938380ffd8493cba48864bb270abb76f4fd4ae1346ac4bc248116f9795372bb",
+    "bytes": 73016
+   }
+  },
+  "texas_sb15": {
+   "terms_attempts": [
+    {
+     "url": "https://capitol.texas.gov/AboutUs/Privacy.aspx",
+     "status": 404
+    }
+   ],
+   "docs": {
+    "SB 15 (89th Legislature, Regular Session), enrolled text": {
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00015F.htm",
+     "status": 200,
+     "sha256": "5e2962595fec4258a1a968fa8ba2bca7ca92053ed23cd67a8d20acb389fee02d",
+     "bytes": 49572
+    },
+    "SB 15 enrolled bill analysis": {
+     "url": "https://capitol.texas.gov/tlodocs/89R/analysis/html/SB00015F.htm",
+     "status": 200,
+     "sha256": "e65f34b0c449a7f5b91b8c972a68d46628f375c0414b62f5c65f456b97a7d092",
+     "bytes": 23142
+    }
+   },
+   "terms": {
+    "url": "https://capitol.texas.gov/Resources/Policies.aspx",
+    "status": 200,
+    "sha256": "ea842b049a5d6eb5769d1e76d0c512401a779d46f1e6acfe73760e0f4df56c75",
+    "bytes": 14307
+   }
+  },
+  "census_2020_texas": {
+   "terms_attempts": [],
+   "docs": {
+    "Census Bureau subcounty population estimates, Texas (SUB-EST2023_48: places, place parts by county, counties)": {
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_48.csv",
+     "status": 200,
+     "sha256": "ec1e408e7ceaa5caa80265645d19f583b91122c66dc18c085bf9e47071bd0882",
+     "bytes": 252412
+    }
+   },
+   "terms": {
+    "url": "https://www.census.gov/data/developers/about/terms-of-service.html",
+    "status": 200,
+    "sha256": "1620391d5dbd38f43b4f135573d6a22ffb8e4d6faf3047bdffb93e54612fcca2",
+    "bytes": 302319
+   }
+  }
+ },
+ "fetched_at_utc": "2026-10-22T19:52:04+00:00",
+ "terms_readings": {
+  "saint_paul": "website policies page: privacy and accessibility; no clause on automated access or reuse",
+  "arlington_va": "Terms & Conditions: browsing and downloading for non-commercial, personal use; no reuse or derivative works without written permission; no clause on automated access. Use here: non-commercial reading of dates, cited",
+  "alexandria_va": "Privacy and Legal Notices: original content may be reproduced for personal or nonprofit use without misrepresenting the City's authorship; no clause on automated access",
+  "bloomington_in": "web page with a data disclaimer (as-is, Indiana law); no clause on automated access or reuse",
+  "cincinnati": "Privacy & Security Statement: legal notices; no clause on automated access",
+  "chicago": "not read: the source guard refused the host (robots.txt HTTP 403)"
+ }
+}

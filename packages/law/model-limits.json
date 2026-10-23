@@ -1,11 +1,12 @@
 {
- "about": "Model limits the impact appendix states, by starter-bill kind (D-222). Pinned with the model version (model-pin.json) as part of the documented interface; wording from the model's Model and Assumptions limits (docs/MODEL_AND_ASSUMPTIONS.md, limits 3, 4, 5, 13 and 33). A repository test checks each cited limit and its bias against that file.",
+ "about": "Model limits the impact appendix states, by starter-bill kind (D-222). Pinned with the model version (model-pin.json) as part of the documented interface; wording from the model's Model and Assumptions limits (docs/MODEL_AND_ASSUMPTIONS.md, limits 3, 4, 5, 12, 13 and 33; 'procedure' holds limit 12 for the lever map's procedural rows of every bill kind, D-274). A repository test checks each cited limit and its bias against that file.",
  "missing_middle": {
-  "text": "Missing-middle results likely run high: the model borrows the rate of Portland's whole reform package (Model and Assumptions limit 13, likely bias over for narrower bills), and in the city retrocasts Portland's outcome fell below its forecast range, with the forecast median about eight times the outcome (D-099; part of the gap is measurement, as the scored count covers only small multi-unit buildings); Portland's measured change was negative but inconclusive under the placebo-based test (limit 33). Also simplified: no cost step for small multi-unit buildings (limit 3, bias unknown), homes per project that do not depend on lot size (limit 4, bias unknown), and no conversion or lot-split path (limit 5, bias under).",
+  "text": "Missing-middle results likely run high: the model borrows the rate of Portland's whole reform package (Model and Assumptions limit 13, likely bias over for narrower bills), and in the city retrocasts Portland's outcome fell below its forecast range, with the forecast median about eight times the outcome (D-099; part of the gap is measurement, as the scored count covers only small multi-unit buildings); Portland's measured change was negative but inconclusive under the placebo-based test (limit 33). Also simplified: no cost step for small multi-unit buildings (limit 3, bias unknown), homes per project that do not depend on lot size (limit 4, bias unknown), no conversion or lot-split path (limit 5, bias under), and no setting for review procedure: a bill that keeps hearings and one that removes them run the same (limit 12, bias unknown).",
   "limits": {
    "3": "unknown",
    "4": "unknown",
    "5": "under",
+   "12": "unknown",
    "13": "over",
    "33": null
   },
@@ -13,6 +14,12 @@
   "alternative_estimate": {
    "42": "Alternative estimate (E-074, held, not adopted): with the missing-middle rate re-tuned to the measured city outcomes, the missing-middle benchmark's central estimate for Pennsylvania would be about one thousand seven hundred homes. It was run on the benchmark, not on any bill; beside a bill it is context, not that bill's own figure. No odds are shown for missing-middle results.",
    "33": "Alternative estimate (E-074, held, not adopted): with the missing-middle rate re-tuned to the measured city outcomes, the missing-middle benchmark's central estimate for New Hampshire would be about two hundred and forty homes. It was run on the benchmark, not on any bill; beside a bill it is context, not that bill's own figure. No odds are shown for missing-middle results."
+  }
+ },
+ "procedure": {
+  "text": "Review procedure is not a setting: whether a project is approved by right or needs a hearing has no parameter, and the reform rates carry the procedures of their reference places, so a bill that keeps hearings and one that removes them run the same (Model and Assumptions limit 12, bias unknown).",
+  "limits": {
+   "12": "unknown"
   }
  }
 }

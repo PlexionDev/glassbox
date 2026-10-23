@@ -1,0 +1,140 @@
+{
+ "target": "HB 2185 PN 2841",
+ "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+ "reading": "Title 53 definition, project reading (D-228), not a court decision",
+ "reach": {
+  "rows": [
+   {
+    "local_government_class": "city of the first class",
+    "covered": "uncertain",
+    "modeled_reading": "y",
+    "examples": [
+     "Philadelphia"
+    ],
+    "basis": "HB 2185 amends Title 53, not the MPC, and its \"Municipality\" names every city (no class), borough, incorporated town and township (Title 53 reading).",
+    "caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
+    "decision": "D-228",
+    "confidence": "project_reading",
+    "caveat_term": "(b) Applicable in every part of the Commonwealth."
+   },
+   {
+    "local_government_class": "city of the second class",
+    "covered": "uncertain",
+    "modeled_reading": "y",
+    "examples": [
+     "Pittsburgh"
+    ],
+    "basis": "HB 2185 amends Title 53, not the MPC, and its \"Municipality\" names every city (no class), borough, incorporated town and township (Title 53 reading).",
+    "caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
+    "decision": "D-228",
+    "confidence": "project_reading",
+    "caveat_term": "applicable in every part of this Commonwealth"
+   },
+   {
+    "local_government_class": "cities of other classes, boroughs, incorporated towns, townships",
+    "covered": "y",
+    "basis": "Listed in HB 2185's \"Municipality\".",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "home rule municipality",
+    "covered": "uncertain",
+    "modeled_reading": "y",
+    "basis": "Not named in HB 2185's \"Municipality\" (unlike HB 2186's), which names cities, boroughs, incorporated towns and townships: a home rule municipality is reached only if it still counts as the class it held before its charter, and the snapshot holds no source that settles this for any former class (city, borough, incorporated town or township alike). The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+    "decision": "D-228",
+    "confidence": "project_reading"
+   },
+   {
+    "local_government_class": "optional plan municipality; optional charter municipality",
+    "covered": "uncertain",
+    "modeled_reading": "y",
+    "basis": "Not named in HB 2185's \"Municipality\"; one is reached only if it still counts as the class it held before adopting its plan or charter, and the snapshot holds no source that settles this for any former class. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+    "decision": "D-228",
+    "optional": true,
+    "confidence": "project_reading"
+   },
+   {
+    "local_government_class": "county",
+    "covered": "n",
+    "basis": "HB 2185's \"Municipality\" lists no county.",
+    "confidence": "derived_from_official_text"
+   },
+   {
+    "local_government_class": "municipality without a zoning ordinance",
+    "covered": "uncertain",
+    "modeled_reading": "y",
+    "basis": "Section 602(a) binds 'A zoning ordinance of a municipality': where a municipality has no zoning ordinance, section 602 has no ordinance to change, while section 603's limits on zoning, subdivision and design regulations and on permitting and licensing are not tied to a zoning ordinance. The run applies the bill in every municipality (project reading); whether and how the bill reaches these places is a question for counsel.",
+    "decision": "D-274",
+    "confidence": "project_reading"
+   },
+   {
+    "local_government_class": "municipality zoned only by a county ordinance",
+    "covered": "uncertain",
+    "modeled_reading": "y",
+    "basis": "HB 2185's \"Municipality\" lists no county, and section 602(a) binds the zoning ordinance of a municipality, so where only a county zoning ordinance applies the bill may not reach the rules in force. The run applies the bill in every municipality (project reading); whether the bill reaches these places is a question for counsel.",
+    "decision": "D-274",
+    "confidence": "project_reading"
+   }
+  ],
+  "excluded": [
+   "county"
+  ],
+  "uncertain": [
+   "city of the first class (Philadelphia): uncertain; modeled as reached (project reading (D-228), not a court decision)",
+   "city of the second class (Pittsburgh): uncertain; modeled as reached (project reading (D-228), not a court decision)",
+   "home rule municipality: uncertain; modeled as reached (project reading (D-228), not a court decision)",
+   "optional plan municipality; optional charter municipality: uncertain; modeled as reached (project reading (D-228), not a court decision)",
+   "municipality without a zoning ordinance: uncertain; modeled as reached (project reading (D-274), not a court decision)",
+   "municipality zoned only by a county ordinance: uncertain; modeled as reached (project reading (D-274), not a court decision)"
+  ],
+  "conditional": [],
+  "counsel": [
+   "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
+   "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel."
+  ],
+  "status": "flag"
+ },
+ "conflicts": [
+  {
+   "id": "mpc_plat_timeline",
+   "topic": "Decision deadlines",
+   "statute": "MPC 508",
+   "quote": "not later than 90 days following the date of the regular meeting",
+   "explanation": "Where a unit also needs plat or land development approval (see the land development flags), the MPC's 90-day period for plat decisions continues to run alongside the bill's shorter deadline. These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply.",
+   "confidence": "low",
+   "status": "flagged"
+  },
+  {
+   "id": "mpc_land_development_leasehold",
+   "topic": "Subdivision and land development review",
+   "statute": "MPC 107",
+   "quote": "between or among two or more existing or prospective occupants",
+   "explanation": "The MPC's land development definition also covers allocating space between two or more prospective occupants by leaseholds or condominiums, so a new duplex, triplex or quadplex divided that way may need land development approval. Section 503(1.1) lets an ordinance exclude only conversions of an existing single-family or semi-detached dwelling into not more than three units (not condominiums); the bill does not mention land development. These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply.",
+   "confidence": "low",
+   "status": "flagged",
+   "qualifier": "MPC 503: \"the conversion of an existing single-family detached dwelling\""
+  }
+ ],
+ "not_triggered": [
+  "mpc_land_development",
+  "mpc_zoning_purposes_parking"
+ ],
+ "topics_without_rule": [
+  {
+   "topic": "Fees",
+   "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched; Philadelphia and Pittsburgh not checked: these cities zone under statutes not in the snapshot)."
+  }
+ ],
+ "not_checked": [
+  "city of the first class (Philadelphia): not checked: these cities zone under statutes not in the snapshot (the conflict rules and the search cover the MPC and 53 Pa.C.S. only)",
+  "city of the second class (Pittsburgh): not checked: these cities zone under statutes not in the snapshot (the conflict rules and the search cover the MPC and 53 Pa.C.S. only)"
+ ],
+ "preemption": {
+  "present": false,
+  "expected": true,
+  "status": "absent",
+  "confidence": "low",
+  "detail": "No express preemption of local ordinances. Title 53 places express preemption of local ordinances in Chapter 3 (Preemptions), whose sections state it in their own text (observed in sections 301, 304 and 305); HB 2185 neither amends Chapter 3 nor states preemption in its own chapter. Whether its by-right rule displaces contrary ordinances without such language is a question for counsel."
+ },
+ "notice": "Reach and conflict check generated by Glassbox. Not legal advice: each flag is a question for legislative counsel, with a confidence label."
+}
