@@ -2,7 +2,7 @@
  "schema_version": 1,
  "kind": "glassbox.durability_comparison",
  "law_package_version": "0.10.0",
- "as_of": "2026-10-19",
+ "as_of": "2026-10-23",
  "note": "Written by the law package (loophole finder, D-194, D-196). Statuses come from the scan of each bill's own text; closing clauses are the other bill's sections. Homes at stake are model estimates from the bills' own runs, marked while they wait on pending inputs.",
  "bills": [
   {
@@ -281,7 +281,7 @@
    "p90": 215,
    "runs": [
     {
-     "run_id": "e906f1daa6dd"
+     "run_id": "ce351232a35b"
     }
    ]
   },
@@ -335,10 +335,10 @@
    "p90": 256,
    "runs": [
     {
-     "run_id": "07058352104d"
+     "run_id": "afb5c405b66e"
     },
     {
-     "run_id": "e906f1daa6dd"
+     "run_id": "ce351232a35b"
     }
    ]
   }
@@ -418,267 +418,282 @@
    "bill": "SB 1346",
    "label": "Open-ended 'reasonable regulation'",
    "status": "open"
+  },
+  {
+   "bill": "HB 2185",
+   "label": "Discretionary review or hearings",
+   "status": "partly open"
+  },
+  {
+   "bill": "HB 2185",
+   "label": "Utility hookup charges or infrastructure moratoria",
+   "status": "open"
+  },
+  {
+   "bill": "HB 2185",
+   "label": "Short-term-rental or deed-restriction workarounds",
+   "status": "open"
+  },
+  {
+   "bill": "HB 2185",
+   "label": "Reclassification (zoning land out of the districts the permission reaches)",
+   "status": "open"
+  },
+  {
+   "bill": "HB 2185",
+   "label": "Non-adoption (no ordinance, no default)",
+   "status": "partly open"
   }
  ],
  "law_inputs": [
   {
    "jurisdiction": "PA",
-   "snapshot_date": "2026-10-19",
-   "snapshot_sha256": "444918bef927d11dfce3f873b29d6d1c7eed85d7f42f202a2175300a38af5526"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8eb847d9daba6471be4f1cca06f9cf2775e9519aa991c6c1b39eb2de0c47edb2"
   },
   {
    "jurisdiction": "NH",
-   "snapshot_date": "2026-10-19",
-   "snapshot_sha256": "66430265d6d61a85a952b4ab3fa0a2c103bee7a68f106dd934415e7ce73352d9"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0efe4221afdc760cc85ca58b60782821e799e7db800c2573223a15d3cb2f9eeb"
   },
   {
    "jurisdiction": "AL",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "beabb920f3c0d5ad0eb6afe6bc35d2e1979e73ebbd48add868d082b0cd6558d5"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "a3b76f2bf2722902fb847164560d4d8dadd9eb1a574f0725114e508653527a30"
   },
   {
    "jurisdiction": "AK",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "262d5ceec7febb6fecb8b7807e5560f550943ff4d3b1a88f8bfc0ba6519d0148"
-  },
-  {
-   "jurisdiction": "AZ",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "ae81bc9418e045e760b87ce817f00fa212b82bef8328a86d0a97214719e0fdc7"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "f030d7902e4ae80995434f895f178a8173a598a103c695c3d60c41eb299c3da9"
   },
   {
    "jurisdiction": "AR",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "7efca9ebf81bac2c14f7cd9780fd5b980cb41775983149cbd0523354f2de427e"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b9898337e6100dd451db4b5f842ed4239aeee68fb35581f5abbcc3b54969db41"
   },
   {
    "jurisdiction": "CA",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "740531ba4e9ff8c34b90b008912ecd5e35b4934dc53120b8c449801d8b41e12c"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "9da79a017be540172e76437bc4344a053f4d28f9faad5fc8e8bd9bd5a3ab62e8"
   },
   {
    "jurisdiction": "CO",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "ab429790d4e3dffb13ec2f497855373962cda6b438fe6413f199cad948a49d7d"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "19db8e796139fdcafc9e46c49adaad704c07f55ceb91f7a88074cbc74ac0c686"
   },
   {
    "jurisdiction": "CT",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "6cdde09e31b0751635e39d46363a5e78e54415e9e9800daacffa50e0ca022998"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b4d813ec1a8d4ddbee71fd26222b74717af18510c0c1462b269ece71b0545aa8"
   },
   {
    "jurisdiction": "DE",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "b4546d1c01143d31971759d0cfd6b5e3ca62721e48d11ccf6cbb79c2ed8815e4"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "6d1b079caf81008c462fd54805f5faa1b58a51969a450d9de49e12554e271ecc"
   },
   {
    "jurisdiction": "DC",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "de98ae838931f4e7d9d860c2ba8597ddb14b926b8d17f23eece6ee53d16a5b68"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8956a9e28c433127390457ace8edfb71c8a1b322506107835f0eebfd65f37daa"
   },
   {
    "jurisdiction": "FL",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "53f7715f29a098a8e50e43ded8e8f490d09a159d29be3cb83119193bc560c9b3"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "a2a8bfbaa668eba970b17a0d0099ef1b1eb62025a92e25015f7fa44eebc97cf7"
   },
   {
    "jurisdiction": "GA",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "d3c2e3204026e6a03c8251f832850c773015f95f33f744c4af3ffc490173d379"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "ad88f227363bcad6095515f3a390f06ec10fd438b232b54b4a1662cd42f7b9a4"
   },
   {
    "jurisdiction": "HI",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "866a7d4582fe8082c2eb3325d75f5016eeb431b85e6324748ae39ac0e5c430be"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "5f53beb675bbe2fc2fa72396ca47cc610705795f0b352d0255666b6e38d48065"
   },
   {
    "jurisdiction": "ID",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "dc1106a5d79f304189c6aa725f21b6d72ae85bfac05af8790ade3b1a12ea3ed3"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "220b1840f1ce7469d989589b71165a480026287d10371cf7649f5228801d388d"
   },
   {
    "jurisdiction": "IL",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "27f58e3dac5ab5c1e9c105dbe6d06b4247bcef6ed0058d9bd9fd6cd06bf0e05f"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "dd0c68e3b25a1dc28a4a127d2e3bc9adbc41e30443aa8a01eed09d080c9056be"
   },
   {
    "jurisdiction": "IN",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "e21445da56511a1dd6f1f7a43aca1d58f894f74f698a4eaf59955f1b33d6b20f"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0181b522c593d179aedbc2460c5f89067838e3cad41849704f3d58bdb8c0aab6"
   },
   {
    "jurisdiction": "IA",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "7f3d24396456dab71b60effffd1b75e7d041b6bfc68119cf99fb99b090529132"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "9d988bb4d2e1eafbe33b0407c6ba5b6bb78037b00e73710b507d1edc17499682"
   },
   {
    "jurisdiction": "KS",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "18cf88559e3467dc48f62790590b434928886e60fce3e573759bc3ec260f1124"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "c9f80e866b5e2db5cbf0313a9ad53fa6c9a07959c773eb4a5fa15913970112e2"
   },
   {
    "jurisdiction": "KY",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "df1e07c226d36e4e19fd852bbd706fb5daf70d750bcb924a78a71e6285073be5"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "bec4b4f7d309f9d90ad7d8ef354974eab5694a8af3b45f6ee9207de34539e6a7"
   },
   {
    "jurisdiction": "LA",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "ce105b22ea0c6724430210199d71c3c5aec6c98b65f59351b7f155461a8a2f26"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "2f4c5804fbb582a2efc6073d85e511b446125587e388e5b4fc834e2aedf3e97a"
   },
   {
    "jurisdiction": "ME",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "48a0672738466d3bdfe6a0f5f713b535bbab39f67dfe09920a8e43b35ee39f21"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4baaeadc1ce30a79b1ce04caf7f95f4bd7499adb39c53555d2302ccace7c505d"
   },
   {
    "jurisdiction": "MD",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "b1cafb591f761ee7d1fd5d4ff879d430cf25845b45eedb0241471271cfa43b0d"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8daa24e03e2bc5122a795f87e7b1717edd144459b43156b5e13b642094e2fade"
   },
   {
    "jurisdiction": "MA",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "847a7d4dc1dcd8845551fb975bbf69cee6e58ec18bf4120b90d0b67d1bef1ffe"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b68885a306e1a6c62619ad0fc14b2dc97881811cf03bdc3baf4f1fa4d14a37c0"
   },
   {
    "jurisdiction": "MI",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "d16edc79274be96fa2ec1a244a1b612921f2b07153c0a089e050b08be1bd22f1"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8992a0b62dd85d76860c4b13eb0f8142157df69f7a796c97d9e3178987377b72"
   },
   {
    "jurisdiction": "MN",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "242fdaac2bb8ba23b3ed89ce5ad47213e64e07c03b435422eeac2828f78aba26"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "fc4ec3f22ca0521c2af928fe4a0a7496b7669b5761264e47a6c34eab66867023"
   },
   {
    "jurisdiction": "MS",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "997ff0e3a03c34c3243cfb172e3eecd9d675efa91e99b854b719545a815c6823"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "c489c96b9cd0e83cb0ae330e2153ca5d4da4487995aee3c82e730d78e8c97612"
   },
   {
    "jurisdiction": "MO",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "b94f9d2d20e0314e5ae9195101025fe19ecdc14d3981983ab8d05125686d6168"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "587b4596b7623dbac4349a18dee65921d9a4479fe5dfee2f79e21c16f46d0241"
   },
   {
    "jurisdiction": "MT",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "8cd15681a04e5f21d10b99a4f44b745a132dd552c4a0743327cc157064948b36"
-  },
-  {
-   "jurisdiction": "NE",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "5de166fd603572b3fc8fa99a285913f1778ba9c9b0a71e3164a9d4744da8b75d"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4b182cc72975278efd674bd6eabada395142d16d4351dcaf6242af170005974e"
   },
   {
    "jurisdiction": "NV",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "becd72dd81b90c512de8715b7ecd73782512d20c1cdfd46912ba5437436c1af3"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "ecd42476f319d772520fd8e4891fd3991d9ffe2532ed7ffffacc626a7f06eb91"
   },
   {
    "jurisdiction": "NJ",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "91286bb17442f4652319abdc57e28d8c4413370c7d68ca44b42a6429c50955bc"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "99c9ca1d61ead28e10028c2ca89aad223666e8cc374a6b39686beb6bfe23e3d6"
   },
   {
    "jurisdiction": "NM",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "85ee5e47bf94c4f461e2c0fd0f56c0b6bcee67c4d93bd78e934f9c0a0bb9fe97"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "50b66c59556abb62f5acc1d6e8a8fc079504a9973391e3cb11e1187bc76a1bf6"
   },
   {
    "jurisdiction": "NY",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "cddcd5e39c8eeb6d854091dd785ae3548d09c31480051e9ce6c6e7ff1c0df73c"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "897f9be594e729be328858c7fed77a892ca34de7c869e8ab347c99566b986f47"
   },
   {
    "jurisdiction": "NC",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "68a455e234982b6f8c1b0441f5b84528038ec8cf022d7754adf9ecace8e2d3c5"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4754612bde2fea28321bcd5d6b91f33956585b6a66e0872437920948ff7365e5"
   },
   {
    "jurisdiction": "ND",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "f516088e6c937999dad3462975d22d67d07624faa91e1488dc28e7bc667670c8"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "73bc85c23b163c828285fc2d5a9a6a5087c5ab346d94a4f140230327ec9214b3"
   },
   {
    "jurisdiction": "OH",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "de2acea7a1cb7dc7be5302c13a8b00cfb733ad8c823531df84e48df3c10bd3f8"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "6b39e339bcfd24e9650528f7929f843a23972239543ae749180f3f98ec2d133e"
   },
   {
    "jurisdiction": "OK",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "cdc3a80a6bf734e7bbf6803d65eeeb045454041b2c1bc6251733798d7f29944e"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0a428540cab49ddb99fa15d9e23d0b95656172f26b7e88228ab64f350b177d9e"
   },
   {
    "jurisdiction": "OR",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "f44bd1e8df59523b6aa3f79eaad25df05b44c331b6dd9a8cb2e730196f870c40"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "628cac4dbb6e18819ccb87734a686a02cf325d6051f6800fec0f7a569973b65b"
   },
   {
    "jurisdiction": "RI",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "e1641b26e275e1448cf19a1dcb8a179331f925024a10008b6675c0c070f9b0b8"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "f99e7d6a1b4e0792881cadd1c4b1c08a3a35933498205844dbbdcbf018b3c191"
   },
   {
    "jurisdiction": "SC",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "7af6357020d13c58ce81c63bd42465cc716f3f8fbdcf208b1a6b1e6a1162ebb9"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0ffdac95d64d32686a734a94f3b6f98b2473c1bd016c76b590e00aee42a66e7a"
   },
   {
    "jurisdiction": "SD",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "f5a667ac99ed047b2a500a369e78e6565aecfaa737622d41c584f3580e402190"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "ed47d87ada2e0678c9aca833ad710e259857aa76043422899c23e5ff910d1467"
   },
   {
    "jurisdiction": "TN",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "dcfe87ab026c3580e9fc79ca09e35112db3a60460be43c730aec920d35ff095b"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "37c7f68af7ab2d8f09fe645690d889685706022caa460cd69002fcbd887ad88e"
   },
   {
    "jurisdiction": "TX",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "2b409327a8613f439f49100ae3c15c2149da247e48254c61b07809a1951d4035"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4e297e0c6c2befc5ba4d51a8234f988c34572fb250f18cb12983c37004483353"
   },
   {
    "jurisdiction": "UT",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "05569ba60937e02a340f07472ad332c9eeee7420ffc295591997f20f8428383b"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b089c7b3a9a7f62894322d424d0ba4af41f5fa72c6cbbd61a055430c55409d8c"
   },
   {
    "jurisdiction": "VT",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "e2798d2bbb5560b90e3e0d4f46d2482c4edd3a6c9f79748cc7653a10f507d178"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "1174507c2ebaf21466d9372af1ff9c69a07ea365f1b1554e378e7cbd8ec8f46a"
   },
   {
    "jurisdiction": "VA",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "5d870b230f60b290703020317d473ce03cba1eca22954ab378f562ae149fcce1"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4f27912820d1241a5f9f5a13a3ef75e822089614c22ef06de36b41cd10d43fdd"
   },
   {
    "jurisdiction": "WA",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "c254bdac7370fa965f5bd5767a0fd71fc2cd505721c424741bff8900d305add8"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "c215233f9db10c79fe6c7e45b9e6ab13c0aa3613dcb988876814ae638716b505"
   },
   {
    "jurisdiction": "WV",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "4691e5224e1b051a33242f25a356b68dd2e773e6e96df3500d80b45ade60757e"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "3a82bfa60451244a7dd96893972ed122e8ca6e9142fa515a37cd72745daea6d3"
   },
   {
    "jurisdiction": "WI",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "8e94c18133dad1bbb38187136b65cc62986ce19e6e132d45fb8ca562af6ea58c"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "bdc99753f20e45d888346ab8af1fe1fdb2b0487aabb86c715ac7e9247a4f9d0b"
   },
   {
    "jurisdiction": "WY",
-   "snapshot_date": "2026-10-18",
-   "snapshot_sha256": "7cac43eaaf87a2b0d57c2da08e267eaa84aeb7d7a8162abd117399f6535d5aa1"
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "a2d9b8a0e032d7d60745535ddef529d8305f30006b163a9e64b658711bb549e6"
   }
  ],
  "coverage_pairing": {
-  "run_id": "df06ab28536a",
+  "run_id": "5a935649723c",
   "checked": "SB 1346's all-types block is the same with and without --approval-clock pa_sb1346, so the coverage-gap pair differs, for that block, only by --exclude-places"
  },
  "reach_readings": [

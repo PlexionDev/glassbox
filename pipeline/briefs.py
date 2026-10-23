@@ -1450,8 +1450,9 @@ def method_tested() -> list[tuple]:
 
 
 def editable() -> list[tuple]:
-    return [("p", ["Editable assumptions: every parameter is in assumptions/ with its value, range, source and evidence label. "
-                   "Pin one with --set <id>=<value> on the command above and rerun; the run ID changes with any edit."])]
+    # D-270 (R16): the same facts in fewer words
+    return [("p", ["Editable assumptions: every parameter (value, range, source, evidence label) is in assumptions/; pin one with "
+                   "--set <id>=<value> on the command above and rerun (the run ID changes)."])]
 
 
 def subject_phrase(c: Ctx, spec: Spec) -> list[Seg]:
@@ -2323,12 +2324,15 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
     d = f"/results/{i}/district_bottlenecks"
     lens_names = (("rules", "Rules"), ("site", "Site"), ("market", "Market"), ("money", "Money"), ("builder", "Builder"),
                   ("none", "no red lens, bottleneck not assessed (interim lenses)" if lenses_interim(c, i) else "no bottleneck"))
+    # D-270 (R16): both chambers in one paragraph (it was one per chamber), same figures
+    segs: list[Seg] = []
     for ch, name in (("lower", "House"), ("upper", "Senate")):
         if sum(c.s["lens"].v(f"{d}/{ch}").values()):
-            segs: list[Seg] = [f"{name} districts by bottleneck: "]
+            segs += (["; "] if segs else ["Districts by bottleneck: "]) + [f"{name}: "]
             for k, (key, label) in enumerate(lens_names):
                 segs += ([", "] if k else []) + [f"{label} ", c.n("lens", f"{d}/{ch}/{key}", "int")]
-            out.append(("p", segs + ["."]))
+    if segs:
+        out.append(("p", segs + ["."]))
     return out
 
 
