@@ -3501,6 +3501,8 @@
   }
  ],
  "sensitivity": {
+  "cache": "outputs/cache/sensitivity_42_9cb5fee1ee92d4a3.json",
+  "computed_for": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"market\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"set\",[\"middle_max_units=4\"]],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
   "scenarios": {
    "middle": {
     "tornado": [
@@ -3825,8 +3827,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9121665,
-  "full_run_sha256": "306356321624b123fcfe63bc304ca6e42d5e0097c6892c71ba6d5f1d556a84f8",
+  "full_run_bytes": 9122096,
+  "full_run_sha256": "27b81491451133d170fe31cdbcfb9f6ba39d36890b813cca852b0b3ef3cece2a",
   "remake": "make briefs-runs"
  }
 }
