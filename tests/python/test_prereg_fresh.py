@@ -553,3 +553,118 @@ def test_refuses_when_a_pinned_input_is_missing_or_differs(syn):
     _refused(repo, "pinned input of the freeze manifest")
     (repo / "data/processed/pinned.bin").unlink()
     _refused(repo, "missing")
+
+
+# --- D-280: stage, then publish exactly what Paul approved --------------------------------------------------------------
+def _stage(repo, calls=None):
+    calls = calls or Calls()
+    with F.bound_to(repo):
+        return F.run("model-freeze-synthetic", prereg_fn=calls.prereg_fn, timestamp_fn=calls.stamp_fn, now=lambda: F.SYNTH_TIME, mode="stage"), calls
+
+
+def _publish(repo, approved, calls=None):
+    calls = calls or Calls()
+    with F.bound_to(repo):
+        return F.run("model-freeze-synthetic", prereg_fn=calls.prereg_fn, timestamp_fn=calls.stamp_fn, now=lambda: F.SYNTH_TIME,
+                     mode="publish", approved=approved), calls
+
+
+def test_stage_writes_everything_outside_the_tree_and_commits_and_pushes_nothing(syn, capsys):
+    repo = syn()
+    head, remote_head = _git(repo, "rev-parse", "HEAD"), _git(repo.parent / "remote.git", "rev-parse", "main")
+    summary, calls = _stage(repo)
+    assert calls.prereg == list(F.CASE_IDS) and calls.stamp == []
+    assert _git(repo, "rev-parse", "HEAD") == head and _git(repo, "status", "--porcelain") == ""
+    assert _git(repo.parent / "remote.git", "rev-parse", "main") == remote_head and not _git(repo, "tag", "--list", "prereg/*")
+    d = repo / summary["staged"]
+    assert not list(repo.glob("validation/retrocasts/*/prereg.json"))
+    assert set(summary["files"]) == {f"{c}/prereg.json" for c in F.CASE_IDS} | {"email_draft.txt"}
+    assert all(F.sha256_file(d / k) == v for k, v in summary["files"].items())
+    out = capsys.readouterr().out
+    assert "10.0" not in out and "40.0" not in out  # no forecast value printed
+    assert "P10 / P50 / P90: 10.0 / 20.0 / 40.0" in (d / "email_draft.txt").read_text()
+
+
+def test_a_second_stage_or_a_one_step_run_after_staging_refuses(syn):
+    repo = syn()
+    _stage(repo)
+    with pytest.raises(SystemExit, match="earlier pre-registration attempt"):
+        _stage(repo)
+    with pytest.raises(SystemExit, match="earlier pre-registration attempt"):
+        _run(repo)
+
+
+def test_publish_refuses_without_the_approved_hash_or_with_a_changed_file(syn):
+    repo = syn()
+    summary, _ = _stage(repo)
+    for bad in (None, "", "0" * 64):
+        calls = Calls()
+        with pytest.raises(SystemExit, match="approved|nothing published"):
+            _publish(repo, bad, calls)
+        assert calls.prereg == [] and calls.stamp == []
+    d = repo / summary["staged"]
+    f = d / f"{F.CASE_IDS[0]}/prereg.json"
+    original = f.read_bytes()
+    f.write_bytes(original.replace(b"10.0", b"11.0"))
+    with pytest.raises(SystemExit, match="changed since staging"):
+        _publish(repo, summary["manifest_sha256"])
+    f.write_bytes(original)
+    assert _git(repo, "status", "--porcelain") == "" and not list(repo.glob("validation/retrocasts/*/prereg.json"))
+
+
+def test_publish_commits_and_pushes_exactly_the_staged_files_without_a_model_run(syn):
+    repo = syn()
+    summary, _ = _stage(repo)
+    d = repo / summary["staged"]
+    pub, calls = _publish(repo, summary["manifest_sha256"])
+    assert calls.prereg == [] and calls.stamp == list(F.CASE_IDS)  # no second forecast; stamped once
+    for c in F.CASE_IDS:
+        assert F.sha256_file(repo / f"validation/retrocasts/{c}/prereg.json") == summary["files"][f"{c}/prereg.json"] == pub["prereg_sha256"][c]
+    assert _git(repo.parent / "remote.git", "rev-parse", "main") == pub["proof_commit"]
+    assert _git(repo.parent / "remote.git", "tag", "--list", "model-freeze-synthetic") == "model-freeze-synthetic"
+    assert (d / "manifest.json").exists()  # the approved record stays
+
+
+def test_publish_refuses_a_manifest_that_does_not_list_exactly_the_staged_files(syn):
+    repo = syn()
+    summary, _ = _stage(repo)
+    d = repo / summary["staged"]
+    man = json.loads((d / "manifest.json").read_text())
+    del man["files"][f"{F.CASE_IDS[1]}/prereg.json"]
+    (d / "manifest.json").write_text(json.dumps(man))
+    with pytest.raises(SystemExit, match="exactly the two pre-registrations"):
+        _publish(repo, F.sha256_file(d / "manifest.json"))  # even with the tampered manifest's own hash
+    assert _git(repo, "status", "--porcelain") == ""
+
+
+def test_publish_refuses_a_deleted_file_another_commit_or_a_dirty_tree_and_leaves_the_tree_clean(syn):
+    repo = syn()
+    summary, _ = _stage(repo)
+    d, ok = repo / summary["staged"], summary["manifest_sha256"]
+    (d / "email_draft.txt").rename(d / "email_draft.bak")
+    with pytest.raises(SystemExit, match="missing or changed"):
+        _publish(repo, ok)
+    (d / "email_draft.bak").rename(d / "email_draft.txt")
+    (repo / "docs/extra.md").write_text("x")
+    with pytest.raises(SystemExit, match="clean"):
+        _publish(repo, ok)
+    (repo / "docs/extra.md").unlink()
+    _git(repo, "commit", "-q", "--allow-empty", "-m", "later")
+    _git(repo, "tag", "-a", "-f", "model-freeze-synthetic", "-m", "moved")
+    with pytest.raises(SystemExit, match="not model-freeze-synthetic at"):
+        _publish(repo, ok)
+    assert _git(repo, "status", "--porcelain") == "" and not list(repo.glob("validation/retrocasts/*/prereg.json"))
+
+
+def test_after_a_publish_no_second_publish_or_stage_and_no_value_printed(syn, capsys):
+    repo = syn()
+    summary, _ = _stage(repo)
+    capsys.readouterr()
+    _publish(repo, summary["manifest_sha256"])
+    out = capsys.readouterr().out
+    assert "10.0" not in out and "40.0" not in out
+    # HEAD has moved past the tag (the prereg and proof commits), and the prereg files are in history: both refuse
+    with pytest.raises(SystemExit, match="does not point at HEAD|pre-registered once"):
+        _publish(repo, summary["manifest_sha256"])
+    with pytest.raises(SystemExit, match="does not point at HEAD|pre-registered once|earlier pre-registration"):
+        _stage(repo)
