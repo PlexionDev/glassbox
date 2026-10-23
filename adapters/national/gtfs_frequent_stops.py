@@ -12,6 +12,13 @@ Basis:  Paul (2026-10-20): "use the FTA statement that GTFS data submitted to th
         dataset that reflects their fixed route service"; "FTA collects and publishes these links". Scope rule: only
         feeds at the weblinks FTA publishes in that dataset (FTA does not host the files; the links are its
         distribution); no other catalogue, mirror or agency portal; links that need a key are skipped.
+        Provider terms (Paul 2026-10-21, D-241: "skip any feed that requires a login, API key, or click-through licence,
+        and record the basis per feed"; disclosed bug fix D-272): the Mobility Database catalogue check alone kept feeds
+        whose catalogue entry said nothing, so each provider's own terms are now read before its feed is fetched
+        (adapters/national/gtfs_provider_terms.py). Paul's rule (2026-10-22, D-278): skip when the provider's terms
+        require a login, API key, click-through or developer/licence agreement, or bar redistribution or derived use;
+        otherwise keep on the provider's open statement or on the FTA public-domain basis (no terms found, or terms
+        without such a bar), only for a provider on FTA's list of NTD reporters; the basis is recorded per feed.
 Rule:   "Major stop" (D-239, approved by Paul 2026-10-20): a rail station (rail_stops, D-053), or a stop served by a
         bus route (GTFS route_type 3 or 700-799; bus rapid transit runs as bus in GTFS) with a headway of 15 minutes or
         less in the morning (07:00-09:00) and the afternoon (16:00-18:00) peak, in one direction, on the feed's busiest
@@ -27,6 +34,9 @@ Limits: Links FTA lists can be stale or refused (robots, redirects to hosts with
         previous service day are not counted (no peak is affected); the last stop of a trip (arrival only) is not a
         departure; frequency-based trips (frequencies.txt) are expanded; a trip passing a stop twice in a peak counts once.
         Feed files are recorded in selected_feeds.json (URL, bytes, SHA-256) beside the raw files, not in provenance.json.
+        A transient download failure (5xx, 429, timeout, connection, robots unavailable) of a feed the terms keep uses
+        the newest archived copy (release archive), recorded per feed as "archived copy, fetched <date>, sha256"; a
+        refusal stays skipped (D-272).
 """
 
 from __future__ import annotations
@@ -166,14 +176,54 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
         why, terms = terms_verdict(f["url"], by_url, hosts)
         f["terms"] = terms
         (skip.append({**f, "skipped": why}) if why else kept.append(f))
+    keep, kept = kept, []
+    # D-272 (disclosed bug fix of D-241) with Paul's rule D-278: the provider's own terms are read and decide each feed
+    # (gtfs_provider_terms); a provider not on FTA's list of NTD reporters (Reporter Agency Information) is skipped.
+    from adapters.national import gtfs_provider_terms as PT
+    from pipeline.http import fetch_bytes  # a query API whose ETag does not follow its bytes: no conditional GET
+    (raw_dir / PT.AGENCY_INFO).write_bytes(fetch_bytes(PT.AGENCY_INFO_URL))
+    site_of = {r["ntd_id"]: r.get("url") for r in json.loads((raw_dir / PT.AGENCY_INFO).read_text()) if r.get("ntd_id")}
+    reporters, keep = [f for f in keep if f.get("ntd_id") and f["ntd_id"] in site_of], [f for f in keep if not (f.get("ntd_id") and f["ntd_id"] in site_of)]
+    skip += [{**f, "skipped": "provider not on FTA's list of NTD reporters (Reporter Agency Information; D-278)"} for f in keep]
+    keep = reporters
+    agencies_on = defaultdict(set)
+    for r in links:
+        if (r.get("weblink") or {}).get("url"):
+            agencies_on[urlparse(r["weblink"]["url"].strip()).hostname].add(r.get("ntd_id"))
+    from pipeline import release_archive
+    reader = PT.Reader(f"sources.yaml:{source['id']}: provider terms lookup (D-272), pages read under robots and the AI-agent rule",
+                       PT.prior_pages(release_archive.archive_dir()))  # pages read and archived by earlier lookups: not fetched again
+
+    label = bandwidth.current_source()  # pool threads do not inherit the source label (release archive, bandwidth report)
+
+    def decide(f):
+        with bandwidth.source(label):
+            return _decide(f)
+
+    def _decide(f):
+        starts = PT.start_pages(site_of.get(f["ntd_id"]), f["url"], len(agencies_on[urlparse(f["url"]).hostname]) == 1)
+        unread: list[str] = []
+        v = PT.decide(PT.lookup(reader, starts, unread), unread)
+        return {**v, "start_pages": starts, **({"unread_start_pages": {u: reader.errors[u] for u in starts if u in reader.errors}}
+                                                if v["terms_url"] is None else {})}
+    from concurrent.futures import ThreadPoolExecutor
+    try:
+        with ThreadPoolExecutor(max_workers=6) as pool:  # pipeline.bandwidth caps open responses and spaces requests per host
+            verdicts = list(pool.map(decide, keep))
+    finally:
+        reader.close()  # the lookup's terms basis ends here; feed hosts are registered below on the FTA basis
+    for f, v in zip(keep, verdicts):
+        f["provider_terms"] = v
+        (kept.append(f) if v["result"] == "kept" else skip.append({**f, "skipped": "provider terms (D-278): " + v["finding"]}))
     keep = kept
+    print(f"  provider terms: {len(verdicts)} feeds decided, {reader.reused} pages reused from the release archive", flush=True)
     cap = int(source.get("fetch", {}).get("max_feeds", 2000))
     skip += [{**f, "skipped": f"over fetch.max_feeds ({cap})"} for f in keep[cap:]]
     keep = keep[:cap]
     for f in keep:
         source_access.register_gated([urlparse(f["url"]).hostname], f"sources.yaml:{source['id']} NTD {f['ntd_id']}: {BASIS}")
-    # Read each host's robots.txt once, one host at a time, before the downloads run in parallel (the guard's robots
-    # cache is not shared safely between threads that read the same host at once; reviewer finding, D-241).
+    # Read each host's robots.txt once, one host at a time, before the downloads run in parallel (D-241; since D-272
+    # the guard's cache holds only finished reads, so this only saves duplicate reads).
     for host in sorted({urlparse(f["url"]).scheme + "://" + urlparse(f["url"]).netloc for f in keep}):
         try:
             source_access.robots_allows(host + "/")
@@ -183,13 +233,30 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
             pass
 
     def one(f):
+        with bandwidth.source(label):
+            return _one(f)
+
+    copies = archived_copies({f["url"] for f in keep})
+
+    def _one(f):
         try:
             rec = download(f["url"], raw_dir / f"gtfs_{f['feed_id']}.zip")
             return {**f, "bytes": rec.get("bytes"), "sha256": rec.get("sha256")}, None
         except bandwidth.BandwidthStop:  # a bandwidth cap, pause or schedule stop ends the acquisition, never a skip
             raise
         except Exception as exc:  # noqa: BLE001 — any refusal or failure skips this feed only
-            return None, {**f, "skipped": f"download refused or failed: {str(exc)[:200]}"}
+            if not transient(exc):  # a refusal (robots, the AI-agent rule, terms basis) or a lasting error stays skipped
+                return None, {**f, "skipped": f"download refused or failed: {str(exc)[:200]}"}
+            # A transient error (5xx, 429, timeout, connection) on a feed whose terms say keep (D-272): the latest copy
+            # this pipeline archived, so the table does not depend on the day's outages.
+            got = copies.get(f["url"])
+            if got is None:
+                return None, {**f, "skipped": f"download failed (transient, no archived copy): {str(exc)[:200]}"}
+            path, rel = got
+            dest = raw_dir / f"gtfs_{f['feed_id']}.zip"
+            dest.write_bytes(path.read_bytes())
+            return {**f, "bytes": rel["bytes"], "sha256": rel["sha256"],
+                    "copy": f"archived copy, fetched {rel['download_date']}, sha256 {rel['sha256']}", "transient_error": str(exc)[:200]}, None
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=2) as pool:  # pipeline.bandwidth caps concurrent downloads (max_concurrent_downloads)
         results = list(pool.map(one, keep))
@@ -208,12 +275,50 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
                 robots[host] = f"refused: {str(exc)[:120]}"
     basis = [{"ntd_id": f.get("ntd_id"), "agency": f.get("provider"), "link": f.get("url"), "host": urlparse(f["url"]).hostname if f.get("url") else None,
               "robots": robots.get(urlparse(f["url"]).scheme + "://" + urlparse(f["url"]).netloc) if f.get("url") else None,
-              "terms": f.get("terms"), "result": "kept" if "skipped" not in f else "skipped", **({"reason": f["skipped"]} if "skipped" in f else {})}
+              "terms": f.get("terms"), **({"provider_terms": {k: f["provider_terms"][k] for k in ("basis", "terms_url", "terms_sha256", "read_on", "finding", "pages_read", "start_pages", "unread_start_pages")
+                                                             if k in f["provider_terms"]}}
+                                          if f.get("provider_terms") else {}),
+              **({"copy": f["copy"], "transient_error": f.get("transient_error")} if f.get("copy") else {}),
+              "result": "kept" if "skipped" not in f else "skipped", **({"reason": f["skipped"]} if "skipped" in f else {})}
              for f in fetched + skip]
     (raw_dir / "feed_basis.json").write_text(json.dumps(sorted(basis, key=lambda b: (b["result"], str(b["link"]))), indent=1) + "\n")
     (raw_dir / "selected_feeds.json").write_text(json.dumps(fetched, indent=1) + "\n")
     (raw_dir / "skipped_feeds.json").write_text(json.dumps(skip, indent=1) + "\n")
     return [(source["url"], WEBLINKS, None)]
+
+
+TRANSIENT = re.compile(r"HTTP (5\d\d|429)\b|timed out|robots unavailable|URLError|RemoteDisconnected|Connection|IncompleteRead|"
+                       r"no complete download|temporarily", re.I)
+
+
+def transient(exc: Exception) -> bool:
+    """A failure that a later day would not repeat: 5xx or 429, a timeout, a dropped connection, robots.txt unavailable
+    (pipeline.source_access.RobotsUnavailable). Refusals (AccessRefused: robots, the AI-agent rule, terms basis, https
+    only, Crawl-delay) and other HTTP errors (404 and the rest of 4xx) are not transient."""
+    from pipeline import source_access
+    if isinstance(exc, source_access.RobotsUnavailable):
+        return True
+    if isinstance(exc, source_access.AccessRefused):
+        return False
+    cause = exc.__cause__
+    if isinstance(cause, source_access.AccessRefused):
+        return False
+    return bool(TRANSIENT.search(str(exc)))
+
+
+def archived_copies(urls: set[str]) -> dict[str, tuple[Path, dict]]:
+    """url -> (file, release) of the newest copy of each feed in the release archive whose bytes still match their
+    recorded SHA-256 (pipeline/release_archive.py)."""
+    from pipeline import release_archive
+    root, out = release_archive.archive_dir(), {}
+    for r in release_archive.load().get("releases", []):
+        if r.get("url") not in urls or not r.get("archive_path") or not r.get("sha256"):
+            continue
+        path = root / r["archive_path"]
+        cur = out.get(r["url"])
+        if path.is_file() and (cur is None or (r.get("downloaded_at") or "") > (cur[1].get("downloaded_at") or "")):
+            out[r["url"]] = (path, r)
+    return {u: (p, r) for u, (p, r) in out.items() if hashlib.sha256(p.read_bytes()).hexdigest() == r["sha256"]}
 
 
 def provenance_extra(raw_dir: Path) -> dict:

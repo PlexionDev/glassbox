@@ -168,3 +168,71 @@ def test_a_redirect_target_passes_the_bandwidth_gate(monkeypatch):
     monkeypatch.setattr(bandwidth.Meter, "gate", lambda self, url, src: seen.append(url))
     http._CheckedRedirect().redirect_request(http.request("https://www2.census.gov/x"), None, 302, "Found", {}, "https://www2.census.gov/z")
     assert seen == ["https://www2.census.gov/z"]
+
+
+def test_ai_agent_rule_refuses_in_the_general_guard(monkeypatch):
+    """H24 (D-272): the AI-agent rule holds for every fetch, not only the law package's gate."""
+    rules = {"https://www2.census.gov": "User-agent: GPTBot\nDisallow: /econ/\n",
+             "https://data.census.gov": "User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-train=no\n"}
+    monkeypatch.setattr(A, "_robots_text", lambda u: rules[u.rsplit("/", 1)[0]])
+    monkeypatch.setitem(A._GATED, "data.census.gov", "test")
+    A.registry.cache_clear()
+    with pytest.raises(A.AccessRefused, match="AI-agent rule.*GPTBot"):
+        A.check("https://www2.census.gov/econ/bps/County/co2020a.txt")
+    assert A.check("https://www2.census.gov/programs-surveys/x.txt")  # a path no AI agent is barred from
+    with pytest.raises(A.AccessRefused, match="AI-agent rule.*ai-train=no"):
+        A.check("https://data.census.gov/x")
+    A.registry.cache_clear()
+
+
+def test_crawl_delay_is_read_for_the_project_agent_or_every_agent(monkeypatch):
+    rules = {"https://www2.census.gov": "User-agent: *\nCrawl-delay: 7\n", "https://data.transportation.gov": "User-agent: *\nDisallow:\n"}
+    monkeypatch.setattr(A, "_robots_text", lambda u: rules[u.rsplit("/", 1)[0]])
+    assert A.crawl_delay("https://www2.census.gov/x") == 0.0  # rules not read yet: no fetch from here
+    A.check("https://www2.census.gov/econ/x.txt")
+    A.check("https://data.transportation.gov/resource/x.json")
+    assert A.crawl_delay("https://www2.census.gov/y") == 7.0
+    assert A.crawl_delay("https://data.transportation.gov/y") == 0.0
+
+
+def test_crawl_delay_is_the_floor_of_the_per_host_gap(monkeypatch, tmp_path):
+    """bandwidth.acquire spaces requests to a host by its Crawl-delay, even where a per-host override is shorter."""
+    from pipeline import bandwidth
+    bandwidth.configure({**bandwidth.DEFAULTS, "per_host_min_interval_overrides": {"fs.usda.gov": 0.25}}, tmp_path / "bw")
+    sleeps = []
+    monkeypatch.setattr(bandwidth.time, "sleep", lambda s: sleeps.append(s))
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nCrawl-delay: 5\n")
+    try:
+        A.robots_allows("https://www.fs.usda.gov/robots-check")
+        m = bandwidth.meter()
+        for _ in range(2):
+            m.acquire("https://www.fs.usda.gov/rds/archive/x.zip")()
+        assert sleeps and 4.5 < sleeps[-1] <= 5.0
+    finally:
+        bandwidth._meter = None
+
+
+def test_a_slow_robots_read_does_not_block_other_hosts(monkeypatch):
+    """D-272: no lock is held while robots.txt is fetched (a redirect needing another host's rules could deadlock)."""
+    import threading
+    gate, done = threading.Event(), threading.Event()
+
+    def text(u):
+        if "www2.census.gov" in u:
+            gate.wait(5)
+        return ""
+    monkeypatch.setattr(A, "_robots_text", text)
+    t = threading.Thread(target=A.robots_allows, args=("https://www2.census.gov/x",))
+    t.start()
+    other = threading.Thread(target=lambda: (A.robots_allows("https://data.transportation.gov/x"), done.set()))
+    other.start()
+    other.join(2)
+    assert done.is_set()
+    gate.set()
+    t.join(5)
+
+
+def test_a_crawl_delay_beyond_what_a_run_can_honour_is_refused(monkeypatch):
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nCrawl-delay: 3600\n")
+    with pytest.raises(A.AccessRefused, match="Crawl-delay 3600"):
+        A.check("https://www2.census.gov/econ/x.txt")

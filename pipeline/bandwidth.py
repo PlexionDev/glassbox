@@ -160,6 +160,20 @@ def _row() -> dict:
             "files_resumed": 0, "bytes_resumed": 0, "refused": 0}
 
 
+_SHARED = threading.local()
+
+
+@contextlib.contextmanager
+def shared_slot():
+    """Requests made in this block use the download slot the thread already holds (pipeline.http's redirect check)."""
+    prev = getattr(_SHARED, "on", False)
+    _SHARED.on = True
+    try:
+        yield
+    finally:
+        _SHARED.on = prev
+
+
 class Meter:
     """Limits and counts for one process (one run)."""
 
@@ -259,21 +273,30 @@ class Meter:
 
     def acquire(self, url: str):
         """The per-host politeness gap, then a concurrency slot. Returns an idempotent release()."""
-        host, gap = urlparse(url).netloc, self.host_gap(urlparse(url).netloc)
+        from pipeline import source_access
+        host = urlparse(url).netloc
+        gap = max(self.host_gap(host), source_access.crawl_delay(url))  # robots Crawl-delay is the floor (H24, D-272)
         with self.lock:  # the per-host gap is waited out before taking a slot, so a sleeping request holds none
             now = time.monotonic()
             start = max(now, self.next_start.get(host, 0.0))
             self.next_start[host] = start + gap
         if start > now:
             time.sleep(start - now)
-        if not self.slots.acquire(timeout=self.cfg["slot_wait_timeout_s"]):
+        # A request made inside shared_slot() (the guard reading a redirect target's robots.txt while the redirected
+        # response holds this thread's slot) uses that slot: two threads each holding a slot and waiting for a second
+        # one would otherwise deadlock (D-272). Nothing else is nested.
+        nested = getattr(_SHARED, "on", False)
+        if not nested and not self.slots.acquire(timeout=self.cfg["slot_wait_timeout_s"]):
             raise BandwidthStop(f"no download slot free after {self.cfg['slot_wait_timeout_s']} s for {url} "
                                 f"(max_concurrent_downloads={self.cfg['max_concurrent_downloads']}); a response was not closed")
         done = threading.Event()
 
         def release() -> None:
-            if not done.is_set():
+            with self.lock:
+                if done.is_set():
+                    return
                 done.set()
+            if not nested:
                 self.slots.release()
 
         return release

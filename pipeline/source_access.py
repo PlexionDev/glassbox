@@ -14,6 +14,13 @@ What:   pipeline.http.open_url() calls check(url) before every request (robots.t
              answer means unreadable and refused: stricter than RFC 9309, which treats every 4xx as no rules) and the URL must be allowed for the project User-Agent. The one exception
              is rule 2's documented BLS data products, which BLS's open-data page invites programs to retrieve while
              data.bls.gov/robots.txt disallows every path: allowed by Paul's ruling (D-217), recorded in provenance.
+          4. AI-agent rule and Crawl-delay (H24, D-272). The rule the law corpus and the citation check apply (D-198,
+             D-201) holds for every fetch: a URL is refused when the host's robots.txt disallows it for any AI agent or
+             AI crawler named in pipeline/citation_access.py, or carries a content signal ai-train=no or ai-input=no.
+             A Crawl-delay the robots rules give the project User-Agent (or every agent) is the minimum gap between
+             requests to that host (pipeline/bandwidth.py acquire()), never shortened by a per-host override; a host
+             asking for more than MAX_CRAWL_DELAY_S is refused. BLS's documented products (rule 2) keep D-217's
+             exemption from robots, the AI-agent rule included.
 Why:    Automated acquisition only, from sources whose terms allow it, never crawling.
 """
 
@@ -76,8 +83,8 @@ def _hosts_in(obj) -> set[str]:
 
 
 @lru_cache(maxsize=1)
-def registry() -> dict[str, list[str]]:
-    """host -> the terms bases recorded for it."""
+def _recorded() -> dict[str, list[str]]:
+    """host -> the terms bases recorded in pipeline/sources.yaml and pipeline/access_extra.yaml (read once)."""
     import yaml
     out: dict[str, list[str]] = {}
 
@@ -90,28 +97,42 @@ def registry() -> dict[str, list[str]]:
             add(hosts, f"sources.yaml:{s['id']} ({s['license']}; {s['license_status']}; terms {s.get('terms_url', 'license')})")
     for e in yaml.safe_load((ROOT / "pipeline/access_extra.yaml").read_text())["hosts"]:
         add([e["host"]], f"access_extra.yaml:{e['used_by']} ({e['terms_basis']})")
-    for h, basis in _GATED.items():
-        add([h], basis)
     return out
 
 
+def registry() -> dict[str, list[str]]:
+    """host -> the terms bases recorded for it: the files above, then the gated hosts registered now (read under a
+    lock, so threads registering hosts never leave a stale or half-built result; D-272)."""
+    out = {h: list(b) for h, b in _recorded().items()}
+    with _GATED_LOCK:
+        gated = list(_GATED.items())
+    for h, basis in gated:
+        out.setdefault(h, []).append(basis)
+    return out
+
+
+registry.cache_clear = _recorded.cache_clear  # type: ignore[attr-defined]  # tests and callers re-read the files
+
 _GATED: dict[str, str] = {}
+_GATED_LOCK = __import__("threading").Lock()
 
 
 def unregister_gated(hosts) -> None:
-    for h in hosts:
-        _GATED.pop(h, None)
-    registry.cache_clear()
+    with _GATED_LOCK:
+        for h in hosts:
+            _GATED.pop(h, None)
 
 
 def register_gated(hosts, basis: str) -> None:
     """A gate with its own terms-and-robots check (the law corpus, the sentiment track) registers a source's hosts here
     after its check has started, so this guard knows the terms basis; robots are still checked here as well."""
+    hosts = list(hosts)
     for h in hosts:
         if why := denied_reason(h):
             raise AccessRefused(f"{h}: denied: {why}")
-        _GATED[h] = basis
-    registry.cache_clear()
+    with _GATED_LOCK:
+        for h in hosts:
+            _GATED[h] = basis
 
 
 def _robots_text(robots_url: str) -> str | None:
@@ -139,34 +160,68 @@ def _robots_text(robots_url: str) -> str | None:
 
 
 _ROBOTS: dict[str, urllib.robotparser.RobotFileParser | Exception] = {}
+_ROBOTS_TEXT: dict[str, str] = {}  # the rules as read, by scheme://host (the AI-agent rule reads them; H24)
 
 
-_ROBOTS_LOCK = __import__("threading").RLock()
+_ROBOTS_LOCK = __import__("threading").Lock()
+_READING = __import__("threading").local()  # hosts whose robots.txt this thread is reading (a redirect back to one is refused)
 
 
 def robots_allows(url: str) -> bool:
     from pipeline.http import user_agent
     p = urlparse(url)
     key = f"{p.scheme}://{p.netloc}"
-    # D-241: one lock (re-entrant, so a redirect inside the same read still sees the placeholder) keeps a second thread
-    # from reading the placeholder of a host another thread is reading.
+    # D-241: the cache only ever holds finished reads, so no thread sees another's half-read host. D-272: the lock is
+    # not held while robots.txt is fetched: a thread holding a download slot whose redirect needs another host's rules
+    # would otherwise wait on a thread that holds the lock and waits for that slot (a deadlock seen with 6 threads).
     with _ROBOTS_LOCK:
-        if key not in _ROBOTS:
-            _ROBOTS[key] = AccessRefused(f"{key}/robots.txt: redirected while being read")  # no recursion through a redirect
-            try:
-                text = _robots_text(f"{key}/robots.txt")
-                rp = urllib.robotparser.RobotFileParser()
-                rp.parse((text or "").splitlines())
+        rp = _ROBOTS.get(key)
+    if rp is None:
+        reading = _READING.__dict__.setdefault("keys", set())
+        if key in reading:  # no recursion through a redirect
+            raise AccessRefused(f"{key}/robots.txt: redirected while being read")
+        reading.add(key)
+        try:
+            text = _robots_text(f"{key}/robots.txt")
+            rp = urllib.robotparser.RobotFileParser()
+            rp.parse((text or "").splitlines())
+            with _ROBOTS_LOCK:
+                _ROBOTS_TEXT[key] = text or ""
                 _ROBOTS[key] = rp
-            except AccessRefused as e:
+        except AccessRefused as e:  # transient failures (RobotsUnavailable, a bandwidth stop) propagate, not cached
+            rp = e
+            with _ROBOTS_LOCK:
                 _ROBOTS[key] = e
-            except BaseException:  # transient (RobotsUnavailable, a bandwidth stop): not cached
-                _ROBOTS.pop(key, None)
-                raise
-        rp = _ROBOTS[key]
+        finally:
+            reading.discard(key)
     if isinstance(rp, Exception):
         raise AccessRefused(str(rp))
     return rp.can_fetch(user_agent(), url)
+
+
+def ai_agent_reasons(url: str) -> list[str]:
+    """Why the AI-agent rule refuses this URL (empty = allowed), from the host's robots rules read by robots_allows()
+    (H24, D-272; the rule of D-198 applied by the general guard, not only by the law package)."""
+    from pipeline.citation_access import ai_agent_block
+    p = urlparse(url)
+    return ai_agent_block(_ROBOTS_TEXT.get(f"{p.scheme}://{p.netloc}", ""), [url])
+
+
+MAX_CRAWL_DELAY_S = 60  # a host asking for a longer gap is refused, not waited on for hours (H24, D-272)
+
+
+def crawl_delay(url: str) -> float:
+    """The Crawl-delay (seconds) the host's robots rules, already read, give the project User-Agent or every agent;
+    0 when none or not yet read (H24, D-272)."""
+    from pipeline.http import user_agent
+    p = urlparse(url)
+    rp = _ROBOTS.get(f"{p.scheme}://{p.netloc}")
+    if not isinstance(rp, urllib.robotparser.RobotFileParser):
+        return 0.0
+    try:
+        return max(0.0, float(rp.crawl_delay(user_agent()) or 0))
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def check(url: str) -> str:
@@ -188,6 +243,10 @@ def check(url: str) -> str:
         raise AccessRefused(f"{url}: host {host} has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)")
     if not robots_allows(url):
         raise AccessRefused(f"{url}: disallowed by {p.scheme}://{p.netloc}/robots.txt for the project User-Agent")
+    if why := ai_agent_reasons(url):
+        raise AccessRefused(f"{url}: refused by the AI-agent rule (H24, D-272): {'; '.join(why)}")
+    if (delay := crawl_delay(url)) > MAX_CRAWL_DELAY_S:
+        raise AccessRefused(f"{url}: robots Crawl-delay {delay:g} s is longer than a run can honour ({MAX_CRAWL_DELAY_S} s; H24, D-272)")
     return basis[0]
 
 
