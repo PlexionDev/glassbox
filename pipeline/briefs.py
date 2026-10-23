@@ -542,7 +542,8 @@ SCEN = {
     "tod_benchmark": {
         "name": "the transit-oriented benchmark", "title": "Transit-oriented benchmark", "sens": "tod",
         "defn": lambda c, r, i: ["higher allowed density within ", c.n(r, ptr("scenarios", i, "radius_miles"), "exact"),
-                              " mi of major transit stops (rail and light-rail stations), outside tracts already at or above ",
+                              " mi of major transit stops (rail and light-rail stations, and bus stops served every ", Lit("def", "15 minutes"),
+                              " or better in both weekday peaks), outside tracts already at or above ",
                               c.n(r, ptr("scenarios", i, "excluded_tracts_at_or_above_homes_per_sqmi"), "int"), " homes per square mile"],
         "why": "Homes already near major stops, times added homes from upzoning as a share of those homes, scaled by how "
                "many mid-rise projects pay off locally compared with a strong-market anchor (Montgomery County, Maryland).",
@@ -815,6 +816,18 @@ def decisive_line(c: Ctx, spec: Spec, r: str, i: int | None) -> list[Seg]:
             c.n(r, t + "/low_value"), ") and ", c.n(r, t + "/result_at_high"), " at its high setting (", c.n(r, t + "/high_value"), "); panel in the full brief."]
 
 
+PA_BUS_FEEDS = {"30019": "SEPTA", "30022": "Pittsburgh Regional Transit"}  # NTD ids (D-279)
+
+
+def pa_bus_feeds_excluded() -> None:
+    """D-279: the Pennsylvania transit sentence holds only while both agencies' feeds are skipped in the committed
+    feed basis (validation/gtfs_feed_basis.json); a kept feed stops the build until the sentence is revised."""
+    kept = {b.get("ntd_id") for b in load_json(ROOT / "validation/gtfs_feed_basis.json") if b.get("result") == "kept"}
+    if kept & set(PA_BUS_FEEDS):
+        raise BriefError(f"{', '.join(PA_BUS_FEEDS[k] for k in kept & set(PA_BUS_FEEDS))} now kept in validation/gtfs_feed_basis.json: "
+                         "revise the Pennsylvania frequent-bus sentence (D-279)")
+
+
 def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
     out: list[list[Seg]] = []
     if spec.kind == "lever" and spec.block == "manufactured_housing_scenario":
@@ -922,6 +935,12 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         out.append(["Baseline ranges are measured as errors on the log of homes plus one but applied to the median without the added one, "
                     "which shrinks ranges where the median is near zero; testing the consistent mapping is deferred (Model and Assumptions ",
                     Lit("ref", "limit 58"), ", ", Lit("ref", "D-273"), ")."])
+    if spec.state == "42" and (spec.scenario == "tod_benchmark" or spec.kind == "state"):
+        # D-279 (Paul, 2026-10-23): neither agency's bus GTFS is available under an open licence through any official
+        # channel; checked against the committed feed basis so the sentence cannot outlive the fact.
+        pa_bus_feeds_excluded()
+        out.append(["Frequent-bus stops are not included for Pennsylvania (SEPTA and Pittsburgh Regional Transit feeds unavailable "
+                    "under an open licence); transit-oriented results count rail and other stops only (", Lit("ref", "D-279"), ")."])
     if full and spec.scenario == "tod_benchmark":
         # D-273: the transit-oriented prior (limit 59).
         out.append(["The transit-oriented rate's range rests mainly on Auckland's citywide upzoning (a strong market, not transit-specific) "
@@ -1986,7 +2005,7 @@ ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth"]
 PSC_NOTES = {
     "adu_benchmark": "Uptake outside California is the least certain input.",
     "missing_middle_benchmark": "Ran high in the city retrocasts, so it likely leans over.",
-    "tod_benchmark": "No back-test of its own; rail and light-rail stations only, so frequent-bus corridors are left out. Its rate rests mainly on Auckland, so it likely leans high.",
+    "tod_benchmark": "No back-test of its own; counts rail and light-rail stations and frequent-bus stops, but frequent-bus stops are not included for Pennsylvania (SEPTA and Pittsburgh Regional Transit feeds unavailable under an open licence). Its rate rests mainly on Auckland, so it likely leans high.",
     "parking_benchmark": "Likely understated in an expansion and overstated in a downturn: it inherits the baseline's bias (note below).",
     "fee_benchmark": "Likely understated in an expansion and overstated in a downturn: it inherits the baseline's bias (note below).",
 }

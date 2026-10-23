@@ -67,7 +67,8 @@ LITERALS: dict[str, object] = {
     "interval": {"80%"},
     "quantile": {"P05", "P10", "P50", "P90", "P95"},
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
-    "def": {"600 sq ft", "2–6", "3 stories", "$50,000", "50%", "10-year"},
+    "def": {"600 sq ft", "2–6", "3 stories", "$50,000", "50%", "10-year",
+            "15 minutes"},  # D-239/D-279: the frequent-bus standard (PRC 21155(b) service interval)
     # Decision, experiment, weakness and limit references; statute sections.
     "ref": {"K7", "E-166", "limit 43", "input medians", "E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32", "D-093", "D-175", "53 Pa.C.S. § 2962", "§ 18", "§ 107",
             # D-222: the missing-middle limits (Model and Assumptions limits 3, 4, 5, 13, 33; D-099; E-107, E-108c)
@@ -83,7 +84,9 @@ LITERALS: dict[str, object] = {
             # D-271: the district shortage balance shown as not assessed (D-246)
             "D-246",
             # D-273: retrocast override settings, deferred checks and the pre-freeze disclosures (limits 52-59)
-            "D-252", "D-273", "D-083", "D-084", "limit 52", "limit 53", "limit 54", "limit 55", "limit 56", "limit 57", "limit 58", "limit 59"},
+            "D-252", "D-273", "D-083", "D-084", "limit 52", "limit 53", "limit 54", "limit 55", "limit 56", "limit 57", "limit 58", "limit 59",
+            # D-279: SEPTA's frequent-bus stops not included for Pennsylvania
+            "D-279"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3–6", "2–4"},

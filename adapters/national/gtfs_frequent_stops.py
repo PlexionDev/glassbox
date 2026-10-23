@@ -212,19 +212,52 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
             verdicts = list(pool.map(decide, keep))
     finally:
         reader.close()  # the lookup's terms basis ends here; feed hosts are registered below on the FTA basis
+    # A bar read in an earlier run stands when this run could not read the page that carried it (an outage must not
+    # turn a skip into a keep; D-279 review): the earlier reading is kept with its URL, hash and date.
+    prev_path = raw_dir / "feed_basis.json"
+    if not prev_path.exists():  # a fresh raw folder: the committed record of the last run
+        prev_path = Path(__file__).resolve().parents[2] / "validation/gtfs_feed_basis.json"
+    prev = {b["link"]: b for b in json.loads(prev_path.read_text()) if b.get("link")} if prev_path.exists() else {}
+    for i, (f, v) in enumerate(zip(keep, verdicts)):
+        old = (prev.get(f["url"]) or {}).get("provider_terms") or {}
+        if v["result"] == "kept" and old.get("basis") == "provider terms bar" and old.get("terms_url") \
+                and old["terms_url"] not in {p["url"] for p in v.get("pages_read", [])}:
+            verdicts[i] = {**old, "result": "skipped", "carried": f"earlier reading stands: {old['terms_url']} not read in this run"}
     for f, v in zip(keep, verdicts):
         f["provider_terms"] = v
         (kept.append(f) if v["result"] == "kept" else skip.append({**f, "skipped": "provider terms (D-278): " + v["finding"]}))
     keep = kept
     print(f"  provider terms: {len(verdicts)} feeds decided, {reader.reused} pages reused from the release archive", flush=True)
+    # D-279: a feed skipped on its provider's terms may be taken from another official channel that publishes the
+    # same agency's GTFS under an explicit open licence (OFFICIAL_CHANNELS), read through the source guard.
+    still = []
+    for f in skip:
+        ch = OFFICIAL_CHANNELS.get(f.get("ntd_id") or "")
+        why = f.get("skipped") or ""
+        terms_bar = why.startswith(("provider terms (D-278):", "provider licence or developer agreement recorded"))
+        if f.get("ntd_id") in SEARCHED_NO_CHANNEL and terms_bar:
+            still.append({**f, "official_channel": {"refused": SEARCHED_NO_CHANNEL[f["ntd_id"]]}})
+            continue
+        if ch is None or not terms_bar:
+            still.append(f)
+            continue
+        got = official_copy(ch)
+        if "download_url" in got:
+            keep.append({**{k: v for k, v in f.items() if k != "skipped"}, "download_url": got["download_url"], "official_channel": got,
+                         "licence": f"{got['licence']} ({got['channel']}; {got['dataset_page']}; D-279)"})
+        else:
+            still.append({**f, "official_channel": got})
+    skip = still
     cap = int(source.get("fetch", {}).get("max_feeds", 2000))
     skip += [{**f, "skipped": f"over fetch.max_feeds ({cap})"} for f in keep[cap:]]
     keep = keep[:cap]
     for f in keep:
+        if f.get("official_channel"):
+            continue  # its host is registered on the channel's own basis (D-279)
         source_access.register_gated([urlparse(f["url"]).hostname], f"sources.yaml:{source['id']} NTD {f['ntd_id']}: {BASIS}")
     # Read each host's robots.txt once, one host at a time, before the downloads run in parallel (D-241; since D-272
     # the guard's cache holds only finished reads, so this only saves duplicate reads).
-    for host in sorted({urlparse(f["url"]).scheme + "://" + urlparse(f["url"]).netloc for f in keep}):
+    for host in sorted({urlparse(f.get("download_url", f["url"])).scheme + "://" + urlparse(f.get("download_url", f["url"])).netloc for f in keep}):
         try:
             source_access.robots_allows(host + "/")
         except bandwidth.BandwidthStop:
@@ -236,11 +269,11 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
         with bandwidth.source(label):
             return _one(f)
 
-    copies = archived_copies({f["url"] for f in keep})
+    copies = archived_copies({f.get("download_url", f["url"]) for f in keep})
 
     def _one(f):
         try:
-            rec = download(f["url"], raw_dir / f"gtfs_{f['feed_id']}.zip")
+            rec = download(f.get("download_url", f["url"]), raw_dir / f"gtfs_{f['feed_id']}.zip")
             return {**f, "bytes": rec.get("bytes"), "sha256": rec.get("sha256")}, None
         except bandwidth.BandwidthStop:  # a bandwidth cap, pause or schedule stop ends the acquisition, never a skip
             raise
@@ -249,7 +282,7 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
                 return None, {**f, "skipped": f"download refused or failed: {str(exc)[:200]}"}
             # A transient error (5xx, 429, timeout, connection) on a feed whose terms say keep (D-272): the latest copy
             # this pipeline archived, so the table does not depend on the day's outages.
-            got = copies.get(f["url"])
+            got = copies.get(f.get("download_url", f["url"]))
             if got is None:
                 return None, {**f, "skipped": f"download failed (transient, no archived copy): {str(exc)[:200]}"}
             path, rel = got
@@ -267,24 +300,82 @@ def requests(source: dict, raw_dir: Path | None = None) -> list[tuple[str, str, 
             (skip.append({**ok, "skipped": why}) if why else fetched.append(ok))
     robots = {}
     for f in keep:
-        host = urlparse(f["url"]).scheme + "://" + urlparse(f["url"]).netloc
+        u = f.get("download_url", f["url"])
+        host = urlparse(u).scheme + "://" + urlparse(u).netloc
         if host not in robots:
             try:
-                robots[host] = "allowed" if source_access.robots_allows(f["url"]) else "disallowed"
+                robots[host] = "allowed" if source_access.robots_allows(u) else "disallowed"
             except Exception as exc:  # noqa: BLE001
                 robots[host] = f"refused: {str(exc)[:120]}"
     basis = [{"ntd_id": f.get("ntd_id"), "agency": f.get("provider"), "link": f.get("url"), "host": urlparse(f["url"]).hostname if f.get("url") else None,
-              "robots": robots.get(urlparse(f["url"]).scheme + "://" + urlparse(f["url"]).netloc) if f.get("url") else None,
-              "terms": f.get("terms"), **({"provider_terms": {k: f["provider_terms"][k] for k in ("basis", "terms_url", "terms_sha256", "read_on", "finding", "pages_read", "start_pages", "unread_start_pages")
+              "robots": robots.get(urlparse(f.get("download_url", f["url"])).scheme + "://" + urlparse(f.get("download_url", f["url"])).netloc) if f.get("url") else None,
+              "terms": f.get("terms"), **({"provider_terms": {k: f["provider_terms"][k] for k in ("basis", "terms_url", "terms_sha256", "read_on", "finding", "pages_read", "start_pages", "unread_start_pages", "carried")
                                                              if k in f["provider_terms"]}}
                                           if f.get("provider_terms") else {}),
               **({"copy": f["copy"], "transient_error": f.get("transient_error")} if f.get("copy") else {}),
+              **({"official_channel": {**f["official_channel"], **({"sha256": f["sha256"]} if f.get("sha256") else {})}} if f.get("official_channel") else {}),
               "result": "kept" if "skipped" not in f else "skipped", **({"reason": f["skipped"]} if "skipped" in f else {})}
              for f in fetched + skip]
     (raw_dir / "feed_basis.json").write_text(json.dumps(sorted(basis, key=lambda b: (b["result"], str(b["link"]))), indent=1) + "\n")
     (raw_dir / "selected_feeds.json").write_text(json.dumps(fetched, indent=1) + "\n")
     (raw_dir / "skipped_feeds.json").write_text(json.dumps(skip, indent=1) + "\n")
     return [(source["url"], WEBLINKS, None)]
+
+
+# D-279 (Paul 2026-10-23): another official channel for an agency whose own terms bar the FTA link. Accepted only
+# with an explicit open licence on the dataset page, read through the source guard (robots, the AI-agent rule,
+# Crawl-delay); the newest bus feed file on the page is used. Searched and not found for SEPTA (NTD 30019): its
+# developer page carries a licence agreement; OpenDataPhilly lists SEPTA GTFS with "License Not Specified"; DVRPC's
+# catalogue has SEPTA routes and stops only, no schedules, "No License Provided"; data.pa.gov and PennDOT's PennShare
+# hold no SEPTA or PRT GTFS.
+# Agencies searched with no official open-licence channel found (recorded on the feed).
+SEARCHED_NO_CHANNEL = {
+    "30019": ("no official open-licence channel (D-279): SEPTA's developer page carries a licence agreement; OpenDataPhilly lists "
+              "SEPTA GTFS with no licence; DVRPC holds routes and stops only, no licence; data.pa.gov and PennShare hold none"),
+}
+OFFICIAL_CHANNELS = {
+    "30022": {  # Pittsburgh Regional Transit
+        "channel": "Western Pennsylvania Regional Data Center (WPRDC), dataset 'GTFS Archive', published by Pittsburgh Regional Transit",
+        "dataset_page": "https://data.wprdc.org/dataset/gtfs-archive",
+        "licence": re.compile(r"\bLicense\s+(Creative Commons Attribution)(?![\s-]*(Share|Non|No))"),
+        "file": re.compile(r"https://data\.wprdc\.org/dataset/[0-9a-f-]+/resource/[0-9a-f-]+/download/gtfs_\d{4}_(\d{8})_clever\.zip"),
+    },
+}
+
+
+def official_copy(ch: dict, today: date | None = None) -> dict:
+    """The channel's dataset page read through the guard: {'channel', 'dataset_page', 'licence', 'terms_sha256',
+    'read_on', 'download_url', 'file_date'} when the page states an explicit open licence and lists a bus feed file
+    dated on or before today; else the same record with 'refused' saying why."""
+    from adapters.national.gtfs_provider_terms import visible_text
+    from pipeline import source_access
+    from pipeline.http import fetch_bytes
+    today = today or date.today()
+    rec = {"channel": ch["channel"], "dataset_page": ch["dataset_page"], "read_on": today.isoformat()}
+    try:
+        source_access.register_gated([urlparse(ch["dataset_page"]).hostname], f"official channel (D-279): {ch['channel']}; dataset page and files read under robots and the AI-agent rule")
+        page = fetch_bytes(ch["dataset_page"], timeout=120).decode("utf-8", "replace")
+    except Exception as exc:  # noqa: BLE001 — a refusal or failure leaves the feed skipped
+        from pipeline import bandwidth
+        if isinstance(exc, bandwidth.BandwidthStop):
+            raise
+        return {**rec, "refused": f"dataset page unread: {str(exc)[:160]}"}
+    text = visible_text(page)
+    rec["terms_sha256"] = hashlib.sha256(text.encode()).hexdigest()
+    lic = ch["licence"].search(text)
+    if not lic:
+        return {**rec, "refused": "no explicit open licence on the dataset page"}
+    # The channel must pass the same D-278 bars as the provider's own terms (a click-through or agreement, a key or
+    # login, a bar on redistribution or derived use), read on the dataset page itself.
+    from adapters.national.gtfs_provider_terms import findings
+    bad, _ = findings(text, terms_page=True)
+    if bad:
+        return {**rec, "licence": lic.group(1), "refused": f"the dataset page also carries a D-278 bar: {bad[0][0]}: \"{bad[0][1]}\""}
+    rec["licence"] = lic.group(1)
+    files = sorted({(m.group(1), m.group(0)) for m in ch["file"].finditer(page) if m.group(1) <= today.strftime("%Y%m%d")})
+    if not files:
+        return {**rec, "refused": "no bus feed file listed"}
+    return {**rec, "file_date": f"{files[-1][0][:4]}-{files[-1][0][4:6]}-{files[-1][0][6:]}", "download_url": files[-1][1]}
 
 
 TRANSIENT = re.compile(r"HTTP (5\d\d|429)\b|timed out|robots unavailable|URLError|RemoteDisconnected|Connection|IncompleteRead|"
