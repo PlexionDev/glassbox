@@ -445,3 +445,19 @@ def test_zip_download_rejects_an_html_page_served_with_200(srv, tmp_path):
     assert not (tmp_path / "x.bin").exists()
     srv.put("https://a.test/ok.zip", b"PK\x03\x04" + BIG)
     assert http.download("https://a.test/ok.zip", tmp_path / "ok.zip")["bytes"] == len(BIG) + 4
+
+
+def test_a_nested_request_shares_its_threads_slot(tmp_path):
+    """D-272: inside shared_slot() (the redirect check's robots read) a request uses the slot the thread holds."""
+    bandwidth.configure(cfg(max_concurrent_downloads=1, slot_wait_timeout_s=1), tmp_path / "bw")
+    m = bandwidth.meter()
+    outer = m.acquire("https://a.test/x")
+    with bandwidth.shared_slot():
+        inner = m.acquire("https://b.test/robots.txt")  # would time out (BandwidthStop) if it needed a second slot
+    inner()
+    with pytest.raises(bandwidth.BandwidthStop):  # outside the block nothing is nested: the cap holds
+        m.acquire("https://c.test/y")
+    outer()
+    outer()  # idempotent
+    m.acquire("https://c.test/y")()
+    bandwidth._meter = None
