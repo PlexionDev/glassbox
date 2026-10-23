@@ -50,7 +50,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts
+.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -123,6 +123,10 @@ law-starter-nh:
 law-replicate:
 	uv run --frozen python -m pipeline.law.replicate check
 	uv run --frozen python -m pipeline.law.provenance --check
+
+# Freeze-regenerate preflight (D-270): the durability report can be built from the acquired law corpus.
+law-preflight:
+	node packages/law/src/cli.ts loopholes > /dev/null
 
 law-loopholes:
 	node packages/law/src/cli.ts loopholes

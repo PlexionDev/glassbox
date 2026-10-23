@@ -111,7 +111,7 @@ def verify(expected: str, root: Path = ROOT, dirs=PUBLISHED, tag: str | None = N
 # Preflight (D-270, found by the freeze-3 dry run): the durability step (make law-loopholes) reads the acquired law corpus
 # (data/law/<st>/latest.json), which must carry the reach rows of every encoded bill (HB 2185: 53 Pa.C.S. Chapter 6,
 # D-274); a fresh worktree or an old corpus has none. The check runs before any published folder is moved.
-LAW_PREFLIGHT = ["node", "packages/law/src/cli.ts", "loopholes"]
+LAW_PREFLIGHT = ["make", "law-preflight"]  # the Makefile names the law package (model code never does)
 
 
 def law_preflight(run=subprocess.run) -> None:
