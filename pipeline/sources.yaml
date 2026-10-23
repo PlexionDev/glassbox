@@ -1049,8 +1049,10 @@ sources:
       uses PRC 21064.3 for stations).
     limitations: >-
       Only the links FTA publishes are used (scope rule, D-241); stale links, links that need a key, and hosts that
-      refuse (robots, unreadable robots after a redirect) are skipped and listed, so frequent bus stops are understated
-      there. Scheduled, not observed, service; one representative weekday; BRT is not told apart from other frequent bus.
+      refuse (robots, the AI-agent rule, unreadable robots after a redirect) are skipped and listed, and so is every
+      feed whose provider's own terms require a login, API key, click-through or developer/licence agreement or bar
+      redistribution or derived use, or whose provider is not on FTA's list of NTD reporters (D-272, D-278), so
+      frequent bus stops are understated there. Scheduled, not observed, service; one representative weekday; BRT is not told apart from other frequent bus.
 
   - id: census_tract_housing
     name: Census tracts — land area and internal point (Gazetteer) with housing units (ACS 5-year B25001)
