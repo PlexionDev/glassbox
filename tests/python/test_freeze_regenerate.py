@@ -119,6 +119,7 @@ def test_every_quoted_run_id_is_generated_and_matches_its_run_file():
 
 def test_dry_run_rehearses_without_a_tag_and_never_writes_the_freeze_record(monkeypatch, tmp_path):
     """D-270: no tag needed or created; the record goes to outputs/, the bundle tag check is skipped."""
+    monkeypatch.setattr(G.freeze_manifest, "require", lambda *a, **k: None)  # D-280: tested on its own
     monkeypatch.setattr(F, "freeze_tag_at_head", lambda root=None: (_ for _ in ()).throw(AssertionError("tag looked up")))
     monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
     monkeypatch.setattr(G, "ROOT", tmp_path)
@@ -163,6 +164,7 @@ def test_district_shapes_are_remade_before_the_bundles():
 
 def test_a_law_corpus_without_the_bills_reach_rows_refuses_before_anything_moves(monkeypatch, tmp_path):
     """D-270: the durability step needs the acquired law corpus; a missing or old one fails loudly, first."""
+    monkeypatch.setattr(G.freeze_manifest, "require", lambda *a, **k: None)  # D-280: tested on its own
     monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
     monkeypatch.setattr(G, "ROOT", tmp_path)
     monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
@@ -176,3 +178,34 @@ def test_a_law_corpus_without_the_bills_reach_rows_refuses_before_anything_moves
     with pytest.raises(SystemExit, match="make law-data.*|law corpus") as e:
         G.main(run=fake_run, dry_run=True)
     assert "no reach rows" in str(e.value) and not (tmp_path / "outputs/freeze_regenerate").exists()
+
+
+def test_a_missing_or_changed_pinned_input_refuses_before_anything_moves(monkeypatch, tmp_path):
+    """D-280: freeze-regenerate checks the freeze manifest first (the rebuilt frequent-bus-stop table)."""
+    import hashlib
+    from pipeline import freeze_manifest as M
+    (tmp_path / "validation/freeze3").mkdir(parents=True)
+    (tmp_path / "data").mkdir()
+    (tmp_path / M.MANIFEST).write_text(json.dumps({"pinned_inputs": [{"path": "data/t.bin", "sha256": hashlib.sha256(b"x").hexdigest(), "basis": "test"}]}))
+    assert "missing" in M.problems(tmp_path)[0]
+    (tmp_path / "data/t.bin").write_bytes(b"y")
+    assert "not the pinned" in M.problems(tmp_path)[0]
+    (tmp_path / "data/t.bin").write_bytes(b"x")
+    assert M.problems(tmp_path) == []
+    (tmp_path / "data/t.bin").write_bytes(b"y")
+    monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
+    monkeypatch.setattr(G, "ROOT", tmp_path)
+
+    def fake_run(cmd, **k):
+        if cmd[:2] == ["git", "rev-parse"]:
+            return subprocess.CompletedProcess(cmd, 0, "c0ffee\n", "")
+        raise AssertionError(f"ran {cmd}")
+    with pytest.raises(SystemExit, match="pinned input of the freeze manifest"):
+        G.main(run=fake_run, dry_run=True)
+
+
+def test_the_committed_manifest_pins_the_present_table():
+    from pipeline import freeze_manifest as M
+    if not (M.ROOT / "data/processed/frequent_bus_stops.parquet").exists():
+        pytest.skip("data/processed not present")
+    assert M.problems() == []

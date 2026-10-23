@@ -1,0 +1,38 @@
+{
+ "description": "Freeze manifest of model-freeze-3 (Paul, 2026-10-23, D-280): inputs the freeze pins by checksum. make freeze-regenerate, make prereg-fresh and make golden (live) refuse when a pinned file is missing or its SHA-256 differs (pipeline/freeze_manifest.py; cli/golden.ts).",
+ "decision": "D-280",
+ "pinned_inputs": [
+  {
+   "path": "data/processed/frequent_bus_stops.parquet",
+   "sha256": "f1d43d250fd260c9bb40def0b4199d95044ee1d9b2546b98487ee5bd6746b534",
+   "rows": 10113,
+   "what": "frequent bus and BRT stops (15-minute peak headways) for the TOD benchmark's major stops, rebuilt under the provider-terms rule",
+   "provenance": {
+    "source": "gtfs_frequent_stops",
+    "version": "Weblinks as fetched (FTA refreshes monthly); feed versions as fetched (SHA-256 per feed in selected_feeds.json); each stop's service date recorded per row",
+    "fetched_at": "2026-10-23T16:21:58+00:00",
+    "feeds_kept": 713,
+    "feeds_skipped": 442
+   },
+   "release_archive": {
+    "source": "gtfs_frequent_stops",
+    "manifest": "validation/release_archive_manifest.json",
+    "shards": [
+     {
+      "path": "validation/release_archive/gtfs_frequent_stops~1.json",
+      "sha256": "5d4b70f7f9333b8b30a2e0bedf260df910ce2a0d13494a6414159d5c80c7e297"
+     },
+     {
+      "path": "validation/release_archive/gtfs_frequent_stops~2.json",
+      "sha256": "51e24b09a4be5dc9dc3635fd7cd5921c85c958ba87c76f902aefa9bd967b6f6e"
+     }
+    ],
+    "releases": 5007,
+    "files": 3588,
+    "first": "2026-10-22",
+    "last": "2026-10-23"
+   },
+   "basis": "D-241 (FTA NTD GTFS weblinks, public domain), D-247 (the table recorded in every run; a run without it stops), D-272 (each provider's own terms read before its feed is fetched), D-278 (keep rule: skip on a provider-terms bar), D-279 (SEPTA and PRT bus feeds skipped, disclosed)"
+  }
+ ]
+}
