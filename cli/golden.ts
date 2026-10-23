@@ -26,6 +26,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { FREEZE_MANIFEST, pinnedProblems } from "./freeze-manifest.ts";
 import { canon, changedFields, needsMasking, parseRun, resultLines, rewrittenGolden, storedSummary, summary, summaryFormat, withoutReportOnly, REPORT_ONLY, type Golden, type Result } from "./golden-lib.ts";
 
 const { values } = parseArgs({ options: { mode: { type: "string", default: "live" }, accept: { type: "string" }, resummarize: { type: "boolean", default: false } } });
@@ -64,6 +65,10 @@ function main(): void {
       const log = JSON.parse(readFileSync("validation/experiments.json", "utf8")) as { experiments: { id: string }[] };
       if (!log.experiments.some((e) => e.id === values.accept)) throw new Error(`--accept ${values.accept}: no such experiment in validation/experiments.json`);
     }
+  }
+  if (mode === "live") { // D-280: the live goldens run on the inputs the freeze pins
+    const bad = pinnedProblems();
+    if (bad.length) throw new Error(`golden live: refused: a pinned input of the freeze manifest (${FREEZE_MANIFEST}) is missing or differs: ${bad.join("; ")}`);
   }
   mkdirSync(DIR, { recursive: true });
   if (mode === "fixtures") execFileSync("uv", ["run", "--frozen", "python", "-m", "pipeline.run", "--fixtures", "--data-dir", DATA_DIR], { stdio: "ignore" });

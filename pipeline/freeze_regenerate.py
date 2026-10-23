@@ -38,6 +38,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from pipeline import freeze_manifest
 from pipeline.freeze_tag import require_freeze_tag, tree_clean
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -131,6 +132,7 @@ def main(run=subprocess.run, dry_run: bool = False) -> int:
     else:
         tag = require_freeze_tag("make freeze-regenerate")
     commit = run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    freeze_manifest.require("make freeze-regenerate", ROOT)  # D-280: the pinned inputs, before anything is moved
     law_preflight(run)
     for d in STALE:
         shutil.rmtree(ROOT / d, ignore_errors=True)

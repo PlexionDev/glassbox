@@ -544,3 +544,12 @@ def test_v2_never_gates_d083_decides():
     reg = F.v2_fields(R.load_case(F.CASE_IDS[0]), rec["tables"], "2026-10-22", None)
     assert reg["gate"] == "report_only" and reg["gating"] == [] and "D-083" in reg["verdict"]
     assert any("never gating" in e for e in F.v2_problems({**reg, "gating": ["A"]}, F.CASE_IDS[0]))
+
+
+def test_refuses_when_a_pinned_input_is_missing_or_differs(syn):
+    """D-280: the pre-registration checks the freeze manifest before any model run."""
+    repo = syn()
+    (repo / "data/processed/pinned.bin").write_bytes(b"changed\n")
+    _refused(repo, "pinned input of the freeze manifest")
+    (repo / "data/processed/pinned.bin").unlink()
+    _refused(repo, "missing")

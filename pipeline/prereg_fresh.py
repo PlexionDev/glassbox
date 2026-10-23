@@ -399,6 +399,15 @@ def gate_model_tag(model: str | None) -> str:
     return head
 
 
+def gate_freeze_manifest() -> None:
+    """D-280: every input the freeze manifest pins is present with its SHA-256 (before any model run)."""
+    from pipeline import freeze_manifest
+    try:
+        freeze_manifest.require("make prereg-fresh", _root())
+    except SystemExit as e:
+        raise Refused(str(e)) from None
+
+
 def gate_checklist() -> dict:
     """Items 5-9 marked done, each with evidence; item 10 (this pre-registration) not yet done."""
     p = _root() / CHECKLIST
@@ -681,6 +690,7 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
     now = now or (lambda: dt.datetime.now(dt.timezone.utc))
     prereg_fn, timestamp_fn = prereg_fn or _default_prereg, timestamp_fn or _default_timestamp
     head = gate_model_tag(model)
+    gate_freeze_manifest()
     gate_checklist()
     gate_clean()
     effect_spec = gate_effect_spec()
@@ -778,6 +788,7 @@ def status() -> list[dict]:
             return None
 
     check("freeze checklist items 5-9 marked done, item 10 open", lambda: gate_checklist() and "ok")
+    check("freeze manifest: pinned inputs present with their SHA-256 (D-280)", lambda: gate_freeze_manifest() or "ok")
     check("effect-estimation specification committed (D-229)", lambda: gate_effect_spec()["sha256"][:12])
     tags = [t for t in _git("tag", "--list", f"{R.FREEZE_TAG_PREFIX}*").split("\n") if t and not t.startswith(R.FREEZE_CANDIDATE_PREFIX)]
     rows.append({"what": "annotated model-freeze-* tag", "ready": bool(tags), "detail": ", ".join(tags) or "none yet"})
@@ -835,7 +846,7 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
     git("config", "commit.gpgsign", "false")
     git("config", "tag.gpgsign", "false")
     git("remote", "add", "origin", str(remote))
-    (repo / ".gitignore").write_text("outputs/\n")
+    (repo / ".gitignore").write_text("outputs/\ndata/\n")
     (repo / "docs").mkdir()
     (repo / "docs/AI-USE-LOG.md").write_text("| date | tool | what | check |\n|---|---|---|---|\n")
     (repo / "docs/DECISIONS.md").write_text(f"| D-900 | 2026-11-30 | synthetic approval of {CASE_IDS[0]} and {CASE_IDS[1]} | x | x |\n")
@@ -846,6 +857,12 @@ def make_synthetic_repo(base: Path, *, checklist_done: tuple[int, ...] = (1, 2, 
     shutil.copyfile(R.ROOT / V2_FIELDS, repo / V2_FIELDS)
     (repo / "assumptions").mkdir()
     (repo / "assumptions/baseline.yaml").write_text("parameters:\n  - id: seed\n    value: 99\n")
+    # D-280: a synthetic pinned input and its freeze manifest (the data file is git-ignored, as the real one is).
+    (repo / "data/processed").mkdir(parents=True)
+    (repo / "data/processed/pinned.bin").write_bytes(b"synthetic pinned input\n")
+    (v / "freeze3").mkdir()
+    (v / "freeze3/freeze_manifest.json").write_text(json.dumps({"pinned_inputs": [{"path": "data/processed/pinned.bin",
+        "sha256": hashlib.sha256(b"synthetic pinned input\n").hexdigest(), "basis": "synthetic"}]}, indent=1))
     (v / "sealed_county_years.json").write_text(json.dumps({"counties": [
         {"prefix": "99001", "from": 2021, "case_id": CASE_IDS[0]}, {"prefix": "99002", "from": 2018, "case_id": CASE_IDS[1]}]}, indent=1))
     rule = {"abs_log_error_max": 0.6931, "pit_range": [0.1, 0.9], "interval_score_80_better_than": ["no_reform_baseline_median", "last5_average_x_years"],
