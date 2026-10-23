@@ -38,6 +38,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
+from pipeline import source_access
 from pipeline.law import access, guard, states, text as ptext
 from pipeline.law.pa import ROOT, SOURCES, coverage_tier, dumps, law_version, provenance, refuse_existing, sha, write_dated
 
@@ -95,7 +96,12 @@ def cmd_ai_check(date: str) -> int:
         st = j["abbr"].lower()
         latest = ROOT / "data" / "law" / st / "latest.json"
         snap_date = json.loads(latest.read_text())["snapshot_date"] if latest.exists() else date
-        prov = json.loads((ROOT / "data" / "law" / st / snap_date / "provenance.json").read_text())
+        prov_path = ROOT / "data" / "law" / st / snap_date / "provenance.json"
+        if not latest.exists() and not prov_path.exists():  # D-270: not acquired (e.g. refused by the source guard): nothing to check
+            res["jurisdictions"][j["abbr"]] = {"status": "not acquired", "reasons": ["no stored acquisition"]}
+            print(f"{j['abbr']} not acquired", flush=True)
+            continue
+        prov = json.loads(prov_path.read_text())
         urls = [d["url"] for d in prov["downloads"]]
         by_host: dict[str, list[str]] = {}
         for u in urls:
@@ -514,19 +520,22 @@ def build_one(j: dict, sources_doc: dict, date: str, into: Path | None = None) -
 STATUS = ROOT / "data" / "law" / "_review" / "acquire_status.json"
 
 
-def record_status(abbr: str, date: str, ok: bool, detail: str) -> None:
+def record_status(abbr: str, date: str, ok: bool, detail: str, refused: str | None = None) -> None:
     """The last acquisition attempt per jurisdiction (data/law/_review/acquire_status.json), which law-health reads: a
-    failed or newer attempt than the stored snapshot shows that snapshot as stale."""
+    failed or newer attempt than the stored snapshot shows that snapshot as stale. `refused`: the source guard's reason
+    when it refused the source (D-270): recorded as not acquired, not as a failure."""
     STATUS.parent.mkdir(parents=True, exist_ok=True)
     st = json.loads(STATUS.read_text()) if STATUS.exists() else {"jurisdictions": {}}
     st["jurisdictions"][abbr] = {"attempt_date": date, "ok": ok, "detail": detail[:300],
+                                 **({"refused_by_guard": refused[:300]} if refused else {}),
                                  "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
     STATUS.write_text(dumps(st))
 
 
 def cmd_acquire(date: str, only: set[str] | None, rebuild: bool = False) -> int:
     """Every jurisdiction is attempted; a failure is recorded (its stored snapshot is then stale) and the command
-    exits non-zero, so `make law-data` stops instead of carrying on."""
+    exits non-zero, so `make law-data` stops instead of carrying on. A source the guard refuses is recorded as not
+    acquired with the guard's reason (law-health shows it, D-270) and does not stop the run."""
     cfg = load_config()
     sources_doc = json.loads(SOURCES.read_text())
     gate = access.Gate()
@@ -548,9 +557,14 @@ def cmd_acquire(date: str, only: set[str] | None, rebuild: bool = False) -> int:
                 record_status(j["abbr"], date, True, "demoted: " + reasons[0])
                 print(f"{j['abbr']}: limited ({reasons[0]})", flush=True)
                 continue
-            print(f"{j['abbr']}: FAILED {type(exc).__name__}: {exc}", flush=True)
-            failed.append(j["abbr"])
-            record_status(j["abbr"], date, False, f"acquire failed: {type(exc).__name__}: {exc}")
+            # D-270: the guard refused the source (terms changed since review, no earlier snapshot to demote): not
+            # acquired, recorded with its reason; re-read the terms before re-acquiring. Not a failure of the run.
+            print(f"{j['abbr']}: not acquired: refused by the source guard ({type(exc).__name__}: {exc})", flush=True)
+            record_status(j["abbr"], date, False, f"not acquired: {type(exc).__name__}: {exc}", refused=f"{type(exc).__name__}: {exc}")
+            continue
+        except source_access.AccessRefused as exc:  # D-270: robots, crawl delay or a denylist: not acquired, recorded
+            print(f"{j['abbr']}: not acquired: refused by the source guard ({exc})", flush=True)
+            record_status(j["abbr"], date, False, f"not acquired: AccessRefused: {exc}", refused=f"AccessRefused: {exc}")
             continue
         except Exception as exc:
             print(f"{j['abbr']}: FAILED {type(exc).__name__}: {exc}", flush=True)

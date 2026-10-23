@@ -226,13 +226,16 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
   // The last acquisition attempt per jurisdiction (pipeline.law.jurisdictions): a failed attempt, or one newer than
   // the stored snapshot, makes that snapshot stale.
   const stPath = join(root, "data/law/_review/acquire_status.json");
-  const attempts = existsSync(stPath) ? (readJson(stPath) as { jurisdictions: Record<string, { attempt_date: string; ok: boolean; detail: string }> }).jurisdictions : {};
+  const attempts = existsSync(stPath) ? (readJson(stPath) as { jurisdictions: Record<string, { attempt_date: string; ok: boolean; detail: string; refused_by_guard?: string }> }).jurisdictions : {};
+  const notAcquired: string[] = [];  // D-270: sources the source guard refused at acquisition: shown, not failures
   const rows: string[][] = [];
   const tiers: Record<string, number> = {};
   if (JURISDICTIONS.length !== 51 || new Set(JURISDICTIONS.map((j) => j.abbr)).size !== 51 || !JURISDICTIONS.some((j) => j.abbr === "DC")) fails.push("config: 50 states and DC expected, once each");
   for (const j of JURISDICTIONS) {
     const st = j.abbr.toLowerCase();
     const latest = join(root, "data/law", st, "latest.json");
+    const refusal = attempts[j.abbr]?.refused_by_guard ? `not acquired: refused by the source guard (${attempts[j.abbr]!.refused_by_guard}, ${attempts[j.abbr]!.attempt_date})` : null;
+    if (!existsSync(latest) && refusal) { notAcquired.push(`${j.abbr}: ${refusal}`); rows.push([j.abbr, j.adapter, "-", "-", "-", "-", "-", "-", "not acquired", "-", refusal]); continue; }
     if (!existsSync(latest)) { fails.push(`${j.abbr}: no stored snapshot (run the acquisition)`); rows.push([j.abbr, j.adapter, "-", "-", "-", "-", "-", "-", "missing", "-", ""]); continue; }
     const snap = readJson(join(root, "data/law", st, (readJson(latest) as { snapshot: string }).snapshot)) as any;
     const errs = checkSnapshot(snap);
@@ -248,7 +251,8 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
     if (demoted && (tier !== "limited" || Object.values(r).some((v: any) => v.length))) fails.push(`${j.abbr}: a demoted snapshot must be tier limited with no records`);
     if (snap.jurisdiction.abbr !== j.abbr || snap.jurisdiction.state_fips !== j.fips) fails.push(`${j.abbr}: snapshot jurisdiction ${snap.jurisdiction.abbr}/${snap.jurisdiction.state_fips} differs from the config`);
     const at = attempts[j.abbr];
-    if (at && (!at.ok || at.attempt_date > snap.snapshot_date)) fails.push(`${j.abbr}: stored snapshot ${snap.snapshot_date} is stale (last attempt ${at.attempt_date}: ${at.ok ? "newer" : at.detail})`);
+    if (at && refusal) notAcquired.push(`${j.abbr}: stored snapshot ${snap.snapshot_date} kept; the latest attempt was ${refusal}`);
+    else if (at && (!at.ok || at.attempt_date > snap.snapshot_date)) fails.push(`${j.abbr}: stored snapshot ${snap.snapshot_date} is stale (last attempt ${at.attempt_date}: ${at.ok ? "newer" : at.detail})`);
     const chrome = CHROME ? r.statute_section.filter((x: any) => CHROME.test(x.text)).map((x: any) => x.id) : [];
     if (chrome.length) fails.push(`${j.abbr}: editorial notes or site text stored as statute text in ${chrome.slice(0, 3).join(", ")} (pipeline/law/text_guard.json)`);
     // The AI-agent rule's record must be for this very acquisition (its provenance file), not an earlier one.
@@ -264,9 +268,10 @@ export function health(root: string, config = join(root, "pipeline/law/jurisdict
   console.log(["jur", "adapter", "snapshot", "sections", "bills", "clauses", "rules", "reach", "tier", "AI-agent rule", "limit reason"].join("\t"));
   for (const row of rows) console.log(row.join("\t"));
   for (const d of demotions) console.log(`DEMOTED ${d}`);
+  for (const n of notAcquired) console.log(`NOT ACQUIRED ${n}`);
   console.log(`tiers: ${Object.entries(tiers).sort().map(([k, v]) => `${k} ${v}`).join(", ")} (${rows.length} jurisdictions)`);
   if (fails.length) { console.error(fails.map((f) => "FAIL " + f).join("\n")); console.log(`law-health: ${fails.length} failure(s)`); return 1; }
-  console.log(`law-health: PASS (51 jurisdictions; every snapshot checked; every limit explained; AI-agent rule passed by every downloading jurisdiction, checked ${ai?.date})`);
+  console.log(`law-health: PASS (51 jurisdictions; every snapshot checked; every limit explained; AI-agent rule passed by every downloading jurisdiction, checked ${ai?.date}${notAcquired.length ? `; ${notAcquired.length} not acquired: refused by the source guard` : ""})`);
   return 0;
 }
 
