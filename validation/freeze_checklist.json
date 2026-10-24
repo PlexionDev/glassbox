@@ -70,9 +70,9 @@
   {
    "item": 9,
    "text": "Golden tests are re-run on the freeze candidate (masked states by hash only, D-157)",
-   "status": "open",
-   "evidence": "Redo on the next freeze candidate (D-235 unfreeze); previous evidence at model-freeze-candidate-1 (D-227) superseded",
-   "freeze3_review": "Open for freeze-3 (D-270): reopened by D-235 for the developer-choice layer, which is shelved as disclosed future work (P5, P6; D-266) and never entered production; production changed since candidate-1 (D-239, D-245, D-247, D-252, D-256, E-181/D-269), so the golden re-run is made on the final freeze-3 candidate commit and signed off (A7). Rehearsal on 2026-10-22: docs/FREEZE-3-PLAN.md section 3."
+   "status": "done",
+   "evidence": "Paul sign-off 2026-10-23 (D-280: \"sign off item 9 and cut model-freeze-3\"). Golden re-run on the freeze-3 candidate d96d39cf (the freeze commit adds only this sign-off and the D-280 record): make golden (live) CA, FL, NH, OH, PA, TX match and WA passes (hashes and pass/fail only, D-157); make golden-ci matches; on the pinned bus-stop table (validation/freeze3/freeze_manifest.json). Also on d96d39cf: make test, npm test, rules-check, eval-recompute 112 of 112, both fresh-case refits byte for byte, and the freeze-regenerate dry run in a clean worktree (16 code hashes match; every published file remade, equal to the committed ones but the bundles' creation date)",
+   "freeze3_review": "Done for freeze-3 (Paul, 2026-10-23, D-280)."
   },
   {
    "item": 10,
