@@ -1,6 +1,6 @@
 # Model scorecard
 
-Generated 2026-10-19T19:25:20 by `make scorecard`. State runs: 42 19a32886c102, 33 97f48db70537. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-23T23:35:10 by `make scorecard`. State runs: 42 9d4ada5781cd, 33 9369a2556b88. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -45,7 +45,7 @@ Generated 2026-10-19T19:25:20 by `make scorecard`. State runs: 42 19a32886c102, 
 | Internal consistency | Golden runs reproduce exactly (same seed = same result) | 100% pass | 10/10 | meets | validation/golden/status_<mode>.json |
 | Internal consistency | Invariants and Σ counties = state (draw level) | 100% pass | see `make test` | reported | tests/model (economic invariants, aggregation tests) |
 | Internal consistency | Σ districts = state | 100% pass | — | not yet measured | Phase 4 (district crosswalks) |
-| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 50.2 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
+| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 33.3 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
 | Speed | Slider recompute | ≤ 300 ms (stretch ≤ 100 ms) | — | not yet measured | node cli/run.ts --live |
 | Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |

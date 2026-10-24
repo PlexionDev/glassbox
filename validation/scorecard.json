@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-19T19:25:20",
+ "generated": "2026-10-23T23:35:10",
  "run_ids": {
-  "42": "19a32886c102",
+  "42": "9d4ada5781cd",
   "42_counties": 67,
-  "33": "97f48db70537",
+  "33": "9369a2556b88",
   "33_counties": 10
  },
  "rows": [
@@ -1121,28 +1121,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 50.2,
+   "value": 33.3,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 50.2,
+     "total_s": 33.3,
      "draws": 5000,
-     "peak_rss_mb": 1487,
+     "peak_rss_mb": 1524,
      "slowest_phase": {
-      "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 24691,
-      "heap_mb": 159
+      "phase": "long-range context",
+      "ms": 12757,
+      "heap_mb": 96
      }
     },
     "33": {
-     "total_s": 17.6,
+     "total_s": 13.2,
      "draws": 5000,
-     "peak_rss_mb": 982,
+     "peak_rss_mb": 1019,
      "slowest_phase": {
-      "phase": "sensitivity panel (tornado, fit window, variance shares)",
-      "ms": 8562,
-      "heap_mb": 88
+      "phase": "long-range context",
+      "ms": 4865,
+      "heap_mb": 85
      }
     }
    }

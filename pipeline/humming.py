@@ -919,6 +919,8 @@ def criterion_6(fresh) -> dict:
                 sc = json.loads((V / f"retrocasts/{c['case']}/score.json").read_text())
                 c["verdict"] = sc["fresh_rule"]["verdict"]
                 c["failed_checks"] = sorted(k for k, ok in sc["fresh_rule"]["checks"].items() if not ok)
+                eff = V / f"retrocasts/{c['case']}/effect_estimation.json"
+                c["effect"] = json.loads(eff.read_text())["result_label"] if eff.exists() else "not estimated"
         if not all(c["score_exists"] for c in cases):
             return {"id": 6, "name": "Blind tests", "target": target, "status": NYM, "cases": cases,
                     "reason": "one fresh case scored, the other not yet", "summary": "; ".join(f"{c['case']}: {c.get('verdict', 'not scored')}" for c in cases)}
@@ -926,7 +928,7 @@ def criterion_6(fresh) -> dict:
         return {"id": 6, "name": "Blind tests", "target": target, "status": MET if passed else NOT_MET, "cases": cases,
                 "reason": None if passed else "scored once each at model-freeze-3 (D-281): " + "; ".join(
                     f"{c['case']} {c['verdict']} ({', '.join(c['failed_checks']) or 'no check failed'})" for c in cases),
-                "summary": "; ".join(f"{c['case']}: {c['verdict']}" for c in cases)}
+                "summary": "; ".join(f"{c['case']}: {c['verdict']} (effect estimate: {c['effect']})" for c in cases)}
     st = NYM
     return {"id": 6, "name": "Blind tests", "target": target, "status": st, "cases": cases,
             "reason": "not yet scored: pre-registration from the freeze candidate pending (Stage E, D-078); outcomes sealed",
