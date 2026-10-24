@@ -1,0 +1,8 @@
+{
+  "source_id": "census_acs5_cousub",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_acs5_cousub","file":"acsdt5y2024-b01003.dat","url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat","downloaded_at":"2026-10-24T13:18:00.540531+00:00","download_date":"2026-10-24","date_basis":"recorded at acquisition","archived_at":"2026-10-24T13:18:00.540641+00:00","sha256":"38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90","bytes":18313708,"archive_path":"census_acs5_cousub/2026-10-24/acsdt5y2024-b01003.dat","release_label":"#58f6bdeff7","publisher_last_modified":"Thu, 29 Jan 2026 12:31:45 GMT","terms_basis":"#601302d2cd"},
+    {"source_id":"census_acs5_cousub","file":"acsdt5y2024-b25024.dat","url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat","downloaded_at":"2026-10-24T13:18:47.246216+00:00","download_date":"2026-10-24","date_basis":"recorded at acquisition","archived_at":"2026-10-24T13:18:47.246242+00:00","sha256":"26ff26c645d1abc55c3b47998931cea45af40600a6e8d36228d3ed7493add2ef","bytes":47866463,"archive_path":"census_acs5_cousub/2026-10-24/acsdt5y2024-b25024.dat","release_label":"#58f6bdeff7","publisher_last_modified":"Thu, 29 Jan 2026 13:10:59 GMT","terms_basis":"#601302d2cd"}
+  ]
+}

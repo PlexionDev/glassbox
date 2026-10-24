@@ -118,6 +118,32 @@ sources:
       Survey estimates with sampling error (margins of error kept). A place in more than one county is not
       split by county; such places cannot be excluded until it is.
 
+  - id: census_acs5_cousub
+    name: American Community Survey 5-year — population (B01003) and units in structure (B25024), county subdivisions, for HB 2185's municipal population tiers (revision candidate 1, D-286)
+    publisher: U.S. Census Bureau
+    adapter: adapters.national.census_acs
+    table: acs5_cousub_housing
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "{vintage}/table-based-SF/data/5YRData/acsdt5y{vintage}-{table}.dat"
+    fetch:
+      vintage: 2024
+      tables: [b01003, b25024]
+      keep_prefixes: ["0600000US"]
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020–2024 5-year estimates, table-based Summary File"
+    access_date: 2026-10-24
+    access_method: http_download
+    cleaning: >-
+      Same files and columns as census_acs5_place, keeping county subdivision rows (summary level 060): Pennsylvania's
+      municipalities (cities, boroughs, townships) and New Hampshire's towns are county subdivisions. Revision candidate
+      1 only (stageR/revision1): HB 2185 reaches duplexes from 5,000 residents, triplexes from 10,000 and quadplexes
+      from 20,000; the population sets each municipality's tier and its detached homes its weight in the county.
+    limitations: >-
+      Survey estimates with sampling error (margins of error kept); the 5-year population is not the decennial count
+      a statute may name.
+
   - id: fhfa_hpi_county
     name: FHFA House Price Index — counties, annual (all-transactions, developmental)
     publisher: Federal Housing Finance Agency

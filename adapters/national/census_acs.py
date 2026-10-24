@@ -26,6 +26,7 @@ KEEP_PREFIXES = ("0500000US", "0400000US")  # counties, states
 # Census line numbers -> readable names (estimate E and margin of error M).
 # Line labels checked against the Census table shells (ACS20245YR_Table_Shells.txt).
 COLUMNS = {
+    "b01003": {"001": "population"},  # total population (county subdivisions, D-286)
     "b25001": {"001": "housing_units"},
     "b25024": {
         "001": "units_in_structure_total",
