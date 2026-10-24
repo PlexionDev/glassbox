@@ -53,7 +53,7 @@ def test_pre_v2_registrations_are_exactly_the_files_registered_before_d243():
     listed = set(PROTO["pre_v2_registrations"])
     assert all((P.ROOT / f).exists() for f in listed)
     found = {f.relative_to(P.ROOT).as_posix() for f in (P.ROOT / "validation").rglob("*.json")
-             if "prereg" in f.name or "registration" in f.name}
+             if ("prereg" in f.name or "registration" in f.name) and not f.name.endswith("_timestamp.json")}  # timestamp records are not registrations (the scan skips them too)
     assert found - listed == set(P.registration_files())
 
 

@@ -101,7 +101,9 @@ def test_d257_drafts_and_the_archive_attempt():
         for need in ("DRAFT, not a pre-registration", "ADU component: omitted", "Did the reform include ADUs?", "bias the forecast low",
                      "Every model setting comes from production", "model-freeze-3"):
             assert need in t, (c, need)
-        assert not (ROOT / f"validation/retrocasts/{c}/prereg.json").exists()
+        # D-280/D-281: the drafts stay drafts; the pre-registration itself was made from model-freeze-3 and pushed
+        pre = ROOT / f"validation/retrocasts/{c}/prereg.json"
+        assert not pre.exists() or json.loads(pre.read_text()).get("freeze_tag") == "model-freeze-3"
     assert "not used" in (ROOT / "validation/fresh_adu/grand_rapids_housing_now_2018_prereg_DRAFT.md").read_text()
 
 
