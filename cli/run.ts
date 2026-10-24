@@ -2091,6 +2091,18 @@ async function main(): Promise<void> {
         tod_benchmark: { increment_net: inc(tod) }, fee_benchmark: { increment_net: inc(fees) },
       },
     };
+    // D-286 (revision candidate 1; reporting only, the same patch in the frozen comparison worktree): a register
+    // episode's with-reform total over the scoring years, for the held-out counties (or the state), summed draw by draw.
+    if (process.env.GLASSBOX_EPISODE) {
+      const ep = JSON.parse(process.env.GLASSBOX_EPISODE) as { counties?: string[]; scenario?: string };
+      const res: Record<string, ScenarioResult> = { adu_benchmark: adu, missing_middle_benchmark: middle, parking_benchmark: parking, tod_benchmark: tod, fee_benchmark: fees };
+      const ci = ep.counties ? ep.counties.map((g) => { const i = contexts.findIndex((c) => c.geoid === g); if (i < 0) throw new Error(`GLASSBOX_EPISODE: county ${g} is not in this run`); return i; }) : contexts.map((_, i) => i);
+      const tot = (cy: Float64Array[][]) => { const t = new Float64Array(draws); for (const i of ci) for (const h of idx) for (let d = 0; d < draws; d++) t[d]! += cy[i]![h]![d]!; return t; };
+      const s = ep.scenario ? res[ep.scenario] : undefined;
+      if (ep.scenario && (!s?.countyYearDraws || s.countyYearDraws.length !== contexts.length)) throw new Error(`GLASSBOX_EPISODE: no county draws for ${ep.scenario}`);
+      const b = tot(baseline.countyYearDraws!), inc = s ? tot(s.countyYearDraws!) : new Float64Array(draws);
+      scoreYearsOut.episode = { ...ep, baseline: roundQ(b), increment_net: roundQ(inc), with_reform: roundQ(Float64Array.from(b, (x, d) => x + inc[d]!)) };
+    }
   }
   let placeOut: Record<string, unknown> | undefined;
   if (values.place) {

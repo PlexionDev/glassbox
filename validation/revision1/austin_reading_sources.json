@@ -1,0 +1,28 @@
+{
+ "decision": "D-286",
+ "label": "read after the outcome was known (tuning case), not blind",
+ "docs": {
+  "Ordinance No. 20231207-001 (HOME phase 1)": {
+   "url": "https://services.austintexas.gov/edims/document.cfm?id=421611",
+   "sha256": "47b6982d86ece3e03c6d72c3aef2509011deb17ba6018999ced0e9d0739c98aa",
+   "bytes": 5731923
+  }
+ },
+ "fetched_at_utc": "2026-10-24T15:07:08+00:00",
+ "terms": {
+  "url": "https://www.austintexas.gov/page/privacy-policy",
+  "status": 200,
+  "sha256": "252c5df80194507bbbab48ea3e5abd822fdeac4717f5261f8d6271f624105a3e",
+  "bytes": 75813
+ },
+ "robots": {
+  "services.austintexas.gov": {
+   "status": 200,
+   "sha256": "748a0b81641775eae43b36e72b159ebd2ae6adcd44964e8c0054fcb6b117d142"
+  },
+  "www.austintexas.gov": {
+   "status": 200,
+   "sha256": "748a0b81641775eae43b36e72b159ebd2ae6adcd44964e8c0054fcb6b117d142"
+  }
+ }
+}

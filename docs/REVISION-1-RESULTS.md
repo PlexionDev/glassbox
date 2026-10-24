@@ -47,7 +47,7 @@ The three missing-middle cases run on production settings plus their coverage re
 | --- | --- | --- | --- | --- |
 | Portland RIP (BPS 2–4, 2021–25) | 315 | 992 / 2,508 / 13,533 (−2.07) | 815 / 1,898 / 13,035 (−1.79), outside | 315 / 1,022 / 12,200 (−1.17), at P10 |
 | Minneapolis 2040 (BPS 2–4, 2020–24) | 266 | 118 / 378 / 1,304 (−0.35) | 117 / 308 / 1,186 (−0.15) | 51 / 148 / 1,055 (+0.58) |
-| Austin HOME (BPS 2–4, 2024–25, directional) | 507 | 502 / 1,174 / 5,319 (−0.84) | 323 / 769 / 5,138 (−0.42) | 107 / 469 / 4,908 (+0.08) |
+| Austin HOME (BPS 2–4, 2024–25, directional) | 507 | 502 / 1,174 / 5,319 (−0.84) | 323 / 769 / 5,138 (−0.42) | 73 / 431 / 4,868 (+0.16), rule (b) in full |
 | California ADUs 2017 | 21,618 | 6,848 / 12,618 / 22,442 (+0.54) | 6,270 / 12,294 / 23,055 (+0.56) | identical |
 | New Hampshire ADUs 2017 | 31 | 4 / 14 / 39 (+0.76) | 3 / 12 / 33 (+0.90) | identical |
 | Houston lot size 2013 | 25,422 | 7,891 / 15,653 / 33,908 (+0.48) | 7,999 / 15,758 / 33,912 (+0.48) | identical |
@@ -55,34 +55,47 @@ The three missing-middle cases run on production settings plus their coverage re
 80% interval scores, frozen → revised:
 - Portland: 17,220 → 11,885;
 - Minneapolis: 1,069 → 1,004;
-- Austin: 4,815 → 4,801.
+- Austin: 4,815 → 4,795.
 
-J-9 was not applied to Austin. No SF-1/SF-2 count or reading exists, so its overlay share still includes SF-3 lots.
+**Austin, rule (b) in full (read after the outcome was known, tuning case, not blind).**
 
-## 3. The seven register-v2 episodes
+Why the first report left Austin without a reading: no zone reading of Austin existed in the repository (its overlay's 0.40–0.90 is a judgment that includes SF-3), and any new reading could not be blind, because Austin's outcome had already been scored. So that report ran Austin on the overlay share and said J-9 was not applied.
 
-| Episode | Family | Frozen against revised |
-| --- | --- | --- |
-| dc_zr16_adu_2016 | ADU | identical by construction |
-| vt_act179_2020 | ADU | identical by construction |
-| ut_hb82_2021 | ADU | identical by construction |
-| tucson_casitas_2022 | ADU | identical by construction |
-| saint_paul_parking_2021 | parking | identical by construction |
-| fl_impact_fee_caps_2021 | fees | identical by construction |
-| **bloomington_plexes_2021** | **missing middle** | **not scored: bounded** |
+The reading:
+- Source: Ordinance No. 20231207-001, fetched through pipeline.http and the source guard; the city's policy page was read first and holds no reuse bar. Records: validation/revision1/austin_reading.json and austin_reading_sources.json.
+- Covered zones: SF-1, SF-2 and SF-3 (Parts 4, 5 and 8: up to three units, minimum lot 5,750 sq ft).
+- SF-3 already allowed a duplex, so under J-9 it is left out. This drops HOME's third unit on SF-3 and pushes the forecast low.
+- No count of lots by zone was found, in the ordinance or on the city's HOME page. The share is a judgment: the overlay's share without covenant bars (0.40 / 0.65 / 0.90) × the SF-1/SF-2 part (0.20 / 0.35 / 0.50), giving triangular 0.08 / 0.23 / 0.45.
 
-**Why six are identical by construction.**
-- As-of runs admit no ADU transfer cell (aduPool.ts `admissibleCells`), so rule (d) changes nothing as of a date.
-- Rules (a)–(c) touch only the missing-middle benchmark.
+Revised under all the rules: 73 / 431 / 4,868, log error +0.16 (before the reading: +0.08).
 
-So the revision's score difference on these six is zero, whatever the outcomes. **Their outcomes were not opened.** No P5 episode run exists, and opening them would spend the held-out set without testing the revision.
+## 3. The seven register-v2 episodes, scored as they fall
 
-**Bloomington, bounded (not scored).** The bound is for Monroe County's net new missing-middle homes over five years. It uses today's inputs, cap 2, and fallback coverage (no Bloomington reading exists).
-- Relief odds 0: 0.
-- Relief odds 1: 9 (P10 1, P90 20), about 18 gross units. That is under 0.5% of the county's no-reform baseline (P50 4,112).
-- The 15-duplex-a-year quota does not bind.
+**Scoring them now uses up the held-out register for any future P5/P6 test** (recorded in D-286).
 
-**Scoreboard A on reform episodes: 7 eligible, against a minimum of 8. INSUFFICIENT EVIDENCE under protocol v2 (D-264).**
+**How they were scored.** Protocol v2 scoreboard A:
+- The quantity is total BPS units authorized in the held-out area over the observed post years (data/processed/permits_county_annual.parquet).
+- The forecast is the model's with-reform total (no-reform baseline + the episode's scenario increment, draw by draw), as of the day before adoption, from an as-of build (pipeline.retrocast build) with refit range errors.
+- Partial windows are scored on the observed years (D-264).
+- Scores: log error, 80% interval score and coverage, and WIS on log(units+1).
+- Scenario per family: ADU benchmark, parking benchmark, and none for Florida (the model has no lever for capped fee increases, so its forecast is the current-law baseline).
+- DC 2016 borrows the California 2017 tuning case's ADU priors (no California rows before its cutoff), so it carries the override label.
+- Frozen = model-freeze-3 with the same reporting-only patch (`GLASSBOX_EPISODE`); revised = this branch. Building-type rows are not scored here.
+
+| Episode | Family | Area, years | Actual | P10 / P50 / P90 (frozen = revised) | Log error | 80% IS | Inside 80% | WIS (log) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dc_zr16_adu_2016 | ADU | DC, 2017–21 | 28,707 | 10,281 / 18,673 / 39,179 | +0.43 | 28,898 | yes | 0.228 |
+| vt_act179_2020 | ADU | Vermont, 2021–25 | 12,126 | 8,461 / 11,912 / 20,026 | +0.02 | 11,565 | yes | 0.079 |
+| ut_hb82_2021 | ADU | Utah, 2022–25 | 107,787 | 112,729 / 147,551 / 206,567 | −0.31 | 143,258 | **no (below P10)** | 0.204 |
+| tucson_casitas_2022 | ADU | Pima, 2023–25 | 15,163 | 6,508 / 15,609 / 34,586 | −0.03 | 28,078 | yes | 0.148 |
+| saint_paul_parking_2021 | parking | Ramsey, 2022–25 | 5,454 | 5,172 / 10,325 / 19,497 | −0.64 | 14,325 | yes | 0.364 |
+| fl_impact_fee_caps_2021 | fees | Florida, 2022–25 | 755,372 | 658,393 / 771,660 / 931,630 | −0.02 | 273,237 | yes | 0.036 |
+| **bloomington_plexes_2021** | **missing middle** | Monroe, 2022–25 | not compared | odds 0: 1,262 / 2,539 / 4,712; odds 1: frozen 1,343 / 2,619 / 4,800, revised 1,269 / 2,550 / 4,715 | — | — | — | **not scored** |
+
+- **The revision changes none of the six scored forecasts.** They are identical draw by draw, checked: as-of runs admit no ADU cell, and rules (a)–(c) touch only missing middle.
+- Across the six: 5 of 6 inside the 80% range, mean WIS 0.176, the same frozen and revised.
+- Only Bloomington is missing middle. Its net increment is frozen 76 (44–120), revised 9 (1–19), both small against the county baseline.
+- **Scoreboard A on reform episodes: 6 scored plus 1 bounded, against a minimum of 8: INSUFFICIENT EVIDENCE.**
 
 ## 4. No-harm checks
 
@@ -125,23 +138,28 @@ Golden median changes (adu / missing middle):
 | Grand Rapids (seen) | FAIL 3/4; −0.65 | FAIL 3/4; +1.55 | worse median, better interval score |
 | Portland (tuning; source of the rate) | −1.79, outside | −1.17, at P10 | circular |
 | Minneapolis (tuning) | −0.15 | +0.58 | worse |
-| Austin (tuning, directional) | −0.42 | +0.08 | better; J-9 not applied |
+| Austin (tuning, directional) | −0.42 | +0.16 (rule b in full; reading not blind) | better |
 | CA ADU, NH ADU, Houston (tuning) | — | identical | no change |
-| Mean abs log error, 5 missing-middle cases | 0.85 | 0.73 | small gain; now 4 low and 1 high, instead of all high |
-| Register v2 (7 of 8 episodes) | INSUFFICIENT EVIDENCE | INSUFFICIENT EVIDENCE | 6 identical; Bloomington bounded |
+| Mean abs log error, 5 missing-middle cases | 0.85 | 0.74 | small gain; now 4 low and 1 high, instead of all high |
+| Register v2, 6 scored episodes | 5/6 inside 80%; mean WIS 0.176 | identical | no evidence either way: the revision does not change them |
+| Bloomington (missing middle) | +76 net homes at odds 1 | +9 | not scored |
+| Scoreboard A reform verdict | INSUFFICIENT EVIDENCE (6 + 1 of 8) | INSUFFICIENT EVIDENCE | register now spent |
 | Golden, baselines, back-tests, scorecard, humming | — | baselines identical; only MM and non-CA ADU medians move | no harm found outside the two changed components |
 | PA missing middle; HB 2185; PA ADU | 5,745; 6,197; 3,325 | 2,131; 1,275; 3,873 | large moves in published figures |
 
 ## 7. How much of this could be fitting to known answers
 
-**Most of the improvement could be.** There is no independent test of this revision.
+**What can count as evidence.** Only the held-out register episodes could, and the revision changes none of the six scored ones. So they say nothing for or against it. Bloomington, the one missing-middle episode, is bounded and not scored, and its effect is too small to tell. **There is no evidence for the revision from held-out data.**
 
-- **Raleigh and Grand Rapids were seen before the rules were written.** The diagnosis of these two misses named all three fixes. Rule (c) in particular addresses Raleigh's 2-home cap. A better Raleigh result is what writing rules from its diagnosis would produce, so it is not evidence. Grand Rapids got worse, which suggests the rules were not tuned to it. But its revised median is now far too low, and the cause is the baseline (which the revision does not touch), not skill.
-- **Portland is both the source and a test case.** The rate and the homes per project come from Portland's own 2022–2025 Census counts, inside the Portland retrocast's scored window. Its improvement is built in. It still runs high (median 3.2×), because the no-reform baseline alone (median about 700) exceeds the outcome (315).
-- **The coverage readings for the blind cases were done blind, before scoring.** Raleigh's 0.60 (D-210) and Grand Rapids' blind derivation (v2) were fixed before any outcome was opened, so those inputs are not fitted. The decision to use them (rule b) was made after seeing that the share of 1.0 ran high.
-- **The other choices were made knowing the direction.** Every missing-middle retrocast ran high before the rules were written. The base years, the denominator, the Census basis and H_src all push down. Four of the five now run low (Raleigh, Grand Rapids, Minneapolis, Austin) and only Portland runs high. That is consistent with removing a shared upward bias, and also with overshooting it.
-- **No held-out missing-middle evidence exists.** Bloomington is the only one; it is bounded, not scored, and its effect is too small to tell.
+**What cannot count as evidence**, case by case:
+- **Raleigh** was seen before the rules were written. The diagnosis of this miss named all three fixes, and rule (c) addresses its 2-home cap directly. Its gain (FAIL 0/4 → 3/4, log error −1.25 → +0.26) is what rules written from its diagnosis would produce. Its coverage reading (0.60) was blind and fixed before scoring, but choosing to use it came after.
+- **Grand Rapids** was seen too. It got worse (−0.65 → +1.55): the revision leaves almost nothing above a no-reform baseline that runs low. So the rules were not tuned to it, but the case is not evidence either way. Its blind reading (0.089) was fixed before scoring.
+- **Portland** is both the source and a test. The rate and the homes per project come from its 2022–2025 Census counts, inside its scored window, so its gain (−1.79 → −1.17) is built in. It still runs 3.2× high, because its baseline alone (702) exceeds the outcome (315).
+- **Minneapolis** is a tuning case. It got worse (−0.15 → +0.58), and its share is a land-area proxy set before scoring.
+- **Austin** is a tuning case. Its new reading was made after the outcome was known, and the share is a judgment. Its gain (−0.42 → +0.16) cannot count.
+- **California ADU, New Hampshire ADU and Houston** are tuning cases, and they are unchanged.
+- **Direction.** Every missing-middle case ran high before; four of five now run low. That is consistent with removing a shared upward bias, and equally with overshooting it. The base years, denominator, Census basis and H_src were all chosen knowing the direction.
 
 ## Bottom line
 
-The revision removes most of the missing-middle overstatement, and Raleigh's error shrinks. But both seen cases still fail D-083, and Grand Rapids and Minneapolis get worse. The only reform-episode verdict available is INSUFFICIENT EVIDENCE. Because every missing-middle case informed the rules, the gain cannot be told apart from fitting to known answers, while the published PA figures would move a lot (HB 2185 from 6,197 to 1,275).
+The revision removes most of the missing-middle overstatement on the cases that informed it: mean absolute log error 0.85 → 0.74, and Raleigh 0/4 → 3/4. But both seen cases still fail D-083, and two cases get worse. The six scored held-out episodes are unchanged by it and are now spent, so no held-out evidence supports it, while the published PA figures would move a lot (HB 2185 from 6,197 to 1,275).

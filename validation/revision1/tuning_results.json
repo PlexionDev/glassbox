@@ -96,14 +96,14 @@
   },
   "revised": {
    "q": {
-    "p10": 107,
-    "p50": 469,
-    "p90": 4908
+    "p10": 73,
+    "p50": 431,
+    "p90": 4868
    },
-   "log_error": 0.0777,
+   "log_error": 0.1621,
    "inside_80": true,
-   "interval_score_80": 4801.0,
-   "pit": 0.517,
+   "interval_score_80": 4795.0,
+   "pit": 0.534,
    "settings": "production"
   }
  },

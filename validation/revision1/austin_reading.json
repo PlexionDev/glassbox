@@ -1,0 +1,19 @@
+{
+ "decision": "D-286 rule (b), J-9 applied",
+ "case": "austin_home_2023 (tuning)",
+ "label": "read after the outcome was known (tuning case), not blind",
+ "why_no_reading_before": "No zone reading of Austin existed in the repository (the overlay's 0.40-0.90 is a judgment that includes SF-3), and any new reading could not be blind because Austin's outcome was scored in 2026-10; so the first report ran Austin on the overlay share and disclosed that J-9 was not applied.",
+ "sources": "validation/revision1/austin_reading_sources.json (Ordinance No. 20231207-001 through pipeline.http and the source guard, SHA-256 recorded; the city's policy page read first); City of Austin 'HOME amendments' page (www.austintexas.gov/page/home-amendments, read through the guard; post-origin description of the adopted rules, no lot counts)",
+ "reading": {
+  "covered_zones": "SF-1, SF-2 and SF-3 (Part 4: duplex, two-unit and three-unit residential permitted in SF-1, SF-2, SF-3; Part 5: maximum dwelling units per lot raised to 3 in SF-1, SF-2, SF-3); minimum lot area 5,750 sq ft (25-2-773(B)(1))",
+  "already_allowed_before": "SF-3 already allowed a duplex or two-family use (two units per lot) before HOME; SF-1 and SF-2 allowed one unit",
+  "j9": "SF-3 lots already allowed the reform's smallest new form (two units), so they are left out; HOME's third unit on SF-3 is therefore not counted (this pushes the forecast low)",
+  "not_reached": "detached homes in SF-4A, SF-5, SF-6, PUD and multifamily districts; lots under deed restrictions or HOA covenants limiting a lot to one home"
+ },
+ "share": {
+  "what": "share of the city's detached homes on SF-1 or SF-2 lots that the reform reaches (no covenant bar)",
+  "method": "the overlay's share of detached homes on SF-1/SF-2/SF-3 lots without a covenant bar (0.40 / 0.65 / 0.90, judgment, unchanged) x the SF-1 and SF-2 part of those lots (judgment 0.20 / 0.35 / 0.50: no count by zone was found in the ordinance or the city's HOME pages)",
+  "distribution": {"type": "triangular", "min": 0.08, "mode": 0.23, "max": 0.45},
+  "evidence": "judgment, read after the outcome was known"
+ }
+}
