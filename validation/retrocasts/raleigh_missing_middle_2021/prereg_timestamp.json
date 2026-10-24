@@ -1,0 +1,27 @@
+{
+ "case_id": "raleigh_missing_middle_2021",
+ "decision": "D-083 amendment (2026-10-16)",
+ "prereg_file": "validation/retrocasts/raleigh_missing_middle_2021/prereg.json",
+ "prereg_sha256": "578484b05e543fe76bdf2e157dca787c7c2505576e6255e59b446a77d34a320a",
+ "prereg_commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48",
+ "tag": {
+  "name": "prereg/raleigh_missing_middle_2021",
+  "signature": "unsigned",
+  "signature_verifies": null,
+  "commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48",
+  "tag_object": "42eacfffac5e95ac21663d4b8a10132ed0092d29",
+  "pushed_to": "origin"
+ },
+ "ots": {
+  "proof": "validation/retrocasts/raleigh_missing_middle_2021/prereg.json.ots",
+  "client": "opentimestamps-client==0.7.2",
+  "status_at_creation": "pending",
+  "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers",
+  "upgrade_and_verify": "uv run python -m pipeline.retrocast timestamp-verify raleigh_missing_middle_2021",
+  "upgrade": "uvx --from opentimestamps-client==0.7.2 ots upgrade validation/retrocasts/raleigh_missing_middle_2021/prereg.json.ots",
+  "verify": "uvx --from opentimestamps-client==0.7.2 ots verify validation/retrocasts/raleigh_missing_middle_2021/prereg.json.ots",
+  "info": "uvx --from opentimestamps-client==0.7.2 ots info validation/retrocasts/raleigh_missing_middle_2021/prereg.json.ots"
+ },
+ "created_at": "2026-10-24T01:08:40+00:00",
+ "next": "commit and push validation/retrocasts/raleigh_missing_middle_2021/prereg.json.ots and this record; after a few hours run `uv run python -m pipeline.retrocast timestamp-verify raleigh_missing_middle_2021` and commit the upgraded proof"
+}

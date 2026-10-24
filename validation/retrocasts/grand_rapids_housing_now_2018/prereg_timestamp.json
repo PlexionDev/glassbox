@@ -1,0 +1,27 @@
+{
+ "case_id": "grand_rapids_housing_now_2018",
+ "decision": "D-083 amendment (2026-10-16)",
+ "prereg_file": "validation/retrocasts/grand_rapids_housing_now_2018/prereg.json",
+ "prereg_sha256": "1c87e65b68f26768a51dcb7701504058bbeab3fcc0a3cde9c975dab239ee54f5",
+ "prereg_commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48",
+ "tag": {
+  "name": "prereg/grand_rapids_housing_now_2018",
+  "signature": "unsigned",
+  "signature_verifies": null,
+  "commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48",
+  "tag_object": "39630fba6ecd50ad768ff1d3a3bd26d5be4c25a7",
+  "pushed_to": "origin"
+ },
+ "ots": {
+  "proof": "validation/retrocasts/grand_rapids_housing_now_2018/prereg.json.ots",
+  "client": "opentimestamps-client==0.7.2",
+  "status_at_creation": "pending",
+  "sent": "only the SHA-256 digest of prereg.json, to the public OpenTimestamps calendar servers",
+  "upgrade_and_verify": "uv run python -m pipeline.retrocast timestamp-verify grand_rapids_housing_now_2018",
+  "upgrade": "uvx --from opentimestamps-client==0.7.2 ots upgrade validation/retrocasts/grand_rapids_housing_now_2018/prereg.json.ots",
+  "verify": "uvx --from opentimestamps-client==0.7.2 ots verify validation/retrocasts/grand_rapids_housing_now_2018/prereg.json.ots",
+  "info": "uvx --from opentimestamps-client==0.7.2 ots info validation/retrocasts/grand_rapids_housing_now_2018/prereg.json.ots"
+ },
+ "created_at": "2026-10-24T01:08:44+00:00",
+ "next": "commit and push validation/retrocasts/grand_rapids_housing_now_2018/prereg.json.ots and this record; after a few hours run `uv run python -m pipeline.retrocast timestamp-verify grand_rapids_housing_now_2018` and commit the upgraded proof"
+}
