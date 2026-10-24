@@ -1,0 +1,67 @@
+{
+ "decision": "D-287 (Paul, 2026-10-24): keep freeze-3 and disclose the sensitivity; the revision is not adopted",
+ "what": "Census-basis uptake rate (revision candidate 1, D-286 rules a-c): five-year missing-middle medians, P10-P90; untested on unseen cases",
+ "source": {
+  "branch": "stageR/revision1",
+  "commit": "263808c6c96f65e6f022a25238b7627297c70c37",
+  "files": {
+   "validation/revision1/prod_results.json": "f00d7b6c34e3ead7e3668f687bbcb1dffc4e71b0",
+   "validation/revision1/tuning_results.json": "ef4a1a6e3afbd68006a0acb7ea2a99f463cfecbe",
+   "validation/revision1/fresh_results.json": "d663d5711dc977de0c9fcdc7eab44feabcff2fbf"
+  },
+  "report": "docs/REVISION-1-RESULTS.md sections 1, 2, 5, 6"
+ },
+ "census_basis": {
+  "pa_missing_middle": {
+   "p10": 1011,
+   "p50": 2131,
+   "p90": 3939
+  },
+  "pa_hb2185": {
+   "p10": 722,
+   "p50": 1275,
+   "p90": 2066
+  },
+  "nh_missing_middle": {
+   "p10": 111,
+   "p50": 265,
+   "p90": 548
+  }
+ },
+ "frozen": {
+  "pa_missing_middle": {
+   "p10": 2959,
+   "p50": 5745,
+   "p90": 9720
+  },
+  "pa_hb2185": {
+   "p10": 3432,
+   "p50": 6197,
+   "p90": 10192
+  },
+  "nh_missing_middle": {
+   "p10": 319,
+   "p50": 719,
+   "p90": 1360
+  }
+ },
+ "cases_checked": {
+  "log_error_revised": {
+   "raleigh_missing_middle_2021": 0.2551,
+   "grand_rapids_housing_now_2018": 1.5518,
+   "portland_rip_2020": -1.1748,
+   "mpls_2040_2019": 0.5833,
+   "austin_home_2023": 0.1621
+  },
+  "sign": "+ = forecast below the outcome (runs low)",
+  "run_low": 4,
+  "cases": 5,
+  "note": "Raleigh and Grand Rapids were seen before the rules were written; Portland, Minneapolis and Austin are tuning cases"
+ },
+ "near": {
+  "pa_missing_middle": 2100,
+  "pa_hb2185": 1300,
+  "nh_missing_middle": 270
+ },
+ "near_rule": "the P50 rounded to two significant figures, halves up"
+}

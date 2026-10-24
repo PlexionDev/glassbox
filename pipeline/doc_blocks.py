@@ -28,7 +28,7 @@ import re
 import sys
 from pathlib import Path
 
-from pipeline.briefs import Ctx, Lit, Src, inline_md
+from pipeline.briefs import Ctx, Lit, Src, inline_md, mm_sensitivity
 
 ROOT = Path(__file__).resolve().parent.parent
 OVERVIEW = ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md"
@@ -36,7 +36,8 @@ MA = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
 SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_card.json", "sobol": "validation/sensitivity_sobol.json",
            # D-234: the published runs whose IDs the Overview quotes (remade by make freeze-regenerate)
            "run": "docs/generated/runs/pa.json", "nh": "docs/generated/runs/nh.json", "hb2186": "docs/generated/runs/pa_hb2186.json",
-           "sb1346": "docs/generated/runs/pa_sb1346.json", "hb2185": "docs/generated/runs/pa_hb2185.json", "levers": "docs/generated/runs/pa_levers.json"}
+           "sb1346": "docs/generated/runs/pa_sb1346.json", "hb2185": "docs/generated/runs/pa_hb2185.json", "levers": "docs/generated/runs/pa_levers.json",
+           "rev1": "validation/revision1/sensitivity.json"}  # D-287: the Census-basis sensitivity note
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -115,6 +116,11 @@ def overview_read(c: Ctx) -> str:
                " of county outcomes inside on the origin-safe start years, back-tested on revised historical data)."])
 
 
+def overview_mm_sensitivity(c: Ctx) -> str:
+    """D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside the missing-middle and HB 2185 results."""
+    return md(["**Missing middle and ", Lit("ref", "HB 2185"), ".** ", *mm_sensitivity(c)])
+
+
 def overview_sobol(c: Ctx) -> str:
     out = [md(["**Parking and fees (global sensitivity, Sobol indices; validation/sensitivity_sobol.json, ", Lit("ref", "E-061"), ", ", Lit("ref", "D-086"), ").** The "
                "total-order index is the share of a result's variance an input is involved in. The table shows configuration A for "
@@ -191,7 +197,7 @@ def _w(n: int) -> str:
 
 
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
-                     "overview_sobol": overview_sobol},
+                     "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity},
           MA: {"ma_retrocasts": ma_retrocasts}}
 
 
