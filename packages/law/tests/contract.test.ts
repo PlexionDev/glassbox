@@ -5,6 +5,7 @@
  * package runs without the model present.
  */
 
+import "./masked-fixture.ts"; // D-284: masking machinery tested on the fixture list
 import { strict as assert } from "node:assert";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
@@ -164,10 +165,10 @@ test("masked states (D-157): a bundle carrying values for a masked state is refu
 });
 
 test("masked-state list matches validation/no_inspection.json", { skip: !existsSync(join(ROOT, "validation/no_inspection.json")) && "model not present" }, () => {
-  // D-284 lifted the rule in the repository; the law package's pinned copy keeps the D-157 list until a ruling moves it
-  const noi = readJson(join(ROOT, "validation/no_inspection.json"));
-  const repo = (noi.states.length ? noi.states : noi.lifted.states_lifted).map((s: { fips: string }) => s.fips).sort();
-  assert.deepEqual([...MASKED_STATES].sort(), repo);
+  // The package's live copy (this test runs on the fixture list, D-284) against the repository rule: both empty since the lift
+  const repo = readJson(join(ROOT, "validation/no_inspection.json")).states.map((s: { fips: string }) => s.fips).sort();
+  assert.deepEqual(readJson(join(PKG, "masked-states.json")).states.map((s: { fips: string }) => s.fips).sort(), repo);
+  assert.deepEqual([...MASKED_STATES].sort(), ["26", "30", "37", "53"], "fixture list");
 });
 
 test("standalone: no run means 'impact not computed'", () => {

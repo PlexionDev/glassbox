@@ -23,6 +23,7 @@
 
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { MASKED_ABBR } from "./contract.ts";
 import { validate, type Schema } from "./jsonschema.ts";
 
 export const SNAPSHOT_SCHEMA = JSON.parse(readFileSync(new URL("../schemas/law-snapshot.schema.json", import.meta.url), "utf8")) as Schema;
@@ -139,7 +140,7 @@ type Clause = { id: string; text: string; source: string; source_version?: strin
 /** Clause provenance (§10 "every clause has a source"): the source record exists in the snapshot, the clause text
  *  occurs in it verbatim (whitespace-normalised), the clause carries that record's document checksum, its enacted
  *  flag matches the source (bills) and its state is the snapshot's; masked states (D-157) carry no lever mapping. */
-export function clauseErrors(doc: Snapshot & { jurisdiction: { abbr: string }; snapshot_date: string }, masked: string[] = ["WA", "MT", "NC", "MI"]): string[] {
+export function clauseErrors(doc: Snapshot & { jurisdiction: { abbr: string }; snapshot_date: string }, masked: string[] = MASKED_ABBR): string[] {
   const errs: string[] = [];
   const secs = new Map(doc.records.statute_section.map((s) => [s.id, s]));
   const bills = new Map(doc.records.bill.map((b) => [b.id, b as typeof b & { enacted?: boolean }]));

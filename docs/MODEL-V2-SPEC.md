@@ -144,6 +144,7 @@ Recorded on 2026-10-22 under Paul's ruling: an item that needs reform-episode ev
 | Mismatch 8 | Lot-split counts on one stage and exposure base | Not started |
 | Mismatch 9 | Florida's homes under construction converted to permits | Not started |
 | Mismatch 10 | Houston's reference rate measured, not judged | Not started |
+| Single-stair CO-scope proxy (A13, 2026-10-24) | `co_hb1273` coverage from each place's population (municipalities of 100,000+) in place of the county density class, which gives all-rural states such as Montana (Billings) zero | Disclosed coverage gap (validation/freeze3/post_freeze_bugs.md); not changed under freeze-3 |
 | P5 response benchmark and P6 developer-choice layer | The response comparison itself | P5's register is frozen (D-264); shelved for freeze-3, replacing the P6 cutoff of D-259 (D-275) |
 
 ## Decisions for Paul

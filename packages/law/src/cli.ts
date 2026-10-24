@@ -48,7 +48,7 @@ import { FLOOR_CAVEAT } from "./floor.ts";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
-import { checkLeverSettings, impactSection, lawInputs, lawInputsLine, MODEL_PIN, PACKAGE_VERSION, runBundleFromRunFile, toModelArgs, toModelCommand, type LeverSettings, type RunBundleRef } from "./contract.ts";
+import { checkLeverSettings, impactSection, lawInputs, lawInputsLine, MASKED_STATES, MODEL_PIN, PACKAGE_VERSION, runBundleFromRunFile, toModelArgs, toModelCommand, type LeverSettings, type RunBundleRef } from "./contract.ts";
 
 const readJson = (p: string): unknown => JSON.parse(readFileSync(p, "utf8"));
 
@@ -453,7 +453,7 @@ function loopholes(v: Record<string, any>): number {
   return 0;
 }
 
-const MASKED = ["53", "37", "26", "30"];
+const MASKED = MASKED_STATES; // D-157 list (masked-states.json; lifted D-284)
 /** An R14 page with its law inputs in the head (not visible text, so no digit outside an anchor; D-201). */
 const withInputs = (html: string, snaps: any[]) => html.replace("<head>", `<head><meta name="glassbox-law-inputs" content='${JSON.stringify(lawInputs(snaps)).replace(/'/g, "&#39;")}'>`);
 

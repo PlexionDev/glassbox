@@ -1,10 +1,5 @@
 {
-  "note": "Pinned copy of the state list in validation/no_inspection.json (D-157). Run bundles for these states carry a hash in place of results until the rule is lifted; the contract test fails if the two lists differ.",
-  "decision": "D-157",
-  "states": [
-    {"fips": "53", "abbr": "WA"},
-    {"fips": "37", "abbr": "NC"},
-    {"fips": "26", "abbr": "MI"},
-    {"fips": "30", "abbr": "MT"}
-  ]
+  "note": "Pinned copy of the state list in validation/no_inspection.json. Empty since the rule was lifted for WA, NC, MI and MT (D-284, 2026-10-24, after the fresh cases were scored); the contract test fails if the two lists differ.",
+  "decision": "D-157; lifted D-284",
+  "states": []
 }

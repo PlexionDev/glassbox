@@ -1038,11 +1038,14 @@
     }
    ],
    "judgment": "all-zero part is a judgment",
-   "likely_cause": "co_hb1273 reaches only cities of 100,000+ (Type I/II/IV construction), so small states have no covered place and an exact zero.",
+   "likely_cause": "co_hb1273 reaches municipalities of 100,000+ through a county proxy, the county's density class (model/src/singleStair.ts:102-104); the rural share ss_co_scope_share_rural is fixed at 0. A state whose counties are all rural by the density cut (75 homes per square mile) gets an exact zero even with a covered city: all 45 Montana counties are rural, Yellowstone (Billings, about 117,000 people) included. A disclosed coverage gap of the proxy, not a data gap (post-freeze list, A13; corrected 2026-10-24).",
    "refs": [
-    "model/src/singleStair.ts:63-66"
+    "model/src/singleStair.ts:63-66",
+    "model/src/singleStair.ts:102-104",
+    "assumptions/levers/single_stair.yaml:150-156",
+    "validation/freeze3/post_freeze_bugs.md"
    ],
-   "suggested_fix": "Label 'no covered place' instead of a zero range.",
+   "suggested_fix": "Not under freeze-3 (a model change): a place-population scope for the next model revision (docs/MODEL-V2-SPEC.md, Future work).",
    "rank": 10
   },
   {
@@ -1096,7 +1099,7 @@
     }
    ],
    "judgment": "all-zero part is a judgment",
-   "likely_cause": "Major stops were rail only. D-239 adds frequent bus and BRT stops (15 minutes or better in both weekday peaks, PRC 21155(b)) from public GTFS feeds whose catalogue entry records an open, non-share-alike licence; of 1,193 US feeds in the Mobility Database catalogue only four qualify and none has a frequent stop under the rule, so no state moves from zero. Most agencies record no licence or a developer agreement that needs acceptance (MTA, WMATA, BART and others), and the Mobility Database mirror host disallows all agents in robots.txt.",
+   "likely_cause": "No stop in the state meets the major-stop rule: no rail station in rail_stops, and no stop in frequent_bus_stops (D-239, D-241: NTD reporters' feeds; 10,113 stops from 89 feeds) served at 15 minutes or better in both weekday peaks. Montana, checked 2026-10-24: all 14 feeds read, nearest misses 7 or 8 departures in a peak (post-freeze list, A13).",
    "refs": [
     "adapters/national/gtfs_frequent_stops.py",
     "cli/run.ts:1167-1182",
@@ -1211,9 +1214,12 @@
     }
    ],
    "judgment": "all-zero part is a judgment",
-   "likely_cause": "As for the cost channel: no covered place under co_hb1273.",
+   "likely_cause": "As for the cost channel: the county density proxy gives rural counties no coverage under co_hb1273.",
    "refs": [
-    "model/src/singleStair.ts:63-66"
+    "model/src/singleStair.ts:63-66",
+    "model/src/singleStair.ts:102-104",
+    "assumptions/levers/single_stair.yaml:150-156",
+    "validation/freeze3/post_freeze_bugs.md"
    ],
    "suggested_fix": "Label 'no covered place'.",
    "rank": 13

@@ -26,7 +26,11 @@ export const PACKAGE_VERSION = (readJson("package.json") as { version: string })
 export const MODEL_LIMITS = readJson("model-limits.json") as Record<string, { text: string; limits: Record<string, string | null>; headline_caution?: string; alternative_estimate?: Record<string, string> } | string>;
 export const MODEL_PIN = readJson("model-pin.json") as { model_code_sha256: string; cli_run_sha256: string; assumptions_versions: string[]; integration_commit: string; tested: string; model_package_version: string };
 /** Pinned copy of validation/no_inspection.json's state list (D-157); the contract test keeps the two equal. */
-export const MASKED_STATES = (readJson("masked-states.json") as { states: { fips: string }[] }).states.map((s) => s.fips);
+// D-284: tests point this at a fixture list (tests/fixtures/masked-states.json); production never sets the variable.
+const MASKED_LIST = (process.env.GLASSBOX_NO_INSPECTION_FILE ? JSON.parse(readFileSync(process.env.GLASSBOX_NO_INSPECTION_FILE, "utf8"))
+  : readJson("masked-states.json")) as { states: { fips: string; abbr: string }[] };
+export const MASKED_STATES = MASKED_LIST.states.map((s) => s.fips);
+export const MASKED_ABBR = MASKED_LIST.states.map((s) => s.abbr);
 export const IMPACT_NOT_COMPUTED = "impact not computed";
 
 /** The scenario options of cli/run.ts a lever-settings document may set, in the order they are passed. */
