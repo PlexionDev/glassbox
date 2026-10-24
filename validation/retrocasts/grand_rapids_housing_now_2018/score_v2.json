@@ -1,0 +1,22 @@
+{
+ "case_id": "grand_rapids_housing_now_2018",
+ "experiment": "E-183",
+ "role": "report only, beside the D-083 verdict (D-273; registration_v2 gate report_only)",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+ "actual": 117,
+ "wis_log": {
+  "width": 0.1306,
+  "under": 0.0,
+  "over": 0.233,
+  "wis": 0.3636
+ },
+ "interval_score_80_log": 1.4514,
+ "median_log_error": -0.6454,
+ "inside_80": true,
+ "inside_50": false,
+ "below_p10": false,
+ "above_p90": false,
+ "v2_result": "INSUFFICIENT EVIDENCE as a scoreboard verdict (one held-out episode; the reform-episode minimum is 8): the D-083 rule decides",
+ "score_file": "validation/retrocasts/grand_rapids_housing_now_2018/score.json"
+}

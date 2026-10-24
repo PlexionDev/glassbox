@@ -1,0 +1,550 @@
+{
+ "case": "grand_rapids_housing_now_2018",
+ "donors": {
+  "file": "effect_donors.json",
+  "sha256": "e1f7e8ff441f51c922a141bb69a02f084506c0813d83222cb7fc887ae5537bac",
+  "dropped_incomplete": [],
+  "synthetic_control_donors_as_registered": true
+ },
+ "files": [
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2000a.txt",
+   "sha256": "567a5a65d073aae83049e9148c8737d96867357e5c20f5dce8d8a002df39df5d"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2001a.txt",
+   "sha256": "7e05265f02db80164a910a199a8b72a6b7ca36ed7008edbfbced6801031302d1"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2002a.txt",
+   "sha256": "c2696b57bf65d5803b6282d365e860aa7a4dd2f8ef973f58f2cb5ec5ed6acd39"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2003a.txt",
+   "sha256": "2fa2ef91e3ba615a2c3ce2355b87e524e5203faa100a8b5bda1e09a3e022d81b"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2004a.txt",
+   "sha256": "8b23b6d5c3edd5bc8f2349fe2bfa0b14a947ad7952bfd2ff17f14f1a87449436"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2005a.txt",
+   "sha256": "02785b0d9bc33985cd80bd4bf7bfb27194faa8df98ce4cc8ef8aea33c28adada"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2006a.txt",
+   "sha256": "660b4586310cd6ac57932c8b94fc10928194f027da2f5a9cbac431c66a46ed76"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2007a.txt",
+   "sha256": "96b96aa9734a1d05a42114fd232dd71afb79f05a100295c950c29b330a16f740"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2008a.txt",
+   "sha256": "4d8724bd6bd80b30070f12473c05eba7c2192d86ab4f8e3be3ba0ad0f6194550"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2009a.txt",
+   "sha256": "e56a6a6af26d1e5b81d66e2039f860e0e47038ad04130f57513e4163512068b6"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2010a.txt",
+   "sha256": "982487ff56d550f0154af1b594b6834536713d04f085ab408948a0bb47e2ac60"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2011a.txt",
+   "sha256": "528a9232aaa22798374ef88f41ef0aeaa1f6062ead72219d500d1216c8bf77c8"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2012a.txt",
+   "sha256": "722d54776215cf1cf32f11f4982db2ee6ad64e3ff9ca4acce110268ab1fb63d5"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2013a.txt",
+   "sha256": "9e25952b022f148d25426e154516ee7205824fabbfab629e337f00d4f0310c2a"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2014a.txt",
+   "sha256": "bfd2b1579ea84e0641ca2e4d7bdbd3d46dcb5887fd25f1192d8449c2e23579fe"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2015a.txt",
+   "sha256": "f8cea1f73b4f7b6a7fc0e1349ff6284f05a398b177485b4e4918ce81d76cb8b3"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2016a.txt",
+   "sha256": "f9c6d29381576d893934f3d80a40384e102a8a5e5cd91344c7444d0f42695717"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2017a.txt",
+   "sha256": "af637041a5a59533b29860075e396abd44e1d5170ce297e257e9ab41bc6de7ad"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2019a.txt",
+   "sha256": "2ec288cccf38bafaff3cba25251885d30e3b44b74ed5350455b1381baad56d16"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2020a.txt",
+   "sha256": "d67622413333bffe569c6b2d2028c8216e8adbdf4abadb4d2c0080107c5edd0e"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2021a.txt",
+   "sha256": "6030cc815ccb0db4ef17269c20e4dda92acce23fee9c5313f2055617e381fbf3"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2022a.txt",
+   "sha256": "e988cb362e494ff918e84f22bdd87bae9bead44bcb0feac08aaa8a7341b41a99"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2023a.txt",
+   "sha256": "b1497c70bace0f7da7bf8bdae2aad5a25a0e57dc684fe9181676942e57170d6a"
+  }
+ ],
+ "result_label": "inconclusive — no attribution",
+ "gate": {
+  "label": "inconclusive — no attribution",
+  "failed_conditions": {
+   "main": [
+    "a_synthetic_prefit",
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ],
+   "anticipation_free": [
+    "a_synthetic_prefit",
+    "b_did_pretrend",
+    "c_placebo_rank"
+   ]
+  },
+  "thresholds": {
+   "sc_rmspe_pre_max": 0.1,
+   "did_pre_over_post_max": 0.5,
+   "placebo_p_max": 0.1,
+   "placebo_prefit_mult": 2.0,
+   "placebo_min_eligible": 9
+  },
+  "decision": "D-084",
+  "independence": "The synthetic control and the difference-in-differences use the same donors and the same series, so they are not independent: agreement between them is one piece of evidence, not two.",
+  "wording": "Inconclusive means the data cannot attribute an effect; it does not mean zero effect, and it does not mean the model is consistent with the outcome."
+ },
+ "variants": {
+  "main": {
+   "synthetic_control": {
+    "fit_years": [
+     2000,
+     2017
+    ],
+    "evaluation_years": [
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "rmspe_pre_index": 0.654,
+    "post_pre_ratio": 2.208,
+    "convergence": {
+     "iterations": 41,
+     "duality_gap": 8.98e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "17598600": 0.2505,
+     "18498000": 0.1847,
+     "29407000": 0.0539,
+     "46581500": 0.3196,
+     "55356500": 0.1913
+    },
+    "counterfactual_scored_units": 54.2,
+    "effect_scored_units": 62.8,
+    "placebo_space": {
+     "n_run": 60,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 0
+     },
+     "n_kept": 60,
+     "n_eligible_prefit": 59,
+     "prefit_cut_rmspe": 1.308,
+     "p_restricted": 0.35,
+     "p_unrestricted": 0.344
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "17598600": {
+       "weight": 0.2505,
+       "effect_scored_units": 45.7,
+       "converged": true
+      },
+      "18498000": {
+       "weight": 0.1847,
+       "effect_scored_units": 54.6,
+       "converged": true
+      },
+      "29407000": {
+       "weight": 0.0539,
+       "effect_scored_units": 64.0,
+       "converged": true
+      },
+      "46581500": {
+       "weight": 0.3196,
+       "effect_scored_units": 100.2,
+       "converged": true
+      },
+      "55356500": {
+       "weight": 0.1913,
+       "effect_scored_units": 71.7,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      45.7,
+      100.2
+     ],
+     "sign_stable": true
+    },
+    "design": {
+     "degenerate": false,
+     "reasons": [],
+     "donors": 9,
+     "fit_years": 18,
+     "effective_donors": 4.19,
+     "guard": {
+      "donor_cap": 10,
+      "donor_cap_fit_year_share": 0.5,
+      "min_fit_years": 10,
+      "rmspe_floor": 0.01,
+      "placebo_cut_floor": 0.1
+     },
+     "donors_used": [
+      "17461800",
+      "17598600",
+      "18498000",
+      "20440200",
+      "29315000",
+      "29407000",
+      "46581500",
+      "55356500",
+      "55522000"
+     ]
+    }
+   },
+   "did": {
+    "base": [
+     2015,
+     2017
+    ],
+    "att_log_by_year": {
+     "2000": -2.3087,
+     "2001": -2.1725,
+     "2002": -1.0122,
+     "2003": 1.0946,
+     "2004": 0.4628,
+     "2005": 0.405,
+     "2006": 0.8548,
+     "2007": 1.5657,
+     "2008": -1.2827,
+     "2009": 1.0805,
+     "2010": 0.3198,
+     "2011": -0.9145,
+     "2012": 1.6253,
+     "2013": 1.6928,
+     "2014": 2.6829,
+     "2019": 2.0986,
+     "2020": 1.4182,
+     "2021": 1.3996,
+     "2022": 2.4182,
+     "2023": 2.2823
+    },
+    "pre_trend_years": [
+     2000,
+     2014
+    ],
+    "max_abs_pre_trend": 2.6829,
+    "pre_trend_rms": 1.4672,
+    "pre_trend_sd": 1.4922,
+    "post_att_scored": {
+     "2019": 2.0986,
+     "2020": 1.4182,
+     "2021": 1.3996,
+     "2022": 2.4182,
+     "2023": 2.2823
+    },
+    "min_abs_post_att": 1.3996,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 11.0,
+    "effect_scored_units": 106.0,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": 1.9234,
+     "n_run": 60,
+     "n_dropped": 0,
+     "n_eligible_prefit": 59,
+     "prefit_cut_rms": 2.9344,
+     "p_restricted": 0.067,
+     "p_unrestricted": 0.066
+    },
+    "leave_one_donor_out": {
+     "n": 60,
+     "effect_range": [
+      105.5,
+      106.6
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": false,
+     "value": 0.654,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 2.6829,
+     "threshold": 0.6998,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.35,
+     "synthetic_eligible": 59,
+     "did_p": 0.067,
+     "did_eligible": 59,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  },
+  "anticipation_free": {
+   "synthetic_control": {
+    "fit_years": [
+     2000,
+     2016
+    ],
+    "evaluation_years": [
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "rmspe_pre_index": 0.5677,
+    "post_pre_ratio": 2.308,
+    "convergence": {
+     "iterations": 40,
+     "duality_gap": 9.5e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "17598600": 0.1913,
+     "18498000": 0.0856,
+     "29407000": 0.0623,
+     "46581500": 0.33,
+     "55356500": 0.3309
+    },
+    "counterfactual_scored_units": 60.7,
+    "effect_scored_units": 56.3,
+    "placebo_space": {
+     "n_run": 60,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 0
+     },
+     "n_kept": 60,
+     "n_eligible_prefit": 56,
+     "prefit_cut_rmspe": 1.1355,
+     "p_restricted": 0.298,
+     "p_unrestricted": 0.295
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "17598600": {
+       "weight": 0.1913,
+       "effect_scored_units": 42.1,
+       "converged": true
+      },
+      "18498000": {
+       "weight": 0.0856,
+       "effect_scored_units": 50.6,
+       "converged": true
+      },
+      "29407000": {
+       "weight": 0.0623,
+       "effect_scored_units": 57.7,
+       "converged": true
+      },
+      "46581500": {
+       "weight": 0.33,
+       "effect_scored_units": 103.2,
+       "converged": true
+      },
+      "55356500": {
+       "weight": 0.3309,
+       "effect_scored_units": 72.9,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      42.1,
+      103.2
+     ],
+     "sign_stable": true
+    },
+    "design": {
+     "degenerate": false,
+     "reasons": [],
+     "donors": 8,
+     "fit_years": 17,
+     "effective_donors": 3.76,
+     "guard": {
+      "donor_cap": 10,
+      "donor_cap_fit_year_share": 0.5,
+      "min_fit_years": 10,
+      "rmspe_floor": 0.01,
+      "placebo_cut_floor": 0.1
+     },
+     "donors_used": [
+      "17461800",
+      "17598600",
+      "18498000",
+      "29315000",
+      "29407000",
+      "46581500",
+      "55356500",
+      "55522000"
+     ]
+    }
+   },
+   "did": {
+    "base": [
+     2014,
+     2016
+    ],
+    "att_log_by_year": {
+     "2000": -3.5383,
+     "2001": -3.402,
+     "2002": -2.2417,
+     "2003": -0.135,
+     "2004": -0.7667,
+     "2005": -0.8245,
+     "2006": -0.3747,
+     "2007": 0.3361,
+     "2008": -2.5123,
+     "2009": -0.149,
+     "2010": -0.9098,
+     "2011": -2.1441,
+     "2012": 0.3957,
+     "2013": 0.4633,
+     "2017": -2.2353,
+     "2019": 0.8691,
+     "2020": 0.1887,
+     "2021": 0.1701,
+     "2022": 1.1886,
+     "2023": 1.0528
+    },
+    "pre_trend_years": [
+     2000,
+     2017
+    ],
+    "max_abs_pre_trend": 3.5383,
+    "pre_trend_rms": 1.7848,
+    "pre_trend_sd": 1.3652,
+    "post_att_scored": {
+     "2019": 0.8691,
+     "2020": 0.1887,
+     "2021": 0.1701,
+     "2022": 1.1886,
+     "2023": 1.0528
+    },
+    "min_abs_post_att": 0.1701,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 49.6,
+    "effect_scored_units": 67.4,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": 0.6939,
+     "n_run": 60,
+     "n_dropped": 0,
+     "n_eligible_prefit": 60,
+     "prefit_cut_rms": 3.5697,
+     "p_restricted": 0.557,
+     "p_unrestricted": 0.557
+    },
+    "leave_one_donor_out": {
+     "n": 60,
+     "effect_range": [
+      64.5,
+      69.2
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": false,
+     "value": 0.5677,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 3.5383,
+     "threshold": 0.0851,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.298,
+     "synthetic_eligible": 56,
+     "did_p": 0.557,
+     "did_eligible": 60,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": true,
+     "synthetic_sign_stable": true,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": true
+  }
+ },
+ "synthetic_placebo_time": {
+  "fake_reform": 2014,
+  "fit_years": [
+   2000,
+   2013
+  ],
+  "post_pre_ratio": 3.776,
+  "effect_units": 37.7,
+  "design": {
+   "degenerate": false,
+   "reasons": [],
+   "donors": 7,
+   "fit_years": 14,
+   "effective_donors": 3.92
+  },
+  "treated_post_pre_ratio": 2.208,
+  "use": "reported only (no decision rule in the spec)"
+ },
+ "guard": {
+  "donor_cap": 10,
+  "donor_cap_fit_year_share": 0.5,
+  "min_fit_years": 10,
+  "rmspe_floor": 0.01,
+  "placebo_cut_floor": 0.1
+ },
+ "comparison_with_model": "only under 'estimated effect' (spec model_comparison); not drawn here"
+}

@@ -1,0 +1,22 @@
+{
+ "case_id": "raleigh_missing_middle_2021",
+ "experiment": "E-182",
+ "role": "report only, beside the D-083 verdict (D-273; registration_v2 gate report_only)",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+ "actual": 301,
+ "wis_log": {
+  "width": 0.1083,
+  "under": 0.0,
+  "over": 0.9243,
+  "wis": 1.0326
+ },
+ "interval_score_80_log": 8.3914,
+ "median_log_error": -1.2518,
+ "inside_80": false,
+ "inside_50": false,
+ "below_p10": true,
+ "above_p90": false,
+ "v2_result": "INSUFFICIENT EVIDENCE as a scoreboard verdict (one held-out episode; the reform-episode minimum is 8): the D-083 rule decides",
+ "score_file": "validation/retrocasts/raleigh_missing_middle_2021/score.json"
+}

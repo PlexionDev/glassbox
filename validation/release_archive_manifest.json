@@ -19,7 +19,7 @@
     "census_bps_county": {"shards":["release_archive/census_bps_county.json"],"releases":79,"files":53,"stored_bytes":31229627,"undated":26,"first":"2026-10-16","last":"2026-10-21"},
     "census_bps_county_1990s": {"shards":["release_archive/census_bps_county_1990s.json"],"releases":10,"files":10,"stored_bytes":5856384,"undated":0,"first":"2026-10-16","last":"2026-10-16"},
     "census_bps_g1": {"shards":["release_archive/census_bps_g1.json"],"releases":1439,"files":1439,"stored_bytes":90727338,"undated":0,"first":"2026-10-19","last":"2026-10-19"},
-    "census_bps_place": {"shards":["release_archive/census_bps_place.json"],"releases":117,"files":117,"stored_bytes":78381738,"undated":22,"first":"2026-10-16","last":"2026-10-21"},
+    "census_bps_place": {"shards":["release_archive/census_bps_place.json"],"releases":127,"files":127,"stored_bytes":87785457,"undated":22,"first":"2026-10-16","last":"2026-10-24"},
     "census_bps_place_national": {"shards":["release_archive/census_bps_place_national.json"],"releases":144,"files":144,"stored_bytes":98686635,"undated":0,"first":"2026-10-21","last":"2026-10-22"},
     "census_cb_counties": {"shards":["release_archive/census_cb_counties.json"],"releases":2,"files":2,"stored_bytes":927162,"undated":0,"first":"2026-10-15","last":"2026-10-16"},
     "census_cbp_county_asof": {"shards":["release_archive/census_cbp_county_asof.json"],"releases":14,"files":14,"stored_bytes":209840110,"undated":14,"first":"2026-10-21","last":"2026-10-21"},
