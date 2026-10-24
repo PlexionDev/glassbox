@@ -162,16 +162,19 @@
     "max": 2.05
    },
    "glassbox_range": {
-    "min": 1.0,
-    "central": 2.0,
-    "max": 4.0,
-    "median": 2.267949,
+    "min": 0.2207,
+    "central": 0.4414,
+    "max": 0.8828,
+    "median": 0.500536,
     "how": "assumptions/scenarios.yaml:mm_portland_rate_per_1000 triangular distribution"
    },
    "comparison": {
-    "deviates": false,
-    "flags": [],
-    "glassbox_central_vs_literature": "inside"
+    "deviates": true,
+    "flags": [
+     "central value 0.441 outside the min-max of the estimates [1.87, 2.05]",
+     "range [0.221, 0.883] excludes the literature centre 1.96"
+    ],
+    "glassbox_central_vs_literature": "below"
    }
   }
  ],

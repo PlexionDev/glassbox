@@ -284,6 +284,9 @@ const { values } = parseArgs({ options: {
   // (e.g. SB 1346: 4260000:42101,4261000:42003): each county's lot-based and cost-change increments are scaled by the
   // share of its homes outside them (ACS, table acs5_place_housing). Omitted = every municipality.
   "exclude-places": { type: "string" },
+  // Revision candidate 1 (D-286 rules b and c): a JSON file {county GEOID: [{cap, share}]} of the reform's unit caps by
+  // municipality tier, as shares of each county's detached homes (tools/rev1_hb2185_tiers.py); uncovered shares carry none.
+  "mm-cap-tiers": { type: "string" },
   // Parking for missing-middle buildings (D-093): "required" (default, today's minimums) or "market" (minimums removed,
   // e.g. HB 2185: builders provide the parking scenario's spaces built anyway).
   "middle-parking": { type: "string", default: "required" },
@@ -646,7 +649,9 @@ function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
     if (added.parameters.length) files.push(added);
     OVERLAY_IDS = { replaced: replacedIds, added: added.parameters.map((q) => q.id) };
     // D-253: a case fact must also read as one: a rule value, fixed (not a judged or ranged value under a fact's name).
-    OVERLAY_RULE_FIXED = new Set(overlay.parameters.filter((q) => q.evidence === "rule" && q.distribution?.type === "fixed").map((q) => q.id));
+    // D-286 rule (b), revision candidate 1: a place's documented coverage reading (place_sf_only_share) is a case fact
+    // with its stated range, consumed as for any place.
+    OVERLAY_RULE_FIXED = new Set(overlay.parameters.filter((q) => (q.evidence === "rule" && q.distribution?.type === "fixed") || q.id === "place_sf_only_share").map((q) => q.id));
   } else if (overlayPath && values.overlay !== "overlay.yaml") throw new Error(`--overlay ${values.overlay}: not found in --refit ${REFIT}`);
   return { files, texts };
 }
@@ -1061,6 +1066,17 @@ async function main(): Promise<void> {
     };
   });
 
+  // --- D-286 rules (b) and (c): a reform's unit caps by municipality tier (HB 2185's population thresholds).
+  if (values["mm-cap-tiers"]) {
+    const tiers = JSON.parse(readFileSync(values["mm-cap-tiers"], "utf8")) as { counties: Record<string, { cap: number; share: number }[]> };
+    for (const c of contexts) {
+      const t = tiers.counties[c.geoid];
+      if (!t) throw new Error(`--mm-cap-tiers: no tiers for county ${c.geoid}`);
+      if (t.some((x) => !(x.cap >= 2) || !(x.share >= 0)) || t.reduce((a, x) => a + x.share, 0) > 1 + 1e-9) throw new Error(`--mm-cap-tiers: county ${c.geoid} needs caps >= 2 and shares summing to at most 1`);
+      c.mmCapMix = t;
+    }
+  }
+
   // --- municipal exclusions (bill overlays, D-093): the share of each county the reform reaches. Every other increment
   // reads c.reformReach; these do not (the run's excluded_places.not_applied, and the district split's scope, D-205).
   const EXCLUSION_NOT_APPLIED: Record<string, string> = { tod_benchmark: "station-area homes are not split by place", value_gap: "describes counties, not a reform",
@@ -1278,6 +1294,11 @@ async function main(): Promise<void> {
   }).rows.filter((r) => r.use_as_sibling && r.geoid.startsWith(stateFips))
     // Town-level siblings (New Hampshire) are borrowed but never treated as a county's own layer.
     .map((r) => ({ geoid: r.unit === "county" ? r.geoid : `${r.geoid}:${r.town ?? "town"}`, share: r.share_sf_only, low: r.share_sf_only_low ?? r.share_sf_only, high: r.share_sf_only_high ?? r.share_sf_only }));
+  const mmFallbackCounties = new Set<string>();
+  const pooledSiblingRows = (JSON.parse(readFileSync("validation/zoning_siblings.json", "utf8")) as {
+    rows: { geoid: string; state: string; unit: string; town?: string; use_as_sibling: boolean; share_sf_only: number; share_sf_only_low: number | null; share_sf_only_high: number | null }[];
+  }).rows.filter((r) => r.use_as_sibling)
+    .map((r) => ({ geoid: `pooled:${r.geoid}:${r.town ?? r.unit}`, share: r.share_sf_only, low: r.share_sf_only_low ?? r.share_sf_only, high: r.share_sf_only_high ?? r.share_sf_only }));
   // Observed errors when a county's zoning is borrowed from same-state siblings (validation/zoning_validation.json,
   // tuning places only, county units; D-057) — they set the borrowed range.
   const zoningVal = JSON.parse(readFileSync("validation/zoning_validation.json", "utf8")) as { by_state: Record<string, { counties: { error: number }[] }> };
@@ -1287,8 +1308,17 @@ async function main(): Promise<void> {
       c.sfOnlyShareDraws = get(params, "place_sf_only_share");
       return { geoid: c.geoid, basis: "refit overlay: the place's single-family-only share (pre-cutoff evidence)", share: roundTo3(range(c.sfOnlyShareDraws)) };
     }
-    if (siblingRows.length === 0) return { geoid: c.geoid, basis: "no sibling zoning data for this state — all single-family lots treated as restricted", share: null };
-    const z = zoningShare(c.geoid, siblingRows, draws, streamSeed(seed, `zoning_share|${c.geoid}`), zoningBorrowErrors);
+    // D-286 rule (b) fallback: a state with no usable layer borrows from every usable pre-reform layer (PA counties, NH
+    // towns), with the D-057 hide-one errors, as a state borrows from its own siblings.
+    const rows = siblingRows.length ? siblingRows : pooledSiblingRows;
+    const z = zoningShare(c.geoid, rows, draws, streamSeed(seed, `zoning_share|${c.geoid}`), zoningBorrowErrors);
+    if (!siblingRows.length) {
+      c.sfOnlyShareDraws = z.draws;
+      mmFallbackCounties.add(c.geoid);
+      if (values["place-county"] === c.geoid && overlayIds.includes("place_sf_only_share")) c.sfOnlyShareDraws = get(params, "place_sf_only_share");
+      const r0 = range(z.draws);
+      return { geoid: c.geoid, basis: "fallback: pooled pre-reform layers of other states (D-286 rule b)", confidence: "low", share: { p10: Number(r0.p10.toFixed(3)), p50: Number(r0.p50.toFixed(3)), p90: Number(r0.p90.toFixed(3)) } };
+    }
     c.sfOnlyShareDraws = z.draws;
     // City retrocasts (D-072): a refit overlay may give the place's single-family-only share (pre-cutoff evidence),
     // used for the place's county, whose increment is scaled to the place.
@@ -1370,7 +1400,9 @@ async function main(): Promise<void> {
   if (!transferEntry) throw new Error("assumption adu_transfer_factor_outside_ca not found");
   const transferPrior = logMoments(transferEntry.distribution, transferEntry.value);
   const transferCells: AduTransferCell[] = admissibleCells(((JSON.parse(readFileSync(ADU_TRANSFER_CELLS, "utf8")) as { cells?: { state_fips: string; type: string; places: number; observed: number; estimated: number; last_year: number; used: boolean }[] }).cells ?? [])
-    .filter((c) => c.used), !!asOf)
+    // D-286 rule (d): a cell is admissible only with a recorded terms basis; none has one, so every state outside
+    // California falls back to the flat prior (both county types).
+    .filter((c) => c.used && typeof (c as { terms_basis?: string }).terms_basis === "string"), !!asOf)
     .map((c) => ({ state: c.state_fips, type: c.type, places: c.places, observed: c.observed, estimated: c.estimated, lastYear: c.last_year }));
   // The pooling settings are fixed values; a drawn one would make the posterior depend on an arbitrary draw.
   const fixedSetting = (p: Draws, id: string) => { const a = get(p, id); if (a.some((x) => x !== a[0])) throw new Error(`${id}: E-100 pooling needs a fixed value`); return a[0]!; };
@@ -2260,7 +2292,8 @@ async function main(): Promise<void> {
       yearsBetweenVintages: 3, // 2017–2021 vs 2020–2024 ACS (midpoints 2019 → 2022)
       pre1940: a?.built_1939_earlier && a.year_built_total ? a.built_1939_earlier / a.year_built_total : 0,
       absorption: c.absorptionDraws,
-      sfOnlyShare: c.sfOnlyShareDraws,
+      // D-286: the rule (b) fallback sets missing-middle eligible lots only; the value-gap lens keeps its measured layers.
+      sfOnlyShare: mmFallbackCounties.has(c.geoid) ? undefined : c.sfOnlyShareDraws,
       seasonalShare: a?.vacant_seasonal && a.housing_units ? a.vacant_seasonal / a.housing_units : 0,
     };
     const r = valueGap(county, params, treasuryForProjects, draws);

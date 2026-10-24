@@ -1,0 +1,25 @@
+{
+ "episode": "bloomington_plexes_2021",
+ "label": "not scored (Paul, 2026-10-24: bound it)",
+ "p_relief_0": {
+  "monroe_county_mm_net_homes_five_year": {
+   "p10": 0,
+   "p50": 0,
+   "p90": 0
+  }
+ },
+ "p_relief_1": {
+  "monroe_county_mm_net_homes_five_year": {
+   "p10": 1,
+   "p50": 9,
+   "p90": 20
+  },
+  "basis": "revised Indiana run on today's inputs (not as of 2021), cap 2, coverage from the rule (b) fallback (no Bloomington reading exists: P10 0.09, P50 0.73, P90 1.0 of detached lots); gross units = 2 x net; the 15-duplex-a-year quota (J-15) does not bind"
+ },
+ "monroe_county_baseline_five_year": {
+  "p10": 2736,
+  "p50": 4112,
+  "p90": 6639
+ },
+ "outcome": "not opened"
+}

@@ -1,0 +1,218 @@
+{
+ "portland_rip_2020": {
+  "actual": 315,
+  "registered": {
+   "q": {
+    "p10": 992,
+    "p50": 2508,
+    "p90": 13533
+   },
+   "log_error": -2.0719,
+   "inside_80": false
+  },
+  "frozen": {
+   "q": {
+    "p10": 815,
+    "p50": 1898,
+    "p90": 13035
+   },
+   "log_error": -1.7933,
+   "inside_80": false,
+   "interval_score_80": 17220.0,
+   "pit": 0.003,
+   "settings": "production"
+  },
+  "revised": {
+   "q": {
+    "p10": 315,
+    "p50": 1022,
+    "p90": 12200
+   },
+   "log_error": -1.1748,
+   "inside_80": true,
+   "interval_score_80": 11885.0,
+   "pit": 0.1,
+   "settings": "production"
+  }
+ },
+ "mpls_2040_2019": {
+  "actual": 266,
+  "registered": {
+   "q": {
+    "p10": 118,
+    "p50": 378,
+    "p90": 1304
+   },
+   "log_error": -0.3503,
+   "inside_80": true
+  },
+  "frozen": {
+   "q": {
+    "p10": 117,
+    "p50": 308,
+    "p90": 1186
+   },
+   "log_error": -0.1461,
+   "inside_80": true,
+   "interval_score_80": 1069.0,
+   "pit": 0.423,
+   "settings": "production"
+  },
+  "revised": {
+   "q": {
+    "p10": 51,
+    "p50": 148,
+    "p90": 1055
+   },
+   "log_error": 0.5833,
+   "inside_80": true,
+   "interval_score_80": 1004.0,
+   "pit": 0.649,
+   "settings": "production"
+  }
+ },
+ "austin_home_2023": {
+  "actual": 507,
+  "registered": {
+   "q": {
+    "p10": 502,
+    "p50": 1174,
+    "p90": 5319
+   },
+   "log_error": -0.8385,
+   "inside_80": true
+  },
+  "frozen": {
+   "q": {
+    "p10": 323,
+    "p50": 769,
+    "p90": 5138
+   },
+   "log_error": -0.4159,
+   "inside_80": true,
+   "interval_score_80": 4815.0,
+   "pit": 0.269,
+   "settings": "production"
+  },
+  "revised": {
+   "q": {
+    "p10": 107,
+    "p50": 469,
+    "p90": 4908
+   },
+   "log_error": 0.0777,
+   "inside_80": true,
+   "interval_score_80": 4801.0,
+   "pit": 0.517,
+   "settings": "production"
+  }
+ },
+ "ca_adu_2017": {
+  "actual": 21618,
+  "registered": {
+   "q": {
+    "p10": 6848,
+    "p50": 12618,
+    "p90": 22442
+   },
+   "log_error": 0.5384,
+   "inside_80": true
+  },
+  "frozen": {
+   "q": {
+    "p10": 6270,
+    "p50": 12294,
+    "p90": 23055
+   },
+   "log_error": 0.5644,
+   "inside_80": true,
+   "interval_score_80": 16785.0,
+   "pit": 0.875,
+   "settings": "override settings, not production"
+  },
+  "revised": {
+   "q": {
+    "p10": 6270,
+    "p50": 12294,
+    "p90": 23055
+   },
+   "log_error": 0.5644,
+   "inside_80": true,
+   "interval_score_80": 16785.0,
+   "pit": 0.875,
+   "settings": "override settings, not production"
+  }
+ },
+ "nh_adu_2017": {
+  "actual": 31,
+  "registered": {
+   "q": {
+    "p10": 4,
+    "p50": 14,
+    "p90": 39
+   },
+   "log_error": 0.7577,
+   "inside_80": true
+  },
+  "frozen": {
+   "q": {
+    "p10": 3,
+    "p50": 12,
+    "p90": 33
+   },
+   "log_error": 0.9008,
+   "inside_80": true,
+   "interval_score_80": 30.0,
+   "pit": 0.885,
+   "settings": "override settings, not production"
+  },
+  "revised": {
+   "q": {
+    "p10": 3,
+    "p50": 12,
+    "p90": 33
+   },
+   "log_error": 0.9008,
+   "inside_80": true,
+   "interval_score_80": 30.0,
+   "pit": 0.885,
+   "settings": "override settings, not production"
+  }
+ },
+ "houston_lot_size_2013": {
+  "actual": 25422,
+  "registered": {
+   "q": {
+    "p10": 7891,
+    "p50": 15653,
+    "p90": 33908
+   },
+   "log_error": 0.4849,
+   "inside_80": true
+  },
+  "frozen": {
+   "q": {
+    "p10": 7999,
+    "p50": 15758,
+    "p90": 33912
+   },
+   "log_error": 0.4782,
+   "inside_80": true,
+   "interval_score_80": 25913.0,
+   "pit": 0.788,
+   "settings": "override settings, not production"
+  },
+  "revised": {
+   "q": {
+    "p10": 7999,
+    "p50": 15758,
+    "p90": 33912
+   },
+   "log_error": 0.4782,
+   "inside_80": true,
+   "interval_score_80": 25913.0,
+   "pit": 0.788,
+   "settings": "override settings, not production"
+  }
+ }
+}

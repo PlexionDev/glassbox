@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 521,
-  "inputs_used_by_tests": 395,
-  "used_dated": 395,
+  "inputs_registered": 523,
+  "inputs_used_by_tests": 396,
+  "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 521,
+  "registered_dated": 523,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -1057,6 +1057,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -1127,7 +1128,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 18,
-      "late": 196,
+      "late": 197,
       "revised_current": 4,
       "undated": 0
      },
@@ -1275,6 +1276,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -1484,6 +1486,7 @@
       "param:mm_construction_months",
       "param:mm_land_to_median_value",
       "param:mm_rent_to_median_ratio",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:mpls_2040_2019:fees_per_unit_portland",
@@ -1562,7 +1565,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 19,
-      "late": 195,
+      "late": 196,
       "revised_current": 4,
       "undated": 0
      },
@@ -1705,6 +1708,7 @@
       "param:mm_construction_months",
       "param:mm_land_to_median_value",
       "param:mm_rent_to_median_ratio",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:mpls_2040_2019:fees_per_unit_portland",
@@ -1919,6 +1923,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_2017:adu_all_in_cost_per_sqft_ca",
@@ -1996,7 +2001,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 18,
-      "late": 196,
+      "late": 197,
       "revised_current": 4,
       "undated": 0
      },
@@ -2140,6 +2145,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_2017:adu_prior_mature_rate_not_urban",
@@ -2353,6 +2359,7 @@
       "param:mm_construction_months",
       "param:mm_land_to_median_value",
       "param:mm_rent_to_median_ratio",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:nh_adu_owner_occupancy_share",
       "param:nh_adu_parking_required_share",
@@ -2431,7 +2438,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 19,
-      "late": 195,
+      "late": 196,
       "revised_current": 4,
       "undated": 0
      },
@@ -2574,6 +2581,7 @@
       "param:mm_construction_months",
       "param:mm_land_to_median_value",
       "param:mm_rent_to_median_ratio",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:nh_adu_owner_occupancy_share",
       "param:nh_adu_parking_required_share",
@@ -2846,6 +2854,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -2917,7 +2926,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 16,
-      "late": 250,
+      "late": 251,
       "revised_current": 4,
       "undated": 0
      },
@@ -3119,6 +3128,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -3336,6 +3346,7 @@
       "param:mm_construction_months",
       "param:mm_land_to_median_value",
       "param:mm_rent_to_median_ratio",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -3406,7 +3417,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 18,
-      "late": 196,
+      "late": 197,
       "revised_current": 4,
       "undated": 0
      },
@@ -3556,6 +3567,7 @@
       "param:mm_construction_months",
       "param:mm_land_to_median_value",
       "param:mm_rent_to_median_ratio",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -3624,7 +3636,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -3711,6 +3723,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -3807,7 +3820,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -3894,6 +3907,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -3990,7 +4004,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -4077,6 +4091,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -4173,7 +4188,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -4260,6 +4275,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -4356,7 +4372,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -4443,6 +4459,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -4539,7 +4556,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -4626,6 +4643,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -4722,7 +4740,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -4809,6 +4827,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -4905,7 +4924,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -4992,6 +5011,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -5088,7 +5108,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -5175,6 +5195,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -5351,6 +5372,7 @@
     "param:mm_ramp_years",
     "param:mm_rent_to_median_ratio",
     "param:mm_share_penciling_portland",
+    "param:mm_source_homes_per_project",
     "param:mm_substitution_share",
     "param:mm_units_per_project",
     "param:nh_adu_owner_occupancy_share",
@@ -5449,7 +5471,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -5536,6 +5558,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -5632,7 +5655,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -5719,6 +5742,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -5815,7 +5839,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -5902,6 +5926,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -5998,7 +6023,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -6085,6 +6110,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -6185,7 +6211,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -6272,6 +6298,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -6368,7 +6395,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -6455,6 +6482,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -6551,7 +6579,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -6638,6 +6666,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -6734,7 +6763,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -6821,6 +6850,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -6917,7 +6947,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -7004,6 +7034,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -7100,7 +7131,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -7187,6 +7218,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -7283,7 +7315,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -7370,6 +7402,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -7466,7 +7499,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -7553,6 +7586,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -7649,7 +7683,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -7736,6 +7770,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -7912,6 +7947,7 @@
     "param:mm_ramp_years",
     "param:mm_rent_to_median_ratio",
     "param:mm_share_penciling_portland",
+    "param:mm_source_homes_per_project",
     "param:mm_substitution_share",
     "param:mm_units_per_project",
     "param:nh_adu_owner_occupancy_share",
@@ -8010,7 +8046,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -8097,6 +8133,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -8193,7 +8230,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -8280,6 +8317,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -8376,7 +8414,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -8463,6 +8501,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -8559,7 +8598,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 5,
-      "late": 168,
+      "late": 169,
       "revised_current": 1,
       "undated": 0
      },
@@ -8646,6 +8685,7 @@
       "param:mm_ramp_years",
       "param:mm_rent_to_median_ratio",
       "param:mm_share_penciling_portland",
+      "param:mm_source_homes_per_project",
       "param:mm_substitution_share",
       "param:mm_units_per_project",
       "param:nh_adu_owner_occupancy_share",
@@ -8988,9 +9028,9 @@
      "revised_history": 1
     },
     "production_yaml_not_overlaid": {
-     "n": 181,
+     "n": 182,
      "as_published": 0,
-     "revised_history": 181
+     "revised_history": 182
     }
    },
    "fits_used_as_is": [
@@ -9235,9 +9275,9 @@
      "revised_history": 0
     },
     "production_yaml_not_overlaid": {
-     "n": 182,
+     "n": 183,
      "as_published": 0,
-     "revised_history": 182
+     "revised_history": 183
     }
    },
    "fits_used_as_is": [
@@ -12421,10 +12461,10 @@
    "file": "assumptions/scenarios.yaml",
    "evidence_grade": "sourced",
    "url": null,
-   "set_in_repository": "2026-10-14",
+   "set_in_repository": "2026-10-24",
    "archive": "assumptions/scenarios.yaml (git history)",
    "cited_year_without_url": 2025,
-   "release_date": "2026-10-14",
+   "release_date": "2026-10-24",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2025 but gives no URL"
   },
   "param:mm_ramp_years": {
@@ -12459,6 +12499,18 @@
    "archive": "assumptions/scenarios.yaml (git history)",
    "release_date": "2026-10-14",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:mm_source_homes_per_project": {
+   "id": "param:mm_source_homes_per_project",
+   "kind": "parameter",
+   "file": "assumptions/scenarios.yaml",
+   "evidence_grade": "sourced",
+   "url": null,
+   "set_in_repository": "2026-10-24",
+   "archive": "assumptions/scenarios.yaml (git history)",
+   "cited_year_without_url": 2025,
+   "release_date": "2026-10-24",
+   "release_basis": "value set in this repository (last_reviewed); its citation names 2025 but gives no URL"
   },
   "param:mm_substitution_share": {
    "id": "param:mm_substitution_share",
@@ -14563,6 +14615,18 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_earliest": "2025-01-01",
    "release_latest": "2026-10-14",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:census_acs5_cousub": {
+   "id": "source:census_acs5_cousub",
+   "kind": "time_series",
+   "class": "single_release",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/",
+   "version": "ACS 2020–2024 5-year estimates, table-based Summary File",
+   "access_date": "2026-10-24",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2025-01-01",
+   "release_latest": "2026-10-24",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:census_acs5_headship_asof": {

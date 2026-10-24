@@ -72,7 +72,8 @@ def test_fresh_cases_never_take_the_override_flag():
 
 def test_classification_is_final_and_unconsumed_facts_are_recorded():
     assert CLASSES["ambiguous_pending_paul"] == {}
-    assert "place_sf_only_share" in CLASSES["settings"]
+    # D-255 made it a setting; D-286 rule (b) (revision candidate 1, stageR/revision1 only) makes the documented coverage reading a fact.
+    assert "place_sf_only_share" in CLASSES["facts"] and "place_sf_only_share" not in CLASSES["settings"]
     gr = CLASSES["recorded_case_facts_not_consumed"]["grand_rapids_housing_now_2018"]
     assert gr["parking_two_family_per_unit"]["value"] == 2.0 and gr["parking_multiple_family_per_unit"]["value"] == 1.5
     for f in ("parking_two_family_per_unit", "parking_multiple_family_per_unit"):

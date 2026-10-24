@@ -26,7 +26,6 @@ KEEP_PREFIXES = ("0500000US", "0400000US")  # counties, states
 # Census line numbers -> readable names (estimate E and margin of error M).
 # Line labels checked against the Census table shells (ACS20245YR_Table_Shells.txt).
 COLUMNS = {
-    "b01003": {"001": "population"},  # total population (county subdivisions, D-286)
     "b25001": {"001": "housing_units"},
     "b25024": {
         "001": "units_in_structure_total",
@@ -78,6 +77,10 @@ COLUMNS = {
 }
 
 
+# Tables read from the table-based files only (never by the as-of sequence reader, which follows COLUMNS).
+TABLE_ONLY_COLUMNS = {"b01003": {"001": "population"}}  # total population: county subdivisions (D-286)
+
+
 def _name(table: str, vintage: int) -> str:
     return f"acsdt5y{vintage}-{table}.dat"
 
@@ -97,7 +100,7 @@ def read_table(path: Path, table: str, keep: tuple[str, ...] = KEEP_PREFIXES) ->
         lines.extend(line for line in f if line.startswith(keep))
     df = pl.read_csv("".join(lines).encode(), separator="|", infer_schema=False)
     rename = {"GEO_ID": "geo_id"}
-    for line, name in COLUMNS[table].items():
+    for line, name in {**COLUMNS, **TABLE_ONLY_COLUMNS}[table].items():
         rename[f"{table.upper()}_E{line}"] = name
         rename[f"{table.upper()}_M{line}"] = f"{name}_moe"
     df = df.select([c for c in df.columns if c in rename]).rename(rename)

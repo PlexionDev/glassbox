@@ -1,0 +1,171 @@
+{
+ "raleigh_missing_middle_2021": {
+  "actual": 301,
+  "frozen_registered": {
+   "forecast_80pct": {
+    "p10": 616,
+    "p50": 1055,
+    "p90": 2146
+   },
+   "log_error": -1.2518,
+   "interval_score_80": 4680.0,
+   "pit": 0.001,
+   "checks": {
+    "abs_log_error_at_most": false,
+    "interval_score_beats_both_benchmarks": false,
+    "pit_inside": false,
+    "interval_score_beats_no_reform_distribution": false
+   },
+   "checks_passed": 0,
+   "d083_verdict": "fail",
+   "v2": {
+    "wis_log": {
+     "width": 0.1083,
+     "under": 0.0,
+     "over": 0.9243,
+     "wis": 1.0326
+    },
+    "interval_score_80_log": 8.3914
+   }
+  },
+  "revised": {
+   "label": "not blind, outcomes already seen (revision candidate 1, D-286)",
+   "forecast_80pct": {
+    "p10": 106,
+    "p50": 233,
+    "p90": 1379
+   },
+   "p25": 150,
+   "p75": 492,
+   "baseline": {
+    "p10": 18,
+    "p50": 120,
+    "p90": 1205
+   },
+   "mm_gross_units_added": {
+    "p10": 49,
+    "p50": 91,
+    "p90": 159
+   },
+   "log_error": 0.2551,
+   "interval_score_80": 1273.0,
+   "pit": 0.573,
+   "checks": {
+    "abs_log_error_at_most": true,
+    "interval_score_beats_both_benchmarks": true,
+    "pit_inside": true,
+    "interval_score_beats_no_reform_distribution": false
+   },
+   "checks_passed": 3,
+   "d083_verdict": "fail",
+   "benchmarks": {
+    "no_reform_baseline_median": 1810.0,
+    "last5_average_x_years": 1830.0
+   },
+   "no_reform_distribution": {
+    "no_reform_baseline_distribution": 1187.0
+   },
+   "v2": {
+    "wis_log": {
+     "width": 0.2206,
+     "under": 0.051,
+     "over": 0.0,
+     "wis": 0.2716
+    },
+    "interval_score_80_log": 2.557,
+    "result": "INSUFFICIENT EVIDENCE (one episode; minimum 8)"
+   },
+   "settings": {
+    "status": "production",
+    "case_facts": [
+     "parking_spaces_required_per_unit",
+     "place_sf_only_share"
+    ]
+   }
+  }
+ },
+ "grand_rapids_housing_now_2018": {
+  "actual": 117,
+  "frozen_registered": {
+   "forecast_80pct": {
+    "p10": 103,
+    "p50": 224,
+    "p90": 443
+   },
+   "log_error": -0.6454,
+   "interval_score_80": 340.0,
+   "pit": 0.142,
+   "checks": {
+    "abs_log_error_at_most": true,
+    "interval_score_beats_both_benchmarks": true,
+    "pit_inside": true,
+    "interval_score_beats_no_reform_distribution": false
+   },
+   "checks_passed": 3,
+   "d083_verdict": "fail",
+   "v2": {
+    "wis_log": {
+     "width": 0.1306,
+     "under": 0.0,
+     "over": 0.233,
+     "wis": 0.3636
+    },
+    "interval_score_80_log": 1.4514
+   }
+  },
+  "revised": {
+   "label": "not blind, outcomes already seen (revision candidate 1, D-286)",
+   "forecast_80pct": {
+    "p10": 8,
+    "p50": 24,
+    "p90": 189
+   },
+   "p25": 13,
+   "p75": 59,
+   "baseline": {
+    "p10": 2,
+    "p50": 16,
+    "p90": 184
+   },
+   "mm_gross_units_added": {
+    "p10": 2,
+    "p50": 6,
+    "p90": 12
+   },
+   "log_error": 1.5518,
+   "interval_score_80": 181.0,
+   "pit": 0.837,
+   "checks": {
+    "abs_log_error_at_most": false,
+    "interval_score_beats_both_benchmarks": true,
+    "pit_inside": true,
+    "interval_score_beats_no_reform_distribution": true
+   },
+   "checks_passed": 3,
+   "d083_verdict": "fail",
+   "benchmarks": {
+    "no_reform_baseline_median": 1010.0,
+    "last5_average_x_years": 440.0
+   },
+   "no_reform_distribution": {
+    "no_reform_baseline_distribution": 182.0
+   },
+   "v2": {
+    "wis_log": {
+     "width": 0.2675,
+     "under": 0.5809,
+     "over": 0.0,
+     "wis": 0.8484
+    },
+    "interval_score_80_log": 3.0498,
+    "result": "INSUFFICIENT EVIDENCE (one episode; minimum 8)"
+   },
+   "settings": {
+    "status": "production",
+    "case_facts": [
+     "place_sf_only_share"
+    ]
+   }
+  }
+ }
+}

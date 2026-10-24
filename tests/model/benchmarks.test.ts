@@ -136,13 +136,13 @@ test("missing middle: a county like the reference without the parking requiremen
   const noParking = pinned(params, "parking_spaces_required_per_unit", 0);
   const sameFees = pinned(pinned(noParking, "fees_per_unit_pa_now", 24000), "fees_per_unit_portland", 24000);
   const r = middle([county({ medianGrossRent: 1500, medianValue: 400000 })], sameFees);
-  // Anchor P × uptake = Portland's homes per lot; net homes = (u−1)/u of gross.
+  // D-286 rule (c): anchor P × uptake = Portland's projects per lot (rate ÷ the source's homes per project); net homes = (u−1) per project.
   const one = new Map([...sameFees].map(([k, v]) => [k, v.slice(0, 1)]));
   const single = runMissingMiddleBenchmark({ counties: [county({ medianGrossRent: 1500, medianValue: 400000 })], reference: portland, treasury10y: 0.043, years, draws: 1, params: one, minUnits: 2, maxUnits: 6, feesPerHome: [one.get("fees_per_unit_pa_now")!] });
   const u = Math.round(one.get("mm_units_per_project")![0]!);
   const expected = adoptionIncrement({
     eligibleLots: 100000, pPencil: one.get("mm_share_penciling_portland")![0]!,
-    matureAnnualUptake: one.get("mm_portland_rate_per_1000")![0]! / 1000 / u / one.get("mm_share_penciling_portland")![0]!,
+    matureAnnualUptake: one.get("mm_portland_rate_per_1000")![0]! / 1000 / one.get("mm_source_homes_per_project")![0]! / one.get("mm_share_penciling_portland")![0]!,
     rampYears: one.get("mm_ramp_years")![0]!, demandAbsorption: 1, capacityLimiter: 1,
     substitutionShare: one.get("mm_substitution_share")![0]!, netNewUnits: u - 1,
   }, 5)[4]!;

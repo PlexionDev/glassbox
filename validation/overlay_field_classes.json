@@ -1,8 +1,9 @@
 {
- "decision": "D-253, final under D-255",
+ "decision": "D-253, final under D-255; place_sf_only_share a fact on stageR/revision1 (D-286 rule b)",
  "rule": "Paul (2026-10-21): overlays may set case facts only (reform dates, ordinance rule values, geographic exposure); every model setting (rates, ramps, costs, spreads, uptake, sigma, anchors, elasticities, projection modes) comes from production. A field not listed under facts is a model setting. cli/override-settings.ts and pipeline/override_settings.py read this file; --override-settings is never allowed for a fresh case. D-255: the single-family-only share is a setting (production's value); a case fact stays in an overlay only where production consumes it as it would for any place.",
  "facts": {
-  "parking_spaces_required_per_unit": "the parking minimum the case's own pre-reform ordinance sets for the building type (an ordinance rule value)"
+  "parking_spaces_required_per_unit": "the parking minimum the case's own pre-reform ordinance sets for the building type (an ordinance rule value)",
+  "place_sf_only_share": "D-286 rule (b), revision candidate 1 only: the share of the place's detached lots in zones the reform covers at the origin, from the case's documented coverage reading (lot counts, a zoning layer, or a blind ordinance reading), consumed as for any place"
  },
  "settings": [
   "mm_portland_rate_per_1000",
@@ -15,8 +16,7 @@
   "parking_cost_per_space",
   "yield_dispersion",
   "adu_prior_mature_rate_urban",
-  "adu_prior_mature_rate_not_urban",
-  "place_sf_only_share"
+  "adu_prior_mature_rate_not_urban"
  ],
  "ambiguous_pending_paul": {},
  "case_file_pins": {

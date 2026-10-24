@@ -430,22 +430,35 @@ parameters:
 
   # ---------------------------------------------------------------- missing middle
   - id: mm_portland_rate_per_1000
-    label: Middle-housing homes permitted per 1,000 single-dwelling lots per year (Portland after its 2021 reform)
-    value: 2
-    distribution: { type: triangular, min: 1, mode: 2, max: 4 }
-    units: homes per 1,000 eligible lots per year
-    source: City of Portland, Bureau of Planning and Sustainability
+    label: Units in new 2–4 unit buildings (Census BPS) per 1,000 covered single-dwelling lots per year (Portland after its 2021 reform; revision candidate 1, D-286)
+    value: 0.4414
+    distribution: { type: triangular, min: 0.2207, mode: 0.4414, max: 0.8828 }
+    units: BPS 2–4 units per 1,000 covered lots per year
+    source: U.S. Census Bureau, Building Permits Survey annual place files (City of Portland, OR, place 59000), 2022–2025
     citation: >-
-      Middle Housing in the Single Dwelling Zones: Progress Report 2018–2024
-      (January 2025): about 2 per 1,000 lots a year in R5 (74,000 lots), just
-      over 4 in R2.5 (26,000 lots); >1,400 ADU + middle homes Aug 2021–Jun 2024
+      BPS units_2 + units_34 for Portland: 49 (2022), 70 (2023), 65 (2024), 34 (2025), mean 54.5 a year
+      (data/raw/census_bps_place_national/we2022a–we2025a.txt), over the 123,479 lots in R7, R5 and R2.5 outside
+      the 'z' overlay that the Residential Infill Project reached (As-Amended Draft staff report, July 2020)
     rationale: >-
-      The best-documented uptake of a "2–6 homes on single-family lots" reform.
-      Most single-dwelling lots are R5-like, so 2 is central; 4 is the densest
-      zone; 1 allows for the lower rates in outer zones.
+      D-286 rule (a): the rate counts what the retrocasts score (units in new 2–4 unit buildings, Census basis), not
+      Portland's city records (about 3–4 times higher). Base years are the four full calendar years after RIP1 took
+      effect (August 2021); gross; used as the mature rate. Range keeps the former proportions (0.5x, 1x, 2x).
     evidence: sourced
     evidence_table: validation/evidence/k06_missing_middle.json
-    last_reviewed: 2026-10-14
+    last_reviewed: 2026-10-24
+
+  - id: mm_source_homes_per_project
+    label: Homes per project in the source rate (Portland's Census 2–4 unit buildings, 2022–2025; revision candidate 1, D-286)
+    value: 2.3191
+    distribution: { type: fixed }
+    units: homes per building
+    source: U.S. Census Bureau, Building Permits Survey annual place files (City of Portland, OR), 2022–2025
+    citation: "BPS 2–4 units 218 in 94 buildings (2-unit 76, 3–4 unit 18), 2022–2025"
+    rationale: >-
+      D-286 rule (c): projects per covered lot stay at the source's level, rate ÷ (1000 × this); a unit cap lowers
+      homes per project instead of multiplying projects per lot. Same basis and years as the rate (J-11).
+    evidence: sourced
+    last_reviewed: 2026-10-24
 
   - id: mm_share_penciling_portland
     label: Share of Portland single-dwelling lots where middle housing pays off (anchor)

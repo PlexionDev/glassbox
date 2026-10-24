@@ -107,6 +107,12 @@ export interface CountyContext {
    * whole county. The TOD scenario ignores it (its base is station-area homes, which a county share does not split).
    */
   reformReach?: { lots: number; units: number };
+  /**
+   * Revision candidate 1 (D-286 rules b and c): the reform's unit caps across the county's covered lots, as shares of
+   * the lots the reform reaches (e.g. HB 2185's population tiers: 2, 3 or 4 homes). Omitted = one cap, the run's
+   * maximum. Shares need not sum to 1: lots in uncovered municipalities carry none.
+   */
+  mmCapMix?: { cap: number; share: number }[];
 }
 
 /**
@@ -629,6 +635,8 @@ export function runMissingMiddleBenchmark(args: {
 }): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[]; countyYearDraws: Float64Array[][] } {
   const { counties, reference, treasury10y, years, draws: D, params } = args;
   const rate = get(params, "mm_portland_rate_per_1000");
+  // D-286 rule (c): the source's homes per project, on the same Census basis as the rate (rule a).
+  const homesSrc = get(params, "mm_source_homes_per_project");
   const units = get(params, "mm_units_per_project");
   const rampY = get(params, "mm_ramp_years");
   const subst = get(params, "mm_substitution_share");
@@ -652,8 +660,8 @@ export function runMissingMiddleBenchmark(args: {
   // Spaces per home in the county pro forma: the requirement, or what builders provide without one (parking scenario).
   const dropped = args.marketParking ? get(params, "parking_share_dropped") : undefined;
   const spacesPerHome = (d: number) => (dropped ? reqSpaces[d]! * (1 - dropped[d]!) : reqSpaces[d]!);
-  const yieldOf = (d: number, rent: number, scaler: number, value: number, parkingPerUnit: number, fees: number, insurance = 0, taxExcess = 0) => {
-    const u = Math.min(args.maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
+  const yieldOf = (d: number, rent: number, scaler: number, value: number, parkingPerUnit: number, fees: number, insurance = 0, taxExcess = 0, uGiven?: number) => {
+    const u = uGiven ?? Math.min(args.maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
     return proForma(
       { id: "middle", unitsPerProject: u, netNewUnits: u - 1, sqftPerUnit: 0, parkingSpaces: Math.round(parkingPerUnit * u), needsLand: true, investor: "small_local" },
       { rentPerUnitMonthly: rent * rentRatio[d]!, hardCostPerSqft: 0, hardCostPerUnit: hard[d]! * scaler, landCostPerProject: value * landFactor[d]! },
@@ -662,8 +670,17 @@ export function runMissingMiddleBenchmark(args: {
     ).yieldOnCost;
   };
 
-  const yRef = new Float64Array(D);
-  for (let d = 0; d < D; d++) yRef[d] = yieldOf(d, reference.medianGrossRent, 1, reference.medianValue!, 0, feesRef[d]!, reference.insurancePerHome?.[d] ?? 0, reference.propertyTaxExcess ?? 0);
+  // D-286: the reference priced at the same homes per project as the county tier it is compared with (as a single cap did).
+  const yRefCache = new Map<number, Float64Array>();
+  const yRefAt = (d: number, u: number) => {
+    let a = yRefCache.get(u);
+    if (!a) {
+      a = new Float64Array(D);
+      for (let k = 0; k < D; k++) a[k] = yieldOf(k, reference.medianGrossRent, 1, reference.medianValue!, 0, feesRef[k]!, reference.insurancePerHome?.[k] ?? 0, reference.propertyTaxExcess ?? 0, Math.min(u, Math.max(args.minUnits, Math.round(units[k]!))));
+      yRefCache.set(u, a);
+    }
+    return a[d]!;
+  };
 
   // Gross units in the new buildings (what permit counts record), per county and draw: the increment is net of the
   // home each project replaces and of substitution, so gross = increment × u ÷ ((u − 1)(1 − substitution)) (D-072).
@@ -674,27 +691,39 @@ export function runMissingMiddleBenchmark(args: {
   const countyYear = counties.map((c, ci) => {
     const yd = years.map(() => new Float64Array(D));
     for (let d = 0; d < D; d++) {
-      const u = Math.min(args.maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
-      // Portland's rate counts homes; projects per lot = homes per lot ÷ homes per project.
-      const uptake = Math.min(1, rate[d]! / 1000 / u / anchor[d]!);
-      const yC = c.medianValue > 0
-        ? yieldOf(d, c.medianGrossRent, (c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1), c.medianValue, spacesPerHome(d), args.feesPerHome[ci]![d]!, c.hazard?.insurancePerHome.middle[d] ?? 0, c.propertyTaxExcess ?? 0)
-        : 0;
+      // D-286 rule (c): projects per covered lot stay at the source's level, rate ÷ (1000 × homes per source project);
+      // a cap lowers homes per project, u_eff = min(drawn size, cap), and leaves projects per lot unchanged.
+      const uptake = Math.min(1, rate[d]! / 1000 / homesSrc[d]! / anchor[d]!);
+      const uDraw = Math.max(args.minUnits, Math.round(units[d]!));
+      const mix = c.mmCapMix ?? [{ cap: args.maxUnits, share: 1 }];
       // E-045: the reference's own share that pencils moves with the required return and costs (absolute levels), so a
       // rate or cost change no longer cancels in the place-to-reference ratio; identical at today's rate and costs.
       const ps = args.premiumShift ?? 0;
       const anchorNow = shiftForConditions(anchor[d]!, treasury10y - (args.rateShift ?? 0), (args.rateShift ?? 0) + ps, premium[d]! - ps, args.costFactor ?? 1, sigma[d]!);
-      const pCounty = yC > 0 && yRef[d]! > 0 ? pencilAfterCostRatio(anchorNow, yC / yRef[d]!, sigma[d]!) : 0;
-      const inc = adoptionIncrement({
-        // Missing middle targets lots now restricted to one home: Portland's rate
-        // is per single-dwelling-zoned lot, so the base is lots in single-family-only zones.
-        eligibleLots: lotsWithRoom(c, reference, d) * (c.sfOnlyShareDraws?.[d] ?? 1) * (c.reformReach?.lots ?? 1), pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
-        demandAbsorption: c.absorptionDraws?.[d] ?? 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
-      }, years.length);
-      for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;
-      const net = inc.reduce((a, b) => a + b, 0);
-      grossCountyTotal[ci]![d] = u > 1 && subst[d]! < 1 ? (net * u) / ((u - 1) * (1 - subst[d]!)) : 0;
-      grossNetSubCountyTotal[ci]![d] = u > 1 ? (net * u) / (u - 1) : 0;
+      for (let h = 0; h < years.length; h++) yd[h]![d] = 0;
+      let gross = 0, grossNetSub = 0;
+      for (const tier of mix) {
+        if (!(tier.share > 0)) continue;
+        const u = Math.min(tier.cap, args.maxUnits, uDraw);
+        const yC = c.medianValue > 0
+          ? yieldOf(d, c.medianGrossRent, (c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1), c.medianValue, spacesPerHome(d), args.feesPerHome[ci]![d]!, c.hazard?.insurancePerHome.middle[d] ?? 0, c.propertyTaxExcess ?? 0, u)
+          : 0;
+        const yR = yRefAt(d, Math.min(tier.cap, args.maxUnits));
+        const pCounty = yC > 0 && yR > 0 ? pencilAfterCostRatio(anchorNow, yC / yR, sigma[d]!) : 0;
+        const inc = adoptionIncrement({
+          // Missing middle targets lots now restricted to one home: Portland's rate is per single-dwelling-zoned lot, so
+          // the base is lots in single-family-only zones. D-286 rule (b): the lots the reform reaches, in covered zones at
+          // the origin (sfOnlyShareDraws), by cap tier.
+          eligibleLots: lotsWithRoom(c, reference, d) * (c.sfOnlyShareDraws?.[d] ?? 1) * (c.reformReach?.lots ?? 1) * tier.share, pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
+          demandAbsorption: c.absorptionDraws?.[d] ?? 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
+        }, years.length);
+        for (let h = 0; h < years.length; h++) yd[h]![d] = yd[h]![d]! + inc[h]!;
+        const net = inc.reduce((a, b) => a + b, 0);
+        gross += u > 1 && subst[d]! < 1 ? (net * u) / ((u - 1) * (1 - subst[d]!)) : 0;
+        grossNetSub += u > 1 ? (net * u) / (u - 1) : 0;
+      }
+      grossCountyTotal[ci]![d] = gross;
+      grossNetSubCountyTotal[ci]![d] = grossNetSub;
     }
     return yd;
   });
@@ -899,7 +928,11 @@ export function runMinLotSizeScenario(args: {
   const maxHomes = get(args.params, "ls_max_homes_per_split_lot")[0]!;
   const delay = Math.round(get(args.params, "ls_delay_years")[0]!);
   if (!(delay >= 0 && delay < years.length)) throw new Error(`ls_delay_years ${delay}: must leave at least one reported year`);
-  const cs = counties.map((c) => ({ ...c, sfOnlyShareDraws: args.eligibleShareByCounty?.get(c.geoid) ?? args.eligibleShare }));
+  // D-286 rule (c) is for missing middle only: the lot-size reference rate stays per home, so projects per lot =
+  // homes per lot ÷ homes per split lot, as before (the source's homes per project = this case's own).
+  const hs = get(p, "mm_units_per_project");
+  p.set("mm_source_homes_per_project", Float64Array.from(hs, (x) => Math.min(maxHomes, Math.max(2, Math.round(x)))));
+  const cs = counties.map((c) => ({ ...c, sfOnlyShareDraws: args.eligibleShareByCounty?.get(c.geoid) ?? args.eligibleShare, mmCapMix: undefined }));
   const active = years.slice(delay);
   const r = runMissingMiddleBenchmark({ counties: cs, reference: args.reference, treasury10y: args.treasury10y, years: active, draws: D, params: p,
     minUnits: 2, maxUnits: maxHomes, feesPerHome: args.feesPerHome ?? counties.map(() => get(args.params, "ls_fees_per_home")), rateShift: args.rateShift, costFactor: args.costFactor, premiumShift: args.premiumShift });

@@ -1,0 +1,28 @@
+{
+ "rows_compared": 45,
+ "rows_differing": [
+  {
+   "metric": "Golden runs reproduce exactly (same seed = same result)",
+   "frozen": {
+    "value": "10/10",
+    "status": "meets"
+   },
+   "revised": {
+    "value": "3/10",
+    "status": "misses"
+   }
+  },
+  {
+   "metric": "Full state build, command line (production draws, sensitivity panel computed)",
+   "frozen": {
+    "value": 35.2,
+    "status": "meets"
+   },
+   "revised": {
+    "value": 35.1,
+    "status": "meets"
+   }
+  }
+ ],
+ "humming_criteria": "identical (validation/humming.json recomputed in both worktrees: 1 not met, 2 not met, 3 met, 4 not met, 5 not yet measurable, 6 not yet measurable at the tag, 7 not met, 8 met)"
+}

@@ -51,7 +51,7 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     "fhfa_hpi_county": (TC, "2026-03-31", None), "fhfa_hpi_state_e137": (TC, None, "2026-07-01"), "hcd_apr_adu_county": (TC, "2026-10-13", None),
     "census_popest_county": (TC, None, "2026-01-01"), "city_permits_san_francisco": (TC, None, "2024-01-01"), "city_permits_minneapolis": (TC, None, "2026-01-01"),
     "city_permits_austin": (TC, None, "2026-01-01"), "city_permits_houston_summary": (TC, "2026-05-01", None), "city_permits_pittsburgh": (TC, None, "2019-01-01"),
-    "census_acs5_county": (SR, None, "2025-01-01"), "census_acs5_county_2021": (SR, None, "2025-01-01"), "census_acs5_place": (SR, None, "2025-01-01"),
+    "census_acs5_county": (SR, None, "2025-01-01"), "census_acs5_county_2021": (SR, None, "2025-01-01"), "census_acs5_place": (SR, None, "2025-01-01"), "census_acs5_cousub": (SR, None, "2025-01-01"),
     "census_acs5_households": (SR, None, "2025-01-01"), "census_pums_bedrooms": (SR, None, "2025-01-01"), "census_tract_housing": (SR, None, "2025-01-01"),
     "fhfa_land_county": (SR, "2024-06-20", None), "fhfa_land_tract": (SR, "2024-06-20", None),
     "dot_ntd_agency_service": (SR, None, "2023-01-01"), "census_gazetteer_counties": (SR, None, "2024-01-01"), "census_cb_counties": (SR, None, "2024-01-01"),
