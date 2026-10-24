@@ -1,0 +1,432 @@
+{
+ "disclosure": "FRESH CASE, DISCLOSURES: (1) the law-text research agent reported that its search results showed snippets of Grand Rapids housing-unit charts; it ignored them and recorded none. (2) The Clerk-records agent saw a dollar-and-unit figure on the city's Housing NOW! page while extracting links; it excluded it. (3) The 2018 Midwest BPS place file (holding Grand Rapids's 2018 row) was downloaded for the Minneapolis refit before Grand Rapids was chosen; the row was not read, and Grand Rapids is in neither back-test pool. (4) The national county permit table (data/processed) holds Kent County's later years, processed in bulk and never read for this case. (5) Judgment values (uptake-rate mode, penciling anchor, single-family-only share) were set by people who know Portland's later observed rate and the Minneapolis debate; nothing about Grand Rapids's results is known to them.",
+ "pass_fail_rule": {
+  "decision": "D-083 (proposed 2026-10-16; confirmed by Paul 2026-10-16 with a fourth condition added; fixed before either fresh case is pre-registered)",
+  "applies_to": [
+   "raleigh_missing_middle_2021",
+   "grand_rapids_housing_now_2018"
+  ],
+  "confirmatory_cases": 2,
+  "abs_log_error_max": 0.6931,
+  "abs_log_error_note": "|ln((actual + 1) / (median + 1))| ≤ ln 2: the median within a factor of 2 of the actual",
+  "interval_score_80_better_than": [
+   "no_reform_baseline_median",
+   "last5_average_x_years"
+  ],
+  "interval_score_note": "the model's 80% interval score (Gneiting & Raftery 2007, alpha 0.2) must be strictly lower than each benchmark's, each benchmark scored as a zero-width 80% range on the same quantity: (1) the model's no-reform baseline median; (2) the pooled average of the last five as-of years × the number of forecast years",
+  "interval_score_80_better_than_distribution": [
+   "no_reform_baseline_distribution"
+  ],
+  "distribution_note": "added by Paul 2026-10-16 (D-083 amendment): the model's 80% interval score must also be strictly lower than that of the model's FULL no-reform baseline forecast range on the same quantity (its own p10–p90, same draws, saved in the pre-registration), so a wide range cannot pass while the reform layer adds no skill. Illustration only: tuning case Minneapolis would have failed this condition (1,186 vs 940).",
+  "pit_range": [
+   0.1,
+   0.9
+  ],
+  "pit_note": "the actual's percentile in the forecast, from the saved p10/p50/p90 (piecewise linear in log(x + 1) on the normal-quantile scale; pipeline/retrocast.py pit)",
+  "verdict": "pass only if all four hold; each case is reported pass or fail separately, with the count (0, 1 or 2 of 2)",
+  "also_reported": "pinball loss at p10/p50/p90, width ratio p90/p10, and each benchmark's scores",
+  "limits": "Two cases test whether the model can fail on reforms it has never seen; they do not calibrate ranges (two PIT values cannot test coverage) and a pass is not evidence of accuracy elsewhere."
+ },
+ "freeze_tag": "model-freeze-3",
+ "exposure": {
+  "reform_date": "2018-12-18 (adopted; effective date unverified)",
+  "counties": [
+   "26081 Kent"
+  ],
+  "post_reform_years": "2019 on (2018 noted)",
+  "rows": [
+   {
+    "fitted_value": "trend_damping = 0 (assumptions/baseline.yaml)",
+    "experiment": "E-034, D-068",
+    "permit_rows": "national county back-test, origins 2014/2016/2018/2019, windows to 2024, no county excluded",
+    "used_in_as_of_run": "as is",
+    "kent_rows_after_reform": "2019-2024 (2018 too)"
+   },
+   {
+    "fitted_value": "range_independence = 1.0 (assumptions/baseline.yaml)",
+    "experiment": "E-036",
+    "permit_rows": "same back-test windows (tuning origins 2014/2016, validation 2018/2019)",
+    "used_in_as_of_run": "as is",
+    "kent_rows_after_reform": "2019-2024 (2018 too)"
+   },
+   {
+    "fitted_value": "start_level_years = 3 (modelling choice, tested)",
+    "experiment": "E-034",
+    "permit_rows": "same back-test windows",
+    "used_in_as_of_run": "as is",
+    "kent_rows_after_reform": "2019-2024 (2018 too)"
+   },
+   {
+    "fitted_value": "validation/baseline_range_errors.json (range widths)",
+    "experiment": "E-036",
+    "permit_rows": "same back-test windows",
+    "used_in_as_of_run": "no: replaced by the case's as-of refit (windows end by the as-of year)",
+    "kent_rows_after_reform": "2019-2024 (2018 too)"
+   },
+   {
+    "fitted_value": "baseline_job_growth / lending_tightening elasticities",
+    "experiment": "E-044, E-046",
+    "permit_rows": "fit 2006-2019; out-of-sample test 2020-2024 set the range minimum",
+    "used_in_as_of_run": "stress tests and what-ifs only; not in the scored forecast",
+    "kent_rows_after_reform": "2018-2019 in the fit; 2020-2024 in the test"
+   },
+   {
+    "fitted_value": "demand_labour_force_decline_response = 7",
+    "experiment": "E-033, E-038",
+    "permit_rows": "permits 2010-2019 summed (crossval tuning counties; demand family)",
+    "used_in_as_of_run": "as is",
+    "kent_rows_after_reform": "2019 (and 2018) in the 2010-2019 sum"
+   },
+   {
+    "fitted_value": "yield_dispersion upper bound 2.0",
+    "experiment": "E-037",
+    "permit_rows": "fit on California ADU permits; corroborated by a national check of steady counties' single-family permits 2020-2024 (validation/sigma_building_check.json)",
+    "used_in_as_of_run": "as is unless the case overlay replaces it",
+    "kent_rows_after_reform": "2020-2024 possibly (Kent is a tuning county for that check)"
+   },
+   {
+    "fitted_value": "none: literature sighting, D'Amico, Soltas & Wang (2026) Table 2 row (D-118 light sealing review)",
+    "experiment": "E-080, D-116 (lever 3 reading); reviewed D-118",
+    "seen": "2026-10-17, lever 3 helper (E-080, D-116), while reading D'Amico, Soltas & Wang (working paper, September 2026) for permit-duration parameters: the city's row in Table 2 ('Permit Coverage and Sample Characteristics Across U.S. Cities') was on screen; the three cities also appear as labelled bars in Figure 1 (archetype durations) and in some appendix figures; no value in any of them was recorded",
+    "permit_rows": "Table 2 columns: coverage start/end year of submitted permits (city-specific window ending by 2025); counts of new single- and multi-family permits issued and completed, pooled over that window; annual permits (records, all types) per 10,000 people, pooled; unadjusted mean years to issuance and to completion, completed projects. Source: the city's own permit records (open data, portals, records requests), not Census BPS place files",
+    "verdict": "partially overlapping (pooled), not recoverable: the pooled window includes the sealed years, but the row has no year split, counts permit records of all new single- and multi-family housing (not units in 2-4 unit buildings), comes from city records rather than BPS place files, and its durations are not a scored measure; at most it carries a weak, all-types signal on total permitting volume over the whole window",
+    "used_in_as_of_run": "no: no value recorded or used in any fit; lever 3 parameters cite only cross-city averages, national time series and the Philadelphia, Pittsburgh, Phoenix and Mesa rows (assumptions/levers/approval_clocks.yaml, levers/*.yaml); the lever is off by default and not in any scored forecast",
+    "kent_rows_after_reform": "City of Grand Rapids row pooled over its coverage window (sealed 2018 on, scored 2019-2023, inside it, not separable)",
+    "accepted": "Paul, 2026-10-17: verdict 'partially overlapping (pooled), not recoverable' accepted; no case relabelled"
+   },
+   {
+    "fitted_value": "none: E-105 diagnostic (D-142), county share-reversion correlation; seal slip, fixed before registration",
+    "experiment": "E-105, D-142 (diagnosis committed a39ed92; fixed in 4cfe0c9 before the pre-registration)",
+    "seen": "2026-10-17, E-105 baseline helper. pipeline/e105_diagnosis.py as first committed (a39ed92) loaded the national county permit table with pl.read_parquet instead of the seal helpers and summed, for every state and back-test origin, each county's 3-year and 15-year mean permits; for origins 2018, 2019 and 2020 Michigan's two sums included Kent's 2018-2020 permits. Those sums were computed in memory and used only to form each county's share of its state in one pooled diagnostic (the within-origin correlation of share reversion over about 2,950 counties of all states). No Kent-only value and no Michigan figure (sum, share or correlation) was printed, displayed or read by the helper; only the national pooled correlations per origin were printed and written",
+    "permit_rows": "Kent 2018, 2019, 2020 (units_total) inside Michigan's state sums at origins 2018-2020; Kent itself was not a scored row (the back-test drops sealed county-years at load)",
+    "verdict": "fixed before registration: the diagnosis now loads through pipeline/sealed.py and its state sums refuse any sealed county-year (pipeline/sealed.py assert_unsealed_years; tests/python/test_sealed.py). The only effect on any committed figure was 0.001 on one pooled figure (the 2018 origin's national correlation, 0.374 -> 0.375); no fitted setting, candidate or score used it",
+    "used_in_as_of_run": "no",
+    "kent_rows_after_reform": "2018-2020 (summed in memory, never printed)",
+    "verification": "Checked 2026-10-17 before the ruling was recorded: (a) no Kent-specific value reached any fit or parameter written in E-105's commits: validation/experiments/e105/fits.json (C1 and C2 settings) was fitted from back-test rows (outputs/e105/rows_prod.json, 114 sealed county-years dropped at load) in which Kent is a scored row only at origins 2005-2012, outcome windows ending by 2017, and the back-test's state sums (rs, lrs) exclude Kent wherever its window reaches 2018 (poison-value test in tests/python/test_sealed.py); the diagnosis feeds no fit. (b) Diffing the diagnosis as first committed (a39ed92) against the corrected one, the only numeric change is that correlation, 0.374 -> 0.375 (the other two changed lines are the command note and one wording edit). The national annual totals printed in the same task (separate row) were not used in any fit.",
+    "ruling": "Paul, 2026-10-17: Grand Rapids stays a fresh case with full disclosure"
+   },
+   {
+    "fitted_value": "none: E-105 exploration, national annual permit totals printed once",
+    "experiment": "E-105, D-142 (exploration before the diagnosis)",
+    "seen": "2026-10-17, E-105 baseline helper, while checking the county permit table's year coverage: the national sum of units_total by year, 2000-2025, over every county in data/processed (no seal filter) was printed and read. Each national total includes the sealed counties' post-seal years (Kent from 2018, Wake and Durham from 2021, Spokane County from 2022, Montana from 2024). No county, state or case-level figure was printed",
+    "permit_rows": "national totals only (all counties of all states); the sealed counties' share is not separable from them",
+    "verdict": "disclosed; not used in any fit, setting or score; Paul, 2026-10-17: the case stays fresh",
+    "used_in_as_of_run": "no",
+    "kent_rows_after_reform": "from 2018 (2018-2025) inside national totals",
+    "ruling": "Paul, 2026-10-17: Grand Rapids and Raleigh stay fresh cases, with the national-totals exposure disclosed"
+   },
+   {
+    "fitted_value": "none: search summary",
+    "experiment": "D-210 parking reading, 2026-10-19",
+    "seen": "the blind reviewer of Chapter 61's pre-reform parking table saw a web-search summary mentioning post-2018 Grand Rapids parking-policy changes, and titles of a 2018 and a 2019 city planning document and a TV-news topic page; none opened",
+    "permit_rows": "none",
+    "verdict": "disclosed; no outcome figure seen; not used",
+    "used_in_as_of_run": "no",
+    "kent_rows_after_reform": "none read"
+   }
+  ],
+  "not_exposed": "effect estimation (D-080) leaves Michigan out; city back-test pools leave sealed cities out; the case's own range widths come from its as-of refit (origins 2007-2012)",
+  "how_derived": "from the code and the experiment log; no Kent County or Grand Rapids value was read for this table",
+  "reading": "as for Raleigh: one county among about 3,100 in national pools"
+ },
+ "external_timestamp": {
+  "route": "D-083 amendment (2026-10-16): an annotated tag on the commit of this file (signed when a key is configured) and an OpenTimestamps proof of this file's SHA-256; no public deposit before release",
+  "tag": "prereg/grand_rapids_housing_now_2018",
+  "ots_proof": "prereg.json.ots",
+  "record": "prereg_timestamp.json",
+  "created_by": "uv run python -m pipeline.retrocast timestamp grand_rapids_housing_now_2018 (after this file is committed and pushed)"
+ },
+ "registration_v2": {
+  "protocol": "validation/protocol_v2.json",
+  "protocol_version": "2.0",
+  "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+  "experiment": "E-183",
+  "registered": "2026-10-24",
+  "decision": "D-270; experiment ids and label approved (Paul, 2026-10-22, D-275); verdict rule per Paul's ruling of 2026-10-22 (D-273): D-083 decides, protocol v2 shown beside it (D-243)",
+  "blind_test": "P9",
+  "label": "historical_forecast",
+  "label_basis": "the forecast uses only inputs cut at the as-of date (pipeline.retrocast build); no realized path after it is supplied",
+  "supplied_paths": [],
+  "vintage_label": "revised-history diagnostic",
+  "vintage_basis": {
+   "rule": "strict only if every as-of table is real_time in the committed as-of record; otherwise revised-history diagnostic (protocol_v2.json labels.vintage_rule)",
+   "tables_not_real_time": [
+    "acs5_housing_2021",
+    "ca_adu_county_year",
+    "climate_zone_county",
+    "county_land_area",
+    "flood_insurance_county",
+    "hazard_flood_county",
+    "hazard_seismic_county",
+    "homeowners_insurance_county",
+    "hud_zones_county",
+    "laus_county_annual",
+    "nri_county",
+    "ppi_residential_inputs_annual",
+    "qcew_county_annual",
+    "rail_stops",
+    "wildfire_county"
+   ]
+  },
+  "verdict": "the D-083 four-condition rule (`pass_fail_rule` in prereg.json) is the deciding verdict; these v2 fields and scores are reported beside it and never gate (Paul, 2026-10-22, D-273; D-243). The effect-estimation specification, its difference-in-differences gate included, stays as registered (validation/retrocasts/fresh_effect_spec.json)",
+  "gate": "report_only",
+  "gate_basis": "report_only by ruling (D-273): D-083 decides; v2 is shown beside it. Also, one held-out reform episode per case is below protocol v2's reform-episode minimum (8 episodes in 5 states), so no v2 scoreboard verdict could be a PASS",
+  "scoreboards": [
+   "A"
+  ],
+  "gating": [],
+  "candidate": "production at the model-freeze-3 tag, as-of run with the case's approved overlay (case facts only, D-253, D-255) (model-freeze-3)",
+  "benchmark": "D-083 benchmarks on the same quantity: the model's no-reform baseline median and 80% range, and the last-five-year average times the forecast years",
+  "test_set": {
+   "outcome": "Census BPS annual place files (Midwest region), downloaded only after pre-registration; quantity with_reform_2_4 at place level",
+   "origins": [
+    2018
+   ],
+   "horizon_years": 5,
+   "scored_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "last_outcome_year": 2023,
+   "rows": 1,
+   "state_fips": [
+    "26"
+   ],
+   "groups": {}
+  },
+  "holdout": {
+   "unit": "reform_episode",
+   "states": [
+    "26"
+   ],
+   "episodes": [
+    {
+     "id": "grand_rapids_housing_now_2018",
+     "states": [
+      "26"
+     ],
+     "reform_year": 2018,
+     "status": "sealed",
+     "market": "city",
+     "post_years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+     ]
+    }
+   ]
+  },
+  "margins": {},
+  "noninferiority": [],
+  "seed": 20261014,
+  "development": {
+   "episodes": [],
+   "states": [],
+   "uses_sealed_or_locked": false
+  },
+  "place_specific_exceptions": [
+   {
+    "category": "statute_scope",
+    "what": "unit cap 4 homes (Housing NOW! bundle, case pin middle_max_units; D-252)"
+   },
+   {
+    "category": "data_gap",
+    "what": "ADU component omitted: no California ADU permit data was published before 2018-12-17 (D-257); the scored 2-4 unit total has no ADU term (D-261)"
+   }
+  ],
+  "disclosures": [
+   "Omitting the ADU response would likely bias the forecast low; as built, the low bias is limited to ADU activity Census records as new 2-4 unit buildings (D-257, D-261)",
+   "Parking uses production's default (1.5 per home, uniform 1.0-2.0); the ordinance's 2.0 (two-family) and 1.5 (multiple-family) are recorded as unused facts, so the missing-middle estimate is likely a little high on that account (D-257)"
+  ],
+  "draft": {
+   "path": "validation/fresh_adu/grand_rapids_housing_now_2018_prereg_DRAFT.md",
+   "sha256": "afcac72101dfc6d0c54afc0ec3db4b5ca34742a63adcdd218cf7bbff7bc13e68"
+  },
+  "adequacy": {
+   "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+   "independent_periods": 1,
+   "macro_episodes_touched": [
+    "M2012",
+    "M2020",
+    "M2022"
+   ],
+   "components": [],
+   "pass_possible": null
+  }
+ },
+ "benchmarks": {
+  "no_reform_baseline_median": {
+   "value": 16,
+   "what": "the model's no-reform baseline median, same quantity",
+   "quantiles": {
+    "p10": 2,
+    "p50": 16,
+    "p90": 184,
+    "quantiles": {
+     "p05": 1,
+     "p10": 2,
+     "p15": 4,
+     "p20": 7,
+     "p25": 8,
+     "p30": 9,
+     "p35": 10,
+     "p40": 11,
+     "p45": 14,
+     "p50": 16,
+     "p55": 20,
+     "p60": 27,
+     "p65": 29,
+     "p70": 36,
+     "p75": 52,
+     "p80": 106,
+     "p85": 136,
+     "p90": 184,
+     "p95": 378
+    }
+   }
+  },
+  "last5_average_x_years": {
+   "value": 73.0,
+   "what": "mean units in 2–4 unit buildings 2013–2017 (as-of data) × 5 forecast years"
+  },
+  "no_reform_baseline_distribution": {
+   "quantiles": {
+    "p10": 2,
+    "p50": 16,
+    "p90": 184,
+    "quantiles": {
+     "p05": 1,
+     "p10": 2,
+     "p15": 4,
+     "p20": 7,
+     "p25": 8,
+     "p30": 9,
+     "p35": 10,
+     "p40": 11,
+     "p45": 14,
+     "p50": 16,
+     "p55": 20,
+     "p60": 27,
+     "p65": 29,
+     "p70": 36,
+     "p75": 52,
+     "p80": 106,
+     "p85": 136,
+     "p90": 184,
+     "p95": 378
+    }
+   },
+   "what": "the model's full no-reform baseline 80% range (p10–p90), same quantity and draws, scored as a range"
+  }
+ },
+ "headline_score": "log error ln((actual+1)/(median+1)); 'inside the 80% range' is reported but the city range (other Midwest cities' back-tests) is very wide.",
+ "case_id": "grand_rapids_housing_now_2018",
+ "label": "fresh",
+ "settings_status": "production",
+ "reform": "Grand Rapids, MI Housing NOW! zoning ordinances, scored as one bundle: 2018-69 (adopted 2018-12-18: minimum dwelling width 14 ft; 20,000 sq ft multi-family lot minimum removed in LDR and MDR; up to four attached single-family units in a row in LDR near certain zones; ADUs on any lot meeting the district minimum, up to 40% of the house), 2019-09 (2019-03-26: corner-lot single-family homes may convert to two-family), 2019-10 (2019-03-26: affordable-housing density bonus), 2019-11 (2019-03-26: ADUs by administrative Qualified Review). Verified from the City Clerk's City Commission minutes; publication and effective dates not found.",
+ "reform_date": "2018-12-18",
+ "as_of_date": "2018-12-17",
+ "forecast_quantity": {
+  "geography": "place",
+  "measure": "with_reform_2_4"
+ },
+ "forecast_years": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023
+ ],
+ "forecast_80pct": {
+  "p10": 103,
+  "p50": 224,
+  "p90": 443
+ },
+ "forecast_quantiles": {
+  "p05": 80,
+  "p10": 103,
+  "p15": 121,
+  "p20": 137,
+  "p25": 152,
+  "p30": 165,
+  "p35": 180,
+  "p40": 194,
+  "p45": 209,
+  "p50": 224,
+  "p55": 237,
+  "p60": 254,
+  "p65": 271,
+  "p70": 292,
+  "p75": 315,
+  "p80": 341,
+  "p85": 382,
+  "p90": 443,
+  "p95": 573
+ },
+ "permit_level_truth": {
+  "source": null,
+  "why": "not an ADU or conversion-sensitive place case, or no usable city permit source (D-107)"
+ },
+ "reported_not_scored": {},
+ "scoring_rule": "Scored quantity: units in 2–4 unit buildings permitted in the City of Grand Rapids, 2019–2023 (Census BPS annual place files), against the pre-registered with-reform forecast. Headline: log error; also reported: inside the 80% range. WHAT THE MEASURE CAN SEE: of the bundle's channels, only new 2–4 unit buildings are visible — mainly the removal of the 20,000 sq ft lot minimum and newly built two-family homes. It cannot see ADUs (BPS does not separate them, and no openly licensed city permit data identify them — metadata check, 2026-10-16), corner-lot conversions of existing houses to two-family (BPS excludes units created in existing structures), or attached single-family rows (BPS counts them as 1-unit, mixed with detached houses). The case is therefore low-power for those parts of the reform: a result says nothing about ADUs, conversions or rowhouses. Known before scoring: (1) the first ordinance was adopted 2018-12-18 and the others 2019-03-26; publication and effective dates were not found, and the as-of date precedes all of them; (2) 2020–2021 pandemic disruption is a noise source; (3) the city's 2–4 unit range comes from other Midwest cities' back-tests, so it is wide and the log error is the more informative score; (4) missing middle's pro forma assumes required parking (the corner-lot ordinance requires 1.5 spaces per two-family home, which affects only conversions, invisible to BPS) and fees use the benchmark's Pennsylvania-based figures; (5) the share of lots the bundle newly opens to a new 2–4 unit building (LDR corner lots and TN-MDR lots, from the zoning text) is a low, wide judgment (no pre-cutoff share figure); MCN/MON lots and TN-LDR interior lots gain nothing by right; (6) the uptake rate and anchor rest on Portland's 2018 projection (an upper anchor) and judgment.",
+ "run_id": "10d44f7fedad",
+ "reproduce": "uv run python -m pipeline.retrocast build grand_rapids_housing_now_2018 && node cli/run.ts --state 26 --as-of 2018-12-17 --data-dir outputs/asof/grand_rapids_housing_now_2018 --refit validation/retrocasts/grand_rapids_housing_now_2018 --sensitivity skip --out-dir outputs/retrocasts/grand_rapids_housing_now_2018 --set horizon_start_year=2019 --place 2634000 --place-county 26081 --place-structure 2-4 --place-components missing_middle --fresh-without-adu --set middle_max_units=4",
+ "napkin_check": true,
+ "as_of_not_real_time": {
+  "qcew_county_annual": "truncated_current: QCEW annual averages (released about September) as published today, cut at the cutoff (small revisions after release); years ≤ 2017",
+  "laus_county_annual": "truncated_current: LAUS annual averages (released about April) as published today, cut at the cutoff: annual re-benchmarking and the 2015 redesign revise past years; years ≤ 2017",
+  "ppi_residential_inputs_annual": "truncated_current: PPI as published today (revised for four months after release, then fixed); years ≤ 2017",
+  "ca_adu_county_year": "truncated_current: HCD Annual Progress Reports (filed by 1 April, published later), only years public before the cutoff; years ≤ 2017 (not read: --fresh-without-adu, D-275)",
+  "county_land_area": "static: Gazetteer 2024 county land areas (land areas barely change)",
+  "rail_stops": "static: today's National Transit Map stops: stations opened after the cutoff are included (TOD only)",
+  "hazard_flood_county": "static: today's FEMA flood maps",
+  "hazard_seismic_county": "static: today's USGS seismic design values",
+  "climate_zone_county": "static: IECC climate zones (2021 map)",
+  "hud_zones_county": "static: HUD wind and snow zones",
+  "nri_county": "static: today's FEMA National Risk Index",
+  "wildfire_county": "static: today's USFS wildfire hazard",
+  "flood_insurance_county": "stand_in: today's NFIP premiums (post-cutoff stand-in; hazard insurance in scenario pro formas)",
+  "homeowners_insurance_county": "stand_in: 2022 Treasury FIO premiums (post-cutoff stand-in; value gap and hazard insurance)",
+  "acs5_housing_2021": "stand_in: no earlier ACS release built: a copy of the as-of release, so the long-term-vacant change is zero (rehab lens off)"
+ },
+ "fits_used_as_is": [
+  "assumptions/*.yaml apart from the overlay's ids: tuned through Stage B, partly on data after the cutoff",
+  "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
+  "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
+  "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
+  "Treasury FIO 2022 insurance premiums (no 2022→2024 trend applied as of a past date; E-136)"
+ ],
+ "input_tables_sha256": {
+  "permits_county_annual": "71a2ceccac527c8783a7079b6c8824edb03c44dff5bfe7c878c220ed7e84542c",
+  "treasury_yields_annual": "32f462ab1faee75751c83ed302fd67ffe27ed7cdc07665cb3c346814b8d5d1aa",
+  "credit_tightening_annual": "87bb38bbdc4705ee726edefa205e6b2b9e9b402c837e1321880f64cf4324bd50",
+  "qcew_county_annual": "9a8189fad6925ff99bdc5dd9d3b45a57e297441feb64d7e39e758fc03e6ff6f1",
+  "laus_county_annual": "267adf10286aaf257fb42561f74dfd933e12a8ede61c1fcdd7bd7d5c46ca72f3",
+  "ppi_residential_inputs_annual": "4a18922f17563df19d891ff5d6a32eef6f15f622c3631085c04065392d49ef48",
+  "ca_adu_county_year": "388b04f4ba9289cde5984cb62e038a27d87d5fa79dc43325189b212105874205",
+  "county_land_area": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+  "rail_stops": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30",
+  "hazard_flood_county": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec",
+  "hazard_seismic_county": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac",
+  "climate_zone_county": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9",
+  "hud_zones_county": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3",
+  "nri_county": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a",
+  "wildfire_county": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e",
+  "flood_insurance_county": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08",
+  "homeowners_insurance_county": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59",
+  "acs5_housing": "ef753c78dabb5da83e3950d96792e8d05fa068b03966d75567f80a2fdb6f6565",
+  "acs5_housing_2021": "ef753c78dabb5da83e3950d96792e8d05fa068b03966d75567f80a2fdb6f6565",
+  "tract_housing": "2a14335b57859dda2308d846554656ba0e99da66350174f2846ab789fcd3823e",
+  "county_housing_units": "7a8b2c2c29da2db5c8102bd4362133d76a72f51c34fe75a2c4fc500ed5988164",
+  "permits_place_annual": "679e8929a6592c48fb621b73ca37fa102fdc1c55be7ad7f2638a7dea7d4c17bd"
+ },
+ "code_commit": "1910a9b35e4a15a2b6dd911fd40fdb8191b304c0",
+ "case_file_sha256": "cb246e887aa2ff73",
+ "created_at": "2026-10-24T00:10:13+00:00",
+ "next": "commit and push this file; only then may `python -m pipeline.retrocast score` load outcomes"
+}
