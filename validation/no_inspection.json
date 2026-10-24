@@ -6,10 +6,35 @@
  "reason": "Production sealing is deferred: the production state forecast (cli/run.ts) still sums every county-year, so the outputs for these four states include the sealed fresh cases' post-reform county-years (Spokane, Raleigh with Wake and Durham, Grand Rapids with Kent, and Montana). Until the fresh cases are scored nobody inspects their production outputs (county outputs and state totals); tools show only hashes or pass/fail for them.",
  "scope": "production outputs of cli/run.ts for these states: run JSON, golden summaries, all-states health rows, reports, app bundles and views, screenshots",
  "override": "GLASSBOX_NO_INSPECT_OVERRIDE=<reason> (authorised scoring only; logged to stderr and outputs/logs/no_inspect_overrides.jsonl)",
- "states": [
-  {"fips": "53", "abbr": "WA", "name": "Washington"},
-  {"fips": "37", "abbr": "NC", "name": "North Carolina"},
-  {"fips": "26", "abbr": "MI", "name": "Michigan"},
-  {"fips": "30", "abbr": "MT", "name": "Montana"}
- ]
+ "states": [],
+ "lifted": {
+  "decision": "D-284",
+  "ruled": "2026-10-24",
+  "ruled_by": "Paul",
+  "ruling": "A13 approved: lift the no-inspection rule for WA, NC, MI and MT under a new decision, keep the Spokane and Montana reserve seals, and run the all-states rebuild, lenses, judge sweep and scorecard, then tests, golden checks and the score recompute. Only bug fixes allowed.",
+  "after": "the fresh cases were scored (D-281)",
+  "states_lifted": [
+   {
+    "fips": "53",
+    "abbr": "WA",
+    "name": "Washington"
+   },
+   {
+    "fips": "37",
+    "abbr": "NC",
+    "name": "North Carolina"
+   },
+   {
+    "fips": "26",
+    "abbr": "MI",
+    "name": "Michigan"
+   },
+   {
+    "fips": "30",
+    "abbr": "MT",
+    "name": "Montana"
+   }
+  ],
+  "seals_kept": "the Spokane place seals and the Montana reserve seals (validation/retrocasts/fresh_cases.json sealed_places; validation/sealed_county_years.json) are unchanged: sealed rows stay out of every fit (D-087, D-102)"
+ }
 }
