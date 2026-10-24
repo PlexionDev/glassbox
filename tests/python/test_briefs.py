@@ -222,6 +222,8 @@ def test_tampered_committed_brief_fails(tmp_path):
 
 
 def test_masked_states_are_refused_before_any_file_is_read(monkeypatch):
+    from pipeline import no_inspection
+    monkeypatch.setenv(no_inspection.RULE_ENV, str(briefs.ROOT / "tests/fixtures/no_inspection_fixture.json"))  # D-284: fixture rule
     with pytest.raises(SystemExit, match="no-inspection"):
         briefs.refuse_masked("53")
     monkeypatch.setattr(briefs, "specs", lambda: [briefs.Spec("wa-current-law", "state", "wa", "53")])

@@ -24,7 +24,8 @@ const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 
 export const PACKAGE_VERSION: string = readJson(join(PKG, "package.json")).version;
-export const MASKED_STATES: string[] = (readJson(join(PKG, "masked-states.json")).states as { fips: string }[]).map((s) => s.fips);
+// D-284: tests point this at a fixture list (tests/fixtures/masked-states.json); production never sets the variable.
+export const MASKED_STATES: string[] = (readJson(process.env.GLASSBOX_NO_INSPECTION_FILE || join(PKG, "masked-states.json")).states as { fips: string }[]).map((s) => s.fips);
 export const STATE_ABBR: Record<string, string> = readJson(join(PKG, "states.json")).states;
 export const SCHEMAS = {
   run: readJson(join(PKG, "schemas/run-file.schema.json")) as Schema,

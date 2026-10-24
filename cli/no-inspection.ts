@@ -11,7 +11,9 @@ import { createHash } from "node:crypto";
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-export const NO_INSPECTION_FILE = join(import.meta.dirname, "..", "validation", "no_inspection.json");
+// D-284: tests point the masking machinery at a fixture rule (tests/fixtures/no_inspection_fixture.json); production never
+// sets GLASSBOX_NO_INSPECTION_FILE, so the live file is read.
+export const NO_INSPECTION_FILE = process.env.GLASSBOX_NO_INSPECTION_FILE || join(import.meta.dirname, "..", "validation", "no_inspection.json");
 export const OVERRIDE_ENV = "GLASSBOX_NO_INSPECT_OVERRIDE";
 export const OVERRIDE_LOG = "outputs/logs/no_inspect_overrides.jsonl";
 export const MASK_PREFIX = "masked:";

@@ -164,7 +164,9 @@ test("masked states (D-157): a bundle carrying values for a masked state is refu
 });
 
 test("masked-state list matches validation/no_inspection.json", { skip: !existsSync(join(ROOT, "validation/no_inspection.json")) && "model not present" }, () => {
-  const repo = readJson(join(ROOT, "validation/no_inspection.json")).states.map((s: { fips: string }) => s.fips).sort();
+  // D-284 lifted the rule in the repository; the law package's pinned copy keeps the D-157 list until a ruling moves it
+  const noi = readJson(join(ROOT, "validation/no_inspection.json"));
+  const repo = (noi.states.length ? noi.states : noi.lifted.states_lifted).map((s: { fips: string }) => s.fips).sort();
   assert.deepEqual([...MASKED_STATES].sort(), repo);
 });
 

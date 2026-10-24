@@ -53,7 +53,8 @@ def test_scores_the_locked_adu_set_after_the_tag(monkeypatch, tmp_path):
 def test_rule_is_stated_before_scoring():
     lock = json.loads((final_accuracy.ROOT / "validation/locked_test_set.json").read_text())
     assert lock["adu_uptake_final_rule"]["band"] == [0.5, 2.0]
-    assert not crossval.FINAL.exists(), "the locked set must not be scored before the freeze"
+    # scored once, at model-freeze-3 (D-282)
+    assert not crossval.FINAL.exists() or json.loads(crossval.FINAL.read_text())["freeze_tag"] == "model-freeze-3"
 
 
 def test_freeze_tag_rules(tmp_path):

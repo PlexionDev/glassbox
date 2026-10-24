@@ -1,4 +1,5 @@
 // D-157: the app's fixture and demo bundles must not hold a no-inspection state; the Vite build runs this check.
+import { FIXTURE_RULE } from "../fixtures/no-inspection-fixture.ts";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -7,7 +8,7 @@ import { test } from "node:test";
 import { assertNoMaskedBundles, checkBundles, loadMaskedStates } from "../../app/scripts/no-inspection-check.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
-const RULE = join(ROOT, "validation", "no_inspection.json");
+const RULE = FIXTURE_RULE; // D-284: the live rule is lifted; the check is tested on the fixture rule
 const states = loadMaskedStates(RULE);
 
 function bundle(files: Record<string, unknown>): string {

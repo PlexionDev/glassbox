@@ -40,7 +40,9 @@ def test_protocol_file_declares_the_approved_thresholds():
 
 def test_sealing_lists_match_the_repository_rules():
     noi = json.loads((P.ROOT / "validation/no_inspection.json").read_text())
-    assert set(PROTO["sealing"]["masked_state_fips"]) == {s["fips"] for s in noi["states"]}
+    # the protocol's sealing list is the no-inspection list as ruled (D-157); lifted for inspection by D-284, it stays a
+    # development bar in the protocol (sealed cases and their states are never development data)
+    assert set(PROTO["sealing"]["masked_state_fips"]) == {s["fips"] for s in (noi["states"] or noi["lifted"]["states_lifted"])}
     fresh = json.loads((P.ROOT / "validation/retrocasts/fresh_cases.json").read_text())
     ids = {c["id"] for c in fresh["cases"]} | {r["id"] for r in fresh["reserve"]}
     assert ids <= set(PROTO["sealing"]["sealed_cases"])

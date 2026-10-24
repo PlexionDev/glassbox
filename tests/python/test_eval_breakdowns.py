@@ -50,7 +50,9 @@ def test_size_bins_fixed_edges():
 
 def test_committed_breakdowns_exclude_masked_states_and_do_not_gate():
     doc = json.loads(eb.DEST.read_text())
-    assert doc["excluded_states"] == sorted(eb.masked()) == ["26", "30", "37", "53"]
+    # made while the rule held (D-157); the rule is lifted since (D-284): the four states it then excluded
+    lifted = json.loads((ROOT / "validation/no_inspection.json").read_text())["lifted"]["states_lifted"]
+    assert doc["excluded_states"] == sorted(s["fips"] for s in lifted) == ["26", "30", "37", "53"]
     assert doc["gating"] is False and set(doc["breakdowns"]) == {"horizon", "county_size", "county_type", "cycle_phase"}
     assert [r["bin"] for r in doc["breakdowns"]["horizon"]] == [f"year {h}" for h in range(1, 6)]
     for rows in doc["breakdowns"].values():

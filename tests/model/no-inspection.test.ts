@@ -1,5 +1,6 @@
 // D-157 no-inspection rule: golden summaries, status files and printed lines never carry a masked state's numbers;
 // cli/run.ts suppresses its terminal summary for masked states unless a logged override is set.
+import "../fixtures/no-inspection-fixture.ts"; // D-284: masking machinery tested on the fixture rule
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -31,11 +32,18 @@ function seededRun(): Run {
 
 const leaks = (text: string): string[] => SENTINELS.filter((s) => text.includes(s));
 
-test("the list holds Washington, North Carolina, Michigan and Montana, and matches by state or county prefix", () => {
-  assert.deepEqual(maskedStates().map((s) => s.fips).sort(), ["26", "30", "37", "53"]);
+test("the live rule is lifted (D-284) for Washington, North Carolina, Michigan and Montana", () => {
   const rule = JSON.parse(readFileSync("validation/no_inspection.json", "utf8"));
   assert.equal(rule.decision, "D-157");
   assert.match(rule.until, /fresh cases are scored/);
+  assert.deepEqual(rule.states, []);
+  assert.equal(rule.lifted.decision, "D-284");
+  assert.deepEqual(rule.lifted.states_lifted.map((s: { fips: string }) => s.fips).sort(), ["26", "30", "37", "53"]);
+  assert.deepEqual(maskedStates("validation/no_inspection.json"), []);
+});
+
+test("the fixture list holds the four test states, and matches by state or county prefix", () => {
+  assert.deepEqual(maskedStates().map((s) => s.fips).sort(), ["26", "30", "37", "53"]);
   for (const f of ["53", "37", "26", "30", "53063", "37183"]) assert.ok(isMasked(f), f);
   for (const f of ["42", "33", "06", "44", "48"]) assert.ok(!isMasked(f), f);
 });

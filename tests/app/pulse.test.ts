@@ -6,7 +6,9 @@ import { test } from "node:test";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const doc = JSON.parse(readFileSync(join(ROOT, "app", "public", "pulse", "pulse.json"), "utf8"));
-const masked = JSON.parse(readFileSync(join(ROOT, "validation", "no_inspection.json"), "utf8")).states as { fips: string; abbr: string }[];
+// pulse.json was built while the rule held (D-157): it excludes the four states, lifted since (D-284)
+const noi = JSON.parse(readFileSync(join(ROOT, "validation", "no_inspection.json"), "utf8"));
+const masked = (noi.states.length ? noi.states : noi.lifted.states_lifted) as { fips: string; abbr: string }[];
 
 test("the panel is labelled context only and no source is used in the forecast", () => {
   assert.equal(doc.label, "Context only — not used in the forecast");

@@ -1,4 +1,5 @@
 // D-240 (turbocharger T1): option economics are traceable, follow the signed-off memo's rules, and are not read by production.
+import "../fixtures/no-inspection-fixture.ts"; // D-284: masking machinery tested on the fixture rule
 import { strict as assert } from "node:assert";
 import { readdirSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
