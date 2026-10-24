@@ -1,0 +1,439 @@
+{
+ "disclosure": "FRESH CASE, DISCLOSURES: as listed in validation/retrocasts/fresh_cases.json for this case (exposure table, the D-118 literature sighting and the E-105 national totals). The national county permit table (data/processed) holds Wake and Durham counties' later years, processed in bulk and cut at the as-of year by the build; their sealed years are dropped from every fit (D-087). TC-2-23 (TOD revisions, effective 2023-11-02, content unverified) falls inside the 2021-2025 scoring window but outside the bundle.",
+ "pass_fail_rule": {
+  "decision": "D-083 (proposed 2026-10-16; confirmed by Paul 2026-10-16 with a fourth condition added; fixed before either fresh case is pre-registered)",
+  "applies_to": [
+   "raleigh_missing_middle_2021",
+   "grand_rapids_housing_now_2018"
+  ],
+  "confirmatory_cases": 2,
+  "abs_log_error_max": 0.6931,
+  "abs_log_error_note": "|ln((actual + 1) / (median + 1))| ≤ ln 2: the median within a factor of 2 of the actual",
+  "interval_score_80_better_than": [
+   "no_reform_baseline_median",
+   "last5_average_x_years"
+  ],
+  "interval_score_note": "the model's 80% interval score (Gneiting & Raftery 2007, alpha 0.2) must be strictly lower than each benchmark's, each benchmark scored as a zero-width 80% range on the same quantity: (1) the model's no-reform baseline median; (2) the pooled average of the last five as-of years × the number of forecast years",
+  "interval_score_80_better_than_distribution": [
+   "no_reform_baseline_distribution"
+  ],
+  "distribution_note": "added by Paul 2026-10-16 (D-083 amendment): the model's 80% interval score must also be strictly lower than that of the model's FULL no-reform baseline forecast range on the same quantity (its own p10–p90, same draws, saved in the pre-registration), so a wide range cannot pass while the reform layer adds no skill. Illustration only: tuning case Minneapolis would have failed this condition (1,186 vs 940).",
+  "pit_range": [
+   0.1,
+   0.9
+  ],
+  "pit_note": "the actual's percentile in the forecast, from the saved p10/p50/p90 (piecewise linear in log(x + 1) on the normal-quantile scale; pipeline/retrocast.py pit)",
+  "verdict": "pass only if all four hold; each case is reported pass or fail separately, with the count (0, 1 or 2 of 2)",
+  "also_reported": "pinball loss at p10/p50/p90, width ratio p90/p10, and each benchmark's scores",
+  "limits": "Two cases test whether the model can fail on reforms it has never seen; they do not calibrate ranges (two PIT values cannot test coverage) and a pass is not evidence of accuracy elsewhere."
+ },
+ "freeze_tag": "model-freeze-3",
+ "exposure": {
+  "reform_date": "2021-08-05",
+  "counties": [
+   "37183 Wake",
+   "37063 Durham"
+  ],
+  "post_reform_years": "2021 on",
+  "rows": [
+   {
+    "fitted_value": "trend_damping = 0 (assumptions/baseline.yaml)",
+    "experiment": "E-034, D-068",
+    "permit_rows": "national county back-test, origins 2014/2016/2018/2019, windows to 2024, no county excluded",
+    "used_in_as_of_run": "as is",
+    "wake_durham_rows_after_reform": "2021-2024"
+   },
+   {
+    "fitted_value": "range_independence = 1.0 (assumptions/baseline.yaml)",
+    "experiment": "E-036",
+    "permit_rows": "same back-test windows (tuning origins 2014/2016, validation 2018/2019)",
+    "used_in_as_of_run": "as is",
+    "wake_durham_rows_after_reform": "2021-2024"
+   },
+   {
+    "fitted_value": "start_level_years = 3 (modelling choice, tested)",
+    "experiment": "E-034",
+    "permit_rows": "same back-test windows",
+    "used_in_as_of_run": "as is",
+    "wake_durham_rows_after_reform": "2021-2024"
+   },
+   {
+    "fitted_value": "validation/baseline_range_errors.json (range widths)",
+    "experiment": "E-036",
+    "permit_rows": "same back-test windows",
+    "used_in_as_of_run": "no: replaced by the case's as-of refit (windows end by the as-of year)",
+    "wake_durham_rows_after_reform": "2021-2024"
+   },
+   {
+    "fitted_value": "baseline_job_growth / lending_tightening elasticities",
+    "experiment": "E-044, E-046",
+    "permit_rows": "fit 2006-2019; out-of-sample test 2020-2024 set the range minimum",
+    "used_in_as_of_run": "stress tests and what-ifs only; not in the scored forecast",
+    "wake_durham_rows_after_reform": "2021-2024 (test only)"
+   },
+   {
+    "fitted_value": "demand_labour_force_decline_response = 7",
+    "experiment": "E-033, E-038",
+    "permit_rows": "permits 2010-2019 summed (crossval tuning counties; demand family)",
+    "used_in_as_of_run": "as is",
+    "wake_durham_rows_after_reform": "none (ends 2019)"
+   },
+   {
+    "fitted_value": "yield_dispersion upper bound 2.0",
+    "experiment": "E-037",
+    "permit_rows": "fit on California ADU permits; corroborated by a national check of steady counties' single-family permits 2020-2024 (validation/sigma_building_check.json)",
+    "used_in_as_of_run": "as is unless the case overlay replaces it",
+    "wake_durham_rows_after_reform": "Durham 2021-2024 possibly (Wake is locked for that check)"
+   },
+   {
+    "fitted_value": "none: literature sighting, D'Amico, Soltas & Wang (2026) Table 2 row (D-118 light sealing review)",
+    "experiment": "E-080, D-116 (lever 3 reading); reviewed D-118",
+    "seen": "2026-10-17, lever 3 helper (E-080, D-116), while reading D'Amico, Soltas & Wang (working paper, September 2026) for permit-duration parameters: the city's row in Table 2 ('Permit Coverage and Sample Characteristics Across U.S. Cities') was on screen; the three cities also appear as labelled bars in Figure 1 (archetype durations) and in some appendix figures; no value in any of them was recorded",
+    "permit_rows": "Table 2 columns: coverage start/end year of submitted permits (city-specific window ending by 2025); counts of new single- and multi-family permits issued and completed, pooled over that window; annual permits (records, all types) per 10,000 people, pooled; unadjusted mean years to issuance and to completion, completed projects. Source: the city's own permit records (open data, portals, records requests), not Census BPS place files",
+    "verdict": "partially overlapping (pooled), not recoverable: the pooled window includes the sealed years, but the row has no year split, counts permit records of all new single- and multi-family housing (not units in 2-4 unit buildings), comes from city records rather than BPS place files, and its durations are not a scored measure; at most it carries a weak, all-types signal on total permitting volume over the whole window",
+    "used_in_as_of_run": "no: no value recorded or used in any fit; lever 3 parameters cite only cross-city averages, national time series and the Philadelphia, Pittsburgh, Phoenix and Mesa rows (assumptions/levers/approval_clocks.yaml, levers/*.yaml); the lever is off by default and not in any scored forecast",
+    "wake_durham_rows_after_reform": "City of Raleigh row pooled over its coverage window (sealed 2021 on inside it, not separable). Review note: an over-broad search during D-118 displayed other cities' Table 2 rows, including Durham city NC (a separate city, partly in sealed Durham County); no Raleigh, Grand Rapids or Spokane row was displayed and no value was recorded",
+    "accepted": "Paul, 2026-10-17: verdict 'partially overlapping (pooled), not recoverable' accepted; no case relabelled"
+   },
+   {
+    "fitted_value": "none: E-105 exploration, national annual permit totals printed once",
+    "experiment": "E-105, D-142 (exploration before the diagnosis)",
+    "seen": "2026-10-17, E-105 baseline helper, while checking the county permit table's year coverage: the national sum of units_total by year, 2000-2025, over every county in data/processed (no seal filter) was printed and read. Each national total includes the sealed counties' post-seal years (Kent from 2018, Wake and Durham from 2021, Spokane County from 2022, Montana from 2024). No county, state or case-level figure was printed",
+    "permit_rows": "national totals only (all counties of all states); the sealed counties' share is not separable from them",
+    "verdict": "disclosed; not used in any fit, setting or score; Paul, 2026-10-17: the case stays fresh",
+    "used_in_as_of_run": "no",
+    "wake_durham_rows_after_reform": "2021-2025 inside national totals",
+    "ruling": "Paul, 2026-10-17: Grand Rapids and Raleigh stay fresh cases, with the national-totals exposure disclosed"
+   },
+   {
+    "fitted_value": "none: blind overlay derivation (place_sf_only_share), search-result snippets",
+    "experiment": "Raleigh overlay draft, 2026-10-19 (approved D-210)",
+    "seen": "2026-10-19, the separate blind reviewer of the TC-5-20 text, in web search results it did not open: a city-linked page with recent ADU permit and completion totals, a third-party zoning-map site with current district acreage, and news, advocacy and city page titles about Missing Middle (their visible text was about policy and lawsuits, with no 2-4 unit construction counts)",
+    "permit_rows": "recent citywide ADU totals (ADUs are outside the scored 2-4 unit measure); no 2-4 unit count seen",
+    "verdict": "disclosed; not used in any value; the share rests on the ordinance text and pre-2021 city documents",
+    "used_in_as_of_run": "no",
+    "wake_durham_rows_after_reform": "none read",
+    "ruling": "Paul, 2026-10-19, D-210: disclosed, approved with the overlay"
+   },
+   {
+    "fitted_value": "none: search summary",
+    "experiment": "D-210 parking readings, 2026-10-19",
+    "seen": "the blind reviewer of TC-11-21 and the pre-2021 UDO saw one web-search summary drawn from the TC-11-21 staff report and staff presentation (policy text and a Planning Commission vote); not opened",
+    "permit_rows": "none",
+    "verdict": "disclosed; no outcome figure seen; not used",
+    "used_in_as_of_run": "no",
+    "wake_durham_rows_after_reform": "none read"
+   }
+  ],
+  "not_exposed": "effect estimation (D-080) leaves Wake and Durham out; city back-test pools leave sealed cities out; no fitted value reads Raleigh city rows",
+  "how_derived": "from the code and the experiment log (readers of permits_county_annual and their year ranges and filters); no Wake or Durham value was read for this table",
+  "reading": "each county is one row among about 3,100 in national pools; the inherited values are structural (damping, range independence, demand response), not fitted to Raleigh"
+ },
+ "external_timestamp": {
+  "route": "D-083 amendment (2026-10-16): an annotated tag on the commit of this file (signed when a key is configured) and an OpenTimestamps proof of this file's SHA-256; no public deposit before release",
+  "tag": "prereg/raleigh_missing_middle_2021",
+  "ots_proof": "prereg.json.ots",
+  "record": "prereg_timestamp.json",
+  "created_by": "uv run python -m pipeline.retrocast timestamp raleigh_missing_middle_2021 (after this file is committed and pushed)"
+ },
+ "registration_v2": {
+  "protocol": "validation/protocol_v2.json",
+  "protocol_version": "2.0",
+  "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+  "experiment": "E-182",
+  "registered": "2026-10-24",
+  "decision": "D-270; experiment ids and label approved (Paul, 2026-10-22, D-275); verdict rule per Paul's ruling of 2026-10-22 (D-273): D-083 decides, protocol v2 shown beside it (D-243)",
+  "blind_test": "P9",
+  "label": "historical_forecast",
+  "label_basis": "the forecast uses only inputs cut at the as-of date (pipeline.retrocast build); no realized path after it is supplied",
+  "supplied_paths": [],
+  "vintage_label": "revised-history diagnostic",
+  "vintage_basis": {
+   "rule": "strict only if every as-of table is real_time in the committed as-of record; otherwise revised-history diagnostic (protocol_v2.json labels.vintage_rule)",
+   "tables_not_real_time": [
+    "acs5_housing_2021",
+    "ca_adu_county_year",
+    "climate_zone_county",
+    "county_land_area",
+    "flood_insurance_county",
+    "hazard_flood_county",
+    "hazard_seismic_county",
+    "homeowners_insurance_county",
+    "hud_zones_county",
+    "laus_county_annual",
+    "nri_county",
+    "ppi_residential_inputs_annual",
+    "qcew_county_annual",
+    "rail_stops",
+    "wildfire_county"
+   ]
+  },
+  "verdict": "the D-083 four-condition rule (`pass_fail_rule` in prereg.json) is the deciding verdict; these v2 fields and scores are reported beside it and never gate (Paul, 2026-10-22, D-273; D-243). The effect-estimation specification, its difference-in-differences gate included, stays as registered (validation/retrocasts/fresh_effect_spec.json)",
+  "gate": "report_only",
+  "gate_basis": "report_only by ruling (D-273): D-083 decides; v2 is shown beside it. Also, one held-out reform episode per case is below protocol v2's reform-episode minimum (8 episodes in 5 states), so no v2 scoreboard verdict could be a PASS",
+  "scoreboards": [
+   "A"
+  ],
+  "gating": [],
+  "candidate": "production at the model-freeze-3 tag, as-of run with the case's approved overlay (case facts only, D-253, D-255) (model-freeze-3)",
+  "benchmark": "D-083 benchmarks on the same quantity: the model's no-reform baseline median and 80% range, and the last-five-year average times the forecast years",
+  "test_set": {
+   "outcome": "Census BPS annual place files (South region), downloaded only after pre-registration; quantity with_reform_2_4 at place level",
+   "origins": [
+    2020
+   ],
+   "horizon_years": 5,
+   "scored_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "last_outcome_year": 2025,
+   "rows": 1,
+   "state_fips": [
+    "37"
+   ],
+   "groups": {}
+  },
+  "holdout": {
+   "unit": "reform_episode",
+   "states": [
+    "37"
+   ],
+   "episodes": [
+    {
+     "id": "raleigh_missing_middle_2021",
+     "states": [
+      "37"
+     ],
+     "reform_year": 2021,
+     "status": "sealed",
+     "market": "city",
+     "post_years": [
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "note": "the scored years also include the reform year 2021 (effective 2021-08-05), as approved"
+    }
+   ]
+  },
+  "margins": {},
+  "noninferiority": [],
+  "seed": 20261014,
+  "development": {
+   "episodes": [],
+   "states": [],
+   "uses_sealed_or_locked": false
+  },
+  "place_specific_exceptions": [
+   {
+    "category": "statute_scope",
+    "what": "overlay case facts from the ordinance: pre-reform parking minimum 2 spaces per home (UDO Sec. 7.1.2.C; D-210); unit cap 2 homes (TC-5-20, case pin middle_max_units; D-252)"
+   },
+   {
+    "category": "data_gap",
+    "what": "ADU component omitted: the scored 2-4 unit total has no ADU term, so no scored number changes (D-261); TC-5-20 changed ADU rules only partly (Sections 2 and 3; D-265)"
+   }
+  ],
+  "disclosures": [
+   "Omitting the ADU response would likely bias the forecast low; as built, the low bias is limited to ADU activity Census records as new 2-4 unit buildings (D-257, D-261)",
+   "TC-20-21, in the scored bundle, was not read (D-265)"
+  ],
+  "draft": {
+   "path": "validation/fresh_adu/raleigh_missing_middle_2021_prereg_DRAFT.md",
+   "sha256": "aa42eda10d7cd5b7e80abb51b5d7c5a20dff42668577043f98263ef16ce6f59c"
+  },
+  "adequacy": {
+   "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+   "independent_periods": 1,
+   "macro_episodes_touched": [
+    "M2020",
+    "M2022"
+   ],
+   "components": [],
+   "pass_possible": null
+  }
+ },
+ "benchmarks": {
+  "no_reform_baseline_median": {
+   "value": 120,
+   "what": "the model's no-reform baseline median, same quantity",
+   "quantiles": {
+    "p10": 18,
+    "p50": 120,
+    "p90": 1205,
+    "quantiles": {
+     "p05": 6,
+     "p10": 18,
+     "p15": 27,
+     "p20": 43,
+     "p25": 52,
+     "p30": 61,
+     "p35": 67,
+     "p40": 78,
+     "p45": 100,
+     "p50": 120,
+     "p55": 137,
+     "p60": 156,
+     "p65": 207,
+     "p70": 266,
+     "p75": 354,
+     "p80": 483,
+     "p85": 675,
+     "p90": 1205,
+     "p95": 2434
+    }
+   }
+  },
+  "last5_average_x_years": {
+   "value": 118.0,
+   "what": "mean units in 2–4 unit buildings 2015–2019 (as-of data) × 5 forecast years"
+  },
+  "no_reform_baseline_distribution": {
+   "quantiles": {
+    "p10": 18,
+    "p50": 120,
+    "p90": 1205,
+    "quantiles": {
+     "p05": 6,
+     "p10": 18,
+     "p15": 27,
+     "p20": 43,
+     "p25": 52,
+     "p30": 61,
+     "p35": 67,
+     "p40": 78,
+     "p45": 100,
+     "p50": 120,
+     "p55": 137,
+     "p60": 156,
+     "p65": 207,
+     "p70": 266,
+     "p75": 354,
+     "p80": 483,
+     "p85": 675,
+     "p90": 1205,
+     "p95": 2434
+    }
+   },
+   "what": "the model's full no-reform baseline 80% range (p10–p90), same quantity and draws, scored as a range"
+  }
+ },
+ "headline_score": "log error ln((actual+1)/(median+1)); 'inside the 80% range' is reported but the city range (other South-region cities' back-tests) is wide.",
+ "case_id": "raleigh_missing_middle_2021",
+ "label": "fresh",
+ "settings_status": "production",
+ "reform": "Raleigh, NC: TC-5-20 Missing Middle Housing (ordinance 263-TC-451, adopted 2021-07-06, effective 2021-08-05) with the related 2021-2022 changes (TC-17A-20 transit overlays 2021-10-10, TC-11-21 residential parking minimums removed 2022-05-14 (confirmed 2026-10-19 from the adopted ordinance 352-TC-464, Sec. 7.1.1.B.1: \"No parking is required for vehicles\"; all uses, citywide), TC-20-21 Missing Middle 2.0 2022-08-08), scored together as one bundle.",
+ "reform_date": "2021-08-05",
+ "as_of_date": "2020-12-31",
+ "place_counties": {
+  "primary_county": "37183",
+  "other_counties": [
+   "37063"
+  ],
+  "primary_county_home_share": 0.995,
+  "primary_county_share_source": "ACS 2015-2019 5-year (released 2020-12-10, the release public on the as-of date), B25001 housing units, summary level 155 (Raleigh city within Wake and within Durham): uv run python -m pipeline.prereg_fresh share raleigh_missing_middle_2021"
+ },
+ "forecast_quantity": {
+  "geography": "place",
+  "measure": "with_reform_2_4"
+ },
+ "forecast_years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "forecast_80pct": {
+  "p10": 616,
+  "p50": 1055,
+  "p90": 2146
+ },
+ "forecast_quantiles": {
+  "p05": 539,
+  "p10": 616,
+  "p15": 686,
+  "p20": 744,
+  "p25": 796,
+  "p30": 843,
+  "p35": 895,
+  "p40": 943,
+  "p45": 997,
+  "p50": 1055,
+  "p55": 1112,
+  "p60": 1181,
+  "p65": 1245,
+  "p70": 1321,
+  "p75": 1429,
+  "p80": 1558,
+  "p85": 1768,
+  "p90": 2146,
+  "p95": 3360
+ },
+ "permit_level_truth": {
+  "source": null,
+  "why": "not an ADU or conversion-sensitive place case, or no usable city permit source (D-107)"
+ },
+ "reported_not_scored": {},
+ "scoring_rule": "Approved (Paul, 2026-10-19, D-210): units in 2-4 unit buildings permitted in the City of Raleigh, 2021-2025 (Census BPS annual place files), against the pre-registered with-reform forecast; pass or fail under the four-condition rule in fresh_cases.json (D-083); headline log error. What the measure can see: new 2-4 unit buildings (two-unit homes and small multi-unit buildings). It cannot see accessory dwellings or units created inside existing structures (BPS counts new buildings only), and townhouses are counted as 1-unit buildings.",
+ "run_id": "635c82eeb318",
+ "reproduce": "uv run python -m pipeline.retrocast build raleigh_missing_middle_2021 && node cli/run.ts --state 37 --as-of 2020-12-31 --data-dir outputs/asof/raleigh_missing_middle_2021 --refit validation/retrocasts/raleigh_missing_middle_2021 --sensitivity skip --out-dir outputs/retrocasts/raleigh_missing_middle_2021 --set horizon_start_year=2021 --place 3755000 --place-county 37183 --place-other-counties 37063 --place-primary-share 0.995 --place-structure 2-4 --place-components missing_middle,parking --fresh-without-adu --set middle_max_units=2",
+ "napkin_check": true,
+ "as_of_not_real_time": {
+  "qcew_county_annual": "truncated_current: QCEW annual averages (released about September) as published today, cut at the cutoff (small revisions after release); years ≤ 2019",
+  "laus_county_annual": "truncated_current: LAUS annual averages (released about April) as published today, cut at the cutoff: annual re-benchmarking and the 2015 redesign revise past years; years ≤ 2019",
+  "ppi_residential_inputs_annual": "truncated_current: PPI as published today (revised for four months after release, then fixed); years ≤ 2019",
+  "ca_adu_county_year": "truncated_current: HCD Annual Progress Reports (filed by 1 April, published later), only years public before the cutoff; years ≤ 2019 (not read: --fresh-without-adu, D-275)",
+  "county_land_area": "static: Gazetteer 2024 county land areas (land areas barely change)",
+  "rail_stops": "static: today's National Transit Map stops: stations opened after the cutoff are included (TOD only)",
+  "hazard_flood_county": "static: today's FEMA flood maps",
+  "hazard_seismic_county": "static: today's USGS seismic design values",
+  "climate_zone_county": "static: IECC climate zones (2021 map)",
+  "hud_zones_county": "static: HUD wind and snow zones",
+  "nri_county": "static: today's FEMA National Risk Index",
+  "wildfire_county": "static: today's USFS wildfire hazard",
+  "flood_insurance_county": "stand_in: today's NFIP premiums (post-cutoff stand-in; hazard insurance in scenario pro formas)",
+  "homeowners_insurance_county": "stand_in: 2022 Treasury FIO premiums (post-cutoff stand-in; value gap and hazard insurance)",
+  "acs5_housing_2021": "stand_in: no earlier ACS release built: a copy of the as-of release, so the long-term-vacant change is zero (rehab lens off)"
+ },
+ "fits_used_as_is": [
+  "assumptions/*.yaml apart from the overlay's ids: tuned through Stage B, partly on data after the cutoff",
+  "validation/eligible_lots_validation.json and eligible_lots_truth.json: today's parcel counts",
+  "validation/zoning_siblings.json and zoning_validation.json: today's zoning layers",
+  "today's dollar costs (e.g. adu_all_in_cost_per_sqft_ca, builder cost floor) against the as-of release's rents and values; ratio calibrations cancel part of this",
+  "Treasury FIO 2022 insurance premiums (no 2022→2024 trend applied as of a past date; E-136)"
+ ],
+ "input_tables_sha256": {
+  "permits_county_annual": "e5a7331f18fd77faaf1237cf73e52d62187ab135f17953322dff5e4c9841eb0b",
+  "treasury_yields_annual": "eec34c29a5a0bfc03c1034336fd3cfbd08f4a1a7a1ca6429c880fac5562d154c",
+  "credit_tightening_annual": "3dbb3bec29a45c7e97180cffefd0c77863ee5cead6cc4d0824642b6b064515cc",
+  "qcew_county_annual": "5ecb60820415d7481f05ec21c92cb35c498fcef65a51e48330af829be8e0b473",
+  "laus_county_annual": "511050fc298003ffec3e298928f1569db631fb3491777c355c55531e05455568",
+  "ppi_residential_inputs_annual": "4db22b1dcb7b3c9da37d834de00007e235757f08b42967095002575f1ca85728",
+  "ca_adu_county_year": "0976d43b1328f317e236576d7cafe19850cbb4c1166ec6fa0141be27067e4aa5",
+  "county_land_area": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
+  "rail_stops": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30",
+  "hazard_flood_county": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec",
+  "hazard_seismic_county": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac",
+  "climate_zone_county": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9",
+  "hud_zones_county": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3",
+  "nri_county": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a",
+  "wildfire_county": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e",
+  "flood_insurance_county": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08",
+  "homeowners_insurance_county": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59",
+  "acs5_housing": "02b104ea895afc41848f1f9fc1052ce2da5c652a0b5a130e80d3190eb94c47a7",
+  "acs5_housing_2021": "02b104ea895afc41848f1f9fc1052ce2da5c652a0b5a130e80d3190eb94c47a7",
+  "tract_housing": "2a14335b57859dda2308d846554656ba0e99da66350174f2846ab789fcd3823e",
+  "county_housing_units": "e474636b8f5a62b432a7b123526b975d30ecfb0e7f901032b5950ea2da9996d1",
+  "permits_place_annual": "976bf0e98c18329932c86402bee139a5bd454c925efc1b79b9f42ecc8013fb0b"
+ },
+ "code_commit": "1910a9b35e4a15a2b6dd911fd40fdb8191b304c0",
+ "case_file_sha256": "e3e85355e4be0f9c",
+ "created_at": "2026-10-24T00:10:04+00:00",
+ "next": "commit and push this file; only then may `python -m pipeline.retrocast score` load outcomes"
+}

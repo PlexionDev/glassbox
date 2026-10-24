@@ -248,7 +248,8 @@
    "pushed": "2026-10-17T14:37:27Z",
    "decisions": "D-101, D-052",
    "effect_estimation": "Not run (D-084 gate not reachable): the law is statewide, so there are no untreated New Hampshire towns; no comparison series of town ADU permits for 2014–2019 exists in the data; BPS permits do not separate ADUs. Descriptively (no attribution): the two towns' permits were 14 in 2016 and 15 and 16 in 2018 and 2019.",
-   "settings": "override settings, not production (D-252): replaced adu_all_in_cost_per_sqft_ca, adu_ramp_years, adu_transfer_factor_outside_ca, adu_uptake_home_value_elasticity, yield_dispersion; added adu_prior_mature_rate_not_urban, adu_prior_mature_rate_urban"
+   "settings": "override settings, not production (D-252): replaced adu_all_in_cost_per_sqft_ca, adu_ramp_years, adu_transfer_factor_outside_ca, adu_uptake_home_value_elasticity, yield_dispersion; added adu_prior_mature_rate_not_urban, adu_prior_mature_rate_urban",
+   "provenance_flag": "Its outcome (Londonderry and Pelham permits, nh_towns_se.csv) comes from the same hand-compiled New Hampshire town reports, never committed, with no source URL recorded and terms not cleared (D-285). Read it with that caution."
   },
   {
    "case": "portland_rip_2020",
@@ -474,10 +475,154 @@
    "settings": "override settings, not production (D-252): replaced fees_per_unit_portland, mm_hard_cost_per_unit_portland, mm_portland_rate_per_1000, mm_ramp_years, mm_share_penciling_portland, soft_cost_share, yield_dispersion; added place_sf_only_share"
   }
  ],
- "fresh_cases_pending": [
-  "raleigh_missing_middle_2021",
-  "grand_rapids_housing_now_2018"
- ],
+ "fresh_cases": {
+  "description": "The two blind tests (D-076, D-083). Both fail the fresh-case rule, both forecasts ran high, and both effect estimates are inconclusive (no attribution). Protocol v2 is reported beside, report only.",
+  "cases": [
+   {
+    "case": "raleigh_missing_middle_2021",
+    "experiment": "E-182",
+    "label": "fresh case (blind test): pre-registered and timestamped before the outcome was opened, scored once at model-freeze-3",
+    "reform": "Raleigh, NC: TC-5-20 Missing Middle Housing (ordinance 263-TC-451, adopted 2021-07-06, effective 2021-08-05) with the related 2021-2022 changes (TC-17A-20 transit overlays 2021-10-10, TC-11-21 residential parking minimums removed 2022-05-14 (confirmed 2026-10-19 from the adopted ordinance 352-TC-464, Sec. 7.1.1.B.1: \"No parking is required for vehicles\"; all uses, citywide), TC-20-21 Missing Middle 2.0 2022-08-08), scored together as one bundle.",
+    "quantity": {
+     "geography": "place",
+     "measure": "with_reform_2_4"
+    },
+    "scored_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "forecast_80pct": {
+     "p10": 616,
+     "p50": 1055,
+     "p90": 2146
+    },
+    "actual": 301,
+    "inside_80pct": false,
+    "inside_50pct": false,
+    "log_error": -1.2518,
+    "proper_scores": {
+     "interval_score_80": 4680.0,
+     "pinball": {
+      "p10": 283.5,
+      "p50": 377.0,
+      "p90": 184.5,
+      "mean": 281.667
+     },
+     "pit": 0.001,
+     "width_ratio_p90_p10": 3.484,
+     "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)"
+    },
+    "benchmark_interval_scores_80": {
+     "no_reform_baseline_median": 1810.0,
+     "last5_average_x_years": 1830.0,
+     "no_reform_baseline_distribution": 1187.0
+    },
+    "d083_checks": {
+     "abs_log_error_at_most": false,
+     "interval_score_beats_both_benchmarks": false,
+     "pit_inside": false,
+     "interval_score_beats_no_reform_distribution": false
+    },
+    "verdict": "FAIL (D-083)",
+    "effect_estimation": "inconclusive — no attribution",
+    "protocol_v2_beside": {
+     "wis_log": 1.0326,
+     "v2_result": "INSUFFICIENT EVIDENCE as a scoreboard verdict (one held-out episode; the reform-episode minimum is 8): the D-083 rule decides",
+     "note": "report only (D-273): one held-out episode each"
+    },
+    "post_score_disclosures": "Model and Assumptions limits 63 and 64 (added after scoring; scores unchanged)",
+    "prereg_commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48 2026-10-23T21:08:27-04:00",
+    "scored_at": "2026-10-24T03:13:32+00:00",
+    "decisions": "D-281",
+    "source": "validation/retrocasts/raleigh_missing_middle_2021/score.json, score_v2.json, effect_estimation.json",
+    "summary": "Below the 80% range: actual 301 against 616–2,146 (central 1,055); the forecast ran high (log error −1.25)."
+   },
+   {
+    "case": "grand_rapids_housing_now_2018",
+    "experiment": "E-183",
+    "label": "fresh case (blind test): pre-registered and timestamped before the outcome was opened, scored once at model-freeze-3",
+    "reform": "Grand Rapids, MI Housing NOW! zoning ordinances, scored as one bundle: 2018-69 (adopted 2018-12-18: minimum dwelling width 14 ft; 20,000 sq ft multi-family lot minimum removed in LDR and MDR; up to four attached single-family units in a row in LDR near certain zones; ADUs on any lot meeting the district minimum, up to 40% of the house), 2019-09 (2019-03-26: corner-lot single-family homes may convert to two-family), 2019-10 (2019-03-26: affordable-housing density bonus), 2019-11 (2019-03-26: ADUs by administrative Qualified Review). Verified from the City Clerk's City Commission minutes; publication and effective dates not found.",
+    "quantity": {
+     "geography": "place",
+     "measure": "with_reform_2_4"
+    },
+    "scored_years": [
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "forecast_80pct": {
+     "p10": 103,
+     "p50": 224,
+     "p90": 443
+    },
+    "actual": 117,
+    "inside_80pct": true,
+    "inside_50pct": false,
+    "log_error": -0.6454,
+    "proper_scores": {
+     "interval_score_80": 340.0,
+     "pinball": {
+      "p10": 1.4,
+      "p50": 53.5,
+      "p90": 32.6,
+      "mean": 29.167
+     },
+     "pit": 0.142,
+     "width_ratio_p90_p10": 4.301,
+     "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)"
+    },
+    "benchmark_interval_scores_80": {
+     "no_reform_baseline_median": 1010.0,
+     "last5_average_x_years": 440.0,
+     "no_reform_baseline_distribution": 182.0
+    },
+    "d083_checks": {
+     "abs_log_error_at_most": true,
+     "interval_score_beats_both_benchmarks": true,
+     "pit_inside": true,
+     "interval_score_beats_no_reform_distribution": false
+    },
+    "verdict": "FAIL (D-083)",
+    "effect_estimation": "inconclusive — no attribution",
+    "protocol_v2_beside": {
+     "wis_log": 0.3636,
+     "v2_result": "INSUFFICIENT EVIDENCE as a scoreboard verdict (one held-out episode; the reform-episode minimum is 8): the D-083 rule decides",
+     "note": "report only (D-273): one held-out episode each"
+    },
+    "post_score_disclosures": "Model and Assumptions limits 63 and 64 (added after scoring; scores unchanged)",
+    "prereg_commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48 2026-10-23T21:08:27-04:00",
+    "scored_at": "2026-10-24T03:14:05+00:00",
+    "decisions": "D-281",
+    "source": "validation/retrocasts/grand_rapids_housing_now_2018/score.json, score_v2.json, effect_estimation.json",
+    "summary": "Inside the 80% range, below the 50% range: actual 117 against 103–443 (central 224); the forecast ran high (log error −0.65); fails only the interval score against the no-reform distribution."
+   }
+  ]
+ },
+ "locked_test_set": {
+  "description": "The locked test set (about 20% of each tuning family, D-082) and the locked ADU set, scored once at model-freeze-3 (A11).",
+  "adu_uptake": {
+   "result": "pass within the registered band (0.5–2.0), with the model about 45% high (observed ÷ estimated 0.688)",
+   "rule": "D-229: pooled observed ÷ estimated ADU permits within [0.5, 2.0], fixed before scoring (D-232)"
+  },
+  "other_families": "reported accuracy figures, no pass/fail registered (eligible lots, lot room, sibling zoning, fees, demand)",
+  "e106": "not run: its out-of-state inputs are not available under cleared terms; California's ADU ranges stay as frozen (D-283)",
+  "freeze_tag": "model-freeze-3",
+  "decisions": "D-282, D-283",
+  "source": "validation/final_accuracy.json"
+ },
+ "adu_transfer_factor_inputs": {
+  "decision": "D-285",
+  "text": "Outside California, ADU uptake is scaled by a transfer factor (D-065, D-137) fitted on two hand-compiled sets of place data: Oregon DLCD HB 4006 city reports (58 cities, 2021–2023) and the annual reports of six New Hampshire towns (2020–2022). Neither set was committed to the repository, no source URL was recorded, and their terms of use were never cleared (recorded as under review). The frozen model uses only the four summary cells derived from them (validation/adu_transfer.json, lines 59–111). This factor is Pennsylvania's most decisive ADU assumption and sets New Hampshire's ADU median.",
+  "revision_candidate": "A fallback that drops the two states' fitted contribution and keeps the pooled prior (a flat-prior fallback) is under evaluation, not adopted; adopting it would be a model change under a new freeze tag.",
+  "limits": "Model and Assumptions limits 31, 39 and 65",
+  "source": "private diagnosis of 2026-10-24 (not in the repository); validation/adu_transfer.json; D-283"
+ },
  "exploratory_checks": [
   {
    "id": "E-065",

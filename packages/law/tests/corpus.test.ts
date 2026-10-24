@@ -4,6 +4,7 @@
  * real Pennsylvania snapshot in data/law/pa/.
  */
 
+import "./masked-fixture.ts"; // D-284: masking machinery tested on the fixture list
 import { strict as assert } from "node:assert";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

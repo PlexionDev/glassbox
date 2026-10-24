@@ -16,6 +16,11 @@ from pipeline import all_states, no_inspection, scorecard
 
 ROOT = Path(__file__).resolve().parents[2]
 SENTINEL = -917253.5
+FIXTURE = ROOT / "tests/fixtures/no_inspection_fixture.json"  # D-284: the live rule is lifted; the machinery is tested on this
+
+
+def _fixture(monkeypatch):
+    monkeypatch.setenv(no_inspection.RULE_ENV, str(FIXTURE))
 SENT = ("917253", "917,253")
 
 
@@ -29,16 +34,28 @@ def _run(p10: float) -> dict:
             "napkin_check": {"ok": False, "ratio_to_recent_pace": 917253.25}}
 
 
-def test_one_list_shared_with_typescript():
+def test_the_live_rule_is_lifted_and_the_seals_stay(monkeypatch):
+    """D-284: no state is masked; the lift names the four states and keeps the Spokane and Montana seals."""
     rule = json.loads((ROOT / "validation/no_inspection.json").read_text())
-    assert rule["decision"] == "D-157" and "fresh cases are scored" in rule["until"]
-    assert {s["fips"]: s["abbr"] for s in rule["states"]} == {"53": "WA", "37": "NC", "26": "MI", "30": "MT"}
-    assert no_inspection.masked_fips() == frozenset({"53", "37", "26", "30"})
-    assert no_inspection.is_masked("53063") and not no_inspection.is_masked("42003")
+    assert rule["decision"] == "D-157" and rule["states"] == [] and rule["lifted"]["decision"] == "D-284"
+    assert {s["fips"]: s["abbr"] for s in rule["lifted"]["states_lifted"]} == {"53": "WA", "37": "NC", "26": "MI", "30": "MT"}
+    assert no_inspection.masked_fips() == frozenset() and not no_inspection.is_masked("53063")
+    fresh = json.loads((ROOT / "validation/retrocasts/fresh_cases.json").read_text())
+    seals = {x["case_id"]: x for x in fresh["sealed_places"]}
+    assert seals["spokane_boca_2022"]["geoid"] == "5367000"
+    assert seals["montana_sb323_duplexes_2023"]["state"] == seals["montana_sb528_adu_2023"]["state"] == "30"
     assert "validation/no_inspection.json" in (ROOT / "cli/no-inspection.ts").read_text()
 
 
-def test_all_states_health_rows_are_pass_fail_only():
+def test_one_list_shared_with_typescript_on_the_fixture(monkeypatch):
+    _fixture(monkeypatch)
+    assert no_inspection.masked_fips() == frozenset({"53", "37", "26", "30"})
+    assert no_inspection.is_masked("53063") and not no_inspection.is_masked("42003")
+    assert "GLASSBOX_NO_INSPECTION_FILE" in (ROOT / "cli/no-inspection.ts").read_text()
+
+
+def test_all_states_health_rows_are_pass_fail_only(monkeypatch):
+    _fixture(monkeypatch)
     probs = all_states.problems(_run(SENTINEL))
     assert _leaks(json.dumps(probs)), "control: raw problems quote the sentinel"
     for st in ("53", "37", "26", "30"):
@@ -59,6 +76,7 @@ def test_committed_health_file_is_masked():
 
 
 def test_scorecard_masks_health_problems(monkeypatch):
+    _fixture(monkeypatch)
     health = {"passed": 49, "total": 51, "states": {
         "53": {"ok": False, "seconds": 1.0, "problems": [f"negative baseline p10 {SENTINEL}"]},
         "42": {"ok": False, "seconds": 1.0, "problems": ["negative baseline p10 -5"]}}}
@@ -76,7 +94,8 @@ def _write_runs(d: Path, value: float) -> None:
         (d / f"run_{st}.json").write_text(json.dumps({"run_id": "x", "baseline": {"five_year_total": {"p50": value if st == "53" else 1.0}}, "extra": value}))
 
 
-def test_golden_diff_tools_never_print_masked_values(tmp_path):
+def test_golden_diff_tools_never_print_masked_values(tmp_path, monkeypatch):
+    _fixture(monkeypatch)  # the subprocesses inherit it
     before, after = tmp_path / "before", tmp_path / "after"
     _write_runs(before, 1.0)
     _write_runs(after, -SENTINEL)
@@ -92,7 +111,7 @@ def test_golden_diff_tools_never_print_masked_values(tmp_path):
     assert _leaks(json.dumps(doc["states"]["run_42"]))  # control: other states keep values
 
 
-def test_golden_stored_summaries_are_masked():
+def test_golden_stored_summaries_are_masked_while_the_rule_holds():
     for mode in ("live", "fixtures"):
         for f in sorted((ROOT / "validation/golden" / mode).glob("run_*.json")):
             g = json.loads(f.read_text())
@@ -122,7 +141,11 @@ def test_other_report_generators_read_no_masked_production_runs():
 
 def test_committed_records_attach_no_number_to_a_masked_state():
     # tools/no_inspection_scan.py: every masked-state-plus-number hit in the records is a listed non-production use.
+    # D-284: once the rule is lifted nothing is masked and the scan says so (its matcher stays tested below).
     from tools import no_inspection_scan as scan
+    if not no_inspection.masked_fips():
+        assert scan.main() == 0
+        return
     allowed = set(json.loads(scan.ALLOWED_FILE.read_text())["allowed"])
     unlisted = [h for h in scan.hits() if h not in allowed]  # signatures are digit-masked: no value can print
     assert not unlisted, f"{len(unlisted)} unlisted masked-state number(s); run tools/no_inspection_scan.py"

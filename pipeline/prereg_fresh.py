@@ -26,6 +26,12 @@ What:   Raleigh (raleigh_missing_middle_2021) and Grand Rapids (grand_rapids_hou
                           (`pipeline.retrocast prereg`, same commit), commits and pushes them, writes the copy-ready
                           email for Paul (commit hash, branch, push time, path, P10/P50/P90, SHA-256) and stamps each
                           pre-registration (`pipeline.retrocast timestamp`), then commits and pushes the proofs.
+          stage --model T (D-280) the same gates, model runs and checks as `run`; then the two prereg.json files and the
+                          email for Paul are moved to outputs/prereg_fresh/<T>/staged/ with a manifest of their SHA-256s;
+                          nothing is committed, pushed or stamped (`make prereg-fresh-stage MODEL=T`).
+          publish --model T --approved <sha256> (D-280) no model run: refuses unless the staged manifest's SHA-256 is the
+                          approved one, it was staged at this freeze commit and every staged file still matches; then
+                          commits, pushes and stamps exactly those files as `run` does (`make prereg-fresh-publish`).
           dry-run         the same `run` on a synthetic repository (synthetic cases, tables and forecasts; no real
                           county, no network), twice, and checks the two results are byte-identical.
 Why:    The fresh score must test the final model (D-078) and be able to fail (D-083); one scripted command removes
@@ -685,8 +691,49 @@ def email_text(model: str, tag_commit: str, branch: str, pushed_at: str, regs: l
     return "\n".join(lines)
 
 
-def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trailer: str | None = None) -> dict:
-    """The freeze-time command. Every gate runs before the first model run; see the module docstring."""
+STAGED = "staged"  # D-280: <work>/staged holds what a publish will push, outside the tree
+
+
+def _staged_dir(model: str) -> Path:
+    return _root() / WORK_DIR / str(model) / STAGED
+
+
+def verify_staged(model: str, approved: str | None, head: str) -> dict:
+    """D-280: the staged manifest's SHA-256 is the one Paul approved, it was staged from this freeze commit, and every
+    staged file still has the SHA-256 the manifest records. Returns the manifest."""
+    d = _staged_dir(model)
+    man_path = d / "manifest.json"
+    if not man_path.exists():
+        raise Refused(f"nothing staged for {model}: run `make prereg-fresh-stage MODEL={model}` first")
+    if not approved or not re.fullmatch(r"[0-9a-f]{64}", approved):
+        raise Refused("publish needs --approved <the staged manifest's full SHA-256, as Paul approved it>")
+    if sha256_file(man_path) != approved:
+        raise Refused(f"the staged manifest's SHA-256 {sha256_file(man_path)[:16]}... is not the approved {approved[:16]}...: nothing published")
+    man = json.loads(man_path.read_text())
+    if man.get("model") != model or man.get("freeze_commit") != head:
+        raise Refused(f"the staged files were made from {man.get('model')} at {str(man.get('freeze_commit'))[:8]}, not {model} at {head[:8]}")
+    want_files = {f"{c}/prereg.json" for c in CASE_IDS} | {"email_draft.txt"}
+    if set(man.get("files", {})) != want_files or man.get("tree_paths") != {c: f"validation/retrocasts/{c}/prereg.json" for c in CASE_IDS}:
+        raise Refused("the staged manifest does not list exactly the two pre-registrations and the email draft: nothing published")
+    branch = _git("symbolic-ref", "--short", "HEAD")
+    if man.get("branch") != branch:
+        raise Refused(f"the staged files were made on branch {man.get('branch')}, not {branch}: check out the staged branch")
+    for rel, want in man["files"].items():
+        f = d / rel
+        if not f.exists() or sha256_file(f) != want:
+            raise Refused(f"staged file {rel} is missing or changed since staging (SHA-256 differs from the approved manifest): nothing published")
+    return man
+
+
+def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trailer: str | None = None, mode: str = "run",
+        approved: str | None = None) -> dict:
+    """The freeze-time command. Every gate runs before the first model run; see the module docstring.
+    D-280 modes: "run" (pre-register, commit, push, stamp: the original one step), "stage" (the same model runs and
+    checks, then the files to be pushed and the email for Paul are moved out of the tree with their SHA-256s, nothing
+    committed or pushed), "publish" (no model run: the staged files, refused unless the staged manifest's SHA-256 is
+    the one Paul approved and every file still matches it, are committed, pushed and stamped as "run" does)."""
+    if mode not in ("run", "stage", "publish"):
+        raise Refused(f"mode {mode!r}")
     now = now or (lambda: dt.datetime.now(dt.timezone.utc))
     prereg_fn, timestamp_fn = prereg_fn or _default_prereg, timestamp_fn or _default_timestamp
     head = gate_model_tag(model)
@@ -705,19 +752,26 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
         gate_v2(c, records[c["id"]], model, now().date().isoformat())
     work = _root() / WORK_DIR / str(model)
     hold = work / "hold"
-    earlier = sorted(str(x.relative_to(_root())) for x in (_root() / WORK_DIR).glob("*/prereg_*.log")) + \
-        sorted(str(x.relative_to(_root())) for x in (_root() / WORK_DIR).glob("*/hold"))
-    if earlier:
-        raise Refused("an earlier pre-registration attempt left files (a forecast may already exist): "
-                      f"{', '.join(earlier)}; report it to Paul and move them aside by hand before re-running (D-083: pre-registered once)")
-    # Both cases from the same commit: prereg refuses a dirty validation/, so each file is held aside until both exist.
-    for case_id in CASE_IDS:
-        prereg_fn(case_id, work / f"prereg_{case_id}.log")
-        p = R.CASE_OUT / case_id / "prereg.json"
-        if not p.exists():
-            raise Refused(f"{case_id}: prereg wrote no prereg.json")
-        (hold / case_id).mkdir(parents=True)
-        shutil.move(p, hold / case_id / "prereg.json")
+    if mode == "publish":  # no model run: the approved staged files go into the hold
+        man = verify_staged(model, approved, head)
+        for case_id in CASE_IDS:
+            (hold / case_id).mkdir(parents=True)
+            shutil.copyfile(_staged_dir(model) / case_id / "prereg.json", hold / case_id / "prereg.json")
+    else:
+        earlier = sorted(str(x.relative_to(_root())) for x in (_root() / WORK_DIR).glob("*/prereg_*.log")) + \
+            sorted(str(x.relative_to(_root())) for x in (_root() / WORK_DIR).glob("*/hold")) + \
+            sorted(str(x.relative_to(_root())) for x in (_root() / WORK_DIR).glob(f"*/{STAGED}"))
+        if earlier:
+            raise Refused("an earlier pre-registration attempt left files (a forecast may already exist): "
+                          f"{', '.join(earlier)}; report it to Paul and move them aside by hand before re-running (D-083: pre-registered once)")
+        # Both cases from the same commit: prereg refuses a dirty validation/, so each file is held aside until both exist.
+        for case_id in CASE_IDS:
+            prereg_fn(case_id, work / f"prereg_{case_id}.log")
+            p = R.CASE_OUT / case_id / "prereg.json"
+            if not p.exists():
+                raise Refused(f"{case_id}: prereg wrote no prereg.json")
+            (hold / case_id).mkdir(parents=True)
+            shutil.move(p, hold / case_id / "prereg.json")
     regs = []
     for case_id in CASE_IDS:
         p = R.CASE_OUT / case_id / "prereg.json"
@@ -735,9 +789,34 @@ def run(model: str | None, *, prereg_fn=None, timestamp_fn=None, now=None, trail
                 and pre["registration_v2"] == v2_fields(R.load_case(case_id), records[case_id]["tables"], pre["registration_v2"].get("registered"), model)}.items() if not ok]
         if problems:
             raise Refused(f"{case_id}: pre-registration check failed ({', '.join(problems)}); nothing committed")
+        if mode == "publish" and sha256_file(p) != man["files"][f"{case_id}/prereg.json"]:  # D-280: what is committed is what was approved
+            raise Refused(f"{case_id}: the file to commit differs from the approved staged file: nothing committed")
         regs.append({"case_id": case_id, "path": str(p.relative_to(_root())), "sha256": sha256_file(p), "forecast_80pct": pre["forecast_80pct"],
                      "effect_spec": effect_spec, "effect_donors": donors[case_id]})
     shutil.rmtree(hold)
+    if mode == "stage":  # D-280: out of the tree with their SHA-256s; nothing committed or pushed
+        d = _staged_dir(model)
+        files = {}
+        for r in regs:
+            (d / r["case_id"]).mkdir(parents=True)
+            shutil.move(_root() / r["path"], d / r["case_id"] / "prereg.json")
+            files[f"{r['case_id']}/prereg.json"] = r["sha256"]
+        (d / "email_draft.txt").write_text(email_text(model, head, branch, "(set when published)",
+                                                      [{**r, "commit": "(set when published)"} for r in regs]))
+        files["email_draft.txt"] = sha256_file(d / "email_draft.txt")
+        if _git("status", "--porcelain"):  # before the manifest, so a failed stage leaves nothing that looks approvable
+            raise Refused("staging left the tree changed: nothing may be committed by staging; no manifest written")
+        (d / "manifest.json").write_text(json.dumps({"model": model, "freeze_commit": head, "branch": branch,
+                                                    "staged_at": now().isoformat(timespec="seconds"), "decision": "D-280",
+                                                    "tree_paths": {r["case_id"]: r["path"] for r in regs},
+                                                    "effect_spec": effect_spec, "effect_donors": donors, "files": files}, indent=1) + "\n")
+        summary = {"model": model, "freeze_commit": head, "staged": str(d.relative_to(_root())),
+                   "manifest": str((d / "manifest.json").relative_to(_root())), "manifest_sha256": sha256_file(d / "manifest.json"),
+                   "files": files, "effect_spec": effect_spec, "effect_donors": donors,
+                   "publish": f"make prereg-fresh-publish MODEL={model} APPROVED=<manifest_sha256, after Paul's approval>"}
+        print(json.dumps(summary, indent=1))
+        print(f"{d.relative_to(_root())}/email_draft.txt holds the forecast ranges for Paul only; do not print it (D-157).")
+        return summary
     day = now().date().isoformat()
     _ai_log_row(day, f"Pre-registered {', '.join(CASE_IDS)} from {model} with `make prereg-fresh`", "freeze gates passed; prereg.json fresh fields checked")
     commit = _commit([r["path"] for r in regs] + ["docs/AI-USE-LOG.md"],
@@ -1016,6 +1095,12 @@ def main() -> int:
     r = sub.add_parser("run")
     r.add_argument("--model", default="")
     r.add_argument("--trailer", default=os.environ.get("PREREG_FRESH_TRAILER") or None)
+    st = sub.add_parser("stage")
+    st.add_argument("--model", default="")
+    pb = sub.add_parser("publish")
+    pb.add_argument("--model", default="")
+    pb.add_argument("--approved", default="")
+    pb.add_argument("--trailer", default=os.environ.get("PREREG_FRESH_TRAILER") or None)
     d = sub.add_parser("dry-run")
     d.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -1034,6 +1119,12 @@ def main() -> int:
         return 0
     if args.command == "run":
         run(args.model, trailer=args.trailer)
+        return 0
+    if args.command == "stage":
+        run(args.model, mode="stage")
+        return 0
+    if args.command == "publish":
+        run(args.model, trailer=args.trailer, mode="publish", approved=args.approved)
         return 0
     base = Path(args.out) if args.out else Path(tempfile.mkdtemp(prefix="prereg_fresh_dry_"))
     res = dry_run(base)

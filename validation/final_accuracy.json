@@ -1,0 +1,933 @@
+{
+ "description": "Accuracy on the locked ~20% test set, scored once after tuning (D-057). These are the published accuracy figures.",
+ "freeze_tag": "model-freeze-3",
+ "locked_counts": {
+  "eligible_lots": 94,
+  "lot_room": 91,
+  "sibling_zoning": 18,
+  "fees": 8,
+  "adu_uptake": 21,
+  "demand": 390
+ },
+ "eligible_lots": {
+  "all": {
+   "n": 49,
+   "typical_abs": 0.0364,
+   "rmse": 0.1247,
+   "p10": -0.1487,
+   "p90": 0.0864,
+   "worst": [
+    {
+     "county": "Nantucket, MA",
+     "class": "suburban",
+     "error": -0.523
+    },
+    {
+     "county": "Queens, NY",
+     "class": "urban",
+     "error": -0.3565
+    },
+    {
+     "county": "Washington, IN",
+     "class": "rural",
+     "error": -0.2925
+    }
+   ]
+  },
+  "rural": {
+   "n": 25,
+   "typical_abs": 0.0507,
+   "rmse": 0.1067,
+   "p10": -0.1623,
+   "p90": 0.1485,
+   "worst": [
+    {
+     "county": "Washington, IN",
+     "class": "rural",
+     "error": -0.2925
+    },
+    {
+     "county": "Adams, WA",
+     "class": "rural",
+     "error": 0.1932
+    },
+    {
+     "county": "Ashtabula, OH",
+     "class": "rural",
+     "error": -0.1694
+    }
+   ]
+  },
+  "suburban": {
+   "n": 21,
+   "typical_abs": 0.0251,
+   "rmse": 0.1269,
+   "p10": -0.1132,
+   "p90": 0.0538,
+   "worst": [
+    {
+     "county": "Nantucket, MA",
+     "class": "suburban",
+     "error": -0.523
+    },
+    {
+     "county": "Wayne, OH",
+     "class": "suburban",
+     "error": -0.1432
+    },
+    {
+     "county": "Wayne, IN",
+     "class": "suburban",
+     "error": -0.1132
+    }
+   ]
+  },
+  "urban": {
+   "n": 3,
+   "typical_abs": 0.0864,
+   "rmse": 0.2157,
+   "p10": -0.3565,
+   "p90": 0.0864,
+   "worst": [
+    {
+     "county": "Queens, NY",
+     "class": "urban",
+     "error": -0.3565
+    },
+    {
+     "county": "Montgomery, MD",
+     "class": "urban",
+     "error": 0.0864
+    },
+    {
+     "county": "Cuyahoga, OH",
+     "class": "urban",
+     "error": 0.0707
+    }
+   ]
+  }
+ },
+ "lot_room": {
+  "all": {
+   "n": 43,
+   "typical_abs": 0.0209,
+   "rmse": 0.0314,
+   "p10": -0.0379,
+   "p90": 0.0355,
+   "worst": [
+    {
+     "county": "Ross, OH",
+     "class": "rural",
+     "error": -0.0799
+    },
+    {
+     "county": "Norfolk, MA",
+     "class": "suburban",
+     "error": 0.0603
+    },
+    {
+     "county": "Middlesex, MA",
+     "class": "urban",
+     "error": 0.0589
+    }
+   ]
+  },
+  "rural": {
+   "n": 24,
+   "typical_abs": 0.015,
+   "rmse": 0.0276,
+   "p10": -0.0379,
+   "p90": 0.017,
+   "worst": [
+    {
+     "county": "Ross, OH",
+     "class": "rural",
+     "error": -0.0799
+    },
+    {
+     "county": "Tuscarawas, OH",
+     "class": "rural",
+     "error": -0.0401
+    },
+    {
+     "county": "Jefferson, WA",
+     "class": "rural",
+     "error": -0.0379
+    }
+   ]
+  },
+  "suburban": {
+   "n": 17,
+   "typical_abs": 0.0224,
+   "rmse": 0.034,
+   "p10": -0.0224,
+   "p90": 0.0366,
+   "worst": [
+    {
+     "county": "Norfolk, MA",
+     "class": "suburban",
+     "error": 0.0603
+    },
+    {
+     "county": "Worcester, MA",
+     "class": "suburban",
+     "error": 0.0562
+    },
+    {
+     "county": "Tippecanoe, IN",
+     "class": "suburban",
+     "error": -0.0561
+    }
+   ]
+  },
+  "urban": {
+   "n": 2,
+   "typical_abs": 0.0589,
+   "rmse": 0.0468,
+   "p10": 0.0301,
+   "p90": 0.0589,
+   "worst": [
+    {
+     "county": "Middlesex, MA",
+     "class": "urban",
+     "error": 0.0589
+    },
+    {
+     "county": "Greater Bridgeport Planning Region, CT",
+     "class": "urban",
+     "error": 0.0301
+    }
+   ]
+  }
+ },
+ "sibling_zoning": {
+  "summary": {
+   "all": {
+    "n": 10,
+    "typical_abs": 0.289,
+    "rmse": 0.3257,
+    "p10": -0.555,
+    "p90": 0.321
+   },
+   "county": {
+    "n": 9,
+    "typical_abs": 0.26,
+    "rmse": 0.3262,
+    "p10": -0.555,
+    "p90": 0.26
+   },
+   "town": {
+    "n": 1,
+    "typical_abs": 0.321,
+    "rmse": 0.321,
+    "p10": 0.321,
+    "p90": 0.321
+   }
+  },
+  "errors": [
+   {
+    "key": "42045",
+    "place": "Delaware County",
+    "state": "PA",
+    "unit": "county",
+    "actual": 0.73,
+    "predicted": 0.748,
+    "error": -0.018,
+    "test": "locked, same-state median"
+   },
+   {
+    "key": "42001",
+    "place": "Adams County",
+    "state": "PA",
+    "unit": "county",
+    "actual": 0.712,
+    "predicted": 0.748,
+    "error": -0.036,
+    "test": "locked, same-state median"
+   },
+   {
+    "key": "42025",
+    "place": "Carbon County",
+    "state": "PA",
+    "unit": "county",
+    "actual": 0.828,
+    "predicted": 0.748,
+    "error": 0.08,
+    "test": "locked, same-state median"
+   },
+   {
+    "key": "53023",
+    "place": "Garfield County",
+    "state": "WA",
+    "unit": "county",
+    "actual": 0.663,
+    "predicted": 0.643,
+    "error": 0.02,
+    "test": "locked, same-state median"
+   },
+   {
+    "key": "53025",
+    "place": "Grant County",
+    "state": "WA",
+    "unit": "county",
+    "actual": 0.022,
+    "predicted": 0.643,
+    "error": -0.621,
+    "test": "locked, same-state median"
+   },
+   {
+    "key": "53041",
+    "place": "Lewis County",
+    "state": "WA",
+    "unit": "county",
+    "actual": 0.966,
+    "predicted": 0.643,
+    "error": 0.323,
+    "test": "locked, same-state median"
+   },
+   {
+    "key": "53043",
+    "place": "Lincoln County",
+    "state": "WA",
+    "unit": "county",
+    "actual": 0.354,
+    "predicted": 0.643,
+    "error": -0.289,
+    "test": "locked, same-state median"
+   },
+   {
+    "key": "53055",
+    "place": "San Juan County",
+    "state": "WA",
+    "unit": "county",
+    "actual": 0.903,
+    "predicted": 0.643,
+    "error": 0.26,
+    "test": "locked, same-state median"
+   },
+   {
+    "key": "53061",
+    "place": "Snohomish County",
+    "state": "WA",
+    "unit": "county",
+    "actual": 0.088,
+    "predicted": 0.643,
+    "error": -0.555,
+    "test": "locked, same-state median"
+   },
+   {
+    "key": "33017:Somersworth",
+    "place": "Somersworth",
+    "state": "NH",
+    "unit": "town",
+    "actual": 0.794,
+    "predicted": 0.473,
+    "error": 0.321,
+    "test": "locked, same-state median"
+   }
+  ]
+ },
+ "fees": {
+  "complete": [
+   {
+    "municipality": "Bellefonte Borough",
+    "state": "42",
+    "class": "rural",
+    "actual": 3642.05,
+    "estimate": 12939,
+    "error_usd": -9297
+   },
+   {
+    "municipality": "Austin, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 18168.0,
+    "estimate": 12333,
+    "error_usd": 5835
+   },
+   {
+    "municipality": "Georgetown, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 11170.0,
+    "estimate": 12333,
+    "error_usd": -1163
+   },
+   {
+    "municipality": "Buda, TX",
+    "state": "48",
+    "class": "suburban",
+    "actual": 10214.0,
+    "estimate": 12333,
+    "error_usd": -2119
+   }
+  ],
+  "partial": [
+   {
+    "municipality": "Allentown",
+    "state": "42",
+    "class": "suburban",
+    "actual": 4537.43,
+    "estimate": 12077,
+    "error_usd": -7539,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Weatherly Borough",
+    "state": "42",
+    "class": "suburban",
+    "actual": 1614.5,
+    "estimate": 12077,
+    "error_usd": -10462,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "Palmer Township",
+    "state": "42",
+    "class": "suburban",
+    "actual": 9086.5,
+    "estimate": 12077,
+    "error_usd": -2990,
+    "estimate_below_known_lower_bound": false
+   },
+   {
+    "municipality": "City of Lancaster",
+    "state": "42",
+    "class": "suburban",
+    "actual": 904.5,
+    "estimate": 12077,
+    "error_usd": -11172,
+    "estimate_below_known_lower_bound": false
+   }
+  ]
+ },
+ "adu_uptake": {
+  "decision": "D-229 (item 11; the D-082 set)",
+  "freeze_tag": "model-freeze-3",
+  "rule": {
+   "decision": "D-229 (2026-10-19), stated before the set is scored",
+   "band": [
+    0.5,
+    2
+   ],
+   "rule": "pass if pooled observed ÷ estimated ADU permits over every final-test county-year lies within [0.5, 2.0], the band fixed for ADU uptake before any result (D-051, cli/adu-transfer.ts)",
+   "also_reported": "by county: actual, estimated and log error; median signed and absolute log error beside the hide-one-county tuning figure (no gate)",
+   "scorer": "node cli/calibrate-sigma.ts --final-test (run only by make final-accuracy, after the model-freeze-<n> tag)",
+   "approved": {
+    "by": "Paul",
+    "on": "2026-10-19",
+    "before_scoring": true,
+    "ruling": "Approve the locked ADU pass band of 0.5–2.0 as pre-registered.",
+    "decision": "D-232"
+   }
+  },
+  "method": "the adopted ADU uptake method (σ from the single-level fit, uptake level per county type, home-value β; E-015, D-051, D-057) fitted on every tuning row, then estimated for each final-test county-year; nothing is refitted on the test rows",
+  "test_set": {
+   "counties": [
+    "Fresno",
+    "Glenn",
+    "Imperial",
+    "Inyo",
+    "Kern",
+    "Lake",
+    "Madera",
+    "Marin",
+    "Mendocino",
+    "Merced",
+    "Monterey",
+    "Orange",
+    "San Bernardino",
+    "San Luis Obispo",
+    "Santa Clara",
+    "Santa Cruz",
+    "Siskiyou",
+    "Solano",
+    "Stanislaus",
+    "Ventura",
+    "Yuba"
+   ],
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "all_counties_years": [
+    2024,
+    2025
+   ],
+   "county_years_scored": 184,
+   "county_years_in_the_table": 185,
+   "years_in_the_table": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "not_scored": [
+    {
+     "county": "Sierra",
+     "year": 2024,
+     "reason": "no ACS median gross rent"
+    }
+   ],
+   "every_test_county_year_in_the_data_scored": false
+  },
+  "sigma": 0.57,
+  "beta": 1.5,
+  "pooled": {
+   "actual": 82986,
+   "estimated": 120663,
+   "observed_over_estimated": 0.688
+  },
+  "pass": true,
+  "by_county": [
+   {
+    "county": "Alameda",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 1957,
+    "estimated": 4124,
+    "log_error": -0.745
+   },
+   {
+    "county": "Amador",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 13,
+    "estimated": 25,
+    "log_error": -0.648
+   },
+   {
+    "county": "Butte",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 119,
+    "estimated": 145,
+    "log_error": -0.193
+   },
+   {
+    "county": "Calaveras",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 11,
+    "estimated": 25,
+    "log_error": -0.788
+   },
+   {
+    "county": "Colusa",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 6,
+    "estimated": 4,
+    "log_error": 0.461
+   },
+   {
+    "county": "Contra Costa",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 1101,
+    "estimated": 2762,
+    "log_error": -0.919
+   },
+   {
+    "county": "Del Norte",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 46,
+    "estimated": 4,
+    "log_error": 2.453
+   },
+   {
+    "county": "El Dorado",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 197,
+    "estimated": 102,
+    "log_error": 0.652
+   },
+   {
+    "county": "Fresno",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 660,
+    "estimated": 1200,
+    "log_error": -0.598
+   },
+   {
+    "county": "Glenn",
+    "class": "not urban",
+    "county_years": 3,
+    "actual": 7,
+    "estimated": 12,
+    "log_error": -0.47
+   },
+   {
+    "county": "Humboldt",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 128,
+    "estimated": 97,
+    "log_error": 0.276
+   },
+   {
+    "county": "Imperial",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 667,
+    "estimated": 222,
+    "log_error": 1.099
+   },
+   {
+    "county": "Inyo",
+    "class": "not urban",
+    "county_years": 6,
+    "actual": 52,
+    "estimated": 25,
+    "log_error": 0.71
+   },
+   {
+    "county": "Kern",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 996,
+    "estimated": 1257,
+    "log_error": -0.233
+   },
+   {
+    "county": "Kings",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 27,
+    "estimated": 25,
+    "log_error": 0.095
+   },
+   {
+    "county": "Lake",
+    "class": "not urban",
+    "county_years": 5,
+    "actual": 41,
+    "estimated": 88,
+    "log_error": -0.754
+   },
+   {
+    "county": "Lassen",
+    "class": "not urban",
+    "county_years": 1,
+    "actual": 4,
+    "estimated": 1,
+    "log_error": 0.862
+   },
+   {
+    "county": "Los Angeles",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 26925,
+    "estimated": 14034,
+    "log_error": 0.652
+   },
+   {
+    "county": "Madera",
+    "class": "not urban",
+    "county_years": 5,
+    "actual": 80,
+    "estimated": 124,
+    "log_error": -0.436
+   },
+   {
+    "county": "Marin",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 1199,
+    "estimated": 3769,
+    "log_error": -1.145
+   },
+   {
+    "county": "Mariposa",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 14,
+    "estimated": 17,
+    "log_error": -0.171
+   },
+   {
+    "county": "Mendocino",
+    "class": "not urban",
+    "county_years": 6,
+    "actual": 195,
+    "estimated": 436,
+    "log_error": -0.803
+   },
+   {
+    "county": "Merced",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 136,
+    "estimated": 347,
+    "log_error": -0.934
+   },
+   {
+    "county": "Modoc",
+    "class": "not urban",
+    "county_years": 1,
+    "actual": 2,
+    "estimated": 1,
+    "log_error": 0.58
+   },
+   {
+    "county": "Mono",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 21,
+    "estimated": 16,
+    "log_error": 0.253
+   },
+   {
+    "county": "Monterey",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 1988,
+    "estimated": 2828,
+    "log_error": -0.352
+   },
+   {
+    "county": "Napa",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 225,
+    "estimated": 166,
+    "log_error": 0.306
+   },
+   {
+    "county": "Nevada",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 121,
+    "estimated": 49,
+    "log_error": 0.89
+   },
+   {
+    "county": "Orange",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 10148,
+    "estimated": 24108,
+    "log_error": -0.865
+   },
+   {
+    "county": "Placer",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 366,
+    "estimated": 655,
+    "log_error": -0.582
+   },
+   {
+    "county": "Plumas",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 16,
+    "estimated": 22,
+    "log_error": -0.328
+   },
+   {
+    "county": "Riverside",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 2106,
+    "estimated": 2313,
+    "log_error": -0.094
+   },
+   {
+    "county": "Sacramento",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 1178,
+    "estimated": 1187,
+    "log_error": -0.007
+   },
+   {
+    "county": "San Benito",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 82,
+    "estimated": 82,
+    "log_error": 0.005
+   },
+   {
+    "county": "San Bernardino",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 5074,
+    "estimated": 6896,
+    "log_error": -0.307
+   },
+   {
+    "county": "San Diego",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 7686,
+    "estimated": 5690,
+    "log_error": 0.301
+   },
+   {
+    "county": "San Francisco",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 402,
+    "estimated": 487,
+    "log_error": -0.191
+   },
+   {
+    "county": "San Joaquin",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 402,
+    "estimated": 363,
+    "log_error": 0.102
+   },
+   {
+    "county": "San Luis Obispo",
+    "class": "not urban",
+    "county_years": 6,
+    "actual": 1385,
+    "estimated": 1864,
+    "log_error": -0.297
+   },
+   {
+    "county": "San Mateo",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 1317,
+    "estimated": 1116,
+    "log_error": 0.165
+   },
+   {
+    "county": "Santa Barbara",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 1866,
+    "estimated": 491,
+    "log_error": 1.335
+   },
+   {
+    "county": "Santa Clara",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 7295,
+    "estimated": 28330,
+    "log_error": -1.357
+   },
+   {
+    "county": "Santa Cruz",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 1124,
+    "estimated": 3747,
+    "log_error": -1.204
+   },
+   {
+    "county": "Shasta",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 115,
+    "estimated": 34,
+    "log_error": 1.2
+   },
+   {
+    "county": "Siskiyou",
+    "class": "not urban",
+    "county_years": 4,
+    "actual": 12,
+    "estimated": 14,
+    "log_error": -0.155
+   },
+   {
+    "county": "Solano",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 658,
+    "estimated": 2315,
+    "log_error": -1.257
+   },
+   {
+    "county": "Sonoma",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 528,
+    "estimated": 1134,
+    "log_error": -0.764
+   },
+   {
+    "county": "Stanislaus",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 853,
+    "estimated": 1859,
+    "log_error": -0.779
+   },
+   {
+    "county": "Sutter",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 26,
+    "estimated": 15,
+    "log_error": 0.569
+   },
+   {
+    "county": "Tehama",
+    "class": "not urban",
+    "county_years": 1,
+    "actual": 20,
+    "estimated": 13,
+    "log_error": 0.44
+   },
+   {
+    "county": "Tulare",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 234,
+    "estimated": 119,
+    "log_error": 0.672
+   },
+   {
+    "county": "Tuolumne",
+    "class": "not urban",
+    "county_years": 2,
+    "actual": 8,
+    "estimated": 31,
+    "log_error": -1.316
+   },
+   {
+    "county": "Ventura",
+    "class": "urban",
+    "county_years": 6,
+    "actual": 2934,
+    "estimated": 5623,
+    "log_error": -0.65
+   },
+   {
+    "county": "Yolo",
+    "class": "urban",
+    "county_years": 2,
+    "actual": 159,
+    "estimated": 171,
+    "log_error": -0.074
+   },
+   {
+    "county": "Yuba",
+    "class": "not urban",
+    "county_years": 6,
+    "actual": 54,
+    "estimated": 81,
+    "log_error": -0.401
+   }
+  ],
+  "median_log_error": -0.191,
+  "median_abs_log_error": 0.582,
+  "hide_one_county_typical_abs_log_error_for_comparison": 0.513
+ },
+ "demand": "no observable truth yet (D-057)"
+}

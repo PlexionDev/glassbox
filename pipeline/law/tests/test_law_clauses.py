@@ -38,9 +38,15 @@ def test_tags_reform_type_function_and_parameters():
     assert clauses.tag("Nothing here concerns housing.")["reform_type"] == "other"
 
 
-def test_clause_text_is_verbatim_and_masked_states_get_no_lever():
+def test_clause_text_is_verbatim_and_masked_states_get_no_lever(monkeypatch):
+    from pipeline import no_inspection
     text = "Sec. 3. (1) A city must provide by ordinance for middle housing on all lots. (2) A city may not require parking for an accessory dwelling unit."
     prov = {"snapshot_date": "2026-10-18", "source_id": "wa_leg", "source_url": "https://lawfilesext.leg.wa.gov/x.pdf", "terms_ref": "pipeline/law/sources.json#wa_leg", "confidence": "official_text"}
+    # live rule lifted (D-284): Washington gets its lever mapping
+    live = clauses.records("WA", "WA:2023:HB1", "", text, "wa", 2023, True, prov)
+    assert live[0]["lever"] == "missing_middle" and "lever_note" not in live[0]
+    # the masking machinery, on the fixture rule (the D-157 list as it stood)
+    monkeypatch.setenv(no_inspection.RULE_ENV, str(Path(__file__).resolve().parents[3] / "tests/fixtures/no_inspection_fixture.json"))
     for jur, lever_expected in (("WA", None), ("OR", "missing_middle")):
         recs = clauses.records(jur, f"{jur}:2023:HB1", "", text, "wa", 2023, True, prov)
         assert len(recs) == 2 and all(r["text"] in text for r in recs)
@@ -57,6 +63,9 @@ def test_line_numbers_and_code_pages():
 
 
 def test_reference_fixtures_are_reproducible(tmp_path, monkeypatch):
+    from pipeline import no_inspection
+    # the reference fixtures were built under the D-157 rule (WA and MT with no lever mapping): rebuilt on the fixture rule
+    monkeypatch.setenv(no_inspection.RULE_ENV, str(Path(__file__).resolve().parents[3] / "tests/fixtures/no_inspection_fixture.json"))
     out = states.FIXTURE_OUT
     committed = {p.name: p.read_text() for p in out.glob("snapshot_*_fixture.json")}
     monkeypatch.setattr(states, "FIXTURE_OUT", tmp_path)

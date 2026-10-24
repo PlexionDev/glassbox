@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import re
 
+from pipeline import no_inspection
+
 # Reform types (schema reform_type), first match wins; patterns are case-insensitive.
 REFORM_RULES: list[tuple[str, str]] = [
     ("adu", r"accessory dwelling|accessory residential unit|\bADUs?\b"),
@@ -178,7 +180,9 @@ def clauses_from(text: str, style: str, keep_all: bool = False) -> list[dict]:
     return out
 
 
-MASKED = {"WA", "MT", "NC", "MI"}  # D-157 (validation/no_inspection.json): model outputs only; law text may be collected
+def masked() -> set[str]:
+    """D-157 states (validation/no_inspection.json, read each call; lifted D-284): model outputs only; law text may be collected."""
+    return {s["abbr"] for s in no_inspection.rule()["states"]}
 
 
 def records(jur: str, source_id: str, section_prefix: str, text: str, style: str, year: int, enacted: bool, provenance: dict,
@@ -186,14 +190,15 @@ def records(jur: str, source_id: str, section_prefix: str, text: str, style: str
     """Clause records (schema clause) for one source record. `source_id` is the snapshot record the text comes from;
     `provenance` is that record's (copied, with a clause note). Masked states get no lever mapping (D-157)."""
     out = []
+    is_masked = jur in masked()
     for c in clauses_from(text, style, keep_all):
         label = f"{section_prefix} {c['label']}".strip() if c["label"] != "whole section" or not section_prefix else section_prefix
         rec = {"id": f"{source_id}:{label}", "text": c["text"], "source": source_id, "section": label, "jurisdiction": jur, "year": year,
                "enacted": enacted, "reform_type": c["reform_type"], "function": c["function"], "parameters": c["parameters"],
-               "lever": None if jur in MASKED else c["lever"],
+               "lever": None if is_masked else c["lever"],
                "provenance": {**provenance, "confidence": "derived_from_official_text",
                               "confidence_note": "text verbatim from the source record; reform type, function, parameters and lever by the rules in pipeline/law/clauses.py" + (f"; {note}" if note else "")}}
-        if jur in MASKED:
+        if is_masked:
             rec["lever_note"] = "no lever mapping: D-157 no-inspection state (model outputs masked until the fresh cases are scored)"
         if "split_note" in c:
             rec["split_note"] = c["split_note"]

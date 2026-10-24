@@ -1800,8 +1800,8 @@
      "horizon": "case window",
      "breakdown": "Raleigh, Grand Rapids",
      "source": "validation/retrocasts/fresh_cases.json",
-     "n_obs": 0,
-     "n_independent_cases": 0,
+     "n_obs": 2,
+     "n_independent_cases": 2,
      "n_folds": null,
      "coverage_80": null,
      "ci95_80": null,
@@ -3887,23 +3887,36 @@
    "id": 6,
    "name": "Blind tests",
    "target": "Raleigh and Grand Rapids pass their pre-registered rules (D-083)",
-   "status": "not yet measurable",
+   "status": "not met",
    "cases": [
     {
      "case": "raleigh_missing_middle_2021",
      "status_text": "scored fresh case; not pre-registered; outcomes unopened",
-     "prereg_exists": false,
-     "score_exists": false
+     "prereg_exists": true,
+     "score_exists": true,
+     "verdict": "fail",
+     "failed_checks": [
+      "abs_log_error_at_most",
+      "interval_score_beats_both_benchmarks",
+      "interval_score_beats_no_reform_distribution",
+      "pit_inside"
+     ],
+     "effect": "inconclusive — no attribution"
     },
     {
      "case": "grand_rapids_housing_now_2018",
      "status_text": "scored fresh case; not pre-registered; outcomes sealed",
-     "prereg_exists": false,
-     "score_exists": false
+     "prereg_exists": true,
+     "score_exists": true,
+     "verdict": "fail",
+     "failed_checks": [
+      "interval_score_beats_no_reform_distribution"
+     ],
+     "effect": "inconclusive — no attribution"
     }
    ],
-   "reason": "not yet scored: pre-registration from the freeze candidate pending (Stage E, D-078); outcomes sealed",
-   "summary": "Raleigh and Grand Rapids not pre-registered or scored"
+   "reason": "scored once each at model-freeze-3 (D-281): raleigh_missing_middle_2021 fail (abs_log_error_at_most, interval_score_beats_both_benchmarks, interval_score_beats_no_reform_distribution, pit_inside); grand_rapids_housing_now_2018 fail (interval_score_beats_no_reform_distribution)",
+   "summary": "raleigh_missing_middle_2021: fail (effect estimate: inconclusive — no attribution); grand_rapids_housing_now_2018: fail (effect estimate: inconclusive — no attribution)"
   },
   {
    "id": 7,
@@ -4970,8 +4983,8 @@
  ],
  "summary": {
   "met": 2,
-  "not met": 4,
-  "not yet measurable": 2
+  "not met": 5,
+  "not yet measurable": 1
  },
  "inputs": {
   "validation/baseline_humming_rows.json": "b1fb776c8ff32cde966cb440d7c46543a800acc963c90b22c44f24cac760fe64",
@@ -4984,7 +4997,7 @@
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "e103dc5534b21dad56a06226570a97bbfcc93dc20207aca250d2a712cb9b9a51",
+  "validation/calibration_card.json": "be5eaa087d1ca09e4954771ca24af6b650975d22a2a60e59a8b80f1f9d510370",
   "validation/retrocasts/fresh_cases.json": "92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c",
   "validation/sensitivity_sobol.json": "d5ffbcfb1f4dd8d4f332be32084832f5b4670875cc415de48e2e5ec25b622e71",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",

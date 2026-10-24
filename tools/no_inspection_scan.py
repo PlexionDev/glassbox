@@ -105,6 +105,10 @@ ALLOWED_FILE = ROOT / "validation/no_inspection_scan_allowed.json"
 
 
 def main() -> int:
+    rule = json.loads((ROOT / "validation/no_inspection.json").read_text())
+    if not rule["states"]:  # D-284: the rule is lifted; nothing is masked any more
+        print(f"no-inspection rule lifted ({rule.get('lifted', {}).get('decision', 'no masked state')}): nothing to scan")
+        return 0
     allowed = set(json.loads(ALLOWED_FILE.read_text())["allowed"])
     bad = [h for h in hits() if h not in allowed]
     for h in bad:

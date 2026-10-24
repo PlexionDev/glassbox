@@ -1,0 +1,26 @@
+{
+ "decision": "D-283",
+ "fetched_at_utc": "2026-10-24T06:02:20+00:00",
+ "sources": {
+  "oregon_dlcd_hb4006": {
+   "terms_attempts": [],
+   "docs": {
+    "DLCD housing production reporting (HB 4006 / HB 2001 permitted and produced units)": {
+     "url": "https://www.oregon.gov/lcd/housing/pages/reporting.aspx",
+     "status": 200,
+     "sha256": "f720004cb52dcf5a581a9a84bea3a94b5926a289ec609d9c3fdd944bdd1bfff5",
+     "bytes": 76348
+    }
+   },
+   "terms": {
+    "url": "https://www.oregon.gov/pages/terms-and-conditions.aspx",
+    "status": 200,
+    "sha256": "5d53b58c300269f0c3f17b880b6bfe12035b3b2b4f6232cb378c478a2d4458d0",
+    "bytes": 108554
+   }
+  }
+ },
+ "not_attempted": {
+  "new_hampshire_town_reports": "the documented source is each town's annual report (dozens of municipal sites); the towns and URLs used in 2026-10 were not recorded, and no statewide official dataset of ADU permits by town exists (the state's land-use survey counts ordinances, not permits), so there is no single source to attempt"
+ }
+}

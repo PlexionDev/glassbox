@@ -1,0 +1,8 @@
+{
+  "source_id": "e106_sources",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"e106_sources","file":"www.oregon.gov/lcd/housing/pages/reporting.aspx","url":"https://www.oregon.gov/lcd/housing/pages/reporting.aspx","downloaded_at":"2026-10-24T06:02:25.237242+00:00","download_date":"2026-10-24","date_basis":"recorded at acquisition","archived_at":"2026-10-24T06:02:25.237272+00:00","sha256":"f720004cb52dcf5a581a9a84bea3a94b5926a289ec609d9c3fdd944bdd1bfff5","bytes":76348,"archive_path":"e106_sources/2026-10-24/www.oregon.gov/lcd/housing/pages/reporting.aspx","release_label":null,"publisher_last_modified":null,"terms_basis":"#dd97180205"},
+    {"source_id":"e106_sources","file":"www.oregon.gov/pages/terms-and-conditions.aspx","url":"https://www.oregon.gov/pages/terms-and-conditions.aspx","downloaded_at":"2026-10-24T06:02:23.535513+00:00","download_date":"2026-10-24","date_basis":"recorded at acquisition","archived_at":"2026-10-24T06:02:23.535611+00:00","sha256":"5d53b58c300269f0c3f17b880b6bfe12035b3b2b4f6232cb378c478a2d4458d0","bytes":108554,"archive_path":"e106_sources/2026-10-24/www.oregon.gov/pages/terms-and-conditions.aspx","release_label":null,"publisher_last_modified":null,"terms_basis":"#dd97180205"}
+  ]
+}

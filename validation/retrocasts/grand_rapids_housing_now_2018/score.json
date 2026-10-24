@@ -1,0 +1,114 @@
+{
+ "case_id": "grand_rapids_housing_now_2018",
+ "label": "fresh",
+ "actual": 117,
+ "outcome_notes": {
+  "by_year": {
+   "2019": 27,
+   "2020": 10,
+   "2021": 12,
+   "2022": 35,
+   "2023": 33
+  },
+  "files_sha256": [
+   "2ec288cccf38bafaff3cba25251885d30e3b44b74ed5350455b1381baad56d16",
+   "d67622413333bffe569c6b2d2028c8216e8adbdf4abadb4d2c0080107c5edd0e",
+   "6030cc815ccb0db4ef17269c20e4dda92acce23fee9c5313f2055617e381fbf3",
+   "e988cb362e494ff918e84f22bdd87bae9bead44bcb0feac08aaa8a7341b41a99",
+   "b1497c70bace0f7da7bf8bdae2aad5a25a0e57dc684fe9181676942e57170d6a"
+  ]
+ },
+ "forecast_80pct": {
+  "p10": 103,
+  "p50": 224,
+  "p90": 443
+ },
+ "inside_80pct": true,
+ "log_error": -0.6454,
+ "proper_scores": {
+  "interval_score_80": 340.0,
+  "pinball": {
+   "p10": 1.4,
+   "p50": 53.5,
+   "p90": 32.6,
+   "mean": 29.167
+  },
+  "pit": 0.142,
+  "width_ratio_p90_p10": 4.301,
+  "log_error": -0.6454,
+  "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)"
+ },
+ "forecast_quantiles": {
+  "p05": 80,
+  "p10": 103,
+  "p15": 121,
+  "p20": 137,
+  "p25": 152,
+  "p30": 165,
+  "p35": 180,
+  "p40": 194,
+  "p45": 209,
+  "p50": 224,
+  "p55": 237,
+  "p60": 254,
+  "p65": 271,
+  "p70": 292,
+  "p75": 315,
+  "p80": 341,
+  "p85": 382,
+  "p90": 443,
+  "p95": 573
+ },
+ "inside_50pct": false,
+ "fresh_rule": {
+  "interval_score_80": 340.0,
+  "pinball": {
+   "p10": 1.4,
+   "p50": 53.5,
+   "p90": 32.6,
+   "mean": 29.167
+  },
+  "pit": 0.142,
+  "width_ratio_p90_p10": 4.301,
+  "log_error": -0.6454,
+  "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)",
+  "benchmark_interval_scores_80": {
+   "no_reform_baseline_median": 1010.0,
+   "last5_average_x_years": 440.0
+  },
+  "distribution_benchmark_interval_scores_80": {
+   "no_reform_baseline_distribution": 182.0
+  },
+  "checks": {
+   "abs_log_error_at_most": true,
+   "interval_score_beats_both_benchmarks": true,
+   "pit_inside": true,
+   "interval_score_beats_no_reform_distribution": false
+  },
+  "verdict": "fail"
+ },
+ "external_timestamp": {
+  "tag": {
+   "tag": "prereg/grand_rapids_housing_now_2018",
+   "exists": true,
+   "annotated": true,
+   "commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48",
+   "signature": "unsigned",
+   "signature_verifies": null
+  },
+  "ots": {
+   "proof": "prereg.json.ots",
+   "target_sha256": "1c87e65b68f26768a51dcb7701504058bbeab3fcc0a3cde9c975dab239ee54f5",
+   "upgrade_output": "Success! Timestamp complete",
+   "verify_output": "Assuming target filename is 'prereg.json'\nCould not connect to Bitcoin node: Cookie file unusable ([Errno 2] No such file or directory: '/Users/paulmartinez/Library/Application Support/Bitcoin/.cookie') and rpcpassword not specified in the configuration file: '/Users/paulmartinez/Library/Application Support/Bitcoin/bitcoin.conf'",
+   "proof_digest": "1c87e65b68f26768a51dcb7701504058bbeab3fcc0a3cde9c975dab239ee54f5",
+   "status": "bitcoin_attested_unchecked",
+   "committed_status": "bitcoin_attested_unchecked",
+   "committed_status_note": "the committed proof carries a Bitcoin block attestation; no Bitcoin node was reachable to check it (accepted, D-229)",
+   "committed_in": "7ae88bd2792affa58983cb9caa8ad0e800e781ea"
+  }
+ },
+ "prereg_commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48 2026-10-23T21:08:27-04:00",
+ "prereg_on_remote": "origin/stageF/freeze3-tag",
+ "scored_at": "2026-10-24T03:14:05+00:00"
+}

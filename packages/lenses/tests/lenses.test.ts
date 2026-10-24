@@ -4,6 +4,7 @@
  * model number touched: the documents the lenses read are frozen and unchanged afterwards.
  */
 
+import "./masked-fixture.ts"; // D-284: masking machinery tested on the fixture list
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";

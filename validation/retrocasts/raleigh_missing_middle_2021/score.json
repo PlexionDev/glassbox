@@ -1,0 +1,114 @@
+{
+ "case_id": "raleigh_missing_middle_2021",
+ "label": "fresh",
+ "actual": 301,
+ "outcome_notes": {
+  "by_year": {
+   "2021": 38,
+   "2022": 50,
+   "2023": 83,
+   "2024": 52,
+   "2025": 78
+  },
+  "files_sha256": [
+   "ff626f0f20a5b350cb2b9b9646bda778bd27093bf285cb233d9e0bb59764a9f8",
+   "43d7978cbdc0f7c5ecd86175b0a1cb149018df14b537f34983f31e6e0da54d82",
+   "2b60d9faa53d307c9678c4d1295480d3da8f57843c8ca44431dafaa3cb972d13",
+   "8eee1221765d3ff8b3830514eee7a7c3eefc3cbdc2425fb3ce2ededbd6c79465",
+   "6987bd46cbd0a984b2237f03b1afca554262c1159ea4fccbfdb3d9938fab2ab6"
+  ]
+ },
+ "forecast_80pct": {
+  "p10": 616,
+  "p50": 1055,
+  "p90": 2146
+ },
+ "inside_80pct": false,
+ "log_error": -1.2518,
+ "proper_scores": {
+  "interval_score_80": 4680.0,
+  "pinball": {
+   "p10": 283.5,
+   "p50": 377.0,
+   "p90": 184.5,
+   "mean": 281.667
+  },
+  "pit": 0.001,
+  "width_ratio_p90_p10": 3.484,
+  "log_error": -1.2518,
+  "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)"
+ },
+ "forecast_quantiles": {
+  "p05": 539,
+  "p10": 616,
+  "p15": 686,
+  "p20": 744,
+  "p25": 796,
+  "p30": 843,
+  "p35": 895,
+  "p40": 943,
+  "p45": 997,
+  "p50": 1055,
+  "p55": 1112,
+  "p60": 1181,
+  "p65": 1245,
+  "p70": 1321,
+  "p75": 1429,
+  "p80": 1558,
+  "p85": 1768,
+  "p90": 2146,
+  "p95": 3360
+ },
+ "inside_50pct": false,
+ "fresh_rule": {
+  "interval_score_80": 4680.0,
+  "pinball": {
+   "p10": 283.5,
+   "p50": 377.0,
+   "p90": 184.5,
+   "mean": 281.667
+  },
+  "pit": 0.001,
+  "width_ratio_p90_p10": 3.484,
+  "log_error": -1.2518,
+  "pit_method": "three saved quantiles, piecewise linear in log(x + 1) on the normal-quantile scale, extended beyond p10/p90 (split log-normal)",
+  "benchmark_interval_scores_80": {
+   "no_reform_baseline_median": 1810.0,
+   "last5_average_x_years": 1830.0
+  },
+  "distribution_benchmark_interval_scores_80": {
+   "no_reform_baseline_distribution": 1187.0
+  },
+  "checks": {
+   "abs_log_error_at_most": false,
+   "interval_score_beats_both_benchmarks": false,
+   "pit_inside": false,
+   "interval_score_beats_no_reform_distribution": false
+  },
+  "verdict": "fail"
+ },
+ "external_timestamp": {
+  "tag": {
+   "tag": "prereg/raleigh_missing_middle_2021",
+   "exists": true,
+   "annotated": true,
+   "commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48",
+   "signature": "unsigned",
+   "signature_verifies": null
+  },
+  "ots": {
+   "proof": "prereg.json.ots",
+   "target_sha256": "578484b05e543fe76bdf2e157dca787c7c2505576e6255e59b446a77d34a320a",
+   "upgrade_output": "Success! Timestamp complete",
+   "verify_output": "Assuming target filename is 'prereg.json'\nCould not connect to Bitcoin node: Cookie file unusable ([Errno 2] No such file or directory: '/Users/paulmartinez/Library/Application Support/Bitcoin/.cookie') and rpcpassword not specified in the configuration file: '/Users/paulmartinez/Library/Application Support/Bitcoin/bitcoin.conf'",
+   "proof_digest": "578484b05e543fe76bdf2e157dca787c7c2505576e6255e59b446a77d34a320a",
+   "status": "bitcoin_attested_unchecked",
+   "committed_status": "bitcoin_attested_unchecked",
+   "committed_status_note": "the committed proof carries a Bitcoin block attestation; no Bitcoin node was reachable to check it (accepted, D-229)",
+   "committed_in": "7ae88bd2792affa58983cb9caa8ad0e800e781ea"
+  }
+ },
+ "prereg_commit": "7412bb7efb99c38c25cffaa7beb3f37e814a3c48 2026-10-23T21:08:27-04:00",
+ "prereg_on_remote": "origin/stageF/freeze3-tag",
+ "scored_at": "2026-10-24T03:13:32+00:00"
+}

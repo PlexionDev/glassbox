@@ -50,7 +50,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts
+.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -248,6 +248,16 @@ asof-fresh:
 prereg-fresh:
 	@if [ -z "$(MODEL)" ]; then echo "make prereg-fresh MODEL=<model-freeze-* tag>: a freeze tag is required"; exit 2; fi
 	uv run --frozen python -m pipeline.prereg_fresh run --model "$(MODEL)"
+
+# D-280: stage (model runs and checks; files to push and the email for Paul outside the tree, with SHA-256s; nothing
+# committed or pushed), then, after Paul approves the staged manifest's SHA-256, publish exactly those files.
+prereg-fresh-stage:
+	@if [ -z "$(MODEL)" ]; then echo "make prereg-fresh-stage MODEL=<model-freeze-* tag>"; exit 2; fi
+	uv run --frozen python -m pipeline.prereg_fresh stage --model "$(MODEL)"
+
+prereg-fresh-publish:
+	@if [ -z "$(MODEL)" ] || [ -z "$(APPROVED)" ]; then echo "make prereg-fresh-publish MODEL=<tag> APPROVED=<staged manifest SHA-256>"; exit 2; fi
+	uv run --frozen python -m pipeline.prereg_fresh publish --model "$(MODEL)" --approved "$(APPROVED)"
 
 prereg-fresh-status:
 	uv run --frozen python -m pipeline.prereg_fresh status

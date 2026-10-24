@@ -1,0 +1,22 @@
+{
+  "note": "Test fixture (D-284): the D-157 list as it stood, so the masking machinery stays tested after the live list was emptied.",
+  "decision": "D-157",
+  "states": [
+    {
+      "fips": "53",
+      "abbr": "WA"
+    },
+    {
+      "fips": "37",
+      "abbr": "NC"
+    },
+    {
+      "fips": "26",
+      "abbr": "MI"
+    },
+    {
+      "fips": "30",
+      "abbr": "MT"
+    }
+  ]
+}

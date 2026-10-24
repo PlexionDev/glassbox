@@ -100,3 +100,5 @@ Every step runs on the private repository only (D-258); nothing is published. Pu
 | A14 | Accept the all-states rebuild and sweep (bug fixes only) | after A13 | release work |
 
 A1–A5 can be given in one reply. A6–A8 can be pre-authorised conditionally (for example "cut the tag when items 9 and B1–B8 are green") if Paul wants the freeze to proceed on 29 October without him; A9–A14 each change something that cannot be undone and are listed separately.
+
+Post-freeze bug list: validation/freeze3/post_freeze_bugs.md (D-280).

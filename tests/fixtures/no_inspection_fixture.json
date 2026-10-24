@@ -1,0 +1,31 @@
+{
+ "decision": "D-157",
+ "ruled": "fixture",
+ "ruled_by": "tests",
+ "until": "until the fresh cases are scored",
+ "scope": "production outputs of cli/run.ts for these states: run JSON, golden summaries, all-states health rows, reports, app bundles and views, screenshots",
+ "override": "GLASSBOX_NO_INSPECT_OVERRIDE=<reason> (authorised scoring only; logged to stderr and outputs/logs/no_inspect_overrides.jsonl)",
+ "states": [
+  {
+   "fips": "53",
+   "abbr": "WA",
+   "name": "Washington"
+  },
+  {
+   "fips": "37",
+   "abbr": "NC",
+   "name": "North Carolina"
+  },
+  {
+   "fips": "26",
+   "abbr": "MI",
+   "name": "Michigan"
+  },
+  {
+   "fips": "30",
+   "abbr": "MT",
+   "name": "Montana"
+  }
+ ],
+ "fixture": "test fixture (D-284): the D-157 rule as it stood, masking four test states, so the masking machinery stays tested after the live rule was lifted"
+}

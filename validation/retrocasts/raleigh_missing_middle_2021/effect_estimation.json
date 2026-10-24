@@ -1,0 +1,567 @@
+{
+ "case": "raleigh_missing_middle_2021",
+ "donors": {
+  "file": "effect_donors.json",
+  "sha256": "9e449c05d8be785eca560cc7f42d18137b7b559d8c268559deadd15003632157",
+  "dropped_incomplete": [],
+  "synthetic_control_donors_as_registered": true
+ },
+ "files": [
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2000a.txt",
+   "sha256": "ab07f8a0324933710147ef3297c00ec36f1eaf77b33dcf6ed3484b9d6cc9744b"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2001a.txt",
+   "sha256": "610a4372c37b3e605e48570a1a3889acb7330051e8ddfe128b2e9a38a3e0886d"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2002a.txt",
+   "sha256": "3250d386390e90f07e47f6f95e57d8632e457a128f1cb98d606bd90a67e49ecc"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2003a.txt",
+   "sha256": "1ce51cc517d742daecfb75dc10f3b2f6a9a8bea25126e604ed4e83048b35ed24"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2004a.txt",
+   "sha256": "dba9945dd4bb7e88e3064d0d70b01f8bd3954535b15457b6223acc38bdb42a1a"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2005a.txt",
+   "sha256": "aab0e0b049d76189d41de5adcb546597c4e0c9eb89875115c8696a394b3a3246"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2006a.txt",
+   "sha256": "759347716793987e47484253cc8108094b397dfe0167e818c0ab29d97d721855"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2007a.txt",
+   "sha256": "832d4ead1ef7aca1fd71b6ac9d702544d4cc350f73b6fa64a2b59a5465e131d6"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2008a.txt",
+   "sha256": "3664bc86dc606b4e83c210e36c62d3c5500057b5f2334ce6d696d1b2aee2bd8a"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2009a.txt",
+   "sha256": "e09d9227840f37d972bf96a6e3ccbfda36470edd52dba69d60ca8d67db0926be"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2010a.txt",
+   "sha256": "dcbf131080248471656ebb43061f3a0363ffd81a0b6555290e7dd723c9610dec"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2011a.txt",
+   "sha256": "e0366791ab515e30174e4600a43901d5eb7d0bd08f834dc2bb8cdf400e68c359"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2012a.txt",
+   "sha256": "847793d47a403943fcf53ae579a25087c5a3583bad64dff846355ae162c94227"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2013a.txt",
+   "sha256": "669291f459e8ecd77733fc7bc1ac8805a94cb3c20c9baa11afd295492b0e3ed2"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2014a.txt",
+   "sha256": "6e6799341a2b909079d9f6ee861908982262022b908042e1122b79991a1bae4e"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2015a.txt",
+   "sha256": "3385af4c7e1ce13999561a9da3aae37c61cca88cf27834eee93eb5509b3a85a9"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2016a.txt",
+   "sha256": "76271e0707d5a4d132e93f4e69d16c6217070ae361ca3a2f5f3215846a7f1734"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2017a.txt",
+   "sha256": "c55785e245b34ddb0dd53acb9cb1763a9d0f8bab42db2051b5a6afed835b00f3"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2018a.txt",
+   "sha256": "7ee6395cdc33a09ca5edf07fee8d31ce1348a2c8b893e13e5a224f72b2a4acf2"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2019a.txt",
+   "sha256": "50f14888a3740c90eab5e0448a5c4c02b6c211154e42bc83a7f6d6b95aff6b6e"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2020a.txt",
+   "sha256": "2f9648ab3295261b129f1095d169b5c4caee5cd7dbfb1516f098f06d6ff4d5f5"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2021a.txt",
+   "sha256": "ff626f0f20a5b350cb2b9b9646bda778bd27093bf285cb233d9e0bb59764a9f8"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2022a.txt",
+   "sha256": "43d7978cbdc0f7c5ecd86175b0a1cb149018df14b537f34983f31e6e0da54d82"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2023a.txt",
+   "sha256": "2b60d9faa53d307c9678c4d1295480d3da8f57843c8ca44431dafaa3cb972d13"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2024a.txt",
+   "sha256": "8eee1221765d3ff8b3830514eee7a7c3eefc3cbdc2425fb3ce2ededbd6c79465"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2025a.txt",
+   "sha256": "6987bd46cbd0a984b2237f03b1afca554262c1159ea4fccbfdb3d9938fab2ab6"
+  }
+ ],
+ "result_label": "inconclusive — no attribution",
+ "gate": {
+  "label": "inconclusive — no attribution",
+  "failed_conditions": {
+   "main": [
+    "a_synthetic_prefit",
+    "b_did_pretrend",
+    "c_placebo_rank",
+    "d_leave_one_out"
+   ],
+   "anticipation_free": [
+    "a_synthetic_prefit",
+    "b_did_pretrend",
+    "c_placebo_rank",
+    "d_leave_one_out"
+   ]
+  },
+  "thresholds": {
+   "sc_rmspe_pre_max": 0.1,
+   "did_pre_over_post_max": 0.5,
+   "placebo_p_max": 0.1,
+   "placebo_prefit_mult": 2.0,
+   "placebo_min_eligible": 9
+  },
+  "decision": "D-084",
+  "independence": "The synthetic control and the difference-in-differences use the same donors and the same series, so they are not independent: agreement between them is one piece of evidence, not two.",
+  "wording": "Inconclusive means the data cannot attribute an effect; it does not mean zero effect, and it does not mean the model is consistent with the outcome."
+ },
+ "variants": {
+  "main": {
+   "synthetic_control": {
+    "fit_years": [
+     2000,
+     2020
+    ],
+    "evaluation_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "rmspe_pre_index": 0.4951,
+    "post_pre_ratio": 0.611,
+    "convergence": {
+     "iterations": 46,
+     "duality_gap": 5.84e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "12670000": 0.2522,
+     "12731000": 0.1324,
+     "13038000": 0.0854,
+     "13174000": 0.4121,
+     "48298000": 0.1178
+    },
+    "counterfactual_scored_units": 318.5,
+    "effect_scored_units": -17.5,
+    "placebo_space": {
+     "n_run": 60,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 0
+     },
+     "n_kept": 60,
+     "n_eligible_prefit": 58,
+     "prefit_cut_rmspe": 0.9902,
+     "p_restricted": 0.966,
+     "p_unrestricted": 0.967
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "12670000": {
+       "weight": 0.2522,
+       "effect_scored_units": -26.7,
+       "converged": true
+      },
+      "12731000": {
+       "weight": 0.1324,
+       "effect_scored_units": -86.9,
+       "converged": true
+      },
+      "13038000": {
+       "weight": 0.0854,
+       "effect_scored_units": 50.7,
+       "converged": true
+      },
+      "13174000": {
+       "weight": 0.4121,
+       "effect_scored_units": -139.8,
+       "converged": true
+      },
+      "48298000": {
+       "weight": 0.1178,
+       "effect_scored_units": 9.1,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      -139.8,
+      50.7
+     ],
+     "sign_stable": false
+    },
+    "design": {
+     "degenerate": false,
+     "reasons": [],
+     "donors": 10,
+     "fit_years": 21,
+     "effective_donors": 3.67,
+     "guard": {
+      "donor_cap": 10,
+      "donor_cap_fit_year_share": 0.5,
+      "min_fit_years": 10,
+      "rmspe_floor": 0.01,
+      "placebo_cut_floor": 0.1
+     },
+     "donors_used": [
+      "01028000",
+      "12521000",
+      "12670000",
+      "12731000",
+      "12831000",
+      "13038000",
+      "13174000",
+      "22669000",
+      "47127000",
+      "48298000"
+     ]
+    }
+   },
+   "did": {
+    "base": [
+     2018,
+     2020
+    ],
+    "att_log_by_year": {
+     "2000": 0.0049,
+     "2001": 1.1302,
+     "2002": 1.9106,
+     "2003": 1.8586,
+     "2004": 0.6208,
+     "2005": 0.4092,
+     "2006": 0.4617,
+     "2007": 1.1443,
+     "2008": -0.8887,
+     "2009": -0.0137,
+     "2010": 0.0634,
+     "2011": 0.527,
+     "2012": 1.0196,
+     "2013": -0.8174,
+     "2014": -1.2654,
+     "2015": -0.3552,
+     "2016": -0.0857,
+     "2017": -0.0266,
+     "2021": 0.3656,
+     "2022": 0.7219,
+     "2023": 0.9581,
+     "2024": 0.7366,
+     "2025": 1.3209
+    },
+    "pre_trend_years": [
+     2000,
+     2017
+    ],
+    "max_abs_pre_trend": 1.9106,
+    "pre_trend_rms": 0.912,
+    "pre_trend_sd": 0.8801,
+    "post_att_scored": {
+     "2021": 0.3656,
+     "2022": 0.7219,
+     "2023": 0.9581,
+     "2024": 0.7366,
+     "2025": 1.3209
+    },
+    "min_abs_post_att": 0.3656,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 125.5,
+    "effect_scored_units": 175.5,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": 0.8206,
+     "n_run": 60,
+     "n_dropped": 0,
+     "n_eligible_prefit": 36,
+     "prefit_cut_rms": 1.8241,
+     "p_restricted": 0.324,
+     "p_unrestricted": 0.344
+    },
+    "leave_one_donor_out": {
+     "n": 60,
+     "effect_range": [
+      166.2,
+      180.7
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": false,
+     "value": 0.4951,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 1.9106,
+     "threshold": 0.1828,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.966,
+     "synthetic_eligible": 58,
+     "did_p": 0.324,
+     "did_eligible": 36,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": false,
+     "synthetic_sign_stable": false,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": false
+  },
+  "anticipation_free": {
+   "synthetic_control": {
+    "fit_years": [
+     2000,
+     2019
+    ],
+    "evaluation_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "rmspe_pre_index": 0.4658,
+    "post_pre_ratio": 0.921,
+    "convergence": {
+     "iterations": 32,
+     "duality_gap": 9.51e-07,
+     "converged": true,
+     "tolerance": 1e-06
+    },
+    "weights": {
+     "12670000": 0.3209,
+     "12731000": 0.1846,
+     "13174000": 0.3649,
+     "48298000": 0.1297
+    },
+    "counterfactual_scored_units": 304.4,
+    "effect_scored_units": -3.4,
+    "placebo_space": {
+     "n_run": 60,
+     "n_dropped": {
+      "error": 0,
+      "no_ratio": 0,
+      "not_converged": 0
+     },
+     "n_kept": 60,
+     "n_eligible_prefit": 55,
+     "prefit_cut_rmspe": 0.9317,
+     "p_restricted": 0.911,
+     "p_unrestricted": 0.869
+    },
+    "leave_one_donor_out": {
+     "donors": {
+      "12670000": {
+       "weight": 0.3209,
+       "effect_scored_units": -22.9,
+       "converged": true
+      },
+      "12731000": {
+       "weight": 0.1846,
+       "effect_scored_units": -85.2,
+       "converged": true
+      },
+      "13174000": {
+       "weight": 0.3649,
+       "effect_scored_units": -88.7,
+       "converged": true
+      },
+      "48298000": {
+       "weight": 0.1297,
+       "effect_scored_units": 16.3,
+       "converged": true
+      }
+     },
+     "effect_range": [
+      -88.7,
+      16.3
+     ],
+     "sign_stable": false
+    },
+    "design": {
+     "degenerate": false,
+     "reasons": [],
+     "donors": 10,
+     "fit_years": 20,
+     "effective_donors": 3.48,
+     "guard": {
+      "donor_cap": 10,
+      "donor_cap_fit_year_share": 0.5,
+      "min_fit_years": 10,
+      "rmspe_floor": 0.01,
+      "placebo_cut_floor": 0.1
+     },
+     "donors_used": [
+      "01028000",
+      "12521000",
+      "12670000",
+      "12731000",
+      "12831000",
+      "13038000",
+      "13174000",
+      "22669000",
+      "47127000",
+      "48298000"
+     ]
+    }
+   },
+   "did": {
+    "base": [
+     2017,
+     2019
+    ],
+    "att_log_by_year": {
+     "2000": -0.0678,
+     "2001": 1.0575,
+     "2002": 1.8379,
+     "2003": 1.7859,
+     "2004": 0.5481,
+     "2005": 0.3364,
+     "2006": 0.389,
+     "2007": 1.0716,
+     "2008": -0.9614,
+     "2009": -0.0864,
+     "2010": -0.0093,
+     "2011": 0.4543,
+     "2012": 0.9469,
+     "2013": -0.8901,
+     "2014": -1.3381,
+     "2015": -0.4279,
+     "2016": -0.1584,
+     "2020": -0.3175,
+     "2021": 0.2929,
+     "2022": 0.6492,
+     "2023": 0.8854,
+     "2024": 0.6639,
+     "2025": 1.2482
+    },
+    "pre_trend_years": [
+     2000,
+     2020
+    ],
+    "max_abs_pre_trend": 1.8379,
+    "pre_trend_rms": 0.8923,
+    "pre_trend_sd": 0.8866,
+    "post_att_scored": {
+     "2021": 0.2929,
+     "2022": 0.6492,
+     "2023": 0.8854,
+     "2024": 0.6639,
+     "2025": 1.2482
+    },
+    "min_abs_post_att": 0.2929,
+    "post_att_same_sign": true,
+    "counterfactual_scored_units": 135.4,
+    "effect_scored_units": 165.6,
+    "placebo": {
+     "unit": "donor group treated in turn",
+     "statistic": "mean_post_att",
+     "treated_statistic": 0.7479,
+     "n_run": 60,
+     "n_dropped": 0,
+     "n_eligible_prefit": 35,
+     "prefit_cut_rms": 1.7845,
+     "p_restricted": 0.389,
+     "p_unrestricted": 0.426
+    },
+    "leave_one_donor_out": {
+     "n": 60,
+     "effect_range": [
+      155.9,
+      172.1
+     ],
+     "sign_stable": true
+    }
+   },
+   "conditions": {
+    "a_synthetic_prefit": {
+     "pass": false,
+     "value": 0.4658,
+     "threshold": 0.1,
+     "converged": true
+    },
+    "b_did_pretrend": {
+     "pass": false,
+     "value": 1.8379,
+     "threshold": 0.1464,
+     "post_same_sign": true
+    },
+    "c_placebo_rank": {
+     "pass": false,
+     "synthetic_p": 0.911,
+     "synthetic_eligible": 55,
+     "did_p": 0.389,
+     "did_eligible": 35,
+     "threshold": 0.1
+    },
+    "d_leave_one_out": {
+     "pass": false,
+     "synthetic_sign_stable": false,
+     "did_sign_stable": true
+    }
+   },
+   "estimators_agree_in_sign": false
+  }
+ },
+ "synthetic_placebo_time": {
+  "fake_reform": 2017,
+  "fit_years": [
+   2000,
+   2016
+  ],
+  "post_pre_ratio": 1.48,
+  "effect_units": -145.9,
+  "design": {
+   "degenerate": false,
+   "reasons": [],
+   "donors": 8,
+   "fit_years": 17,
+   "effective_donors": 2.68
+  },
+  "treated_post_pre_ratio": 0.611,
+  "use": "reported only (no decision rule in the spec)"
+ },
+ "guard": {
+  "donor_cap": 10,
+  "donor_cap_fit_year_share": 0.5,
+  "min_fit_years": 10,
+  "rmspe_floor": 0.01,
+  "placebo_cut_floor": 0.1
+ },
+ "comparison_with_model": "only under 'estimated effect' (spec model_comparison); not drawn here"
+}

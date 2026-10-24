@@ -4,6 +4,7 @@
  * outside an R14 anchor; neutral, banned-word-free wording; masked states refused.
  */
 
+import "./masked-fixture.ts"; // D-284: masking machinery tested on the fixture list
 import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";

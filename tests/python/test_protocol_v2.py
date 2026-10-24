@@ -40,7 +40,9 @@ def test_protocol_file_declares_the_approved_thresholds():
 
 def test_sealing_lists_match_the_repository_rules():
     noi = json.loads((P.ROOT / "validation/no_inspection.json").read_text())
-    assert set(PROTO["sealing"]["masked_state_fips"]) == {s["fips"] for s in noi["states"]}
+    # the protocol's sealing list is the no-inspection list as ruled (D-157); lifted for inspection by D-284, it stays a
+    # development bar in the protocol (sealed cases and their states are never development data)
+    assert set(PROTO["sealing"]["masked_state_fips"]) == {s["fips"] for s in (noi["states"] or noi["lifted"]["states_lifted"])}
     fresh = json.loads((P.ROOT / "validation/retrocasts/fresh_cases.json").read_text())
     ids = {c["id"] for c in fresh["cases"]} | {r["id"] for r in fresh["reserve"]}
     assert ids <= set(PROTO["sealing"]["sealed_cases"])
@@ -53,7 +55,7 @@ def test_pre_v2_registrations_are_exactly_the_files_registered_before_d243():
     listed = set(PROTO["pre_v2_registrations"])
     assert all((P.ROOT / f).exists() for f in listed)
     found = {f.relative_to(P.ROOT).as_posix() for f in (P.ROOT / "validation").rglob("*.json")
-             if "prereg" in f.name or "registration" in f.name}
+             if ("prereg" in f.name or "registration" in f.name) and not f.name.endswith("_timestamp.json")}  # timestamp records are not registrations (the scan skips them too)
     assert found - listed == set(P.registration_files())
 
 

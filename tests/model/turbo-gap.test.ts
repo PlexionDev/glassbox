@@ -1,5 +1,6 @@
 // TURBO-BUILD §6 (T4): gap tables and the fourplex waterfall use T1 economics and T2 zoning categories only, the
 // contributions sum to the gap, and nothing in production, the briefs or the app reads them.
+import "../fixtures/no-inspection-fixture.ts"; // D-284: masking machinery tested on the fixture rule
 import { strict as assert } from "node:assert";
 import { readdirSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";

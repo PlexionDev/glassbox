@@ -1,4 +1,5 @@
 // D-240 (turbocharger T2): Paul's three zoning categories, the nested choice and the capacity limits follow the memo's rules.
+import "../fixtures/no-inspection-fixture.ts"; // D-284: masking machinery tested on the fixture rule
 import { strict as assert } from "node:assert";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
