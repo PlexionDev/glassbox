@@ -118,6 +118,8 @@ export interface Choice {
   headline_caution?: string | null;
   /** D-228 (C1): an alternative estimate not adopted, shown beside the headline; when present, no odds lines are shown. */
   alternative_estimate?: string | null;
+  /** D-287: the Census-basis sensitivity note (missing middle, HB 2185); revision not adopted. */
+  sensitivity_note?: string | null;
   /** D-271 (Paul, 2026-10-22): false when the result's method has no back-test (no retrocast for its mechanism); then
    *  no odds or chances are shown, only the ranges. */
   back_tested?: boolean;

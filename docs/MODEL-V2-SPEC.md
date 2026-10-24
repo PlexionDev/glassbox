@@ -145,6 +145,7 @@ Recorded on 2026-10-22 under Paul's ruling: an item that needs reform-episode ev
 | Mismatch 9 | Florida's homes under construction converted to permits | Not started |
 | Mismatch 10 | Houston's reference rate measured, not judged | Not started |
 | Single-stair CO-scope proxy (A13, 2026-10-24) | `co_hb1273` coverage from each place's population (municipalities of 100,000+) in place of the county density class, which gives all-rural states such as Montana (Billings) zero | Disclosed coverage gap (validation/freeze3/post_freeze_bugs.md); not changed under freeze-3 |
+| Revision candidate 1 (D-286): Census-basis missing-middle rate, homes per project, coverage as a case fact, HB 2185 population tiers, ADU cells need a terms basis | Missing-middle results fall (Pennsylvania about 5,700 to 2,100; HB 2185 about 6,200 to 1,300; New Hampshire about 720 to 270); ADU results outside California move with the flat prior | Not adopted (D-287): kept on branch stageR/revision1 with its report docs/REVISION-1-RESULTS.md (as on that branch) under the rules of D-286; untested on unseen cases and overcorrected on the cases checked; disclosed as Model and Assumptions limit 66; not merged |
 | P5 response benchmark and P6 developer-choice layer | The response comparison itself | P5's register is frozen (D-264); shelved for freeze-3, replacing the P6 cutoff of D-259 (D-275) |
 
 ## Decisions for Paul
@@ -152,4 +153,5 @@ Recorded on 2026-10-22 under Paul's ruling: an item that needs reform-episode ev
 2. **Protocol v2 thresholds:** approve the 75–85% calibration target, the upper-confidence-bound non-inferiority rule, and the ≥5% response-gain gate for new experiments.
 
 ## Status and future work
+- **Revision candidate 1 (D-286, D-287):** future work, not adopted. Branch stageR/revision1 (report docs/REVISION-1-RESULTS.md as on that branch, rules D-286); not merged. Paul kept freeze-3 and disclosed the sensitivity (Model and Assumptions limit 66). Its register-v2 scoring used up the held-out register, so a future P5/P6 test needs new episodes.
 - **P2.5 current-law bridge (D-267, D-268):** future work, disclosed. The design (docs/P2-BRIDGE.md) stays for later; it becomes testable when the episode register holds 8 eligible held-out reform episodes. Until then, production's current-law forecasts do not separately model enacted laws still rolling out at the forecast date (Model and Assumptions limit 51; docs/DISCLOSURES.md).

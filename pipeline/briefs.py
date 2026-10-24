@@ -116,6 +116,7 @@ K1 = "validation/evidence/k01_output_response.json"  # D-224: the long-run liter
 CARD = "validation/calibration_card.json"
 POWER = "validation/experiments/e108c/power.json"
 E074 = "validation/experiments/e074/posthoc.json"  # D-228: the held re-tune's alternative estimate
+REV1 = "validation/revision1/sensitivity.json"  # D-287: the Census-basis sensitivity (revision candidate 1, not adopted)
 MA_DOC = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
 BIAS_EXP, BIAS_FULL, BIAS_BUST = "/windows/e058_existing", "/windows/full_cycle", "/windows/bust"
 BIAS_V = "/overall/median_signed_log_error"
@@ -902,7 +903,8 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         # The current-law briefs list every benchmark, missing middle included: the pointer form (its full limits are in
         # the missing-middle brief; the card and power sources are not loaded here).
         out.append(["Missing-middle results likely run high (Model and Assumptions ", Lit("ref", "limit 13"), ", ",
-                    Lit("ref", "limit 33"), ", ", Lit("ref", "limit 46"), "); the missing-middle brief lists the limits."])
+                    Lit("ref", "limit 33"), ", ", Lit("ref", "limit 46"), "); the missing-middle brief lists the limits. ",
+                    *mm_sensitivity_state(c, spec.state)])
     if spec.bill == "hb2185":
         # D-228 (red-team H9): the bill's reach, with the hedge the reach guard requires for the cities.
         out.append([c.text("bill", "/bill"), " amends ", Lit("ref", "Title 53"), " and defines a municipality as a city, borough, incorporated town or "
@@ -1057,6 +1059,46 @@ def mm_caution_plain(card: dict) -> str:
             f"buildings ({fmt_int(r['actual'])}); part of the gap is measurement (E-074, D-099).")
 
 
+SENS_HEAD = "Sensitivity ("
+SENS_TAIL = ("but that correction is untested on unseen cases and overcorrected on the cases checked (four of five now run low); "
+             "the true effect likely lies between.")
+
+
+def mm_sensitivity(c: Ctx) -> list[Seg]:
+    """D-287 (Paul, 2026-10-24): beside every Pennsylvania and New Hampshire missing-middle and HB 2185 result, in Paul's
+    words: blind tests show these estimates likely run high; the Census-basis uptake rate of revision candidate 1 (D-286,
+    not adopted; validation/revision1/sensitivity.json) and how it did on the cases checked."""
+    return [SENS_HEAD, Lit("ref", "D-287"), "): blind tests show these estimates likely run high; a Census-basis uptake rate would put "
+            "PA missing middle near ", c.n("rev1", "/near/pa_missing_middle", "int"), " and ", Lit("ref", "HB 2185"), " near ",
+            c.n("rev1", "/near/pa_hb2185", "int"), " (New Hampshire missing middle near ", c.n("rev1", "/near/nh_missing_middle", "int"),
+            "), ", SENS_TAIL]
+
+
+def mm_sensitivity_cell(c: Ctx) -> list[Seg]:
+    """D-287 in a bill row of the comparison's table (R16): the bill's figure, with the full note in the ranking table's
+    missing-middle row."""
+    return [SENS_HEAD, Lit("ref", "D-287"), "): near ", c.n("rev1", "/near/pa_hb2185", "int"), " on a Census basis (ranking table note)."]
+
+
+def mm_sensitivity_state(c: Ctx, fips: str) -> list[Seg]:
+    """D-287 in a current-law brief's missing-middle pointer line (R16): this state's figure; the full note is in the
+    missing-middle brief."""
+    k = {"42": "pa_missing_middle", "33": "nh_missing_middle"}[fips]
+    name = {"42": "PA", "33": "New Hampshire"}[fips]
+    return [SENS_HEAD, Lit("ref", "D-287"), "): blind tests show these estimates likely run high; a Census-basis uptake rate would put ",
+            name, " missing middle near ", c.n("rev1", f"/near/{k}", "int"), *([" and ", Lit("ref", "HB 2185"), " near ",
+            c.n("rev1", "/near/pa_hb2185", "int")] if fips == "42" else []), ", ", SENS_TAIL]
+
+
+def mm_sensitivity_plain(sens: dict) -> str:
+    """D-287: the same note as plain text for the app (app/display_rules.json), from validation/revision1/sensitivity.json."""
+    b = sens["near"]
+    assert sens["cases_checked"]["run_low"] == 4 and sens["cases_checked"]["cases"] == 5
+    return (f"Sensitivity (D-287): blind tests show these estimates likely run high; a Census-basis uptake rate would put PA missing "
+            f"middle near {fmt_int(b['pa_missing_middle'])} and HB 2185 near {fmt_int(b['pa_hb2185'])} (New Hampshire "
+            f"missing middle near {fmt_int(b['nh_missing_middle'])}), {SENS_TAIL}")
+
+
 def reach_uncertain_share(c: Ctx, short: bool = False) -> list[Seg]:
     """D-228 (Paul, 2026-10-19): beside every HB 2185 headline, the part of its statewide estimate from municipalities where
     its reach is uncertain (pipeline/reach_uncertain.py: the bill run minus a paired run without Philadelphia and Pittsburgh)."""
@@ -1074,8 +1116,16 @@ def reach_uncertain_share(c: Ctx, short: bool = False) -> list[Seg]:
 def mm_alternative_cell(c: Ctx) -> list[Seg]:
     """D-228: the alternative estimate in a bill row of the comparison's table (R16): the same figure and label, fewer words."""
     return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): about ",
-            c.n("e074", "/production_what_if_missing_middle_p10_p50_p90/PA_a1/1", "sig2"), " homes for the missing-middle benchmark in "
-            "Pennsylvania, re-tuned to measured city outcomes; not this bill's own figure. No odds are shown."]
+            c.n("e074", "/production_what_if_missing_middle_p10_p50_p90/PA_a1/1", "sig2"), " homes, the benchmark re-tuned to city "
+            "outcomes, not this bill's figure; no odds shown."]
+
+
+def mm_alternative_row(c: Ctx) -> list[Seg]:
+    """D-228 in the comparison's ranking-table row (R16, trimmed for D-287): both states' alternative estimates, fewer words."""
+    p = "/production_what_if_missing_middle_p10_p50_p90/"
+    return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): re-tuned to measured city outcomes, the benchmark's "
+            "central estimate for Pennsylvania would be about ", c.n("e074", p + "PA_a1/1", "sig2"), " homes (New Hampshire: about ",
+            c.n("e074", p + "NH_a1/1", "sig2"), "); context, not a bill's figure. No odds are shown."]
 
 
 def mm_alternative(c: Ctx, with_nh: bool = False) -> list[Seg]:
@@ -1127,8 +1177,8 @@ def mm_limits_note(c: Ctx, full: bool, portland: bool = True) -> list[list[Seg]]
          c.n("power", pw + "/expected_over_mde", "dp2"), " on the diagnostic measure."],
         ["Also simplified (Model and Assumptions ", Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), "): ",
          *[seg for i, (t, b) in enumerate(lims) for seg in ([*title_segs(t[0].lower() + t[1:]), f" (likely bias: {b})"] + (["; "] if i < 2 else ["."]))],
-         " ", t46, " (", Lit("ref", "limit 46"), "): correcting it alone would raise results; other defects dominate the overstatement "
-         "(no shared lot inventory, borrowed single-family uptake, existing-stock rents)."],
+         " ", t46, " (", Lit("ref", "limit 46"), "): correcting it alone would raise results; other defects dominate the overstatement",
+         *([" (no shared lot inventory, borrowed single-family uptake, existing-stock rents)"] if portland else []), "."],
     ]
 
 
@@ -1533,6 +1583,8 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
         brief.add("p", fee_basis(c, r))
     if odds:
         brief.add("p", odds)
+    if spec.scenario == "missing_middle_benchmark":
+        brief.add("p", mm_sensitivity(c), "caution")  # D-287: after the caution and the alternative estimate
     if spec.bill == "hb2185":
         brief.add("p", reach_uncertain_share(c))
     brief.add("p", ctx_line)
@@ -1556,6 +1608,8 @@ def build(spec: Spec, sources: dict[str, Src], rels: dict[str, str]) -> tuple[Do
     if spec.scenario == "fee_benchmark":
         full.add("p", fee_basis(c, r))
     full.add("p", odds)
+    if spec.scenario == "missing_middle_benchmark":
+        full.add("p", mm_sensitivity(c), "caution")  # D-287: after the caution and the alternative estimate
     if spec.bill == "hb2185":
         full.add("p", reach_uncertain_share(c))
     full.add("p", ctx_line)
@@ -1997,7 +2051,7 @@ PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
             "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
-            "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074": E074, "reach": REACH, "med": MED}
+            "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074": E074, "reach": REACH, "med": MED, "rev1": REV1}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -2093,12 +2147,13 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                      [*c.rng("run", inc[k]), " (", c.n("run", inc[k] + "/p50"), "; ",
                       c.n("run", inc[k] + "/p50", "pct_of", path2=b + "/p50", dp=1), " of current law)"],
                      [*c.rng("nh", inc_nh[k]), " (", c.n("nh", inc_nh[k] + "/p50"), ")"],
-                     [confidence(c, "run", inc[k], k)], [*mm_caution(c), " ", *mm_alternative(c, with_nh=True)] if k == "missing_middle_benchmark" else
+                     [confidence(c, "run", inc[k], k)], [*mm_caution(c), " ", *mm_alternative_row(c)] if k == "missing_middle_benchmark" else
                      [PSC_NOTES[k], " ", *fee_basis(c, "run")] if k == "fee_benchmark" else [PSC_NOTES[k]]])
     doc.add("table", [["Rank"], ["Benchmark"], ["Pennsylvania"], ["New Hampshire"], ["Confidence (Pennsylvania)"], ["Note"]], rows)
+    doc.add("p", mm_sensitivity(c))  # D-287: full width (R16)
     doc.add("p", ["Ranked by the Pennsylvania central estimate. " + (
         "New Hampshire's order is the same." if order_nh == order else
-        "In New Hampshire the order is " + ", ".join(name(k).removeprefix("the ") for k in order_nh) + ".")
+        "In New Hampshire: " + ", ".join(name(k).removeprefix("the ").removesuffix(" benchmark") for k in order_nh) + ".")
         + " Confidence: the lowest of range width, data quality and checks against past reforms (the app's label rules)."])
     doc.add("p", ["Note on the parking and fee results. ", *understatement_note(c), " ", *over_side_note(True)])
     doc.add("p", k1_note(c))
@@ -2122,7 +2177,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                                              "separate ", *c.rng("sb1346", clock), " (", c.n("sb1346", clock + "/p50"), ")"],
          [*c.rng("sb1346", adu), " (", c.n("sb1346", adu + "/p50"), ")"]],
         [[c.text("bill_hb2185", "/bill")], ["Duplexes to quadplexes by right on single-family lots, with no parking minimums for them; "
-                                             "applied in every municipality, so it overstates in small, sparse ones"],
+                                             "applied in every municipality, so it overstates in small, sparse ones. ", *mm_sensitivity_cell(c)],
          [*c.rng("hb2185", mm), " (", c.n("hb2185", mm + "/p50"), "). ", *reach_uncertain_share(c, short=True), " ", *mm_caution(c), " ", *mm_alternative_cell(c)]],
         [[c.text("bill_hb2155", "/bill")], ["No municipal parking minimums; runs as the parking benchmark, which counts buildings of two "
                                              "or more homes only; the bill also covers houses and other uses, so the run likely understates it"],
@@ -2157,8 +2212,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
          "and price effects are only an indirect range borrowed from published studies."],
         ["Whether these reforms work as estimated: no scored retrocast's effect yet separates from its placebos (",
          Lit("ref", "limit 32"), "); the scored cases were used in tuning and ran with override settings, rerun on production's "
-         "deferred (", Lit("ref", "D-273"), "). Fresh cases are scored at the freeze [updates at freeze] under the original rule, protocol "
-         "two beside it; their difference-in-differences gate tends toward \"inconclusive\"."],
+         "deferred (", Lit("ref", "D-273"), "). Both fresh cases failed under the original rule, effects inconclusive (", Lit("ref", "D-281"), ")."],
         ["Uncertainty outside the model's structure: every range is parametric only, so another reasonable structure can land outside it (",
          Lit("ref", "limit 53"), "). The parking result rests on cost-per-space draws whose median is about twice the stated central cost (",
          Lit("ref", "limit 55"), "); like σ, it is disclosed, not re-centred."],
@@ -2353,6 +2407,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["dur"] = DUR
     if spec.bill == "hb2185":
         rels["reach"] = REACH
+    if spec.kind == "state" and spec.state in ("42", "33"):
+        rels["rev1"] = REV1  # D-287: the missing-middle pointer line
     if spec.state in LENS_DOCS:
         rels["lens"] = LENS_DOCS[spec.state]
     if spec.kind == "lever":
@@ -2370,6 +2426,7 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["card"] = CARD
         rels["power"] = POWER
         rels["e074"] = E074
+        rels["rev1"] = REV1
     return rels
 
 

@@ -406,6 +406,8 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       headline_caution: (labels.rules.confidence.validation.mechanisms[mechanism] as { headline_caution?: string } | undefined)?.headline_caution ?? null,
       // D-228 (Paul, C1): the held E-074 alternative estimate for this state, shown in place of the odds lines.
       alternative_estimate: (labels.rules.confidence.validation.mechanisms[mechanism] as { alternative_estimate?: Record<string, string> } | undefined)?.alternative_estimate?.[s.fips] ?? null,
+      // D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside missing-middle and HB 2185 results.
+      sensitivity_note: (labels.rules.confidence.validation.mechanisms[mechanism] as { sensitivity_note?: string } | undefined)?.sensitivity_note ?? null,
       // D-228 (Paul, 2026-10-19): beside the HB 2185 headline, the share from municipalities where its reach is uncertain
       // (docs/generated/runs/pa_hb2185_reach_uncertain.json, made by pipeline/reach_uncertain.py).
       lenses: lensesFor(s.abbr, c),

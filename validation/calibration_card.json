@@ -616,6 +616,102 @@
   "decisions": "D-282, D-283",
   "source": "validation/final_accuracy.json"
  },
+ "register_v2_episodes": {
+  "label": "too few for a v2 verdict (minimum 8)",
+  "description": "The six held-out register-v2 reform episodes (4 ADU, 1 parking, 1 fees), scored against the frozen model (model-freeze-3) on the revision branch under protocol v2 scoreboard A; Bloomington (missing middle) was bounded, not scored. The register is now spent: no held-out episode is left for a future P5/P6 test (D-286).",
+  "scored": 6,
+  "families": {
+   "ADU": 4,
+   "parking": 1,
+   "fees": 1
+  },
+  "inside_80pct": 5,
+  "outside": "ut_hb82_2021 (below P10)",
+  "mean_wis_log": 0.176,
+  "minimum_for_a_v2_verdict": 8,
+  "episodes": {
+   "dc_zr16_adu_2016": {
+    "family": "ADU",
+    "actual": 28707,
+    "forecast_80pct": {
+     "p10": 10281,
+     "p50": 18673,
+     "p90": 39179
+    },
+    "inside_80pct": true,
+    "log_error": 0.43,
+    "wis_log": 0.2277,
+    "settings": "override settings, not production"
+   },
+   "vt_act179_2020": {
+    "family": "ADU",
+    "actual": 12126,
+    "forecast_80pct": {
+     "p10": 8461,
+     "p50": 11912,
+     "p90": 20026
+    },
+    "inside_80pct": true,
+    "log_error": 0.018,
+    "wis_log": 0.0787,
+    "settings": "production"
+   },
+   "ut_hb82_2021": {
+    "family": "ADU",
+    "actual": 107787,
+    "forecast_80pct": {
+     "p10": 112729,
+     "p50": 147551,
+     "p90": 206567
+    },
+    "inside_80pct": false,
+    "log_error": -0.314,
+    "wis_log": 0.2039,
+    "settings": "production"
+   },
+   "tucson_casitas_2022": {
+    "family": "ADU",
+    "actual": 15163,
+    "forecast_80pct": {
+     "p10": 6508,
+     "p50": 15609,
+     "p90": 34586
+    },
+    "inside_80pct": true,
+    "log_error": -0.029,
+    "wis_log": 0.1481,
+    "settings": "production"
+   },
+   "saint_paul_parking_2021": {
+    "family": "parking",
+    "actual": 5454,
+    "forecast_80pct": {
+     "p10": 5172,
+     "p50": 10325,
+     "p90": 19497
+    },
+    "inside_80pct": true,
+    "log_error": -0.638,
+    "wis_log": 0.3638,
+    "settings": "production"
+   },
+   "fl_impact_fee_caps_2021": {
+    "family": "fees",
+    "actual": 755372,
+    "forecast_80pct": {
+     "p10": 658393,
+     "p50": 771660,
+     "p90": 931630
+    },
+    "inside_80pct": true,
+    "log_error": -0.021,
+    "wis_log": 0.0361,
+    "settings": "production"
+   }
+  },
+  "decisions": "D-286, D-287",
+  "source": "validation/revision1/frozen_episode_scores.json (from stageR/revision1 263808c6)"
+ },
  "adu_transfer_factor_inputs": {
   "decision": "D-285",
   "text": "Outside California, ADU uptake is scaled by a transfer factor (D-065, D-137) fitted on two hand-compiled sets of place data: Oregon DLCD HB 4006 city reports (58 cities, 2021–2023) and the annual reports of six New Hampshire towns (2020–2022). Neither set was committed to the repository, no source URL was recorded, and their terms of use were never cleared (recorded as under review). The frozen model uses only the four summary cells derived from them (validation/adu_transfer.json, lines 59–111). This factor is Pennsylvania's most decisive ADU assumption and sets New Hampshire's ADU median.",

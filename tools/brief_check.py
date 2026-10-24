@@ -47,7 +47,8 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/humming.json", "validation/sensitivity_sobol.json",  # D-228: generated document blocks
                    "validation/experiments/e166/headlines.json",  # D-226: the σ-shape sensitivity (also under validation/experiments/; kept explicit)
                    "validation/input_medians.json",  # D-230: stated central values beside their draw medians
-                   "validation/sweep/judge_sweep.json")  # D-236: the judge sweep report
+                   "validation/sweep/judge_sweep.json",  # D-236: the judge sweep report
+                   "validation/revision1/sensitivity.json")  # D-287: the Census-basis sensitivity beside missing-middle results
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.
@@ -86,7 +87,9 @@ LITERALS: dict[str, object] = {
             # D-273: retrocast override settings, deferred checks and the pre-freeze disclosures (limits 52-59)
             "D-252", "D-273", "D-083", "D-084", "limit 52", "limit 53", "limit 54", "limit 55", "limit 56", "limit 57", "limit 58", "limit 59",
             # D-279: SEPTA's frequent-bus stops not included for Pennsylvania
-            "D-279"},
+            "D-279",
+            # D-287: the Census-basis sensitivity note beside missing-middle and HB 2185 results
+            "D-287", "HB 2185", "D-281"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3–6", "2–4"},

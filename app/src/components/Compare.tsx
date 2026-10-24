@@ -87,6 +87,7 @@ export function Compare() {
                   {c.headline_caution && <p className="text-small answer-caution">{c.headline_caution}</p>}
                   {c.reach_note && <p className="text-small">{c.reach_note}</p>}
                   {c.alternative_estimate && <p className="text-small">{c.alternative_estimate}</p>}
+                  {c.sensitivity_note && <p className="text-small answer-caution">{c.sensitivity_note}</p>}
                   {c.back_tested === false && <p className="text-small">No odds: this result's method has not been back-tested on past reforms (D-271).</p>}
                   {showsOdds(c) && <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>}
                   <p className="text-small">Confidence: {k.level} (lowest of range width {k.inputs[0]!.grade}, data tier {k.inputs[1]!.grade}, checks against past reforms {k.inputs[2]!.grade}). <a href="#about-labels" onClick={openAboutLabels}>About these labels</a></p>

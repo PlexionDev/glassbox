@@ -119,3 +119,47 @@ def test_alternative_estimate_follows_the_e074_record():
     for fips, key, step in (("42", "PA_a1", 100), ("33", "NH_a1", 10)):
         v = posthoc["production_what_if_missing_middle_p10_p50_p90"][key][1]
         assert f"about {words[int(round(v / step) * step)]} homes" in law[fips], fips
+
+
+# D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside every PA and NH missing-middle and HB 2185 result.
+SENS = ("blind tests show these estimates likely run high; a Census-basis uptake rate would put PA missing middle near 2,100 and HB 2185 "
+        "near 1,300")
+SENS_TAIL = "but that correction is untested on unseen cases and overcorrected on the cases checked (four of five now run low); the true effect likely lies between."
+
+
+def test_sensitivity_note_follows_the_revision_record():
+    sens = json.loads((ROOT / "validation/revision1/sensitivity.json").read_text())
+    assert sens["near"] == {"pa_missing_middle": 2100, "pa_hb2185": 1300, "nh_missing_middle": 270}
+    assert sens["census_basis"]["pa_missing_middle"]["p50"] == 2131 and sens["census_basis"]["pa_hb2185"]["p50"] == 1275
+    assert sens["cases_checked"]["run_low"] == 4 and sens["cases_checked"]["cases"] == 5
+    note = briefs.mm_sensitivity_plain(sens)
+    assert SENS in note and note.endswith(SENS_TAIL) and "New Hampshire missing middle near 270" in note
+
+
+def test_sensitivity_note_is_beside_every_missing_middle_and_hb2185_result():
+    note = briefs.mm_sensitivity_plain(json.loads((ROOT / "validation/revision1/sensitivity.json").read_text()))
+    for spec in ("pa-missing-middle", "pa-hb2185"):
+        for stem in ("brief", "full"):
+            assert note in plain((GEN / spec / f"{stem}.md").read_text()), f"{spec}/{stem}"
+    for spec, near in (("pa-current-law", "PA missing middle near 2,100 and HB 2185 near 1,300"), ("nh-current-law", "New Hampshire missing middle near 270")):
+        text = plain((GEN / spec / "brief.md").read_text())
+        assert "Sensitivity (D-287): blind tests show these estimates likely run high" in text and near in text and SENS_TAIL in text, spec
+    assert note in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
+    hb = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("| HB 2185 |")]
+    assert hb and all("Sensitivity (D-287): near 1,300" in ln for ln in hb)
+    assert note in plain((ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md").read_text())
+    assert SENS[0].upper() + SENS[1:] in (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
+    rules = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]
+    assert rules["missing_middle"]["sensitivity_note"] == note
+    for st in ("pa", "nh"):
+        answers = json.loads((ROOT / f"app/public/bundles/{st}/answers.json").read_text())
+        for c in answers["choices"]:
+            assert c.get("sensitivity_note") == (note if c["mechanism"] == "missing_middle" else None), (st, c["id"])
+
+
+def test_card_records_the_register_episodes_as_too_few():
+    card = json.loads((ROOT / "validation/calibration_card.json").read_text())["register_v2_episodes"]
+    assert card["label"] == "too few for a v2 verdict (minimum 8)"
+    assert (card["scored"], card["inside_80pct"], card["mean_wis_log"]) == (6, 5, 0.176)
+    assert card["families"] == {"ADU": 4, "parking": 1, "fees": 1}
+    assert [e for e, x in card["episodes"].items() if not x["inside_80pct"]] == ["ut_hb82_2021"]

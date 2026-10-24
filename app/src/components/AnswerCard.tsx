@@ -48,6 +48,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         <p className="answer-sentence"><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
         {choice.headline_caution && <p className="answer-line answer-caution">{choice.headline_caution}</p>}
         {choice.alternative_estimate && <p className="answer-line">{choice.alternative_estimate}</p>}
+        {choice.sensitivity_note && <p className="answer-line answer-caution">{choice.sensitivity_note}</p>}
         {choice.reach_note && <p className="answer-line">{choice.reach_note}</p>}
         {o && <p className="answer-line">{o.any}</p>}
         {o && <p className="answer-line">{o.meaningful}</p>}

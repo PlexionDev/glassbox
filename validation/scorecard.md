@@ -1,6 +1,6 @@
 # Model scorecard
 
-Generated 2026-10-24T10:38:27 by `make scorecard`. State runs: 42 9d4ada5781cd, 33 9369a2556b88. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-24T11:48:27 by `make scorecard`. State runs: 42 9d4ada5781cd, 33 9369a2556b88. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
