@@ -35,11 +35,18 @@ def test_d061_pennsylvania_label_counts_match_the_file():
     assert [int(x) for x in m.groups()] == [by["seasonal / second-home market"]["n"], by["value gap"]["n"], by["zoning"]["n"], by["demand"]["n"]]
 
 
-def test_calibration_card_pending_fresh_cases_match_fresh_cases_json():
+def test_calibration_card_fresh_cases_match_fresh_cases_json_and_their_scores():
+    # D-285: the card records the scored blind tests (D-281) in place of the pending list
     fresh = _j("validation/retrocasts/fresh_cases.json")
     card = _j("validation/calibration_card.json")
-    assert card["fresh_cases_pending"] == [c["id"] for c in fresh["cases"]]
-    assert not set(card["fresh_cases_pending"]) & {c["id"] for c in fresh["relabelled_tuning"]}
+    assert "fresh_cases_pending" not in card
+    rows = card["fresh_cases"]["cases"]
+    assert [r["case"] for r in rows] == [c["id"] for c in fresh["cases"]]
+    assert not {r["case"] for r in rows} & {c["id"] for c in fresh["relabelled_tuning"]}
+    for r in rows:
+        s = _j(f"validation/retrocasts/{r['case']}/score.json")
+        assert (r["actual"], r["forecast_80pct"], r["log_error"]) == (s["actual"], s["forecast_80pct"], s["log_error"])
+        assert s["fresh_rule"]["verdict"] == "fail" and r["verdict"] == "FAIL (D-083)"
 
 
 def test_scorecard_retrocast_row_counts_the_card():
