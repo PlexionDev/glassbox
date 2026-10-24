@@ -1,8 +1,30 @@
 # REVISION-1-RULES.md: three missing-middle fixes as general rules (revision candidate 1, D-286)
 
-**Status (2026-10-24): rules written down before any revised result; awaiting Paul's rulings on the judgment calls in section 5.** Branch `stageR/revision1`, cut from `model-freeze-3` (1910a9b3). Nothing here changes production, phase3/cross-validation, model-freeze-3, its tag, the freeze branch, or any registered score or record. No revised forecast or score has been computed. No new data was downloaded. Nothing is adopted or merged until Paul decides.
+**Status (2026-10-24, amended after Paul's rulings): defaults approved with one change; rule (d) added; one value still open (section 0).** Rules written down before any revised result. Branch `stageR/revision1`, cut from `model-freeze-3` (1910a9b3). Nothing here changes production, phase3/cross-validation, model-freeze-3, its tag, the freeze branch, or any registered score or record. No revised forecast or score has been computed. No new data was downloaded. Nothing is adopted or merged until Paul decides.
 
 **Paul's request (2026-10-24), verbatim:** "Build a revision candidate on a separate branch; don't change production, freeze-3, its tag, or any registered score. ... 1. Before computing any revised result, write down the fixes as general rules applied the same way everywhere, recorded under a new decision number: (a) rebase the missing-middle uptake rate on Census permit counts rather than city records, using Portland's Census-basis figures; (b) compute eligible lots from each place's ordinance coverage rather than counting every detached lot, using documented rules; (c) handle unit caps so a cap reduces homes per project rather than multiplying projects per lot. Show me any judgment call these need before applying them. 2. Then report the revision's accuracy ... 3. Give me a plain summary table ... Nothing is adopted or merged until I decide."
+
+## 0. Paul's rulings (2026-10-24) and what they settle
+
+**Paul (2026-10-24), verbatim:** "Approve the revision defaults as proposed in docs/REVISION-1-RULES.md, with one change: #7, conditional-use zones are not counted as covered by right; treat them under the relief-path rule (low, evidence-based odds), not as fully eligible. 2. Approve using Portland's Census building counts and the Census county-subdivision bulk download for HB 2185's tiers, through the source guard. 3. Oregon and New Hampshire: disclose now, and test the flat-prior fallback in this revision. Then compute and report the revision's accuracy as specified: Raleigh and Grand Rapids labeled "not blind," tuning retrocasts on a Census basis, the seven register episodes, the no-harm checks, PA and NH effects, and the plain summary table with your honest read of how much could be fitting to known answers."
+
+**What this settles.**
+- Every default in section 5 is approved (J-1 to J-9 and J-11 to J-16), except conditional use. Paul's "#7" is the seventh item in the reply he ruled on, conditional use (J-10 in the table).
+- **J-10, as ruled.** A zone the reform reaches only through a conditional or special use is not covered by right. Its lots enter E_c at relief-path odds: S_c counts them × p_relief, where p_relief is set from documented evidence and stated with its source, as D-242 requires for the developer-choice layer.
+- **J-11 and J-13.** Approved: Portland's BPS building counts for H_src; the Census county-subdivision bulk tables for HB 2185's tiers, fetched through pipeline.http, the source guard and the release archive.
+- **Rule (d)** is added (section 4a).
+
+**Still open: the relief-path odds (no value picked).** No evidence source for conditional-use or special-use approval odds is in the repository under cleared terms:
+- docs/TURBO-T0-DESIGN.md §5: "no published approval rate by relief type with open, automatable data was found and verified";
+- turbo/assumptions/t2_zoning_status.json: category 2 odds "from evidence only; none found yet";
+- `local_adu_partial_credit` (0.35, uniform 0.1–0.6) is judgment ("No study measures these shares") and concerns ADUs after a hearing, not approval odds.
+
+So p_relief is not set, and nothing that depends on it is computed. Among the cases this revision reports, it matters only for **Bloomington 2021** (register v2: duplexes a conditional use in R1–R3). It does not move the others:
+- Grand Rapids' blind reading already left Special Land Use out;
+- Raleigh's conditional zoning is rezoning conditions, already inside its reading;
+- Portland, Minneapolis, Austin and HB 2185 work by right.
+
+**Disclosure (Oregon and New Hampshire ADU evidence).** In production, the ADU transfer factor outside California is fitted on Oregon city and New Hampshire town ADU counts (validation/adu_transfer.json cells; D-051, D-065, D-137). Those counts were compiled by hand from government reports. Their terms of use were never confirmed. No source URL is recorded, and a third party cannot rebuild them. The prior's range (0.25–1.2, widened "to cover every observed cell", E-022) and its centre (D-051) were also set from those cells. Rule (d) tests dropping the cells. Production is unchanged.
 
 **What was read.** The private diagnosis of E-182 and E-183 with its addendum (outside the repository); docs/P2-CONTRACTS.md; validation/p2/uptake_contracts.json and target_reconciliation.json (P2.3); assumptions/scenarios.yaml (missing middle); model/src/benchmarks.ts (`runMissingMiddleBenchmark`); model/src/eligibility.ts (`zoningShare`); model/src/exclusions.ts; cli/run.ts (zoning shares, bill reach, place components); validation/evidence/k06_missing_middle.json; validation/zoning_siblings.json; the tuning overlays' `place_sf_only_share` entries; the HB 2185 definition; D-045, D-251, D-253, D-255, D-257, D-261, D-264, D-265, D-277 and D-281; the reform-episode register v2 (validation/p5/reform_episode_register_v2.json on stageV/p5, D-264); docs/VALIDATION-PROTOCOL-V2.md. Counts used below are parameter inputs, or outcome counts the diagnosis already reports. No other outcome was read; no sealed case file was opened; no WA, NC, MI or MT production output was read (D-157).
 
@@ -81,7 +103,7 @@ S_c = Σ_m w_m × C_m × Z_m
 1. only one home per lot is allowed by right there (an ADU aside), as D-045 defines one-home-only zoning;
 2. the reform allows at least two homes per lot there, by right or by administrative approval.
 
-Lots that already allowed the reform's smallest new form are left out (for example Austin's SF-3 lots, where duplexes were already legal; J-9). Zones the reform reaches through a conditional or special use are covered (J-10).
+Lots that already allowed the reform's smallest new form are left out (for example Austin's SF-3 lots, where duplexes were already legal; J-9). Zones the reform reaches only through a conditional or special use are not covered by right. Their lots count × p_relief, the relief-path odds from documented evidence (J-10 as ruled; the value is open, section 0).
 
 **How coverage is measured** (the first available source is used, recorded with its basis):
 
@@ -120,7 +142,15 @@ Lots that already allowed the reform's smallest new form are left out (for examp
 
 **Per-year project quotas** (Bloomington's limit of 15 duplexes a year) are not unit caps. **Default (J-15):** projects in a year = min(projects from the formula, the quota × the covered share of the episode's area).
 
-## 5. Judgment calls for Paul (nothing applied until ruled)
+## 4a. Rule (d): the ADU transfer factor falls back to the flat prior
+
+**What changes.** No out-of-state evidence cell is used. A cell without a recorded terms basis (source, version, access date, licence, automated acquisition; CLAUDE.md §1d) is not admissible. Today that excludes all four Oregon and New Hampshire cells. The Washington cell is already unused.
+
+**Formula.** With no admissible cell, `pooledAduTransfer` (model/src/aduPool.ts) returns the prior for every non-California state and both county types. That prior is the flat factor `adu_transfer_factor_outside_ca`, triangular 0.25 / 0.65 / 1.2: log mean −0.398, log sd 0.296, geometric centre **0.67** for urban and not-urban counties alike (today the borrowed centres are 0.87 not urban and 0.46 urban). California is unchanged (reference). As-of runs already use no cell.
+
+**Disclosed with it.** The prior is not independent of the excluded data. Its centre came from the transfer test (D-051), and its range was widened to cover every Oregon and New Hampshire cell (E-022). The two-type structure (E-021), the β upper bound (E-052) and the place-noise form (D-089) also leaned partly on those cells, and they stay. So rule (d) removes the cells' direct pull, not every trace of them.
+
+## 5. Judgment calls for Paul (ruled 2026-10-24: defaults approved except J-10; see section 0)
 
 | # | Call | Recommended default | Alternative |
 | --- | --- | --- | --- |
@@ -133,7 +163,7 @@ Lots that already allowed the reform's smallest new form are left out (for examp
 | J-7 | Fallback where no coverage data exists (state runs) | Pooled draw from the 12 usable pre-reform layers (PA, NH) with D-057 errors | 1.0, as today (the two scored readings were 0.60 and 0.15); or refuse the scenario in such states |
 | J-8 | Coverage vintage | Text and zoning as of the origin; later sources only if they describe pre-reform zoning, labelled revised-history | Today's zoning everywhere |
 | J-9 | Lots that already allowed the reform's smallest new form | Left out (one-home-only definition, D-045) | Kept, counting the extra homes (Austin's tuning overlay keeps SF-3 lots today) |
-| J-10 | Conditional or special use | Covered (the reform's legal scope), disclosed as upward | Left out, or by-right only |
+| J-10 | Conditional or special use | **Ruled:** not covered by right; on the relief path at evidence-based odds (value open, section 0). Proposed was: covered | Left out, or by-right only |
 | J-11 | H_src, the source's homes per project | Portland BPS 2–4 units ÷ BPS 2–4 buildings, years Y (same basis as R_BPS). This reads Portland's post-reform building counts, a tuning case: needs your approval | 3.35 (271 ÷ 81, city records, year one) |
 | J-12 | Uncapped places, and the tuning overlays' own rates | Rule (c) as written: projects per lot fixed at P_src everywhere, so uncapped places move by u_eff ÷ H_src. The tuning retrocasts use R_BPS too, not their overlay rates, so every run uses one rate | Projects per lot = R_BPS ÷ (1000 × u_d): uncapped places unchanged, capped places × u_eff ÷ u_d. Overlays keep their rates (then the retrocasts do not test the revision) |
 | J-13 | HB 2185's population tiers | Apply them (C_m and the 2, 3, 4 caps by municipality), after a Census download you approve (section 7) | Keep cap 4 everywhere and the disclosed overstatement until the data is approved |
@@ -154,11 +184,13 @@ Lots that already allowed the reform's smallest new form are left out (for examp
 | Need | In the repository under cleared terms? |
 | --- | --- |
 | Portland BPS 2–4 units, 2021–2025 | Yes: data/raw/census_bps_place_national/we2021a–we2025a.txt (Census BPS, public domain); the five values are already in the diagnosis |
-| Portland BPS 2–4 buildings, years Y (H_src, J-11) | Yes, same files; not read yet (Portland tuning-case counts beyond the diagnosis: needs your approval) |
+| Portland BPS 2–4 buildings, years Y (H_src, J-11) | Yes, same files; use approved by Paul (2026-10-24) |
+| Conditional-use approval odds (J-10 as ruled) | **No** (section 0); nothing picked |
+| ADU transfer cells (rule (d)) | Committed aggregates only; their terms are unconfirmed (section 0), which is why rule (d) drops them |
 | Portland covered lots (123,479; 132,554) and lots by zone (about 148,000) | Yes: the Portland tuning overlay (July 2020 staff report) and validation/evidence/k06_missing_middle.json |
 | One-home-only shares, PA counties and NH towns | Yes: validation/zoning_siblings.json and zoning_validation.json (D-045, D-057) |
 | Raleigh and Grand Rapids coverage readings | Yes: blind derivations on stageF/freeze3-tag (registered cases; read-only) |
 | Minneapolis, Austin and Portland coverage | Yes: tuning overlays |
 | Bloomington coverage (R1, R2, R3; conditional use; 15 a year) | Ordinance text yes (archived for the register, D-264); zone lot counts no. A blind reading from the archived text needs no download |
-| Municipal population and detached homes for HB 2185's tiers (PA county subdivisions; NH towns if a NH bill has thresholds) | **No.** acs5_place_housing holds places and counties only, and the block crosswalk carries places, not county subdivisions. It needs ACS 5-year county-subdivision tables (B01003, B25024) from the Census Summary File (public domain, D-007's channel): **a new download, not made; asking** |
+| Municipal population and detached homes for HB 2185's tiers (PA county subdivisions; NH towns if a NH bill has thresholds) | **No.** acs5_place_housing holds places and counties only, and the block crosswalk carries places, not county subdivisions. It needs ACS 5-year county-subdivision tables (B01003, B25024) from the Census Summary File (public domain, D-007's channel): a new download, **approved by Paul (2026-10-24)**, through pipeline.http, the source guard and the release archive |
 | Parcel counts by zone for any other place | No; not requested |
