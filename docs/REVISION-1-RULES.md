@@ -19,7 +19,7 @@
 - turbo/assumptions/t2_zoning_status.json: category 2 odds "from evidence only; none found yet";
 - `local_adu_partial_credit` (0.35, uniform 0.1–0.6) is judgment ("No study measures these shares") and concerns ADUs after a hearing, not approval odds.
 
-So p_relief is not set, and nothing that depends on it is computed. Among the cases this revision reports, it matters only for **Bloomington 2021** (register v2: duplexes a conditional use in R1–R3). It does not move the others:
+So p_relief is not set. **Paul (2026-10-24), verbatim:** "Bloomington: bound it. Compute everything else now and show Bloomington at relief odds 0 and 1, labelled not scored." Bloomington is therefore reported at p_relief = 0 and 1 as a bound, not scored. Among the cases this revision reports, it matters only for **Bloomington 2021** (register v2: duplexes a conditional use in R1–R3). It does not move the others:
 - Grand Rapids' blind reading already left Special Land Use out;
 - Raleigh's conditional zoning is rezoning conditions, already inside its reading;
 - Portland, Minneapolis, Austin and HB 2185 work by right.
