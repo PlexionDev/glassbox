@@ -13,3 +13,13 @@ export function mapColors(): { background: string; line: string; ramp: string[] 
     ramp: [0, 1, 2, 3, 4].map((i) => token(`--map-ramp-${i}`)),
   };
 }
+
+/** Hero prototype map colours (tokens.css, "Hero prototype tokens"). */
+export function heroMapColors() {
+  const t = (n: string) => token(`--hero-${n}`);
+  return {
+    water: t("water"), land: t("land"), landDim: t("land-dim"), landFocus: t("land-focus"), stateLine: t("state-line"),
+    countyLine: t("county-line"), insetFrame: t("inset-frame"), tint: t("tint"), notReached: t("not-reached"), focus: t("cobalt"),
+    accessory: t("col-accessory"), middle: t("col-middle"), baseline: t("col-baseline"), light: t("col-light"),
+  };
+}

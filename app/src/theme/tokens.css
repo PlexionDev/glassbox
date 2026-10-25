@@ -40,6 +40,52 @@
   --radius: 4px;
   --page-width: 1100px;
 }
+/*
+ * Hero prototype tokens (docs/HERO-PROTOTYPE.md, /hero-prototype/): matched to the target frame
+ * docs/glassbox_static_hero.png (cool light surfaces, cobalt accent, navy primary, white cards).
+ * Map colours are flat natural colours (no terrain or land-cover layer yet; docs/HERO-PROTOTYPE-SOURCES.md).
+ */
+:root {
+  --hero-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --hero-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --hero-ink: #0f1b2d;
+  --hero-ink-soft: #33465c;
+  --hero-muted: #5d6e82;
+  --hero-line: #dbe3ec;
+  --hero-card: rgba(255, 255, 255, 0.95);
+  --hero-card-soft: rgba(255, 255, 255, 0.86);
+  --hero-card-shadow: 0 18px 48px rgba(15, 27, 45, 0.16), 0 2px 6px rgba(15, 27, 45, 0.06);
+  --hero-radius-card: 22px;
+  --hero-radius-control: 12px;
+  --hero-cobalt: #2f63e6;
+  --hero-cobalt-soft: #dfe8fd;
+  --hero-cobalt-track: #b9cdf8;
+  --hero-primary: #0f1b2d;
+  --hero-primary-fg: #ffffff;
+  --hero-focus-ring: #2f63e6;
+  --hero-badge-high-bg: #def5e6;
+  --hero-badge-high-fg: #12643a;
+  --hero-badge-medium-bg: #fdf0d5;
+  --hero-badge-medium-fg: #855300;
+  --hero-badge-low-bg: #fde3df;
+  --hero-badge-low-fg: #9a2617;
+  --hero-page: #edf2f7;
+
+  /* map (read at runtime by map-colors.ts) */
+  --hero-water: #a9c9de;
+  --hero-land: #b8cba1;
+  --hero-land-dim: #cad5bf;
+  --hero-land-focus: #a7c18c;
+  --hero-state-line: #ffffff;
+  --hero-county-line: #f4f8f0;
+  --hero-inset-frame: #7d9bb0;
+  --hero-tint: #2f63e6;
+  --hero-not-reached: #8d98a3;
+  --hero-col-accessory: #2f63e6;
+  --hero-col-middle: #f0a12c;
+  --hero-col-baseline: #50627a;
+  --hero-col-light: #f7fbff;
+}
 @media (prefers-color-scheme: dark) {
   :root {
     --color-fg: #ececec;

@@ -1,8 +1,8 @@
-// Static multi-page build: /, /compare/, /chamber/ and /map/. No server, no database.
-import { copyFileSync, mkdirSync } from "node:fs";
+// Static multi-page build: /, /compare/, /chamber/, /map/ and /hero-prototype/ (local prototype). No server, no database.
+import { copyFileSync, createReadStream, existsSync, mkdirSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
 import { assertNoMaskedBundles } from "./scripts/no-inspection-check.ts";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -21,6 +21,23 @@ function maplibreWorker(): Plugin {
   };
 }
 
+/** Dev server: serves the same two worker files at /vendor/ (the build copies them to dist/vendor). */
+function maplibreWorkerDev(): Plugin {
+  return {
+    name: "maplibre-worker-dev",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const m = /\/vendor\/(maplibre-gl-(?:worker|shared)\.mjs)$/.exec((req.url ?? "").split("?")[0]!);
+        const f = m ? join(root, "node_modules", "maplibre-gl", "dist", m[1]!) : "";
+        if (!m || !existsSync(f)) return next();
+        res.setHeader("Content-Type", "text/javascript");
+        createReadStream(f).pipe(res);
+      });
+    },
+  };
+}
+
 /** D-157: the build fails if a fixture or demo bundle holds a no-inspection state (validation/no_inspection.json). */
 function noInspection(): Plugin {
   return {
@@ -35,7 +52,9 @@ export default defineConfig({
   root,
   base: process.env.VITE_BASE ?? "/",
   esbuild: { jsx: "automatic" },
-  plugins: [noInspection(), maplibreWorker()],
+  plugins: [noInspection(), maplibreWorker(), maplibreWorkerDev()],
+  // The hero prototype reads HB 2185's county figures from its committed run file (docs/generated/runs).
+  server: { fs: { allow: [searchForWorkspaceRoot(root), realpathSync(join(root, "node_modules")), join(root, "..", "docs", "generated", "runs")] } },
   build: {
     outDir: "dist",
     emptyOutDir: true,
@@ -46,6 +65,7 @@ export default defineConfig({
         compare: resolve(root, "compare/index.html"),
         chamber: resolve(root, "chamber/index.html"),
         map: resolve(root, "map/index.html"),
+        hero: resolve(root, "hero-prototype/index.html"),
       },
     },
   },
