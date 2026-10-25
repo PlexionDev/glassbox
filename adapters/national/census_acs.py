@@ -22,6 +22,9 @@ import polars as pl
 TABLE = "acs5_housing"
 BASE_URL = "https://www2.census.gov/programs-surveys/acs/summary_file/"
 KEEP_PREFIXES = ("0500000US", "0400000US")  # counties, states
+# Wider geography for the place data knowledge base (D-291): state, counties, county subdivisions (municipalities),
+# Senate and House districts. Used by read_raw(); the model's tables keep KEEP_PREFIXES.
+KB_PREFIXES = ("0400000US", "0500000US", "0600000US", "610U900US", "620L900US")
 
 # Census line numbers -> readable names (estimate E and margin of error M).
 # Line labels checked against the Census table shells (ACS20245YR_Table_Shells.txt).
@@ -106,6 +109,22 @@ def read_table(path: Path, table: str, keep: tuple[str, ...] = KEEP_PREFIXES) ->
         pl.col(c).cast(pl.Float64, strict=False).pipe(lambda e: pl.when(e < 0).then(None).otherwise(e)).alias(c)
         for c in numeric
     )
+
+
+def read_raw(path: Path, prefixes: tuple[str, ...] = KB_PREFIXES, states: tuple[str, ...] = ()) -> dict[str, dict[str, str]]:
+    """Every cell of one Summary File table for the wanted geographies, as published (text, annotation codes kept):
+    {GEO_ID: {column: value}}. `states` (two-digit FIPS) limits the rows to those states."""
+    out: dict[str, dict[str, str]] = {}
+    with path.open(encoding="utf-8") as f:
+        cols = f.readline().rstrip("\r\n").split("|")
+        for line in f:
+            if not line.startswith(prefixes) or (states and line[9:11] not in states):
+                continue
+            vals = line.rstrip("\r\n").split("|")
+            if len(vals) != len(cols):
+                raise ValueError(f"{path.name}: {vals[0]} has {len(vals)} fields, expected {len(cols)}")
+            out[vals[0]] = dict(zip(cols[1:], vals[1:]))
+    return out
 
 
 def clean(raw_dir: Path, source: dict) -> pl.DataFrame:

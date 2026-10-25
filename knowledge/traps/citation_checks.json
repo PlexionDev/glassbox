@@ -1,0 +1,388 @@
+{
+ "note": "Written by pipeline/trap_citations.py from knowledge/traps/sources.json; pages read in memory, not stored.",
+ "checked": "2026-10-25",
+ "hosts": [
+  {
+   "id": "crossref",
+   "access": "automated",
+   "terms_checked": "2026-10-25",
+   "terms_page_sha256": "5fbe8b6d561ea29f4e88da8c7eccca6e40864b169580b312ca04e486ffede354"
+  },
+  {
+   "id": "openalex",
+   "access": "automated",
+   "terms_checked": "2026-10-25"
+  },
+  {
+   "id": "terner",
+   "access": "automated",
+   "terms_checked": "2026-10-25"
+  },
+  {
+   "id": "census",
+   "access": "automated",
+   "terms_checked": "2026-10-25"
+  }
+ ],
+ "checks": [
+  {
+   "id": "metcalf_2021_sb9",
+   "method": "landing",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/duplexes-lot-split-sb-9/",
+   "page_sha256": "827e7b91a7e1b6decb9b73e9c32542ee9861d34b6f25ae694853a3e3ee928ea2",
+   "patterns": [
+    "Will Allowing Duplexes and Lot Splits on Parcels Zoned for Single-Family Create New Homes",
+    "Ben Metcalf",
+    "David Garcia",
+    "Ian Carlton",
+    "Kate Macfarlane",
+    "PUBLISHED ON July 21, 2021"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "garcia_alameldin_2023_sb9",
+   "method": "landing",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/sb-9-turns-one-applications/",
+   "page_sha256": "386da053ee8fe1fdac9f8f0575f941a6503e40b622cfcd8e41e883d933ea69cd",
+   "patterns": [
+    "California.s HOME Act Turns One: Data and Insights from the First Year of Senate Bill 9",
+    "David Garcia",
+    "Muhammad Alameldin",
+    "PUBLISHED ON January 18, 2023"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "freemark_2020_chicago",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1177/1078087418824672",
+   "page_sha256": "e2f6c62bbe86fa5fc09ef06ec77a1966f7258bcd58335fb9f88662f787c1e8d5",
+   "doi": "10.1177/1078087418824672",
+   "licences": [
+    "https://journals.sagepub.com/page/policies/text-and-data-mining-license"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "freemark_2023_review",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1177/08854122231166961",
+   "page_sha256": "81422e943759ba0c9a435fd55abdf9336277193188d4f0eff7449a184de2f163",
+   "doi": "10.1177/08854122231166961",
+   "licences": [
+    "https://journals.sagepub.com/page/policies/text-and-data-mining-license"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "allcott_2015",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1093/qje/qjv015",
+   "page_sha256": "d1452fcd471c757ea4c32dec61dab8cafec4012bbf7dd7c28652eae16d030d40",
+   "doi": "10.1093/qje/qjv015",
+   "licences": [],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "stacy_2023",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1177/00420980231159500",
+   "page_sha256": "f8c13d393fe41cb71f353817201918f1fb3cfc784d68f765481fa4e346c0789a",
+   "doi": "10.1177/00420980231159500",
+   "licences": [
+    "https://journals.sagepub.com/page/policies/text-and-data-mining-license"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "glaeser_gyourko_2018",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1257/jep.32.1.3",
+   "page_sha256": "41937994ba11f2329d2b6322b7babdafbd383e4bdae7d2d1e9e1e05fed4071b6",
+   "doi": "10.1257/jep.32.1.3",
+   "licences": [],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "chapple_2020_adu",
+   "method": "landing",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/reaching-californias-adu-potential-progress-to-date-and-the-need-for-adu-finance/",
+   "page_sha256": "e5773bbed49d97370878ca7f913259d9b91fb5dce5a1717c35c4ae240fe7795d",
+   "patterns": [
+    "Reaching California.s ADU Potential: Progress to Date and the Need for ADU Finance",
+    "Karen Chapple",
+    "David Garcia",
+    "Eric Valchuis",
+    "Julian Tucker",
+    "PUBLISHED ON August 28, 2020"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "pritchett_sandefur_2015",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1257/aer.p20151016",
+   "page_sha256": "cb16bdf42a1e8e1298a9ff97ad815a89385cd7737bf454ae62416727b7e9a9fc",
+   "doi": "10.1257/aer.p20151016",
+   "licences": [],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "manski_2011",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1111/j.1468-0297.2011.02457.x",
+   "page_sha256": "61e14e41f9906f9c1204cf2bf2d51af5b1d314e7bdbb67b8fdf3d2d9e786da0c",
+   "doi": "10.1111/j.1468-0297.2011.02457.x",
+   "licences": [
+    "http://doi.wiley.com/10.1002/tdm_license_1"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "manski_2019",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1073/pnas.1722389115",
+   "page_sha256": "bb479cb8af2105ab94ad51ac1fc78d40c5b09fa953d811671c9d5ad7103f0cc5",
+   "doi": "10.1073/pnas.1722389115",
+   "licences": [
+    "https://www.pnas.org/site/aboutpnas/licenses.xhtml"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "cfr_24_100_205",
+   "method": "rules_register",
+   "rule_id": "fha_accessibility_covered",
+   "retrieved": [
+    "2026-10-21"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "hud_4000_1_self_sufficiency",
+   "method": "rules_register",
+   "rule_id": "fha_self_sufficiency_3_4",
+   "retrieved": [
+    "2026-10-21"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "pa_act45_residential_scope",
+   "method": "rules_register",
+   "rule_id": "pa_residential_code_scope",
+   "retrieved": [
+    "2026-10-21"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "garcia_2023_pencil",
+   "method": "landing",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/making-it-pencil-2023/",
+   "page_sha256": "7d29792dd2387cd720e34784914fe7f944fcfdc1db976b970f570bc0ce820167",
+   "patterns": [
+    "Making It Pencil: the Math Behind Housing Development",
+    "2023 Update",
+    "David Garcia",
+    "Ian Carlton",
+    "Lacy Patterson",
+    "Jacob Strawn",
+    "PUBLISHED ON December 19, 2023"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "monkkonen_2020_built_out",
+   "method": "landing",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/built-out-cities-how-california-cities-restrict-housing-production-through-prohibition-and-process/",
+   "page_sha256": "35992336a531b792dbed058c9f8fd6c53c4fd1cf8da8a398b85fd394c6b1551c",
+   "patterns": [
+    "Built-Out Cities\\? How California Cities Restrict Housing Production through Prohibition and Process",
+    "Paavo Monkkonen",
+    "Michael Lens",
+    "Michael Manville",
+    "PUBLISHED ON February 10, 2020"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "census_bps_definitions",
+   "method": "landing",
+   "url": "https://www.census.gov/construction/bps/definitions.html",
+   "page_sha256": "ad16c71452bba61e61a358fe0a3318e9157be4f903d5902bb483a38b885606a6",
+   "patterns": [
+    "townhouses",
+    "ground-to-roof wall",
+    "housing units created in an existing residential or nonresidential structure"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "census_bps_methodology",
+   "method": "landing",
+   "url": "https://www.census.gov/construction/bps/methodology.html",
+   "page_sha256": "cf32c2b898d403a93a27c42b24494d4d2b5094927f9884e22de18d01d21983cc",
+   "patterns": [
+    "Building Permits Survey",
+    "are not included in the survey",
+    "imput"
+   ],
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "kapoor_narayanan_2023",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1016/j.patter.2023.100804",
+   "page_sha256": "6b9bc63fb8cafcb7902ed9ec4a93b793a59aecd1e3733b62c70872e0dcf290cd",
+   "doi": "10.1016/j.patter.2023.100804",
+   "licences": [
+    "https://www.elsevier.com/tdm/userlicense/1.0/",
+    "https://www.elsevier.com/legal/tdmrep-license",
+    "http://creativecommons.org/licenses/by/4.0/"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "nosek_2018_prereg",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1073/pnas.1708274114",
+   "page_sha256": "5b6afe02c7c911ad3f54d2a2a37a8dacafa7e3103694f882beb28fc49215c154",
+   "doi": "10.1073/pnas.1708274114",
+   "licences": [
+    "http://www.pnas.org/site/aboutpnas/licenses.xhtml"
+   ],
+   "preprint_licences": [
+    "https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "asquith_mast_reed_2023",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1162/rest_a_01055",
+   "page_sha256": "38d578d12f04f918072b2aa72bfb3014a5e37b79685c8ed8a7517c880b4b6397",
+   "doi": "10.1162/rest_a_01055",
+   "licences": [],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "been_ellen_oregan_2019",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1080/10511482.2018.1476899",
+   "page_sha256": "2a35eb7a6cc1c8aa93ee6606e17b4993527a94fdead5a311ce98faf4efd58112",
+   "doi": "10.1080/10511482.2018.1476899",
+   "licences": [],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "greenaway_mcgrevy_2026",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1016/j.econmod.2026.107592",
+   "page_sha256": "42fbb8bf104a56a5707b448e7ae52067802fee66458092c88f43d3c6fe9c6a7a",
+   "doi": "10.1016/j.econmod.2026.107592",
+   "licences": [
+    "https://www.elsevier.com/tdm/userlicense/1.0/",
+    "https://www.elsevier.com/legal/tdmrep-license",
+    "http://creativecommons.org/licenses/by/4.0/"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "cheung_monkkonen_yiu_2023",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1177/00420980231190281",
+   "page_sha256": "ce91b7c1ff3eb7892590cf8b7a2638c6356db1af9d92e0041e9b263920695f69",
+   "doi": "10.1177/00420980231190281",
+   "licences": [
+    "https://creativecommons.org/licenses/by/4.0/"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "ellickson_1982_hoa",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.2307/3311980",
+   "page_sha256": "a741c1802ce1fe3f48363b1124014418ce6a2787e721dfaaf3253d9b4605cf1b",
+   "doi": "10.2307/3311980",
+   "licences": [],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "cheung_2026_hoa",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1093/9780197859209.003.0098",
+   "page_sha256": "2fb4e01b61a0a9c4ced265f7bd27ca1018e03f2a5236d18142c84adc53307192",
+   "doi": "10.1093/9780197859209.003.0098",
+   "licences": [],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "croushore_stark_2000_wp",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.21799/frbp.wp.2000.06",
+   "page_sha256": "0bc6cceef08daf3c90b406e04ef689a98589d23e9d5ae3f33a777abd9ebaad38",
+   "doi": "10.21799/frbp.wp.2000.06",
+   "licences": [],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  },
+  {
+   "id": "simmons_2011_false_positive",
+   "method": "crossref",
+   "url": "https://api.crossref.org/works/10.1177/0956797611417632",
+   "page_sha256": "eaa4ae6d3f33b1c6cec9ca54308c7e8cf0968e0a88beedb61ba632a44e73b696",
+   "doi": "10.1177/0956797611417632",
+   "licences": [
+    "https://journals.sagepub.com/page/policies/text-and-data-mining-license"
+   ],
+   "abstract_available": true,
+   "matched": true,
+   "missing": []
+  }
+ ]
+}

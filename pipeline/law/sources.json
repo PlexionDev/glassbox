@@ -1169,6 +1169,28 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ]
+    },
+    {
+      "id": "legistar_webapi",
+      "publisher": "City Clerks of Pittsburgh and Philadelphia, through the Legistar Web API (webapi.legistar.com, operated by Granicus for the cities' legislative records)",
+      "what": "Adopted ordinances (title and text) of the City of Pittsburgh and the City of Philadelphia, used only as examples for the Pennsylvania local ordinance profile of the drafting knowledge base (PLAN-A, D-291); at most 10 ordinances",
+      "hosts": [
+        "webapi.legistar.com"
+      ],
+      "access": "automated",
+      "terms_url": "https://webapi.legistar.com/",
+      "terms_anchor": "Legistar Web API exposes",
+      "terms_end": "©",
+      "terms_checked": "2026-10-25",
+      "terms_page_sha256": "6fbf10609b47f47a5999b92a79909ce61002b883956d0672d52d30ddba396fa8",
+      "terms_summary": "The API home page states it \"exposes Legistar data to the web directly over HTTPS\" and links only to its help and examples pages; no terms of use page is linked from the API or from pittsburgh.legistar.com and phila.legistar.com (checked 2026-10-25). Adopted ordinances are official municipal records, a public record; quoted under 15 words with citation. The cities' codified codes on private publishers' sites (American Legal, eCode360) are not used.",
+      "robots_url": "https://webapi.legistar.com/robots.txt",
+      "robots_checked": "2026-10-25",
+      "robots_result": "webapi.legistar.com, pittsburgh.legistar.com and phila.legistar.com: HTTP 404 (no rules); AI-agent rule: no block. Allowed.",
+      "rate": "pipeline/law/access.py Gate: at least 1 s between requests to a host, project User-Agent only, redirects not followed",
+      "downloads": [
+        "ordinance records and texts (JSON), at most 10"
+      ]
     }
   ]
 }
