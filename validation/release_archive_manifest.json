@@ -2,7 +2,7 @@
   "what": "Release archive manifest (Paul, 2026-10-21): every raw file as fetched; bytes under data/archive/ (git-ignored). docs/RELEASE-ARCHIVE.md.",
   "release_fields": "source_id, file, url, downloaded_at (UTC; null when unknown), download_date, date_basis, archived_at, sha256, bytes, archive_path (under data/archive/), release_label (sources.yaml version), publisher_last_modified, terms_basis, checks (later dates the same bytes were fetched again: unchanged since download_date), note",
   "sources": {
-    "__main__": {"shards":["release_archive/__main__.json"],"releases":5,"files":5,"stored_bytes":207605,"undated":0,"first":"2026-10-25","last":"2026-10-25"},
+    "__main__": {"shards":["release_archive/__main__.json"],"releases":6,"files":5,"stored_bytes":280778,"undated":0,"first":"2026-10-25","last":"2026-10-25"},
     "acs_pums_1yr_insp": {"shards":["release_archive/acs_pums_1yr_insp.json"],"releases":3,"files":3,"stored_bytes":499519584,"undated":3,"first":"2026-10-21","last":"2026-10-21"},
     "ak_leg": {"shards":["release_archive/ak_leg.json"],"releases":1,"files":1,"stored_bytes":18525,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
     "az_leg": {"shards":["release_archive/az_leg.json"],"releases":6,"files":6,"stored_bytes":32806,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
@@ -223,6 +223,7 @@
     "3ae8d74ed1": "sources.yaml:gtfs_frequent_stops NTD 60033: FTA NTD GTFS weblinks (data.transportation.gov 2u7n-ub22, Public Domain U.S. Government): FTA requires reporters to 'create and maintain a public domain general transit feed specification (GTFS) dataset' (checked 2026-10-20; D-241)",
     "3bf9420817": "pipeline/law/sources.json:nv_leg (access automated; terms none, checked 2026-10-18; robots https://www.leg.state.nv.us/robots.txt)",
     "3c99b0adfe": "sources.yaml:census_cbsa_delineation_asof (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)",
+    "3e50c1d0a6": "sources.yaml:city_permits_pittsburgh (Creative Commons CCZero (CC0 1.0); ok; terms https://creativecommons.org/publicdomain/zero/1.0/); D-297 item 13: WPRDC terms and dataset metadata pages only; no data",
     "3e9e84cbcf": "sources.yaml:gtfs_frequent_stops NTD 40249: FTA NTD GTFS weblinks (data.transportation.gov 2u7n-ub22, Public Domain U.S. Government): FTA requires reporters to 'create and maintain a public domain general transit feed specification (GTFS) dataset' (checked 2026-10-20; D-241)",
     "3eecf3e025": "sources.yaml:gtfs_frequent_stops NTD 50433: FTA NTD GTFS weblinks (data.transportation.gov 2u7n-ub22, Public Domain U.S. Government): FTA requires reporters to 'create and maintain a public domain general transit feed specification (GTFS) dataset' (checked 2026-10-20; D-241)",
     "3ef4453e12": "sources.yaml:gtfs_frequent_stops NTD 80188: FTA NTD GTFS weblinks (data.transportation.gov 2u7n-ub22, Public Domain U.S. Government): FTA requires reporters to 'create and maintain a public domain general transit feed specification (GTFS) dataset' (checked 2026-10-20; D-241)",

@@ -1,6 +1,6 @@
 # ACCURACY-PARTC-AUDIT-PLAN.md: plan for the Part C parcel coverage audit (PA, 67 counties)
 
-**Status (2026-10-25, D-290): plan for Paul's approval. The audit has not been run.** No parcel record, owner field or data file was downloaded. A dry check read five terms and metadata pages (three counties) through the source guard (§6).
+**Status (2026-10-25, D-290; Paul's rulings D-297).** Decisions 2 to 5 in §7 are ruled (recommendations 11 to 14 of the accuracy set), with clarification 2 on record-level data written into §3. Decision 1 (the audit method and output) was not among the items put to Paul and stays open. **The audit has not been run.** No parcel record, owner field or data file was downloaded. A dry check read five terms and metadata pages (three counties) through the source guard (§6), and the D-297 WPRDC check read one more (§6).
 
 **Goal (spec Part C.1).** For each of PA's 67 counties, record:
 - whether open parcel and assessment data exist;
@@ -38,7 +38,7 @@ It did not record field presence or completeness, and it read PASDA terms from t
 **Guard path.**
 - Every URL goes through `pipeline/source_access.check()` and `pipeline/http`: project User-Agent, no email in any header, https only, robots.txt, the AI-agent rule and Crawl-delay (H24, D-272).
 - The audit script registers each host with `register_gated()`, with the basis "Part C audit: terms, metadata and count queries only". This mirrors the law corpus gate.
-- Recording permanent per-dataset bases in `pipeline/access_extra.yaml` is a config change, made only after approval (decision 3).
+- Per-dataset terms rows are recorded in `pipeline/access_extra.yaml` under `datasets:` (decision 3, approved, D-297). They are separate from its `hosts:` list, so a dataset row never clears a host for the guard, and a host basis never clears a dataset.
 
 **Per county, the requests are:**
 
@@ -51,7 +51,7 @@ It did not record field presence or completeness, and it read PASDA terms from t
 | `query?outStatistics=[count of each field]` with the residential where clause | Non-null count per required field | Yes (aggregate) |
 | `query?groupByFieldsForStatistics=<use field>&outStatistics=[count]` | Count by use code, to map single-family detached codes | Yes (aggregate) |
 | `query?outStatistics=[min, max, avg of lot area, year built]` | Plausibility (units, sentinel values) | Yes (aggregate) |
-| Record or geometry queries, owner fields | Not part of the audit | **No** |
+| Record or geometry queries, owner fields | Not part of the audit (record-level use after the audit: §3) | **No** |
 
 **Politeness.** At most 12 requests per county, honouring Crawl-delay, with one retry on reset, and the monthly bandwidth budget (`pipeline/bandwidth.py`).
 
@@ -93,7 +93,14 @@ It did not record field presence or completeness, and it read PASDA terms from t
 | **P2, physical fit only** | Use ≥ 0.95 and lot size ≥ 0.90 | Within 5 years | Part A steps 3 and 6; Part C lot-class calibration |
 | **Not usable** | Anything less, or terms not cleared | | Lot-class estimates (Part C.4) |
 
-**Sanity check.** A county's residential detached parcel count must fall within ±25% of ACS detached homes × k (D-042). Otherwise it is flagged and kept out until explained. The share cut-offs and the ±25% are judgment (decision 2).
+**Sanity check.** A county's residential detached parcel count must fall within ±25% of ACS detached homes × k (D-042). Otherwise it is flagged and kept out until explained. The share cut-offs and the ±25% are judgment, approved (decision 2, D-297).
+
+**Record-level parcel data in Part C (D-297, clarification 2).** Part C may use individual parcel records for a county only where the county's open data and terms allow it, as this audit decides (a usable county whose terms class is open or disclaimer-only, or needs ruling and was ruled allowed). Such records:
+- stay local, under the git-ignored `data/` folder, and are never committed;
+- carry non-personal fields only (the five target fields, the extra fields in §2 and geometry);
+- never include owner or mailing names or addresses: those fields are not requested.
+
+Part A stays on count and statistics queries only (`docs/ACCURACY-PARTA-REGISTRATION.md` §1).
 
 ## 4. Output format
 
@@ -141,19 +148,27 @@ It did not record field presence or completeness, and it read PASDA terms from t
 
 | County | Pages read | Terms found | Fields listed in metadata | Reading |
 |---|---|---|---|---|
-| Allegheny | WPRDC dataset page `property-assessments` | Licence CC0; plus the WPRDC site data-use agreement (use per the owner's licence; no transfer of ownership; as-is) | Not listed on the page (data dictionary to read in the audit) | open, pending the agreement's acceptance step: the site asks users to agree before access (decision 4) |
+| Allegheny | WPRDC dataset page `property-assessments` | Licence CC0; plus the WPRDC site data-use agreement (use per the owner's licence; no transfer of ownership; as-is) | Not listed on the page (data dictionary to read in the audit) | **needs Paul's ruling** (D-297 check below): the agreement needs a click-through acceptance |
 | Montgomery | PASDA DataSummary 1960; FullMetadataDisplay (Parcels 2025-12) | `Access_Constraints: None`, `Use_Constraints: None` | Land_Use_C, Land_Squar, Land_Acres, Frontage_F, Year_Built, Livable_Sq, Stories, Appraisal, Assessment (owner and site-address fields present) | open. Likely P2: no separate land and building value fields appear (to confirm by count queries) |
-| York | PASDA DataSummary 1783; FullMetadataDisplay (Parcels 2022-09) | `Use_Constraints` say the data were developed solely for internal county use, plus as-is language; `Purpose`: "Intended for illustration and demonstration purposes only" | LUC, CLASS, ACRES, YRBLT, RES_LIVING, NUM_STORIE, UTILITY, APRLAND, APRBLDG, APRTOTAL (owner and mailing fields present) | **needs ruling.** The 2026-10-14 catalog classed it disclaimer-only and it feeds a truth row (D-042) and a locked lot-room unit. Its fields would make it P1 |
+| York | PASDA DataSummary 1783; FullMetadataDisplay (Parcels 2022-09) | `Use_Constraints` say the data were developed solely for internal county use, plus as-is language; `Purpose`: "Intended for illustration and demonstration purposes only" | LUC, CLASS, ACRES, YRBLT, RES_LIVING, NUM_STORIE, UTILITY, APRLAND, APRBLDG, APRTOTAL (owner and mailing fields present) | **not allowed** (D-297); no contact with the county. The 2026-10-14 catalog classed it disclaimer-only and it feeds a truth row (D-042) and a locked lot-room unit; the removal from D-042 is held for Paul (D-297) because freeze-3 records depend on it |
 
 **What the dry check taught the method:**
 1. PASDA's DataSummary page carries no terms. Only the FGDC metadata page does, and its `Purpose` line can matter as much as `Use_Constraints`.
 2. The guard records terms per host, not per dataset. data.wprdc.org passed on the basis recorded for the Pittsburgh permits dataset. The audit therefore records each dataset's own terms row and does not treat a host basis as clearance.
 3. Metadata pages carry staff names, emails and phone numbers. The audit never copies them into the repository (catalog scan).
 
-## 7. Decisions for Paul (D-290)
+**WPRDC check (D-297, item 13; 2026-10-25).** One more page was read through the guard, the `property-assessments` dataset page (73,173 bytes, recorded in the release archive as source `__main__`). The WPRDC data-use agreement is embedded in that page as a dialog, so it was read there. No data, API or count request was made.
+- The dialog states: "You must agree to the terms below to access the site."
+- It closes with an "I Agree to the Terms of Use" button.
+- The agreement takes effect on "signature or click through acceptance" and adds an indemnification clause.
+- Its grant defers to the data owner's licence (CC0 for this dataset).
 
-1. Approve the audit method (§1-§2) and output (§4).
-2. The usable tiers and cut-offs (§3).
-3. Record per-dataset terms bases in `pipeline/access_extra.yaml` once the audit is approved (a config change), or keep gated registration inside the audit script.
-4. WPRDC's site data-use agreement: accept it as compatible with use (recommended: it defers to the owner's CC0 licence), or treat Allegheny as needs ruling.
-5. York County's PASDA parcels: "internal use" and "illustration and demonstration" wording. Allowed, not allowed, or ask the county.
+Access therefore needs a click-through acceptance step, so under D-297 WPRDC is **not accepted** and goes back to Paul: Allegheny is recorded as "needs Paul's ruling" (in `pipeline/access_extra.yaml` and above). The same agreement covers the WPRDC dataset already in `pipeline/sources.yaml` (the Pittsburgh building-permit summary), which Paul's ruling should also cover. Separately, the catalog records that WPRDC's robots.txt disallows `/api/` and `/datastore/dump/`, so the count queries in §2 would be refused there in any case.
+
+## 7. Decisions for Paul (D-290) and rulings (Paul, 2026-10-25, D-297)
+
+1. Approve the audit method (§1-§2) and output (§4). **Open:** not among the items put to Paul.
+2. The usable tiers and cut-offs (§3). **Approved.** Clarification 2 added: record-level parcel data in Part C only where a county's open data and terms allow, as this audit decides; kept local, never committed, non-personal fields only, no owner names (§3).
+3. Per-dataset terms bases in `pipeline/access_extra.yaml`. **Approved and done:** `datasets:` rows for the three datasets checked so far (Allegheny, Montgomery and York).
+4. WPRDC's site data-use agreement. **Ruling:** accepted only if no click-through is needed; otherwise back to Paul. **Checked: a click-through is needed, so it goes back to Paul (needs Paul's ruling).**
+5. York County's PASDA parcels. **Not allowed;** removed from the D-042 validation set as a disclosed fix; no contact with the county. **Excluded from Part A and Part C now. The D-042 removal is held:** York's row feeds freeze-3 parameters and outputs and a locked lot-room unit scored once at freeze-3 (D-282), so it was not changed (D-297).

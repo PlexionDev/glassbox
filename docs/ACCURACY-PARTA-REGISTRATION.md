@@ -1,6 +1,6 @@
 # ACCURACY-PARTA-REGISTRATION.md: draft registration for the eligible-lot stack (Part A)
 
-**Status (2026-10-25, D-290): proposal for Paul's approval. Documents only.** No code, model number, golden, assumption or production output changed. Nothing was scored and no data file was downloaded. The draft registration is `validation/accuracy/partA_registration_DRAFT.json`. Experiment E-185 is reserved, not opened and not entered in `validation/experiments.json`. No rule, source, test or threshold here is in force until Paul approves it (spec ground rule 3).
+**Status (2026-10-25, D-290; approved by Paul with two clarifications, D-297).** All ten decisions in §8 are approved. Clarification 2 (counts and statistics only for Part A) is written into §1, and clarification 3 (every judgment value has a plausible range, a registered sensitivity test and a dashboard setting labelled "judgment") is §5a. No code, model number, golden, assumption or production output changed. Nothing was scored and no data file was downloaded. The registration stays a draft, `validation/accuracy/partA_registration_DRAFT.json`: decision 8 puts the Part A tests into protocol v2, and that waits on the protocol amendment D-294 (branch stageP/protocol-v2-1, not yet pushed). Experiment E-185 stays reserved, not opened and not entered in `validation/experiments.json`, until it is registered under that amendment.
 
 **What this covers.** The first instruction of `docs/GLASSBOX-ACCURACY-SPEC.md`, Part A half:
 - for each of the 8 steps: open sources for PA (publisher, URL, terms status, in the repository or a download), the evidence label, how the lots removed are counted, and how the step is tested;
@@ -43,12 +43,14 @@ For county c and draw d, L0 = the universe above. Steps run in the spec's order 
 
 **Display.** The dashboard funnel shows L0 to L8 with each step's count (P10, P50, P90), source and label. This is the "unlocked" stage of dashboard spec §8.
 
-**Parcel rule.** The standing parcel rule allows count and aggregate queries only. Under it:
+**Parcel rule (D-297, clarification 2).** Part A uses count and statistics queries only. Under it:
 - the parcel steps use server-side counts and statistics (where clauses and grouped counts);
 - overlays use spatial-filter count queries whose filter geometry is our own open layer (flood, slope, easement polygons);
-- no parcel record and no owner field is downloaded.
+- no parcel record, no parcel geometry and no owner field is downloaded; an owner-name filter may sit inside a count query, and no name is ever retrieved (decision 6).
 
-Lot width from geometry, open area net of the footprint, and joint per-parcel overlap need parcel geometry. That requires a record-level download (geometry and non-personal fields, kept local, never committed), which Paul decides (decision 2). Without it, those parts use the proxies in §3.3 and the overlap rule above.
+Lot width from geometry, open area net of the footprint, and joint per-parcel overlap would need parcel geometry, so Part A does not compute them from records. Width and open area use the proxies in §3.3 (frontage where the assessor has it, assessor footprint, the room rule and ρ_fit). Joint overlap uses combined where clauses in one count query where the server supports them, and otherwise the independence rule above, labelled.
+
+The counts-only rule is for Part A. Part C may use record-level parcel data for a county only where the county's open data and terms allow it, as the coverage audit decides (`docs/ACCURACY-PARTC-AUDIT-PLAN.md` §3). Such records stay local and are never committed, use non-personal fields only, and never include owner names.
 
 ## 2. The eight steps: sources, labels, counts, tests
 
@@ -59,7 +61,7 @@ Terms status uses the repository's classes: **ok** (public domain or an open lic
 | Source | Publisher | URL | Terms | In repository? |
 |---|---|---|---|---|
 | Reach map by local government class (MPC, SB 1346, HB 2186; Title 53 reading D-175; first- and second-class cities and the home-rule question D-093) | Glassbox law package from palegis.us texts | `packages/law/src/reach.ts`; https://www.palegis.us | ok (law corpus review, `pipeline/law/sources.json`) | Yes |
-| Municipal population and housing by type (ACS county-subdivision tables B01003, B25024; HB 2185 tiers) | U.S. Census Bureau | https://www2.census.gov/programs-surveys/acs/summary_file/ | ok, public domain | **Download needed.** Approved for revision 1 only (D-286 amendment); reuse here needs Paul's OK (decision 4) |
+| Municipal population and housing by type (ACS county-subdivision tables B01003, B25024; HB 2185 tiers) | U.S. Census Bureau | https://www2.census.gov/programs-surveys/acs/summary_file/ | ok, public domain | **Download needed.** Approved for revision 1 (D-286 amendment); reuse here approved (decision 4, D-297) |
 | Zoning coverage: own open layers and same-state siblings (D-045), or revision 1 rule (b) order of evidence (D-286) | Counties (York, Philadelphia, Montgomery, Adams, Bucks, Centre, Snyder, Union and others) | `validation/zoning_siblings.json`, `validation/zoning_validation.json` | ok per layer (catalog rows) | Yes (derived files) |
 | Municipal boundaries (TIGER county subdivisions) | U.S. Census Bureau | https://www2.census.gov/geo/tiger/ | ok, public domain | County level yes; county subdivisions download needed |
 
@@ -98,7 +100,7 @@ Not used: county recorder-of-deeds indexes (logins or fees in the counties seen)
   - lot area ≥ A_t;
   - width ≥ W_t;
   - open area ≥ F_t + separation, where open area = lot area − footprint − the setback yards.
-- **Thresholds A_t, W_t, F_t:** from the bill (for example the ADU floor area in SB 1346 and HB 2186). Where the bill is silent, the room rule (about 5,000 sq ft, D-043) and judgment yards (front and rear 25 ft, sides 10 ft; range ±40%, decision 3).
+- **Thresholds A_t, W_t, F_t:** from the bill (for example the ADU floor area in SB 1346 and HB 2186). Where the bill is silent, the room rule (about 5,000 sq ft, D-043) and judgment yards (front and rear 25 ft, sides 10 ft; plausible range ±40%, that is 15 to 35 ft and 6 to 14 ft; §5a).
 - **Counties without parcels:** q_3 = 1 − room share × ρ_fit,class. ρ_fit is the ratio of full-fit share to room share, measured by density class in development parcel counties, carried with its spread.
 - **Test:** A1/A2 hand-check for the parcel version; A3 for ρ_fit in test counties; A4 end to end.
 
@@ -114,7 +116,7 @@ Not used: county recorder-of-deeds indexes (logins or fees in the counties seen)
 | 2020 Census blocks with housing counts (proxy overlay) | U.S. Census Bureau | `sources.yaml:census_pl_blocks` | ok | Yes |
 
 - **Label:** measured in parcel counties (overlay), estimated from proxy elsewhere (2020 block housing counts overlaid on the hazard polygons; a block counts by its internal point).
-- **Count:** a lot is removed if 50% or more of its area is in the SFHA, or 50% or more of it has slope over 25%, or it intersects a mapped landslide polygon. Those three figures are judgment (decision 3).
+- **Count:** a lot is removed if 50% or more of its area is in the SFHA, or 50% or more of it has slope over 25%, or it intersects a mapped landslide polygon. Those figures are judgment, each with a plausible range and a sensitivity test (§5a).
 - **Undermined areas** (e-AMLIS, mine maps) are flagged, not removed, because in western PA they cover large built areas where homes are built with mine subsidence insurance. They feed the cost side (Part C) instead.
 - **Test:** A1/A2 (does the overlay implement the rule), A4. Since the hazard layers are themselves the truth, the hand-check verifies geometry and rule, not the maps.
 
@@ -167,7 +169,7 @@ Not used: county recorder-of-deeds indexes (logins or fees in the counties seen)
 | PA agricultural conservation easements | PA Department of Agriculture | via PASDA | **to check** (PASDA metadata, read per dataset) | No |
 
 - **Label:** measured (overlay) in parcel counties; estimated from proxy elsewhere (block housing counts in easement polygons).
-- **Count:** lots intersecting an easement polygon, or fee-owned protected land, by more than 50% of their area (judgment).
+- **Count:** lots intersecting an easement polygon, or fee-owned protected land, by more than 50% of their area (judgment, range in §5a).
 - **Test:** A1/A2; A4.
 
 ## 3. Proxy methods
@@ -179,7 +181,7 @@ Not used: county recorder-of-deeds indexes (logins or fees in the counties seen)
 **Geography.**
 - g is the AHS metro area holding county c (Philadelphia or Pittsburgh areas) where the pooled metro sample has at least 100 such homes in band y.
 - Otherwise g is the Middle Atlantic division by metro status.
-- Shrinkage: ŝ_g,y = (n s_g,y + n0 s_div,y) ÷ (n + n0), with n0 = 200, a **judgment** in [100, 400] (the same as R1 §2.3).
+- Shrinkage: ŝ_g,y = (n s_g,y + n0 s_div,y) ÷ (n + n0), with n0 = 200, a **judgment** with plausible range [100, 400] (the same as R1 §2.3; §5a).
 
 **County share and count:**
 
@@ -189,7 +191,7 @@ Not used: county recorder-of-deeds indexes (logins or fees in the counties seen)
 
 where:
 - w_c,y is the county's share of detached homes in band y (ACS B25127);
-- r_t is the share of association-governed lots whose recorded documents bar housing type t, a **judgment**: ADU triangular (0.5, 0.8, 1.0); 2-6 units triangular (0.8, 0.95, 1.0) (decision 3);
+- r_t is the share of association-governed lots whose recorded documents bar housing type t, a **judgment**: ADU triangular (0.5, 0.8, 1.0); 2-6 units triangular (0.8, 0.95, 1.0). Each triangle's ends are its plausible range (§5a);
 - o_b = 1 if the bill overrides private restrictions and 0 if not (§4). With o_b = 1 the step removes nothing, and the funnel says the bill overrides them.
 
 **Subdivision form.**
@@ -201,7 +203,7 @@ where:
 1. AHS sampling: ŝ drawn from a Beta with the AHS replicate-weight standard error;
 2. r_t drawn from its triangle;
 3. once A3 is scored, a validation error term on the log-odds drawn from development-county residuals (as `eligibility.ts` does for lots);
-4. n0 at 100 and 400 as a reported sensitivity, not drawn.
+4. n0 at 100 and 400 as the registered sensitivity (§5a), not drawn.
 
 Until step 3 exists, the range is labelled "sampling and judgment only, not validated".
 
@@ -219,7 +221,7 @@ Until step 3 exists, the range is labelled "sampling and judgment only, not vali
 
 **Count:** R_7,c = L_6,c × (1 − p_sewer,c), with p_sewer,c = Σ_bg lots_bg × p_sewer,bg ÷ Σ_bg lots_bg. This applies to 2-6 unit options. For ADUs the lots are counted with ω7 (decision 5).
 
-**Uncertainty:** draws from the fit's coefficient covariance, the hide-one-county residual spread from the 1990 fit, and the CWNS calibration error (the facility-to-county allocation, ±10% judgment until measured). Counties with no CWNS record are labelled "uncalibrated" with the wider range.
+**Uncertainty:** draws from the fit's coefficient covariance, the hide-one-county residual spread from the 1990 fit, and the CWNS calibration error (the facility-to-county allocation, ±10% judgment until measured; §5a). Counties with no CWNS record are labelled "uncalibrated" with the wider range.
 
 ### 3.3 Building footprints: licence check
 
@@ -231,7 +233,7 @@ Until step 3 exists, the range is labelled "sampling and judgment only, not vali
 | County footprint layers (Allegheny, Philadelphia; others from Part C) | Disclaimer or city licence | Catalog usable | Use where present |
 | Assessor living area ÷ stories (+ a garage allowance) | County terms (Part C) | Part C rules | **Default footprint proxy** in parcel counties |
 
-**Recommendation (decision 7):** keep ODbL footprints out. Use the assessor-based footprint and the county layers. Revisit only if A1/A2 fails for physical fit because of the footprint.
+**Approved (decision 7, D-297):** keep ODbL footprints out. Use the assessor-based footprint and the county layers. Revisit only if A1/A2 fails for physical fit because of the footprint.
 
 Runtime-only ODbL use would be compatible with private, local work (D-258), with aggregate outputs and an attribution notice. But any later publication of a derived database would have to stay ODbL, so it would be a project decision, not a quiet default.
 
@@ -256,7 +258,7 @@ Runtime-only ODbL use would be compatible with private, local work (D-258), with
 
 ## 5. Test design
 
-**Protocol v2 has no metric for count accuracy.** The registration carries these components in an `eligible_lot_test` block. The protocol-native part is report-only: the gate is `report_only` and the protocol check passes. Whether they become a protocol amendment is decision 8, the same question as D-289 decision 3.
+**Protocol v2 has no metric for count accuracy.** The registration carries these components in an `eligible_lot_test` block. The protocol-native part is report-only: the gate is `report_only` and the protocol check passes. Decision 8 (approved, D-297) adds A1 to A4 and the sensitivity block S1 to protocol v2 as machine-checked components, as a further protocol amendment on top of D-294; E-185 is registered under that amendment, not before.
 
 **Split (fixed now, computed after the Part C audit).**
 - Part C usable counties are split by a salted hash: test if sha256("glassbox-partA-2026-10-25|" + geoid) ÷ 16^12 < 0.5, development otherwise.
@@ -270,6 +272,7 @@ Runtime-only ODbL use would be compatible with private, local work (D-258), with
 | A3 | Proxy calibration (HOA, infrastructure, ρ_fit) | In test counties with a measured value: the county's measured share against the proxy's P10-P90 and median | 80% range covers the measured share in [0.65, 0.95] of counties; mean absolute error ≤ 0.08 share points (≤ 0.10 for HOA); fewer than 10 counties: INSUFFICIENT EVIDENCE (protocol minimum clusters) | yes |
 | A4 | End to end | Each test county run in proxy mode (as if it had no parcels) against measured mode | Median abs log ratio of L8 ≤ 0.15; 80% coverage in [0.65, 0.95]; ≥ 10 counties | yes |
 | A5 | Observed construction (location steps only: reach, HOA, hazards, infrastructure, protected land) | Parcels in test counties whose current use shows a 2-4 unit building or second dwelling with year built 2015 or later: the share the location steps would exclude | Report only. Expected: below the stack's overall exclusion rate | no |
+| S1 | Judgment sensitivity (§5a) | L8 and each step's count with each judgment value at its low, central and high setting, one value at a time, the others at central | Report only, beside the result | no |
 
 **Combine rule (protocol v2's).** FAIL if any gating component fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS. A step that fails or lacks evidence stays visible in the funnel, labelled "not validated", and is left out of the headline eligible-lot count (decision 9). The result is reported whichever way it falls, scored once.
 
@@ -277,9 +280,34 @@ Runtime-only ODbL use would be compatible with private, local work (D-258), with
 - **A1:** 0.85 is the precision at which at most about 1 in 7 removed lots is a false removal. With n = 100, the 95% half-width is about 0.07, so the lower-bound clause binds.
 - **A2:** most steps remove a few percent of lots, so a 5% miss rate is about the size of the step itself.
 - **A3 and A4:** the band is wider than protocol v2's 75-85% because 10 to 20 counties give a coverage estimate with about 10 points of sampling error. The 0.15 log bound matches the D-042 lot-count error scale (typical 0.08 in leave-one-out), allowing for the added steps.
-- All of these are proposals for Paul (decision 3).
+- Paul approved these thresholds (decision 3, D-297).
 
 **Observed permits.** Census BPS permits are not located on lots and, under current law, no bill's permission exists. So observed permits cannot validate an eligible-lot count directly. A5 uses the location-based steps on lots where small multi-unit building did happen, the one check of this kind the open data allow.
+
+## 5a. Judgment values: plausible ranges, sensitivity and dashboard settings (D-297, clarification 3)
+
+Every judgment value in this registration has a stated plausible range and a registered sensitivity test (S1 in §5): the stack is run with the value at its low, central and high setting, one value at a time with the others at central, and L8 and the step's own count are reported beside the result. The central setting is the value the stack uses. Where a range already existed it is kept and stated as the plausible range. Where none existed, the range below is new and labelled judgment; for a lot-geometry or share threshold it uses the same ±40% spread already approved for the yards, so that one rule covers them all.
+
+| Value | Step | Low | Central | High | Range basis |
+|---|---|---|---|---|---|
+| r_t, ADU (share of association lots whose documents bar an ADU) | 2 | 0.5 | 0.8 | 1.0 | Existing triangle; its ends are the range |
+| r_t, 2-6 units | 2 | 0.8 | 0.95 | 1.0 | Existing triangle; its ends are the range |
+| n0 (shrinkage weight toward the division share) | 2 | 100 | 200 | 400 | Existing range (R1 §2.3) |
+| Front and rear yards, where the bill is silent | 3 | 15 ft | 25 ft | 35 ft | Existing ±40% |
+| Side yards, where the bill is silent | 3 | 6 ft | 10 ft | 14 ft | Existing ±40% |
+| Smallest lot with room, where the bill is silent (room rule, D-043) | 3 | 0.069 acre (about 3,000 sq ft) | 0.115 acre (about 5,000 sq ft) | 0.161 acre (about 7,000 sq ft) | New: ±40%. The freeze-3 value is unchanged |
+| Share of the lot in the SFHA that removes it | 4 | 30% | 50% | 70% | New: ±40% |
+| Share of the lot over the slope limit that removes it | 4 | 30% | 50% | 70% | New: ±40% |
+| Slope limit | 4 | 15% | 25% | 35% | New: ±40% |
+| Landslide rule | 4 | 50% or more of the lot in a mapped polygon | any intersection | any intersection | New, one-sided: the central rule already removes the most lots that the mapped polygons support; no buffer distance is assumed |
+| Share of the lot in protected land or an easement that removes it | 8 | 30% | 50% | 70% | New: ±40% |
+| ω5, odds factor for special review | 5 | 0 | 1 | 1 | New, one-sided: 1 is no reduction, the most a special-review area can allow; the test also runs 0.5 |
+| ω7, odds factor for ADUs without public sewer | 7 | 0 | 1 | 1 | New, one-sided: 0 is the alternative in decision 5 (remove them like 2-6 units); the test also runs 0.5 |
+| CWNS facility-to-county allocation error | 7 | -10% | 0 | +10% | Existing ±10% |
+
+Not numeric values, and so not in the table: the independence rule for combining proxy shares (each step's stand-alone count in §1 already bounds it) and the "silence keeps private restrictions in force" reading (o_b, §4), which is a reading for counsel. The garage allowance (§3.3) and the separation term (step 3) take no value yet; when they do, each gets a range by the rule above before E-185 is registered. The §5 pass thresholds are test rules, not model inputs, and have no setting.
+
+**Dashboard.** Each value in the table becomes an analyst setting labelled "judgment" (dashboard spec §10), with the official-versus-yours guardrails: the central value is official, any change is "your assumptions" and is marked everywhere it appears, one click returns to official, every change goes into the assumption ledger, and a warning shows outside the plausible range. This is on the dashboard spec's backlog for Phase H; no UI is built now.
 
 ## 6. Leakage notes
 
@@ -293,9 +321,9 @@ Runtime-only ODbL use would be compatible with private, local work (D-258), with
 | 6 | Vintage: parcel files are current (after recent building), proxies are older (1990, AHS 2015-2023) | Each step records its vintage; A5 uses location steps only, which do not change when a building is added |
 | 7 | P1 read 35 PA counties' 2-4 permit counts (D-289 risk 1) | Counts, not locations; A5 is report-only |
 | 8 | Choosing after seeing | Thresholds, split, seed and sample sizes are fixed in this draft; one score |
-| 9 | Terms change between audit and use (for example York, Part C memo §6) | A county whose terms ruling is pending is excluded from both halves until ruled |
+| 9 | Terms change between audit and use (for example York, Part C memo §6) | A county whose terms ruling is pending is excluded from both halves until ruled. York's PASDA parcels are not allowed (D-297), so York is excluded from both halves |
 
-## 7. Downloads this would need (none made; Paul approves first)
+## 7. Downloads this would need (approved, D-297; none made yet)
 
 1. AHS PUF 2015-2023 (also R1 item 8);
 2. ACS county and county-subdivision tables B25127, B25024, B01003 (and block groups for B25024);
@@ -310,15 +338,15 @@ Runtime-only ODbL use would be compatible with private, local work (D-258), with
 
 Each goes through `pipeline/source_access.py`, with a terms row in `pipeline/sources.yaml` and an archive SHA-256.
 
-## 8. Decisions for Paul (D-290)
+## 8. Decisions for Paul (D-290): all approved (Paul, 2026-10-25, D-297)
 
-1. Approve the eight-step method, sources and labels as drafted.
-2. Parcel geometry: count and statistics queries only (recommended start), or allow a local record-level download of geometry and non-personal fields for width, open area and joint overlap.
-3. The thresholds in §5 and the judgment values (r_t, yards, hazard cut-offs, n0).
-4. Reuse the approved Census county-subdivision download (D-286) for step 1 here.
-5. Infrastructure for ADUs: count with ω7 = 1 (recommended) or remove like 2-6 units.
-6. Allow an owner-name filter for association-owned parcels inside count queries (no names retrieved).
-7. ODbL footprints: keep out (recommended) or runtime-only.
-8. Part A test components: a protocol v2 amendment or a registration extension checked by hand.
-9. A failed or unproven step: shown as "not validated" and left out of the headline (recommended), or applied with its label.
-10. The download list in §7.
+1. **Approved.** The eight-step method, sources and labels as drafted.
+2. **Approved, with clarification 2.** Part A uses count and statistics queries only. Part C may use record-level parcel data for a county only where its open data and terms allow, as the coverage audit decides; those records stay local and are never committed, use non-personal fields only, and never include owner names (§1).
+3. **Approved, with clarification 3.** The §5 thresholds and the judgment values. Every judgment value carries a plausible range and a registered sensitivity test (low, central and high, reported beside the result), and appears in the dashboard as an adjustable analyst setting labelled "judgment" (§5a).
+4. **Approved.** Reuse the approved Census county-subdivision download (D-286) for step 1.
+5. **Approved.** Infrastructure for ADUs: lots without public sewer are counted, with ω7 = 1.
+6. **Approved.** An owner-name filter for association-owned parcels inside count queries; no names retrieved.
+7. **Approved.** ODbL footprints kept out.
+8. **Approved.** The Part A test components go into protocol v2 as machine-checked components, through a further protocol amendment on top of D-294. Waiting: D-294's branch is not pushed yet, so E-185 is not registered.
+9. **Approved.** A failed or unproven step is shown as "not validated" and left out of the headline.
+10. **Approved.** The download list in §7.

@@ -38,3 +38,41 @@ hosts:
     used_by: pipeline/rules_register.py (P3, D-248; Pennsylvania Construction Code Act, Act 45 of 1999 as amended)
     terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json palegis, Legal Notices 2026-10-18): no clause restricts automated access or reuse; official legislative text"
 
+
+# Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
+# reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not
+# clear a dataset. Quotes are 15 words or fewer; staff names, emails and phone numbers on the pages are never copied.
+datasets:
+  - dataset: PA-assessment-allegheny
+    county_geoid: "42003"
+    host: data.wprdc.org
+    url: https://data.wprdc.org/dataset/property-assessments
+    terms_url: https://data.wprdc.org/dataset/property-assessments
+    terms_read_at: "2026-10-25"
+    terms_class: needs ruling
+    terms_quote: "You must agree to the terms below to access the site."
+    terms_basis: "Dataset licence CC0; WPRDC data-use agreement shown as a dialog on the page, ending in an 'I Agree to the Terms of Use' button, effective on 'signature or click through acceptance', with an indemnification clause; its grant defers to the owner's licence"
+    ruling: "D-297: WPRDC accepted only if no click-through is needed; a click-through is needed, so needs Paul's ruling"
+    allowed: false
+  - dataset: PA-parcels-montgomery
+    county_geoid: "42091"
+    host: www.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1960
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontgomeryCounty_Parcels202512.xml
+    terms_read_at: "2026-10-25"
+    terms_class: open
+    terms_quote: "Access_Constraints: None; Use_Constraints: None"
+    terms_basis: "FGDC metadata of the Parcels 2025-12 release on PASDA; no restrictive purpose statement"
+    ruling: "open under the audit plan's terms classes; usable tier decided by the audit's count queries"
+    allowed: true
+  - dataset: PA-parcels-york
+    county_geoid: "42133"
+    host: www.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1783
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=YorkCounty_Parcels202209.xml
+    terms_read_at: "2026-10-25"
+    terms_class: restricted
+    terms_quote: "Intended for illustration and demonstration purposes only"
+    terms_basis: "FGDC metadata of the Parcels 2022-09 release on PASDA: use constraints state internal county use; Purpose as quoted"
+    ruling: "D-297: not allowed; no contact with the county; excluded from Part A and Part C; its D-042 truth row is held for Paul because freeze-3 records depend on it"
+    allowed: false
