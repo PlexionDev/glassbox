@@ -1,0 +1,55 @@
+{
+ "label": "diagnostic, not applied",
+ "decision": "D-299 item 1 (Paul, 2026-10-25): freeze-3 keeps York; York is disclosed as a known terms problem and removed in the next version, shown beside freeze-3",
+ "what": "eligible-lot validation (pipeline/eligible_lots.validate, tuning split, no --final) on the committed truth file and on a copy without York (42133)",
+ "york_terms": "PASDA metadata for York County parcels (2022 layer): developed for internal use, for illustration and demonstration purposes only (D-297 item 14)",
+ "script": "validation/accuracy/york_removal_diagnostic.py",
+ "inputs": [
+  "validation/eligible_lots_truth.json",
+  "validation/eligible_lots_validation.json",
+  "data/processed/acs5_housing.parquet",
+  "data/processed/county_land_area.parquet"
+ ],
+ "before_reproduces_committed": true,
+ "before": {
+  "lot_count_tuning_counties": 193,
+  "hide_one_county_typical_abs_all": 0.0491,
+  "hide_one_county_p10_all": -0.1184,
+  "hide_one_county_p90_all": 0.1283,
+  "hide_one_county_typical_abs_suburban": 0.0324,
+  "suburban_n": 73,
+  "hide_one_state_typical_abs_all": 0.0584,
+  "eligible_k_rural": 0.9034,
+  "eligible_k_suburban": 0.9594,
+  "eligible_k_urban": 0.9007,
+  "between_state_variance": 0.006472,
+  "lot_room_n_with_acreage": 242,
+  "lot_room_coefficients": [
+   5.18037,
+   -0.35585,
+   -3.42256
+  ],
+  "lot_room_hide_one_county_typical_abs_all": 0.0227
+ },
+ "after_without_york": {
+  "lot_count_tuning_counties": 192,
+  "hide_one_county_typical_abs_all": 0.0491,
+  "hide_one_county_p10_all": -0.1185,
+  "hide_one_county_p90_all": 0.1283,
+  "hide_one_county_typical_abs_suburban": 0.0314,
+  "suburban_n": 72,
+  "hide_one_state_typical_abs_all": 0.0586,
+  "eligible_k_rural": 0.9034,
+  "eligible_k_suburban": 0.9603,
+  "eligible_k_urban": 0.9007,
+  "between_state_variance": 0.006506,
+  "lot_room_n_with_acreage": 241,
+  "lot_room_coefficients": [
+   5.18037,
+   -0.35585,
+   -3.42256
+  ],
+  "lot_room_hide_one_county_typical_abs_all": 0.0227
+ },
+ "not_changed": "freeze-3 records, the locked set, registered scores, assumptions/eligibility.yaml and validation/eligible_lots_validation.json"
+}

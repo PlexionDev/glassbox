@@ -15,6 +15,8 @@ The Part C coverage audit plan is in `docs/ACCURACY-PARTC-AUDIT-PLAN.md`. Part A
 
 **Integrity.** No permit outcome, sealed case, locked-set row or masked-state output was read. The only network reads were five terms and metadata pages for the Part C dry check, through the guard (Part C memo, §6).
 
+**Known terms problem: York (D-299, Paul 2026-10-25).** York County's PASDA parcel layer (2022) says in its metadata that the data were developed for internal use and for illustration and demonstration purposes only; our data rules do not allow that (D-297, item 14). York is excluded from both halves of this registration (§6, row 9). Freeze-3 keeps York as it is: its row (42133) in the D-042 lot-count truth set sets York's own freeze-3 eligible lots and lot room, it is one of the tuning counties behind eligible_k_suburban, and it is a locked lot-room unit scored once at freeze-3 (validation/final_accuracy.json, D-282). A diagnostic, not applied (validation/accuracy/york_removal_diagnostic.json, made by the script beside it), reruns the validation without York: hide-one-county typical error 4.9% before and 4.9% after; suburban counties 3.24% to 3.14%; hiding a whole state 5.84% to 5.86%; eligible_k_suburban 0.9594 to 0.9603; lot-count tuning counties 193 to 192. York is removed from the D-042 truth set in the next version, shown beside freeze-3 (docs/MODEL-V2-SPEC.md, Status and future work). Freeze-3 records, the locked set and registered scores do not change. Model and Assumptions limit 67.
+
 ---
 
 ## 0. Where the stack starts today
@@ -293,17 +295,19 @@ Every judgment value in this registration has a stated plausible range and a reg
 | r_t, ADU (share of association lots whose documents bar an ADU) | 2 | 0.5 | 0.8 | 1.0 | Existing triangle; its ends are the range |
 | r_t, 2-6 units | 2 | 0.8 | 0.95 | 1.0 | Existing triangle; its ends are the range |
 | n0 (shrinkage weight toward the division share) | 2 | 100 | 200 | 400 | Existing range (R1 §2.3) |
-| Front and rear yards, where the bill is silent | 3 | 15 ft | 25 ft | 35 ft | Existing ±40% |
-| Side yards, where the bill is silent | 3 | 6 ft | 10 ft | 14 ft | Existing ±40% |
-| Smallest lot with room, where the bill is silent (room rule, D-043) | 3 | 0.069 acre (about 3,000 sq ft) | 0.115 acre (about 5,000 sq ft) | 0.161 acre (about 7,000 sq ft) | New: ±40%. The freeze-3 value is unchanged |
-| Share of the lot in the SFHA that removes it | 4 | 30% | 50% | 70% | New: ±40% |
-| Share of the lot over the slope limit that removes it | 4 | 30% | 50% | 70% | New: ±40% |
-| Slope limit | 4 | 15% | 25% | 35% | New: ±40% |
+| Front and rear yards, where the bill is silent | 3 | 15 ft | 25 ft | 35 ft | Existing ±40%. Convention (±40%, D-299), no published range found |
+| Side yards, where the bill is silent | 3 | 6 ft | 10 ft | 14 ft | Existing ±40%. Convention (±40%, D-299), no published range found |
+| Smallest lot with room, where the bill is silent (room rule, D-043) | 3 | 0.069 acre (about 3,000 sq ft) | 0.115 acre (about 5,000 sq ft) | 0.161 acre (about 7,000 sq ft) | New: ±40%. Convention (±40%, D-299), no published range found. The freeze-3 value is unchanged |
+| Share of the lot in the SFHA that removes it | 4 | 30% | 50% | 70% | New: ±40%. Convention (±40%, D-299), no published range found |
+| Share of the lot over the slope limit that removes it | 4 | 30% | 50% | 70% | New: ±40%. Convention (±40%, D-299), no published range found |
+| Slope limit | 4 | 15% | 25% | 25% | Published range (amendment 1, D-299): residential steep-slope tiers of 15% (moderately steep, the recommended minimum starting point) and 25% (very steep, the strictest tier) in WeConservePA's Steep Slope Ordinance guide; one-sided above 25% because the guide's 40% thresholds are for non-residential uses. Registered as ±40% (15% to 35%) |
 | Landslide rule | 4 | 50% or more of the lot in a mapped polygon | any intersection | any intersection | New, one-sided: the central rule already removes the most lots that the mapped polygons support; no buffer distance is assumed |
-| Share of the lot in protected land or an easement that removes it | 8 | 30% | 50% | 70% | New: ±40% |
+| Share of the lot in protected land or an easement that removes it | 8 | 30% | 50% | 70% | New: ±40%. Convention (±40%, D-299), no published range found |
 | ω5, odds factor for special review | 5 | 0 | 1 | 1 | New, one-sided: 1 is no reduction, the most a special-review area can allow; the test also runs 0.5 |
 | ω7, odds factor for ADUs without public sewer | 7 | 0 | 1 | 1 | New, one-sided: 0 is the alternative in decision 5 (remove them like 2-6 units); the test also runs 0.5 |
 | CWNS facility-to-county allocation error | 7 | -10% | 0 | +10% | Existing ±10% |
+
+**Amendment 1 (2026-10-25, before scoring; D-299 item 4).** Paul confirmed the ±40% convention for judgment values without a better source and asked for a published range where research gives one. Each value whose range came from the convention was searched (peer-reviewed papers, government reports, standard planning references, pages cleared by the source guard only). One has a published range: the slope limit, now 15% to 25% from WeConservePA's Steep Slope Ordinance guide (library.weconservepa.org/guides/59, read 2026-10-25; summarised in our own words, no DOI). The yards, the room rule, and the SFHA, steep-slope and protected-land shares keep ±40%, labelled as above. The amendment is `validation/accuracy/e185_amendment_1.json` (its SHA-256 is in E-185's `amendment_before_score` entry in `validation/experiments.json`); the registration file is unchanged. It touches only the report-only S1 ranges and the dashboard settings: no gating component, threshold or central value changes.
 
 Not numeric values, and so not in the table: the independence rule for combining proxy shares (each step's stand-alone count in §1 already bounds it) and the "silence keeps private restrictions in force" reading (o_b, §4), which is a reading for counsel. The garage allowance (§3.3) and the separation term (step 3) take no value in the E-185 registration; giving either a value is a dated amendment before scoring, with a range by the rule above. The §5 pass thresholds are test rules, not model inputs, and have no setting.
 

@@ -4,6 +4,7 @@ validation/protocol_v2.json; and every registration made from now on in this rep
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import math
 import shutil
@@ -514,3 +515,25 @@ def test_eligible_lot_result_applies_the_thresholds():
     assert P.eligible_lot_result(good | {"A4": good["A4"][:9]}, PROTO)["result"] == P.INSUFFICIENT
     assert P.eligible_lot_result(good | {"A2": {"hazards": {"checked": 400, "missed": 30}}}, PROTO)["result"] == P.FAIL
     assert P.eligible_lot_result({}, PROTO)["result"] == P.INSUFFICIENT
+
+
+def test_e185_amendment_1_is_pre_score_and_touches_judgment_values_only():
+    """D-299 item 4: a dated amendment file with its own SHA-256; the registration is unchanged and no gating part moves."""
+    am_path = P.ROOT / "validation/accuracy/e185_amendment_1.json"
+    reg_path = P.ROOT / "validation/registrations/e185_registration.json"
+    am, reg = json.loads(am_path.read_text()), json.loads(reg_path.read_text())
+    entry = next(e for e in json.loads((P.ROOT / "validation/experiments.json").read_text())["experiments"] if e["id"] == "E-185")
+    block = entry["amendment_before_score"]
+    assert block["file"] == "validation/accuracy/e185_amendment_1.json"
+    assert block["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest()
+    assert am["registration_sha256"] == hashlib.sha256(reg_path.read_bytes()).hexdigest()
+    assert am["nothing_scored"] and not am["gating_thresholds_changed"] and entry["decision"] == "pending"
+    amended = {**reg, "judgment_values": am["judgment_values_as_amended"]}
+    assert P.check_registration(amended) == [] and P.check_eligible_lot_test(amended, PROTO) == []
+    old = {v["id"]: v for v in reg["judgment_values"]["values"]}
+    new = {v["id"]: v for v in am["judgment_values_as_amended"]["values"]}
+    assert set(old) == set(new) and all(new[i]["central"] == old[i]["central"] for i in old)
+    moved = {i for i in old if (old[i]["low"], old[i]["high"]) != (new[i]["low"], new[i]["high"])}
+    assert moved == {c["id"] for c in am["changed"]}
+    for k in am["kept_with_label"]:
+        assert new[k["id"]]["basis"].startswith("convention (±40%, D-299), no published range found")

@@ -40,13 +40,19 @@ ADAPTERS = {
     "minneapolis": "adapters.city_permits.minneapolis",
     "austin": "adapters.city_permits.austin",
     "houston": "adapters.city_permits.houston",
-    "pittsburgh": "adapters.city_permits.pittsburgh",
+}
+# Dropped from use (D-299, Paul 2026-10-25): the adapter code stays for its parsing tests; loading it is refused.
+DROPPED = {
+    "pittsburgh": "D-299: WPRDC kept out (its site data-use agreement needs click-through acceptance and adds an indemnity "
+                  "clause); city_permits_pittsburgh is dropped from use and Census BPS remains the Pittsburgh source",
 }
 ADU_MEASURES = ("adu_gross",)
 CONVERSION_STRUCTURES = ("2-4",)
 
 
 def adapter(city: str):
+    if city in DROPPED:
+        raise SystemExit(f"{city}: dropped from use ({DROPPED[city]})")
     if city not in ADAPTERS:
         raise SystemExit(f"{city}: no usable city permit adapter (usable: {', '.join(ADAPTERS)}); see data-catalog for the rest")
     return importlib.import_module(ADAPTERS[city])

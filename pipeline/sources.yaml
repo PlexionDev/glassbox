@@ -1659,8 +1659,9 @@ sources:
     city_permits_only: true
     url: https://data.wprdc.org/dataset/city-of-pittsburgh-building-permit-summary
     files: "99 monthly .xlsx resources listed in adapters/city_permits/pittsburgh_files.json (resource download paths, 10 s crawl delay)"
-    license: Creative Commons CCZero (CC0 1.0)
-    license_status: ok
+    license: "Creative Commons CCZero (CC0 1.0) dataset licence; NOT USED (D-299): the WPRDC site data-use agreement needs click-through acceptance and adds an indemnity clause"
+    license_status: not-usable
+    disabled: "D-299 (Paul, 2026-10-25): WPRDC kept out; dropped from use (no published result or score depends on it). Census BPS remains the Pittsburgh source. pipeline/city_permits.py refuses it; the adapter code stays for its parsing tests"
     terms_url: https://creativecommons.org/publicdomain/zero/1.0/
     version: "WPRDC archive as accessed (historical; superseded by PLI Permits, 2019 on)"
     access_date: 2026-10-17
