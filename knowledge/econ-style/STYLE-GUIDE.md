@@ -61,6 +61,7 @@ How the question, the outcome and the main finding are introduced.
 - L21 (Molloy, Nathanson and Paciorek 2022; full text, Section 1): Defines affordability as the rent paid for housing of a given quality, and gives its reason before any result.
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, Section 1, notes 2 and 4): Says that permits means permitted dwellings, and that its count of extra dwellings is not the change in the stock because demolitions are not recorded.
 - L02 (Greenaway-McGrevy 2023; full text, Section 1, note 2): Repeats that its added-dwellings figure is not a stock change, for the same reason.
+- L03 (Freemark 2020; abstract, abstract): Names its two outcomes up front: transaction prices and the number of newly permitted dwellings.
 
 ### ES-A03. Name the competing mechanisms
 
@@ -87,6 +88,7 @@ How the question, the outcome and the main finding are introduced.
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, Section 1): Reports its headline as a confidence set that stays robust to spillovers, and gives a point figure only under a stated counterfactual.
 - L02 (Greenaway-McGrevy 2023; full text, Section 1): Gives its main results under each alternative method, as thresholds and as figures under the extrapolated trend.
 - L12 (Anagol, Ferreira and Rexer 2021; abstract, abstract): States long-run effects on stock and prices together with the heterogeneity across neighbourhoods.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Section 1): States its main calibrated finding in the introduction, as the size of rent effects relative to price effects, with its empirical counterpart.
 
 ### ES-A05. State the contribution against the evidence, including contrary evidence
 
@@ -100,6 +102,7 @@ How the question, the outcome and the main finding are introduced.
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, Section 1): Places itself against null results from Chicago and Brisbane and against the sceptical school before stating its own finding.
 - L13 (Liao 2023; full text, Section 1): Names the gap it fills: few studies document how zoning changes migration into and out of neighbourhoods.
 - L15 (Anenberg and Kung 2018; full text, Section 1): Says it knows of no direct estimate of the rent response to new supply, which motivates its simulation approach.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Section 1): Says much less work has asked how supply limits translate into affordability, the gap it sets out to fill.
 
 ### ES-A06. Bound the scope
 
@@ -125,6 +128,7 @@ How the question, the outcome and the main finding are introduced.
 **Traced to:**
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, end of Section 1): Ends the introduction with a paragraph describing each following section.
 - L02 (Greenaway-McGrevy 2023; full text, end of Section 1): Does the same in a shorter form.
+- L13 (Liao 2023; full text, end of Section 1): Closes the introduction by listing what each later section covers.
 
 
 ## B. Reviewing the literature
@@ -140,7 +144,7 @@ How existing evidence is organised and reported, including evidence that points 
 **Applies to:** P4-3. **Check:** template; the related-literature slot has fixed subheadings by question and method type, filled from the bibliography's tags
 
 **Traced to:**
-- L19 (Gyourko and Molloy 2015; abstract, abstract): Reviews the field in blocks: how regulation is measured, why it arises, what it does, and welfare.
+- L19 (Gyourko and Molloy 2015; full text, Sections 19.2 to 19.5): Reviews the field in blocks: how regulation is measured, why it arises, what it does, and welfare.
 - L26 (Roth et al. 2023; full text, Sections 1 to 5): Organises recent methods by which part of the canonical setup each one relaxes, one section per assumption.
 
 ### ES-B02. Place the estimate among comparable estimates
@@ -190,7 +194,7 @@ How existing evidence is organised and reported, including evidence that points 
 **Applies to:** P4-3, P4-13. **Check:** auto; the citation check confirms each reference resolves to its latest registered version; reviewer notes any figure that changed
 
 **Traced to:**
-- L24 (Hsieh and Moretti 2019; abstract, published and working-paper abstracts): The published abstract and the working-paper abstract report different aggregate figures for the same quantity.
+- L01 (Greenaway-McGrevy and Phillips 2023; full text, title page note): Thanks the referees and the editor in the working-paper copy, marking it as the revised version that matches the journal article.
 - L02 (Greenaway-McGrevy 2023; full text, Section 1): Extends an earlier paper with more data and a changed treatment date, and reports how the results moved.
 
 ### ES-B06. Separate findings from arguments built on them
@@ -221,6 +225,8 @@ How the policy change and its timing are described.
 **Traced to:**
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, Section 2, Table 1): Tabulates site coverage, height and setback rules for each residential zone before describing the design.
 - L13 (Liao 2023; full text, Section 2.1, Table 1): Describes the city's rezoning programme and lists each upzoned district with its year.
+- L03 (Freemark 2020; abstract, abstract): Notes that the reforms raised allowed density and cut parking requirements at the same time.
+- L11 (Stacy et al. 2023; abstract, abstract): Codes each reform by whether it raises or lowers allowed density before estimating anything.
 
 ### ES-C02. Give the timeline from announcement to effect
 
@@ -233,6 +239,7 @@ How the policy change and its timing are described.
 **Traced to:**
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, Section 2): Notes that the draft plan was public three years before it took effect, so developers could plan ahead.
 - L02 (Greenaway-McGrevy 2023; full text, Section 1): Moves the treatment date earlier to capture building under an interim programme that applied the new rules before full adoption.
+- L13 (Liao 2023; full text, Section 2.1, Table 1, note 4): Dates each rezoning by year and chooses a sample period long enough to show the years before it.
 
 ### ES-C03. Name concurrent policies
 
@@ -245,6 +252,7 @@ How the policy change and its timing are described.
 **Traced to:**
 - L02 (Greenaway-McGrevy 2023; full text, Section 1): Brings an interim affordable-housing programme into the analysis instead of leaving it out.
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, Section 1): Argues that no concurrent policy could plausibly explain the size of the measured response.
+- L13 (Liao 2023; full text, Section 7): Notes that some rezonings came with public infrastructure spending and conversion of industrial land, which may shape the result.
 
 
 ## D. Data
@@ -261,7 +269,9 @@ How inputs, measures and constructed data are documented, including constant dol
 
 **Traced to:**
 - L14 (Paciorek 2013; full text, Table 1): Lists each variable with its source, the number of metro areas covered and its period.
-- L20 (Gyourko, Hartley and Krimmel 2021; abstract, abstract): States how many communities its survey covers and compares it with an earlier survey.
+- L20 (Gyourko, Hartley and Krimmel 2021; full text, abstract and Section 1): States how many communities its survey covers and compares it with an earlier survey.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Section 3 and Table 1): Lists its data sources by period, including the census years and survey waves it draws on.
+- L15 (Anenberg and Kung 2018; full text, Section 4.1): Describes its estimation data: the survey year, the metro areas covered and the neighbourhood units it uses.
 
 ### ES-D02. Say what each measure counts and misses
 
@@ -274,6 +284,7 @@ How inputs, measures and constructed data are documented, including constant dol
 **Traced to:**
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, Section 1, note 4): Explains that demolitions are not recorded, so added permits overstate the change in stock.
 - L03 (Freemark 2020; abstract, abstract): Measures new homes by construction permits and property values by transaction prices.
+- L13 (Liao 2023; full text, Section 5): Says it does not estimate rents because of data limits, and explains why price effects may differ from rent effects.
 
 ### ES-D03. Describe how constructed data were built and checked
 
@@ -285,8 +296,9 @@ How inputs, measures and constructed data are documented, including constant dol
 
 **Traced to:**
 - L11 (Stacy et al. 2023; abstract, abstract): Finds reforms by searching newspapers by machine and then codes them by hand to improve accuracy.
-- L20 (Gyourko, Hartley and Krimmel 2021; abstract, abstract): Builds its regulation measure from a new survey and checks it against the earlier survey.
+- L20 (Gyourko, Hartley and Krimmel 2021; full text, abstract and Section 4): Builds its regulation measure from a new survey and tracks the same communities against the earlier survey.
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, Section 1): Matches geocoded permits to planning maps that show where and how much land was upzoned.
+- L13 (Liao 2023; full text, Section 3): Checks its definition of upzoning against lot-level capacity before and after, and compares its migration data with census counts.
 
 ### ES-D04. Show the data choice the results depend on most
 
@@ -530,6 +542,7 @@ How alternative choices are chosen, shown and interpreted.
 - L28 (Angrist and Pischke 2010; abstract, abstract): Describes sensitivity analysis as showing how results change with specification or functional form.
 - L14 (Paciorek 2013; full text, Table 3 and Section 7.1): Reports estimates across several specifications in adjacent columns and adds robustness checks.
 - L02 (Greenaway-McGrevy 2023; full text, Sections 1 and 3): Reports results under each alternative method beside the original approach.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Section 5): Reports its main estimates again under alternative weights and controls.
 
 ### ES-G02. Ask how large a violation would overturn the result
 
@@ -554,6 +567,7 @@ How alternative choices are chosen, shown and interpreted.
 **Traced to:**
 - L13 (Liao 2023; full text, Section 6): Runs checks for spatial spillovers and an alternative upzoning threshold, the two threats its design raises.
 - L26 (Roth et al. 2023; full text, Section 4.6): Recommends robustness checks that address the specific ways parallel trends may fail.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Section 5.2): Shows its results hold when it controls for observed demand growth, the confounder its identification section raised.
 
 ### ES-G04. Test for spillovers
 
@@ -604,6 +618,7 @@ How alternative choices are chosen, shown and interpreted.
 **Traced to:**
 - L08 (Glaeser, Gyourko, Morales and Nathanson 2014; full text, Section 1): States that it targets long-run patterns, not the unusual cycle just before it was written.
 - L14 (Paciorek 2013; full text, Section 9): States the simplifying conditions of its simulations, such as no migration between metros and identical demand shocks.
+- L15 (Anenberg and Kung 2018; full text, Section 5): States the condition its counterfactuals hold fixed, rents at the edge of each city, and the evidence for it.
 
 
 ## H. Validation
@@ -621,6 +636,7 @@ How fit, misses and tuning cases are reported.
 **Traced to:**
 - L08 (Glaeser, Gyourko, Morales and Nathanson 2014; full text, Sections 3 and 4): Estimates the model, then asks how well it matches volatility and serial correlation it was not built to match.
 - L14 (Paciorek 2013; full text, Sections 7 and 8): Estimates structural parameters, then uses simulations to see how much of the cross-city volatility gap they explain.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Section 2.4 and Appendix): Calibrates its model to one reported estimate and then compares the other outcomes it implies with the data.
 
 ### ES-H02. Report misses as plainly as passes
 
@@ -657,6 +673,7 @@ How fit, misses and tuning cases are reported.
 **Traced to:**
 - L08 (Glaeser, Gyourko, Morales and Nathanson 2014; full text, Sections 3 and 4): Keeps its estimation step distinct from the step that checks fit to other moments.
 - L27 (Manski 2011; abstract, abstract): Warns against conventional certitudes that present untested claims as established.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Appendix table notes): States which empirical estimate its simulation was calibrated to match.
 
 
 ## I. Threats to validity
@@ -722,7 +739,7 @@ How each applicable trap is addressed, one by one.
 
 **Traced to:**
 - L03 (Freemark 2020; abstract, abstract): Reports a null effect on new homes over five years and calls its results short-term.
-- L12 (Anagol, Ferreira and Rexer 2021; abstract, abstract): Separates short-run permit responses from medium-run and long-run effects.
+- L12 (Anagol, Ferreira and Rexer 2021; abstract, abstract): Separates the quick response in permit filings from the long-term effects it estimates with a model.
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, abstract): Describes its estimates as short-run impacts.
 
 ### ES-I06. Announced against implemented policy
@@ -778,6 +795,7 @@ How limitations are made specific and complete.
 **Traced to:**
 - L13 (Liao 2023; full text, Section 7): Warns that its results could hold only in strong markets with large upzonings.
 - L30 (Favilukis, Mabille and Van Nieuwerburgh 2023; abstract, abstract): Fits its model to a single large metro, New York.
+- L01 (Greenaway-McGrevy and Phillips 2023; full text, abstract): Calls for work on what made the reform effective in Auckland before the lesson is applied elsewhere.
 
 ### ES-J03. Say what the study does not measure
 
@@ -790,6 +808,7 @@ How limitations are made specific and complete.
 **Traced to:**
 - L14 (Paciorek 2013; full text, Section 9): States that it does not study the benefits of regulation and that welfare cannot be judged without them.
 - L01 (Greenaway-McGrevy and Phillips 2023; full text, Section 1, note 4): States that demolitions are not measured.
+- L02 (Greenaway-McGrevy 2023; full text, Section 1, note 2): Repeats that its count of added dwellings is not a change in the stock.
 
 ### ES-J04. Use the approved limitations framing
 
@@ -834,6 +853,7 @@ How the study ends without overstating or recommending.
 **Traced to:**
 - L21 (Molloy, Nathanson and Paciorek 2022; full text, Section 6): States what readers should not conclude from its results.
 - L07 (Glaeser and Gyourko 2018; abstract, abstract): Separates what the evidence suggests from what it does not settle.
+- L13 (Liao 2023; full text, Section 7): Sets its main findings apart from the caveats that limit them.
 
 ### ES-K02. Keep policy discussion apart and neutral
 
@@ -859,6 +879,7 @@ How the study ends without overstating or recommending.
 - L08 (Glaeser, Gyourko, Morales and Nathanson 2014; full text, Section 5): Names the persistence of short-run price changes as the main unexplained puzzle.
 - L15 (Anenberg and Kung 2018; full text, Section 6): Names direct estimation of the rent response without restrictive assumptions as future work.
 - L14 (Paciorek 2013; full text, Section 9): Names measuring the benefits of regulation as future work.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Section 6): Names the sources of rising housing demand as the open question its results point to.
 
 
 ## L. Replication
@@ -876,6 +897,7 @@ What the appendix holds so the study can be rerun.
 **Traced to:**
 - L14 (Paciorek 2013; full text, Table 1 and Section 5): Documents every data series and the estimation strategy in enough detail to repeat.
 - L08 (Glaeser, Gyourko, Morales and Nathanson 2014; full text, Section 3): Sets out the data and estimation method in its own section.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Appendix): Gives its calibrated parameter values in an appendix table.
 
 ### ES-L02. Put derivations and nominal values in the appendix
 
@@ -888,6 +910,7 @@ What the appendix holds so the study can be rerun.
 **Traced to:**
 - L02 (Greenaway-McGrevy 2023; full text, Section 6): Moves the full set identification derivation to an appendix.
 - L13 (Liao 2023; full text, Sections 8 and 9): Places full tables and figures after the conclusion.
+- L21 (Molloy, Nathanson and Paciorek 2022; full text, Appendix A.1): Puts the general form of its model specification in an appendix.
 
 
 ## M. Critique mode
@@ -954,15 +977,15 @@ Read basis: full text (an open copy read in full), abstract (the published or wo
 | L16 | Li, X. (2022). Do new housing units in your backyard raise your rents?. Journal of Economic Geography 22(6):1309-1352. DOI 10.1093/jeg/lbab034. | paywalled | abstract | traced |
 | L17 | Hess, D.B.; Rehler, J. (2021). Minus minimums: development response to the removal of minimum parking requirements in Buffalo (NY). Journal of the American Planning Association 87(3):396-408. DOI 10.1080/01944363.2020.1864225. | paywalled | metadata only | reserve |
 | L18 | Marantz, N.J.; Elmendorf, C.S.; Kim, Y.B. (2023). Evaluating California's accessory dwelling unit reforms: preliminary evidence and lessons for state governments. NYU Furman Center, Learning from Land Use Reforms series. | open | metadata only | reserve |
-| L19 | Gyourko, J.; Molloy, R. (2015). Regulation and housing supply. Handbook of Regional and Urban Economics, vol. 5, ch. 19, pp. 1289-1337. NBER WP 20536. DOI 10.1016/B978-0-444-59531-7.00019-3. | open wp | abstract | traced |
-| L20 | Gyourko, J.; Hartley, J.S.; Krimmel, J. (2021). The local residential land use regulatory environment across U.S. housing markets: evidence from a new Wharton index. Journal of Urban Economics 124:103337. NBER WP 26573. DOI 10.1016/j.jue.2021.103337. | open wp | abstract | traced |
+| L19 | Gyourko, J.; Molloy, R. (2015). Regulation and housing supply. Handbook of Regional and Urban Economics, vol. 5, ch. 19, pp. 1289-1337. NBER WP 20536. DOI 10.1016/B978-0-444-59531-7.00019-3. | open wp | full text | traced |
+| L20 | Gyourko, J.; Hartley, J.S.; Krimmel, J. (2021). The local residential land use regulatory environment across U.S. housing markets: evidence from a new Wharton index. Journal of Urban Economics 124:103337. NBER WP 26573. DOI 10.1016/j.jue.2021.103337. | open wp | full text | traced |
 | L21 | Molloy, R.; Nathanson, C.G.; Paciorek, A. (2022). Housing supply and affordability: evidence from rents, housing consumption and household location. Journal of Urban Economics 129:103427. FEDS 2020-044. DOI 10.1016/j.jue.2022.103427. | open wp | full text | traced |
 | L22 | Been, V.; Ellen, I.G.; O'Regan, K. (2019). Supply skepticism: housing supply and affordability. Housing Policy Debate 29(1):25-40. DOI 10.1080/10511482.2018.1476899. | paywalled | metadata only | reserve |
 | L23 | Rodríguez-Pose, A.; Storper, M. (2020). Housing, urban growth and inequalities: the limits to deregulation and upzoning in reducing economic and spatial inequality. Urban Studies 57(2):223-248. DOI 10.1177/0042098019859458. | paywalled | abstract | traced |
-| L24 | Hsieh, C.-T.; Moretti, E. (2019). Housing constraints and spatial misallocation. American Economic Journal: Macroeconomics 11(2):1-39. NBER WP 21154. DOI 10.1257/mac.20170388. | open wp | abstract | traced |
+| L24 | Hsieh, C.-T.; Moretti, E. (2019). Housing constraints and spatial misallocation. American Economic Journal: Macroeconomics 11(2):1-39. NBER WP 21154. DOI 10.1257/mac.20170388. | open wp | abstract | reserve |
 | L25 | Abadie, A. (2021). Using synthetic controls: feasibility, data requirements, and methodological aspects. Journal of Economic Literature 59(2):391-425. DOI 10.1257/jel.20191450. | paywalled | abstract | traced |
 | L26 | Roth, J.; Sant'Anna, P.H.C.; Bilinski, A.; Poe, J. (2023). What's trending in difference-in-differences? A synthesis of the recent econometrics literature. Journal of Econometrics 235(2):2218-2244. arXiv 2201.01194. DOI 10.1016/j.jeconom.2023.03.008. | open wp | full text | traced |
-| L27 | Manski, C.F. (2011). Policy analysis with incredible certitude. Economic Journal 121(554):F261-F289. NBER WP 16207. DOI 10.1111/j.1468-0297.2011.02457.x. | open wp | abstract | traced |
+| L27 | Manski, C.F. (2011). Policy analysis with incredible certitude. Economic Journal 121(554):F261-F289. CeMMAP WP CWP04/11; NBER WP 16207. DOI 10.1111/j.1468-0297.2011.02457.x. | open wp | abstract | traced |
 | L28 | Angrist, J.D.; Pischke, J.-S. (2010). The credibility revolution in empirical economics: how better research design is taking the con out of econometrics. Journal of Economic Perspectives 24(2):3-30. NBER WP 15794. DOI 10.1257/jep.24.2.3. | open wp | abstract | traced |
 | L30 | Favilukis, J.; Mabille, P.; Van Nieuwerburgh, S. (2023). Affordable housing and city welfare. Review of Economic Studies 90(1):293-330. NBER WP 25906. DOI 10.1093/restud/rdac024. | open wp | abstract | traced |
 

@@ -272,12 +272,11 @@
    "access": "open_wp",
    "read": {
     "basis": "abstract",
-    "version_read": "published abstract (Crossref) and NBER WP 23833 landing abstract; the AEA site blocks AI agents, so the free JEP text was not fetched",
+    "version_read": "published abstract (Crossref record); the AEA site's robots rules block AI agents, so the free JEP text was not fetched",
     "cache_files": [
-     "crossref/L07.json",
-     "landing/L07.txt"
+     "crossref/L07.json"
     ],
-    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied; NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
    },
    "school": "supply_constraint",
    "estimate_type": "review",
@@ -318,7 +317,7 @@
     "cache_files": [
      "fulltext/L08.txt"
     ],
-    "terms_basis": "Author-posted copy; no terms page found; read privately, not stored in the repo, not quoted",
+    "terms_basis": "Author or institution copy; robots rules read through the guard; no separate terms page found; read privately, not stored in the repo, not quoted",
     "free_version": "Wharton faculty page"
    },
    "school": "supply_constraint",
@@ -475,11 +474,11 @@
    "access": "open",
    "read": {
     "basis": "abstract",
-    "version_read": "NBER WP 29440 landing abstract",
+    "version_read": "SITE 2021 conference version in the Stanford Digital Repository (record br595wb8172, 2022), abstract",
     "cache_files": [
-     "landing/L12.txt"
+     "alt/L12_stanford.txt"
     ],
-    "terms_basis": "NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+    "terms_basis": "Stanford Digital Repository record read through the guard: the page states a CC BY 4.0 licence for the work"
    },
    "school": "supply_constraint",
    "estimate_type": "reduced_form_and_structural",
@@ -519,7 +518,7 @@
     "cache_files": [
      "fulltext/L13.txt"
     ],
-    "terms_basis": "Author-posted copy; no terms page found; read privately, not stored in the repo, not quoted"
+    "terms_basis": "Author or institution copy; robots rules read through the guard; no separate terms page found; read privately, not stored in the repo, not quoted"
    },
    "school": "sceptical_or_mixed",
    "estimate_type": "reduced_form",
@@ -730,12 +729,13 @@
    "doi": "10.1016/B978-0-444-59531-7.00019-3",
    "access": "open_wp",
    "read": {
-    "basis": "abstract",
-    "version_read": "NBER WP 20536 landing abstract",
+    "basis": "full_text",
+    "version_read": "copy of the published chapter on Gyourko's Wharton faculty page",
     "cache_files": [
-     "landing/L19.txt"
+     "alt/L19_wharton.txt"
     ],
-    "terms_basis": "NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+    "terms_basis": "Author or institution copy; robots rules read through the guard; no separate terms page found; read privately, not stored in the repo, not quoted",
+    "free_version": "Wharton faculty page"
    },
    "school": "supply_constraint",
    "estimate_type": "review",
@@ -771,12 +771,13 @@
    "doi": "10.1016/j.jue.2021.103337",
    "access": "open_wp",
    "read": {
-    "basis": "abstract",
-    "version_read": "NBER WP 26573 landing abstract. Its index data are not used as an input",
+    "basis": "full_text",
+    "version_read": "copy of the published article on the Wharton real estate department site",
     "cache_files": [
-     "landing/L20.txt"
+     "alt/L20_wharton.txt"
     ],
-    "terms_basis": "NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+    "terms_basis": "Author or institution copy; robots rules read through the guard; no separate terms page found; read privately, not stored in the repo, not quoted. Its index data are not used as an input",
+    "free_version": "Wharton real estate department site"
    },
    "school": "supply_constraint",
    "estimate_type": "measurement",
@@ -935,16 +936,15 @@
    "access": "open_wp",
    "read": {
     "basis": "abstract",
-    "version_read": "published abstract (Crossref) and NBER WP 21154 landing abstract; the two report different aggregate figures, so the published version is cited",
+    "version_read": "published abstract (Crossref record)",
     "cache_files": [
-     "crossref/L24.json",
-     "landing/L24.txt"
+     "crossref/L24.json"
     ],
-    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied; NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
    },
    "school": "supply_constraint",
    "estimate_type": "structural",
-   "role": "traced",
+   "role": "reserve",
    "quote": null,
    "last_checked": "2026-10-25",
    "verify": {
@@ -1055,16 +1055,16 @@
    "year": 2011,
    "title": "Policy analysis with incredible certitude",
    "venue": "Economic Journal 121(554):F261-F289",
-   "working_paper": "NBER WP 16207",
+   "working_paper": "CeMMAP WP CWP04/11; NBER WP 16207",
    "doi": "10.1111/j.1468-0297.2011.02457.x",
    "access": "open_wp",
    "read": {
     "basis": "abstract",
-    "version_read": "NBER WP 16207 landing abstract",
+    "version_read": "CeMMAP Working Paper CWP04/11 (DOI 10.1920/wp.cem.2011.0411), abstract",
     "cache_files": [
-     "landing/L27.txt"
+     "alt/L27_cemmap.txt"
     ],
-    "terms_basis": "NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+    "terms_basis": "CeMMAP (Institute for Fiscal Studies) copyright page read through the guard: material may be copied for teaching or research, not republished"
    },
    "school": "methods",
    "estimate_type": "methods",
@@ -1101,12 +1101,11 @@
    "access": "open_wp",
    "read": {
     "basis": "abstract",
-    "version_read": "published abstract (Crossref) and NBER WP 15794 landing abstract",
+    "version_read": "published abstract (Crossref record)",
     "cache_files": [
-     "crossref/L28.json",
-     "landing/L28.txt"
+     "crossref/L28.json"
     ],
-    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied; NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
    },
    "school": "methods",
    "estimate_type": "methods",
@@ -1143,12 +1142,11 @@
    "access": "open_wp",
    "read": {
     "basis": "abstract",
-    "version_read": "published abstract (Crossref) and NBER WP 25906 landing abstract",
+    "version_read": "published abstract (Crossref record)",
     "cache_files": [
-     "crossref/L30.json",
-     "landing/L30.txt"
+     "crossref/L30.json"
     ],
-    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied; NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
    },
    "school": "sceptical_or_mixed",
    "estimate_type": "structural",

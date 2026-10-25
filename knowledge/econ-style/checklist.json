@@ -168,15 +168,21 @@
      "basis": "full_text",
      "locator": "Section 1, note 2",
      "note": "Repeats that its added-dwellings figure is not a stock change, for the same reason."
+    },
+    {
+     "source": "L03",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Names its two outcomes up front: transaction prices and the number of newly permitted dwellings."
     }
    ],
    "paraphrase": {
-    "max_shared_run_words": 4,
-    "ngram5_share": 0.0,
-    "max_window_cosine": 0.2,
+    "max_shared_run_words": 6,
+    "ngram5_share": 0.0133,
+    "max_window_cosine": 0.248,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "f7c722f9e4141cec484aa0b0fb13693cc91bd26efa98ac4180861cf021b7eb1c"
+    "text_sha256": "d9b03164a665b2a167946bd177f1d56a026ee24be6c08238d366737e4141d531"
    }
   },
   {
@@ -254,15 +260,21 @@
      "basis": "abstract",
      "locator": "abstract",
      "note": "States long-run effects on stock and prices together with the heterogeneity across neighbourhoods."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "States its main calibrated finding in the introduction, as the size of rent effects relative to price effects, with its empirical counterpart."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.236,
+    "max_window_cosine": 0.217,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "c0dd52d1d67ca97ae48865515987a5517ab4ff1405ebf0f2771fc7317494297a"
+    "text_sha256": "b88cd71649f029d7da3626b036110881dd95b3b26eb10ec73f523442ab4a434e"
    }
   },
   {
@@ -297,15 +309,21 @@
      "basis": "full_text",
      "locator": "Section 1",
      "note": "Says it knows of no direct estimate of the rent response to new supply, which motivates its simulation approach."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Says much less work has asked how supply limits translate into affordability, the gap it sets out to fill."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.16,
+    "max_window_cosine": 0.184,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "2f219ef45465bbaf2b4607af4ae2acd49911939c7a60f2e363eb7a4d9380e7a7"
+    "text_sha256": "b0e7c6788d2f5af2ef7a678ce48608b25c4a49966ece6565f3dc48c8420ea6ad"
    }
   },
   {
@@ -376,15 +394,21 @@
      "basis": "full_text",
      "locator": "end of Section 1",
      "note": "Does the same in a shorter form."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "end of Section 1",
+     "note": "Closes the introduction by listing what each later section covers."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 2,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.158,
+    "max_window_cosine": 0.189,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "4984d0046401f382f9acda78cc49a9d288d39a931b922587d79a91e785ba7f60"
+    "text_sha256": "9a835701571433618d7c475cdef5ea288262e7714b3c109bc8f039c7e001e38e"
    }
   },
   {
@@ -403,8 +427,8 @@
    "traces": [
     {
      "source": "L19",
-     "basis": "abstract",
-     "locator": "abstract",
+     "basis": "full_text",
+     "locator": "Sections 19.2 to 19.5",
      "note": "Reviews the field in blocks: how regulation is measured, why it arises, what it does, and welfare."
     },
     {
@@ -561,10 +585,10 @@
    },
    "traces": [
     {
-     "source": "L24",
-     "basis": "abstract",
-     "locator": "published and working-paper abstracts",
-     "note": "The published abstract and the working-paper abstract report different aggregate figures for the same quantity."
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "title page note",
+     "note": "Thanks the referees and the editor in the working-paper copy, marking it as the revised version that matches the journal article."
     },
     {
      "source": "L02",
@@ -574,12 +598,12 @@
     }
    ],
    "paraphrase": {
-    "max_shared_run_words": 2,
+    "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.18,
+    "max_window_cosine": 0.171,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "0c1ec2ed5e9cb463bbeb75b7fe982fc7601891c9639a8117baf994f1035d5282"
+    "text_sha256": "96cb5e0834cafa3e141e7830ede1a6b3b26a3204ce48bf5c90492d8379eae74d"
    }
   },
   {
@@ -612,7 +636,7 @@
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.214,
+    "max_window_cosine": 0.138,
     "flags": [],
     "checked": "2026-10-25",
     "text_sha256": "8efc0b327ca5445e0832478c5a19a27c76cec872877c12b512518db1f569dbdd"
@@ -643,15 +667,27 @@
      "basis": "full_text",
      "locator": "Section 2.1, Table 1",
      "note": "Describes the city's rezoning programme and lists each upzoned district with its year."
+    },
+    {
+     "source": "L03",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Notes that the reforms raised allowed density and cut parking requirements at the same time."
+    },
+    {
+     "source": "L11",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Codes each reform by whether it raises or lowers allowed density before estimating anything."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.184,
+    "max_window_cosine": 0.215,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "f4ecaedfe2c11e7b45826e447bb08e9d414b44c7bcf2dceefc338ae5f54c2df2"
+    "text_sha256": "a240df350b38fee0cf385e06de61b41720b6747d328dd7a5d32d3de8aba23a29"
    }
   },
   {
@@ -680,15 +716,21 @@
      "basis": "full_text",
      "locator": "Section 1",
      "note": "Moves the treatment date earlier to capture building under an interim programme that applied the new rules before full adoption."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 2.1, Table 1, note 4",
+     "note": "Dates each rezoning by year and chooses a sample period long enough to show the years before it."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 3,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.201,
+    "max_window_cosine": 0.219,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "0ea6ff86d3c5c3539b7490d527b58fb9db01fd743d3e8c289c39b546f73b0c51"
+    "text_sha256": "fae1c92dd35e601a618da4dae6057700a850884a6a8f272bcdb6aad48a54d752"
    }
   },
   {
@@ -717,15 +759,21 @@
      "basis": "full_text",
      "locator": "Section 1",
      "note": "Argues that no concurrent policy could plausibly explain the size of the measured response."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Notes that some rezonings came with public infrastructure spending and conversion of industrial land, which may shape the result."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.218,
+    "max_window_cosine": 0.201,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "74d327a2d5ee332a2424118746497aadb13fe7e58c8fe073234cae19776b80ed"
+    "text_sha256": "b682ee48055552c880ae378a8dd7e0d081b00bb0e28bdb721893e7427501753d"
    }
   },
   {
@@ -751,18 +799,30 @@
     },
     {
      "source": "L20",
-     "basis": "abstract",
-     "locator": "abstract",
+     "basis": "full_text",
+     "locator": "abstract and Section 1",
      "note": "States how many communities its survey covers and compares it with an earlier survey."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 3 and Table 1",
+     "note": "Lists its data sources by period, including the census years and survey waves it draws on."
+    },
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 4.1",
+     "note": "Describes its estimation data: the survey year, the metro areas covered and the neighbourhood units it uses."
     }
    ],
    "paraphrase": {
-    "max_shared_run_words": 3,
+    "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.23,
+    "max_window_cosine": 0.28,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "2c847157865c84d7d95837196c0df6746f8aa638dddbd5e6ec5d1a9baaeaf2da"
+    "text_sha256": "06c04e4c88344525eb270a092cbc5d38d8d7a51649260d1c3b4a9a1b11abaeef"
    }
   },
   {
@@ -791,15 +851,21 @@
      "basis": "abstract",
      "locator": "abstract",
      "note": "Measures new homes by construction permits and property values by transaction prices."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 5",
+     "note": "Says it does not estimate rents because of data limits, and explains why price effects may differ from rent effects."
     }
    ],
    "paraphrase": {
-    "max_shared_run_words": 3,
+    "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.18,
+    "max_window_cosine": 0.195,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "5ada85eff004b134f05adb427bdb67b364dc50cde5eed2024db37e773189dd0e"
+    "text_sha256": "b15a5406d70156e11a1d0f9c4b83739fe95a5e9bf67b6596c4f5ff881d871965"
    }
   },
   {
@@ -824,24 +890,30 @@
     },
     {
      "source": "L20",
-     "basis": "abstract",
-     "locator": "abstract",
-     "note": "Builds its regulation measure from a new survey and checks it against the earlier survey."
+     "basis": "full_text",
+     "locator": "abstract and Section 4",
+     "note": "Builds its regulation measure from a new survey and tracks the same communities against the earlier survey."
     },
     {
      "source": "L01",
      "basis": "full_text",
      "locator": "Section 1",
      "note": "Matches geocoded permits to planning maps that show where and how much land was upzoned."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 3",
+     "note": "Checks its definition of upzoning against lot-level capacity before and after, and compares its migration data with census counts."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.174,
+    "max_window_cosine": 0.261,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "d9a8968648b0c7d790a599388cf91970802c84545df3b1f25aad4f2e887ea06b"
+    "text_sha256": "835fb38b676a23213112efc232948fa9f8e9db1e525856281ba0a9835bb52cd4"
    }
   },
   {
@@ -1380,7 +1452,7 @@
    "paraphrase": {
     "max_shared_run_words": 3,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.222,
+    "max_window_cosine": 0.179,
     "flags": [],
     "checked": "2026-10-25",
     "text_sha256": "9012664fd81161f1c95932a35c6e87b37da43816b09a5cc21d3d98b990ca499b"
@@ -1573,15 +1645,21 @@
      "basis": "full_text",
      "locator": "Sections 1 and 3",
      "note": "Reports results under each alternative method beside the original approach."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 5",
+     "note": "Reports its main estimates again under alternative weights and controls."
     }
    ],
    "paraphrase": {
-    "max_shared_run_words": 4,
+    "max_shared_run_words": 2,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.242,
+    "max_window_cosine": 0.235,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "da70589f1fa59579cf7c3b6c2e38c5dfef5838e0c45f1b55653dbc8f4183c67c"
+    "text_sha256": "1f82601d9e5bb2a19a9aace1eec2ac7557ba3073e89684e710a5ae7843bd3312"
    }
   },
   {
@@ -1647,15 +1725,21 @@
      "basis": "full_text",
      "locator": "Section 4.6",
      "note": "Recommends robustness checks that address the specific ways parallel trends may fail."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 5.2",
+     "note": "Shows its results hold when it controls for observed demand growth, the confounder its identification section raised."
     }
    ],
    "paraphrase": {
-    "max_shared_run_words": 3,
+    "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.162,
+    "max_window_cosine": 0.145,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "62a84a589ec1d936ee73873ae10ac77b74e533ade6fc9faca0d6c04ce7aa4391"
+    "text_sha256": "d91beb26dc7cf0058b6e1bafb9d61793ff75ce76449628a6e5c75f0f2a269b99"
    }
   },
   {
@@ -1806,15 +1890,21 @@
      "basis": "full_text",
      "locator": "Section 9",
      "note": "States the simplifying conditions of its simulations, such as no migration between metros and identical demand shocks."
+    },
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 5",
+     "note": "States the condition its counterfactuals hold fixed, rents at the edge of each city, and the evidence for it."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.147,
+    "max_window_cosine": 0.152,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "1cec2c00c769fbb0dc0c68c7bfe1c7c9374e815ba49da9fae472a382e8909a94"
+    "text_sha256": "7ef906c31fb58f0508aaf4fc39d9d4019bffa530c6f1362fb764aad17ae93668"
    }
   },
   {
@@ -1842,15 +1932,21 @@
      "basis": "full_text",
      "locator": "Sections 7 and 8",
      "note": "Estimates structural parameters, then uses simulations to see how much of the cross-city volatility gap they explain."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 2.4 and Appendix",
+     "note": "Calibrates its model to one reported estimate and then compares the other outcomes it implies with the data."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.297,
+    "max_window_cosine": 0.307,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "b549b6b8cb5601730adf0d355ca8bd655b31e3353e64c39688ac1e295ddec9e7"
+    "text_sha256": "430cbe145c1929b7bde218ad0530ba33e2a5453ddd37164cd24d7d5861965ee8"
    }
   },
   {
@@ -1952,15 +2048,21 @@
      "basis": "abstract",
      "locator": "abstract",
      "note": "Warns against conventional certitudes that present untested claims as established."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Appendix table notes",
+     "note": "States which empirical estimate its simulation was calibrated to match."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 3,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.113,
+    "max_window_cosine": 0.117,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "02b810c259316bad690c85cde7a224ce992a16577b5dc25b8dd26dc2e95e716d"
+    "text_sha256": "2c2659163a4131c5c93a8ed94aace54cf5719c514d95cabddb554d3e0aa0427b"
    }
   },
   {
@@ -2138,7 +2240,7 @@
      "source": "L12",
      "basis": "abstract",
      "locator": "abstract",
-     "note": "Separates short-run permit responses from medium-run and long-run effects."
+     "note": "Separates the quick response in permit filings from the long-term effects it estimates with a model."
     },
     {
      "source": "L01",
@@ -2150,10 +2252,10 @@
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.188,
+    "max_window_cosine": 0.147,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "58c600c9de15fec28e1d9dad41326c746d3def79bea138984ab1b153397ad506"
+    "text_sha256": "416fffa4bfd86ee728888e1badf4886b7bce791819fc34d40333b605da2f170c"
    }
   },
   {
@@ -2224,7 +2326,7 @@
    "paraphrase": {
     "max_shared_run_words": 3,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.15,
+    "max_window_cosine": 0.113,
     "flags": [],
     "checked": "2026-10-25",
     "text_sha256": "b7b6594c57ae86a35ed0d8c443e12ea4c12e9813482510257be617c6ce8cda83"
@@ -2297,15 +2399,21 @@
      "basis": "abstract",
      "locator": "abstract",
      "note": "Fits its model to a single large metro, New York."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "abstract",
+     "note": "Calls for work on what made the reform effective in Auckland before the lesson is applied elsewhere."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 3,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.162,
+    "max_window_cosine": 0.172,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "89fcc4b3a1aa044d4d7493ff5d9816b22c4fc2aa4d7402569a5504cc8267c473"
+    "text_sha256": "f7dc80ff5962ae9a58c036263e0b34fd57b86448ee2628c1d1f8e45efc6e76d7"
    }
   },
   {
@@ -2333,15 +2441,21 @@
      "basis": "full_text",
      "locator": "Section 1, note 4",
      "note": "States that demolitions are not measured."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1, note 2",
+     "note": "Repeats that its count of added dwellings is not a change in the stock."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 5,
-    "ngram5_share": 0.0167,
-    "max_window_cosine": 0.189,
+    "ngram5_share": 0.0135,
+    "max_window_cosine": 0.207,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "e1629d7478deaf97db6b10f2f03cdef3ac93239d98afbbe3edcc29f935dad569"
+    "text_sha256": "92695101293bf23156d2de5f6ca6a7e0bd74c8209b9becf039aa430f0f5ff348"
    }
   },
   {
@@ -2460,15 +2574,21 @@
      "basis": "abstract",
      "locator": "abstract",
      "note": "Separates what the evidence suggests from what it does not settle."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Sets its main findings apart from the caveats that limit them."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.137,
+    "max_window_cosine": 0.127,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "357c3e1d9af493ce67ce9895aeb60e9db0d64a2f6adc40075cdf5404b146f5c0"
+    "text_sha256": "80c25e9a8ad2fdaa78fdc0fc0e07ae1750c080edd041d06b12d68f0f9022f0a7"
    }
   },
   {
@@ -2502,7 +2622,7 @@
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.303,
+    "max_window_cosine": 0.251,
     "flags": [],
     "checked": "2026-10-25",
     "text_sha256": "340118068fca150f737cbb12c2cf26c883b6e7a39234db026cd12e3f7312de5b"
@@ -2539,15 +2659,21 @@
      "basis": "full_text",
      "locator": "Section 9",
      "note": "Names measuring the benefits of regulation as future work."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Names the sources of rising housing demand as the open question its results point to."
     }
    ],
    "paraphrase": {
-    "max_shared_run_words": 3,
+    "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.193,
+    "max_window_cosine": 0.174,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "fbb764b2446f8384b8fe71aa68ac8616ce264d53308356eb775037c4e19ee0cb"
+    "text_sha256": "5932f9c73b4ed382612c3c7ecd6007167b2b1e46748b4811cc53156ab50bdb7f"
    }
   },
   {
@@ -2575,15 +2701,21 @@
      "basis": "full_text",
      "locator": "Section 3",
      "note": "Sets out the data and estimation method in its own section."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Appendix",
+     "note": "Gives its calibrated parameter values in an appendix table."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 3,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.226,
+    "max_window_cosine": 0.212,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "c5618865aa7e37a03b3bdbfacd9bebd56d633579d96c8e55214e132e8276f7dc"
+    "text_sha256": "0ff5d65461dff721dcb0bc02d4a1a3929473f832d904831586eb078b4f955f10"
    }
   },
   {
@@ -2611,15 +2743,21 @@
      "basis": "full_text",
      "locator": "Sections 8 and 9",
      "note": "Places full tables and figures after the conclusion."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Appendix A.1",
+     "note": "Puts the general form of its model specification in an appendix."
     }
    ],
    "paraphrase": {
     "max_shared_run_words": 3,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.179,
+    "max_window_cosine": 0.204,
     "flags": [],
     "checked": "2026-10-25",
-    "text_sha256": "835a5bda674d3160edb47123bf399b4d69e8e4470c9930008283f79848a7092d"
+    "text_sha256": "094bc3b42de3eace84bcb89353c931bece96fb48fb40b3ef6ce6f6387a50c332"
    }
   },
   {
@@ -2652,7 +2790,7 @@
    "paraphrase": {
     "max_shared_run_words": 4,
     "ngram5_share": 0.0,
-    "max_window_cosine": 0.121,
+    "max_window_cosine": 0.123,
     "flags": [],
     "checked": "2026-10-25",
     "text_sha256": "33050604ba7eaf9f365051e59d55f34ab10f237c578395e61f32e0c5b077da32"
