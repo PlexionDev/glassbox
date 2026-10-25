@@ -1,11 +1,12 @@
-# BUILDER-ECONOMICS-R1.md: plan and draft registration for the builder economics rebuild (R1)
+# BUILDER-ECONOMICS-R1.md: plan and registration for the builder economics rebuild (R1)
 
-**Status (2026-10-25, D-289; revised under D-293 after Paul's R1 rulings): proposal for Paul's approval.** No model code, model number, golden, assumption or production output changed; the only code change is the protocol v2 check's handling of a recorded masked-state override (D-293, §4.6). Nothing was scored and nothing was downloaded. The draft registration is `validation/builder_econ/r1_registration_DRAFT.json`. It is not registered: experiment E-184 is reserved, not opened, and no threshold here is in force until Paul approves it (spec ground rule 3).
+**Status (2026-10-25): registered as E-184 under protocol v2.1, nothing scored (D-295).** D-289 wrote the plan; D-293 applied Paul's R1 rulings; D-294 made protocol v2.1 (WA, NC, MI and MT no longer masked); D-295 approved the thresholds and downloads 13 and 14 and registered the test. The registration is `validation/registrations/e184_registration.json`. No model code, model number, golden, assumption or production output changed. Nothing was scored and nothing was downloaded. The score runs once, after R2 and R3, on the frozen layer.
 
 **Paul's R1 rulings (2026-10-25, D-293), verbatim:** "include WA, NC, MI and MT except Raleigh, Grand Rapids and the Spokane and Montana reserve seals; fit on 1995 to 2009; approve the incremental benchmark, the separation metrics and the 12 downloads; list the section 5 thresholds in plain terms before I approve them."
 - **Approved:** the universe with WA, NC, MI and MT (§4.1); the fit on outcome years 1995-2009 (§4.3); S3 in its incremental form (§5); the separation metrics added to protocol v2 (§4.4); the 12 downloads (§3.3).
-- **Still pending:** the thresholds G0, S1, S2, S3, C1, C2 and NI, which stay as proposed (§5; plain terms in §5.1); the judgment ranges (§2.3); download items 13 and 14 (§3.3), which the 1995-2009 fit needs and which are not among the 12.
-- **Registration check:** protocol v2's check now accepts WA, NC, MI and MT in this test set through the registration's recorded override (§4.6); the global masked list is unchanged.
+- **Approved later (D-295):** the thresholds G0, S1, S2, S3, C1, C2 and NI as written (§5; plain terms in §5.1); download items 13 and 14 (§3.3).
+- **Still pending:** the judgment ranges (§2.3), reported as sensitivities; a route for download item 12, which the source guard refuses (§3.3).
+- **Registration check:** under protocol v2.1 (D-294) WA, NC, MI and MT are no longer masked, so the registration needs no override; the Raleigh and Grand Rapids case counties are sealed by the protocol and listed in `test_set.excluded_counties` (§4.6).
 
 **What this covers.** Phase R1 of docs/BUILDER-ECONOMICS-REBUILD.md:
 - the fix list for the six P1 bugs (Part 1);
@@ -22,7 +23,7 @@ The spec supersedes Section 9 of docs/GLASSBOX-DASHBOARD-SPEC.md: the builder vi
 - No sealed county-year, locked-set row or Spokane or Montana sealed row was read.
 - D-288 was not found in the repository on any branch, so nothing here relies on it.
 
-**Rules carried over.** D-244 (P1 defects are rebuild inputs; the item-10 reality check is a gate), D-249/D-250 (Freddie Mac never fetched), D-256 (mortgage spread from FHFA's National Mortgage Database), D-258 (private), D-259 (narrow first version), D-260 (protocol v2), D-136 (no place-specific exceptions), D-284 (the no-inspection rule is lifted for WA, NC, MI and MT; the Spokane and Montana reserve seals are kept). Protocol v2 still lists the four states as masked. That list is left unchanged; this registration records its own override (D-293, §4.1).
+**Rules carried over.** D-244 (P1 defects are rebuild inputs; the item-10 reality check is a gate), D-249/D-250 (Freddie Mac never fetched), D-256 (mortgage spread from FHFA's National Mortgage Database), D-258 (private), D-259 (narrow first version), D-260 (protocol v2), D-136 (no place-specific exceptions), D-284 (the no-inspection rule is lifted for WA, NC, MI and MT; the Spokane and Montana reserve seals are kept). Protocol v2.1 (D-294) no longer lists the four states as masked; the Raleigh and Grand Rapids case counties are sealed for development and testing (§4.1).
 
 ---
 
@@ -135,10 +136,10 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 | ACS 5-year: B25064, B25077, B25107, B25032, B25024, B25001, B19080 | Rents, values, value by year built, tenure by units, income | County 2020-2024 only (data/raw/census_acs5_county); some 2014-2019 as-of sequence releases | Public domain, ok |
 | ACS 5-year: B25111 (rent by year built), B25127 (tenure by year built by units), B19001; places and county subdivisions, releases 2005-2009 to 2020-2024 | New-unit rent premium; owner-occupant share; income | **Download needed** (summary files, the repository's sequence-file and table-file readers) | Public domain, ok. The Census API is not used: keyless requests are rejected (catalog US-other-census-api) |
 | Census 2000 SF3 (rent and value by year built, tenure by units, places and MCDs) | Inputs for origins 2002-2009, before the first ACS 5-year release (December 2010) | **Download needed** | Public domain, ok |
-| Census 1990 STF3 (the nearest tables to those used from 2000 SF3, places and MCDs; listed in R2 from the Census table index before any fetch) | Inputs for origins 1994-2001, before 2000 SF3 was published (2002) | **Download needed; not among the 12 approved downloads** (§3.3 item 13, pending) | Public domain, ok |
+| Census 1990 STF3 (the nearest tables to those used from 2000 SF3, places and MCDs; listed in R2 from the Census table index before any fetch) | Inputs for origins 1994-2001, before 2000 SF3 was published (2002) | **Download needed** (§3.3 item 13, approved D-295) | Public domain, ok |
 | ACS PUMS 5-year (rent and value of 2-4 unit buildings by year built) | 2-4 product premium | 2020-2024 housing records in repository; **earlier releases need download** | Public domain, ok |
 | Census population estimates, places and MCDs (2000-2009 intercensal, 2010-2019, 2020-2024 vintages) | Population-growth benchmark | **Download needed** (county estimates only in repository) | Public domain, ok |
-| Census population estimates, places and MCDs, 1990s vintages | Population-growth benchmark at origins 1994-2001 | **Download needed; not among the 12** (§3.3 item 14, pending) | Public domain, ok |
+| Census population estimates, places and MCDs, 1990s vintages | Population-growth benchmark at origins 1994-2001 | **Download needed** (§3.3 item 14, approved D-295) | Public domain, ok |
 | Census Survey of Construction (regional starts by type of construction; public use file) | Builder types | Regional quarterly starts in data/frozen/census_soc; **public use file needs download** | Public domain, ok |
 | Census Economic Census construction 2017, 2022 | Contractor margin | **Download needed** | Public domain, ok |
 | Census Nonemployer Statistics, County Business Patterns (NAICS 2361) | Small-builder share | CBP in repository; **NES needs download** | Public domain, ok |
@@ -180,7 +181,7 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 11. the HUD LIHTC database (guard check first);
 12. BLS CPI rent and the earlier PPI. **Guard note:** the guard refused the BLS flat-file host under D-217 when D-291 asked for CPI, so this item waits for Paul's ruling on a route; the dollar-year step (fix 3) has no index before 2015 until then.
 
-**Items 13-14: needed by the 1995-2009 fit, not among the 12, pending Paul's approval** (D-293). Origins 1994-2001 come before Census 2000 SF3 was published, and the population-growth benchmark at those origins needs 1990s estimates:
+**Items 13-14: needed by the 1995-2009 fit, added after the 12 (D-293), approved by Paul (D-295).** Origins 1994-2001 come before Census 2000 SF3 was published, and the population-growth benchmark at those origins needs 1990s estimates:
 
 13. **Census 1990 STF3** for places and MCDs (rent, value, year built and tenure by units tables nearest to the 2000 SF3 ones; the exact table list goes into R2 before any fetch). Without it, origins 1994-2001 have no place-level rent or value input published by the origin.
 14. **Census population estimates for places and MCDs, 1990s vintages.** Item 4 as written in §3.1 names the 2000-2009 and later vintages only, so the 1990s vintages are listed here rather than folded into it.
@@ -196,7 +197,7 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 - **Secondary:** 2-4 buildings per 1,000 eligible lots, for tracking (C2), and the 2-unit and 3-4 unit outcomes separately.
 - **Universe:**
   - places in the 2007 BPS place files with population of 5,000 or more, present in every annual file 1990-2025 apart from sealed county-years (1990 is the first year the past-share benchmark needs, for the 1994 origin), linked across years by the method below;
-  - **included: WA, NC, MI and MT** (Paul, D-293; the no-inspection rule was lifted by D-284). Protocol v2's masked list still names them and is left unchanged; the draft registration records this registration's own override (`masked_state_override`);
+  - **included: WA, NC, MI and MT** (Paul, D-293; the no-inspection rule was lifted by D-284). Protocol v2.1 (D-294) emptied the masked list, so they enter like any other state;
   - **excluded whole, at county level** (the no-harm test runs on counties): PA (seen in P1); the Hennepin, Travis, Multnomah and Harris counties (tuning retrocasts whose 2-4 outcomes were read); the Raleigh case counties, Wake (37183) and Durham (37063); and the Grand Rapids case county, Kent (26081). Durham is excluded, consistent with the seal guard, which lists it under the Raleigh case ("part of Raleigh"), not only Wake;
   - **sealed county-years are dropped unread** through the seal guard (pipeline/sealed.py, validation/sealed_county_years.json): Spokane County WA (53063) from 2022 and every Montana county from 2024 (reserve cases SB 323 and SB 528). Their earlier years stay in. No sealed or locked file and no git history of one was opened; the guard's own list defines what is dropped.
 - **Linking places across years (BPS place IDs before 2007).** FIPS place and MCD codes appear in the BPS place files only from 2007. Before that the files carry the BPS 6-digit ID, state and county codes and the place name. The structure-only count found:
@@ -220,7 +221,7 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 - **Fit (approved, D-293):** outcome years 1995-2009, origins 1994-2008. Only the probability maps, the national uptake per lot and the spread for the no-harm test are fitted on outcomes. The economics parameters are sourced or judgment, fixed in R2 and R3 without reading any test-window outcome.
 - **Test:** outcome years 2010-2025, origins 2009-2024. These are never used in fitting.
 - **Inputs by origin** (only what was published by the origin):
-  - origins 1994-2001: Census 1990 STF3 (§3.3 item 13, pending) and 1990s place population estimates (item 14, pending);
+  - origins 1994-2001: Census 1990 STF3 (§3.3 item 13) and 1990s place population estimates (item 14), both approved (D-295);
   - origins 2002-2009: Census 2000 SF3 (published 2002) and the 2000-2009 estimates;
   - origins 2010-2024: ACS 5-year (first release 2005-2009, published December 2010);
   - the annual series (BPS county valuation, Treasury, FHFA, BLS) at the vintage available at each origin. Test years 2011 on (ACS inputs only) are reported as a subset.
@@ -250,8 +251,8 @@ Rerun for the D-293 design (fit 1995-2009, test 2010-2025, WA, NC, MI and MT in,
 
 **Command:**
 ```
-uv run --frozen python -m pipeline.protocol_v2 adequacy validation/builder_econ/r1_registration_DRAFT.json --write
-uv run --frozen python -m pipeline.protocol_v2 check validation/builder_econ/r1_registration_DRAFT.json
+uv run --frozen python -m pipeline.protocol_v2 adequacy validation/registrations/e184_registration.json --write
+uv run --frozen python -m pipeline.protocol_v2 check validation/registrations/e184_registration.json
 ```
 
 | Component | Have | Need | Met | Slack |
@@ -268,13 +269,13 @@ uv run --frozen python -m pipeline.protocol_v2 check validation/builder_econ/r1_
 - **Other counts.** The fit window has 66,675 place-years (4,445 × 15). The county no-harm test has 23,444 county-years (1,467 counties × 16, less 28 sealed county-years). WA, NC, MI and MT add 1,368, 736, 4,064 and 210 test place-years.
 - **Places lost to the longer window.** Of the 4,909 universe places in the 2007 files, 4,445 are linked in every unsealed year 1990-2025. DC drops out (its place is not linked in 1990-1991). Requiring presence only from 1992 would keep 4,705 places, but the past-share benchmark at the 1994 and 1995 origins would then rest on fewer than five years, so the 1990 rule is proposed.
 - **Rows will fall slightly** once places are matched to ACS geographies. 124 places in Connecticut counties without a current class code count in the pooled rows only.
-- **Registration check: ok.** `check` accepts a masked state in a test set only when the registration carries `masked_state_override` that lists exactly the masked states scored, quotes a ruling and cites a decision recorded in docs/DECISIONS.md (here D-293). A partial or uncited override fails, and a test set with masked states and no override is refused as before. The global masked list and the P9 blind-test path are unchanged (D-284). This is not a P9 blind test, so `blind_test` is not set.
+- **Registration check: ok under protocol v2.1** (D-294). Version 2.1 lists no masked state, so the D-293 registration-level override was removed. The protocol seals Wake, Durham and Kent for development and testing, and the registration lists them, with the four tuning-retrocast counties, in `test_set.excluded_counties`. This is not a P9 blind test, so `blind_test` is not set.
 
 ---
 
-## 5. Proposed pass thresholds (Paul approves before any score)
+## 5. Pass thresholds (approved, D-295)
 
-**Status (D-293):** the S3 form (incremental) is approved. Every threshold value below stays as proposed, pending Paul's approval. The 1995-2009 fit and 2010-2025 test did not require any threshold to change: none of them depends on the years, the row count or the states.
+**Status:** the S3 form (incremental) was approved in D-293, and every threshold below was approved as written in D-295. The 1995-2009 fit and 2010-2025 test did not require any threshold to change: none of them depends on the years, the row count or the states.
 
 All required components must pass. The combine rule is protocol v2's: FAIL if any fails, otherwise INSUFFICIENT EVIDENCE if any lacks evidence, otherwise PASS.
 
@@ -291,7 +292,7 @@ All required components must pass. The combine rule is protocol v2's: FAIL if an
 
 ### 5.1 The thresholds in plain terms
 
-These are the same thresholds as the table above, without the statistics. None is in force until Paul approves it.
+These are the same thresholds as the table above, without the statistics. Paul approved them as written (D-295).
 
 - **G0, the reality check.** Before anything is tested, the rebuilt layer must say that small 2-4 unit buildings make money somewhere they were actually built. Using the central set of assumptions, in at least 18 of the 35 Pennsylvania counties that issued 2-4 unit permits in 2023-2025, and in Minneapolis in 2018 and Austin in 2022, at least one kind of builder that is common there (at least 5% of the local builder mix) must be able to earn its required return on at least one kind of lot. It must also say this less often in the Pennsylvania counties that built none, so that a version where everything makes money does not pass.
 - **S1, accuracy against population growth.** For every town and year, the layer gives a chance that at least one 2-4 unit building is permitted that year. We measure how far those chances are from what happened (the Brier score: the average squared gap between the chance and the 0 or 1 outcome; lower is better). The layer's gap must be at least 5% smaller than that of a simple rule that looks only at how fast the town's population grew. The improvement must also stay above zero at the cautious end of its uncertainty range (a one-sided 95% bound, which allows for luck), and when any one economic period (such as the housing bust or the pandemic) is left out. This is the same 5% bar used for earlier model gains (D-243).
@@ -316,7 +317,7 @@ These are the same thresholds as the table above, without the statistics. None i
 | 6 | **Development reading test-window outcomes** | R2 and R3 read only fit-window outcomes (1995-2009) and the seen cases. R2 adds a reader that refuses BPS place rows from 2010 on until the scoring commit, and drops sealed county-years through pipeline/sealed.py, and is tested |
 | 7 | **Earlier work saw national county 2-4 counts in the test window** (T3/T3b by building type 2012-2021, E-181 place files 2010-2024, D-286) | No parameter is set from permit outcomes. The result is labelled "tested on observed construction, not blind-tested", as spec Part 4.4 already requires |
 | 8 | **Vintage**: some inputs post-date early origins | Origin-dated releases are used where they exist; the label is revised-history diagnostic, listed per input |
-| 9 | **Choosing after seeing** | Thresholds, origins, universe, benchmarks and groups are fixed in this draft. The benchmark form is fixed (both must be met), not picked as best on the test. One score, reported whichever way it falls |
+| 9 | **Choosing after seeing** | Thresholds, origins, universe, benchmarks and groups are fixed in the registration (E-184, D-295). The past-share form (incremental) was chosen before any score (D-293), not picked as best on the test. One score, reported whichever way it falls |
 | 10 | **National cycles** | Within-year AUC; leave-one-macro-episode-out |
 | 11 | **Locked demand counties** (held out of all tuning, D-057) | Out of the fit window; in the test set, which is not tuning; the test is also reported without them |
 | 12 | **WA, NC, MI and MT were masked until D-284** | They enter the test only; the test is also reported without them. Sealed Spokane and Montana county-years are dropped unread through the seal guard |
@@ -327,15 +328,16 @@ These are the same thresholds as the table above, without the statistics. None i
 
 | Phase | Done when |
 |---|---|
-| R1 (this memo) | Paul approves the fixes, builder types, sources and download list, test design and thresholds (D-293 settled the universe, the time split, the S3 form, the separation metrics and the 12 downloads) |
+| R1 (this memo) | Done: D-293 settled the universe, the time split, the S3 form, the separation metrics and the 12 downloads; D-295 approved the thresholds and downloads 13 and 14 and registered E-184 |
 | R2 | The six fixes with their tests; reality-check rerun reported; G0 passes |
 | R3 | Builder types with sourced parameters and shares by place; judgment calls labelled |
-| R4 | E-184 registered (protocol v2 check and adequacy pass), scored once, reported |
+| R4 | E-184 (registered at R1, protocol v2 check and adequacy pass) scored once on the frozen layer, reported |
 | R5 | Part 4 if passed, or the "if it fails" path |
 
 **Decided by Paul (D-293):** the S3 form (incremental); the separation metrics as a protocol v2 amendment in R2; the 12 downloads; the universe (WA, NC, MI and MT in, except the Raleigh and Grand Rapids cases and the Spokane and Montana reserve seals); the fit on 1995-2009.
 
+**Decided by Paul (D-295):** the §5 thresholds as written; download items 13 and 14. E-184 is registered; nothing is scored.
+
 **Still for Paul:**
-1. The thresholds in §5 (plain terms in §5.1) and the judgment ranges in §2.3.
-2. Download items 13 (Census 1990 STF3) and 14 (1990s place population estimates), which the 1995-2009 fit needs.
-3. A route for item 12 (BLS CPI and earlier PPI), which the source guard refuses under D-217.
+1. The judgment ranges in §2.3 (reported as sensitivities).
+2. A route for item 12 (BLS CPI and earlier PPI), which the source guard refuses under D-217 (with a separate helper).

@@ -1,39 +1,29 @@
 {
- "status": "DRAFT for Paul's review (R1, docs/BUILDER-ECONOMICS-R1.md), revised under D-293 after Paul's R1 rulings of 2026-10-25. Not a registration: no experiment is opened, nothing is scored, and no threshold is in force until Paul approves the section 5 thresholds. The experiment id is reserved, not entered in validation/experiments.json.",
+ "status": "REGISTERED as E-184 (D-295) under protocol v2.1, nothing scored. Thresholds approved by Paul (D-295). Plan: docs/BUILDER-ECONOMICS-R1.md. The score runs once, after R2 and R3, on the frozen layer; no test-window outcome is read before it.",
  "protocol": "validation/protocol_v2.json",
- "protocol_version": "2.0",
- "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+ "protocol_version": "2.1",
+ "protocol_sha256": "3c854d15a7212838cef7e710534e0d2cc204bbd5f1a8fa6ff2afd111eb12ad09",
  "experiment": "E-184",
- "registered": "not registered (draft of 2026-10-25)",
- "decision": "D-289 (draft); D-293 (Paul's R1 rulings applied)",
+ "registered": "2026-10-25",
+ "decision": "D-295 (registration); D-289 (draft), D-293 (R1 rulings), D-294 (protocol v2.1)",
+ "title": "Builder economics rebuild (R1 to R4): does the rebuilt pencil share separate and calibrate 2-4 unit building at place level, add to the past-share benchmark, and do no harm to county 2-4 counts?",
  "approvals": {
   "ruling": "Paul (2026-10-25), verbatim: \"include WA, NC, MI and MT except Raleigh, Grand Rapids and the Spokane and Montana reserve seals; fit on 1995 to 2009; approve the incremental benchmark, the separation metrics and the 12 downloads; list the section 5 thresholds in plain terms before I approve them.\"",
   "approved": [
-   "universe with WA, NC, MI and MT (masked_state_override below)",
+   "universe with WA, NC, MI and MT (D-293)",
    "fit on outcome years 1995-2009, test on 2010-2025",
    "S3 in its incremental form (the strict form is not chosen)",
    "the separation metrics added to protocol v2 as an amendment (R2 work)",
-   "the 12 downloads of docs/BUILDER-ECONOMICS-R1.md section 3.3"
+   "the 12 downloads of docs/BUILDER-ECONOMICS-R1.md section 3.3",
+   "the section 5 thresholds as written (D-295)",
+   "download items 13 and 14 (D-295)",
+   "protocol v2.1: WA, NC, MI and MT are no longer masked (D-294), so this registration carries no override"
   ],
   "pending": [
-   "the thresholds G0, S1, S2, S3, C1, C2 and NI (section 5; plain terms in section 5.1)",
-   "the judgment ranges of section 2.3",
-   "download items 13 and 14 of section 3.3 (needed by the 1995-2009 fit; not among the 12)"
-  ]
- },
- "masked_state_override": {
-  "states": [
-   "53",
-   "37",
-   "26",
-   "30"
+   "the judgment ranges of section 2.3 (sensitivities at R4 reporting)",
+   "a route for download item 12 (BLS CPI and earlier PPI), which the source guard refuses (D-217, D-291)"
   ],
-  "decision": "D-293",
-  "ruling": "Paul (2026-10-25), verbatim: \"include WA, NC, MI and MT except Raleigh, Grand Rapids and the Spokane and Montana reserve seals; fit on 1995 to 2009; approve the incremental benchmark, the separation metrics and the 12 downloads; list the section 5 thresholds in plain terms before I approve them.\"",
-  "basis": "D-284 lifted the D-157 no-inspection rule for WA, NC, MI and MT; Paul's R1 ruling (D-293) includes them in this test set",
-  "protocol_list": "validation/protocol_v2.json sealing.masked_state_fips still names the four states and is deliberately left unchanged; this override applies to this registration only",
-  "kept_closed": "the Raleigh case counties (Wake 37183 and Durham 37063, as the seal guard lists the case) and the Grand Rapids case county (Kent 26081) are excluded whole; the Spokane and Montana reserve seals stay in force through the seal guard (validation/sealed_county_years.json: Spokane County 53063 from 2022, every Montana county from 2024), whose county-years are dropped unread",
-  "check": "pipeline.protocol_v2 check accepts masked states in a test set only with this override: exactly the masked states scored, a quoted ruling, and a decision recorded in docs/DECISIONS.md (D-293); the global masked list and the P9 path are unchanged (D-284)"
+  "ruling_d295": "Paul (2026-10-25), verbatim (items 2 and 3): \"2. Approve the section 5 thresholds as written. 3. Approve downloads 13 and 14.\""
  },
  "spec": "docs/BUILDER-ECONOMICS-REBUILD.md Part 3",
  "label": "historical_forecast",
@@ -52,7 +42,7 @@
  "test_set": {
   "outcome": "Census BPS place annual files: buildings with 2 units and with 3-4 units authorized; built = at least one 2-4 unit building in the year (imputed block)",
   "unit": "place-year (BPS permit-issuing place: incorporated place or minor civil division)",
-  "universe": "places in the 2007 BPS place files with population of 5,000 or more, present in every annual file 1990-2025 apart from sealed county-years (linked by state and BPS 6-digit ID from 1992 on; the 1990 and 1991 files use an older numbering and are linked through the 1992 file by state, county code and place name, unique matches only); WA, NC, MI and MT included (masked_state_override, D-284, D-293); PA excluded (seen in P1); counties 27053, 48453, 41051, 48201 (tuning retrocasts, seen), 37183, 37063 (Raleigh case) and 26081 (Grand Rapids case) excluded whole; sealed county-years (validation/sealed_county_years.json: 53063 from 2022, state 30 from 2024) dropped unread through pipeline/sealed.py",
+  "universe": "places in the 2007 BPS place files with population of 5,000 or more, present in every annual file 1990-2025 apart from sealed county-years (linked by state and BPS 6-digit ID from 1992 on; the 1990 and 1991 files use an older numbering and are linked through the 1992 file by state, county code and place name, unique matches only); WA, NC, MI and MT included (D-284, D-293; not masked under protocol v2.1, D-294); PA excluded (seen in P1); counties 27053, 48453, 41051, 48201 (tuning retrocasts, seen), 37183, 37063 (Raleigh case) and 26081 (Grand Rapids case) excluded whole; sealed county-years (validation/sealed_county_years.json: 53063 from 2022, state 30 from 2024) dropped unread through pipeline/sealed.py",
   "fit_years": [
    1995,
    1996,
@@ -142,6 +132,16 @@
    "55",
    "56"
   ],
+  "excluded_counties": [
+   "27053",
+   "48453",
+   "41051",
+   "48201",
+   "37183",
+   "37063",
+   "26081"
+  ],
+  "excluded_counties_note": "excluded whole: Hennepin, Travis, Multnomah and Harris (tuning retrocasts, seen); Wake and Durham (Raleigh case) and Kent (Grand Rapids case), sealed for development and testing by protocol v2.1; PA excluded as a state; sealed county-years (validation/sealed_county_years.json) dropped unread",
   "groups": {
    "rural": {
     "rows": 21554,
@@ -265,11 +265,11 @@
   ],
   "combine": "FAIL if any required component fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS",
   "adequacy_counts": "the adequacy field below is the protocol's own check on this design (time series, calibration groups); the separation components use the same origins and rows, so the same counts apply",
-  "thresholds_status": "proposed, pending Paul's approval (D-293); none changed by the 1995-2009 split",
+  "thresholds_status": "approved by Paul as written (D-295); none changed by the 1995-2009 split",
   "leave_one_out_macro_episodes": "the test outcome years 2010-2025 touch M2006 (through 2010-2011 only; 2006-2009 are in the fit window), M2012, M2020 and M2022"
  },
  "adequacy": {
-  "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+  "protocol_sha256": "3c854d15a7212838cef7e710534e0d2cc204bbd5f1a8fa6ff2afd111eb12ad09",
   "independent_periods": 4,
   "macro_episodes_touched": [
    "M2006",
