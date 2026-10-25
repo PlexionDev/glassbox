@@ -1,0 +1,388 @@
+{
+ "note": "Written by pipeline/citation_check.py from pipeline/citation_checks.json; pages read in memory, not stored.",
+ "checked": "2026-10-25",
+ "sources": [
+  {
+   "id": "crossref_rest",
+   "access": "automated",
+   "terms_checked": "2026-10-25",
+   "terms_page_sha256": "35d5a857f05704a6bcb3027bc4f605775a8830e14642ede118ea29cc79abc4fc"
+  }
+ ],
+ "checks": [
+  {
+   "id": "kb_b_L01",
+   "url": "https://api.crossref.org/works/10.1016/j.jue.2023.103555",
+   "document": "Greenaway-McGrevy, R.; Phillips, P.C.B. (2023). The impact of upzoning on housing construction in Auckland. Journal of Urban Economics 136:103555.",
+   "page_sha256": "04a826b18c5262401e3060f3e4ed6da5733c8f4c2bd1cfe1b42272e4f325ef65",
+   "patterns": [
+    "(?i)impact of upzoning on housing construction in Auckland",
+    "Greenaway-McGrevy",
+    "(?i)Journal of Urban Economics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1016/j.jue.2023.103555 is registered to this work"
+  },
+  {
+   "id": "kb_b_L03",
+   "url": "https://api.crossref.org/works/10.1177/1078087418824672",
+   "document": "Freemark, Y. (2020). Upzoning Chicago: impacts of a zoning reform on property values and housing construction. Urban Affairs Review 56(3):758-789.",
+   "page_sha256": "e2f6c62bbe86fa5fc09ef06ec77a1966f7258bcd58335fb9f88662f787c1e8d5",
+   "patterns": [
+    "(?i)Upzoning Chicago",
+    "Freemark",
+    "(?i)Urban Affairs Review"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1177/1078087418824672 is registered to this work"
+  },
+  {
+   "id": "kb_b_L04",
+   "url": "https://api.crossref.org/works/10.1162/rest_a_01055",
+   "document": "Asquith, B.J.; Mast, E.; Reed, D. (2023). Local effects of large new apartment buildings in low-income areas. Review of Economics and Statistics 105(2):359-375.",
+   "page_sha256": "38d578d12f04f918072b2aa72bfb3014a5e37b79685c8ed8a7517c880b4b6397",
+   "patterns": [
+    "(?i)Local Effects of Large New Apartment Buildings",
+    "Asquith",
+    "(?i)Review of Economics and Statistics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1162/rest_a_01055 is registered to this work"
+  },
+  {
+   "id": "kb_b_L05",
+   "url": "https://api.crossref.org/works/10.1016/j.jue.2021.103383",
+   "document": "Mast, E. (2023). JUE Insight: The effect of new market-rate housing construction on the low-income housing market. Journal of Urban Economics 133:103383.",
+   "page_sha256": "8d1036e2dc628c8f7b39ba0f1fb6b560a9479428682a85d8da7d695ed74c7176",
+   "patterns": [
+    "(?i)market-rate housing construction",
+    "Mast",
+    "(?i)Journal of Urban Economics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1016/j.jue.2021.103383 is registered to this work"
+  },
+  {
+   "id": "kb_b_L06",
+   "url": "https://api.crossref.org/works/10.1162/qjec.2010.125.3.1253",
+   "document": "Saiz, A. (2010). The geographic determinants of housing supply. Quarterly Journal of Economics 125(3):1253-1296.",
+   "page_sha256": "63400ff55f1e1fd40551bd41160b9098662624df413698219b527614d247c181",
+   "patterns": [
+    "(?i)Geographic Determinants of Housing Supply",
+    "Saiz",
+    "(?i)Quarterly Journal of Economics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1162/qjec.2010.125.3.1253 is registered to this work"
+  },
+  {
+   "id": "kb_b_L07",
+   "url": "https://api.crossref.org/works/10.1257/jep.32.1.3",
+   "document": "Glaeser, E.; Gyourko, J. (2018). The economic implications of housing supply. Journal of Economic Perspectives 32(1):3-30.",
+   "page_sha256": "41937994ba11f2329d2b6322b7babdafbd383e4bdae7d2d1e9e1e05fed4071b6",
+   "patterns": [
+    "(?i)Economic Implications of Housing Supply",
+    "Glaeser",
+    "(?i)Journal of Economic Perspectives"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1257/jep.32.1.3 is registered to this work"
+  },
+  {
+   "id": "kb_b_L08",
+   "url": "https://api.crossref.org/works/10.1016/j.jue.2014.02.003",
+   "document": "Glaeser, E.L.; Gyourko, J.; Morales, E.; Nathanson, C.G. (2014). Housing dynamics: an urban approach. Journal of Urban Economics 81:45-56.",
+   "page_sha256": "8ad3369cc4ea9184e53913d0ed0850ead09d9b5da8f56e6c816f1472031b1084",
+   "patterns": [
+    "(?i)Housing dynamics: An urban approach",
+    "Nathanson",
+    "(?i)Journal of Urban Economics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1016/j.jue.2014.02.003 is registered to this work"
+  },
+  {
+   "id": "kb_b_L09",
+   "url": "https://api.crossref.org/works/10.1086/728110",
+   "document": "Baum-Snow, N.; Han, L. (2024). The microgeography of housing supply. Journal of Political Economy 132(6):1897-1946.",
+   "page_sha256": "8a2a57a62ef6bfb086c5e3bc93219f31a029f7dd70d5202c8efb16504271241f",
+   "patterns": [
+    "(?i)Microgeography of Housing Supply",
+    "Baum-Snow",
+    "(?i)Journal of Political Economy"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1086/728110 is registered to this work"
+  },
+  {
+   "id": "kb_b_L10",
+   "url": "https://api.crossref.org/works/10.1016/j.jue.2024.103689",
+   "document": "Büchler, S.; Lutz, E. (2024). Making housing affordable? The local effects of relaxing land-use regulation. Journal of Urban Economics 143:103689.",
+   "page_sha256": "dfdc02786345c5d058044af660286afe1e94d9b69b5cffdbaed1a004a04157e1",
+   "patterns": [
+    "(?i)Making housing affordable",
+    "Lutz",
+    "(?i)Journal of Urban Economics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1016/j.jue.2024.103689 is registered to this work"
+  },
+  {
+   "id": "kb_b_L11",
+   "url": "https://api.crossref.org/works/10.1177/00420980231159500",
+   "document": "Stacy, C.; Davis, C.; Freemark, Y.S.; Lo, L.; MacDonald, G.; Zheng, V.; Pendall, R. (2023). Land-use reforms and housing costs: does allowing for increased density lead to greater affordability?. Urban Studies 60(14):2919-2940.",
+   "page_sha256": "f8c13d393fe41cb71f353817201918f1fb3cfc784d68f765481fa4e346c0789a",
+   "patterns": [
+    "(?i)Land-use reforms and housing costs",
+    "Stacy",
+    "(?i)Urban Studies"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1177/00420980231159500 is registered to this work"
+  },
+  {
+   "id": "kb_b_L12",
+   "url": "https://api.crossref.org/works/10.3386/w29440",
+   "document": "Anagol, S.; Ferreira, F.; Rexer, J. (2021). Estimating the economic value of zoning reform. NBER Working Paper 29440 (revised March 2023).",
+   "page_sha256": "beff6a31376681e40bec738ce69ff1109f3c63c61db6532b16d37956bc61fbdb",
+   "patterns": [
+    "(?i)Estimating the Economic Value of Zoning Reform",
+    "Anagol"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.3386/w29440 is registered to this work"
+  },
+  {
+   "id": "kb_b_L14",
+   "url": "https://api.crossref.org/works/10.1016/j.jue.2013.04.001",
+   "document": "Paciorek, A. (2013). Supply constraints and housing market dynamics. Journal of Urban Economics 77:11-26.",
+   "page_sha256": "5a4c66ae169ef8834a9506cb8e4dd633a2374de8eac3c79cc3c3e2d975bd3c44",
+   "patterns": [
+    "(?i)Supply constraints and housing market dynamics",
+    "Paciorek",
+    "(?i)Journal of Urban Economics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1016/j.jue.2013.04.001 is registered to this work"
+  },
+  {
+   "id": "kb_b_L16",
+   "url": "https://api.crossref.org/works/10.1093/jeg/lbab034",
+   "document": "Li, X. (2022). Do new housing units in your backyard raise your rents?. Journal of Economic Geography 22(6):1309-1352.",
+   "page_sha256": "6ff15b2f1d2f0164fb3728d118d76e083816a702fadcfedf3f8c805a2c4789f7",
+   "patterns": [
+    "(?i)Do new housing units in your backyard raise your rents",
+    "Li",
+    "(?i)Journal of Economic Geography"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1093/jeg/lbab034 is registered to this work"
+  },
+  {
+   "id": "kb_b_L17",
+   "url": "https://api.crossref.org/works/10.1080/01944363.2020.1864225",
+   "document": "Hess, D.B.; Rehler, J. (2021). Minus minimums: development response to the removal of minimum parking requirements in Buffalo (NY). Journal of the American Planning Association 87(3):396-408.",
+   "page_sha256": "c0609e9871f24bca28f0f5aadb0e4dc839a610a3c7a91dcc2433671410c3fef1",
+   "patterns": [
+    "(?i)Minus Minimums",
+    "Hess",
+    "(?i)American Planning Association"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1080/01944363.2020.1864225 is registered to this work"
+  },
+  {
+   "id": "kb_b_L19",
+   "url": "https://api.crossref.org/works/10.1016/B978-0-444-59531-7.00019-3",
+   "document": "Gyourko, J.; Molloy, R. (2015). Regulation and housing supply. Handbook of Regional and Urban Economics, vol. 5, ch. 19, pp. 1289-1337.",
+   "page_sha256": "cfae83e6a3e9b7048835ec6a4a9a3e7e8991e50157ddeea83281ae0c7a1b9395",
+   "patterns": [
+    "(?i)Regulation and Housing Supply",
+    "(?i)Handbook of Regional and Urban Economics",
+    "1289-1337"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1016/B978-0-444-59531-7.00019-3 is registered to this work"
+  },
+  {
+   "id": "kb_b_L20",
+   "url": "https://api.crossref.org/works/10.1016/j.jue.2021.103337",
+   "document": "Gyourko, J.; Hartley, J.S.; Krimmel, J. (2021). The local residential land use regulatory environment across U.S. housing markets: evidence from a new Wharton index. Journal of Urban Economics 124:103337.",
+   "page_sha256": "73730ceb931dadb9a9c3c8391bf46ce01e61243adb8c0065a40e1187dace92b9",
+   "patterns": [
+    "(?i)local residential land use regulatory environment",
+    "Krimmel",
+    "(?i)Journal of Urban Economics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1016/j.jue.2021.103337 is registered to this work"
+  },
+  {
+   "id": "kb_b_L21",
+   "url": "https://api.crossref.org/works/10.1016/j.jue.2022.103427",
+   "document": "Molloy, R.; Nathanson, C.G.; Paciorek, A. (2022). Housing supply and affordability: evidence from rents, housing consumption and household location. Journal of Urban Economics 129:103427.",
+   "page_sha256": "55863708df2cbe6ebde84779d783eb7ec57fac1d507d4e3093032130c1a8e852",
+   "patterns": [
+    "(?i)Housing supply and affordability: Evidence from rents",
+    "Molloy",
+    "(?i)Journal of Urban Economics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1016/j.jue.2022.103427 is registered to this work"
+  },
+  {
+   "id": "kb_b_L22",
+   "url": "https://api.crossref.org/works/10.1080/10511482.2018.1476899",
+   "document": "Been, V.; Ellen, I.G.; O'Regan, K. (2019). Supply skepticism: housing supply and affordability. Housing Policy Debate 29(1):25-40.",
+   "page_sha256": "2a35eb7a6cc1c8aa93ee6606e17b4993527a94fdead5a311ce98faf4efd58112",
+   "patterns": [
+    "(?i)Supply Skepticism",
+    "Been",
+    "(?i)Housing Policy Debate"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1080/10511482.2018.1476899 is registered to this work"
+  },
+  {
+   "id": "kb_b_L23",
+   "url": "https://api.crossref.org/works/10.1177/0042098019859458",
+   "document": "Rodríguez-Pose, A.; Storper, M. (2020). Housing, urban growth and inequalities: the limits to deregulation and upzoning in reducing economic and spatial inequality. Urban Studies 57(2):223-248.",
+   "page_sha256": "b17f8c3756ab825f36f5c9819733b561e018b44efd71c5e234ef7ce998814864",
+   "patterns": [
+    "(?i)limits to deregulation and upzoning",
+    "Storper",
+    "(?i)Urban Studies"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1177/0042098019859458 is registered to this work"
+  },
+  {
+   "id": "kb_b_L24",
+   "url": "https://api.crossref.org/works/10.1257/mac.20170388",
+   "document": "Hsieh, C.-T.; Moretti, E. (2019). Housing constraints and spatial misallocation. American Economic Journal: Macroeconomics 11(2):1-39.",
+   "page_sha256": "b4a6b68840a05a0d9a07fefda20ac0f052bbb35d4beeb8de20972da8b8eee9bc",
+   "patterns": [
+    "(?i)Housing Constraints and Spatial Misallocation",
+    "Moretti",
+    "(?i)Macroeconomics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1257/mac.20170388 is registered to this work"
+  },
+  {
+   "id": "kb_b_L25",
+   "url": "https://api.crossref.org/works/10.1257/jel.20191450",
+   "document": "Abadie, A. (2021). Using synthetic controls: feasibility, data requirements, and methodological aspects. Journal of Economic Literature 59(2):391-425.",
+   "page_sha256": "8c0a626d2258a65ff50fee416762abc761d822c303803e7975db1e2706d6fe87",
+   "patterns": [
+    "(?i)Using Synthetic Controls",
+    "Abadie",
+    "(?i)Journal of Economic Literature"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1257/jel.20191450 is registered to this work"
+  },
+  {
+   "id": "kb_b_L26",
+   "url": "https://api.crossref.org/works/10.1016/j.jeconom.2023.03.008",
+   "document": "Roth, J.; Sant'Anna, P.H.C.; Bilinski, A.; Poe, J. (2023). What's trending in difference-in-differences? A synthesis of the recent econometrics literature. Journal of Econometrics 235(2):2218-2244.",
+   "page_sha256": "779be7d567ac6db70b3f356d00ae5816deba4bf7f08e0410deba10bb0d75b561",
+   "patterns": [
+    "(?i)trending in difference-in-differences",
+    "Roth",
+    "(?i)Journal of Econometrics"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1016/j.jeconom.2023.03.008 is registered to this work"
+  },
+  {
+   "id": "kb_b_L27",
+   "url": "https://api.crossref.org/works/10.1111/j.1468-0297.2011.02457.x",
+   "document": "Manski, C.F. (2011). Policy analysis with incredible certitude. Economic Journal 121(554):F261-F289.",
+   "page_sha256": "61e14e41f9906f9c1204cf2bf2d51af5b1d314e7bdbb67b8fdf3d2d9e786da0c",
+   "patterns": [
+    "(?i)Policy Analysis with Incredible Certitude",
+    "Manski",
+    "(?i)Economic Journal"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1111/j.1468-0297.2011.02457.x is registered to this work"
+  },
+  {
+   "id": "kb_b_L28",
+   "url": "https://api.crossref.org/works/10.1257/jep.24.2.3",
+   "document": "Angrist, J.D.; Pischke, J.-S. (2010). The credibility revolution in empirical economics: how better research design is taking the con out of econometrics. Journal of Economic Perspectives 24(2):3-30.",
+   "page_sha256": "46878cb009d254e16e20df74ab5fa4af6b8450a496cc582754bcade6894b37a0",
+   "patterns": [
+    "(?i)Credibility Revolution in Empirical Economics",
+    "Angrist",
+    "(?i)Journal of Economic Perspectives"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1257/jep.24.2.3 is registered to this work"
+  },
+  {
+   "id": "kb_b_L30",
+   "url": "https://api.crossref.org/works/10.1093/restud/rdac024",
+   "document": "Favilukis, J.; Mabille, P.; Van Nieuwerburgh, S. (2023). Affordable housing and city welfare. Review of Economic Studies 90(1):293-330.",
+   "page_sha256": "3f4869e7cbca742b338edaa1a0b26556fc6dc27306d78bcf5744385e74c48ff2",
+   "patterns": [
+    "(?i)Affordable Housing and City Welfare",
+    "Favilukis",
+    "(?i)Review of Economic Studies"
+   ],
+   "matched": true,
+   "missing": [],
+   "quote": null,
+   "finding": "DOI 10.1093/restud/rdac024 is registered to this work"
+  }
+ ]
+}
