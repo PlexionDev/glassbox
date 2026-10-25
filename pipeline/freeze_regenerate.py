@@ -11,7 +11,9 @@ What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag o
              the hand-written documents, run IDs included (pipeline.doc_blocks; D-234), all checked by R14/R16
              (tools/brief_check.py), and the nested-reach test on the remade bill runs (it may not be skipped);
           4. the app bundles (app/scripts/build-bundles.ts --run), after removing the old app runs, with the district
-             shapes and tables they copy remade first (districts.app_shapes, PA and NH; D-270).
+             shapes and tables they copy remade first (districts.app_shapes, PA and NH; D-270), then the hero prototype's
+             extract (app/scripts/build-hero-bundles.ts). Between steps 3's extracts and R14, the hero prototype's
+             published baselines for every state (pipeline.hero_baselines --run --write; Paul, 2026-10-25).
         The published folders (docs/generated/runs, app/public/bundles) are moved aside first, so every published file
         must be remade at the tag: one that is not fails the step (it would be a stale file). Then every
         model_code_sha256 in them must equal the hash of model/src at the tag (the same hash cli/run.ts writes) and
@@ -56,6 +58,9 @@ STEPS = (
     ["make", "law-loopholes"],
     ["make", "lenses-publish"],  # D-237 (V6): docs/generated/runs/<abbr>_lenses.json, from the full runs remade above
     [sys.executable, "-m", "pipeline.briefs", "--extract"],
+    # Paul, 2026-10-25: the hero prototype's published current-law baselines for every state (docs/generated/runs/<abbr>.json,
+    # 5,000 draws); after the brief extracts, so PA's and NH's must be reproduced exactly; before R14 checks them.
+    [sys.executable, "-m", "pipeline.hero_baselines", "--run", "--write"],
     [sys.executable, "-m", "pipeline.doc_blocks"],  # D-234: the hand-written documents' generated blocks, run IDs included
     [sys.executable, "tools/brief_check.py"],
     ["env", "GLASSBOX_REQUIRE_BILL_RUNS=1", "node", "--test", "tests/model/district-increments.test.ts"],
@@ -64,6 +69,8 @@ STEPS = (
     [sys.executable, "-m", "districts.app_shapes", "--state", "PA"],
     [sys.executable, "-m", "districts.app_shapes", "--state", "NH"],
     ["node", "app/scripts/build-bundles.ts", "--run"],
+    # the hero prototype's compact extract (app/public/bundles/hero.json), from the bill runs and published baselines above
+    ["node", "app/scripts/build-hero-bundles.ts", "--outputs", "outputs"],
 )
 
 
