@@ -1492,8 +1492,8 @@ def method_tested() -> list[tuple]:
                    "that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); "
                    "some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). Results "
                    "against published studies are labelled literature benchmark; designers knew the published conclusion "
-                   "(docs/LITERATURE-BENCHMARKS.md). The fresh cases (Raleigh, Grand Rapids) are to be scored under the original "
-                   "fresh-case rule (", Lit("ref", "D-083"), "), with validation protocol two shown beside it; their difference-in-differences "
+                   "(docs/LITERATURE-BENCHMARKS.md). The fresh cases (Raleigh, Grand Rapids) were scored once under the original "
+                   "fresh-case rule (", Lit("ref", "D-083"), "), with validation protocol two shown beside it: both fail, running high (", Lit("ref", "D-281"), "); their difference-in-differences "
                    "gate (", Lit("ref", "D-084"), ") is kept as registered, and its design tends toward \"inconclusive\": its pre-trend test compares the largest "
                    "pre-reform swing over a long window, often spanning a housing bust, with half the smallest post-reform effect, which "
                    "few cases pass (", Lit("ref", "D-273"), ")."])]

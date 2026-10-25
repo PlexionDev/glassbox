@@ -1,5 +1,5 @@
 /** D-241 (Paul 2026-10-21): every district view and report carries this label until a within-county district split
- *  passes its pre-registered test (E-172 failed; E-175 registered). */
+ *  passes its pre-registered test (E-172 failed; E-181 passed and was adopted, D-269). */
 export const DISTRICT_CAVEAT = "District ranges likely understate uncertainty";
 /** D-241: the experiment id of the adopted within-county district split ("" = none); the label is lifted only for it. */
 export const ADOPTED_DISTRICT_SPLIT: string = "E-181";

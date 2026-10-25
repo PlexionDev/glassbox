@@ -180,7 +180,7 @@ export function main(argv: string[]): number {
       const masked = Object.values(loaded).some((v) => v.record.masked);
       if (masked) {
         // D-157: a no-inspection state's run is not read and no lens is computed (D-237 amendment); the output names
-        // the state and the inputs' hashes only, until the fresh cases are scored and Paul lifts the masking.
+        // the state and the inputs' hashes only, until the fresh cases are scored and Paul lifts the masking (lifted for WA, NC, MI and MT, D-284; the list is now empty).
         const out = join(outDir, `${st.abbr.toLowerCase()}.json`);
         writeFileSync(out, JSON.stringify({ kind: "glassbox.lens_results", lenses_package_version: PACKAGE_VERSION, register: reg.version, state_fips: fips, masked: true,
           view: "pass_fail_only", pass_fail: null, note: "withheld until the no-inspection rule lifts (D-157)",

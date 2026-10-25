@@ -25,7 +25,7 @@ Build spec for Claude Code. Functional only; no visual design.
 - **No PII.** No sponsor contact data beyond official public records already allowed elsewhere.
 - **Neutral.** Effects and tradeoffs only. No vote strategy, no political tactics, no targeting of legislators.
 - **AI-use disclosure** for any AI-assisted step (see §7).
-- All existing rules: Rules Gate, licenses, no-inspection rule for masked states until the blind tests are scored.
+- All existing rules: Rules Gate, licenses, no-inspection rule for masked states until the blind tests are scored (lifted for WA, NC, MI and MT by D-284 once they were scored; the Spokane and Montana reserve seals are kept).
 
 ## 3. The 51-jurisdiction law database
 ### 3a. What's collected per jurisdiction (50 states + DC)

@@ -173,7 +173,8 @@ def ma_retrocasts(c: Ctx) -> str:
         if r["log_error"] < 0 and math.exp(-r["log_error"]) >= 5:
             segs += [", about ", c.n("card", p + "/log_error", "ratio_exp_neg"), "×"]
         segs += ["; ", "inside" if r.get("inside_80pct") else "outside", " its range)", "; " if j < len(cases) - 1 else ". "]
-    segs += ["Fresh cases, chosen without looking at their outcomes, have not yet been scored (", Lit("ref", "D-078"), "). [pending: Stage E fresh cases]"]
+    segs += ["Fresh cases, chosen without looking at their outcomes (", Lit("ref", "D-078"), "), were scored once on the frozen model: "
+             "Raleigh and Grand Rapids both fail, running high, and both effect estimates are inconclusive (", Lit("ref", "D-281"), ")."]
     return md(segs)
 
 
