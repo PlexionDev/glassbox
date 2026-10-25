@@ -1223,3 +1223,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-25 | Claude Code / Claude Opus 5.5 | Merged dashboard spec | Branch reviewed; tests and golden green on the merge |
 | 2026-10-25 | Claude Code / Claude Opus 5.5 | Added docs/BUILDER-ECONOMICS-REBUILD.md from Paul's spec; two wording substitutions required by R19 | Diffed against the source; Rules Gate passes |
 | 2026-10-25 | Claude Code / Claude Opus 5.5 | Merged builder economics spec | Branch reviewed; tests and golden green on the merge |
+| 2026-10-25 | Claude Code / Claude Opus 5.5 | Builder economics R1 (D-289): docs/BUILDER-ECONOMICS-R1.md and the draft registration validation/builder_econ/r1_registration_DRAFT.json; documents only, no code, score or download | Protocol v2 adequacy and registration check run on the draft (pass_possible true; check ok); Rules Gate on the changed files; Paul reviews before any R2 work |
