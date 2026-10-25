@@ -52,6 +52,7 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     "census_popest_county": (TC, None, "2026-01-01"), "city_permits_san_francisco": (TC, None, "2024-01-01"), "city_permits_minneapolis": (TC, None, "2026-01-01"),
     "city_permits_austin": (TC, None, "2026-01-01"), "city_permits_houston_summary": (TC, "2026-05-01", None), "city_permits_pittsburgh": (TC, None, "2019-01-01"),
     "census_acs5_kb": (SR, None, "2025-01-01"), "census_popest_subcounty": (TC, None, "2026-01-01"),
+    "bls_cpi_ppi_snapshot": (TC, None, "2026-10-01"),  # D-296: the files hold 2026 M09 values, so not released before October 2026
     "census_tiger_sld_2024": (SR, None, "2024-01-01"),
     "census_acs5_county": (SR, None, "2025-01-01"), "census_acs5_county_2021": (SR, None, "2025-01-01"), "census_acs5_place": (SR, None, "2025-01-01"),
     "census_acs5_households": (SR, None, "2025-01-01"), "census_pums_bedrooms": (SR, None, "2025-01-01"), "census_tract_housing": (SR, None, "2025-01-01"),

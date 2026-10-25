@@ -967,7 +967,7 @@ sources:
       years: [2000, 2025]
     license: Public domain (U.S. Government work, 17 U.S.C. 105)
     license_status: ok
-    terms_url: https://www.bls.gov/opub/copyright-information.htm
+    terms_url: https://www.bls.gov/bls/linksite.htm
     version: "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)"
     access_date: 2026-10-16
     access_method: http_download
@@ -1732,3 +1732,41 @@ sources:
       Attribute tables only (district code, land and water area); compared with TIGER/Line 2026 by district.
     limitations: >-
       Land area can move slightly between TIGER vintages through feature updates without a plan change.
+
+  # D-296 (Paul, 2026-10-25): the one named exception to D-217. Fetched once by pipeline/bls_snapshot_fetch.py through
+  # pipeline/source_access.py (exact files in BLS_SNAPSHOT_FILES, each refused once archived); make data never fetches it.
+  - id: bls_cpi_ppi_snapshot
+    name: BLS CPI-U (all items; rent of primary residence) and PPI (materials and components for construction), single frozen snapshot of the time-series flat files
+    publisher: U.S. Bureau of Labor Statistics
+    kb_only: true
+    url: https://download.bls.gov/pub/time.series/
+    files: >-
+      Exact files only (pipeline/source_access.py BLS_SNAPSHOT_FILES), fetched 2026-10-25 and archived with SHA-256
+      (validation/release_archive/bls_cpi_ppi_snapshot.json):
+      cu/cu.data.1.AllItems sha256 f3c22c8592d9134fa5ab305fa2df6e37dfd2388f10168985fdbc84082deb4ff0;
+      cu/cu.data.12.USHousing sha256 b2ecc4021ea612ee9acf3629f2cbcfc7e1b063338ee5ede5ae10d74512019704;
+      cu/cu.series sha256 0c15b6db9f3c490baef34c87699da2ecd06c5d277e043004d189450f6ddc8b00;
+      cu/cu.txt sha256 1394b7f4210fda3d6dab62437bae5bd3664ed040612dd3df6268bc4e2911a471;
+      wp/wp.data.18.SpecialIndexes sha256 e100f0d800b6f6c6bf3f00f9909a58ea9ee90414b9410bf8310616940a3b6b39;
+      wp/wp.series sha256 c18881bea797829ad695072ef4f49662edaa75306eda17848392a10791f7b779;
+      wp/wp.txt sha256 ed8e1cf92bb56629dc698b410f8cb3f478f747e92e22ccebebba4811a0d5df86
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.bls.gov/bls/linksite.htm
+    version: "Flat files as published on 2026-10-25 (series through 2026 M09); frozen once, never re-fetched (D-296)"
+    access_date: 2026-10-25
+    access_method: http_download
+    cleaning: >-
+      Rows kept for three series only, as published (monthly and BLS annual average M13): CUUR0000SA0 (CPI-U, U.S.
+      city average, all items, not seasonally adjusted), CUUR0000SEHA (rent of primary residence, same basis) and
+      WPUSI012011 (PPI special index, construction materials, not seasonally adjusted; wp.series: begins 1947 M01,
+      base 1982 = 100). A "-" value is missing, with its footnote code kept (October 2025 for both CPI series).
+      Splice (data/frozen/bls_cpi_ppi/bls_ppi_res_inputs_splice.parquet): WPUSI012011, 1994 M01 to 2014 M12,
+      times 100 / WPUSI012011 at December 2014, so it meets WPUIP231100 (base_date 201412, December 2014 = 100) at
+      their December 2014 overlap. Label: "judgment: all-construction materials index used as the residential input
+      proxy before 2015". Series choice and splice approved by Paul (2026-10-25, relayed by the coordinator),
+      verbatim: "The PPI series choice and the December 2014 splice are approved as recorded." (D-296)
+    limitations: >-
+      WPUSI012011 covers materials for all construction, not net inputs to new residential construction, and
+      excludes energy and services that WPUIP231100 includes. CPI-U series are national. Values are as published on
+      2026-10-25; later BLS revisions are not picked up (frozen).
