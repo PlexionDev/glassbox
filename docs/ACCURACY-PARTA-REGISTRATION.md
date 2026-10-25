@@ -1,6 +1,6 @@
-# ACCURACY-PARTA-REGISTRATION.md: draft registration for the eligible-lot stack (Part A)
+# ACCURACY-PARTA-REGISTRATION.md: registration for the eligible-lot stack (Part A, E-185)
 
-**Status (2026-10-25, D-290; approved by Paul with two clarifications, D-297).** All ten decisions in §8 are approved. Clarification 2 (counts and statistics only for Part A) is written into §1, and clarification 3 (every judgment value has a plausible range, a registered sensitivity test and a dashboard setting labelled "judgment") is §5a. No code, model number, golden, assumption or production output changed. Nothing was scored and no data file was downloaded. The registration stays a draft, `validation/accuracy/partA_registration_DRAFT.json`: decision 8 puts the Part A tests into protocol v2, and that waits on the protocol amendment D-294 (branch stageP/protocol-v2-1, not yet pushed). Experiment E-185 stays reserved, not opened and not entered in `validation/experiments.json`, until it is registered under that amendment.
+**Status (2026-10-25, D-290; approved by Paul with two clarifications, D-297).** All ten decisions in §8 are approved. Clarification 2 (counts and statistics only for Part A) is written into §1, and clarification 3 (every judgment value has a plausible range, a registered sensitivity test and a dashboard setting labelled "judgment") is §5a. **E-185 is registered (2026-10-25) under protocol v2.2, with nothing scored:** `validation/registrations/e185_registration.json` (renamed from the draft) and its `validation/experiments.json` entry. Version 2.2 (D-297, decision 8) adds the Part A components to protocol v2 as `eligible_lot_test`, built on version 2.1 (D-294), with 2.1 archived byte for byte. No model number, golden, assumption or production output changed, and no data file was downloaded. It is scored once, after the Part C audit fixes the usable counties.
 
 **What this covers.** The first instruction of `docs/GLASSBOX-ACCURACY-SPEC.md`, Part A half:
 - for each of the 8 steps: open sources for PA (publisher, URL, terms status, in the repository or a download), the evidence label, how the lots removed are counted, and how the step is tested;
@@ -258,7 +258,7 @@ Runtime-only ODbL use would be compatible with private, local work (D-258), with
 
 ## 5. Test design
 
-**Protocol v2 has no metric for count accuracy.** The registration carries these components in an `eligible_lot_test` block. The protocol-native part is report-only: the gate is `report_only` and the protocol check passes. Decision 8 (approved, D-297) adds A1 to A4 and the sensitivity block S1 to protocol v2 as machine-checked components, as a further protocol amendment on top of D-294; E-185 is registered under that amendment, not before.
+**Protocol v2 has no metric for count accuracy.** The registration carries these components in an `eligible_lot_test` block. The protocol-native part is report-only: the gate is `report_only` and the protocol check passes. Decision 8 (approved, D-297) adds them to protocol v2: version 2.2's `eligible_lot_test` fixes the components, gating flags and thresholds below, the protocol check refuses a registration whose block differs, and `pipeline/protocol_v2.py` `eligible_lot_result` scores them. E-185 is registered under 2.2.
 
 **Split (fixed now, computed after the Part C audit).**
 - Part C usable counties are split by a salted hash: test if sha256("glassbox-partA-2026-10-25|" + geoid) ÷ 16^12 < 0.5, development otherwise.
@@ -305,7 +305,7 @@ Every judgment value in this registration has a stated plausible range and a reg
 | ω7, odds factor for ADUs without public sewer | 7 | 0 | 1 | 1 | New, one-sided: 0 is the alternative in decision 5 (remove them like 2-6 units); the test also runs 0.5 |
 | CWNS facility-to-county allocation error | 7 | -10% | 0 | +10% | Existing ±10% |
 
-Not numeric values, and so not in the table: the independence rule for combining proxy shares (each step's stand-alone count in §1 already bounds it) and the "silence keeps private restrictions in force" reading (o_b, §4), which is a reading for counsel. The garage allowance (§3.3) and the separation term (step 3) take no value yet; when they do, each gets a range by the rule above before E-185 is registered. The §5 pass thresholds are test rules, not model inputs, and have no setting.
+Not numeric values, and so not in the table: the independence rule for combining proxy shares (each step's stand-alone count in §1 already bounds it) and the "silence keeps private restrictions in force" reading (o_b, §4), which is a reading for counsel. The garage allowance (§3.3) and the separation term (step 3) take no value in the E-185 registration; giving either a value is a dated amendment before scoring, with a range by the rule above. The §5 pass thresholds are test rules, not model inputs, and have no setting.
 
 **Dashboard.** Each value in the table becomes an analyst setting labelled "judgment" (dashboard spec §10), with the official-versus-yours guardrails: the central value is official, any change is "your assumptions" and is marked everywhere it appears, one click returns to official, every change goes into the assumption ledger, and a warning shows outside the plausible range. This is on the dashboard spec's backlog for Phase H; no UI is built now.
 
@@ -320,7 +320,7 @@ Not numeric values, and so not in the table: the independence rule for combining
 | 5 | Proxy fit reading test truth | Development and test split by hash before any measured value is read; the refusing reader (§5) is tested |
 | 6 | Vintage: parcel files are current (after recent building), proxies are older (1990, AHS 2015-2023) | Each step records its vintage; A5 uses location steps only, which do not change when a building is added |
 | 7 | P1 read 35 PA counties' 2-4 permit counts (D-289 risk 1) | Counts, not locations; A5 is report-only |
-| 8 | Choosing after seeing | Thresholds, split, seed and sample sizes are fixed in this draft; one score |
+| 8 | Choosing after seeing | Thresholds, split, seed and sample sizes are fixed in the registration; one score |
 | 9 | Terms change between audit and use (for example York, Part C memo §6) | A county whose terms ruling is pending is excluded from both halves until ruled. York's PASDA parcels are not allowed (D-297), so York is excluded from both halves |
 
 ## 7. Downloads this would need (approved, D-297; none made yet)
@@ -347,6 +347,6 @@ Each goes through `pipeline/source_access.py`, with a terms row in `pipeline/sou
 5. **Approved.** Infrastructure for ADUs: lots without public sewer are counted, with ω7 = 1.
 6. **Approved.** An owner-name filter for association-owned parcels inside count queries; no names retrieved.
 7. **Approved.** ODbL footprints kept out.
-8. **Approved.** The Part A test components go into protocol v2 as machine-checked components, through a further protocol amendment on top of D-294. Waiting: D-294's branch is not pushed yet, so E-185 is not registered.
+8. **Approved.** The Part A test components go into protocol v2 as machine-checked components, through protocol v2.2 on top of D-294's version 2.1. Done: E-185 is registered under 2.2, nothing scored.
 9. **Approved.** A failed or unproven step is shown as "not validated" and left out of the headline.
 10. **Approved.** The download list in §7.

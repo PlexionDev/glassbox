@@ -1,19 +1,20 @@
 {
- "status": "DRAFT, approved in substance by Paul (D-297); not yet a registration. Decision 8 puts the Part A components into protocol v2 through a further protocol amendment on top of D-294 (branch stageP/protocol-v2-1), which is not pushed yet, so no experiment is opened, nothing is scored, and the experiment id stays reserved, not entered in validation/experiments.json.",
+ "status": "registered 2026-10-25 under protocol v2.2 (D-297); nothing scored. Scored once after the Part C coverage audit fixes the usable counties and the hash split, and after the approved downloads; reported whichever way it falls",
  "protocol": "validation/protocol_v2.json",
- "protocol_version": "2.0",
- "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+ "protocol_version": "2.2",
+ "protocol_sha256": "a894f5ed57aaba549c1ff22eec6854fb1756dffc3720579b210f746a02de102c",
  "experiment": "E-185",
- "registered": "not registered (draft of 2026-10-25)",
+ "registered": "2026-10-25",
  "decision": "D-290",
  "approval": "D-297 (Paul, 2026-10-25): all ten Part A decisions approved, with clarification 2 (Part A counts and statistics only) and clarification 3 (every judgment value has a plausible range, a registered sensitivity test and a dashboard setting labelled judgment; see judgment_values)",
+ "ruling": "Paul (2026-10-25), verbatim: \"Approve all 14 accuracy recommendations, with two clarifications: (2) the counts-only rule applies to Part A; Part C still uses individual parcel records where a county's open data and terms allow, per the coverage audit. (3) Every judgment value (HOA ban shares, default yards, the hazard rule) carries a plausible range with a sensitivity test, and appears in the dashboard as an adjustable analyst setting labelled \"judgment.\"\"",
  "spec": "docs/GLASSBOX-ACCURACY-SPEC.md Part A",
  "label": "historical_forecast",
  "supplied_paths": [],
  "vintage_label": "revised-history diagnostic",
  "vintage_note": "Parcel files are current releases (after recent building); the proxies use the 1990 Census, AHS 2015-2023 and ACS 2020-2024. Each step records its vintage.",
  "gate": "report_only",
- "gate_note": "Protocol v2 gates forecast scoreboards only. The protocol-native part of this test (A5, observed construction) is report-only; the count-accuracy components A1 to A4 and the judgment sensitivity S1 are in eligible_lot_test with their own pass rule, to become machine-checked protocol components by the amendment that follows D-294 (decision 8, approved D-297).",
+ "gate_note": "Protocol v2 gates forecast scoreboards only, so the gate is report_only; the count-accuracy components A1 to A4 (gating) and A5 and S1 (report only) are protocol v2.2's eligible_lot_test, machine-checked here and scored by pipeline/protocol_v2.py eligible_lot_result with the protocol's combine rule (D-297, decision 8)",
  "scoreboards": [
   "A"
  ],
@@ -507,31 +508,59 @@
   "snapshot": "law snapshot 2026-10-23 (local file)"
  },
  "eligible_lot_test": {
-  "note": "Protocol v2 has no metric for count accuracy; these components use its combine rule and minimum cluster count",
+  "note": "Protocol v2.2 eligible_lot_test (D-297): components, gating flags and thresholds as the protocol fixes them",
   "components": [
    {
     "id": "A1",
     "what": "hand-check precision per measured step: 100 removed (or counted) lots per step, seed 20261025, stratified by density class, reviewer blind to the stack's verdict",
     "threshold": "point >= 0.85 and Wilson 95% lower bound >= 0.75; fewer than 30 lots: INSUFFICIENT EVIDENCE",
-    "gating": true
+    "gating": true,
+    "protocol_thresholds": {
+     "sample": 100,
+     "point_min": 0.85,
+     "wilson95_lower_min": 0.75,
+     "min_lots": 30
+    }
    },
    {
     "id": "A2",
     "what": "hand-check miss rate per step among 400 kept lots",
     "threshold": "<= 0.05 and upper bound <= 0.10",
-    "gating": true
+    "gating": true,
+    "protocol_thresholds": {
+     "sample": 400,
+     "rate_max": 0.05,
+     "wilson95_upper_max": 0.1
+    }
    },
    {
     "id": "A3",
     "what": "proxy calibration (HOA, infrastructure, rho_fit) against measured shares in test counties",
     "threshold": "80% range covers the measured share in [0.65, 0.95] of counties; mean absolute error <= 0.08 share points (<= 0.10 for HOA); fewer than 10 counties: INSUFFICIENT EVIDENCE",
-    "gating": true
+    "gating": true,
+    "protocol_thresholds": {
+     "coverage80": [
+      0.65,
+      0.95
+     ],
+     "mae_max": 0.08,
+     "mae_max_hoa": 0.1,
+     "min_counties": 10
+    }
    },
    {
     "id": "A4",
     "what": "end to end: proxy mode vs measured mode L8 in test counties",
     "threshold": "median absolute log ratio <= 0.15; 80% coverage in [0.65, 0.95]; at least 10 counties",
-    "gating": true
+    "gating": true,
+    "protocol_thresholds": {
+     "median_abs_log_ratio_max": 0.15,
+     "coverage80": [
+      0.65,
+      0.95
+     ],
+     "min_counties": 10
+    }
    },
    {
     "id": "A5",
@@ -543,7 +572,14 @@
     "id": "S1",
     "what": "judgment sensitivity: L8 and each step's count with each value in judgment_values at its low, central and high setting, one at a time, the others at central",
     "threshold": "report only, beside the result",
-    "gating": false
+    "gating": false,
+    "protocol_thresholds": {
+     "settings": [
+      "low",
+      "central",
+      "high"
+     ]
+    }
    }
   ],
   "combine_rule": "FAIL if any gating component fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS",
@@ -702,7 +738,7 @@
   "PAD-US 4.x (NCED and PA agricultural easements after terms)"
  ],
  "adequacy": {
-  "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+  "protocol_sha256": "a894f5ed57aaba549c1ff22eec6854fb1756dffc3720579b210f746a02de102c",
   "independent_periods": 1,
   "macro_episodes_touched": [
    "M2012",

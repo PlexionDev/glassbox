@@ -1,10 +1,10 @@
 {
  "description": "Validation protocol v2 (docs/MODEL-V2-SPEC.md P7; docs/VALIDATION-PROTOCOL-V2.md): the machine-readable rules every experiment registered after D-243 is checked against (pipeline/protocol_v2.py `check`, run by make test on every new registration). Prospective only: nothing here reinterprets a past experiment; earlier verdicts stand under D-211 or D-191.",
  "id": "protocol_v2",
- "version": "2.1",
+ "version": "2.2",
  "decision": "D-260",
- "amended_by": "D-294 (Paul, 2026-10-25): version 2.1 empties masked_state_fips (D-284 lifted the no-inspection rule), seals the Raleigh and Grand Rapids case counties for development and testing, adds the `seen` episode status from the episode audit, and checks each registration against the protocol version and SHA-256 it cites",
- "archive": "validation/protocol_archive/: earlier versions kept byte for byte (2.0: protocol_v2_2.0_b63de86a.json); a registration citing an earlier version is checked against that file",
+ "amended_by": "D-294 (Paul, 2026-10-25): version 2.1 empties masked_state_fips (D-284 lifted the no-inspection rule), seals the Raleigh and Grand Rapids case counties for development and testing, adds the `seen` episode status from the episode audit, and checks each registration against the protocol version and SHA-256 it cites; D-297 (Paul, 2026-10-25): version 2.2 adds `eligible_lot_test`, the eligible-lot count-accuracy components (A1 to A4 gating, A5 and the judgment sensitivity S1 report-only), machine-checked in registrations and scored by pipeline/protocol_v2.py eligible_lot_result",
+ "archive": "validation/protocol_archive/: earlier versions kept byte for byte (2.0: protocol_v2_2.0_b63de86a.json; 2.1: protocol_v2_2.1_3c854d15.json); a registration citing an earlier version is checked against that file",
  "approved_thresholds": "D-243 (Paul, 2026-10-21): 75-85% coverage target for 80% ranges; non-inferiority by upper confidence bound below a pre-declared margin; a 5% or larger primary-score improvement for the response layer",
  "in_force_from": "2026-10-21",
  "applies_to": "every experiment registered after D-243: each experiments.json entry from E-179 on that is pre-registered (has `registered`) or has role validation or test, and every new registration file (any validation/**/*prereg*.json or *registration*.json not listed in pre_v2_registrations, and every file in validation/registrations/)",
@@ -242,6 +242,22 @@
    {"id": "montana_sb323_duplexes_2023", "states": ["30"], "reform_year": 2023, "family": "missing_middle", "status": "sealed"},
    {"id": "charlotte_udo_2023", "states": ["37"], "reform_year": 2023, "family": "missing_middle", "status": "seen", "note": "audit D-294: the baseline back-test's origin 2019 window (2020-2024) includes NC county rows, Mecklenburg among them, so post year 2024 was read in a fit (validation/baseline_backtest.json); also only 2 post years through 2025"}
   ]
+ },
+
+ "eligible_lot_test": {
+  "decision": "D-297 (Paul, 2026-10-25; docs/ACCURACY-PARTA-REGISTRATION.md §5 and §5a)",
+  "applies_when": "a registration carries `eligible_lot_test`; it must list exactly these components with these gating flags and thresholds, and a `judgment_values` block whose values each have low <= central <= high",
+  "components": {
+   "A1": {"what": "blind hand-check precision per measured step", "gating": true, "sample": 100, "point_min": 0.85, "wilson95_lower_min": 0.75, "min_lots": 30},
+   "A2": {"what": "blind hand-check miss rate per step among kept lots", "gating": true, "sample": 400, "rate_max": 0.05, "wilson95_upper_max": 0.10},
+   "A3": {"what": "proxy calibration against measured shares in test counties", "gating": true, "coverage80": [0.65, 0.95], "mae_max": 0.08, "mae_max_hoa": 0.10, "min_counties": 10},
+   "A4": {"what": "proxy mode against measured mode, end to end (L8)", "gating": true, "median_abs_log_ratio_max": 0.15, "coverage80": [0.65, 0.95], "min_counties": 10},
+   "A5": {"what": "observed construction excluded by the location steps", "gating": false},
+   "S1": {"what": "judgment sensitivity: each judgment value at low, central and high, one at a time", "gating": false, "settings": ["low", "central", "high"]}
+  },
+  "rules": "A1: per step, point = correct / checked and the Wilson 95% lower bound; fewer than min_lots checked is INSUFFICIENT EVIDENCE; the component fails if any step fails. A2: per step, missed / checked and the Wilson 95% upper bound. A3: per proxy, the share of counties whose measured share lies in the proxy's P10 to P90 and the mean absolute error of the median; fewer than min_counties is INSUFFICIENT EVIDENCE. A4: median of |ln(proxy P50 / measured L8)| and the share of counties with measured L8 in the proxy's P10 to P90. A5 and S1 are reported, never gating",
+  "combine_rule": "the protocol's: FAIL if any gating component fails; otherwise INSUFFICIENT EVIDENCE if any gating component lacks evidence; otherwise PASS",
+  "on_fail": "a step that fails or lacks evidence stays visible, labelled not validated, and is left out of the headline eligible-lot count (D-297, decision 9)"
  },
 
  "data_today": {

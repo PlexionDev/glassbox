@@ -6552,6 +6552,22 @@
    },
    "note": "Scored once at d8902ee7 (registration pushed 2026-10-22T14:31:38Z at 96a5c053; pre-score amendment pushed 15:10:44Z at d8902ee7): test (i) PASS on all three non-inferiority tests; hard conditions hold under the tightened checker (Paul 2026-10-22). Adopted (Paul 2026-10-22): replaces E-177's split in district results; label tied to E-181; goldens and briefs regenerated.",
    "closed": "2026-10-22"
+  },
+  {
+   "id": "E-185",
+   "date": "2026-10-25",
+   "stage": "Accuracy spec Part A: eligible-lot stack (D-290; Paul 2026-10-25, D-297)",
+   "title": "Eligible-lot stack (Part A, eight steps): blind hand-check precision and miss rate, proxy calibration and proxy-versus-measured end to end in hash-split held-out PA parcel counties, with observed construction and the judgment sensitivity reported",
+   "hypothesis": "Paul (2026-10-25): 'Approve all 14 accuracy recommendations, with two clarifications.' The eight-step stack (policy reach, private restrictions, physical fit, hazards, special review, existing use, infrastructure, protected land) removes lots the primary layers confirm, misses few, and its proxies reproduce measured county shares and L8 within the registered bands in held-out counties.",
+   "role": "validation",
+   "change": "See the registration (validation/registrations/e185_registration.json): a next-version layer shown beside freeze-3; freeze-3 numbers do not change. Design docs/ACCURACY-PARTA-REGISTRATION.md; scoring pipeline/protocol_v2.py eligible_lot_result (protocol v2.2).",
+   "decisions": "D-290, D-297",
+   "expected": "A1 precision at least 0.85 with Wilson 95% lower bound at least 0.75 per measured step; A2 miss rate at most 0.05 with upper bound at most 0.10; A3 80% coverage in [0.65, 0.95] and mean absolute error at most 0.08 share points (0.10 for HOA) in at least 10 counties; A4 median absolute log ratio of L8 at most 0.15 and 80% coverage in [0.65, 0.95] in at least 10 counties. A5 and S1 report only.",
+   "rule": "Protocol v2.2 eligible_lot_test: FAIL if any gating component (A1 to A4) fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS. A step that fails or lacks evidence stays in the funnel labelled not validated and is left out of the headline count. Scored once, after the Part C audit fixes the usable counties; reported whichever way it falls.",
+   "registered": "2026-10-25",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e185_registration.json",
+   "decision": "pending"
   }
  ]
 }
