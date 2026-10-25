@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "glassbox/law/drafting-conventions.schema.json",
+  "title": "Drafting conventions knowledge base (one state, one profile)",
+  "description": "GENERATORS-SPEC Part 1, Agent A (PLAN-A, D-291). Rules in Glassbox's own words; observed rules carry counts over a fixed sample of official texts (compile and holdout sets) and evidence quotes under 15 words. Built by pipeline/law/drafting_kb.py; checked by packages/law/tests/drafting.test.ts.",
+  "type": "object",
+  "required": ["schema_version", "kind", "state", "profile", "compiled", "compiled_by", "coverage_tier", "coverage_note", "review", "threshold", "sources", "sample", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "glassbox.drafting_conventions" },
+    "state": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "profile": { "enum": ["statewide_bill", "local_ordinance"] },
+    "compiled": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "compiled_by": { "type": "string", "minLength": 1 },
+    "coverage_tier": { "enum": ["full", "observed", "limited"] },
+    "coverage_note": { "type": "string", "minLength": 1 },
+    "review": {
+      "type": "object", "required": ["status", "note", "spot_check"], "additionalProperties": false,
+      "properties": { "status": { "type": "string", "minLength": 1 }, "note": { "type": "string" }, "spot_check": { "type": "string" } }
+    },
+    "threshold": { "type": "number", "minimum": 0 },
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "status", "public_record"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" }, "status": { "enum": ["automated", "limited", "not_used"] }, "public_record": { "type": "boolean" },
+          "terms_checked": { "type": "string" }, "terms_unchanged": { "type": "boolean" }, "note": { "type": "string" }
+        }
+      }
+    },
+    "sample": {
+      "type": "object", "required": ["fixture", "selection"], "additionalProperties": false,
+      "properties": {
+        "fixture": { "type": "string" }, "statutes": { "type": "string" }, "selection": { "type": "string" },
+        "bills": { "type": "array", "items": { "$ref": "#/$defs/member" } },
+        "ordinances": { "type": "array", "items": { "$ref": "#/$defs/member" } }
+      }
+    },
+    "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rule" } }
+  },
+  "$defs": {
+    "member": {
+      "type": "object", "required": ["id", "cite", "role"], "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" }, "cite": { "type": "string" }, "role": { "enum": ["compile", "holdout"] },
+        "chamber": { "enum": ["H", "S"] }, "enacted": { "type": "boolean" }, "target": { "enum": ["pacs", "act", "new"] }
+      }
+    },
+    "pair": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 0 } },
+    "observed": {
+      "type": "object", "required": ["compile", "holdout"], "additionalProperties": false,
+      "properties": { "compile": { "$ref": "#/$defs/pair" }, "holdout": { "$ref": "#/$defs/pair" }, "compile_house": { "$ref": "#/$defs/pair" }, "compile_senate": { "$ref": "#/$defs/pair" } }
+    },
+    "evidence": {
+      "type": "object", "required": ["source", "cite", "quote"], "additionalProperties": false,
+      "properties": { "source": { "type": "string" }, "cite": { "type": "string" }, "quote": { "type": "string", "minLength": 1 } }
+    },
+    "condition": {
+      "type": "object", "required": ["field", "mode", "pattern"], "additionalProperties": false,
+      "properties": { "field": { "type": "string" }, "mode": { "enum": ["some", "every", "none", "every_not"] }, "pattern": { "type": "string" } }
+    },
+    "form": {
+      "type": "object", "required": ["id", "field", "mode", "pattern", "observed", "evidence"], "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" }, "field": { "type": "string" }, "mode": { "enum": ["some", "every", "none", "every_not"] }, "pattern": { "type": "string" },
+        "observed": { "$ref": "#/$defs/observed" }, "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+      }
+    },
+    "rule": {
+      "type": "object", "required": ["id", "area", "kind", "rule"], "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^pa_[a-z0-9_]+$" },
+        "area": { "type": "string" },
+        "kind": { "enum": ["convention", "absence", "variant", "statute", "limited", "project_template"] },
+        "rule": { "type": "string", "minLength": 1 },
+        "form": { "type": "string" },
+        "decision": { "type": "string", "pattern": "^D-\\d+$" },
+        "applies_to": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "targets": { "type": "array", "items": { "enum": ["pacs", "act", "new"] } },
+            "enacted": { "type": "boolean" },
+            "requires": { "type": "array", "items": { "$ref": "#/$defs/condition" } }
+          }
+        },
+        "field": { "type": "string" }, "mode": { "enum": ["some", "every", "none", "every_not"] }, "pattern": { "type": "string" }, "quote_pattern": { "type": "string" },
+        "forms": { "type": "array", "items": { "$ref": "#/$defs/form" } },
+        "observed": { "$ref": "#/$defs/observed" },
+        "chamber_specific": { "type": "boolean" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+      }
+    }
+  }
+}

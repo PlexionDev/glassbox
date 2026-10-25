@@ -193,6 +193,7 @@ The legal package (`packages/law/`, acquisition in `pipeline/law/`) reads offici
 | `wv_leg` | West Virginia Legislature, West Virginia Code (code.wvlegislature.gov) | Official statute text: W. Va. Code art. 8A-7 (zoning ordinance) | downloaded (automated, after the terms and robots check) | 2026-10-18 / 2026-10-18 |
 | `wi_leg` | Wisconsin State Legislature (docs.legis.wisconsin.gov) | Official statute text: Wis. Stat. 62.23 (city planning and zoning) | downloaded (automated, after the terms and robots check) | 2026-10-18 / 2026-10-18 |
 | `wy_leg` | Wyoming Legislature (wyoleg.gov) | Official statute text: W.S. 15-1-601 to 15-1-611 (city and town planning and zoning) | downloaded (automated, after the terms and robots check) | 2026-10-18 / 2026-10-18 |
+| `legistar_webapi` | City Clerks of Pittsburgh and Philadelphia, through the Legistar Web API (webapi.legistar.com, operated by Granicus for the cities' legislative records) | Adopted ordinances (title and text) of the City of Pittsburgh and the City of Philadelphia, used only as examples for the Pennsylvania local ordinance profile of the drafting knowledge base (PLAN-A, D-291); at most 10 ordinances | downloaded (automated, after the terms and robots check) | 2026-10-25 / 2026-10-25 |
 <!-- law-sources:end -->
 
 # Cleaning and Preparation

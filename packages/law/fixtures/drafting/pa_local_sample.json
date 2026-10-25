@@ -1,0 +1,215 @@
+{
+ "what": "Pennsylvania local ordinance sample (PLAN-A, D-291): the 10 most recently passed Pittsburgh zoning ordinances with an enactment number, from the Legistar Web API; segments verbatim from each text (text_sha256). Built by pipeline/law/drafting_local.py; public record.",
+ "snapshot_date": "2026-10-25",
+ "source": "legistar_webapi",
+ "terms_unchanged": true,
+ "query": "https://webapi.legistar.com/v1/pittsburgh/matters?$filter=MatterTypeName%20eq%20%27Ordinance%27%20and%20substringof%28%27oning%27%2CMatterTitle%29%20and%20MatterPassedDate%20ne%20null%20and%20MatterEnactmentNumber%20ne%20null&$orderby=MatterPassedDate%20desc&$top=10",
+ "not_used": "Philadelphia (phila): the API answers HTTP 403 'Token is required'; keyless sources only.",
+ "ordinances": [
+  {
+   "id": "PA:Pittsburgh:2025-2224",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2025-2224",
+   "enactment": "30",
+   "passed": "2026-09-29",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/32190/texts/35263",
+   "text_version": "3",
+   "text_sha256": "073c7dca49c79e5c28b2a642c030ce91e0ed25971f515a305f41a2c8ec6bd8dd",
+   "segments": {
+    "title": "Ordinance amending the Pittsburgh Code, Title Nine, Zoning Code, Article I, Introduction and Establishment, Section 902.03, Zoning Map, to rezone parcels 36-K-30, 36-K-90, and 36-K-94-1 from RM-M, Residential Multi-Unit Moderate Density, P",
+    "ordaining": "The Council of the City of Pittsburgh hereby enacts as follows:",
+    "sections": [
+     "Section 1. The Pittsburgh Code, Title Nine: Zoning Code, Article I: Introduction and Establishment, Chapter 902: Zoning Districts in General, Section 902.03: Zoning Map, is hereby amended to rezone three properties located on or about Winchester Road and Rose Garden Road in the 20th Ward of the City",
+     "Section 2. Any Resolution or Ordinance or part thereof conflicting with the provisions of this Resolution is hereby repealed so far as the same affects this Resolution."
+    ],
+    "last_section": "Section 2. Any Resolution or Ordinance or part thereof conflicting with the provisions of this Resolution is hereby repealed so far as the same affects this Resolution."
+   }
+  },
+  {
+   "id": "PA:Pittsburgh:2026-0513",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2026-0513",
+   "enactment": "27",
+   "passed": "2026-07-21",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/33254/texts/34896",
+   "text_version": "1",
+   "text_sha256": "4a55c23528383a79019cc5afe49d99bdfa7cbe3262c1236d577b05fd2b29572e",
+   "segments": {
+    "title": "Ordinance amending the Pittsburgh Code, Title Nine, Zoning Code, Article I, Introduction and Establishment, Section 902.03, Zoning Map, to rezone parcels 125-G-13, 125-G-14, 125-G-15 from Residential Single Unit Detached - Low Density (R1D-L) to Urban Industrial (UI) in the Homewood West neighborhood.",
+    "ordaining": "The Council of the City of Pittsburgh hereby enacts as follows:",
+    "sections": [
+     "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article I, Introduction and Establishment, Chapter 902, Section 902.03, Zoning Map, is hereby amended to rezone certain properties located on or about Kelly Street in the 12th Ward of the City of Pittsburgh known in the Allegheny County Office",
+     "Section 2. Repealer. All ordinances and parts of ordinances, inconsistent with the terms of this ordinance are hereby repealed; provided, however, that such repeals shall be only to the extent of such inconsistence and in all other aspects, this ordinance shall be cumulative of the other ordinance r",
+     "Section 3. Savings Clause. If any section or provision or parts hereof in this ordinance shall be adjudged invalid or unconstitutional, such invalidity or unconstitutionality shall not affect the validity of the ordinance as a whole or any section or provision or part thereof.",
+     "Section 4. Effective Date. This ordinance shall be in full force and effect from and after its passage."
+    ],
+    "last_section": "Section 4. Effective Date. This ordinance shall be in full force and effect from and after its passage."
+   }
+  },
+  {
+   "id": "PA:Pittsburgh:2025-2250",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2025-2250",
+   "enactment": "18",
+   "passed": "2026-06-09",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/32216/texts/34741",
+   "text_version": "3",
+   "text_sha256": "659a0e2cc0f5292cc2bf1d3b07105a7668ca347d066c7347ff70dd9525f4b90e",
+   "segments": {
+    "title": "Ordinance amending the Pittsburgh Code, Title Nine - Zoning, Article V, Use Regulations, Chapter 911: Primary Uses, to add Retail: Tobacco, Inhalant, and Cannabinoids, to add specific requirements and conditional use application requirements.",
+    "sections": [
+     "Section 1. The Pittsburgh Zoning Code, Title Nine: Zoning, Article V: Use Regulations, Chapter 911: Primary Uses, 911.02 - Use Table is hereby amended as follows:",
+     "Section 2. The Pittsburgh Zoning Code, Title Nine, Article V: Use Regulations, Chapter 911 - Primary Uses, 911.04: Use Standards is hereby amended to include a new Section 911.04.A.103: Retail: Tobacco, Inhalant, and Cannabinoids as follows:"
+    ],
+    "last_section": "Section 2. The Pittsburgh Zoning Code, Title Nine, Article V: Use Regulations, Chapter 911 - Primary Uses, 911.04: Use Standards is hereby amended to include a new Section 911.04.A.103: Retail: Tobacco, Inhalant, and Cannabinoids as follows:"
+   }
+  },
+  {
+   "id": "PA:Pittsburgh:2025-1993",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2025-1993",
+   "enactment": "16",
+   "passed": "2026-06-02",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/31952/texts/34961",
+   "text_version": "3",
+   "text_sha256": "25a2b8ebeefe8a29cab14fc3809bf83da44cb1ddeb7b13d89ca219d7169eb52b",
+   "segments": {
+    "title": "Ordinance amending the Pittsburgh Code, Title Nine, Zoning Code, Article I, Introduction and Establishment, Section 902.03, Zoning Map, to rezone parcels [56-N-300, 56-N-410,] 56-J-325-0-3, 56-N-96, 56-N-97-A, 56-N-97, 56-N-98-A, 56-N-98-B, 56-N-98-C, 56-N-99, 56-N-99-B, 56-N-95, 56-N-52, 56-N-93, 56-N-91, 56-N-90, 56-N-88, 57-A-8, 57-B-350, 57-S-50, 57-S-100, 57-S-30, 57-S-89, 57-S-92, 57-S-40, 57-S-6, 57-S-12, 92-D-60, 92-D-50, 92-D-10-1, and 92-D-20 from the RIV-GI (Riverfront General Industrial Subdistrict) to RIV-IMU (Riverfront Industrial Mixed-Use Subdistrict) in the Hazelwood neighborhood of the 15th Ward, and in the 31st Ward.",
+    "ordaining": "The Council of the City of Pittsburgh hereby enacts as follows:",
+    "sections": [
+     "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article I, Introduction and Establishment, Chapter 902, Section 902.03, Zoning Map, is hereby amended to rezone certain properties along the Monongahela river in the 15th and 31st Ward of the City of Pittsburgh known in the Allegheny County Of"
+    ],
+    "last_section": "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article I, Introduction and Establishment, Chapter 902, Section 902.03, Zoning Map, is hereby amended to rezone certain properties along the Monongahela river in the 15th and 31st Ward of the City of Pittsburgh known in the Allegheny County Of"
+   }
+  },
+  {
+   "id": "PA:Pittsburgh:2025-2385",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2025-2385",
+   "enactment": "4",
+   "passed": "2026-02-24",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/32351/texts/34508",
+   "text_version": "2",
+   "text_sha256": "926b068b0c2691e6c238aacd220f00327c3c3d4e8f453946537d823f2b1248a3",
+   "segments": {
+    "title": "Ordinance amending the Pittsburgh Code, Title Nine: Zoning Code, Article V: Use Regulations, Chapter 911: Primary Uses, to add a definition for Waste Transfer Station and standards associated with the use.",
+    "ordaining": "The Council of the City of Pittsburgh hereby enacts as follows:",
+    "sections": [
+     "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, is hereby amended and supplemented at Chapter 911 Primary Uses as follows:",
+     "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, is hereby amended as follows:"
+    ],
+    "last_section": "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, is hereby amended as follows:"
+   }
+  },
+  {
+   "id": "PA:Pittsburgh:2024-0959",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2024-0959",
+   "enactment": "1",
+   "passed": "2026-01-27",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/30864/texts/34109",
+   "text_version": "4",
+   "text_sha256": "5910e3b27357dbb5e4ba48203d74ebeac26849f2675743c930a4cc2adbb217c7",
+   "segments": {
+    "sections": [
+     "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article VI, Chapter 919, Signs, is hereby Amended as follows:",
+     "Section 2. The Pittsburgh Code, Title Nine, Zoning Code, Article VI, Chapter 919, Signs, Section 919.01, is hereby Amended to add the following definition:",
+     "Section 3. The Pittsburgh Code, Title Nine, Zoning Code, Article VI, Chapter 919, Signs, Section 919.03.R, Neighborhood Gateway Signs, is hereby amended as follows:"
+    ],
+    "last_section": "Section 3. The Pittsburgh Code, Title Nine, Zoning Code, Article VI, Chapter 919, Signs, Section 919.03.R, Neighborhood Gateway Signs, is hereby amended as follows:"
+   }
+  },
+  {
+   "id": "PA:Pittsburgh:2025-2149",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2025-2149",
+   "enactment": "34",
+   "passed": "2025-11-18",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/32113/texts/34027",
+   "text_version": "2",
+   "text_sha256": "1aeeee3e7134e0c840b7e734d3c36b80a83b64304724e12b524d3fce8d250b48",
+   "segments": {
+    "ordaining": "The Council of the City of Pittsburgh hereby enacts as follows:",
+    "sections": [
+     "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, is hereby amended as follows:",
+     "Section 2. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, is hereby amended at Chapter 911 Primary Uses as follows:",
+     "Section 3. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, is hereby amended at Chapter 912 Accessory Uses as follows:",
+     "Section 4. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, is hereby amended at Chapter 912 Accessory Uses as follows:",
+     "Section 5. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, is hereby amended at Chapter 912 Accessory Uses as follows:",
+     "Section 6. The Pittsburgh Code, Title Nine, Zoning Code, Article VIII, Review and Enforcement, is hereby amended as follows:"
+    ],
+    "last_section": "Section 6. The Pittsburgh Code, Title Nine, Zoning Code, Article VIII, Review and Enforcement, is hereby amended as follows:"
+   }
+  },
+  {
+   "id": "PA:Pittsburgh:2025-1417",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2025-1417",
+   "enactment": "31",
+   "passed": "2025-10-28",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/31375/texts/32919",
+   "text_version": "1",
+   "text_sha256": "af95b508b370371eb81e13bbc9d862584fe9535ce8275738fa8ed15c9a882fdb",
+   "segments": {
+    "title": "Ordinance amending the Pittsburgh Code, Title Nine, Zoning Code, Article I, Introduction and Establishment, Section 902.03, Zoning Map, to rezone parcels 45-A-166 and 45-E-43 from R1D-H (Single Unit Detached Residential, High Density) to UC-MU (Urban Center Mixed Use).",
+    "ordaining": "The Council of the City of Pittsburgh hereby enacts as follows:",
+    "sections": [
+     "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article I, Introduction and Establishment, Chapter 902, Section 902.03, Zoning Map, is hereby amended to rezone certain properties located on Shadeland Avenue in the 27th Ward of the City of Pittsburgh known in the Allegheny County Office of D",
+     "Section 2. Repealer. All ordinances and parts of ordinances, inconsistent with the terms of this ordinance are hereby repealed; provided, however, that such repeals shall be only to the extent of such inconsistence and in all other aspects, this ordinance shall be cumulative of the other ordinance r",
+     "Section 3. Savings Clause. If any section or provision or parts hereof in this ordinance shall be adjudged invalid or unconstitutional, such invalidity or unconstitutionality shall not affect the validity of the ordinance as a whole or any section or provision or part thereof.",
+     "Section 4. Effective Date. This ordinance shall be in full force and effect from and after its passage."
+    ],
+    "last_section": "Section 4. Effective Date. This ordinance shall be in full force and effect from and after its passage."
+   }
+  },
+  {
+   "id": "PA:Pittsburgh:2025-1938",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2025-1938",
+   "enactment": "29",
+   "passed": "2025-10-21",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/31897/texts/33504",
+   "text_version": "2",
+   "text_sha256": "d0eb38e7b4a461fdcd287143880b31ee26b84422d1dbe9e50dfc34d0bbc002db",
+   "segments": {
+    "ordaining": "The Council of the City of Pittsburgh hereby enacts as follows:",
+    "sections": [
+     "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article I, Introduction and Establishment, Chapter 902, Section 902.03, Zoning Map, is hereby amended to rezone certain properties located on or about Hillcrest Street and North Mathilda Street in the 10th Ward of the City of Pittsburgh known ",
+     "Section 2. Repealer. All ordinances and parts of ordinances, inconsistent with the terms of this ordinance are hereby repealed; provided, however, that such repeals shall be only to the extent of such inconsistence and in all other aspects, this ordinance shall be cumulative of the other ordinance r",
+     "Section 3. Savings Clause. If any section or provision or parts hereof in this ordinance shall be adjudged invalid or unconstitutional, such invalidity or unconstitutionality shall not affect the validity of the ordinance as a whole or any section or provision or part thereof.",
+     "Section 4. Effective Date. This ordinance shall be in full force and effect from and after its passage."
+    ],
+    "last_section": "Section 4. Effective Date. This ordinance shall be in full force and effect from and after its passage."
+   }
+  },
+  {
+   "id": "PA:Pittsburgh:2024-1214",
+   "municipality": "City of Pittsburgh",
+   "class": "second class city (home rule charter)",
+   "file": "2024-1214",
+   "enactment": "23",
+   "passed": "2025-09-03",
+   "url": "https://webapi.legistar.com/v1/pittsburgh/matters/31120/texts/33700",
+   "text_version": "2",
+   "text_sha256": "115bfcad643ac9f442f141fd71ef731a335609bd9442cdca18c04aa4d9378435",
+   "segments": {
+    "ordaining": "Therefore, be it resolved that the Council of the City of Pittsburgh hereby enacts as follows:",
+    "sections": [
+     "Section 1. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, Chapter 911, Primary Uses, Section 911.02, Use Table, is hereby supplemented as follows:",
+     "Section 2. The Pittsburgh Code, Title Nine, Zoning Code, Article V, Use Regulations, is hereby amended at Chapter 911, Section 911.04, Use Standards, as follows:",
+     "Section 3. Any Ordinance or Resolution inconsistent with this Ordinance is hereby repealed to the extent of the conflict or inconsistency."
+    ],
+    "last_section": "Section 3. Any Ordinance or Resolution inconsistent with this Ordinance is hereby repealed to the extent of the conflict or inconsistency."
+   }
+  }
+ ]
+}

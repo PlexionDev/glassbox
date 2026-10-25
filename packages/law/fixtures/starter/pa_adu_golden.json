@@ -781,7 +781,7 @@
     {
      "jurisdiction": "PA",
      "snapshot_date": "2026-10-18",
-     "snapshot_sha256": "d8a8dae5746c69c7e19a38f9984388b40d585d7926208b60dee1c1d5c6ecddc1"
+     "snapshot_sha256": "c92c0a9c06af41fdbf3f2402d7c8a59b2b1be5dbb6a637ab8d7cc0d9848c4bee"
     },
     {
      "jurisdiction": "NH",
@@ -822,7 +822,7 @@
    {
     "jurisdiction": "PA",
     "snapshot_date": "2026-10-18",
-    "snapshot_sha256": "d8a8dae5746c69c7e19a38f9984388b40d585d7926208b60dee1c1d5c6ecddc1"
+    "snapshot_sha256": "c92c0a9c06af41fdbf3f2402d7c8a59b2b1be5dbb6a637ab8d7cc0d9848c4bee"
    },
    {
     "jurisdiction": "NH",
@@ -959,6 +959,6 @@
    "detail": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)"
   }
  ],
- "docx_sha256": "48062e3adf7165fa528dec52d9c5364dc5b865c690d8627faf872d01154a1268",
- "html_sha256": "30259f413d7eeaa418d58d4d74075716ed89577586c109e64a7a5aaa9f0344f9"
+ "docx_sha256": "d65e89fa40fef62adeabcc167208f79a3c760809267e855437b152deccbd5dbb",
+ "html_sha256": "475af9dc3c1fad2179b4263029cc907b74ec058476f9f9a1cb9f27cc71629e96"
 }
