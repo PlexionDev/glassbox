@@ -358,6 +358,12 @@ def check_result(spec: dict, where: str) -> dict:
     for name, path in [("total", spec["total"]), *spec["parts"].items()]:
         if not PATH_RX.match(path):
             raise ValueError(f"{where}: result path {path!r} is not scenarios[<id>].… or <block>.…")
+        if path.startswith("adu_all_types_scenario.parts_on_shared_lots."):
+            comp = path.split(".")[2]
+            if comp != name:
+                raise ValueError(f"{where}: result part {name} points at shared-ledger part {comp}")
+            if comp != "detached" and f'"{comp}"' not in run_ts:
+                raise ValueError(f"{where}: result part {name}: {comp} is not an ADU type cli/run.ts reports")
         if path.startswith("adu_types_variant.components."):
             comp = path.split(".")[2]
             if f'"{comp}"' not in run_ts:

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { adoptionIncrement, pencilAfterCostRatio } from "../../model/index.ts";
-import { composedPencil, packageHomes, packageSet, runLedger, standardCells, LOT_STATUSES, type LotAction, type LotCell } from "../../model/p2/siteInventory.ts";
+import { composedPencil, packageHomes, packageSet, runLedger, standardCells, LOT_STATUSES, type LotAction, type LotCell } from "../../model/index.ts";
 
 const Y = 5;
 // One county-draw: 100,000 eligible lots, room 0.86 of them, single-family-only 0.75, splittable 0.3.
@@ -107,4 +107,36 @@ test("package effects come from the combined run, not summed standalone effects"
   assert.equal(composedPencil(p0, [], s), p0);
   const upliftSum = (pencilAfterCostRatio(p0, r1, s) / p0 - 1) + (pencilAfterCostRatio(p0, r2, s) / p0 - 1);
   assert.ok(composedPencil(p0, [r1, r2], s) / p0 - 1 > upliftSum); // convex in the yield shift at this pencil share
+});
+
+// D-288 (Phase B): the all-ADU-types package on one ledger, on synthetic captured inputs.
+import { aduLedgerCase, aduTypesOnOneLedger, adoptionIncrement as inc, type AduLedgerInputs } from "../../model/index.ts";
+const one = (x: number) => Float64Array.from([x]);
+const part = (core: number, lotShare: number, perLot: number, uptake: number, yard: boolean, lawShare = 0): AduLedgerInputs => ({
+  base: one(core * lotShare), core: one(core), lotShare: one(lotShare), perLot: one(perLot), uptake: one(uptake), rampYears: one(3),
+  substitution: one(0.1), netNewUnits: one(1), lawShare: one(lawShare), needsYardRoom: yard });
+
+test("all ADU types on one ledger: each type alone is its standalone run; together each lot counted once", () => {
+  for (const [room, lots] of [[860, 1000], [1050, 1000]] as const) {
+    const parts = [
+      { name: "detached", inputs: [part(room, 1, 0.4, 0.05, true, 0.2)] },
+      { name: "attached_addition", inputs: [part(room, 1, 0.3, 0.02, true)] },
+      { name: "garage_conversion", inputs: [part(lots, 0.45, 0.5, 0.04, false)] },
+      { name: "interior_conversion_or_junior_adu", inputs: [part(lots, 0.7, 0.3, 0.02, false)] },
+    ];
+    const { cells } = aduLedgerCase(parts, 0, 0);
+    close(total(cells.filter((c) => c.attrs.includes("room"))), room);
+    close(total(cells.filter((c) => c.attrs.includes("lot"))), lots);
+    let pkg = 0, sumAlone = 0;
+    const all = aduTypesOnOneLedger(parts, Y, 1);
+    for (const p of parts) {
+      const x = p.inputs[0]!;
+      const ref = inc({ eligibleLots: x.base[0]!, pPencil: x.perLot[0]!, matureAnnualUptake: x.uptake[0]!, rampYears: 3, demandAbsorption: 1, capacityLimiter: 1, substitutionShare: 0.1, netNewUnits: 1 }, Y).map((h) => h * (1 - x.lawShare[0]!));
+      const alone = aduTypesOnOneLedger([p], Y, 1).get(p.name)![0]!;
+      ref.forEach((h, t) => close(alone[t]![0]!, h));
+      pkg += all.get(p.name)![0]!.reduce((a, y) => a + y[0]!, 0); sumAlone += sumBy(ref);
+    }
+    assert.ok(pkg < sumAlone);
+  }
+  assert.throws(() => aduLedgerCase([{ name: "a", inputs: [part(860, 1, 0.4, 0.05, true)] }, { name: "b", inputs: [part(900, 1, 0.4, 0.05, true)] }], 0, 0), /different room base/);
 });

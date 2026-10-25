@@ -133,7 +133,7 @@ Recorded on 2026-10-22 under Paul's ruling: an item that needs reform-episode ev
 
 | Item | What it would change | Status of the work |
 |---|---|---|
-| P2.1 shared site inventory (P1 fix 12) | Package effects from one combined run; lots shared across ADU, missing middle, lot splits, single-stair, TOD and parking | Design note with judgment calls J1-J5 and a tested candidate ledger, not wired: docs/P2-1-INVENTORY-DESIGN.md and model/p2/siteInventory.ts on branch stageV/p2-inventory (fca99c80). Limit 50 |
+| P2.1 shared site inventory (P1 fix 12) | Package effects from one combined run; lots shared across ADU, missing middle, lot splits, single-stair, TOD and parking | Applied to the all-ADU-types headline as a disclosed accounting fix (D-288, Phase B; J1-J5 at defaults; before/after list awaiting approval); still future work as a validated model change. Limit 50 |
 | ADU rate base (D-252, P2-CONTRACTS mismatch 16) | California's level applied to the base it was measured on | Diagnosis committed (validation/p2_adu_base). Limit 47 |
 | Parking by building type (D-257, mismatch 17) | Ordinance parking by building size | Facts recorded for Grand Rapids, unused |
 | P2.4 three ledgers (with mismatch 6) | New construction, conversions and additions, and demolitions kept apart | Not started |

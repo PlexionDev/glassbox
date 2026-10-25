@@ -50,7 +50,7 @@ import { get } from "./params.ts";
 import { normalCdf, normalInv } from "./normal.ts";
 import { proForma, type Prototype } from "./proforma.ts";
 import { taxCapitalisationFactor } from "./localCosts.ts";
-import { adoptionIncrement, ramp } from "./scenario.ts";
+import { adoptionIncrement, ramp, type AdoptionInputs } from "./scenario.ts";
 import { makeRng, sample } from "./rng.ts";
 import { range, type Range } from "./stats.ts";
 
@@ -107,6 +107,15 @@ export interface CountyContext {
    * whole county. The TOD scenario ignores it (its base is station-area homes, which a county share does not split).
    */
   reformReach?: { lots: number; units: number };
+}
+
+/** Phase B (D-288): one ADU run's adoptionIncrement inputs per draw for one county, and its current-law share. */
+export interface AduLedgerInputs {
+  /** base = core × lotShare: core is lots with room (or all eligible lots) × reform reach; lotShare the type's share of lots where it is possible (1 for detached). */
+  base: Float64Array; core: Float64Array; lotShare: Float64Array; perLot: Float64Array; uptake: Float64Array; rampYears: Float64Array;
+  substitution: Float64Array; netNewUnits: Float64Array; lawShare: Float64Array;
+  /** True for the detached benchmark and types that need yard room (base = lots with room); false = all eligible lots. */
+  needsYardRoom: boolean;
 }
 
 /**
@@ -338,7 +347,11 @@ export function runAduBenchmark(args: {
   /** E-083 (D-119): also return `coveredCountyYearDraws`, the ADUs on every reached lot [county][year][draw] before the
    *  current-law split (the increment plus what the current law alone produces). Omitted = not computed. */
   reportCovered?: boolean;
-}): ScenarioResult & { currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[]; grossWeightedYearDraws?: Float64Array[]; coveredCountyYearDraws?: Float64Array[][] } {
+  /** Phase B (D-288): also return `ledgerInputs`, each county's adoptionIncrement inputs per draw and its current-law
+   *  share, so a package of ADU types can share one lot ledger (model/src/siteInventory.ts). Omitted = not computed;
+   *  the results are the same either way. */
+  captureLedgerInputs?: boolean;
+}): ScenarioResult & { ledgerInputs?: AduLedgerInputs[]; currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[]; grossWeightedYearDraws?: Float64Array[]; coveredCountyYearDraws?: Float64Array[][] } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law, localLaw: local } = args;
   if (law && local) throw new Error("runAduBenchmark: a state ADU law and local ADU rules are not combined");
   const proto = aduPrototype(args.minSqft);
@@ -472,6 +485,9 @@ export function runAduBenchmark(args: {
   // D-101: the same gross weighted by county (towns scored as shares of their counties); only when weights are given.
   const grossWeighted = args.countyWeights ? years.map(() => new Float64Array(D)) : undefined;
   const covered = args.reportCovered ? counties.map(() => years.map(() => new Float64Array(D))) : undefined;
+  const ledger: AduLedgerInputs[] | undefined = args.captureLedgerInputs ? counties.map(() => ({
+    base: new Float64Array(D), core: new Float64Array(D), lotShare: new Float64Array(D), perLot: new Float64Array(D), uptake: new Float64Array(D), rampYears: new Float64Array(D),
+    substitution: new Float64Array(D), netNewUnits: new Float64Array(D), lawShare: new Float64Array(D), needsYardRoom: !v || v.needsYardRoom })) : undefined;
   const countyYear = counties.map((c, ci) => {
     const yd = years.map(() => new Float64Array(D));
     const noise = countyNoise(c.geoid);
@@ -500,19 +516,22 @@ export function runAduBenchmark(args: {
         uptake = 1;
         capped++;
       }
-      const inc = adoptionIncrement(
-        {
-          eligibleLots: (v && !v.needsYardRoom ? c.eligibleLotsDraws?.[d] ?? c.sfDetached : lotsWithRoom(c, reference, d)) * (v ? v.lotShare[d]! : 1) * (c.reformReach?.lots ?? 1),
-          pPencil: pencilC(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d), c.propertyTaxExcess ?? 0),
-          matureAnnualUptake: uptake,
-          rampYears: rampY[d]!,
-          demandAbsorption: c.absorptionDraws?.[d] ?? 1,
-          capacityLimiter: 1,
-          substitutionShare: subst[d]!,
-          netNewUnits: protoFor(d).netNewUnits,
-        },
-        years.length,
-      );
+      const ai: AdoptionInputs = {
+        eligibleLots: (v && !v.needsYardRoom ? c.eligibleLotsDraws?.[d] ?? c.sfDetached : lotsWithRoom(c, reference, d)) * (v ? v.lotShare[d]! : 1) * (c.reformReach?.lots ?? 1),
+        pPencil: pencilC(d, c.medianGrossRent, scalerOf(c, d), 0, insOf(c, d), c.propertyTaxExcess ?? 0),
+        matureAnnualUptake: uptake,
+        rampYears: rampY[d]!,
+        demandAbsorption: c.absorptionDraws?.[d] ?? 1,
+        capacityLimiter: 1,
+        substitutionShare: subst[d]!,
+        netNewUnits: protoFor(d).netNewUnits,
+      };
+      const inc = adoptionIncrement(ai, years.length);
+      if (ledger) {
+        const L = ledger[ci]!;
+        L.base[d] = ai.eligibleLots; L.core[d] = (v && !v.needsYardRoom ? c.eligibleLotsDraws?.[d] ?? c.sfDetached : lotsWithRoom(c, reference, d)) * (c.reformReach?.lots ?? 1); L.lotShare[d] = v ? v.lotShare[d]! : 1; L.perLot[d] = ai.pPencil * ai.demandAbsorption * ai.capacityLimiter; L.uptake[d] = ai.matureAnnualUptake;
+        L.rampYears[d] = ai.rampYears; L.substitution[d] = ai.substitutionShare; L.netNewUnits[d] = ai.netNewUnits; L.lawShare[d] = lawShare;
+      }
       for (let h = 0; h < years.length; h++) {
         lawAlone[d]! += inc[h]! * lawShare;
         yd[h]![d] = inc[h]! * (1 - lawShare);
@@ -535,7 +554,7 @@ export function runAduBenchmark(args: {
     const missing = [...args.countyWeights.keys()].filter((g) => !counties.some((c) => c.geoid === g));
     if (missing.length) throw new Error(`county weights for counties not in the run: ${missing.join(", ")}`);
   }
-  const extras = { ...(grossWeighted ? { grossWeightedYearDraws: grossWeighted } : {}), ...(covered ? { coveredCountyYearDraws: covered } : {}) };
+  const extras = { ...(grossWeighted ? { grossWeightedYearDraws: grossWeighted } : {}), ...(covered ? { coveredCountyYearDraws: covered } : {}), ...(ledger ? { ledgerInputs: ledger } : {}) };
   const lawLabel = law?.label ?? local?.label;
   if (!lawLabel) return { ...summarize(v?.name ?? "adu_benchmark", years, counties, countyYear, D, notes), uptakeLevels, grossStateYearDraws: grossStateYear, grossBeforeAbsorptionStateYearDraws: grossNoAbsStateYear, ...extras };
   const alone = range(lawAlone);

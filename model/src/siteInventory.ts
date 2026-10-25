@@ -1,6 +1,8 @@
 /**
- * Shared site inventory (MODEL-V2-SPEC §P2 item 1; docs/P2-1-INVENTORY-DESIGN.md). Candidate, not production:
- * no run reads this module until it is wired and adopted through a registered experiment.
+ * Shared site inventory (MODEL-V2-SPEC §P2 item 1; docs/P2-1-INVENTORY-DESIGN.md; Phase B, D-288: a disclosed
+ * post-freeze accounting fix, not a validated model change). Runs only where a result combines levers on the same lots
+ * (the all-ADU-types headline, `--adu-headline all_types`); a single lever never reaches it, so single-lever results
+ * are unchanged.
  *
  * What:   One ledger of single-family lots per county and draw, shared by every lever that builds on a lot (ADU,
  *         missing middle, lot splits), plus the composition rule for levers that change the cost of baseline
@@ -20,8 +22,8 @@
  *         actions changes nothing; lots are conserved in every year; outputs ≥ 0.
  */
 
-import { pencilAfterCostRatio } from "../src/benchmarks.ts";
-import { ramp } from "../src/scenario.ts";
+import { pencilAfterCostRatio, type AduLedgerInputs } from "./benchmarks.ts";
+import { ramp } from "./scenario.ts";
 
 export type LotStatus = "U" | "A" | "S" | "SA" | "M";
 export const LOT_STATUSES: readonly LotStatus[] = ["U", "A", "S", "SA", "M"];
@@ -176,4 +178,105 @@ export function composedPencil(pBefore: number, costRatios: readonly number[], s
   if (costRatios.some((x) => !(x > 0))) throw new Error("site inventory: cost ratios must be > 0");
   const r = [...costRatios].sort((a, b) => a - b).reduce((x, y) => x * y, 1);
   return pencilAfterCostRatio(pBefore, r, sigma);
+}
+
+/** One county and draw of the all-ADU-types package: its lot cells and one action per type (see aduTypesOnOneLedger). */
+export function aduLedgerCase(parts: { name: string; inputs: AduLedgerInputs[] }[], i: number, d: number): { cells: LotCell[]; actions: LotAction[] } {
+  const yard = parts.filter((p) => p.inputs[i]!.needsYardRoom), open = parts.filter((p) => !p.inputs[i]!.needsYardRoom);
+  const room = yard.length ? yard[0]!.inputs[i]!.core[d]! : open[0]!.inputs[i]!.core[d]!;
+  for (const p of yard) if (Math.abs(p.inputs[i]!.core[d]! - room) > 1e-9 * Math.max(1, room)) throw new Error(`site inventory: ${p.name} has a different room base`);
+  const lots = open.length ? open[0]!.inputs[i]!.core[d]! : room;
+  for (const p of open) if (Math.abs(p.inputs[i]!.core[d]! - lots) > 1e-9 * Math.max(1, lots)) throw new Error(`site inventory: ${p.name} has a different lot base`);
+  let cells: LotCell[] = standardCells(lots, yard.length ? room : lots, 1, 0).filter((c) => c.lots > 0);
+  // Independent availability attributes for types possible on only a share of lots.
+  for (const p of parts) {
+    const sh = p.inputs[i]!.lotShare[d]!;
+    if (sh >= 1) continue;
+    cells = cells.flatMap((c) => [
+      { id: `${c.id}|${p.name}`, lots: c.lots * sh, attrs: [...c.attrs, `has:${p.name}`] },
+      { id: `${c.id}|no_${p.name}`, lots: c.lots * (1 - sh), attrs: c.attrs },
+    ]);
+  }
+  const actions: LotAction[] = parts.map((p) => {
+    const x = p.inputs[i]!;
+    return { lever: p.name, transitions: { U: "A" }, requires: [x.needsYardRoom ? "room" : "lot", ...(x.lotShare[d]! < 1 ? [`has:${p.name}`] : [])],
+      perLot: x.perLot[d]!, matureAnnualUptake: x.uptake[d]!, rampYears: x.rampYears[d]!, netNewUnits: x.netNewUnits[d]!, substitutionShare: x.substitution[d]! };
+  });
+  return { cells, actions };
+}
+
+/**
+ * Phase B (D-288): the all-ADU-types package on one lot ledger per county and draw. Every ADU type keeps its own
+ * production inputs (adoptionIncrement's, captured by runAduBenchmark); the types compete for the same lots, one ADU
+ * per lot (design J2: a lot with an ADU takes no second one), with no payoff ranking between them (J3). Cells (J1):
+ * lots with room (the detached and attached base) inside the eligible lots (the conversions' base), any excess of the
+ * room base carrying the room attribute only; each type possible on only a share of lots (garage and interior
+ * conversions) gets an attribute of that share, independent of room and of each other. Each type's homes are then its
+ * increment over current law, × (1 − its current-law share), as runAduBenchmark reports them.
+ * Returns per type [county][year][draw] increments; their sum is the package.
+ */
+export function aduTypesOnOneLedger(parts: { name: string; inputs: AduLedgerInputs[] }[], years: number, draws: number): Map<string, Float64Array[][]> {
+  if (!parts.length) throw new Error("site inventory: no ADU types");
+  const nC = parts[0]!.inputs.length;
+  if (parts.some((p) => p.inputs.length !== nC)) throw new Error("site inventory: ADU types cover different counties");
+  if (new Set(parts.map((p) => p.name)).size !== parts.length) throw new Error("site inventory: duplicate ADU type names");
+  const out = new Map(parts.map((p) => [p.name, Array.from({ length: nC }, () => Array.from({ length: years }, () => new Float64Array(draws)))]));
+  for (let i = 0; i < nC; i++) {
+    for (let d = 0; d < draws; d++) {
+      const { cells, actions } = aduLedgerCase(parts, i, d);
+      const r = runLedger(cells, actions, years);
+      for (const p of parts) {
+        const keep = 1 - p.inputs[i]!.lawShare[d]!;
+        const h = r.homes.get(p.name)!;
+        const o = out.get(p.name)![i]!;
+        for (let t = 0; t < years; t++) o[t]![d] = h[t]! * keep;
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * The P2.1 checks on a run's real inputs (D-288): for each county and the given draws, each type alone reproduces its
+ * standalone run; listing every type twice changes nothing; reversing the order changes nothing; lots are conserved
+ * and never negative; the package uses at most every lot and is at or below the sum of the types alone.
+ * Returns the worst deviations found (0 = exact).
+ */
+export function checkAduLedgerOnRealInputs(parts: { name: string; inputs: AduLedgerInputs[]; standaloneCountyYear: Float64Array[][] }[], years: number, drawsToCheck: number[]) {
+  const nC = parts[0]!.inputs.length;
+  let nullRel = 0, repeatDiff = 0, orderDiff = 0, conserveRel = 0, minStatus = Infinity, overUse = 0, aboveSum = 0, cases = 0;
+  for (let i = 0; i < nC; i++) for (const d of drawsToCheck) {
+    cases++;
+    const { cells, actions } = aduLedgerCase(parts, i, d);
+    const all = runLedger(cells, actions, years);
+    const keep = (p: (typeof parts)[number]) => 1 - p.inputs[i]!.lawShare[d]!;
+    let pkg = 0, sumAlone = 0;
+    for (const p of parts) {
+      const alone = runLedger(cells, actions.filter((a) => a.lever === p.name), years).homes.get(p.name)!;
+      for (let t = 0; t < years; t++) {
+        const ref = p.standaloneCountyYear[i]![t]![d]!, got = alone[t]! * keep(p);
+        nullRel = Math.max(nullRel, Math.abs(got - ref) / Math.max(1e-9, Math.abs(ref), 1e-6));
+        pkg += all.homes.get(p.name)![t]! * keep(p); sumAlone += ref;
+      }
+    }
+    aboveSum = Math.max(aboveSum, pkg - sumAlone);
+    const rep = runLedger(cells, [...actions, ...actions], years), rev = runLedger(cells, [...actions].reverse(), years);
+    for (const p of parts) for (let t = 0; t < years; t++) {
+      repeatDiff = Math.max(repeatDiff, Math.abs(rep.homes.get(p.name)![t]! - all.homes.get(p.name)![t]!));
+      orderDiff = Math.max(orderDiff, Math.abs(rev.homes.get(p.name)![t]! - all.homes.get(p.name)![t]!));
+    }
+    let lots = 0, used = 0;
+    cells.forEach((c, k) => {
+      lots += c.lots;
+      for (const s of all.status[k]!.byYear) {
+        const tot = LOT_STATUSES.reduce((x, y) => x + s[y], 0);
+        conserveRel = Math.max(conserveRel, Math.abs(tot - c.lots) / Math.max(1, c.lots));
+        for (const y of LOT_STATUSES) minStatus = Math.min(minStatus, s[y]);
+      }
+    });
+    for (const v of all.projects.values()) used += v.reduce((a, b) => a + b, 0);
+    overUse = Math.max(overUse, used - lots);
+  }
+  return { cases, null_recovery_max_rel_dev: nullRel, repeat_max_abs_dev: repeatDiff, order_max_abs_dev: orderDiff, lots_conserved_max_rel_dev: conserveRel,
+    min_lot_status: minStatus, projects_beyond_lots_max: overUse, package_above_sum_of_alone_max: aboveSum };
 }

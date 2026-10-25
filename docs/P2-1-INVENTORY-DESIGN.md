@@ -1,6 +1,6 @@
 # P2-1-INVENTORY-DESIGN.md: shared site inventory (MODEL-V2-SPEC §P2 item 1)
 
-**Status (2026-10-21): design checkpoint.** Nothing adopted. No production number, golden or brief changes. The core ledger (`model/p2/siteInventory.ts` (outside model/src, so the production model hash and the law package pin do not change)) and the spec's tests (`tests/model/site-inventory.test.ts`) are written against synthetic inputs only. Wiring into `cli/run.ts` waits for Paul's answers to §6, and no experiment is registered (§7).
+**Status (2026-10-25, D-288): applied as Phase B, a disclosed post-freeze accounting fix.** Paul kept J1-J5 at the defaults in §6. The ledger is model/src/siteInventory.ts; it runs for the all-ADU-types headline (the only published result that combines levers on the same lots), and the city retrocasts report the J5 package rule as a labelled diagnostic only. Single-lever results are unchanged. The original design checkpoint (2026-10-21) follows; §7's registration note still holds for any validated adoption.
 
 **Why.** Today each lever draws its own eligible sites. Its effect is computed alone, and combined results are summed. Two examples:
 - The ADU and missing-middle benchmarks both start from `lotsWithRoom` (model/src/benchmarks.ts:209, 505, 691).

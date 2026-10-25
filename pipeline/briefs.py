@@ -1691,14 +1691,18 @@ def meta_line(c: Ctx, spec: Spec) -> list[Seg]:
 
 
 def adu_parts_line(c: Ctx, r: str, i: int) -> list[Seg]:
-    """D-175: the parts of an all-types ADU headline, each its own line inside the figure."""
-    det = ptr("scenarios", i, "increment_vs_baseline", "five_year_total")
-    comp = "/adu_types_variant/components"
+    """D-175: the parts of an all-types ADU headline, each its own line inside the figure. D-288: a run with the shared
+    lot ledger carries its parts in adu_all_types_scenario/parts (each type's homes on the shared lots); older runs keep
+    the standalone paths."""
+    shared = c.s[r].has("/adu_all_types_scenario/parts_on_shared_lots")  # D-288 runs only
+    det = "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total" if shared else ptr("scenarios", i, "increment_vs_baseline", "five_year_total")
     segs: list[Seg] = ["Included in the figure above: detached ADUs ", *c.rng(r, det), " (central ", c.n(r, det + "/p50"), ")"]
     for key, name in (("garage_conversion", "garage conversions"), ("interior_conversion_or_junior_adu", "interior conversions"),
                       ("attached_addition", "attached additions")):
-        t = f"{comp}/{key}/five_year_total"
+        t = f"/adu_all_types_scenario/parts_on_shared_lots/{key}/five_year_total" if shared else f"/adu_types_variant/components/{key}/five_year_total"
         segs += [f"; {name} ", *c.rng(r, t), " (central ", c.n(r, t + "/p50"), ")"]
+    if shared:
+        return segs + [". Each part's range is its own; the types share one lot inventory (each lot counted once), so the ranges do not add up."]
     return segs + [". Each part's range is its own; the parts are summed draw by draw, so the ranges do not add up."]
 
 

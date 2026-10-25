@@ -1,0 +1,6068 @@
+{
+ "decision": "D-288",
+ "about": "Phase B before/after: every run-file figure that differs between the freeze-3 code (origin/phase3/cross-validation 9958878f) and the shared-lot code (stageB/shared-lots), same data, seed and draws; --sensitivity skip; reproduce metadata set aside. Not yet approved: published briefs and bundles are not regenerated (Paul approves this list first).",
+ "single_lever": {
+  "pa_hb2185": {
+   "label": "HB 2185 (missing middle, unit cap 4, market parking: one lever)",
+   "identical": true,
+   "differences": []
+  },
+  "pa_current": {
+   "label": "Pennsylvania current law and the five benchmark presets (each one lever)",
+   "identical": true,
+   "differences": []
+  },
+  "nh_current": {
+   "label": "New Hampshire current law and the five benchmark presets (each one lever)",
+   "identical": true,
+   "differences": []
+  }
+ },
+ "combined": {
+  "pa_hb2186": {
+   "label": "HB 2186 (every ADU type)",
+   "changed_values": 238,
+   "differences": [
+    {
+     "path": "adu_all_types_scenario.counties[42003].five_year_total.p90",
+     "before": 1055,
+     "after": 1054
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42011].five_year_total.p90",
+     "before": 452,
+     "after": 451
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42017].five_year_total.p50",
+     "before": 868,
+     "after": 867
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42017].five_year_total.p90",
+     "before": 2174,
+     "after": 2165
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42027].five_year_total.p90",
+     "before": 209,
+     "after": 208
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42029].five_year_total.p50",
+     "before": 753,
+     "after": 751
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42029].five_year_total.p90",
+     "before": 1994,
+     "after": 1984
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42045].five_year_total.p90",
+     "before": 563,
+     "after": 562
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42049].five_year_total.p50",
+     "before": 27,
+     "after": 26
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42061].five_year_total.p90",
+     "before": 28,
+     "after": 27
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42071].five_year_total.p90",
+     "before": 649,
+     "after": 648
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42079].five_year_total.p90",
+     "before": 176,
+     "after": 175
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42091].five_year_total.p50",
+     "before": 968,
+     "after": 966
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42091].five_year_total.p90",
+     "before": 2371,
+     "after": 2363
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42095].five_year_total.p90",
+     "before": 551,
+     "after": 550
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42101].five_year_total.p90",
+     "before": 114,
+     "after": 113
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42133].five_year_total.p10",
+     "before": 78,
+     "after": 77
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42133].five_year_total.p90",
+     "before": 464,
+     "after": 463
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[1].p90",
+     "before": 1987,
+     "after": 1986
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p10",
+     "before": 865,
+     "after": 864
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p50",
+     "before": 1546,
+     "after": 1545
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p90",
+     "before": 2688,
+     "after": 2682
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p10",
+     "before": 1102,
+     "after": 1101
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p50",
+     "before": 1862,
+     "after": 1859
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p90",
+     "before": 3010,
+     "after": 3000
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p10",
+     "before": 1224,
+     "after": 1222
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p50",
+     "before": 2032,
+     "after": 2025
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p90",
+     "before": 3171,
+     "after": 3156
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p10",
+     "before": 4149,
+     "after": 4146
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p50",
+     "before": 7098,
+     "after": 7084
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p90",
+     "before": 11672,
+     "after": 11640
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p05",
+     "before": 3536,
+     "after": 3533
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p10",
+     "before": 4149,
+     "after": 4146
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p15",
+     "before": 4600,
+     "after": 4595
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p20",
+     "before": 4994,
+     "after": 4987
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p25",
+     "before": 5375,
+     "after": 5367
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p30",
+     "before": 5743,
+     "after": 5735
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p35",
+     "before": 6083,
+     "after": 6075
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p40",
+     "before": 6391,
+     "after": 6379
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p45",
+     "before": 6748,
+     "after": 6738
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p50",
+     "before": 7098,
+     "after": 7084
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p55",
+     "before": 7454,
+     "after": 7441
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p60",
+     "before": 7832,
+     "after": 7820
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p65",
+     "before": 8209,
+     "after": 8195
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p70",
+     "before": 8706,
+     "after": 8691
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p75",
+     "before": 9219,
+     "after": 9198
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p80",
+     "before": 9854,
+     "after": 9825
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p85",
+     "before": 10652,
+     "after": 10618
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p90",
+     "before": 11672,
+     "after": 11640
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p95",
+     "before": 13217,
+     "after": 13168
+    },
+    {
+     "path": "adu_all_types_scenario.method",
+     "before": "The ADU benchmark (detached, at least 600 sq ft) plus the ADU-types variant (D-076, E-053), summed draw by draw per county and year. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum counts each type once. Sensitivity panel and decisive assumption: the detached benchmark's.",
+     "after": "The ADU benchmark (detached, at least 600 sq ft) and the ADU-types variant (D-076, E-053) on one shared lot ledger per county and draw (D-288, Phase B; model/src/siteInventory.ts): every lot is counted once and takes at most one ADU; each type keeps its own production rate and competes for the untouched lots it can use (detached and attached additions on lots with room, conversions on the share of eligible lots where each is possible, independent of room and of each other), with no payoff ranking. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so each type is counted once. Until D-288 the types were summed draw by draw (D-175). Sensitivity panel and decisive assumption: the detached benchmark's."
+    },
+    {
+     "path": "adu_all_types_scenario.notes[0]",
+     "before": "All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175).",
+     "after": "All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175)."
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p10",
+     "before": 446,
+     "after": 445
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p50",
+     "before": 852,
+     "after": 849
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p90",
+     "before": 1523,
+     "after": 1518
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p10",
+     "before": 1812,
+     "after": 1810
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p50",
+     "before": 3325,
+     "after": 3320
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p90",
+     "before": 5701,
+     "after": 5689
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p10",
+     "before": 1142,
+     "after": 1140
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p50",
+     "before": 2011,
+     "after": 2008
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p90",
+     "before": 3419,
+     "after": 3409
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p10",
+     "before": 457,
+     "after": 456
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p50",
+     "before": 816,
+     "after": 814
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p90",
+     "before": 1417,
+     "after": 1412
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p10",
+     "before": "<absent>",
+     "after": 445
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p50",
+     "before": "<absent>",
+     "after": 849
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p90",
+     "before": "<absent>",
+     "after": 1518
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p10",
+     "before": "<absent>",
+     "after": 1810
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p50",
+     "before": "<absent>",
+     "after": 3320
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p90",
+     "before": "<absent>",
+     "after": 5689
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p10",
+     "before": "<absent>",
+     "after": 1140
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p50",
+     "before": "<absent>",
+     "after": 2008
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p90",
+     "before": "<absent>",
+     "after": 3409
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": "<absent>",
+     "after": 456
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": "<absent>",
+     "after": 814
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": "<absent>",
+     "after": 1412
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p10",
+     "before": "<absent>",
+     "after": 446
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p50",
+     "before": "<absent>",
+     "after": 852
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p90",
+     "before": "<absent>",
+     "after": 1523
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p10",
+     "before": "<absent>",
+     "after": 1812
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p50",
+     "before": "<absent>",
+     "after": 3325
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p90",
+     "before": "<absent>",
+     "after": 5701
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p10",
+     "before": "<absent>",
+     "after": 1142
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p50",
+     "before": "<absent>",
+     "after": 2011
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p90",
+     "before": "<absent>",
+     "after": 3419
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p10",
+     "before": "<absent>",
+     "after": 457
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p50",
+     "before": "<absent>",
+     "after": 816
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p90",
+     "before": "<absent>",
+     "after": 1417
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.note",
+     "before": "<absent>",
+     "after": "each type run alone (its own lots), for comparison; the package does not add these"
+    },
+    {
+     "path": "district_increments.checks.median_district_relative_width_over_state.lower:adu_all_types",
+     "before": 3.744,
+     "after": 3.752
+    },
+    {
+     "path": "district_increments.checks.median_district_relative_width_over_state.upper:adu_all_types",
+     "before": 2.358,
+     "after": 2.362
+    },
+    {
+     "path": "district_increments.lower[008].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 81,
+     "after": 80
+    },
+    {
+     "path": "district_increments.lower[013].balance_2027_2031.adu_all_types.p10",
+     "before": -641,
+     "after": -642
+    },
+    {
+     "path": "district_increments.lower[013].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 257,
+     "after": 256
+    },
+    {
+     "path": "district_increments.lower[018].balance_2027_2031.adu_all_types.p90",
+     "before": 883,
+     "after": 882
+    },
+    {
+     "path": "district_increments.lower[018].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 247,
+     "after": 246
+    },
+    {
+     "path": "district_increments.lower[026].balance_2027_2031.adu_all_types.p90",
+     "before": 480,
+     "after": 479
+    },
+    {
+     "path": "district_increments.lower[026].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 107,
+     "after": 106
+    },
+    {
+     "path": "district_increments.lower[026].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 400,
+     "after": 398
+    },
+    {
+     "path": "district_increments.lower[027].balance_2027_2031.adu_all_types.p90",
+     "before": 1905,
+     "after": 1904
+    },
+    {
+     "path": "district_increments.lower[028].balance_2027_2031.adu_all_types.p50",
+     "before": 1337,
+     "after": 1338
+    },
+    {
+     "path": "district_increments.lower[029].balance_2027_2031.adu_all_types.p90",
+     "before": 941,
+     "after": 940
+    },
+    {
+     "path": "district_increments.lower[029].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 289,
+     "after": 287
+    },
+    {
+     "path": "district_increments.lower[030].balance_2027_2031.adu_all_types.p90",
+     "before": 1924,
+     "after": 1923
+    },
+    {
+     "path": "district_increments.lower[031].balance_2027_2031.adu_all_types.p90",
+     "before": 922,
+     "after": 921
+    },
+    {
+     "path": "district_increments.lower[031].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 245,
+     "after": 244
+    },
+    {
+     "path": "district_increments.lower[033].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 70,
+     "after": 69
+    },
+    {
+     "path": "district_increments.lower[036].balance_2027_2031.adu_all_types.p90",
+     "before": 1861,
+     "after": 1860
+    },
+    {
+     "path": "district_increments.lower[037].balance_2027_2031.adu_all_types.p90",
+     "before": 1056,
+     "after": 1055
+    },
+    {
+     "path": "district_increments.lower[042].balance_2027_2031.adu_all_types.p90",
+     "before": 1967,
+     "after": 1966
+    },
+    {
+     "path": "district_increments.lower[043].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 78,
+     "after": 77
+    },
+    {
+     "path": "district_increments.lower[048].balance_2027_2031.adu_all_types.p90",
+     "before": 1388,
+     "after": 1387
+    },
+    {
+     "path": "district_increments.lower[053].balance_2027_2031.adu_all_types.p50",
+     "before": 220,
+     "after": 219
+    },
+    {
+     "path": "district_increments.lower[053].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 178,
+     "after": 177
+    },
+    {
+     "path": "district_increments.lower[054].balance_2027_2031.adu_all_types.p10",
+     "before": -122,
+     "after": -124
+    },
+    {
+     "path": "district_increments.lower[054].balance_2027_2031.adu_all_types.p90",
+     "before": 720,
+     "after": 718
+    },
+    {
+     "path": "district_increments.lower[061].balance_2027_2031.adu_all_types.p50",
+     "before": 227,
+     "after": 226
+    },
+    {
+     "path": "district_increments.lower[061].balance_2027_2031.adu_all_types.p90",
+     "before": 763,
+     "after": 762
+    },
+    {
+     "path": "district_increments.lower[061].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 216,
+     "after": 215
+    },
+    {
+     "path": "district_increments.lower[070].balance_2027_2031.adu_all_types.p90",
+     "before": 800,
+     "after": 799
+    },
+    {
+     "path": "district_increments.lower[074].balance_2027_2031.adu_all_types.p10",
+     "before": -663,
+     "after": -664
+    },
+    {
+     "path": "district_increments.lower[074].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 230,
+     "after": 229
+    },
+    {
+     "path": "district_increments.lower[081].balance_2027_2031.adu_all_types.p10",
+     "before": 812,
+     "after": 811
+    },
+    {
+     "path": "district_increments.lower[086].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 52,
+     "after": 51
+    },
+    {
+     "path": "district_increments.lower[087].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 138,
+     "after": 137
+    },
+    {
+     "path": "district_increments.lower[088].balance_2027_2031.adu_all_types.p10",
+     "before": -1438,
+     "after": -1439
+    },
+    {
+     "path": "district_increments.lower[089].balance_2027_2031.adu_all_types.p50",
+     "before": 937,
+     "after": 936
+    },
+    {
+     "path": "district_increments.lower[089].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 26,
+     "after": 27
+    },
+    {
+     "path": "district_increments.lower[092].balance_2027_2031.adu_all_types.p10",
+     "before": -185,
+     "after": -186
+    },
+    {
+     "path": "district_increments.lower[092].balance_2027_2031.adu_all_types.p50",
+     "before": 257,
+     "after": 258
+    },
+    {
+     "path": "district_increments.lower[094].balance_2027_2031.adu_all_types.p10",
+     "before": -178,
+     "after": -179
+    },
+    {
+     "path": "district_increments.lower[096].balance_2027_2031.adu_all_types.p90",
+     "before": 1010,
+     "after": 1009
+    },
+    {
+     "path": "district_increments.lower[105].balance_2027_2031.adu_all_types.p10",
+     "before": 405,
+     "after": 404
+    },
+    {
+     "path": "district_increments.lower[105].balance_2027_2031.adu_all_types.p90",
+     "before": 1035,
+     "after": 1034
+    },
+    {
+     "path": "district_increments.lower[113].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 20,
+     "after": 21
+    },
+    {
+     "path": "district_increments.lower[129].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 80,
+     "after": 79
+    },
+    {
+     "path": "district_increments.lower[130].balance_2027_2031.adu_all_types.p90",
+     "before": -170,
+     "after": -171
+    },
+    {
+     "path": "district_increments.lower[131].balance_2027_2031.adu_all_types.p10",
+     "before": -307,
+     "after": -308
+    },
+    {
+     "path": "district_increments.lower[134].balance_2027_2031.adu_all_types.p90",
+     "before": 85,
+     "after": 84
+    },
+    {
+     "path": "district_increments.lower[138].balance_2027_2031.adu_all_types.p90",
+     "before": 276,
+     "after": 275
+    },
+    {
+     "path": "district_increments.lower[138].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 146,
+     "after": 145
+    },
+    {
+     "path": "district_increments.lower[140].balance_2027_2031.adu_all_types.p90",
+     "before": 848,
+     "after": 847
+    },
+    {
+     "path": "district_increments.lower[141].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.lower[142].balance_2027_2031.adu_all_types.p90",
+     "before": 884,
+     "after": 883
+    },
+    {
+     "path": "district_increments.lower[142].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 240,
+     "after": 239
+    },
+    {
+     "path": "district_increments.lower[143].balance_2027_2031.adu_all_types.p90",
+     "before": 1012,
+     "after": 1011
+    },
+    {
+     "path": "district_increments.lower[143].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 354,
+     "after": 353
+    },
+    {
+     "path": "district_increments.lower[144].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 255,
+     "after": 253
+    },
+    {
+     "path": "district_increments.lower[145].balance_2027_2031.adu_all_types.p90",
+     "before": 851,
+     "after": 849
+    },
+    {
+     "path": "district_increments.lower[145].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 214,
+     "after": 213
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p10",
+     "before": -116,
+     "after": -117
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p50",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p90",
+     "before": 790,
+     "after": 789
+    },
+    {
+     "path": "district_increments.lower[148].balance_2027_2031.adu_all_types.p90",
+     "before": 761,
+     "after": 760
+    },
+    {
+     "path": "district_increments.lower[149].balance_2027_2031.adu_all_types.p50",
+     "before": 266,
+     "after": 265
+    },
+    {
+     "path": "district_increments.lower[149].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 308,
+     "after": 307
+    },
+    {
+     "path": "district_increments.lower[151].balance_2027_2031.adu_all_types.p90",
+     "before": 742,
+     "after": 741
+    },
+    {
+     "path": "district_increments.lower[151].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 210,
+     "after": 209
+    },
+    {
+     "path": "district_increments.lower[152].balance_2027_2031.adu_all_types.p90",
+     "before": 736,
+     "after": 735
+    },
+    {
+     "path": "district_increments.lower[152].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.lower[153].balance_2027_2031.adu_all_types.p90",
+     "before": 748,
+     "after": 747
+    },
+    {
+     "path": "district_increments.lower[154].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[155].balance_2027_2031.adu_all_types.p90",
+     "before": 372,
+     "after": 370
+    },
+    {
+     "path": "district_increments.lower[155].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 278,
+     "after": 277
+    },
+    {
+     "path": "district_increments.lower[156].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 51,
+     "after": 50
+    },
+    {
+     "path": "district_increments.lower[156].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 213,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[157].balance_2027_2031.adu_all_types.p90",
+     "before": 368,
+     "after": 367
+    },
+    {
+     "path": "district_increments.lower[157].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 263,
+     "after": 262
+    },
+    {
+     "path": "district_increments.lower[158].balance_2027_2031.adu_all_types.p90",
+     "before": 420,
+     "after": 419
+    },
+    {
+     "path": "district_increments.lower[158].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 327,
+     "after": 325
+    },
+    {
+     "path": "district_increments.lower[160].balance_2027_2031.adu_all_types.p90",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[164].balance_2027_2031.adu_all_types.p90",
+     "before": 92,
+     "after": 91
+    },
+    {
+     "path": "district_increments.lower[167].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 256,
+     "after": 255
+    },
+    {
+     "path": "district_increments.lower[178].balance_2027_2031.adu_all_types.p90",
+     "before": 918,
+     "after": 917
+    },
+    {
+     "path": "district_increments.lower[178].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 260,
+     "after": 259
+    },
+    {
+     "path": "district_increments.lower[183].balance_2027_2031.adu_all_types.p90",
+     "before": 186,
+     "after": 185
+    },
+    {
+     "path": "district_increments.lower[196].balance_2027_2031.adu_all_types.p50",
+     "before": 258,
+     "after": 257
+    },
+    {
+     "path": "district_increments.upper[004].balance_2027_2031.adu_all_types.p50",
+     "before": 2950,
+     "after": 2949
+    },
+    {
+     "path": "district_increments.upper[004].balance_2027_2031.adu_all_types.p90",
+     "before": 4585,
+     "after": 4584
+    },
+    {
+     "path": "district_increments.upper[004].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 434,
+     "after": 433
+    },
+    {
+     "path": "district_increments.upper[006].balance_2027_2031.adu_all_types.p10",
+     "before": 1576,
+     "after": 1575
+    },
+    {
+     "path": "district_increments.upper[006].balance_2027_2031.adu_all_types.p90",
+     "before": 3696,
+     "after": 3694
+    },
+    {
+     "path": "district_increments.upper[006].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 314,
+     "after": 313
+    },
+    {
+     "path": "district_increments.upper[006].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 926,
+     "after": 924
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p10",
+     "before": -846,
+     "after": -847
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p50",
+     "before": -251,
+     "after": -252
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p90",
+     "before": 616,
+     "after": 615
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p10",
+     "before": 67,
+     "after": 66
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 216,
+     "after": 215
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 573,
+     "after": 570
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p10",
+     "before": 1592,
+     "after": 1591
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p50",
+     "before": 2446,
+     "after": 2445
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p90",
+     "before": 3673,
+     "after": 3670
+    },
+    {
+     "path": "district_increments.upper[010].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 318,
+     "after": 317
+    },
+    {
+     "path": "district_increments.upper[010].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 960,
+     "after": 955
+    },
+    {
+     "path": "district_increments.upper[012].balance_2027_2031.adu_all_types.p50",
+     "before": 927,
+     "after": 926
+    },
+    {
+     "path": "district_increments.upper[012].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.upper[012].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 740,
+     "after": 738
+    },
+    {
+     "path": "district_increments.upper[013].balance_2027_2031.adu_all_types.p90",
+     "before": 3825,
+     "after": 3824
+    },
+    {
+     "path": "district_increments.upper[014].balance_2027_2031.adu_all_types.p10",
+     "before": -2103,
+     "after": -2104
+    },
+    {
+     "path": "district_increments.upper[014].balance_2027_2031.adu_all_types.p90",
+     "before": 339,
+     "after": 338
+    },
+    {
+     "path": "district_increments.upper[015].balance_2027_2031.adu_all_types.p10",
+     "before": 1621,
+     "after": 1620
+    },
+    {
+     "path": "district_increments.upper[015].balance_2027_2031.adu_all_types.p50",
+     "before": 2642,
+     "after": 2641
+    },
+    {
+     "path": "district_increments.upper[015].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.upper[016].balance_2027_2031.adu_all_types.p90",
+     "before": 1567,
+     "after": 1565
+    },
+    {
+     "path": "district_increments.upper[016].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 664,
+     "after": 661
+    },
+    {
+     "path": "district_increments.upper[017].balance_2027_2031.adu_all_types.p10",
+     "before": -273,
+     "after": -274
+    },
+    {
+     "path": "district_increments.upper[017].balance_2027_2031.adu_all_types.p90",
+     "before": 2143,
+     "after": 2142
+    },
+    {
+     "path": "district_increments.upper[017].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 693,
+     "after": 691
+    },
+    {
+     "path": "district_increments.upper[018].balance_2027_2031.adu_all_types.p50",
+     "before": -920,
+     "after": -922
+    },
+    {
+     "path": "district_increments.upper[018].balance_2027_2031.adu_all_types.p90",
+     "before": 965,
+     "after": 964
+    },
+    {
+     "path": "district_increments.upper[018].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 447,
+     "after": 446
+    },
+    {
+     "path": "district_increments.upper[019].balance_2027_2031.adu_all_types.p50",
+     "before": -861,
+     "after": -864
+    },
+    {
+     "path": "district_increments.upper[019].balance_2027_2031.adu_all_types.p90",
+     "before": 1355,
+     "after": 1354
+    },
+    {
+     "path": "district_increments.upper[019].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 850,
+     "after": 845
+    },
+    {
+     "path": "district_increments.upper[020].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.upper[024].balance_2027_2031.adu_all_types.p90",
+     "before": 2176,
+     "after": 2175
+    },
+    {
+     "path": "district_increments.upper[024].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.upper[024].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 610,
+     "after": 609
+    },
+    {
+     "path": "district_increments.upper[025].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 186,
+     "after": 185
+    },
+    {
+     "path": "district_increments.upper[026].balance_2027_2031.adu_all_types.p90",
+     "before": 313,
+     "after": 312
+    },
+    {
+     "path": "district_increments.upper[028].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 284,
+     "after": 283
+    },
+    {
+     "path": "district_increments.upper[029].balance_2027_2031.adu_all_types.p90",
+     "before": 4520,
+     "after": 4519
+    },
+    {
+     "path": "district_increments.upper[029].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 59,
+     "after": 58
+    },
+    {
+     "path": "district_increments.upper[030].balance_2027_2031.adu_all_types.p10",
+     "before": 3826,
+     "after": 3825
+    },
+    {
+     "path": "district_increments.upper[034].balance_2027_2031.adu_all_types.p50",
+     "before": -1595,
+     "after": -1596
+    },
+    {
+     "path": "district_increments.upper[034].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 390,
+     "after": 389
+    },
+    {
+     "path": "district_increments.upper[036].balance_2027_2031.adu_all_types.p10",
+     "before": 726,
+     "after": 725
+    },
+    {
+     "path": "district_increments.upper[036].balance_2027_2031.adu_all_types.p50",
+     "before": 2051,
+     "after": 2052
+    },
+    {
+     "path": "district_increments.upper[038].balance_2027_2031.adu_all_types.p50",
+     "before": 5213,
+     "after": 5212
+    },
+    {
+     "path": "district_increments.upper[039].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 147,
+     "after": 146
+    },
+    {
+     "path": "district_increments.upper[040].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 333,
+     "after": 332
+    },
+    {
+     "path": "district_increments.upper[041].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 109,
+     "after": 108
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p10",
+     "before": -1904,
+     "after": -1906
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p50",
+     "before": -362,
+     "after": -364
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p90",
+     "before": 1660,
+     "after": 1658
+    },
+    {
+     "path": "district_increments.upper[044].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 401,
+     "after": 400
+    },
+    {
+     "path": "district_increments.upper[044].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 1069,
+     "after": 1065
+    }
+   ]
+  },
+  "pa_sb1346": {
+   "label": "SB 1346 (every ADU type on the lots it reaches, plus the 14-day clause)",
+   "changed_values": 229,
+   "differences": [
+    {
+     "path": "adu_all_types_scenario.counties[42003].five_year_total.p90",
+     "before": 834,
+     "after": 833
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42011].five_year_total.p90",
+     "before": 452,
+     "after": 451
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42017].five_year_total.p50",
+     "before": 868,
+     "after": 867
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42017].five_year_total.p90",
+     "before": 2174,
+     "after": 2165
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42027].five_year_total.p90",
+     "before": 209,
+     "after": 208
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42029].five_year_total.p50",
+     "before": 753,
+     "after": 751
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42029].five_year_total.p90",
+     "before": 1994,
+     "after": 1984
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42045].five_year_total.p90",
+     "before": 563,
+     "after": 562
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42049].five_year_total.p50",
+     "before": 27,
+     "after": 26
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42061].five_year_total.p90",
+     "before": 28,
+     "after": 27
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42071].five_year_total.p90",
+     "before": 649,
+     "after": 648
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42079].five_year_total.p90",
+     "before": 176,
+     "after": 175
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42091].five_year_total.p50",
+     "before": 968,
+     "after": 966
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42091].five_year_total.p90",
+     "before": 2371,
+     "after": 2363
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42095].five_year_total.p90",
+     "before": 551,
+     "after": 550
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42133].five_year_total.p10",
+     "before": 78,
+     "after": 77
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42133].five_year_total.p90",
+     "before": 464,
+     "after": 463
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[1].p90",
+     "before": 1944,
+     "after": 1942
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p50",
+     "before": 1508,
+     "after": 1507
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p90",
+     "before": 2622,
+     "after": 2618
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p10",
+     "before": 1072,
+     "after": 1071
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p50",
+     "before": 1822,
+     "after": 1819
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p90",
+     "before": 2944,
+     "after": 2935
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p10",
+     "before": 1192,
+     "after": 1190
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p50",
+     "before": 1989,
+     "after": 1983
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p90",
+     "before": 3104,
+     "after": 3088
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p10",
+     "before": 4053,
+     "after": 4050
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p50",
+     "before": 6935,
+     "after": 6924
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p90",
+     "before": 11416,
+     "after": 11389
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p05",
+     "before": 3460,
+     "after": 3456
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p10",
+     "before": 4053,
+     "after": 4050
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p15",
+     "before": 4492,
+     "after": 4489
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p20",
+     "before": 4874,
+     "after": 4867
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p25",
+     "before": 5262,
+     "after": 5255
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p30",
+     "before": 5595,
+     "after": 5586
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p35",
+     "before": 5955,
+     "after": 5944
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p40",
+     "before": 6249,
+     "after": 6240
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p45",
+     "before": 6592,
+     "after": 6579
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p50",
+     "before": 6935,
+     "after": 6924
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p55",
+     "before": 7284,
+     "after": 7271
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p60",
+     "before": 7652,
+     "after": 7638
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p65",
+     "before": 8018,
+     "after": 8005
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p70",
+     "before": 8518,
+     "after": 8500
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p75",
+     "before": 9041,
+     "after": 9022
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p80",
+     "before": 9639,
+     "after": 9613
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p85",
+     "before": 10420,
+     "after": 10381
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p90",
+     "before": 11416,
+     "after": 11389
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p95",
+     "before": 12935,
+     "after": 12888
+    },
+    {
+     "path": "adu_all_types_scenario.method",
+     "before": "The ADU benchmark (detached, at least 600 sq ft) plus the ADU-types variant (D-076, E-053), summed draw by draw per county and year. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum counts each type once. Sensitivity panel and decisive assumption: the detached benchmark's.",
+     "after": "The ADU benchmark (detached, at least 600 sq ft) and the ADU-types variant (D-076, E-053) on one shared lot ledger per county and draw (D-288, Phase B; model/src/siteInventory.ts): every lot is counted once and takes at most one ADU; each type keeps its own production rate and competes for the untouched lots it can use (detached and attached additions on lots with room, conversions on the share of eligible lots where each is possible, independent of room and of each other), with no payoff ranking. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so each type is counted once. Until D-288 the types were summed draw by draw (D-175). Sensitivity panel and decisive assumption: the detached benchmark's."
+    },
+    {
+     "path": "adu_all_types_scenario.notes[0]",
+     "before": "All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175).",
+     "after": "All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175)."
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p10",
+     "before": 438,
+     "after": 437
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p50",
+     "before": 833,
+     "after": 831
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p90",
+     "before": 1499,
+     "after": 1494
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p10",
+     "before": 1786,
+     "after": 1784
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p50",
+     "before": 3263,
+     "after": 3259
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p90",
+     "before": 5592,
+     "after": 5584
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p10",
+     "before": 1107,
+     "after": 1105
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p50",
+     "before": 1955,
+     "after": 1952
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p90",
+     "before": 3331,
+     "after": 3322
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p50",
+     "before": 793,
+     "after": 791
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p90",
+     "before": 1379,
+     "after": 1375
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p10",
+     "before": "<absent>",
+     "after": 437
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p50",
+     "before": "<absent>",
+     "after": 831
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p90",
+     "before": "<absent>",
+     "after": 1494
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p10",
+     "before": "<absent>",
+     "after": 1784
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p50",
+     "before": "<absent>",
+     "after": 3259
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p90",
+     "before": "<absent>",
+     "after": 5584
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p10",
+     "before": "<absent>",
+     "after": 1105
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p50",
+     "before": "<absent>",
+     "after": 1952
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p90",
+     "before": "<absent>",
+     "after": 3322
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": "<absent>",
+     "after": 443
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": "<absent>",
+     "after": 791
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": "<absent>",
+     "after": 1375
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p10",
+     "before": "<absent>",
+     "after": 438
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p50",
+     "before": "<absent>",
+     "after": 833
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p90",
+     "before": "<absent>",
+     "after": 1499
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p10",
+     "before": "<absent>",
+     "after": 1786
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p50",
+     "before": "<absent>",
+     "after": 3263
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p90",
+     "before": "<absent>",
+     "after": 5592
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p10",
+     "before": "<absent>",
+     "after": 1107
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p50",
+     "before": "<absent>",
+     "after": 1955
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p90",
+     "before": "<absent>",
+     "after": 3331
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p10",
+     "before": "<absent>",
+     "after": 443
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p50",
+     "before": "<absent>",
+     "after": 793
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p90",
+     "before": "<absent>",
+     "after": 1379
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.note",
+     "before": "<absent>",
+     "after": "each type run alone (its own lots), for comparison; the package does not add these"
+    },
+    {
+     "path": "district_increments.checks.median_district_relative_width_over_state.lower:adu_all_types",
+     "before": 3.726,
+     "after": 3.725
+    },
+    {
+     "path": "district_increments.lower[008].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 81,
+     "after": 80
+    },
+    {
+     "path": "district_increments.lower[013].balance_2027_2031.adu_all_types.p10",
+     "before": -641,
+     "after": -642
+    },
+    {
+     "path": "district_increments.lower[013].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 257,
+     "after": 256
+    },
+    {
+     "path": "district_increments.lower[018].balance_2027_2031.adu_all_types.p90",
+     "before": 883,
+     "after": 882
+    },
+    {
+     "path": "district_increments.lower[018].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 247,
+     "after": 246
+    },
+    {
+     "path": "district_increments.lower[026].balance_2027_2031.adu_all_types.p90",
+     "before": 480,
+     "after": 479
+    },
+    {
+     "path": "district_increments.lower[026].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 107,
+     "after": 106
+    },
+    {
+     "path": "district_increments.lower[026].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 400,
+     "after": 398
+    },
+    {
+     "path": "district_increments.lower[027].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 41,
+     "after": 42
+    },
+    {
+     "path": "district_increments.lower[029].balance_2027_2031.adu_all_types.p90",
+     "before": 941,
+     "after": 940
+    },
+    {
+     "path": "district_increments.lower[029].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 289,
+     "after": 287
+    },
+    {
+     "path": "district_increments.lower[031].balance_2027_2031.adu_all_types.p90",
+     "before": 922,
+     "after": 921
+    },
+    {
+     "path": "district_increments.lower[031].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 245,
+     "after": 244
+    },
+    {
+     "path": "district_increments.lower[037].balance_2027_2031.adu_all_types.p90",
+     "before": 1056,
+     "after": 1055
+    },
+    {
+     "path": "district_increments.lower[043].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 78,
+     "after": 77
+    },
+    {
+     "path": "district_increments.lower[044].balance_2027_2031.adu_all_types.p90",
+     "before": 2040,
+     "after": 2039
+    },
+    {
+     "path": "district_increments.lower[048].balance_2027_2031.adu_all_types.p90",
+     "before": 1388,
+     "after": 1387
+    },
+    {
+     "path": "district_increments.lower[053].balance_2027_2031.adu_all_types.p50",
+     "before": 220,
+     "after": 219
+    },
+    {
+     "path": "district_increments.lower[053].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 178,
+     "after": 177
+    },
+    {
+     "path": "district_increments.lower[054].balance_2027_2031.adu_all_types.p10",
+     "before": -122,
+     "after": -124
+    },
+    {
+     "path": "district_increments.lower[054].balance_2027_2031.adu_all_types.p90",
+     "before": 720,
+     "after": 718
+    },
+    {
+     "path": "district_increments.lower[061].balance_2027_2031.adu_all_types.p50",
+     "before": 227,
+     "after": 226
+    },
+    {
+     "path": "district_increments.lower[061].balance_2027_2031.adu_all_types.p90",
+     "before": 763,
+     "after": 762
+    },
+    {
+     "path": "district_increments.lower[061].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 216,
+     "after": 215
+    },
+    {
+     "path": "district_increments.lower[070].balance_2027_2031.adu_all_types.p90",
+     "before": 800,
+     "after": 799
+    },
+    {
+     "path": "district_increments.lower[074].balance_2027_2031.adu_all_types.p10",
+     "before": -663,
+     "after": -664
+    },
+    {
+     "path": "district_increments.lower[074].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 230,
+     "after": 229
+    },
+    {
+     "path": "district_increments.lower[081].balance_2027_2031.adu_all_types.p10",
+     "before": 812,
+     "after": 811
+    },
+    {
+     "path": "district_increments.lower[086].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 52,
+     "after": 51
+    },
+    {
+     "path": "district_increments.lower[087].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 138,
+     "after": 137
+    },
+    {
+     "path": "district_increments.lower[088].balance_2027_2031.adu_all_types.p10",
+     "before": -1438,
+     "after": -1439
+    },
+    {
+     "path": "district_increments.lower[089].balance_2027_2031.adu_all_types.p50",
+     "before": 937,
+     "after": 936
+    },
+    {
+     "path": "district_increments.lower[089].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 26,
+     "after": 27
+    },
+    {
+     "path": "district_increments.lower[092].balance_2027_2031.adu_all_types.p10",
+     "before": -185,
+     "after": -186
+    },
+    {
+     "path": "district_increments.lower[092].balance_2027_2031.adu_all_types.p50",
+     "before": 257,
+     "after": 258
+    },
+    {
+     "path": "district_increments.lower[094].balance_2027_2031.adu_all_types.p10",
+     "before": -178,
+     "after": -179
+    },
+    {
+     "path": "district_increments.lower[096].balance_2027_2031.adu_all_types.p90",
+     "before": 1010,
+     "after": 1009
+    },
+    {
+     "path": "district_increments.lower[105].balance_2027_2031.adu_all_types.p10",
+     "before": 405,
+     "after": 404
+    },
+    {
+     "path": "district_increments.lower[105].balance_2027_2031.adu_all_types.p90",
+     "before": 1035,
+     "after": 1034
+    },
+    {
+     "path": "district_increments.lower[113].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 20,
+     "after": 21
+    },
+    {
+     "path": "district_increments.lower[129].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 80,
+     "after": 79
+    },
+    {
+     "path": "district_increments.lower[130].balance_2027_2031.adu_all_types.p90",
+     "before": -170,
+     "after": -171
+    },
+    {
+     "path": "district_increments.lower[131].balance_2027_2031.adu_all_types.p10",
+     "before": -307,
+     "after": -308
+    },
+    {
+     "path": "district_increments.lower[134].balance_2027_2031.adu_all_types.p90",
+     "before": 85,
+     "after": 84
+    },
+    {
+     "path": "district_increments.lower[138].balance_2027_2031.adu_all_types.p90",
+     "before": 276,
+     "after": 275
+    },
+    {
+     "path": "district_increments.lower[138].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 146,
+     "after": 145
+    },
+    {
+     "path": "district_increments.lower[140].balance_2027_2031.adu_all_types.p90",
+     "before": 848,
+     "after": 847
+    },
+    {
+     "path": "district_increments.lower[141].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.lower[142].balance_2027_2031.adu_all_types.p90",
+     "before": 884,
+     "after": 883
+    },
+    {
+     "path": "district_increments.lower[142].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 240,
+     "after": 239
+    },
+    {
+     "path": "district_increments.lower[143].balance_2027_2031.adu_all_types.p90",
+     "before": 1012,
+     "after": 1011
+    },
+    {
+     "path": "district_increments.lower[143].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 354,
+     "after": 353
+    },
+    {
+     "path": "district_increments.lower[144].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 255,
+     "after": 253
+    },
+    {
+     "path": "district_increments.lower[145].balance_2027_2031.adu_all_types.p90",
+     "before": 851,
+     "after": 849
+    },
+    {
+     "path": "district_increments.lower[145].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 214,
+     "after": 213
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p10",
+     "before": -116,
+     "after": -117
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p50",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p90",
+     "before": 790,
+     "after": 789
+    },
+    {
+     "path": "district_increments.lower[148].balance_2027_2031.adu_all_types.p90",
+     "before": 761,
+     "after": 760
+    },
+    {
+     "path": "district_increments.lower[149].balance_2027_2031.adu_all_types.p50",
+     "before": 266,
+     "after": 265
+    },
+    {
+     "path": "district_increments.lower[149].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 308,
+     "after": 307
+    },
+    {
+     "path": "district_increments.lower[151].balance_2027_2031.adu_all_types.p90",
+     "before": 742,
+     "after": 741
+    },
+    {
+     "path": "district_increments.lower[151].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 210,
+     "after": 209
+    },
+    {
+     "path": "district_increments.lower[152].balance_2027_2031.adu_all_types.p90",
+     "before": 736,
+     "after": 735
+    },
+    {
+     "path": "district_increments.lower[152].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.lower[153].balance_2027_2031.adu_all_types.p90",
+     "before": 748,
+     "after": 747
+    },
+    {
+     "path": "district_increments.lower[154].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[155].balance_2027_2031.adu_all_types.p90",
+     "before": 372,
+     "after": 370
+    },
+    {
+     "path": "district_increments.lower[155].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 278,
+     "after": 277
+    },
+    {
+     "path": "district_increments.lower[156].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 51,
+     "after": 50
+    },
+    {
+     "path": "district_increments.lower[156].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 213,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[157].balance_2027_2031.adu_all_types.p90",
+     "before": 368,
+     "after": 367
+    },
+    {
+     "path": "district_increments.lower[157].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 263,
+     "after": 262
+    },
+    {
+     "path": "district_increments.lower[158].balance_2027_2031.adu_all_types.p90",
+     "before": 420,
+     "after": 419
+    },
+    {
+     "path": "district_increments.lower[158].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 327,
+     "after": 325
+    },
+    {
+     "path": "district_increments.lower[160].balance_2027_2031.adu_all_types.p90",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[164].balance_2027_2031.adu_all_types.p90",
+     "before": 92,
+     "after": 91
+    },
+    {
+     "path": "district_increments.lower[167].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 256,
+     "after": 255
+    },
+    {
+     "path": "district_increments.lower[178].balance_2027_2031.adu_all_types.p90",
+     "before": 918,
+     "after": 917
+    },
+    {
+     "path": "district_increments.lower[178].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 260,
+     "after": 259
+    },
+    {
+     "path": "district_increments.lower[183].balance_2027_2031.adu_all_types.p90",
+     "before": 186,
+     "after": 185
+    },
+    {
+     "path": "district_increments.lower[196].balance_2027_2031.adu_all_types.p50",
+     "before": 258,
+     "after": 257
+    },
+    {
+     "path": "district_increments.upper[004].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 430,
+     "after": 428
+    },
+    {
+     "path": "district_increments.upper[006].balance_2027_2031.adu_all_types.p10",
+     "before": 1576,
+     "after": 1575
+    },
+    {
+     "path": "district_increments.upper[006].balance_2027_2031.adu_all_types.p90",
+     "before": 3696,
+     "after": 3694
+    },
+    {
+     "path": "district_increments.upper[006].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 314,
+     "after": 313
+    },
+    {
+     "path": "district_increments.upper[006].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 926,
+     "after": 924
+    },
+    {
+     "path": "district_increments.upper[007].balance_2027_2031.adu_all_types.p50",
+     "before": 3984,
+     "after": 3983
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p10",
+     "before": -846,
+     "after": -847
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p50",
+     "before": -251,
+     "after": -252
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p90",
+     "before": 616,
+     "after": 615
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p10",
+     "before": 67,
+     "after": 66
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 216,
+     "after": 215
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 573,
+     "after": 570
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p10",
+     "before": 1592,
+     "after": 1591
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p50",
+     "before": 2446,
+     "after": 2445
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p90",
+     "before": 3673,
+     "after": 3670
+    },
+    {
+     "path": "district_increments.upper[010].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 318,
+     "after": 317
+    },
+    {
+     "path": "district_increments.upper[010].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 960,
+     "after": 955
+    },
+    {
+     "path": "district_increments.upper[012].balance_2027_2031.adu_all_types.p50",
+     "before": 927,
+     "after": 926
+    },
+    {
+     "path": "district_increments.upper[012].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.upper[012].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 740,
+     "after": 738
+    },
+    {
+     "path": "district_increments.upper[013].balance_2027_2031.adu_all_types.p90",
+     "before": 3825,
+     "after": 3824
+    },
+    {
+     "path": "district_increments.upper[014].balance_2027_2031.adu_all_types.p10",
+     "before": -2103,
+     "after": -2104
+    },
+    {
+     "path": "district_increments.upper[014].balance_2027_2031.adu_all_types.p90",
+     "before": 339,
+     "after": 338
+    },
+    {
+     "path": "district_increments.upper[015].balance_2027_2031.adu_all_types.p10",
+     "before": 1621,
+     "after": 1620
+    },
+    {
+     "path": "district_increments.upper[015].balance_2027_2031.adu_all_types.p50",
+     "before": 2642,
+     "after": 2641
+    },
+    {
+     "path": "district_increments.upper[015].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.upper[016].balance_2027_2031.adu_all_types.p90",
+     "before": 1567,
+     "after": 1565
+    },
+    {
+     "path": "district_increments.upper[016].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 664,
+     "after": 661
+    },
+    {
+     "path": "district_increments.upper[017].balance_2027_2031.adu_all_types.p10",
+     "before": -273,
+     "after": -274
+    },
+    {
+     "path": "district_increments.upper[017].balance_2027_2031.adu_all_types.p90",
+     "before": 2143,
+     "after": 2142
+    },
+    {
+     "path": "district_increments.upper[017].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 693,
+     "after": 691
+    },
+    {
+     "path": "district_increments.upper[018].balance_2027_2031.adu_all_types.p50",
+     "before": -920,
+     "after": -922
+    },
+    {
+     "path": "district_increments.upper[018].balance_2027_2031.adu_all_types.p90",
+     "before": 965,
+     "after": 964
+    },
+    {
+     "path": "district_increments.upper[018].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 447,
+     "after": 446
+    },
+    {
+     "path": "district_increments.upper[019].balance_2027_2031.adu_all_types.p50",
+     "before": -861,
+     "after": -864
+    },
+    {
+     "path": "district_increments.upper[019].balance_2027_2031.adu_all_types.p90",
+     "before": 1355,
+     "after": 1354
+    },
+    {
+     "path": "district_increments.upper[019].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 850,
+     "after": 845
+    },
+    {
+     "path": "district_increments.upper[020].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.upper[024].balance_2027_2031.adu_all_types.p90",
+     "before": 2176,
+     "after": 2175
+    },
+    {
+     "path": "district_increments.upper[024].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.upper[024].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 610,
+     "after": 609
+    },
+    {
+     "path": "district_increments.upper[025].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 186,
+     "after": 185
+    },
+    {
+     "path": "district_increments.upper[026].balance_2027_2031.adu_all_types.p90",
+     "before": 313,
+     "after": 312
+    },
+    {
+     "path": "district_increments.upper[028].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 284,
+     "after": 283
+    },
+    {
+     "path": "district_increments.upper[029].balance_2027_2031.adu_all_types.p90",
+     "before": 4520,
+     "after": 4519
+    },
+    {
+     "path": "district_increments.upper[029].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 59,
+     "after": 58
+    },
+    {
+     "path": "district_increments.upper[030].balance_2027_2031.adu_all_types.p10",
+     "before": 3826,
+     "after": 3825
+    },
+    {
+     "path": "district_increments.upper[034].balance_2027_2031.adu_all_types.p50",
+     "before": -1595,
+     "after": -1596
+    },
+    {
+     "path": "district_increments.upper[034].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 390,
+     "after": 389
+    },
+    {
+     "path": "district_increments.upper[036].balance_2027_2031.adu_all_types.p10",
+     "before": 726,
+     "after": 725
+    },
+    {
+     "path": "district_increments.upper[036].balance_2027_2031.adu_all_types.p50",
+     "before": 2051,
+     "after": 2052
+    },
+    {
+     "path": "district_increments.upper[038].balance_2027_2031.adu_all_types.p50",
+     "before": 5194,
+     "after": 5193
+    },
+    {
+     "path": "district_increments.upper[039].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 147,
+     "after": 146
+    },
+    {
+     "path": "district_increments.upper[040].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 333,
+     "after": 332
+    },
+    {
+     "path": "district_increments.upper[041].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 109,
+     "after": 108
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p10",
+     "before": -1904,
+     "after": -1906
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p50",
+     "before": -362,
+     "after": -364
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p90",
+     "before": 1660,
+     "after": 1658
+    },
+    {
+     "path": "district_increments.upper[044].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 401,
+     "after": 400
+    },
+    {
+     "path": "district_increments.upper[044].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 1069,
+     "after": 1065
+    }
+   ]
+  },
+  "nh_alltypes": {
+   "label": "New Hampshire, every ADU type (the NH starter ADU bill's setting)",
+   "changed_values": 31,
+   "differences": [
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p05",
+     "before": 23,
+     "after": 22
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p15",
+     "before": 31,
+     "after": 30
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p30",
+     "before": 39,
+     "after": 38
+    },
+    {
+     "path": "adu_all_types_scenario.method",
+     "before": "The ADU benchmark (detached, at least 600 sq ft) plus the ADU-types variant (D-076, E-053), summed draw by draw per county and year. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum counts each type once. Sensitivity panel and decisive assumption: the detached benchmark's.",
+     "after": "The ADU benchmark (detached, at least 600 sq ft) and the ADU-types variant (D-076, E-053) on one shared lot ledger per county and draw (D-288, Phase B; model/src/siteInventory.ts): every lot is counted once and takes at most one ADU; each type keeps its own production rate and competes for the untouched lots it can use (detached and attached additions on lots with room, conversions on the share of eligible lots where each is possible, independent of room and of each other), with no payoff ranking. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so each type is counted once. Until D-288 the types were summed draw by draw (D-175). Sensitivity panel and decisive assumption: the detached benchmark's."
+    },
+    {
+     "path": "adu_all_types_scenario.notes[0]",
+     "before": "All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175).",
+     "after": "All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175)."
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p10",
+     "before": "<absent>",
+     "after": 3
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p50",
+     "before": "<absent>",
+     "after": 6
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p90",
+     "before": "<absent>",
+     "after": 12
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p10",
+     "before": "<absent>",
+     "after": 12
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p50",
+     "before": "<absent>",
+     "after": 22
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p90",
+     "before": "<absent>",
+     "after": 41
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p10",
+     "before": "<absent>",
+     "after": 8
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p50",
+     "before": "<absent>",
+     "after": 15
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p90",
+     "before": "<absent>",
+     "after": 29
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": "<absent>",
+     "after": 3
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": "<absent>",
+     "after": 6
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": "<absent>",
+     "after": 11
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p10",
+     "before": "<absent>",
+     "after": 3
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p50",
+     "before": "<absent>",
+     "after": 6
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p90",
+     "before": "<absent>",
+     "after": 12
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p10",
+     "before": "<absent>",
+     "after": 12
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p50",
+     "before": "<absent>",
+     "after": 22
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p90",
+     "before": "<absent>",
+     "after": 41
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p10",
+     "before": "<absent>",
+     "after": 8
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p50",
+     "before": "<absent>",
+     "after": 15
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p90",
+     "before": "<absent>",
+     "after": 29
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p10",
+     "before": "<absent>",
+     "after": 3
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p50",
+     "before": "<absent>",
+     "after": 6
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p90",
+     "before": "<absent>",
+     "after": 11
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.note",
+     "before": "<absent>",
+     "after": "each type run alone (its own lots), for comparison; the package does not add these"
+    },
+    {
+     "path": "district_increments.checks.median_district_relative_width_over_state.upper:adu_all_types",
+     "before": 3.248,
+     "after": 3.25
+    }
+   ]
+  }
+ },
+ "combined_app_bundle_runs": {
+  "pa_hb2186": {
+   "label": "HB 2186 (every ADU type), app bundle setting (--economy typical: three economies)",
+   "changed_values": 256,
+   "differences": [
+    {
+     "path": "adu_all_types_scenario.counties[42003].five_year_total.p90",
+     "before": 1055,
+     "after": 1054
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42011].five_year_total.p90",
+     "before": 452,
+     "after": 451
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42017].five_year_total.p50",
+     "before": 868,
+     "after": 867
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42017].five_year_total.p90",
+     "before": 2174,
+     "after": 2165
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42027].five_year_total.p90",
+     "before": 209,
+     "after": 208
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42029].five_year_total.p50",
+     "before": 753,
+     "after": 751
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42029].five_year_total.p90",
+     "before": 1994,
+     "after": 1984
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42045].five_year_total.p90",
+     "before": 563,
+     "after": 562
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42049].five_year_total.p50",
+     "before": 27,
+     "after": 26
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42061].five_year_total.p90",
+     "before": 28,
+     "after": 27
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42071].five_year_total.p90",
+     "before": 649,
+     "after": 648
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42079].five_year_total.p90",
+     "before": 176,
+     "after": 175
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42091].five_year_total.p50",
+     "before": 968,
+     "after": 966
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42091].five_year_total.p90",
+     "before": 2371,
+     "after": 2363
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42095].five_year_total.p90",
+     "before": 551,
+     "after": 550
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42101].five_year_total.p90",
+     "before": 114,
+     "after": 113
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42133].five_year_total.p10",
+     "before": 78,
+     "after": 77
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42133].five_year_total.p90",
+     "before": 464,
+     "after": 463
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[1].p90",
+     "before": 1987,
+     "after": 1986
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p10",
+     "before": 865,
+     "after": 864
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p50",
+     "before": 1546,
+     "after": 1545
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p90",
+     "before": 2688,
+     "after": 2682
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p10",
+     "before": 1102,
+     "after": 1101
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p50",
+     "before": 1862,
+     "after": 1859
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p90",
+     "before": 3010,
+     "after": 3000
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p10",
+     "before": 1224,
+     "after": 1222
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p50",
+     "before": 2032,
+     "after": 2025
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p90",
+     "before": 3171,
+     "after": 3156
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p10",
+     "before": 4149,
+     "after": 4146
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p50",
+     "before": 7098,
+     "after": 7084
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p90",
+     "before": 11672,
+     "after": 11640
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p05",
+     "before": 3536,
+     "after": 3533
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p10",
+     "before": 4149,
+     "after": 4146
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p15",
+     "before": 4600,
+     "after": 4595
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p20",
+     "before": 4994,
+     "after": 4987
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p25",
+     "before": 5375,
+     "after": 5367
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p30",
+     "before": 5743,
+     "after": 5735
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p35",
+     "before": 6083,
+     "after": 6075
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p40",
+     "before": 6391,
+     "after": 6379
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p45",
+     "before": 6748,
+     "after": 6738
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p50",
+     "before": 7098,
+     "after": 7084
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p55",
+     "before": 7454,
+     "after": 7441
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p60",
+     "before": 7832,
+     "after": 7820
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p65",
+     "before": 8209,
+     "after": 8195
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p70",
+     "before": 8706,
+     "after": 8691
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p75",
+     "before": 9219,
+     "after": 9198
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p80",
+     "before": 9854,
+     "after": 9825
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p85",
+     "before": 10652,
+     "after": 10618
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p90",
+     "before": 11672,
+     "after": 11640
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p95",
+     "before": 13217,
+     "after": 13168
+    },
+    {
+     "path": "adu_all_types_scenario.method",
+     "before": "The ADU benchmark (detached, at least 600 sq ft) plus the ADU-types variant (D-076, E-053), summed draw by draw per county and year. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum counts each type once. Sensitivity panel and decisive assumption: the detached benchmark's.",
+     "after": "The ADU benchmark (detached, at least 600 sq ft) and the ADU-types variant (D-076, E-053) on one shared lot ledger per county and draw (D-288, Phase B; model/src/siteInventory.ts): every lot is counted once and takes at most one ADU; each type keeps its own production rate and competes for the untouched lots it can use (detached and attached additions on lots with room, conversions on the share of eligible lots where each is possible, independent of room and of each other), with no payoff ranking. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so each type is counted once. Until D-288 the types were summed draw by draw (D-175). Sensitivity panel and decisive assumption: the detached benchmark's."
+    },
+    {
+     "path": "adu_all_types_scenario.notes[0]",
+     "before": "All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175).",
+     "after": "All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175)."
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p10",
+     "before": 446,
+     "after": 445
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p50",
+     "before": 852,
+     "after": 849
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p90",
+     "before": 1523,
+     "after": 1518
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p10",
+     "before": 1812,
+     "after": 1810
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p50",
+     "before": 3325,
+     "after": 3320
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p90",
+     "before": 5701,
+     "after": 5689
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p10",
+     "before": 1142,
+     "after": 1140
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p50",
+     "before": 2011,
+     "after": 2008
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p90",
+     "before": 3419,
+     "after": 3409
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p10",
+     "before": 457,
+     "after": 456
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p50",
+     "before": 816,
+     "after": 814
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p90",
+     "before": 1417,
+     "after": 1412
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p10",
+     "before": "<absent>",
+     "after": 445
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p50",
+     "before": "<absent>",
+     "after": 849
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p90",
+     "before": "<absent>",
+     "after": 1518
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p10",
+     "before": "<absent>",
+     "after": 1810
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p50",
+     "before": "<absent>",
+     "after": 3320
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p90",
+     "before": "<absent>",
+     "after": 5689
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p10",
+     "before": "<absent>",
+     "after": 1140
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p50",
+     "before": "<absent>",
+     "after": 2008
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p90",
+     "before": "<absent>",
+     "after": 3409
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": "<absent>",
+     "after": 456
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": "<absent>",
+     "after": 814
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": "<absent>",
+     "after": 1412
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p10",
+     "before": "<absent>",
+     "after": 446
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p50",
+     "before": "<absent>",
+     "after": 852
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p90",
+     "before": "<absent>",
+     "after": 1523
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p10",
+     "before": "<absent>",
+     "after": 1812
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p50",
+     "before": "<absent>",
+     "after": 3325
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p90",
+     "before": "<absent>",
+     "after": 5701
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p10",
+     "before": "<absent>",
+     "after": 1142
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p50",
+     "before": "<absent>",
+     "after": 2011
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p90",
+     "before": "<absent>",
+     "after": 3419
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p10",
+     "before": "<absent>",
+     "after": 457
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p50",
+     "before": "<absent>",
+     "after": 816
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p90",
+     "before": "<absent>",
+     "after": 1417
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.note",
+     "before": "<absent>",
+     "after": "each type run alone (its own lots), for comparison; the package does not add these"
+    },
+    {
+     "path": "district_increments.checks.median_district_relative_width_over_state.lower:adu_all_types",
+     "before": 3.744,
+     "after": 3.752
+    },
+    {
+     "path": "district_increments.checks.median_district_relative_width_over_state.upper:adu_all_types",
+     "before": 2.358,
+     "after": 2.362
+    },
+    {
+     "path": "district_increments.lower[008].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 81,
+     "after": 80
+    },
+    {
+     "path": "district_increments.lower[013].balance_2027_2031.adu_all_types.p10",
+     "before": -641,
+     "after": -642
+    },
+    {
+     "path": "district_increments.lower[013].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 257,
+     "after": 256
+    },
+    {
+     "path": "district_increments.lower[018].balance_2027_2031.adu_all_types.p90",
+     "before": 883,
+     "after": 882
+    },
+    {
+     "path": "district_increments.lower[018].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 247,
+     "after": 246
+    },
+    {
+     "path": "district_increments.lower[026].balance_2027_2031.adu_all_types.p90",
+     "before": 480,
+     "after": 479
+    },
+    {
+     "path": "district_increments.lower[026].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 107,
+     "after": 106
+    },
+    {
+     "path": "district_increments.lower[026].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 400,
+     "after": 398
+    },
+    {
+     "path": "district_increments.lower[027].balance_2027_2031.adu_all_types.p90",
+     "before": 1905,
+     "after": 1904
+    },
+    {
+     "path": "district_increments.lower[028].balance_2027_2031.adu_all_types.p50",
+     "before": 1337,
+     "after": 1338
+    },
+    {
+     "path": "district_increments.lower[029].balance_2027_2031.adu_all_types.p90",
+     "before": 941,
+     "after": 940
+    },
+    {
+     "path": "district_increments.lower[029].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 289,
+     "after": 287
+    },
+    {
+     "path": "district_increments.lower[030].balance_2027_2031.adu_all_types.p90",
+     "before": 1924,
+     "after": 1923
+    },
+    {
+     "path": "district_increments.lower[031].balance_2027_2031.adu_all_types.p90",
+     "before": 922,
+     "after": 921
+    },
+    {
+     "path": "district_increments.lower[031].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 245,
+     "after": 244
+    },
+    {
+     "path": "district_increments.lower[033].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 70,
+     "after": 69
+    },
+    {
+     "path": "district_increments.lower[036].balance_2027_2031.adu_all_types.p90",
+     "before": 1861,
+     "after": 1860
+    },
+    {
+     "path": "district_increments.lower[037].balance_2027_2031.adu_all_types.p90",
+     "before": 1056,
+     "after": 1055
+    },
+    {
+     "path": "district_increments.lower[042].balance_2027_2031.adu_all_types.p90",
+     "before": 1967,
+     "after": 1966
+    },
+    {
+     "path": "district_increments.lower[043].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 78,
+     "after": 77
+    },
+    {
+     "path": "district_increments.lower[048].balance_2027_2031.adu_all_types.p90",
+     "before": 1388,
+     "after": 1387
+    },
+    {
+     "path": "district_increments.lower[053].balance_2027_2031.adu_all_types.p50",
+     "before": 220,
+     "after": 219
+    },
+    {
+     "path": "district_increments.lower[053].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 178,
+     "after": 177
+    },
+    {
+     "path": "district_increments.lower[054].balance_2027_2031.adu_all_types.p10",
+     "before": -122,
+     "after": -124
+    },
+    {
+     "path": "district_increments.lower[054].balance_2027_2031.adu_all_types.p90",
+     "before": 720,
+     "after": 718
+    },
+    {
+     "path": "district_increments.lower[061].balance_2027_2031.adu_all_types.p50",
+     "before": 227,
+     "after": 226
+    },
+    {
+     "path": "district_increments.lower[061].balance_2027_2031.adu_all_types.p90",
+     "before": 763,
+     "after": 762
+    },
+    {
+     "path": "district_increments.lower[061].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 216,
+     "after": 215
+    },
+    {
+     "path": "district_increments.lower[070].balance_2027_2031.adu_all_types.p90",
+     "before": 800,
+     "after": 799
+    },
+    {
+     "path": "district_increments.lower[074].balance_2027_2031.adu_all_types.p10",
+     "before": -663,
+     "after": -664
+    },
+    {
+     "path": "district_increments.lower[074].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 230,
+     "after": 229
+    },
+    {
+     "path": "district_increments.lower[081].balance_2027_2031.adu_all_types.p10",
+     "before": 812,
+     "after": 811
+    },
+    {
+     "path": "district_increments.lower[086].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 52,
+     "after": 51
+    },
+    {
+     "path": "district_increments.lower[087].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 138,
+     "after": 137
+    },
+    {
+     "path": "district_increments.lower[088].balance_2027_2031.adu_all_types.p10",
+     "before": -1438,
+     "after": -1439
+    },
+    {
+     "path": "district_increments.lower[089].balance_2027_2031.adu_all_types.p50",
+     "before": 937,
+     "after": 936
+    },
+    {
+     "path": "district_increments.lower[089].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 26,
+     "after": 27
+    },
+    {
+     "path": "district_increments.lower[092].balance_2027_2031.adu_all_types.p10",
+     "before": -185,
+     "after": -186
+    },
+    {
+     "path": "district_increments.lower[092].balance_2027_2031.adu_all_types.p50",
+     "before": 257,
+     "after": 258
+    },
+    {
+     "path": "district_increments.lower[094].balance_2027_2031.adu_all_types.p10",
+     "before": -178,
+     "after": -179
+    },
+    {
+     "path": "district_increments.lower[096].balance_2027_2031.adu_all_types.p90",
+     "before": 1010,
+     "after": 1009
+    },
+    {
+     "path": "district_increments.lower[105].balance_2027_2031.adu_all_types.p10",
+     "before": 405,
+     "after": 404
+    },
+    {
+     "path": "district_increments.lower[105].balance_2027_2031.adu_all_types.p90",
+     "before": 1035,
+     "after": 1034
+    },
+    {
+     "path": "district_increments.lower[113].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 20,
+     "after": 21
+    },
+    {
+     "path": "district_increments.lower[129].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 80,
+     "after": 79
+    },
+    {
+     "path": "district_increments.lower[130].balance_2027_2031.adu_all_types.p90",
+     "before": -170,
+     "after": -171
+    },
+    {
+     "path": "district_increments.lower[131].balance_2027_2031.adu_all_types.p10",
+     "before": -307,
+     "after": -308
+    },
+    {
+     "path": "district_increments.lower[134].balance_2027_2031.adu_all_types.p90",
+     "before": 85,
+     "after": 84
+    },
+    {
+     "path": "district_increments.lower[138].balance_2027_2031.adu_all_types.p90",
+     "before": 276,
+     "after": 275
+    },
+    {
+     "path": "district_increments.lower[138].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 146,
+     "after": 145
+    },
+    {
+     "path": "district_increments.lower[140].balance_2027_2031.adu_all_types.p90",
+     "before": 848,
+     "after": 847
+    },
+    {
+     "path": "district_increments.lower[141].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.lower[142].balance_2027_2031.adu_all_types.p90",
+     "before": 884,
+     "after": 883
+    },
+    {
+     "path": "district_increments.lower[142].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 240,
+     "after": 239
+    },
+    {
+     "path": "district_increments.lower[143].balance_2027_2031.adu_all_types.p90",
+     "before": 1012,
+     "after": 1011
+    },
+    {
+     "path": "district_increments.lower[143].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 354,
+     "after": 353
+    },
+    {
+     "path": "district_increments.lower[144].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 255,
+     "after": 253
+    },
+    {
+     "path": "district_increments.lower[145].balance_2027_2031.adu_all_types.p90",
+     "before": 851,
+     "after": 849
+    },
+    {
+     "path": "district_increments.lower[145].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 214,
+     "after": 213
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p10",
+     "before": -116,
+     "after": -117
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p50",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p90",
+     "before": 790,
+     "after": 789
+    },
+    {
+     "path": "district_increments.lower[148].balance_2027_2031.adu_all_types.p90",
+     "before": 761,
+     "after": 760
+    },
+    {
+     "path": "district_increments.lower[149].balance_2027_2031.adu_all_types.p50",
+     "before": 266,
+     "after": 265
+    },
+    {
+     "path": "district_increments.lower[149].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 308,
+     "after": 307
+    },
+    {
+     "path": "district_increments.lower[151].balance_2027_2031.adu_all_types.p90",
+     "before": 742,
+     "after": 741
+    },
+    {
+     "path": "district_increments.lower[151].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 210,
+     "after": 209
+    },
+    {
+     "path": "district_increments.lower[152].balance_2027_2031.adu_all_types.p90",
+     "before": 736,
+     "after": 735
+    },
+    {
+     "path": "district_increments.lower[152].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.lower[153].balance_2027_2031.adu_all_types.p90",
+     "before": 748,
+     "after": 747
+    },
+    {
+     "path": "district_increments.lower[154].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[155].balance_2027_2031.adu_all_types.p90",
+     "before": 372,
+     "after": 370
+    },
+    {
+     "path": "district_increments.lower[155].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 278,
+     "after": 277
+    },
+    {
+     "path": "district_increments.lower[156].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 51,
+     "after": 50
+    },
+    {
+     "path": "district_increments.lower[156].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 213,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[157].balance_2027_2031.adu_all_types.p90",
+     "before": 368,
+     "after": 367
+    },
+    {
+     "path": "district_increments.lower[157].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 263,
+     "after": 262
+    },
+    {
+     "path": "district_increments.lower[158].balance_2027_2031.adu_all_types.p90",
+     "before": 420,
+     "after": 419
+    },
+    {
+     "path": "district_increments.lower[158].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 327,
+     "after": 325
+    },
+    {
+     "path": "district_increments.lower[160].balance_2027_2031.adu_all_types.p90",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[164].balance_2027_2031.adu_all_types.p90",
+     "before": 92,
+     "after": 91
+    },
+    {
+     "path": "district_increments.lower[167].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 256,
+     "after": 255
+    },
+    {
+     "path": "district_increments.lower[178].balance_2027_2031.adu_all_types.p90",
+     "before": 918,
+     "after": 917
+    },
+    {
+     "path": "district_increments.lower[178].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 260,
+     "after": 259
+    },
+    {
+     "path": "district_increments.lower[183].balance_2027_2031.adu_all_types.p90",
+     "before": 186,
+     "after": 185
+    },
+    {
+     "path": "district_increments.lower[196].balance_2027_2031.adu_all_types.p50",
+     "before": 258,
+     "after": 257
+    },
+    {
+     "path": "district_increments.upper[004].balance_2027_2031.adu_all_types.p50",
+     "before": 2950,
+     "after": 2949
+    },
+    {
+     "path": "district_increments.upper[004].balance_2027_2031.adu_all_types.p90",
+     "before": 4585,
+     "after": 4584
+    },
+    {
+     "path": "district_increments.upper[004].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 434,
+     "after": 433
+    },
+    {
+     "path": "district_increments.upper[006].balance_2027_2031.adu_all_types.p10",
+     "before": 1576,
+     "after": 1575
+    },
+    {
+     "path": "district_increments.upper[006].balance_2027_2031.adu_all_types.p90",
+     "before": 3696,
+     "after": 3694
+    },
+    {
+     "path": "district_increments.upper[006].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 314,
+     "after": 313
+    },
+    {
+     "path": "district_increments.upper[006].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 926,
+     "after": 924
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p10",
+     "before": -846,
+     "after": -847
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p50",
+     "before": -251,
+     "after": -252
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p90",
+     "before": 616,
+     "after": 615
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p10",
+     "before": 67,
+     "after": 66
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 216,
+     "after": 215
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 573,
+     "after": 570
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p10",
+     "before": 1592,
+     "after": 1591
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p50",
+     "before": 2446,
+     "after": 2445
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p90",
+     "before": 3673,
+     "after": 3670
+    },
+    {
+     "path": "district_increments.upper[010].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 318,
+     "after": 317
+    },
+    {
+     "path": "district_increments.upper[010].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 960,
+     "after": 955
+    },
+    {
+     "path": "district_increments.upper[012].balance_2027_2031.adu_all_types.p50",
+     "before": 927,
+     "after": 926
+    },
+    {
+     "path": "district_increments.upper[012].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.upper[012].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 740,
+     "after": 738
+    },
+    {
+     "path": "district_increments.upper[013].balance_2027_2031.adu_all_types.p90",
+     "before": 3825,
+     "after": 3824
+    },
+    {
+     "path": "district_increments.upper[014].balance_2027_2031.adu_all_types.p10",
+     "before": -2103,
+     "after": -2104
+    },
+    {
+     "path": "district_increments.upper[014].balance_2027_2031.adu_all_types.p90",
+     "before": 339,
+     "after": 338
+    },
+    {
+     "path": "district_increments.upper[015].balance_2027_2031.adu_all_types.p10",
+     "before": 1621,
+     "after": 1620
+    },
+    {
+     "path": "district_increments.upper[015].balance_2027_2031.adu_all_types.p50",
+     "before": 2642,
+     "after": 2641
+    },
+    {
+     "path": "district_increments.upper[015].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.upper[016].balance_2027_2031.adu_all_types.p90",
+     "before": 1567,
+     "after": 1565
+    },
+    {
+     "path": "district_increments.upper[016].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 664,
+     "after": 661
+    },
+    {
+     "path": "district_increments.upper[017].balance_2027_2031.adu_all_types.p10",
+     "before": -273,
+     "after": -274
+    },
+    {
+     "path": "district_increments.upper[017].balance_2027_2031.adu_all_types.p90",
+     "before": 2143,
+     "after": 2142
+    },
+    {
+     "path": "district_increments.upper[017].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 693,
+     "after": 691
+    },
+    {
+     "path": "district_increments.upper[018].balance_2027_2031.adu_all_types.p50",
+     "before": -920,
+     "after": -922
+    },
+    {
+     "path": "district_increments.upper[018].balance_2027_2031.adu_all_types.p90",
+     "before": 965,
+     "after": 964
+    },
+    {
+     "path": "district_increments.upper[018].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 447,
+     "after": 446
+    },
+    {
+     "path": "district_increments.upper[019].balance_2027_2031.adu_all_types.p50",
+     "before": -861,
+     "after": -864
+    },
+    {
+     "path": "district_increments.upper[019].balance_2027_2031.adu_all_types.p90",
+     "before": 1355,
+     "after": 1354
+    },
+    {
+     "path": "district_increments.upper[019].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 850,
+     "after": 845
+    },
+    {
+     "path": "district_increments.upper[020].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.upper[024].balance_2027_2031.adu_all_types.p90",
+     "before": 2176,
+     "after": 2175
+    },
+    {
+     "path": "district_increments.upper[024].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.upper[024].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 610,
+     "after": 609
+    },
+    {
+     "path": "district_increments.upper[025].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 186,
+     "after": 185
+    },
+    {
+     "path": "district_increments.upper[026].balance_2027_2031.adu_all_types.p90",
+     "before": 313,
+     "after": 312
+    },
+    {
+     "path": "district_increments.upper[028].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 284,
+     "after": 283
+    },
+    {
+     "path": "district_increments.upper[029].balance_2027_2031.adu_all_types.p90",
+     "before": 4520,
+     "after": 4519
+    },
+    {
+     "path": "district_increments.upper[029].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 59,
+     "after": 58
+    },
+    {
+     "path": "district_increments.upper[030].balance_2027_2031.adu_all_types.p10",
+     "before": 3826,
+     "after": 3825
+    },
+    {
+     "path": "district_increments.upper[034].balance_2027_2031.adu_all_types.p50",
+     "before": -1595,
+     "after": -1596
+    },
+    {
+     "path": "district_increments.upper[034].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 390,
+     "after": 389
+    },
+    {
+     "path": "district_increments.upper[036].balance_2027_2031.adu_all_types.p10",
+     "before": 726,
+     "after": 725
+    },
+    {
+     "path": "district_increments.upper[036].balance_2027_2031.adu_all_types.p50",
+     "before": 2051,
+     "after": 2052
+    },
+    {
+     "path": "district_increments.upper[038].balance_2027_2031.adu_all_types.p50",
+     "before": 5213,
+     "after": 5212
+    },
+    {
+     "path": "district_increments.upper[039].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 147,
+     "after": 146
+    },
+    {
+     "path": "district_increments.upper[040].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 333,
+     "after": 332
+    },
+    {
+     "path": "district_increments.upper[041].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 109,
+     "after": 108
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p10",
+     "before": -1904,
+     "after": -1906
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p50",
+     "before": -362,
+     "after": -364
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p90",
+     "before": 1660,
+     "after": 1658
+    },
+    {
+     "path": "district_increments.upper[044].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 401,
+     "after": 400
+    },
+    {
+     "path": "district_increments.upper[044].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 1069,
+     "after": 1065
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.increments_five_year.adu_all_types.p10",
+     "before": 3100,
+     "after": 3097
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.increments_five_year.adu_all_types.p50",
+     "before": 5545,
+     "after": 5539
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.increments_five_year.adu_all_types.p90",
+     "before": 9384,
+     "after": 9359
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.with_reform_five_year.adu_all_types.p10",
+     "before": 70793,
+     "after": 70781
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.with_reform_five_year.adu_all_types.p50",
+     "before": 83741,
+     "after": 83731
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.with_reform_five_year.adu_all_types.p90",
+     "before": 105109,
+     "after": 105092
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.increments_five_year.adu_all_types.p10",
+     "before": 4149,
+     "after": 4146
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.increments_five_year.adu_all_types.p50",
+     "before": 7098,
+     "after": 7084
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.increments_five_year.adu_all_types.p90",
+     "before": 11672,
+     "after": 11640
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.with_reform_five_year.adu_all_types.p10",
+     "before": 161663,
+     "after": 161635
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.with_reform_five_year.adu_all_types.p50",
+     "before": 188135,
+     "after": 188115
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.with_reform_five_year.adu_all_types.p90",
+     "before": 232029,
+     "after": 231985
+    },
+    {
+     "path": "economy_conditions.conditions.typical.increments_five_year.adu_all_types.p10",
+     "before": 4149,
+     "after": 4146
+    },
+    {
+     "path": "economy_conditions.conditions.typical.increments_five_year.adu_all_types.p50",
+     "before": 7098,
+     "after": 7084
+    },
+    {
+     "path": "economy_conditions.conditions.typical.increments_five_year.adu_all_types.p90",
+     "before": 11672,
+     "after": 11640
+    },
+    {
+     "path": "economy_conditions.conditions.typical.with_reform_five_year.adu_all_types.p10",
+     "before": 127502,
+     "after": 127482
+    },
+    {
+     "path": "economy_conditions.conditions.typical.with_reform_five_year.adu_all_types.p50",
+     "before": 146106,
+     "after": 146090
+    },
+    {
+     "path": "economy_conditions.conditions.typical.with_reform_five_year.adu_all_types.p90",
+     "before": 177319,
+     "after": 177307
+    }
+   ]
+  },
+  "pa_sb1346": {
+   "label": "SB 1346 (every ADU type on the lots it reaches, plus the 14-day clause), app bundle setting (--economy typical: three economies)",
+   "changed_values": 247,
+   "differences": [
+    {
+     "path": "adu_all_types_scenario.counties[42003].five_year_total.p90",
+     "before": 834,
+     "after": 833
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42011].five_year_total.p90",
+     "before": 452,
+     "after": 451
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42017].five_year_total.p50",
+     "before": 868,
+     "after": 867
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42017].five_year_total.p90",
+     "before": 2174,
+     "after": 2165
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42027].five_year_total.p90",
+     "before": 209,
+     "after": 208
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42029].five_year_total.p50",
+     "before": 753,
+     "after": 751
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42029].five_year_total.p90",
+     "before": 1994,
+     "after": 1984
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42045].five_year_total.p90",
+     "before": 563,
+     "after": 562
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42049].five_year_total.p50",
+     "before": 27,
+     "after": 26
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42061].five_year_total.p90",
+     "before": 28,
+     "after": 27
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42071].five_year_total.p90",
+     "before": 649,
+     "after": 648
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42079].five_year_total.p90",
+     "before": 176,
+     "after": 175
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42091].five_year_total.p50",
+     "before": 968,
+     "after": 966
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42091].five_year_total.p90",
+     "before": 2371,
+     "after": 2363
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42095].five_year_total.p90",
+     "before": 551,
+     "after": 550
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42133].five_year_total.p10",
+     "before": 78,
+     "after": 77
+    },
+    {
+     "path": "adu_all_types_scenario.counties[42133].five_year_total.p90",
+     "before": 464,
+     "after": 463
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[1].p90",
+     "before": 1944,
+     "after": 1942
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p50",
+     "before": 1508,
+     "after": 1507
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[2].p90",
+     "before": 2622,
+     "after": 2618
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p10",
+     "before": 1072,
+     "after": 1071
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p50",
+     "before": 1822,
+     "after": 1819
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[3].p90",
+     "before": 2944,
+     "after": 2935
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p10",
+     "before": 1192,
+     "after": 1190
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p50",
+     "before": 1989,
+     "after": 1983
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.by_year[4].p90",
+     "before": 3104,
+     "after": 3088
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p10",
+     "before": 4053,
+     "after": 4050
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p50",
+     "before": 6935,
+     "after": 6924
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.p90",
+     "before": 11416,
+     "after": 11389
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p05",
+     "before": 3460,
+     "after": 3456
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p10",
+     "before": 4053,
+     "after": 4050
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p15",
+     "before": 4492,
+     "after": 4489
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p20",
+     "before": 4874,
+     "after": 4867
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p25",
+     "before": 5262,
+     "after": 5255
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p30",
+     "before": 5595,
+     "after": 5586
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p35",
+     "before": 5955,
+     "after": 5944
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p40",
+     "before": 6249,
+     "after": 6240
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p45",
+     "before": 6592,
+     "after": 6579
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p50",
+     "before": 6935,
+     "after": 6924
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p55",
+     "before": 7284,
+     "after": 7271
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p60",
+     "before": 7652,
+     "after": 7638
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p65",
+     "before": 8018,
+     "after": 8005
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p70",
+     "before": 8518,
+     "after": 8500
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p75",
+     "before": 9041,
+     "after": 9022
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p80",
+     "before": 9639,
+     "after": 9613
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p85",
+     "before": 10420,
+     "after": 10381
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p90",
+     "before": 11416,
+     "after": 11389
+    },
+    {
+     "path": "adu_all_types_scenario.increment_vs_baseline.five_year_total.quantiles.p95",
+     "before": 12935,
+     "after": 12888
+    },
+    {
+     "path": "adu_all_types_scenario.method",
+     "before": "The ADU benchmark (detached, at least 600 sq ft) plus the ADU-types variant (D-076, E-053), summed draw by draw per county and year. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum counts each type once. Sensitivity panel and decisive assumption: the detached benchmark's.",
+     "after": "The ADU benchmark (detached, at least 600 sq ft) and the ADU-types variant (D-076, E-053) on one shared lot ledger per county and draw (D-288, Phase B; model/src/siteInventory.ts): every lot is counted once and takes at most one ADU; each type keeps its own production rate and competes for the untouched lots it can use (detached and attached additions on lots with room, conversions on the share of eligible lots where each is possible, independent of room and of each other), with no payoff ranking. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so each type is counted once. Until D-288 the types were summed draw by draw (D-175). Sensitivity panel and decisive assumption: the detached benchmark's."
+    },
+    {
+     "path": "adu_all_types_scenario.notes[0]",
+     "before": "All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175).",
+     "after": "All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175)."
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p10",
+     "before": 438,
+     "after": 437
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p50",
+     "before": 833,
+     "after": 831
+    },
+    {
+     "path": "adu_all_types_scenario.parts.attached_addition.p90",
+     "before": 1499,
+     "after": 1494
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p10",
+     "before": 1786,
+     "after": 1784
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p50",
+     "before": 3263,
+     "after": 3259
+    },
+    {
+     "path": "adu_all_types_scenario.parts.detached.p90",
+     "before": 5592,
+     "after": 5584
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p10",
+     "before": 1107,
+     "after": 1105
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p50",
+     "before": 1955,
+     "after": 1952
+    },
+    {
+     "path": "adu_all_types_scenario.parts.garage_conversion.p90",
+     "before": 3331,
+     "after": 3322
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p50",
+     "before": 793,
+     "after": 791
+    },
+    {
+     "path": "adu_all_types_scenario.parts.interior_conversion_or_junior_adu.p90",
+     "before": 1379,
+     "after": 1375
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p10",
+     "before": "<absent>",
+     "after": 437
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p50",
+     "before": "<absent>",
+     "after": 831
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total.p90",
+     "before": "<absent>",
+     "after": 1494
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p10",
+     "before": "<absent>",
+     "after": 1784
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p50",
+     "before": "<absent>",
+     "after": 3259
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total.p90",
+     "before": "<absent>",
+     "after": 5584
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p10",
+     "before": "<absent>",
+     "after": 1105
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p50",
+     "before": "<absent>",
+     "after": 1952
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total.p90",
+     "before": "<absent>",
+     "after": 3322
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p10",
+     "before": "<absent>",
+     "after": 443
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p50",
+     "before": "<absent>",
+     "after": 791
+    },
+    {
+     "path": "adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total.p90",
+     "before": "<absent>",
+     "after": 1375
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p10",
+     "before": "<absent>",
+     "after": 438
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p50",
+     "before": "<absent>",
+     "after": 833
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.attached_addition.p90",
+     "before": "<absent>",
+     "after": 1499
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p10",
+     "before": "<absent>",
+     "after": 1786
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p50",
+     "before": "<absent>",
+     "after": 3263
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.detached.p90",
+     "before": "<absent>",
+     "after": 5592
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p10",
+     "before": "<absent>",
+     "after": 1107
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p50",
+     "before": "<absent>",
+     "after": 1955
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.garage_conversion.p90",
+     "before": "<absent>",
+     "after": 3331
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p10",
+     "before": "<absent>",
+     "after": 443
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p50",
+     "before": "<absent>",
+     "after": 793
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.interior_conversion_or_junior_adu.p90",
+     "before": "<absent>",
+     "after": 1379
+    },
+    {
+     "path": "adu_all_types_scenario.parts_standalone.note",
+     "before": "<absent>",
+     "after": "each type run alone (its own lots), for comparison; the package does not add these"
+    },
+    {
+     "path": "district_increments.checks.median_district_relative_width_over_state.lower:adu_all_types",
+     "before": 3.726,
+     "after": 3.725
+    },
+    {
+     "path": "district_increments.lower[008].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 81,
+     "after": 80
+    },
+    {
+     "path": "district_increments.lower[013].balance_2027_2031.adu_all_types.p10",
+     "before": -641,
+     "after": -642
+    },
+    {
+     "path": "district_increments.lower[013].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 257,
+     "after": 256
+    },
+    {
+     "path": "district_increments.lower[018].balance_2027_2031.adu_all_types.p90",
+     "before": 883,
+     "after": 882
+    },
+    {
+     "path": "district_increments.lower[018].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 247,
+     "after": 246
+    },
+    {
+     "path": "district_increments.lower[026].balance_2027_2031.adu_all_types.p90",
+     "before": 480,
+     "after": 479
+    },
+    {
+     "path": "district_increments.lower[026].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 107,
+     "after": 106
+    },
+    {
+     "path": "district_increments.lower[026].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 400,
+     "after": 398
+    },
+    {
+     "path": "district_increments.lower[027].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 41,
+     "after": 42
+    },
+    {
+     "path": "district_increments.lower[029].balance_2027_2031.adu_all_types.p90",
+     "before": 941,
+     "after": 940
+    },
+    {
+     "path": "district_increments.lower[029].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 289,
+     "after": 287
+    },
+    {
+     "path": "district_increments.lower[031].balance_2027_2031.adu_all_types.p90",
+     "before": 922,
+     "after": 921
+    },
+    {
+     "path": "district_increments.lower[031].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 245,
+     "after": 244
+    },
+    {
+     "path": "district_increments.lower[037].balance_2027_2031.adu_all_types.p90",
+     "before": 1056,
+     "after": 1055
+    },
+    {
+     "path": "district_increments.lower[043].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 78,
+     "after": 77
+    },
+    {
+     "path": "district_increments.lower[044].balance_2027_2031.adu_all_types.p90",
+     "before": 2040,
+     "after": 2039
+    },
+    {
+     "path": "district_increments.lower[048].balance_2027_2031.adu_all_types.p90",
+     "before": 1388,
+     "after": 1387
+    },
+    {
+     "path": "district_increments.lower[053].balance_2027_2031.adu_all_types.p50",
+     "before": 220,
+     "after": 219
+    },
+    {
+     "path": "district_increments.lower[053].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 178,
+     "after": 177
+    },
+    {
+     "path": "district_increments.lower[054].balance_2027_2031.adu_all_types.p10",
+     "before": -122,
+     "after": -124
+    },
+    {
+     "path": "district_increments.lower[054].balance_2027_2031.adu_all_types.p90",
+     "before": 720,
+     "after": 718
+    },
+    {
+     "path": "district_increments.lower[061].balance_2027_2031.adu_all_types.p50",
+     "before": 227,
+     "after": 226
+    },
+    {
+     "path": "district_increments.lower[061].balance_2027_2031.adu_all_types.p90",
+     "before": 763,
+     "after": 762
+    },
+    {
+     "path": "district_increments.lower[061].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 216,
+     "after": 215
+    },
+    {
+     "path": "district_increments.lower[070].balance_2027_2031.adu_all_types.p90",
+     "before": 800,
+     "after": 799
+    },
+    {
+     "path": "district_increments.lower[074].balance_2027_2031.adu_all_types.p10",
+     "before": -663,
+     "after": -664
+    },
+    {
+     "path": "district_increments.lower[074].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 230,
+     "after": 229
+    },
+    {
+     "path": "district_increments.lower[081].balance_2027_2031.adu_all_types.p10",
+     "before": 812,
+     "after": 811
+    },
+    {
+     "path": "district_increments.lower[086].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 52,
+     "after": 51
+    },
+    {
+     "path": "district_increments.lower[087].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 138,
+     "after": 137
+    },
+    {
+     "path": "district_increments.lower[088].balance_2027_2031.adu_all_types.p10",
+     "before": -1438,
+     "after": -1439
+    },
+    {
+     "path": "district_increments.lower[089].balance_2027_2031.adu_all_types.p50",
+     "before": 937,
+     "after": 936
+    },
+    {
+     "path": "district_increments.lower[089].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 26,
+     "after": 27
+    },
+    {
+     "path": "district_increments.lower[092].balance_2027_2031.adu_all_types.p10",
+     "before": -185,
+     "after": -186
+    },
+    {
+     "path": "district_increments.lower[092].balance_2027_2031.adu_all_types.p50",
+     "before": 257,
+     "after": 258
+    },
+    {
+     "path": "district_increments.lower[094].balance_2027_2031.adu_all_types.p10",
+     "before": -178,
+     "after": -179
+    },
+    {
+     "path": "district_increments.lower[096].balance_2027_2031.adu_all_types.p90",
+     "before": 1010,
+     "after": 1009
+    },
+    {
+     "path": "district_increments.lower[105].balance_2027_2031.adu_all_types.p10",
+     "before": 405,
+     "after": 404
+    },
+    {
+     "path": "district_increments.lower[105].balance_2027_2031.adu_all_types.p90",
+     "before": 1035,
+     "after": 1034
+    },
+    {
+     "path": "district_increments.lower[113].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 20,
+     "after": 21
+    },
+    {
+     "path": "district_increments.lower[129].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 80,
+     "after": 79
+    },
+    {
+     "path": "district_increments.lower[130].balance_2027_2031.adu_all_types.p90",
+     "before": -170,
+     "after": -171
+    },
+    {
+     "path": "district_increments.lower[131].balance_2027_2031.adu_all_types.p10",
+     "before": -307,
+     "after": -308
+    },
+    {
+     "path": "district_increments.lower[134].balance_2027_2031.adu_all_types.p90",
+     "before": 85,
+     "after": 84
+    },
+    {
+     "path": "district_increments.lower[138].balance_2027_2031.adu_all_types.p90",
+     "before": 276,
+     "after": 275
+    },
+    {
+     "path": "district_increments.lower[138].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 146,
+     "after": 145
+    },
+    {
+     "path": "district_increments.lower[140].balance_2027_2031.adu_all_types.p90",
+     "before": 848,
+     "after": 847
+    },
+    {
+     "path": "district_increments.lower[141].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.lower[142].balance_2027_2031.adu_all_types.p90",
+     "before": 884,
+     "after": 883
+    },
+    {
+     "path": "district_increments.lower[142].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 240,
+     "after": 239
+    },
+    {
+     "path": "district_increments.lower[143].balance_2027_2031.adu_all_types.p90",
+     "before": 1012,
+     "after": 1011
+    },
+    {
+     "path": "district_increments.lower[143].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 354,
+     "after": 353
+    },
+    {
+     "path": "district_increments.lower[144].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 255,
+     "after": 253
+    },
+    {
+     "path": "district_increments.lower[145].balance_2027_2031.adu_all_types.p90",
+     "before": 851,
+     "after": 849
+    },
+    {
+     "path": "district_increments.lower[145].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 214,
+     "after": 213
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p10",
+     "before": -116,
+     "after": -117
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p50",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.lower[147].balance_2027_2031.adu_all_types.p90",
+     "before": 790,
+     "after": 789
+    },
+    {
+     "path": "district_increments.lower[148].balance_2027_2031.adu_all_types.p90",
+     "before": 761,
+     "after": 760
+    },
+    {
+     "path": "district_increments.lower[149].balance_2027_2031.adu_all_types.p50",
+     "before": 266,
+     "after": 265
+    },
+    {
+     "path": "district_increments.lower[149].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 308,
+     "after": 307
+    },
+    {
+     "path": "district_increments.lower[151].balance_2027_2031.adu_all_types.p90",
+     "before": 742,
+     "after": 741
+    },
+    {
+     "path": "district_increments.lower[151].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 210,
+     "after": 209
+    },
+    {
+     "path": "district_increments.lower[152].balance_2027_2031.adu_all_types.p90",
+     "before": 736,
+     "after": 735
+    },
+    {
+     "path": "district_increments.lower[152].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.lower[153].balance_2027_2031.adu_all_types.p90",
+     "before": 748,
+     "after": 747
+    },
+    {
+     "path": "district_increments.lower[154].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[155].balance_2027_2031.adu_all_types.p90",
+     "before": 372,
+     "after": 370
+    },
+    {
+     "path": "district_increments.lower[155].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 278,
+     "after": 277
+    },
+    {
+     "path": "district_increments.lower[156].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 51,
+     "after": 50
+    },
+    {
+     "path": "district_increments.lower[156].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 213,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[157].balance_2027_2031.adu_all_types.p90",
+     "before": 368,
+     "after": 367
+    },
+    {
+     "path": "district_increments.lower[157].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 263,
+     "after": 262
+    },
+    {
+     "path": "district_increments.lower[158].balance_2027_2031.adu_all_types.p90",
+     "before": 420,
+     "after": 419
+    },
+    {
+     "path": "district_increments.lower[158].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 327,
+     "after": 325
+    },
+    {
+     "path": "district_increments.lower[160].balance_2027_2031.adu_all_types.p90",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.lower[164].balance_2027_2031.adu_all_types.p90",
+     "before": 92,
+     "after": 91
+    },
+    {
+     "path": "district_increments.lower[167].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 256,
+     "after": 255
+    },
+    {
+     "path": "district_increments.lower[178].balance_2027_2031.adu_all_types.p90",
+     "before": 918,
+     "after": 917
+    },
+    {
+     "path": "district_increments.lower[178].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 260,
+     "after": 259
+    },
+    {
+     "path": "district_increments.lower[183].balance_2027_2031.adu_all_types.p90",
+     "before": 186,
+     "after": 185
+    },
+    {
+     "path": "district_increments.lower[196].balance_2027_2031.adu_all_types.p50",
+     "before": 258,
+     "after": 257
+    },
+    {
+     "path": "district_increments.upper[004].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 430,
+     "after": 428
+    },
+    {
+     "path": "district_increments.upper[006].balance_2027_2031.adu_all_types.p10",
+     "before": 1576,
+     "after": 1575
+    },
+    {
+     "path": "district_increments.upper[006].balance_2027_2031.adu_all_types.p90",
+     "before": 3696,
+     "after": 3694
+    },
+    {
+     "path": "district_increments.upper[006].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 314,
+     "after": 313
+    },
+    {
+     "path": "district_increments.upper[006].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 926,
+     "after": 924
+    },
+    {
+     "path": "district_increments.upper[007].balance_2027_2031.adu_all_types.p50",
+     "before": 3984,
+     "after": 3983
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p10",
+     "before": -846,
+     "after": -847
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p50",
+     "before": -251,
+     "after": -252
+    },
+    {
+     "path": "district_increments.upper[009].balance_2027_2031.adu_all_types.p90",
+     "before": 616,
+     "after": 615
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p10",
+     "before": 67,
+     "after": 66
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 216,
+     "after": 215
+    },
+    {
+     "path": "district_increments.upper[009].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 573,
+     "after": 570
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p10",
+     "before": 1592,
+     "after": 1591
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p50",
+     "before": 2446,
+     "after": 2445
+    },
+    {
+     "path": "district_increments.upper[010].balance_2027_2031.adu_all_types.p90",
+     "before": 3673,
+     "after": 3670
+    },
+    {
+     "path": "district_increments.upper[010].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 318,
+     "after": 317
+    },
+    {
+     "path": "district_increments.upper[010].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 960,
+     "after": 955
+    },
+    {
+     "path": "district_increments.upper[012].balance_2027_2031.adu_all_types.p50",
+     "before": 927,
+     "after": 926
+    },
+    {
+     "path": "district_increments.upper[012].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 239,
+     "after": 238
+    },
+    {
+     "path": "district_increments.upper[012].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 740,
+     "after": 738
+    },
+    {
+     "path": "district_increments.upper[013].balance_2027_2031.adu_all_types.p90",
+     "before": 3825,
+     "after": 3824
+    },
+    {
+     "path": "district_increments.upper[014].balance_2027_2031.adu_all_types.p10",
+     "before": -2103,
+     "after": -2104
+    },
+    {
+     "path": "district_increments.upper[014].balance_2027_2031.adu_all_types.p90",
+     "before": 339,
+     "after": 338
+    },
+    {
+     "path": "district_increments.upper[015].balance_2027_2031.adu_all_types.p10",
+     "before": 1621,
+     "after": 1620
+    },
+    {
+     "path": "district_increments.upper[015].balance_2027_2031.adu_all_types.p50",
+     "before": 2642,
+     "after": 2641
+    },
+    {
+     "path": "district_increments.upper[015].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.upper[016].balance_2027_2031.adu_all_types.p90",
+     "before": 1567,
+     "after": 1565
+    },
+    {
+     "path": "district_increments.upper[016].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 664,
+     "after": 661
+    },
+    {
+     "path": "district_increments.upper[017].balance_2027_2031.adu_all_types.p10",
+     "before": -273,
+     "after": -274
+    },
+    {
+     "path": "district_increments.upper[017].balance_2027_2031.adu_all_types.p90",
+     "before": 2143,
+     "after": 2142
+    },
+    {
+     "path": "district_increments.upper[017].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 693,
+     "after": 691
+    },
+    {
+     "path": "district_increments.upper[018].balance_2027_2031.adu_all_types.p50",
+     "before": -920,
+     "after": -922
+    },
+    {
+     "path": "district_increments.upper[018].balance_2027_2031.adu_all_types.p90",
+     "before": 965,
+     "after": 964
+    },
+    {
+     "path": "district_increments.upper[018].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 447,
+     "after": 446
+    },
+    {
+     "path": "district_increments.upper[019].balance_2027_2031.adu_all_types.p50",
+     "before": -861,
+     "after": -864
+    },
+    {
+     "path": "district_increments.upper[019].balance_2027_2031.adu_all_types.p90",
+     "before": 1355,
+     "after": 1354
+    },
+    {
+     "path": "district_increments.upper[019].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 850,
+     "after": 845
+    },
+    {
+     "path": "district_increments.upper[020].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 275,
+     "after": 274
+    },
+    {
+     "path": "district_increments.upper[024].balance_2027_2031.adu_all_types.p90",
+     "before": 2176,
+     "after": 2175
+    },
+    {
+     "path": "district_increments.upper[024].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 212,
+     "after": 211
+    },
+    {
+     "path": "district_increments.upper[024].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 610,
+     "after": 609
+    },
+    {
+     "path": "district_increments.upper[025].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 186,
+     "after": 185
+    },
+    {
+     "path": "district_increments.upper[026].balance_2027_2031.adu_all_types.p90",
+     "before": 313,
+     "after": 312
+    },
+    {
+     "path": "district_increments.upper[028].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 284,
+     "after": 283
+    },
+    {
+     "path": "district_increments.upper[029].balance_2027_2031.adu_all_types.p90",
+     "before": 4520,
+     "after": 4519
+    },
+    {
+     "path": "district_increments.upper[029].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 59,
+     "after": 58
+    },
+    {
+     "path": "district_increments.upper[030].balance_2027_2031.adu_all_types.p10",
+     "before": 3826,
+     "after": 3825
+    },
+    {
+     "path": "district_increments.upper[034].balance_2027_2031.adu_all_types.p50",
+     "before": -1595,
+     "after": -1596
+    },
+    {
+     "path": "district_increments.upper[034].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 390,
+     "after": 389
+    },
+    {
+     "path": "district_increments.upper[036].balance_2027_2031.adu_all_types.p10",
+     "before": 726,
+     "after": 725
+    },
+    {
+     "path": "district_increments.upper[036].balance_2027_2031.adu_all_types.p50",
+     "before": 2051,
+     "after": 2052
+    },
+    {
+     "path": "district_increments.upper[038].balance_2027_2031.adu_all_types.p50",
+     "before": 5194,
+     "after": 5193
+    },
+    {
+     "path": "district_increments.upper[039].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 147,
+     "after": 146
+    },
+    {
+     "path": "district_increments.upper[040].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 333,
+     "after": 332
+    },
+    {
+     "path": "district_increments.upper[041].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 109,
+     "after": 108
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p10",
+     "before": -1904,
+     "after": -1906
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p50",
+     "before": -362,
+     "after": -364
+    },
+    {
+     "path": "district_increments.upper[044].balance_2027_2031.adu_all_types.p90",
+     "before": 1660,
+     "after": 1658
+    },
+    {
+     "path": "district_increments.upper[044].homes_added_five_year.adu_all_types.homes_added_five_year.p50",
+     "before": 401,
+     "after": 400
+    },
+    {
+     "path": "district_increments.upper[044].homes_added_five_year.adu_all_types.homes_added_five_year.p90",
+     "before": 1069,
+     "after": 1065
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.increments_five_year.adu_all_types.p10",
+     "before": 3035,
+     "after": 3033
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.increments_five_year.adu_all_types.p50",
+     "before": 5420,
+     "after": 5413
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.increments_five_year.adu_all_types.p90",
+     "before": 9170,
+     "after": 9149
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.with_reform_five_year.adu_all_types.p10",
+     "before": 70647,
+     "after": 70642
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.with_reform_five_year.adu_all_types.p50",
+     "before": 83609,
+     "after": 83601
+    },
+    {
+     "path": "economy_conditions.conditions.downturn.with_reform_five_year.adu_all_types.p90",
+     "before": 104955,
+     "after": 104937
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.increments_five_year.adu_all_types.p10",
+     "before": 4053,
+     "after": 4050
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.increments_five_year.adu_all_types.p50",
+     "before": 6935,
+     "after": 6924
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.increments_five_year.adu_all_types.p90",
+     "before": 11416,
+     "after": 11389
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.with_reform_five_year.adu_all_types.p10",
+     "before": 161475,
+     "after": 161465
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.with_reform_five_year.adu_all_types.p50",
+     "before": 187982,
+     "after": 187958
+    },
+    {
+     "path": "economy_conditions.conditions.expansion.with_reform_five_year.adu_all_types.p90",
+     "before": 231839,
+     "after": 231820
+    },
+    {
+     "path": "economy_conditions.conditions.typical.increments_five_year.adu_all_types.p10",
+     "before": 4053,
+     "after": 4050
+    },
+    {
+     "path": "economy_conditions.conditions.typical.increments_five_year.adu_all_types.p50",
+     "before": 6935,
+     "after": 6924
+    },
+    {
+     "path": "economy_conditions.conditions.typical.increments_five_year.adu_all_types.p90",
+     "before": 11416,
+     "after": 11389
+    },
+    {
+     "path": "economy_conditions.conditions.typical.with_reform_five_year.adu_all_types.p10",
+     "before": 127358,
+     "after": 127343
+    },
+    {
+     "path": "economy_conditions.conditions.typical.with_reform_five_year.adu_all_types.p50",
+     "before": 145941,
+     "after": 145924
+    },
+    {
+     "path": "economy_conditions.conditions.typical.with_reform_five_year.adu_all_types.p90",
+     "before": 177081,
+     "after": 177061
+    }
+   ]
+  }
+ },
+ "all_states_all_types_live_1000_draws": {
+  "about": "every state with --live (1,000 draws, the judge sweep's setting) and --adu-headline all_types; diagnostic scale, not published figures",
+  "states": {
+   "01": {
+    "all_types_five_year_before": {
+     "p10": 2233,
+     "p50": 3683,
+     "p90": 5927
+    },
+    "all_types_five_year_after": {
+     "p10": 2232,
+     "p50": 3680,
+     "p90": 5910
+    },
+    "p50_change_pct": -0.08,
+    "changed_values": 119,
+    "changes_outside_all_types_and_districts": []
+   },
+   "02": {
+    "all_types_five_year_before": {
+     "p10": 241,
+     "p50": 427,
+     "p90": 729
+    },
+    "all_types_five_year_after": {
+     "p10": 240,
+     "p50": 427,
+     "p90": 728
+    },
+    "p50_change_pct": 0.0,
+    "changed_values": 37,
+    "changes_outside_all_types_and_districts": []
+   },
+   "04": {
+    "all_types_five_year_before": {
+     "p10": 3584,
+     "p50": 7387,
+     "p90": 15616
+    },
+    "all_types_five_year_after": {
+     "p10": 3582,
+     "p50": 7379,
+     "p90": 15571
+    },
+    "p50_change_pct": -0.11,
+    "changed_values": 192,
+    "changes_outside_all_types_and_districts": []
+   },
+   "05": {
+    "all_types_five_year_before": {
+     "p10": 1260,
+     "p50": 2132,
+     "p90": 3467
+    },
+    "all_types_five_year_after": {
+     "p10": 1260,
+     "p50": 2130,
+     "p90": 3462
+    },
+    "p50_change_pct": -0.09,
+    "changed_values": 98,
+    "changes_outside_all_types_and_districts": []
+   },
+   "06": {
+    "all_types_five_year_before": {
+     "p10": 65317,
+     "p50": 90200,
+     "p90": 120934
+    },
+    "all_types_five_year_after": {
+     "p10": 65108,
+     "p50": 89819,
+     "p90": 120227
+    },
+    "p50_change_pct": -0.42,
+    "changed_values": 726,
+    "changes_outside_all_types_and_districts": []
+   },
+   "08": {
+    "all_types_five_year_before": {
+     "p10": 3515,
+     "p50": 5652,
+     "p90": 9331
+    },
+    "all_types_five_year_after": {
+     "p10": 3513,
+     "p50": 5643,
+     "p90": 9301
+    },
+    "p50_change_pct": -0.16,
+    "changed_values": 194,
+    "changes_outside_all_types_and_districts": []
+   },
+   "09": {
+    "all_types_five_year_before": {
+     "p10": 1051,
+     "p50": 2085,
+     "p90": 3833
+    },
+    "all_types_five_year_after": {
+     "p10": 1050,
+     "p50": 2083,
+     "p90": 3826
+    },
+    "p50_change_pct": -0.1,
+    "changed_values": 100,
+    "changes_outside_all_types_and_districts": []
+   },
+   "10": {
+    "all_types_five_year_before": {
+     "p10": 661,
+     "p50": 1283,
+     "p90": 2520
+    },
+    "all_types_five_year_after": {
+     "p10": 661,
+     "p50": 1280,
+     "p90": 2513
+    },
+    "p50_change_pct": -0.23,
+    "changed_values": 105,
+    "changes_outside_all_types_and_districts": []
+   },
+   "11": {
+    "all_types_five_year_before": {
+     "p10": 48,
+     "p50": 114,
+     "p90": 273
+    },
+    "all_types_five_year_after": {
+     "p10": 48,
+     "p50": 114,
+     "p90": 273
+    },
+    "p50_change_pct": 0.0,
+    "changed_values": 26,
+    "changes_outside_all_types_and_districts": []
+   },
+   "12": {
+    "all_types_five_year_before": {
+     "p10": 10018,
+     "p50": 16727,
+     "p90": 26810
+    },
+    "all_types_five_year_after": {
+     "p10": 10013,
+     "p50": 16700,
+     "p90": 26755
+    },
+    "p50_change_pct": -0.16,
+    "changed_values": 346,
+    "changes_outside_all_types_and_districts": []
+   },
+   "13": {
+    "all_types_five_year_before": {
+     "p10": 6355,
+     "p50": 10303,
+     "p90": 16468
+    },
+    "all_types_five_year_after": {
+     "p10": 6349,
+     "p50": 10289,
+     "p90": 16432
+    },
+    "p50_change_pct": -0.14,
+    "changed_values": 307,
+    "changes_outside_all_types_and_districts": []
+   },
+   "15": {
+    "all_types_five_year_before": {
+     "p10": 349,
+     "p50": 747,
+     "p90": 1674
+    },
+    "all_types_five_year_after": {
+     "p10": 349,
+     "p50": 747,
+     "p90": 1671
+    },
+    "p50_change_pct": 0.0,
+    "changed_values": 51,
+    "changes_outside_all_types_and_districts": []
+   },
+   "16": {
+    "all_types_five_year_before": {
+     "p10": 1024,
+     "p50": 1769,
+     "p90": 3163
+    },
+    "all_types_five_year_after": {
+     "p10": 1023,
+     "p50": 1767,
+     "p90": 3157
+    },
+    "p50_change_pct": -0.11,
+    "changed_values": 108,
+    "changes_outside_all_types_and_districts": []
+   },
+   "17": {
+    "all_types_five_year_before": {
+     "p10": 2813,
+     "p50": 5687,
+     "p90": 10683
+    },
+    "all_types_five_year_after": {
+     "p10": 2811,
+     "p50": 5681,
+     "p90": 10669
+    },
+    "p50_change_pct": -0.11,
+    "changed_values": 164,
+    "changes_outside_all_types_and_districts": []
+   },
+   "18": {
+    "all_types_five_year_before": {
+     "p10": 2390,
+     "p50": 4410,
+     "p90": 7346
+    },
+    "all_types_five_year_after": {
+     "p10": 2389,
+     "p50": 4407,
+     "p90": 7335
+    },
+    "p50_change_pct": -0.07,
+    "changed_values": 136,
+    "changes_outside_all_types_and_districts": []
+   },
+   "19": {
+    "all_types_five_year_before": {
+     "p10": 662,
+     "p50": 1447,
+     "p90": 2738
+    },
+    "all_types_five_year_after": {
+     "p10": 662,
+     "p50": 1446,
+     "p90": 2735
+    },
+    "p50_change_pct": -0.07,
+    "changed_values": 65,
+    "changes_outside_all_types_and_districts": []
+   },
+   "20": {
+    "all_types_five_year_before": {
+     "p10": 825,
+     "p50": 1784,
+     "p90": 3426
+    },
+    "all_types_five_year_after": {
+     "p10": 825,
+     "p50": 1783,
+     "p90": 3419
+    },
+    "p50_change_pct": -0.06,
+    "changed_values": 81,
+    "changes_outside_all_types_and_districts": []
+   },
+   "21": {
+    "all_types_five_year_before": {
+     "p10": 1811,
+     "p50": 2969,
+     "p90": 4919
+    },
+    "all_types_five_year_after": {
+     "p10": 1810,
+     "p50": 2967,
+     "p90": 4912
+    },
+    "p50_change_pct": -0.07,
+    "changed_values": 122,
+    "changes_outside_all_types_and_districts": []
+   },
+   "22": {
+    "all_types_five_year_before": {
+     "p10": 1569,
+     "p50": 2624,
+     "p90": 4339
+    },
+    "all_types_five_year_after": {
+     "p10": 1568,
+     "p50": 2622,
+     "p90": 4332
+    },
+    "p50_change_pct": -0.08,
+    "changed_values": 109,
+    "changes_outside_all_types_and_districts": []
+   },
+   "23": {
+    "all_types_five_year_before": {
+     "p10": 555,
+     "p50": 984,
+     "p90": 1729
+    },
+    "all_types_five_year_after": {
+     "p10": 555,
+     "p50": 983,
+     "p90": 1727
+    },
+    "p50_change_pct": -0.1,
+    "changed_values": 50,
+    "changes_outside_all_types_and_districts": []
+   },
+   "24": {
+    "all_types_five_year_before": {
+     "p10": 3713,
+     "p50": 6147,
+     "p90": 10026
+    },
+    "all_types_five_year_after": {
+     "p10": 3708,
+     "p50": 6135,
+     "p90": 9994
+    },
+    "p50_change_pct": -0.2,
+    "changed_values": 229,
+    "changes_outside_all_types_and_districts": []
+   },
+   "25": {
+    "all_types_five_year_before": {
+     "p10": 2108,
+     "p50": 3863,
+     "p90": 7077
+    },
+    "all_types_five_year_after": {
+     "p10": 2107,
+     "p50": 3859,
+     "p90": 7055
+    },
+    "p50_change_pct": -0.1,
+    "changed_values": 152,
+    "changes_outside_all_types_and_districts": []
+   },
+   "26": {
+    "all_types_five_year_before": {
+     "p10": 3870,
+     "p50": 6948,
+     "p90": 11947
+    },
+    "all_types_five_year_after": {
+     "p10": 3868,
+     "p50": 6942,
+     "p90": 11912
+    },
+    "p50_change_pct": -0.09,
+    "changed_values": 207,
+    "changes_outside_all_types_and_districts": []
+   },
+   "27": {
+    "all_types_five_year_before": {
+     "p10": 1759,
+     "p50": 3258,
+     "p90": 5664
+    },
+    "all_types_five_year_after": {
+     "p10": 1758,
+     "p50": 3256,
+     "p90": 5652
+    },
+    "p50_change_pct": -0.06,
+    "changed_values": 120,
+    "changes_outside_all_types_and_districts": []
+   },
+   "28": {
+    "all_types_five_year_before": {
+     "p10": 1459,
+     "p50": 2362,
+     "p90": 3674
+    },
+    "all_types_five_year_after": {
+     "p10": 1457,
+     "p50": 2359,
+     "p90": 3666
+    },
+    "p50_change_pct": -0.13,
+    "changed_values": 99,
+    "changes_outside_all_types_and_districts": []
+   },
+   "29": {
+    "all_types_five_year_before": {
+     "p10": 1830,
+     "p50": 3488,
+     "p90": 6200
+    },
+    "all_types_five_year_after": {
+     "p10": 1830,
+     "p50": 3486,
+     "p90": 6191
+    },
+    "p50_change_pct": -0.06,
+    "changed_values": 104,
+    "changes_outside_all_types_and_districts": []
+   },
+   "30": {
+    "all_types_five_year_before": {
+     "p10": 455,
+     "p50": 812,
+     "p90": 1404
+    },
+    "all_types_five_year_after": {
+     "p10": 455,
+     "p50": 811,
+     "p90": 1399
+    },
+    "p50_change_pct": -0.12,
+    "changed_values": 64,
+    "changes_outside_all_types_and_districts": []
+   },
+   "31": {
+    "all_types_five_year_before": {
+     "p10": 615,
+     "p50": 1197,
+     "p90": 2300
+    },
+    "all_types_five_year_after": {
+     "p10": 615,
+     "p50": 1196,
+     "p90": 2297
+    },
+    "p50_change_pct": -0.08,
+    "changed_values": 56,
+    "changes_outside_all_types_and_districts": []
+   },
+   "32": {
+    "all_types_five_year_before": {
+     "p10": 1571,
+     "p50": 3302,
+     "p90": 6610
+    },
+    "all_types_five_year_after": {
+     "p10": 1570,
+     "p50": 3297,
+     "p90": 6591
+    },
+    "p50_change_pct": -0.15,
+    "changed_values": 145,
+    "changes_outside_all_types_and_districts": []
+   },
+   "33": {
+    "all_types_five_year_before": {
+     "p10": 28,
+     "p50": 48,
+     "p90": 90
+    },
+    "all_types_five_year_after": {
+     "p10": 28,
+     "p50": 48,
+     "p90": 90
+    },
+    "p50_change_pct": 0.0,
+    "changed_values": 17,
+    "changes_outside_all_types_and_districts": []
+   },
+   "34": {
+    "all_types_five_year_before": {
+     "p10": 5332,
+     "p50": 8711,
+     "p90": 14497
+    },
+    "all_types_five_year_after": {
+     "p10": 5326,
+     "p50": 8697,
+     "p90": 14441
+    },
+    "p50_change_pct": -0.16,
+    "changed_values": 256,
+    "changes_outside_all_types_and_districts": []
+   },
+   "35": {
+    "all_types_five_year_before": {
+     "p10": 809,
+     "p50": 1511,
+     "p90": 2719
+    },
+    "all_types_five_year_after": {
+     "p10": 808,
+     "p50": 1507,
+     "p90": 2715
+    },
+    "p50_change_pct": -0.26,
+    "changed_values": 82,
+    "changes_outside_all_types_and_districts": []
+   },
+   "36": {
+    "all_types_five_year_before": {
+     "p10": 3709,
+     "p50": 7174,
+     "p90": 12874
+    },
+    "all_types_five_year_after": {
+     "p10": 3706,
+     "p50": 7165,
+     "p90": 12853
+    },
+    "p50_change_pct": -0.13,
+    "changed_values": 195,
+    "changes_outside_all_types_and_districts": []
+   },
+   "37": {
+    "all_types_five_year_before": {
+     "p10": 5231,
+     "p50": 8752,
+     "p90": 13955
+    },
+    "all_types_five_year_after": {
+     "p10": 5227,
+     "p50": 8739,
+     "p90": 13926
+    },
+    "p50_change_pct": -0.15,
+    "changed_values": 226,
+    "changes_outside_all_types_and_districts": []
+   },
+   "38": {
+    "all_types_five_year_before": {
+     "p10": 142,
+     "p50": 309,
+     "p90": 573
+    },
+    "all_types_five_year_after": {
+     "p10": 142,
+     "p50": 309,
+     "p90": 572
+    },
+    "p50_change_pct": 0.0,
+    "changed_values": 29,
+    "changes_outside_all_types_and_districts": []
+   },
+   "39": {
+    "all_types_five_year_before": {
+     "p10": 2952,
+     "p50": 6254,
+     "p90": 10991
+    },
+    "all_types_five_year_after": {
+     "p10": 2951,
+     "p50": 6249,
+     "p90": 10977
+    },
+    "p50_change_pct": -0.08,
+    "changed_values": 137,
+    "changes_outside_all_types_and_districts": []
+   },
+   "40": {
+    "all_types_five_year_before": {
+     "p10": 1484,
+     "p50": 2730,
+     "p90": 4825
+    },
+    "all_types_five_year_after": {
+     "p10": 1483,
+     "p50": 2728,
+     "p90": 4817
+    },
+    "p50_change_pct": -0.07,
+    "changed_values": 92,
+    "changes_outside_all_types_and_districts": []
+   },
+   "41": {
+    "all_types_five_year_before": {
+     "p10": 1917,
+     "p50": 2927,
+     "p90": 4420
+    },
+    "all_types_five_year_after": {
+     "p10": 1916,
+     "p50": 2924,
+     "p90": 4414
+    },
+    "p50_change_pct": -0.1,
+    "changed_values": 123,
+    "changes_outside_all_types_and_districts": []
+   },
+   "42": {
+    "all_types_five_year_before": {
+     "p10": 4209,
+     "p50": 7139,
+     "p90": 11648
+    },
+    "all_types_five_year_after": {
+     "p10": 4206,
+     "p50": 7127,
+     "p90": 11628
+    },
+    "p50_change_pct": -0.17,
+    "changed_values": 208,
+    "changes_outside_all_types_and_districts": []
+   },
+   "44": {
+    "all_types_five_year_before": {
+     "p10": 372,
+     "p50": 739,
+     "p90": 1340
+    },
+    "all_types_five_year_after": {
+     "p10": 372,
+     "p50": 738,
+     "p90": 1337
+    },
+    "p50_change_pct": -0.14,
+    "changed_values": 53,
+    "changes_outside_all_types_and_districts": []
+   },
+   "45": {
+    "all_types_five_year_before": {
+     "p10": 2245,
+     "p50": 3757,
+     "p90": 6136
+    },
+    "all_types_five_year_after": {
+     "p10": 2244,
+     "p50": 3753,
+     "p90": 6128
+    },
+    "p50_change_pct": -0.11,
+    "changed_values": 128,
+    "changes_outside_all_types_and_districts": []
+   },
+   "46": {
+    "all_types_five_year_before": {
+     "p10": 229,
+     "p50": 454,
+     "p90": 842
+    },
+    "all_types_five_year_after": {
+     "p10": 229,
+     "p50": 453,
+     "p90": 841
+    },
+    "p50_change_pct": -0.22,
+    "changed_values": 46,
+    "changes_outside_all_types_and_districts": []
+   },
+   "47": {
+    "all_types_five_year_before": {
+     "p10": 3514,
+     "p50": 5729,
+     "p90": 9162
+    },
+    "all_types_five_year_after": {
+     "p10": 3512,
+     "p50": 5718,
+     "p90": 9145
+    },
+    "p50_change_pct": -0.19,
+    "changed_values": 162,
+    "changes_outside_all_types_and_districts": []
+   },
+   "48": {
+    "all_types_five_year_before": {
+     "p10": 17216,
+     "p50": 27371,
+     "p90": 43364
+    },
+    "all_types_five_year_after": {
+     "p10": 17195,
+     "p50": 27310,
+     "p90": 43187
+    },
+    "p50_change_pct": -0.22,
+    "changed_values": 441,
+    "changes_outside_all_types_and_districts": []
+   },
+   "49": {
+    "all_types_five_year_before": {
+     "p10": 1603,
+     "p50": 2842,
+     "p90": 4882
+    },
+    "all_types_five_year_after": {
+     "p10": 1602,
+     "p50": 2839,
+     "p90": 4873
+    },
+    "p50_change_pct": -0.11,
+    "changed_values": 136,
+    "changes_outside_all_types_and_districts": []
+   },
+   "50": {
+    "all_types_five_year_before": {
+     "p10": 186,
+     "p50": 342,
+     "p90": 617
+    },
+    "all_types_five_year_after": {
+     "p10": 186,
+     "p50": 341,
+     "p90": 617
+    },
+    "p50_change_pct": -0.29,
+    "changed_values": 32,
+    "changes_outside_all_types_and_districts": []
+   },
+   "51": {
+    "all_types_five_year_before": {
+     "p10": 5899,
+     "p50": 9475,
+     "p90": 15163
+    },
+    "all_types_five_year_after": {
+     "p10": 5891,
+     "p50": 9456,
+     "p90": 15047
+    },
+    "p50_change_pct": -0.2,
+    "changed_values": 301,
+    "changes_outside_all_types_and_districts": []
+   },
+   "53": {
+    "all_types_five_year_before": {
+     "p10": 4204,
+     "p50": 6915,
+     "p90": 12273
+    },
+    "all_types_five_year_after": {
+     "p10": 4202,
+     "p50": 6907,
+     "p90": 12246
+    },
+    "p50_change_pct": -0.12,
+    "changed_values": 194,
+    "changes_outside_all_types_and_districts": []
+   },
+   "54": {
+    "all_types_five_year_before": {
+     "p10": 930,
+     "p50": 1481,
+     "p90": 2342
+    },
+    "all_types_five_year_after": {
+     "p10": 929,
+     "p50": 1479,
+     "p90": 2337
+    },
+    "p50_change_pct": -0.14,
+    "changed_values": 77,
+    "changes_outside_all_types_and_districts": []
+   },
+   "55": {
+    "all_types_five_year_before": {
+     "p10": 954,
+     "p50": 2331,
+     "p90": 4486
+    },
+    "all_types_five_year_after": {
+     "p10": 954,
+     "p50": 2329,
+     "p90": 4481
+    },
+    "p50_change_pct": -0.09,
+    "changed_values": 80,
+    "changes_outside_all_types_and_districts": []
+   },
+   "56": {
+    "all_types_five_year_before": {
+     "p10": 186,
+     "p50": 360,
+     "p90": 675
+    },
+    "all_types_five_year_after": {
+     "p10": 185,
+     "p50": 360,
+     "p90": 674
+    },
+    "p50_change_pct": 0.0,
+    "changed_values": 35,
+    "changes_outside_all_types_and_districts": []
+   }
+  }
+ },
+ "retrocast_diagnostics": {
+  "mpls_2040_2019": {
+   "label": "diagnostic only (D-288): the registered record is frozen and unchanged",
+   "registered_record_80pct": {
+    "p10": 118,
+    "p50": 378,
+    "p90": 1304
+   },
+   "current_code_registered_command_identical_before_after": true,
+   "diagnostic_flag_changes_only_its_block": true,
+   "current_code_with_reform_five_year_total": {
+    "p10": 117,
+    "p50": 369,
+    "p90": 1324,
+    "quantiles": {
+     "p05": 84,
+     "p10": 117,
+     "p15": 147,
+     "p20": 174,
+     "p25": 203,
+     "p30": 230,
+     "p35": 258,
+     "p40": 293,
+     "p45": 330,
+     "p50": 369,
+     "p55": 421,
+     "p60": 477,
+     "p65": 546,
+     "p70": 620,
+     "p75": 713,
+     "p80": 839,
+     "p85": 1016,
+     "p90": 1324,
+     "p95": 2580
+    }
+   },
+   "shared_lots_diagnostic": {
+    "label": "diagnostic (D-288, Phase B): not the registered record, not scored",
+    "rule": "P2.1 shared-lot rules, J5: middle housing in a package with the parking repeal prices market parking; lots counted once (parking acts on baseline homes, middle housing on lots)",
+    "missing_middle_gross_units_added": {
+     "p10": 38,
+     "p50": 187,
+     "p90": 567,
+     "quantiles": {
+      "p05": 22,
+      "p10": 38,
+      "p15": 51,
+      "p20": 67,
+      "p25": 83,
+      "p30": 101,
+      "p35": 121,
+      "p40": 143,
+      "p45": 165,
+      "p50": 187,
+      "p55": 211,
+      "p60": 241,
+      "p65": 276,
+      "p70": 313,
+      "p75": 355,
+      "p80": 411,
+      "p85": 479,
+      "p90": 567,
+      "p95": 715
+     }
+    },
+    "parking_uplift_units": {
+     "p10": 1,
+     "p50": 3,
+     "p90": 34,
+     "quantiles": {
+      "p05": 0,
+      "p10": 1,
+      "p15": 1,
+      "p20": 1,
+      "p25": 1,
+      "p30": 2,
+      "p35": 2,
+      "p40": 2,
+      "p45": 3,
+      "p50": 3,
+      "p55": 4,
+      "p60": 5,
+      "p65": 6,
+      "p70": 8,
+      "p75": 10,
+      "p80": 14,
+      "p85": 20,
+      "p90": 34,
+      "p95": 72
+     }
+    },
+    "with_reform_five_year_total": {
+     "p10": 122,
+     "p50": 382,
+     "p90": 1341,
+     "quantiles": {
+      "p05": 89,
+      "p10": 122,
+      "p15": 154,
+      "p20": 182,
+      "p25": 211,
+      "p30": 239,
+      "p35": 268,
+      "p40": 304,
+      "p45": 340,
+      "p50": 382,
+      "p55": 434,
+      "p60": 492,
+      "p65": 562,
+      "p70": 633,
+      "p75": 729,
+      "p80": 849,
+      "p85": 1029,
+      "p90": 1341,
+      "p95": 2597
+     }
+    }
+   }
+  },
+  "portland_rip_2020": {
+   "label": "diagnostic only (D-288): the registered record is frozen and unchanged",
+   "registered_record_80pct": {
+    "p10": 992,
+    "p50": 2508,
+    "p90": 13533
+   },
+   "current_code_registered_command_identical_before_after": true,
+   "diagnostic_flag_changes_only_its_block": true,
+   "current_code_with_reform_five_year_total": {
+    "p10": 991,
+    "p50": 2591,
+    "p90": 13765,
+    "quantiles": {
+     "p05": 762,
+     "p10": 991,
+     "p15": 1186,
+     "p20": 1361,
+     "p25": 1547,
+     "p30": 1710,
+     "p35": 1899,
+     "p40": 2120,
+     "p45": 2344,
+     "p50": 2591,
+     "p55": 2817,
+     "p60": 3080,
+     "p65": 3406,
+     "p70": 3754,
+     "p75": 4254,
+     "p80": 4987,
+     "p85": 6805,
+     "p90": 13765,
+     "p95": 29141
+    }
+   },
+   "shared_lots_diagnostic": {
+    "label": "diagnostic (D-288, Phase B): not the registered record, not scored",
+    "rule": "P2.1 shared-lot rules, J5: middle housing in a package with the parking repeal prices market parking; lots counted once (parking acts on baseline homes, middle housing on lots)",
+    "missing_middle_gross_units_added": {
+     "p10": 481,
+     "p50": 1368,
+     "p90": 3024,
+     "quantiles": {
+      "p05": 356,
+      "p10": 481,
+      "p15": 601,
+      "p20": 702,
+      "p25": 813,
+      "p30": 925,
+      "p35": 1029,
+      "p40": 1138,
+      "p45": 1240,
+      "p50": 1368,
+      "p55": 1496,
+      "p60": 1634,
+      "p65": 1784,
+      "p70": 1949,
+      "p75": 2137,
+      "p80": 2405,
+      "p85": 2683,
+      "p90": 3024,
+      "p95": 3519
+     }
+    },
+    "parking_uplift_units": {
+     "p10": 3,
+     "p50": 32,
+     "p90": 453,
+     "quantiles": {
+      "p05": 1,
+      "p10": 3,
+      "p15": 5,
+      "p20": 8,
+      "p25": 11,
+      "p30": 14,
+      "p35": 17,
+      "p40": 22,
+      "p45": 27,
+      "p50": 32,
+      "p55": 41,
+      "p60": 50,
+      "p65": 62,
+      "p70": 82,
+      "p75": 113,
+      "p80": 157,
+      "p85": 237,
+      "p90": 453,
+      "p95": 1187
+     }
+    },
+    "with_reform_five_year_total": {
+     "p10": 1041,
+     "p50": 2687,
+     "p90": 13881,
+     "quantiles": {
+      "p05": 795,
+      "p10": 1041,
+      "p15": 1230,
+      "p20": 1423,
+      "p25": 1616,
+      "p30": 1783,
+      "p35": 1982,
+      "p40": 2215,
+      "p45": 2440,
+      "p50": 2687,
+      "p55": 2937,
+      "p60": 3199,
+      "p65": 3523,
+      "p70": 3899,
+      "p75": 4397,
+      "p80": 5136,
+      "p85": 6946,
+      "p90": 13881,
+      "p95": 29175
+     }
+    }
+   }
+  }
+ }
+}
