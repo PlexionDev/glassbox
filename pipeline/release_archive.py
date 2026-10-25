@@ -150,6 +150,8 @@ def terms_basis(url: str | None, source_id: str) -> str:
     if url and urlparse(url).scheme in ("http", "https"):
         if source_access.bls_documented_product(url):
             return "D-217: BLS documented data product (QCEW open data), robots exception ruled by Paul"
+        if source_access.bls_snapshot_file(url):
+            return "D-296: named exception to D-217, single frozen BLS CPI and PPI snapshot (public domain, U.S. Government work); robots read"
         if bases := source_access.registry().get(urlparse(url).hostname or ""):
             return "; ".join(dict.fromkeys(bases))
     if s := reg["yaml"].get(source_id):

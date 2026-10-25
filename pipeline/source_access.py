@@ -10,6 +10,11 @@ What:   pipeline.http.open_url() calls check(url) before every request (robots.t
           2. BLS (D-217). On any bls.gov host only BLS's documented data products may be fetched: the QCEW open-data
              CSV slices and the QCEW annual and quarterly zip files on data.bls.gov. Every other bls.gov URL, and any
              HTML page, is refused. LAUS stays limited: BLS documents no programmatic access to the county files.
+             One named exception (D-296, Paul 2026-10-25): the exact CPI and PPI time-series flat files listed in
+             BLS_SNAPSHOT_FILES on download.bls.gov, for a single frozen snapshot. They pass robots, the AI-agent rule
+             and Crawl-delay like any other host (no D-217 robots exemption), and only once: a file already archived
+             with its SHA-256 (validation/release_archive_manifest.json, source BLS_SNAPSHOT_SOURCE) is refused, so
+             no fetch can replace or differ from the archived snapshot. Nothing else from bls.gov.
           3. Robots. The host's robots.txt is read once per process (a 404 means no rules; any other failure or an HTML
              answer means unreadable and refused: stricter than RFC 9309, which treats every 4xx as no rules) and the URL must be allowed for the project User-Agent. The one exception
              is rule 2's documented BLS data products, which BLS's open-data page invites programs to retrieve while
@@ -44,6 +49,20 @@ BLS_ALLOWED = [
 ]
 
 
+# D-296 (Paul, 2026-10-25): "a single frozen CPI and PPI snapshot from BLS's download files, saved with SHA-256, nothing
+# else from bls.gov". Exact files only (no directory, no pattern); each may be fetched once (bls_snapshot_archived()).
+BLS_SNAPSHOT_SOURCE = "bls_cpi_ppi_snapshot"
+BLS_SNAPSHOT_FILES = frozenset({
+    "https://download.bls.gov/pub/time.series/cu/cu.txt",  # file list (which data file holds which series)
+    "https://download.bls.gov/pub/time.series/cu/cu.series",  # series metadata: CUUR0000SA0, CUUR0000SEHA
+    "https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems",  # CUUR0000SA0
+    "https://download.bls.gov/pub/time.series/cu/cu.data.12.USHousing",  # CUUR0000SEHA
+    "https://download.bls.gov/pub/time.series/wp/wp.txt",  # file list
+    "https://download.bls.gov/pub/time.series/wp/wp.series",  # series metadata: WPUSI012011, WPUIP231100
+    "https://download.bls.gov/pub/time.series/wp/wp.data.18.SpecialIndexes",  # WPUSI012011 (group SI)
+})
+
+
 # D-250 (Paul, 2026-10-21; terms read D-249): Freddie Mac is stated in our own words, not quoted, and never fetched by
 # script. Its website terms bar automated access; no script, gate or archive reads any of its hosts, robots.txt included.
 DENIED_HOST_SUFFIXES = {
@@ -75,6 +94,20 @@ def is_bls(host: str) -> bool:
 
 def bls_documented_product(url: str) -> bool:
     return any(p.fullmatch(url) for p in BLS_ALLOWED)
+
+
+def bls_snapshot_file(url: str) -> bool:
+    return url in BLS_SNAPSHOT_FILES
+
+
+def bls_snapshot_archived(url: str) -> str | None:
+    """The SHA-256 under which a D-296 snapshot file is already archived (None = not fetched yet). Read fresh on every
+    call from the committed release archive manifest, so the one fetch the exception allows cannot be repeated."""
+    from pipeline import release_archive
+    for r in release_archive.load()["releases"]:
+        if r.get("source_id") == BLS_SNAPSHOT_SOURCE and r.get("url") == url and r.get("sha256"):
+            return r["sha256"]
+    return None
 
 
 def _hosts_in(obj) -> set[str]:
@@ -234,11 +267,16 @@ def check(url: str) -> str:
         return "test host (RFC 2606)"
     if p.scheme != "https":
         raise AccessRefused(f"{url}: https only")
-    if is_bls(host):
+    if is_bls(host) and bls_snapshot_file(url):
+        if sha := bls_snapshot_archived(url):
+            raise AccessRefused(f"{url}: D-296 allows one fetch only; already archived with SHA-256 {sha} (frozen snapshot)")
+        basis = ["D-296: named exception to D-217, single frozen BLS CPI and PPI snapshot (public domain, U.S. Government work)"]
+    elif is_bls(host):
         if not bls_documented_product(url):
-            raise AccessRefused(f"{url}: BLS allows only its documented data products (QCEW open data); no other bls.gov URL or HTML page (D-217)")
+            raise AccessRefused(f"{url}: BLS allows only its documented data products (QCEW open data) and the D-296 snapshot files; no other bls.gov URL or HTML page (D-217)")
         return "BLS documented data product (QCEW open data; D-217 ruling: allowed although data.bls.gov/robots.txt disallows every path)"
-    basis = registry().get(host)
+    else:
+        basis = registry().get(host)
     if not basis:
         raise AccessRefused(f"{url}: host {host} has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)")
     if not robots_allows(url):
