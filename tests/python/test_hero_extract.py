@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("brief_check", ROOT / "tools/brief_check.py")
 bc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bc)
-FILES = ["app/public/bundles/hero.json", "app/public/bundles/pa/answers.json", "docs/generated/runs/pa_hb2185.json"]
+FILES = ["app/public/bundles/hero.json", "app/public/bundles/pa/answers.json", "app/public/bundles/nh/answers.json",
+         "docs/generated/runs/pa_hb2185.json", "docs/generated/runs/pa.json", "docs/generated/runs/nh.json"]
 
 
 def _tree(tmp: Path) -> Path:
@@ -52,7 +53,7 @@ def test_a_changed_run_record_fails(tmp_path, monkeypatch):
 def test_figures_are_checked_against_a_pinned_run_file(tmp_path, monkeypatch):
     root = _tree(tmp_path / "repo")
     d = json.loads((root / FILES[0]).read_text())
-    b = d["baselines"][0]
+    b = next(x for x in d["baselines"] if x["run"].startswith("all_states_"))
     rec = d["runs"][b["run"]]
     run = {"baseline": {"five_year_total": {"p10": b["p10"], "p50": b["p50"] + 5, "p90": b["p90"]}}}
     raw = json.dumps(run).encode()
@@ -64,3 +65,13 @@ def test_figures_are_checked_against_a_pinned_run_file(tmp_path, monkeypatch):
     probs = bc.hero_problems(root)[0]
     assert any(f"baseline {b['abbr']} differs" in p for p in probs)
     assert any("missing from" in p for p in probs)  # every other recorded run must be in the pinned folder
+
+
+def test_pa_and_nh_show_their_published_baselines(tmp_path, monkeypatch):
+    monkeypatch.delenv("GLASSBOX_FREEZE3_OUTPUTS", raising=False)
+    d = json.loads((ROOT / FILES[0]).read_text())
+    pa = next(b for b in d["baselines"] if b["abbr"] == "PA")
+    assert pa["p50"] == 138620 and d["runs"][pa["run"]]["committed"] and d["runs"][pa["run"]]["draws"] == 5000
+    root = _tree(tmp_path)
+    _edit(root, lambda x: next(b for b in x["baselines"] if b["abbr"] == "PA").__setitem__("p50", 138036))
+    assert any("baseline PA" in p for p in bc.hero_problems(root)[0])

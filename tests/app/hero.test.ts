@@ -49,7 +49,8 @@ test("D-287: the sensitivity note is beside HB 2185 exactly as committed; the AD
 test("hero extract: compact records with run IDs and hashes; bill runs are the committed bundle's own runs", () => {
   assert.equal(run.baselines.length, 51);
   assert.deepEqual(run.baselines_missing, []);
-  for (const b of run.baselines) { assert.ok(b.p10 <= b.p50 && b.p50 <= b.p90, b.abbr); assert.equal(run.runs[b.run]!.draws, 1000); assert.match(run.runs[b.run]!.sha256, /^[0-9a-f]{64}$/); }
+  for (const b of run.baselines) { assert.ok(b.p10 <= b.p50 && b.p50 <= b.p90, b.abbr); assert.equal(run.runs[b.run]!.draws, ["PA", "NH"].includes(b.abbr) ? 5000 : 1000); assert.match(run.runs[b.run]!.sha256, /^[0-9a-f]{64}$/); }
+  assert.equal(run.baselines.find((b) => b.abbr === "PA")!.p50, a.context.baseline_five_year.p50);
   for (const id of ["hb2186", "sb1346", "hb2185"]) {
     const k = run.counties.PA![id]!.typical!;
     assert.equal(k.rows.length, 67);

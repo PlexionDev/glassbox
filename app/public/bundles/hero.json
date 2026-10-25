@@ -251,13 +251,14 @@
    "draws": 1000,
    "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
   },
-  "all_states_NH": {
-   "path": "all_states/run_33.json",
+  "published_NH": {
+   "path": "docs/generated/runs/nh.json",
    "run_id": "9369a2556b88",
-   "sha256": "5a92724e5ef6b43c61008b67378229686505944e0bd7ce1c25d755c938fb8e13",
-   "bytes": 4613951,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "44a27d17e6d9a0092218a87fe86c139cb8ef99bdd318170e5e0a780d34e58ccc",
+   "bytes": 13726,
+   "draws": 5000,
+   "basis": "published production run (committed run extract; the state's answer bundle shows the same baseline)",
+   "committed": true
   },
   "all_states_NJ": {
    "path": "all_states/run_34.json",
@@ -315,13 +316,14 @@
    "draws": 1000,
    "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
   },
-  "all_states_PA": {
-   "path": "all_states/run_42.json",
+  "published_PA": {
+   "path": "docs/generated/runs/pa.json",
    "run_id": "9d4ada5781cd",
-   "sha256": "a60b89cef84babbe3958ae76d9123278c75ca68121bfb78b3b45e4dc1bb50402",
-   "bytes": 8954929,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "da2855b47dda241348ca0858c05152dda17998935995a39e41085261dae2e13e",
+   "bytes": 262387,
+   "draws": 5000,
+   "basis": "published production run (committed run extract; the state's answer bundle shows the same baseline)",
+   "committed": true
   },
   "all_states_RI": {
    "path": "all_states/run_44.json",
@@ -718,11 +720,11 @@
   {
    "abbr": "NH",
    "name": "New Hampshire",
-   "run": "all_states_NH",
+   "run": "published_NH",
    "pointer": "/baseline/five_year_total",
-   "p10": 21323,
-   "p50": 26633,
-   "p90": 38375
+   "p10": 21278,
+   "p50": 26678,
+   "p90": 37232
   },
   {
    "abbr": "NJ",
@@ -790,11 +792,11 @@
   {
    "abbr": "PA",
    "name": "Pennsylvania",
-   "run": "all_states_PA",
+   "run": "published_PA",
    "pointer": "/baseline/five_year_total",
-   "p10": 120494,
-   "p50": 138036,
-   "p90": 168397
+   "p10": 120694,
+   "p50": 138620,
+   "p90": 169533
   },
   {
    "abbr": "RI",
@@ -3782,8 +3784,7 @@
   }
  },
  "verification": [
-  "PA baseline median: all-states check run 138,036 (1,000 draws) against the committed production 138,620 (5,000 draws); the national view shows the check runs for every state, labelled.",
-  "NH baseline median: all-states check run 26,633 (1,000 draws) against the committed production 26,678 (5,000 draws); the national view shows the check runs for every state, labelled.",
+  "Baselines: NH and PA from their published production runs (5,000 draws, equal to their answer bundles); the other 49 from the all-states check runs (1,000 draws), labelled.",
   "HB 2186: run 4ae0c06a1d4e, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
   "SB 1346: run 52ba7a0e764d, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
   "HB 2185: run 5dd96e640c00, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."

@@ -3,7 +3,9 @@
  *
  * What: medians and 80% ranges copied from existing freeze-3 run files, each with its run ID, the run file's SHA-256
  *       and the JSON Pointer it was read at:
- *         - baselines: the current-law five-year baseline of every state and DC from the A13 all-states runs at
+ *         - baselines: the current-law five-year baseline of every state and DC: for a state with a published
+ *           production run (docs/generated/runs/<abbr>.json and its answer bundle: Pennsylvania, New Hampshire) that
+ *           run, so a state shows one number across the app; for every other state the A13 all-states runs at
  *           model-freeze-3 (outputs/all_states/run_<code>.json; D-284). These are the all-states check runs:
  *           `cli/run.ts --live` (1,000 simulated futures each, cli/run.ts LIVE_DRAWS), not the production count
  *           (5,000, assumptions/baseline.yaml), so they are labelled as such wherever they are shown;
@@ -22,7 +24,7 @@
  * Run:  node app/scripts/build-hero-bundles.ts --outputs <freeze-3 outputs folder>   (default: outputs)
  */
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAnswers, type AnswersFile, type Economy, type Quant } from "../lib/answers.ts";
@@ -43,7 +45,7 @@ const CODE: Record<string, string> = {
 };
 
 type Json = Record<string, unknown>;
-export interface RunRecord { path: string; run_id: string; sha256: string; bytes: number; draws: number; basis: string }
+export interface RunRecord { path: string; run_id: string; sha256: string; bytes: number; draws: number; basis: string; committed?: boolean }
 export interface HeroBaseline { abbr: string; name: string; run: string; pointer: string; p10: number; p50: number; p90: number }
 export interface HeroCountyRow { geoid: string; name: string; p10: number; p50: number; p90: number }
 export interface HeroCounties { run: string; pointer: string; rows: HeroCountyRow[] }
@@ -72,12 +74,12 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   const freezeHash = String((readRel("validation/freeze_regeneration.json") as { expected_model_code_sha256: string }).expected_model_code_sha256);
   const runs: Record<string, RunRecord> = {};
   const verification: string[] = [];
-  const openRun = (key: string, rel: string, draws: number, basis: string): Json => {
-    const buf = readFileSync(join(outputs, rel));
+  const openRun = (key: string, rel: string, draws: number, basis: string, committed = false): Json => {
+    const buf = readFileSync(join(committed ? ROOT : outputs, rel));
     const run = JSON.parse(buf.toString("utf8")) as Json;
     const h = (run.reproduce as Json | undefined)?.model_code_sha256;
     if (h !== freezeHash) throw new Error(`${rel}: model code ${String(h)} is not the freeze-3 hash ${freezeHash}`);
-    runs[key] = { path: rel, run_id: String(run.run_id), sha256: createHash("sha256").update(buf).digest("hex"), bytes: buf.length, draws, basis };
+    runs[key] = { path: rel, run_id: String(run.run_id), sha256: createHash("sha256").update(buf).digest("hex"), bytes: buf.length, draws, basis, ...(committed ? { committed } : {}) };
     return run;
   };
 
@@ -86,20 +88,26 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   const baselines: HeroBaseline[] = [], missing: HeroBundle["baselines_missing"] = [];
   let years: number[] = [];
   for (const s of geo.land.features.map((f) => f.properties).sort((a, b) => a.abbr.localeCompare(b.abbr))) {
+    const ptr = "/baseline/five_year_total";
+    // A state with a published production run (committed run extract and answer bundle) shows that: one number per state.
+    const pub = `docs/generated/runs/${s.abbr.toLowerCase()}.json`;
+    const bundleRel = `app/public/bundles/${s.abbr.toLowerCase()}/answers.json`;
+    if (existsSync(join(ROOT, pub)) && existsSync(join(ROOT, bundleRel))) {
+      const run = openRun(`published_${s.abbr}`, pub, 5000, "published production run (committed run extract; the state's answer bundle shows the same baseline)", true);
+      const q = pointer(run, ptr) as Quant;
+      if (!eq(q3(q), q3(parseAnswers(readRel(bundleRel)).context.baseline_five_year))) throw new Error(`${pub}: baseline differs from ${bundleRel}`);
+      baselines.push({ abbr: s.abbr, name: s.name, run: `published_${s.abbr}`, pointer: ptr, ...q3(q) });
+      continue;
+    }
     const rel = `all_states/run_${CODE[s.abbr]}.json`;
     let run: Json;
     try { run = openRun(`all_states_${s.abbr}`, rel, LIVE_DRAWS, "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"); }
     catch (e) { if ((e as NodeJS.ErrnoException).code === "ENOENT") { missing.push({ abbr: s.abbr, name: s.name, reason: `no run file ${rel}` }); continue; } throw e; }
     if (String(run.state_fips) !== CODE[s.abbr]) throw new Error(`${rel}: state ${String(run.state_fips)} is not ${s.abbr}`);
-    const ptr = "/baseline/five_year_total";
     years = run.forecast_years as number[];
     baselines.push({ abbr: s.abbr, name: s.name, run: `all_states_${s.abbr}`, pointer: ptr, ...q3(pointer(run, ptr) as Quant) });
   }
-  for (const abbr of ["PA", "NH"]) {
-    const a = parseAnswers(readRel(`app/public/bundles/${abbr.toLowerCase()}/answers.json`));
-    const b = baselines.find((x) => x.abbr === abbr);
-    if (b) verification.push(`${abbr} baseline median: all-states check run ${b.p50.toLocaleString("en-US")} (1,000 draws) against the committed production ${a.context.baseline_five_year.p50.toLocaleString("en-US")} (5,000 draws); the national view shows the check runs for every state, labelled.`);
-  }
+  verification.push(`Baselines: ${baselines.filter((b) => b.run.startsWith("published_")).map((b) => b.abbr).join(" and ")} from their published production runs (5,000 draws, equal to their answer bundles); the other ${baselines.filter((b) => b.run.startsWith("all_states_")).length} from the all-states check runs (1,000 draws), labelled.`);
 
   // ---- PA counties from the bill runs behind the committed bundle, verified first
   const pa: AnswersFile = parseAnswers(readRel("app/public/bundles/pa/answers.json"));

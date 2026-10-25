@@ -549,12 +549,12 @@ def hero_problems(root: Path) -> tuple[list[str], int]:
     def run_doc(key: str):
         if key not in loaded:
             rec = runs[key]
-            f = outputs / rec["path"]
+            f = (root if rec.get("committed") else outputs) / rec["path"]
             raw = f.read_bytes() if f.is_file() else None
             if raw is not None and hashlib.sha256(raw).hexdigest() == rec["sha256"]:
                 loaded[key] = json.loads(raw)
             else:  # without the pinned folder, a missing or different file is another run: not compared
-                if pinned:
+                if pinned or rec.get("committed"):
                     probs.append(f"{rel}: run {key} ({rec['path']}) {'missing from' if raw is None else 'SHA-256 differs in'} {pinned}")
                 loaded[key] = None
         return loaded[key]
@@ -584,6 +584,11 @@ def hero_problems(root: Path) -> tuple[list[str], int]:
             probs.append(f"{rel}: run {key} lacks path, run_id or sha256")
     for b in doc.get("baselines", []):
         check(f"baseline {b['abbr']}", b["run"], b["pointer"], b)
+        bundle = root / f"app/public/bundles/{b['abbr'].lower()}/answers.json"
+        if bundle.is_file():  # a state with a published bundle shows its published baseline, from a committed run
+            q = json.loads(bundle.read_text())["context"]["baseline_five_year"]
+            if not runs.get(b["run"], {}).get("committed") or [b["p10"], b["p50"], b["p90"]] != [q["p10"], q["p50"], q["p90"]]:
+                probs.append(f"{rel}: baseline {b['abbr']} is not its published run's ({bundle.relative_to(root)})")
     pa = json.loads((root / "app/public/bundles/pa/answers.json").read_text())
     for bill, entry in doc.get("counties", {}).get("PA", {}).items():
         choice = next((c for c in pa["choices"] if c["id"] == bill), None)

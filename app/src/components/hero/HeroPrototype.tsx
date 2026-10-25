@@ -378,7 +378,7 @@ export function HeroPrototype() {
         const b = baselines.find((x) => x.abbr === abbr);
         const name = b?.name ?? String(geo?.land.features.find((x) => x.properties.abbr === abbr)?.properties.name ?? abbr);
         return b
-          ? { x: e.point.x, y: e.point.y, title: name, lines: [`Current-law baseline, ${b.years[0]} to ${b.years[b.years.length - 1]}: median ${formatCount(b.p50)} homes`, `80% range ${formatCount(b.p10)} to ${formatCount(b.p90)}`, "All-states check run, 1,000 simulated futures"] }
+          ? { x: e.point.x, y: e.point.y, title: name, lines: [`Current-law baseline, ${b.years[0]} to ${b.years[b.years.length - 1]}: median ${formatCount(b.p50)} homes`, `80% range ${formatCount(b.p10)} to ${formatCount(b.p90)}`, (hero?.runs[b.run]?.draws ?? 0) >= 5000 ? "Published result, 5,000 simulated futures" : "All-states check run, 1,000 simulated futures"] }
           : { x: e.point.x, y: e.point.y, title: name, lines: [] };
       }
       if (f.layer.id === "land") return null;
@@ -464,7 +464,7 @@ export function HeroPrototype() {
         <section className="hero-prompt hero-card" data-shown={!panelShown && !status && (sel === "US" || !choice)} aria-live="polite">
           <p className="hero-kicker">{sel === "US" ? "Start with a state" : "Pennsylvania"}</p>
           <p className="hero-prompt-text">{sel === "US" ? "Choose a state and bill to see where homes could be added." : "Choose a bill to see where homes could be added in Pennsylvania."}</p>
-          {sel === "US" && <p className="hero-prompt-note"><span className="hero-swatch hero-swatch-baseline hero-swatch-inline" />Columns show each state's current-law baseline, homes likely permitted over five years, from the all-states check runs at the model freeze (1,000 simulated futures each; published state results use 5,000). {scale} Hover a state for its range.</p>}
+          {sel === "US" && <p className="hero-prompt-note"><span className="hero-swatch hero-swatch-baseline hero-swatch-inline" />Columns show each state's current-law baseline, homes likely permitted over five years, from the all-states check runs at the model freeze (1,000 simulated futures each), except {baselines.filter((b) => (hero?.runs[b.run]?.draws ?? 0) >= 5000).map((b) => b.name).join(" and ")}, which show their published results (5,000). {scale} Hover a state for its range.</p>}
           {loadError && <p className="hero-prompt-note" role="alert">The map could not load ({loadError}); the static final frame is shown.</p>}
         </section>
         <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>
