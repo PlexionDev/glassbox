@@ -47,7 +47,8 @@ def test_schema_is_stable(made):
     levels = {r["level"] for r in c1["rows"]}
     assert {"county", "state", "city", "held-out state", "retrocast (tuning)", "retrocast (fresh)", "locked test set"} <= levels
     locked = [r for r in c1["rows"] if r["level"] == "locked test set"]
-    assert locked and locked[0]["breakdown"] == "locked test set: not yet scored (D-057, D-082)" and locked[0]["coverage_80"] is None
+    assert locked and locked[0]["coverage_80"] is None
+    assert locked[0]["breakdown"] == "locked test set: scored once at model-freeze-3 (D-282)" and not locked[0]["gating"]  # D-282: a ratio band, not a coverage gate
     for p in c1["plot_data"].values():
         assert len(p["coverage"]) == 9 and len(p["ci95"]) == 9 and len(p["pit_hist"]) == 10 and sum(p["pit_hist"]) == p["n"]
     for c in crits[1:]:
@@ -107,15 +108,21 @@ def test_unmodeled_levers_are_listed_but_exempt():
 
 def test_city_and_tuning_retrocast_50_are_measured_and_not_gating(made):
     """E-108 (D-146): 50% coverage for the city back-test and the tuning retrocasts comes from saved quantiles and does
-    not gate; fresh cases and the locked set stay not yet scored."""
+    not gate. Since D-281 and D-282 the fresh cases report their recorded coverage and gate; the locked set reports its
+    D-282 result and does not gate (its registered rule is a ratio band, not a range coverage)."""
     rows = json.loads((made / "humming.json").read_text())["criteria"][0]["rows"]
     city = next(r for r in rows if r["level"] == "city")
     assert city["coverage_50"] is not None and city["gating"] and not city["gating_50"]
     tuning = [r for r in rows if r["level"] == "retrocast (tuning)"]
     assert tuning and all(r["coverage_50"] is not None and not r["gating"] for r in tuning)
-    for lvl in ("retrocast (fresh)", "locked test set"):
-        r = next(x for x in rows if x["level"] == lvl)
-        assert r["status_80"] == r["status_50"] == "not yet measurable"
+    fresh = next(x for x in rows if x["level"] == "retrocast (fresh)")
+    scores = [json.loads((ROOT / f"validation/retrocasts/{c}/score.json").read_text())
+              for c in ("raleigh_missing_middle_2021", "grand_rapids_housing_now_2018")]
+    assert fresh["gating"] and fresh["n_independent_cases"] == 2
+    assert fresh["coverage_80"] == sum(s["inside_80pct"] for s in scores) / 2 and fresh["coverage_50"] == sum(s["inside_50pct"] for s in scores) / 2
+    assert fresh["status_80"] in ("met", "not met") and "D-281" in fresh["note"]
+    locked = next(x for x in rows if x["level"] == "locked test set")
+    assert locked["status_80"] == locked["status_50"] == "not yet measurable" and not locked["gating"] and "0.688" in locked["note"]
 
 
 def test_skill_benchmark_per_level(made):

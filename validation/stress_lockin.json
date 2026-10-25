@@ -32,9 +32,9 @@
      "p90": 196983
     },
     "released_by_older_owners_2027_2031": {
-     "p10": 196059,
-     "p50": 227397,
-     "p90": 263113
+     "p10": 179094,
+     "p50": 211352,
+     "p90": 250522
     },
     "long_range_balance_2027_2040": {
      "p10": 285195,
@@ -52,14 +52,14 @@
       "p90": 198671
      },
      "released_by_older_owners_2027_2031": {
-      "p10": 188295,
-      "p50": 218392,
-      "p90": 252694
+      "p10": 172002,
+      "p50": 202982,
+      "p90": 240601
      },
      "long_range_balance_2027_2040": {
-      "p10": 281078,
-      "p50": 362597,
-      "p90": 479618
+      "p10": 281464,
+      "p50": 362886,
+      "p90": 480160
      },
      "long_range_status": "likely surplus before 2030",
      "long_range_first_likely_surplus_year": 2027
@@ -71,14 +71,14 @@
       "p90": 202047
      },
      "released_by_older_owners_2027_2031": {
-      "p10": 176943,
-      "p50": 205226,
-      "p90": 237459
+      "p10": 161633,
+      "p50": 190745,
+      "p90": 226096
      },
      "long_range_balance_2027_2040": {
-      "p10": 277056,
-      "p50": 358782,
-      "p90": 476533
+      "p10": 278078,
+      "p50": 359503,
+      "p90": 477623
      },
      "long_range_status": "likely surplus before 2030",
      "long_range_first_likely_surplus_year": 2027
@@ -90,14 +90,14 @@
       "p90": 205424
      },
      "released_by_older_owners_2027_2031": {
-      "p10": 162336,
-      "p50": 188284,
-      "p90": 217857
+      "p10": 148290,
+      "p50": 174999,
+      "p90": 207432
      },
      "long_range_balance_2027_2040": {
-      "p10": 272840,
-      "p50": 354716,
-      "p90": 473573
+      "p10": 274523,
+      "p50": 356251,
+      "p90": 475940
      },
      "long_range_status": "likely surplus before 2030",
      "long_range_first_likely_surplus_year": 2027
@@ -106,22 +106,22 @@
    "change_p50": {
     "mild": {
      "net_homes_2027_2031": 1368,
-     "released_by_older_owners_2027_2031": -9005,
-     "long_range_balance_2027_2040": -3241,
+     "released_by_older_owners_2027_2031": -8370,
+     "long_range_balance_2027_2040": -2952,
      "net_homes_2027_2031_pct": 0.8,
      "released_by_older_owners_2027_2031_pct": -4.0
     },
     "central": {
      "net_homes_2027_2031": 4098,
-     "released_by_older_owners_2027_2031": -22171,
-     "long_range_balance_2027_2040": -7056,
+     "released_by_older_owners_2027_2031": -20607,
+     "long_range_balance_2027_2040": -6335,
      "net_homes_2027_2031_pct": 2.5,
-     "released_by_older_owners_2027_2031_pct": -9.7
+     "released_by_older_owners_2027_2031_pct": -9.8
     },
     "strong": {
      "net_homes_2027_2031": 6863,
-     "released_by_older_owners_2027_2031": -39113,
-     "long_range_balance_2027_2040": -11122,
+     "released_by_older_owners_2027_2031": -36353,
+     "long_range_balance_2027_2040": -9587,
      "net_homes_2027_2031_pct": 4.1,
      "released_by_older_owners_2027_2031_pct": -17.2
     }
@@ -132,12 +132,12 @@
      6863
     ],
     "released_by_older_owners_2027_2031": [
-     -9005,
-     -39113
+     -8370,
+     -36353
     ],
     "long_range_balance_2027_2040": [
-     -3241,
-     -11122
+     -2952,
+     -9587
     ],
     "net_homes_2027_2031_pct": [
      0.8,
@@ -159,9 +159,9 @@
      "p90": 37604
     },
     "released_by_older_owners_2027_2031": {
-     "p10": 20669,
-     "p50": 24024,
-     "p90": 27897
+     "p10": 18323,
+     "p50": 21996,
+     "p90": 27204
     },
     "long_range_balance_2027_2040": {
      "p10": 12922,
@@ -179,14 +179,14 @@
       "p90": 37988
      },
      "released_by_older_owners_2027_2031": {
-      "p10": 19851,
-      "p50": 23073,
-      "p90": 26792
+      "p10": 17598,
+      "p50": 21125,
+      "p90": 26127
      },
      "long_range_balance_2027_2040": {
-      "p10": 12668,
-      "p50": 37096,
-      "p90": 72384
+      "p10": 12633,
+      "p50": 37131,
+      "p90": 72421
      },
      "long_range_status": "likely surplus before 2030",
      "long_range_first_likely_surplus_year": 2027
@@ -198,14 +198,14 @@
       "p90": 38755
      },
      "released_by_older_owners_2027_2031": {
-      "p10": 18654,
-      "p50": 21682,
-      "p90": 25177
+      "p10": 16537,
+      "p50": 19852,
+      "p90": 24552
      },
      "long_range_balance_2027_2040": {
-      "p10": 12701,
-      "p50": 37032,
-      "p90": 72944
+      "p10": 12681,
+      "p50": 37296,
+      "p90": 73044
      },
      "long_range_status": "likely surplus before 2030",
      "long_range_first_likely_surplus_year": 2027
@@ -217,14 +217,14 @@
       "p90": 39523
      },
      "released_by_older_owners_2027_2031": {
-      "p10": 17114,
-      "p50": 19892,
-      "p90": 23099
+      "p10": 15172,
+      "p50": 18213,
+      "p90": 22525
      },
      "long_range_balance_2027_2040": {
-      "p10": 12711,
-      "p50": 37438,
-      "p90": 73538
+      "p10": 12969,
+      "p50": 37587,
+      "p90": 73768
      },
      "long_range_status": "likely surplus before 2030",
      "long_range_first_likely_surplus_year": 2027
@@ -233,22 +233,22 @@
    "change_p50": {
     "mild": {
      "net_homes_2027_2031": 266,
-     "released_by_older_owners_2027_2031": -951,
-     "long_range_balance_2027_2040": -176,
+     "released_by_older_owners_2027_2031": -871,
+     "long_range_balance_2027_2040": -141,
      "net_homes_2027_2031_pct": 1.0,
      "released_by_older_owners_2027_2031_pct": -4.0
     },
     "central": {
      "net_homes_2027_2031": 799,
-     "released_by_older_owners_2027_2031": -2342,
-     "long_range_balance_2027_2040": -240,
+     "released_by_older_owners_2027_2031": -2144,
+     "long_range_balance_2027_2040": 24,
      "net_homes_2027_2031_pct": 3.1,
      "released_by_older_owners_2027_2031_pct": -9.7
     },
     "strong": {
      "net_homes_2027_2031": 1332,
-     "released_by_older_owners_2027_2031": -4132,
-     "long_range_balance_2027_2040": 166,
+     "released_by_older_owners_2027_2031": -3783,
+     "long_range_balance_2027_2040": 315,
      "net_homes_2027_2031_pct": 5.1,
      "released_by_older_owners_2027_2031_pct": -17.2
     }
@@ -259,12 +259,12 @@
      1332
     ],
     "released_by_older_owners_2027_2031": [
-     -951,
-     -4132
+     -871,
+     -3783
     ],
     "long_range_balance_2027_2040": [
-     -176,
-     166
+     -141,
+     315
     ],
     "net_homes_2027_2031_pct": [
      1.0,
@@ -278,11 +278,6 @@
    "check": "pass"
   }
  },
- "masked_states_pass_fail": {
-  "WA": "pass",
-  "NC": "pass",
-  "MI": "pass",
-  "MT": "pass"
- },
+ "masked_states_pass_fail": {},
  "passed": true
 }

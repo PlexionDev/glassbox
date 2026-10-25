@@ -150,7 +150,7 @@ Recorded on 2026-10-22 under Paul's ruling: an item that needs reform-episode ev
 
 ## Decisions for Paul
 1. **Zoning default for 5+ on ordinary single-family lots:** decided by D-242: "relief path with very low, evidence-based odds" (for the rebuilt developer-choice layer only).
-2. **Protocol v2 thresholds:** decided: protocol v2 written in full and in force for experiments registered after D-243 (D-260); version 2.1 in force since D-294 (docs/VALIDATION-PROTOCOL-V2.md).
+2. **Protocol v2 thresholds:** decided: protocol v2 written in full and in force for experiments registered after D-243 (D-260); version 2.1 from D-294 and version 2.2 in force since D-297 (docs/VALIDATION-PROTOCOL-V2.md).
 
 ## Status and future work
 - **Revision candidate 1 (D-286, D-287):** future work, not adopted. Branch stageR/revision1 (report docs/REVISION-1-RESULTS.md as on that branch, rules D-286); not merged. Paul kept freeze-3 and disclosed the sensitivity (Model and Assumptions limit 66). Its register-v2 scoring used up the held-out register, so a future P5/P6 test needs new episodes.
