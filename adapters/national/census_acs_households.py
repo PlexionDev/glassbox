@@ -96,17 +96,18 @@ def files(source: dict) -> list[tuple[str, str]]:
             for t in source["fetch"]["tables"]]
 
 
-def _keep(line: str, states: tuple[str, ...]) -> bool:
-    if not line.startswith(PREFIXES):
+def _keep(line: str, states: tuple[str, ...], prefixes: tuple[str, ...] = PREFIXES) -> bool:
+    if not line.startswith(prefixes):
         return False
     return not states or line[9:11] in states  # the state FIPS follows the nine-character prefix
 
 
-def read_table(path: Path, table: str, states: tuple[str, ...] = ()) -> pl.DataFrame:
-    """Read one Summary File table into long format, keeping the wanted geographies only."""
+def read_table(path: Path, table: str, states: tuple[str, ...] = (), prefixes: tuple[str, ...] = PREFIXES) -> pl.DataFrame:
+    """Read one Summary File table into long format, keeping the wanted geographies only (`prefixes`, default
+    PREFIXES; the place data knowledge base also keeps county subdivisions, D-291)."""
     with path.open(encoding="utf-8") as f:
         header = f.readline()
-        body = [line for line in f if _keep(line, states)]
+        body = [line for line in f if _keep(line, states, prefixes)]
     df = pl.read_csv("".join([header, *body]).encode(), separator="|", infer_schema=False)
     # Negative values are Census annotation codes (e.g. -666666666 = not computable); other text becomes null.
     num = lambda c: pl.col(c).cast(pl.Float64, strict=False).pipe(lambda e: pl.when(e < 0).then(None).otherwise(e))  # noqa: E731
@@ -128,7 +129,8 @@ def read_table(path: Path, table: str, states: tuple[str, ...] = ()) -> pl.DataF
 def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
     v = source["fetch"]["vintage"]
     states = tuple(source["fetch"].get("states") or ())
-    out = pl.concat([read_table(raw_dir / _name(t, v), t, states) for t in source["fetch"]["tables"]])
+    prefixes = tuple(source["fetch"].get("prefixes") or PREFIXES)
+    out = pl.concat([read_table(raw_dir / _name(t, v), t, states, prefixes) for t in source["fetch"]["tables"]])
     return (
         out.with_columns(sumlev=pl.col("geoid").str.slice(0, 3))
         .select("geoid", "sumlev", "table", "line", "label", "estimate", "moe")
