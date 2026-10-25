@@ -1,0 +1,856 @@
+{
+ "note": "Trap catalog bibliography (GENERATORS-SPEC Part 1, Agent C; D-291). Summaries are in Glassbox's own words, with no quotations. Paywalled works are summarised from their abstracts only (D-291); a free working paper is listed for readers but not used. Every entry is confirmed by pipeline/trap_citations.py (record: knowledge/traps/citation_checks.json): journal articles against their DOI registration metadata at Crossref (and, where the summary rests on an abstract, its presence in the Crossref or OpenAlex record), reports against the publisher's landing page, statutes and rules against the dated rules register.",
+ "access_labels": {
+  "open": "Full text free to read; access confirmed from the DOI record's licence or the publisher's landing page.",
+  "abstract_only": "Paywalled, or open access not confirmed by script (the publisher's site refuses AI agents); summarised from the abstract only.",
+  "public_record": "U.S. or state government material, confirmed through the dated rules register or the Census Bureau's own pages."
+ },
+ "sources": [
+  {
+   "id": "metcalf_2021_sb9",
+   "kind": "report",
+   "authors": [
+    "Metcalf, Ben",
+    "Garcia, David",
+    "Carlton, Ian",
+    "Macfarlane, Kate"
+   ],
+   "year": 2021,
+   "date": "2021-07-21",
+   "title": "Will Allowing Duplexes and Lot Splits on Parcels Zoned for Single-Family Create New Homes?",
+   "venue": "Terner Center for Housing Innovation, UC Berkeley",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/duplexes-lot-split-sb-9/",
+   "access": "open",
+   "access_evidence": "landing page links the full report with no paywall",
+   "summary": "Estimates, for each California jurisdiction with many single-family parcels, how many parcels the state duplex and lot-split bill would make eligible, how many would gain room for new homes, and how many of those would be market feasible. Each step narrows the one before, and the authors state that the figures are not a forecast of what will be built.",
+   "verify": {
+    "method": "landing",
+    "patterns": [
+     "Will Allowing Duplexes and Lot Splits on Parcels Zoned for Single-Family Create New Homes",
+     "Ben Metcalf",
+     "David Garcia",
+     "Ian Carlton",
+     "Kate Macfarlane",
+     "PUBLISHED ON July 21, 2021"
+    ]
+   },
+   "summary_basis": "landing page text"
+  },
+  {
+   "id": "garcia_alameldin_2023_sb9",
+   "kind": "report",
+   "authors": [
+    "Garcia, David",
+    "Alameldin, Muhammad"
+   ],
+   "year": 2023,
+   "date": "2023-01-18",
+   "title": "California's HOME Act Turns One: Data and Insights from the First Year of Senate Bill 9",
+   "venue": "Terner Center for Housing Innovation, UC Berkeley",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/sb-9-turns-one-applications/",
+   "access": "open",
+   "access_evidence": "landing page carries the full brief with no paywall",
+   "summary": "Looks at the first year of the state duplex and lot-split law in thirteen cities. Use was limited: some large cities received only a handful of applications and some none. Owners faced high costs and little building experience, and some local rules, such as small unit size or height limits, could make projects infeasible. Earlier feasibility estimates far exceeded what was built.",
+   "verify": {
+    "method": "landing",
+    "patterns": [
+     "California.s HOME Act Turns One: Data and Insights from the First Year of Senate Bill 9",
+     "David Garcia",
+     "Muhammad Alameldin",
+     "PUBLISHED ON January 18, 2023"
+    ]
+   },
+   "summary_basis": "landing page text (the commentary itself)"
+  },
+  {
+   "id": "freemark_2020_chicago",
+   "kind": "journal_article",
+   "authors": [
+    "Freemark, Yonah"
+   ],
+   "year": 2020,
+   "title": "Upzoning Chicago: Impacts of a Zoning Reform on Property Values and Housing Construction",
+   "venue": "Urban Affairs Review",
+   "volume": "56",
+   "issue": "3",
+   "pages": "758-789",
+   "doi": "10.1177/1078087418824672",
+   "access": "abstract_only",
+   "access_evidence": "DOI record carries only the publisher's text-mining licence, no open licence",
+   "summary": "Studies Chicago upzonings near transit, which raised allowed density and cut parking rules. Over five years, prices rose on affected parcels and for existing condominiums, but newly permitted homes did not increase: the short-run local effect was higher prices, not more building.",
+   "verify": {
+    "method": "crossref",
+    "title": "Upzoning Chicago: Impacts of a Zoning Reform on Property Values and Housing Construction",
+    "family_names": [
+     "Freemark"
+    ],
+    "volume": "56",
+    "issue": "3",
+    "page": "758-789",
+    "abstract_from": "crossref"
+   },
+   "summary_basis": "abstract (Crossref record)"
+  },
+  {
+   "id": "freemark_2023_review",
+   "kind": "journal_article",
+   "authors": [
+    "Freemark, Yonah"
+   ],
+   "year": 2023,
+   "title": "Zoning Change: Upzonings, Downzonings, and Their Impacts on Residential Construction, Housing Costs, and Neighborhood Demographics",
+   "venue": "Journal of Planning Literature",
+   "volume": "38",
+   "issue": "4",
+   "pages": "548-570",
+   "doi": "10.1177/08854122231166961",
+   "access": "abstract_only",
+   "access_evidence": "DOI record carries only the publisher's text-mining licence, no open licence",
+   "summary": "Reviews research on upzonings and downzonings. Upzonings have had mixed success in raising building, lowering costs and integrating neighborhoods; results depend on market demand, local context, housing types and timing. Downzonings limit building and worsen affordability.",
+   "verify": {
+    "method": "crossref",
+    "title": "Zoning Change: Upzonings, Downzonings, and Their Impacts on Residential Construction, Housing Costs, and Neighborhood Demographics",
+    "family_names": [
+     "Freemark"
+    ],
+    "volume": "38",
+    "issue": "4",
+    "page": "548-570",
+    "abstract_from": "crossref"
+   },
+   "summary_basis": "abstract (Crossref record)"
+  },
+  {
+   "id": "allcott_2015",
+   "kind": "journal_article",
+   "authors": [
+    "Allcott, Hunt"
+   ],
+   "year": 2015,
+   "title": "Site Selection Bias in Program Evaluation",
+   "venue": "Quarterly Journal of Economics",
+   "volume": "130",
+   "issue": "3",
+   "pages": "1117-1165",
+   "doi": "10.1093/qje/qjv015",
+   "free_working_paper": "NBER Working Paper 18373 (doi 10.3386/w18373); not used (D-291)",
+   "access": "abstract_only",
+   "access_evidence": "DOI record has no open licence",
+   "summary": "Across more than a hundred randomized trials of one energy program, estimates from the first sites overstated the effect at the sites that came later, because the places most likely to adopt it first were the ones where it worked best. Early, willing sites are not a fair guide to the next ones.",
+   "verify": {
+    "method": "crossref",
+    "title": "Site Selection Bias in Program Evaluation",
+    "family_names": [
+     "Allcott"
+    ],
+    "volume": "130",
+    "issue": "3",
+    "page": "1117-1165",
+    "abstract_from": "openalex"
+   },
+   "summary_basis": "abstract (OpenAlex record)"
+  },
+  {
+   "id": "stacy_2023",
+   "kind": "journal_article",
+   "authors": [
+    "Stacy, Christina",
+    "Davis, Chris",
+    "Freemark, Yonah Slifkin",
+    "Lo, Lydia",
+    "MacDonald, Graham",
+    "Zheng, Vivian",
+    "Pendall, Rolf"
+   ],
+   "year": 2023,
+   "title": "Land-use reforms and housing costs: Does allowing for increased density lead to greater affordability?",
+   "venue": "Urban Studies",
+   "volume": "60",
+   "issue": "14",
+   "pages": "2919-2940",
+   "doi": "10.1177/00420980231159500",
+   "access": "abstract_only",
+   "access_evidence": "DOI record carries only the publisher's text-mining licence; open access not confirmed",
+   "summary": "Builds a national panel of local land-use reforms from 2000 to 2019. Loosening reforms are associated with a small rise in housing supply, under one percent, three to nine years after passage, mostly in higher-rent units; tightening reforms go with higher costs. The design is an association with city trends, not a randomized comparison.",
+   "verify": {
+    "method": "crossref",
+    "title": "Land-use reforms and housing costs: Does allowing for increased density lead to greater affordability?",
+    "family_names": [
+     "Stacy",
+     "Davis",
+     "Freemark",
+     "Lo",
+     "MacDonald",
+     "Zheng",
+     "Pendall"
+    ],
+    "volume": "60",
+    "issue": "14",
+    "page": "2919-2940",
+    "abstract_from": "crossref"
+   },
+   "summary_basis": "abstract (Crossref record)"
+  },
+  {
+   "id": "glaeser_gyourko_2018",
+   "kind": "journal_article",
+   "authors": [
+    "Glaeser, Edward",
+    "Gyourko, Joseph"
+   ],
+   "year": 2018,
+   "title": "The Economic Implications of Housing Supply",
+   "venue": "Journal of Economic Perspectives",
+   "volume": "32",
+   "issue": "1",
+   "pages": "3-30",
+   "doi": "10.1257/jep.32.1.3",
+   "access": "abstract_only",
+   "access_evidence": "the publisher's site refuses AI agents, so free access was not confirmed by script (D-291 rule applied)",
+   "summary": "Reviews housing supply by comparing prices with the cost of building. Where prices roughly equal production cost the market is delivering homes at cost; a large gap is read as a regulatory tax. Easing rules matters most where that gap is large, and other forces dominate where it is small.",
+   "verify": {
+    "method": "crossref",
+    "title": "The Economic Implications of Housing Supply",
+    "family_names": [
+     "Glaeser",
+     "Gyourko"
+    ],
+    "volume": "32",
+    "issue": "1",
+    "page": "3-30",
+    "abstract_from": "crossref"
+   },
+   "summary_basis": "abstract (Crossref record)"
+  },
+  {
+   "id": "chapple_2020_adu",
+   "kind": "report",
+   "authors": [
+    "Chapple, Karen",
+    "Garcia, David",
+    "Valchuis, Eric",
+    "Tucker, Julian"
+   ],
+   "year": 2020,
+   "date": "2020-08-28",
+   "title": "Reaching California's ADU Potential: Progress to Date and the Need for ADU Finance",
+   "venue": "Terner Center for Housing Innovation, UC Berkeley",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/reaching-californias-adu-potential-progress-to-date-and-the-need-for-adu-finance/",
+   "access": "open",
+   "access_evidence": "landing page links the full policy brief with no paywall",
+   "summary": "A policy brief on accessory dwelling unit building in California after the state's reforms, reviewing progress to date and arguing that financing for homeowners is needed before the potential the laws opened can be reached.",
+   "verify": {
+    "method": "landing",
+    "patterns": [
+     "Reaching California.s ADU Potential: Progress to Date and the Need for ADU Finance",
+     "Karen Chapple",
+     "David Garcia",
+     "Eric Valchuis",
+     "Julian Tucker",
+     "PUBLISHED ON August 28, 2020"
+    ]
+   },
+   "summary_basis": "landing page and title only (spot-check item)"
+  },
+  {
+   "id": "pritchett_sandefur_2015",
+   "kind": "journal_article",
+   "authors": [
+    "Pritchett, Lant",
+    "Sandefur, Justin"
+   ],
+   "year": 2015,
+   "title": "Learning from Experiments when Context Matters",
+   "venue": "American Economic Review",
+   "volume": "105",
+   "issue": "5",
+   "pages": "471-475",
+   "doi": "10.1257/aer.p20151016",
+   "access": "abstract_only",
+   "access_evidence": "DOI record has no open licence",
+   "summary": "Compares evidence from randomized studies done elsewhere with weaker evidence from the place itself, for several development programs. Local non-experimental evidence gave more accurate estimates than experiments from other contexts, an advantage that shrinks but may not reverse with more replications.",
+   "verify": {
+    "method": "crossref",
+    "title": "Learning from Experiments when Context Matters",
+    "family_names": [
+     "Pritchett",
+     "Sandefur"
+    ],
+    "volume": "105",
+    "issue": "5",
+    "page": "471-475",
+    "abstract_from": "crossref"
+   },
+   "summary_basis": "abstract (Crossref record)"
+  },
+  {
+   "id": "manski_2011",
+   "kind": "journal_article",
+   "authors": [
+    "Manski, Charles F."
+   ],
+   "year": 2011,
+   "title": "Policy Analysis with Incredible Certitude",
+   "venue": "Economic Journal",
+   "volume": "121",
+   "issue": "554",
+   "pages": "F261-F289",
+   "doi": "10.1111/j.1468-0297.2011.02457.x",
+   "free_working_paper": "NBER Working Paper 16207 (doi 10.3386/w16207); not used (D-291)",
+   "access": "abstract_only",
+   "access_evidence": "DOI record carries only the publisher's text-mining licence",
+   "summary": "Argues that policy analysis often states its conclusions with more certainty than the data allow, resting on unsupported assumptions. Names the habits behind it, among them conventional certitude and wishful extrapolation beyond the evidence.",
+   "verify": {
+    "method": "crossref",
+    "title": "Policy Analysis with Incredible Certitude",
+    "family_names": [
+     "Manski"
+    ],
+    "volume": "121",
+    "issue": "554",
+    "page": "F261-F289",
+    "abstract_from": "openalex"
+   },
+   "summary_basis": "abstract (OpenAlex record)"
+  },
+  {
+   "id": "manski_2019",
+   "kind": "journal_article",
+   "authors": [
+    "Manski, Charles F."
+   ],
+   "year": 2019,
+   "title": "Communicating uncertainty in policy analysis",
+   "venue": "Proceedings of the National Academy of Sciences",
+   "volume": "116",
+   "issue": "16",
+   "pages": "7634-7641",
+   "doi": "10.1073/pnas.1722389115",
+   "access": "abstract_only",
+   "access_evidence": "the publisher's site refuses AI agents, so free access was not confirmed by script (D-291 rule applied)",
+   "summary": "Notes that policy estimates are routinely reported as exact figures although they rest on fragile assumptions and limited data. Sets out the practices that create false certainty and how to report uncertainty openly.",
+   "verify": {
+    "method": "crossref",
+    "title": "Communicating uncertainty in policy analysis",
+    "family_names": [
+     "Manski"
+    ],
+    "volume": "116",
+    "issue": "16",
+    "page": "7634-7641",
+    "abstract_from": "crossref"
+   },
+   "summary_basis": "abstract (Crossref record)"
+  },
+  {
+   "id": "cfr_24_100_205",
+   "kind": "public_record",
+   "authors": [],
+   "year": 2025,
+   "title": "24 CFR 100.201 and 100.205, Fair Housing Act design and construction requirements for covered multifamily dwellings",
+   "venue": "Code of Federal Regulations, 2025 annual edition (govinfo)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title24-vol1/xml/CFR-2025-title24-vol1-sec100-201.xml",
+   "access": "public_record",
+   "access_evidence": "U.S. Government work; read and anchored by the dated rules register",
+   "summary": "Federal accessibility design rules start at buildings of four or more units: every unit where there is an elevator, ground-floor units otherwise. A fourth unit adds a cost step that a triplex does not carry.",
+   "verify": {
+    "method": "rules_register",
+    "rule_id": "fha_accessibility_covered"
+   },
+   "summary_basis": "rules register record (anchored text) and section title"
+  },
+  {
+   "id": "hud_4000_1_self_sufficiency",
+   "kind": "public_record",
+   "authors": [],
+   "year": 2015,
+   "title": "FHA Single Family Housing Policy Handbook 4000.1, section II.A.1, Three to Four Unit (self-sufficiency)",
+   "venue": "U.S. Department of Housing and Urban Development",
+   "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/4000.1hsgh.pdf",
+   "access": "public_record",
+   "access_evidence": "U.S. Government work; read and anchored by the dated rules register",
+   "summary": "FHA insures owner-occupied buildings up to four units, but three- and four-unit buildings must pass a self-sufficiency test: the mortgage payment may not exceed the net rental income. Financing changes between two and three units.",
+   "verify": {
+    "method": "rules_register",
+    "rule_id": "fha_self_sufficiency_3_4"
+   },
+   "summary_basis": "rules register record (anchored text) and section title"
+  },
+  {
+   "id": "pa_act45_residential_scope",
+   "kind": "public_record",
+   "authors": [],
+   "year": 2004,
+   "title": "Pennsylvania Construction Code Act (Act 45 of 1999), section 103, definition of residential building",
+   "venue": "Pennsylvania General Assembly",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1999&ActNum=0045.&SessInd=0",
+   "access": "public_record",
+   "access_evidence": "official statute text; read and anchored by the dated rules register",
+   "summary": "In Pennsylvania the residential code covers detached one- and two-family homes and townhouses up to three stories; a building of three or more stacked units falls under the commercial building code, with its added requirements.",
+   "verify": {
+    "method": "rules_register",
+    "rule_id": "pa_residential_code_scope"
+   },
+   "summary_basis": "rules register record (anchored text) and section title"
+  },
+  {
+   "id": "garcia_2023_pencil",
+   "kind": "report",
+   "authors": [
+    "Garcia, David",
+    "Carlton, Ian",
+    "Patterson, Lacy",
+    "Strawn, Jacob"
+   ],
+   "year": 2023,
+   "date": "2023-12-19",
+   "title": "Making It Pencil: The Math Behind Housing Development, 2023 Update",
+   "venue": "Terner Center for Housing Innovation, UC Berkeley",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/making-it-pencil-2023/",
+   "access": "open",
+   "access_evidence": "landing page links the full brief with no paywall",
+   "summary": "Explains how market-rate housing gets built in California: what goes into project costs, how financing is obtained and how rents are set, with case-study budgets updated to 2023 costs across regions. Shows how higher costs make new projects harder to justify.",
+   "verify": {
+    "method": "landing",
+    "patterns": [
+     "Making It Pencil: the Math Behind Housing Development",
+     "2023 Update",
+     "David Garcia",
+     "Ian Carlton",
+     "Lacy Patterson",
+     "Jacob Strawn",
+     "PUBLISHED ON December 19, 2023"
+    ]
+   },
+   "summary_basis": "landing page text"
+  },
+  {
+   "id": "monkkonen_2020_built_out",
+   "kind": "report",
+   "authors": [
+    "Monkkonen, Paavo",
+    "Lens, Michael",
+    "Manville, Michael"
+   ],
+   "year": 2020,
+   "date": "2020-02-10",
+   "title": "Built-Out Cities? How California Cities Restrict Housing Production through Prohibition and Process",
+   "venue": "Terner Center for Housing Innovation, UC Berkeley (working paper series)",
+   "url": "https://ternercenter.berkeley.edu/research-and-policy/built-out-cities-how-california-cities-restrict-housing-production-through-prohibition-and-process/",
+   "access": "open",
+   "access_evidence": "landing page links the full paper with no paywall",
+   "summary": "Uses a survey of California cities and their self-reported zoned capacity to separate rules that stop projects from starting (prohibitions, little land zoned for housing) from rules on the steps after (process). Cities with more prohibitions permitted fewer homes and cities with more zoned capacity permitted more, after allowing for rents and access to jobs.",
+   "verify": {
+    "method": "landing",
+    "patterns": [
+     "Built-Out Cities\\? How California Cities Restrict Housing Production through Prohibition and Process",
+     "Paavo Monkkonen",
+     "Michael Lens",
+     "Michael Manville",
+     "PUBLISHED ON February 10, 2020"
+    ]
+   },
+   "summary_basis": "landing page text"
+  },
+  {
+   "id": "census_bps_definitions",
+   "kind": "public_record",
+   "authors": [],
+   "year": 2026,
+   "title": "Building Permits Survey: Definitions",
+   "venue": "U.S. Census Bureau",
+   "url": "https://www.census.gov/construction/bps/definitions.html",
+   "access": "public_record",
+   "access_evidence": "U.S. Government work; terms basis in pipeline/sources.yaml (census.gov)",
+   "summary": "The permit count covers new housing units in new buildings. Townhouses and other attached homes separated by a ground-to-roof wall count as single-family, and units created inside an existing building are left out. A reform's homes can fall outside the category a study scores.",
+   "verify": {
+    "method": "landing",
+    "patterns": [
+     "townhouses",
+     "ground-to-roof wall",
+     "housing units created in an existing residential or nonresidential structure"
+    ]
+   },
+   "summary_basis": "page text"
+  },
+  {
+   "id": "census_bps_methodology",
+   "kind": "public_record",
+   "authors": [],
+   "year": 2026,
+   "title": "Building Permits Survey: How the Data are Collected",
+   "venue": "U.S. Census Bureau",
+   "url": "https://www.census.gov/construction/bps/methodology.html",
+   "access": "public_record",
+   "access_evidence": "U.S. Government work; terms basis in pipeline/sources.yaml (census.gov)",
+   "summary": "Describes how the survey collects counts of new housing units authorized by permit-issuing places. Areas that need no authorization to build are outside the survey, and counts for places that do not report are imputed. A permit authorizes construction; it is not a start or a completion.",
+   "verify": {
+    "method": "landing",
+    "patterns": [
+     "Building Permits Survey",
+     "are not included in the survey",
+     "imput"
+    ]
+   },
+   "summary_basis": "page text"
+  },
+  {
+   "id": "kapoor_narayanan_2023",
+   "kind": "journal_article",
+   "authors": [
+    "Kapoor, Sayash",
+    "Narayanan, Arvind"
+   ],
+   "year": 2023,
+   "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+   "venue": "Patterns",
+   "volume": "4",
+   "issue": "9",
+   "pages": "100804",
+   "doi": "10.1016/j.patter.2023.100804",
+   "access": "open",
+   "access_evidence": "DOI record lists a Creative Commons Attribution 4.0 licence",
+   "summary": "Surveys studies in seventeen fields and finds leakage, where information from the test data reaches the fitted model, in nearly three hundred papers, sometimes producing very optimistic results. Offers a taxonomy of eight kinds of leakage and shows one celebrated result losing its edge once the leaks are fixed.",
+   "verify": {
+    "method": "crossref",
+    "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+    "family_names": [
+     "Kapoor",
+     "Narayanan"
+    ],
+    "volume": "4",
+    "issue": "9",
+    "licence_contains": "creativecommons.org/licenses/by/4.0",
+    "abstract_from": "openalex"
+   },
+   "summary_basis": "abstract (OpenAlex record)"
+  },
+  {
+   "id": "nosek_2018_prereg",
+   "kind": "journal_article",
+   "authors": [
+    "Nosek, Brian A.",
+    "Ebersole, Charles R.",
+    "DeHaven, Alexander C.",
+    "Mellor, David T."
+   ],
+   "year": 2018,
+   "title": "The preregistration revolution",
+   "venue": "Proceedings of the National Academy of Sciences",
+   "volume": "115",
+   "issue": "11",
+   "pages": "2600-2606",
+   "doi": "10.1073/pnas.1708274114",
+   "free_working_paper": "OSF preprint (doi 10.31219/osf.io/2dxu5), CC0 public domain dedication in its DOI record",
+   "access": "open",
+   "access_evidence": "the preprint's DOI record carries a CC0 public domain dedication",
+   "summary": "Separates generating hypotheses from existing observations from testing them on new ones, and shows how mixing the two inflates confidence. Writing down the questions and analysis plan before seeing the outcomes keeps the two apart.",
+   "verify": {
+    "method": "crossref",
+    "title": "The preregistration revolution",
+    "family_names": [
+     "Nosek",
+     "Ebersole",
+     "DeHaven",
+     "Mellor"
+    ],
+    "volume": "115",
+    "issue": "11",
+    "page": "2600-2606",
+    "preprint_doi": "10.31219/osf.io/2dxu5",
+    "preprint_licence_contains": "publicdomain/zero",
+    "abstract_from": "crossref"
+   },
+   "summary_basis": "abstract (Crossref record)"
+  },
+  {
+   "id": "asquith_mast_reed_2023",
+   "kind": "journal_article",
+   "authors": [
+    "Asquith, Brian J.",
+    "Mast, Evan",
+    "Reed, Davin"
+   ],
+   "year": 2023,
+   "title": "Local Effects of Large New Apartment Buildings in Low-Income Areas",
+   "venue": "Review of Economics and Statistics",
+   "volume": "105",
+   "issue": "2",
+   "pages": "359-375",
+   "doi": "10.1162/rest_a_01055",
+   "access": "abstract_only",
+   "access_evidence": "DOI record has no open licence",
+   "summary": "Finds that large new apartment buildings in lower-income areas lowered rents in nearby units by about six percent relative to units a little farther away, and drew in residents from other lower-income areas. It is a rent effect measured directly, for large buildings in strong markets.",
+   "verify": {
+    "method": "crossref",
+    "title": "Local Effects of Large New Apartment Buildings in Low-Income Areas",
+    "family_names": [
+     "Asquith",
+     "Mast",
+     "Reed"
+    ],
+    "volume": "105",
+    "issue": "2",
+    "page": "359-375",
+    "abstract_from": "crossref"
+   },
+   "summary_basis": "abstract (Crossref record)"
+  },
+  {
+   "id": "been_ellen_oregan_2019",
+   "kind": "journal_article",
+   "authors": [
+    "Been, Vicki",
+    "Ellen, Ingrid Gould",
+    "O'Regan, Katherine"
+   ],
+   "year": 2019,
+   "title": "Supply Skepticism: Housing Supply and Affordability",
+   "venue": "Housing Policy Debate",
+   "volume": "29",
+   "issue": "1",
+   "pages": "25-40",
+   "doi": "10.1080/10511482.2018.1476899",
+   "access": "abstract_only",
+   "access_evidence": "DOI record has no open licence",
+   "summary": "Reviews the arguments of those doubtful that market-rate building improves affordability. Concludes that adding homes moderates price growth and so helps low- and moderate-income households, but that new market-rate supply is necessary, not sufficient: public action is still needed for the lowest incomes.",
+   "verify": {
+    "method": "crossref",
+    "title": "Supply Skepticism: Housing Supply and Affordability",
+    "family_names": [
+     "Been",
+     "Ellen"
+    ],
+    "volume": "29",
+    "issue": "1",
+    "page": "25-40",
+    "abstract_from": "openalex"
+   },
+   "summary_basis": "abstract (OpenAlex record)"
+  },
+  {
+   "id": "greenaway_mcgrevy_2026",
+   "kind": "journal_article",
+   "authors": [
+    "Greenaway-McGrevy, Ryan"
+   ],
+   "year": 2026,
+   "title": "Can zoning reform increase housing construction? Evidence from Auckland",
+   "venue": "Economic Modelling",
+   "volume": "160",
+   "pages": "107592",
+   "doi": "10.1016/j.econmod.2026.107592",
+   "access": "open",
+   "access_evidence": "DOI record lists a Creative Commons Attribution 4.0 licence",
+   "summary_basis": "abstract (OpenAlex record)",
+   "summary": "Compares Auckland after its 2016 upzoning of most residential land with a synthetic Auckland built from other places. Upzoning roughly doubled new dwelling permits per person within five years; over seven years the added permits were a little under half of all permits issued, so most would have been issued without the reform.",
+   "verify": {
+    "method": "crossref",
+    "title": "Can zoning reform increase housing construction? Evidence from Auckland",
+    "family_names": [
+     "Greenaway-McGrevy"
+    ],
+    "volume": "160",
+    "licence_contains": "creativecommons.org/licenses/by/4.0",
+    "abstract_from": "openalex"
+   }
+  },
+  {
+   "id": "cheung_monkkonen_yiu_2023",
+   "kind": "journal_article",
+   "authors": [
+    "Cheung, Ka Shing",
+    "Monkkonen, Paavo",
+    "Yiu, Chung Yim"
+   ],
+   "year": 2023,
+   "title": "The heterogeneous impacts of widespread upzoning: Lessons from Auckland, New Zealand",
+   "venue": "Urban Studies",
+   "volume": "61",
+   "issue": "5",
+   "pages": "943-967",
+   "doi": "10.1177/00420980231190281",
+   "access": "open",
+   "access_evidence": "DOI record lists a Creative Commons Attribution 4.0 licence",
+   "summary_basis": "abstract (OpenAlex record)",
+   "summary": "Uses appraisal, census and zoning data on more than 200,000 Auckland parcels. Upzoning raised the appraised value of redevelopment options substantially, with uneven effects across neighborhoods, and higher-income neighborhoods were less likely to be upzoned and more likely to be downzoned. Where a reform reaches is itself shaped by local politics.",
+   "verify": {
+    "method": "crossref",
+    "title": "The heterogeneous impacts of widespread upzoning: Lessons from Auckland, New Zealand",
+    "family_names": [
+     "Cheung",
+     "Monkkonen",
+     "Yiu"
+    ],
+    "volume": "61",
+    "issue": "5",
+    "page": "943-967",
+    "licence_contains": "creativecommons.org/licenses/by/4.0",
+    "abstract_from": "openalex"
+   }
+  },
+  {
+   "id": "ellickson_1982_hoa",
+   "kind": "journal_article",
+   "authors": [
+    "Ellickson, Robert C."
+   ],
+   "year": 1982,
+   "title": "Cities and Homeowners Associations",
+   "venue": "University of Pennsylvania Law Review",
+   "volume": "130",
+   "issue": "6",
+   "pages": "1519",
+   "doi": "10.2307/3311980",
+   "access": "abstract_only",
+   "access_evidence": "DOI record has no open licence",
+   "summary_basis": "abstract (OpenAlex record)",
+   "summary": "Treats the private homeowners association as the closest private counterpart to a city: a territorial body that its members join and that governs how property in its area is used. Private associations regulate land use alongside public government.",
+   "verify": {
+    "method": "crossref",
+    "title": "Cities and Homeowners Associations",
+    "family_names": [
+     "Ellickson"
+    ],
+    "volume": "130",
+    "issue": "6",
+    "abstract_from": "openalex"
+   }
+  },
+  {
+   "id": "cheung_2026_hoa",
+   "kind": "reference_entry",
+   "authors": [
+    "Cheung, Ron"
+   ],
+   "year": 2026,
+   "title": "Homeowner Associations",
+   "venue": "Oxford Bibliographies in Urban Studies, Oxford University Press",
+   "doi": "10.1093/9780197859209.003.0098",
+   "access": "abstract_only",
+   "access_evidence": "DOI record has no open licence",
+   "summary_basis": "abstract (OpenAlex record)",
+   "summary": "Describes homeowner associations as private bodies that act like local governments: they provide services, levy charges and regulate how land and property are used. They became widespread with postwar suburban development and are now common in planned communities, condominiums and other developments.",
+   "verify": {
+    "method": "crossref",
+    "title": "Homeowner Associations",
+    "family_names": [
+     "Cheung"
+    ],
+    "abstract_from": "openalex"
+   }
+  },
+  {
+   "id": "croushore_stark_2000_wp",
+   "kind": "working_paper",
+   "authors": [
+    "Croushore, Dean",
+    "Stark, Tom"
+   ],
+   "year": 2000,
+   "title": "A Real-Time Data Set for Macroeconomists: Does Data Vintage Matter for Forecasting?",
+   "venue": "Federal Reserve Bank of Philadelphia, Working Paper 00-6",
+   "doi": "10.21799/frbp.wp.2000.06",
+   "access": "abstract_only",
+   "access_evidence": "DOI record has no licence; free access not confirmed by script",
+   "summary_basis": "abstract (OpenAlex record)",
+   "summary": "Builds quarterly snapshots of major economic data as they stood at each past date and shows how later revisions change forecasts. A forecast can be evaluated fairly only against the data that were available when it was made.",
+   "verify": {
+    "method": "crossref",
+    "title": "A REAL-TIME DATA SET FOR MACROECONOMISTS: DOES DATA VINTAGE MATTER FOR FORECASTING?",
+    "family_names": [
+     "Croushore",
+     "Stark"
+    ],
+    "abstract_from": "openalex"
+   }
+  },
+  {
+   "id": "simmons_2011_false_positive",
+   "kind": "journal_article",
+   "authors": [
+    "Simmons, Joseph P.",
+    "Nelson, Leif D.",
+    "Simonsohn, Uri"
+   ],
+   "year": 2011,
+   "title": "False-Positive Psychology: Undisclosed Flexibility in Data Collection, Analysis, and Reporting Allows Presenting Anything as Significant",
+   "venue": "Psychological Science",
+   "volume": "22",
+   "issue": "11",
+   "pages": "1359-1366",
+   "doi": "10.1177/0956797611417632",
+   "access": "abstract_only",
+   "access_evidence": "DOI record carries only the publisher's text-mining licence",
+   "summary_basis": "abstract (OpenAlex record)",
+   "summary": "Shows by simulation and two experiments that freedom in how data are collected, analyzed and reported makes false findings far more common than the nominal error rate suggests. Proposes simple disclosure rules for authors and reviewers.",
+   "verify": {
+    "method": "crossref",
+    "title": "False-Positive Psychology",
+    "family_names": [
+     "Simmons",
+     "Nelson",
+     "Simonsohn"
+    ],
+    "volume": "22",
+    "issue": "11",
+    "page": "1359-1366",
+    "abstract_from": "openalex"
+   }
+  }
+ ],
+ "dropped": [
+  {
+   "candidate": "Pew Charitable Trusts (2026), Austin's Surge of New Housing Construction Drove Down Rents",
+   "reason": "Pew's terms and conditions bar unauthorized automated means of compiling information (read through the guard 2026-10-25, after two landing pages had been read); not fetched again and not used. Stays cited elsewhere in the repository as before."
+  },
+  {
+   "candidate": "Pew Charitable Trusts (2025), States Advance Single-Stairway Reforms to Expand Housing",
+   "reason": "same Pew terms"
+  },
+  {
+   "candidate": "OMB Circular A-4 (2023)",
+   "reason": "rescinded in 2025; the 2003 text was not on its former whitehouse.gov address (404) and its Federal Register copy could not be read as text"
+  },
+  {
+   "candidate": "International Code Council, 2021 IRC section R101.2",
+   "reason": "ICC code text is not fetched (rules register note); replaced by Pennsylvania's statutory definition (pa_act45_residential_scope)"
+  },
+  {
+   "candidate": "California AB 670 (2019), Civil Code section 4751",
+   "reason": "leginfo.legislature.ca.gov robots rules unreadable (HTTP 403); the guard refuses the host"
+  },
+  {
+   "candidate": "HUD and Census, American Housing Survey Components of Inventory Change reports",
+   "reason": "HUD User returned empty responses to the guard; replaced by the Census permit definitions for the ledger point"
+  },
+  {
+   "candidate": "Greenaway-McGrevy and Phillips (2023), Journal of Urban Economics 136: 103555",
+   "reason": "metadata and open licence confirmed (Crossref), but no abstract is in the DOI or OpenAlex record and the publisher's site refuses the guard, so it could not be summarised from text read; replaced by Greenaway-McGrevy (2026)"
+  },
+  {
+   "candidate": "Gelman and Loken (2014), American Scientist 102(6): 460",
+   "reason": "metadata confirmed (Crossref); no abstract in either record and the publisher's page was unavailable (HTTP 503); replaced by Simmons, Nelson and Simonsohn (2011)"
+  },
+  {
+   "candidate": "Roth, Sant'Anna, Bilinski and Poe (2023), Journal of Econometrics 235(2)",
+   "reason": "metadata confirmed; no abstract readable through the guard"
+  },
+  {
+   "candidate": "Mayer and Somerville (2000), Regional Science and Urban Economics 30(6)",
+   "reason": "metadata confirmed; no abstract readable through the guard"
+  },
+  {
+   "candidate": "Clarke and Freedman (2019), Journal of Urban Economics 112",
+   "reason": "metadata confirmed; no abstract readable through the guard; replaced by Ellickson (1982) and Cheung (2026)"
+  },
+  {
+   "candidate": "Croushore and Stark (2001), Journal of Econometrics 105(1)",
+   "reason": "metadata confirmed; no abstract readable; replaced by the authors' 2000 working paper, whose abstract is in its record"
+  },
+  {
+   "candidate": "Mast (2023), Journal of Urban Economics 133",
+   "reason": "metadata confirmed; no abstract readable through the guard"
+  }
+ ]
+}
