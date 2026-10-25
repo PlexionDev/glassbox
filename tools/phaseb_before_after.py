@@ -143,7 +143,7 @@ def build(a) -> int:
            "before_commit": ref, "files_compared": len(files) - len(added) - len(removed), "files_unchanged": same, "files_added": added, "files_removed": removed,
            "summary": head,
            "county_district_p50_changes": {"count": len(loc), "min": min((r["difference"] for r in loc), default=0), "max": max((r["difference"] for r in loc), default=0)},
-           "nh_changed_values": len(nh), "single_lever_files": sorted(SINGLE_FILES), "single_lever_changed_values": len(single), "file_size_values_changed": len(meta),
+           "nh_changed_values": sum(r["freeze3"] is not None and r["new"] is not None for r in nh), "nh_added_values": sum(r["freeze3"] is None for r in nh), "single_lever_files": sorted(SINGLE_FILES), "single_lever_changed_values": len(single), "file_size_values_changed": len(meta),
            "states_diagnostic": {"about": "carried from the D-288 list (every state, --live, 1,000 draws, all ADU types): diagnostic scale, not published figures; model code, CLI and assumptions unchanged since",
                                  "from_commit": a.states_from, "min_pct": min(v["p50_change_pct"] for v in st.values()), "max_pct": max(v["p50_change_pct"] for v in st.values()),
                                  "states": {k: {"before": v["all_types_five_year_before"]["p50"], "after": v["all_types_five_year_after"]["p50"], "pct": v["p50_change_pct"]} for k, v in st.items()}},
@@ -171,11 +171,11 @@ def render(r: dict) -> str:
     L += ["", "| Group | Result |", "|---|---|",
           f"| Counties and districts (medians) | {n(cd['count'])} change; difference from {n(cd['min'])} to {n(cd['max'])} homes |",
           f"| States, all ADU types (diagnostic scale, carried from the D-288 list) | {p(sd['min_pct'])} to {p(sd['max_pct'])} |",
-          f"| New Hampshire published files | {n(r['nh_changed_values'])} figures change |",
+          f"| New Hampshire published files | {n(r['nh_changed_values'])} figures change; {n(r['nh_added_values'])} values added (the single-stair site-feasibility line's quantile set) |",
           f"| Single-lever published files ({', '.join(f.split('/')[-1] for f in r['single_lever_files'])}) | {n(r['single_lever_changed_values'])} figures change |",
           f"| File-size metadata (_extract/full_run_bytes, in the full list) | {n(r['file_size_values_changed'])} values change |", "",
           "A blank Freeze-3 or New cell means the value is not in that file: run extracts keep only the paths their briefs cite, so the all-types parts now cite the shared-lot parts, "
-          "and the app's detached line carries its 80% range without the full quantile set.", "",
+          "and every line in the app bundles now carries the full quantile set (P05 to P95), so the ADU type lines and New Hampshire's site-feasibility line gain values.", "",
           "## Retrocasts: diagnostics", "",
           f"Each row is a {DIAG}. Registered records stay frozen. From the record to today's code without Phase B is the part from code changes since the record; "
           "the rest is J5 (these packages share no lots, so shared-lot removal contributes nothing). No published result pairs the parking repeal with missing middle.", "",

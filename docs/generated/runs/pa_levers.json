@@ -12091,8 +12091,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9831886,
-  "full_run_sha256": "72f5ddf86d6739e9efec70d176a6fb1e2aef83b8748a3ef3995325788a94c41b",
+  "full_run_bytes": 9832339,
+  "full_run_sha256": "a824c05009521258a3b2e775fda2f4c3093fb60dee0af294a7add8d36652900d",
   "remake": "make briefs-runs"
  }
 }

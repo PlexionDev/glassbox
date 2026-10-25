@@ -2,7 +2,7 @@
 
 Final Phase B before/after: every published figure that changed, freeze-3 (as committed at 02be7210, before regeneration) against the files regenerated from the merged code (D-292). Compared value by value; reproduce metadata and timings set aside.
 
-Published files compared: 2,923; unchanged: 2,911. Added: none. Removed: none.
+Published files compared: 2,923; unchanged: 2,910. Added: none. Removed: none.
 
 ## Summary
 
@@ -17,11 +17,11 @@ Published files compared: 2,923; unchanged: 2,911. Added: none. Removed: none.
 |---|---|
 | Counties and districts (medians) | 48 change; difference from -2 to 1 homes |
 | States, all ADU types (diagnostic scale, carried from the D-288 list) | -0.42% to 0.0% |
-| New Hampshire published files | 0 figures change |
+| New Hampshire published files | 0 figures change; 19 values added (the single-stair site-feasibility line's quantile set) |
 | Single-lever published files (lever_pins_42.json, nh.json, pa.json, pa_hb2185.json, pa_hb2185_reach_uncertain.json, pa_levers.json) | 0 figures change |
 | File-size metadata (_extract/full_run_bytes, in the full list) | 6 values change |
 
-A blank Freeze-3 or New cell means the value is not in that file: run extracts keep only the paths their briefs cite, so the all-types parts now cite the shared-lot parts, and the app's detached line carries its 80% range without the full quantile set.
+A blank Freeze-3 or New cell means the value is not in that file: run extracts keep only the paths their briefs cite, so the all-types parts now cite the shared-lot parts, and every line in the app bundles now carries the full quantile set (P05 to P95), so the ADU type lines and New Hampshire's site-feasibility line gain values.
 
 ## Retrocasts: diagnostics
 
@@ -98,6 +98,25 @@ Record: validation/retrocasts/(case)/quantiles.json, registered_80pct. Today's c
 
 | File | Pointer | Freeze-3 | New | Difference | Percent |
 |---|---|---|---|---|---|
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p05 |  | 10 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p10 |  | 14 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p15 |  | 17 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p20 |  | 20 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p25 |  | 22 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p30 |  | 25 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p35 |  | 27 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p40 |  | 29 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p45 |  | 32 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p50 |  | 34 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p55 |  | 37 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p60 |  | 39 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p65 |  | 43 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p70 |  | 46 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p75 |  | 50 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p80 |  | 55 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p85 |  | 61 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p90 |  | 69 |  |  |
+| app/public/bundles/nh/answers.json | /choices/5/separate_lines/0/five_year/quantiles/p95 |  | 83 |  |  |
 | app/public/bundles/pa/answers.json | /choices/0/by_year/1/p90 | 1,987 | 1,986 | -1 | -0.05% |
 | app/public/bundles/pa/answers.json | /choices/0/by_year/2/p10 | 865 | 864 | -1 | -0.12% |
 | app/public/bundles/pa/answers.json | /choices/0/by_year/2/p50 | 1,546 | 1,545 | -1 | -0.06% |
@@ -158,34 +177,91 @@ Record: validation/retrocasts/(case)/quantiles.json, registered_80pct. Today's c
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/p10 | 1,812 | 1,810 | -2 | -0.11% |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/p50 | 3,325 | 3,320 | -5 | -0.15% |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/p90 | 5,701 | 5,689 | -12 | -0.21% |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p05 | 1,507 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p10 | 1,812 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p15 | 2,051 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p20 | 2,237 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p25 | 2,431 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p30 | 2,625 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p35 | 2,798 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p40 | 2,975 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p45 | 3,149 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p50 | 3,325 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p55 | 3,516 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p60 | 3,704 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p65 | 3,916 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p70 | 4,178 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p75 | 4,471 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p80 | 4,771 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p85 | 5,167 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p90 | 5,701 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p95 | 6,500 |  |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p05 | 1,507 | 1,506 | -1 | -0.07% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p10 | 1,812 | 1,810 | -2 | -0.11% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p15 | 2,051 | 2,049 | -2 | -0.1% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p20 | 2,237 | 2,235 | -2 | -0.09% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p25 | 2,431 | 2,429 | -2 | -0.08% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p30 | 2,625 | 2,622 | -3 | -0.11% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p35 | 2,798 | 2,795 | -3 | -0.11% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p40 | 2,975 | 2,972 | -3 | -0.1% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p45 | 3,149 | 3,144 | -5 | -0.16% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p50 | 3,325 | 3,320 | -5 | -0.15% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p55 | 3,516 | 3,511 | -5 | -0.14% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p60 | 3,704 | 3,699 | -5 | -0.13% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p65 | 3,916 | 3,908 | -8 | -0.2% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p70 | 4,178 | 4,172 | -6 | -0.14% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p75 | 4,471 | 4,465 | -6 | -0.13% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p80 | 4,771 | 4,761 | -10 | -0.21% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p85 | 5,167 | 5,156 | -11 | -0.21% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p90 | 5,701 | 5,689 | -12 | -0.21% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/0/five_year/quantiles/p95 | 6,500 | 6,480 | -20 | -0.31% |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/p10 | 1,142 | 1,140 | -2 | -0.18% |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/p50 | 2,011 | 2,008 | -3 | -0.15% |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/p90 | 3,419 | 3,409 | -10 | -0.29% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p05 |  | 966 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p10 |  | 1,140 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p15 |  | 1,281 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p20 |  | 1,389 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p25 |  | 1,505 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p30 |  | 1,602 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p35 |  | 1,708 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p40 |  | 1,798 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p45 |  | 1,907 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p50 |  | 2,008 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p55 |  | 2,122 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p60 |  | 2,252 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p65 |  | 2,368 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p70 |  | 2,505 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p75 |  | 2,652 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p80 |  | 2,861 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p85 |  | 3,081 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p90 |  | 3,409 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/1/five_year/quantiles/p95 |  | 3,899 |  |  |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/p10 | 457 | 456 | -1 | -0.22% |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/p50 | 816 | 814 | -2 | -0.25% |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/p90 | 1,417 | 1,412 | -5 | -0.35% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p05 |  | 385 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p10 |  | 456 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p15 |  | 515 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p20 |  | 565 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p25 |  | 608 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p30 |  | 649 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p35 |  | 688 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p40 |  | 728 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p45 |  | 769 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p50 |  | 814 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p55 |  | 861 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p60 |  | 904 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p65 |  | 953 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p70 |  | 1,015 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p75 |  | 1,078 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p80 |  | 1,166 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p85 |  | 1,269 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p90 |  | 1,412 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/2/five_year/quantiles/p95 |  | 1,641 |  |  |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/p10 | 446 | 445 | -1 | -0.22% |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/p50 | 852 | 849 | -3 | -0.35% |
 | app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/p90 | 1,523 | 1,518 | -5 | -0.33% |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p05 |  | 360 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p10 |  | 445 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p15 |  | 507 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p20 |  | 562 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p25 |  | 612 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p30 |  | 658 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p35 |  | 704 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p40 |  | 754 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p45 |  | 801 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p50 |  | 849 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p55 |  | 905 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p60 |  | 958 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p65 |  | 1,018 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p70 |  | 1,081 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p75 |  | 1,153 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p80 |  | 1,240 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p85 |  | 1,354 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p90 |  | 1,518 |  |  |
+| app/public/bundles/pa/answers.json | /choices/0/separate_lines/3/five_year/quantiles/p95 |  | 1,774 |  |  |
 | app/public/bundles/pa/answers.json | /choices/0/top_counties/0/five_year/p50 | 968 | 966 | -2 | -0.21% |
 | app/public/bundles/pa/answers.json | /choices/0/top_counties/0/five_year/p90 | 2,371 | 2,363 | -8 | -0.34% |
 | app/public/bundles/pa/answers.json | /choices/0/top_counties/1/five_year/p50 | 868 | 867 | -1 | -0.12% |
@@ -253,33 +329,89 @@ Record: validation/retrocasts/(case)/quantiles.json, registered_80pct. Today's c
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/p10 | 1,786 | 1,784 | -2 | -0.11% |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/p50 | 3,263 | 3,259 | -4 | -0.12% |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/p90 | 5,592 | 5,584 | -8 | -0.14% |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p05 | 1,471 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p10 | 1,786 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p15 | 2,012 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p20 | 2,192 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p25 | 2,383 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p30 | 2,572 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p35 | 2,745 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p40 | 2,920 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p45 | 3,088 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p50 | 3,263 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p55 | 3,451 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p60 | 3,636 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p65 | 3,836 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p70 | 4,110 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p75 | 4,379 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p80 | 4,675 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p85 | 5,065 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p90 | 5,592 |  |  |  |
-| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p95 | 6,365 |  |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p10 | 1,786 | 1,784 | -2 | -0.11% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p15 | 2,012 | 2,009 | -3 | -0.15% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p20 | 2,192 | 2,190 | -2 | -0.09% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p25 | 2,383 | 2,380 | -3 | -0.13% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p30 | 2,572 | 2,569 | -3 | -0.12% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p35 | 2,745 | 2,743 | -2 | -0.07% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p40 | 2,920 | 2,915 | -5 | -0.17% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p45 | 3,088 | 3,083 | -5 | -0.16% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p50 | 3,263 | 3,259 | -4 | -0.12% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p55 | 3,451 | 3,446 | -5 | -0.14% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p60 | 3,636 | 3,631 | -5 | -0.14% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p65 | 3,836 | 3,831 | -5 | -0.13% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p70 | 4,110 | 4,102 | -8 | -0.19% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p75 | 4,379 | 4,371 | -8 | -0.18% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p80 | 4,675 | 4,667 | -8 | -0.17% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p85 | 5,065 | 5,057 | -8 | -0.16% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p90 | 5,592 | 5,584 | -8 | -0.14% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/0/five_year/quantiles/p95 | 6,365 | 6,350 | -15 | -0.24% |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/p10 | 1,107 | 1,105 | -2 | -0.18% |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/p50 | 1,955 | 1,952 | -3 | -0.15% |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/p90 | 3,331 | 3,322 | -9 | -0.27% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p05 |  | 939 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p10 |  | 1,105 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p15 |  | 1,243 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p20 |  | 1,349 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p25 |  | 1,462 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p30 |  | 1,559 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p35 |  | 1,659 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p40 |  | 1,749 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p45 |  | 1,850 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p50 |  | 1,952 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p55 |  | 2,067 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p60 |  | 2,190 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p65 |  | 2,308 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p70 |  | 2,439 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p75 |  | 2,582 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p80 |  | 2,785 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p85 |  | 2,999 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p90 |  | 3,322 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/1/five_year/quantiles/p95 |  | 3,816 |  |  |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/p50 | 793 | 791 | -2 | -0.25% |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/p90 | 1,379 | 1,375 | -4 | -0.29% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p05 |  | 375 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p10 |  | 443 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p15 |  | 499 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p20 |  | 549 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p25 |  | 590 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p30 |  | 632 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p35 |  | 669 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p40 |  | 709 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p45 |  | 749 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p50 |  | 791 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p55 |  | 836 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p60 |  | 880 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p65 |  | 928 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p70 |  | 985 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p75 |  | 1,050 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p80 |  | 1,134 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p85 |  | 1,233 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p90 |  | 1,375 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/2/five_year/quantiles/p95 |  | 1,604 |  |  |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/p10 | 438 | 437 | -1 | -0.23% |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/p50 | 833 | 831 | -2 | -0.24% |
 | app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/p90 | 1,499 | 1,494 | -5 | -0.33% |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p05 |  | 354 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p10 |  | 437 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p15 |  | 498 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p20 |  | 550 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p25 |  | 600 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p30 |  | 647 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p35 |  | 688 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p40 |  | 739 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p45 |  | 785 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p50 |  | 831 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p55 |  | 885 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p60 |  | 938 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p65 |  | 997 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p70 |  | 1,059 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p75 |  | 1,130 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p80 |  | 1,217 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p85 |  | 1,324 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p90 |  | 1,494 |  |  |
+| app/public/bundles/pa/answers.json | /choices/1/separate_lines/3/five_year/quantiles/p95 |  | 1,739 |  |  |
 | app/public/bundles/pa/answers.json | /choices/1/top_counties/0/five_year/p50 | 968 | 966 | -2 | -0.21% |
 | app/public/bundles/pa/answers.json | /choices/1/top_counties/0/five_year/p90 | 2,371 | 2,363 | -8 | -0.34% |
 | app/public/bundles/pa/answers.json | /choices/1/top_counties/1/five_year/p50 | 868 | 867 | -1 | -0.12% |
@@ -477,7 +609,7 @@ Record: validation/retrocasts/(case)/quantiles.json, registered_80pct. Today's c
 | docs/generated/runs/pa_durability.json | /estimates/1/p50 | 163 | 160 | -3 | -1.84% |
 | docs/generated/runs/pa_durability.json | /estimates/1/p90 | 256 | 251 | -5 | -1.95% |
 | docs/generated/runs/pa_hb2185.json | /_extract/full_run_bytes | 9,122,096 | 9,121,719 | -377 | -0.0% |
-| docs/generated/runs/pa_hb2186.json | /_extract/full_run_bytes | 9,215,424 | 9,216,748 | 1,324 | 0.01% |
+| docs/generated/runs/pa_hb2186.json | /_extract/full_run_bytes | 9,215,424 | 9,218,770 | 3,346 | 0.04% |
 | docs/generated/runs/pa_hb2186.json | /adu_all_types_scenario/counties/1/five_year_total/p90 | 1,055 | 1,054 | -1 | -0.09% |
 | docs/generated/runs/pa_hb2186.json | /adu_all_types_scenario/counties/13/five_year_total/p90 | 209 | 208 | -1 | -0.48% |
 | docs/generated/runs/pa_hb2186.json | /adu_all_types_scenario/counties/14/five_year_total/p50 | 753 | 751 | -2 | -0.27% |
@@ -607,8 +739,8 @@ Record: validation/retrocasts/(case)/quantiles.json, registered_80pct. Today's c
 | docs/generated/runs/pa_lenses.json | /results/7/impact/homes_added/p10/value | 4,053 | 4,050 | -3 | -0.07% |
 | docs/generated/runs/pa_lenses.json | /results/7/impact/homes_added/p50/value | 6,935 | 6,924 | -11 | -0.16% |
 | docs/generated/runs/pa_lenses.json | /results/7/impact/homes_added/p90/value | 11,416 | 11,389 | -27 | -0.24% |
-| docs/generated/runs/pa_levers.json | /_extract/full_run_bytes | 9,832,263 | 9,831,886 | -377 | -0.0% |
-| docs/generated/runs/pa_sb1346.json | /_extract/full_run_bytes | 9,318,342 | 9,319,666 | 1,324 | 0.01% |
+| docs/generated/runs/pa_levers.json | /_extract/full_run_bytes | 9,832,263 | 9,832,339 | 76 | 0.0% |
+| docs/generated/runs/pa_sb1346.json | /_extract/full_run_bytes | 9,318,342 | 9,321,686 | 3,344 | 0.04% |
 | docs/generated/runs/pa_sb1346.json | /adu_all_types_scenario/counties/1/five_year_total/p90 | 834 | 833 | -1 | -0.12% |
 | docs/generated/runs/pa_sb1346.json | /adu_all_types_scenario/counties/13/five_year_total/p90 | 209 | 208 | -1 | -0.48% |
 | docs/generated/runs/pa_sb1346.json | /adu_all_types_scenario/counties/14/five_year_total/p50 | 753 | 751 | -2 | -0.27% |

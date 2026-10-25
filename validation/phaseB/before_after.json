@@ -3,7 +3,7 @@
  "about": "Final Phase B before/after: every published figure that changed, freeze-3 (as committed at 02be7210, before regeneration) against the files regenerated from the merged code (D-292). Compared value by value; reproduce metadata and timings set aside.",
  "before_commit": "02be7210",
  "files_compared": 2923,
- "files_unchanged": 2911,
+ "files_unchanged": 2910,
  "files_added": [],
  "files_removed": [],
  "summary": [
@@ -50,6 +50,7 @@
   "max": 1
  },
  "nh_changed_values": 0,
+ "nh_added_values": 19,
  "single_lever_files": [
   "docs/generated/runs/lever_pins_42.json",
   "docs/generated/runs/nh.json",
@@ -398,6 +399,177 @@
   }
  },
  "changes": [
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 10,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 14,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 17,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 20,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 22,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 25,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 27,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 29,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 32,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 34,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 37,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 39,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 43,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 46,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 50,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 55,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 61,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 69,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 83,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/by_year/1/p90",
@@ -942,171 +1114,171 @@
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p05",
    "freeze3": 1507,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 1506,
+   "difference": -1,
+   "percent": -0.07,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p10",
    "freeze3": 1812,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 1810,
+   "difference": -2,
+   "percent": -0.11,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p15",
    "freeze3": 2051,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2049,
+   "difference": -2,
+   "percent": -0.1,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p20",
    "freeze3": 2237,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2235,
+   "difference": -2,
+   "percent": -0.09,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p25",
    "freeze3": 2431,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2429,
+   "difference": -2,
+   "percent": -0.08,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p30",
    "freeze3": 2625,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2622,
+   "difference": -3,
+   "percent": -0.11,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p35",
    "freeze3": 2798,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2795,
+   "difference": -3,
+   "percent": -0.11,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p40",
    "freeze3": 2975,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2972,
+   "difference": -3,
+   "percent": -0.1,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p45",
    "freeze3": 3149,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3144,
+   "difference": -5,
+   "percent": -0.16,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p50",
    "freeze3": 3325,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3320,
+   "difference": -5,
+   "percent": -0.15,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p55",
    "freeze3": 3516,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3511,
+   "difference": -5,
+   "percent": -0.14,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p60",
    "freeze3": 3704,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3699,
+   "difference": -5,
+   "percent": -0.13,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p65",
    "freeze3": 3916,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3908,
+   "difference": -8,
+   "percent": -0.2,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p70",
    "freeze3": 4178,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 4172,
+   "difference": -6,
+   "percent": -0.14,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p75",
    "freeze3": 4471,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 4465,
+   "difference": -6,
+   "percent": -0.13,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p80",
    "freeze3": 4771,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 4761,
+   "difference": -10,
+   "percent": -0.21,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p85",
    "freeze3": 5167,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 5156,
+   "difference": -11,
+   "percent": -0.21,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p90",
    "freeze3": 5701,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 5689,
+   "difference": -12,
+   "percent": -0.21,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p95",
    "freeze3": 6500,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 6480,
+   "difference": -20,
+   "percent": -0.31,
    "group": "state"
   },
   {
@@ -1138,6 +1310,177 @@
   },
   {
    "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 966,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 1140,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 1281,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 1389,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 1505,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 1602,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 1708,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 1798,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 1907,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 2008,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 2122,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 2252,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 2368,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 2505,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 2652,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 2861,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 3081,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 3409,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 3899,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/2/five_year/p10",
    "freeze3": 457,
    "new": 456,
@@ -1165,6 +1508,177 @@
   },
   {
    "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 385,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 456,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 515,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 565,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 608,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 649,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 688,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 728,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 769,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 814,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 861,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 904,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 953,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 1015,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 1078,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 1166,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 1269,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 1412,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 1641,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/0/separate_lines/3/five_year/p10",
    "freeze3": 446,
    "new": 445,
@@ -1188,6 +1702,177 @@
    "new": 1518,
    "difference": -5,
    "percent": -0.33,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 360,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 445,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 507,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 562,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 612,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 658,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 704,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 754,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 801,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 849,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 905,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 958,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 1018,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 1081,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 1153,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 1240,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 1354,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 1518,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 1774,
+   "difference": null,
+   "percent": null,
    "group": "state"
   },
   {
@@ -1795,173 +2480,164 @@
   },
   {
    "file": "app/public/bundles/pa/answers.json",
-   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p05",
-   "freeze3": 1471,
-   "new": null,
-   "difference": null,
-   "percent": null,
-   "group": "state"
-  },
-  {
-   "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p10",
    "freeze3": 1786,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 1784,
+   "difference": -2,
+   "percent": -0.11,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p15",
    "freeze3": 2012,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2009,
+   "difference": -3,
+   "percent": -0.15,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p20",
    "freeze3": 2192,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2190,
+   "difference": -2,
+   "percent": -0.09,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p25",
    "freeze3": 2383,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2380,
+   "difference": -3,
+   "percent": -0.13,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p30",
    "freeze3": 2572,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2569,
+   "difference": -3,
+   "percent": -0.12,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p35",
    "freeze3": 2745,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2743,
+   "difference": -2,
+   "percent": -0.07,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p40",
    "freeze3": 2920,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 2915,
+   "difference": -5,
+   "percent": -0.17,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p45",
    "freeze3": 3088,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3083,
+   "difference": -5,
+   "percent": -0.16,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p50",
    "freeze3": 3263,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3259,
+   "difference": -4,
+   "percent": -0.12,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p55",
    "freeze3": 3451,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3446,
+   "difference": -5,
+   "percent": -0.14,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p60",
    "freeze3": 3636,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3631,
+   "difference": -5,
+   "percent": -0.14,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p65",
    "freeze3": 3836,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 3831,
+   "difference": -5,
+   "percent": -0.13,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p70",
    "freeze3": 4110,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 4102,
+   "difference": -8,
+   "percent": -0.19,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p75",
    "freeze3": 4379,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 4371,
+   "difference": -8,
+   "percent": -0.18,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p80",
    "freeze3": 4675,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 4667,
+   "difference": -8,
+   "percent": -0.17,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p85",
    "freeze3": 5065,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 5057,
+   "difference": -8,
+   "percent": -0.16,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p90",
    "freeze3": 5592,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 5584,
+   "difference": -8,
+   "percent": -0.14,
    "group": "state"
   },
   {
    "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p95",
    "freeze3": 6365,
-   "new": null,
-   "difference": null,
-   "percent": null,
+   "new": 6350,
+   "difference": -15,
+   "percent": -0.24,
    "group": "state"
   },
   {
@@ -1993,6 +2669,177 @@
   },
   {
    "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 939,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 1105,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 1243,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 1349,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 1462,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 1559,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 1659,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 1749,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 1850,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 1952,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 2067,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 2190,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 2308,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 2439,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 2582,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 2785,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 2999,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 3322,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 3816,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
    "pointer": "/choices/1/separate_lines/2/five_year/p50",
    "freeze3": 793,
    "new": 791,
@@ -2007,6 +2854,177 @@
    "new": 1375,
    "difference": -4,
    "percent": -0.29,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 375,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 443,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 499,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 549,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 590,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 632,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 669,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 709,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 749,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 791,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 836,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 880,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 928,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 985,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 1050,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 1134,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 1233,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 1375,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 1604,
+   "difference": null,
+   "percent": null,
    "group": "state"
   },
   {
@@ -2034,6 +3052,177 @@
    "new": 1494,
    "difference": -5,
    "percent": -0.33,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 354,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 437,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 498,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 550,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 600,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 647,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 688,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 739,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 785,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 831,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 885,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 938,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 997,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 1059,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 1130,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 1217,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 1324,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 1494,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 1739,
+   "difference": null,
+   "percent": null,
    "group": "state"
   },
   {
@@ -3813,9 +5002,9 @@
    "file": "docs/generated/runs/pa_hb2186.json",
    "pointer": "/_extract/full_run_bytes",
    "freeze3": 9215424,
-   "new": 9216748,
-   "difference": 1324,
-   "percent": 0.01,
+   "new": 9218770,
+   "difference": 3346,
+   "percent": 0.04,
    "group": "state"
   },
   {
@@ -4983,18 +6172,18 @@
    "file": "docs/generated/runs/pa_levers.json",
    "pointer": "/_extract/full_run_bytes",
    "freeze3": 9832263,
-   "new": 9831886,
-   "difference": -377,
-   "percent": -0.0,
+   "new": 9832339,
+   "difference": 76,
+   "percent": 0.0,
    "group": "state"
   },
   {
    "file": "docs/generated/runs/pa_sb1346.json",
    "pointer": "/_extract/full_run_bytes",
    "freeze3": 9318342,
-   "new": 9319666,
-   "difference": 1324,
-   "percent": 0.01,
+   "new": 9321686,
+   "difference": 3344,
+   "percent": 0.04,
    "group": "state"
   },
   {
