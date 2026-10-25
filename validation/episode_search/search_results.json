@@ -1,0 +1,275 @@
+{
+ "what": "Result of the D-300 episode search, screened under validation/episode_search/search_registration.json",
+ "decision": "D-300",
+ "registration": {
+  "file": "validation/episode_search/search_registration.json",
+  "sha256": "81e58ead7fe21f421b3de8d4b739eed2786639629466c56691cc2d057e963512",
+  "md_sha256": "71ce52a3288d024be950f1fce77d0752014bb9893da1ad2b47b7ea30d6025080",
+  "commit": "8a4042f566ea78b0d4db5716b518d08bd67d32b3",
+  "pushed": "2026-10-25T23:07:26Z (origin/stageE/episode-search)"
+ },
+ "protocol_version": "2.2",
+ "screening_started": "after the push, 2026-10-25T23:07:26Z",
+ "screening_ended": "2026-10-25T23:08:54Z",
+ "stop_reason": "the frozen list of 21 candidates was exhausted, inside both limits (4 hours, 40 candidates); no candidate was added because the back-test coverage check (S5) shows that no episode outside a sealed geography can pass it (see `coverage_finding`)",
+ "outcome_read": "none: no permit count, no back-test actual, estimate or error, and nothing on what was built. Back-test files were read only for geography codes, origins and window years, and for E-137 only whether each DC row's actual field is present or null (no value printed)",
+ "sealed_paths_opened": "none (the scans skipped validation/locked_test_set.json, validation/sealed_county_years.json, validation/retrocasts/fresh_cases.json, validation/no_inspection.json, the Raleigh and Grand Rapids retrocast folders and every sealed private folder)",
+ "web_fetches": 0,
+ "coverage_finding": {
+  "baseline_backtest": "validation/baseline_backtest.json (production baseline back-test, origins 2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019; five-year windows, so calendar years 2011 to 2024): county rows for every state except DC (skipped at every origin) and, at origin 2019 only, Montana (sealed from 2024); Connecticut from origin 2014",
+  "e137_state_backtest": "validation/experiments/e137/state_series.json (E-137, role tuning, fitted with rolling origin over start years 1990 to 2019): state rows for DC at every origin 1990 to 2025, with the actual present for origins up to 2020 (windows through 2025) and null from 2021",
+  "consequence": "every county of every state, and DC, sits in a fitted back-test window over calendar years 2011 to 2024; an episode with effective year 2022 or earlier has at least one post year in 2023 or 2024 or earlier, so under the D-294 rule every such episode outside a sealed geography is seen"
+ },
+ "candidates": [
+  {
+   "n": 1,
+   "id": "dc_zr16_accessory_apartments_2016",
+   "checks": {
+    "S1_sealed": "pass: DC holds no sealed case or county",
+    "S2_family": "pass: adu (accessory apartments by right)",
+    "S3_independence": "pass: no catalog episode in DC",
+    "S4_post_years": "pass: effective 2016, post years 2017 to 2025",
+    "S5_seen_backtest": "fail: not in the baseline back-test (DC skipped), but E-137's fitted state back-test carries DC rows with actuals for windows 2017-2021 through 2021-2025, every post year"
+   },
+   "verdict": "seen",
+   "failed_at": "S5"
+  },
+  {
+   "n": 2,
+   "id": "or_hb2001_2019",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: missing_middle",
+    "S3_independence": "fail: statewide Oregon, inside the window of or_sb1051_2018 (a statewide episode that holds out Oregon) and the Portland RIP tuning market"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 3,
+   "id": "ca_sb9_2021",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: missing_middle",
+    "S3_independence": "fail: statewide California, the market of the ca_adu_2017 tuning case (development data forever)"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 4,
+   "id": "slc_adu_2018",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: adu",
+    "S3_independence": "fail: Salt Lake County lies in Utah, held out whole by the statewide ut_hb82_2021 candidate; 2018 falls in its pre years and its post years overlap"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 5,
+   "id": "durham_ehc_2019",
+   "checks": {
+    "S1_sealed": "fail: Durham County 37063 is sealed (Raleigh case, D-294)"
+   },
+   "verdict": "sealed",
+   "failed_at": "S1"
+  },
+  {
+   "n": 6,
+   "id": "walla_walla_2018",
+   "checks": {
+    "S1_sealed": "pass: Walla Walla County 53071 is not Spokane County",
+    "S2_family": "pass: missing_middle",
+    "S3_independence": "fail: its post years contain 2023, the year of the statewide wa_hb1110_2023 episode (seen) in the same market"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 7,
+   "id": "cambridge_parking_2022",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: parking",
+    "S3_independence": "pass: ma_aha_2025 is too recent to be held out",
+    "S4_post_years": "pass by calendar if effective in 2022 (post years 2023 to 2025); not confirmed",
+    "S5_seen_backtest": "fail: Middlesex County 25017 has rows at origins 2018 and 2019 (windows 2019-2023 and 2020-2024), which contain post years 2023 and 2024"
+   },
+   "verdict": "seen",
+   "failed_at": "S5"
+  },
+  {
+   "n": 8,
+   "id": "hartford_parking_2017",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: parking",
+    "S3_independence": "fail: Hartford lies in Connecticut, held out whole by the statewide ct_pa21_29_2021 candidate; its post years overlap that episode"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 9,
+   "id": "fayetteville_ar_parking_2015",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: parking",
+    "S3_independence": "pass: no catalog episode in Arkansas",
+    "S4_post_years": "pass by calendar (2015, post years 2016 to 2025)",
+    "S5_seen_backtest": "fail: Washington County AR 05143 has rows at origins 2016, 2018 and 2019, windows covering 2017 to 2024"
+   },
+   "verdict": "seen",
+   "failed_at": "S5"
+  },
+  {
+   "n": 10,
+   "id": "saint_paul_parking_2021",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: parking",
+    "S3_independence": "fail: Ramsey County is the market of saint_paul_1to4_2024, whose reform year falls inside this episode's post years"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 11,
+   "id": "anchorage_parking_2022",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: parking",
+    "S3_independence": "pass: no catalog episode in Alaska",
+    "S4_post_years": "pass by calendar if effective in 2022; not confirmed",
+    "S5_seen_backtest": "fail: Anchorage 02020 has rows at origins 2018 and 2019, windows covering 2019 to 2024 (any effective year from 2010 to 2022 has a post year in them)"
+   },
+   "verdict": "seen",
+   "failed_at": "S5"
+  },
+  {
+   "n": 12,
+   "id": "montgomery_md_zta19_01_2019",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: adu",
+    "S3_independence": "pass: no catalog episode in Maryland",
+    "S4_post_years": "pass by calendar (2019 or 2020 effective, at least 5 post years)",
+    "S5_seen_backtest": "fail: Montgomery County MD 24031 has rows at origins 2018 and 2019, windows covering 2019 to 2024"
+   },
+   "verdict": "seen",
+   "failed_at": "S5"
+  },
+  {
+   "n": 13,
+   "id": "arlington_va_adu_2017",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: adu",
+    "S3_independence": "fail: Arlington County 51013 is the market of arlington_eho_2023, whose reform year falls inside this episode's post years"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 14,
+   "id": "minneapolis_parking_2021",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: parking",
+    "S3_independence": "fail: Hennepin County is the market of the mpls_2040_2019 tuning case (development data forever)"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 15,
+   "id": "san_diego_parking_2019",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: parking",
+    "S3_independence": "fail: California is the market of the ca_adu_2017 tuning case (development data forever)"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 16,
+   "id": "wa_hb1337_2023",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: adu",
+    "S3_independence": "fail: statewide Washington in the same year as wa_hb1110_2023 (seen); also too recent (2 post years through 2025)"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 17,
+   "id": "or_sb1051_portland_adu_2018",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: adu",
+    "S3_independence": "fail: Multnomah County is the portland_rip_2020 tuning market, already removed from or_sb1051_2018 for that reason"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 18,
+   "id": "burlington_vt_adu_2020",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: adu",
+    "S3_independence": "fail: part of vt_act179_2020, which holds out Vermont whole"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 19,
+   "id": "honolulu_adu_2015",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: adu",
+    "S3_independence": "fail: the same episode as hi_adu_2015 already in the catalog"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 20,
+   "id": "nh_sb146_2016",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: adu",
+    "S3_independence": "fail: the nh_adu_2017 tuning case itself (development data forever)"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3"
+  },
+  {
+   "n": 21,
+   "id": "dc_parking_zr16_2016",
+   "checks": {
+    "S1_sealed": "pass",
+    "S2_family": "pass: parking",
+    "S3_independence": "fail: the same zoning order, market and year as candidate 1 (one episode, not two)"
+   },
+   "verdict": "not independent",
+   "failed_at": "S3",
+   "also": "it would fail S5 as candidate 1 does"
+  }
+ ],
+ "screened": 21,
+ "qualifying": 0,
+ "tally": {
+  "sealed": 1,
+  "not independent": 15,
+  "seen": 5
+ },
+ "count_after": "7 eligible held-out episodes in 7 states under the catalog's current labels (unchanged): HI, NY, VT, UT, IN (candidate), OR, CT (candidate_qualified); one short of the minimum of 8 in 5 states. Protocol unchanged at 2.2 (no episode to admit, so no version 2.3).",
+ "consistency_finding": "The S5 rule, as D-294 applied it to WA and NC, reaches the seven existing candidates too: each one's market (Hawaii, Erie County NY, Vermont, Utah, Monroe County IN, Oregon without Multnomah, Connecticut from origin 2014) has county rows at baseline back-test origins 2016, 2018 and 2019, whose windows (2017 to 2024) contain post years of every one of them. Applied to them the same way, the count would be 0. This search did not relabel them: the ruling asked for a search, and relabelling existing episodes is Paul's decision.",
+ "what_could_change_it": "only an episode whose held-out post years lie wholly after the last year any fitted window has read: 2024 for the county back-test, 2025 for E-137's state rows at origin 2020 (actuals present for 50 state rows, DC among them); annual data through 2025 cannot give such an episode 3 post years"
+}
