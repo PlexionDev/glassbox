@@ -1,116 +1,174 @@
 /**
- * Builds the hero prototype's bundle (docs/HERO-PROTOTYPE.md): app/public/bundles/hero.json.
+ * Builds the hero prototype's compact extract (docs/HERO-PROTOTYPE.md): app/public/bundles/hero.json.
  *
- * What: (1) the current-law five-year baseline for every state that has a committed freeze-3 run file
- *       (docs/generated/runs/<abbr>.json), and the list of states that do not; (2) Pennsylvania's county figures for
- *       HB 2186, SB 1346 and HB 2185 under each economy, from each bill's committed run file where it carries them.
- *       Every number is copied with its run file and JSON Pointer, so tests/app/hero.test.ts checks each one against
- *       the file it cites, as the Rules Gate's number check (R14) does for the briefs. Nothing is computed: a value a
- *       run file does not carry is left blank (null) with the reason.
- * Guards: the state's answer bundle is read with the app's reader (lib/answers.ts parseAnswers); a run file is used
- *       only when its model code hash is the freeze-3 hash (validation/freeze_regeneration.json) and its figures equal
- *       the committed answer bundle's for the same thing (baseline; a bill's statewide range); the no-inspection check
- *       (no-inspection-check.ts) runs on the result. No model is run.
- * Run:  node app/scripts/build-hero-bundles.ts
+ * What: medians and 80% ranges copied from existing freeze-3 run files, each with its run ID, the run file's SHA-256
+ *       and the JSON Pointer it was read at:
+ *         - baselines: the current-law five-year baseline of every state and DC from the A13 all-states runs at
+ *           model-freeze-3 (outputs/all_states/run_<code>.json; D-284). These are the all-states check runs:
+ *           `cli/run.ts --live` (1,000 simulated futures each, cli/run.ts LIVE_DRAWS), not the production count
+ *           (5,000, assumptions/baseline.yaml), so they are labelled as such wherever they are shown;
+ *         - counties: Pennsylvania's 67 counties for HB 2186, SB 1346 and HB 2185 from the bill runs the committed
+ *           app bundle was built from (outputs/app-runs/pa-<bill>/run_42.json).
+ * Guards (the build stops on any failure; nothing is computed, no model is run):
+ *       - every run file carries the freeze-3 model code hash (validation/freeze_regeneration.json);
+ *       - a bill run file's SHA-256 must equal the run_json_sha256 the committed answer bundle recorded for it, so
+ *         it is byte for byte the run behind the committed outputs; its statewide result (P10, P50, P90 and the
+ *         percentile grid) must equal the bundle's, and every House and Senate district figure (and reached flag)
+ *         must equal the committed district bundle's; HB 2185's counties must also equal the committed run extract
+ *         docs/generated/runs/pa_hb2185.json;
+ *       - the state bundles are read with the app's reader (lib/answers.ts parseAnswers, lib/loader.ts loadBundle);
+ *       - the no-inspection check runs on the result.
+ *       The Rules Gate's number check (R14, tools/brief_check.py hero_problems) re-checks the committed extract.
+ * Run:  node app/scripts/build-hero-bundles.ts --outputs <freeze-3 outputs folder>   (default: outputs)
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAnswers, type AnswersFile, type Economy, type Quant } from "../lib/answers.ts";
+import type { Summary } from "../lib/contract.ts";
+import { loadBundle } from "../lib/loader.ts";
 import { assertNoMaskedBundles } from "./no-inspection-check.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const RUNS = "docs/generated/runs";
 const OUT = join(ROOT, "app", "public", "bundles", "hero.json");
-const BILLS: { id: string; file: string }[] = [
-  { id: "hb2186", file: "pa_hb2186.json" },
-  { id: "sb1346", file: "pa_sb1346.json" },
-  { id: "hb2185", file: "pa_hb2185.json" },
-];
+export const LIVE_DRAWS = 1000;
+const BILLS = ["hb2186", "sb1346", "hb2185"] as const;
+/** Census state codes (the all-states run files are named by them). */
+const CODE: Record<string, string> = {
+  AL: "01", AK: "02", AZ: "04", AR: "05", CA: "06", CO: "08", CT: "09", DE: "10", DC: "11", FL: "12", GA: "13", HI: "15", ID: "16",
+  IL: "17", IN: "18", IA: "19", KS: "20", KY: "21", LA: "22", ME: "23", MD: "24", MA: "25", MI: "26", MN: "27", MS: "28", MO: "29",
+  MT: "30", NE: "31", NV: "32", NH: "33", NJ: "34", NM: "35", NY: "36", NC: "37", ND: "38", OH: "39", OK: "40", OR: "41", PA: "42",
+  RI: "44", SC: "45", SD: "46", TN: "47", TX: "48", UT: "49", VT: "50", VA: "51", WA: "53", WV: "54", WI: "55", WY: "56",
+};
 
 type Json = Record<string, unknown>;
-export interface Cited { file: string; run_id: string; pointer: string }
-export interface HeroBaseline extends Cited { abbr: string; name: string; p10: number; p50: number; p90: number; forecast_years: number[] }
-export interface HeroCountyRow { geoid: string; name: string; p10: number; p50: number; p90: number; pointer: string }
-export interface HeroCounties extends Cited { rows: HeroCountyRow[] }
+export interface RunRecord { path: string; run_id: string; sha256: string; bytes: number; draws: number; basis: string }
+export interface HeroBaseline { abbr: string; name: string; run: string; pointer: string; p10: number; p50: number; p90: number }
+export interface HeroCountyRow { geoid: string; name: string; p10: number; p50: number; p90: number }
+export interface HeroCounties { run: string; pointer: string; rows: HeroCountyRow[] }
 export interface HeroBundle {
   schema_version: string;
   about: string;
   freeze_tag: string;
   model_code_sha256: string;
+  forecast_years: number[];
+  runs: Record<string, RunRecord>;
   baselines: HeroBaseline[];
   baselines_missing: { abbr: string; name: string; reason: string }[];
   counties: Record<string, Record<string, Partial<Record<Economy, HeroCounties | null>> & { notes: string[] }>>;
+  verification: string[];
 }
 
 export function pointer(doc: unknown, p: string): unknown {
   return p.split("/").slice(1).reduce<unknown>((o, k) => (o as Json | undefined)?.[k.replace(/~1/g, "/").replace(/~0/g, "~")], doc);
 }
-const same = (a: Quant, b: { p10: number; p50: number; p90: number }) => a.p10 === b.p10 && a.p50 === b.p50 && a.p90 === b.p90;
-const read = (rel: string) => JSON.parse(readFileSync(join(ROOT, rel), "utf8")) as Json;
+const q3 = (q: Summary) => ({ p10: q.p10, p50: q.p50, p90: q.p90 });
+const eq = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const readRel = (rel: string) => JSON.parse(readFileSync(join(ROOT, rel), "utf8")) as Json;
 
-export function buildHero(): HeroBundle {
-  const freezeHash = String((read("validation/freeze_regeneration.json") as { expected_model_code_sha256: string }).expected_model_code_sha256);
-  const geo = read("app/public/hero/geo.json") as { land: { features: { properties: { abbr: string; name: string } }[] } };
-  const states = geo.land.features.map((f) => f.properties).sort((a, b) => a.abbr.localeCompare(b.abbr));
-  const runOk = (run: Json, rel: string) => {
+export async function buildHero(outputsDir: string): Promise<HeroBundle> {
+  const outputs = isAbsolute(outputsDir) ? outputsDir : join(ROOT, outputsDir);
+  const freezeHash = String((readRel("validation/freeze_regeneration.json") as { expected_model_code_sha256: string }).expected_model_code_sha256);
+  const runs: Record<string, RunRecord> = {};
+  const verification: string[] = [];
+  const openRun = (key: string, rel: string, draws: number, basis: string): Json => {
+    const buf = readFileSync(join(outputs, rel));
+    const run = JSON.parse(buf.toString("utf8")) as Json;
     const h = (run.reproduce as Json | undefined)?.model_code_sha256;
     if (h !== freezeHash) throw new Error(`${rel}: model code ${String(h)} is not the freeze-3 hash ${freezeHash}`);
+    runs[key] = { path: rel, run_id: String(run.run_id), sha256: createHash("sha256").update(buf).digest("hex"), bytes: buf.length, draws, basis };
+    return run;
   };
+
+  // ---- baselines: every state from the A13 all-states runs
+  const geo = readRel("app/public/hero/geo.json") as { land: { features: { properties: { abbr: string; name: string } }[] } };
   const baselines: HeroBaseline[] = [], missing: HeroBundle["baselines_missing"] = [];
-  for (const s of states) {
-    const rel = `${RUNS}/${s.abbr.toLowerCase()}.json`;
-    if (!existsSync(join(ROOT, rel))) { missing.push({ abbr: s.abbr, name: s.name, reason: "no committed freeze-3 run file" }); continue; }
-    const run = read(rel);
-    runOk(run, rel);
+  let years: number[] = [];
+  for (const s of geo.land.features.map((f) => f.properties).sort((a, b) => a.abbr.localeCompare(b.abbr))) {
+    const rel = `all_states/run_${CODE[s.abbr]}.json`;
+    let run: Json;
+    try { run = openRun(`all_states_${s.abbr}`, rel, LIVE_DRAWS, "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"); }
+    catch (e) { if ((e as NodeJS.ErrnoException).code === "ENOENT") { missing.push({ abbr: s.abbr, name: s.name, reason: `no run file ${rel}` }); continue; } throw e; }
+    if (String(run.state_fips) !== CODE[s.abbr]) throw new Error(`${rel}: state ${String(run.state_fips)} is not ${s.abbr}`);
     const ptr = "/baseline/five_year_total";
-    const q = pointer(run, ptr) as Quant;
-    const bundlePath = `app/public/bundles/${s.abbr.toLowerCase()}/answers.json`;
-    if (existsSync(join(ROOT, bundlePath))) {
-      const a = parseAnswers(read(bundlePath));
-      if (!same(a.context.baseline_five_year, q)) throw new Error(`${rel}: baseline differs from ${bundlePath}`);
-    }
-    baselines.push({ abbr: s.abbr, name: s.name, file: rel, run_id: String(run.run_id), pointer: ptr, p10: q.p10, p50: q.p50, p90: q.p90, forecast_years: run.forecast_years as number[] });
+    years = run.forecast_years as number[];
+    baselines.push({ abbr: s.abbr, name: s.name, run: `all_states_${s.abbr}`, pointer: ptr, ...q3(pointer(run, ptr) as Quant) });
   }
-  const pa: AnswersFile = parseAnswers(read("app/public/bundles/pa/answers.json"));
+  for (const abbr of ["PA", "NH"]) {
+    const a = parseAnswers(readRel(`app/public/bundles/${abbr.toLowerCase()}/answers.json`));
+    const b = baselines.find((x) => x.abbr === abbr);
+    if (b) verification.push(`${abbr} baseline median: all-states check run ${b.p50.toLocaleString("en-US")} (1,000 draws) against the committed production ${a.context.baseline_five_year.p50.toLocaleString("en-US")} (5,000 draws); the national view shows the check runs for every state, labelled.`);
+  }
+
+  // ---- PA counties from the bill runs behind the committed bundle, verified first
+  const pa: AnswersFile = parseAnswers(readRel("app/public/bundles/pa/answers.json"));
+  const dist = await loadBundle({ json: async (p: string) => readRel(`app/public/bundles/pa/districts/${p}`) });
   const counties: HeroBundle["counties"] = { PA: {} };
-  for (const b of BILLS) {
-    const rel = `${RUNS}/${b.file}`;
-    const run = read(rel);
-    runOk(run, rel);
-    const c = pa.choices.find((x) => x.id === b.id)!;
-    const entry: Partial<Record<Economy, HeroCounties | null>> & { notes: string[] } = { notes: [] };
-    const scenarios = (run.scenarios as Json[] | undefined) ?? [];
-    const i = scenarios.findIndex((s) => s.scenario === c.scenario && Array.isArray(s.counties));
-    const total = i >= 0 ? (pointer(run, `/scenarios/${i}/increment_vs_baseline/five_year_total`) as Quant | undefined) : undefined;
-    if (i >= 0 && total && same(c.conditions.typical!.five_year, total)) {
-      const rows = (scenarios[i]!.counties as { geoid: string; name: string; five_year_total: Quant }[]).map((k, j) => ({
-        geoid: k.geoid, name: k.name, p10: k.five_year_total.p10, p50: k.five_year_total.p50, p90: k.five_year_total.p90, pointer: `/scenarios/${i}/counties/${j}/five_year_total`,
-      }));
-      entry.typical = { file: rel, run_id: String(run.run_id), pointer: `/scenarios/${i}/counties`, rows };
-    } else {
-      entry.typical = null;
-      entry.notes.push(`${rel} (run ${String(run.run_id)}) carries no county figures for this bill${i >= 0 ? " that match the bundle's statewide range" : ""}; the full run file is not committed.`);
+  for (const id of BILLS) {
+    const c = pa.choices.find((x) => x.id === id)!;
+    const ref = pa.runs[c.run]!;
+    const rel = `app-runs/pa-${c.run}/run_42.json`;
+    const key = `pa_${id}`;
+    const run = openRun(key, rel, 5000, "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)");
+    if (runs[key]!.sha256 !== ref.run_json_sha256) throw new Error(`${rel}: SHA-256 ${runs[key]!.sha256} is not the committed bundle's ${ref.run_json_sha256}`);
+    if (runs[key]!.run_id !== ref.run_id) throw new Error(`${rel}: run ${runs[key]!.run_id} is not the committed bundle's ${ref.run_id}`);
+    const scen = c.scenario === "adu_all_types" ? "/adu_all_types_scenario" : `/scenarios/${(run.scenarios as Json[]).findIndex((s) => s.scenario === c.scenario)}`;
+    const state = pointer(run, `${scen}/increment_vs_baseline/five_year_total`) as Quant;
+    const committed = c.conditions.typical!.five_year;
+    if (!eq(q3(state), q3(committed)) || (committed.quantiles && !eq(state.quantiles, committed.quantiles))) throw new Error(`${rel}: statewide result differs from the committed bundle`);
+    let nd = 0;
+    for (const [chamber, side] of [["house", "lower"], ["senate", "upper"]] as const) {
+      const rows = (pointer(run, `/district_increments/${side}`) as Json[] | undefined) ?? [];
+      const committedDistricts = dist.draws.districts[chamber] ?? {};
+      for (const r of rows) {
+        const want = committedDistricts[String(r.district)]?.[id] as Summary | undefined;
+        if (!want) continue; // the district bundle carries the two ADU bills only
+        const h = (r.homes_added_five_year as Json | undefined)?.[c.scenario] as { reached: boolean; homes_added_five_year: Summary } | undefined;
+        if (!h || !eq(q3(h.homes_added_five_year), q3(want))) throw new Error(`${rel}: ${chamber} district ${String(r.district)} differs from the committed district bundle`);
+        const det = dist.draws.mode === "summaries" ? dist.draws.detail?.[chamber]?.[String(r.district)]?.[id] : undefined;
+        if (det && det.reached !== h.reached) throw new Error(`${rel}: ${chamber} district ${String(r.district)} reached flag differs`);
+        nd++;
+      }
     }
+    if (id !== "hb2185" && nd !== 253) throw new Error(`${rel}: ${nd} district figures checked, expected 253`);
+    const cp = `${scen}/counties`;
+    const rowsIn = pointer(run, cp) as { geoid: string; name: string; five_year_total: Summary }[];
+    if (!Array.isArray(rowsIn) || rowsIn.length !== 67) throw new Error(`${rel}: no 67 county rows at ${cp}`);
+    const rows = rowsIn.map((k) => ({ geoid: k.geoid, name: k.name, ...q3(k.five_year_total) }));
+    for (const t of c.top_counties) {
+      const r = rows.find((x) => x.name === t.name);
+      if (!r || !eq(q3(r), q3(t.five_year))) throw new Error(`${rel}: ${t.name} differs from the bundle's top counties`);
+    }
+    if (id === "hb2185") {
+      const ext = readRel("docs/generated/runs/pa_hb2185.json") as { scenarios: { scenario: string; counties?: { geoid: string; five_year_total: Summary }[] }[] };
+      const ec = ext.scenarios.find((s) => s.scenario === c.scenario)?.counties ?? [];
+      if (!eq(ec.map((k) => [k.geoid, q3(k.five_year_total)]), rows.map((r) => [r.geoid, q3(r)]))) throw new Error(`${rel}: counties differ from docs/generated/runs/pa_hb2185.json`);
+    }
+    verification.push(`${c.label.replace(/ \(.*/, "")}: run ${ref.run_id}, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; ${nd} district figures equal the committed district bundle; ${c.top_counties.length} top counties equal${id === "hb2185" ? "; 67 counties equal the committed run extract" : ""}.`);
+    const entry: Partial<Record<Economy, HeroCounties | null>> & { notes: string[] } = { notes: [], typical: { run: key, pointer: cp, rows } };
     for (const e of ["expansion", "downturn"] as const) {
-      if (c.conditions[e]?.same_as_typical && entry.typical) { entry[e] = entry.typical; entry.notes.push(`${e}: the run marks the increment as the same as typical, so typical's county figures apply.`); }
-      else { entry[e] = null; entry.notes.push(`${e}: the committed run files carry no county figures under this economy.`); }
+      if (c.conditions[e]?.same_as_typical) { entry[e] = entry.typical; entry.notes.push(`${e}: the run marks the increment as the same as typical, so typical's county figures apply.`); }
+      else { entry[e] = null; entry.notes.push(`${e}: the run files carry county figures for the typical economy only.`); }
     }
-    counties.PA![b.id] = entry;
+    counties.PA![id] = entry;
   }
   return {
-    schema_version: "0.1",
-    about: "Hero prototype bundle (app/scripts/build-hero-bundles.ts): figures copied from the committed freeze-3 run files with their JSON Pointers; blank (null) where a run file carries no value. No model was run.",
+    schema_version: "0.2",
+    about: "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing freeze-3 run files, each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
     freeze_tag: "model-freeze-3",
     model_code_sha256: freezeHash,
-    baselines, baselines_missing: missing, counties,
+    forecast_years: years,
+    runs, baselines, baselines_missing: missing, counties, verification,
   };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const doc = buildHero();
+  const i = process.argv.indexOf("--outputs");
+  const doc = await buildHero(i > 0 ? process.argv[i + 1]! : "outputs");
   writeFileSync(OUT, JSON.stringify(doc, null, 1) + "\n");
   assertNoMaskedBundles(join(ROOT, "app", "public"), join(ROOT, "validation", "no_inspection.json"));
-  const filled = Object.entries(doc.counties.PA!).map(([k, v]) => `${k}: ${(["typical", "expansion", "downturn"] as const).filter((e) => v[e]).join("/") || "none"}`);
-  console.log(`wrote app/public/bundles/hero.json: baselines for ${doc.baselines.map((b) => b.abbr).join(", ")}; ${doc.baselines_missing.length} states without a committed run file; counties ${filled.join("; ")}`);
+  console.log(`wrote app/public/bundles/hero.json: ${doc.baselines.length} baselines, ${doc.baselines_missing.length} missing; counties ${Object.keys(doc.counties.PA!).join(", ")}`);
+  for (const v of doc.verification) console.log(`  ${v}`);
+  for (const [k, r] of Object.entries(doc.runs)) if (k.startsWith("pa_")) console.log(`  ${k}: run ${r.run_id} sha256 ${r.sha256}`);
 }

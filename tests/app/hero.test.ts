@@ -8,7 +8,7 @@ import { test } from "node:test";
 import { parseAnswers, type AnswersFile } from "../../app/lib/answers.ts";
 import { loadBundle } from "../../app/lib/loader.ts";
 import { areaSet, heroAnswer, housingType, labelPoint, levelMax, plain, type HeroBundle } from "../../app/lib/hero.ts";
-import { buildHero, pointer } from "../../app/scripts/build-hero-bundles.ts";
+import { buildHero } from "../../app/scripts/build-hero-bundles.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PA = join(ROOT, "app", "public", "bundles", "pa");
@@ -46,34 +46,36 @@ test("D-287: the sensitivity note is beside HB 2185 exactly as committed; the AD
   assert.equal(adu.caveats[0], plain(choice("hb2186").limits[0]!));
 });
 
-test("hero bundle: every number equals the committed run file value at its JSON Pointer (as R14 does for the briefs)", () => {
-  let n = 0;
-  for (const bl of run.baselines) {
-    const q = pointer(runFile(bl.file), bl.pointer) as { p10: number; p50: number; p90: number };
-    assert.deepEqual([bl.p10, bl.p50, bl.p90], [q.p10, q.p50, q.p90], bl.abbr); n += 3;
+test("hero extract: compact records with run IDs and hashes; bill runs are the committed bundle's own runs", () => {
+  assert.equal(run.baselines.length, 51);
+  assert.deepEqual(run.baselines_missing, []);
+  for (const b of run.baselines) { assert.ok(b.p10 <= b.p50 && b.p50 <= b.p90, b.abbr); assert.equal(run.runs[b.run]!.draws, 1000); assert.match(run.runs[b.run]!.sha256, /^[0-9a-f]{64}$/); }
+  for (const id of ["hb2186", "sb1346", "hb2185"]) {
+    const k = run.counties.PA![id]!.typical!;
+    assert.equal(k.rows.length, 67);
+    const c = choice(id), r = run.runs[k.run]!;
+    assert.equal(r.run_id, a.runs[c.run]!.run_id);
+    assert.equal(r.sha256, a.runs[c.run]!.run_json_sha256);
+    for (const t of c.top_counties) assert.deepEqual(k.rows.filter((x) => x.name === t.name).map((x) => [x.p10, x.p50, x.p90]), [[t.five_year.p10, t.five_year.p50, t.five_year.p90]]);
+    assert.equal(run.counties.PA![id]!.downturn, null);
   }
-  for (const bill of Object.values(run.counties.PA!)) for (const e of ["typical", "expansion", "downturn"] as const) {
-    const k = bill[e];
-    if (!k) continue;
-    const doc = runFile(k.file);
-    for (const r of k.rows) { const q = pointer(doc, r.pointer) as { p10: number; p50: number; p90: number }; assert.deepEqual([r.p10, r.p50, r.p90], [q.p10, q.p50, q.p90], r.pointer); n += 3; }
-  }
-  assert.ok(n > 400);
-  assert.deepEqual(JSON.parse(JSON.stringify(buildHero())), run, "hero.json is what the builder writes from the committed files (rebuild: node app/scripts/build-hero-bundles.ts)");
+  const ext = runFile("docs/generated/runs/pa_hb2185.json");
+  const ec = ext.scenarios.find((x: { scenario: string }) => x.scenario === "missing_middle_benchmark").counties;
+  assert.deepEqual(run.counties.PA!.hb2185!.typical!.rows.map((r) => [r.geoid, r.p50]), ec.map((k: { geoid: string; five_year_total: { p50: number } }) => [k.geoid, k.five_year_total.p50]));
 });
 
-test("hero bundle: blanks where the run files carry nothing; baselines only where a run file is committed", () => {
-  assert.deepEqual(run.baselines.map((b) => b.abbr).sort(), ["NH", "PA"]);
-  assert.equal(run.baselines.length + run.baselines_missing.length, 51);
-  assert.equal(run.counties.PA!.hb2186!.typical, null);
-  assert.equal(run.counties.PA!.sb1346!.typical, null);
-  assert.equal(run.counties.PA!.hb2185!.typical!.rows.length, 67);
-  assert.equal(run.counties.PA!.hb2185!.downturn, null);
-  const s = areaSet(a, choice("hb2185"), "typical", "counties", null, run, names);
-  assert.equal(s.figures.size, 67);
-  assert.equal(s.gap, null);
-  assert.equal(areaSet(a, choice("hb2185"), "expansion", "counties", null, run, names).figures.size, 67);
-  assert.equal(areaSet(a, choice("hb2185"), "downturn", "counties", null, run, names).figures.size, 0);
+test("hero extract equals what the builder writes from the freeze-3 run files (when GLASSBOX_FREEZE3_OUTPUTS is set)", { skip: process.env.GLASSBOX_FREEZE3_OUTPUTS ? false : "freeze-3 run files not pointed to (GLASSBOX_FREEZE3_OUTPUTS)" }, async () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(await buildHero(process.env.GLASSBOX_FREEZE3_OUTPUTS!))), run);
+});
+
+test("county areas: all 67 for each bill under typical (and expansion where the run says it is the same); none under downturn", () => {
+  for (const id of ["hb2186", "sb1346", "hb2185"]) {
+    const s = areaSet(a, choice(id), "typical", "counties", null, run, names);
+    assert.equal(s.figures.size, 67, id);
+    assert.equal(s.gap, null);
+    assert.equal(areaSet(a, choice(id), "expansion", "counties", null, run, names).figures.size, 67);
+    assert.equal(areaSet(a, choice(id), "downturn", "counties", null, run, names).figures.size, 0);
+  }
 });
 
 test("ADU bills: every district from the district bundle, counties only where the outputs have them, nothing under downturn", async () => {
@@ -82,9 +84,6 @@ test("ADU bills: every district from the district bundle, counties only where th
   assert.equal(house.figures.size, 203);
   assert.equal(areaSet(a, choice("sb1346"), "typical", "senate", b, run, names).figures.size, 50);
   assert.ok([...areaSet(a, choice("sb1346"), "typical", "senate", b, run, names).figures.values()].some((f) => !f.reached && f.q === null));
-  const counties = areaSet(a, choice("hb2186"), "typical", "counties", b, run, names);
-  assert.equal(counties.figures.size, choice("hb2186").top_counties.length);
-  assert.ok(counties.gap);
   assert.equal(areaSet(a, choice("hb2186"), "expansion", "house", b, run, names).figures.size, 203); // same_as_typical
   const down = areaSet(a, choice("hb2186"), "downturn", "house", b, run, names);
   assert.equal(down.figures.size, 0);

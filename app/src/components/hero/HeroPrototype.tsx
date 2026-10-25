@@ -31,7 +31,7 @@ const BASE = import.meta.env.BASE_URL;
 const PA_BOUNDS: [[number, number], [number, number]] = [[-80.52, 39.72], [-74.69, 42.27]];
 const US_BOUNDS: [[number, number], [number, number]] = [[-124.8, 21.0], [-66.9, 49.4]];
 /** Height of the tallest column at each level (metres); one linear scale per level for every bill. */
-const TALLEST_M: Record<Level | "national", number> = { national: 520_000, counties: 95_000, house: 72_000, senate: 85_000 };
+const TALLEST_M: Record<Level | "national", number> = { national: 720_000, counties: 95_000, house: 72_000, senate: 85_000 };
 const T = { fly: 1000, lower: 320, tint: 320, rise: 1000, settle: 500 };
 
 type StateSel = "US" | "PA";
@@ -149,7 +149,7 @@ export function HeroPrototype() {
   const answer = choice && answers ? heroAnswer(answers, choice, econ) : null;
   const htype = choice ? housingType(choice) : null;
   const levelLabel = LEVELS.find((l) => l.id === level)!;
-  const baselines = useMemo(() => (hero?.baselines ?? []).map((b) => ({ ...b, years: b.forecast_years })), [hero]);
+  const baselines = useMemo(() => (hero?.baselines ?? []).map((b) => ({ ...b, years: hero!.forecast_years })), [hero]);
 
   // ---------------------------------------------------------------- map creation
   useEffect(() => {
@@ -378,7 +378,7 @@ export function HeroPrototype() {
         const b = baselines.find((x) => x.abbr === abbr);
         const name = b?.name ?? String(geo?.land.features.find((x) => x.properties.abbr === abbr)?.properties.name ?? abbr);
         return b
-          ? { x: e.point.x, y: e.point.y, title: name, lines: [`Current-law baseline, ${b.years[0]} to ${b.years[b.years.length - 1]}: median ${formatCount(b.p50)} homes`, `80% range ${formatCount(b.p10)} to ${formatCount(b.p90)}`] }
+          ? { x: e.point.x, y: e.point.y, title: name, lines: [`Current-law baseline, ${b.years[0]} to ${b.years[b.years.length - 1]}: median ${formatCount(b.p50)} homes`, `80% range ${formatCount(b.p10)} to ${formatCount(b.p90)}`, "All-states check run, 1,000 simulated futures"] }
           : { x: e.point.x, y: e.point.y, title: name, lines: [] };
       }
       if (f.layer.id === "land") return null;
@@ -418,7 +418,7 @@ export function HeroPrototype() {
 
   // ---------------------------------------------------------------- render
   const scale = sel === "US"
-    ? scaleText(Math.max(0, ...baselines.map((b) => b.p50)), "current-law baseline, homes likely permitted over five years")
+    ? scaleText(Math.max(0, ...baselines.map((b) => b.p50)), "the state's median")
     : choice && sets ? scaleText(sets.max[level], `median added homes per ${levelLabel.one}`) : null;
   return (
     <div className="hero">
@@ -464,7 +464,7 @@ export function HeroPrototype() {
         <section className="hero-prompt hero-card" data-shown={!panelShown && !status && (sel === "US" || !choice)} aria-live="polite">
           <p className="hero-kicker">{sel === "US" ? "Start with a state" : "Pennsylvania"}</p>
           <p className="hero-prompt-text">{sel === "US" ? "Choose a state and bill to see where homes could be added." : "Choose a bill to see where homes could be added in Pennsylvania."}</p>
-          {sel === "US" && <p className="hero-prompt-note"><span className="hero-swatch hero-swatch-baseline hero-swatch-inline" />Columns show the current-law baseline, homes likely permitted over five years, drawn only for states with a committed result: {baselines.map((b) => `${b.name} ${formatCount(b.p50)} homes`).join(", ")}. {scale}</p>}
+          {sel === "US" && <p className="hero-prompt-note"><span className="hero-swatch hero-swatch-baseline hero-swatch-inline" />Columns show each state's current-law baseline, homes likely permitted over five years, from the all-states check runs at the model freeze (1,000 simulated futures each; published state results use 5,000). {scale} Hover a state for its range.</p>}
           {loadError && <p className="hero-prompt-note" role="alert">The map could not load ({loadError}); the static final frame is shown.</p>}
         </section>
         <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>

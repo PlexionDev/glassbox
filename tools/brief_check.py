@@ -490,6 +490,10 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
         problems += p + bias_problems(rel, cited, rel in BIAS_DOCS)
         stats["files"] += 1
         stats["numbers"] += n
+    hp, hn = hero_problems(root)
+    problems += hp
+    stats["numbers"] += hn
+    stats["files"] += 1 if hn else 0
     if not gen.exists():
         return problems, stats
     problems += panel_problems(root)
@@ -515,6 +519,94 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
             if rel.endswith(".html") and rel[:-5] not in printed:
                 problems.append(f"{rel}: PDFs are present but this page has none (re-run make briefs-pdf)")
     return problems, stats
+
+
+# --------------------------------------------------------------------------- hero prototype extract (R14 extension)
+HERO_EXTRACT = "app/public/bundles/hero.json"
+
+
+def hero_problems(root: Path) -> tuple[list[str], int]:
+    """The hero prototype's compact extract (app/scripts/build-hero-bundles.ts; Paul, 2026-10-25): every figure is a
+    P10 <= P50 <= P90 integer triple citing a recorded run (run ID, SHA-256) and a JSON Pointer. Checked against the
+    committed outputs it overlaps (each bill run's ID and SHA-256 against the PA answer bundle's record; the bundle's top
+    counties; HB 2185's committed run extract) and, where the run files are present (GLASSBOX_FREEZE3_OUTPUTS, else
+    <root>/outputs), each run file's SHA-256 against its record and every figure against the value at its pointer.
+    Returns (problems, numbers checked)."""
+    import hashlib
+    import os
+    path = root / HERO_EXTRACT
+    if not path.is_file():
+        return [], 0
+    rel = HERO_EXTRACT
+    doc = json.loads(path.read_text())
+    probs: list[str] = []
+    n = 0
+    runs = doc.get("runs", {})
+    pinned = os.environ.get("GLASSBOX_FREEZE3_OUTPUTS")  # set: every recorded run file must be there and match
+    outputs = Path(pinned or (root / "outputs"))
+    loaded: dict[str, object] = {}
+
+    def run_doc(key: str):
+        if key not in loaded:
+            rec = runs[key]
+            f = outputs / rec["path"]
+            raw = f.read_bytes() if f.is_file() else None
+            if raw is not None and hashlib.sha256(raw).hexdigest() == rec["sha256"]:
+                loaded[key] = json.loads(raw)
+            else:  # without the pinned folder, a missing or different file is another run: not compared
+                if pinned:
+                    probs.append(f"{rel}: run {key} ({rec['path']}) {'missing from' if raw is None else 'SHA-256 differs in'} {pinned}")
+                loaded[key] = None
+        return loaded[key]
+
+    def check(where: str, key: str, ptr: str, fig: dict) -> None:
+        nonlocal n
+        vals = [fig.get(k) for k in ("p10", "p50", "p90")]
+        if key not in runs:
+            probs.append(f"{rel}: {where} cites unrecorded run {key}")
+            return
+        if not all(isinstance(v, int) for v in vals) or not vals[0] <= vals[1] <= vals[2]:
+            probs.append(f"{rel}: {where} is not an ordered P10/P50/P90 triple")
+            return
+        n += 3
+        d = run_doc(key)
+        if d is not None:
+            try:
+                q = pointer_get(d, ptr)
+            except (KeyError, IndexError):
+                probs.append(f"{rel}: {where}: pointer {ptr} not in run {key}")
+                return
+            if [q.get("p10"), q.get("p50"), q.get("p90")] != vals:
+                probs.append(f"{rel}: {where} differs from run {key} at {ptr}")
+
+    for key, rec in runs.items():
+        if not all(rec.get(k) for k in ("path", "run_id", "sha256")):
+            probs.append(f"{rel}: run {key} lacks path, run_id or sha256")
+    for b in doc.get("baselines", []):
+        check(f"baseline {b['abbr']}", b["run"], b["pointer"], b)
+    pa = json.loads((root / "app/public/bundles/pa/answers.json").read_text())
+    for bill, entry in doc.get("counties", {}).get("PA", {}).items():
+        choice = next((c for c in pa["choices"] if c["id"] == bill), None)
+        k = entry.get("typical")
+        if not choice or not k:
+            continue
+        ref = pa["runs"][choice["run"]]
+        rec = runs.get(k["run"], {})
+        if rec.get("run_id") != ref["run_id"] or rec.get("sha256") != ref["run_json_sha256"]:
+            probs.append(f"{rel}: {bill} run record differs from the PA answer bundle's (run ID or SHA-256)")
+        for i, r in enumerate(k["rows"]):
+            check(f"{bill} county {r['geoid']}", k["run"], f"{k['pointer']}/{i}/five_year_total", r)
+        for t in choice["top_counties"]:
+            r = next((x for x in k["rows"] if x["name"] == t["name"]), None)
+            if not r or [r["p10"], r["p50"], r["p90"]] != [t["five_year"]["p10"], t["five_year"]["p50"], t["five_year"]["p90"]]:
+                probs.append(f"{rel}: {bill} {t['name']} differs from the PA answer bundle's top counties")
+        if bill == "hb2185":
+            ext = json.loads((root / "docs/generated/runs/pa_hb2185.json").read_text())
+            ec = next((s.get("counties") for s in ext["scenarios"] if s.get("scenario") == choice["scenario"]), None) or []
+            if [(c["geoid"], c["five_year_total"]["p10"], c["five_year_total"]["p50"], c["five_year_total"]["p90"]) for c in ec] != \
+                    [(r["geoid"], r["p10"], r["p50"], r["p90"]) for r in k["rows"]]:
+                probs.append(f"{rel}: hb2185 counties differ from docs/generated/runs/pa_hb2185.json")
+    return probs, n
 
 
 def main() -> int:

@@ -59,11 +59,13 @@ export interface AreaSet {
   gap: string | null;
 }
 
-/** The hero bundle (app/public/bundles/hero.json, app/scripts/build-hero-bundles.ts; only the fields read here). */
-export interface HeroCountyRow { geoid: string; name: string; p10: number; p50: number; p90: number; pointer: string }
-export interface HeroCounties { file: string; run_id: string; pointer: string; rows: HeroCountyRow[] }
-export interface HeroBaseline { abbr: string; name: string; file: string; run_id: string; pointer: string; p10: number; p50: number; p90: number; forecast_years: number[] }
+/** The hero's compact extract (app/public/bundles/hero.json, app/scripts/build-hero-bundles.ts; the fields read here). */
+export interface HeroCountyRow { geoid: string; name: string; p10: number; p50: number; p90: number }
+export interface HeroCounties { run: string; pointer: string; rows: HeroCountyRow[] }
+export interface HeroBaseline { abbr: string; name: string; run: string; pointer: string; p10: number; p50: number; p90: number }
 export interface HeroBundle {
+  forecast_years: number[];
+  runs: Record<string, { path: string; run_id: string; sha256: string; draws: number; basis: string }>;
   baselines: HeroBaseline[];
   baselines_missing: { abbr: string; name: string; reason: string }[];
   counties: Record<string, Record<string, Partial<Record<Economy, HeroCounties | null>> & { notes: string[] }>>;
@@ -84,7 +86,8 @@ export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: 
     const k = hero?.counties[a.state_abbr]?.[c.id]?.[e];
     if (k) {
       for (const r of k.rows) figures.set(r.geoid, { id: r.geoid, name: r.name, q: { p10: r.p10, p50: r.p50, p90: r.p90 }, reached: true });
-      return { level, figures, source: `${k.file} (run ${k.run_id}), ${k.pointer}`, gap: null };
+      const r = hero!.runs[k.run];
+      return { level, figures, source: `${r?.path ?? k.run} (run ${r?.run_id ?? ""}, SHA-256 ${r?.sha256.slice(0, 12) ?? ""}), ${k.pointer}; app/public/bundles/hero.json`, gap: null };
     }
     const byName = new Map([...countyNames].map(([g, n]) => [n, g]));
     for (const t of c.top_counties) {
