@@ -310,6 +310,47 @@ def test_adequacy_of_todays_catalog_for_the_response_comparison():
     assert ep["counts"]["held_out_episodes"] == {"have": 7, "need": 8} and res["pass_possible"] is False
 
 
+
+def _with_masked(states, override):
+    reg = good_reg()
+    reg["test_set"]["state_fips"] = STATES40 + states
+    if override is not None:
+        reg["masked_state_override"] = override
+    reg["adequacy"] = P.adequacy(reg)
+    return P.check_registration(reg)
+
+
+RULING = 'Paul (2026-10-25), verbatim: "include WA, NC, MI and MT except Raleigh, Grand Rapids and the Spokane and Montana reserve seals"'
+
+
+def test_masked_state_override_is_honoured():
+    """D-293: a test set may score masked states when the override lists exactly them, quotes a ruling and cites a
+    recorded decision; the global masked list is unchanged (D-284)."""
+    assert "D-293" in P.decision_ids()
+    assert {"53", "37", "26", "30"} == set(PROTO["sealing"]["masked_state_fips"])
+    assert _with_masked(["53", "37", "26", "30"], {"states": ["53", "37", "26", "30"], "ruling": RULING, "decision": "D-293"}) == []
+
+
+def test_masked_state_override_without_citation_is_rejected():
+    errs = _with_masked(["53"], {"states": ["53"], "ruling": RULING})
+    assert any("masked_state_override" in e and "decision" in e for e in errs)
+    errs = _with_masked(["53"], {"states": ["53"], "ruling": RULING, "decision": "D-99999"})
+    assert any("not recorded in docs/DECISIONS.md" in e for e in errs)
+    errs = _with_masked(["53"], {"states": ["53"], "ruling": "Paul agreed", "decision": "D-293"})
+    assert any("quotes the ruling" in e for e in errs)
+
+
+def test_masked_state_override_naming_a_state_not_in_the_test_set_is_rejected():
+    errs = _with_masked(["53"], {"states": ["53", "37"], "ruling": RULING, "decision": "D-293"})
+    assert any("exactly the masked states" in e for e in errs)
+    errs = _with_masked(["53", "37"], {"states": ["53"], "ruling": RULING, "decision": "D-293"})
+    assert any("exactly the masked states" in e for e in errs)
+
+
+def test_masked_state_without_override_is_still_rejected():
+    errs = _with_masked(["53"], None)
+    assert any("scores a masked state" in e and "P9" in e for e in errs)
+
 # --------------------------------------------------------------------------- the repository scan (automatic check)
 
 

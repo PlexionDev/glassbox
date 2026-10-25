@@ -28,10 +28,12 @@
    "26",
    "30"
   ],
+  "decision": "D-293",
+  "ruling": "Paul (2026-10-25), verbatim: \"include WA, NC, MI and MT except Raleigh, Grand Rapids and the Spokane and Montana reserve seals; fit on 1995 to 2009; approve the incremental benchmark, the separation metrics and the 12 downloads; list the section 5 thresholds in plain terms before I approve them.\"",
   "basis": "D-284 lifted the D-157 no-inspection rule for WA, NC, MI and MT; Paul's R1 ruling (D-293) includes them in this test set",
   "protocol_list": "validation/protocol_v2.json sealing.masked_state_fips still names the four states and is deliberately left unchanged; this override applies to this registration only",
   "kept_closed": "the Raleigh case counties (Wake 37183 and Durham 37063, as the seal guard lists the case) and the Grand Rapids case county (Kent 26081) are excluded whole; the Spokane and Montana reserve seals stay in force through the seal guard (validation/sealed_county_years.json: Spokane County 53063 from 2022, every Montana county from 2024), whose county-years are dropped unread",
-  "check_status": "pipeline.protocol_v2 check does not read this field and refuses a test set with these states unless blind_test is P9 (not this test); the R2 protocol v2 amendment must make the check honour this override, or Paul must amend the masked list, before E-184 can be registered"
+  "check": "pipeline.protocol_v2 check accepts masked states in a test set only with this override: exactly the masked states scored, a quoted ruling, and a decision recorded in docs/DECISIONS.md (D-293); the global masked list and the P9 path are unchanged (D-284)"
  },
  "spec": "docs/BUILDER-ECONOMICS-REBUILD.md Part 3",
  "label": "historical_forecast",

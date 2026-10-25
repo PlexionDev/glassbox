@@ -541,7 +541,36 @@ def sealed_ids(p: dict) -> set[str]:
                                                 if e["status"] == "sealed" or masked & set(_states(e["states"]))}
 
 
-def check_registration(reg: dict, protocol: dict | None = None) -> list[str]:
+def decision_ids(root: Path = ROOT) -> set[str]:
+    """The D-numbers recorded as rows of docs/DECISIONS.md."""
+    f = root / "docs/DECISIONS.md"
+    return set(re.findall(r"^\| (D-\d+) \|", f.read_text(), re.M)) if f.exists() else set()
+
+
+def override_problems(ov, scored_masked: set[str], root: Path = ROOT) -> list[str]:
+    """A registration-level override of the masked list (D-293; the global list stays unchanged per D-284). It must
+    list exactly the masked states the test set scores, quote a ruling, and cite a decision recorded in
+    docs/DECISIONS.md. Anything partial or uncited fails."""
+    if not isinstance(ov, dict):
+        return ["a JSON object with `states`, `ruling` and `decision`"]
+    errs = []
+    st = ov.get("states")
+    if not isinstance(st, list) or not st:
+        errs.append("`states` lists the masked states it overrides")
+    elif set(_states(st)) != scored_masked or len(_states(st)) != len(set(_states(st))):
+        errs.append(f"`states` must list exactly the masked states the test set scores ({sorted(scored_masked)})")
+    ruling = ov.get("ruling")
+    if not isinstance(ruling, str) or not re.search(r'"[^"]+"', ruling):
+        errs.append("`ruling` quotes the ruling (in double quotes)")
+    d = ov.get("decision")
+    if not isinstance(d, str) or not re.fullmatch(r"D-\d+", d):
+        errs.append("`decision` cites a decision as D-number")
+    elif d not in decision_ids(root):
+        errs.append(f"`decision` {d} is not recorded in docs/DECISIONS.md")
+    return errs
+
+
+def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROOT) -> list[str]:
     """Errors that keep a registration from being in force under protocol v2 (empty list = passes)."""
     p = protocol or load_protocol()
     if not isinstance(reg, dict):
@@ -600,7 +629,11 @@ def check_registration(reg: dict, protocol: dict | None = None) -> list[str]:
         if not isinstance(ts["state_fips"], list) or not ts["state_fips"]:
             errs.append("test_set: `state_fips` lists the scored states")
         elif masked & set(_states(ts["state_fips"])) and not blind:
-            errs.append("test_set: scores a masked state (WA, NC, MI, MT); only a P9 blind test may (D-157)")
+            ov = reg.get("masked_state_override")
+            if ov is None:
+                errs.append("test_set: scores a masked state (WA, NC, MI, MT); only a P9 blind test may (D-157)")
+            else:
+                errs += [f"masked_state_override: {e}" for e in override_problems(ov, masked & set(_states(ts["state_fips"])), root)]
     if not isinstance(ts.get("groups", {}), dict):
         errs.append("test_set: `groups` is a JSON object")
     else:
@@ -764,7 +797,7 @@ def scan(root: Path = ROOT) -> list[str]:
         except json.JSONDecodeError:
             errs.append(f"{rel}: not valid JSON")
             continue
-        errs += [f"{rel}: {e}" for e in check_registration(reg, p)]
+        errs += [f"{rel}: {e}" for e in check_registration(reg, p, root)]
     first = int(p["first_v2_experiment"][2:])
     log = json.loads((root / "validation/experiments.json").read_text())
     for e in log["experiments"]:
@@ -785,7 +818,7 @@ def scan(root: Path = ROOT) -> list[str]:
         if reg.get("experiment") != e["id"]:
             errs.append(f"{e['id']}: registration {rel} is for {reg.get('experiment')}")
         if rel not in registration_files(root, p):
-            errs += [f"{rel}: {x}" for x in check_registration(reg, p)]
+            errs += [f"{rel}: {x}" for x in check_registration(reg, p, root)]
     return errs
 
 
