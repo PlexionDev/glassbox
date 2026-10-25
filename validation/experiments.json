@@ -2323,7 +2323,7 @@
    "expected": "(a) Minneapolis: units in 2–4 unit buildings plus units added by conversions 2020–2024 above the BPS actual 266 (BPS misses conversions); (b) Austin 2024–2025: permit-level 2–4 units within ±30% of the BPS actual 507, with secondary apartments (ADUs) reported separately; (c) Houston 2014–2018: the city's own monthly single-family summary within ±15% of the BPS 1-unit actual 25,422; (d) San Francisco 2018–2019 (part of the California ADU case): DBI ADU units within ±30% of HCD's San Francisco count, most of them conversions inside existing buildings; (e) Los Angeles and Portland cannot be re-scored: no licence stated (pending terms); (f) calibration rule not met (permit-level ADU-by-type truth exists for one tuning county at most), so ADU-uptake calibration is unchanged; (g) production unchanged: golden fixtures and live match byte for byte in both modes.",
    "rule": "Re-scores are informational: no pre-registered score, range or parameter changes whatever they show. The wiring is KEPT only if all hold: (1) make test passes, with tests that a city permit read in a scored case's outcome window is refused before score.json is committed, that no adapter targets a sealed place (fresh_cases.json sealed_places), and that California reads refuse 2024–2025 and the 21 hold-out counties (D-082); (2) make golden and make golden-ci both match with no --accept; (3) the Rules Gate passes. Calibration: permit-level truth is ADOPTED for ADU-uptake calibration only if it is available for every tuning county the fit uses AND reads no hold-out county-year; otherwise the HCD county counts stay. Disclosure: before registration the helper read portal metadata and a few aggregates for scored places only (Austin permit-class totals 2018 on, after Austin's score.json was on phase3/cross-validation; San Francisco permit-type × ADU-flag counts 2018–2023; Minneapolis type totals since 2016; Houston's monthly summary file), no outcome-window sum was computed.",
    "registered": "2026-10-17",
-   "decisions": "D-107",
+   "decisions": "D-107, D-299",
    "decision": "keep",
    "before": {
     "truth_sources": "Census BPS place files and HCD county counts only",
@@ -2343,8 +2343,9 @@
     "make_test": "pass (Python incl. 27 tests in test_city_permits.py; TS suite pass)",
     "rules_gate": "pass"
    },
-   "note": "Wiring KEPT under the registered rule: (1) make test passes with the guard tests (unscored outcome window refused, sealed places and counties never contacted, California 2024–2025 and hold-out counties refused); (2) goldens match in both modes; (3) Rules Gate passes. Expected results vs outcome: (a) Minneapolis not above BPS under the measure as coded (263 vs 266: the city records fewer new 2–4 unit homes, 208, than BPS; conversions add 38 and alterations 15); counting the 14 units from conversions recorded on single-family occupancy gives 277, above BPS — which reading matches the registered wording is a question for Paul; (b) Austin within ±30% (+6%) after the per-unit double count found in review was fixed (first run 733, +45%); (c) Houston within ±15% (+1.2%); (d) San Francisco within ±30% (+11%), all conversions as expected; (e) as expected; (f) as expected (not adopted); (g) as expected. The miss in (a), if any, is about the truth sources, not the wiring rule, and no score changes: the pre-registered scores stand. Pittsburgh (no case) parsed June 2019–2022 for coverage.",
-   "closed": "2026-10-17"
+   "note": "Wiring KEPT under the registered rule: (1) make test passes with the guard tests (unscored outcome window refused, sealed places and counties never contacted, California 2024–2025 and hold-out counties refused); (2) goldens match in both modes; (3) Rules Gate passes. Expected results vs outcome: (a) Minneapolis not above BPS under the measure as coded (263 vs 266: the city records fewer new 2–4 unit homes, 208, than BPS; conversions add 38 and alterations 15); counting the 14 units from conversions recorded on single-family occupancy gives 277, above BPS — which reading matches the registered wording is a question for Paul; (b) Austin within ±30% (+6%) after the per-unit double count found in review was fixed (first run 733, +45%); (c) Houston within ±15% (+1.2%); (d) San Francisco within ±30% (+11%), all conversions as expected; (e) as expected; (f) as expected (not adopted); (g) as expected. The miss in (a), if any, is about the truth sources, not the wiring rule, and no score changes: the pre-registered scores stand. Pittsburgh (no case) parsed June 2019–2022 for coverage. Annotation (D-299, 2026-10-25): the Pittsburgh informational re-score is withdrawn (WPRDC terms); Census BPS remains the Pittsburgh source; no decision changes (amendment_d299).",
+   "closed": "2026-10-17",
+   "amendment_d299": "Recorded 2026-10-25 after D-299 (Paul: 'WPRDC: keep it out. Drop city_permits_pittsburgh from use'): the Pittsburgh informational re-score (parsing June 2019 to 2022 for coverage; no case, no number in validation/experiments/e076/rescores.json) is withdrawn. Census BPS remains the Pittsburgh source. No decision changes: the registered rule, the kept wiring, every re-score and every pre-registered score stand."
   },
   {
    "id": "E-077",
@@ -6577,13 +6578,25 @@
    "hypothesis": "Paul (2026-10-25): 'Approve all 14 accuracy recommendations, with two clarifications.' The eight-step stack (policy reach, private restrictions, physical fit, hazards, special review, existing use, infrastructure, protected land) removes lots the primary layers confirm, misses few, and its proxies reproduce measured county shares and L8 within the registered bands in held-out counties.",
    "role": "validation",
    "change": "See the registration (validation/registrations/e185_registration.json): a next-version layer shown beside freeze-3; freeze-3 numbers do not change. Design docs/ACCURACY-PARTA-REGISTRATION.md; scoring pipeline/protocol_v2.py eligible_lot_result (protocol v2.2).",
-   "decisions": "D-290, D-297",
+   "decisions": "D-290, D-297, D-299",
    "expected": "A1 precision at least 0.85 with Wilson 95% lower bound at least 0.75 per measured step; A2 miss rate at most 0.05 with upper bound at most 0.10; A3 80% coverage in [0.65, 0.95] and mean absolute error at most 0.08 share points (0.10 for HOA) in at least 10 counties; A4 median absolute log ratio of L8 at most 0.15 and 80% coverage in [0.65, 0.95] in at least 10 counties. A5 and S1 report only.",
    "rule": "Protocol v2.2 eligible_lot_test: FAIL if any gating component (A1 to A4) fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS. A step that fails or lacks evidence stays in the funnel labelled not validated and is left out of the headline count. Scored once, after the Part C audit fixes the usable counties; reported whichever way it falls.",
    "registered": "2026-10-25",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e185_registration.json",
-   "decision": "pending"
+   "decision": "pending",
+   "amendment_before_score": {
+    "date": "2026-10-25",
+    "file": "validation/accuracy/e185_amendment_1.json",
+    "sha256": "ea7c5418df0f36146dc4dbd3c8ac94f48702a26f8e82e54a7302ac4734d3c664",
+    "why": "D-299 item 4 (Paul, 2026-10-25): confirm the ±40% convention for judgment values without a better source; where published research gives a range, use it",
+    "what": [
+     "slope_limit_pct: 15/25/35 (±40%) to 15/25/25, the residential steep-slope tiers of a Pennsylvania planning guide (WeConservePA, Steep Slope Ordinance)",
+     "yard_front_rear_ft, yard_side_ft, room_min_acres, sfha_share, steep_share and protected_share keep their ±40% ranges, labelled convention (±40%, D-299), no published range found"
+    ],
+    "does_not_change": "the registration file (validation/registrations/e185_registration.json, unchanged, SHA-256 in the amendment), any gating component (A1 to A4) or threshold, the split, seed, sample sizes, central values or any freeze-3 value; S1 is report-only",
+    "recorded_before_scoring": true
+   }
   }
  ]
 }

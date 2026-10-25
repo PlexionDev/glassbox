@@ -914,5 +914,36 @@
     "why": "study unpublished; no sealed file"
    }
   ]
+ },
+ "known_terms_problems": {
+  "description": "Inputs kept at freeze-3 whose source terms our data rules do not allow; disclosed, not removed from freeze-3 (Paul, 2026-10-25, D-299).",
+  "items": [
+   {
+    "input": "York County, PA (42133) parcel counts in the D-042 lot-count truth set (validation/eligible_lots_truth.json)",
+    "terms": "PASDA metadata for the 2022 York County parcel layer: developed for internal use, for illustration and demonstration purposes only (D-297 item 14)",
+    "freeze3_effect": "sets York's own freeze-3 eligible lots and lot room; one of the tuning counties behind eligible_k_suburban; a locked lot-room unit scored once at freeze-3 (validation/final_accuracy.json, D-282)",
+    "freeze3_records": "unchanged: freeze-3 records, the locked set and registered scores",
+    "diagnostic_not_applied": {
+     "source": "validation/accuracy/york_removal_diagnostic.json",
+     "before": {
+      "lot_count_tuning_counties": 193,
+      "hide_one_county_typical_abs_all": 0.0491,
+      "hide_one_county_typical_abs_suburban": 0.0324,
+      "hide_one_state_typical_abs_all": 0.0584,
+      "eligible_k_suburban": 0.9594
+     },
+     "after_without_york": {
+      "lot_count_tuning_counties": 192,
+      "hide_one_county_typical_abs_all": 0.0491,
+      "hide_one_county_typical_abs_suburban": 0.0314,
+      "hide_one_state_typical_abs_all": 0.0586,
+      "eligible_k_suburban": 0.9603
+     }
+    },
+    "next_version": "York removed from the D-042 truth set, shown beside freeze-3 (docs/MODEL-V2-SPEC.md, Status and future work)",
+    "decisions": "D-297, D-299",
+    "limit": "docs/MODEL_AND_ASSUMPTIONS.md limit 67"
+   }
+  ]
  }
 }

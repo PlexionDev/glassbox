@@ -521,7 +521,9 @@ def r6_provenance() -> Result:
         missing = [k for k in SOURCE_FIELDS if not s.get(k)]
         if missing:
             r.fail(f"{sid}: missing {missing}")
-        if s.get("license_status") not in OK_STATUS:
+        if s.get("license_status") == "not-usable" and s.get("disabled"):
+            pass  # D-299: kept in the registry for the record, refused by its loader and never cleared by the guard
+        elif s.get("license_status") not in OK_STATUS:
             r.fail(f"{sid}: license_status '{s.get('license_status')}' not in {sorted(OK_STATUS)}")
         if s.get("license_status") == "conditional-documented" and not s.get("conditions"):
             r.fail(f"{sid}: conditional license needs a 'conditions' entry")

@@ -1,0 +1,230 @@
+{
+ "experiment": "E-185",
+ "amendment": 1,
+ "kind": "dated amendment before scoring (judgment_values only)",
+ "date": "2026-10-25",
+ "decision": "D-299 item 4",
+ "ruling": "Paul (2026-10-25), verbatim: \"4. Confirm the plus or minus 40% convention for judgment values without a better source; where published research gives a range, use that instead.\"",
+ "registration": "validation/registrations/e185_registration.json",
+ "registration_sha256": "57b8e4086cb4e1f10e4ae69017fd8e43b518a4ba2163dddc2dbc98b1678272d9",
+ "registration_unchanged": true,
+ "nothing_scored": true,
+ "scope": "the judgment_values block only: the ranges used by sensitivity test S1 (report-only, protocol v2.2) and the dashboard's judgment settings (Phase H backlog). No gating component (A1 to A4), threshold, margin, split, seed, sample size, central value or freeze-3 value changes",
+ "gating_thresholds_changed": false,
+ "rule": "each judgment value whose range was set by the ±40% convention was searched for a published range (peer-reviewed papers, government reports, standard planning references), reading only pages the source guard clears; where one exists it replaces the convention, otherwise the ±40% range is kept and labelled",
+ "changed": [
+  {
+   "id": "slope_limit_pct",
+   "old": {
+    "low": 15,
+    "central": 25,
+    "high": 35,
+    "basis": "new, +/-40%"
+   },
+   "new": {
+    "low": 15,
+    "central": 25,
+    "high": 25,
+    "basis": "published range: residential steep-slope thresholds 15% (moderately steep, the recommended minimum starting point) to 25% (very steep, the strictest tier), WeConservePA Steep Slope Ordinance guide (weconservepa_steep_slope_guide); one-sided above the central value because the guide's higher thresholds (40%) are for non-residential uses; freeze-3 unaffected"
+   },
+   "source": "weconservepa_steep_slope_guide"
+  }
+ ],
+ "kept_with_label": [
+  {
+   "id": "yard_front_rear_ft",
+   "low": 15,
+   "central": 25,
+   "high": 35,
+   "label": "convention (±40%, D-299), no published range found",
+   "search": "searched for a published survey or distribution of residential front and rear yard minimums (peer-reviewed, government or standard planning references): only individual municipal codes and vendor guides found"
+  },
+  {
+   "id": "yard_side_ft",
+   "low": 6,
+   "central": 10,
+   "high": 14,
+   "label": "convention (±40%, D-299), no published range found",
+   "search": "as for front and rear yards: no published range of side yard minimums found"
+  },
+  {
+   "id": "room_min_acres",
+   "low": 0.069,
+   "central": 0.115,
+   "high": 0.161,
+   "label": "convention (±40%, D-299), no published range found",
+   "search": "searched for a published range of the smallest lot that fits a detached ADU: only individual ordinances found; a second-hand Terner Center figure describes the lots where California ADUs were built, not a minimum lot with room, so it is not used"
+  },
+  {
+   "id": "sfha_share",
+   "low": 0.3,
+   "central": 0.5,
+   "high": 0.7,
+   "label": "convention (±40%, D-299), no published range found",
+   "search": "searched for a published rule on how much of a lot in the FEMA Special Flood Hazard Area makes it unbuildable: none found (federal rules regulate building in the SFHA by elevation and insurance, not by lot share)"
+  },
+  {
+   "id": "steep_share",
+   "low": 0.3,
+   "central": 0.5,
+   "high": 0.7,
+   "label": "convention (±40%, D-299), no published range found",
+   "search": "searched for a published share of a lot over the slope limit that makes it unbuildable: the steep-slope guide gives net-lot-area and disturbance rules that vary by ordinance, not a share threshold; none found"
+  },
+  {
+   "id": "protected_share",
+   "low": 0.3,
+   "central": 0.5,
+   "high": 0.7,
+   "label": "convention (±40%, D-299), no published range found",
+   "search": "searched for a published share of a lot in protected land or an easement that removes it: none found"
+  }
+ ],
+ "not_in_scope": "r_t (ADU and 2-6 units), n0, the landslide rule, omega5, omega7 and the CWNS allocation error: their ranges were not set by the ±40% convention",
+ "sources": [
+  {
+   "id": "weconservepa_steep_slope_guide",
+   "citation": "WeConservePA. Steep Slope Ordinance (guide). WeConservePA Library; copyright 2010, 2019 and 2023. https://library.weconservepa.org/guides/59 (read 2026-10-25).",
+   "kind": "standard planning reference (Pennsylvania model-ordinance guide, produced with support from the Pennsylvania Department of Conservation and Natural Resources)",
+   "summary": "A Pennsylvania guide to municipal steep-slope regulation. It explains that municipalities choose what counts as steep, and that the usual starting points follow the soil-survey slope classes: regulation commonly starts at 15%, and slopes of 25% and more get the strictest rules. Many southeastern Pennsylvania ordinances, and the Lehigh Valley Planning Commission model it walks through, use two tiers: moderately steep (15% to 25%), where building is a conditional use, and very steep (25% and more), where buildings, roads and utilities are prohibited. The guide recommends 15% as the minimum starting point. Higher thresholds it mentions (40%) apply to non-residential uses or to grading limits, not to residential lots.",
+   "guard": {
+    "host": "library.weconservepa.org",
+    "read_by": "pipeline/citation_access.py Gate with pipeline/source_access.py (robots rules, AI-agent rule and AI signals, no redirects); page read in memory, not stored",
+    "robots": "read 2026-10-25: no Disallow rules, no AI-agent rule, no Crawl-delay",
+    "terms": "https://library.weconservepa.org/terms read 2026-10-25: the page says only that terms are coming soon (no terms text); the guide's own notice allows excerpts with acknowledgement. Summarised in our own words, not quoted; no staff names, emails or phones copied",
+    "page_sha256": "e668af3a3342a871fa70a8b5d41eeffc200a1004e129c2e8781bda695f27ab84",
+    "terms_page_sha256": "e214b638d1b81cfb61100ed870203facd94c067b03c163f78f877c3a5dfd538a"
+   },
+   "doi": null,
+   "crossref": "not applicable (no DOI)"
+  }
+ ],
+ "judgment_values_as_amended": {
+  "rule": "every judgment value has a plausible range and a sensitivity test S1; existing ranges kept; where none existed, lot-geometry and share thresholds use the approved +/-40% yard spread (D-297, clarification 3)",
+  "dashboard": "each value becomes an analyst setting labelled judgment (dashboard spec section 10, Phase H backlog) with the official-versus-yours guardrails; no UI built now",
+  "no_value_yet": [
+   "garage allowance (footprint proxy)",
+   "separation term (step 3 open area)"
+  ],
+  "not_numeric": [
+   "independence of proxy shares (bounded by stand-alone counts)",
+   "o_b reading of silent bills (reading for counsel)"
+  ],
+  "values": [
+   {
+    "id": "r_t_adu",
+    "step": 2,
+    "low": 0.5,
+    "central": 0.8,
+    "high": 1.0,
+    "basis": "existing triangle"
+   },
+   {
+    "id": "r_t_2_6",
+    "step": 2,
+    "low": 0.8,
+    "central": 0.95,
+    "high": 1.0,
+    "basis": "existing triangle"
+   },
+   {
+    "id": "n0",
+    "step": 2,
+    "low": 100,
+    "central": 200,
+    "high": 400,
+    "basis": "existing range (R1 section 2.3)"
+   },
+   {
+    "id": "yard_front_rear_ft",
+    "step": 3,
+    "low": 15,
+    "central": 25,
+    "high": 35,
+    "basis": "convention (±40%, D-299), no published range found; existing ±40% yard spread"
+   },
+   {
+    "id": "yard_side_ft",
+    "step": 3,
+    "low": 6,
+    "central": 10,
+    "high": 14,
+    "basis": "convention (±40%, D-299), no published range found; existing ±40% yard spread"
+   },
+   {
+    "id": "room_min_acres",
+    "step": 3,
+    "low": 0.069,
+    "central": 0.115,
+    "high": 0.161,
+    "basis": "convention (±40%, D-299), no published range found"
+   },
+   {
+    "id": "sfha_share",
+    "step": 4,
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7,
+    "basis": "convention (±40%, D-299), no published range found"
+   },
+   {
+    "id": "steep_share",
+    "step": 4,
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7,
+    "basis": "convention (±40%, D-299), no published range found"
+   },
+   {
+    "id": "slope_limit_pct",
+    "step": 4,
+    "low": 15,
+    "central": 25,
+    "high": 25,
+    "basis": "published range: residential steep-slope thresholds 15% (moderately steep, the recommended minimum starting point) to 25% (very steep, the strictest tier), WeConservePA Steep Slope Ordinance guide (weconservepa_steep_slope_guide); one-sided above the central value because the guide's higher thresholds (40%) are for non-residential uses; freeze-3 unaffected"
+   },
+   {
+    "id": "landslide_rule",
+    "step": 4,
+    "low": "50% or more of the lot in a mapped polygon",
+    "central": "any intersection",
+    "high": "any intersection",
+    "basis": "new, one-sided; no buffer distance assumed"
+   },
+   {
+    "id": "protected_share",
+    "step": 8,
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7,
+    "basis": "convention (±40%, D-299), no published range found"
+   },
+   {
+    "id": "omega5",
+    "step": 5,
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "also_run": 0.5,
+    "basis": "new, one-sided: 1 is no reduction"
+   },
+   {
+    "id": "omega7",
+    "step": 7,
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "also_run": 0.5,
+    "basis": "new, one-sided: 0 is removal like 2-6 units (decision 5 alternative)"
+   },
+   {
+    "id": "cwns_allocation_error",
+    "step": 7,
+    "low": -0.1,
+    "central": 0,
+    "high": 0.1,
+    "basis": "existing +/-10%"
+   }
+  ]
+ }
+}
