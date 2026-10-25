@@ -1,0 +1,2872 @@
+{
+ "title": "Economics style guide for the Glassbox economic study",
+ "version": 1,
+ "compiled": "2026-10-25",
+ "rulings": "D-291",
+ "preamble": [
+  "This guide sets out how strong housing and urban economics papers frame questions, review literature, state identification, present uncertainty, structure robustness checks and write limitations, for the economic-study generator (GENERATORS-SPEC Part 4). It records structure and approach in Glassbox's own words; it reproduces no wording from any source and contains no quotations (Paul's ruling D-291).",
+  "",
+  "Every item traces to two or more sources from the verified list at the end, each read in full or by abstract through the source guard. Paywalled sources were read only by their published abstract; free preprints were read where available and the published version is cited (D-291). The guide takes method and presentation only; it takes no data from any source, and no restricted data source is an input.",
+  "",
+  "Wording rules apply to the guide and to everything generated from it: no em or en dashes, the Rules Gate R19 word list (estimate, never a word for foretelling), the 80% range wording, constant dollars from the BLS CPI with the base year labelled and nominal values in the appendix (D-291), and neutral language with no recommendation of a vote.",
+  "",
+  "The machine-readable version is checklist.json in this folder; sources.json holds the citations, access, read basis and verification records; REVIEW.md holds the review note and Paul's spot-check sheet. This file is rendered from the two JSON files by pipeline/kb_econ_style.py."
+ ],
+ "how_to_read": [
+  "Each item gives a rule, the reason for it, the Part 4 sections it applies to, and how it is checked: template (the generator's fixed section template enforces it), auto (a Part 5 check tests every output) or manual (a reviewer confirms it on the output's review sheet). The traces say what each source does that supports the item, with a section locator in the version that was read."
+ ],
+ "sections": {
+  "P4-1": "Abstract",
+  "P4-2": "Introduction",
+  "P4-3": "Related literature",
+  "P4-4": "Policy and institutional background",
+  "P4-5": "Data",
+  "P4-6": "Model and identification",
+  "P4-7": "Results",
+  "P4-8": "Robustness and sensitivity",
+  "P4-9": "Validation",
+  "P4-10": "Threats to validity",
+  "P4-11": "Limitations",
+  "P4-12": "Conclusion",
+  "P4-13": "References",
+  "P4-14": "Replication appendix",
+  "critique": "Critique mode"
+ },
+ "categories": {
+  "A": {
+   "name": "Framing the question",
+   "intro": "How the question, the outcome and the main finding are introduced."
+  },
+  "B": {
+   "name": "Reviewing the literature",
+   "intro": "How existing evidence is organised and reported, including evidence that points the other way."
+  },
+  "C": {
+   "name": "Policy background",
+   "intro": "How the policy change and its timing are described."
+  },
+  "D": {
+   "name": "Data",
+   "intro": "How inputs, measures and constructed data are documented, including constant dollars."
+  },
+  "E": {
+   "name": "Stating identification",
+   "intro": "How the counterfactual, the key assumptions and the model are stated."
+  },
+  "F": {
+   "name": "Presenting uncertainty",
+   "intro": "How ranges, baselines, wording strength and dollar figures are presented."
+  },
+  "G": {
+   "name": "Robustness and sensitivity",
+   "intro": "How alternative choices are chosen, shown and interpreted."
+  },
+  "H": {
+   "name": "Validation",
+   "intro": "How fit, misses and tuning cases are reported."
+  },
+  "I": {
+   "name": "Threats to validity",
+   "intro": "How each applicable trap is addressed, one by one."
+  },
+  "J": {
+   "name": "Writing limitations",
+   "intro": "How limitations are made specific and complete."
+  },
+  "K": {
+   "name": "Conclusion and neutrality",
+   "intro": "How the study ends without overstating or recommending."
+  },
+  "L": {
+   "name": "Replication",
+   "intro": "What the appendix holds so the study can be rerun."
+  },
+  "M": {
+   "name": "Critique mode",
+   "intro": "How a claim entered by an economist is assessed."
+  }
+ },
+ "paraphrase_method": {
+  "metrics": "Item text (rule, why and trace notes) against each cited source's read text: longest shared run of words, share of the item's 5-word shingles found in the source, and the highest cosine similarity of content words to any source window twice the item's length.",
+  "flags": "shared run of 8 or more words; shingle share above 0.02; window cosine above cosine_limit",
+  "cosine_limit": 0.6,
+  "calibration": "10 deliberately close paraphrases of passages from L01, L08, L13, L14, L15, L21 and L26 (kept privately, never committed): all 10 flagged by the shingle share (lowest 0.056), 7 by the shared run, 8 by the window cosine above 0.6 (lowest 0.356, lower quartile about 0.60), so the limit is set at 0.6"
+ },
+ "items": [
+  {
+   "id": "ES-A01",
+   "category": "A",
+   "title": "Pose the question as a question",
+   "rule": "Open the introduction with the research question written as a question. When the study answers several, number them and answer them in that order in the results.",
+   "why": "A reader checks every later section against the question; a numbered list makes it easy to see that each one is answered.",
+   "applies_to": [
+    "P4-2",
+    "P4-1"
+   ],
+   "check": {
+    "type": "template",
+    "how": "the introduction slot begins with a question sentence; results headings follow its numbering"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Lists three numbered questions on supply and prices, out-migration and in-migration, and the results section follows the same order."
+    },
+    {
+     "source": "L07",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Frames the essay around one test: whether market prices roughly equal the cost of producing a home."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "States at the outset that the aim is to learn how supply constraints affect rents, housing consumption and location."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 6,
+    "ngram5_share": 0.0165,
+    "max_window_cosine": 0.244,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "187f9d70b201240bacf4c5a901ee1063535d40883a95086f934fcbbcb686d3af"
+   }
+  },
+  {
+   "id": "ES-A02",
+   "category": "A",
+   "title": "Define the outcome before using it",
+   "rule": "Define the outcome in plain words before the first number: what is counted, in what unit, over what period. Say what it is not (for example, permitted homes are not completed homes and not the net change in the stock).",
+   "why": "Housing studies use permits, completions, units and stock interchangeably; a reader who assumes the wrong one misreads every result.",
+   "applies_to": [
+    "P4-2",
+    "P4-5"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the number check confirms every headline figure carries the unit defined in the outcome slot"
+   },
+   "traces": [
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Defines affordability as the rent paid for housing of a given quality, and gives its reason before any result."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1, notes 2 and 4",
+     "note": "Says that permits means permitted dwellings, and that its count of extra dwellings is not the change in the stock because demolitions are not recorded."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1, note 2",
+     "note": "Repeats that its added-dwellings figure is not a stock change, for the same reason."
+    },
+    {
+     "source": "L03",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Names its two outcomes up front: transaction prices and the number of newly permitted dwellings."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 6,
+    "ngram5_share": 0.0133,
+    "max_window_cosine": 0.248,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "d9b03164a665b2a167946bd177f1d56a026ee24be6c08238d366737e4141d531"
+   }
+  },
+  {
+   "id": "ES-A03",
+   "category": "A",
+   "title": "Name the competing mechanisms",
+   "rule": "When theory allows effects of opposite sign, name each mechanism and its direction before showing results, so the result can be read as evidence on which one dominates.",
+   "why": "Stating the open question honestly is what makes the answer informative rather than assumed.",
+   "applies_to": [
+    "P4-2",
+    "P4-6"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms the introduction names each mechanism and its sign"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Sets out a supply effect that lowers prices against option-value and amenity effects that raise them, and calls the net effect an open empirical question."
+    },
+    {
+     "source": "L16",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Opens with the debate between a supply effect and an amenity effect of new high-rises on nearby rents."
+    },
+    {
+     "source": "L04",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Tests whether amenity gains from new buildings are large enough to raise nearby rents, alongside the supply effect."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 6,
+    "ngram5_share": 0.0174,
+    "max_window_cosine": 0.41,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "c10fd346cdc4feb1a86bd28952c29051036597f9d8a8efd22140dec0a31bd406"
+   }
+  },
+  {
+   "id": "ES-A04",
+   "category": "A",
+   "title": "Lead with the main finding and its range",
+   "rule": "State the main finding in the introduction and the abstract with its 80% range and its baseline in the same sentence (relative to current law). Never give the median alone.",
+   "why": "Economists judge a result by its uncertainty and its comparison point; a bare number invites false precision.",
+   "applies_to": [
+    "P4-1",
+    "P4-2"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the number check confirms each headline sentence carries P10 and P90 from the run and the phrase relative to current law"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Reports its headline as a confidence set that stays robust to spillovers, and gives a point figure only under a stated counterfactual."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Gives its main results under each alternative method, as thresholds and as figures under the extrapolated trend."
+    },
+    {
+     "source": "L12",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "States long-run effects on stock and prices together with the heterogeneity across neighbourhoods."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "States its main calibrated finding in the introduction, as the size of rent effects relative to price effects, with its empirical counterpart."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.217,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "b88cd71649f029d7da3626b036110881dd95b3b26eb10ec73f523442ab4a434e"
+   }
+  },
+  {
+   "id": "ES-A05",
+   "category": "A",
+   "title": "State the contribution against the evidence, including contrary evidence",
+   "rule": "Say what the study adds relative to existing estimates, and name the studies whose findings point the other way.",
+   "why": "A contribution claim that ignores contrary evidence reads as advocacy to an economist reader.",
+   "applies_to": [
+    "P4-2",
+    "P4-3"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms at least one contrary or null study from the verified bibliography is named in the introduction"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Places itself against null results from Chicago and Brisbane and against the sceptical school before stating its own finding."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Names the gap it fills: few studies document how zoning changes migration into and out of neighbourhoods."
+    },
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Says it knows of no direct estimate of the rent response to new supply, which motivates its simulation approach."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Says much less work has asked how supply limits translate into affordability, the gap it sets out to fill."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.184,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "b0e7c6788d2f5af2ef7a678ce48608b25c4a49966ece6565f3dc48c8420ea6ad"
+   }
+  },
+  {
+   "id": "ES-A06",
+   "category": "A",
+   "title": "Bound the scope",
+   "rule": "State the place, years, housing types and size of the policy change the estimate applies to, in the introduction and again in the limitations.",
+   "why": "Scope statements stop readers from carrying a result to settings it does not cover.",
+   "applies_to": [
+    "P4-2",
+    "P4-11"
+   ],
+   "check": {
+    "type": "template",
+    "how": "the scope slot is filled from the run settings (geography, horizon, lever values)"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Limits its findings to large neighbourhood upzonings of 20 percent or more in a strong market."
+    },
+    {
+     "source": "L03",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Frames its findings as short-term and local."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "abstract, Section 1",
+     "note": "States the city, the 2016 reform and the share of residential land it covered."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.227,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "e62af069d37fa654ba97b3a1e9fe59a48b6d082aec439fe11d5918b3a307c6ff"
+   }
+  },
+  {
+   "id": "ES-A07",
+   "category": "A",
+   "title": "Give a roadmap",
+   "rule": "Close the introduction with one short paragraph that lists the sections in order.",
+   "why": "Long technical papers are read out of order; a roadmap lets a reader go straight to identification or robustness.",
+   "applies_to": [
+    "P4-2"
+   ],
+   "check": {
+    "type": "template",
+    "how": "fixed roadmap sentence generated from the section list"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "end of Section 1",
+     "note": "Ends the introduction with a paragraph describing each following section."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "end of Section 1",
+     "note": "Does the same in a shorter form."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "end of Section 1",
+     "note": "Closes the introduction by listing what each later section covers."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 2,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.189,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "9a835701571433618d7c475cdef5ea288262e7714b3c109bc8f039c7e001e38e"
+   }
+  },
+  {
+   "id": "ES-B01",
+   "category": "B",
+   "title": "Organise the review by question and method",
+   "rule": "Group the related literature by the question each study answers and the method it uses (reduced-form designs, structural models, descriptive reports), not author by author.",
+   "why": "Grouping by question and method shows where the new estimate fits and which comparisons are like for like.",
+   "applies_to": [
+    "P4-3"
+   ],
+   "check": {
+    "type": "template",
+    "how": "the related-literature slot has fixed subheadings by question and method type, filled from the bibliography's tags"
+   },
+   "traces": [
+    {
+     "source": "L19",
+     "basis": "full_text",
+     "locator": "Sections 19.2 to 19.5",
+     "note": "Reviews the field in blocks: how regulation is measured, why it arises, what it does, and welfare."
+    },
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Sections 1 to 5",
+     "note": "Organises recent methods by which part of the canonical setup each one relaxes, one section per assumption."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.149,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "d9cf9fcae47b572b61398eddb2be6f43791653d10d65816bbc6f0188dbc3b1c0"
+   }
+  },
+  {
+   "id": "ES-B02",
+   "category": "B",
+   "title": "Place the estimate among comparable estimates",
+   "rule": "Show where the estimate sits among published estimates of the same quantity, and say when a comparison differs in unit, place, window or design.",
+   "why": "Readers want to know whether the result is typical or unusual, and a mismatch of units can make agreement or disagreement look larger than it is.",
+   "applies_to": [
+    "P4-3",
+    "P4-9"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms each comparison names the unit and design difference"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Contrasts its large-scale reform with earlier small-scale, transit-oriented rezonings that found little effect."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Explains why its panel estimates are much smaller than the cross-sectional association, and what each one measures."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 5,
+    "ngram5_share": 0.0104,
+    "max_window_cosine": 0.146,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "033d761809a44cca169e0d465617c599c1b682a10345e63d463ba1eef54887bd"
+   }
+  },
+  {
+   "id": "ES-B03",
+   "category": "B",
+   "title": "Include null and sceptical findings",
+   "rule": "Include null results and the strongest sceptical argument, stated in the terms its authors use, alongside supportive findings.",
+   "why": "A balanced review is required for neutrality and makes the study credible to readers from every school.",
+   "applies_to": [
+    "P4-3",
+    "critique"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms the review cites at least one null result and one sceptical source from the verified bibliography"
+   },
+   "traces": [
+    {
+     "source": "L23",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Argues that the dominant view overstates what zoning reform can do for affordability and inequality, and offers employment geography as the main driver instead."
+    },
+    {
+     "source": "L03",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Finds higher property values but no additional new homes in the first five years after Chicago upzonings."
+    },
+    {
+     "source": "L11",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Finds a small rise in supply, mostly among costlier rental units."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.142,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "22964bde7933603d24c331a76b8d3b13e9235a5861c4ed0d0980ceb9b670235c"
+   }
+  },
+  {
+   "id": "ES-B04",
+   "category": "B",
+   "title": "Keep each study's own strength of claim",
+   "rule": "Report a study's finding with the strength its authors used: associated with for correlational designs, suggests where the authors hedge, and the stated range where one exists.",
+   "why": "Strengthening a cited result in the retelling is a common and avoidable error.",
+   "applies_to": [
+    "P4-3"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer compares each characterisation with the source's own abstract"
+   },
+   "traces": [
+    {
+     "source": "L11",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Reports reforms as associated with supply changes and says it cannot rule out equal effects across income segments."
+    },
+    {
+     "source": "L07",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Says the evidence suggests, but does not settle, that the implicit tax from regulation exceeds plausible externalities."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Labels its price evidence as suggestive."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 5,
+    "ngram5_share": 0.0108,
+    "max_window_cosine": 0.14,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "e2373a3478768108367c79d2a62809e1bf1acce59f114f5637f9bc2b939c6fe0"
+   }
+  },
+  {
+   "id": "ES-B05",
+   "category": "B",
+   "title": "Cite the latest version and note revisions",
+   "rule": "Cite the published version when one exists, and check whether its figures differ from the working paper you read. When they differ, use the published figure and say so.",
+   "why": "Working papers are revised; a figure from an early draft can be superseded by a corrected published one.",
+   "applies_to": [
+    "P4-3",
+    "P4-13"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the citation check confirms each reference resolves to its latest registered version; reviewer notes any figure that changed"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "title page note",
+     "note": "Thanks the referees and the editor in the working-paper copy, marking it as the revised version that matches the journal article."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Extends an earlier paper with more data and a changed treatment date, and reports how the results moved."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.171,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "96cb5e0834cafa3e141e7830ede1a6b3b26a3204ce48bf5c90492d8379eae74d"
+   }
+  },
+  {
+   "id": "ES-B06",
+   "category": "B",
+   "title": "Separate findings from arguments built on them",
+   "rule": "Distinguish what a study found from what other authors have argued it implies, and attribute each to its source.",
+   "why": "Blurring the two turns a narrow finding into a broad claim nobody made.",
+   "applies_to": [
+    "P4-3"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer checks each implication is attributed to the author who drew it"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Reports a null construction result and then, separately, a later argument that used it to question supply-side reform, each with its own citation."
+    },
+    {
+     "source": "L27",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Lists conflating science and advocacy among the practices that make policy analysis less credible."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.138,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "8efc0b327ca5445e0832478c5a19a27c76cec872877c12b512518db1f569dbdd"
+   }
+  },
+  {
+   "id": "ES-C01",
+   "category": "C",
+   "title": "Describe what the policy changes, rule by rule",
+   "rule": "Describe what the law changes and what it leaves in place, rule by rule (height, lot size, units per lot, parking, setbacks), using the law package. A table of rules before and after is preferred.",
+   "why": "The size of the change in each binding rule, not the name of the law, is what the estimate depends on.",
+   "applies_to": [
+    "P4-4"
+   ],
+   "check": {
+    "type": "template",
+    "how": "the background slot is filled from the law package and the lever settings, one row per changed rule"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 2, Table 1",
+     "note": "Tabulates site coverage, height and setback rules for each residential zone before describing the design."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 2.1, Table 1",
+     "note": "Describes the city's rezoning programme and lists each upzoned district with its year."
+    },
+    {
+     "source": "L03",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Notes that the reforms raised allowed density and cut parking requirements at the same time."
+    },
+    {
+     "source": "L11",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Codes each reform by whether it raises or lowers allowed density before estimating anything."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.215,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "a240df350b38fee0cf385e06de61b41720b6747d328dd7a5d32d3de8aba23a29"
+   }
+  },
+  {
+   "id": "ES-C02",
+   "category": "C",
+   "title": "Give the timeline from announcement to effect",
+   "rule": "Give the dates of announcement, draft, adoption and effective date, and say whether builders could act early.",
+   "why": "Builders respond to announced rules, so the treatment date and any early response shape the estimate.",
+   "applies_to": [
+    "P4-4",
+    "P4-10"
+   ],
+   "check": {
+    "type": "template",
+    "how": "timeline slot filled from the law package dates; anticipation note required"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 2",
+     "note": "Notes that the draft plan was public three years before it took effect, so developers could plan ahead."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Moves the treatment date earlier to capture building under an interim programme that applied the new rules before full adoption."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 2.1, Table 1, note 4",
+     "note": "Dates each rezoning by year and chooses a sample period long enough to show the years before it."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.219,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "fae1c92dd35e601a618da4dae6057700a850884a6a8f272bcdb6aad48a54d752"
+   }
+  },
+  {
+   "id": "ES-C03",
+   "category": "C",
+   "title": "Name concurrent policies",
+   "rule": "Name other policies in force over the same period and say how the estimate handles them.",
+   "why": "Concurrent policies are a leading source of misattributed effects.",
+   "applies_to": [
+    "P4-4",
+    "P4-10"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms concurrent policies from the law package are listed"
+   },
+   "traces": [
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Brings an interim affordable-housing programme into the analysis instead of leaving it out."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Argues that no concurrent policy could plausibly explain the size of the measured response."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Notes that some rezonings came with public infrastructure spending and conversion of industrial land, which may shape the result."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.201,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "b682ee48055552c880ae378a8dd7e0d081b00bb0e28bdb721893e7427501753d"
+   }
+  },
+  {
+   "id": "ES-D01",
+   "category": "D",
+   "title": "One data table with sources, coverage and vintages",
+   "rule": "Give one table listing each input: what it measures, its source, its geographic coverage, its period and its vintage.",
+   "why": "A single table is the fastest way for a reader to judge whether the data can support the question.",
+   "applies_to": [
+    "P4-5",
+    "P4-14"
+   ],
+   "check": {
+    "type": "template",
+    "how": "the data table is generated from the run's provenance record"
+   },
+   "traces": [
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Table 1",
+     "note": "Lists each variable with its source, the number of metro areas covered and its period."
+    },
+    {
+     "source": "L20",
+     "basis": "full_text",
+     "locator": "abstract and Section 1",
+     "note": "States how many communities its survey covers and compares it with an earlier survey."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 3 and Table 1",
+     "note": "Lists its data sources by period, including the census years and survey waves it draws on."
+    },
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 4.1",
+     "note": "Describes its estimation data: the survey year, the metro areas covered and the neighbourhood units it uses."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.28,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "06c04e4c88344525eb270a092cbc5d38d8d7a51649260d1c3b4a9a1b11abaeef"
+   }
+  },
+  {
+   "id": "ES-D02",
+   "category": "D",
+   "title": "Say what each measure counts and misses",
+   "rule": "State what each measure counts and what it misses (permits against completions, gross against net of demolitions, units against buildings).",
+   "why": "The gap between what is measured and what is meant is itself a source of error and must be visible.",
+   "applies_to": [
+    "P4-5",
+    "P4-11"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms each outcome measure has a counts and misses sentence"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1, note 4",
+     "note": "Explains that demolitions are not recorded, so added permits overstate the change in stock."
+    },
+    {
+     "source": "L03",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Measures new homes by construction permits and property values by transaction prices."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 5",
+     "note": "Says it does not estimate rents because of data limits, and explains why price effects may differ from rent effects."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.195,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "b15a5406d70156e11a1d0f9c4b83739fe95a5e9bf67b6596c4f5ff881d871965"
+   }
+  },
+  {
+   "id": "ES-D03",
+   "category": "D",
+   "title": "Describe how constructed data were built and checked",
+   "rule": "When the study builds a dataset (a coded list of reforms, a survey, a match of permits to zones), describe each step and how its accuracy was checked.",
+   "why": "Constructed data carry choices that readers cannot see unless they are described.",
+   "applies_to": [
+    "P4-5"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms build steps and accuracy checks are described"
+   },
+   "traces": [
+    {
+     "source": "L11",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Finds reforms by searching newspapers by machine and then codes them by hand to improve accuracy."
+    },
+    {
+     "source": "L20",
+     "basis": "full_text",
+     "locator": "abstract and Section 4",
+     "note": "Builds its regulation measure from a new survey and tracks the same communities against the earlier survey."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Matches geocoded permits to planning maps that show where and how much land was upzoned."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 3",
+     "note": "Checks its definition of upzoning against lot-level capacity before and after, and compares its migration data with census counts."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.261,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "835fb38b676a23213112efc232948fa9f8e9db1e525856281ba0a9835bb52cd4"
+   }
+  },
+  {
+   "id": "ES-D04",
+   "category": "D",
+   "title": "Show the data choice the results depend on most",
+   "rule": "Name the data choice the results are most sensitive to and show the result under the main alternative.",
+   "why": "Results can hinge on one series; readers need to see how far.",
+   "applies_to": [
+    "P4-5",
+    "P4-8"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms the most sensitive data choice is named and its alternative shown"
+   },
+   "traces": [
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Section 3.1, Section 4 notes, appendix tables",
+     "note": "Shows that its fit to price volatility depends on which local income series is used, and states what follows under the other."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 5, Table 9",
+     "note": "Checks its findings with an alternative measure of supply constraints."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.261,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "5c7463c1e25a94701e903263843856262d20f47052e5a2fa8570d57fdddce684"
+   }
+  },
+  {
+   "id": "ES-D05",
+   "category": "D",
+   "title": "Convert dollars to constant dollars with the CPI",
+   "rule": "Convert every dollar figure to constant dollars with the BLS Consumer Price Index, state the base year in the data section, and keep the nominal values in the replication appendix (Paul's ruling D-291).",
+   "why": "Prices and costs from different years are not comparable until deflated, and a stated base year lets readers convert to their own.",
+   "applies_to": [
+    "P4-5",
+    "P4-7",
+    "P4-14"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the number check confirms each dollar figure is tagged constant with the base year, and the appendix holds its nominal value"
+   },
+   "traces": [
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Table 1 and table notes",
+     "note": "Deflates prices and wages with the CPI and states that mean prices are in 2000 dollars."
+    },
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Works with real, constant-quality house prices."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 4.1",
+     "note": "Reports effects on real house prices and real rents."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 5,
+    "ngram5_share": 0.0089,
+    "max_window_cosine": 0.293,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "ef45f75ee6bbef6e0ced4feaf70a02c81fbba373f5d3a80a7d687474cde64bd2"
+   }
+  },
+  {
+   "id": "ES-E01",
+   "category": "E",
+   "title": "State the counterfactual in one sentence",
+   "rule": "Before any equation, state in one sentence what the outcome would have been without the policy (for Glassbox, the current-law path) and how it is estimated.",
+   "why": "Every estimate is a difference from a counterfactual; a reader cannot judge it without knowing which one.",
+   "applies_to": [
+    "P4-6",
+    "P4-2"
+   ],
+   "check": {
+    "type": "template",
+    "how": "the identification slot opens with the baseline sentence filled from the run's baseline settings"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Defines the counterfactual as no upzoning and estimates it by extending the trend in the comparison areas from before the reform."
+    },
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Section 2.2",
+     "note": "Defines potential outcomes and the target parameter before discussing estimation."
+    },
+    {
+     "source": "L28",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Holds that credible work argues openly why its design supports a causal reading."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.227,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "c77f04f0eeabebca334624903990eaab35a943e8a777aa80a1e71f9ad3a7b92f"
+   }
+  },
+  {
+   "id": "ES-E02",
+   "category": "E",
+   "title": "Name the key assumption and what would break it",
+   "rule": "State in plain words the assumption the result rests on, then what would have to be true for it to fail.",
+   "why": "Readers weigh a result by its weakest assumption; naming it invites the right scrutiny.",
+   "applies_to": [
+    "P4-6",
+    "P4-10"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms each key assumption has a failure sentence"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 1 and Section 4",
+     "note": "States that upzoned and adjacent areas must have moved alike before rezoning."
+    },
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Section 2",
+     "note": "Sets out parallel trends and no anticipation as the canonical assumptions."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Explains that moving construction from control to treated areas breaks the no-interference assumption and overstates effects."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 5,
+    "ngram5_share": 0.0112,
+    "max_window_cosine": 0.356,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "1bfb7e07cddd969a5b5e92beb2cb77c88604e0042ea943a1b1a098732ad70798"
+   }
+  },
+  {
+   "id": "ES-E03",
+   "category": "E",
+   "title": "Name the selection problem and the response to it",
+   "rule": "Name how places that change policy may differ from those that do not, and say what the design or model does about it.",
+   "why": "Places that reform are often already growing; ignoring this credits the policy with the trend.",
+   "applies_to": [
+    "P4-6",
+    "P4-10"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms the selection threat and the response are stated"
+   },
+   "traces": [
+    {
+     "source": "L16",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Names that developers build where prices are rising fast, and uses the timing of completion among approved projects to address it."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Notes that regulation is not assigned at random and is likely tied to market conditions."
+    },
+    {
+     "source": "L03",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Argues that the upzonings studied were set apart from development plans and neighbourhood traits."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.131,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "ec2d1f9a9f95826e33d2b25aa7408e8f0b08f22e161d04d728cbeeaafc3c7e4a"
+   }
+  },
+  {
+   "id": "ES-E04",
+   "category": "E",
+   "title": "Say who the comparison group is",
+   "rule": "State exactly what the treated units are compared with (never treated, not yet treated, adjacent areas, sites developed later, or a model baseline).",
+   "why": "An unnamed comparison group hides the most important design choice.",
+   "applies_to": [
+    "P4-6"
+   ],
+   "check": {
+    "type": "template",
+    "how": "comparison-group slot required; for Glassbox it names the current-law run"
+   },
+   "traces": [
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Section 3.5",
+     "note": "Recommends estimators whose comparison groups and weights are explicit."
+    },
+    {
+     "source": "L04",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Uses two comparison groups: units a little more distant from a new building, and units by sites built on afterwards."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Compares upzoned areas with a ring within 1,000 feet outside the boundary."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.363,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "939ee3729e1d24587f0110f7208e8123f1f626d3240e846aeb71bfa9f21b4da1"
+   }
+  },
+  {
+   "id": "ES-E05",
+   "category": "E",
+   "title": "List each parameter with its source and say which ones drive results",
+   "rule": "For model-based estimates, list every parameter with its value or range, its source and its evidence label (sourced, derived, judgment), and name the few that drive the result.",
+   "why": "Readers cannot assess a model whose results rest on parameters they cannot see.",
+   "applies_to": [
+    "P4-6",
+    "P4-14"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the parameters table is generated from the assumption ledger; the decisive-assumption panel names the drivers"
+   },
+   "traces": [
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 1 and Section 6",
+     "note": "Names low preference heterogeneity as the main reason its simulated rent response is small."
+    },
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Sections 3 to 5",
+     "note": "Builds a structural supply model and explains how each key parameter is identified from the data."
+    },
+    {
+     "source": "L30",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Calibrates a structural model to one metropolitan area before evaluating policies."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.285,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "c85b673fd13ac0bc72dbb91ce212d1f147ebc61f57863444704b834068d3f16e"
+   }
+  },
+  {
+   "id": "ES-E06",
+   "category": "E",
+   "title": "Keep evidence and simulation apart",
+   "rule": "Keep estimates from observed data separate from simulations of a model, and label each simulation as conditional on the model.",
+   "why": "Mixing the two lets a modelling assumption pass as a finding.",
+   "applies_to": [
+    "P4-6",
+    "P4-7"
+   ],
+   "check": {
+    "type": "template",
+    "how": "results slots carry a fixed label: observed estimate or model calculation"
+   },
+   "traces": [
+    {
+     "source": "L12",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "First estimates developer responses with a regression discontinuity, then uses an equilibrium model for long-run and welfare effects."
+    },
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Calls its results simulation-based evidence and explains that it turns to a model because exogenous supply variation is scarce."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Derives effects from a model first, then tests them against variation across metro areas."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.329,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "ac1ec0f69b797792c63a0f8d7a4492277b0ba91429a9d21c1eb721a43ef12828"
+   }
+  },
+  {
+   "id": "ES-E07",
+   "category": "E",
+   "title": "Say when the method works and when it does not",
+   "rule": "For each method used, say the conditions under which it can be trusted and the cases where it breaks down, and show the evidence that those conditions hold here.",
+   "why": "A method's credibility depends on the setting; stating its limits pre-empts the obvious objection.",
+   "applies_to": [
+    "P4-6",
+    "P4-9"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms each method has a conditions and failure note"
+   },
+   "traces": [
+    {
+     "source": "L25",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Sets out when synthetic control comparisons can be trusted and when they break down."
+    },
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Section 4.4",
+     "note": "Explains why a passed pre-trend test does not by itself show that parallel trends hold."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Explains why methods that assume spillovers fade with distance do not fit its setting and adapts another."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.235,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "e4f5785c5a84c54e699314dad4dff855ed2524f1847b5c8a64ee9755e5b35419"
+   }
+  },
+  {
+   "id": "ES-F01",
+   "category": "F",
+   "title": "Ranges before medians",
+   "rule": "Give every estimate as an 80% range first and the median second, in text, tables and figures. Use the words 80% range; do not use other names for the interval in generated text.",
+   "why": "A range makes clear how much is known; leading with the median invites readers to drop the range.",
+   "applies_to": [
+    "P4-1",
+    "P4-7",
+    "P4-12"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the style check confirms range-first ordering and the 80% range wording; R19 runs on every output"
+   },
+   "traces": [
+    {
+     "source": "L27",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Argues that expressing certitude about policy outcomes is often not credible because conclusions rest on fragile assumptions."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Reports a confidence set for the effect rather than a single figure."
+    },
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Section 4.5",
+     "note": "Describes confidence sets that remain valid under stated limits on trend violations."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.156,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "c971b28b8c966633b4ea93482d1580d81b5fd11b22ab46b21cb2261e89f83d56"
+   }
+  },
+  {
+   "id": "ES-F02",
+   "category": "F",
+   "title": "Say what the range covers",
+   "rule": "Say which sources of uncertainty the range includes (parameter draws, economy scenarios, data error) and which it leaves out.",
+   "why": "A range is only as honest as its stated coverage; omitted sources make it look tighter than it is.",
+   "applies_to": [
+    "P4-7",
+    "P4-11"
+   ],
+   "check": {
+    "type": "template",
+    "how": "fixed coverage sentence generated from the run's draw settings"
+   },
+   "traces": [
+    {
+     "source": "L27",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Names practices such as wishful extrapolation that make stated certainty exceed what the assumptions support."
+    },
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Section 4.5",
+     "note": "Builds its robust intervals so they also carry the uncertainty in how far trends differed before treatment, which is estimated, not observed."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 2,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.152,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "b7c91f42082c298e26f9182e817191849f4379b270062a8e7b2cf3cccedafbb4"
+   }
+  },
+  {
+   "id": "ES-F03",
+   "category": "F",
+   "title": "Give point figures only under a named assumption",
+   "rule": "When a single figure is given, attach the assumption that produces it (if the comparison trend continued, then about N homes).",
+   "why": "Point figures travel without their assumptions unless the two are welded together in the sentence.",
+   "applies_to": [
+    "P4-7",
+    "P4-12"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms each point figure has its conditioning clause"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Gives a single count of added dwellings only after fixing the counterfactual at the extended comparison trend."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "States its dwellings figure as conditional on using the extended pre-reform trend as the counterfactual."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.337,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "d168c680e6d62cf62c4f501e3c98921091595a81193529ba5012ef8aa98addfb"
+   }
+  },
+  {
+   "id": "ES-F04",
+   "category": "F",
+   "title": "Match the wording to the evidence",
+   "rule": "Use words no stronger than the design supports: suggests or is consistent with for weak or indirect evidence, and estimate, not fact, for model results.",
+   "why": "Overstated wording is the most common complaint economists make about policy studies.",
+   "applies_to": [
+    "P4-7",
+    "P4-12"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the style check flags banned certainty words from the brief style guide and R19"
+   },
+   "traces": [
+    {
+     "source": "L07",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Frames its central claim as supported by the evidence yet not settled by it."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Calls its price evidence suggestive and adds caveats in the conclusion."
+    },
+    {
+     "source": "L27",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Contrasts credible policy analysis with practices that overstate certainty."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.179,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "9012664fd81161f1c95932a35c6e87b37da43816b09a5cc21d3d98b990ca499b"
+   }
+  },
+  {
+   "id": "ES-F05",
+   "category": "F",
+   "title": "Baseline in the same sentence",
+   "rule": "Every effect sentence names its baseline in the same sentence (relative to current law; relative to the no-reform path).",
+   "why": "An effect without its baseline cannot be interpreted.",
+   "applies_to": [
+    "P4-1",
+    "P4-7",
+    "P4-12"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the style check confirms the baseline phrase in each effect sentence"
+   },
+   "traces": [
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Expresses its rent result as a change relative to rents without the added supply."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "abstract",
+     "note": "Expresses its robustness threshold as a multiple of the pre-reform trend in the comparison areas under no upzoning."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.248,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "049d198aa078d64df17cbbb1ceaa6b5278e4b931efe29a50f26a32421fca7b09"
+   }
+  },
+  {
+   "id": "ES-F06",
+   "category": "F",
+   "title": "Label constant dollars on every dollar figure",
+   "rule": "Every dollar figure in text, tables and charts says constant dollars and the base year (for example, 2024 dollars, BLS CPI); nominal values appear only in the replication appendix (D-291).",
+   "why": "An unlabelled dollar figure is ambiguous across years and misleads comparisons over time.",
+   "applies_to": [
+    "P4-7",
+    "P4-14",
+    "P4-1"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the number check rejects any dollar figure without a constant-dollar tag and base year"
+   },
+   "traces": [
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "table notes",
+     "note": "States the base year of its real prices in the notes to the table that uses them."
+    },
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Describes price changes in real, constant-quality terms throughout."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 4.1",
+     "note": "Labels its price and rent outcomes as real."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.253,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "aceaedb1fb3350db70ae76d5485a0561cbc94a9d972d91664bdd353593d55033"
+   }
+  },
+  {
+   "id": "ES-F07",
+   "category": "F",
+   "title": "Show pre-period behaviour and its limits",
+   "rule": "For designs that compare trends, show the pre-period estimates in a figure with simultaneous bands, and say that a clean pre-period does not prove the assumption.",
+   "why": "Pre-period plots are informative but low-powered; readers should see both the plot and its limits.",
+   "applies_to": [
+    "P4-7",
+    "P4-8"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms the pre-period figure and the limit sentence"
+   },
+   "traces": [
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Sections 4.4 and 4.6",
+     "note": "Recommends event-study plots with simultaneous bands and warns that pre-trend tests may lack power."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 2",
+     "note": "Uses the pre-treatment coefficients to assess parallel trends."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.477,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "af3d87f5f6580c08f3d42adf16a8acfebe2b190297ec4efddb2624ee809510c7"
+   }
+  },
+  {
+   "id": "ES-F08",
+   "category": "F",
+   "title": "Label scenario results as conditional on settings",
+   "rule": "Label every scenario result as conditional on its settings, and mark user-changed settings apart from official ones.",
+   "why": "A scenario is a calculation under assumptions, not a finding; readers must see which assumptions are whose.",
+   "applies_to": [
+    "P4-7",
+    "P4-8"
+   ],
+   "check": {
+    "type": "template",
+    "how": "the results slot prints the settings label and the official or user tag from the run"
+   },
+   "traces": [
+    {
+     "source": "L30",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Evaluates policies inside a model calibrated to one metropolitan area."
+    },
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Acknowledges that its simulated elasticity rests on restrictive modelling assumptions."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 2,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.11,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "3834235331b043c2e4bda27d556a0f7e30de1d649f44525c85723fd96ea988f0"
+   }
+  },
+  {
+   "id": "ES-G01",
+   "category": "G",
+   "title": "One table across specifications",
+   "rule": "Show the headline estimate across the main alternative specifications side by side in one table, with the official one marked.",
+   "why": "Sensitivity analysis shows how far results depend on choices; one table makes the comparison immediate.",
+   "applies_to": [
+    "P4-8"
+   ],
+   "check": {
+    "type": "template",
+    "how": "robustness table generated from the run's sensitivity set"
+   },
+   "traces": [
+    {
+     "source": "L28",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Describes sensitivity analysis as showing how results change with specification or functional form."
+    },
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Table 3 and Section 7.1",
+     "note": "Reports estimates across several specifications in adjacent columns and adds robustness checks."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Sections 1 and 3",
+     "note": "Reports results under each alternative method beside the original approach."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 5",
+     "note": "Reports its main estimates again under alternative weights and controls."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 2,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.235,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "1f82601d9e5bb2a19a9aace1eec2ac7557ba3073e89684e710a5ae7843bd3312"
+   }
+  },
+  {
+   "id": "ES-G02",
+   "category": "G",
+   "title": "Ask how large a violation would overturn the result",
+   "rule": "Express robustness as a breakdown value: how large a departure from the key assumption would be needed before the result disappears.",
+   "why": "A breakdown value lets the reader judge plausibility directly.",
+   "applies_to": [
+    "P4-8",
+    "P4-10"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms a breakdown statement for the key assumption"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "abstract and Section 1",
+     "note": "Reports how large displacement would need to be, as a multiple of the comparison trend, before the effect stops being significant."
+    },
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Section 4.5",
+     "note": "Describes bounds that allow post-treatment trend violations up to a multiple of pre-treatment violations."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.265,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "89e5a7778566652ffd46c733592916e5b7823f9d8efa7333a3b783a9de807caf"
+   }
+  },
+  {
+   "id": "ES-G03",
+   "category": "G",
+   "title": "Start robustness from the named threats",
+   "rule": "Choose robustness checks from the threats named in the identification section, so each check answers a stated worry.",
+   "why": "Checks chosen for convenience reassure no one; checks tied to threats do.",
+   "applies_to": [
+    "P4-8",
+    "P4-10"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer maps each robustness check to a named threat"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Runs checks for spatial spillovers and an alternative upzoning threshold, the two threats its design raises."
+    },
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Section 4.6",
+     "note": "Recommends robustness checks that address the specific ways parallel trends may fail."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 5.2",
+     "note": "Shows its results hold when it controls for observed demand growth, the confounder its identification section raised."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.145,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "d91beb26dc7cf0058b6e1bafb9d61793ff75ce76449628a6e5c75f0f2a269b99"
+   }
+  },
+  {
+   "id": "ES-G04",
+   "category": "G",
+   "title": "Test for spillovers",
+   "rule": "Test whether the policy moved activity from untreated to treated areas, and show the result with a buffer or a bound.",
+   "why": "Displacement inflates estimates that compare treated and untreated areas.",
+   "applies_to": [
+    "P4-8",
+    "P4-10"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms the spillover test or bound is reported"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 6.1",
+     "note": "Reports a test for spatial spillovers to adjacent areas."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1 and Section 5",
+     "note": "Builds its whole design around bounding how much building shifted into upzoned areas from the rest of the city."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Widens the control group so displacement from business and rural zones is allowed."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.454,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "e6c5613184c00bcd9bc74d787aece6edd22f363c993d76efdf6d7348ef6fcda3"
+   }
+  },
+  {
+   "id": "ES-G05",
+   "category": "G",
+   "title": "Say which way each alternative moves the estimate",
+   "rule": "For each alternative, say whether it makes the estimate a lower or an upper bound, and why.",
+   "why": "Direction of bias is often more useful to readers than the size of a robustness change.",
+   "applies_to": [
+    "P4-8",
+    "P4-11"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms a direction statement for each alternative"
+   },
+   "traces": [
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Explains that its expanded control group overstates displacement and so understates the effect, giving a lower bound."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Notes that strategic drawing of boundaries would make its effect somewhat overstated."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Notes that constraints already binding at the start of the period would make its estimates too small."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.183,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "3c6c6defe68d3d67ac9afc815721a2af9fa788382342846f16c6806158c75d08"
+   }
+  },
+  {
+   "id": "ES-G06",
+   "category": "G",
+   "title": "Show changed settings beside the official ones",
+   "rule": "When a user changes settings, show the changed result beside the official result and the difference, never in place of it.",
+   "why": "Readers must be able to see which result is the official one and how far a change moves it.",
+   "applies_to": [
+    "P4-8"
+   ],
+   "check": {
+    "type": "template",
+    "how": "the comparison table prints official, changed and difference columns from the two runs"
+   },
+   "traces": [
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Presents its extensions as variations on the original paper, whose results stay the point of reference."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Compares the cross-sectional and panel relationships in its discussion and explains why they differ."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.088,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "fa6e18b8eb170e42c55a6fd61b9e06b2028a3af0ff36ed95277af91150bdbd24"
+   }
+  },
+  {
+   "id": "ES-G07",
+   "category": "G",
+   "title": "State the economic conditions each scenario assumes",
+   "rule": "For each economy scenario, state the conditions it assumes and whether the study period includes unusual episodes.",
+   "why": "Results depend on the economy assumed; unstated conditions read as forecasts.",
+   "applies_to": [
+    "P4-8",
+    "P4-11"
+   ],
+   "check": {
+    "type": "template",
+    "how": "scenario descriptions generated from the economy settings"
+   },
+   "traces": [
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "States that it targets long-run patterns, not the unusual cycle just before it was written."
+    },
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Section 9",
+     "note": "States the simplifying conditions of its simulations, such as no migration between metros and identical demand shocks."
+    },
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 5",
+     "note": "States the condition its counterfactuals hold fixed, rents at the edge of each city, and the evidence for it."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.152,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "7ef906c31fb58f0508aaf4fc39d9d4019bffa530c6f1362fb764aad17ae93668"
+   }
+  },
+  {
+   "id": "ES-H01",
+   "category": "H",
+   "title": "Separate calibration targets from checks",
+   "rule": "Report fit to the targets a model was calibrated on separately from checks against data it was not fitted to.",
+   "why": "Fit to targets is by construction; only untargeted checks test the model.",
+   "applies_to": [
+    "P4-9"
+   ],
+   "check": {
+    "type": "template",
+    "how": "validation slot has two fixed parts, targets and untargeted checks, filled from the calibration card"
+   },
+   "traces": [
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Sections 3 and 4",
+     "note": "Estimates the model, then asks how well it matches volatility and serial correlation it was not built to match."
+    },
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Sections 7 and 8",
+     "note": "Estimates structural parameters, then uses simulations to see how much of the cross-city volatility gap they explain."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 2.4 and Appendix",
+     "note": "Calibrates its model to one reported estimate and then compares the other outcomes it implies with the data."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.307,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "430cbe145c1929b7bde218ad0530ba33e2a5453ddd37164cd24d7d5861965ee8"
+   }
+  },
+  {
+   "id": "ES-H02",
+   "category": "H",
+   "title": "Report misses as plainly as passes",
+   "rule": "Report where the model misses, runs high or runs low as prominently as where it fits, using plain words.",
+   "why": "Hiding misses is the fastest way to lose an economist reader; plain reporting builds trust.",
+   "applies_to": [
+    "P4-9",
+    "P4-11"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the validation slot lists every blind test with its direction, including those that ran high"
+   },
+   "traces": [
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Section 1 and Section 5",
+     "note": "Lists its successes and its failures in matching the data, and calls one failure stark."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Reports that its causal estimates are much smaller than the raw association and sets out why."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 5,
+    "ngram5_share": 0.0122,
+    "max_window_cosine": 0.138,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "9d3e1fbad09167180f512ee0ff85921524943600bc0bf1052cd2905c8c1bb23f"
+   }
+  },
+  {
+   "id": "ES-H03",
+   "category": "H",
+   "title": "Offer reasons for a miss as hypotheses",
+   "rule": "Offer explanations for a miss as hypotheses with the test that would settle each, not as excuses.",
+   "why": "An explanation without a test cannot be checked and reads as special pleading.",
+   "applies_to": [
+    "P4-9",
+    "P4-12"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms each explanation of a miss has a proposed test"
+   },
+   "traces": [
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Section 5",
+     "note": "Says data error may explain part of a miss but not all of it, and names it as a topic for further work."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Lists three possible reasons its effects are small and weighs the evidence on each."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.105,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "06fa58d7288d76b2cdce8f8c89d8acc243d4abe474fc7381c153b0d5547b00c7"
+   }
+  },
+  {
+   "id": "ES-H04",
+   "category": "H",
+   "title": "Label tuning cases and known answers",
+   "rule": "Mark every validation case that informed tuning, and every benchmark whose answer was known before the run.",
+   "why": "A test the model was tuned on is not a test; readers need the label to weigh it.",
+   "applies_to": [
+    "P4-9"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the calibration card's labels are printed beside each case"
+   },
+   "traces": [
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Sections 3 and 4",
+     "note": "Keeps its estimation step distinct from the step that checks fit to other moments."
+    },
+    {
+     "source": "L27",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Warns against conventional certitudes that present untested claims as established."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Appendix table notes",
+     "note": "States which empirical estimate its simulation was calibrated to match."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.117,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "2c2659163a4131c5c93a8ed94aace54cf5719c514d95cabddb554d3e0aa0427b"
+   }
+  },
+  {
+   "id": "ES-I01",
+   "category": "I",
+   "title": "One paragraph per threat",
+   "rule": "Address each threat to validity in its own paragraph: the threat, the check, the result and what risk remains.",
+   "why": "A fixed paragraph shape makes it easy to see that every threat is handled and none is waved away.",
+   "applies_to": [
+    "P4-10"
+   ],
+   "check": {
+    "type": "template",
+    "how": "threat paragraphs generated from the trap catalog, one per applicable trap"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Gives its caveats one by one, each with its likely effect on the finding."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Takes each candidate explanation in turn and states what the evidence says about it."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.112,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "f0fe61e59e1d092e3c7a227adae3fea365036de87b3782339221ffdcc23a5284"
+   }
+  },
+  {
+   "id": "ES-I02",
+   "category": "I",
+   "title": "Substitution and displacement",
+   "rule": "State whether homes credited to the policy would have been built anyway elsewhere or in another form, and how much of the estimate that could explain.",
+   "why": "Counting moved construction as new construction overstates the effect.",
+   "applies_to": [
+    "P4-10"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "trap check: the substitution trap is addressed"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Treats construction moved from control to treated areas as the main risk to its estimate."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Allows residential building to displace building in business and rural zones."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.335,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "d4058c49339f0131cef7328d7c85a707559d75f04b57e0ba09138abc54b3aa51"
+   }
+  },
+  {
+   "id": "ES-I03",
+   "category": "I",
+   "title": "Selection of reforming places",
+   "rule": "Say whether places that reformed were already on a different path, and what the design does about it.",
+   "why": "Reforming places are often growing places; the trend can be mistaken for the effect.",
+   "applies_to": [
+    "P4-10"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "trap check: the selection trap is addressed"
+   },
+   "traces": [
+    {
+     "source": "L16",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Names fast-appreciating locations as a selection problem for new buildings."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Notes that regulation is correlated with local characteristics that also affect outcomes."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Notes that boundaries may have been drawn where development was expected."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.158,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "cf402e69ed4cc3a73f19a0fc96a15acf4e91d0d1dbfd2ab136484b9ac4010135"
+   }
+  },
+  {
+   "id": "ES-I04",
+   "category": "I",
+   "title": "Local effects against city-wide effects",
+   "rule": "Say whether the estimate is local (near the change) or for the whole market, and what may happen elsewhere.",
+   "why": "A local effect can differ in sign and size from the market-wide effect.",
+   "applies_to": [
+    "P4-10",
+    "P4-11"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms the geographic level of the estimate is stated"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Says its design captures hyper-local effects, not the effect on the wider city market."
+    },
+    {
+     "source": "L04",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Compares rents close to a new building with rents a short distance further out."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.451,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "94522d464dc22523427185fc1a0b742a7d5217ed66ffd041f5647cbf6842c127"
+   }
+  },
+  {
+   "id": "ES-I05",
+   "category": "I",
+   "title": "Lags and the length of the window",
+   "rule": "Say how long after the policy the estimate looks, and whether effects could arrive later than the window allows.",
+   "why": "Building takes years; a short window can show no effect where one is coming.",
+   "applies_to": [
+    "P4-10"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "trap check: the lag trap is addressed"
+   },
+   "traces": [
+    {
+     "source": "L03",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Reports a null effect on new homes over five years and calls its results short-term."
+    },
+    {
+     "source": "L12",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Separates the quick response in permit filings from the long-term effects it estimates with a model."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "abstract",
+     "note": "Describes its estimates as short-run impacts."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.147,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "416fffa4bfd86ee728888e1badf4886b7bce791819fc34d40333b605da2f170c"
+   }
+  },
+  {
+   "id": "ES-I06",
+   "category": "I",
+   "title": "Announced against implemented policy",
+   "rule": "Say whether the estimate treats the policy as announced or as implemented, and whether early responses are included.",
+   "why": "Responses start when rules are announced, and some announced rules are never applied in practice.",
+   "applies_to": [
+    "P4-10",
+    "P4-4"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "trap check: the announced versus implemented trap is addressed"
+   },
+   "traces": [
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 2",
+     "note": "Notes that developers could see the proposed rules years before they took effect."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Treats building under the proposed rules before adoption as policy leakage and moves the treatment date."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.231,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "72432092f850767a3f29f9eee6adbc5035437042e50196025138bbbb5c17f39e"
+   }
+  },
+  {
+   "id": "ES-I07",
+   "category": "I",
+   "title": "Use the trap catalog",
+   "rule": "Run the full trap catalog (Agent C) and address every applicable trap; list traps judged not applicable with a reason.",
+   "why": "A checklist prevents silent omissions; reasons for exclusions keep it honest.",
+   "applies_to": [
+    "P4-10",
+    "critique"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the trap check (Part 5) fails if any applicable trap lacks a paragraph"
+   },
+   "traces": [
+    {
+     "source": "L26",
+     "basis": "full_text",
+     "locator": "Sections 3 to 5",
+     "note": "Organises known problems by which assumption fails and gives a recommendation for each."
+    },
+    {
+     "source": "L27",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Sets out a typology of practices that make policy analysis less credible."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.113,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "b7b6594c57ae86a35ed0d8c443e12ea4c12e9813482510257be617c6ce8cda83"
+   }
+  },
+  {
+   "id": "ES-J01",
+   "category": "J",
+   "title": "Make each limitation specific",
+   "rule": "Tie each limitation to the result it affects and, where known, the direction of the bias it creates.",
+   "why": "Generic limitations tell the reader nothing; specific ones tell them how to adjust.",
+   "applies_to": [
+    "P4-11"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms each limitation names a result and a direction where known"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Each caveat names its likely effect, for example that strategic boundaries would overstate the effect."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Says its assumption overstates displacement and therefore understates the effect."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Says constraints binding before the period would make its estimates too small."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.188,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "e7e8175e5048a7e5d791ef9d5d709a14ad9b7d18c943032237c6e56a5c748b70"
+   }
+  },
+  {
+   "id": "ES-J02",
+   "category": "J",
+   "title": "State where the results do not carry over",
+   "rule": "Say which places, market conditions and policy sizes the results should not be carried to.",
+   "why": "External validity is where policy studies are most often misused.",
+   "applies_to": [
+    "P4-11"
+   ],
+   "check": {
+    "type": "template",
+    "how": "external-validity sentence generated from the run's scope and the calibration card's coverage"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Warns that its results could hold only in strong markets with large upzonings."
+    },
+    {
+     "source": "L30",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Fits its model to a single large metro, New York."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "abstract",
+     "note": "Calls for work on what made the reform effective in Auckland before the lesson is applied elsewhere."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.172,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "f7dc80ff5962ae9a58c036263e0b34fd57b86448ee2628c1d1f8e45efc6e76d7"
+   }
+  },
+  {
+   "id": "ES-J03",
+   "category": "J",
+   "title": "Say what the study does not measure",
+   "rule": "List what the study does not measure (for example, demolitions, the benefits of regulation, welfare or distribution) and why.",
+   "why": "Readers otherwise assume the estimate covers more than it does.",
+   "applies_to": [
+    "P4-11"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms an unmeasured-outcomes list"
+   },
+   "traces": [
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Section 9",
+     "note": "States that it does not study the benefits of regulation and that welfare cannot be judged without them."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1, note 4",
+     "note": "States that demolitions are not measured."
+    },
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 1, note 2",
+     "note": "Repeats that its count of added dwellings is not a change in the stock."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 5,
+    "ngram5_share": 0.0135,
+    "max_window_cosine": 0.207,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "92695101293bf23156d2de5f6ca6a7e0bd74c8209b9becf039aa430f0f5ff348"
+   }
+  },
+  {
+   "id": "ES-J04",
+   "category": "J",
+   "title": "Use the approved limitations framing",
+   "rule": "Write the limitations section with the approved limitations framing and Paul's required wordings, then add study-specific limits after them.",
+   "why": "Fixed wording keeps required caveats present and consistent across outputs.",
+   "applies_to": [
+    "P4-11"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the style check confirms required caveats are present (Part 5)"
+   },
+   "traces": [
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Collects its caveats in one place in the conclusion."
+    },
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Section 9",
+     "note": "States its main caveat explicitly in the conclusion."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 2,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.121,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "30db893acbc9bc73df18723780cdcc1b3c0208a0b8b26c5d62d46fdf5cd0fd34"
+   }
+  },
+  {
+   "id": "ES-J05",
+   "category": "J",
+   "title": "Required disclosure: supply alone is not an affordability policy",
+   "rule": "Where the study discusses affordability, carry the required disclosure from the Model and Assumptions Overview: state that added supply alone is not an affordability policy and that the estimate is about homes, not about who can afford them.",
+   "why": "This is a required Glassbox disclosure, not a finding of this guide. The evidence on how far added supply lowers rents is mixed, so the study must not overstate it in either direction.",
+   "applies_to": [
+    "P4-11",
+    "P4-12"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the style check confirms the required wording appears when affordability is discussed"
+   },
+   "traces": [
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Concludes that tight supply by itself does not account for high rents, and cautions readers not to read this as saying rents are not a concern."
+    },
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Concludes that small easing of supply constraints alone is unlikely to cut rent burdens much."
+    },
+    {
+     "source": "L23",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Argues that sweeping zoning changes would do little for the housing costs poorer households face."
+    },
+    {
+     "source": "L16",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Finds that new high-rises bring nearby rents and sale prices down, so supply can matter for local rents."
+    },
+    {
+     "source": "L04",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Finds lower rents in units near new market-rate buildings in low-income areas."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.393,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "f1876ee9d5924eb2c597f91cd153607c6ad2d612c20fc245c8d00d38feb0e3d5"
+   }
+  },
+  {
+   "id": "ES-K01",
+   "category": "K",
+   "title": "Separate what the evidence supports from what it does not",
+   "rule": "End by stating what the evidence supports, what it does not, and what it cannot yet say.",
+   "why": "A conclusion that marks its own limits is the one readers trust.",
+   "applies_to": [
+    "P4-12"
+   ],
+   "check": {
+    "type": "template",
+    "how": "conclusion slot has three fixed parts"
+   },
+   "traces": [
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "States what readers should not conclude from its results."
+    },
+    {
+     "source": "L07",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Separates what the evidence suggests from what it does not settle."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Section 7",
+     "note": "Sets its main findings apart from the caveats that limit them."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.127,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "80c25e9a8ad2fdaa78fdc0fc0e07ae1750c080edd041d06b12d68f0f9022f0a7"
+   }
+  },
+  {
+   "id": "ES-K02",
+   "category": "K",
+   "title": "Keep policy discussion apart and neutral",
+   "rule": "Keep any policy discussion separate from the findings, never recommend a vote, and describe options as options shown to increase likely homes.",
+   "why": "Neutrality is a Glassbox rule; separating findings from policy keeps it.",
+   "applies_to": [
+    "P4-12",
+    "critique"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the style check flags recommendation wording and confirms the options phrase"
+   },
+   "traces": [
+    {
+     "source": "L07",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Turns to policy implications only at the end, after the evidence."
+    },
+    {
+     "source": "L27",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Lists conflating science and advocacy among practices that reduce credibility."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.251,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "340118068fca150f737cbb12c2cf26c883b6e7a39234db026cd12e3f7312de5b"
+   }
+  },
+  {
+   "id": "ES-K03",
+   "category": "K",
+   "title": "Name the open questions",
+   "rule": "Close with the open questions the evidence cannot yet answer and the data that would answer them.",
+   "why": "Naming open questions shows the limits of the estimate and points to the next test.",
+   "applies_to": [
+    "P4-12"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms at least one open question with the data it would need"
+   },
+   "traces": [
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Section 5",
+     "note": "Names the persistence of short-run price changes as the main unexplained puzzle."
+    },
+    {
+     "source": "L15",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Names direct estimation of the rent response without restrictive assumptions as future work."
+    },
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Section 9",
+     "note": "Names measuring the benefits of regulation as future work."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Names the sources of rising housing demand as the open question its results point to."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.174,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "5932f9c73b4ed382612c3c7ecd6007167b2b1e46748b4811cc53156ab50bdb7f"
+   }
+  },
+  {
+   "id": "ES-L01",
+   "category": "L",
+   "title": "Enough detail to rerun",
+   "rule": "Give the run ID, model version, data versions with checksums, the exact command and the assumption ledger, so an outside economist can rerun the study.",
+   "why": "Reproducibility is the Glassbox promise; the appendix is where it is kept.",
+   "applies_to": [
+    "P4-14"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the reproducibility check regenerates the document from the run ID and settings"
+   },
+   "traces": [
+    {
+     "source": "L14",
+     "basis": "full_text",
+     "locator": "Table 1 and Section 5",
+     "note": "Documents every data series and the estimation strategy in enough detail to repeat."
+    },
+    {
+     "source": "L08",
+     "basis": "full_text",
+     "locator": "Section 3",
+     "note": "Sets out the data and estimation method in its own section."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Appendix",
+     "note": "Gives its calibrated parameter values in an appendix table."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.212,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "0ff5d65461dff721dcb0bc02d4a1a3929473f832d904831586eb078b4f955f10"
+   }
+  },
+  {
+   "id": "ES-L02",
+   "category": "L",
+   "title": "Put derivations and nominal values in the appendix",
+   "rule": "Put derivations, full tables and the nominal dollar values behind every constant-dollar figure in the appendix, and keep the main text readable.",
+   "why": "Readers who need the detail can find it; others are not slowed down.",
+   "applies_to": [
+    "P4-14"
+   ],
+   "check": {
+    "type": "template",
+    "how": "appendix slots for derivations, full tables and nominal values"
+   },
+   "traces": [
+    {
+     "source": "L02",
+     "basis": "full_text",
+     "locator": "Section 6",
+     "note": "Moves the full set identification derivation to an appendix."
+    },
+    {
+     "source": "L13",
+     "basis": "full_text",
+     "locator": "Sections 8 and 9",
+     "note": "Places full tables and figures after the conclusion."
+    },
+    {
+     "source": "L21",
+     "basis": "full_text",
+     "locator": "Appendix A.1",
+     "note": "Puts the general form of its model specification in an appendix."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.204,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "094bc3b42de3eace84bcb89353c931bece96fb48fb40b3ef6ce6f6387a50c332"
+   }
+  },
+  {
+   "id": "ES-M01",
+   "category": "M",
+   "title": "List the assumptions a claim needs",
+   "rule": "In critique mode, start by listing the assumptions a claim must make to be true, before judging it.",
+   "why": "A claim is only as strong as the assumptions it needs; listing them makes the critique fair and checkable.",
+   "applies_to": [
+    "critique"
+   ],
+   "check": {
+    "type": "template",
+    "how": "critique slot one: assumptions list generated from the claim's parsed elements"
+   },
+   "traces": [
+    {
+     "source": "L27",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Shows that policy conclusions often rest on critical unsupported assumptions."
+    },
+    {
+     "source": "L23",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Sets out the claims of the view it contests before arguing against them."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 4,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.123,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "33050604ba7eaf9f365051e59d55f34ab10f237c578395e61f32e0c5b077da32"
+   }
+  },
+  {
+   "id": "ES-M02",
+   "category": "M",
+   "title": "Set each assumption against the evidence",
+   "rule": "For each assumption, say which trap it risks and show Glassbox's 80% range beside the claim, relative to current law.",
+   "why": "Placing the claim next to the range lets readers judge it themselves.",
+   "applies_to": [
+    "critique"
+   ],
+   "check": {
+    "type": "auto",
+    "how": "the critique output prints the claim, the matched traps and the run's range"
+   },
+   "traces": [
+    {
+     "source": "L27",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Names wishful extrapolation and dueling certitudes as practices to test claims against."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Shows how large a departure from the counterfactual would be needed to overturn a result."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 3,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.123,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "3f41d08067a3bc301905d1184170b7db20f14726b14b20462da2d2d98cc36c23"
+   }
+  },
+  {
+   "id": "ES-M03",
+   "category": "M",
+   "title": "Address the claim, not the claimant",
+   "rule": "Address the claim as published and the reasoning behind it, never the motives of the person who made it.",
+   "why": "A critique of reasoning can be checked; a critique of motives cannot, and breaks neutrality.",
+   "applies_to": [
+    "critique"
+   ],
+   "check": {
+    "type": "manual",
+    "how": "reviewer confirms no statement about the claimant"
+   },
+   "traces": [
+    {
+     "source": "L23",
+     "basis": "abstract",
+     "locator": "abstract",
+     "note": "Engages the opposing school through its arguments and evidence."
+    },
+    {
+     "source": "L01",
+     "basis": "full_text",
+     "locator": "Section 1",
+     "note": "Presents the sceptical position and then the evidence, without comment on the people involved."
+    }
+   ],
+   "paraphrase": {
+    "max_shared_run_words": 2,
+    "ngram5_share": 0.0,
+    "max_window_cosine": 0.056,
+    "flags": [],
+    "checked": "2026-10-25",
+    "text_sha256": "59aaa4a21b47299383c299de74825b79b4468ede804d9ea0d8e02d5fc51a7c70"
+   }
+  }
+ ]
+}

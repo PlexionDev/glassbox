@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 521,
+  "inputs_registered": 524,
   "inputs_used_by_tests": 395,
   "used_dated": 395,
   "used_undated": 0,
-  "registered_dated": 521,
+  "registered_dated": 524,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -14587,6 +14587,18 @@
    "release_latest": "2026-10-15",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
+  "source:census_acs5_kb": {
+   "id": "source:census_acs5_kb",
+   "kind": "time_series",
+   "class": "single_release",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/",
+   "version": "ACS 2020-2024 5-year estimates, table-based Summary File (frozen for the knowledge base, D-291)",
+   "access_date": "2026-10-25",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2025-01-01",
+   "release_latest": "2026-10-25",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
   "source:census_acs5_place": {
    "id": "source:census_acs5_place",
    "kind": "time_series",
@@ -14790,6 +14802,18 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_rule": "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
   },
+  "source:census_popest_subcounty": {
+   "id": "source:census_popest_subcounty",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/",
+   "version": "Vintage 2025 sub-county population estimates",
+   "access_date": "2026-10-25",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-01-01",
+   "release_latest": "2026-10-25",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
   "source:census_popproj_national": {
    "id": "source:census_popproj_national",
    "kind": "time_series",
@@ -14834,6 +14858,18 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_earliest": "2026-01-01",
    "release_latest": "2026-10-16",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:census_tiger_sld_2024": {
+   "id": "source:census_tiger_sld_2024",
+   "kind": "time_series",
+   "class": "single_release",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/",
+   "version": "TIGER/Line 2024 (the district vintage ACS 2020-2024 tabulates)",
+   "access_date": "2026-10-25",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2024-01-01",
+   "release_latest": "2026-10-25",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:census_tract_housing": {

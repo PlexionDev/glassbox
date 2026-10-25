@@ -1,0 +1,1704 @@
+{
+ "schema_version": 1,
+ "kind": "glassbox.drafting_conventions",
+ "state": "PA",
+ "compiled": "2026-10-25",
+ "compiled_by": "AI agents during development (docs/AI-USE-LOG.md), from official texts only; rules in Glassbox's own words",
+ "review": {
+  "status": "compiled; awaiting the project lead's spot check",
+  "note": "packages/law/data/drafting/REVIEW.md",
+  "spot_check": "packages/law/data/drafting/SPOT-CHECK.md"
+ },
+ "threshold": 0.8,
+ "profile": "statewide_bill",
+ "coverage_tier": "observed",
+ "coverage_note": "Observed tier: 1 Pa.C.S. plus 30 official bills (20 compile, 10 holdout); the LRB manuals are not read (D-291).",
+ "sources": [
+  {
+   "id": "palegis",
+   "status": "automated",
+   "public_record": true,
+   "terms_checked": "2026-10-18",
+   "terms_unchanged": true
+  },
+  {
+   "id": "lrb_drafting_manual",
+   "status": "limited",
+   "public_record": true,
+   "note": "robots.txt bars every agent; not read (D-291: observed practice only, no request to the Bureau)"
+  },
+  {
+   "id": "palrb",
+   "status": "limited",
+   "public_record": true,
+   "note": "www.palrb.gov robots.txt redirects to an HTML 404 page: unreadable, refused by the guard; not used"
+  }
+ ],
+ "sample": {
+  "fixture": "packages/law/fixtures/drafting/pa_sample.json",
+  "selection": "pipeline/law/drafting_sample.py (rule in its docstring)",
+  "bills": [
+   {
+    "id": "PA:2021:Act97",
+    "cite": "SB 208 (Act 2021-97)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act44",
+    "cite": "HB 1477 (Act 2024-44)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2026:Act58",
+    "cite": "SB 1287 (Act 2026-58)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act1",
+    "cite": "SB 146 (Act 2024-1)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "pacs",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2024:Act2",
+    "cite": "SB 753 (Act 2024-2)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "pacs",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act3",
+    "cite": "HB 1234 (Act 2024-3)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "pacs",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act4",
+    "cite": "HB 1564 (Act 2024-4)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act5",
+    "cite": "HB 1295 (Act 2024-5)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "pacs",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2024:Act6",
+    "cite": "HB 1795 (Act 2024-6)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act7",
+    "cite": "SB 45 (Act 2024-7)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "act",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2024:Act8",
+    "cite": "SB 55 (Act 2024-8)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "pacs",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act9",
+    "cite": "SB 115 (Act 2024-9)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act10",
+    "cite": "SB 740 (Act 2024-10)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act11",
+    "cite": "HB 358 (Act 2024-11)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "pacs",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act12",
+    "cite": "HB 917 (Act 2024-12)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "pacs",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2024:Act13",
+    "cite": "SB 709 (Act 2024-13)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "pacs",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2024:Act15",
+    "cite": "SB 979 (Act 2024-15)",
+    "chamber": "S",
+    "enacted": true,
+    "target": "pacs",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act17",
+    "cite": "HB 1661 (Act 2024-17)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act19",
+    "cite": "HB 660 (Act 2024-19)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "pacs",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2024:Act20",
+    "cite": "HB 1419 (Act 2024-20)",
+    "chamber": "H",
+    "enacted": true,
+    "target": "pacs",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2025-2026:HB2186:PN 2842",
+    "cite": "HB 2186 PN 2842",
+    "chamber": "H",
+    "enacted": false,
+    "target": "pacs",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2025-2026:HB2185:PN 2841",
+    "cite": "HB 2185 PN 2841",
+    "chamber": "H",
+    "enacted": false,
+    "target": "pacs",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2025-2026:HB2155:PN 2789",
+    "cite": "HB 2155 PN 2789",
+    "chamber": "H",
+    "enacted": false,
+    "target": "pacs",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2025-2026:HB2109:PN 2728",
+    "cite": "HB 2109 PN 2728",
+    "chamber": "H",
+    "enacted": false,
+    "target": "pacs",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2025-2026:SB1346:PN 1747",
+    "cite": "SB 1346 PN 1747",
+    "chamber": "S",
+    "enacted": false,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2025-2026:HB2184:PN 2840",
+    "cite": "HB 2184 PN 2840",
+    "chamber": "H",
+    "enacted": false,
+    "target": "pacs",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2025-2026:SB1345:PN 1766",
+    "cite": "SB 1345 PN 1766",
+    "chamber": "S",
+    "enacted": false,
+    "target": "act",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2025-2026:SB1344:PN 1765",
+    "cite": "SB 1344 PN 1765",
+    "chamber": "S",
+    "enacted": false,
+    "target": "act",
+    "role": "holdout"
+   },
+   {
+    "id": "PA:2025-2026:SB1343:PN 1742",
+    "cite": "SB 1343 PN 1742",
+    "chamber": "S",
+    "enacted": false,
+    "target": "act",
+    "role": "compile"
+   },
+   {
+    "id": "PA:2025-2026:SB1342:PN 1737",
+    "cite": "SB 1342 PN 1737",
+    "chamber": "S",
+    "enacted": false,
+    "target": "act",
+    "role": "compile"
+   }
+  ]
+ },
+ "rules": [
+  {
+   "id": "pa_title_amending_act",
+   "area": "title",
+   "kind": "convention",
+   "applies_to": {
+    "targets": [
+     "act"
+    ]
+   },
+   "rule": "A bill that amends an unconsolidated act opens its title with 'Amending the act of', the act's date and its Laws of Pennsylvania citation, then 'entitled' and the act's full title in quotation marks.",
+   "form": "Amending the act of {act_date} ({pl_citation}), entitled \"{act_full_title},\"",
+   "field": "head",
+   "mode": "some",
+   "pattern": "Amending the act of [A-Z][a-z]+\\.? \\d{1,2}, \\d{4} \\(P\\.L\\.\\d+, No\\.\\d+\\), entitled \\\"",
+   "observed": {
+    "compile": [
+     11,
+     11
+    ],
+    "holdout": [
+     3,
+     3
+    ],
+    "compile_house": [
+     4,
+     4
+    ],
+    "compile_senate": [
+     7,
+     7
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2021:Act97",
+     "cite": "SB 208 (Act 2021-97)",
+     "quote": "Amending the act of July 31, 1968 (P.L.805, No.247), entitled \"An act"
+    }
+   ]
+  },
+  {
+   "id": "pa_title_amending_pacs",
+   "area": "title",
+   "kind": "convention",
+   "applies_to": {
+    "targets": [
+     "pacs"
+    ]
+   },
+   "rule": "A bill that amends the Consolidated Statutes opens its title with 'Amending Title', the title number and its name in parentheses, then 'of the Pennsylvania Consolidated Statutes'.",
+   "form": "Amending Title {title_number} ({title_name}) of the Pennsylvania Consolidated Statutes,",
+   "field": "head",
+   "mode": "some",
+   "pattern": "Amending Titles? \\d+ \\(.{1,80}? of the Pennsylvania Consolidated Statutes, ",
+   "observed": {
+    "compile": [
+     9,
+     9
+    ],
+    "holdout": [
+     7,
+     7
+    ],
+    "compile_house": [
+     6,
+     6
+    ],
+    "compile_senate": [
+     3,
+     3
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2024:Act2",
+     "cite": "SB 753 (Act 2024-2)",
+     "quote": "Amending Title 8 (Boroughs and Incorporated Towns) of the Pennsylvania Consolidated Statutes,"
+    }
+   ]
+  },
+  {
+   "id": "pa_title_subject_phrase",
+   "area": "title",
+   "kind": "convention",
+   "rule": "After the amended act, the title lists what the bill does, each item introduced by 'further providing for' (an existing subject) or 'providing for' (a new one); 'adopting', 'establishing', 'repealing' and 'making editorial changes' also occur.",
+   "form": "{in_article_phrase} further providing for {existing_subject}; and providing for {new_subject}.",
+   "field": "head_end",
+   "mode": "some",
+   "pattern": "(?:further providing for|providing for|adopting|establishing|repealing|making (?:an )?editorial change)",
+   "quote_pattern": "in [a-z][a-z ,]{2,60}, further providing for",
+   "observed": {
+    "compile": [
+     19,
+     20
+    ],
+    "holdout": [
+     10,
+     10
+    ],
+    "compile_house": [
+     10,
+     10
+    ],
+    "compile_senate": [
+     9,
+     10
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2026:Act58",
+     "cite": "SB 1287 (Act 2026-58)",
+     "quote": "in subdivision and land development, further providing for water supply. The General"
+    }
+   ]
+  },
+  {
+   "id": "pa_title_article_phrase",
+   "area": "title",
+   "kind": "variant",
+   "rule": "Where the amended act is divided into articles, chapters or parts, the subject list usually names the division first ('in fishing licenses, further providing for ...').",
+   "forms": [
+    {
+     "id": "names_division",
+     "field": "head_end",
+     "mode": "some",
+     "pattern": "(?:,|\\\") in [a-z][^,;]{2,80}, (?:further )?providing",
+     "observed": {
+      "compile": [
+       12,
+       20
+      ],
+      "holdout": [
+       7,
+       10
+      ],
+      "compile_house": [
+       4,
+       10
+      ],
+      "compile_senate": [
+       8,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act44",
+       "cite": "HB 1477 (Act 2024-44)",
+       "quote": "\" in general provisions, providing for certain transmittals and submissions to governmental"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_caption_an_act",
+   "area": "title",
+   "kind": "convention",
+   "applies_to": {
+    "enacted": true
+   },
+   "rule": "The title is printed under the caption 'AN ACT'. (In introduced bills the caption line carries no margin number, so the extracted text starts at the title; the caption is printed there too.)",
+   "form": "AN ACT",
+   "field": "head",
+   "mode": "some",
+   "pattern": "^AN ACT ",
+   "observed": {
+    "compile": [
+     14,
+     14
+    ],
+    "holdout": [
+     6,
+     6
+    ],
+    "compile_house": [
+     7,
+     7
+    ],
+    "compile_senate": [
+     7,
+     7
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2021:Act97",
+     "cite": "SB 208 (Act 2021-97)",
+     "quote": "AN ACT Amending the act of July 31, 1968 (P.L.805, No.247), entitled"
+    }
+   ]
+  },
+  {
+   "id": "pa_enacting_clause",
+   "area": "enacting_clause",
+   "kind": "convention",
+   "rule": "The enacting clause follows the title, word for word the same in House and Senate bills.",
+   "form": "The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+   "field": "head_end",
+   "mode": "some",
+   "pattern": "The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:$",
+   "observed": {
+    "compile": [
+     20,
+     20
+    ],
+    "holdout": [
+     10,
+     10
+    ],
+    "compile_house": [
+     10,
+     10
+    ],
+    "compile_senate": [
+     10,
+     10
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2021:Act97",
+     "cite": "SB 208 (Act 2021-97)",
+     "quote": "The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:"
+    }
+   ]
+  },
+  {
+   "id": "pa_act_sections_numbered",
+   "area": "section_numbering",
+   "kind": "convention",
+   "rule": "The bill's own sections are numbered 'Section 1.', 'Section 2.' and so on in order; each amending section is one instruction.",
+   "form": "Section {n}.",
+   "field": "last_section",
+   "mode": "some",
+   "pattern": "^Section \\d+\\. ",
+   "observed": {
+    "compile": [
+     20,
+     20
+    ],
+    "holdout": [
+     10,
+     10
+    ],
+    "compile_house": [
+     10,
+     10
+    ],
+    "compile_senate": [
+     10,
+     10
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2021:Act97",
+     "cite": "SB 208 (Act 2021-97)",
+     "quote": "Section 2. This act shall take effect in 60 days."
+    }
+   ]
+  },
+  {
+   "id": "pa_lead_first_mention_act",
+   "area": "amending_lead",
+   "kind": "convention",
+   "applies_to": {
+    "targets": [
+     "act"
+    ],
+    "requires": [
+     {
+      "field": "amend",
+      "mode": "some",
+      "pattern": "\\S"
+     }
+    ]
+   },
+   "rule": "The first amending section names the unconsolidated act in full: its date, its Laws of Pennsylvania citation and 'known as' its short title.",
+   "form": "Section {n}. Section {section} of the act of {act_date} ({pl_citation}), known as the {short_title}, is amended to read:",
+   "field": "amend_first",
+   "mode": "some",
+   "pattern": "[Tt]he act of [A-Z][a-z]+\\.? \\d{1,2}, \\d{4} \\(P\\.L\\.\\d+, No\\.\\d+\\), known as ",
+   "observed": {
+    "compile": [
+     11,
+     11
+    ],
+    "holdout": [
+     3,
+     3
+    ],
+    "compile_house": [
+     4,
+     4
+    ],
+    "compile_senate": [
+     7,
+     7
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2021:Act97",
+     "cite": "SB 208 (Act 2021-97)",
+     "quote": "the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania"
+    }
+   ]
+  },
+  {
+   "id": "pa_lead_later_mention_act",
+   "area": "amending_lead",
+   "kind": "convention",
+   "applies_to": {
+    "targets": [
+     "act"
+    ],
+    "requires": [
+     {
+      "field": "amend_rest",
+      "mode": "some",
+      "pattern": "\\S"
+     }
+    ]
+   },
+   "rule": "Later amending sections call it 'the act' and do not repeat its date or citation.",
+   "form": "Section {n}. Section {section} of the act is amended to read:",
+   "field": "amend_rest",
+   "mode": "every_not",
+   "pattern": "the act of [A-Z][a-z]+\\.? \\d",
+   "quote_pattern": "Section \\d+\\. Sections? .{1,60} of the act (?:is|are) amended",
+   "observed": {
+    "compile": [
+     5,
+     5
+    ],
+    "holdout": [
+     1,
+     1
+    ],
+    "compile_house": [
+     3,
+     3
+    ],
+    "compile_senate": [
+     2,
+     2
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2024:Act4",
+     "cite": "HB 1564 (Act 2024-4)",
+     "quote": "Section 2. Sections 4, 5(l) and 6(2) and (3) of the act"
+    }
+   ]
+  },
+  {
+   "id": "pa_lead_first_mention_pacs",
+   "area": "amending_lead",
+   "kind": "convention",
+   "applies_to": {
+    "targets": [
+     "pacs"
+    ],
+    "requires": [
+     {
+      "field": "amend",
+      "mode": "some",
+      "pattern": "\\S"
+     }
+    ]
+   },
+   "rule": "The first amending section names the title in full: 'Title {n} of the Pennsylvania Consolidated Statutes'.",
+   "form": "Section {n}. Section {section} of Title {title_number} of the Pennsylvania Consolidated Statutes is amended to read:",
+   "field": "amend_first",
+   "mode": "some",
+   "pattern": "Titles? \\d+ of the Pennsylvania Consolidated Statutes (?:is|are) ",
+   "observed": {
+    "compile": [
+     9,
+     9
+    ],
+    "holdout": [
+     7,
+     7
+    ],
+    "compile_house": [
+     6,
+     6
+    ],
+    "compile_senate": [
+     3,
+     3
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2024:Act2",
+     "cite": "SB 753 (Act 2024-2)",
+     "quote": "Title 8 of the Pennsylvania Consolidated Statutes are amended to read:"
+    }
+   ]
+  },
+  {
+   "id": "pa_lead_later_mention_pacs",
+   "area": "amending_lead",
+   "kind": "convention",
+   "applies_to": {
+    "targets": [
+     "pacs"
+    ],
+    "requires": [
+     {
+      "field": "amend_rest",
+      "mode": "some",
+      "pattern": "\\S"
+     }
+    ]
+   },
+   "rule": "Later amending sections say only 'Title {n}'.",
+   "form": "Section {n}. Section {section} of Title {title_number} is amended to read:",
+   "field": "amend_rest",
+   "mode": "every_not",
+   "pattern": "Pennsylvania Consolidated Statutes",
+   "quote_pattern": "Section \\d+\\. .{1,60} of Title \\d+ (?:is|are) amended",
+   "observed": {
+    "compile": [
+     2,
+     2
+    ],
+    "holdout": [
+     2,
+     2
+    ],
+    "compile_house": [
+     0,
+     0
+    ],
+    "compile_senate": [
+     2,
+     2
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2024:Act2",
+     "cite": "SB 753 (Act 2024-2)",
+     "quote": "Section 2. Section 1316(c) of Title 8 is amended by adding a"
+    }
+   ]
+  },
+  {
+   "id": "pa_lead_closing_words",
+   "area": "amending_lead",
+   "kind": "convention",
+   "applies_to": {
+    "requires": [
+     {
+      "field": "amend",
+      "mode": "some",
+      "pattern": "\\S"
+     }
+    ]
+   },
+   "rule": "An amending instruction ends with 'to read:' (or, for a repeal, 'is repealed'), and the amended or added text follows it.",
+   "form": "... is amended to read:",
+   "field": "amend",
+   "mode": "every",
+   "pattern": "(?:to read:|repealed(?: in (?:its|their) entirety)?[.:])$",
+   "observed": {
+    "compile": [
+     20,
+     20
+    ],
+    "holdout": [
+     10,
+     10
+    ],
+    "compile_house": [
+     10,
+     10
+    ],
+    "compile_senate": [
+     10,
+     10
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2021:Act97",
+     "cite": "SB 208 (Act 2021-97)",
+     "quote": "to read:"
+    }
+   ]
+  },
+  {
+   "id": "pa_lead_forms",
+   "area": "amending_lead",
+   "kind": "variant",
+   "rule": "The instruction says what it does to the target: amends existing text, adds a unit (section, subsection, paragraph, definitions, chapter, subchapter), or both in one sentence.",
+   "forms": [
+    {
+     "id": "amended_to_read",
+     "field": "amend",
+     "mode": "some",
+     "pattern": "(?:is|are) amended to read:",
+     "observed": {
+      "compile": [
+       8,
+       20
+      ],
+      "holdout": [
+       5,
+       10
+      ],
+      "compile_house": [
+       3,
+       10
+      ],
+      "compile_senate": [
+       5,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2021:Act97",
+       "cite": "SB 208 (Act 2021-97)",
+       "quote": "are amended to read:"
+      }
+     ]
+    },
+    {
+     "id": "adding_section",
+     "field": "amend",
+     "mode": "some",
+     "pattern": "amended by adding (?:a section|sections) to read:",
+     "observed": {
+      "compile": [
+       8,
+       20
+      ],
+      "holdout": [
+       3,
+       10
+      ],
+      "compile_house": [
+       4,
+       10
+      ],
+      "compile_senate": [
+       4,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act44",
+       "cite": "HB 1477 (Act 2024-44)",
+       "quote": "amended by adding a section to read:"
+      }
+     ]
+    },
+    {
+     "id": "adding_subsection_or_paragraph",
+     "field": "amend",
+     "mode": "some",
+     "pattern": "by adding (?:a )?(?:subsections?|paragraphs?|subclauses?|clauses?) to read:",
+     "observed": {
+      "compile": [
+       8,
+       20
+      ],
+      "holdout": [
+       2,
+       10
+      ],
+      "compile_house": [
+       2,
+       10
+      ],
+      "compile_senate": [
+       6,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act2",
+       "cite": "SB 753 (Act 2024-2)",
+       "quote": "by adding a paragraph to read:"
+      }
+     ]
+    },
+    {
+     "id": "adding_definitions",
+     "field": "amend",
+     "mode": "some",
+     "pattern": "by adding (?:a )?definitions? to read:",
+     "observed": {
+      "compile": [
+       4,
+       20
+      ],
+      "holdout": [
+       1,
+       10
+      ],
+      "compile_house": [
+       2,
+       10
+      ],
+      "compile_senate": [
+       2,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act4",
+       "cite": "HB 1564 (Act 2024-4)",
+       "quote": "by adding definitions to read:"
+      }
+     ]
+    },
+    {
+     "id": "adding_chapter_or_subchapter",
+     "field": "amend",
+     "mode": "some",
+     "pattern": "by adding a (?:sub)?chapter",
+     "observed": {
+      "compile": [
+       5,
+       20
+      ],
+      "holdout": [
+       2,
+       10
+      ],
+      "compile_house": [
+       4,
+       10
+      ],
+      "compile_senate": [
+       1,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act2",
+       "cite": "SB 753 (Act 2024-2)",
+       "quote": "by adding a chapter to read:"
+      }
+     ]
+    },
+    {
+     "id": "amended_and_adding",
+     "field": "amend",
+     "mode": "some",
+     "pattern": "(?:is|are) amended and the (?:sub)?sections? (?:is|are) amended by adding",
+     "observed": {
+      "compile": [
+       6,
+       20
+      ],
+      "holdout": [
+       1,
+       10
+      ],
+      "compile_house": [
+       1,
+       10
+      ],
+      "compile_senate": [
+       5,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act4",
+       "cite": "HB 1564 (Act 2024-4)",
+       "quote": "are amended and the section is amended by adding subsections to read:"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_pacs_section_heading",
+   "area": "section_heading",
+   "kind": "convention",
+   "applies_to": {
+    "targets": [
+     "pacs"
+    ]
+   },
+   "rule": "Consolidated Statutes text prints each section as '§ {number}. {Heading}.' in sentence case, with no dash after the heading.",
+   "form": "§ {section}. {Heading in sentence case}.",
+   "field": "window:pacs_section_head",
+   "mode": "some",
+   "pattern": "^§ \\d+[0-9A-Z.]*\\. [A-Z][a-z]",
+   "observed": {
+    "compile": [
+     9,
+     9
+    ],
+    "holdout": [
+     7,
+     7
+    ],
+    "compile_house": [
+     6,
+     6
+    ],
+    "compile_senate": [
+     3,
+     3
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2024:Act2",
+     "cite": "SB 753 (Act 2024-2)",
+     "quote": "§ 704. Associations and organizations for mayors. (a) Authorization.--A mayor may join"
+    }
+   ]
+  },
+  {
+   "id": "pa_act_section_heading",
+   "area": "section_heading",
+   "kind": "variant",
+   "applies_to": {
+    "targets": [
+     "act"
+    ]
+   },
+   "rule": "Unconsolidated act text keeps the host act's own heading form: older codes (the MPC, the Public School Code of 1949, The Insurance Company Law of 1921) print 'Section {n}. {Heading in Title Case}' closed by a period and two hyphens and run into the text; newer acts print a sentence-case heading with no dash. A generated section follows the sections around it.",
+   "forms": [
+    {
+     "id": "title_case_run_in",
+     "field": "window:act_section_head",
+     "mode": "some",
+     "pattern": "^Section \\d+(?:\\.\\d+)?(?:-[A-Z])?\\. [A-Z][^.]{1,100}\\.--",
+     "observed": {
+      "compile": [
+       8,
+       11
+      ],
+      "holdout": [
+       1,
+       3
+      ],
+      "compile_house": [
+       3,
+       4
+      ],
+      "compile_senate": [
+       5,
+       7
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act44",
+       "cite": "HB 1477 (Act 2024-44)",
+       "quote": "Section 110. Certain Transmittals and Submissions to Governmental Bodies.--If this act requires"
+      }
+     ]
+    },
+    {
+     "id": "sentence_case_no_dash",
+     "field": "window:act_section_head",
+     "mode": "some",
+     "pattern": "^Section \\d+(?:\\.\\d+)?(?:-[A-Z])?\\. [A-Z][a-z]+(?: [a-z][^.]{0,90})?\\.(?!--)",
+     "observed": {
+      "compile": [
+       2,
+       11
+      ],
+      "holdout": [
+       2,
+       3
+      ],
+      "compile_house": [
+       1,
+       4
+      ],
+      "compile_senate": [
+       1,
+       7
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act4",
+       "cite": "HB 1564 (Act 2024-4)",
+       "quote": "Section 3. Definitions. The following words and phrases when used in this"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_subsection_heading_pacs",
+   "area": "subsection_heading",
+   "kind": "convention",
+   "applies_to": {
+    "targets": [
+     "pacs"
+    ],
+    "requires": [
+     {
+      "field": "window:pacs_section_head",
+      "mode": "some",
+      "pattern": "\\(a\\)"
+     }
+    ]
+   },
+   "rule": "Consolidated Statutes subsections carry a short heading closed by a period and two hyphens and run into the text (see form). This official form is allowed in generated bill text only (project decision D-291).",
+   "form": "({letter}) {Heading}.--{text}",
+   "field": "window:subsection_heading",
+   "mode": "some",
+   "pattern": "^\\([a-z]\\) [A-Z][^.]{0,60}\\.--",
+   "observed": {
+    "compile": [
+     7,
+     7
+    ],
+    "holdout": [
+     3,
+     3
+    ],
+    "compile_house": [
+     5,
+     5
+    ],
+    "compile_senate": [
+     2,
+     2
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2024:Act2",
+     "cite": "SB 753 (Act 2024-2)",
+     "quote": "(a) Authorization.--A mayor may join [a] any mayors' association[, and council] in"
+    }
+   ]
+  },
+  {
+   "id": "pa_definitions_lead",
+   "area": "definitions",
+   "kind": "variant",
+   "applies_to": {
+    "requires": [
+     {
+      "field": "count:definition_period_form",
+      "mode": "some",
+      "pattern": ""
+     }
+    ]
+   },
+   "rule": "A new definitions section usually opens with the standard lead naming the unit it governs. A bill that adds a term to an existing definitions section prints only the new term (the lead is left out as '* * *'), and some sections use their own lead. Built as a convention, the holdout showed 2 of 5 with the lead, so it is recorded as a variant (REVIEW.md).",
+   "form": "The following words and phrases when used in this {unit} shall have the meanings given to them in this {section_or_subsection} unless the context clearly indicates otherwise:",
+   "forms": [
+    {
+     "id": "standard_lead",
+     "field": "window:definitions_lead",
+     "mode": "some",
+     "pattern": "^The following words and phrases when used in this (?:act|chapter|subchapter|article|part|section|subsection) shall have the meanings given to them in this (?:section|subsection) unless the context clearly indicates otherwise:",
+     "observed": {
+      "compile": [
+       8,
+       9
+      ],
+      "holdout": [
+       2,
+       5
+      ],
+      "compile_house": [
+       6,
+       7
+      ],
+      "compile_senate": [
+       2,
+       2
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act2",
+       "cite": "SB 753 (Act 2024-2)",
+       "quote": "The following words and phrases when used in this chapter shall have"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_definition_term_form",
+   "area": "definitions",
+   "kind": "variant",
+   "rule": "Each term is in quotation marks. The usual form closes the term with a period inside the quotes, then a sentence ('\"Award.\" The ...'). The MPC's § 107 and a few older acts use a comma inside the quotes and run the meaning on in lower case; a generated definition takes the form of the definitions section it joins.",
+   "forms": [
+    {
+     "id": "period_form",
+     "field": "count:definition_period_form",
+     "mode": "some",
+     "pattern": "",
+     "observed": {
+      "compile": [
+       9,
+       20
+      ],
+      "holdout": [
+       5,
+       10
+      ],
+      "compile_house": [
+       7,
+       10
+      ],
+      "compile_senate": [
+       2,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act2",
+       "cite": "SB 753 (Act 2024-2)",
+       "quote": "\"Municipal authority.\" A body politic and corporate created under 53 Pa.C.S. Ch."
+      }
+     ]
+    },
+    {
+     "id": "comma_form",
+     "field": "count:definition_comma_form",
+     "mode": "some",
+     "pattern": "",
+     "observed": {
+      "compile": [
+       1,
+       20
+      ],
+      "holdout": [
+       0,
+       10
+      ],
+      "compile_house": [
+       0,
+       10
+      ],
+      "compile_senate": [
+       1,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2025-2026:SB1346:PN 1747",
+       "cite": "SB 1346 PN 1747",
+       "quote": "\"Accessory dwelling unit,\" a residential living unit on the same parcel or"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_omission_marker",
+   "area": "amendment_marking",
+   "kind": "convention",
+   "applies_to": {
+    "requires": [
+     {
+      "field": "amend",
+      "mode": "some",
+      "pattern": "Sections? [0-9A-Z.]+\\([a-z0-9.]+\\)[^:]* (?:is|are) amended"
+     }
+    ]
+   },
+   "rule": "When only part of a section is amended, the unchanged parts left out are shown as '* * *'.",
+   "form": "* * *",
+   "field": "count:omission_marker",
+   "mode": "some",
+   "pattern": "",
+   "observed": {
+    "compile": [
+     9,
+     9
+    ],
+    "holdout": [
+     5,
+     5
+    ],
+    "compile_house": [
+     2,
+     2
+    ],
+    "compile_senate": [
+     7,
+     7
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2021:Act97",
+     "cite": "SB 208 (Act 2021-97)",
+     "quote": "* * * (f) The amount of financial security to be posted"
+    }
+   ]
+  },
+  {
+   "id": "pa_deletion_brackets",
+   "area": "amendment_marking",
+   "kind": "variant",
+   "applies_to": {
+    "requires": [
+     {
+      "field": "amend",
+      "mode": "some",
+      "pattern": "(?:is|are) amended(?: to read:| and the)"
+     }
+    ]
+   },
+   "rule": "Words deleted from existing law are printed in [brackets] (most amendments of existing text delete something; a pure addition has none). Added words are underlined in the printed bill; underlining does not survive text extraction, so it is not counted here.",
+   "forms": [
+    {
+     "id": "brackets_present",
+     "field": "count:deletion_brackets",
+     "mode": "some",
+     "pattern": "",
+     "observed": {
+      "compile": [
+       10,
+       12
+      ],
+      "holdout": [
+       4,
+       6
+      ],
+      "compile_house": [
+       3,
+       3
+      ],
+      "compile_senate": [
+       7,
+       9
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2021:Act97",
+       "cite": "SB 208 (Act 2021-97)",
+       "quote": "[or] to an amount not exceeding 110% of the cost of completing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_effective_date_last",
+   "area": "effective_date",
+   "kind": "convention",
+   "rule": "The last section of the bill is its effective date.",
+   "form": "Section {n}. This act shall take effect in 60 days.",
+   "field": "last_section",
+   "mode": "some",
+   "pattern": "^Section \\d+\\. This act shall take effect ",
+   "observed": {
+    "compile": [
+     20,
+     20
+    ],
+    "holdout": [
+     10,
+     10
+    ],
+    "compile_house": [
+     10,
+     10
+    ],
+    "compile_senate": [
+     10,
+     10
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "PA:2021:Act97",
+     "cite": "SB 208 (Act 2021-97)",
+     "quote": "Section 2. This act shall take effect in 60 days."
+    }
+   ]
+  },
+  {
+   "id": "pa_effective_date_forms",
+   "area": "effective_date",
+   "kind": "variant",
+   "rule": "Sixty days (also the default under 1 Pa.C.S. § 1701) is the usual period; 'immediately' and longer periods (120 or 180 days, one year) occur where a program needs set-up time.",
+   "forms": [
+    {
+     "id": "in_60_days",
+     "field": "last_section",
+     "mode": "some",
+     "pattern": "This act shall take effect in 60 days\\.",
+     "observed": {
+      "compile": [
+       12,
+       20
+      ],
+      "holdout": [
+       7,
+       10
+      ],
+      "compile_house": [
+       6,
+       10
+      ],
+      "compile_senate": [
+       6,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2021:Act97",
+       "cite": "SB 208 (Act 2021-97)",
+       "quote": "This act shall take effect in 60 days."
+      }
+     ]
+    },
+    {
+     "id": "immediately",
+     "field": "last_section",
+     "mode": "some",
+     "pattern": "This act shall take effect immediately\\.",
+     "observed": {
+      "compile": [
+       5,
+       20
+      ],
+      "holdout": [
+       2,
+       10
+      ],
+      "compile_house": [
+       2,
+       10
+      ],
+      "compile_senate": [
+       3,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act4",
+       "cite": "HB 1564 (Act 2024-4)",
+       "quote": "This act shall take effect immediately."
+      }
+     ]
+    },
+    {
+     "id": "longer_period",
+     "field": "last_section",
+     "mode": "some",
+     "pattern": "This act shall take effect in (?:\\d{3} days|one year|\\d+ (?:months|years))\\.",
+     "observed": {
+      "compile": [
+       3,
+       20
+      ],
+      "holdout": [
+       1,
+       10
+      ],
+      "compile_house": [
+       2,
+       10
+      ],
+      "compile_senate": [
+       1,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act8",
+       "cite": "SB 55 (Act 2024-8)",
+       "quote": "This act shall take effect in 120 days."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_no_severability_clause",
+   "area": "severability",
+   "kind": "absence",
+   "rule": "No bill in the sample carries a severability clause; every statute is severable by default (1 Pa.C.S. § 1925). Generated bills follow this practice and carry no severability section; the companion sheet notes the statutory default (project decision D-291).",
+   "field": "count:severability",
+   "mode": "none",
+   "pattern": "",
+   "observed": {
+    "compile": [
+     20,
+     20
+    ],
+    "holdout": [
+     10,
+     10
+    ],
+    "compile_house": [
+     10,
+     10
+    ],
+    "compile_senate": [
+     10,
+     10
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": [
+    {
+     "source": "1 Pa.C.S. § 1925",
+     "cite": "1 Pa.C.S. § 1925",
+     "quote": "The provisions of every statute shall be severable."
+    }
+   ]
+  },
+  {
+   "id": "pa_no_general_repealer",
+   "area": "repealer",
+   "kind": "absence",
+   "rule": "No bill in the sample carries a general repealer ('all acts and parts of acts inconsistent ... are repealed'). Specific repeals, when needed, name the section repealed in their own act section.",
+   "field": "count:general_repeal",
+   "mode": "none",
+   "pattern": "",
+   "observed": {
+    "compile": [
+     20,
+     20
+    ],
+    "holdout": [
+     10,
+     10
+    ],
+    "compile_house": [
+     10,
+     10
+    ],
+    "compile_senate": [
+     10,
+     10
+    ]
+   },
+   "chamber_specific": false,
+   "evidence": []
+  },
+  {
+   "id": "pa_findings_section",
+   "area": "standard_clause",
+   "kind": "variant",
+   "rule": "A findings section is uncommon; where used it is the first section and opens 'The General Assembly finds and declares as follows:'. Generated findings stay neutral (GENERATORS-SPEC Part 2).",
+   "forms": [
+    {
+     "id": "findings_present",
+     "field": "count:findings",
+     "mode": "some",
+     "pattern": "",
+     "observed": {
+      "compile": [
+       1,
+       20
+      ],
+      "holdout": [
+       0,
+       10
+      ],
+      "compile_house": [
+       0,
+       10
+      ],
+      "compile_senate": [
+       1,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act8",
+       "cite": "SB 55 (Act 2024-8)",
+       "quote": "finds and declares as follows: (1) The Commonwealth has a duty to"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_construction_clause",
+   "area": "standard_clause",
+   "kind": "variant",
+   "rule": "A construction clause ('Nothing in this section shall be construed ...') is carried where the source clause has one; it is not a fixed part of every bill.",
+   "forms": [
+    {
+     "id": "construction_present",
+     "field": "count:construction",
+     "mode": "some",
+     "pattern": "",
+     "observed": {
+      "compile": [
+       2,
+       20
+      ],
+      "holdout": [
+       0,
+       10
+      ],
+      "compile_house": [
+       2,
+       10
+      ],
+      "compile_senate": [
+       0,
+       10
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:2024:Act4",
+       "cite": "HB 1564 (Act 2024-4)",
+       "quote": "Nothing in this section shall be construed to prohibit a licensed associate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_effective_date_default",
+   "area": "effective_date",
+   "kind": "statute",
+   "rule": "A statute that names no effective date takes effect 60 days after final enactment.",
+   "evidence": [
+    {
+     "source": "1 Pa.C.S. § 1701",
+     "cite": "1 Pa.C.S. § 1701",
+     "quote": "Final enactment on or after June 6, 1969.-- 60 days after final enactment."
+    }
+   ]
+  },
+  {
+   "id": "pa_general_definitions",
+   "area": "definitions",
+   "kind": "statute",
+   "rule": "Words defined in 1 Pa.C.S. § 1991 carry those meanings in later statutes unless the context indicates otherwise; a bill defines only its own terms.",
+   "evidence": [
+    {
+     "source": "1 Pa.C.S. § 1991",
+     "cite": "1 Pa.C.S. § 1991",
+     "quote": "when used in any statute finally enacted on or after September 1, 1937"
+    }
+   ]
+  },
+  {
+   "id": "pa_insertion_marking",
+   "area": "amendment_marking",
+   "kind": "limited",
+   "rule": "Inserted words are underlined in printed bills. Text extraction drops underlining, so this is stated, not counted; the generator marks new text in its own export (underlined in the Word file) and says so."
+  },
+  {
+   "id": "pa_lrb_manuals",
+   "area": "sources",
+   "kind": "limited",
+   "rule": "The Legislative Reference Bureau's manuals (101 Pa. Code Subparts B, C and D) are not read: pacodeandbulletin.gov's robots.txt bars every agent and palrb.gov's robots file is unreadable. The profile rests on observed practice and 1 Pa.C.S. only, with no request to the Bureau (project decision D-291)."
+  },
+  {
+   "id": "pa_heading_dash_scope",
+   "area": "style",
+   "kind": "project_template",
+   "decision": "D-291",
+   "rule": "The official heading form, a period followed by two hyphens, may appear only in generated bill text (as in the forms of the heading rules). No em dash or en dash appears anywhere in generated text or prose; the style check in packages/law/tests/drafting.test.ts enforces both.",
+   "form": ".--"
+  },
+  {
+   "id": "pa_floor_clause",
+   "area": "floor_clause",
+   "kind": "project_template",
+   "decision": "D-276",
+   "rule": "Every starter bill carries one floor clause as a new lettered subsection, the next letter, of the section the bill adds (MPC § 603.2 or § 603.3), with the 'Minimum standards' heading lead where the sibling subsections carry headings. Template wording, not official text; provenance 'template:floor_clause (D-276)'. Statewide bills only.",
+   "form": "({letter}) Minimum standards.--The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that is more restrictive than this section is void to the extent of the conflict."
+  },
+  {
+   "id": "pa_counsel_caveat",
+   "area": "counsel_caveat",
+   "kind": "project_template",
+   "decision": "D-276",
+   "rule": "The counsel caveat is printed in the starter header and footer, the impact appendix limits and the reach check; it says the floor clause is template wording and its effect is a question for legislative counsel.",
+   "form": "The floor clause (minimum standards; a more permissive local rule allowed; a conflicting local provision void to the extent of the conflict) is template wording added by project decision D-276, not official text of a library clause: whether it displaces conflicting local rules, and how it applies to home rule charters, is a question for legislative counsel."
+  }
+ ]
+}
