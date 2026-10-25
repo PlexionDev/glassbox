@@ -1,0 +1,6964 @@
+{
+ "decision": "D-292 (the final list of D-288)",
+ "about": "Final Phase B before/after: every published figure that changed, freeze-3 (as committed at 02be7210, before regeneration) against the files regenerated from the merged code (D-292). Compared value by value; reproduce metadata and timings set aside.",
+ "before_commit": "02be7210",
+ "files_compared": 2923,
+ "files_unchanged": 2910,
+ "files_added": [],
+ "files_removed": [],
+ "summary": [
+  {
+   "label": "HB 2186, all ADU types, five-year P50 (brief run)",
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p50",
+   "freeze3": 7098,
+   "new": 7084,
+   "difference": -14,
+   "percent": -0.2
+  },
+  {
+   "label": "SB 1346, all ADU types, five-year P50 (brief run)",
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p50",
+   "freeze3": 6935,
+   "new": 6924,
+   "difference": -11,
+   "percent": -0.16
+  },
+  {
+   "label": "HB 2186, all ADU types, five-year P50 (bill results file)",
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/total/p50",
+   "freeze3": 7100,
+   "new": 7084,
+   "difference": -16,
+   "percent": -0.23
+  },
+  {
+   "label": "SB 1346, all ADU types, five-year P50 (bill results file)",
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/total/p50",
+   "freeze3": 6943,
+   "new": 6924,
+   "difference": -19,
+   "percent": -0.27
+  }
+ ],
+ "county_district_p50_changes": {
+  "count": 48,
+  "min": -2,
+  "max": 1
+ },
+ "nh_changed_values": 0,
+ "nh_added_values": 19,
+ "single_lever_files": [
+  "docs/generated/runs/lever_pins_42.json",
+  "docs/generated/runs/nh.json",
+  "docs/generated/runs/pa.json",
+  "docs/generated/runs/pa_hb2185.json",
+  "docs/generated/runs/pa_hb2185_reach_uncertain.json",
+  "docs/generated/runs/pa_levers.json"
+ ],
+ "single_lever_changed_values": 0,
+ "file_size_values_changed": 6,
+ "states_diagnostic": {
+  "about": "carried from the D-288 list (every state, --live, 1,000 draws, all ADU types): diagnostic scale, not published figures; model code, CLI and assumptions unchanged since",
+  "from_commit": "e41a56bc",
+  "min_pct": -0.42,
+  "max_pct": 0.0,
+  "states": {
+   "01": {
+    "before": 3683,
+    "after": 3680,
+    "pct": -0.08
+   },
+   "02": {
+    "before": 427,
+    "after": 427,
+    "pct": 0.0
+   },
+   "04": {
+    "before": 7387,
+    "after": 7379,
+    "pct": -0.11
+   },
+   "05": {
+    "before": 2132,
+    "after": 2130,
+    "pct": -0.09
+   },
+   "06": {
+    "before": 90200,
+    "after": 89819,
+    "pct": -0.42
+   },
+   "08": {
+    "before": 5652,
+    "after": 5643,
+    "pct": -0.16
+   },
+   "09": {
+    "before": 2085,
+    "after": 2083,
+    "pct": -0.1
+   },
+   "10": {
+    "before": 1283,
+    "after": 1280,
+    "pct": -0.23
+   },
+   "11": {
+    "before": 114,
+    "after": 114,
+    "pct": 0.0
+   },
+   "12": {
+    "before": 16727,
+    "after": 16700,
+    "pct": -0.16
+   },
+   "13": {
+    "before": 10303,
+    "after": 10289,
+    "pct": -0.14
+   },
+   "15": {
+    "before": 747,
+    "after": 747,
+    "pct": 0.0
+   },
+   "16": {
+    "before": 1769,
+    "after": 1767,
+    "pct": -0.11
+   },
+   "17": {
+    "before": 5687,
+    "after": 5681,
+    "pct": -0.11
+   },
+   "18": {
+    "before": 4410,
+    "after": 4407,
+    "pct": -0.07
+   },
+   "19": {
+    "before": 1447,
+    "after": 1446,
+    "pct": -0.07
+   },
+   "20": {
+    "before": 1784,
+    "after": 1783,
+    "pct": -0.06
+   },
+   "21": {
+    "before": 2969,
+    "after": 2967,
+    "pct": -0.07
+   },
+   "22": {
+    "before": 2624,
+    "after": 2622,
+    "pct": -0.08
+   },
+   "23": {
+    "before": 984,
+    "after": 983,
+    "pct": -0.1
+   },
+   "24": {
+    "before": 6147,
+    "after": 6135,
+    "pct": -0.2
+   },
+   "25": {
+    "before": 3863,
+    "after": 3859,
+    "pct": -0.1
+   },
+   "26": {
+    "before": 6948,
+    "after": 6942,
+    "pct": -0.09
+   },
+   "27": {
+    "before": 3258,
+    "after": 3256,
+    "pct": -0.06
+   },
+   "28": {
+    "before": 2362,
+    "after": 2359,
+    "pct": -0.13
+   },
+   "29": {
+    "before": 3488,
+    "after": 3486,
+    "pct": -0.06
+   },
+   "30": {
+    "before": 812,
+    "after": 811,
+    "pct": -0.12
+   },
+   "31": {
+    "before": 1197,
+    "after": 1196,
+    "pct": -0.08
+   },
+   "32": {
+    "before": 3302,
+    "after": 3297,
+    "pct": -0.15
+   },
+   "33": {
+    "before": 48,
+    "after": 48,
+    "pct": 0.0
+   },
+   "34": {
+    "before": 8711,
+    "after": 8697,
+    "pct": -0.16
+   },
+   "35": {
+    "before": 1511,
+    "after": 1507,
+    "pct": -0.26
+   },
+   "36": {
+    "before": 7174,
+    "after": 7165,
+    "pct": -0.13
+   },
+   "37": {
+    "before": 8752,
+    "after": 8739,
+    "pct": -0.15
+   },
+   "38": {
+    "before": 309,
+    "after": 309,
+    "pct": 0.0
+   },
+   "39": {
+    "before": 6254,
+    "after": 6249,
+    "pct": -0.08
+   },
+   "40": {
+    "before": 2730,
+    "after": 2728,
+    "pct": -0.07
+   },
+   "41": {
+    "before": 2927,
+    "after": 2924,
+    "pct": -0.1
+   },
+   "42": {
+    "before": 7139,
+    "after": 7127,
+    "pct": -0.17
+   },
+   "44": {
+    "before": 739,
+    "after": 738,
+    "pct": -0.14
+   },
+   "45": {
+    "before": 3757,
+    "after": 3753,
+    "pct": -0.11
+   },
+   "46": {
+    "before": 454,
+    "after": 453,
+    "pct": -0.22
+   },
+   "47": {
+    "before": 5729,
+    "after": 5718,
+    "pct": -0.19
+   },
+   "48": {
+    "before": 27371,
+    "after": 27310,
+    "pct": -0.22
+   },
+   "49": {
+    "before": 2842,
+    "after": 2839,
+    "pct": -0.11
+   },
+   "50": {
+    "before": 342,
+    "after": 341,
+    "pct": -0.29
+   },
+   "51": {
+    "before": 9475,
+    "after": 9456,
+    "pct": -0.2
+   },
+   "53": {
+    "before": 6915,
+    "after": 6907,
+    "pct": -0.12
+   },
+   "54": {
+    "before": 1481,
+    "after": 1479,
+    "pct": -0.14
+   },
+   "55": {
+    "before": 2331,
+    "after": 2329,
+    "pct": -0.09
+   },
+   "56": {
+    "before": 360,
+    "after": 360,
+    "pct": 0.0
+   }
+  }
+ },
+ "retrocast_diagnostics": {
+  "portland_rip_2020": {
+   "label": "Portland (Residential Infill Project, 2020): diagnostic, not a published result and not a score",
+   "record": {
+    "p10": 992,
+    "p50": 2508,
+    "p90": 13533
+   },
+   "today_without_phase_b": {
+    "p10": 991,
+    "p50": 2591,
+    "p90": 13765
+   },
+   "today_with_phase_b_j5": {
+    "p10": 1041,
+    "p50": 2687,
+    "p90": 13881
+   },
+   "diagnostic_flag_leaves_record_figure_unchanged": true,
+   "split": {
+    "p10": {
+     "total": 49,
+     "from_code_changes_since_record": -1,
+     "from_j5": 50
+    },
+    "p50": {
+     "total": 179,
+     "from_code_changes_since_record": 83,
+     "from_j5": 96
+    },
+    "p90": {
+     "total": 348,
+     "from_code_changes_since_record": 232,
+     "from_j5": 116
+    }
+   }
+  },
+  "mpls_2040_2019": {
+   "label": "Minneapolis (2040 Plan, 2019): diagnostic, not a published result and not a score",
+   "record": {
+    "p10": 118,
+    "p50": 378,
+    "p90": 1304
+   },
+   "today_without_phase_b": {
+    "p10": 117,
+    "p50": 369,
+    "p90": 1324
+   },
+   "today_with_phase_b_j5": {
+    "p10": 122,
+    "p50": 382,
+    "p90": 1341
+   },
+   "diagnostic_flag_leaves_record_figure_unchanged": true,
+   "split": {
+    "p10": {
+     "total": 4,
+     "from_code_changes_since_record": -1,
+     "from_j5": 5
+    },
+    "p50": {
+     "total": 4,
+     "from_code_changes_since_record": -9,
+     "from_j5": 13
+    },
+    "p90": {
+     "total": 37,
+     "from_code_changes_since_record": 20,
+     "from_j5": 17
+    }
+   }
+  }
+ },
+ "changes": [
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 10,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 14,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 17,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 20,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 22,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 25,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 27,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 29,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 32,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 34,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 37,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 39,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 43,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 46,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 50,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 55,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 61,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 69,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/nh/answers.json",
+   "pointer": "/choices/5/separate_lines/0/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 83,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/1/p90",
+   "freeze3": 1987,
+   "new": 1986,
+   "difference": -1,
+   "percent": -0.05,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/2/p10",
+   "freeze3": 865,
+   "new": 864,
+   "difference": -1,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/2/p50",
+   "freeze3": 1546,
+   "new": 1545,
+   "difference": -1,
+   "percent": -0.06,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/2/p90",
+   "freeze3": 2688,
+   "new": 2682,
+   "difference": -6,
+   "percent": -0.22,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/3/p10",
+   "freeze3": 1102,
+   "new": 1101,
+   "difference": -1,
+   "percent": -0.09,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/3/p50",
+   "freeze3": 1862,
+   "new": 1859,
+   "difference": -3,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/3/p90",
+   "freeze3": 3010,
+   "new": 3000,
+   "difference": -10,
+   "percent": -0.33,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/4/p10",
+   "freeze3": 1224,
+   "new": 1222,
+   "difference": -2,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/4/p50",
+   "freeze3": 2032,
+   "new": 2025,
+   "difference": -7,
+   "percent": -0.34,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/by_year/4/p90",
+   "freeze3": 3171,
+   "new": 3156,
+   "difference": -15,
+   "percent": -0.47,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/downturn/five_year/p10",
+   "freeze3": 3100,
+   "new": 3097,
+   "difference": -3,
+   "percent": -0.1,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/downturn/five_year/p50",
+   "freeze3": 5545,
+   "new": 5539,
+   "difference": -6,
+   "percent": -0.11,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/downturn/five_year/p90",
+   "freeze3": 9384,
+   "new": 9359,
+   "difference": -25,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/p10",
+   "freeze3": 4149,
+   "new": 4146,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/p50",
+   "freeze3": 7098,
+   "new": 7084,
+   "difference": -14,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/p90",
+   "freeze3": 11672,
+   "new": 11640,
+   "difference": -32,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p05",
+   "freeze3": 3536,
+   "new": 3533,
+   "difference": -3,
+   "percent": -0.08,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p10",
+   "freeze3": 4149,
+   "new": 4146,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p15",
+   "freeze3": 4600,
+   "new": 4595,
+   "difference": -5,
+   "percent": -0.11,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p20",
+   "freeze3": 4994,
+   "new": 4987,
+   "difference": -7,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p25",
+   "freeze3": 5375,
+   "new": 5367,
+   "difference": -8,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p30",
+   "freeze3": 5743,
+   "new": 5735,
+   "difference": -8,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p35",
+   "freeze3": 6083,
+   "new": 6075,
+   "difference": -8,
+   "percent": -0.13,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p40",
+   "freeze3": 6391,
+   "new": 6379,
+   "difference": -12,
+   "percent": -0.19,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p45",
+   "freeze3": 6748,
+   "new": 6738,
+   "difference": -10,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p50",
+   "freeze3": 7098,
+   "new": 7084,
+   "difference": -14,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p55",
+   "freeze3": 7454,
+   "new": 7441,
+   "difference": -13,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p60",
+   "freeze3": 7832,
+   "new": 7820,
+   "difference": -12,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p65",
+   "freeze3": 8209,
+   "new": 8195,
+   "difference": -14,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p70",
+   "freeze3": 8706,
+   "new": 8691,
+   "difference": -15,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p75",
+   "freeze3": 9219,
+   "new": 9198,
+   "difference": -21,
+   "percent": -0.23,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p80",
+   "freeze3": 9854,
+   "new": 9825,
+   "difference": -29,
+   "percent": -0.29,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p85",
+   "freeze3": 10652,
+   "new": 10618,
+   "difference": -34,
+   "percent": -0.32,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p90",
+   "freeze3": 11672,
+   "new": 11640,
+   "difference": -32,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/expansion/five_year/quantiles/p95",
+   "freeze3": 13217,
+   "new": 13168,
+   "difference": -49,
+   "percent": -0.37,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/p10",
+   "freeze3": 4149,
+   "new": 4146,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/p50",
+   "freeze3": 7098,
+   "new": 7084,
+   "difference": -14,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/p90",
+   "freeze3": 11672,
+   "new": 11640,
+   "difference": -32,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p05",
+   "freeze3": 3536,
+   "new": 3533,
+   "difference": -3,
+   "percent": -0.08,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p10",
+   "freeze3": 4149,
+   "new": 4146,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p15",
+   "freeze3": 4600,
+   "new": 4595,
+   "difference": -5,
+   "percent": -0.11,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p20",
+   "freeze3": 4994,
+   "new": 4987,
+   "difference": -7,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p25",
+   "freeze3": 5375,
+   "new": 5367,
+   "difference": -8,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p30",
+   "freeze3": 5743,
+   "new": 5735,
+   "difference": -8,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p35",
+   "freeze3": 6083,
+   "new": 6075,
+   "difference": -8,
+   "percent": -0.13,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p40",
+   "freeze3": 6391,
+   "new": 6379,
+   "difference": -12,
+   "percent": -0.19,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p45",
+   "freeze3": 6748,
+   "new": 6738,
+   "difference": -10,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p50",
+   "freeze3": 7098,
+   "new": 7084,
+   "difference": -14,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p55",
+   "freeze3": 7454,
+   "new": 7441,
+   "difference": -13,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p60",
+   "freeze3": 7832,
+   "new": 7820,
+   "difference": -12,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p65",
+   "freeze3": 8209,
+   "new": 8195,
+   "difference": -14,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p70",
+   "freeze3": 8706,
+   "new": 8691,
+   "difference": -15,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p75",
+   "freeze3": 9219,
+   "new": 9198,
+   "difference": -21,
+   "percent": -0.23,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p80",
+   "freeze3": 9854,
+   "new": 9825,
+   "difference": -29,
+   "percent": -0.29,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p85",
+   "freeze3": 10652,
+   "new": 10618,
+   "difference": -34,
+   "percent": -0.32,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p90",
+   "freeze3": 11672,
+   "new": 11640,
+   "difference": -32,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/conditions/typical/five_year/quantiles/p95",
+   "freeze3": 13217,
+   "new": 13168,
+   "difference": -49,
+   "percent": -0.37,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/p10",
+   "freeze3": 1812,
+   "new": 1810,
+   "difference": -2,
+   "percent": -0.11,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/p50",
+   "freeze3": 3325,
+   "new": 3320,
+   "difference": -5,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/p90",
+   "freeze3": 5701,
+   "new": 5689,
+   "difference": -12,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p05",
+   "freeze3": 1507,
+   "new": 1506,
+   "difference": -1,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p10",
+   "freeze3": 1812,
+   "new": 1810,
+   "difference": -2,
+   "percent": -0.11,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p15",
+   "freeze3": 2051,
+   "new": 2049,
+   "difference": -2,
+   "percent": -0.1,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p20",
+   "freeze3": 2237,
+   "new": 2235,
+   "difference": -2,
+   "percent": -0.09,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p25",
+   "freeze3": 2431,
+   "new": 2429,
+   "difference": -2,
+   "percent": -0.08,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p30",
+   "freeze3": 2625,
+   "new": 2622,
+   "difference": -3,
+   "percent": -0.11,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p35",
+   "freeze3": 2798,
+   "new": 2795,
+   "difference": -3,
+   "percent": -0.11,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p40",
+   "freeze3": 2975,
+   "new": 2972,
+   "difference": -3,
+   "percent": -0.1,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p45",
+   "freeze3": 3149,
+   "new": 3144,
+   "difference": -5,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p50",
+   "freeze3": 3325,
+   "new": 3320,
+   "difference": -5,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p55",
+   "freeze3": 3516,
+   "new": 3511,
+   "difference": -5,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p60",
+   "freeze3": 3704,
+   "new": 3699,
+   "difference": -5,
+   "percent": -0.13,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p65",
+   "freeze3": 3916,
+   "new": 3908,
+   "difference": -8,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p70",
+   "freeze3": 4178,
+   "new": 4172,
+   "difference": -6,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p75",
+   "freeze3": 4471,
+   "new": 4465,
+   "difference": -6,
+   "percent": -0.13,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p80",
+   "freeze3": 4771,
+   "new": 4761,
+   "difference": -10,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p85",
+   "freeze3": 5167,
+   "new": 5156,
+   "difference": -11,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p90",
+   "freeze3": 5701,
+   "new": 5689,
+   "difference": -12,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/0/five_year/quantiles/p95",
+   "freeze3": 6500,
+   "new": 6480,
+   "difference": -20,
+   "percent": -0.31,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/p10",
+   "freeze3": 1142,
+   "new": 1140,
+   "difference": -2,
+   "percent": -0.18,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/p50",
+   "freeze3": 2011,
+   "new": 2008,
+   "difference": -3,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/p90",
+   "freeze3": 3419,
+   "new": 3409,
+   "difference": -10,
+   "percent": -0.29,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 966,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 1140,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 1281,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 1389,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 1505,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 1602,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 1708,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 1798,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 1907,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 2008,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 2122,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 2252,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 2368,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 2505,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 2652,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 2861,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 3081,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 3409,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/1/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 3899,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/p10",
+   "freeze3": 457,
+   "new": 456,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/p50",
+   "freeze3": 816,
+   "new": 814,
+   "difference": -2,
+   "percent": -0.25,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/p90",
+   "freeze3": 1417,
+   "new": 1412,
+   "difference": -5,
+   "percent": -0.35,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 385,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 456,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 515,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 565,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 608,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 649,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 688,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 728,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 769,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 814,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 861,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 904,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 953,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 1015,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 1078,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 1166,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 1269,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 1412,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/2/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 1641,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/p10",
+   "freeze3": 446,
+   "new": 445,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/p50",
+   "freeze3": 852,
+   "new": 849,
+   "difference": -3,
+   "percent": -0.35,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/p90",
+   "freeze3": 1523,
+   "new": 1518,
+   "difference": -5,
+   "percent": -0.33,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 360,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 445,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 507,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 562,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 612,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 658,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 704,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 754,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 801,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 849,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 905,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 958,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 1018,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 1081,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 1153,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 1240,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 1354,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 1518,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/separate_lines/3/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 1774,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/top_counties/0/five_year/p50",
+   "freeze3": 968,
+   "new": 966,
+   "difference": -2,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/top_counties/0/five_year/p90",
+   "freeze3": 2371,
+   "new": 2363,
+   "difference": -8,
+   "percent": -0.34,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/top_counties/1/five_year/p50",
+   "freeze3": 868,
+   "new": 867,
+   "difference": -1,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/top_counties/1/five_year/p90",
+   "freeze3": 2174,
+   "new": 2165,
+   "difference": -9,
+   "percent": -0.41,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/top_counties/2/five_year/p50",
+   "freeze3": 753,
+   "new": 751,
+   "difference": -2,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/top_counties/2/five_year/p90",
+   "freeze3": 1994,
+   "new": 1984,
+   "difference": -10,
+   "percent": -0.5,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/top_counties/3/five_year/p90",
+   "freeze3": 1055,
+   "new": 1054,
+   "difference": -1,
+   "percent": -0.09,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/0/top_counties/4/five_year/p90",
+   "freeze3": 649,
+   "new": 648,
+   "difference": -1,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/by_year/1/p90",
+   "freeze3": 1944,
+   "new": 1942,
+   "difference": -2,
+   "percent": -0.1,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/by_year/2/p50",
+   "freeze3": 1508,
+   "new": 1507,
+   "difference": -1,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/by_year/2/p90",
+   "freeze3": 2622,
+   "new": 2618,
+   "difference": -4,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/by_year/3/p10",
+   "freeze3": 1072,
+   "new": 1071,
+   "difference": -1,
+   "percent": -0.09,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/by_year/3/p50",
+   "freeze3": 1822,
+   "new": 1819,
+   "difference": -3,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/by_year/3/p90",
+   "freeze3": 2944,
+   "new": 2935,
+   "difference": -9,
+   "percent": -0.31,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/by_year/4/p10",
+   "freeze3": 1192,
+   "new": 1190,
+   "difference": -2,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/by_year/4/p50",
+   "freeze3": 1989,
+   "new": 1983,
+   "difference": -6,
+   "percent": -0.3,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/by_year/4/p90",
+   "freeze3": 3104,
+   "new": 3088,
+   "difference": -16,
+   "percent": -0.52,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/downturn/five_year/p10",
+   "freeze3": 3035,
+   "new": 3033,
+   "difference": -2,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/downturn/five_year/p50",
+   "freeze3": 5420,
+   "new": 5413,
+   "difference": -7,
+   "percent": -0.13,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/downturn/five_year/p90",
+   "freeze3": 9170,
+   "new": 9149,
+   "difference": -21,
+   "percent": -0.23,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/p10",
+   "freeze3": 4053,
+   "new": 4050,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/p50",
+   "freeze3": 6935,
+   "new": 6924,
+   "difference": -11,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/p90",
+   "freeze3": 11416,
+   "new": 11389,
+   "difference": -27,
+   "percent": -0.24,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p05",
+   "freeze3": 3460,
+   "new": 3456,
+   "difference": -4,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p10",
+   "freeze3": 4053,
+   "new": 4050,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p15",
+   "freeze3": 4492,
+   "new": 4489,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p20",
+   "freeze3": 4874,
+   "new": 4867,
+   "difference": -7,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p25",
+   "freeze3": 5262,
+   "new": 5255,
+   "difference": -7,
+   "percent": -0.13,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p30",
+   "freeze3": 5595,
+   "new": 5586,
+   "difference": -9,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p35",
+   "freeze3": 5955,
+   "new": 5944,
+   "difference": -11,
+   "percent": -0.18,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p40",
+   "freeze3": 6249,
+   "new": 6240,
+   "difference": -9,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p45",
+   "freeze3": 6592,
+   "new": 6579,
+   "difference": -13,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p50",
+   "freeze3": 6935,
+   "new": 6924,
+   "difference": -11,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p55",
+   "freeze3": 7284,
+   "new": 7271,
+   "difference": -13,
+   "percent": -0.18,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p60",
+   "freeze3": 7652,
+   "new": 7638,
+   "difference": -14,
+   "percent": -0.18,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p65",
+   "freeze3": 8018,
+   "new": 8005,
+   "difference": -13,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p70",
+   "freeze3": 8518,
+   "new": 8500,
+   "difference": -18,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p75",
+   "freeze3": 9041,
+   "new": 9022,
+   "difference": -19,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p80",
+   "freeze3": 9639,
+   "new": 9613,
+   "difference": -26,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p85",
+   "freeze3": 10420,
+   "new": 10381,
+   "difference": -39,
+   "percent": -0.37,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p90",
+   "freeze3": 11416,
+   "new": 11389,
+   "difference": -27,
+   "percent": -0.24,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/expansion/five_year/quantiles/p95",
+   "freeze3": 12935,
+   "new": 12888,
+   "difference": -47,
+   "percent": -0.36,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/p10",
+   "freeze3": 4053,
+   "new": 4050,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/p50",
+   "freeze3": 6935,
+   "new": 6924,
+   "difference": -11,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/p90",
+   "freeze3": 11416,
+   "new": 11389,
+   "difference": -27,
+   "percent": -0.24,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p05",
+   "freeze3": 3460,
+   "new": 3456,
+   "difference": -4,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p10",
+   "freeze3": 4053,
+   "new": 4050,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p15",
+   "freeze3": 4492,
+   "new": 4489,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p20",
+   "freeze3": 4874,
+   "new": 4867,
+   "difference": -7,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p25",
+   "freeze3": 5262,
+   "new": 5255,
+   "difference": -7,
+   "percent": -0.13,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p30",
+   "freeze3": 5595,
+   "new": 5586,
+   "difference": -9,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p35",
+   "freeze3": 5955,
+   "new": 5944,
+   "difference": -11,
+   "percent": -0.18,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p40",
+   "freeze3": 6249,
+   "new": 6240,
+   "difference": -9,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p45",
+   "freeze3": 6592,
+   "new": 6579,
+   "difference": -13,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p50",
+   "freeze3": 6935,
+   "new": 6924,
+   "difference": -11,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p55",
+   "freeze3": 7284,
+   "new": 7271,
+   "difference": -13,
+   "percent": -0.18,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p60",
+   "freeze3": 7652,
+   "new": 7638,
+   "difference": -14,
+   "percent": -0.18,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p65",
+   "freeze3": 8018,
+   "new": 8005,
+   "difference": -13,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p70",
+   "freeze3": 8518,
+   "new": 8500,
+   "difference": -18,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p75",
+   "freeze3": 9041,
+   "new": 9022,
+   "difference": -19,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p80",
+   "freeze3": 9639,
+   "new": 9613,
+   "difference": -26,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p85",
+   "freeze3": 10420,
+   "new": 10381,
+   "difference": -39,
+   "percent": -0.37,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p90",
+   "freeze3": 11416,
+   "new": 11389,
+   "difference": -27,
+   "percent": -0.24,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/conditions/typical/five_year/quantiles/p95",
+   "freeze3": 12935,
+   "new": 12888,
+   "difference": -47,
+   "percent": -0.36,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/p10",
+   "freeze3": 1786,
+   "new": 1784,
+   "difference": -2,
+   "percent": -0.11,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/p50",
+   "freeze3": 3263,
+   "new": 3259,
+   "difference": -4,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/p90",
+   "freeze3": 5592,
+   "new": 5584,
+   "difference": -8,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p10",
+   "freeze3": 1786,
+   "new": 1784,
+   "difference": -2,
+   "percent": -0.11,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p15",
+   "freeze3": 2012,
+   "new": 2009,
+   "difference": -3,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p20",
+   "freeze3": 2192,
+   "new": 2190,
+   "difference": -2,
+   "percent": -0.09,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p25",
+   "freeze3": 2383,
+   "new": 2380,
+   "difference": -3,
+   "percent": -0.13,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p30",
+   "freeze3": 2572,
+   "new": 2569,
+   "difference": -3,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p35",
+   "freeze3": 2745,
+   "new": 2743,
+   "difference": -2,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p40",
+   "freeze3": 2920,
+   "new": 2915,
+   "difference": -5,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p45",
+   "freeze3": 3088,
+   "new": 3083,
+   "difference": -5,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p50",
+   "freeze3": 3263,
+   "new": 3259,
+   "difference": -4,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p55",
+   "freeze3": 3451,
+   "new": 3446,
+   "difference": -5,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p60",
+   "freeze3": 3636,
+   "new": 3631,
+   "difference": -5,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p65",
+   "freeze3": 3836,
+   "new": 3831,
+   "difference": -5,
+   "percent": -0.13,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p70",
+   "freeze3": 4110,
+   "new": 4102,
+   "difference": -8,
+   "percent": -0.19,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p75",
+   "freeze3": 4379,
+   "new": 4371,
+   "difference": -8,
+   "percent": -0.18,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p80",
+   "freeze3": 4675,
+   "new": 4667,
+   "difference": -8,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p85",
+   "freeze3": 5065,
+   "new": 5057,
+   "difference": -8,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p90",
+   "freeze3": 5592,
+   "new": 5584,
+   "difference": -8,
+   "percent": -0.14,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/0/five_year/quantiles/p95",
+   "freeze3": 6365,
+   "new": 6350,
+   "difference": -15,
+   "percent": -0.24,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/p10",
+   "freeze3": 1107,
+   "new": 1105,
+   "difference": -2,
+   "percent": -0.18,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/p50",
+   "freeze3": 1955,
+   "new": 1952,
+   "difference": -3,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/p90",
+   "freeze3": 3331,
+   "new": 3322,
+   "difference": -9,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 939,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 1105,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 1243,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 1349,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 1462,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 1559,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 1659,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 1749,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 1850,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 1952,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 2067,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 2190,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 2308,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 2439,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 2582,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 2785,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 2999,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 3322,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/1/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 3816,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/p50",
+   "freeze3": 793,
+   "new": 791,
+   "difference": -2,
+   "percent": -0.25,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/p90",
+   "freeze3": 1379,
+   "new": 1375,
+   "difference": -4,
+   "percent": -0.29,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 375,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 443,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 499,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 549,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 590,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 632,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 669,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 709,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 749,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 791,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 836,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 880,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 928,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 985,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 1050,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 1134,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 1233,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 1375,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/2/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 1604,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/p10",
+   "freeze3": 438,
+   "new": 437,
+   "difference": -1,
+   "percent": -0.23,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/p50",
+   "freeze3": 833,
+   "new": 831,
+   "difference": -2,
+   "percent": -0.24,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/p90",
+   "freeze3": 1499,
+   "new": 1494,
+   "difference": -5,
+   "percent": -0.33,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p05",
+   "freeze3": null,
+   "new": 354,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p10",
+   "freeze3": null,
+   "new": 437,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p15",
+   "freeze3": null,
+   "new": 498,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p20",
+   "freeze3": null,
+   "new": 550,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p25",
+   "freeze3": null,
+   "new": 600,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p30",
+   "freeze3": null,
+   "new": 647,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p35",
+   "freeze3": null,
+   "new": 688,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p40",
+   "freeze3": null,
+   "new": 739,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p45",
+   "freeze3": null,
+   "new": 785,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p50",
+   "freeze3": null,
+   "new": 831,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p55",
+   "freeze3": null,
+   "new": 885,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p60",
+   "freeze3": null,
+   "new": 938,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p65",
+   "freeze3": null,
+   "new": 997,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p70",
+   "freeze3": null,
+   "new": 1059,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p75",
+   "freeze3": null,
+   "new": 1130,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p80",
+   "freeze3": null,
+   "new": 1217,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p85",
+   "freeze3": null,
+   "new": 1324,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p90",
+   "freeze3": null,
+   "new": 1494,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/separate_lines/3/five_year/quantiles/p95",
+   "freeze3": null,
+   "new": 1739,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/top_counties/0/five_year/p50",
+   "freeze3": 968,
+   "new": 966,
+   "difference": -2,
+   "percent": -0.21,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/top_counties/0/five_year/p90",
+   "freeze3": 2371,
+   "new": 2363,
+   "difference": -8,
+   "percent": -0.34,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/top_counties/1/five_year/p50",
+   "freeze3": 868,
+   "new": 867,
+   "difference": -1,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/top_counties/1/five_year/p90",
+   "freeze3": 2174,
+   "new": 2165,
+   "difference": -9,
+   "percent": -0.41,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/top_counties/2/five_year/p50",
+   "freeze3": 753,
+   "new": 751,
+   "difference": -2,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/top_counties/2/five_year/p90",
+   "freeze3": 1994,
+   "new": 1984,
+   "difference": -10,
+   "percent": -0.5,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/top_counties/3/five_year/p90",
+   "freeze3": 834,
+   "new": 833,
+   "difference": -1,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/answers.json",
+   "pointer": "/choices/1/top_counties/4/five_year/p90",
+   "freeze3": 649,
+   "new": 648,
+   "difference": -1,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/008/hb2186/p90",
+   "freeze3": 81,
+   "new": 80,
+   "difference": -1,
+   "percent": -1.23,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/008/sb1346/p90",
+   "freeze3": 81,
+   "new": 80,
+   "difference": -1,
+   "percent": -1.23,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/013/hb2186/p90",
+   "freeze3": 257,
+   "new": 256,
+   "difference": -1,
+   "percent": -0.39,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/013/sb1346/p90",
+   "freeze3": 257,
+   "new": 256,
+   "difference": -1,
+   "percent": -0.39,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/018/hb2186/p90",
+   "freeze3": 247,
+   "new": 246,
+   "difference": -1,
+   "percent": -0.4,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/018/sb1346/p90",
+   "freeze3": 247,
+   "new": 246,
+   "difference": -1,
+   "percent": -0.4,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/026/hb2186/p50",
+   "freeze3": 107,
+   "new": 106,
+   "difference": -1,
+   "percent": -0.93,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/026/hb2186/p90",
+   "freeze3": 400,
+   "new": 398,
+   "difference": -2,
+   "percent": -0.5,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/026/sb1346/p50",
+   "freeze3": 107,
+   "new": 106,
+   "difference": -1,
+   "percent": -0.93,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/026/sb1346/p90",
+   "freeze3": 400,
+   "new": 398,
+   "difference": -2,
+   "percent": -0.5,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/027/sb1346/p90",
+   "freeze3": 41,
+   "new": 42,
+   "difference": 1,
+   "percent": 2.44,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/029/hb2186/p90",
+   "freeze3": 289,
+   "new": 287,
+   "difference": -2,
+   "percent": -0.69,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/029/sb1346/p90",
+   "freeze3": 289,
+   "new": 287,
+   "difference": -2,
+   "percent": -0.69,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/031/hb2186/p90",
+   "freeze3": 245,
+   "new": 244,
+   "difference": -1,
+   "percent": -0.41,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/031/sb1346/p90",
+   "freeze3": 245,
+   "new": 244,
+   "difference": -1,
+   "percent": -0.41,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/033/hb2186/p90",
+   "freeze3": 70,
+   "new": 69,
+   "difference": -1,
+   "percent": -1.43,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/043/hb2186/p90",
+   "freeze3": 78,
+   "new": 77,
+   "difference": -1,
+   "percent": -1.28,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/043/sb1346/p90",
+   "freeze3": 78,
+   "new": 77,
+   "difference": -1,
+   "percent": -1.28,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/053/hb2186/p90",
+   "freeze3": 178,
+   "new": 177,
+   "difference": -1,
+   "percent": -0.56,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/053/sb1346/p90",
+   "freeze3": 178,
+   "new": 177,
+   "difference": -1,
+   "percent": -0.56,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/061/hb2186/p90",
+   "freeze3": 216,
+   "new": 215,
+   "difference": -1,
+   "percent": -0.46,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/061/sb1346/p90",
+   "freeze3": 216,
+   "new": 215,
+   "difference": -1,
+   "percent": -0.46,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/074/hb2186/p90",
+   "freeze3": 230,
+   "new": 229,
+   "difference": -1,
+   "percent": -0.43,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/074/sb1346/p90",
+   "freeze3": 230,
+   "new": 229,
+   "difference": -1,
+   "percent": -0.43,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/086/hb2186/p90",
+   "freeze3": 52,
+   "new": 51,
+   "difference": -1,
+   "percent": -1.92,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/086/sb1346/p90",
+   "freeze3": 52,
+   "new": 51,
+   "difference": -1,
+   "percent": -1.92,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/087/hb2186/p90",
+   "freeze3": 138,
+   "new": 137,
+   "difference": -1,
+   "percent": -0.72,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/087/sb1346/p90",
+   "freeze3": 138,
+   "new": 137,
+   "difference": -1,
+   "percent": -0.72,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/089/hb2186/p50",
+   "freeze3": 26,
+   "new": 27,
+   "difference": 1,
+   "percent": 3.85,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/089/sb1346/p50",
+   "freeze3": 26,
+   "new": 27,
+   "difference": 1,
+   "percent": 3.85,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/113/hb2186/p90",
+   "freeze3": 20,
+   "new": 21,
+   "difference": 1,
+   "percent": 5.0,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/113/sb1346/p90",
+   "freeze3": 20,
+   "new": 21,
+   "difference": 1,
+   "percent": 5.0,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/129/hb2186/p90",
+   "freeze3": 80,
+   "new": 79,
+   "difference": -1,
+   "percent": -1.25,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/129/sb1346/p90",
+   "freeze3": 80,
+   "new": 79,
+   "difference": -1,
+   "percent": -1.25,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/138/hb2186/p90",
+   "freeze3": 146,
+   "new": 145,
+   "difference": -1,
+   "percent": -0.68,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/138/sb1346/p90",
+   "freeze3": 146,
+   "new": 145,
+   "difference": -1,
+   "percent": -0.68,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/141/hb2186/p90",
+   "freeze3": 275,
+   "new": 274,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/141/sb1346/p90",
+   "freeze3": 275,
+   "new": 274,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/142/hb2186/p90",
+   "freeze3": 240,
+   "new": 239,
+   "difference": -1,
+   "percent": -0.42,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/142/sb1346/p90",
+   "freeze3": 240,
+   "new": 239,
+   "difference": -1,
+   "percent": -0.42,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/143/hb2186/p90",
+   "freeze3": 354,
+   "new": 353,
+   "difference": -1,
+   "percent": -0.28,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/143/sb1346/p90",
+   "freeze3": 354,
+   "new": 353,
+   "difference": -1,
+   "percent": -0.28,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/144/hb2186/p90",
+   "freeze3": 255,
+   "new": 253,
+   "difference": -2,
+   "percent": -0.78,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/144/sb1346/p90",
+   "freeze3": 255,
+   "new": 253,
+   "difference": -2,
+   "percent": -0.78,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/145/hb2186/p90",
+   "freeze3": 214,
+   "new": 213,
+   "difference": -1,
+   "percent": -0.47,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/145/sb1346/p90",
+   "freeze3": 214,
+   "new": 213,
+   "difference": -1,
+   "percent": -0.47,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/149/hb2186/p90",
+   "freeze3": 308,
+   "new": 307,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/149/sb1346/p90",
+   "freeze3": 308,
+   "new": 307,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/151/hb2186/p90",
+   "freeze3": 210,
+   "new": 209,
+   "difference": -1,
+   "percent": -0.48,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/151/sb1346/p90",
+   "freeze3": 210,
+   "new": 209,
+   "difference": -1,
+   "percent": -0.48,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/152/hb2186/p90",
+   "freeze3": 239,
+   "new": 238,
+   "difference": -1,
+   "percent": -0.42,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/152/sb1346/p90",
+   "freeze3": 239,
+   "new": 238,
+   "difference": -1,
+   "percent": -0.42,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/154/hb2186/p90",
+   "freeze3": 212,
+   "new": 211,
+   "difference": -1,
+   "percent": -0.47,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/154/sb1346/p90",
+   "freeze3": 212,
+   "new": 211,
+   "difference": -1,
+   "percent": -0.47,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/155/hb2186/p90",
+   "freeze3": 278,
+   "new": 277,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/155/sb1346/p90",
+   "freeze3": 278,
+   "new": 277,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/156/hb2186/p50",
+   "freeze3": 51,
+   "new": 50,
+   "difference": -1,
+   "percent": -1.96,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/156/hb2186/p90",
+   "freeze3": 213,
+   "new": 211,
+   "difference": -2,
+   "percent": -0.94,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/156/sb1346/p50",
+   "freeze3": 51,
+   "new": 50,
+   "difference": -1,
+   "percent": -1.96,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/156/sb1346/p90",
+   "freeze3": 213,
+   "new": 211,
+   "difference": -2,
+   "percent": -0.94,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/157/hb2186/p90",
+   "freeze3": 263,
+   "new": 262,
+   "difference": -1,
+   "percent": -0.38,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/157/sb1346/p90",
+   "freeze3": 263,
+   "new": 262,
+   "difference": -1,
+   "percent": -0.38,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/158/hb2186/p90",
+   "freeze3": 327,
+   "new": 325,
+   "difference": -2,
+   "percent": -0.61,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/158/sb1346/p90",
+   "freeze3": 327,
+   "new": 325,
+   "difference": -2,
+   "percent": -0.61,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/167/hb2186/p90",
+   "freeze3": 256,
+   "new": 255,
+   "difference": -1,
+   "percent": -0.39,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/167/sb1346/p90",
+   "freeze3": 256,
+   "new": 255,
+   "difference": -1,
+   "percent": -0.39,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/178/hb2186/p90",
+   "freeze3": 260,
+   "new": 259,
+   "difference": -1,
+   "percent": -0.38,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/house/178/sb1346/p90",
+   "freeze3": 260,
+   "new": 259,
+   "difference": -1,
+   "percent": -0.38,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/004/hb2186/p90",
+   "freeze3": 434,
+   "new": 433,
+   "difference": -1,
+   "percent": -0.23,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/004/sb1346/p90",
+   "freeze3": 430,
+   "new": 428,
+   "difference": -2,
+   "percent": -0.47,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/006/hb2186/p50",
+   "freeze3": 314,
+   "new": 313,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/006/hb2186/p90",
+   "freeze3": 926,
+   "new": 924,
+   "difference": -2,
+   "percent": -0.22,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/006/sb1346/p50",
+   "freeze3": 314,
+   "new": 313,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/006/sb1346/p90",
+   "freeze3": 926,
+   "new": 924,
+   "difference": -2,
+   "percent": -0.22,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/009/hb2186/p10",
+   "freeze3": 67,
+   "new": 66,
+   "difference": -1,
+   "percent": -1.49,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/009/hb2186/p50",
+   "freeze3": 216,
+   "new": 215,
+   "difference": -1,
+   "percent": -0.46,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/009/hb2186/p90",
+   "freeze3": 573,
+   "new": 570,
+   "difference": -3,
+   "percent": -0.52,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/009/sb1346/p10",
+   "freeze3": 67,
+   "new": 66,
+   "difference": -1,
+   "percent": -1.49,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/009/sb1346/p50",
+   "freeze3": 216,
+   "new": 215,
+   "difference": -1,
+   "percent": -0.46,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/009/sb1346/p90",
+   "freeze3": 573,
+   "new": 570,
+   "difference": -3,
+   "percent": -0.52,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/010/hb2186/p50",
+   "freeze3": 318,
+   "new": 317,
+   "difference": -1,
+   "percent": -0.31,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/010/hb2186/p90",
+   "freeze3": 960,
+   "new": 955,
+   "difference": -5,
+   "percent": -0.52,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/010/sb1346/p50",
+   "freeze3": 318,
+   "new": 317,
+   "difference": -1,
+   "percent": -0.31,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/010/sb1346/p90",
+   "freeze3": 960,
+   "new": 955,
+   "difference": -5,
+   "percent": -0.52,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/012/hb2186/p50",
+   "freeze3": 239,
+   "new": 238,
+   "difference": -1,
+   "percent": -0.42,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/012/hb2186/p90",
+   "freeze3": 740,
+   "new": 738,
+   "difference": -2,
+   "percent": -0.27,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/012/sb1346/p50",
+   "freeze3": 239,
+   "new": 238,
+   "difference": -1,
+   "percent": -0.42,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/012/sb1346/p90",
+   "freeze3": 740,
+   "new": 738,
+   "difference": -2,
+   "percent": -0.27,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/015/hb2186/p90",
+   "freeze3": 275,
+   "new": 274,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/015/sb1346/p90",
+   "freeze3": 275,
+   "new": 274,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/016/hb2186/p90",
+   "freeze3": 664,
+   "new": 661,
+   "difference": -3,
+   "percent": -0.45,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/016/sb1346/p90",
+   "freeze3": 664,
+   "new": 661,
+   "difference": -3,
+   "percent": -0.45,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/017/hb2186/p90",
+   "freeze3": 693,
+   "new": 691,
+   "difference": -2,
+   "percent": -0.29,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/017/sb1346/p90",
+   "freeze3": 693,
+   "new": 691,
+   "difference": -2,
+   "percent": -0.29,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/018/hb2186/p90",
+   "freeze3": 447,
+   "new": 446,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/018/sb1346/p90",
+   "freeze3": 447,
+   "new": 446,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/019/hb2186/p90",
+   "freeze3": 850,
+   "new": 845,
+   "difference": -5,
+   "percent": -0.59,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/019/sb1346/p90",
+   "freeze3": 850,
+   "new": 845,
+   "difference": -5,
+   "percent": -0.59,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/020/hb2186/p90",
+   "freeze3": 275,
+   "new": 274,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/020/sb1346/p90",
+   "freeze3": 275,
+   "new": 274,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/024/hb2186/p50",
+   "freeze3": 212,
+   "new": 211,
+   "difference": -1,
+   "percent": -0.47,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/024/hb2186/p90",
+   "freeze3": 610,
+   "new": 609,
+   "difference": -1,
+   "percent": -0.16,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/024/sb1346/p50",
+   "freeze3": 212,
+   "new": 211,
+   "difference": -1,
+   "percent": -0.47,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/024/sb1346/p90",
+   "freeze3": 610,
+   "new": 609,
+   "difference": -1,
+   "percent": -0.16,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/025/hb2186/p90",
+   "freeze3": 186,
+   "new": 185,
+   "difference": -1,
+   "percent": -0.54,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/025/sb1346/p90",
+   "freeze3": 186,
+   "new": 185,
+   "difference": -1,
+   "percent": -0.54,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/028/hb2186/p90",
+   "freeze3": 284,
+   "new": 283,
+   "difference": -1,
+   "percent": -0.35,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/028/sb1346/p90",
+   "freeze3": 284,
+   "new": 283,
+   "difference": -1,
+   "percent": -0.35,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/029/hb2186/p50",
+   "freeze3": 59,
+   "new": 58,
+   "difference": -1,
+   "percent": -1.69,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/029/sb1346/p50",
+   "freeze3": 59,
+   "new": 58,
+   "difference": -1,
+   "percent": -1.69,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/034/hb2186/p90",
+   "freeze3": 390,
+   "new": 389,
+   "difference": -1,
+   "percent": -0.26,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/034/sb1346/p90",
+   "freeze3": 390,
+   "new": 389,
+   "difference": -1,
+   "percent": -0.26,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/039/hb2186/p90",
+   "freeze3": 147,
+   "new": 146,
+   "difference": -1,
+   "percent": -0.68,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/039/sb1346/p90",
+   "freeze3": 147,
+   "new": 146,
+   "difference": -1,
+   "percent": -0.68,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/040/hb2186/p90",
+   "freeze3": 333,
+   "new": 332,
+   "difference": -1,
+   "percent": -0.3,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/040/sb1346/p90",
+   "freeze3": 333,
+   "new": 332,
+   "difference": -1,
+   "percent": -0.3,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/041/hb2186/p90",
+   "freeze3": 109,
+   "new": 108,
+   "difference": -1,
+   "percent": -0.92,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/041/sb1346/p90",
+   "freeze3": 109,
+   "new": 108,
+   "difference": -1,
+   "percent": -0.92,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/044/hb2186/p50",
+   "freeze3": 401,
+   "new": 400,
+   "difference": -1,
+   "percent": -0.25,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/044/hb2186/p90",
+   "freeze3": 1069,
+   "new": 1065,
+   "difference": -4,
+   "percent": -0.37,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/044/sb1346/p50",
+   "freeze3": 401,
+   "new": 400,
+   "difference": -1,
+   "percent": -0.25,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/districts/senate/044/sb1346/p90",
+   "freeze3": 1069,
+   "new": 1065,
+   "difference": -4,
+   "percent": -0.37,
+   "group": "district"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/state_total/hb2186/p10",
+   "freeze3": 4149,
+   "new": 4146,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/state_total/hb2186/p50",
+   "freeze3": 7098,
+   "new": 7084,
+   "difference": -14,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/state_total/hb2186/p90",
+   "freeze3": 11672,
+   "new": 11640,
+   "difference": -32,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/state_total/sb1346/p10",
+   "freeze3": 4053,
+   "new": 4050,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/state_total/sb1346/p50",
+   "freeze3": 6935,
+   "new": 6924,
+   "difference": -11,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "app/public/bundles/pa/districts/draws.json",
+   "pointer": "/state_total/sb1346/p90",
+   "freeze3": 11416,
+   "new": 11389,
+   "difference": -27,
+   "percent": -0.24,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/attached_addition/p10",
+   "freeze3": 447,
+   "new": 445,
+   "difference": -2,
+   "percent": -0.45,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/attached_addition/p50",
+   "freeze3": 852,
+   "new": 849,
+   "difference": -3,
+   "percent": -0.35,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/attached_addition/p90",
+   "freeze3": 1523,
+   "new": 1518,
+   "difference": -5,
+   "percent": -0.33,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/detached/p10",
+   "freeze3": 1819,
+   "new": 1810,
+   "difference": -9,
+   "percent": -0.49,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/detached/p50",
+   "freeze3": 3311,
+   "new": 3320,
+   "difference": 9,
+   "percent": 0.27,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/detached/p90",
+   "freeze3": 5730,
+   "new": 5689,
+   "difference": -41,
+   "percent": -0.72,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/garage_conversion/p10",
+   "freeze3": 1146,
+   "new": 1140,
+   "difference": -6,
+   "percent": -0.52,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/garage_conversion/p50",
+   "freeze3": 2009,
+   "new": 2008,
+   "difference": -1,
+   "percent": -0.05,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/garage_conversion/p90",
+   "freeze3": 3406,
+   "new": 3409,
+   "difference": 3,
+   "percent": 0.09,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/interior_conversion_or_junior_adu/p10",
+   "freeze3": 458,
+   "new": 456,
+   "difference": -2,
+   "percent": -0.44,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/interior_conversion_or_junior_adu/p50",
+   "freeze3": 813,
+   "new": 814,
+   "difference": 1,
+   "percent": 0.12,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/parts/interior_conversion_or_junior_adu/p90",
+   "freeze3": 1419,
+   "new": 1412,
+   "difference": -7,
+   "percent": -0.49,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/total/p10",
+   "freeze3": 4134,
+   "new": 4146,
+   "difference": 12,
+   "percent": 0.29,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/total/p50",
+   "freeze3": 7100,
+   "new": 7084,
+   "difference": -16,
+   "percent": -0.23,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/HB 2186/total/p90",
+   "freeze3": 11689,
+   "new": 11640,
+   "difference": -49,
+   "percent": -0.42,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/approval_clock_separate/p90",
+   "freeze3": 214,
+   "new": 215,
+   "difference": 1,
+   "percent": 0.47,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/parts/attached_addition/p50",
+   "freeze3": 835,
+   "new": 831,
+   "difference": -4,
+   "percent": -0.48,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/parts/detached/p10",
+   "freeze3": 1781,
+   "new": 1784,
+   "difference": 3,
+   "percent": 0.17,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/parts/detached/p50",
+   "freeze3": 3248,
+   "new": 3259,
+   "difference": 11,
+   "percent": 0.34,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/parts/detached/p90",
+   "freeze3": 5612,
+   "new": 5584,
+   "difference": -28,
+   "percent": -0.5,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/parts/garage_conversion/p10",
+   "freeze3": 1112,
+   "new": 1105,
+   "difference": -7,
+   "percent": -0.63,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/parts/garage_conversion/p50",
+   "freeze3": 1955,
+   "new": 1952,
+   "difference": -3,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/parts/garage_conversion/p90",
+   "freeze3": 3323,
+   "new": 3322,
+   "difference": -1,
+   "percent": -0.03,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/parts/interior_conversion_or_junior_adu/p10",
+   "freeze3": 445,
+   "new": 443,
+   "difference": -2,
+   "percent": -0.45,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/parts/interior_conversion_or_junior_adu/p90",
+   "freeze3": 1381,
+   "new": 1375,
+   "difference": -6,
+   "percent": -0.43,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/total/p10",
+   "freeze3": 4032,
+   "new": 4050,
+   "difference": 18,
+   "percent": 0.45,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/total/p50",
+   "freeze3": 6943,
+   "new": 6924,
+   "difference": -19,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "bills/definitions/adu_hb2186_vs_sb1346.json",
+   "pointer": "/results/runs/SB 1346/total/p90",
+   "freeze3": 11426,
+   "new": 11389,
+   "difference": -37,
+   "percent": -0.32,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/attached_addition/p10",
+   "freeze3": 447,
+   "new": 445,
+   "difference": -2,
+   "percent": -0.45,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/attached_addition/p50",
+   "freeze3": 852,
+   "new": 849,
+   "difference": -3,
+   "percent": -0.35,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/attached_addition/p90",
+   "freeze3": 1523,
+   "new": 1518,
+   "difference": -5,
+   "percent": -0.33,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/detached/p10",
+   "freeze3": 1819,
+   "new": 1810,
+   "difference": -9,
+   "percent": -0.49,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/detached/p50",
+   "freeze3": 3311,
+   "new": 3320,
+   "difference": 9,
+   "percent": 0.27,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/detached/p90",
+   "freeze3": 5730,
+   "new": 5689,
+   "difference": -41,
+   "percent": -0.72,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/garage_conversion/p10",
+   "freeze3": 1146,
+   "new": 1140,
+   "difference": -6,
+   "percent": -0.52,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/garage_conversion/p50",
+   "freeze3": 2009,
+   "new": 2008,
+   "difference": -1,
+   "percent": -0.05,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/garage_conversion/p90",
+   "freeze3": 3406,
+   "new": 3409,
+   "difference": 3,
+   "percent": 0.09,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/interior_conversion_or_junior_adu/p10",
+   "freeze3": 458,
+   "new": 456,
+   "difference": -2,
+   "percent": -0.44,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/interior_conversion_or_junior_adu/p50",
+   "freeze3": 813,
+   "new": 814,
+   "difference": 1,
+   "percent": 0.12,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/parts/interior_conversion_or_junior_adu/p90",
+   "freeze3": 1419,
+   "new": 1412,
+   "difference": -7,
+   "percent": -0.49,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/total/p10",
+   "freeze3": 4134,
+   "new": 4146,
+   "difference": 12,
+   "percent": 0.29,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/total/p50",
+   "freeze3": 7100,
+   "new": 7084,
+   "difference": -16,
+   "percent": -0.23,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/HB 2186/total/p90",
+   "freeze3": 11689,
+   "new": 11640,
+   "difference": -49,
+   "percent": -0.42,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/approval_clock_separate/p90",
+   "freeze3": 214,
+   "new": 215,
+   "difference": 1,
+   "percent": 0.47,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/parts/attached_addition/p50",
+   "freeze3": 835,
+   "new": 831,
+   "difference": -4,
+   "percent": -0.48,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/parts/detached/p10",
+   "freeze3": 1781,
+   "new": 1784,
+   "difference": 3,
+   "percent": 0.17,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/parts/detached/p50",
+   "freeze3": 3248,
+   "new": 3259,
+   "difference": 11,
+   "percent": 0.34,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/parts/detached/p90",
+   "freeze3": 5612,
+   "new": 5584,
+   "difference": -28,
+   "percent": -0.5,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/parts/garage_conversion/p10",
+   "freeze3": 1112,
+   "new": 1105,
+   "difference": -7,
+   "percent": -0.63,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/parts/garage_conversion/p50",
+   "freeze3": 1955,
+   "new": 1952,
+   "difference": -3,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/parts/garage_conversion/p90",
+   "freeze3": 3323,
+   "new": 3322,
+   "difference": -1,
+   "percent": -0.03,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/parts/interior_conversion_or_junior_adu/p10",
+   "freeze3": 445,
+   "new": 443,
+   "difference": -2,
+   "percent": -0.45,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/parts/interior_conversion_or_junior_adu/p90",
+   "freeze3": 1381,
+   "new": 1375,
+   "difference": -6,
+   "percent": -0.43,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/total/p10",
+   "freeze3": 4032,
+   "new": 4050,
+   "difference": 18,
+   "percent": 0.45,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/total/p50",
+   "freeze3": 6943,
+   "new": 6924,
+   "difference": -19,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "bills/results/pa_adu_runs.json",
+   "pointer": "/runs/SB 1346/total/p90",
+   "freeze3": 11426,
+   "new": 11389,
+   "difference": -37,
+   "percent": -0.32,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/nh.json",
+   "pointer": "/_extract/full_run_bytes",
+   "freeze3": 4780434,
+   "new": 4780057,
+   "difference": -377,
+   "percent": -0.01,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa.json",
+   "pointer": "/_extract/full_run_bytes",
+   "freeze3": 9121282,
+   "new": 9120905,
+   "difference": -377,
+   "percent": -0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_durability.json",
+   "pointer": "/estimates/1/p50",
+   "freeze3": 163,
+   "new": 160,
+   "difference": -3,
+   "percent": -1.84,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_durability.json",
+   "pointer": "/estimates/1/p90",
+   "freeze3": 256,
+   "new": 251,
+   "difference": -5,
+   "percent": -1.95,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2185.json",
+   "pointer": "/_extract/full_run_bytes",
+   "freeze3": 9122096,
+   "new": 9121719,
+   "difference": -377,
+   "percent": -0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/_extract/full_run_bytes",
+   "freeze3": 9215424,
+   "new": 9218770,
+   "difference": 3346,
+   "percent": 0.04,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/1/five_year_total/p90",
+   "freeze3": 1055,
+   "new": 1054,
+   "difference": -1,
+   "percent": -0.09,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/13/five_year_total/p90",
+   "freeze3": 209,
+   "new": 208,
+   "difference": -1,
+   "percent": -0.48,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/14/five_year_total/p50",
+   "freeze3": 753,
+   "new": 751,
+   "difference": -2,
+   "percent": -0.27,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/14/five_year_total/p90",
+   "freeze3": 1994,
+   "new": 1984,
+   "difference": -10,
+   "percent": -0.5,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/22/five_year_total/p90",
+   "freeze3": 563,
+   "new": 562,
+   "difference": -1,
+   "percent": -0.18,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/24/five_year_total/p50",
+   "freeze3": 27,
+   "new": 26,
+   "difference": -1,
+   "percent": -3.7,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/30/five_year_total/p90",
+   "freeze3": 28,
+   "new": 27,
+   "difference": -1,
+   "percent": -3.57,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/35/five_year_total/p90",
+   "freeze3": 649,
+   "new": 648,
+   "difference": -1,
+   "percent": -0.15,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/39/five_year_total/p90",
+   "freeze3": 176,
+   "new": 175,
+   "difference": -1,
+   "percent": -0.57,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/45/five_year_total/p50",
+   "freeze3": 968,
+   "new": 966,
+   "difference": -2,
+   "percent": -0.21,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/45/five_year_total/p90",
+   "freeze3": 2371,
+   "new": 2363,
+   "difference": -8,
+   "percent": -0.34,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/47/five_year_total/p90",
+   "freeze3": 551,
+   "new": 550,
+   "difference": -1,
+   "percent": -0.18,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/5/five_year_total/p90",
+   "freeze3": 452,
+   "new": 451,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/50/five_year_total/p90",
+   "freeze3": 114,
+   "new": 113,
+   "difference": -1,
+   "percent": -0.88,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/66/five_year_total/p10",
+   "freeze3": 78,
+   "new": 77,
+   "difference": -1,
+   "percent": -1.28,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/66/five_year_total/p90",
+   "freeze3": 464,
+   "new": 463,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/8/five_year_total/p50",
+   "freeze3": 868,
+   "new": 867,
+   "difference": -1,
+   "percent": -0.12,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/counties/8/five_year_total/p90",
+   "freeze3": 2174,
+   "new": 2165,
+   "difference": -9,
+   "percent": -0.41,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/1/p90",
+   "freeze3": 1987,
+   "new": 1986,
+   "difference": -1,
+   "percent": -0.05,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/2/p10",
+   "freeze3": 865,
+   "new": 864,
+   "difference": -1,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/2/p50",
+   "freeze3": 1546,
+   "new": 1545,
+   "difference": -1,
+   "percent": -0.06,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/2/p90",
+   "freeze3": 2688,
+   "new": 2682,
+   "difference": -6,
+   "percent": -0.22,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/3/p10",
+   "freeze3": 1102,
+   "new": 1101,
+   "difference": -1,
+   "percent": -0.09,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/3/p50",
+   "freeze3": 1862,
+   "new": 1859,
+   "difference": -3,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/3/p90",
+   "freeze3": 3010,
+   "new": 3000,
+   "difference": -10,
+   "percent": -0.33,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/4/p10",
+   "freeze3": 1224,
+   "new": 1222,
+   "difference": -2,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/4/p50",
+   "freeze3": 2032,
+   "new": 2025,
+   "difference": -7,
+   "percent": -0.34,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/4/p90",
+   "freeze3": 3171,
+   "new": 3156,
+   "difference": -15,
+   "percent": -0.47,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p10",
+   "freeze3": 4149,
+   "new": 4146,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p50",
+   "freeze3": 7098,
+   "new": 7084,
+   "difference": -14,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p90",
+   "freeze3": 11672,
+   "new": 11640,
+   "difference": -32,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/quantiles/p05",
+   "freeze3": 3536,
+   "new": 3533,
+   "difference": -3,
+   "percent": -0.08,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/quantiles/p95",
+   "freeze3": 13217,
+   "new": 13168,
+   "difference": -49,
+   "percent": -0.37,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/attached_addition/five_year_total/p10",
+   "freeze3": null,
+   "new": 445,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/attached_addition/five_year_total/p50",
+   "freeze3": null,
+   "new": 849,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/attached_addition/five_year_total/p90",
+   "freeze3": null,
+   "new": 1518,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total/p10",
+   "freeze3": null,
+   "new": 1810,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total/p50",
+   "freeze3": null,
+   "new": 3320,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total/p90",
+   "freeze3": null,
+   "new": 5689,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/garage_conversion/five_year_total/p10",
+   "freeze3": null,
+   "new": 1140,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/garage_conversion/five_year_total/p50",
+   "freeze3": null,
+   "new": 2008,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/garage_conversion/five_year_total/p90",
+   "freeze3": null,
+   "new": 3409,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/interior_conversion_or_junior_adu/five_year_total/p10",
+   "freeze3": null,
+   "new": 456,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/interior_conversion_or_junior_adu/five_year_total/p50",
+   "freeze3": null,
+   "new": 814,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/interior_conversion_or_junior_adu/five_year_total/p90",
+   "freeze3": null,
+   "new": 1412,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_types_variant/components/attached_addition/five_year_total/p10",
+   "freeze3": 446,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_types_variant/components/attached_addition/five_year_total/p50",
+   "freeze3": 852,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_types_variant/components/attached_addition/five_year_total/p90",
+   "freeze3": 1523,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_types_variant/components/garage_conversion/five_year_total/p10",
+   "freeze3": 1142,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_types_variant/components/garage_conversion/five_year_total/p50",
+   "freeze3": 2011,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_types_variant/components/garage_conversion/five_year_total/p90",
+   "freeze3": 3419,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_types_variant/components/interior_conversion_or_junior_adu/five_year_total/p10",
+   "freeze3": 457,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_types_variant/components/interior_conversion_or_junior_adu/five_year_total/p50",
+   "freeze3": 816,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/adu_types_variant/components/interior_conversion_or_junior_adu/five_year_total/p90",
+   "freeze3": 1417,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/140/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 275,
+   "new": 274,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/142/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 354,
+   "new": 353,
+   "difference": -1,
+   "percent": -0.28,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/148/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 308,
+   "new": 307,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/154/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 278,
+   "new": 277,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/155/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 51,
+   "new": 50,
+   "difference": -1,
+   "percent": -1.96,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/156/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 263,
+   "new": 262,
+   "difference": -1,
+   "percent": -0.38,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/157/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 327,
+   "new": 325,
+   "difference": -2,
+   "percent": -0.61,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/166/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 256,
+   "new": 255,
+   "difference": -1,
+   "percent": -0.39,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/177/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 260,
+   "new": 259,
+   "difference": -1,
+   "percent": -0.38,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/25/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 107,
+   "new": 106,
+   "difference": -1,
+   "percent": -0.93,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/25/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 400,
+   "new": 398,
+   "difference": -2,
+   "percent": -0.5,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/28/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 289,
+   "new": 287,
+   "difference": -2,
+   "percent": -0.69,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/lower/88/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 26,
+   "new": 27,
+   "difference": 1,
+   "percent": 3.85,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/11/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 239,
+   "new": 238,
+   "difference": -1,
+   "percent": -0.42,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/11/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 740,
+   "new": 738,
+   "difference": -2,
+   "percent": -0.27,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/15/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 664,
+   "new": 661,
+   "difference": -3,
+   "percent": -0.45,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/16/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 693,
+   "new": 691,
+   "difference": -2,
+   "percent": -0.29,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/17/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 447,
+   "new": 446,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/18/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 850,
+   "new": 845,
+   "difference": -5,
+   "percent": -0.59,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/23/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 212,
+   "new": 211,
+   "difference": -1,
+   "percent": -0.47,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/23/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 610,
+   "new": 609,
+   "difference": -1,
+   "percent": -0.16,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/28/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 59,
+   "new": 58,
+   "difference": -1,
+   "percent": -1.69,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/43/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 401,
+   "new": 400,
+   "difference": -1,
+   "percent": -0.25,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/43/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 1069,
+   "new": 1065,
+   "difference": -4,
+   "percent": -0.37,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/5/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 314,
+   "new": 313,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/5/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 926,
+   "new": 924,
+   "difference": -2,
+   "percent": -0.22,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/8/homes_added_five_year/adu_all_types/homes_added_five_year/p10",
+   "freeze3": 67,
+   "new": 66,
+   "difference": -1,
+   "percent": -1.49,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/8/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 216,
+   "new": 215,
+   "difference": -1,
+   "percent": -0.46,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/8/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 573,
+   "new": 570,
+   "difference": -3,
+   "percent": -0.52,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/9/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 318,
+   "new": 317,
+   "difference": -1,
+   "percent": -0.31,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/district_increments/upper/9/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 960,
+   "new": 955,
+   "difference": -5,
+   "percent": -0.52,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/scenarios/0/increment_vs_baseline/five_year_total/p10",
+   "freeze3": 1812,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/scenarios/0/increment_vs_baseline/five_year_total/p50",
+   "freeze3": 3325,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_hb2186.json",
+   "pointer": "/scenarios/0/increment_vs_baseline/five_year_total/p90",
+   "freeze3": 5701,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/10/homes_share/red",
+   "freeze3": 0.036,
+   "new": 0.037,
+   "difference": 0.001,
+   "percent": 2.78,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/10/value",
+   "freeze3": 0.9706675231243578,
+   "new": 0.9706551783264747,
+   "difference": -1.2e-05,
+   "percent": -0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/11/value",
+   "freeze3": 0.01722432339842412,
+   "new": 0.017223079561042524,
+   "difference": -1e-06,
+   "percent": -0.01,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/13/value",
+   "freeze3": 0.023748699946503495,
+   "new": 0.023750376593188613,
+   "difference": 2e-06,
+   "percent": 0.01,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/18/value",
+   "freeze3": 0.4630926086320113,
+   "new": 0.46307114993256004,
+   "difference": -2.1e-05,
+   "percent": -0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/19/value",
+   "freeze3": 0.7015615444960732,
+   "new": 0.7016444100228346,
+   "difference": 8.3e-05,
+   "percent": 0.01,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/21/value",
+   "freeze3": 0.9633137389531381,
+   "new": 0.9633220406124994,
+   "difference": 8e-06,
+   "percent": 0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/23/value",
+   "freeze3": -5.341521515690624,
+   "new": -5.3417347067270065,
+   "difference": -0.000213,
+   "percent": 0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/24/value",
+   "freeze3": -0.06458344592383101,
+   "new": -0.06447295735994471,
+   "difference": 0.00011,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/28/value",
+   "freeze3": 0.056155063291139236,
+   "new": 0.05604430379746835,
+   "difference": -0.000111,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/3/value",
+   "freeze3": 0.011552550014088475,
+   "new": 0.011575381140598532,
+   "difference": 2.3e-05,
+   "percent": 0.2,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/5/value",
+   "freeze3": 0.9622084264052936,
+   "new": 0.9621958984483504,
+   "difference": -1.3e-05,
+   "percent": -0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/8/value",
+   "freeze3": -0.006855429941760881,
+   "new": -0.006854766803840881,
+   "difference": 1e-06,
+   "percent": -0.01,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/checks/9/value",
+   "freeze3": -157.584789311408,
+   "new": -157.64163237311385,
+   "difference": -0.056843,
+   "percent": 0.04,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/impact/districts/0/most_homes/0/homes_p50/value",
+   "freeze3": 107,
+   "new": 106,
+   "difference": -1,
+   "percent": -0.93,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/impact/districts/1/most_homes/0/homes_p50/value",
+   "freeze3": 401,
+   "new": 400,
+   "difference": -1,
+   "percent": -0.25,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/impact/districts/1/most_homes/1/homes_p50/value",
+   "freeze3": 318,
+   "new": 317,
+   "difference": -1,
+   "percent": -0.31,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/impact/districts/1/most_homes/2/homes_p50/value",
+   "freeze3": 314,
+   "new": 313,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/impact/homes_added/p10/value",
+   "freeze3": 4149,
+   "new": 4146,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/impact/homes_added/p50/value",
+   "freeze3": 7098,
+   "new": 7084,
+   "difference": -14,
+   "percent": -0.2,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/6/impact/homes_added/p90/value",
+   "freeze3": 11672,
+   "new": 11640,
+   "difference": -32,
+   "percent": -0.27,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/10/value",
+   "freeze3": 0.9720204939569101,
+   "new": 0.972009293354375,
+   "difference": -1.1e-05,
+   "percent": -0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/11/value",
+   "freeze3": 0.016899859870380105,
+   "new": 0.0168982465369104,
+   "difference": -2e-06,
+   "percent": -0.01,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/13/value",
+   "freeze3": 0.024046177482556347,
+   "new": 0.02404820502397033,
+   "difference": 2e-06,
+   "percent": 0.01,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/18/value",
+   "freeze3": 0.46482224073805206,
+   "new": 0.46480211635745183,
+   "difference": -2e-05,
+   "percent": -0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/19/value",
+   "freeze3": 0.7013231518083107,
+   "new": 0.7014076409185941,
+   "difference": 8.4e-05,
+   "percent": 0.01,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/21/value",
+   "freeze3": 0.9671729847186191,
+   "new": 0.9671855343858097,
+   "difference": 1.3e-05,
+   "percent": 0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/23/value",
+   "freeze3": -5.333980102055096,
+   "new": -5.3341901812489185,
+   "difference": -0.00021,
+   "percent": 0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/24/value",
+   "freeze3": -0.06490127659763498,
+   "new": -0.0647886232010819,
+   "difference": 0.000113,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/28/value",
+   "freeze3": 0.054865506329113925,
+   "new": 0.054778481012658226,
+   "difference": -8.7e-05,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/3/value",
+   "freeze3": 0.02350396539293439,
+   "new": 0.023108030040439053,
+   "difference": -0.000396,
+   "percent": -1.68,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/5/value",
+   "freeze3": 0.9663135960472683,
+   "new": 0.9663051036700916,
+   "difference": -8e-06,
+   "percent": -0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/8/value",
+   "freeze3": -0.006873708180066565,
+   "new": -0.006873049272312821,
+   "difference": 1e-06,
+   "percent": -0.01,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/checks/9/value",
+   "freeze3": -156.91329479768785,
+   "new": -156.97071716640366,
+   "difference": -0.057422,
+   "percent": 0.04,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/impact/districts/0/most_homes/0/homes_p50/value",
+   "freeze3": 107,
+   "new": 106,
+   "difference": -1,
+   "percent": -0.93,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/impact/districts/1/most_homes/0/homes_p50/value",
+   "freeze3": 401,
+   "new": 400,
+   "difference": -1,
+   "percent": -0.25,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/impact/districts/1/most_homes/1/homes_p50/value",
+   "freeze3": 318,
+   "new": 317,
+   "difference": -1,
+   "percent": -0.31,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/impact/districts/1/most_homes/2/homes_p50/value",
+   "freeze3": 314,
+   "new": 313,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/impact/homes_added/p10/value",
+   "freeze3": 4053,
+   "new": 4050,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/impact/homes_added/p50/value",
+   "freeze3": 6935,
+   "new": 6924,
+   "difference": -11,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_lenses.json",
+   "pointer": "/results/7/impact/homes_added/p90/value",
+   "freeze3": 11416,
+   "new": 11389,
+   "difference": -27,
+   "percent": -0.24,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_levers.json",
+   "pointer": "/_extract/full_run_bytes",
+   "freeze3": 9832263,
+   "new": 9832339,
+   "difference": 76,
+   "percent": 0.0,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/_extract/full_run_bytes",
+   "freeze3": 9318342,
+   "new": 9321686,
+   "difference": 3344,
+   "percent": 0.04,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/1/five_year_total/p90",
+   "freeze3": 834,
+   "new": 833,
+   "difference": -1,
+   "percent": -0.12,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/13/five_year_total/p90",
+   "freeze3": 209,
+   "new": 208,
+   "difference": -1,
+   "percent": -0.48,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/14/five_year_total/p50",
+   "freeze3": 753,
+   "new": 751,
+   "difference": -2,
+   "percent": -0.27,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/14/five_year_total/p90",
+   "freeze3": 1994,
+   "new": 1984,
+   "difference": -10,
+   "percent": -0.5,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/22/five_year_total/p90",
+   "freeze3": 563,
+   "new": 562,
+   "difference": -1,
+   "percent": -0.18,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/24/five_year_total/p50",
+   "freeze3": 27,
+   "new": 26,
+   "difference": -1,
+   "percent": -3.7,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/30/five_year_total/p90",
+   "freeze3": 28,
+   "new": 27,
+   "difference": -1,
+   "percent": -3.57,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/35/five_year_total/p90",
+   "freeze3": 649,
+   "new": 648,
+   "difference": -1,
+   "percent": -0.15,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/39/five_year_total/p90",
+   "freeze3": 176,
+   "new": 175,
+   "difference": -1,
+   "percent": -0.57,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/45/five_year_total/p50",
+   "freeze3": 968,
+   "new": 966,
+   "difference": -2,
+   "percent": -0.21,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/45/five_year_total/p90",
+   "freeze3": 2371,
+   "new": 2363,
+   "difference": -8,
+   "percent": -0.34,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/47/five_year_total/p90",
+   "freeze3": 551,
+   "new": 550,
+   "difference": -1,
+   "percent": -0.18,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/5/five_year_total/p90",
+   "freeze3": 452,
+   "new": 451,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/66/five_year_total/p10",
+   "freeze3": 78,
+   "new": 77,
+   "difference": -1,
+   "percent": -1.28,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/66/five_year_total/p90",
+   "freeze3": 464,
+   "new": 463,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/8/five_year_total/p50",
+   "freeze3": 868,
+   "new": 867,
+   "difference": -1,
+   "percent": -0.12,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/counties/8/five_year_total/p90",
+   "freeze3": 2174,
+   "new": 2165,
+   "difference": -9,
+   "percent": -0.41,
+   "group": "county"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/1/p90",
+   "freeze3": 1944,
+   "new": 1942,
+   "difference": -2,
+   "percent": -0.1,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/2/p50",
+   "freeze3": 1508,
+   "new": 1507,
+   "difference": -1,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/2/p90",
+   "freeze3": 2622,
+   "new": 2618,
+   "difference": -4,
+   "percent": -0.15,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/3/p10",
+   "freeze3": 1072,
+   "new": 1071,
+   "difference": -1,
+   "percent": -0.09,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/3/p50",
+   "freeze3": 1822,
+   "new": 1819,
+   "difference": -3,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/3/p90",
+   "freeze3": 2944,
+   "new": 2935,
+   "difference": -9,
+   "percent": -0.31,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/4/p10",
+   "freeze3": 1192,
+   "new": 1190,
+   "difference": -2,
+   "percent": -0.17,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/4/p50",
+   "freeze3": 1989,
+   "new": 1983,
+   "difference": -6,
+   "percent": -0.3,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/by_year/4/p90",
+   "freeze3": 3104,
+   "new": 3088,
+   "difference": -16,
+   "percent": -0.52,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p10",
+   "freeze3": 4053,
+   "new": 4050,
+   "difference": -3,
+   "percent": -0.07,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p50",
+   "freeze3": 6935,
+   "new": 6924,
+   "difference": -11,
+   "percent": -0.16,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p90",
+   "freeze3": 11416,
+   "new": 11389,
+   "difference": -27,
+   "percent": -0.24,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/quantiles/p05",
+   "freeze3": 3460,
+   "new": 3456,
+   "difference": -4,
+   "percent": -0.12,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/quantiles/p95",
+   "freeze3": 12935,
+   "new": 12888,
+   "difference": -47,
+   "percent": -0.36,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/attached_addition/five_year_total/p10",
+   "freeze3": null,
+   "new": 437,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/attached_addition/five_year_total/p50",
+   "freeze3": null,
+   "new": 831,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/attached_addition/five_year_total/p90",
+   "freeze3": null,
+   "new": 1494,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total/p10",
+   "freeze3": null,
+   "new": 1784,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total/p50",
+   "freeze3": null,
+   "new": 3259,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total/p90",
+   "freeze3": null,
+   "new": 5584,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/garage_conversion/five_year_total/p10",
+   "freeze3": null,
+   "new": 1105,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/garage_conversion/five_year_total/p50",
+   "freeze3": null,
+   "new": 1952,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/garage_conversion/five_year_total/p90",
+   "freeze3": null,
+   "new": 3322,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/interior_conversion_or_junior_adu/five_year_total/p10",
+   "freeze3": null,
+   "new": 443,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/interior_conversion_or_junior_adu/five_year_total/p50",
+   "freeze3": null,
+   "new": 791,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_all_types_scenario/parts_on_shared_lots/interior_conversion_or_junior_adu/five_year_total/p90",
+   "freeze3": null,
+   "new": 1375,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_types_variant/components/attached_addition/five_year_total/p10",
+   "freeze3": 438,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_types_variant/components/attached_addition/five_year_total/p50",
+   "freeze3": 833,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_types_variant/components/attached_addition/five_year_total/p90",
+   "freeze3": 1499,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_types_variant/components/garage_conversion/five_year_total/p10",
+   "freeze3": 1107,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_types_variant/components/garage_conversion/five_year_total/p50",
+   "freeze3": 1955,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_types_variant/components/garage_conversion/five_year_total/p90",
+   "freeze3": 3331,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_types_variant/components/interior_conversion_or_junior_adu/five_year_total/p10",
+   "freeze3": 443,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_types_variant/components/interior_conversion_or_junior_adu/five_year_total/p50",
+   "freeze3": 793,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/adu_types_variant/components/interior_conversion_or_junior_adu/five_year_total/p90",
+   "freeze3": 1379,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/140/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 275,
+   "new": 274,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/142/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 354,
+   "new": 353,
+   "difference": -1,
+   "percent": -0.28,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/148/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 308,
+   "new": 307,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/154/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 278,
+   "new": 277,
+   "difference": -1,
+   "percent": -0.36,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/155/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 51,
+   "new": 50,
+   "difference": -1,
+   "percent": -1.96,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/156/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 263,
+   "new": 262,
+   "difference": -1,
+   "percent": -0.38,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/157/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 327,
+   "new": 325,
+   "difference": -2,
+   "percent": -0.61,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/166/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 256,
+   "new": 255,
+   "difference": -1,
+   "percent": -0.39,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/177/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 260,
+   "new": 259,
+   "difference": -1,
+   "percent": -0.38,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/25/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 107,
+   "new": 106,
+   "difference": -1,
+   "percent": -0.93,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/25/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 400,
+   "new": 398,
+   "difference": -2,
+   "percent": -0.5,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/28/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 289,
+   "new": 287,
+   "difference": -2,
+   "percent": -0.69,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/lower/88/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 26,
+   "new": 27,
+   "difference": 1,
+   "percent": 3.85,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/11/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 239,
+   "new": 238,
+   "difference": -1,
+   "percent": -0.42,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/11/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 740,
+   "new": 738,
+   "difference": -2,
+   "percent": -0.27,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/15/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 664,
+   "new": 661,
+   "difference": -3,
+   "percent": -0.45,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/16/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 693,
+   "new": 691,
+   "difference": -2,
+   "percent": -0.29,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/17/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 447,
+   "new": 446,
+   "difference": -1,
+   "percent": -0.22,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/18/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 850,
+   "new": 845,
+   "difference": -5,
+   "percent": -0.59,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/23/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 212,
+   "new": 211,
+   "difference": -1,
+   "percent": -0.47,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/23/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 610,
+   "new": 609,
+   "difference": -1,
+   "percent": -0.16,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/28/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 59,
+   "new": 58,
+   "difference": -1,
+   "percent": -1.69,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/43/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 401,
+   "new": 400,
+   "difference": -1,
+   "percent": -0.25,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/43/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 1069,
+   "new": 1065,
+   "difference": -4,
+   "percent": -0.37,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/5/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 314,
+   "new": 313,
+   "difference": -1,
+   "percent": -0.32,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/5/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 926,
+   "new": 924,
+   "difference": -2,
+   "percent": -0.22,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/8/homes_added_five_year/adu_all_types/homes_added_five_year/p10",
+   "freeze3": 67,
+   "new": 66,
+   "difference": -1,
+   "percent": -1.49,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/8/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 216,
+   "new": 215,
+   "difference": -1,
+   "percent": -0.46,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/8/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 573,
+   "new": 570,
+   "difference": -3,
+   "percent": -0.52,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/9/homes_added_five_year/adu_all_types/homes_added_five_year/p50",
+   "freeze3": 318,
+   "new": 317,
+   "difference": -1,
+   "percent": -0.31,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/district_increments/upper/9/homes_added_five_year/adu_all_types/homes_added_five_year/p90",
+   "freeze3": 960,
+   "new": 955,
+   "difference": -5,
+   "percent": -0.52,
+   "group": "district"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/scenarios/0/increment_vs_baseline/five_year_total/p10",
+   "freeze3": 1786,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/scenarios/0/increment_vs_baseline/five_year_total/p50",
+   "freeze3": 3263,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  },
+  {
+   "file": "docs/generated/runs/pa_sb1346.json",
+   "pointer": "/scenarios/0/increment_vs_baseline/five_year_total/p90",
+   "freeze3": 5592,
+   "new": null,
+   "difference": null,
+   "percent": null,
+   "group": "state"
+  }
+ ]
+}

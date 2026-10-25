@@ -7,23 +7,23 @@
  "runs": [
   {
    "key": "pa",
-   "run_id": "9d4ada5781cd"
+   "run_id": "4462fad1eea4"
   },
   {
    "key": "pa_hb2186",
-   "run_id": "afb5c405b66e"
+   "run_id": "6407800d04a5"
   },
   {
    "key": "pa_sb1346",
-   "run_id": "ce351232a35b"
+   "run_id": "acb1185a4579"
   },
   {
    "key": "pa_hb2185",
-   "run_id": "331b1bf4fe5a"
+   "run_id": "4013dd8ecc51"
   },
   {
    "key": "pa_levers",
-   "run_id": "c47c6aed656b"
+   "run_id": "74467d0045cb"
   }
  ],
  "note": "Calculated checks with documented thresholds over the model's and the law package's published outputs; Money and Builder on interim basis until the developer-choice layer is adopted; never a recommendation.",
@@ -4055,7 +4055,7 @@
      "id": "rules.open_loopholes",
      "label": "Open loopholes and homes at stake",
      "outcome": "yellow",
-     "value": 0.011552550014088475,
+     "value": 0.011575381140598532,
      "units": "share of the bill's added homes",
      "lens_band": "Loopholes remain open, with homes at stake under 10% of the bill's added homes or not estimated.",
      "source": "Labeled judgment.",
@@ -4077,7 +4077,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 0.9622084264052936,
+     "value": 0.9621958984483504,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -4116,7 +4116,7 @@
      "id": "site.hazard_cost",
      "label": "Hazard cost add-on",
      "outcome": "green",
-     "value": -0.006855429941760881,
+     "value": -0.006854766803840881,
      "units": "share of hard cost",
      "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
@@ -4133,7 +4133,7 @@
      "id": "site.hazard_insurance",
      "label": "Extra insurance per home",
      "outcome": "green",
-     "value": -157.584789311408,
+     "value": -157.64163237311385,
      "units": "USD per home per year",
      "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
@@ -4150,7 +4150,7 @@
      "id": "market.absorption",
      "label": "Share of added homes the market absorbs",
      "outcome": "green",
-     "value": 0.9706675231243578,
+     "value": 0.9706551783264747,
      "units": "share",
      "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
@@ -4158,7 +4158,7 @@
      "homes_share": {
       "green": 0.864,
       "yellow": 0.1,
-      "red": 0.036
+      "red": 0.037
      },
      "mixed": false
     },
@@ -4167,7 +4167,7 @@
      "id": "market.vacancy",
      "label": "Homes already empty and available",
      "outcome": "green",
-     "value": 0.01722432339842412,
+     "value": 0.017223079561042524,
      "units": "share",
      "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
@@ -4196,7 +4196,7 @@
      "id": "market.vacancy_gap",
      "label": "Homes short of a healthy vacancy (cross-check)",
      "outcome": "shown for context, not colored",
-     "value": 0.023748699946503495,
+     "value": 0.023750376593188613,
      "units": "share of homes",
      "lens_band": null,
      "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
@@ -4251,7 +4251,7 @@
      "id": "money.dscr",
      "label": "Debt-service coverage at current rates",
      "outcome": "interim, likely understated",
-     "value": 0.4630926086320113,
+     "value": 0.46307114993256004,
      "units": "ratio",
      "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21). Green line = the agency conventional minimum, which the federal banking agencies' credit risk retention rule sets as a debt coverage ratio of 1.25 or more for a qualifying multifamily property loan (five or more units), 12 CFR 43.17, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml (read 2026-10-21). Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 1.25; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md).",
@@ -4262,7 +4262,7 @@
      "id": "money.ltv",
      "label": "Loan needed against appraised value",
      "outcome": "interim, likely understated",
-     "value": 0.7015615444960732,
+     "value": 0.7016444100228346,
      "units": "share of appraised value",
      "lens_band": null,
      "source": "Red line = the supervisory maximum for construction lending on multifamily property, 80% of value: the federal banking agencies' real estate lending guidelines, 12 CFR Part 34, Subpart D, Appendix A, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml (read 2026-10-21); the same table gives 85% for improved property, and the credit risk retention rule's own limit for qualifying commercial real estate loans is 65% (12 CFR 43.17), a different test. Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-21). The green line is max_ltv (judgment, below the maximums).",
@@ -4284,7 +4284,7 @@
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
      "outcome": "interim, uncolored",
-     "value": 0.9633137389531381,
+     "value": 0.9633220406124994,
      "units": "ratio",
      "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
@@ -4306,7 +4306,7 @@
      "id": "builder.margin",
      "label": "Return against the hurdle rate",
      "outcome": "interim, likely understated",
-     "value": -5.341521515690624,
+     "value": -5.3417347067270065,
      "units": "percentage points",
      "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
@@ -4317,7 +4317,7 @@
      "id": "builder.value_gap",
      "label": "Cost against value",
      "outcome": "interim, uncolored",
-     "value": -0.06458344592383101,
+     "value": -0.06447295735994471,
      "units": "share of value",
      "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
@@ -4361,7 +4361,7 @@
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
      "outcome": "interim, uncolored",
-     "value": 0.056155063291139236,
+     "value": 0.05604430379746835,
      "units": "share of the recent pace",
      "lens_band": null,
      "source": "Labeled judgment.",
@@ -4576,17 +4576,17 @@
     "label": "HB 2186 (all ADU types)",
     "homes_added": {
      "p10": {
-      "value": 4149,
+      "value": 4146,
       "run": "pa_hb2186",
       "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p10"
      },
      "p50": {
-      "value": 7098,
+      "value": 7084,
       "run": "pa_hb2186",
       "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p50"
      },
      "p90": {
-      "value": 11672,
+      "value": 11640,
       "run": "pa_hb2186",
       "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p90"
      }
@@ -4618,7 +4618,7 @@
        {
         "district": "026",
         "homes_p50": {
-         "value": 107,
+         "value": 106,
          "run": "pa_hb2186",
          "pointer": "/district_increments/lower/25/homes_added_five_year/adu_all_types/homes_added_five_year/p50"
         }
@@ -4665,7 +4665,7 @@
        {
         "district": "044",
         "homes_p50": {
-         "value": 401,
+         "value": 400,
          "run": "pa_hb2186",
          "pointer": "/district_increments/upper/43/homes_added_five_year/adu_all_types/homes_added_five_year/p50"
         }
@@ -4673,7 +4673,7 @@
        {
         "district": "010",
         "homes_p50": {
-         "value": 318,
+         "value": 317,
          "run": "pa_hb2186",
          "pointer": "/district_increments/upper/9/homes_added_five_year/adu_all_types/homes_added_five_year/p50"
         }
@@ -4681,7 +4681,7 @@
        {
         "district": "006",
         "homes_p50": {
-         "value": 314,
+         "value": 313,
          "run": "pa_hb2186",
          "pointer": "/district_increments/upper/5/homes_added_five_year/adu_all_types/homes_added_five_year/p50"
         }
@@ -4712,7 +4712,7 @@
     "beneficiaries_note": "not estimated in this version",
     "limits": [
      "Counts single-family detached lots only: rowhouse, twin and other attached single-family lots, which ADU bills such as HB 2186 also cover, are not eligible ADU lots in the model (understates, most in Philadelphia and Pittsburgh). House floor areas are not in the model, so a limit tied to the house's size (HB 2186: half the house) is not applied (overstates on small houses). The ADU-types variant reuses the benchmark's hazard multipliers and, outside California, its transfer factor (unexamined).",
-     "All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175).",
+     "All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175).",
      "Market: limited.",
      "Money: interim basis.",
      "Builder: interim basis."
@@ -4815,7 +4815,7 @@
      "id": "rules.open_loopholes",
      "label": "Open loopholes and homes at stake",
      "outcome": "yellow",
-     "value": 0.02350396539293439,
+     "value": 0.023108030040439053,
      "units": "share of the bill's added homes",
      "lens_band": "Loopholes remain open, with homes at stake under 10% of the bill's added homes or not estimated.",
      "source": "Labeled judgment.",
@@ -4837,7 +4837,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 0.9663135960472683,
+     "value": 0.9663051036700916,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -4876,7 +4876,7 @@
      "id": "site.hazard_cost",
      "label": "Hazard cost add-on",
      "outcome": "green",
-     "value": -0.006873708180066565,
+     "value": -0.006873049272312821,
      "units": "share of hard cost",
      "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
@@ -4893,7 +4893,7 @@
      "id": "site.hazard_insurance",
      "label": "Extra insurance per home",
      "outcome": "green",
-     "value": -156.91329479768785,
+     "value": -156.97071716640366,
      "units": "USD per home per year",
      "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
@@ -4910,7 +4910,7 @@
      "id": "market.absorption",
      "label": "Share of added homes the market absorbs",
      "outcome": "green",
-     "value": 0.9720204939569101,
+     "value": 0.972009293354375,
      "units": "share",
      "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
@@ -4927,7 +4927,7 @@
      "id": "market.vacancy",
      "label": "Homes already empty and available",
      "outcome": "green",
-     "value": 0.016899859870380105,
+     "value": 0.0168982465369104,
      "units": "share",
      "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
@@ -4956,7 +4956,7 @@
      "id": "market.vacancy_gap",
      "label": "Homes short of a healthy vacancy (cross-check)",
      "outcome": "shown for context, not colored",
-     "value": 0.024046177482556347,
+     "value": 0.02404820502397033,
      "units": "share of homes",
      "lens_band": null,
      "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
@@ -5011,7 +5011,7 @@
      "id": "money.dscr",
      "label": "Debt-service coverage at current rates",
      "outcome": "interim, likely understated",
-     "value": 0.46482224073805206,
+     "value": 0.46480211635745183,
      "units": "ratio",
      "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21). Green line = the agency conventional minimum, which the federal banking agencies' credit risk retention rule sets as a debt coverage ratio of 1.25 or more for a qualifying multifamily property loan (five or more units), 12 CFR 43.17, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml (read 2026-10-21). Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 1.25; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md).",
@@ -5022,7 +5022,7 @@
      "id": "money.ltv",
      "label": "Loan needed against appraised value",
      "outcome": "interim, likely understated",
-     "value": 0.7013231518083107,
+     "value": 0.7014076409185941,
      "units": "share of appraised value",
      "lens_band": null,
      "source": "Red line = the supervisory maximum for construction lending on multifamily property, 80% of value: the federal banking agencies' real estate lending guidelines, 12 CFR Part 34, Subpart D, Appendix A, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml (read 2026-10-21); the same table gives 85% for improved property, and the credit risk retention rule's own limit for qualifying commercial real estate loans is 65% (12 CFR 43.17), a different test. Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-21). The green line is max_ltv (judgment, below the maximums).",
@@ -5044,7 +5044,7 @@
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
      "outcome": "interim, uncolored",
-     "value": 0.9671729847186191,
+     "value": 0.9671855343858097,
      "units": "ratio",
      "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
@@ -5066,7 +5066,7 @@
      "id": "builder.margin",
      "label": "Return against the hurdle rate",
      "outcome": "interim, likely understated",
-     "value": -5.333980102055096,
+     "value": -5.3341901812489185,
      "units": "percentage points",
      "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
@@ -5077,7 +5077,7 @@
      "id": "builder.value_gap",
      "label": "Cost against value",
      "outcome": "interim, uncolored",
-     "value": -0.06490127659763498,
+     "value": -0.0647886232010819,
      "units": "share of value",
      "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
@@ -5121,7 +5121,7 @@
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
      "outcome": "interim, uncolored",
-     "value": 0.054865506329113925,
+     "value": 0.054778481012658226,
      "units": "share of the recent pace",
      "lens_band": null,
      "source": "Labeled judgment.",
@@ -5336,17 +5336,17 @@
     "label": "SB 1346 (all ADU types)",
     "homes_added": {
      "p10": {
-      "value": 4053,
+      "value": 4050,
       "run": "pa_sb1346",
       "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p10"
      },
      "p50": {
-      "value": 6935,
+      "value": 6924,
       "run": "pa_sb1346",
       "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p50"
      },
      "p90": {
-      "value": 11416,
+      "value": 11389,
       "run": "pa_sb1346",
       "pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p90"
      }
@@ -5378,7 +5378,7 @@
        {
         "district": "026",
         "homes_p50": {
-         "value": 107,
+         "value": 106,
          "run": "pa_sb1346",
          "pointer": "/district_increments/lower/25/homes_added_five_year/adu_all_types/homes_added_five_year/p50"
         }
@@ -5425,7 +5425,7 @@
        {
         "district": "044",
         "homes_p50": {
-         "value": 401,
+         "value": 400,
          "run": "pa_sb1346",
          "pointer": "/district_increments/upper/43/homes_added_five_year/adu_all_types/homes_added_five_year/p50"
         }
@@ -5433,7 +5433,7 @@
        {
         "district": "010",
         "homes_p50": {
-         "value": 318,
+         "value": 317,
          "run": "pa_sb1346",
          "pointer": "/district_increments/upper/9/homes_added_five_year/adu_all_types/homes_added_five_year/p50"
         }
@@ -5441,7 +5441,7 @@
        {
         "district": "006",
         "homes_p50": {
-         "value": 314,
+         "value": 313,
          "run": "pa_sb1346",
          "pointer": "/district_increments/upper/5/homes_added_five_year/adu_all_types/homes_added_five_year/p50"
         }
@@ -5472,7 +5472,7 @@
     "beneficiaries_note": "not estimated in this version",
     "limits": [
      "Counts single-family detached lots only: rowhouse, twin and other attached single-family lots, which ADU bills such as HB 2186 also cover, are not eligible ADU lots in the model (understates, most in Philadelphia and Pittsburgh). House floor areas are not in the model, so a limit tied to the house's size (HB 2186: half the house) is not applied (overstates on small houses). The ADU-types variant reuses the benchmark's hazard multipliers and, outside California, its transfer factor (unexamined).",
-     "All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175).",
+     "All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175).",
      "Market: limited.",
      "Money: interim basis.",
      "Builder: interim basis."

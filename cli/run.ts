@@ -189,6 +189,8 @@ import {
   hasDocumentedFees,
   type FeeClass,
   type FeePool,
+  aduTypesOnOneLedger,
+  checkAduLedgerOnRealInputs,
 } from "../model/index.ts";
 import { leverRentPrice, leversInRun as leversInRunOf, type LeverEvidence } from "./rent-price-levers.ts";
 
@@ -240,6 +242,11 @@ const { values } = parseArgs({ options: {
   // Which components a city's with-reform 2–4 total includes (default both): a reform without a parking change
   // (Grand Rapids) leaves parking out.
   "place-components": { type: "string", default: "missing_middle,parking" },
+  // D-288 (Phase B): with --place-structure 2-4 and both components, also report the package on the shared-lot rules
+  // (P2.1 J5: middle projects in a package with the parking repeal price market parking) as a labelled diagnostic block;
+  // the with-reform total and every other figure are unchanged, so registered retrocast records reproduce as before.
+  // No default, so a run without it records nothing new (panel flags and the sensitivity cache key stay as before).
+  "shared-lots-diagnostic": { type: "boolean" },
   // D-275 (A3): a fresh case whose as-of California ADU table is truncated_current (D-255) runs without the ADU
   // component (cli/fresh-no-adu.ts); stamped in the run's provenance and part of the run ID.
   "fresh-without-adu": { type: "boolean", default: false },
@@ -536,6 +543,7 @@ if (values["office-conversion"] !== undefined && (values.place || values["as-of"
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
+if (values["shared-lots-diagnostic"] && (values["place-structure"] !== "2-4" || !["missing_middle", "parking"].every((x) => values["place-components"]!.split(",").includes(x)))) throw new Error("--shared-lots-diagnostic: with --place-structure 2-4 and both missing_middle and parking (D-288)");
 if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
 let SETTINGS: Settings = { status: "production" }; // D-252: set once the assumptions and pins are read
@@ -1499,8 +1507,8 @@ async function main(): Promise<void> {
   const aduCredit = (p: Draws, D: number, env?: ScenEnv) => env ? { riskPremium: get(p, "risk_premium_small_builder"), constructionSpread: get(p, "construction_rate_spread") } : calibrationCreditFor(D);
   // env (E-135): the downturn stress for ADU, missing middle and TOD; parking and fees never take it (baseline homes).
   const scenarios = (p0: Draws, D: number, baseCY: Float64Array[][], env?: ScenEnv) => { const p = p0; let q0: Draws | undefined; const qOf = () => (q0 ??= env ? env.credit(p0) : p0); return {
-    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(q), localLaw: localAduLaw(q), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(q), calibrationCredit: aduCredit(p0, D, env), priorRate: usePrior ? { urban: get(q, priorIds.urban), "not urban": get(q, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(q), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })); }),
-    middle: () => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(q), rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })); }),
+    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(q), localLaw: localAduLaw(q), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(q), calibrationCredit: aduCredit(p0, D, env), priorRate: usePrior ? { urban: get(q, priorIds.urban), "not urban": get(q, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(q), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...(ADU_ALL ? { captureLedgerInputs: true } : {}), ...extra })); }),
+    middle: (o: { marketParking?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(q), rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift, ...(MARKET_PARKING || o.marketParking ? { marketParking: true } : {}) })); }),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feesPerHome: countyFees(p) })),
     tod: (homes = todHomes, market = true) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: q, anchor: market ? todAnchor : undefined, treasury10y, rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift })); }),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
@@ -1892,13 +1900,29 @@ async function main(): Promise<void> {
       priorRate: usePrior ? { urban: get(typesParams, priorIds.urban), "not urban": get(typesParams, priorIds["not urban"]) } : undefined,
       variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
         lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: normalizedAduShares(params)[`adu_types_share_${k}`], needsYardRoom: k === "attached" },
+      ...(ADU_ALL ? { captureLedgerInputs: true } : {}),
     })));
   };
   const aduTypes = !typesAllowed ? [] : timed("adu other types", () => runTypes(SC_ENV));
-  // D-175 (--adu-headline all_types): every ADU type, summed draw by draw per county and year.
-  const sumAllTypes = (det: ReturnType<typeof main.adu>, types: typeof aduTypes) =>
-    summarize("adu_all_types", years, contexts, det.countyYearDraws!.map((cy, i) => cy.map((yd, h) => Float64Array.from(yd, (x, d) => x + types.reduce((t, r) => t + r.countyYearDraws![i]![h]![d]!, 0)))), draws,
-      ["All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175)."]);
+  // D-175 (--adu-headline all_types): every ADU type in one package. Phase B (D-288): the types share one lot ledger per
+  // county and draw (model/src/siteInventory.ts aduTypesOnOneLedger: one ADU per lot, each type at its own production
+  // rate, no payoff ranking), so a lot is counted once; until D-288 the types were summed draw by draw.
+  let phaseBChecked = false;
+  const sumAllTypes = (det: ReturnType<typeof main.adu>, types: typeof aduTypes) => {
+    const parts = [{ name: "detached", r: det }, ...types.map((r) => ({ name: r.scenario, r }))];
+    if (parts.some((p) => !p.r.ledgerInputs)) throw new Error("--adu-headline all_types: ledger inputs missing (captureLedgerInputs)");
+    const shared = aduTypesOnOneLedger(parts.map((p) => ({ name: p.name, inputs: p.r.ledgerInputs! })), years.length, draws);
+    // D-288 check on the run's real inputs (off unless GLASSBOX_PHASEB_CHECK names an output file): P2.1 properties per county on the first 200 draws.
+    const checkOut = process.env.GLASSBOX_PHASEB_CHECK;
+    if (checkOut && !phaseBChecked) {
+      phaseBChecked = true;
+      const res = checkAduLedgerOnRealInputs(parts.map((p) => ({ name: p.name, inputs: p.r.ledgerInputs!, standaloneCountyYear: p.r.countyYearDraws! })), years.length, Array.from({ length: Math.min(200, draws) }, (_, d) => d));
+      writeFileSync(checkOut, JSON.stringify({ state: stateFips, draws_checked: Math.min(200, draws), counties: contexts.length, ...res }, null, 1) + "\n");
+    }
+    const res = summarize("adu_all_types", years, contexts, contexts.map((_, i) => years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => parts.reduce((t, p) => t + shared.get(p.name)![i]![h]![d]!, 0)))), draws,
+      ["All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175)."]);
+    return { ...res, parts: Object.fromEntries(parts.map((p) => [p.name, summarize(`adu_all_types_${p.name}`, years, contexts, shared.get(p.name)!, draws)])) };
+  };
   if (ADU_ALL && !aduTypes.length) throw new Error("--adu-headline all_types needs the ADU-types variant, which is not run as of a past date");
   const aduAll = ADU_ALL ? sumAllTypes(adu, aduTypes) : undefined;
   const otherTypesDraws = Float64Array.from({ length: draws }, (_, d) => aduTypes.reduce((t, r) => t + r.stateTotalDraws[d]!, 0));
@@ -2150,7 +2174,19 @@ async function main(): Promise<void> {
           with_reform_total: roundQ(wrS),
         };
       }
+      // D-288 (Phase B) diagnostic: the same package on the shared-lot rules. Parking acts on baseline homes and middle
+      // housing on lots, so no lot is counted twice; the rule that changes is J5: middle projects in the package price
+      // market parking. Reported beside the record's figures, never in place of them.
+      let sharedDiag: Record<string, unknown> | undefined;
+      if (values["shared-lots-diagnostic"] && comps.has("missing_middle") && comps.has("parking")) {
+        const mk = MARKET_PARKING ? middle : main.middle({ marketParking: true });
+        const mkGross = Float64Array.from(mk.grossNetOfSubstitutionCountyTotalDraws[ci]!, (x) => x * share);
+        const wr = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + mkGross[d]! + parkingPlace[d]!);
+        sharedDiag = { label: "diagnostic (D-288, Phase B): not the registered record, not scored", rule: "P2.1 shared-lot rules, J5: middle housing in a package with the parking repeal prices market parking; lots counted once (parking acts on baseline homes, middle housing on lots)",
+          missing_middle_gross_units_added: roundQ(mkGross), parking_uplift_units: roundQ(parkingPlace), with_reform_five_year_total: roundQ(wr) };
+      }
       structureOut = {
+        ...(sharedDiag ? { shared_lots_diagnostic: sharedDiag } : {}),
         ...(placeScoreYears ? { score_years: placeScoreYears } : {}),
         structure: "units in 2–4 unit buildings (BPS units_2 + units_34)",
         baseline_range_basis: p24 ? "back-test errors of other cities' 2–4 unit series (refit)" : "county-type errors (no city back-test in this run)",
@@ -2800,7 +2836,7 @@ async function main(): Promise<void> {
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
-  const drawFlags = (NO_ADU.on ? " --fresh-without-adu" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
+  const drawFlags = (NO_ADU.on ? " --fresh-without-adu" : "") + (values["shared-lots-diagnostic"] ? " --shared-lots-diagnostic" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "");
@@ -2957,8 +2993,10 @@ async function main(): Promise<void> {
       all_types_five_year_total: { ...roundRange(range(allTypesDraws)), note: "detached benchmark + other types, summed draw by draw" },
     } } : { adu_types_variant: { status: "not run as of a past date: the type shares are post-2017 evidence (set them in the case overlay to run it)" } }),
     ...(aduAll ? { adu_all_types_scenario: { ...scenarioJson(aduAll), label: "All ADU types (detached + garage conversions + interior conversions + attached additions)", decision: "D-175",
-      parts: { detached: roundRange(adu.state.total), ...Object.fromEntries(aduTypes.map((r) => [r.scenario, roundRange(r.state.total)])) },
-      method: "The ADU benchmark (detached, at least 600 sq ft) plus the ADU-types variant (D-076, E-053), summed draw by draw per county and year. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum counts each type once. Sensitivity panel and decisive assumption: the detached benchmark's.",
+      parts: Object.fromEntries(Object.entries(aduAll.parts).map(([k, r]) => [k, roundRange(r.state.total)])),
+      parts_on_shared_lots: Object.fromEntries(Object.entries(aduAll.parts).map(([k, r]) => [k, { five_year_total: totalQ(r.state.total, r.stateTotalDraws) }])), // D-292: with the draws' quantiles, like every published line
+      parts_standalone: { detached: roundRange(adu.state.total), ...Object.fromEntries(aduTypes.map((r) => [r.scenario, roundRange(r.state.total)])), note: "each type run alone (its own lots), for comparison; the package does not add these" },
+      method: "The ADU benchmark (detached, at least 600 sq ft) and the ADU-types variant (D-076, E-053) on one shared lot ledger per county and draw (D-288, Phase B; model/src/siteInventory.ts): every lot is counted once and takes at most one ADU; each type keeps its own production rate and competes for the untouched lots it can use (detached and attached additions on lots with room, conversions on the share of eligible lots where each is possible, independent of room and of each other), with no payoff ranking. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so each type is counted once. Until D-288 the types were summed draw by draw (D-175). Sensitivity panel and decisive assumption: the detached benchmark's.",
       limits: "Counts single-family detached lots only: rowhouse, twin and other attached single-family lots, which ADU bills such as HB 2186 also cover, are not eligible ADU lots in the model (understates, most in Philadelphia and Pittsburgh). House floor areas are not in the model, so a limit tied to the house's size (HB 2186: half the house) is not applied (overstates on small houses). The ADU-types variant reuses the benchmark's hazard multipliers and, outside California, its transfer factor (unexamined)." } } : {}),
     ...(exclusionOut ? { excluded_places: exclusionOut } : {}),
     ...(localTowns && TRACKER ? { local_implementation: {
@@ -3032,7 +3070,7 @@ async function main(): Promise<void> {
       coverage_rule: SINGLE_STAIR_VARIANTS[stair.variant].coverage, target: "homes in small apartment buildings (10-29 homes) that pencil once the second stair is dropped",
       channels_five_year: { cost: roundRange(stair.costChannel.state.total), small_lots: roundRange(stair.smallLotChannel.state.total) },
       possible_additional_effect: { label: "possible additional effect, evidence limited", channel: "site feasibility: small lots that become usable for a 4-6 story building with one stair",
-        five_year: roundRange(stair.smallLotChannel.state.total), cost_plus_site_feasibility_five_year: roundRange(stair.state.total), evidence_grade: "limited",
+        five_year: totalQ(stair.smallLotChannel.state.total, stair.smallLotChannel.stateTotalDraws), cost_plus_site_feasibility_five_year: roundRange(stair.state.total), evidence_grade: "limited",
         basis: "judgment (ss_small_lot_gain, ss_midrise_share); not added to the headline (D-126)",
         overlap: "may overlap the missing-middle and lot-size levers on the same lots; do not add it to their results",
         by_county: contexts.map((c, i) => ({ geoid: c.geoid, five_year: roundRange(stair.smallLotChannel.counties[i]!.total) })) },

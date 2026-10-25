@@ -1,0 +1,324 @@
+{
+ "about": "Extract of the portland_rip_2020 retrocast run on today's code (the record command): diagnostic, not a published result and not a score",
+ "run_id": "d0167ed1456d",
+ "reproduce": {
+  "settings": {
+   "status": "override settings, not production",
+   "replaced": [
+    "fees_per_unit_portland",
+    "mm_hard_cost_per_unit_portland",
+    "mm_portland_rate_per_1000",
+    "mm_ramp_years",
+    "mm_share_penciling_portland",
+    "mm_units_per_project",
+    "parking_cost_per_space",
+    "parking_share_dropped",
+    "soft_cost_share",
+    "yield_dispersion"
+   ],
+   "added": [
+    "place_sf_only_share"
+   ],
+   "pinned": [],
+   "reason": "D-292_retrocast_diagnostic",
+   "decision": "D-252"
+  },
+  "command": "make setup && uv run python -m pipeline.retrocast build portland_rip_2020 && node cli/run.ts --state 41 --set horizon_start_year=2021 --set middle_max_units=4 --as-of 2020-08-11 --data-dir data/asof/portland_rip_2020 --refit validation/retrocasts/portland_rip_2020 --place 4159000 --place-county 41051 --place-structure 2-4 --override-settings \"D-292_retrocast_diagnostic\"",
+  "panel_flags": "[[\"allow-rail-only-tod\",false],[\"as-of\",\"2020-08-11\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"override-settings\",\"D-292_retrocast_diagnostic\"],[\"place\",\"4159000\"],[\"place-components\",\"missing_middle,parking\"],[\"place-county\",\"41051\"],[\"place-structure\",\"2-4\"],[\"refit\",\"validation/retrocasts/portland_rip_2020\"],[\"set\",[\"horizon_start_year=2021\",\"middle_max_units=4\"]],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"41\"],[\"without-placements-line\",false]]",
+  "model_code_sha256": "b67b851601879d76",
+  "assumptions_versions": [
+   "baseline-v1",
+   "benchmarks-v0",
+   "demographics-v2",
+   "eligibility-v3",
+   "hazards-v1",
+   "scenarios-v1",
+   "value-gap-v1",
+   "retrocast-refit-portland_rip_2020"
+  ],
+  "data_mode": "asof",
+  "data_versions": [
+   {
+    "source": "census_bps_county",
+    "version": "cut at 2019",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "e5a7331f18fd77faaf1237cf73e52d62187ab135f17953322dff5e4c9841eb0b"
+   },
+   {
+    "source": "treasury_daily_yields",
+    "version": "cut at 2019",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "eec34c29a5a0bfc03c1034336fd3cfbd08f4a1a7a1ca6429c880fac5562d154c"
+   },
+   {
+    "source": "fed_sloos_credit",
+    "version": "cut at 2019",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "3dbb3bec29a45c7e97180cffefd0c77863ee5cead6cc4d0824642b6b064515cc"
+   },
+   {
+    "source": "bls_qcew_county",
+    "version": "cut at 2018",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "2101242a5d79b0cc5ee8f11da35e789b8b16eaac6284c2aa35e9e1a8d5182208"
+   },
+   {
+    "source": "bls_laus_county",
+    "version": "cut at 2019",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "511050fc298003ffec3e298928f1569db631fb3491777c355c55531e05455568"
+   },
+   {
+    "source": "bls_ppi_residential_inputs",
+    "version": "cut at 2019",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "4db22b1dcb7b3c9da37d834de00007e235757f08b42967095002575f1ca85728"
+   },
+   {
+    "source": "hcd_apr_adu_county",
+    "version": "cut at 2018",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "4bd3d71a8230b27f6a553cfcc2f95d5f7e518499c1ca5ebd17f24256a27273c1"
+   },
+   {
+    "source": "census_gazetteer_counties",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9"
+   },
+   {
+    "source": "bts_ntm_rail_stops",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "d8d2df974e35d625f022fd03ce894b4a73dc121d3a1ab96d2c891cae09bece30"
+   },
+   {
+    "source": "hazard_flood_county",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "8cf7903ec8e9d69cfa17808c4c1acd2045301f9b9bdcf7dd3d0fd438c0eda4ec"
+   },
+   {
+    "source": "usgs_seismic_county",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "a9c331e66beaca9761506135e52bbb3c17781f9ccd49ba24c3f6f0451c56d1ac"
+   },
+   {
+    "source": "pnnl_climate_zones_county",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "fa68cd53c6bb74fbb2b740fe897114f310e437fba612206aa98a107ea91a1de9"
+   },
+   {
+    "source": "hud_mh_zones_county",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "93eb8fcb0123bc57eaeade64815859c8bc4a85b98bc987ee4e7a3e3f7c4120a3"
+   },
+   {
+    "source": "nri_county",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "1341b763d76b6c6b5d49d37735875ee84b9380216238297774e9a49ded05d01a"
+   },
+   {
+    "source": "usfs_wildfire_county",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "51888bd1e6b2a8fe70f001f7f2e4452eb3f86ad8c43bebe0fc62e3c516144f3e"
+   },
+   {
+    "source": "openfema_nfip_policies",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "e5651ed90a32abf7aaf109b4d88eec14963ab397a2259bcc8163dfcd8ebfcb08"
+   },
+   {
+    "source": "treasury_fio_homeowners_zip",
+    "version": "copied as is",
+    "fetched_at": "2026-10-17T14:27:34+00:00",
+    "table_sha256": "dbfc5420f6eee433c29e81c98115a8d9ff7714703c10e5b3176b134548d17f59"
+   },
+   {
+    "source": "census_acs5_asof",
+    "version": "ACS 2018 5-year",
+    "fetched_at": "2026-10-17T14:28:05+00:00",
+    "table_sha256": "9db61814190b39d4c538fa19013d6d82f214207397e428136bffc14c374f65a3"
+   },
+   {
+    "source": "census_acs5_asof",
+    "version": "ACS 2018 5-year (copy)",
+    "fetched_at": "2026-10-17T14:28:05+00:00",
+    "table_sha256": "9db61814190b39d4c538fa19013d6d82f214207397e428136bffc14c374f65a3"
+   },
+   {
+    "source": "census_tracts_2010",
+    "version": "2010 Gazetteer",
+    "fetched_at": "2026-10-17T14:28:06+00:00",
+    "table_sha256": "2a14335b57859dda2308d846554656ba0e99da66350174f2846ab789fcd3823e"
+   },
+   {
+    "source": "census_counties_2010",
+    "version": "as-of ACS + 2010 Gazetteer",
+    "fetched_at": "2026-10-17T14:28:08+00:00",
+    "table_sha256": "b8e863deb1727bc502d900152d4c72c7403c1687307a87b28a2079db04ac4bd4"
+   },
+   {
+    "source": "census_bps_place",
+    "version": "2000–2019",
+    "fetched_at": "2026-10-17T14:28:28+00:00",
+    "table_sha256": "e4eccb4bcba31af3a62534d9cc3d86de12659f668fdfbaff5beb335f435978cc"
+   }
+  ],
+  "optional_tables": {
+   "frequent_bus_stops": {
+    "present": false,
+    "read": false,
+    "reason": "not read in as-of runs: today's GTFS feeds postdate the cutoff"
+   }
+  },
+  "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
+ },
+ "place_structure_2_4": {
+  "structure": "units in 2–4 unit buildings (BPS units_2 + units_34)",
+  "baseline_range_basis": "back-test errors of other cities' 2–4 unit series (refit)",
+  "note": "BPS counts units in new buildings only: units created inside or added onto existing structures are excluded (Census BPS definitions), and the missing-middle benchmark models new buildings too.",
+  "baseline_five_year_total": {
+   "p10": 91,
+   "p50": 707,
+   "p90": 11192,
+   "quantiles": {
+    "p05": 19,
+    "p10": 91,
+    "p15": 173,
+    "p20": 241,
+    "p25": 369,
+    "p30": 408,
+    "p35": 439,
+    "p40": 536,
+    "p45": 608,
+    "p50": 707,
+    "p55": 939,
+    "p60": 1087,
+    "p65": 1501,
+    "p70": 1947,
+    "p75": 2227,
+    "p80": 2944,
+    "p85": 4400,
+    "p90": 11192,
+    "p95": 26808
+   }
+  },
+  "missing_middle_gross_units_added": {
+   "p10": 451,
+   "p50": 1283,
+   "p90": 2839,
+   "quantiles": {
+    "p05": 333,
+    "p10": 451,
+    "p15": 562,
+    "p20": 660,
+    "p25": 759,
+    "p30": 866,
+    "p35": 962,
+    "p40": 1071,
+    "p45": 1168,
+    "p50": 1283,
+    "p55": 1403,
+    "p60": 1537,
+    "p65": 1678,
+    "p70": 1838,
+    "p75": 2025,
+    "p80": 2262,
+    "p85": 2525,
+    "p90": 2839,
+    "p95": 3337
+   },
+   "note": "units in the new buildings, less those built anyway (already in the baseline); this enters the with-reform total"
+  },
+  "missing_middle_gross_units_all": {
+   "p10": 474,
+   "p50": 1342,
+   "p90": 2986,
+   "quantiles": {
+    "p05": 349,
+    "p10": 474,
+    "p15": 588,
+    "p20": 698,
+    "p25": 798,
+    "p30": 916,
+    "p35": 1011,
+    "p40": 1118,
+    "p45": 1227,
+    "p50": 1342,
+    "p55": 1476,
+    "p60": 1621,
+    "p65": 1765,
+    "p70": 1931,
+    "p75": 2116,
+    "p80": 2374,
+    "p85": 2643,
+    "p90": 2986,
+    "p95": 3518
+   }
+  },
+  "known_limits": "missing middle prices its projects with today's required parking (understates the bundle with the 2021 parking change); fees use the benchmark's Pennsylvania-based figures",
+  "parking_uplift_units": {
+   "p10": 3,
+   "p50": 32,
+   "p90": 453,
+   "quantiles": {
+    "p05": 1,
+    "p10": 3,
+    "p15": 5,
+    "p20": 8,
+    "p25": 11,
+    "p30": 14,
+    "p35": 17,
+    "p40": 22,
+    "p45": 27,
+    "p50": 32,
+    "p55": 41,
+    "p60": 50,
+    "p65": 62,
+    "p70": 82,
+    "p75": 113,
+    "p80": 157,
+    "p85": 237,
+    "p90": 453,
+    "p95": 1187
+   }
+  },
+  "components_in_with_reform": [
+   "missing_middle",
+   "parking"
+  ],
+  "with_reform_five_year_total": {
+   "p10": 991,
+   "p50": 2591,
+   "p90": 13765,
+   "quantiles": {
+    "p05": 762,
+    "p10": 991,
+    "p15": 1186,
+    "p20": 1361,
+    "p25": 1547,
+    "p30": 1710,
+    "p35": 1899,
+    "p40": 2120,
+    "p45": 2344,
+    "p50": 2591,
+    "p55": 2817,
+    "p60": 3080,
+    "p65": 3406,
+    "p70": 3754,
+    "p75": 4254,
+    "p80": 4987,
+    "p85": 6805,
+    "p90": 13765,
+    "p95": 29141
+   }
+  }
+ }
+}
