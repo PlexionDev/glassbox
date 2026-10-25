@@ -336,6 +336,7 @@ def test_adequacy_of_todays_catalog_for_the_response_comparison():
     assert ep["counts"]["held_out_episodes"] == {"have": 7, "need": 8} and res["pass_possible"] is False
 
 
+
 # --------------------------------------------------------------------------- the repository scan (automatic check)
 
 
