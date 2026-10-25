@@ -236,3 +236,66 @@ def test_a_crawl_delay_beyond_what_a_run_can_honour_is_refused(monkeypatch):
     monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nCrawl-delay: 3600\n")
     with pytest.raises(A.AccessRefused, match="Crawl-delay 3600"):
         A.check("https://www2.census.gov/econ/x.txt")
+
+
+SNAP = "https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems"
+
+
+@pytest.fixture()
+def _empty_archive(monkeypatch, tmp_path):
+    """No snapshot file archived yet (a fresh manifest), and download.bls.gov robots.txt as read: no rules (HTTP 404)."""
+    monkeypatch.setenv("GLASSBOX_ARCHIVE_MANIFEST", str(tmp_path / "m.json"))
+    monkeypatch.setattr(A, "_robots_text", lambda u: None)
+    return tmp_path
+
+
+def test_d296_a_listed_snapshot_file_passes_once(_empty_archive):
+    assert "D-296" in A.check(SNAP)
+    assert {u.rsplit("/", 1)[1] for u in A.BLS_SNAPSHOT_FILES} == {
+        "cu.txt", "cu.series", "cu.data.1.AllItems", "cu.data.12.USHousing", "wp.txt", "wp.series", "wp.data.18.SpecialIndexes"}
+
+
+def test_d296_an_archived_snapshot_file_is_refused(_empty_archive, monkeypatch):
+    from pipeline import release_archive
+    monkeypatch.setattr(release_archive, "load", lambda path=None: {"releases": [
+        {"source_id": A.BLS_SNAPSHOT_SOURCE, "url": SNAP, "sha256": "ab" * 32}]})
+    with pytest.raises(A.AccessRefused, match="one fetch only"):
+        A.check(SNAP)
+
+
+def test_d296_the_committed_snapshot_is_locked():
+    """Every listed file is archived in the committed manifest, so none can be fetched again."""
+    for u in A.BLS_SNAPSHOT_FILES:
+        assert A.bls_snapshot_archived(u), u
+        with pytest.raises(A.AccessRefused, match="one fetch only"):
+            A.check(u)
+
+
+def test_d296_a_different_cu_file_is_refused(_empty_archive):
+    for bad in ("https://download.bls.gov/pub/time.series/cu/cu.data.0.Current",
+                "https://download.bls.gov/pub/time.series/cu/cu.data.2.Summaries",
+                "https://download.bls.gov/pub/time.series/cu/",
+                SNAP + "?x=1", SNAP.replace("https://", "http://")):
+        with pytest.raises(A.AccessRefused):
+            A.check(bad)
+
+
+def test_d296_other_bls_paths_are_refused(_empty_archive):
+    for bad in ("https://download.bls.gov/pub/time.series/wp/wp.data.0.Current",
+                "https://download.bls.gov/pub/time.series/pc/pc.series",
+                "https://download.bls.gov/pub/time.series/la/la.data.0.CurrentU",
+                "https://www.bls.gov/cpi/", "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+                "https://www.bls.gov/pub/time.series/cu/cu.data.1.AllItems"):
+        with pytest.raises(A.AccessRefused):
+            A.check(bad)
+
+
+def test_d296_qcew_still_passes(_empty_archive):
+    assert "D-217" in A.check("https://data.bls.gov/cew/data/api/2024/a/industry/2361.csv")
+    assert "D-217" in A.check("https://data.bls.gov/cew/data/files/1995/csv/1995_annual_singlefile.zip")
+
+
+def test_d296_robots_still_apply_to_the_snapshot_files(_empty_archive, monkeypatch):
+    monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nDisallow: /pub/\n")
+    with pytest.raises(A.AccessRefused, match="disallowed"):
+        A.check(SNAP)
