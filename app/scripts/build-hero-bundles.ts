@@ -4,8 +4,8 @@
  * What: medians and 80% ranges copied from existing freeze-3 run files, each with its run ID, the run file's SHA-256
  *       and the JSON Pointer it was read at:
  *         - baselines: the current-law five-year baseline of every state and DC: for a state with a published
- *           production run (docs/generated/runs/<abbr>.json and its answer bundle: Pennsylvania, New Hampshire) that
- *           run, so a state shows one number across the app; for every other state the A13 all-states runs at
+ *           production run (docs/generated/runs/<abbr>.json; Pennsylvania and New Hampshire with their answer bundles,
+ *           the others from pipeline/hero_baselines.py) that run; for a state without one the A13 all-states runs at
  *           model-freeze-3 (outputs/all_states/run_<code>.json; D-284). These are the all-states check runs:
  *           `cli/run.ts --live` (1,000 simulated futures each, cli/run.ts LIVE_DRAWS), not the production count
  *           (5,000, assumptions/baseline.yaml), so they are labelled as such wherever they are shown;
@@ -92,10 +92,11 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
     // A state with a published production run (committed run extract and answer bundle) shows that: one number per state.
     const pub = `docs/generated/runs/${s.abbr.toLowerCase()}.json`;
     const bundleRel = `app/public/bundles/${s.abbr.toLowerCase()}/answers.json`;
-    if (existsSync(join(ROOT, pub)) && existsSync(join(ROOT, bundleRel))) {
-      const run = openRun(`published_${s.abbr}`, pub, 5000, "published production run (committed run extract; the state's answer bundle shows the same baseline)", true);
+    if (existsSync(join(ROOT, pub))) {
+      const run = openRun(`published_${s.abbr}`, pub, 5000, "published production run (committed run extract, 5,000 draws)", true);
       const q = pointer(run, ptr) as Quant;
-      if (!eq(q3(q), q3(parseAnswers(readRel(bundleRel)).context.baseline_five_year))) throw new Error(`${pub}: baseline differs from ${bundleRel}`);
+      if (existsSync(join(ROOT, bundleRel)) && !eq(q3(q), q3(parseAnswers(readRel(bundleRel)).context.baseline_five_year))) throw new Error(`${pub}: baseline differs from ${bundleRel}`);
+      years = run.forecast_years as number[];
       baselines.push({ abbr: s.abbr, name: s.name, run: `published_${s.abbr}`, pointer: ptr, ...q3(q) });
       continue;
     }
@@ -107,7 +108,8 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
     years = run.forecast_years as number[];
     baselines.push({ abbr: s.abbr, name: s.name, run: `all_states_${s.abbr}`, pointer: ptr, ...q3(pointer(run, ptr) as Quant) });
   }
-  verification.push(`Baselines: ${baselines.filter((b) => b.run.startsWith("published_")).map((b) => b.abbr).join(" and ")} from their published production runs (5,000 draws, equal to their answer bundles); the other ${baselines.filter((b) => b.run.startsWith("all_states_")).length} from the all-states check runs (1,000 draws), labelled.`);
+  const checkRuns = baselines.filter((b) => b.run.startsWith("all_states_")).map((b) => b.abbr);
+  verification.push(`Baselines: ${baselines.length - checkRuns.length} from published production runs (5,000 draws; PA and NH equal to their answer bundles)${checkRuns.length ? `; ${checkRuns.join(", ")} from the all-states check runs (1,000 draws), labelled` : ""}.`);
 
   // ---- PA counties from the bill runs behind the committed bundle, verified first
   const pa: AnswersFile = parseAnswers(readRel("app/public/bundles/pa/answers.json"));

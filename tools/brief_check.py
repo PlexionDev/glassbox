@@ -584,11 +584,16 @@ def hero_problems(root: Path) -> tuple[list[str], int]:
             probs.append(f"{rel}: run {key} lacks path, run_id or sha256")
     for b in doc.get("baselines", []):
         check(f"baseline {b['abbr']}", b["run"], b["pointer"], b)
-        bundle = root / f"app/public/bundles/{b['abbr'].lower()}/answers.json"
-        if bundle.is_file():  # a state with a published bundle shows its published baseline, from a committed run
-            q = json.loads(bundle.read_text())["context"]["baseline_five_year"]
-            if not runs.get(b["run"], {}).get("committed") or [b["p10"], b["p50"], b["p90"]] != [q["p10"], q["p50"], q["p90"]]:
-                probs.append(f"{rel}: baseline {b['abbr']} is not its published run's ({bundle.relative_to(root)})")
+        pub = f"docs/generated/runs/{b['abbr'].lower()}.json"
+        if (root / pub).is_file():  # a state with a published run shows that run's baseline (Paul, 2026-10-25)
+            rec = runs.get(b["run"], {})
+            if not rec.get("committed") or rec.get("path") != pub:
+                probs.append(f"{rel}: baseline {b['abbr']} does not cite its published run {pub}")
+            bundle = root / f"app/public/bundles/{b['abbr'].lower()}/answers.json"
+            if bundle.is_file():
+                q = json.loads(bundle.read_text())["context"]["baseline_five_year"]
+                if [b["p10"], b["p50"], b["p90"]] != [q["p10"], q["p50"], q["p90"]]:
+                    probs.append(f"{rel}: baseline {b['abbr']} differs from {bundle.relative_to(root)}")
     pa = json.loads((root / "app/public/bundles/pa/answers.json").read_text())
     for bill, entry in doc.get("counties", {}).get("PA", {}).items():
         choice = next((c for c in pa["choices"] if c["id"] == bill), None)

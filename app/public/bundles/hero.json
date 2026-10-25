@@ -11,245 +11,275 @@
   2031
  ],
  "runs": {
-  "all_states_AK": {
-   "path": "all_states/run_02.json",
+  "published_AK": {
+   "path": "docs/generated/runs/ak.json",
    "run_id": "d7b54594f244",
-   "sha256": "cad127d968c36dadc090c01999d481e21cb9a0fa924e01b1ad3c96c9c540954d",
-   "bytes": 2180067,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "e4beb12b0dba36fae6a46b82fa313d2fe48252db8c990dce133a58c7ca101b73",
+   "bytes": 10298,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_AL": {
-   "path": "all_states/run_01.json",
+  "published_AL": {
+   "path": "docs/generated/runs/al.json",
    "run_id": "1f42c93bc794",
-   "sha256": "e6134719521f8322e3acb3e65f82955133c6f2a6d42e7fe0b9f1539b76121e0c",
-   "bytes": 5515051,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "553440eb8073ae849a50f47777637f7a9a61d6bedd2f77d8d72ab532d4907094",
+   "bytes": 10305,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_AR": {
-   "path": "all_states/run_05.json",
+  "published_AR": {
+   "path": "docs/generated/runs/ar.json",
    "run_id": "555e8bc3d3b8",
-   "sha256": "ee8f2bb62ef00a0ded48df02e0b1a3cd091198fc6ad20bcb419fbb855b182b06",
-   "bytes": 5584542,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "443f0544944690e6e89efd32bf218ae10b55ad48739e4ba0b6bb77502e4119ff",
+   "bytes": 10304,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_AZ": {
-   "path": "all_states/run_04.json",
+  "published_AZ": {
+   "path": "docs/generated/runs/az.json",
    "run_id": "bdd7ee9a8957",
-   "sha256": "b581f0f1bdee64aa2b04219046487361f55f11416fcd56ed0923b66c8dfe06a0",
-   "bytes": 1965416,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "509a83fe8ea02a726eb5ff15932e9f9487dce4cc66abb06f8597b1a83de9b70b",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_CA": {
-   "path": "all_states/run_06.json",
+  "published_CA": {
+   "path": "docs/generated/runs/ca.json",
    "run_id": "03fdda4cf301",
-   "sha256": "48507bc104d373cd9aa4906ed16db8fb72c68c1c0eb749a535cd593da302fb4f",
-   "bytes": 4802598,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "f061dbb4380f33d0027d517cc13faa0b1c248b41cc42c826671e3ac96bc2291b",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_CO": {
-   "path": "all_states/run_08.json",
+  "published_CO": {
+   "path": "docs/generated/runs/co.json",
    "run_id": "c0628931fdc2",
-   "sha256": "5f2a93bce9f0c2b89fabb57ee3b894bb12958e88432dd7557e18cffe53714482",
-   "bytes": 4544796,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "024c60f23fa8ecf3a3fe1fb0a9b1111d27e599ba45d53eb448dcf71039f08ea4",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_CT": {
-   "path": "all_states/run_09.json",
+  "published_CT": {
+   "path": "docs/generated/runs/ct.json",
    "run_id": "2efa228b58dd",
-   "sha256": "91e01f42b1608a23a1138469b94aae0b84b66bc93b910975451e4ec9372f81fe",
-   "bytes": 4563340,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "48d99fa591a1e384c433c96ad2373385f2b007d4a46f03b1ced6c9e554d3bd34",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_DC": {
-   "path": "all_states/run_11.json",
+  "published_DC": {
+   "path": "docs/generated/runs/dc.json",
    "run_id": "b7bb8b7aca15",
-   "sha256": "f54789415077137d5b2afd5074d367e9e91e7f1839e17fe4ac3907eb3d4eacd3",
-   "bytes": 312341,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "3887e75e6f799867661e0fe5fe541c2b50ca05b96dc21e44ce9c217e1e1bd865",
+   "bytes": 10299,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_DE": {
-   "path": "all_states/run_10.json",
+  "published_DE": {
+   "path": "docs/generated/runs/de.json",
    "run_id": "5bd32109602f",
-   "sha256": "1c649fe898043526581f18f479b4cab5969b498a9d6e6d3d28b97033a3ec06d1",
-   "bytes": 1580363,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "fe591b92d0f055ad8397b037f5bc212c4e0b60680f407c8942b2101e79c0e241",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_FL": {
-   "path": "all_states/run_12.json",
+  "published_FL": {
+   "path": "docs/generated/runs/fl.json",
    "run_id": "05dec05f7e15",
-   "sha256": "cb5003cf03e0438e09af6e54a18b441f2a879fe844b2b03341a551bf0f93490a",
-   "bytes": 6004891,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "a8c67ca2740a9b29fbe6eb32f55132e7f3e076fb1b8744fca8cfc98c356e38a2",
+   "bytes": 10309,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_GA": {
-   "path": "all_states/run_13.json",
+  "published_GA": {
+   "path": "docs/generated/runs/ga.json",
    "run_id": "a7ee603638e1",
-   "sha256": "6f597953ee747d00f86dcc72debe4e62d2827c00d2eceeef0d8b24ddca0798ae",
-   "bytes": 10631321,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "0e9058ca304a918ab905cb22e2256212c0b001a3ea8f4cb89256049daa214301",
+   "bytes": 10308,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_HI": {
-   "path": "all_states/run_15.json",
+  "published_HI": {
+   "path": "docs/generated/runs/hi.json",
    "run_id": "40a1f84f38ae",
-   "sha256": "dc5e8233fa04f88d94fccbcb808b2891da486ca046555fdb6ee96cd497e31c08",
-   "bytes": 1923631,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "d07dde238aaf46c361ce3c0509154e457d1ec61b690c579c13d13dcfb1c7d27f",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_IA": {
-   "path": "all_states/run_19.json",
+  "published_IA": {
+   "path": "docs/generated/runs/ia.json",
    "run_id": "fe18b1f413df",
-   "sha256": "39d78f8b6d786759ffa2d7ef59151320a4045302a0093d231f1a10949c20b131",
-   "bytes": 6828390,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "9de6f07fe69af836ccf047d15a71275c8b8e59c1f9c46ee19969d84a07e951e4",
+   "bytes": 10303,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_ID": {
-   "path": "all_states/run_16.json",
+  "published_ID": {
+   "path": "docs/generated/runs/id.json",
    "run_id": "57db57c9ae4b",
-   "sha256": "8605c23ab5da9c501aacdfee3abd0ab1f49bc04bd1b724282f111ca9d2880be9",
-   "bytes": 3178530,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "327d768b4ec56b713c3de87cc205871b71322afa6682a31d7e47d734529280e0",
+   "bytes": 10305,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_IL": {
-   "path": "all_states/run_17.json",
+  "published_IL": {
+   "path": "docs/generated/runs/il.json",
    "run_id": "275e2eb98891",
-   "sha256": "69d0c878e012a40f3dff1a8c47f4b0b3bb0695236012c6ef252a94294a20f7d6",
-   "bytes": 7403836,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "41225827e06542bfb81bae445bff9015f55529f9639ab0367d0ebe774b77974a",
+   "bytes": 10305,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_IN": {
-   "path": "all_states/run_18.json",
+  "published_IN": {
+   "path": "docs/generated/runs/in.json",
    "run_id": "8151c9f315a0",
-   "sha256": "362d22a47bda28c48c76c7186b810a605b19df7803631e741fef671465333ae2",
-   "bytes": 6559506,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "27301b82b843470514a2c74af45f39174b902188e927b683b043318194730b6f",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_KS": {
-   "path": "all_states/run_20.json",
+  "published_KS": {
+   "path": "docs/generated/runs/ks.json",
    "run_id": "0470d00813a1",
-   "sha256": "ec1df4de0469288f2799d20102507d0bac419c008d274acb8810138e377aac94",
-   "bytes": 7252271,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "753f4d539314a21c28b819414e3e31b368cd4f3b9cd1e1ca923411b73be3a93f",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_KY": {
-   "path": "all_states/run_21.json",
+  "published_KY": {
+   "path": "docs/generated/runs/ky.json",
    "run_id": "4e867a849a87",
-   "sha256": "5403d1946eadc532bd7ce23c1c21e6eea21889655891f552c10b37f4c42f4944",
-   "bytes": 6349945,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "6112d6ae1337809030c2e4c69e0a1973cf00da2cdc976e3a272f14675cead53f",
+   "bytes": 10304,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_LA": {
-   "path": "all_states/run_22.json",
+  "published_LA": {
+   "path": "docs/generated/runs/la.json",
    "run_id": "323a2c85a8bb",
-   "sha256": "6dd573445bfc8bdf4f214120f1964a7e6110224d25cb2bca971a67ef7f6e5214",
-   "bytes": 5494566,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "02e64941ff3b94d91185a6e51700d399b2fb9b707f9989cf018cc91f440e7fc2",
+   "bytes": 10304,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_MA": {
-   "path": "all_states/run_25.json",
+  "published_MA": {
+   "path": "docs/generated/runs/ma.json",
    "run_id": "8bebd500f16d",
-   "sha256": "ff0da99db316448288c47a38fc43b56c69b10dc588a85308b46815098b278f90",
-   "bytes": 5080356,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "860eeb4d07d125b72ea2f06483bad26b82bdabaa9a410add191a48df43b2acd3",
+   "bytes": 10303,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_MD": {
-   "path": "all_states/run_24.json",
+  "published_MD": {
+   "path": "docs/generated/runs/md.json",
    "run_id": "6afda8feaea5",
-   "sha256": "8001871a7ce2c7212671946a8c5dbdbfa69cde62c191f557633a8fcedd67f9ab",
-   "bytes": 3553815,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "362b96129a2b030a3781c358919eb9aa614f8f344ddcc4849b484f4fa632fba2",
+   "bytes": 10304,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_ME": {
-   "path": "all_states/run_23.json",
+  "published_ME": {
+   "path": "docs/generated/runs/me.json",
    "run_id": "ef6ba274fc7b",
-   "sha256": "8e2dff37ca67315000479b0950c67a9a536a28a9669a4b9b4c8abcceb10ad87c",
-   "bytes": 4810729,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "d3b12e0b03e40f22d8cbbf0f80f975f291bcdc2f45486e7e581607be4255eae4",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_MI": {
-   "path": "all_states/run_26.json",
+  "published_MI": {
+   "path": "docs/generated/runs/mi.json",
    "run_id": "53ebfe4fa717",
-   "sha256": "c46519ddd0d974a72e800b2a0a6d2c055b3fe98db1e0c423239b5ff548eba0bb",
-   "bytes": 6342971,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "c5c7a2d2880a40db25602a94ba55f8d38f036a0a71ea5acd0f63df2061fa088b",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_MN": {
-   "path": "all_states/run_27.json",
+  "published_MN": {
+   "path": "docs/generated/runs/mn.json",
    "run_id": "5fc6e6a6c2c4",
-   "sha256": "d241c8293955cc92b441bd9ca83d4fef0763e218e71ccd4cb372e1f973c5ca14",
-   "bytes": 7577675,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "b887b8b9e1113b54d966c13a5dc04d217476beec36faba934bce7c0bc9ac5400",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_MO": {
-   "path": "all_states/run_29.json",
+  "published_MO": {
+   "path": "docs/generated/runs/mo.json",
    "run_id": "4a053fd1476c",
-   "sha256": "e438ee4e4525431eb76f81755829f8c0b1025b6a6574fef358e94c84e37b4152",
-   "bytes": 8319173,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "18c74a6affdd9f44d6731cf3aa8da7a1a0dac02239c726b7998174ce50a22f5c",
+   "bytes": 10305,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_MS": {
-   "path": "all_states/run_28.json",
+  "published_MS": {
+   "path": "docs/generated/runs/ms.json",
    "run_id": "3a7b47c80327",
-   "sha256": "0ccb0f0ae5d2e459628f79579e0e3696d69d7c49cc9a1e37c848c4a7eae83c88",
-   "bytes": 6652238,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "e4c0dbf62727fba6cb4501a7e7346ca716bd7218a219b76a6725083ad89cc3fd",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_MT": {
-   "path": "all_states/run_30.json",
+  "published_MT": {
+   "path": "docs/generated/runs/mt.json",
    "run_id": "688b5da93f6f",
-   "sha256": "fa87d4270f8ccffa93354b9fbf799d04af7dae9e5b3118e87e6b72018f1db1c4",
-   "bytes": 4979688,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "f08d5ea0db1a678da49090c78cbeac1f9c497ffbfc4605a50f9088f549ec9f72",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_NC": {
-   "path": "all_states/run_37.json",
+  "published_NC": {
+   "path": "docs/generated/runs/nc.json",
    "run_id": "ed1cab27cbcd",
-   "sha256": "1b1ff75fe20d4536e7f7760cf97a91460783f7acccd4be23a2b6220df814a3c5",
-   "bytes": 7324189,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "71b40d6fd304bb339ec5d9884abd6f4d93872ce036eb9ef879bd1e72ddd72391",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_ND": {
-   "path": "all_states/run_38.json",
+  "published_ND": {
+   "path": "docs/generated/runs/nd.json",
    "run_id": "2d86c5efbf9f",
-   "sha256": "16fe425acbd1e2b9bc57fdef6f4cf2b5cc9a077b71febffabf6fbfb0671a6bf2",
-   "bytes": 4030060,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "cad5216a50d88f8d21ad6e5a1173b63c9d683cf41ca91159abae3adb483ffa59",
+   "bytes": 10300,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_NE": {
-   "path": "all_states/run_31.json",
+  "published_NE": {
+   "path": "docs/generated/runs/ne.json",
    "run_id": "743c7ad218d3",
-   "sha256": "805f5d1cbcdb26f35f4532d0800db6e17f5d4d6db12fd6709250dc63dcd645e7",
-   "bytes": 4096006,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "4b138fdac9633a993092e754a64c7c99a858c484f8e1ebfdbc788de603a9a0e0",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
   "published_NH": {
    "path": "docs/generated/runs/nh.json",
@@ -257,64 +287,71 @@
    "sha256": "44a27d17e6d9a0092218a87fe86c139cb8ef99bdd318170e5e0a780d34e58ccc",
    "bytes": 13726,
    "draws": 5000,
-   "basis": "published production run (committed run extract; the state's answer bundle shows the same baseline)",
+   "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
-  "all_states_NJ": {
-   "path": "all_states/run_34.json",
+  "published_NJ": {
+   "path": "docs/generated/runs/nj.json",
    "run_id": "26096fb07069",
-   "sha256": "e54ab0cc6e3d0f09323cb3c2ad5c820b77111f412212569a61e0aca404d7bcee",
-   "bytes": 2621891,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "dc3f384cc7c0b01aa25db9418e23c817ece08438ba93c6414779d174c45a7967",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_NM": {
-   "path": "all_states/run_35.json",
+  "published_NM": {
+   "path": "docs/generated/runs/nm.json",
    "run_id": "10f5e2d47062",
-   "sha256": "9bdf05dc60d6beb2ac465baf5bcf73c173425d02220517f3326deaec1ba4fee6",
-   "bytes": 3224355,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "596f249cc3057e9f4ffc5cfdc4d52e66a30d37d0f8b80b7ad4f76eb320127289",
+   "bytes": 10303,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_NV": {
-   "path": "all_states/run_32.json",
+  "published_NV": {
+   "path": "docs/generated/runs/nv.json",
    "run_id": "b6172d85f6ce",
-   "sha256": "69136511cd4ab9e1ffe1e64ca365c7bfcf5d6ac789681e617d00dc4a0365674b",
-   "bytes": 1991513,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "ac7d07e11f4288168b38e1b9f88f079599a4ffacd59323b404e690cf3afc947b",
+   "bytes": 10305,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_NY": {
-   "path": "all_states/run_36.json",
+  "published_NY": {
+   "path": "docs/generated/runs/ny.json",
    "run_id": "ab0523c4611a",
-   "sha256": "f750e8f955a66d291c65f8b87f5c15b6722929bf8a9a54e37127ab51d09a9405",
-   "bytes": 7037418,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "c90de559a936ccbf2a91808b3c487e71412ef0c8cda29067e1461d3360e423f5",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_OH": {
-   "path": "all_states/run_39.json",
+  "published_OH": {
+   "path": "docs/generated/runs/oh.json",
    "run_id": "2df3c2c6e1b9",
-   "sha256": "6ced22443a771b6d531866de977c8904b36c36c3657585e7c1e698a80d5781d8",
-   "bytes": 6041705,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "88608cd1b878d5bca9add6a797cdd51ea0ed4f846c4b16a7aa29df9e2ba24072",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_OK": {
-   "path": "all_states/run_40.json",
+  "published_OK": {
+   "path": "docs/generated/runs/ok.json",
    "run_id": "4f747844f387",
-   "sha256": "ade426adab39aebe16e16da1b219c6034845c01669c8440df0284913cb0804c6",
-   "bytes": 5954420,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "3fa0d922c39f1731e092356e67db20a4204c3b9362a04ece27a141caae16eace",
+   "bytes": 10304,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_OR": {
-   "path": "all_states/run_41.json",
+  "published_OR": {
+   "path": "docs/generated/runs/or.json",
    "run_id": "3b41896bdf32",
-   "sha256": "699c0c1455a4caa65512afd0d4607c55f80793e52cfcb0847ea632ffb498cca5",
-   "bytes": 3179016,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "f98f5aabd34b7f166c46ad3b1b805fef12f43246b1e5d582d21ef427f94905a3",
+   "bytes": 10304,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
   "published_PA": {
    "path": "docs/generated/runs/pa.json",
@@ -322,104 +359,116 @@
    "sha256": "da2855b47dda241348ca0858c05152dda17998935995a39e41085261dae2e13e",
    "bytes": 262387,
    "draws": 5000,
-   "basis": "published production run (committed run extract; the state's answer bundle shows the same baseline)",
+   "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
-  "all_states_RI": {
-   "path": "all_states/run_44.json",
+  "published_RI": {
+   "path": "docs/generated/runs/ri.json",
    "run_id": "539a7b0b6b1c",
-   "sha256": "ed40c052818b6729865da30e33eb5cfc0c2737bafad0248d77b03ca4d35d905d",
-   "bytes": 2768527,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "a7a5c842a0d00189ca5c28bd355a41cde5d67d91b7f98183b7d7cf518f9ef29d",
+   "bytes": 10299,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_SC": {
-   "path": "all_states/run_45.json",
+  "published_SC": {
+   "path": "docs/generated/runs/sc.json",
    "run_id": "167fc6a23dc0",
-   "sha256": "fa75056a2f014607f5d384fd5630e7963d32b24150cd171d93b80aba441ca9b8",
-   "bytes": 5477449,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "93767ff7c133d82a17bce8dabce71534ee26b1f52d55c8a184e3db1457b9a217",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_SD": {
-   "path": "all_states/run_46.json",
+  "published_SD": {
+   "path": "docs/generated/runs/sd.json",
    "run_id": "fa386762420f",
-   "sha256": "62bdde90807397244d482d0fd16d68829250873ab564ff1ab689252070d0e729",
-   "bytes": 3837972,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "42477cd55a80533f3ca29168918f49eaa64dcdfac50df6958afafa071f115a35",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_TN": {
-   "path": "all_states/run_47.json",
+  "published_TN": {
+   "path": "docs/generated/runs/tn.json",
    "run_id": "18f4cccbd9fe",
-   "sha256": "31ff9303cfaf3f9ec4d428118df7e71806310c396772ce66713f415a59fab646",
-   "bytes": 6111435,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "309aa5e3ed29fa937ff1acce4dde627dbebce4f81c5aab3f991f333afd23f97d",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_TX": {
-   "path": "all_states/run_48.json",
+  "published_TX": {
+   "path": "docs/generated/runs/tx.json",
    "run_id": "47ead4f25665",
-   "sha256": "d25bd2eb264f559b6b7d7d0eb7b02eeb28f3774e7859c710c4e35e698dc70898",
-   "bytes": 12663744,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "643acc2babb243f65343a93b67fba95cf169f999404f443a35869e41aae04244",
+   "bytes": 10313,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_UT": {
-   "path": "all_states/run_49.json",
+  "published_UT": {
+   "path": "docs/generated/runs/ut.json",
    "run_id": "dedb094d8a2a",
-   "sha256": "c54ea87b49fa0c0845dc9c2d497ac175b644b1ffe3637b6d64df220ce2d92453",
-   "bytes": 3423344,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "09e40b7d5a6de4bf782ee211f041201f7caab8d1f007c38aec6390c9e56d4a77",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_VA": {
-   "path": "all_states/run_51.json",
+  "published_VA": {
+   "path": "docs/generated/runs/va.json",
    "run_id": "ff26150a4384",
-   "sha256": "41c3357365a1449941621e534bdbec723ac131e37ee6da4ace88ec35af5037d8",
-   "bytes": 7736125,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "1f4724a0ac7593551a135d3c0e91bb6df9fd21bf7b1b72467c11c95df6fba6ce",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_VT": {
-   "path": "all_states/run_50.json",
+  "published_VT": {
+   "path": "docs/generated/runs/vt.json",
    "run_id": "624f0c6038b3",
-   "sha256": "367d704cdeeaa9aed674bd64dbb3f960e794e375b212420a4452238321ed7216",
-   "bytes": 3336455,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "a116c97eb60d535bfc07a4487f0163467ab5129ae5f044775c73ca8d20dcaae8",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_WA": {
-   "path": "all_states/run_53.json",
+  "published_WA": {
+   "path": "docs/generated/runs/wa.json",
    "run_id": "529bd88fd4d5",
-   "sha256": "05447bbea3801efe7373d02d8ab1dc63681bc0d18e2ead78e52cd0428cc4da9f",
-   "bytes": 3652093,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "d9f1c5f1ef25391afe62db8caa0aeb9a5b48d048102d131409901bc78dd48979",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_WI": {
-   "path": "all_states/run_55.json",
+  "published_WI": {
+   "path": "docs/generated/runs/wi.json",
    "run_id": "f63586513fcb",
-   "sha256": "a956a37f6530034096cc82d679ec5ac0a0e2f258e9a85107c202ecbde2038012",
-   "bytes": 5546939,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "82c1e3bdb87587e2ade2fb8c2c6f546b5e58a12264d0ae38e6751781c200a3ea",
+   "bytes": 10307,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_WV": {
-   "path": "all_states/run_54.json",
+  "published_WV": {
+   "path": "docs/generated/runs/wv.json",
    "run_id": "25f4cfa1d0ab",
-   "sha256": "e5f16399c048e823e80ea2e3175050612d0c931d45382901dff37baa07dd8e0b",
-   "bytes": 4508313,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "20a62e7dee8f4733ac061cfc681137ae35a830e402ea619c802f053001155b37",
+   "bytes": 10302,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
-  "all_states_WY": {
-   "path": "all_states/run_56.json",
+  "published_WY": {
+   "path": "docs/generated/runs/wy.json",
    "run_id": "921dc02fa5bc",
-   "sha256": "9772ab5e3a717d5501b7a2a6247676abcd97520b8d439253e09be239183d0993",
-   "bytes": 2958049,
-   "draws": 1000,
-   "basis": "A13 all-states check run at model-freeze-3 (cli/run.ts --live, D-284)"
+   "sha256": "7e006f36c5de94a5a6fe773812594e5a5699a3841e5d49987caff38ff757c516",
+   "bytes": 10300,
+   "draws": 5000,
+   "basis": "published production run (committed run extract, 5,000 draws)",
+   "committed": true
   },
   "pa_hb2186": {
    "path": "app-runs/pa-hb2186/run_42.json",
@@ -450,272 +499,272 @@
   {
    "abbr": "AK",
    "name": "Alaska",
-   "run": "all_states_AK",
+   "run": "published_AK",
    "pointer": "/baseline/five_year_total",
-   "p10": 3793,
-   "p50": 5317,
-   "p90": 9187
+   "p10": 3832,
+   "p50": 5383,
+   "p90": 9654
   },
   {
    "abbr": "AL",
    "name": "Alabama",
-   "run": "all_states_AL",
+   "run": "published_AL",
    "pointer": "/baseline/five_year_total",
-   "p10": 92374,
-   "p50": 110439,
-   "p90": 139031
+   "p10": 93556,
+   "p50": 110256,
+   "p90": 139092
   },
   {
    "abbr": "AR",
    "name": "Arkansas",
-   "run": "all_states_AR",
+   "run": "published_AR",
    "pointer": "/baseline/five_year_total",
-   "p10": 62713,
-   "p50": 77455,
-   "p90": 103849
+   "p10": 63123,
+   "p50": 77258,
+   "p90": 102961
   },
   {
    "abbr": "AZ",
    "name": "Arizona",
-   "run": "all_states_AZ",
+   "run": "published_AZ",
    "pointer": "/baseline/five_year_total",
-   "p10": 232075,
-   "p50": 310121,
-   "p90": 476525
+   "p10": 228024,
+   "p50": 310652,
+   "p90": 470843
   },
   {
    "abbr": "CA",
    "name": "California",
-   "run": "all_states_CA",
+   "run": "published_CA",
    "pointer": "/baseline/five_year_total",
-   "p10": 498999,
-   "p50": 591337,
-   "p90": 784956
+   "p10": 496631,
+   "p50": 589273,
+   "p90": 779094
   },
   {
    "abbr": "CO",
    "name": "Colorado",
-   "run": "all_states_CO",
+   "run": "published_CO",
    "pointer": "/baseline/five_year_total",
-   "p10": 165620,
-   "p50": 200888,
-   "p90": 275736
+   "p10": 166612,
+   "p50": 199946,
+   "p90": 269419
   },
   {
    "abbr": "CT",
    "name": "Connecticut",
-   "run": "all_states_CT",
+   "run": "published_CT",
    "pointer": "/baseline/five_year_total",
-   "p10": 27987,
-   "p50": 34053,
-   "p90": 43893
+   "p10": 28089,
+   "p50": 34182,
+   "p90": 43910
   },
   {
    "abbr": "DC",
    "name": "District of Columbia",
-   "run": "all_states_DC",
+   "run": "published_DC",
    "pointer": "/baseline/five_year_total",
-   "p10": 5776,
-   "p50": 10456,
-   "p90": 18386
+   "p10": 5723,
+   "p50": 10425,
+   "p90": 18442
   },
   {
    "abbr": "DE",
    "name": "Delaware",
-   "run": "all_states_DE",
+   "run": "published_DE",
    "pointer": "/baseline/five_year_total",
-   "p10": 24724,
-   "p50": 32997,
-   "p90": 47731
+   "p10": 24493,
+   "p50": 32948,
+   "p90": 46550
   },
   {
    "abbr": "FL",
    "name": "Florida",
-   "run": "all_states_FL",
+   "run": "published_FL",
    "pointer": "/baseline/five_year_total",
-   "p10": 886536,
-   "p50": 983637,
-   "p90": 1161090
+   "p10": 889994,
+   "p50": 989245,
+   "p90": 1143666
   },
   {
    "abbr": "GA",
    "name": "Georgia",
-   "run": "all_states_GA",
+   "run": "published_GA",
    "pointer": "/baseline/five_year_total",
-   "p10": 321769,
-   "p50": 367715,
-   "p90": 484003
+   "p10": 321395,
+   "p50": 367080,
+   "p90": 466767
   },
   {
    "abbr": "HI",
    "name": "Hawaii",
-   "run": "all_states_HI",
+   "run": "published_HI",
    "pointer": "/baseline/five_year_total",
-   "p10": 14264,
-   "p50": 20461,
-   "p90": 33834
+   "p10": 14314,
+   "p50": 20366,
+   "p90": 34116
   },
   {
    "abbr": "IA",
    "name": "Iowa",
-   "run": "all_states_IA",
+   "run": "published_IA",
    "pointer": "/baseline/five_year_total",
-   "p10": 61517,
-   "p50": 72192,
-   "p90": 93554
+   "p10": 60945,
+   "p50": 72866,
+   "p90": 94473
   },
   {
    "abbr": "ID",
    "name": "Idaho",
-   "run": "all_states_ID",
+   "run": "published_ID",
    "pointer": "/baseline/five_year_total",
-   "p10": 83306,
-   "p50": 105245,
-   "p90": 151118
+   "p10": 82539,
+   "p50": 103819,
+   "p90": 147797
   },
   {
    "abbr": "IL",
    "name": "Illinois",
-   "run": "all_states_IL",
+   "run": "published_IL",
    "pointer": "/baseline/five_year_total",
-   "p10": 84983,
-   "p50": 101349,
-   "p90": 131764
+   "p10": 85075,
+   "p50": 102076,
+   "p90": 130869
   },
   {
    "abbr": "IN",
    "name": "Indiana",
-   "run": "all_states_IN",
+   "run": "published_IN",
    "pointer": "/baseline/five_year_total",
-   "p10": 135826,
-   "p50": 156583,
-   "p90": 192940
+   "p10": 136836,
+   "p50": 156538,
+   "p90": 193080
   },
   {
    "abbr": "KS",
    "name": "Kansas",
-   "run": "all_states_KS",
+   "run": "published_KS",
    "pointer": "/baseline/five_year_total",
-   "p10": 44653,
-   "p50": 54507,
-   "p90": 73826
+   "p10": 44332,
+   "p50": 54647,
+   "p90": 73544
   },
   {
    "abbr": "KY",
    "name": "Kentucky",
-   "run": "all_states_KY",
+   "run": "published_KY",
    "pointer": "/baseline/five_year_total",
-   "p10": 74580,
-   "p50": 87586,
-   "p90": 110463
+   "p10": 75238,
+   "p50": 87502,
+   "p90": 112981
   },
   {
    "abbr": "LA",
    "name": "Louisiana",
-   "run": "all_states_LA",
+   "run": "published_LA",
    "pointer": "/baseline/five_year_total",
-   "p10": 69066,
-   "p50": 80715,
-   "p90": 103655
+   "p10": 69729,
+   "p50": 81089,
+   "p90": 103581
   },
   {
    "abbr": "MA",
    "name": "Massachusetts",
-   "run": "all_states_MA",
+   "run": "published_MA",
    "pointer": "/baseline/five_year_total",
-   "p10": 58568,
-   "p50": 70292,
-   "p90": 90819
+   "p10": 58257,
+   "p50": 70700,
+   "p90": 91145
   },
   {
    "abbr": "MD",
    "name": "Maryland",
-   "run": "all_states_MD",
+   "run": "published_MD",
    "pointer": "/baseline/five_year_total",
-   "p10": 74579,
-   "p50": 87836,
-   "p90": 110722
+   "p10": 73877,
+   "p50": 87668,
+   "p90": 111905
   },
   {
    "abbr": "ME",
    "name": "Maine",
-   "run": "all_states_ME",
+   "run": "published_ME",
    "pointer": "/baseline/five_year_total",
-   "p10": 28976,
-   "p50": 36044,
-   "p90": 53633
+   "p10": 29400,
+   "p50": 36488,
+   "p90": 51768
   },
   {
    "abbr": "MI",
    "name": "Michigan",
-   "run": "all_states_MI",
+   "run": "published_MI",
    "pointer": "/baseline/five_year_total",
-   "p10": 109597,
-   "p50": 126016,
-   "p90": 159293
+   "p10": 108847,
+   "p50": 125566,
+   "p90": 158785
   },
   {
    "abbr": "MN",
    "name": "Minnesota",
-   "run": "all_states_MN",
+   "run": "published_MN",
    "pointer": "/baseline/five_year_total",
-   "p10": 110403,
-   "p50": 131896,
-   "p90": 172273
+   "p10": 110470,
+   "p50": 130657,
+   "p90": 170794
   },
   {
    "abbr": "MO",
    "name": "Missouri",
-   "run": "all_states_MO",
+   "run": "published_MO",
    "pointer": "/baseline/five_year_total",
-   "p10": 86837,
-   "p50": 102680,
-   "p90": 137119
+   "p10": 86530,
+   "p50": 101829,
+   "p90": 134690
   },
   {
    "abbr": "MS",
    "name": "Mississippi",
-   "run": "all_states_MS",
+   "run": "published_MS",
    "pointer": "/baseline/five_year_total",
-   "p10": 38266,
-   "p50": 46012,
-   "p90": 61690
+   "p10": 37827,
+   "p50": 45685,
+   "p90": 61921
   },
   {
    "abbr": "MT",
    "name": "Montana",
-   "run": "all_states_MT",
+   "run": "published_MT",
    "pointer": "/baseline/five_year_total",
-   "p10": 20434,
-   "p50": 29055,
-   "p90": 47377
+   "p10": 20481,
+   "p50": 28863,
+   "p90": 50120
   },
   {
    "abbr": "NC",
    "name": "North Carolina",
-   "run": "all_states_NC",
+   "run": "published_NC",
    "pointer": "/baseline/five_year_total",
-   "p10": 455008,
-   "p50": 518221,
-   "p90": 617693
+   "p10": 455346,
+   "p50": 518453,
+   "p90": 620951
   },
   {
    "abbr": "ND",
    "name": "North Dakota",
-   "run": "all_states_ND",
+   "run": "published_ND",
    "pointer": "/baseline/five_year_total",
-   "p10": 9509,
-   "p50": 14089,
-   "p90": 24424
+   "p10": 9490,
+   "p50": 13925,
+   "p90": 24592
   },
   {
    "abbr": "NE",
    "name": "Nebraska",
-   "run": "all_states_NE",
+   "run": "published_NE",
    "pointer": "/baseline/five_year_total",
-   "p10": 44451,
-   "p50": 56087,
-   "p90": 79181
+   "p10": 43908,
+   "p50": 56043,
+   "p90": 77527
   },
   {
    "abbr": "NH",
@@ -729,65 +778,65 @@
   {
    "abbr": "NJ",
    "name": "New Jersey",
-   "run": "all_states_NJ",
+   "run": "published_NJ",
    "pointer": "/baseline/five_year_total",
-   "p10": 144434,
-   "p50": 170485,
-   "p90": 213630
+   "p10": 145484,
+   "p50": 171165,
+   "p90": 222483
   },
   {
    "abbr": "NM",
    "name": "New Mexico",
-   "run": "all_states_NM",
+   "run": "published_NM",
    "pointer": "/baseline/five_year_total",
-   "p10": 33000,
-   "p50": 45775,
-   "p90": 74364
+   "p10": 32818,
+   "p50": 45435,
+   "p90": 78552
   },
   {
    "abbr": "NV",
    "name": "Nevada",
-   "run": "all_states_NV",
+   "run": "published_NV",
    "pointer": "/baseline/five_year_total",
-   "p10": 72690,
-   "p50": 100108,
-   "p90": 159739
+   "p10": 70608,
+   "p50": 100032,
+   "p90": 156507
   },
   {
    "abbr": "NY",
    "name": "New York",
-   "run": "all_states_NY",
+   "run": "published_NY",
    "pointer": "/baseline/five_year_total",
-   "p10": 205977,
-   "p50": 248012,
-   "p90": 347568
+   "p10": 205128,
+   "p50": 247175,
+   "p90": 331029
   },
   {
    "abbr": "OH",
    "name": "Ohio",
-   "run": "all_states_OH",
+   "run": "published_OH",
    "pointer": "/baseline/five_year_total",
-   "p10": 145709,
-   "p50": 170279,
-   "p90": 221132
+   "p10": 143877,
+   "p50": 171020,
+   "p90": 222833
   },
   {
    "abbr": "OK",
    "name": "Oklahoma",
-   "run": "all_states_OK",
+   "run": "published_OK",
    "pointer": "/baseline/five_year_total",
-   "p10": 63671,
-   "p50": 79678,
-   "p90": 108215
+   "p10": 63761,
+   "p50": 79978,
+   "p90": 110109
   },
   {
    "abbr": "OR",
    "name": "Oregon",
-   "run": "all_states_OR",
+   "run": "published_OR",
    "pointer": "/baseline/five_year_total",
-   "p10": 72981,
-   "p50": 91782,
-   "p90": 136425
+   "p10": 72803,
+   "p50": 90862,
+   "p90": 133072
   },
   {
    "abbr": "PA",
@@ -801,110 +850,110 @@
   {
    "abbr": "RI",
    "name": "Rhode Island",
-   "run": "all_states_RI",
+   "run": "published_RI",
    "pointer": "/baseline/five_year_total",
-   "p10": 6356,
-   "p50": 8107,
-   "p90": 11045
+   "p10": 6340,
+   "p50": 8050,
+   "p90": 10893
   },
   {
    "abbr": "SC",
    "name": "South Carolina",
-   "run": "all_states_SC",
+   "run": "published_SC",
    "pointer": "/baseline/five_year_total",
-   "p10": 218701,
-   "p50": 250314,
-   "p90": 307941
+   "p10": 216357,
+   "p50": 250201,
+   "p90": 309626
   },
   {
    "abbr": "SD",
    "name": "South Dakota",
-   "run": "all_states_SD",
+   "run": "published_SD",
    "pointer": "/baseline/five_year_total",
-   "p10": 27167,
-   "p50": 36122,
-   "p90": 54501
+   "p10": 27867,
+   "p50": 35833,
+   "p90": 53417
   },
   {
    "abbr": "TN",
    "name": "Tennessee",
-   "run": "all_states_TN",
+   "run": "published_TN",
    "pointer": "/baseline/five_year_total",
-   "p10": 221861,
-   "p50": 253227,
-   "p90": 305129
+   "p10": 221439,
+   "p50": 253720,
+   "p90": 308197
   },
   {
    "abbr": "TX",
    "name": "Texas",
-   "run": "all_states_TX",
+   "run": "published_TX",
    "pointer": "/baseline/five_year_total",
-   "p10": 1071152,
-   "p50": 1225668,
-   "p90": 1474727
+   "p10": 1076524,
+   "p50": 1229938,
+   "p90": 1500627
   },
   {
    "abbr": "UT",
    "name": "Utah",
-   "run": "all_states_UT",
+   "run": "published_UT",
    "pointer": "/baseline/five_year_total",
-   "p10": 113601,
-   "p50": 142541,
-   "p90": 190877
+   "p10": 113898,
+   "p50": 141748,
+   "p90": 194515
   },
   {
    "abbr": "VA",
    "name": "Virginia",
-   "run": "all_states_VA",
+   "run": "published_VA",
    "pointer": "/baseline/five_year_total",
-   "p10": 176574,
-   "p50": 202811,
-   "p90": 272236
+   "p10": 176399,
+   "p50": 202160,
+   "p90": 274997
   },
   {
    "abbr": "VT",
    "name": "Vermont",
-   "run": "all_states_VT",
+   "run": "published_VT",
    "pointer": "/baseline/five_year_total",
-   "p10": 10786,
-   "p50": 14263,
-   "p90": 21631
+   "p10": 11037,
+   "p50": 14322,
+   "p90": 22316
   },
   {
    "abbr": "WA",
    "name": "Washington",
-   "run": "all_states_WA",
+   "run": "published_WA",
    "pointer": "/baseline/five_year_total",
-   "p10": 173543,
-   "p50": 206590,
-   "p90": 268791
+   "p10": 171547,
+   "p50": 205251,
+   "p90": 266018
   },
   {
    "abbr": "WI",
    "name": "Wisconsin",
-   "run": "all_states_WI",
+   "run": "published_WI",
    "pointer": "/baseline/five_year_total",
-   "p10": 119342,
-   "p50": 139853,
-   "p90": 180653
+   "p10": 118876,
+   "p50": 139129,
+   "p90": 183361
   },
   {
    "abbr": "WV",
    "name": "West Virginia",
-   "run": "all_states_WV",
+   "run": "published_WV",
    "pointer": "/baseline/five_year_total",
-   "p10": 18552,
-   "p50": 22825,
-   "p90": 32065
+   "p10": 18364,
+   "p50": 22790,
+   "p90": 31691
   },
   {
    "abbr": "WY",
    "name": "Wyoming",
-   "run": "all_states_WY",
+   "run": "published_WY",
    "pointer": "/baseline/five_year_total",
-   "p10": 8970,
-   "p50": 12154,
-   "p90": 20143
+   "p10": 8925,
+   "p50": 12074,
+   "p90": 20575
   }
  ],
  "baselines_missing": [],
@@ -3784,7 +3833,7 @@
   }
  },
  "verification": [
-  "Baselines: NH and PA from their published production runs (5,000 draws, equal to their answer bundles); the other 49 from the all-states check runs (1,000 draws), labelled.",
+  "Baselines: 51 from published production runs (5,000 draws; PA and NH equal to their answer bundles).",
   "HB 2186: run 4ae0c06a1d4e, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
   "SB 1346: run 52ba7a0e764d, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
   "HB 2185: run 5dd96e640c00, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."
