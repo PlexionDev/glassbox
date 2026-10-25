@@ -1,6 +1,11 @@
 # BUILDER-ECONOMICS-R1.md: plan and draft registration for the builder economics rebuild (R1)
 
-**Status (2026-10-25, D-289): proposal for Paul's approval. Documents only.** No code, model number, golden, assumption or production output changed. Nothing was scored and nothing was downloaded. The draft registration is `validation/builder_econ/r1_registration_DRAFT.json`. It is not registered: experiment E-184 is reserved, not opened, and no threshold here is in force until Paul approves it (spec ground rule 3).
+**Status (2026-10-25, D-289; revised under D-293 after Paul's R1 rulings): proposal for Paul's approval. Documents only.** No code, model number, golden, assumption or production output changed. Nothing was scored and nothing was downloaded. The draft registration is `validation/builder_econ/r1_registration_DRAFT.json`. It is not registered: experiment E-184 is reserved, not opened, and no threshold here is in force until Paul approves it (spec ground rule 3).
+
+**Paul's R1 rulings (2026-10-25, D-293), verbatim:** "include WA, NC, MI and MT except Raleigh, Grand Rapids and the Spokane and Montana reserve seals; fit on 1995 to 2009; approve the incremental benchmark, the separation metrics and the 12 downloads; list the section 5 thresholds in plain terms before I approve them."
+- **Approved:** the universe with WA, NC, MI and MT (§4.1); the fit on outcome years 1995-2009 (§4.3); S3 in its incremental form (§5); the separation metrics added to protocol v2 (§4.4); the 12 downloads (§3.3).
+- **Still pending:** the thresholds G0, S1, S2, S3, C1, C2 and NI, which stay as proposed (§5; plain terms in §5.1); the judgment ranges (§2.3); download items 13 and 14 (§3.3), which the 1995-2009 fit needs and which are not among the 12.
+- **Open for the registration check:** protocol v2's check still refuses WA, NC, MI and MT in a test set (§4.6). The R2 protocol amendment has to resolve this before E-184 can be registered.
 
 **What this covers.** Phase R1 of docs/BUILDER-ECONOMICS-REBUILD.md:
 - the fix list for the six P1 bugs (Part 1);
@@ -13,11 +18,11 @@
 The spec supersedes Section 9 of docs/GLASSBOX-DASHBOARD-SPEC.md: the builder view returns only if this rebuild passes its registered test.
 
 **Integrity for this memo.**
-- No permit outcome was read. The counts in §4.6 come from the place, state, county and population fields of the BPS place files only, read by a throwaway script outside the repository.
+- No permit outcome was read. The counts in §4.6 come from the place, state, county, population and place-name fields of the BPS place files only, read by a throwaway script outside the repository. The script skipped sealed county-years through pipeline/sealed.py before keeping any field.
 - No sealed county-year, locked-set row or Spokane or Montana sealed row was read.
 - D-288 was not found in the repository on any branch, so nothing here relies on it.
 
-**Rules carried over.** D-244 (P1 defects are rebuild inputs; the item-10 reality check is a gate), D-249/D-250 (Freddie Mac never fetched), D-256 (mortgage spread from FHFA's National Mortgage Database), D-258 (private), D-259 (narrow first version), D-260 (protocol v2), D-136 (no place-specific exceptions), D-284 (the no-inspection rule is lifted, but protocol v2 still lists WA, NC, MI and MT as masked, so its check refuses them in a test set).
+**Rules carried over.** D-244 (P1 defects are rebuild inputs; the item-10 reality check is a gate), D-249/D-250 (Freddie Mac never fetched), D-256 (mortgage spread from FHFA's National Mortgage Database), D-258 (private), D-259 (narrow first version), D-260 (protocol v2), D-136 (no place-specific exceptions), D-284 (the no-inspection rule is lifted for WA, NC, MI and MT; the Spokane and Montana reserve seals are kept). Protocol v2 still lists the four states as masked. That list is left unchanged; this registration records its own override (D-293, §4.1).
 
 ---
 
@@ -29,7 +34,7 @@ Each fix is a model change in the rebuilt layer only. Freeze-3 production stays 
 |---|---|---|---|---|
 | 1 | **Return and hurdle on different bases; financing charged twice** (item 2; P1 fixes 1, 2a, 2b) | **One basis for every path: unlevered IRR on monthly cash flows against the unlevered hurdle H = T0 + k(T − T0) + p.** Land at month 0, approval and construction costs on their schedule, sale or stabilised NOI plus a reversion. No interest lines anywhere: the Treasury enters once, inside H. Rentals keep yield on cost only as a reported cross-check. The reversion is capitalised at the rental hurdle yield, a documented judgment. Financing terms enter as feasibility gates (§2.2) and through the product premium p, never as a cost line. Correct the options.ts:252 comment. Rank for-sale, rental and owner margins together only once they share this basis | T0 §0 and §4; TURBO-T1-RANGES P4 (premiums exclude financing); Glaeser and Gyourko on the for-sale basis | (a) Known-answer IRR: a fixture with hand-computed flows returns its analytic IRR to 1e-6. (b) Financing charged once: changing the loan rate or loan-to-value leaves R unchanged; only gates move. (c) Regression on the P1 trace: Allegheny new single-family home at the central draw gives R = 9.0%/yr, m = +0.02 (audit §2) instead of 3.0% and −1.07. (d) No option ranks against another on a different basis (a check on the nest table) |
 | 2 | **Revenue and cost drawn independently** (item 4; P1 fix 5) | **One county-market factor per draw**, z ~ N(0, 1). log rent ratio, log value ratio, log hard cost and log land each load on z with weight √ρ_x and keep their own stream with weight √(1 − ρ_x), so the marginal spreads stay as approved. The ρ_x come from the cross-county correlation of the inputs themselves on fit-window releases: ACS rent and value, BPS valuation per home, FHFA land. These are input data, not permit outcomes. Sensitivity at ρ = 0, 0.25, 0.5 and 0.75 | Open inputs already in the repository (ACS, BPS valuation, FHFA land); model/src/params.ts:31-43 is the current independent draw | (a) 20,000 draws: the sample correlation is within ±0.02 of the target. (b) Each marginal is unchanged (two-sample KS p > 0.01 against the ρ = 0 draws). (c) ρ = 0 reproduces today's draws bit for bit at the same seed. (d) Allegheny fourplex: corr(log NOI, log cost) rises from 0.11 (audit item 4) toward the target |
-| 3 | **Existing-stock rents, not new-unit rents and prices** (item 8; P1 fix 9) | **New-unit rent** = the place's all-stock median gross rent × the county's new-construction premium. The premium is the ratio of the median gross rent in the newest year-built band to the all-stock median (ACS B25111), extrapolated to age zero with the within-county rent gradient across year-built bands. It is shrunk toward the state (weight by margins of error) and computed at county level so that a place without new units still gets a value (§6, risk 4). **New-unit price** for sale: ACS B25107 value of the newest band, the same way. For 2-4 buildings and condominiums: PUMS rents and values of 2-4 unit buildings built in the last decade, by PUMA, as a ratio to the PUMA's all-stock figure. All revenue is moved to the cost dollar year with the BLS CPI rent of primary residence (rents) and FHFA HPI (values) | ACS 5-year B25111, B25107, B25064, B25077; ACS PUMS; Census 2000 SF3 for origins before the first ACS 5-year release; BLS CPI; FHFA HPI | (a) Fixture of synthetic year-built bands: the age-zero rent is at least the newest band's and matches a hand calculation. (b) Dollar years: rent and cost carry the same year label, or the build stops. (c) A place with no newest-band estimate gets the county premium, never a missing value. (d) Allegheny fourplex rent moves off the $1,153 all-stock median, and the change is reported |
+| 3 | **Existing-stock rents, not new-unit rents and prices** (item 8; P1 fix 9) | **New-unit rent** = the place's all-stock median gross rent × the county's new-construction premium. The premium is the ratio of the median gross rent in the newest year-built band to the all-stock median (ACS B25111), extrapolated to age zero with the within-county rent gradient across year-built bands. It is shrunk toward the state (weight by margins of error) and computed at county level so that a place without new units still gets a value (§6, risk 4). **New-unit price** for sale: ACS B25107 value of the newest band, the same way. For 2-4 buildings and condominiums: PUMS rents and values of 2-4 unit buildings built in the last decade, by PUMA, as a ratio to the PUMA's all-stock figure. All revenue is moved to the cost dollar year with the BLS CPI rent of primary residence (rents) and FHFA HPI (values) | ACS 5-year B25111, B25107, B25064, B25077; ACS PUMS; Census 2000 SF3 and, for origins before 2002, Census 1990 STF3 (§3.3 item 13, pending) for origins before the first ACS 5-year release; BLS CPI; FHFA HPI | (a) Fixture of synthetic year-built bands: the age-zero rent is at least the newest band's and matches a hand calculation. (b) Dollar years: rent and cost carry the same year label, or the build stops. (c) A place with no newest-band estimate gets the county premium, never a missing value. (d) Allegheny fourplex rent moves off the $1,153 all-stock median, and the change is reported |
 | 4 | **Land priced the same for every case** (item 6; P1 fix 13) | **Land by case.** (i) Vacant lot zoned for u units: single-family land (FHFA tract value × lot size) plus a share σ_L of the residual surplus of the best legal use over single-family use, computed for the professional developer at zero margin. σ_L is a judgment in [0, 1], centre 0.5; at 0 the lot is priced as single-family land, at 1 the land market capitalises all of the surplus. (ii) Occupied lot: the improved value (ACS value by year built, × 0.8 before 1950 as today) plus excess lot area at the tract's land value per square foot, so the price rises with lot size. (iii) Existing owner: no purchase. The opportunity cost is the market value from (i) or (ii) less selling costs (judgment 5-6-8%), with no acquisition carry or closing costs. Keeping the house and adding units uses the excess land only | FHFA land values (county and tract), ACS value by year built; assessor data only where terms allow (none cleared today) | (a) Same lot at u = 4 costs at least as much as at u = 1, equal when σ_L = 0. (b) The existing-owner case has no purchase line and an opportunity cost equal to market value × (1 − selling cost). (c) Occupied-lot price rises with lot size. (d) Teardown, owner-ADU and assembly cases match today's accounting (audit item 6 ruled them correct) |
 | 5 | **No owner-occupant or for-sale small-building path** (item 10 drivers; P1 fix 10) | **Add the paths in Part 2**: owner-occupant 2-4 (lives in one unit, residential mortgage), for-sale small building or condominium, a separate triplex, and a townhouse path under the residential code. The owner's unit counts as imputed rent at the new-unit market rent | Rules register: 12 U.S.C. 1709 (FHA 1-4 units, 3.5% minimum), 12 U.S.C. 1717 (limits by unit count), Handbook 4000.1 (occupancy, 3-4 unit self-sufficiency, reserves), FHFA and FHA county limits; HMDA public data for observed loan-to-value | (a) A 3-4 unit owner-occupant case is infeasible when PITI exceeds net rental income (FHA self-sufficiency). (b) A loan above the county limit for its unit count is infeasible. (c) The imputed rent of the owner's unit enters R. (d) 5+ unit options never get the owner-occupant type or a residential mortgage. (e) The triplex is its own option with the 3-unit code steps |
 | 6 | **Wrong builder-type mix** (item 3 scope; item 9 double filtering; P1 fix 3) | **A builder mix by place and building size**, mix_b,p,s, from open data published before the origin, shrunk toward the state, summing to 1 (§2.3). It replaces the single owner rate and its two extra gates (the binary value-beats-cost gate and the vacant-lot cap) with a smooth share. The pencil share S is mix-weighted (§4.2) | §2 sources | (a) Mix sums to 1 per place and size. (b) Owner-occupant share is 0 for 5+. (c) Nonprofit share is 0 where no LIHTC record exists (never imputed). (d) No double gate: the owner channel's starts-per-household rate is applied under the same gates it was calibrated with (fixture: raw and gated owner counts agree) |
@@ -76,7 +81,7 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
   - the share of draws that pass each gate;
   - the change in the premium (T1: 4.75 to 5.25).
 - **Where the financing line enters the margin.** On the unlevered basis (§1.1), financing changes the margin only through these gates and the premium. A levered equity view for the owner-occupant is shown beside it as a cross-check, never ranked.
-- **Gap.** FHFA limits before 2015 are .xls files no permitted parser reads (P3-RULES-REGISTER). For origins 2008-2014, R2 either finds an allowed reader or falls back to the statutory base and high-cost cap, labelled.
+- **Gap.** FHFA limits before 2015 are .xls files no permitted parser reads (P3-RULES-REGISTER). For origins 1994-2014, R2 either finds an allowed reader or falls back to the statutory base and high-cost cap in force at each origin, labelled.
 
 **Code line: 3+ units under the commercial code where it applies.**
 - **PA.** The residential code covers one- and two-family dwellings and townhouses of up to 3 stories (Act 45 §103, sourced). That 3+ unit apartments fall under the building code is inferred from this definition.
@@ -130,8 +135,10 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 | ACS 5-year: B25064, B25077, B25107, B25032, B25024, B25001, B19080 | Rents, values, value by year built, tenure by units, income | County 2020-2024 only (data/raw/census_acs5_county); some 2014-2019 as-of sequence releases | Public domain, ok |
 | ACS 5-year: B25111 (rent by year built), B25127 (tenure by year built by units), B19001; places and county subdivisions, releases 2005-2009 to 2020-2024 | New-unit rent premium; owner-occupant share; income | **Download needed** (summary files, the repository's sequence-file and table-file readers) | Public domain, ok. The Census API is not used: keyless requests are rejected (catalog US-other-census-api) |
 | Census 2000 SF3 (rent and value by year built, tenure by units, places and MCDs) | Inputs for origins 2002-2009, before the first ACS 5-year release (December 2010) | **Download needed** | Public domain, ok |
+| Census 1990 STF3 (the nearest tables to those used from 2000 SF3, places and MCDs; listed in R2 from the Census table index before any fetch) | Inputs for origins 1994-2001, before 2000 SF3 was published (2002) | **Download needed; not among the 12 approved downloads** (§3.3 item 13, pending) | Public domain, ok |
 | ACS PUMS 5-year (rent and value of 2-4 unit buildings by year built) | 2-4 product premium | 2020-2024 housing records in repository; **earlier releases need download** | Public domain, ok |
 | Census population estimates, places and MCDs (2000-2009 intercensal, 2010-2019, 2020-2024 vintages) | Population-growth benchmark | **Download needed** (county estimates only in repository) | Public domain, ok |
+| Census population estimates, places and MCDs, 1990s vintages | Population-growth benchmark at origins 1994-2001 | **Download needed; not among the 12** (§3.3 item 14, pending) | Public domain, ok |
 | Census Survey of Construction (regional starts by type of construction; public use file) | Builder types | Regional quarterly starts in data/frozen/census_soc; **public use file needs download** | Public domain, ok |
 | Census Economic Census construction 2017, 2022 | Contractor margin | **Download needed** | Public domain, ok |
 | Census Nonemployer Statistics, County Business Patterns (NAICS 2361) | Small-builder share | CBP in repository; **NES needs download** | Public domain, ok |
@@ -143,7 +150,7 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 | FHFA: HPI, land values (county, tract), conforming limits 2015-2026, National Mortgage Database | Values, land, limits, mortgage spread | Yes | Public domain / no posted terms (catalog usable), ok |
 | U.S. Treasury yields | Hurdle | Yes (1990-2025) | Public domain, ok |
 | BLS: PPI residential inputs, QCEW, LAUS | Cost dollar year, wages | Yes (PPI from 2015) | Public domain, ok |
-| BLS: CPI rent of primary residence; PPI before 2015 | Rent dollar year and growth; cost index for 2002-2014 | **Download needed** (the repository's BLS method) | Public domain, ok |
+| BLS: CPI rent of primary residence; PPI before 2015 | Rent dollar year and growth; cost index for 1994-2014 | **Download needed** (the repository's BLS method) | Public domain, ok. **The source guard refuses the BLS flat-file host** (D-291: only the QCEW open-data files pass on bls.gov, D-217), so item 12 cannot be fetched as approved until Paul rules on a route |
 | NLCD | Developable land, if a greenfield step is added (not in R2 scope) | Yes (hero_nlcd) | Public domain, ok |
 | County assessor data | Land checks | Not used | Only where terms allow aggregate use. None is cleared today: Cook, Cobb and others are pending_terms and Maricopa is restricted. Allegheny is only via WPRDC with its licence read first |
 
@@ -157,9 +164,9 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 - **Brokerage cap-rate research**: context only (K9).
 - **Zoning atlas files**: R12.
 
-### 3.3 Download list for Paul's approval
+### 3.3 Download list
 
-No download happens before Paul approves this list (decision 4). Each item goes through the guard and the release archive:
+**Items 1-12 approved by Paul (D-293).** Nothing has been downloaded yet. Each item goes through the guard and the release archive:
 1. ACS 5-year place and MCD tables, 2009 to 2024 releases;
 2. Census 2000 SF3;
 3. earlier ACS PUMS releases;
@@ -171,7 +178,12 @@ No download happens before Paul approves this list (decision 4). Each item goes 
 9. Gazetteer and TIGER files for places and MCDs;
 10. HMDA public data 2018-2024 (new host);
 11. the HUD LIHTC database (guard check first);
-12. BLS CPI rent and the earlier PPI.
+12. BLS CPI rent and the earlier PPI. **Guard note:** the guard refused the BLS flat-file host under D-217 when D-291 asked for CPI, so this item waits for Paul's ruling on a route; the dollar-year step (fix 3) has no index before 2015 until then.
+
+**Items 13-14: needed by the 1995-2009 fit, not among the 12, pending Paul's approval** (D-293). Origins 1994-2001 come before Census 2000 SF3 was published, and the population-growth benchmark at those origins needs 1990s estimates:
+
+13. **Census 1990 STF3** for places and MCDs (rent, value, year built and tenure by units tables nearest to the 2000 SF3 ones; the exact table list goes into R2 before any fetch). Without it, origins 1994-2001 have no place-level rent or value input published by the origin.
+14. **Census population estimates for places and MCDs, 1990s vintages.** Item 4 as written in §3.1 names the 2000-2009 and later vintages only, so the 1990s vintages are listed here rather than folded into it.
 
 ---
 
@@ -183,9 +195,14 @@ No download happens before Paul approves this list (decision 4). Each item goes 
 - **Outcome:** built = 1 if the place authorized at least one building with 2 units or with 3-4 units in the year (BPS imputed block).
 - **Secondary:** 2-4 buildings per 1,000 eligible lots, for tracking (C2), and the 2-unit and 3-4 unit outcomes separately.
 - **Universe:**
-  - places in the 2007 BPS place files with population of 5,000 or more, present in every annual file 2003-2025, matched by state and BPS 6-digit ID (FIPS codes from 2007 on);
-  - excluded: WA, NC, MI and MT (protocol v2 masked list), PA (seen in P1), and the Hennepin, Travis, Multnomah and Harris counties (tuning retrocasts whose 2-4 outcomes were read);
-  - sealed county-years are dropped unread.
+  - places in the 2007 BPS place files with population of 5,000 or more, present in every annual file 1990-2025 apart from sealed county-years (1990 is the first year the past-share benchmark needs, for the 1994 origin), linked across years by the method below;
+  - **included: WA, NC, MI and MT** (Paul, D-293; the no-inspection rule was lifted by D-284). Protocol v2's masked list still names them and is left unchanged; the draft registration records this registration's own override (`masked_state_override`);
+  - **excluded whole, at county level** (the no-harm test runs on counties): PA (seen in P1); the Hennepin, Travis, Multnomah and Harris counties (tuning retrocasts whose 2-4 outcomes were read); the Raleigh case counties, Wake (37183) and Durham (37063); and the Grand Rapids case county, Kent (26081). Durham is excluded because the seal guard lists it under the Raleigh case ("part of Raleigh"), not only Wake;
+  - **sealed county-years are dropped unread** through the seal guard (pipeline/sealed.py, validation/sealed_county_years.json): Spokane County WA (53063) from 2022 and every Montana county from 2024 (reserve cases SB 323 and SB 528). Their earlier years stay in. No sealed or locked file and no git history of one was opened; the guard's own list defines what is dropped.
+- **Linking places across years (BPS place IDs before 2007).** FIPS place and MCD codes appear in the BPS place files only from 2007. Before that the files carry the BPS 6-digit ID, state and county codes and the place name. The structure-only count found:
+  - **1992-2025:** the same 6-digit IDs are used throughout (the 1992 and 2007 files use the same numbering). A place is linked by state and 6-digit ID. County code and place name are compared as a check, never as a filter: in 1992-2006, 4,808 to 4,908 of the 4,909 universe places are found by ID each year, the county code agrees for all but at most 20 a year, and the normalised name for all but 4 to 137 a year;
+  - **1990-1991:** the files use an older numbering. A place is linked through the 1992 file: its 1992 state, county code and normalised name must match exactly one record in the 1990 or 1991 file and exactly one universe place. Ambiguous or missing matches are not linked (4,552 places are linked in 1990 and 4,593 in 1991);
+  - a place that cannot be linked in every unsealed year is outside the universe. The rule is the same for every place (D-136); no place is matched by hand.
 - **Zoning.** It is treated exactly as in T2 (unknown status as by right), the same everywhere, with no place-specific setting (D-136). This is a known weakness: past share carries local zoning and the layer does not (§5, decision 1).
 
 ### 4.2 Scores
@@ -200,14 +217,18 @@ No download happens before Paul approves this list (decision 4). Each item goes 
 
 ### 4.3 Time split
 
-- **Fit:** outcome years 2003-2008, origins 2002-2007. Inputs are Census 2000 SF3 and the annual series. Only the probability maps, the national uptake per lot and the spread for the no-harm test are fitted on outcomes. The economics parameters are sourced or judgment, fixed in R2 and R3 without reading any test-window outcome.
-- **Test:** outcome years 2009-2025, origins 2008-2024. These are never used in fitting.
-- **Inputs by origin:** origins 2008-2009 still use SF3; ACS 5-year from the 2010 origin on (release 2005-2009, published December 2010). Test years 2011 on are reported as a subset.
-- **Why these years.** Protocol v2 needs 4 independent periods. With horizon 1 and 5-year blocks, that takes at least 16 consecutive test origins. Place-level ACS starts with the 2010 origin, so SF3 must supply the first test origins and the fit window. Starting later would leave 3 periods and no reachable PASS.
+- **Fit (approved, D-293):** outcome years 1995-2009, origins 1994-2008. Only the probability maps, the national uptake per lot and the spread for the no-harm test are fitted on outcomes. The economics parameters are sourced or judgment, fixed in R2 and R3 without reading any test-window outcome.
+- **Test:** outcome years 2010-2025, origins 2009-2024. These are never used in fitting.
+- **Inputs by origin** (only what was published by the origin):
+  - origins 1994-2001: Census 1990 STF3 (§3.3 item 13, pending) and 1990s place population estimates (item 14, pending);
+  - origins 2002-2009: Census 2000 SF3 (published 2002) and the 2000-2009 estimates;
+  - origins 2010-2024: ACS 5-year (first release 2005-2009, published December 2010);
+  - the annual series (BPS county valuation, Treasury, FHFA, BLS) at the vintage available at each origin. Test years 2011 on (ACS inputs only) are reported as a subset.
+- **Why these years.** Protocol v2 needs 4 independent periods. With horizon 1 and 5-year blocks, that takes at least 16 consecutive test origins: 2009-2024 is exactly 16. The fit window 1995-2009 ends the year before the first test outcome, so no outcome year is in both.
 
 ### 4.4 Metrics and uncertainty (protocol v2 §6)
 
-- **Separation:** Brier skill score, pooled, and mean within-year AUC. Within-year AUC is used so that national cycles in the base rate earn no credit.
+- **Separation (approved for protocol v2, D-293):** Brier skill score, pooled, and mean within-year AUC. They are added to protocol v2 as an amendment in R2, machine-checked, before any score. Within-year AUC is used so that national cycles in the base rate earn no credit.
 - **Calibration:**
   - C1: observed ÷ mean estimated probability, pooled and by group;
   - C2: the slope of log(2-4 buildings per 1,000 eligible lots) on log S (Poisson, offset log lots, free intercept). A slope of 1 means the pencil share is proportional to the observed rate.
@@ -216,37 +237,44 @@ No download happens before Paul approves this list (decision 4). Each item goes 
   - paired losses, candidate minus benchmark, on the same rows;
   - moving blocks of 5 consecutive origins, circular, carrying every row at those origins; 2,000 draws; seed 20261025;
   - one-sided 95% bounds;
-  - leave-one-macro-episode-out over M2006, M2012, M2020 and M2022.
+  - leave-one-macro-episode-out over the macro episodes the test outcome years 2010-2025 touch: M2006 (only through 2010-2011; its years 2006-2009 are in the fit window), M2012, M2020 and M2022. Leaving out M2006 drops two test years; the others drop eight, two and four.
 - **Groups:** county class (rural, suburban, urban) and size (2, 3-4). Census regions are reported only (the Northeast has 8 states).
 
 ### 4.5 Cases shown as outcomes already seen
 
-Raleigh and Grand Rapids (scored at freeze-3, D-281), PA, Hennepin, Travis, Multnomah and Harris appear only in a separate table labelled **"outcomes already seen"**, never as evidence and never in the pass counts. Raleigh and Grand Rapids are in states the protocol still lists as masked, so they cannot enter the test set in any case.
+Raleigh and Grand Rapids (scored at freeze-3, D-281), PA, Hennepin, Travis, Multnomah and Harris appear only in a separate table labelled **"outcomes already seen"**, never as evidence and never in the pass counts. Their states are now in the test set (D-293), but the Raleigh case counties (Wake and Durham) and the Grand Rapids case county (Kent) are excluded whole (§4.1), so neither case enters the test set or the pass counts.
 
 ### 4.6 P7 adequacy check (counts only)
+
+Rerun for the D-293 design (fit 1995-2009, test 2010-2025, WA, NC, MI and MT in, the Raleigh and Grand Rapids case counties out, sealed county-years dropped unread). The counts come from the place, state, county, population and name fields only; no permit column was read.
 
 **Command:**
 ```
 uv run --frozen python -m pipeline.protocol_v2 adequacy validation/builder_econ/r1_registration_DRAFT.json --write
-uv run --frozen python -m pipeline.protocol_v2 check validation/builder_econ/r1_registration_DRAFT.json   # protocol v2: ok
+uv run --frozen python -m pipeline.protocol_v2 check validation/builder_econ/r1_registration_DRAFT.json
 ```
 
-| Component | Have | Need | Met |
-|---|---|---|---|
-| Independent periods (origins 2008-2024, horizon 1) | 4 | 4 | yes, **with no slack** |
-| Macro episodes covered | 4 (M2006, M2012, M2020, M2022) | 3 | yes |
-| States | 45 | 10 | yes |
-| Rows | 74,358 place-years (4,374 places × 17) | 200 | yes |
-| Calibration pooled: rows, clusters, periods | 74,358; 45; 4 | 100; 10; 3 | yes |
-| Groups supported | rural (23,681 rows, 40 states), suburban (35,020, 40), urban (13,481, 21), 2 and 3-4 (74,358, 45) | 100 rows, 10 clusters | all yes |
+| Component | Have | Need | Met | Slack |
+|---|---|---|---|---|
+| Independent periods (origins 2009-2024, horizon 1) | 4 | 4 | yes | **none** |
+| Macro episodes covered | 4 (M2006, M2012, M2020, M2022) | 3 | yes | 1 |
+| States | 48 | 10 | yes | 38 |
+| Rows | 71,082 place-years (4,445 places × 16, less 38 sealed place-years) | 200 | yes | large |
+| Calibration pooled: rows, clusters, periods | 71,082; 48; 4 | 100; 10; 3 | yes | periods: 1 |
+| Groups supported | rural (21,554 rows, 44 states), suburban (34,280, 43), urban (13,264, 21), 2 and 3-4 (71,082, 48) | 100 rows, 10 clusters | all yes | urban: 11 clusters |
 
-**pass_possible: true.**
-- **Fragile.** Dropping either end origin (2008 or 2023-2024) leaves 3 periods and makes a PASS impossible. The origin range is therefore fixed now and cannot shrink after the data are built.
-- **Rows will fall slightly** once places are matched to ACS geographies. 128 places in counties without a current class code count in the pooled rows only.
+**pass_possible: true.** 4 independent periods are still reached, with no slack, exactly as before.
+- **Fragile.** Dropping either end origin (2009 or 2024) leaves 3 periods and makes a PASS impossible. The origin range is fixed now and cannot shrink after the data are built.
+- **Other counts.** The fit window has 66,675 place-years (4,445 × 15). The county no-harm test has 23,444 county-years (1,467 counties × 16, less 28 sealed county-years). WA, NC, MI and MT add 1,368, 736, 4,064 and 210 test place-years.
+- **Places lost to the longer window.** Of the 4,909 universe places in the 2007 files, 4,445 are linked in every unsealed year 1990-2025. DC drops out (its place is not linked in 1990-1991). Requiring presence only from 1992 would keep 4,705 places, but the past-share benchmark at the 1994 and 1995 origins would then rest on fewer than five years, so the 1990 rule is proposed.
+- **Rows will fall slightly** once places are matched to ACS geographies. 124 places in Connecticut counties without a current class code count in the pooled rows only.
+- **Registration check: 1 problem.** `check` reports "test_set: scores a masked state (WA, NC, MI, MT); only a P9 blind test may (D-157)". The check reads protocol v2's masked list, which is left unchanged, and does not read the registration's `masked_state_override`. This is not a P9 blind test, so `blind_test` is not set. Before E-184 is registered, the R2 protocol v2 amendment (which already adds the separation metrics) has to make the check honour a recorded override, or Paul has to amend the masked list. Everything else in the draft passes the check.
 
 ---
 
 ## 5. Proposed pass thresholds (Paul approves before any score)
+
+**Status (D-293):** the S3 form (incremental) is approved. Every threshold value below stays as proposed, pending Paul's approval. The 1995-2009 fit and 2010-2025 test did not require any threshold to change: none of them depends on the years, the row count or the states.
 
 All required components must pass. The combine rule is protocol v2's: FAIL if any fails, otherwise INSUFFICIENT EVIDENCE if any lacks evidence, otherwise PASS.
 
@@ -254,12 +282,25 @@ All required components must pass. The combine rule is protocol v2's: FAIL if an
 |---|---|---|---|
 | G0 | Reality check (before R4, development data) | At the central draw, at least one realistic type clears on at least one lot cell in **18 or more of the 35** PA counties with 2-4 permits in 2023-2025, and at the Minneapolis 2018 and Austin 2022 origins. The clearing share in PA counties with no 2-4 permits in 2023-2025 is **below** that of the 35 | A majority is the least that makes "2-4 pencils where it is built" true. The second condition stops a fix that makes everything pencil. D-244 keeps the item-10 check as a gate |
 | S1 | Brier skill vs population growth | **≥ 0.05**, one-sided 95% lower bound > 0, and > 0 leaving out each macro episode | Mirrors the 5% primary gain in D-243. A proper score, so separation and calibration both count |
-| S2 | Within-year AUC gain vs population growth | **≥ 0.02**, lower bound > 0, and > 0 leaving out each macro episode | Makes sure the skill is ranking, not only level. 0.02 is the smallest gain usually treated as material for ranking scores; with about 74,000 rows the sampling error is far smaller, so the bootstrap bound carries the dependence |
-| S3 | vs past share | **Recommended (incremental):** adding log S to the past-share map gives Brier skill **≥ 0.02**, lower bound > 0, and an AUC gain with lower bound > 0. **Alternative (strict):** the layer alone meets S1 and S2 against past share | Past share carries local zoning and the local builder base, which the layer does not model at place level (§4.1). The question that matters for the builder view is whether the economics add information. Past share is very likely the stronger single score, so the strict form may fail for reasons unrelated to the economics. A smaller bar is used because the comparison is nested |
+| S2 | Within-year AUC gain vs population growth | **≥ 0.02**, lower bound > 0, and > 0 leaving out each macro episode | Makes sure the skill is ranking, not only level. 0.02 is the smallest gain usually treated as material for ranking scores; with about 71,000 rows the sampling error is far smaller, so the bootstrap bound carries the dependence |
+| S3 | vs past share | **Incremental (form approved, D-293):** adding log S to the past-share map gives Brier skill **≥ 0.02**, lower bound > 0, and an AUC gain with lower bound > 0. The strict form (the layer alone beating past share) was not chosen | Past share carries local zoning and the local builder base, which the layer does not model at place level (§4.1). The question that matters for the builder view is whether the economics add information. Past share is very likely the stronger single score, so a head-to-head test could fail for reasons unrelated to the economics. A smaller bar is used because the comparison is nested |
 | C1 | Probability calibration | Observed ÷ estimated in **[0.90, 1.11]** pooled and **[0.80, 1.25]** in every supported group | Symmetric on the log scale. The group band is wider for the smaller samples; groups below the minimum counts report INSUFFICIENT EVIDENCE |
 | C2 | Share tracking | Slope **in [0.67, 1.5]**, lower bound > 0 | "Tracks the observed rate" means proportional, within a factor of 1.5 either way. The locked ADU band (0.5-2.0, D-282) was for a level; this is a slope, so it is tighter |
 | NI | County 2-4 no harm | WIS deterioration upper bound **< 1%** (the D-211 cap, county) | Part 4.2 would feed missing-middle forecasts from this layer, so it must not harm county 2-4 counts. This test also lets the protocol's own check count the design |
-| — | No place-specific exceptions | Empty list | D-136 |
+| (no id) | No place-specific exceptions | Empty list | D-136 |
+
+### 5.1 The thresholds in plain terms
+
+These are the same thresholds as the table above, without the statistics. None is in force until Paul approves it.
+
+- **G0, the reality check.** Before anything is tested, the rebuilt layer must say that small 2-4 unit buildings make money somewhere they were actually built. Using the central set of assumptions, in at least 18 of the 35 Pennsylvania counties that issued 2-4 unit permits in 2023-2025, and in Minneapolis in 2018 and Austin in 2022, at least one kind of builder that is common there (at least 5% of the local builder mix) must be able to earn its required return on at least one kind of lot. It must also say this less often in the Pennsylvania counties that built none, so that a version where everything makes money does not pass.
+- **S1, accuracy against population growth.** For every town and year, the layer gives a chance that at least one 2-4 unit building is permitted that year. We measure how far those chances are from what happened (the Brier score: the average squared gap between the chance and the 0 or 1 outcome; lower is better). The layer's gap must be at least 5% smaller than that of a simple rule that looks only at how fast the town's population grew. The improvement must also stay above zero at the cautious end of its uncertainty range (a one-sided 95% bound, which allows for luck), and when any one economic period (such as the housing bust or the pandemic) is left out. This is the same 5% bar used for earlier model gains (D-243).
+- **S2, ranking against population growth.** Within each year, we ask how often the layer ranks a town that built above a town that did not (the AUC: 0.5 is a coin flip, 1.0 is always right). The layer must do at least 0.02 better than the population-growth rule, stay better at the cautious end of its uncertainty range, and stay better with any one economic period left out. This checks that the layer tells places apart, not just that it gets the national level right.
+- **S3, adding to the town's own track record.** The strongest simple rule is a town's own recent history: in how many of the last five years it built a 2-4 unit building. We add the layer's number to that rule and check whether the combination is at least 2% more accurate (Brier score) and also ranks towns better, with both gains above zero at the cautious end of their uncertainty ranges. This asks whether the economics add anything beyond what the town's past already shows, which matters because past building already reflects local zoning that the layer does not model.
+- **C1, honest chances.** When the layer says "30% chance", building should happen about 30% of the time. Across all towns, the number of towns that actually built, divided by the number the layer expected, must be between 0.90 and 1.11, so within about 10% either way. In each group with enough data (rural, suburban and urban counties; 2-unit and 3-4 unit buildings) it must be between 0.80 and 1.25. A group with too little data is reported as "not enough evidence", not as a pass.
+- **C2, more profit means more building.** Where the layer says a larger share of lots make money, more 2-4 unit buildings should be built per 1,000 lots, roughly in proportion. We measure how much building rises when the layer's share rises (the slope, where 1 means exactly in proportion). It must be between 0.67 and 1.5, so within a factor of 1.5 either way, and it must stay above zero at the cautious end of its uncertainty range.
+- **NI, no harm to county forecasts.** The layer will later feed forecasts of 2-4 unit buildings by county, so it must not make them worse. We compare its county counts with a simple rule, each county's average over the previous five years, using the protocol's standard error measure for ranges (WIS, the weighted interval score). The layer may be worse by no more than 1%, judged at the cautious end of its uncertainty range. This is the same 1% county cap used before (D-211).
+- **No exceptions.** No town, county or state gets its own rule or adjustment to help it pass. The list of special cases is empty and stays empty (D-136).
 
 ---
 
@@ -269,15 +310,16 @@ All required components must pass. The combine rule is protocol v2's: FAIL if an
 |---|---|---|
 | 1 | **PA was diagnosed in P1** (35 counties' 2023-2025 2-4 permits, Allegheny, Dauphin). The fixes are shaped by them | PA is outside the test set; it is used only in G0 (development) and shown as an outcome already seen |
 | 2 | **Tuning retrocasts were seen** (Minneapolis, Austin, Portland and Houston outcomes; P1 read Hennepin and Travis 2-4 counts) | Their counties are outside the test set. G0 uses the Minneapolis and Austin origins as development |
-| 3 | **Raleigh and Grand Rapids are seen** (D-281) | Shown only as cases, labelled; their states are masked in protocol v2 anyway |
+| 3 | **Raleigh and Grand Rapids are seen** (D-281) | Shown only as cases, labelled. Their states are in the test set (D-293), but their case counties (Wake and Durham; Kent) are excluded whole, and the guard's sealed county-years are dropped unread |
 | 4 | **Inputs that exist only where building happened.** BPS valuation by size exists only where permits were issued, and the ACS newest-band rent only where new units exist | Valuation enters at county and state level, lagged, shrunk to the state, with one input path for every place. The rent premium is computed at county level. A missing value never becomes a signal |
 | 5 | **A disguised past-share benchmark.** A place-level count of recent 2-4 construction (for example B25127 at place level) inside the builder mix would leak persistence into the candidate | Mix inputs are county or state and published before the origin. No candidate input is a count or presence of 2-4 construction at the place; a unit test scans the input list |
-| 6 | **Development reading test-window outcomes** | R2 and R3 read only fit-window outcomes (2003-2008) and the seen cases. R2 adds a reader that refuses BPS place rows from 2009 on until the scoring commit, and is tested |
+| 6 | **Development reading test-window outcomes** | R2 and R3 read only fit-window outcomes (1995-2009) and the seen cases. R2 adds a reader that refuses BPS place rows from 2010 on until the scoring commit, and drops sealed county-years through pipeline/sealed.py, and is tested |
 | 7 | **Earlier work saw national county 2-4 counts in the test window** (T3/T3b by building type 2012-2021, E-181 place files 2010-2024, D-286) | No parameter is set from permit outcomes. The result is labelled "tested on observed construction, not blind-tested", as spec Part 4.4 already requires |
 | 8 | **Vintage**: some inputs post-date early origins | Origin-dated releases are used where they exist; the label is revised-history diagnostic, listed per input |
 | 9 | **Choosing after seeing** | Thresholds, origins, universe, benchmarks and groups are fixed in this draft. The benchmark form is fixed (both must be met), not picked as best on the test. One score, reported whichever way it falls |
 | 10 | **National cycles** | Within-year AUC; leave-one-macro-episode-out |
 | 11 | **Locked demand counties** (held out of all tuning, D-057) | Out of the fit window; in the test set, which is not tuning; the test is also reported without them |
+| 12 | **WA, NC, MI and MT were masked until D-284** | They enter the test only; the test is also reported without them. Sealed Spokane and Montana county-years are dropped unread through the seal guard |
 
 ---
 
@@ -285,14 +327,16 @@ All required components must pass. The combine rule is protocol v2's: FAIL if an
 
 | Phase | Done when |
 |---|---|
-| R1 (this memo) | Paul approves the fixes, builder types, sources and download list, test design and thresholds, and decides 1-4 below |
+| R1 (this memo) | Paul approves the fixes, builder types, sources and download list, test design and thresholds (D-293 settled the universe, the time split, the S3 form, the separation metrics and the 12 downloads) |
 | R2 | The six fixes with their tests; reality-check rerun reported; G0 passes |
 | R3 | Builder types with sourced parameters and shares by place; judgment calls labelled |
 | R4 | E-184 registered (protocol v2 check and adequacy pass), scored once, reported |
 | R5 | Part 4 if passed, or the "if it fails" path |
 
-**Decisions for Paul (D-289):**
-1. The S3 form: incremental (recommended) or strict.
-2. The thresholds in §5 and the judgment ranges in §2.3.
-3. The separation metrics: add them to protocol v2 as an amendment in R2 (recommended: machine-checked), or keep them as a registration extension checked by hand.
-4. The download list in §3.3.
+**Decided by Paul (D-293):** the S3 form (incremental); the separation metrics as a protocol v2 amendment in R2; the 12 downloads; the universe (WA, NC, MI and MT in, except the Raleigh and Grand Rapids cases and the Spokane and Montana reserve seals); the fit on 1995-2009.
+
+**Still for Paul:**
+1. The thresholds in §5 (plain terms in §5.1) and the judgment ranges in §2.3.
+2. Download items 13 (Census 1990 STF3) and 14 (1990s place population estimates), which the 1995-2009 fit needs.
+3. A route for item 12 (BLS CPI and earlier PPI), which the source guard refuses under D-217.
+4. How the registration check accepts WA, NC, MI and MT (§4.6): through the R2 protocol amendment, or by amending the masked list.

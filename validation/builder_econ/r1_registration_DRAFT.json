@@ -1,11 +1,38 @@
 {
- "status": "DRAFT for Paul's review (R1, docs/BUILDER-ECONOMICS-R1.md). Not a registration: no experiment is opened, nothing is scored, and no threshold is in force until Paul approves it. The experiment id is reserved, not entered in validation/experiments.json.",
+ "status": "DRAFT for Paul's review (R1, docs/BUILDER-ECONOMICS-R1.md), revised under D-293 after Paul's R1 rulings of 2026-10-25. Not a registration: no experiment is opened, nothing is scored, and no threshold is in force until Paul approves the section 5 thresholds. The experiment id is reserved, not entered in validation/experiments.json.",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.0",
  "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
  "experiment": "E-184",
  "registered": "not registered (draft of 2026-10-25)",
- "decision": "D-289",
+ "decision": "D-289 (draft); D-293 (Paul's R1 rulings applied)",
+ "approvals": {
+  "ruling": "Paul (2026-10-25), verbatim: \"include WA, NC, MI and MT except Raleigh, Grand Rapids and the Spokane and Montana reserve seals; fit on 1995 to 2009; approve the incremental benchmark, the separation metrics and the 12 downloads; list the section 5 thresholds in plain terms before I approve them.\"",
+  "approved": [
+   "universe with WA, NC, MI and MT (masked_state_override below)",
+   "fit on outcome years 1995-2009, test on 2010-2025",
+   "S3 in its incremental form (the strict form is not chosen)",
+   "the separation metrics added to protocol v2 as an amendment (R2 work)",
+   "the 12 downloads of docs/BUILDER-ECONOMICS-R1.md section 3.3"
+  ],
+  "pending": [
+   "the thresholds G0, S1, S2, S3, C1, C2 and NI (section 5; plain terms in section 5.1)",
+   "the judgment ranges of section 2.3",
+   "download items 13 and 14 of section 3.3 (needed by the 1995-2009 fit; not among the 12)"
+  ]
+ },
+ "masked_state_override": {
+  "states": [
+   "53",
+   "37",
+   "26",
+   "30"
+  ],
+  "basis": "D-284 lifted the D-157 no-inspection rule for WA, NC, MI and MT; Paul's R1 ruling (D-293) includes them in this test set",
+  "protocol_list": "validation/protocol_v2.json sealing.masked_state_fips still names the four states and is deliberately left unchanged; this override applies to this registration only",
+  "kept_closed": "the Raleigh case counties (Wake 37183 and Durham 37063, as the seal guard lists the case) and the Grand Rapids case county (Kent 26081) are excluded whole; the Spokane and Montana reserve seals stay in force through the seal guard (validation/sealed_county_years.json: Spokane County 53063 from 2022, every Montana county from 2024), whose county-years are dropped unread",
+  "check_status": "pipeline.protocol_v2 check does not read this field and refuses a test set with these states unless blind_test is P9 (not this test); the R2 protocol v2 amendment must make the check honour this override, or Paul must amend the masked list, before E-184 can be registered"
+ },
  "spec": "docs/BUILDER-ECONOMICS-REBUILD.md Part 3",
  "label": "historical_forecast",
  "supplied_paths": [],
@@ -23,17 +50,25 @@
  "test_set": {
   "outcome": "Census BPS place annual files: buildings with 2 units and with 3-4 units authorized; built = at least one 2-4 unit building in the year (imputed block)",
   "unit": "place-year (BPS permit-issuing place: incorporated place or minor civil division)",
-  "universe": "places in the 2007 BPS place files with population of 5,000 or more, present in every annual file 2003-2025 (matched by state and BPS 6-digit ID); states WA, NC, MI, MT excluded (protocol_v2 masked list), PA excluded (seen in P1), counties 27053, 48453, 41051, 48201 excluded (tuning retrocasts, seen)",
+  "universe": "places in the 2007 BPS place files with population of 5,000 or more, present in every annual file 1990-2025 apart from sealed county-years (linked by state and BPS 6-digit ID from 1992 on; the 1990 and 1991 files use an older numbering and are linked through the 1992 file by state, county code and place name, unique matches only); WA, NC, MI and MT included (masked_state_override, D-284, D-293); PA excluded (seen in P1); counties 27053, 48453, 41051, 48201 (tuning retrocasts, seen), 37183, 37063 (Raleigh case) and 26081 (Grand Rapids case) excluded whole; sealed county-years (validation/sealed_county_years.json: 53063 from 2022, state 30 from 2024) dropped unread through pipeline/sealed.py",
   "fit_years": [
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
    2003,
    2004,
    2005,
    2006,
    2007,
-   2008
+   2008,
+   2009
   ],
   "origins": [
-   2008,
    2009,
    2010,
    2011,
@@ -53,8 +88,8 @@
   ],
   "horizon_years": 1,
   "last_outcome_year": 2025,
-  "rows": 74358,
-  "rows_note": "4,374 places x 17 test years, counted from the place, state, county and population fields only (no permit column read). The no-harm test is at county level: 1,407 counties x 17 years = 23,919 rows",
+  "rows": 71082,
+  "rows_note": "4,445 places x 16 test years less 38 sealed place-years (Spokane County 2022-2025, Montana 2024-2025), counted from the place, state, county, population and name fields only (no permit column read). The fit window has 66,675 place-years (4,445 x 15). The no-harm test is at county level: 1,467 counties x 16 years less 28 sealed county-years = 23,444 rows",
   "state_fips": [
    "01",
    "02",
@@ -64,7 +99,6 @@
    "08",
    "09",
    "10",
-   "11",
    "12",
    "13",
    "16",
@@ -77,15 +111,18 @@
    "23",
    "24",
    "25",
+   "26",
    "27",
    "28",
    "29",
+   "30",
    "31",
    "32",
    "33",
    "34",
    "35",
    "36",
+   "37",
    "38",
    "39",
    "40",
@@ -98,39 +135,40 @@
    "49",
    "50",
    "51",
+   "53",
    "54",
    "55",
    "56"
   ],
   "groups": {
    "rural": {
-    "rows": 23681,
-    "clusters": 40
+    "rows": 21554,
+    "clusters": 44
    },
    "suburban": {
-    "rows": 35020,
-    "clusters": 40
+    "rows": 34280,
+    "clusters": 43
    },
    "urban": {
-    "rows": 13481,
+    "rows": 13264,
     "clusters": 21
    },
    "2": {
-    "rows": 74358,
-    "clusters": 45
+    "rows": 71082,
+    "clusters": 48
    },
    "3-4": {
-    "rows": 74358,
-    "clusters": 45
+    "rows": 71082,
+    "clusters": 48
    }
   },
-  "groups_note": "county class by homes per square mile (75 and 750; ACS 2020-2024 homes, as-of homes at scoring); 128 places in counties without a current class code are in the pooled rows only. Size groups 2 and 3-4 score the code line (3+ units) separately. Census-region groups are reported only (the Northeast has 8 states, below 10 clusters)"
+  "groups_note": "county class by homes per square mile (75 and 750; ACS 2020-2024 homes, as-of homes at scoring); 124 places in Connecticut counties without a current class code are in the pooled rows only. Size groups 2 and 3-4 score the code line (3+ units) separately. Census-region groups are reported only"
  },
  "holdout": {
   "unit": "origin_block",
   "episodes": [],
   "states": [],
-  "rule": "every outcome year 2009-2025 is held out from fitting: the fit window is outcome years 2003-2008, and no test-year outcome is read before the single registered score"
+  "rule": "every outcome year 2010-2025 (origins 2009-2024) is held out from fitting: the fit window is outcome years 1995-2009, and no test-year outcome is read before the single registered score"
  },
  "margins": {
   "wis_county": {
@@ -145,7 +183,7 @@
    "subset": "building_type",
    "level": "county",
    "margin": "wis_county",
-   "what": "county 2-unit and 3-4 unit building counts implied by the layer (sum over places of pencil share x eligible lots x one national uptake per lot fitted on 2003-2008) against each county's previous five-year mean, both with a negative-binomial spread fitted on 2003-2008"
+   "what": "county 2-unit and 3-4 unit building counts implied by the layer (sum over places of pencil share x eligible lots x one national uptake per lot fitted on 1995-2009) against each county's previous five-year mean, both with a negative-binomial spread fitted on 1995-2009"
   }
  ],
  "calibration_gating": true,
@@ -160,15 +198,15 @@
   "states": [
    "42"
   ],
-  "note": "PA (P1 trace and reality check) and the four tuning retrocasts whose 2-4 outcomes were read are development data; their places are outside the test set and are reported beside it as outcomes already seen"
+  "note": "PA (P1 trace and reality check) and the four tuning retrocasts whose 2-4 outcomes were read are development data; their places are outside the test set and are reported beside it as outcomes already seen. Raleigh and Grand Rapids are sealed cases, never development: their counties are outside the test set and are reported only as outcomes already seen"
  },
  "place_specific_exceptions": [],
  "builder_econ_test": {
-  "note": "Protocol v2 has no metric for a built-versus-not-built outcome. These components use the protocol's dependence rules (5-year moving blocks of origins, circular, 2,000 draws, one-sided 95%, leave-one-macro-episode-out) and its minimum counts. Paul decides whether they become a protocol amendment before R4 (D-289, decision 3)",
+  "note": "Protocol v2 has no metric for a built-versus-not-built outcome. Paul approved adding the separation metrics to protocol v2 as an amendment (D-293), written and machine-checked in R2 before any score. Until then these components use the protocol's dependence rules (5-year moving blocks of origins, circular, 2,000 draws, one-sided 95%, leave-one-macro-episode-out) and its minimum counts",
   "scores": {
    "pencil_share": "S = mean over 400 draws of the lot-weighted share of deciding eligible lots in the place where the mix-weighted 2-4 margin is positive: sum over lot cells w_c x sum over builder types b of mix_b x 1(m_b,c > 0)",
    "pencils_any": "share of draws in which at least one realistic builder type (mix share 0.05 or more in the place) has m > 0 on at least one lot cell (reported; used in the reality check)",
-   "probability_map": "logit P(built) = a + b x logit(S clipped to [0.001, 0.999]); a and b fitted on 2003-2008 only; the same form for each benchmark feature",
+   "probability_map": "logit P(built) = a + b x logit(S clipped to [0.001, 0.999]); a and b fitted on outcome years 1995-2009 only; the same form for each benchmark feature",
    "benchmarks": {
     "population_growth": "log change in the place's population over the five years to the origin (Census population estimates, vintage published by the origin)",
     "past_share": "share of the five years to the origin in which the place authorized at least one 2-4 unit building"
@@ -194,8 +232,8 @@
    {
     "id": "S3_vs_past_share",
     "required": true,
-    "recommended_form": "incremental",
-    "rule": "incremental (recommended): adding log S to the past-share map gives Brier skill >= 0.02 over the past-share map, with one-sided 95% lower bound > 0, and a within-year AUC gain with lower bound > 0. Strict (alternative): the layer alone beats past share by the S1 and S2 rules. Paul chooses (D-289, decision 1)"
+    "rule": "adding log S to the past-share map gives Brier skill >= 0.02 over the past-share map, with one-sided 95% lower bound > 0, and a within-year AUC gain with lower bound > 0",
+    "form": "incremental (approved, D-293; the strict form is not chosen)"
    },
    {
     "id": "C1_probability_calibration",
@@ -215,16 +253,18 @@
    {
     "id": "R_seen_cases",
     "required": false,
-    "rule": "report only: PA, Hennepin, Travis, Multnomah, Harris, Raleigh and Grand Rapids shown as outcomes already seen, never as evidence"
+    "rule": "report only: PA, Hennepin, Travis, Multnomah, Harris, Raleigh (Wake and Durham) and Grand Rapids (Kent) shown as outcomes already seen, never as evidence"
    },
    {
     "id": "R_subsets",
     "required": false,
-    "rule": "report only: 2-unit and 3-4 unit separately (code line); test years 2011 on (ACS inputs only); places of 10,000 or more; with and without the locked demand counties"
+    "rule": "report only: 2-unit and 3-4 unit separately (code line); test years 2011 on (ACS inputs only); places of 10,000 or more; with and without the locked demand counties; with and without WA, NC, MI and MT"
    }
   ],
   "combine": "FAIL if any required component fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS",
-  "adequacy_counts": "the adequacy field below is the protocol's own check on this design (time series, calibration groups); the separation components use the same origins and rows, so the same counts apply"
+  "adequacy_counts": "the adequacy field below is the protocol's own check on this design (time series, calibration groups); the separation components use the same origins and rows, so the same counts apply",
+  "thresholds_status": "proposed, pending Paul's approval (D-293); none changed by the 1995-2009 split",
+  "leave_one_out_macro_episodes": "the test outcome years 2010-2025 touch M2006 (through 2010-2011 only; 2006-2009 are in the fit window), M2012, M2020 and M2022"
  },
  "adequacy": {
   "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
@@ -249,11 +289,11 @@
       "need": 3
      },
      "states": {
-      "have": 45,
+      "have": 48,
       "need": 10
      },
      "rows": {
-      "have": 74358,
+      "have": 71082,
       "need": 200
      }
     },
@@ -264,11 +304,11 @@
     "can_meet_minimums": true,
     "counts": {
      "rows": {
-      "have": 74358,
+      "have": 71082,
       "need": 100
      },
      "clusters": {
-      "have": 45,
+      "have": 48,
       "need": 10
      },
      "independent_periods": {
