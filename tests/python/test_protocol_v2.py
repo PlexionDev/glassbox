@@ -26,7 +26,8 @@ def q(p10, p25, p50, p75, p90):
 
 
 def test_protocol_file_declares_the_approved_thresholds():
-    assert PROTO["version"] == "2.1" and PROTO["decision"] == "D-260" and PROTO["amended_by"].startswith("D-294")
+    assert PROTO["version"] == "2.2" and PROTO["decision"] == "D-260" and PROTO["amended_by"].startswith("D-294")
+    assert "D-297" in PROTO["amended_by"] and PROTO["eligible_lot_test"]["decision"].startswith("D-297")
     assert PROTO["calibration"]["target_80"] == [0.75, 0.85]
     assert PROTO["response_gate"]["min_gain"] == 0.05
     assert PROTO["dependence"]["block_years"] >= 5
@@ -460,3 +461,56 @@ def test_scan_checks_a_fresh_pre_registrations_nested_v2_block(tmp_path):
     bad = {**reg, "label": "fresh"}
     (d / "prereg.json").write_text(json.dumps({"label": "fresh", "registration_v2": bad}))
     assert any("fresh_case/prereg.json" in e and "label" in e for e in P.scan(root))
+
+
+def test_version_2_1_is_archived_and_its_registrations_still_verify():
+    """D-297: version 2.2 archives 2.1 byte for byte, as D-294 archived 2.0."""
+    import hashlib
+    arch = P.ROOT / "validation/protocol_archive/protocol_v2_2.1_3c854d15.json"
+    sha = hashlib.sha256(arch.read_bytes()).hexdigest()
+    assert sha.startswith("3c854d15")
+    old = json.loads(arch.read_text())
+    assert old["version"] == "2.1" and "eligible_lot_test" not in old
+    reg = good_reg() | {"protocol_version": "2.1", "protocol_sha256": sha}
+    reg.pop("adequacy", None)
+    assert not [e for e in P.check_registration(reg) if "protocol" in e and ("version" in e or "SHA" in e)]
+
+
+def test_e185_registration_is_checked_under_2_2_and_unscored():
+    reg = json.loads((P.ROOT / "validation/registrations/e185_registration.json").read_text())
+    assert reg["experiment"] == "E-185" and reg["protocol_version"] == "2.2" and P.check_registration(reg) == []
+    assert "nothing scored" in reg["status"]
+    entry = next(e for e in json.loads((P.ROOT / "validation/experiments.json").read_text())["experiments"] if e["id"] == "E-185")
+    assert entry["registration"] == "validation/registrations/e185_registration.json" and entry["decision"] == "pending" and "after" not in entry
+
+
+def test_eligible_lot_test_is_machine_checked():
+    reg = json.loads((P.ROOT / "validation/registrations/e185_registration.json").read_text())
+
+    def errs(mut):
+        r = json.loads(json.dumps(reg))
+        mut(r)
+        return P.check_eligible_lot_test(r, PROTO)
+    assert errs(lambda r: None) == []
+    assert any("exactly" in e for e in errs(lambda r: r["eligible_lot_test"]["components"].pop()))
+    assert any("gating" in e for e in errs(lambda r: r["eligible_lot_test"]["components"][0].update(gating=False)))
+    assert any("protocol_thresholds" in e for e in errs(lambda r: r["eligible_lot_test"]["components"][0]["protocol_thresholds"].update(point_min=0.8)))
+    assert any("low <= central" in e for e in errs(lambda r: r["judgment_values"]["values"][0].update(low=0.9)))
+    assert any("judgment_values" in e for e in errs(lambda r: r.pop("judgment_values")))
+    old = json.loads((P.ROOT / "validation/protocol_archive/protocol_v2_2.1_3c854d15.json").read_text())
+    assert any("2.2" in e for e in P.check_eligible_lot_test(reg, old))
+
+
+def test_eligible_lot_result_applies_the_thresholds():
+    county = lambda m, lo, mid, hi: {"measured": m, "p10": lo, "p50": mid, "p90": hi}
+    good = {"A1": {"hazards": {"checked": 100, "correct": 92}}, "A2": {"hazards": {"checked": 400, "missed": 8}},
+            "A3": {"hoa": [county(0.2, 0.1, 0.22, 0.3)] * 8 + [county(0.5, 0.1, 0.2, 0.3)] * 2},
+            "A4": [county(1000, 900, 1050, 1100)] * 9 + [county(1000, 1100, 1200, 1300)]}
+    r = P.eligible_lot_result(good, PROTO)
+    assert r["result"] == P.PASS, r
+    assert P.wilson(92, 100)[0] > 0.75 and P.wilson(8, 400)[1] < 0.10
+    assert P.eligible_lot_result(good | {"A1": {"hazards": {"checked": 100, "correct": 80}}}, PROTO)["result"] == P.FAIL
+    assert P.eligible_lot_result(good | {"A1": {"hazards": {"checked": 20, "correct": 20}}}, PROTO)["result"] == P.INSUFFICIENT
+    assert P.eligible_lot_result(good | {"A4": good["A4"][:9]}, PROTO)["result"] == P.INSUFFICIENT
+    assert P.eligible_lot_result(good | {"A2": {"hazards": {"checked": 400, "missed": 30}}}, PROTO)["result"] == P.FAIL
+    assert P.eligible_lot_result({}, PROTO)["result"] == P.INSUFFICIENT

@@ -97,6 +97,7 @@ Shows, for each kind of lot, the probability a builder chooses each option (noth
 **Local reality check:** enter recent actual permits; Glassbox shows how its forecast compared.
 **Local learning (demonstration):** uploaded local evidence updates that place's estimate by Bayesian updating, clearly labelled as a local adjustment; it does not change the shared model. Document the plan for versioned learning releases (new evidence batched, tested out of sample, released as numbered model versions) as future work.
 **Guardrails:** "your assumptions" marked everywhere; an **assumption ledger** (every change, from, to, why) attached to every output; warnings when a setting falls outside the evidence range; everything reproducible from the shared link.
+**Backlog for Phase H (added under D-297; not built yet):** every judgment value in the eligible-lot stack (`docs/ACCURACY-PARTA-REGISTRATION.md` §5a: the HOA ban shares r_t, n0, default yards, the room rule where a bill is silent, the hazard and protected-land rules, ω5, ω7 and the CWNS allocation error) becomes an adjustable analyst setting labelled "judgment", showing its plausible range and its registered low, central and high sensitivity result, under the official-versus-yours guardrails above.
 
 ## 11. Outputs
 All built from the same run, numbers inserted directly from results (never written by AI), citations only from the existing literature file.

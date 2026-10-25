@@ -14,6 +14,8 @@ What:   The rules live in validation/protocol_v2.json; this module applies them.
                        INSUFFICIENT EVIDENCE, and the D-211 reading beside each (D-243).
           Adequacy:    before registration, from counts, origins and episode structure only (never an outcome, forecast
                        or score): can this test set reach a PASS at all?
+          Eligible lots: version 2.2 (D-297) checks a registration's `eligible_lot_test` against the protocol's
+                       components and thresholds and scores them (eligible_lot_result: Wilson bounds, coverage, MAE).
           Check:       a registration fails unless it references protocol_v2.json (path, version, SHA-256) and declares
                        its labels, holdout, margins and development set, keeps sealed data out of development, and its
                        stored adequacy result matches the recomputation and says a PASS is possible.
@@ -745,6 +747,8 @@ def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROO
             errs.append(f"non-inferiority {n.get('id')}: `level` county, state or retrocast (no coverage cap for retrocasts)")
         elif _num(mg.get("value")) and mg["value"] > caps[cap] and not (mg.get("justification") and mg.get("approved_by")):
             errs.append(f"margin {n['margin']}: above the D-211 cap {cap} = {caps[cap]} without justification and approved_by")
+    if "eligible_lot_test" in reg:
+        errs += check_eligible_lot_test(reg, p)
     if "adequacy" in reg:
         try:
             fresh = adequacy(reg, p, p_sha)
@@ -760,6 +764,104 @@ def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROO
                 errs.append(f"adequacy: a PASS is impossible ({', '.join(bad)} below the minimum counts); "
                             "this test could only end INSUFFICIENT EVIDENCE")
     return errs
+
+
+# --------------------------------------------------------------------------- eligible-lot count accuracy (version 2.2)
+
+
+def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """Wilson score interval for k successes in n trials (95% by default)."""
+    if n <= 0:
+        return 0.0, 1.0
+    ph = k / n
+    den = 1 + z * z / n
+    mid = (ph + z * z / (2 * n)) / den
+    half = z * math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def check_eligible_lot_test(reg: dict, p: dict) -> list[str]:
+    """Errors in a registration's `eligible_lot_test` (version 2.2, D-297): the components, their gating flags and
+    thresholds must be the protocol's, and every judgment value must have low <= central <= high."""
+    spec = p.get("eligible_lot_test")
+    if not spec:
+        return [f"`eligible_lot_test` needs protocol version 2.2 or later (cited version {p.get('version')} has none)"]
+    elt = reg["eligible_lot_test"]
+    if not isinstance(elt, dict) or not isinstance(elt.get("components"), list):
+        return ["`eligible_lot_test.components` is a list"]
+    errs = []
+    got = {c.get("id"): c for c in elt["components"] if isinstance(c, dict)}
+    if set(got) != set(spec["components"]):
+        errs.append(f"eligible_lot_test: components must be exactly {sorted(spec['components'])}")
+    for cid, want in spec["components"].items():
+        c = got.get(cid)
+        if c is None:
+            continue
+        if c.get("gating") is not want["gating"]:
+            errs.append(f"eligible_lot_test {cid}: gating must be {want['gating']}")
+        th = {k: v for k, v in want.items() if k not in ("what", "gating")}
+        if th and c.get("protocol_thresholds") != th:
+            errs.append(f"eligible_lot_test {cid}: `protocol_thresholds` must equal the protocol's {th}")
+    jv = reg.get("judgment_values")
+    vals = jv.get("values") if isinstance(jv, dict) else None
+    if not isinstance(vals, list) or not vals:
+        errs.append("eligible_lot_test: `judgment_values.values` lists every judgment value with low, central and high (S1)")
+    else:
+        for v in vals:
+            if not isinstance(v, dict) or not all(k in v for k in ("id", "low", "central", "high")):
+                errs.append(f"judgment value {v.get('id') if isinstance(v, dict) else v}: needs id, low, central and high")
+            elif all(_num(v[k]) for k in ("low", "central", "high")) and not v["low"] <= v["central"] <= v["high"]:
+                errs.append(f"judgment value {v['id']}: low <= central <= high")
+    return errs
+
+
+def eligible_lot_result(results: dict, protocol: dict | None = None) -> dict:
+    """Score the eligible-lot components (version 2.2) from counts and shares, never from a registration's own claims.
+    results: {"A1": {step: {"checked": n, "correct": k}}, "A2": {step: {"checked": n, "missed": m}},
+              "A3": {proxy: [{"measured", "p10", "p50", "p90"}]}, "A4": [{"measured", "p10", "p50", "p90"}]}.
+    A missing component is INSUFFICIENT EVIDENCE."""
+    spec = (protocol or load_protocol())["eligible_lot_test"]["components"]
+    out: dict[str, dict] = {}
+    s1 = spec["A1"]
+    steps = {}
+    for step, r in (results.get("A1") or {}).items():
+        n, k = r["checked"], r["correct"]
+        lo = wilson(k, n)[0]
+        steps[step] = {"n": n, "point": round(k / n, 4) if n else None, "wilson95_lower": round(lo, 4),
+                       "result": INSUFFICIENT if n < s1["min_lots"] else
+                       PASS if k / n >= s1["point_min"] and lo >= s1["wilson95_lower_min"] else FAIL}
+    out["A1"] = {"steps": steps, "result": combine([x["result"] for x in steps.values()]) if steps else INSUFFICIENT}
+    s2 = spec["A2"]
+    steps = {}
+    for step, r in (results.get("A2") or {}).items():
+        n, m = r["checked"], r["missed"]
+        hi = wilson(m, n)[1]
+        steps[step] = {"n": n, "rate": round(m / n, 4) if n else None, "wilson95_upper": round(hi, 4),
+                       "result": INSUFFICIENT if n == 0 else PASS if m / n <= s2["rate_max"] and hi <= s2["wilson95_upper_max"] else FAIL}
+    out["A2"] = {"steps": steps, "result": combine([x["result"] for x in steps.values()]) if steps else INSUFFICIENT}
+    s3 = spec["A3"]
+    proxies = {}
+    for proxy, rows in (results.get("A3") or {}).items():
+        n = len(rows)
+        cov = sum(r["p10"] <= r["measured"] <= r["p90"] for r in rows) / n if n else None
+        mae = sum(abs(r["measured"] - r["p50"]) for r in rows) / n if n else None
+        cap = s3["mae_max_hoa"] if proxy == "hoa" else s3["mae_max"]
+        proxies[proxy] = {"n": n, "coverage80": cov, "mae": mae,
+                          "result": INSUFFICIENT if n < s3["min_counties"] else
+                          PASS if s3["coverage80"][0] <= cov <= s3["coverage80"][1] and mae <= cap else FAIL}
+    out["A3"] = {"proxies": proxies, "result": combine([x["result"] for x in proxies.values()]) if proxies else INSUFFICIENT}
+    s4 = spec["A4"]
+    rows = results.get("A4") or []
+    n = len(rows)
+    if n < s4["min_counties"]:
+        out["A4"] = {"n": n, "result": INSUFFICIENT}
+    else:
+        mal = median([abs(math.log(r["p50"] / r["measured"])) for r in rows])
+        cov = sum(r["p10"] <= r["measured"] <= r["p90"] for r in rows) / n
+        out["A4"] = {"n": n, "median_abs_log_ratio": mal, "coverage80": cov,
+                     "result": PASS if mal <= s4["median_abs_log_ratio_max"] and s4["coverage80"][0] <= cov <= s4["coverage80"][1] else FAIL}
+    gating = [c for c, w in spec.items() if w["gating"]]
+    return {"components": out, "result": combine([out[c]["result"] for c in gating])}
 
 
 # --------------------------------------------------------------------------- repository scan
