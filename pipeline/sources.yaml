@@ -1672,3 +1672,63 @@ sources:
     limitations: >-
       No unit field; only the structured layouts (June 2019 – April 2023) are parsed (2013 – May 2019 are print-report
       layouts; .xls months not read); flags rest on free-text descriptions.
+
+  # --- Knowledge base D, place data (GENERATORS-SPEC Part 1, D-291). `kb_only`: fetched by
+  # `python -m pipeline.kb_place_data fetch` through pipeline.http (terms and robots guard, bandwidth, release archive);
+  # never by `make data`. The knowledge base also reads files these sources already acquired: census_acs5_county,
+  # census_acs5_households, census_pl_blocks, census_pl_occupancy, census_sld_bef, census_tiger_sld, census_bps_county,
+  # census_bps_county_1990s and census_bps_place_national.
+  - id: census_acs5_kb
+    name: American Community Survey 5-year, further tables for the place data knowledge base (population, age, households, income, rent and owner cost burden), with the table shells
+    publisher: U.S. Census Bureau
+    kb_only: true
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "2024/table-based-SF/data/5YRData/acsdt5y2024-{table}.dat for b01003, b01002, b11001, b25010, b19001, b19025, b25119, b25070, b25071, b25088, b25091; 2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020-2024 5-year estimates, table-based Summary File (frozen for the knowledge base, D-291)"
+    access_date: 2026-10-25
+    access_method: http_download
+    cleaning: >-
+      Rows kept for one state: state (040), counties (050), county subdivisions (060), Senate and House districts (610,
+      620). Estimates and margins kept as published; Census annotation codes become a status and a reason, never a
+      number. Every line used is checked against its label in the table shells.
+    limitations: >-
+      Survey estimates with sampling error (90% margins kept). Five-year pooled data describe 2020 to 2024, in 2024
+      dollars. Small municipalities carry wide margins; medians Census does not publish are not available.
+
+  - id: census_popest_subcounty
+    name: Census Population Estimates Vintage 2025, sub-county resident population (incorporated places and minor civil divisions), 2020 to 2025
+    publisher: U.S. Census Bureau
+    kb_only: true
+    url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/
+    files: "sub-est2025_{state FIPS}.csv"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Vintage 2025 sub-county population estimates"
+    access_date: 2026-10-25
+    access_method: http_download
+    cleaning: >-
+      County subdivision rows (summary level 061, and 071 parts summed to their subdivision where a subdivision is
+      split by a place) and county and state rows; the April 2020 estimates base and July 2020 to 2025 estimates.
+    limitations: >-
+      Model-based estimates without margins of error; each vintage revises earlier years.
+
+  - id: census_tiger_sld_2024
+    name: TIGER/Line 2024 State Legislative Districts (upper and lower), to check that ACS 2024 district geography equals the TIGER/Line 2026 districts
+    publisher: U.S. Census Bureau
+    kb_only: true
+    url: https://www2.census.gov/geo/tiger/TIGER2024/
+    files: "SLDU/tl_2024_{st}_sldu.zip and SLDL/tl_2024_{st}_sldl.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "TIGER/Line 2024 (the district vintage ACS 2020-2024 tabulates)"
+    access_date: 2026-10-25
+    access_method: http_download
+    cleaning: >-
+      Attribute tables only (district code, land and water area); compared with TIGER/Line 2026 by district.
+    limitations: >-
+      Land area can move slightly between TIGER vintages through feature updates without a plan change.

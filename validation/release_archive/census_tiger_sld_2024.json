@@ -1,0 +1,8 @@
+{
+  "source_id": "census_tiger_sld_2024",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_tiger_sld_2024","file":"tl_2024_42_sldl.zip","url":"https://www2.census.gov/geo/tiger/TIGER2024/SLDL/tl_2024_42_sldl.zip","downloaded_at":"2026-10-25T19:51:19.520266+00:00","download_date":"2026-10-25","date_basis":"recorded at acquisition","archived_at":"2026-10-25T19:51:19.520294+00:00","sha256":"f11f2fd5c8e8716d4dd6be8e1f258c2fb27799060f67e22151f379693df5333f","bytes":3867877,"archive_path":"census_tiger_sld_2024/2026-10-25/tl_2024_42_sldl.zip","release_label":"#cba51cc622","publisher_last_modified":"Fri, 27 Jun 2025 20:04:33 GMT","terms_basis":"#2c06f0d6da"},
+    {"source_id":"census_tiger_sld_2024","file":"tl_2024_42_sldu.zip","url":"https://www2.census.gov/geo/tiger/TIGER2024/SLDU/tl_2024_42_sldu.zip","downloaded_at":"2026-10-25T19:51:17.222842+00:00","download_date":"2026-10-25","date_basis":"recorded at acquisition","archived_at":"2026-10-25T19:51:17.222873+00:00","sha256":"9318f01239af563c68f63d6a515ea6f173f0ba52e63ca289526afe328fb6bfb2","bytes":1852646,"archive_path":"census_tiger_sld_2024/2026-10-25/tl_2024_42_sldu.zip","release_label":"#cba51cc622","publisher_last_modified":"Fri, 27 Jun 2025 20:04:34 GMT","terms_basis":"#2c06f0d6da"}
+  ]
+}
