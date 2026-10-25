@@ -50,6 +50,26 @@ def protocol_sha256(root: Path = ROOT) -> str:
     return hashlib.sha256((root / PROTOCOL_PATH).read_bytes()).hexdigest()
 
 
+ARCHIVE_DIR = "validation/protocol_archive"
+
+
+def cited_protocol(reg: dict, root: Path = ROOT) -> tuple[dict, str] | None:
+    """The protocol a registration is checked against (D-294): the protocol version and SHA-256 it cites. The current
+    file when it cites the current version; otherwise the archived file (validation/protocol_archive/, kept byte for
+    byte) whose version and SHA-256 both match. None when no such file exists."""
+    cur = load_protocol(root)
+    if not isinstance(reg, dict) or reg.get("protocol_version") in (None, cur["version"]):
+        return cur, protocol_sha256(root)
+    for f in sorted((root / ARCHIVE_DIR).glob("*.json")) if (root / ARCHIVE_DIR).is_dir() else []:
+        raw = f.read_bytes()
+        sha = hashlib.sha256(raw).hexdigest()
+        if sha == reg.get("protocol_sha256"):
+            old = json.loads(raw)
+            if old.get("version") == reg.get("protocol_version"):
+                return old, sha
+    return None
+
+
 # --------------------------------------------------------------------------- scoring (scoreboard A)
 
 
@@ -435,7 +455,7 @@ def _ts_component(name: str, origins: list[int], h: int, last: int, rows: int, s
 TS_SUBSETS = ("all_years", "building_type")
 
 
-def adequacy(reg: dict, protocol: dict | None = None) -> dict:
+def adequacy(reg: dict, protocol: dict | None = None, sha: str | None = None) -> dict:
     """Can this test set reach a PASS? Reads only counts, origins, horizon and episode structure from the draft."""
     p = protocol or load_protocol()
     dep, mins = p["dependence"], p["minimum_counts"]
@@ -512,7 +532,7 @@ def adequacy(reg: dict, protocol: dict | None = None) -> dict:
         comps.append(_component("scoreboard_b", {"episodes": (len(est), m["episodes"]),
                                                  "states": (len({s for e in est for s in _states(e.get("states"))}), m["states"])}))
     possible = None if gate == "report_only" else all(c["can_meet_minimums"] for c in comps)
-    return {"protocol_sha256": protocol_sha256(), "independent_periods": ip,
+    return {"protocol_sha256": sha or protocol_sha256(), "independent_periods": ip,
             "macro_episodes_touched": macro_touched([(o + 1, o + h) for o in origins if o + h <= last], macro),
             "components": comps, "pass_possible": possible}
 
@@ -541,40 +561,19 @@ def sealed_ids(p: dict) -> set[str]:
                                                 if e["status"] == "sealed" or masked & set(_states(e["states"]))}
 
 
-def decision_ids(root: Path = ROOT) -> set[str]:
-    """The D-numbers recorded as rows of docs/DECISIONS.md."""
-    f = root / "docs/DECISIONS.md"
-    return set(re.findall(r"^\| (D-\d+) \|", f.read_text(), re.M)) if f.exists() else set()
-
-
-def override_problems(ov, scored_masked: set[str], root: Path = ROOT) -> list[str]:
-    """A registration-level override of the masked list (D-293; the global list stays unchanged per D-284). It must
-    list exactly the masked states the test set scores, quote a ruling, and cite a decision recorded in
-    docs/DECISIONS.md. Anything partial or uncited fails."""
-    if not isinstance(ov, dict):
-        return ["a JSON object with `states`, `ruling` and `decision`"]
-    errs = []
-    st = ov.get("states")
-    if not isinstance(st, list) or not st:
-        errs.append("`states` lists the masked states it overrides")
-    elif set(_states(st)) != scored_masked or len(_states(st)) != len(set(_states(st))):
-        errs.append(f"`states` must list exactly the masked states the test set scores ({sorted(scored_masked)})")
-    ruling = ov.get("ruling")
-    if not isinstance(ruling, str) or not re.search(r'"[^"]+"', ruling):
-        errs.append("`ruling` quotes the ruling (in double quotes)")
-    d = ov.get("decision")
-    if not isinstance(d, str) or not re.fullmatch(r"D-\d+", d):
-        errs.append("`decision` cites a decision as D-number")
-    elif d not in decision_ids(root):
-        errs.append(f"`decision` {d} is not recorded in docs/DECISIONS.md")
-    return errs
-
-
 def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROOT) -> list[str]:
-    """Errors that keep a registration from being in force under protocol v2 (empty list = passes)."""
-    p = protocol or load_protocol()
+    """Errors that keep a registration from being in force under protocol v2 (empty list = passes). Without an explicit
+    `protocol`, a registration is checked against the protocol version and SHA-256 it cites (D-294)."""
     if not isinstance(reg, dict):
         return ["a registration is a JSON object"]
+    if protocol is None or (reg.get("protocol_version") not in (None, protocol.get("version"))):
+        found = cited_protocol(reg, root)
+        if found is None:
+            return [f"cites protocol version {reg.get('protocol_version')} with SHA-256 {reg.get('protocol_sha256')}: "
+                    f"neither validation/protocol_v2.json nor an archived protocol in {ARCHIVE_DIR}/ matches"]
+        p, p_sha = found
+    else:
+        p, p_sha = protocol, protocol_sha256(root)
     sch = p["registration_schema"]
     errs = [f"missing `{k}`" for k in sch["required"] if k not in reg]
     for k, t in (("test_set", dict), ("holdout", dict), ("margins", dict), ("development", dict),
@@ -586,8 +585,8 @@ def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROO
         errs.append(f"`protocol` must be {PROTOCOL_PATH}")
     if reg.get("protocol_version") != p["version"]:
         errs.append(f"`protocol_version` must be {p['version']}")
-    if "protocol_sha256" in reg and reg["protocol_sha256"] not in {protocol_sha256(), *p["superseded_hashes"]}:
-        errs.append("`protocol_sha256` does not match validation/protocol_v2.json")
+    if "protocol_sha256" in reg and reg["protocol_sha256"] not in {p_sha, *p["superseded_hashes"]}:
+        errs.append("`protocol_sha256` does not match the protocol version it cites (validation/protocol_v2.json or its archive)")
     m = re.fullmatch(r"E-(\d+)", str(reg.get("experiment", "")))
     if not m or int(m.group(1)) < int(p["first_v2_experiment"][2:]):
         errs.append(f"`experiment` must be an E-id from {p['first_v2_experiment']} on")
@@ -629,11 +628,12 @@ def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROO
         if not isinstance(ts["state_fips"], list) or not ts["state_fips"]:
             errs.append("test_set: `state_fips` lists the scored states")
         elif masked & set(_states(ts["state_fips"])) and not blind:
-            ov = reg.get("masked_state_override")
-            if ov is None:
-                errs.append("test_set: scores a masked state (WA, NC, MI, MT); only a P9 blind test may (D-157)")
-            else:
-                errs += [f"masked_state_override: {e}" for e in override_problems(ov, masked & set(_states(ts["state_fips"])), root)]
+            errs.append("test_set: scores a masked state (WA, NC, MI, MT); only a P9 blind test may (D-157)")
+        if isinstance(ts["state_fips"], list) and not blind:
+            need = {c["geoid"] for c in p["sealing"].get("sealed_counties", []) if c["geoid"][:2] in set(_states(ts["state_fips"]))}
+            have = set(ts.get("excluded_counties") or []) if isinstance(ts.get("excluded_counties", []), list) else set()
+            if need - have:
+                errs.append(f"test_set: scores a state with sealed counties {sorted(need - have)}; list them in `excluded_counties` (D-294)")
     if not isinstance(ts.get("groups", {}), dict):
         errs.append("test_set: `groups` is a JSON object")
     else:
@@ -673,6 +673,8 @@ def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROO
             errs.append(f"holdout episode {e.get('id')}: reform year {ry} differs from the catalog's {known['reform_year']}")
         if e.get("status") == "tuning":
             errs.append(f"holdout episode {e.get('id')}: a tuning case is development data forever")
+        if e.get("status") == "seen" or (known and known["status"] == "seen"):
+            errs.append(f"holdout episode {e.get('id')}: its outcomes were read in development (seen, D-294); it can never be held out")
         if (e.get("status") == "sealed" or e.get("id") in sealed or masked & set(_states(e.get("states")))) and not blind:
             errs.append(f"holdout episode {e.get('id')}: sealed or masked; only a P9 blind test may hold it")
         if e.get("market") == "state":
@@ -699,6 +701,8 @@ def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROO
             errs.append("development uses a sealed case (never allowed)")
         if set(_states(dev["states"])) & masked:
             errs.append("development uses a masked state (WA, NC, MI, MT; never allowed)")
+        if set(dev.get("counties") or []) & {c["geoid"] for c in p["sealing"].get("sealed_counties", [])}:
+            errs.append("development uses a sealed county (never allowed, D-294)")
         if set(_states(dev["states"])) & statewide:
             errs.append("development and holdout share a state held out whole")
     for e in reg.get("scoreboard_b_estimates") or []:
@@ -743,7 +747,7 @@ def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROO
             errs.append(f"margin {n['margin']}: above the D-211 cap {cap} = {caps[cap]} without justification and approved_by")
     if "adequacy" in reg:
         try:
-            fresh = adequacy(reg, p)
+            fresh = adequacy(reg, p, p_sha)
         except (KeyError, TypeError, ValueError, AttributeError) as e:
             errs.append(f"adequacy could not be recomputed: {e}")
         else:
@@ -797,7 +801,7 @@ def scan(root: Path = ROOT) -> list[str]:
         except json.JSONDecodeError:
             errs.append(f"{rel}: not valid JSON")
             continue
-        errs += [f"{rel}: {e}" for e in check_registration(reg, p, root)]
+        errs += [f"{rel}: {e}" for e in check_registration(reg, None, root)]
     first = int(p["first_v2_experiment"][2:])
     log = json.loads((root / "validation/experiments.json").read_text())
     for e in log["experiments"]:
@@ -818,7 +822,7 @@ def scan(root: Path = ROOT) -> list[str]:
         if reg.get("experiment") != e["id"]:
             errs.append(f"{e['id']}: registration {rel} is for {reg.get('experiment')}")
         if rel not in registration_files(root, p):
-            errs += [f"{rel}: {x}" for x in check_registration(reg, p, root)]
+            errs += [f"{rel}: {x}" for x in check_registration(reg, None, root)]
     return errs
 
 
