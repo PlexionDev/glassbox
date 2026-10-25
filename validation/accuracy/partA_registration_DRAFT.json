@@ -1,0 +1,578 @@
+{
+ "status": "DRAFT for Paul's review (docs/ACCURACY-PARTA-REGISTRATION.md). Not a registration: no experiment is opened, nothing is scored, and no rule, source, test or threshold is in force until Paul approves it. The experiment id is reserved, not entered in validation/experiments.json.",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.0",
+ "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+ "experiment": "E-185",
+ "registered": "not registered (draft of 2026-10-25)",
+ "decision": "D-290",
+ "spec": "docs/GLASSBOX-ACCURACY-SPEC.md Part A",
+ "label": "historical_forecast",
+ "supplied_paths": [],
+ "vintage_label": "revised-history diagnostic",
+ "vintage_note": "Parcel files are current releases (after recent building); the proxies use the 1990 Census, AHS 2015-2023 and ACS 2020-2024. Each step records its vintage.",
+ "gate": "report_only",
+ "gate_note": "Protocol v2 gates forecast scoreboards only. The protocol-native part of this test (A5, observed construction) is report-only; the count-accuracy components A1 to A4 are in eligible_lot_test with their own pass rule (decision 8: protocol amendment or registration extension).",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "candidate": "eligible-lot stack (Part A, eight steps) in proxy mode and in measured mode",
+ "benchmark": "measured mode in held-out parcel counties (A3, A4); blind hand-check (A1, A2)",
+ "test_set": {
+  "outcome": "report-only A5: parcels in test counties whose current use shows a 2-4 unit building or second dwelling with year built 2015 or later; counts only",
+  "unit": "PA county (test half of the Part C usable list)",
+  "origins": [
+   2014
+  ],
+  "horizon_years": 10,
+  "last_outcome_year": 2024,
+  "rows": 67,
+  "rows_note": "upper bound: all PA counties; the test half of the Part C usable list is fixed after the audit by the salted hash below",
+  "state_fips": [
+   "42"
+  ],
+  "groups": {}
+ },
+ "holdout": {
+  "unit": "market",
+  "episodes": [],
+  "states": [],
+  "rule": "test counties: sha256('glassbox-partA-2026-10-25|' + geoid) / 16^12 < 0.5 among Part C usable counties; development otherwise; a reader refuses test-county measured values until the scoring commit"
+ },
+ "margins": {},
+ "noninferiority": [],
+ "seed": 20261025,
+ "development": {
+  "episodes": [],
+  "states": [],
+  "note": "development is the PA counties in the development half; counties used to fit the room model and lot counts (validation/eligible_lots_truth.json) are development for the room component only; D-057 locked PA units (scored once at freeze-3, D-282) may be test, never development"
+ },
+ "place_specific_exceptions": [],
+ "steps": [
+  {
+   "step": 1,
+   "name": "policy reach",
+   "removes": "lots in places, zones or population tiers the bill does not cover",
+   "sources": [
+    {
+     "source": "law package reach map by local government class",
+     "publisher": "Glassbox law package (palegis.us texts)",
+     "url": "https://www.palegis.us",
+     "terms_status": "ok (pipeline/law/sources.json)",
+     "in_repository": "yes"
+    },
+    {
+     "source": "ACS county-subdivision B01003, B25024",
+     "publisher": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/",
+     "terms_status": "ok, public domain",
+     "in_repository": "download needed (approved for revision 1 only, D-286; reuse is decision 4)"
+    },
+    {
+     "source": "zoning coverage: own layers and same-state siblings (D-045) or revision 1 rule (b) (D-286)",
+     "publisher": "PA counties",
+     "url": "validation/zoning_siblings.json",
+     "terms_status": "ok per layer (catalog)",
+     "in_repository": "yes (derived files)"
+    },
+    {
+     "source": "TIGER/Line county subdivisions",
+     "publisher": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/geo/tiger/",
+     "terms_status": "ok, public domain",
+     "in_repository": "download needed"
+    }
+   ],
+   "evidence_label": "measured (class, tier); measured or estimated from proxy (zoning share)",
+   "count": "q1 = 1 - sum over municipalities m of share of detached lots in m x reached_m x zoned share_m",
+   "test": [
+    "reach golden fixtures",
+    "unit test: municipal shares sum to 1",
+    "A1 hand-check of 20 municipalities' class and tier"
+   ]
+  },
+  {
+   "step": 2,
+   "name": "private restrictions",
+   "removes": "lots in HOAs or under deed restrictions that bar the housing type, unless the bill overrides them",
+   "sources": [
+    {
+     "source": "American Housing Survey PUF 2015-2023",
+     "publisher": "U.S. Census Bureau / HUD",
+     "url": "https://www.census.gov/programs-surveys/ahs/data.html",
+     "terms_status": "ok (catalog usable)",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "ACS B25127 county",
+     "publisher": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/",
+     "terms_status": "ok",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "TIGER/Line all-roads edges (form index)",
+     "publisher": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/geo/tiger/",
+     "terms_status": "ok",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "assessor condominium and planned-community codes; association-owned common parcels (count queries)",
+     "publisher": "PA counties",
+     "url": "Part C audit",
+     "terms_status": "per county",
+     "in_repository": "no"
+    },
+    {
+     "source": "user-supplied HOA lists",
+     "publisher": "user",
+     "url": "n/a",
+     "terms_status": "user-supplied",
+     "in_repository": "n/a"
+    }
+   ],
+   "evidence_label": "estimated from proxy (AHS share); judgment (r_t); measured where assessor flags exist",
+   "count": "R2 = L1 x p_HOA x r_t x (1 - o_b); p_HOA = sum_y w_c,y x s_hat_g(c),y (see hoa_proxy)",
+   "test": [
+    "A3 against measured flags in test counties (fewer than 5: INSUFFICIENT EVIDENCE)"
+   ]
+  },
+  {
+   "step": 3,
+   "name": "physical fit",
+   "removes": "lots too small, too narrow or with too little open area",
+   "sources": [
+    {
+     "source": "county parcels and assessment (lot area, frontage, living area, stories, use)",
+     "publisher": "PA counties via PASDA, WPRDC, OpenDataPhilly, county portals",
+     "url": "Part C audit",
+     "terms_status": "per county",
+     "in_repository": "truth rows for 35 PA counties (24 with counts) in validation/eligible_lots_truth.json"
+    },
+    {
+     "source": "room model (D-043)",
+     "publisher": "Glassbox",
+     "url": "model/src/eligibility.ts",
+     "terms_status": "n/a",
+     "in_repository": "yes"
+    },
+    {
+     "source": "county footprint layers (Allegheny, Philadelphia)",
+     "publisher": "counties",
+     "url": "data-catalog/catalog.md",
+     "terms_status": "ok (catalog usable)",
+     "in_repository": "not downloaded"
+    },
+    {
+     "source": "Microsoft US Building Footprints; Overture buildings",
+     "publisher": "Microsoft; Overture Maps Foundation",
+     "url": "https://github.com/microsoft/USBuildingFootprints",
+     "terms_status": "ODbL; restricted_not_used by project decision",
+     "in_repository": "no"
+    },
+    {
+     "source": "setback and coverage caps in the bill",
+     "publisher": "law package",
+     "url": "packages/law",
+     "terms_status": "ok",
+     "in_repository": "yes"
+    }
+   ],
+   "evidence_label": "measured (lot area, frontage); estimated from proxy (footprint = living area / stories; rho_fit); judgment (default yards)",
+   "count": "fits if lot area >= A_t, width >= W_t, open area >= F_t + separation; without parcels q3 = 1 - room share x rho_fit,class",
+   "test": [
+    "A1",
+    "A2",
+    "A3 (rho_fit)",
+    "A4"
+   ]
+  },
+  {
+   "step": 4,
+   "name": "hazards",
+   "removes": "floodplain, steep slope, mapped landslide lots (undermined areas flagged, not removed)",
+   "sources": [
+    {
+     "source": "FEMA National Flood Hazard Layer",
+     "publisher": "FEMA",
+     "url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer",
+     "terms_status": "ok, public domain (sources.yaml fema_nfhl_county)",
+     "in_repository": "county statistics only; polygons download needed"
+    },
+    {
+     "source": "USGS 3DEP DEMs",
+     "publisher": "USGS",
+     "url": "https://www.usgs.gov/3d-elevation-program",
+     "terms_status": "ok, public domain",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "U.S. Landslide Inventory",
+     "publisher": "USGS",
+     "url": "https://www.usgs.gov/programs/landslide-hazards",
+     "terms_status": "to check",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "e-AMLIS abandoned mine land inventory",
+     "publisher": "OSMRE",
+     "url": "https://amlis.osmre.gov/",
+     "terms_status": "to check",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "PA DEP mine maps; PA DCNR landslide layers",
+     "publisher": "PA DEP; PA DCNR",
+     "url": "https://www.pasda.psu.edu/",
+     "terms_status": "pending (DEP terms question)",
+     "in_repository": "no"
+    },
+    {
+     "source": "2020 Census blocks with housing counts",
+     "publisher": "U.S. Census Bureau",
+     "url": "sources.yaml census_pl_blocks",
+     "terms_status": "ok",
+     "in_repository": "yes"
+    }
+   ],
+   "evidence_label": "measured (parcel overlay); estimated from proxy (block overlay)",
+   "count": "removed if >= 50% of lot in SFHA, or >= 50% with slope > 25%, or intersects a landslide polygon (cut-offs judgment)",
+   "test": [
+    "A1",
+    "A2",
+    "A4"
+   ]
+  },
+  {
+   "step": 5,
+   "name": "special review",
+   "removes": "nothing; counted with odds factor omega5 = 1 until evidence is registered",
+   "sources": [
+    {
+     "source": "National Register of Historic Places spatial data",
+     "publisher": "National Park Service",
+     "url": "https://www.nps.gov/subjects/nationalregister/data-downloads.htm",
+     "terms_status": "to check",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "local historic districts",
+     "publisher": "cities and counties (OpenDataPhilly, WPRDC, others)",
+     "url": "Part C audit",
+     "terms_status": "per layer",
+     "in_repository": "no"
+    },
+    {
+     "source": "PA-SHARE",
+     "publisher": "PA Historical and Museum Commission",
+     "url": "n/a",
+     "terms_status": "not usable (login)",
+     "in_repository": "no"
+    }
+   ],
+   "evidence_label": "measured where layers exist; otherwise not available",
+   "count": "lots in an NRHP or local historic district",
+   "test": [
+    "A1 precision on 100 counted lots"
+   ]
+  },
+  {
+   "step": 6,
+   "name": "existing use",
+   "removes": "lots already multi-unit, nonresidential or otherwise not candidates",
+   "sources": [
+    {
+     "source": "assessment use codes",
+     "publisher": "PA counties",
+     "url": "Part C audit",
+     "terms_status": "per county",
+     "in_repository": "code maps in validation/eligible_lots_truth.json"
+    },
+    {
+     "source": "ACS B25024 detached homes (universe)",
+     "publisher": "U.S. Census Bureau",
+     "url": "ACS",
+     "terms_status": "ok",
+     "in_repository": "yes"
+    }
+   ],
+   "evidence_label": "measured (parcel counties); in the universe elsewhere (0 removed beyond ACS detached homes)",
+   "count": "parcels in the detached universe whose use code is not a candidate",
+   "test": [
+    "D-042 universe validation",
+    "A1",
+    "A2"
+   ]
+  },
+  {
+   "step": 7,
+   "name": "infrastructure",
+   "removes": "lots without public sewer (2-6 unit options); ADU lots counted with omega7 = 1",
+   "sources": [
+    {
+     "source": "PA DEP sewer service areas",
+     "publisher": "PA DEP",
+     "url": "via PASDA",
+     "terms_status": "not usable ('not for commercial use or resale')",
+     "in_repository": "no"
+    },
+    {
+     "source": "DEP Act 537 plan status / on-lot areas",
+     "publisher": "PA DEP",
+     "url": "catalog PA-other-dep-act537",
+     "terms_status": "pending",
+     "in_repository": "no"
+    },
+    {
+     "source": "county or authority sewer service areas",
+     "publisher": "counties, authorities",
+     "url": "Part C audit",
+     "terms_status": "per layer",
+     "in_repository": "no"
+    },
+    {
+     "source": "assessor utility fields",
+     "publisher": "counties",
+     "url": "Part C audit",
+     "terms_status": "per county",
+     "in_repository": "no"
+    },
+    {
+     "source": "Community Water System service area boundaries",
+     "publisher": "U.S. EPA",
+     "url": "https://www.epa.gov/ground-water-and-drinking-water",
+     "terms_status": "to check",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "Clean Watersheds Needs Survey 2022",
+     "publisher": "U.S. EPA",
+     "url": "https://www.epa.gov/cwns",
+     "terms_status": "to check",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "1990 Census sewage disposal and source of water, block groups",
+     "publisher": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/",
+     "terms_status": "ok, public domain",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "AHS sewage and water items",
+     "publisher": "U.S. Census Bureau / HUD",
+     "url": "https://www.census.gov/programs-surveys/ahs/data.html",
+     "terms_status": "ok",
+     "in_repository": "download needed"
+    }
+   ],
+   "evidence_label": "measured where open layers or fields exist; estimated from proxy (density and age) elsewhere",
+   "count": "R7 = L6 x (1 - p_sewer,c) for 2-6 unit options (see infrastructure_proxy)",
+   "test": [
+    "A3",
+    "A4"
+   ]
+  },
+  {
+   "step": 8,
+   "name": "protected land",
+   "removes": "lots under conservation easements or in protected fee land (> 50% of area)",
+   "sources": [
+    {
+     "source": "PAD-US 4.x",
+     "publisher": "USGS Gap Analysis Project",
+     "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview",
+     "terms_status": "to check",
+     "in_repository": "download needed"
+    },
+    {
+     "source": "National Conservation Easement Database",
+     "publisher": "NCED partners",
+     "url": "https://www.conservationeasement.us/",
+     "terms_status": "to check",
+     "in_repository": "no"
+    },
+    {
+     "source": "PA agricultural conservation easements",
+     "publisher": "PA Department of Agriculture",
+     "url": "via PASDA",
+     "terms_status": "to check",
+     "in_repository": "no"
+    }
+   ],
+   "evidence_label": "measured (parcel overlay); estimated from proxy (block overlay)",
+   "count": "lots intersecting easement or protected fee polygons by more than 50% of area (judgment)",
+   "test": [
+    "A1",
+    "A2",
+    "A4"
+   ]
+  }
+ ],
+ "order_and_overlap": "steps run in spec order; R_k = L_(k-1) x q_k; parcel counties evaluated jointly per parcel (each lot removed once); proxy counties combine shares as independent (labelled); every step also reports its stand-alone count",
+ "parcel_rule": "count and aggregate queries only; spatial-filter count queries with our own open polygons for overlays; no parcel record or owner field downloaded; record-level geometry is decision 2",
+ "hoa_proxy": {
+  "base": "s_g,y = AHS 2015-2023 pooled weighted share of owner-occupied single-family detached homes reporting an HOA or condominium fee above zero, by geography g and year-built band y (before 1960, 1960-1979, 1980-1999, 2000 on)",
+  "geography": "AHS metro holding the county where the pooled sample has at least 100 such homes in the band; otherwise Middle Atlantic division by metro status",
+  "shrinkage": {
+   "formula": "s_hat = (n s_g + n0 s_div) / (n + n0)",
+   "n0": {
+    "value": 200,
+    "range": [
+     100,
+     400
+    ],
+    "label": "judgment"
+   }
+  },
+  "county_share": "p_HOA,c = sum_y w_c,y x s_hat_g(c),y, w from ACS B25127",
+  "removed": "R2 = L1 x p_HOA,c x r_t x (1 - o_b)",
+  "r_t": {
+   "adu": {
+    "triangular": [
+     0.5,
+     0.8,
+     1.0
+    ]
+   },
+   "units_2_6": {
+    "triangular": [
+     0.8,
+     0.95,
+     1.0
+    ]
+   },
+   "label": "judgment"
+  },
+  "form_term": "logit p = logit(sum_y w s_hat) + beta z, z = tract share of TIGER road length in dead ends and loops; beta fitted only if a measured HOA indicator exists in at least 5 development counties, else beta = 0 and z is a diagnostic",
+  "uncertainty": [
+   "AHS sampling: Beta draw with replicate-weight standard error",
+   "r_t triangle",
+   "validation error on the log-odds from development residuals once A3 is scored",
+   "n0 at 100 and 400 as a sensitivity"
+  ],
+  "known_gap": "deed restrictions outside associations are not estimated (overstatement disclosed; user-supplied input)"
+ },
+ "infrastructure_proxy": {
+  "measured_first": "open county or authority service areas, EPA water system boundaries, assessor utility fields; PA DEP service areas never used",
+  "fit": "logit(sewered share_bg) = a + b1 ln(housing density_bg) + b2 pre-1940 share_bg + b3 1990 urbanized-area indicator, fitted on 1990 block groups in development counties",
+  "apply": "2020 block groups; lots per block group from ACS B25024",
+  "calibrate": "one log-odds shift per county to EPA CWNS 2022 population receiving collection / ACS population",
+  "removed": "R7 = L6 x (1 - p_sewer,c) for 2-6 unit options; ADU counted with omega7 = 1 (decision 5)",
+  "uncertainty": [
+   "coefficient covariance",
+   "hide-one-county residual spread",
+   "CWNS allocation error +/-10% (judgment until measured)"
+  ],
+  "capacity_limits": "not modeled (no open source; DEP terms question); overstatement disclosed"
+ },
+ "footprints": {
+  "microsoft_us_building_footprints": "ODbL 1.0; catalog restricted_not_used",
+  "overture_buildings": "whole theme carries ODbL; catalog restricted_not_used",
+  "openstreetmap": "ODbL 1.0; catalog restricted_not_used",
+  "proposed": "assessor living area / stories plus garage allowance; county footprint layers where usable; ODbL only if Paul adopts runtime-only use (decision 7)"
+ },
+ "bill_check": {
+  "mechanism": "packages/law loophole finder; proposed new category private_restrictions_override (closed only by language voiding private covenants or association documents), with golden fixtures for the five PA bills; o_b read from it",
+  "current_gap": "str_deed closed_if closes on bans of municipally required covenants (the Montana pattern), which leave private covenants in force",
+  "pa_bills": {
+   "HB 2186": {
+    "o_b": 0,
+    "basis": "permission may not supersede deed restrictions, covenants, master deeds or planned-community documents"
+   },
+   "SB 1346": {
+    "o_b": 0,
+    "basis": "same carve-out"
+   },
+   "HB 2185": {
+    "o_b": 0,
+    "basis": "silent; private restrictions stay in force (reading for counsel, judgment)"
+   },
+   "HB 2155": {
+    "o_b": 0,
+    "basis": "silent (as above)"
+   },
+   "HB 2109": {
+    "o_b": 0,
+    "basis": "silent (as above)"
+   }
+  },
+  "snapshot": "law snapshot 2026-10-23 (local file)"
+ },
+ "eligible_lot_test": {
+  "note": "Protocol v2 has no metric for count accuracy; these components use its combine rule and minimum cluster count",
+  "components": [
+   {
+    "id": "A1",
+    "what": "hand-check precision per measured step: 100 removed (or counted) lots per step, seed 20261025, stratified by density class, reviewer blind to the stack's verdict",
+    "threshold": "point >= 0.85 and Wilson 95% lower bound >= 0.75; fewer than 30 lots: INSUFFICIENT EVIDENCE",
+    "gating": true
+   },
+   {
+    "id": "A2",
+    "what": "hand-check miss rate per step among 400 kept lots",
+    "threshold": "<= 0.05 and upper bound <= 0.10",
+    "gating": true
+   },
+   {
+    "id": "A3",
+    "what": "proxy calibration (HOA, infrastructure, rho_fit) against measured shares in test counties",
+    "threshold": "80% range covers the measured share in [0.65, 0.95] of counties; mean absolute error <= 0.08 share points (<= 0.10 for HOA); fewer than 10 counties: INSUFFICIENT EVIDENCE",
+    "gating": true
+   },
+   {
+    "id": "A4",
+    "what": "end to end: proxy mode vs measured mode L8 in test counties",
+    "threshold": "median absolute log ratio <= 0.15; 80% coverage in [0.65, 0.95]; at least 10 counties",
+    "gating": true
+   },
+   {
+    "id": "A5",
+    "what": "observed construction: share of 2015+ 2-4 unit or second-dwelling parcels that the location steps exclude",
+    "threshold": "report only; expected below the stack's overall exclusion rate",
+    "gating": false
+   }
+  ],
+  "combine_rule": "FAIL if any gating component fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS",
+  "on_fail": "the step stays in the funnel labelled not validated and is left out of the headline eligible-lot count (decision 9)",
+  "scored": "once, reported whichever way it falls"
+ },
+ "leakage": [
+  "room model and lot counts fitted on PA counties (eligible_lots_truth.json): development for the room component only",
+  "D-057 locked PA units scored once at freeze-3 (D-282): test only, never development",
+  "D-045 layers and D-286 readings are inputs, not test truth",
+  "hand-check sheets hide the stack's verdict; sample drawn before the stack runs",
+  "split by hash before any measured value is read; refusing reader tested",
+  "vintage mismatch labelled; A5 uses location steps only",
+  "P1 read county 2-4 counts, not locations; A5 report-only",
+  "thresholds, split, seed and sample sizes fixed in this draft",
+  "counties with a pending terms ruling excluded from both halves"
+ ],
+ "downloads_for_approval": [
+  "AHS PUF 2015-2023",
+  "ACS B25127, B25024, B01003 (county, county subdivision, block group)",
+  "TIGER/Line county subdivisions and all-roads edges, PA",
+  "1990 Census sewage and water tables, PA block groups",
+  "EPA CWNS 2022; EPA water system service areas",
+  "FEMA NFHL flood polygons, PA",
+  "USGS 3DEP DEM tiles, PA",
+  "USGS landslide inventory; OSMRE e-AMLIS",
+  "NPS National Register spatial data",
+  "PAD-US 4.x (NCED and PA agricultural easements after terms)"
+ ],
+ "adequacy": {
+  "protocol_sha256": "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05",
+  "independent_periods": 1,
+  "macro_episodes_touched": [
+   "M2012",
+   "M2020",
+   "M2022"
+  ],
+  "components": [],
+  "pass_possible": null
+ }
+}
