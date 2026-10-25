@@ -26,7 +26,7 @@ def q(p10, p25, p50, p75, p90):
 
 
 def test_protocol_file_declares_the_approved_thresholds():
-    assert PROTO["version"] == "2.0" and PROTO["decision"] == "D-260"
+    assert PROTO["version"] == "2.1" and PROTO["decision"] == "D-260" and PROTO["amended_by"].startswith("D-294")
     assert PROTO["calibration"]["target_80"] == [0.75, 0.85]
     assert PROTO["response_gate"]["min_gain"] == 0.05
     assert PROTO["dependence"]["block_years"] >= 5
@@ -40,15 +40,39 @@ def test_protocol_file_declares_the_approved_thresholds():
 
 def test_sealing_lists_match_the_repository_rules():
     noi = json.loads((P.ROOT / "validation/no_inspection.json").read_text())
-    # the protocol's sealing list is the no-inspection list as ruled (D-157); lifted for inspection by D-284, it stays a
-    # development bar in the protocol (sealed cases and their states are never development data)
-    assert set(PROTO["sealing"]["masked_state_fips"]) == {s["fips"] for s in (noi["states"] or noi["lifted"]["states_lifted"])}
+    # D-284 lifted the no-inspection rule and version 2.1 (D-294) empties the protocol's masked list to match; the
+    # sealed cases, the Raleigh and Grand Rapids case counties, the seal guard and the locked set stay sealed
+    assert PROTO["sealing"]["masked_state_fips"] == [] and not noi["states"]
     fresh = json.loads((P.ROOT / "validation/retrocasts/fresh_cases.json").read_text())
     ids = {c["id"] for c in fresh["cases"]} | {r["id"] for r in fresh["reserve"]}
     assert ids <= set(PROTO["sealing"]["sealed_cases"])
+    assert {"validation/locked_test_set.json", "validation/sealed_county_years.json"} <= set(PROTO["sealing"]["files"])
+    counties = {c["geoid"]: c["case"] for c in PROTO["sealing"]["sealed_counties"]}
+    assert counties == {"37183": "raleigh_missing_middle_2021", "37063": "raleigh_missing_middle_2021",
+                        "26081": "grand_rapids_housing_now_2018"}
+    guard = {r["prefix"]: r["case_id"] for r in json.loads((P.ROOT / "validation/sealed_county_years.json").read_text())["counties"]}
+    assert all(guard.get(g) == c for g, c in counties.items())  # the same cases the seal guard lists
     for e in PROTO["reform_episode_catalog"]["episodes"]:
-        if set(e["states"]) & set(PROTO["sealing"]["masked_state_fips"]) or e["id"] in PROTO["sealing"]["sealed_cases"]:
+        if e["id"] in PROTO["sealing"]["sealed_cases"]:
             assert e["status"] == "sealed", e["id"]
+    audited = {e["id"]: e["status"] for e in PROTO["reform_episode_catalog"]["episodes"]
+               if e["id"] in ("wa_seattle_adu_2019", "wa_hb1110_2023", "charlotte_udo_2023")}
+    assert audited == {"wa_seattle_adu_2019": "seen", "wa_hb1110_2023": "seen", "charlotte_udo_2023": "seen"}
+
+
+def test_registrations_are_checked_against_the_protocol_version_they_cite():
+    """D-294: version 2.0 is archived byte for byte; a registration citing it is checked against it, and a
+    registration citing an unknown version or hash fails."""
+    arch = P.ROOT / "validation/protocol_archive/protocol_v2_2.0_b63de86a.json"
+    old_sha = "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05"
+    import hashlib
+    assert hashlib.sha256(arch.read_bytes()).hexdigest() == old_sha
+    old = json.loads(arch.read_text())
+    assert old["version"] == "2.0" and old["sealing"]["masked_state_fips"] == ["53", "37", "26", "30"]
+    e181 = json.loads((P.ROOT / "validation/registrations/e181_registration.json").read_text())
+    assert e181["protocol_version"] == "2.0" and P.check_registration(e181) == []
+    assert any("archived" in e for e in P.check_registration(e181 | {"protocol_sha256": "0" * 64}))
+    assert any("archived" in e for e in P.check_registration(e181 | {"protocol_version": "1.9"}))
 
 
 def test_pre_v2_registrations_are_exactly_the_files_registered_before_d243():
@@ -200,6 +224,7 @@ def test_calibration_and_combine():
 
 
 STATES40 = [f"{i:02d}" for i in range(1, 57) if f"{i:02d}" not in PROTO["sealing"]["masked_state_fips"]][:40]
+SEALED_COUNTIES = sorted(c["geoid"] for c in PROTO["sealing"]["sealed_counties"])
 
 
 def good_reg() -> dict:
@@ -211,7 +236,7 @@ def good_reg() -> dict:
         "supplied_paths": ["Treasury 10-year annual means after the origin"], "vintage_label": "revised-history diagnostic",
         "gate": "response_layer", "scoreboards": ["A"], "gating": ["A"], "candidate": "P6", "benchmark": "P5",
         "test_set": {"outcome": "BPS units by type", "origins": list(range(2000, 2021)), "horizon_years": 5,
-                     "last_outcome_year": 2025, "rows": 30000, "state_fips": STATES40,
+                     "last_outcome_year": 2025, "rows": 30000, "state_fips": STATES40, "excluded_counties": SEALED_COUNTIES,
                      "groups": {"1": {"rows": 8000, "clusters": 40}, "rural": {"rows": 9000, "clusters": 38}}},
         "holdout": {"unit": "reform_episode", "episodes": eps, "states": [e["states"][0] for e in eps]},
         "margins": {"wis_county": {"value": 0.01, "scale": "relative"}, "wis_state": {"value": 0.03, "scale": "relative"},
@@ -256,16 +281,17 @@ def test_registration_check_rules():
     assert any("cap" in e for e in errs(lambda r: r["margins"]["mix_county"].update(value=0.04)))
     assert any("scale" in e for e in errs(lambda r: r["margins"]["bias"].update(scale="relative")))
     assert any("level" in e for e in errs(lambda r: r["noninferiority"][3].update(level="retrocast")))
-    assert any("test_set" in e and "masked" in e for e in errs(lambda r: r["test_set"].update(state_fips=STATES40 + ["53"])))
-    assert any("sealed case" in e for e in errs(lambda r: r["development"]["episodes"].append("charlotte_udo_2023")))
+    assert any("sealed counties" in e and "37183" in e for e in errs(lambda r: r["test_set"].pop("excluded_counties")))
+    assert any("sealed county" in e for e in errs(lambda r: r["development"].update(counties=["26081"])))
+    assert any("seen" in e for e in errs(lambda r: r["holdout"]["episodes"][0].update(id="wa_seattle_adu_2019", reform_year=2019, status="seen")))
+    assert any("sealed case" in e for e in errs(lambda r: r["development"]["episodes"].append("montana_sb323_duplexes_2023")))
     assert any("not valid" in e or "post_years" in e for e in errs(lambda r: r["holdout"]["episodes"][1].update(post_years=[2014, 2015, 2016])))
 
-    def int_masked(r):
-        r["holdout"]["episodes"][2]["states"] = [53]
-    assert any("P9" in e for e in errs(int_masked))
+    def sealed_held(r):
+        r["holdout"]["episodes"][2].update(id="spokane_boca_2022", states=[53], reform_year=2022, status="sealed")
+    assert any("P9" in e for e in errs(sealed_held))
     assert any("reform year" in e for e in errs(lambda r: r["holdout"]["episodes"][0].update(id="hi_adu_2015", reform_year=2016)))
     assert P.check_registration({"label": ["x"], "margins": "m", "place_specific_exceptions": "abc"})
-    assert any("masked state" in e for e in errs(lambda r: r["development"].update(states=["42", "37"])))
     assert any("sealed case" in e for e in errs(lambda r: r["development"]["episodes"].append("raleigh_missing_middle_2021")))
     assert any("place-specific" in e for e in errs(lambda r: r.update(place_specific_exceptions=[{"category": "local_tweak"}])))
     assert any("building_type" in e for e in errs(lambda r: r.update(noninferiority=r["noninferiority"][:4])))
@@ -414,7 +440,7 @@ def test_scoreboard_b_result_applies_the_trend_sensitivity_rule():
 def test_empty_rows_and_sealed_scoreboard_b_estimates():
     assert P.noninferiority([], 0.01, horizon=5, adequate=True, seed=1)["result"] == P.INSUFFICIENT
     reg = good_reg()
-    reg["scoreboard_b_estimates"] = [{"episode": "wa_hb1110_2023", "states": [53]}]
+    reg["scoreboard_b_estimates"] = [{"episode": "spokane_boca_2022", "states": [53]}]
     assert any("scoreboard B" in e for e in P.check_registration(reg))
     reg = good_reg() | {"blind_test": "yes"}
     assert any("blind_test" in e for e in P.check_registration(reg))

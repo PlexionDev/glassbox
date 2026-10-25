@@ -1,6 +1,6 @@
 # VALIDATION-PROTOCOL-V2.md: how experiments registered from now on are judged
 
-**Status (2026-10-21, D-260): in force.** This is P7 of docs/MODEL-V2-SPEC.md, written in full before any P5 or P6 score (D-259). Paul approved its thresholds in D-243. It applies to every experiment registered after D-243, from E-179 on.
+**Status (2026-10-21, D-260): in force. Version 2.1 (2026-10-25, D-294)** empties the masked-state list, seals the Raleigh and Grand Rapids case counties for development and testing, adds the `seen` episode status, and checks each registration against the version it cites (§11). This is P7 of docs/MODEL-V2-SPEC.md, written in full before any P5 or P6 score (D-259). Paul approved its thresholds in D-243. It applies to every experiment registered after D-243, from E-179 on.
 
 **What stays the same.**
 - Nothing here reinterprets a past experiment.
@@ -276,11 +276,15 @@ It never reads an outcome, a forecast or a score. A test (`test_adequacy_reads_s
   - sealed and locked data (validation/locked_test_set.json, validation/sealed_county_years.json);
   - Raleigh and Grand Rapids;
   - the Montana reserve cases and Spokane's sealed places;
-  - the masked states WA, NC, MI and MT (D-157).
+  - the Raleigh case counties (Wake 37183, Durham 37063) and the Grand Rapids case county (Kent 26081), sealed for development and testing (version 2.1, D-294).
+- **Masked states (version 2.1).** Version 2.0 also masked WA, NC, MI and MT (D-157). D-284 lifted that rule, and version 2.1 empties the list (D-294). The masked-state rule below still applies to any state listed there.
+- **Episode audit (D-294).** The Seattle ADU 2019, WA HB 1110 2023 and Charlotte UDO 2023 episodes were masked, not sealed. Each was audited for development reads; all three are `seen` (outcomes read in development), so none can be held out.
 - **The check enforces it.**
-  - A development set naming a masked state, a sealed case or a catalog episode in a masked state fails.
-  - A test set whose `state_fips` includes a masked state fails, unless it is a P9 blind test.
+  - A development set naming a masked state, a sealed case, a sealed county or a catalog episode in a masked state fails.
+  - A test set whose `state_fips` includes a masked state fails, unless it is a P9 blind test. A test set that scores the state of a sealed county must list that county in `test_set.excluded_counties`, unless it is a P9 blind test.
+  - A held-out episode with status `seen` fails.
   - A holdout naming one fails unless the registration is a P9 blind test of the model freeze (`blind_test: "P9"`).
+- **Versions.** Earlier versions are archived byte for byte in validation/protocol_archive/ (2.0: protocol_v2_2.0_b63de86a.json). A registration is checked against the protocol version and SHA-256 it cites, so registrations made under 2.0 still verify unchanged.
 - **How the thresholds were set.** Every threshold here was set from sampling arguments and episode structure. None of those cases' values was read: no output, outcome or forecast of any masked state or sealed case was opened for this protocol.
 - **The fresh-case pre-registrations are covered too.** `make prereg-fresh` writes validation/retrocasts/<case>/prereg.json, which is a new registration file. The scan checks it, so at freeze time those registrations must carry the v2 fields. They carry them in a `registration_v2` object, because the file's top-level `label` is D-083's "fresh"; the scan checks that object, and a file without it is checked whole (D-270). The fields come from validation/retrocasts/fresh_v2_fields.json, and `make prereg-fresh` refuses before any model run unless they pass.
 
@@ -290,7 +294,7 @@ The fields are listed in protocol_v2.json `registration_schema`. A short example
 
 ```json
 {
- "protocol": "validation/protocol_v2.json", "protocol_version": "2.0", "protocol_sha256": "<sha256 of protocol_v2.json>",
+ "protocol": "validation/protocol_v2.json", "protocol_version": "2.1", "protocol_sha256": "<sha256 of protocol_v2.json>",
  "experiment": "E-1xx", "registered": "2026-11-01",
  "label": "conditional_hindcast", "supplied_paths": ["10-year Treasury annual means after each origin"],
  "vintage_label": "revised-history diagnostic",
@@ -319,7 +323,7 @@ The fields are listed in protocol_v2.json `registration_schema`. A short example
 - a sensitivity test with a gate;
 - no holdout, or a response-layer holdout that is not whole episodes;
 - a tuning case held out;
-- a sealed or masked case or state in development, or a masked state in the test set;
+- a sealed or masked case or state, or a sealed county, in development; a masked state in the test set; a sealed county's state scored without listing it in `excluded_counties`; a `seen` episode held out;
 - a held-out episode whose reform year or status differs from the catalog, or whose post years are not after the reform year;
 - a non-inferiority test without a declared margin, with the wrong scale, or with a margin above the cap its metric and level set, without approval;
 - a response layer without the five no-harm tests, or with a place-specific exception;
