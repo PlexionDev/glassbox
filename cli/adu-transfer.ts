@@ -263,7 +263,7 @@ async function main(): Promise<void> {
     }, null, 1) + "\n");
   }
   if (opts["e106-locked-test"]) {
-    // E-106 (D-144), REGISTERED, NOT YET RUN: California year-to-year term tested on the locked 2024-2025 county-years
+    // E-106 (D-144), REGISTERED; RECORDED AS NOT RUN (D-283: inputs not available under cleared terms): California year-to-year term tested on the locked 2024-2025 county-years
     // of the tuning counties. Refuses unless the locked set has been scored once with the frozen model
     // (validation/final_accuracy.json exists, D-057/D-082) and E-106 is still unscored. Fit (frozen model, tuning only):
     // type levels and each county's shrinkage from its 2022-2023 rows, w = (P + 0.5) ÷ (P + 0.5 + 1/s²) for the

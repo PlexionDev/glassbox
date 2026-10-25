@@ -14,7 +14,7 @@ What:   build   Reads the E-108b back-test rows (pipeline/cycle_bias.py COMMAND:
                 Check G3 (E-134): leave-one-state-out, each state's rows in a phase scored with shift and widths from the
                 other states' rows of that phase and type, applied as the model applies them (80% bounds M exp(q10),
                 M exp(q90) of the uncentred errors; M the row's back-test median): coverage and median error.
-        runs    Runs PA and NH and the masked states (D-157: WA, NC, MI, MT; pass/fail only) under each condition and
+        runs    Runs PA and NH and the masked states (D-157, validation/no_inspection.json; pass/fail only; the list is empty since D-284 lifted WA, NC, MI, MT) under each condition and
                 without the flag, and checks G4: the chosen condition's headline equals its block entry, the typical
                 entry equals production, ADU / missing-middle / TOD increments identical under typical and expansion (E-135:
                 the downturn's carry the E-043 recession stress path), parking and

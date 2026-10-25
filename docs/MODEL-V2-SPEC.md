@@ -7,10 +7,10 @@ Build spec for Claude Code. Combines: the T3/T3b diagnosis, the T4 "fourplex nev
 
 ## 0. Ground rules for this whole program
 - **Nothing here reinterprets past experiments.** T3, T3b, E-074 and every earlier verdict stand. New rules apply only to experiments registered from now on, as a separately versioned protocol.
-- **Sealed and locked data stay untouched:** Raleigh, Grand Rapids, the locked test set, the Spokane sealed note, masked-state outputs (WA, NC, MI, MT) until lifted.
+- **Sealed and locked data stay untouched:** Raleigh, Grand Rapids, the locked test set, the Spokane sealed note, masked-state outputs (WA, NC, MI, MT) until lifted (lifted by D-284 after the fresh cases were scored; the Spokane and Montana reserve seals are kept).
 - **Every model change** is pre-registered, pushed before scoring, scored once, reviewed, and logged. Diagnosis runs on development data only.
 - **Production stays as is** until a fix is adopted through its own experiment. Bug fixes follow the bug-fix rule (disclosed, golden diff reported).
-- **Next freeze is `model-freeze-3`** after this program; blind tests run only on that freeze.
+- **The freeze after this program was `model-freeze-3`** (approved and cut, D-280); the blind tests ran only on that freeze and were scored once (D-281).
 - **Open, keyless, as-published data; terms and robots checked;** Fannie Mae materials excluded (terms bar scripted/AI use); Freddie Mac stated, not quoted.
 - **Freddie Mac rule (D-250, Paul 2026-10-21):** stated in our own words, not quoted, and never fetched by script (its terms bar automated access; freddiemac.com is on the source guard's denylist). Each Freddie-cited figure gets an allowed second source where one exists: official, keyless and permissive U.S. Government material (HUD, FDIC, OCC, Federal Reserve, Census) or a published, citable study. Where the second source gives a different number, both are recorded and the threshold does not change. Where none exists, the record says "Freddie Mac (stated) is the sole citation; no allowed second source found" and lists what was searched. Fannie Mae and the other restricted sources stay excluded.
 
@@ -133,7 +133,7 @@ Recorded on 2026-10-22 under Paul's ruling: an item that needs reform-episode ev
 
 | Item | What it would change | Status of the work |
 |---|---|---|
-| P2.1 shared site inventory (P1 fix 12) | Package effects from one combined run; lots shared across ADU, missing middle, lot splits, single-stair, TOD and parking | Applied to the all-ADU-types headline as a disclosed accounting fix (D-288, Phase B; J1-J5 at defaults; before/after list awaiting approval); still future work as a validated model change. Limit 50 |
+| P2.1 shared site inventory (P1 fix 12) | Package effects from one combined run; lots shared across ADU, missing middle, lot splits, single-stair, TOD and parking | Applied to the all-ADU-types headline as a disclosed accounting fix (D-288, Phase B; J1-J5 at defaults; approved as is, including J5, with published outputs regenerated, D-292; before/after list validation/phaseB/before_after.md); still future work as a validated model change. Limit 50 |
 | ADU rate base (D-252, P2-CONTRACTS mismatch 16) | California's level applied to the base it was measured on | Diagnosis committed (validation/p2_adu_base). Limit 47 |
 | Parking by building type (D-257, mismatch 17) | Ordinance parking by building size | Facts recorded for Grand Rapids, unused |
 | P2.4 three ledgers (with mismatch 6) | New construction, conversions and additions, and demolitions kept apart | Not started |
@@ -149,8 +149,8 @@ Recorded on 2026-10-22 under Paul's ruling: an item that needs reform-episode ev
 | P5 response benchmark and P6 developer-choice layer | The response comparison itself | P5's register is frozen (D-264); shelved for freeze-3, replacing the P6 cutoff of D-259 (D-275) |
 
 ## Decisions for Paul
-1. **Zoning default for 5+ on ordinary single-family lots:** keep "forbidden by default" (current ruling) or change to "relief path, very low evidence-based odds" per the outside review.
-2. **Protocol v2 thresholds:** approve the 75–85% calibration target, the upper-confidence-bound non-inferiority rule, and the ≥5% response-gain gate for new experiments.
+1. **Zoning default for 5+ on ordinary single-family lots:** decided by D-242: "relief path with very low, evidence-based odds" (for the rebuilt developer-choice layer only).
+2. **Protocol v2 thresholds:** decided: protocol v2 written in full and in force for experiments registered after D-243 (D-260); version 2.1 in force since D-294 (docs/VALIDATION-PROTOCOL-V2.md).
 
 ## Status and future work
 - **Revision candidate 1 (D-286, D-287):** future work, not adopted. Branch stageR/revision1 (report docs/REVISION-1-RESULTS.md as on that branch, rules D-286); not merged. Paul kept freeze-3 and disclosed the sensitivity (Model and Assumptions limit 66). Its register-v2 scoring used up the held-out register, so a future P5/P6 test needs new episodes.

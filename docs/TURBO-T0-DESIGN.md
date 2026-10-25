@@ -1,5 +1,7 @@
 # TURBO-T0-DESIGN.md: developer-choice layer, Phase T0 design memo (D-238)
 
+> **Note (2026-10-25, D-298):** dated design memo, kept as written. Raleigh and Grand Rapids were pre-registered from model-freeze-3 and scored once (D-280, D-281); the layer was shelved for freeze-3 (D-275). Current state: docs/DECISIONS.md.
+
 ## What Paul is signing
 
 **The idea.** For each kind of lot in each county, Glassbox compares every option a builder has (do nothing, fix up what is there, a new house, an ADU, a lot split, a duplex, a triplex or fourplex, a 5–19 or 20+ unit building) and the return each would earn against a hurdle that moves with interest rates. Options that beat both the hurdle and the alternatives get built more often.

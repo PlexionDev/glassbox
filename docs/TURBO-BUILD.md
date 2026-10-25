@@ -1,5 +1,7 @@
 # TURBO-BUILD.md — Developer-choice layer ("turbocharger")
 
+> **Note (2026-10-25, D-298):** dated build spec, kept as written. The developer-choice layer (P6) was shelved for freeze-3 (D-275); model-freeze-3 was cut without it (D-280) and the Raleigh and Grand Rapids blind tests were scored on it (D-281). Current state: docs/DECISIONS.md.
+
 > **Repository note (D-238).** Added from Paul's spec of 2026-10-20 with the copy guide's word substitutions (R19) and no change of meaning: the word for a machine that powers a car reads "driver" or "model", and the spec's word for a statement about the future reads "forecast". The spec's "model-freeze-2" is already taken by a superseded tag (D-235), so the next freeze tag will be model-freeze-3 or later; the text below says so where the spec named it. Phase T0's answers are in docs/TURBO-T0-DESIGN.md.
 
 Build spec for Claude Code. Functional only.
