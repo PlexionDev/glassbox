@@ -1,0 +1,78 @@
+{
+ "what": "Registration of one time-limited, outcome-blind search for an eighth held-out reform episode under protocol v2.2",
+ "decision": "D-300",
+ "ruling": "Paul (2026-10-25), verbatim: \"Run one time-limited, outcome-blind search for an eighth held-out reform episode under protocol 2.2, registered before any outcome is read, and report the count.\"",
+ "registered": "2026-10-25",
+ "branch": "stageE/episode-search",
+ "cut_from": "origin/phase3/cross-validation 275dd7a6ad7bcda310b66beec63f61340e651dc6",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.2",
+ "protocol_sha256": "a894f5ed57aaba549c1ff22eec6854fb1756dffc3720579b210f746a02de102c",
+ "count_before": "7 eligible held-out episodes in 7 states (D-294 audit): hi_adu_2015, buffalo_green_code_2017, vt_act179_2020, ut_hb82_2021, bloomington_plexes_2021 (candidate); or_sb1051_2018, ct_pa21_29_2021 (candidate_qualified). Minimum: 8 episodes in 5 states (D-260).",
+ "limits": {
+  "working_hours": 4,
+  "candidates_screened": 40,
+  "clock_starts": "at the push of this registration to origin/stageE/episode-search",
+  "rule": "the search stops at whichever comes first: 4 working hours after the push, 40 candidates screened, or 3 qualifying episodes found"
+ },
+ "stopping_rule": "stop at the time limit, the candidate limit, or the third qualifying episode, whichever comes first; up to 3 are admitted so that a later failure (for example a geography bridge or a data gap found at scoring) does not end the count at once",
+ "candidate_sources": {
+  "allowed": [
+   "state legislature bill pages and session laws",
+   "municipal and county code amendments, zoning commission orders and ordinances",
+   "published policy trackers, only where the source guard (pipeline/source_access.py) clears the host",
+   "legal facts already in the repository: the reform_episode_catalog, the E-107 reform list (validation/experiments/e107/results.json reforms_excluded, legal fields only), bills/ and the law corpus records"
+  ],
+  "barred": [
+   "permit data of any kind (Census BPS, city permit files, ADU permit counts)",
+   "construction, completion or housing-stock outcome data",
+   "news or reports describing what was built after a reform",
+   "any sealed or locked path or its git history"
+  ],
+  "fetch_rule": "any web fetch goes through the source guard; a host the guard does not clear is not fetched, and the fact it would confirm stays unconfirmed",
+  "how_candidates_were_drawn": "the frozen list below was written from legal records known to the helper (statute and ordinance names and their adoption or effective years), before any candidate was checked; up to 40 may be screened, so further candidates may be added during the search only from the allowed sources, each logged with where it came from"
+ },
+ "pre_registration_disclosure": "Before writing this registration the helper read, for the seen check design only: the protocol's reform_episode_catalog and sealing block, docs/VALIDATION-PROTOCOL-V2.md sections 4, 5, 6 and 11, D-294 in docs/DECISIONS.md, and from validation/baseline_backtest.json only `settings` (origins, states skipped, sealed rules) and the state and county codes of each origin's rows (no outcome, estimate or error value was printed or read). Finding: the baseline back-test's fitted windows (origins 2010 to 2019, five-year windows, so calendar years 2011 to 2024) hold county rows for every state except DC (11), which is skipped at every origin; Montana is absent at origin 2019 only (sealed from 2024). No candidate-specific record was opened before this registration was pushed.",
+ "eligibility_screen": {
+  "facts_used": "non-outcome facts only: legal texts and dates, geography, the repository's catalog, seal lists and development records",
+  "order": "the checks run in this order; a candidate stops at the first failed check and the log records every check made and the one that failed",
+  "checks": [
+   {"id": "S1_sealed", "rule": "not a sealed case and not in a sealed county or case geography (protocol sealing: Raleigh with Wake 37183 and Durham 37063, Grand Rapids with Kent 26081, Spokane's places and Spokane County 53063, Montana SB 323 and SB 528, the locked set)"},
+   {"id": "S2_family", "rule": "reform type maps to a protocol family the catalog uses (adu, missing_middle, minimum_lot, minimum_lot_and_parking, parking) and changes what may be built by right"},
+   {"id": "S3_independence", "rule": "independent of every catalog episode (tuning, sealed, seen, candidate, too_recent): no shared held-out market (a statewide episode holds out its whole state; a city or county episode its county), and not inside the pre or post years of another episode in the same market; a tuning case's market is development data forever"},
+   {"id": "S4_post_years", "rule": "by calendar only: at least 3 post years through 2025, post years starting the year after the effective year (reform effective year 2022 or earlier); a repealed law is cut at the repeal year"},
+   {"id": "S5_seen_backtest", "rule": "not seen through a fitted back-test window: if any of the episode's held-out county rows (its county, or every county of its state for a statewide episode) appears in a fitted back-test window that contains any of its post years, the episode is seen, as D-294 ruled for WA and NC. Checked against validation/baseline_backtest.json and every other validation output that carries county or state rows with outcome windows, by geography codes and window years only"},
+   {"id": "S6_seen_records", "rule": "not seen in the records: the same sources as the D-294 audit (docs/DECISIONS.md, docs/AI-USE-LOG.md, validation/experiments.json, validation/registrations/, retrocast records other than sealed cases, validation outputs and evidence files, ~/Projects/permit-private/history-audit/2026-10-21-REPORT.md, ~/Projects/permit-private/research/ and ~/Projects/permit-private/diagnosis/), searched by place names and codes; any sign an outcome of the episode was read, used or reported in development makes it seen; when in doubt, seen"},
+   {"id": "S7_legal_dates", "rule": "adoption and effective dates and scope confirmed from a legal record in the allowed sources (fetched through the guard where needed); unconfirmed means not admitted"},
+   {"id": "S8_geography", "rule": "the episode's market is a geography the protocol scores (a state, or a county in the 50 states and DC); a geography bridge, if needed, is declared as a qualification as for ct_pa21_29_2021"}
+  ],
+  "seen_rule": "when in doubt, seen"
+ },
+ "frozen_candidates": [
+  {"n": 1, "id": "dc_zr16_accessory_apartments_2016", "what": "District of Columbia Zoning Regulations of 2016 (Zoning Commission Order 08-06A): accessory apartments by right in residential zones; effective 2016-09-06", "state": "11", "family": "adu"},
+  {"n": 2, "id": "or_hb2001_2019", "what": "Oregon HB 2001 (2019) middle housing", "state": "41", "family": "missing_middle"},
+  {"n": 3, "id": "ca_sb9_2021", "what": "California SB 9 (2021, effective 2022-01-01) lot splits and two units", "state": "06", "family": "missing_middle"},
+  {"n": 4, "id": "slc_adu_2018", "what": "Salt Lake City accessory dwelling unit ordinance (2018)", "state": "49", "family": "adu"},
+  {"n": 5, "id": "durham_ehc_2019", "what": "Durham NC Expanding Housing Choices text amendment (2019)", "state": "37", "family": "missing_middle"},
+  {"n": 6, "id": "walla_walla_2018", "what": "Walla Walla WA infill and ADU code changes (2018)", "state": "53", "family": "missing_middle"},
+  {"n": 7, "id": "cambridge_parking_2022", "what": "Cambridge MA removal of off-street parking minimums (2022)", "state": "25", "family": "parking"},
+  {"n": 8, "id": "hartford_parking_2017", "what": "Hartford CT removal of parking minimums (2017)", "state": "09", "family": "parking"},
+  {"n": 9, "id": "fayetteville_ar_parking_2015", "what": "Fayetteville AR removal of commercial parking minimums (2015)", "state": "05", "family": "parking"},
+  {"n": 10, "id": "saint_paul_parking_2021", "what": "Saint Paul MN removal of parking minimums (2021)", "state": "27", "family": "parking"},
+  {"n": 11, "id": "anchorage_parking_2022", "what": "Anchorage AK removal of parking minimums (2022)", "state": "02", "family": "parking"},
+  {"n": 12, "id": "montgomery_md_zta19_01_2019", "what": "Montgomery County MD ZTA 19-01 accessory dwelling units (2019)", "state": "24", "family": "adu"},
+  {"n": 13, "id": "arlington_va_adu_2017", "what": "Arlington County VA accessory dwelling amendments (2017)", "state": "51", "family": "adu"},
+  {"n": 14, "id": "minneapolis_parking_2021", "what": "Minneapolis removal of parking minimums (2021)", "state": "27", "family": "parking"},
+  {"n": 15, "id": "san_diego_parking_2019", "what": "San Diego transit-area parking reform (2019)", "state": "06", "family": "parking"},
+  {"n": 16, "id": "wa_hb1337_2023", "what": "Washington HB 1337 ADUs (2023)", "state": "53", "family": "adu"},
+  {"n": 17, "id": "or_sb1051_portland_adu_2018", "what": "Portland OR ADU rules under SB 1051 (2018)", "state": "41", "family": "adu"},
+  {"n": 18, "id": "burlington_vt_adu_2020", "what": "Burlington VT ADU changes following Act 179 (2020)", "state": "50", "family": "adu"},
+  {"n": 19, "id": "honolulu_adu_2015", "what": "Honolulu ADU ordinance (2015)", "state": "15", "family": "adu"},
+  {"n": 20, "id": "nh_sb146_2016", "what": "New Hampshire SB 146 ADUs (2016, effective 2017)", "state": "33", "family": "adu"},
+  {"n": 21, "id": "dc_parking_zr16_2016", "what": "District of Columbia ZR16 parking minimum reductions near transit (same order as candidate 1)", "state": "11", "family": "parking"}
+ ],
+ "admission": "a qualifying episode is added to reform_episode_catalog with status candidate (held out) under a new protocol version 2.3; version 2.2 is archived byte for byte as validation/protocol_archive/protocol_v2_2.2_<first 8 hex of its SHA-256>.json, so registrations citing 2.2 (E-185) and 2.1 (E-184) still verify; no other protocol field changes",
+ "outcome_rule": "no outcome datum is read at any point of the search: not a permit count, not whether anything was built, not a back-test error or estimate value",
+ "result_rule": "the search reports the count of eligible held-out episodes against the minimum of 8, and their states, whichever way it falls; validation/episode_search/search_results.json logs every candidate screened, what was checked and the verdict",
+ "privacy": "no email address in request headers; no staff contact details copied; nothing public (D-258)"
+}

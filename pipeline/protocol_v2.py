@@ -869,13 +869,17 @@ def eligible_lot_result(results: dict, protocol: dict | None = None) -> dict:
 
 def registration_files(root: Path = ROOT, protocol: dict | None = None) -> list[str]:
     """Every registration file protocol v2 covers: validation/registrations/*.json and any other *prereg*.json or
-    *registration*.json under validation/ that is not a pre-v2 registration or a timestamp proof."""
+    *registration*.json under validation/ that is not a pre-v2 registration or a timestamp proof. Episode-search
+    registrations (validation/episode_search/, D-300) register a search of legal records, not an experiment, so they
+    are not covered."""
     p = protocol or load_protocol(root)
     old = set(p["pre_v2_registrations"])
     out = set()
     for f in (root / "validation").rglob("*.json"):
         rel = f.relative_to(root).as_posix()
         name = f.name
+        if rel.startswith("validation/episode_search/"):
+            continue
         if rel.startswith("validation/registrations/") or (("prereg" in name or "registration" in name)
                                                            and not name.endswith("_timestamp.json")):
             if rel not in old:
