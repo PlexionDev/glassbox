@@ -21,7 +21,7 @@ overlay_note: >-
   HB 2186's own bill run (D-175): the Pennsylvania ADU run with no municipality excluded (the bill covers
   Philadelphia and Pittsburgh: Title 53 reading; see coverage). The bill allows
   detached ADUs, attached ADUs and conversions (sections 6301 and 6304), so its headline is all ADU types
-  (D-175), summed draw by draw per county and year (--adu-headline all_types,
+  (D-175), on one shared lot inventory per county and draw, each lot counted once (D-288, D-292; --adu-headline all_types,
   adu_all_types_scenario): detached ADUs (the ADU benchmark's 600 sq ft unit) plus garage conversions,
   interior conversions and attached additions (the ADU-types variant, D-076 and E-053); detached ADUs are
   shown as their own line. Every priced unit size lies within the bill's fixed size limits (200 sq
@@ -30,18 +30,19 @@ overlay_note: >-
   no current-law ADU entry in cli/run.ts). Clauses marked not_modeled are where the bill differs from
   that run.
 result:
-  measure: "Added ADUs of every type the bill allows, five years, relative to current law (detached + garage conversions + interior conversions + attached additions, summed draw by draw)"
+  measure: "Added ADUs of every type the bill allows, five years, relative to current law (detached + garage conversions + interior conversions + attached additions, on one shared lot inventory per county and draw, each lot counted once: D-288, D-292)"
   total: adu_all_types_scenario.increment_vs_baseline.five_year_total
   parts:
-    detached: scenarios[adu_benchmark].increment_vs_baseline.five_year_total
-    garage_conversion: adu_types_variant.components.garage_conversion.five_year_total
-    interior_conversion_or_junior_adu: adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total
-    attached_addition: adu_types_variant.components.attached_addition.five_year_total
+    detached: adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total
+    garage_conversion: adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total
+    interior_conversion_or_junior_adu: adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total
+    attached_addition: adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total
   note: >-
-    The detached part is the ADU benchmark (the contest benchmark, fixed at one detached ADU of at least 600
-    sq ft per single-family lot); the other three are the ADU-types variant, never part of the benchmark.
-    The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum
-    counts each type once.
+    The detached part is the ADU benchmark's unit (one detached ADU of at least 600 sq ft per single-family
+    lot); the other three are the ADU-types variant, never part of the benchmark. Each part is that type's homes
+    on the shared lot inventory (D-288, D-292): a lot takes at most one ADU, so the parts add to the total draw by
+    draw, while each part's range is its own. The detached benchmark is fitted on the detached share of
+    California's ADU permits (E-054), so each type is counted once.
 coverage:
   reading: >-
     HB 2186 reaches every municipality with zoning in Pennsylvania, Philadelphia and Pittsburgh included,

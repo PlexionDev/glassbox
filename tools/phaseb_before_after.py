@@ -1,159 +1,272 @@
-"""Phase B (D-288): before/after diff of run files, freeze-3 code against the shared-lot code, same data and seed.
+"""Phase B final before/after list (D-292): every published figure that changed, freeze-3 against the regenerated files.
 
-Usage: python tools/phaseb_before_after.py <scratch_dir> <out_json> <out_md>
-<scratch_dir>/runs, /econ and /states hold <case>.before/run_<fips>.json and <case>.after/run_<fips>.json; /retro holds
-<case>.before, <case>.after (registered command, both codes) and <case>.diag (after, --shared-lots-diagnostic). Reproduce metadata (run id, code
-hashes, commands, timings) is set aside; every other leaf is compared exactly.
+What:   `build` compares every published JSON file (docs/generated/runs, app/public/bundles, bills/results,
+        bills/definitions) as committed at the freeze-3 commit given by --before against the same file in the working
+        tree after regeneration (D-292), number by number (JSON Pointer per value; reproduce metadata and timings set
+        aside). It writes validation/phaseB/before_after.json and .md: a summary table first, then the full list.
+        The retrocast section is diagnostic, not a published result and not a score: for Portland and Minneapolis it
+        shows the record, today's code without Phase B (the record's command), today's code with Phase B
+        (--shared-lots-diagnostic, J5) and the split of the difference (code changes since the record, then J5).
+        The retrocast run extracts are copied into validation/phaseB/retro/ (--retro names the folder holding
+        <case>.after/run_*.json and <case>.diag/run_*.json). The every-state section is carried from the D-288 list
+        (diagnostic scale, 1,000 draws; model code, CLI and assumptions unchanged since), read from --states-from.
+        `check` (R14 for this list) re-reads every number in the Markdown tables from its source: each figure row
+        names its file and pointer and is re-resolved in git (freeze-3) and on disk (new); retrocast rows are re-read
+        from the record and the extracts; state rows from the D-288 list; differences and percents are recomputed.
+Usage:  uv run --frozen python tools/phaseb_before_after.py build --before <commit> --retro <dir> --states-from <commit>
+        uv run --frozen python tools/phaseb_before_after.py check
 """
 from __future__ import annotations
 
+import argparse
+import glob
 import json
-import sys
+import re
+import subprocess
 from pathlib import Path
 
-SKIP = {"reproduce", "run_id", "scenario_ms", "timings_ms", "timing_ms", "runtime_seconds", "profile"}
-SINGLE = {"pa_hb2185": "HB 2185 (missing middle, unit cap 4, market parking: one lever)", "pa_current": "Pennsylvania current law and the five benchmark presets (each one lever)",
-          "nh_current": "New Hampshire current law and the five benchmark presets (each one lever)"}
-COMBINED = {"pa_hb2186": "HB 2186 (every ADU type)", "pa_sb1346": "SB 1346 (every ADU type on the lots it reaches, plus the 14-day clause)",
-            "nh_alltypes": "New Hampshire, every ADU type (the NH starter ADU bill's setting)"}
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "validation/phaseB"
+PUBLISHED = ("docs/generated/runs", "app/public/bundles", "bills/results", "bills/definitions")
+SKIP = {"reproduce", "run_id", "scenario_ms", "timings_ms", "timing_ms", "runtime_seconds", "profile", "generated_at", "built_at"}
+CASES = {"portland_rip_2020": "Portland (Residential Infill Project, 2020)", "mpls_2040_2019": "Minneapolis (2040 Plan, 2019)"}
+DIAG = "diagnostic, not a published result and not a score"
+META = "/_extract/full_run_bytes"  # the byte size of the full run an extract was cut from: file metadata, not a figure
+SINGLE_FILES = {"docs/generated/runs/pa.json", "docs/generated/runs/nh.json", "docs/generated/runs/pa_hb2185.json", "docs/generated/runs/pa_levers.json",
+                "docs/generated/runs/lever_pins_42.json", "docs/generated/runs/pa_hb2185_reach_uncertain.json"}
+FIGS = (("HB 2186, all ADU types, five-year P50 (brief run)", "docs/generated/runs/pa_hb2186.json", "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p50"),
+        ("SB 1346, all ADU types, five-year P50 (brief run)", "docs/generated/runs/pa_sb1346.json", "/adu_all_types_scenario/increment_vs_baseline/five_year_total/p50"),
+        ("HB 2186, all ADU types, five-year P50 (bill results file)", "bills/results/pa_adu_runs.json", "/runs/HB 2186/total/p50"),
+        ("SB 1346, all ADU types, five-year P50 (bill results file)", "bills/results/pa_adu_runs.json", "/runs/SB 1346/total/p50"))
 
 
-def leaves(x, path=""):
+def git_show(ref: str, path: str) -> str:
+    return subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def git_files(ref: str) -> list[str]:
+    out = subprocess.run(["git", "ls-tree", "-r", "--name-only", ref, "--", *PUBLISHED], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return [x for x in out.split("\n") if x.endswith(".json")]
+
+
+def esc(k) -> str:
+    return str(k).replace("~", "~0").replace("/", "~1")
+
+
+def numbers(x, ptr=""):
     if isinstance(x, dict):
         for k, v in x.items():
-            if k in SKIP:
-                continue
-            yield from leaves(v, f"{path}.{k}" if path else k)
+            if k not in SKIP:
+                yield from numbers(v, f"{ptr}/{esc(k)}")
     elif isinstance(x, list):
         for i, v in enumerate(x):
-            key = v.get("geoid") or v.get("district") or v.get("name") if isinstance(v, dict) else None
-            yield from leaves(v, f"{path}[{key if key is not None else i}]")
-    else:
-        yield path, x
+            yield from numbers(v, f"{ptr}/{i}")
+    elif isinstance(x, (int, float)) and not isinstance(x, bool):
+        yield ptr, x
 
 
-def diff(a: dict, b: dict) -> list[dict]:
-    la, lb = dict(leaves(a)), dict(leaves(b))
-    out = []
-    for k in sorted(set(la) | set(lb)):
-        if la.get(k, "<absent>") != lb.get(k, "<absent>"):
-            out.append({"path": k, "before": la.get(k, "<absent>"), "after": lb.get(k, "<absent>")})
-    return out
+def resolve(doc, ptr: str):
+    for t in ptr.split("/")[1:]:
+        t = t.replace("~1", "/").replace("~0", "~")
+        doc = doc[int(t)] if isinstance(doc, list) else doc[t]
+    return doc
 
 
-def run_file(d: Path) -> dict:
-    fs = sorted(d.glob("run_*.json"))
-    if len(fs) != 1:
-        raise SystemExit(f"{d}: expected one run file, found {len(fs)}")
-    return json.loads(fs[0].read_text())
+def pct(b, a):
+    return None if not b else round(100 * (a - b) / b, 2)
 
 
-def p50(r: dict) -> float | None:
-    a = r.get("adu_all_types_scenario")
-    return a["increment_vs_baseline"]["five_year_total"] if a else None
+def diff(x, y):
+    return round(y - x, 6)
+
+
+def group(f: str, ptr: str) -> str:
+    if "/counties/" in ptr or "/places/county/" in f:
+        return "county"
+    if "district" in ptr or any(f"/places/{c}/" in f for c in ("house", "senate", "congress")):
+        return "district"
+    return "state"
+
+
+def build(a) -> int:
+    ref = a.before
+    files = sorted(set(git_files(ref)) | {str(q.relative_to(ROOT)) for d in PUBLISHED for q in (ROOT / d).rglob("*.json")})
+    rows, added, removed, same = [], [], [], 0
+    for f in files:
+        try:
+            b = json.loads(git_show(ref, f))
+        except subprocess.CalledProcessError:
+            added.append(f)
+            continue
+        if not (ROOT / f).exists():
+            removed.append(f)
+            continue
+        nb, na = dict(numbers(b)), dict(numbers(json.loads((ROOT / f).read_text())))
+        ch = [(q, nb.get(q), na.get(q)) for q in sorted(set(nb) | set(na)) if nb.get(q) != na.get(q)]
+        same += not ch
+        for q, x, y in ch:
+            rows.append({"file": f, "pointer": q, "freeze3": x, "new": y, "difference": None if x is None or y is None else diff(x, y),
+                         "percent": None if x is None or y is None else pct(x, y), "group": group(f, q)})
+    head = []
+    for lab, f, q in FIGS:
+        x, y = resolve(json.loads(git_show(ref, f)), q), resolve(json.loads((ROOT / f).read_text()), q)
+        head.append({"label": lab, "file": f, "pointer": q, "freeze3": x, "new": y, "difference": diff(x, y), "percent": pct(x, y)})
+    loc = [r for r in rows if r["group"] in ("county", "district") and r["pointer"].endswith("/p50") and r["difference"] is not None]
+    nh = [r for r in rows if r["file"].startswith(("docs/generated/runs/nh", "app/public/bundles/nh")) and not r["pointer"].endswith(META)]
+    single = [r for r in rows if r["file"] in SINGLE_FILES and not r["pointer"].endswith(META)]
+    meta = [r for r in rows if r["pointer"].endswith(META)]
+    states = json.loads(git_show(a.states_from, "validation/phaseB/before_after.json"))["all_states_all_types_live_1000_draws"]["states"]
+    st = {k: v for k, v in states.items() if v.get("p50_change_pct") is not None}
+    retro = {}
+    (OUT / "retro").mkdir(parents=True, exist_ok=True)
+    for c, name in CASES.items():
+        ext = {}
+        for v in ("after", "diag"):
+            src = glob.glob(str(Path(a.retro) / f"{c}.{v}" / "run_*.json"))
+            if len(src) != 1:
+                raise SystemExit(f"{c}.{v}: expected one run file in {a.retro}")
+            r = json.loads(Path(src[0]).read_text())
+            ext[v] = {"about": f"Extract of the {c} retrocast run on today's code ({'the record command' if v == 'after' else 'the record command with --shared-lots-diagnostic'}): {DIAG}",
+                      "run_id": r["run_id"], "reproduce": r["reproduce"], "place_structure_2_4": r["place"]["structure_2_4"]}
+            (OUT / "retro" / f"{c}.{v}.json").write_text(json.dumps(ext[v], indent=1, ensure_ascii=False) + "\n")
+        rec = json.loads((ROOT / f"validation/retrocasts/{c}/quantiles.json").read_text())["forecast"]["registered_80pct"]
+        nob = ext["after"]["place_structure_2_4"]["with_reform_five_year_total"]
+        wb = ext["diag"]["place_structure_2_4"]["shared_lots_diagnostic"]["with_reform_five_year_total"]
+        split = {k: {"total": wb[k] - rec[k], "from_code_changes_since_record": nob[k] - rec[k], "from_j5": wb[k] - nob[k]} for k in ("p10", "p50", "p90")}
+        assert all(s["total"] == s["from_code_changes_since_record"] + s["from_j5"] for s in split.values())
+        retro[c] = {"label": f"{name}: {DIAG}", "record": rec, "today_without_phase_b": {k: nob[k] for k in ("p10", "p50", "p90")},
+                    "today_with_phase_b_j5": {k: wb[k] for k in ("p10", "p50", "p90")},
+                    "diagnostic_flag_leaves_record_figure_unchanged": ext["diag"]["place_structure_2_4"]["with_reform_five_year_total"] == nob, "split": split}
+    res = {"decision": "D-292 (the final list of D-288)",
+           "about": (f"Final Phase B before/after: every published figure that changed, freeze-3 (as committed at {ref[:8]}, before regeneration) "
+                     "against the files regenerated from the merged code (D-292). Compared value by value; reproduce metadata and timings set aside."),
+           "before_commit": ref, "files_compared": len(files) - len(added) - len(removed), "files_unchanged": same, "files_added": added, "files_removed": removed,
+           "summary": head,
+           "county_district_p50_changes": {"count": len(loc), "min": min((r["difference"] for r in loc), default=0), "max": max((r["difference"] for r in loc), default=0)},
+           "nh_changed_values": len(nh), "single_lever_files": sorted(SINGLE_FILES), "single_lever_changed_values": len(single), "file_size_values_changed": len(meta),
+           "states_diagnostic": {"about": "carried from the D-288 list (every state, --live, 1,000 draws, all ADU types): diagnostic scale, not published figures; model code, CLI and assumptions unchanged since",
+                                 "from_commit": a.states_from, "min_pct": min(v["p50_change_pct"] for v in st.values()), "max_pct": max(v["p50_change_pct"] for v in st.values()),
+                                 "states": {k: {"before": v["all_types_five_year_before"]["p50"], "after": v["all_types_five_year_after"]["p50"], "pct": v["p50_change_pct"]} for k, v in st.items()}},
+           "retrocast_diagnostics": retro, "changes": rows}
+    (OUT / "before_after.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    (OUT / "before_after.md").write_text(render(res))
+    return 0
+
+
+def n(x) -> str:
+    return "" if x is None else (f"{x:,}" if isinstance(x, int) else repr(x))  # floats exactly, so the check re-reads them
+
+
+def p(x) -> str:
+    return "" if x is None else f"{x}%"
+
+
+def render(r: dict) -> str:
+    L = ["# Phase B before/after, final (D-292)", "", r["about"], "",
+         f"Published files compared: {n(r['files_compared'])}; unchanged: {n(r['files_unchanged'])}. Added: {', '.join(r['files_added']) or 'none'}. Removed: {', '.join(r['files_removed']) or 'none'}.", "",
+         "## Summary", "", "| Figure | File | Pointer | Freeze-3 | New | Difference | Percent |", "|---|---|---|---|---|---|---|"]
+    for h in r["summary"]:
+        L.append(f"| {h['label']} | {h['file']} | {h['pointer']} | {n(h['freeze3'])} | {n(h['new'])} | {n(h['difference'])} | {p(h['percent'])} |")
+    cd, sd = r["county_district_p50_changes"], r["states_diagnostic"]
+    L += ["", "| Group | Result |", "|---|---|",
+          f"| Counties and districts (medians) | {n(cd['count'])} change; difference from {n(cd['min'])} to {n(cd['max'])} homes |",
+          f"| States, all ADU types (diagnostic scale, carried from the D-288 list) | {p(sd['min_pct'])} to {p(sd['max_pct'])} |",
+          f"| New Hampshire published files | {n(r['nh_changed_values'])} figures change |",
+          f"| Single-lever published files ({', '.join(f.split('/')[-1] for f in r['single_lever_files'])}) | {n(r['single_lever_changed_values'])} figures change |",
+          f"| File-size metadata (_extract/full_run_bytes, in the full list) | {n(r['file_size_values_changed'])} values change |", "",
+          "A blank Freeze-3 or New cell means the value is not in that file: run extracts keep only the paths their briefs cite, so the all-types parts now cite the shared-lot parts, "
+          "and the app's detached line carries its 80% range without the full quantile set.", "",
+          "## Retrocasts: diagnostics", "",
+          f"Each row is a {DIAG}. Registered records stay frozen. From the record to today's code without Phase B is the part from code changes since the record; "
+          "the rest is J5 (these packages share no lots, so shared-lot removal contributes nothing). No published result pairs the parking repeal with missing middle.", "",
+          "| Retrocast (diagnostic) | Quantile | Record | Today's code, without Phase B | Today's code, with Phase B (J5) | Split: from code changes since record | Split: from J5 | Total difference |",
+          "|---|---|---|---|---|---|---|---|"]
+    for x in r["retrocast_diagnostics"].values():
+        for q in ("p50", "p10", "p90"):
+            s = x["split"][q]
+            L.append(f"| {x['label']} | {q.upper()} | {n(x['record'][q])} | {n(x['today_without_phase_b'][q])} | {n(x['today_with_phase_b_j5'][q])} | "
+                     f"{n(s['from_code_changes_since_record'])} | {n(s['from_j5'])} | {n(s['total'])} |")
+    L += ["", "Record: validation/retrocasts/(case)/quantiles.json, registered_80pct. Today's code: validation/phaseB/retro/(case).after.json and (case).diag.json, "
+          "each run with its record's command, seed and draw count (with the override-settings label that D-252 requires of these overlays).", "",
+          "## States, all ADU types (diagnostic scale, carried from the D-288 list)", "", "| State FIPS | P50 freeze-3 code | P50 Phase B | Percent |", "|---|---|---|---|"]
+    for k, v in sorted(sd["states"].items(), key=lambda kv: (kv[1]["pct"], kv[0])):
+        L.append(f"| {k} | {n(v['before'])} | {n(v['after'])} | {p(v['pct'])} |")
+    L += ["", "## Full list", "", "| File | Pointer | Freeze-3 | New | Difference | Percent |", "|---|---|---|---|---|---|"]
+    for x in r["changes"]:
+        L.append(f"| {x['file']} | {x['pointer']} | {n(x['freeze3'])} | {n(x['new'])} | {n(x['difference'])} | {p(x['percent'])} |")
+    return "\n".join(L) + "\n"
+
+
+def check(_a) -> int:
+    """R14 for this list: every number in the Markdown tables re-read from its source and recomputed."""
+    r = json.loads((OUT / "before_after.json").read_text())
+    ref, cache, bad, seen, sec = r["before_commit"], {}, [], 0, ""
+
+    def doc(where, f):
+        if (where, f) not in cache:
+            cache[(where, f)] = json.loads(git_show(ref, f) if where == "b" else (ROOT / f).read_text())
+        return cache[(where, f)]
+
+    def get(where, f, q):
+        try:
+            return resolve(doc(where, f), q)
+        except (KeyError, IndexError):
+            return None
+
+    states = json.loads(git_show(r["states_diagnostic"]["from_commit"], "validation/phaseB/before_after.json"))["all_states_all_types_live_1000_draws"]["states"]
+    num = lambda s: None if s == "" else float(s.replace(",", "").rstrip("%"))
+    for line in (OUT / "before_after.md").read_text().split("\n"):
+        if line.startswith("## "):
+            sec = line
+        if not line.startswith("| ") or line.startswith("|---"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        try:
+            if sec in ("## Summary", "## Full list") and len(cells) >= 6 and cells[-6].startswith(("docs/", "app/", "bills/")):
+                f, q, fb, fa, fd, fp = cells[-6:]
+                x, y = (get("b", f, q), get("a", f, q))
+                both = x is not None and y is not None
+                ok = (num(fb) == x and num(fa) == y and num(fd) == (diff(x, y) if both else None) and num(fp) == (pct(x, y) if both else None)) and (x, y) != (None, None)
+            elif sec.startswith("## Retrocasts") and len(cells) == 8 and cells[1] in ("P10", "P50", "P90"):
+                c = next(k for k, v in CASES.items() if cells[0].startswith(v))
+                q = cells[1].lower()
+                rec = json.loads((ROOT / f"validation/retrocasts/{c}/quantiles.json").read_text())["forecast"]["registered_80pct"][q]
+                ex = lambda v: json.loads((OUT / "retro" / f"{c}.{v}.json").read_text())["place_structure_2_4"]
+                nob, wb = ex("after")["with_reform_five_year_total"][q], ex("diag")["shared_lots_diagnostic"]["with_reform_five_year_total"][q]
+                ok = [num(v) for v in cells[2:]] == [rec, nob, wb, nob - rec, wb - nob, wb - rec] and DIAG in cells[0]
+            elif sec.startswith("## States") and re.fullmatch(r"\d\d", cells[0]):
+                s = states[cells[0]]
+                ok = [num(v) for v in cells[1:]] == [s["all_types_five_year_before"]["p50"], s["all_types_five_year_after"]["p50"], s["p50_change_pct"]]
+            else:
+                continue
+        except (KeyError, IndexError, ValueError, StopIteration, subprocess.CalledProcessError) as e:
+            ok, line = False, f"{line}  ({e!r})"
+        seen += 1
+        if not ok:
+            bad.append(line)
+    # The group lines of the summary, recomputed from the full list.
+    rows = r["changes"]
+    loc = [x["difference"] for x in rows if x["group"] in ("county", "district") and x["pointer"].endswith("/p50") and x["difference"] is not None]
+    if r["county_district_p50_changes"] != {"count": len(loc), "min": min(loc, default=0), "max": max(loc, default=0)}:
+        bad.append("county/district summary")
+    if r["single_lever_changed_values"] != sum(x["file"] in SINGLE_FILES and not x["pointer"].endswith(META) for x in rows):
+        bad.append("single-lever summary")
+    for b in bad[:20]:
+        print("MISMATCH", b)
+    print(f"phaseb before/after check: {seen} table rows re-read from their sources, {len(bad)} mismatches")
+    return 1 if bad or not seen else 0
 
 
 def main() -> int:
-    root, out_json, out_md = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-    runs = root / "runs"
-    res = {"decision": "D-288", "about": "Phase B before/after: every run-file figure that differs between the freeze-3 code (origin/phase3/cross-validation 9958878f) and the shared-lot code (stageB/shared-lots), same data, seed and draws; --sensitivity skip; reproduce metadata set aside. Not yet approved: published briefs and bundles are not regenerated (Paul approves this list first).",
-           "single_lever": {}, "combined": {}}
-    for case, label in {**SINGLE, **COMBINED}.items():
-        b, a = runs / f"{case}.before", runs / f"{case}.after"
-        if not b.exists() or not a.exists():
-            continue
-        d = diff(run_file(b), run_file(a))
-        if case in SINGLE:
-            res["single_lever"][case] = {"label": label, "identical": not d, "differences": d}
-        else:
-            res["combined"][case] = {"label": label, "changed_values": len(d), "differences": d}
-    econ = {}
-    for case in ("pa_hb2186", "pa_sb1346"):
-        b, a = root / "econ" / f"{case}.before", root / "econ" / f"{case}.after"
-        if b.exists() and a.exists():
-            d = diff(run_file(b), run_file(a))
-            econ[case] = {"label": COMBINED[case] + ", app bundle setting (--economy typical: three economies)", "changed_values": len(d), "differences": d}
-    res["combined_app_bundle_runs"] = econ
-    states = {}
-    for b in sorted((root / "states").glob("s*.before")):
-        st = b.name[1:3]
-        a = root / "states" / f"s{st}.after"
-        if not a.exists() or not list(b.glob("run_*.json")) or not list(a.glob("run_*.json")):
-            states[st] = {"status": "no run file (state not run on both codes)"}
-            continue
-        rb, ra = run_file(b), run_file(a)
-        d = diff(rb, ra)
-        other = [x for x in d if not x["path"].startswith(("adu_all_types_scenario", "district_increments"))]
-        tb, ta = p50(rb), p50(ra)
-        states[st] = {"all_types_five_year_before": {k: tb[k] for k in ("p10", "p50", "p90")} if tb else None,
-                      "all_types_five_year_after": {k: ta[k] for k in ("p10", "p50", "p90")} if ta else None,
-                      "p50_change_pct": round(100 * (ta["p50"] / tb["p50"] - 1), 2) if tb and ta and tb["p50"] else None,
-                      "changed_values": len(d), "changes_outside_all_types_and_districts": other}
-    res["all_states_all_types_live_1000_draws"] = {"about": "every state with --live (1,000 draws, the judge sweep's setting) and --adu-headline all_types; diagnostic scale, not published figures", "states": states}
-    retro = {}
-    for b in sorted((root / "retro").glob("*.before")):
-        c = b.name[:-7]
-        a, g = root / "retro" / f"{c}.after", root / "retro" / f"{c}.diag"
-        try:
-            rb, ra, rg = run_file(b), run_file(a), run_file(g)
-        except SystemExit as e:
-            retro[c] = {"status": str(e)}
-            continue
-        diag = None
-        for blk in (rg.get("place") or {}).values() if isinstance(rg.get("place"), dict) else []:
-            if isinstance(blk, dict) and "shared_lots_diagnostic" in blk:
-                diag = blk
-        rec = json.loads((Path(__file__).resolve().parents[1] / f"validation/retrocasts/{c}/quantiles.json").read_text())["forecast"]["registered_80pct"]
-        retro[c] = {"label": "diagnostic only (D-288): the registered record is frozen and unchanged",
-                    "registered_record_80pct": rec,
-                    "current_code_registered_command_identical_before_after": not diff(rb, ra),
-                    "diagnostic_flag_changes_only_its_block": all(x["path"].startswith("place.structure_2_4.shared_lots_diagnostic") for x in diff(ra, rg)),
-                    "current_code_with_reform_five_year_total": (diag or {}).get("with_reform_five_year_total"),
-                    "shared_lots_diagnostic": (diag or {}).get("shared_lots_diagnostic")}
-    res["retrocast_diagnostics"] = retro
-    out_json.parent.mkdir(parents=True, exist_ok=True)
-    out_json.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
-    lines = ["# Phase B before/after (D-288)", "", res["about"], "", "## Single-lever runs", ""]
-    for c, r in res["single_lever"].items():
-        lines.append(f"- {r['label']}: {'identical' if r['identical'] else str(len(r['differences'])) + ' differences'}")
-    lines += ["", "## Combined results", ""]
-    for c, r in res["combined"].items():
-        lines += [f"### {r['label']}", "", f"{r['changed_values']} values change. Five-year totals and parts (P10 / P50 / P90):", "", "| Figure | Before | After |", "|---|---|---|"]
-        for x in r["differences"]:
-            p = x["path"]
-            if p.startswith("adu_all_types_scenario.increment_vs_baseline.five_year_total.p") and "quantiles" not in p or p.startswith("adu_all_types_scenario.parts."):
-                lines.append(f"| {p} | {x['before']} | {x['after']} |")
-        lines.append("")
-    for c, r in res["combined"].items():
-        d = r["differences"]
-        cty = [x for x in d if ".counties[" in x["path"] and x["path"].endswith("five_year_total.p50")]
-        dis = [x for x in d if "homes_added_five_year.adu_all_types.homes_added_five_year.p50" in x["path"]]
-        lines += [f"- {r['label']}: {len(cty)} county medians and {len(dis)} district medians change"
-                  + (f", largest {max(abs(x['after'] - x['before']) for x in cty + dis)} homes" if cty + dis else "") + "."]
-    lines += ["", "District medians can move either way by a home: each district's range is a quantile of its own draws, and the package lowers every county-draw while the order of draws shifts.", "",
-              "## App bundle runs (--economy typical)", ""]
-    for c, r in res["combined_app_bundle_runs"].items():
-        lines.append(f"- {r['label']}: {r['changed_values']} values change (the changes above, under each of the three economies).")
-    st = res["all_states_all_types_live_1000_draws"]["states"]
-    ok = {k: v for k, v in st.items() if v.get("p50_change_pct") is not None}
-    lines += ["", "## Every state, all ADU types (1,000 draws, diagnostic scale)", "", "| State | P50 before | P50 after | Change |", "|---|---|---|---|"]
-    for k, v in sorted(ok.items(), key=lambda kv: kv[1]["p50_change_pct"]):
-        lines.append(f"| {k} | {v['all_types_five_year_before']['p50']} | {v['all_types_five_year_after']['p50']} | {v['p50_change_pct']}% |")
-    other = [k for k, v in st.items() if v.get("changes_outside_all_types_and_districts")]
-    lines += ["", f"Changes outside the all-types block and its district rows: {'none' if not other else ', '.join(other)}.", "", "## Retrocasts (diagnostic only; records frozen)", ""]
-    for c, r in res["retrocast_diagnostics"].items():
-        if "status" in r:
-            lines.append(f"- {c}: {r['status']}")
-            continue
-        if not r.get("shared_lots_diagnostic") or not r.get("current_code_with_reform_five_year_total"):
-            lines.append(f"- {c}: no diagnostic block found")
-            continue
-        g = r["shared_lots_diagnostic"]["with_reform_five_year_total"]
-        cur = r["current_code_with_reform_five_year_total"]
-        lines.append(f"- {c}: registered record {r['registered_record_80pct']['p50']} (frozen); today's code, record command {cur['p50']} (identical before and after: {r['current_code_registered_command_identical_before_after']}; the diagnostic flag changes only its own block: {r['diagnostic_flag_changes_only_its_block']}); shared-lot diagnostic {g['p50']} ({g['p10']} to {g['p90']}).")
-    lines += ["", "Raleigh (blind test) uses the same components but was not run: blind-test results stay untouched."]
-    out_md.write_text("\n".join(lines) + "\n")
-    return 0
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    b = sp.add_parser("build")
+    b.add_argument("--before", required=True)
+    b.add_argument("--retro", required=True)
+    b.add_argument("--states-from", required=True)
+    sp.add_parser("check")
+    a = ap.parse_args()
+    return build(a) if a.cmd == "build" else check(a)
 
 
 if __name__ == "__main__":

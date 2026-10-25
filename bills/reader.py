@@ -436,12 +436,15 @@ def extract_results(defs: dict[str, dict]) -> dict:
     return out
 
 
-REPRODUCE_PREFIX = "make setup && make data && "
+REPRODUCE_PREFIXES = ("make setup && make data && ", "make setup && make data-live && ")  # D-292: a run on live data says data-live
 
 
 def run_command(reproduce_command: str) -> str:
     """The `node cli/run.ts …` part of a run's reproduce command."""
-    return reproduce_command.removeprefix(REPRODUCE_PREFIX)
+    for pre in REPRODUCE_PREFIXES:
+        if reproduce_command.startswith(pre):
+            return reproduce_command.removeprefix(pre)
+    return reproduce_command
 
 
 def check_results(res: dict, defs: dict[str, dict]) -> dict:

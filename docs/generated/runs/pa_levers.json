@@ -11148,7 +11148,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"approval-clock\",\"wy_hb2\"],[\"commercial-by-right\",\"tx\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"lot-size-cap\",\"tx_sb15\"],[\"manufactured\",\"road301\"],[\"middle-parking\",\"required\"],[\"office-conversion\",\"cap_pdcp\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"single-stair\",\"mt_sb213\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "d986c6a7b92e24af",
+  "model_code_sha256": "b67b851601879d76",
   "district_basis_places": [
    "4260000:42101",
    "4261000:42003"
@@ -11287,12 +11287,6 @@
     "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
    },
    {
-    "source": "gtfs_frequent_stops",
-    "version": "Weblinks as fetched (FTA refreshes monthly); feed versions as fetched (SHA-256 per feed in selected_feeds.json); each stop's service date recorded per row",
-    "fetched_at": "2026-10-23T16:21:58+00:00",
-    "table_sha256": "f1d43d250fd260c9bb40def0b4199d95044ee1d9b2546b98487ee5bd6746b534"
-   },
-   {
     "source": "hcd_apr_adu_county",
     "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
     "fetched_at": "2026-10-15T14:00:38+00:00",
@@ -11356,9 +11350,9 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "c47c6aed656b",
+ "run_id": "74467d0045cb",
  "sensitivity": {
-  "cache": "outputs/cache/sensitivity_42_c3b256f2609ea41f.json",
+  "cache": "outputs/cache/sensitivity_42_8bcad05319495a92.json",
   "computed_for": "[[\"allow-rail-only-tod\",false],[\"approval-clock\",\"wy_hb2\"],[\"commercial-by-right\",\"tx\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"lot-size-cap\",\"tx_sb15\"],[\"manufactured\",\"road301\"],[\"middle-parking\",\"required\"],[\"office-conversion\",\"cap_pdcp\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"single-stair\",\"mt_sb213\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]"
  },
  "single_stair_scenario": {
@@ -12097,8 +12091,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9832263,
-  "full_run_sha256": "e35bf26bcf654b5c208272305c22d21b0e6fd1062560f6f40e261dfffea68117",
+  "full_run_bytes": 9831886,
+  "full_run_sha256": "72f5ddf86d6739e9efec70d176a6fb1e2aef83b8748a3ef3995325788a94c41b",
   "remake": "make briefs-runs"
  }
 }

@@ -26,13 +26,13 @@ overlay_note: >-
   with detached ADUs as their own line.
 
 result:
-  measure: "Added ADUs of every type the bill allows on the lots it reaches, five years, relative to current law (detached + garage conversions + interior conversions + attached additions, summed draw by draw); the 14-day clause is a separate line"
+  measure: "Added ADUs of every type the bill allows on the lots it reaches, five years, relative to current law (detached + garage conversions + interior conversions + attached additions, on one shared lot inventory per county and draw, each lot counted once: D-288, D-292); the 14-day clause is a separate line"
   total: adu_all_types_scenario.increment_vs_baseline.five_year_total
   parts:
-    detached: scenarios[adu_benchmark].increment_vs_baseline.five_year_total
-    garage_conversion: adu_types_variant.components.garage_conversion.five_year_total
-    interior_conversion_or_junior_adu: adu_types_variant.components.interior_conversion_or_junior_adu.five_year_total
-    attached_addition: adu_types_variant.components.attached_addition.five_year_total
+    detached: adu_all_types_scenario.parts_on_shared_lots.detached.five_year_total
+    garage_conversion: adu_all_types_scenario.parts_on_shared_lots.garage_conversion.five_year_total
+    interior_conversion_or_junior_adu: adu_all_types_scenario.parts_on_shared_lots.interior_conversion_or_junior_adu.five_year_total
+    attached_addition: adu_all_types_scenario.parts_on_shared_lots.attached_addition.five_year_total
   note: >-
     As for HB 2186 (D-175). The 14-day deemed-approval clause (approval_clock_scenario) covers detached ADU
     permits in the model and stays a separate line, never in this total.
